@@ -1,7 +1,7 @@
 Rust dependency notices
 
 this file reproduces the license texts of the crates statically linked into
-the solstone app for linux. solstone's own code is agpl-3.0-only; see LICENSE.
+the solstone app for mac. solstone's own code is agpl-3.0-only; see LICENSE.
 
 Copyright (c) 2023-2026 The RustCrypto Project Developers
 
