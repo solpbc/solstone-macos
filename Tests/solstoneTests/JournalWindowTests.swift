@@ -528,7 +528,7 @@ struct JournalWindowCompositionTests {
         switch result {
         case .loadInCurrentWindow(let value):
             command = value
-        case .allow, .cancel:
+        case .allow, .download, .cancel:
             Issue.record("expected load in current window")
             return
         }
@@ -904,19 +904,56 @@ struct JournalWindowContainmentTests {
         #expect(JournalWindowPolicy.decideNavigationAction(offOriginSubframe) == .allow)
     }
 
-    @Test func downloadPoliciesCancelWithoutExternalHandoff() {
+    @Test func downloadPoliciesAllowJournalOriginAndCancelOtherOriginsWithoutExternalHandoff() {
         let base = URL(string: "https://journal.example")!
-        let actionDownload = JournalWindowNavigationPolicyInput(
+        let journalHTTPDownload = JournalWindowNavigationPolicyInput(
             requestURL: URL(string: "https://journal.example/file")!,
             targetFrameIsMainFrame: true,
             targetFrameIsNil: false,
             shouldPerformDownload: true,
             currentBaseURL: base
         )
+        let journalBlobDownload = JournalWindowNavigationPolicyInput(
+            requestURL: URL(string: "blob:https://journal.example/550e8400-e29b-41d4-a716-446655440000")!,
+            targetFrameIsMainFrame: true,
+            targetFrameIsNil: false,
+            shouldPerformDownload: true,
+            currentBaseURL: base
+        )
+        let foreignHTTPDownload = JournalWindowNavigationPolicyInput(
+            requestURL: URL(string: "https://outside.example/file")!,
+            targetFrameIsMainFrame: true,
+            targetFrameIsNil: false,
+            shouldPerformDownload: true,
+            currentBaseURL: base
+        )
+        let foreignBlobDownload = JournalWindowNavigationPolicyInput(
+            requestURL: URL(string: "blob:https://outside.example/550e8400-e29b-41d4-a716-446655440000")!,
+            targetFrameIsMainFrame: true,
+            targetFrameIsNil: false,
+            shouldPerformDownload: true,
+            currentBaseURL: base
+        )
 
-        #expect(JournalWindowPolicy.decideNavigationAction(actionDownload) == .cancel)
-        #expect(JournalWindowPolicy.allowsNavigationResponse(canShowMIMEType: true))
-        #expect(!JournalWindowPolicy.allowsNavigationResponse(canShowMIMEType: false))
+        #expect(JournalWindowPolicy.decideNavigationAction(journalHTTPDownload) == .download)
+        #expect(JournalWindowPolicy.decideNavigationAction(journalBlobDownload) == .download)
+        #expect(JournalWindowPolicy.decideNavigationAction(foreignHTTPDownload) == .cancel)
+        #expect(JournalWindowPolicy.decideNavigationAction(foreignBlobDownload) == .cancel)
+        #expect(JournalWindowPolicy.decideNavigationResponse(
+            canShowMIMEType: true,
+            responseURL: URL(string: "https://journal.example/page")!,
+            currentBaseURL: base
+        ) == .allow)
+        #expect(JournalWindowPolicy.decideNavigationResponse(
+            canShowMIMEType: false,
+            responseURL: URL(string: "https://journal.example/app/agents/api/lan-door/ca.pem")!,
+            currentBaseURL: base
+        ) == .download)
+        #expect(JournalWindowPolicy.decideNavigationResponse(
+            canShowMIMEType: false,
+            responseURL: URL(string: "https://outside.example/payload.bin")!,
+            currentBaseURL: base
+        ) == .cancel)
     }
 
     @Test func originComparisonDefaultsPortsAndLowercasesSchemeAndHost() {

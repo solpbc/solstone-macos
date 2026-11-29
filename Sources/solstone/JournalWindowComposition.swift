@@ -267,6 +267,12 @@ internal struct JournalWindowComposition: Sendable, Equatable {
         }
     }
 
+    mutating func restoreCommittedDestination() {
+        if let committedDestination {
+            destination = committedDestination
+        }
+    }
+
     mutating func handle(_ event: JournalWindowNavigationEvent) {
         guard event.generation == generation else { return }
 
@@ -610,6 +616,10 @@ internal final class JournalWindowSession {
         composition.noteMainFrameCommit(committedURL: committedURL)
     }
 
+    func restoreCommittedDestination() {
+        composition.restoreCommittedDestination()
+    }
+
     func handle(_ event: JournalWindowNavigationEvent) {
         Logger.journal.info(
             "journal-window: nav event=\(self.navigationEventName(event), privacy: .public) generation=\(event.generation, privacy: .public)"
@@ -675,6 +685,7 @@ internal final class JournalWindowSession {
 
 internal enum JournalWindowWebViewNavigationActionResult: Equatable {
     case allow
+    case download
     case cancel
     case loadInCurrentWindow(JournalWindowLoadCommand)
 }
@@ -791,6 +802,8 @@ internal final class JournalWindowWebViewSeam {
         case .allow:
             beginAllowedNavigationIfNeeded(input, isUserInitiated: isUserInitiated)
             return .allow
+        case .download:
+            return .download
         case .cancel:
             return .cancel
         case .cancelAndOpenExternal(let url):
@@ -819,6 +832,8 @@ internal final class JournalWindowWebViewSeam {
         switch JournalWindowPolicy.decideNavigationAction(input) {
         case .allow:
             return .allow
+        case .download:
+            return .download
         case .cancel:
             return .cancel
         case .cancelAndOpenExternal(let url):
@@ -829,8 +844,23 @@ internal final class JournalWindowWebViewSeam {
         }
     }
 
-    func decideNavigationResponse(canShowMIMEType: Bool) -> Bool {
-        JournalWindowPolicy.allowsNavigationResponse(canShowMIMEType: canShowMIMEType)
+    func decideNavigationResponse(
+        canShowMIMEType: Bool,
+        responseURL: URL?,
+        contentDisposition: String? = nil,
+        isForMainFrame: Bool = true
+    ) -> JournalWindowNavigationResponseDecision {
+        let decision = JournalWindowPolicy.decideNavigationResponse(
+            canShowMIMEType: canShowMIMEType,
+            responseURL: responseURL,
+            contentDisposition: contentDisposition,
+            currentBaseURL: session.currentBaseURL,
+            isLinkDown: session.state == .linkDown
+        )
+        if decision == .download, isForMainFrame {
+            session.restoreCommittedDestination()
+        }
+        return decision
     }
 
     func didStartProvisionalNavigation(_ navigation: AnyObject?) {
@@ -938,13 +968,58 @@ internal struct JournalWindowOrigin: Sendable, Equatable {
         self.host = host
         self.port = url.port ?? (scheme == "https" ? 443 : 80)
     }
+
+    /// Parses the embedded origin of a `blob:` URL (for example `blob:http://127.0.0.1:5015/<uuid>`).
+    /// Returns nil for non-blob URLs, opaque origins (`blob:null/...`), nested blobs, or URLs with userinfo.
+    init?(blobURL url: URL) {
+        guard url.scheme?.lowercased() == "blob" else { return nil }
+        let raw = url.absoluteString
+        guard raw.count > 5 else { return nil }
+        var innerRaw = String(raw.dropFirst(5))
+        // Foundation's RFC 3986 fallback percent-encodes `:` and `[`/`]` when a
+        // blob URL embeds an IPv6 literal (for example `blob:http%3A//%5B::1%5D:54321/...`).
+        // Decode only the scheme colon and IPv6 host brackets inside the authority,
+        // never `@` or `/`, so percent-encoded userinfo cannot smuggle past the check.
+        let lowered = innerRaw.lowercased()
+        for (encodedPrefix, decodedPrefix) in [
+            ("http%3a//%5b", "http://["),
+            ("https%3a//%5b", "https://["),
+            ("http://%5b", "http://["),
+            ("https://%5b", "https://["),
+        ] {
+            if lowered.hasPrefix(encodedPrefix) {
+                let tail = String(innerRaw.dropFirst(encodedPrefix.count))
+                let authorityEnd = tail.firstIndex(where: { $0 == "/" || $0 == "?" || $0 == "#" }) ?? tail.endIndex
+                if let close = tail.range(of: "%5d", options: .caseInsensitive, range: tail.startIndex..<authorityEnd) {
+                    var fixedTail = tail
+                    fixedTail.replaceSubrange(close, with: "]")
+                    innerRaw = decodedPrefix + fixedTail
+                }
+                break
+            }
+        }
+        guard let innerURL = URL(string: innerRaw),
+              innerURL.user == nil,
+              innerURL.password == nil
+        else {
+            return nil
+        }
+        self.init(url: innerURL)
+    }
 }
 
 internal enum JournalWindowNavigationDecision: Sendable, Equatable {
     case allow
+    case download
     case cancel
     case cancelAndOpenExternal(URL)
     case cancelAndLoadInWindow(URL)
+}
+
+internal enum JournalWindowNavigationResponseDecision: Sendable, Equatable {
+    case allow
+    case download
+    case cancel
 }
 
 internal struct JournalWindowNavigationPolicyInput: Sendable, Equatable {
@@ -973,17 +1048,53 @@ internal struct JournalWindowNavigationPolicyInput: Sendable, Equatable {
 }
 
 internal enum JournalWindowPolicy {
+    static func isJournalDownloadURL(_ url: URL?, currentBaseURL: URL?) -> Bool {
+        guard let url,
+              let baseURL = currentBaseURL,
+              let baseOrigin = JournalWindowOrigin(url: baseURL)
+        else {
+            return false
+        }
+        if let origin = JournalWindowOrigin(url: url) {
+            return origin == baseOrigin
+        }
+        if let blobOrigin = JournalWindowOrigin(blobURL: url) {
+            return blobOrigin == baseOrigin
+        }
+        return false
+    }
+
+    static func isAttachmentContentDisposition(_ headerValue: String?) -> Bool {
+        guard let headerValue else { return false }
+        let firstToken = headerValue.split(separator: ";", maxSplits: 1).first?
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .lowercased()
+        return firstToken == "attachment"
+    }
+
     static func decideNavigationAction(_ input: JournalWindowNavigationPolicyInput) -> JournalWindowNavigationDecision {
         guard let url = input.requestURL else {
             return .cancel
         }
 
         if input.shouldPerformDownload {
+            if !input.isLinkDown, isJournalDownloadURL(url, currentBaseURL: input.currentBaseURL) {
+                return .download
+            }
             return .cancel
         }
 
         if input.targetFrameIsMainFrame == false {
             return .allow
+        }
+
+        if url.scheme?.lowercased() == "blob" {
+            // Never show a blob as a page or hand it to an external opener;
+            // offer journal-origin blobs as downloads and refuse all others.
+            if !input.isLinkDown, isJournalDownloadURL(url, currentBaseURL: input.currentBaseURL) {
+                return .download
+            }
+            return .cancel
         }
 
         guard let baseURL = input.currentBaseURL,
@@ -1003,7 +1114,7 @@ internal enum JournalWindowPolicy {
 
         if input.isLinkDown {
             switch decision {
-            case .allow, .cancelAndLoadInWindow:
+            case .allow, .cancelAndLoadInWindow, .download:
                 return .cancel
             case .cancel, .cancelAndOpenExternal:
                 return decision
@@ -1013,8 +1124,21 @@ internal enum JournalWindowPolicy {
         return decision
     }
 
-    static func allowsNavigationResponse(canShowMIMEType: Bool) -> Bool {
-        canShowMIMEType
+    static func decideNavigationResponse(
+        canShowMIMEType: Bool,
+        responseURL: URL?,
+        contentDisposition: String? = nil,
+        currentBaseURL: URL?,
+        isLinkDown: Bool = false
+    ) -> JournalWindowNavigationResponseDecision {
+        let wantsDownload = !canShowMIMEType || isAttachmentContentDisposition(contentDisposition)
+        if !wantsDownload {
+            return .allow
+        }
+        if !isLinkDown, isJournalDownloadURL(responseURL, currentBaseURL: currentBaseURL) {
+            return .download
+        }
+        return .cancel
     }
 
     static func isSameDocumentNavigation(from currentDocumentURL: URL?, to target: URL) -> Bool {

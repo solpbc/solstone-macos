@@ -180,11 +180,22 @@ typealias JournalExportRequestPreparer = @Sendable (_ request: inout URLRequest)
 @MainActor
 enum JournalExportSavePanel {
     static func present(suggestedFilename: String, over window: NSWindow?) async -> URL? {
+        await present(suggestedFilename: suggestedFilename, allowedContentTypes: [.zip], over: window)
+    }
+
+    static func present(
+        suggestedFilename: String,
+        allowedContentTypes: [UTType],
+        over window: NSWindow?,
+        onPanelCreated: (@MainActor (NSSavePanel) -> Void)? = nil
+    ) async -> URL? {
         let panel = NSSavePanel()
-        panel.allowedContentTypes = [.zip]
+        panel.allowedContentTypes = allowedContentTypes
         panel.nameFieldStringValue = suggestedFilename
         panel.canCreateDirectories = true
         panel.isExtensionHidden = false
+        panel.preventsApplicationTerminationWhenModal = false
+        onPanelCreated?(panel)
         let response: NSApplication.ModalResponse = await withCheckedContinuation { continuation in
             if let window {
                 panel.beginSheetModal(for: window) { continuation.resume(returning: $0) }

@@ -455,6 +455,7 @@ struct JournalWebView: NSViewRepresentable {
     final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
         let seam: JournalWindowWebViewSeam
         let panels = JournalWebPanels()
+        let downloads: JournalWindowDownloads
         let importHost: JournalImportHost?
         private var pendingLoadGeneration: UInt64?
         private var isTornDown = false
@@ -467,10 +468,17 @@ struct JournalWebView: NSViewRepresentable {
             transportKind: @escaping @MainActor () -> String? = { nil },
             importContract: JournalImportContract? = JournalImportContract.packaged(),
             authContract: JournalAuthContract? = JournalAuthContract.packaged(),
-            exportContract: JournalExportContract? = JournalExportContract.packaged()
+            exportContract: JournalExportContract? = JournalExportContract.packaged(),
+            downloadSavePanel: @escaping JournalWindowDownloads.SavePanelPresenter = JournalWindowDownloads.defaultSavePanelPresenter,
+            onDownloadCompletion: (@MainActor (JournalWindowDownloads.CompletionEvent) -> Void)? = nil
         ) {
             let seam = JournalWindowWebViewSeam(session: session, openExternalURL: openExternalURL)
             self.seam = seam
+            self.downloads = JournalWindowDownloads(
+                currentBaseURL: { [weak seam] in seam?.currentBaseURL },
+                presentSavePanel: downloadSavePanel,
+                onCompletion: onDownloadCompletion
+            )
             let authHost = authContract.map { contract in
                 JournalAuthHost(contract: contract, openExternalURL: { url in
                     openExternalURL(url)
@@ -501,6 +509,7 @@ struct JournalWebView: NSViewRepresentable {
         func tearDown() {
             isTornDown = true
             panels.tearDown()
+            downloads.tearDown()
             seam.tearDown()
             importHost?.tearDown()
         }
@@ -541,6 +550,8 @@ struct JournalWebView: NSViewRepresentable {
             switch result {
             case .allow:
                 decisionHandler(.allow)
+            case .download:
+                decisionHandler(.download)
             case .cancel:
                 decisionHandler(.cancel)
             case .loadInCurrentWindow(let command):
@@ -554,11 +565,37 @@ struct JournalWebView: NSViewRepresentable {
             decidePolicyFor navigationResponse: WKNavigationResponse,
             decisionHandler: @escaping @MainActor @Sendable (WKNavigationResponsePolicy) -> Void
         ) {
-            decisionHandler(
-                seam.decideNavigationResponse(canShowMIMEType: navigationResponse.canShowMIMEType)
-                    ? .allow
-                    : .cancel
-            )
+            let contentDisposition = (navigationResponse.response as? HTTPURLResponse)?
+                .value(forHTTPHeaderField: "Content-Disposition")
+            switch seam.decideNavigationResponse(
+                canShowMIMEType: navigationResponse.canShowMIMEType,
+                responseURL: navigationResponse.response.url,
+                contentDisposition: contentDisposition,
+                isForMainFrame: navigationResponse.isForMainFrame
+            ) {
+            case .allow:
+                decisionHandler(.allow)
+            case .download:
+                decisionHandler(.download)
+            case .cancel:
+                decisionHandler(.cancel)
+            }
+        }
+
+        func webView(
+            _ webView: WKWebView,
+            navigationAction: WKNavigationAction,
+            didBecome download: WKDownload
+        ) {
+            downloads.adopt(download, from: webView)
+        }
+
+        func webView(
+            _ webView: WKWebView,
+            navigationResponse: WKNavigationResponse,
+            didBecome download: WKDownload
+        ) {
+            downloads.adopt(download, from: webView)
         }
 
         func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
@@ -588,6 +625,7 @@ struct JournalWebView: NSViewRepresentable {
 
         func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
             importHost?.tearDown()
+            downloads.cancelActive()
             seam.contentProcessTerminated()
         }
 
@@ -606,7 +644,7 @@ struct JournalWebView: NSViewRepresentable {
             switch result {
             case .loadInCurrentWindow(let command):
                 loadInCurrentWindow(command, webView: webView)
-            case .allow, .cancel:
+            case .allow, .download, .cancel:
                 break
             }
             return nil
