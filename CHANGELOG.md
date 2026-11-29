@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.82] - 2026-11-29
+
 ### Fixed
 
 - when your journal is too old for folders, choosing a facet for a folder now asks you to update your journal first, instead of repeating the folder's "waiting for a journal update" status.
