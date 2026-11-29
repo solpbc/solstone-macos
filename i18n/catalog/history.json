@@ -11146,6 +11146,18 @@
       "selector": null
     },
     {
+      "id": "macos.folders.facetjournalupdate",
+      "resource": "m6d61636f732e666f6c646572732e66616365746a6f75726e616c757064617465",
+      "namespace": "macos.folders",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.folders.facetnone",
       "resource": "m6d61636f732e666f6c646572732e66616365746e6f6e65",
       "namespace": "macos.folders",

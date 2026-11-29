@@ -1,0 +1,16 @@
+{
+  "description": "facet helper when the journal is too old for folders",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "d87255ba88a0494773e7b14fca620dabf9f41e278ec12a8e906ed3e269c05b85",
+  "risk": "routine",
+  "auto_merge": true
+}

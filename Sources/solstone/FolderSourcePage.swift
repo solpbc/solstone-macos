@@ -550,7 +550,7 @@ private struct FolderSourcePaneView: View {
         if snapshot.facetsState == .unpaired {
             Text(FolderSourceCopy.facetUnpaired)
         } else if snapshot.facetsState == .needsJournalUpdate {
-            Text(FolderSourceCopy.journalUpdate)
+            Text(FolderSourceCopy.facetJournalUpdate)
         } else if snapshot.facetsState == .offline {
             Text(FolderSourceCopy.facetOffline)
         } else if let title = facetTitle(for: folder.facet) {

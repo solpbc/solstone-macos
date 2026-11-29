@@ -2487,6 +2487,8 @@ macos.folders.facethelpactive = new segments from this folder go into { $facet }
 
 macos.folders.facetunpaired = connect a journal to choose a facet.
 
+macos.folders.facetjournalupdate = update your journal to choose a facet.
+
 macos.folders.facetoffline = facets unavailable while your journal is offline.
 
 macos.folders.preview = preview

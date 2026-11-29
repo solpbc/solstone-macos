@@ -3139,6 +3139,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_folders_facetjournalupdate() -> String {
+        render("m6d61636f732e666f6c646572732e66616365746a6f75726e616c757064617465", [])
+    }
+
+    @usableFromInline
     static func macos_folders_facetnone() -> String {
         render("m6d61636f732e666f6c646572732e66616365746e6f6e65", [])
     }

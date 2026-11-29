@@ -40,6 +40,7 @@ enum FolderSourceCopy {
     static var facetNone: String { MacStrings.macos_folders_facetnone() }
     static var facetHelpNone: String { MacStrings.macos_folders_facethelpnone() }
     static var facetUnpaired: String { MacStrings.macos_folders_facetunpaired() }
+    static var facetJournalUpdate: String { MacStrings.macos_folders_facetjournalupdate() }
     static var facetOffline: String { MacStrings.macos_folders_facetoffline() }
     static var previewHeading: String { MacStrings.macos_folders_preview() }
     static var checkingFolder: String { MacStrings.macos_folders_checkingfolder() }

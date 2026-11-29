@@ -1196,6 +1196,8 @@
 	<string>choose a facet to add it to segments from this folder.</string>
 	<key>m6d61636f732e666f6c646572732e666163657468656c707365747570</key>
 	<string>every segment from this folder goes into %1$@.</string>
+	<key>m6d61636f732e666f6c646572732e66616365746a6f75726e616c757064617465</key>
+	<string>update your journal to choose a facet.</string>
 	<key>m6d61636f732e666f6c646572732e66616365746e6f6e65</key>
 	<string>none</string>
 	<key>m6d61636f732e666f6c646572732e66616365746f66666c696e65</key>

@@ -19639,6 +19639,13 @@
       "locales": []
     },
     {
+      "id": "macos.folders.facetjournalupdate",
+      "source": "d87255ba88a0494773e7b14fca620dabf9f41e278ec12a8e906ed3e269c05b85",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.folders.facetnone",
       "source": "d980d7e701115d3d75822d824fe95e20babc7795aa99b51c60f96c96d7ad7c52",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
