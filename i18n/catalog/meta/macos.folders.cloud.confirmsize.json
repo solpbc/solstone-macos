@@ -1,0 +1,21 @@
+{
+  "description": "approximate download size line in cloud downloads confirmation",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "size",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "cfe45b75978704bff1a0edb5c8738a9637a92c93710f31439f8077dd42791457",
+  "risk": "routine",
+  "auto_merge": true
+}

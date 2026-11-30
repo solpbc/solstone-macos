@@ -1,0 +1,16 @@
+{
+  "description": "footnote when cloud storage downloads switch is on explaining copy stays until storage app frees it",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "283c1a50b547bda305dc72bdcab3c467aa6d3446fe984d020e45d9745b1d12f5",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "switch label to download iCloud-only files",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "379320169c9f53d851dd1ab7f6a3bb7cecd996271e570af80272e79e0135ceeb",
+  "risk": "routine",
+  "auto_merge": true
+}

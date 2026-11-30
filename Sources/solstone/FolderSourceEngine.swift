@@ -20,6 +20,29 @@ actor FolderSourceEngine {
         var screenshots: (path: String, name: String)?
     }
 
+    struct CloudFetchTarget: Equatable, Sendable {
+        let folderID: String
+        let rootPath: String
+        let bookmark: Data?
+        let relPath: String
+        let absPath: String
+    }
+
+    struct CloudReleaseTarget: Equatable, Sendable {
+        let rootPath: String
+        let bookmark: Data?
+        let absPath: String
+        let sizeBytes: Int64
+        let modifiedMs: Int64
+    }
+
+    struct ScanOutcome: Equatable, Sendable {
+        var fetchTargets: [CloudFetchTarget] = []
+        /// Arrived cloud files that failed to read or stage into `pending`, keyed by folderID,
+        /// so `FolderSource` can set them aside and apply backoff instead of retrying every 10s.
+        var failedCloudArrivals: [String: [String]] = [:]
+    }
+
     struct PendingEvent: Codable, Equatable, Sendable {
         var id: String
         var relPath: String
@@ -65,6 +88,11 @@ actor FolderSourceEngine {
         var pendingRevisionSaveMs: Int64?
         var pendingRevisionHash: String?
         var refusedContentHash: String?
+        /// True when this app downloaded this file's bytes from cloud storage and has not yet released them.
+        var fetchedFromCloud: Bool?
+        /// True when a cloud-only file was downloaded, evaluated as `.ignore` under the current kinds,
+        /// and released so it does not re-download in a loop unless modified or kinds change.
+        var cloudEvaluatedUnwanted: Bool?
     }
 
     struct FolderRecord: Codable, Equatable, Sendable {
@@ -75,6 +103,7 @@ actor FolderSourceEngine {
         var mode: FolderMode = .settingUp
         var pausedBeforeSetup: Bool?
         var canDeliver: Bool { mode == .on || (mode == .settingUp && pausedBeforeSetup != true) }
+        var downloadsFromCloudOn: Bool { downloadsFromCloud == true }
 
         mutating func applyKindChoices() {
             let selected = kinds
@@ -104,6 +133,14 @@ actor FolderSourceEngine {
         var fallbackToDetails: Int = 0
         var attention: FolderAttention?
         var cantRead: Int = 0
+        /// Owner opt-in to download cloud-only files on demand for this folder. Default off (`nil`).
+        var downloadsFromCloud: Bool?
+        /// Relative paths this app recently downloaded from cloud storage and has not yet folded into `files`.
+        var cloudRequested: [String]?
+        /// Count of cloud-only content-eligible files waiting in this folder as of the last scan/confirm.
+        var cloudWaiting: Int?
+        /// Total bytes of those waiting cloud-only files, shown in the confirmation prompt.
+        var cloudWaitingBytes: Int64?
     }
 
     private struct Ledger: Codable, Equatable {
@@ -121,6 +158,7 @@ actor FolderSourceEngine {
     private var ledger: Ledger
     private var supported: FolderSupportedList = .defaults
     private var previews: [String: FolderPreviewSummary] = [:]
+    private var cloudReleaseTasks: [UUID: Task<Void, Never>] = [:]
 
     init(
         directory: URL,
@@ -155,13 +193,27 @@ actor FolderSourceEngine {
 
     // MARK: - Path check & folder lifecycle
 
+    private func checkAccessOffActor(path: String) async -> FolderWalkResult.RootStatus {
+        let reader = self.reader
+        return await Task.detached(priority: .utility) {
+            reader.checkFolderAccess(path: path)
+        }.value
+    }
+
+    private func walkOffActor(rootPath: String, bookmark: Data?) async -> FolderWalkResult {
+        let reader = self.reader
+        return await Task.detached(priority: .utility) {
+            reader.walk(rootPath: rootPath, bookmark: bookmark)
+        }.value
+    }
+
     func checkAndAddFolder(
         rawPath: String,
         bookmark: Data? = nil,
         overlapContext: OverlapContext,
         allowOverlap: Bool = false
-    ) -> FolderPickOutcome {
-        let access = reader.checkFolderAccess(path: rawPath)
+    ) async -> FolderPickOutcome {
+        let access = await checkAccessOffActor(path: rawPath)
         guard access == .ok else {
             return reader.isThirdPartyStoragePath(rawPath) ? .refusedStorageProvider : .refusedLocal
         }
@@ -213,17 +265,50 @@ actor FolderSourceEngine {
         id: String,
         newPath: String,
         bookmark: Data? = nil
-    ) -> Bool {
-        guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
-        let access = reader.checkFolderAccess(path: newPath)
+    ) async -> Bool {
+        guard ledger.folders.contains(where: { $0.id == id }) else { return false }
+        let access = await checkAccessOffActor(path: newPath)
         guard access == .ok else { return false }
+        guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
+
+        let oldPath = ledger.folders[idx].path
+        let oldBookmark = ledger.folders[idx].bookmark
+        let oldProvider = reader.cloudProvider(for: oldPath)
         let canonical = FolderSourceClassify.canonicalPath(newPath)
+        let newProvider = reader.cloudProvider(for: canonical)
         let name = FolderSourceClassify.usableFolderName(URL(fileURLWithPath: canonical).lastPathComponent)
+
+        var releases: [CloudReleaseTarget] = []
+        if canonical != oldPath {
+            for (relPath, tracked) in ledger.folders[idx].files where tracked.fetchedFromCloud == true {
+                releases.append(CloudReleaseTarget(
+                    rootPath: oldPath,
+                    bookmark: oldBookmark,
+                    absPath: (oldPath as NSString).appendingPathComponent(relPath),
+                    sizeBytes: tracked.sizeBytes,
+                    modifiedMs: tracked.modifiedMs
+                ))
+            }
+            ledger.folders[idx].cloudRequested = nil
+            ledger.folders[idx].cloudWaiting = nil
+            ledger.folders[idx].cloudWaitingBytes = nil
+            for key in ledger.folders[idx].files.keys {
+                ledger.folders[idx].files[key]?.fetchedFromCloud = nil
+                ledger.folders[idx].files[key]?.cloudEvaluatedUnwanted = nil
+            }
+            if oldProvider != newProvider {
+                // Moving across cloud storage providers requires fresh owner confirmation
+                // because iCloud Drive releases local copies while third-party storage does not.
+                ledger.folders[idx].downloadsFromCloud = nil
+            }
+        }
+
         ledger.folders[idx].path = canonical
         ledger.folders[idx].name = name
         ledger.folders[idx].bookmark = bookmark
         ledger.folders[idx].attention = nil
         save()
+        scheduleCloudReleases(releases)
         return true
     }
 
@@ -232,8 +317,101 @@ actor FolderSourceEngine {
         guard ledger.folders[idx].kinds != kinds else { return false }
         ledger.folders[idx].kinds = kinds
         ledger.folders[idx].applyKindChoices()
+        let unwantedKeys = ledger.folders[idx].files.compactMap { key, tracked in
+            (!tracked.deliveredToJournal && tracked.cloudEvaluatedUnwanted == true) ? key : nil
+        }
+        for key in unwantedKeys {
+            ledger.folders[idx].files.removeValue(forKey: key)
+        }
+        let releases = collectReadyCloudReleases(idx: idx, candidates: Set(ledger.folders[idx].files.keys))
+        save()
+        scheduleCloudReleases(releases)
+        return true
+    }
+
+    func setDownloadsFromCloud(id: String, on: Bool) -> Bool {
+        guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
+        let next: Bool? = on ? true : nil
+        guard ledger.folders[idx].downloadsFromCloud != next else { return false }
+        ledger.folders[idx].downloadsFromCloud = next
+        // Keep `cloudRequested` and `fetchedFromCloud` when turning off so copies this app
+        // already downloaded still finish delivering and get released once the journal has them.
         save()
         return true
+    }
+
+    func isCloudDownloadActive(folderID: String) -> Bool {
+        guard let folder = ledger.folders.first(where: { $0.id == folderID }) else { return false }
+        return folder.mode == .on && folder.attention == nil && folder.downloadsFromCloudOn
+    }
+
+    /// Record that this app downloaded `relPath` from cloud storage.
+    /// If the folder was turned off, removed, or repointed while the download was in flight,
+    /// releases the downloaded copy immediately instead of stranding or attributing it to a new path.
+    @discardableResult
+    func recordCloudFetched(
+        folderID: String,
+        expectedRootPath: String,
+        relPath: String,
+        absPath: String,
+        bookmark: Data?,
+        sizeBytes: Int64,
+        modifiedMs: Int64
+    ) -> Bool {
+        guard let idx = ledger.folders.firstIndex(where: { $0.id == folderID }),
+              ledger.folders[idx].mode == .on,
+              ledger.folders[idx].path == expectedRootPath else {
+            scheduleCloudReleases([CloudReleaseTarget(
+                rootPath: expectedRootPath,
+                bookmark: bookmark,
+                absPath: absPath,
+                sizeBytes: sizeBytes,
+                modifiedMs: modifiedMs
+            )])
+            return false
+        }
+        var requested = Set(ledger.folders[idx].cloudRequested ?? [])
+        if requested.insert(relPath).inserted {
+            ledger.folders[idx].cloudRequested = requested.sorted()
+            save()
+        }
+        return true
+    }
+
+    func waitForCloudReleases() async {
+        while !cloudReleaseTasks.isEmpty {
+            let entries = Array(cloudReleaseTasks)
+            for (id, task) in entries {
+                await task.value
+                cloudReleaseTasks.removeValue(forKey: id)
+            }
+        }
+    }
+
+    private func scheduleCloudReleases(_ targets: [CloudReleaseTarget]) {
+        guard !targets.isEmpty else { return }
+        let reader = self.reader
+        let taskID = UUID()
+        let task = Task.detached(priority: .utility) {
+            for target in targets {
+                reader.releaseCloudDownload(
+                    path: target.absPath,
+                    rootPath: target.rootPath,
+                    bookmark: target.bookmark,
+                    sizeBytes: target.sizeBytes,
+                    modifiedMs: target.modifiedMs
+                )
+            }
+        }
+        cloudReleaseTasks[taskID] = task
+        Task { [weak self] in
+            await task.value
+            await self?.finishCloudReleaseTask(taskID)
+        }
+    }
+
+    private func finishCloudReleaseTask(_ id: UUID) {
+        cloudReleaseTasks.removeValue(forKey: id)
     }
 
     func updateFacet(id: String, facet: String?) -> Bool {
@@ -287,14 +465,33 @@ actor FolderSourceEngine {
 
     func turnOffFolder(id: String) -> Bool {
         guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
+        let rootPath = ledger.folders[idx].path
+        let bookmark = ledger.folders[idx].bookmark
+        var releases: [CloudReleaseTarget] = []
+        for (relPath, tracked) in ledger.folders[idx].files where tracked.fetchedFromCloud == true {
+            releases.append(CloudReleaseTarget(
+                rootPath: rootPath,
+                bookmark: bookmark,
+                absPath: (rootPath as NSString).appendingPathComponent(relPath),
+                sizeBytes: tracked.sizeBytes,
+                modifiedMs: tracked.modifiedMs
+            ))
+        }
         ledger.folders[idx].mode = .off
         ledger.folders[idx].pausedBeforeSetup = nil
         ledger.folders[idx].widening = false
         ledger.folders[idx].pending.removeAll()
         ledger.folders[idx].backfillDone = 0
         ledger.folders[idx].attention = nil
+        ledger.folders[idx].cloudRequested = nil
+        ledger.folders[idx].cloudWaiting = nil
+        ledger.folders[idx].cloudWaitingBytes = nil
+        for key in ledger.folders[idx].files.keys {
+            ledger.folders[idx].files[key]?.fetchedFromCloud = nil
+        }
         previews[id] = nil
         save()
+        scheduleCloudReleases(releases)
         return true
     }
 
@@ -304,16 +501,34 @@ actor FolderSourceEngine {
         ledger.folders[idx].mode = .settingUp
         ledger.folders[idx].returning = true
         ledger.folders[idx].widening = false
+        ledger.folders[idx].cloudRequested = nil
+        ledger.folders[idx].cloudWaiting = nil
+        ledger.folders[idx].cloudWaitingBytes = nil
         save()
         return true
     }
 
     func removeFolder(id: String) -> Bool {
+        var releases: [CloudReleaseTarget] = []
+        for folder in ledger.folders where folder.id == id {
+            for (relPath, tracked) in folder.files where tracked.fetchedFromCloud == true {
+                releases.append(CloudReleaseTarget(
+                    rootPath: folder.path,
+                    bookmark: folder.bookmark,
+                    absPath: (folder.path as NSString).appendingPathComponent(relPath),
+                    sizeBytes: tracked.sizeBytes,
+                    modifiedMs: tracked.modifiedMs
+                ))
+            }
+        }
         let before = ledger.folders.count
         ledger.folders.removeAll { $0.id == id }
         previews[id] = nil
         let removed = ledger.folders.count != before
-        if removed { save() }
+        if removed {
+            save()
+            scheduleCloudReleases(releases)
+        }
         return removed
     }
 
@@ -334,13 +549,17 @@ actor FolderSourceEngine {
             ledger.folders[idx].backfillDone = 0
             ledger.folders[idx].deliveredTotal = 0
             ledger.folders[idx].spanFromMs = nil
+            ledger.folders[idx].cloudWaiting = nil
+            ledger.folders[idx].cloudWaitingBytes = nil
             for key in ledger.folders[idx].files.keys {
                 ledger.folders[idx].files[key]?.deliveredToJournal = false
+                ledger.folders[idx].files[key]?.contentHash = nil
                 ledger.folders[idx].files[key]?.lastSentHash = nil
                 ledger.folders[idx].files[key]?.lastNoteText = nil
                 ledger.folders[idx].files[key]?.pendingRevisionSaveMs = nil
                 ledger.folders[idx].files[key]?.pendingRevisionHash = nil
                 ledger.folders[idx].files[key]?.refusedContentHash = nil
+                ledger.folders[idx].files[key]?.cloudEvaluatedUnwanted = nil
             }
         }
         previews.removeAll()
@@ -361,8 +580,13 @@ actor FolderSourceEngine {
     func computePreview(
         id: String,
         now: Date
-    ) -> (summary: FolderPreviewSummary, estimateItems: [FolderEstimateItem])? {
-        guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return nil }
+    ) async -> (summary: FolderPreviewSummary, estimateItems: [FolderEstimateItem])? {
+        guard let initialIdx = ledger.folders.firstIndex(where: { $0.id == id }) else { return nil }
+        let walkPath = ledger.folders[initialIdx].path
+        let walkBookmark = ledger.folders[initialIdx].bookmark
+        let walk = await walkOffActor(rootPath: walkPath, bookmark: walkBookmark)
+        guard let idx = ledger.folders.firstIndex(where: { $0.id == id }),
+              ledger.folders[idx].path == walkPath else { return nil }
         let folder = ledger.folders[idx]
         let tz = timeZone()
         var calendar = Calendar(identifier: .gregorian)
@@ -370,7 +594,6 @@ actor FolderSourceEngine {
         let nowMs = Self.ms(now)
         let cutoffMs = folder.span.cutoffMilliseconds(now: now, calendar: calendar)
 
-        let walk = reader.walk(rootPath: folder.path, bookmark: folder.bookmark)
         if walk.status != .ok {
             var failed = FolderPreviewSummary(span: folder.span, scanFailed: true, scanning: false)
             failed.estimateState = .idle
@@ -388,16 +611,68 @@ actor FolderSourceEngine {
             if let cutoffMs, file.modifiedMs < cutoffMs {
                 continue
             }
-            if let existing = folder.files[file.relativePath], existing.deliveredToJournal {
-                continue
+            if let existing = folder.files[file.relativePath] {
+                if existing.deliveredToJournal { continue }
+                if existing.cloudEvaluatedUnwanted == true,
+                   existing.sizeBytes == file.sizeBytes,
+                   existing.modifiedMs == file.modifiedMs {
+                    continue
+                }
+            }
+
+            if file.isPlaceholder {
+                if FolderSourceClassify.couldBeContent(
+                    extension: file.fileExtension,
+                    sizeBytes: file.sizeBytes,
+                    kinds: folder.kinds,
+                    supported: supported
+                ) {
+                    let bytes = max(0, file.sizeBytes)
+                    summary.cloudItems += 1
+                    summary.cloudBytes += bytes
+                    guard folder.downloadsFromCloudOn else { continue }
+
+                    let expectedKind = FolderSourceClassify.expectedCloudKind(
+                        extension: file.fileExtension,
+                        sizeBytes: file.sizeBytes,
+                        kinds: folder.kinds,
+                        supported: supported
+                    )
+                    summary.totalItems += 1
+                    summary.contentItems += 1
+                    summary.contentBytes += bytes
+
+                    let clampedMs = min(file.modifiedMs, nowMs)
+                    summary.earliestMs = summary.earliestMs.map { min($0, clampedMs) } ?? clampedMs
+                    summary.latestMs = summary.latestMs.map { max($0, clampedMs) } ?? clampedMs
+
+                    if estimateItems.count < FolderSourceWireConstants.maxEstimateItems {
+                        let stamp = ObsidianStamp(milliseconds: clampedMs, timeZone: tz)
+                        let cleanExt = (!file.fileExtension.isEmpty && file.fileExtension.utf8.count <= 64) ? file.fileExtension : nil
+                        estimateItems.append(FolderEstimateItem(
+                            path: file.relativePath,
+                            at: stamp.rfc3339,
+                            fileType: cleanExt,
+                            kindHint: expectedKind.kindHint,
+                            contentHash: nil,
+                            hasContent: true
+                        ))
+                    }
+                    continue
+                }
             }
 
             let isImage = supported.isImageExtension(file.fileExtension)
-            let (isScreenshot, _) = reader.readMetadata(path: file.absolutePath, canonicalRoot: canonicalRoot, isImage: isImage)
+            let isScreenshot: Bool
+            if !file.isPlaceholder {
+                (isScreenshot, _) = reader.readMetadata(path: file.absolutePath, canonicalRoot: canonicalRoot, isImage: isImage)
+            } else {
+                isScreenshot = false
+            }
 
             var noteData: Data?
             var contentHash: String?
-            if file.sizeBytes <= supported.classificationLimit(for: file.fileExtension) {
+            if !file.isPlaceholder && file.sizeBytes <= supported.classificationLimit(for: file.fileExtension) {
                 if let read = reader.readAndHash(
                     path: file.absolutePath,
                     canonicalRoot: canonicalRoot,
@@ -460,9 +735,16 @@ actor FolderSourceEngine {
 
     /// Confirm setup or "bring in older files" for one folder.
     /// Transitions to `.on`, records baseline for older files, and enqueues eligible files in span.
-    func confirmFolder(id: String, now: Date) -> Bool {
-        guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
-        guard ledger.folders[idx].kinds.anySelected else { return false }
+    func confirmFolder(id: String, now: Date) async -> Bool {
+        guard let initialIdx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
+        guard ledger.folders[initialIdx].kinds.anySelected else { return false }
+        let rootPath = ledger.folders[initialIdx].path
+        let bookmark = ledger.folders[initialIdx].bookmark
+
+        let walk = await walkOffActor(rootPath: rootPath, bookmark: bookmark)
+        guard let idx = ledger.folders.firstIndex(where: { $0.id == id }),
+              ledger.folders[idx].path == rootPath,
+              ledger.folders[idx].kinds.anySelected else { return false }
 
         let tz = timeZone()
         var calendar = Calendar(identifier: .gregorian)
@@ -472,11 +754,8 @@ actor FolderSourceEngine {
         let span = ledger.folders[idx].span
         let cutoffMs = span.cutoffMilliseconds(now: now, calendar: calendar)
         let kinds = ledger.folders[idx].kinds
-        let rootPath = ledger.folders[idx].path
-        let bookmark = ledger.folders[idx].bookmark
         let canonicalRoot = FolderSourceClassify.canonicalPath(rootPath)
 
-        let walk = reader.walk(rootPath: rootPath, bookmark: bookmark)
         switch walk.status {
         case .ok:
             break
@@ -501,6 +780,7 @@ actor FolderSourceEngine {
         ledger.folders[idx].attention = nil
         ledger.folders[idx].lastCheckedMs = nowMs
         ledger.folders[idx].cantRead = walk.unreadableDirs
+        _ = retirePackageParts(idx: idx, packagePrefixes: walk.packagePrefixes)
         if let cutoffMs {
             if let existing = ledger.folders[idx].spanFromMs {
                 ledger.folders[idx].spanFromMs = min(existing, cutoffMs)
@@ -512,9 +792,11 @@ actor FolderSourceEngine {
         }
 
         let waitingPaths = Set(ledger.folders[idx].pending.filter { $0.verb != .removed }.map(\.relPath))
-        if !ledger.folders[idx].pending.contains(where: \.backfill) {
+        if !ledger.folders[idx].pending.contains(where: \.backfill) && (ledger.folders[idx].cloudWaiting ?? 0) == 0 {
             ledger.folders[idx].backfillDone = 0
         }
+        var cloudWaitingCount = 0
+        var cloudWaitingBytes: Int64 = 0
         for file in walk.files {
             if waitingPaths.contains(file.relativePath) { continue }
             if let existing = ledger.folders[idx].files[file.relativePath], existing.deliveredToJournal {
@@ -523,10 +805,10 @@ actor FolderSourceEngine {
 
             if let cutoffMs, file.modifiedMs < cutoffMs {
                 // Record as baseline so existing older files aren't ingested unless later edited,
-                // and aren't misreported as removed.
+                // and aren't misreported as removed. Never open cloud-only files here.
                 var baselineHash: String?
                 var baselineText: String?
-                if supported.noteExtensions.contains(file.fileExtension) && file.sizeBytes <= supported.maxNoteBytes {
+                if !file.isPlaceholder && supported.noteExtensions.contains(file.fileExtension) && file.sizeBytes <= supported.maxNoteBytes {
                     if let read = reader.readAndHash(
                         path: file.absolutePath,
                         canonicalRoot: canonicalRoot,
@@ -557,12 +839,42 @@ actor FolderSourceEngine {
                 continue
             }
 
+            if file.isPlaceholder {
+                if FolderSourceClassify.couldBeContent(
+                    extension: file.fileExtension,
+                    sizeBytes: file.sizeBytes,
+                    kinds: kinds,
+                    supported: supported
+                ) {
+                    if let existing = ledger.folders[idx].files[file.relativePath] {
+                        if existing.cloudEvaluatedUnwanted == true,
+                           existing.sizeBytes == file.sizeBytes,
+                           existing.modifiedMs == file.modifiedMs {
+                            continue
+                        }
+                        if !existing.deliveredToJournal {
+                            ledger.folders[idx].files.removeValue(forKey: file.relativePath)
+                        }
+                    }
+                    cloudWaitingCount += 1
+                    cloudWaitingBytes += max(0, file.sizeBytes)
+                    continue
+                }
+            }
+
             let isImage = supported.isImageExtension(file.fileExtension)
-            let (isScreenshot, platform) = reader.readMetadata(path: file.absolutePath, canonicalRoot: canonicalRoot, isImage: isImage)
+            let isScreenshot: Bool
+            let platform: FolderPlatformMetadata?
+            if !file.isPlaceholder {
+                (isScreenshot, platform) = reader.readMetadata(path: file.absolutePath, canonicalRoot: canonicalRoot, isImage: isImage)
+            } else {
+                isScreenshot = false
+                platform = nil
+            }
 
             var noteData: Data?
             var hash: String?
-            let isNoteCandidate = file.sizeBytes <= supported.classificationLimit(for: file.fileExtension)
+            let isNoteCandidate = !file.isPlaceholder && file.sizeBytes <= supported.classificationLimit(for: file.fileExtension)
             if isNoteCandidate {
                 if let read = reader.readAndHash(
                     path: file.absolutePath,
@@ -589,7 +901,7 @@ actor FolderSourceEngine {
             )
             if delivery == .ignore { continue }
 
-            if delivery == .content && hash == nil {
+            if delivery == .content && hash == nil && !file.isPlaceholder {
                 if let read = reader.readAndHash(
                     path: file.absolutePath,
                     canonicalRoot: canonicalRoot,
@@ -668,6 +980,8 @@ actor FolderSourceEngine {
             )
         }
 
+        ledger.folders[idx].cloudWaiting = cloudWaitingCount > 0 ? cloudWaitingCount : nil
+        ledger.folders[idx].cloudWaitingBytes = cloudWaitingBytes > 0 ? cloudWaitingBytes : nil
         previews[id] = nil
         save()
         return true
@@ -675,20 +989,99 @@ actor FolderSourceEngine {
 
     // MARK: - Periodic scan (runs for both `on` AND `paused` folders so pause never skips)
 
-    func scanAll(now: Date) {
+    @discardableResult
+    func scanAll(now: Date, cloudSkipPaths: [String: Set<String>] = [:]) async -> ScanOutcome {
         let nowMs = Self.ms(now)
+        let targets: [(id: String, path: String, bookmark: Data?)] = ledger.folders.compactMap { f in
+            guard f.mode == .on || f.mode == .paused else { return nil }
+            return (f.id, f.path, f.bookmark)
+        }
         var dirty = false
-        for idx in ledger.folders.indices {
-            let mode = ledger.folders[idx].mode
-            guard mode == .on || mode == .paused else { continue }
-            if scanOne(idx: idx, now: now, nowMs: nowMs) {
-                dirty = true
+        var allFetchTargets: [CloudFetchTarget] = []
+        var allImmediateReleases: [CloudReleaseTarget] = []
+        var allFailedArrivals: [String: [String]] = [:]
+        for target in targets {
+            let walk = await walkOffActor(rootPath: target.path, bookmark: target.bookmark)
+            guard let idx = ledger.folders.firstIndex(where: { $0.id == target.id }),
+                  ledger.folders[idx].path == target.path,
+                  ledger.folders[idx].mode == .on || ledger.folders[idx].mode == .paused else {
+                continue
+            }
+            let skip = cloudSkipPaths[target.id] ?? []
+            let result = scanOne(idx: idx, walk: walk, now: now, nowMs: nowMs, cloudSkipPaths: skip)
+            if result.changed { dirty = true }
+            allFetchTargets.append(contentsOf: result.fetchTargets)
+            allImmediateReleases.append(contentsOf: result.immediateReleases)
+            if !result.failedArrivals.isEmpty {
+                allFailedArrivals[target.id] = result.failedArrivals
             }
         }
         if dirty { save() }
+        scheduleCloudReleases(allImmediateReleases)
+        return ScanOutcome(fetchTargets: allFetchTargets, failedCloudArrivals: allFailedArrivals)
     }
 
-    private func scanOne(idx: Int, now: Date, nowMs: Int64) -> Bool {
+    @discardableResult
+    func scanFolder(id: String, now: Date, cloudSkipPaths: Set<String> = []) async -> ScanOutcome {
+        guard let initialIdx = ledger.folders.firstIndex(where: { $0.id == id }) else { return ScanOutcome() }
+        let initialMode = ledger.folders[initialIdx].mode
+        guard initialMode == .on || initialMode == .paused else { return ScanOutcome() }
+        let targetPath = ledger.folders[initialIdx].path
+        let targetBookmark = ledger.folders[initialIdx].bookmark
+        let walk = await walkOffActor(rootPath: targetPath, bookmark: targetBookmark)
+        guard let idx = ledger.folders.firstIndex(where: { $0.id == id }),
+              ledger.folders[idx].path == targetPath,
+              ledger.folders[idx].mode == .on || ledger.folders[idx].mode == .paused else {
+            return ScanOutcome()
+        }
+        let nowMs = Self.ms(now)
+        let result = scanOne(idx: idx, walk: walk, now: now, nowMs: nowMs, cloudSkipPaths: cloudSkipPaths)
+        if result.changed { save() }
+        scheduleCloudReleases(result.immediateReleases)
+        var failed: [String: [String]] = [:]
+        if !result.failedArrivals.isEmpty {
+            failed[id] = result.failedArrivals
+        }
+        return ScanOutcome(fetchTargets: result.fetchTargets, failedCloudArrivals: failed)
+    }
+
+    @discardableResult
+    private func retirePackageParts(idx: Int, packagePrefixes: [String]) -> Bool {
+        guard !packagePrefixes.isEmpty else { return false }
+        let prefixes = packagePrefixes.map { $0 + "/" }
+        let matchingKeys = ledger.folders[idx].files.keys.filter { rel in
+            prefixes.contains { rel.hasPrefix($0) }
+        }
+        var removedAny = false
+        for key in matchingKeys {
+            ledger.folders[idx].files.removeValue(forKey: key)
+            removedAny = true
+        }
+        let beforePending = ledger.folders[idx].pending.count
+        ledger.folders[idx].pending.removeAll { ev in
+            prefixes.contains { ev.relPath.hasPrefix($0) }
+        }
+        if ledger.folders[idx].pending.count != beforePending {
+            removedAny = true
+        }
+        if var requested = ledger.folders[idx].cloudRequested {
+            let beforeReq = requested.count
+            requested.removeAll { rel in prefixes.contains { rel.hasPrefix($0) } }
+            if requested.count != beforeReq {
+                ledger.folders[idx].cloudRequested = requested.isEmpty ? nil : requested
+                removedAny = true
+            }
+        }
+        return removedAny
+    }
+
+    private func scanOne(
+        idx: Int,
+        walk: FolderWalkResult,
+        now: Date,
+        nowMs: Int64,
+        cloudSkipPaths: Set<String>
+    ) -> (changed: Bool, fetchTargets: [CloudFetchTarget], immediateReleases: [CloudReleaseTarget], failedArrivals: [String]) {
         let tz = timeZone()
         let nowStamp = ObsidianStamp(milliseconds: nowMs, timeZone: tz)
         let folderID = ledger.folders[idx].id
@@ -697,7 +1090,6 @@ actor FolderSourceEngine {
         let kinds = ledger.folders[idx].kinds
         let canonicalRoot = FolderSourceClassify.canonicalPath(rootPath)
 
-        let walk = reader.walk(rootPath: rootPath, bookmark: bookmark)
         ledger.folders[idx].lastCheckedMs = nowMs
 
         switch walk.status {
@@ -709,31 +1101,77 @@ actor FolderSourceEngine {
         case .missing:
             let changed = ledger.folders[idx].attention != .missing
             ledger.folders[idx].attention = .missing
-            return changed
+            return (changed, [], [], [])
         case .accessOff:
             let changed = ledger.folders[idx].attention != .accessOff
             ledger.folders[idx].attention = .accessOff
-            return changed
+            return (changed, [], [], [])
         case .unreadable:
             let changed = ledger.folders[idx].attention != .unreadable
             ledger.folders[idx].attention = .unreadable
-            return changed
+            return (changed, [], [], [])
         }
 
-        var changed = false
+        var changed = retirePackageParts(idx: idx, packagePrefixes: walk.packagePrefixes)
+        let previouslyRequested = Set(ledger.folders[idx].cloudRequested ?? [])
+        var stillUnsettledRequested: Set<String> = []
+        var arrivedFromCloud: Set<String> = []
+        var readFailedArrivals: Set<String> = []
+        var immediateReleases: [CloudReleaseTarget] = []
+
         var seenPaths: Set<String> = []
+        var walkByRelPath: [String: FolderScannedFile] = [:]
+        var cloudCandidates: [FolderScannedFile] = []
         var newCandidates: [FolderScannedFile] = []
         var modifiedCandidates: [FolderScannedFile] = []
 
         for file in walk.files {
             seenPaths.insert(file.relativePath)
-            // Wait for freshly written files to settle before reading or hashing.
-            let modDate = Date(timeIntervalSince1970: Double(file.modifiedMs) / 1000.0)
-            guard FolderSyncFiles.hasSettled(modified: modDate, now: now, delay: FolderSourceWireConstants.settleDelaySeconds) else {
-                continue
+            walkByRelPath[file.relativePath] = file
+
+            if file.isPlaceholder {
+                // File is no longer materialized locally (e.g. Optimize Mac Storage or Finder removed download);
+                // clear `fetchedFromCloud` so it cannot pin the unreleased cloud download headroom.
+                if ledger.folders[idx].files[file.relativePath]?.fetchedFromCloud == true {
+                    ledger.folders[idx].files[file.relativePath]?.fetchedFromCloud = nil
+                    changed = true
+                }
+                if FolderSourceClassify.couldBeContent(
+                    extension: file.fileExtension,
+                    sizeBytes: file.sizeBytes,
+                    kinds: kinds,
+                    supported: supported
+                ) {
+                    cloudCandidates.append(file)
+                    continue
+                }
             }
+
+            // Wait for freshly written files to settle before reading or hashing.
+            // Future-dated timestamps (clock skew) are clamped to `nowMs` when queued and must not
+            // stall forever or pin `stillUnsettledRequested`.
+            if file.modifiedMs <= nowMs {
+                let modDate = Date(timeIntervalSince1970: Double(file.modifiedMs) / 1000.0)
+                guard FolderSyncFiles.hasSettled(modified: modDate, now: now, delay: FolderSourceWireConstants.settleDelaySeconds) else {
+                    if !file.isPlaceholder && previouslyRequested.contains(file.relativePath) {
+                        stillUnsettledRequested.insert(file.relativePath)
+                    }
+                    continue
+                }
+            }
+
+            if !file.isPlaceholder && previouslyRequested.contains(file.relativePath) {
+                arrivedFromCloud.insert(file.relativePath)
+            }
+
             if let tracked = ledger.folders[idx].files[file.relativePath] {
                 if tracked.sizeBytes != file.sizeBytes || tracked.modifiedMs != file.modifiedMs {
+                    modifiedCandidates.append(file)
+                } else if arrivedFromCloud.contains(file.relativePath),
+                          !tracked.deliveredToJournal,
+                          !tracked.excludedBeforeSpan,
+                          tracked.cloudEvaluatedUnwanted != true,
+                          !ledger.folders[idx].pending.contains(where: { $0.relPath == file.relativePath }) {
                     modifiedCandidates.append(file)
                 }
             } else {
@@ -772,8 +1210,8 @@ actor FolderSourceEngine {
                     break
                 }
             }
-            // Content hash fallback match
-            if matchedOld == nil && disappearedSizes.contains(cand.sizeBytes) {
+            // Content hash fallback match (local files only; never open cloud-only placeholders).
+            if matchedOld == nil && !cand.isPlaceholder && disappearedSizes.contains(cand.sizeBytes) {
                 if let read = reader.readAndHash(
                     path: cand.absolutePath,
                     canonicalRoot: canonicalRoot,
@@ -807,8 +1245,13 @@ actor FolderSourceEngine {
                         ledger.folders[idx].pending[pIdx].relPath = cand.relativePath
                     }
                 } else {
-                    let isImage = supported.isImageExtension(cand.fileExtension)
-                    let (_, platform) = reader.readMetadata(path: cand.absolutePath, canonicalRoot: canonicalRoot, isImage: isImage)
+                    let platform: FolderPlatformMetadata?
+                    if !cand.isPlaceholder {
+                        let isImage = supported.isImageExtension(cand.fileExtension)
+                        (_, platform) = reader.readMetadata(path: cand.absolutePath, canonicalRoot: canonicalRoot, isImage: isImage)
+                    } else {
+                        platform = nil
+                    }
                     let evStamp = ObsidianStamp(milliseconds: nowMs, timeZone: tz)
                     let win = evStamp.window
                     let winEndMs = Self.windowEndMilliseconds(stamp: evStamp)
@@ -841,6 +1284,72 @@ actor FolderSourceEngine {
             } else {
                 remainingNew.append(cand)
             }
+        }
+
+        // Inode-only rename match for unchanged cloud-only files so renaming an evicted file
+        // emits `.renamed` without a false `.removed` or unnecessary re-download.
+        if !disappearedPaths.isEmpty && !cloudCandidates.isEmpty {
+            var remainingCloud: [FolderScannedFile] = []
+            for cand in cloudCandidates {
+                if ledger.folders[idx].files[cand.relativePath] != nil {
+                    remainingCloud.append(cand)
+                    continue
+                }
+                var matchedOld: String?
+                if cand.inode != 0 {
+                    for oldRel in disappearedPaths where !matchedDisappeared.contains(oldRel) {
+                        if let old = ledger.folders[idx].files[oldRel],
+                           old.device == cand.device,
+                           old.inode == cand.inode,
+                           old.sizeBytes == cand.sizeBytes,
+                           old.modifiedMs == cand.modifiedMs {
+                            matchedOld = oldRel
+                            break
+                        }
+                    }
+                }
+                if let oldRel = matchedOld, var oldTracked = ledger.folders[idx].files.removeValue(forKey: oldRel) {
+                    matchedDisappeared.insert(oldRel)
+                    oldTracked.relPath = cand.relativePath
+                    oldTracked.fileExtension = cand.fileExtension
+                    oldTracked.fetchedFromCloud = nil
+                    if !oldTracked.deliveredToJournal {
+                        for pIdx in ledger.folders[idx].pending.indices where ledger.folders[idx].pending[pIdx].relPath == oldRel {
+                            ledger.folders[idx].pending[pIdx].relPath = cand.relativePath
+                        }
+                    } else {
+                        let evStamp = ObsidianStamp(milliseconds: nowMs, timeZone: tz)
+                        let win = evStamp.window
+                        let winEndMs = Self.windowEndMilliseconds(stamp: evStamp)
+                        ledger.folders[idx].pending.append(PendingEvent(
+                            id: Self.eventID(folderID: folderID, relPath: cand.relativePath, verb: .renamed, ms: nowMs),
+                            relPath: cand.relativePath,
+                            previousPath: oldRel,
+                            verb: .renamed,
+                            kind: oldTracked.kind,
+                            delivery: .metadataOnly,
+                            eventMs: nowMs,
+                            observedMs: nowMs,
+                            atRFC3339: evStamp.rfc3339,
+                            observedRFC3339: nowStamp.rfc3339,
+                            createdRFC3339: cand.createdMs.flatMap { Self.optionalRFC3339($0, tz: tz) },
+                            modifiedRFC3339: Self.optionalRFC3339(cand.modifiedMs, tz: tz),
+                            fileExtension: cand.fileExtension.isEmpty ? nil : cand.fileExtension,
+                            sizeBytes: cand.sizeBytes,
+                            window: win,
+                            windowEndMs: winEndMs,
+                            contentHash: nil,
+                            inlineNoteText: nil,
+                            platform: nil
+                        ))
+                    }
+                    ledger.folders[idx].files[cand.relativePath] = oldTracked
+                    changed = true
+                } else {
+                    remainingCloud.append(cand)
+                }
+            }
+            cloudCandidates = remainingCloud
         }
 
         // 2. Delete-before-send & `removed` events (only when walk.complete == true).
@@ -887,11 +1396,18 @@ actor FolderSourceEngine {
         // 3. Newly appeared files.
         for file in remainingNew {
             let isImage = supported.isImageExtension(file.fileExtension)
-            let (isScreenshot, platform) = reader.readMetadata(path: file.absolutePath, canonicalRoot: canonicalRoot, isImage: isImage)
+            let isScreenshot: Bool
+            let platform: FolderPlatformMetadata?
+            if !file.isPlaceholder {
+                (isScreenshot, platform) = reader.readMetadata(path: file.absolutePath, canonicalRoot: canonicalRoot, isImage: isImage)
+            } else {
+                isScreenshot = false
+                platform = nil
+            }
 
             var noteData: Data?
             var hash: String?
-            let isNoteCandidate = file.sizeBytes <= supported.classificationLimit(for: file.fileExtension)
+            let isNoteCandidate = !file.isPlaceholder && file.sizeBytes <= supported.classificationLimit(for: file.fileExtension)
             if isNoteCandidate {
                 if let read = reader.readAndHash(
                     path: file.absolutePath,
@@ -904,6 +1420,9 @@ actor FolderSourceEngine {
                     hash = read.sha256
                 } else {
                     ledger.folders[idx].cantRead += 1
+                    if arrivedFromCloud.contains(file.relativePath) {
+                        readFailedArrivals.insert(file.relativePath)
+                    }
                     continue
                 }
             }
@@ -916,9 +1435,31 @@ actor FolderSourceEngine {
                 kinds: kinds,
                 supported: supported
             )
-            if delivery == .ignore { continue }
+            if delivery == .ignore {
+                if arrivedFromCloud.contains(file.relativePath) {
+                    ledger.folders[idx].files[file.relativePath] = TrackedFile(
+                        relPath: file.relativePath,
+                        device: file.device,
+                        inode: file.inode,
+                        sizeBytes: file.sizeBytes,
+                        modifiedMs: file.modifiedMs,
+                        createdMs: file.createdMs,
+                        fileExtension: file.fileExtension,
+                        kind: kind,
+                        delivery: .ignore,
+                        contentHash: hash,
+                        deliveredToJournal: false,
+                        excludedBeforeSpan: false,
+                        lastSentHash: nil,
+                        lastNoteText: nil,
+                        cloudEvaluatedUnwanted: true
+                    )
+                    changed = true
+                }
+                continue
+            }
 
-            if delivery == .content && hash == nil {
+            if delivery == .content && hash == nil && !file.isPlaceholder {
                 if let read = reader.readAndHash(
                     path: file.absolutePath,
                     canonicalRoot: canonicalRoot,
@@ -929,6 +1470,9 @@ actor FolderSourceEngine {
                     hash = read.sha256
                 } else {
                     ledger.folders[idx].cantRead += 1
+                    if arrivedFromCloud.contains(file.relativePath) {
+                        readFailedArrivals.insert(file.relativePath)
+                    }
                     continue
                 }
             }
@@ -939,7 +1483,12 @@ actor FolderSourceEngine {
 
             let evMs = min(file.modifiedMs, nowMs)
             let evStamp = ObsidianStamp(milliseconds: evMs, timeZone: tz)
-            guard evStamp.isRepresentable else { continue }
+            guard evStamp.isRepresentable else {
+                if arrivedFromCloud.contains(file.relativePath) {
+                    readFailedArrivals.insert(file.relativePath)
+                }
+                continue
+            }
             let win = evStamp.window
             let winEndMs = Self.windowEndMilliseconds(stamp: evStamp)
 
@@ -987,11 +1536,18 @@ actor FolderSourceEngine {
         // already-delivered documents/transcripts enter/reset the one-hour revision cool-down.
         for file in modifiedCandidates {
             let isImage = supported.isImageExtension(file.fileExtension)
-            let (isScreenshot, platform) = reader.readMetadata(path: file.absolutePath, canonicalRoot: canonicalRoot, isImage: isImage)
+            let isScreenshot: Bool
+            let platform: FolderPlatformMetadata?
+            if !file.isPlaceholder {
+                (isScreenshot, platform) = reader.readMetadata(path: file.absolutePath, canonicalRoot: canonicalRoot, isImage: isImage)
+            } else {
+                isScreenshot = false
+                platform = nil
+            }
 
             var noteData: Data?
             var newHash: String?
-            let isNoteCandidate = file.sizeBytes <= supported.classificationLimit(for: file.fileExtension)
+            let isNoteCandidate = !file.isPlaceholder && file.sizeBytes <= supported.classificationLimit(for: file.fileExtension)
             if isNoteCandidate {
                 if let read = reader.readAndHash(
                     path: file.absolutePath,
@@ -1004,6 +1560,9 @@ actor FolderSourceEngine {
                     newHash = read.sha256
                 } else {
                     ledger.folders[idx].cantRead += 1
+                    if arrivedFromCloud.contains(file.relativePath) {
+                        readFailedArrivals.insert(file.relativePath)
+                    }
                     continue
                 }
             }
@@ -1016,9 +1575,20 @@ actor FolderSourceEngine {
                 kinds: kinds,
                 supported: supported
             )
-            if rawDelivery == .ignore { continue }
+            if rawDelivery == .ignore {
+                if arrivedFromCloud.contains(file.relativePath),
+                   var tracked = ledger.folders[idx].files[file.relativePath] {
+                    tracked.sizeBytes = file.sizeBytes
+                    tracked.modifiedMs = file.modifiedMs
+                    tracked.fetchedFromCloud = nil
+                    tracked.cloudEvaluatedUnwanted = true
+                    ledger.folders[idx].files[file.relativePath] = tracked
+                    changed = true
+                }
+                continue
+            }
 
-            if rawDelivery == .content && newHash == nil {
+            if rawDelivery == .content && newHash == nil && !file.isPlaceholder {
                 if let read = reader.readAndHash(
                     path: file.absolutePath,
                     canonicalRoot: canonicalRoot,
@@ -1029,6 +1599,9 @@ actor FolderSourceEngine {
                     newHash = read.sha256
                 } else {
                     ledger.folders[idx].cantRead += 1
+                    if arrivedFromCloud.contains(file.relativePath) {
+                        readFailedArrivals.insert(file.relativePath)
+                    }
                     continue
                 }
             }
@@ -1040,6 +1613,11 @@ actor FolderSourceEngine {
             tracked.modifiedMs = file.modifiedMs
             tracked.fileExtension = file.fileExtension
             tracked.kind = kind
+            if !arrivedFromCloud.contains(file.relativePath) && !file.isPlaceholder {
+                // Local edit by the owner or another app: never release this file as an app download.
+                tracked.fetchedFromCloud = nil
+            }
+            tracked.cloudEvaluatedUnwanted = nil
 
             // Do not re-send previously refused bytes unless file bytes actually changed.
             let delivery: FolderDeliveryMode
@@ -1052,15 +1630,21 @@ actor FolderSourceEngine {
                 }
             }
             if delivery == .ignore {
+                if arrivedFromCloud.contains(file.relativePath) {
+                    tracked.cloudEvaluatedUnwanted = true
+                    changed = true
+                }
                 ledger.folders[idx].files[file.relativePath] = tracked
                 continue
             }
             tracked.delivery = delivery
             tracked.excludedBeforeSpan = false
 
-            if let newHash, newHash == tracked.contentHash {
-                // Metadata-only touch with identical bytes: no duplicate send.
+            let alreadyPending = ledger.folders[idx].pending.contains { $0.relPath == file.relativePath }
+            if let newHash, newHash == tracked.contentHash, (tracked.deliveredToJournal || alreadyPending) {
+                // Metadata-only touch with identical bytes on an already delivered/queued file: no duplicate send.
                 ledger.folders[idx].files[file.relativePath] = tracked
+                changed = true
                 continue
             }
             tracked.contentHash = newHash
@@ -1069,6 +1653,9 @@ actor FolderSourceEngine {
             let evStamp = ObsidianStamp(milliseconds: evMs, timeZone: tz)
             guard evStamp.isRepresentable else {
                 ledger.folders[idx].files[file.relativePath] = tracked
+                if arrivedFromCloud.contains(file.relativePath) {
+                    readFailedArrivals.insert(file.relativePath)
+                }
                 continue
             }
             let win = evStamp.window
@@ -1127,7 +1714,8 @@ actor FolderSourceEngine {
                 }
                 ledger.folders[idx].files[file.relativePath] = tracked
 
-            case (.documents, .content, false), (.transcripts, .content, false):
+            case (.documents, .content, false), (.transcripts, .content, false),
+                 (.photos, .content, false), (.screenshots, .content, false):
                 // Not yet delivered: refresh its waiting upload in place.
                 ledger.folders[idx].pending.removeAll { $0.relPath == file.relativePath }
                 ledger.folders[idx].pending.append(PendingEvent(
@@ -1153,6 +1741,34 @@ actor FolderSourceEngine {
                 ))
                 ledger.folders[idx].files[file.relativePath] = tracked
                 changed = true
+
+            case (.photos, .content, true), (.screenshots, .content, true):
+                if newHash != tracked.lastSentHash {
+                    ledger.folders[idx].pending.removeAll { $0.relPath == file.relativePath && $0.window == win }
+                    ledger.folders[idx].pending.append(PendingEvent(
+                        id: Self.eventID(folderID: folderID, relPath: file.relativePath, verb: .edited, ms: evMs),
+                        relPath: file.relativePath,
+                        previousPath: nil,
+                        verb: .edited,
+                        kind: kind,
+                        delivery: .content,
+                        eventMs: evMs,
+                        observedMs: nowMs,
+                        atRFC3339: evStamp.rfc3339,
+                        observedRFC3339: nowStamp.rfc3339,
+                        createdRFC3339: file.createdMs.flatMap { Self.optionalRFC3339($0, tz: tz) },
+                        modifiedRFC3339: Self.optionalRFC3339(file.modifiedMs, tz: tz),
+                        fileExtension: file.fileExtension.isEmpty ? nil : file.fileExtension,
+                        sizeBytes: file.sizeBytes,
+                        window: win,
+                        windowEndMs: winEndMs,
+                        contentHash: newHash,
+                        inlineNoteText: nil,
+                        platform: platform
+                    ))
+                    changed = true
+                }
+                ledger.folders[idx].files[file.relativePath] = tracked
 
             case (_, .metadataOnly, _):
                 ledger.folders[idx].pending.removeAll { $0.relPath == file.relativePath && $0.window == win }
@@ -1198,9 +1814,20 @@ actor FolderSourceEngine {
             guard var tracked = ledger.folders[idx].files[relPath],
                   let saveMs = tracked.pendingRevisionSaveMs else { continue }
             if !kinds.includes(tracked.kind) && !kinds.other {
+                let wasFetched = tracked.fetchedFromCloud == true
                 tracked.pendingRevisionSaveMs = nil
                 tracked.pendingRevisionHash = nil
+                tracked.fetchedFromCloud = nil
                 ledger.folders[idx].files[relPath] = tracked
+                if wasFetched, let file = walkByRelPath[relPath], !file.isPlaceholder {
+                    immediateReleases.append(CloudReleaseTarget(
+                        rootPath: rootPath,
+                        bookmark: bookmark,
+                        absPath: file.absolutePath,
+                        sizeBytes: file.sizeBytes,
+                        modifiedMs: file.modifiedMs
+                    ))
+                }
                 changed = true
                 continue
             }
@@ -1243,7 +1870,139 @@ actor FolderSourceEngine {
             changed = true
         }
 
-        return changed
+        // 6. Reconcile files this app recently downloaded from cloud storage.
+        for rel in arrivedFromCloud.sorted() {
+            let hasContentPending = ledger.folders[idx].pending.contains {
+                $0.relPath == rel && $0.delivery == .content && $0.verb != .removed
+            }
+            let hasCooldown = ledger.folders[idx].files[rel]?.pendingRevisionSaveMs != nil
+            if hasContentPending || hasCooldown {
+                ledger.folders[idx].files[rel]?.fetchedFromCloud = true
+                for pIdx in ledger.folders[idx].pending.indices where ledger.folders[idx].pending[pIdx].relPath == rel {
+                    if ledger.folders[idx].pending[pIdx].windowEndMs <= nowMs {
+                        ledger.folders[idx].pending[pIdx].backfill = true
+                    }
+                }
+                changed = true
+            } else {
+                ledger.folders[idx].files[rel]?.fetchedFromCloud = nil
+                if let file = walkByRelPath[rel], !file.isPlaceholder {
+                    immediateReleases.append(CloudReleaseTarget(
+                        rootPath: rootPath,
+                        bookmark: bookmark,
+                        absPath: file.absolutePath,
+                        sizeBytes: file.sizeBytes,
+                        modifiedMs: file.modifiedMs
+                    ))
+                }
+                changed = true
+            }
+        }
+
+        let nextRequested = stillUnsettledRequested.sorted()
+        let encodedRequested: [String]? = nextRequested.isEmpty ? nil : nextRequested
+        if ledger.folders[idx].cloudRequested != encodedRequested {
+            ledger.folders[idx].cloudRequested = encodedRequested
+            changed = true
+        }
+
+        // 7. Count waiting cloud-only files and plan bounded downloads when the owner turned them on.
+        let pendingContentRelPaths = Set(
+            ledger.folders[idx].pending
+                .filter { $0.delivery == .content && $0.verb != .removed }
+                .map(\.relPath)
+        )
+        let pendingNonContentRelPaths = Set(
+            ledger.folders[idx].pending
+                .filter { $0.delivery != .content }
+                .map(\.relPath)
+        )
+
+        let needed = cloudCandidates.filter { file in
+            let evStamp = ObsidianStamp(milliseconds: min(file.modifiedMs, nowMs), timeZone: tz)
+            guard evStamp.isRepresentable else { return false }
+            if file.modifiedMs <= nowMs {
+                let modDate = Date(timeIntervalSince1970: Double(file.modifiedMs) / 1000.0)
+                guard FolderSyncFiles.hasSettled(modified: modDate, now: now, delay: FolderSourceWireConstants.settleDelaySeconds) else {
+                    return false
+                }
+            }
+            if pendingContentRelPaths.contains(file.relativePath) { return true }
+            if pendingNonContentRelPaths.contains(file.relativePath) { return false }
+            if let tracked = ledger.folders[idx].files[file.relativePath] {
+                if tracked.excludedBeforeSpan,
+                   tracked.sizeBytes == file.sizeBytes,
+                   tracked.modifiedMs == file.modifiedMs {
+                    return false
+                }
+                if tracked.cloudEvaluatedUnwanted == true,
+                   tracked.sizeBytes == file.sizeBytes,
+                   tracked.modifiedMs == file.modifiedMs {
+                    return false
+                }
+                if tracked.deliveredToJournal,
+                   tracked.sizeBytes == file.sizeBytes,
+                   tracked.modifiedMs == file.modifiedMs {
+                    return false
+                }
+                if let saveMs = tracked.pendingRevisionSaveMs,
+                   nowMs - saveMs < revWaitMs,
+                   tracked.sizeBytes == file.sizeBytes,
+                   tracked.modifiedMs == file.modifiedMs {
+                    return false
+                }
+                return true
+            }
+            if let spanFromMs = ledger.folders[idx].spanFromMs, file.modifiedMs < spanFromMs {
+                return false
+            }
+            return true
+        }
+
+        let nextWaiting: Int? = needed.isEmpty ? nil : needed.count
+        let nextWaitingBytes: Int64? = needed.isEmpty ? nil : needed.reduce(0) { $0 + max(0, $1.sizeBytes) }
+        if ledger.folders[idx].cloudWaiting != nextWaiting || ledger.folders[idx].cloudWaitingBytes != nextWaitingBytes {
+            ledger.folders[idx].cloudWaiting = nextWaiting
+            ledger.folders[idx].cloudWaitingBytes = nextWaitingBytes
+            changed = true
+        }
+
+        let activeCloudWaiting = (ledger.folders[idx].mode == .on && ledger.folders[idx].attention == nil && ledger.folders[idx].downloadsFromCloudOn)
+            ? (nextWaiting ?? 0)
+            : 0
+        if !ledger.folders[idx].pending.contains(where: \.backfill) && activeCloudWaiting == 0 && ledger.folders[idx].backfillDone > 0 {
+            ledger.folders[idx].backfillDone = 0
+            changed = true
+        }
+
+        var fetchTargets: [CloudFetchTarget] = []
+        if ledger.folders[idx].mode == .on,
+           ledger.folders[idx].attention == nil,
+           ledger.folders[idx].downloadsFromCloudOn,
+           !needed.isEmpty {
+            let trackedUnreleased = ledger.folders[idx].files.values.filter { $0.fetchedFromCloud == true }.count
+            let unreleasedCount = trackedUnreleased + stillUnsettledRequested.count
+            let headroom = max(0, FolderSourceWireConstants.maxCloudDownloadsPerCheck - unreleasedCount)
+            if headroom > 0 {
+                let eligible = needed
+                    .filter { !cloudSkipPaths.contains($0.relativePath) }
+                    .sorted { lhs, rhs in
+                        if lhs.modifiedMs != rhs.modifiedMs { return lhs.modifiedMs > rhs.modifiedMs }
+                        return lhs.relativePath < rhs.relativePath
+                    }
+                for file in eligible.prefix(headroom) {
+                    fetchTargets.append(CloudFetchTarget(
+                        folderID: folderID,
+                        rootPath: rootPath,
+                        bookmark: bookmark,
+                        relPath: file.relativePath,
+                        absPath: file.absolutePath
+                    ))
+                }
+            }
+        }
+
+        return (changed, fetchTargets, immediateReleases, readFailedArrivals.sorted())
     }
 
     // MARK: - Delivery selection & answer handling
@@ -1300,8 +2059,10 @@ actor FolderSourceEngine {
                 if ev.verb != .removed {
                     // A failed probe can also mean an unavailable folder. Let a complete scan
                     // reconcile removals, and keep other available items moving.
+                    // Details-only deliveries do not need local bytes, so dataless placeholders can send.
                     guard let probe = reader.probeFile(path: absPath, rootPath: rootPath, bookmark: bookmark),
-                          probe.isRegular, !probe.isDataless else { continue }
+                          probe.isRegular,
+                          (ev.delivery != .content || !probe.isDataless) else { continue }
                 }
                 if ev.delivery == .content && ev.verb != .removed {
                     if partCount >= FolderSourceWireConstants.maxCompanionParts { continue }
@@ -1383,7 +2144,7 @@ actor FolderSourceEngine {
             if item.verb == .removed { return true }
             let path = (folder.path as NSString).appendingPathComponent(item.path)
             guard let probe = reader.probeFile(path: path, rootPath: folder.path, bookmark: folder.bookmark) else { return false }
-            return probe.isRegular && !probe.isDataless
+            return probe.isRegular && (!item.requiresLocalBytes || !probe.isDataless)
         }
     }
 
@@ -1392,27 +2153,43 @@ actor FolderSourceEngine {
         guard let idx = ledger.folders.firstIndex(where: { $0.id == upload.folderID }) else { return }
         let nowMs = Self.ms(now)
         let uploadedIDs = Set(upload.items.map(\.eventID))
+        let uploadedPaths = Set(upload.items.map(\.path))
 
         switch answer {
         case .delivered(let localFallback):
             applyDelivered(idx: idx, uploadedIDs: uploadedIDs, serverRefused: [], localFallback: Set(localFallback), nowMs: nowMs)
+            let releases = collectReadyCloudReleases(idx: idx, candidates: uploadedPaths)
             save()
+            scheduleCloudReleases(releases)
             await onDelivered()
 
         case .deliveredWithRefused(let serverRefused, let localFallback):
             applyDelivered(idx: idx, uploadedIDs: uploadedIDs, serverRefused: Set(serverRefused), localFallback: Set(localFallback), nowMs: nowMs)
+            let releases = collectReadyCloudReleases(idx: idx, candidates: uploadedPaths)
             save()
+            scheduleCloudReleases(releases)
             await onDelivered()
 
         case .allFilesRefused(let refusedPaths):
             let refused = Set(refusedPaths)
-            let targets = refused.isEmpty ? Set(upload.items.map(\.path)) : refused
+            let targets = refused.isEmpty ? uploadedPaths : refused
             degradeToDetailsOnly(idx: idx, uploadedIDs: uploadedIDs, refusedPaths: targets)
+            let releases = collectReadyCloudReleases(idx: idx, candidates: targets)
             save()
+            scheduleCloudReleases(releases)
 
         case .invalid:
             ledger.folders[idx].pending.removeAll { uploadedIDs.contains($0.id) }
+            for relPath in uploadedPaths {
+                if var tracked = ledger.folders[idx].files[relPath], !tracked.deliveredToJournal {
+                    // Prevent permanently invalid items from re-downloading in a loop unless modified.
+                    tracked.cloudEvaluatedUnwanted = true
+                    ledger.folders[idx].files[relPath] = tracked
+                }
+            }
+            let releases = collectReadyCloudReleases(idx: idx, candidates: uploadedPaths)
             save()
+            scheduleCloudReleases(releases)
 
         case .ahead, .retry:
             for pIdx in ledger.folders[idx].pending.indices where uploadedIDs.contains(ledger.folders[idx].pending[pIdx].id) {
@@ -1423,6 +2200,36 @@ actor FolderSourceEngine {
             }
             save()
         }
+    }
+
+    private func collectReadyCloudReleases(idx: Int, candidates: Set<String>) -> [CloudReleaseTarget] {
+        let remainingContentPaths = Set(
+            ledger.folders[idx].pending
+                .filter { $0.delivery == .content && $0.verb != .removed }
+                .map(\.relPath)
+        )
+        let rootPath = ledger.folders[idx].path
+        let bookmark = ledger.folders[idx].bookmark
+        var targets: [CloudReleaseTarget] = []
+        for relPath in candidates.sorted() {
+            guard var tracked = ledger.folders[idx].files[relPath],
+                  tracked.fetchedFromCloud == true,
+                  !remainingContentPaths.contains(relPath),
+                  tracked.pendingRevisionSaveMs == nil else {
+                continue
+            }
+            tracked.fetchedFromCloud = nil
+            ledger.folders[idx].files[relPath] = tracked
+            let absPath = (rootPath as NSString).appendingPathComponent(relPath)
+            targets.append(CloudReleaseTarget(
+                rootPath: rootPath,
+                bookmark: bookmark,
+                absPath: absPath,
+                sizeBytes: tracked.sizeBytes,
+                modifiedMs: tracked.modifiedMs
+            ))
+        }
+        return targets
     }
 
     private func applyDelivered(
@@ -1489,6 +2296,12 @@ actor FolderSourceEngine {
         if backfillCount > 0 {
             ledger.folders[idx].backfillDone += backfillCount
         }
+        let activeCloudWaiting = (ledger.folders[idx].mode == .on && ledger.folders[idx].attention == nil && ledger.folders[idx].downloadsFromCloudOn)
+            ? (ledger.folders[idx].cloudWaiting ?? 0)
+            : 0
+        if !ledger.folders[idx].pending.contains(where: \.backfill) && activeCloudWaiting == 0 {
+            ledger.folders[idx].backfillDone = 0
+        }
     }
 
     private func degradeToDetailsOnly(idx: Int, uploadedIDs: Set<String>, refusedPaths: Set<String>) {
@@ -1525,7 +2338,8 @@ actor FolderSourceEngine {
         ownerPaused: Bool,
         journalNeedsUpdate: Bool,
         facets: [FolderFacet],
-        facetsState: FolderFacetsState
+        facetsState: FolderFacetsState,
+        cloudHoldReason: FolderCloudHoldReason? = nil
     ) -> FoldersSnapshot {
         let home = reader.homePath()
         let summaries: [FolderSummary] = ledger.folders.map { f in
@@ -1542,7 +2356,11 @@ actor FolderSourceEngine {
                 state = .on
             }
             let waitingBackfill = f.pending.count(where: \.backfill)
+            let cloudWaiting = f.cloudWaiting ?? 0
+            let activeCloudWaiting = (f.mode == .on && f.attention == nil && f.downloadsFromCloudOn) ? cloudWaiting : 0
+            let backfillRemaining = waitingBackfill + activeCloudWaiting
             let preview = previews[f.id] ?? FolderPreviewSummary(span: f.span)
+            let effectiveHold: FolderCloudHoldReason? = (activeCloudWaiting > 0 && !ownerPaused) ? cloudHoldReason : nil
             return FolderSummary(
                 id: f.id,
                 name: f.name,
@@ -1558,15 +2376,20 @@ actor FolderSourceEngine {
                 widening: f.widening,
                 overlap: f.overlap,
                 preview: preview,
-                backfillDone: waitingBackfill > 0 ? f.backfillDone : 0,
-                backfillTotal: waitingBackfill > 0 ? f.backfillDone + waitingBackfill : nil,
+                backfillDone: backfillRemaining > 0 ? f.backfillDone : 0,
+                backfillTotal: backfillRemaining > 0 ? f.backfillDone + backfillRemaining : nil,
                 waiting: f.pending.count,
                 deliveredTotal: f.deliveredTotal,
                 lastAddedAt: f.lastAddedMs.map { Date(timeIntervalSince1970: Double($0) / 1000.0) },
                 lastCheckedAt: f.lastCheckedMs.map { Date(timeIntervalSince1970: Double($0) / 1000.0) },
                 cantRead: f.cantRead,
                 fallbackToDetails: f.fallbackToDetails,
-                pausedByMac: f.mode == .on && ownerPaused && f.attention == nil
+                pausedByMac: f.mode == .on && ownerPaused && f.attention == nil,
+                cloudProvider: reader.cloudProvider(for: f.path),
+                downloadsFromCloud: f.downloadsFromCloudOn,
+                cloudWaiting: cloudWaiting,
+                cloudWaitingBytes: f.cloudWaitingBytes ?? 0,
+                cloudHoldReason: effectiveHold
             )
         }
         let busy = ledger.folders.contains { f in

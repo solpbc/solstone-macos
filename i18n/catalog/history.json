@@ -10925,6 +10925,498 @@
       "selector": null
     },
     {
+      "id": "macos.folders.cloud.confirmbody.icloud",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d626f64792e69636c6f7564",
+      "namespace": "macos.folders.cloud.confirmbody",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.cloud.confirmbody.storage",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d626f64792e73746f72616765",
+      "namespace": "macos.folders.cloud.confirmbody",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.cloud.confirmsize",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d73697a65",
+      "namespace": "macos.folders.cloud",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "size",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.cloud.confirmtitle.icloud",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d7469746c652e69636c6f7564",
+      "namespace": "macos.folders.cloud.confirmtitle",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.cloud.confirmtitle.storage",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d7469746c652e73746f72616765",
+      "namespace": "macos.folders.cloud.confirmtitle",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.cloud.downloading.icloud",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e646f776e6c6f6164696e672e69636c6f7564",
+      "namespace": "macos.folders.cloud.downloading",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.folders.cloud.downloading.storage",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e646f776e6c6f6164696e672e73746f72616765",
+      "namespace": "macos.folders.cloud.downloading",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.folders.cloud.heading.icloud",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e68656164696e672e69636c6f7564",
+      "namespace": "macos.folders.cloud.heading",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.cloud.heading.storage",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e68656164696e672e73746f72616765",
+      "namespace": "macos.folders.cloud.heading",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.cloud.hold.lowpower",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e686f6c642e6c6f77706f776572",
+      "namespace": "macos.folders.cloud.hold",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.folders.cloud.hold.metered",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e686f6c642e6d657465726564",
+      "namespace": "macos.folders.cloud.hold",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.folders.cloud.hold.offline",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e686f6c642e6f66666c696e65",
+      "namespace": "macos.folders.cloud.hold",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.folders.cloud.hold.sleeping",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e686f6c642e736c656570696e67",
+      "namespace": "macos.folders.cloud.hold",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.folders.cloud.offnote.icloud",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e6f66666e6f74652e69636c6f7564",
+      "namespace": "macos.folders.cloud.offnote",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.cloud.offnote.storage",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e6f66666e6f74652e73746f72616765",
+      "namespace": "macos.folders.cloud.offnote",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.cloud.onnote.icloud",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e6f6e6e6f74652e69636c6f7564",
+      "namespace": "macos.folders.cloud.onnote",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.cloud.onnote.storage",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e6f6e6e6f74652e73746f72616765",
+      "namespace": "macos.folders.cloud.onnote",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.cloud.previewoff.icloud",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e707265766965776f66662e69636c6f7564",
+      "namespace": "macos.folders.cloud.previewoff",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.folders.cloud.previewoff.storage",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e707265766965776f66662e73746f72616765",
+      "namespace": "macos.folders.cloud.previewoff",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.folders.cloud.previewon.icloud",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e707265766965776f6e2e69636c6f7564",
+      "namespace": "macos.folders.cloud.previewon",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.folders.cloud.previewon.storage",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e707265766965776f6e2e73746f72616765",
+      "namespace": "macos.folders.cloud.previewon",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.folders.cloud.toggle.icloud",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e746f67676c652e69636c6f7564",
+      "namespace": "macos.folders.cloud.toggle",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.cloud.toggle.storage",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e746f67676c652e73746f72616765",
+      "namespace": "macos.folders.cloud.toggle",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.cloud.waitingoff.icloud",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e77616974696e676f66662e69636c6f7564",
+      "namespace": "macos.folders.cloud.waitingoff",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.folders.cloud.waitingoff.storage",
+      "resource": "m6d61636f732e666f6c646572732e636c6f75642e77616974696e676f66662e73746f72616765",
+      "namespace": "macos.folders.cloud.waitingoff",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
       "id": "macos.folders.estdays",
       "resource": "m6d61636f732e666f6c646572732e65737464617973",
       "namespace": "macos.folders",

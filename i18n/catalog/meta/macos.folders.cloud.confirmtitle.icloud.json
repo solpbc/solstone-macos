@@ -1,0 +1,16 @@
+{
+  "description": "confirmation title before enabling iCloud downloads",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "790fc1b91e447b29d1cf5e818af5fc055aa7e98f810a091d4c4812211d6f3b39",
+  "risk": "routine",
+  "auto_merge": true
+}

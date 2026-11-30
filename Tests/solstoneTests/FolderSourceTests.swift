@@ -905,4 +905,877 @@ struct FolderSourceTests {
         let staged = reader.stageFile(sourcePath: escapedPath, canonicalRoot: canonicalRoot, destinationURL: dest, expectedSHA256: nil, convertToPNG: false, maxImagePixels: 67_108_864, maxBytes: 1024)
         #expect(staged == .unreadable)
     }
+
+    // MARK: - Cloud-only files (iCloud Drive & File Provider) and macOS packages
+
+    private final class MockCloudReader: FolderSystemReading, @unchecked Sendable {
+        private let lock = NSLock()
+        private let base = FolderSourceMacReader()
+        let rootPath: String
+        var provider: FolderCloudProvider
+        var placeholderPaths: Set<String>
+        var failFetchPaths: Set<String> = []
+        var alreadyLocalPaths: Set<String> = []
+        var fetchedPaths: [String] = []
+        var releasedCalls: [(path: String, sizeBytes: Int64, modifiedMs: Int64)] = []
+        var readAttemptsOnPlaceholder: [String] = []
+
+        init(rootPath: String, provider: FolderCloudProvider = .icloud, placeholderPaths: Set<String> = []) {
+            self.rootPath = FolderSourceClassify.canonicalPath(rootPath)
+            self.provider = provider
+            self.placeholderPaths = placeholderPaths
+        }
+
+        private func relPath(for absPath: String) -> String? {
+            let canon = FolderSourceClassify.canonicalPath(absPath)
+            let prefix = rootPath.hasSuffix("/") ? rootPath : rootPath + "/"
+            guard canon.hasPrefix(prefix) else { return nil }
+            return String(canon.dropFirst(prefix.count))
+        }
+
+        func homePath() -> String { base.homePath() }
+        func checkFolderAccess(path: String) -> FolderWalkResult.RootStatus { base.checkFolderAccess(path: path) }
+        func isThirdPartyStoragePath(_ path: String) -> Bool { provider == .thirdPartyStorage }
+        func cloudProvider(for path: String) -> FolderCloudProvider { provider }
+
+        func walk(rootPath: String, bookmark: Data?) -> FolderWalkResult {
+            var res = base.walk(rootPath: rootPath, bookmark: bookmark)
+            let placeholders = lock.withLock { placeholderPaths }
+            for i in res.files.indices {
+                if placeholders.contains(res.files[i].relativePath) {
+                    res.files[i].isPlaceholder = true
+                }
+            }
+            return res
+        }
+
+        func probeFile(path: String, rootPath: String, bookmark: Data?) -> FolderFileProbe? {
+            guard var probe = base.probeFile(path: path, rootPath: rootPath, bookmark: bookmark) else { return nil }
+            if let rel = relPath(for: path), lock.withLock({ placeholderPaths.contains(rel) }) {
+                probe.isDataless = true
+            }
+            return probe
+        }
+
+        func readMetadata(path: String, canonicalRoot: String, isImage: Bool) -> (isScreenshot: Bool, platform: FolderPlatformMetadata?) {
+            if let rel = relPath(for: path), lock.withLock({ placeholderPaths.contains(rel) }) {
+                lock.withLock { readAttemptsOnPlaceholder.append("meta:\(rel)") }
+                return (false, nil)
+            }
+            return base.readMetadata(path: path, canonicalRoot: canonicalRoot, isImage: isImage)
+        }
+
+        func readAndHash(path: String, canonicalRoot: String, expectedDevice: UInt64?, expectedInode: UInt64?, maxInlineBytes: Int?) -> FolderFileReadResult? {
+            if let rel = relPath(for: path), lock.withLock({ placeholderPaths.contains(rel) }) {
+                lock.withLock { readAttemptsOnPlaceholder.append("read:\(rel)") }
+                return nil
+            }
+            return base.readAndHash(path: path, canonicalRoot: canonicalRoot, expectedDevice: expectedDevice, expectedInode: expectedInode, maxInlineBytes: maxInlineBytes)
+        }
+
+        func stageFile(sourcePath: String, canonicalRoot: String, destinationURL: URL, expectedSHA256: String?, convertToPNG: Bool, maxImagePixels: Int64, maxBytes: Int64) -> FolderStagedFileResult {
+            if let rel = relPath(for: sourcePath), lock.withLock({ placeholderPaths.contains(rel) }) {
+                lock.withLock { readAttemptsOnPlaceholder.append("stage:\(rel)") }
+                return .dataless
+            }
+            return base.stageFile(sourcePath: sourcePath, canonicalRoot: canonicalRoot, destinationURL: destinationURL, expectedSHA256: expectedSHA256, convertToPNG: convertToPNG, maxImagePixels: maxImagePixels, maxBytes: maxBytes)
+        }
+
+        func fetchFromCloud(path: String, rootPath: String, bookmark: Data?, timeout: TimeInterval) -> FolderCloudFetchResult {
+            guard let rel = relPath(for: path) else { return .failed }
+            return lock.withLock {
+                fetchedPaths.append(rel)
+                if failFetchPaths.contains(rel) { return .failed }
+                if alreadyLocalPaths.contains(rel) {
+                    placeholderPaths.remove(rel)
+                    return .alreadyLocal
+                }
+                placeholderPaths.remove(rel)
+                var st = stat()
+                guard lstat(path, &st) == 0 else { return .failed }
+                let modMs = Int64(st.st_mtimespec.tv_sec) * 1000 + Int64(st.st_mtimespec.tv_nsec) / 1_000_000
+                return .downloaded(sizeBytes: Int64(st.st_size), modifiedMs: modMs)
+            }
+        }
+
+        func releaseCloudDownload(path: String, rootPath: String, bookmark: Data?, sizeBytes: Int64, modifiedMs: Int64) {
+            guard provider == .icloud, let rel = relPath(for: path) else { return }
+            lock.withLock {
+                var st = stat()
+                guard lstat(path, &st) == 0,
+                      Int64(st.st_size) == sizeBytes,
+                      Int64(st.st_mtimespec.tv_sec) * 1000 + Int64(st.st_mtimespec.tv_nsec) / 1_000_000 == modifiedMs else {
+                    return
+                }
+                releasedCalls.append((rel, sizeBytes, modifiedMs))
+                placeholderPaths.insert(rel)
+            }
+        }
+    }
+
+    private final class TestClock: @unchecked Sendable {
+        private let lock = NSLock()
+        private var current: Date
+        init(_ date: Date) { self.current = date }
+        func now() -> Date { lock.withLock { current } }
+        func advance(by seconds: TimeInterval) { lock.withLock { current = current.addingTimeInterval(seconds) } }
+    }
+
+    @MainActor
+    private final class MutableBox<T> {
+        var value: T
+        init(_ value: T) { self.value = value }
+    }
+
+    private final class MockFolderTransport: FolderSourceTransport, @unchecked Sendable {
+        private let lock = NSLock()
+        var deliveredUploads: [FolderSegmentUpload] = []
+        var supported: FolderSupportedList = .defaults
+
+        func capabilities(serverURL: String) async throws -> [String] { ["folder"] }
+        func fetchSupported(serverURL: String) async throws -> FolderSupportedList { supported }
+        func fetchFacets(serverURL: String) async throws -> [FolderFacet] { [] }
+        func fetchEstimate(serverURL: String, request: FolderEstimateRequest) async throws -> FolderBackfillEstimate {
+            FolderBackfillEstimate(items: request.items.count, contentItems: request.items.filter(\.hasContent).count)
+        }
+        func sendSegment(
+            _ upload: FolderSegmentUpload,
+            reader: any FolderSystemReading,
+            supported: FolderSupportedList,
+            serverURL: String,
+            isCurrent: @Sendable () async -> Bool
+        ) async -> FolderDeliveryAnswer {
+            guard await isCurrent() else { return .retry }
+            for item in upload.items where item.requiresLocalBytes {
+                if let path = item.sourcePath,
+                   let probe = reader.probeFile(path: path, rootPath: upload.rootPath, bookmark: upload.bookmark),
+                   probe.isDataless {
+                    return .retry
+                }
+            }
+            lock.withLock { deliveredUploads.append(upload) }
+            return .delivered()
+        }
+    }
+
+    @Test func couldBeContentDecidesFromMetadataAndKindsAlone() {
+        var supported = FolderSupportedList.defaults
+        supported.transcriptExtensions = ["vtt", "srt", "json"]
+        let allOn = FolderKinds.allOn
+
+        #expect(FolderSourceClassify.couldBeContent(extension: "md", sizeBytes: 1_000, kinds: allOn, supported: supported))
+        #expect(FolderSourceClassify.couldBeContent(extension: "pdf", sizeBytes: 100_000, kinds: allOn, supported: supported))
+        #expect(FolderSourceClassify.couldBeContent(extension: "vtt", sizeBytes: 5_000, kinds: allOn, supported: supported))
+        #expect(FolderSourceClassify.couldBeContent(extension: "json", sizeBytes: 10_000, kinds: allOn, supported: supported))
+        #expect(!FolderSourceClassify.couldBeContent(extension: "json", sizeBytes: Int64(FolderTranscriptLayout.maxBytes) + 1, kinds: allOn, supported: supported))
+        #expect(FolderSourceClassify.couldBeContent(extension: "heic", sizeBytes: 500_000, kinds: allOn, supported: supported))
+
+        // Unsupported extensions & over-limit sizes are never content candidates.
+        #expect(!FolderSourceClassify.couldBeContent(extension: "dmg", sizeBytes: 10_000, kinds: allOn, supported: supported))
+        #expect(!FolderSourceClassify.couldBeContent(extension: "zip", sizeBytes: 10_000, kinds: allOn, supported: supported))
+        #expect(!FolderSourceClassify.couldBeContent(extension: "", sizeBytes: 100, kinds: allOn, supported: supported))
+        #expect(!FolderSourceClassify.couldBeContent(extension: "pdf", sizeBytes: supported.maxContentBytes + 1, kinds: allOn, supported: supported))
+
+        // Note over maxNoteBytes can only be `.documents`, never `.notes`.
+        var notesOnly = FolderKinds(notes: true, documents: false, transcripts: false, screenshots: false, photos: false, other: true)
+        #expect(FolderSourceClassify.couldBeContent(extension: "md", sizeBytes: 1_000, kinds: notesOnly, supported: supported))
+        #expect(!FolderSourceClassify.couldBeContent(extension: "md", sizeBytes: supported.maxNoteBytes + 1, kinds: notesOnly, supported: supported))
+
+        let docsOnly = FolderKinds(notes: false, documents: true, transcripts: false, screenshots: false, photos: false, other: true)
+        #expect(FolderSourceClassify.couldBeContent(extension: "md", sizeBytes: supported.maxNoteBytes + 1, kinds: docsOnly, supported: supported))
+        #expect(FolderSourceClassify.couldBeContent(extension: "md", sizeBytes: 1_000, kinds: docsOnly, supported: supported))
+        #expect(!FolderSourceClassify.couldBeContent(extension: "png", sizeBytes: 1_000, kinds: docsOnly, supported: supported))
+
+        // Screenshots-only still allows images because screenshot xattr requires local read.
+        notesOnly.screenshots = true
+        #expect(FolderSourceClassify.couldBeContent(extension: "png", sizeBytes: 1_000, kinds: notesOnly, supported: supported))
+    }
+
+    @Test @MainActor func cloudOffNeverDownloadsAndDetailsOnlyDeliversWhileOnDownloadsEligibleAndReleases() async throws {
+        let base = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let folder = base.appendingPathComponent("CloudDocs", isDirectory: true)
+        let state = base.appendingPathComponent("state", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+
+        let tNow = Date(timeIntervalSince1970: 1_795_800_000)
+        let tRecent = tNow.addingTimeInterval(-3_600)
+        let tOld = tNow.addingTimeInterval(-90 * 86_400)
+
+        try writeFile(folder.appendingPathComponent("note.md"), text: "# Cloud note\nhello\n", modified: tRecent)
+        try writeFile(folder.appendingPathComponent("report.pdf"), data: Data("%PDF-1.4\nbody\n".utf8), modified: tRecent.addingTimeInterval(-60))
+        try writeFile(folder.appendingPathComponent("old.md"), text: "# Too old\n", modified: tOld)
+        try writeFile(folder.appendingPathComponent("archive.dmg"), data: Data("installer-bytes".utf8), modified: tRecent.addingTimeInterval(-120))
+
+        let reader = MockCloudReader(
+            rootPath: folder.path,
+            provider: .icloud,
+            placeholderPaths: ["note.md", "report.pdf", "old.md", "archive.dmg"]
+        )
+        let transport = MockFolderTransport()
+        let tz = TimeZone(secondsFromGMT: -7 * 3600)!
+        let engine = FolderSourceEngine(directory: state, reader: reader, timeZone: { tz })
+        let source = FolderSource(
+            engine: engine,
+            reader: reader,
+            transport: transport,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:9999" },
+            now: { tNow },
+            runsLoop: false
+        )
+
+        guard case .added(let id) = await source.pickFolder(url: folder) else {
+            Issue.record("expected folder to be added")
+            return
+        }
+
+        // Downloads off by default: preview counts cloud items separately, includes details-only, reads zero placeholders.
+        let offSnap = try #require(source.snapshot.folders.first(where: { $0.id == id }))
+        #expect(offSnap.cloudProvider == .icloud)
+        #expect(!offSnap.downloadsFromCloud)
+        #expect(offSnap.preview.cloudItems == 2)
+        #expect(offSnap.preview.totalItems == 1) // archive.dmg details-only
+        #expect(offSnap.preview.metadataOnlyItems == 1)
+        #expect(offSnap.preview.contentItems == 0)
+        #expect(reader.readAttemptsOnPlaceholder.isEmpty)
+        #expect(reader.fetchedPaths.isEmpty)
+
+        // Confirm with downloads off -> tick delivers details-only archive.dmg with zero downloads.
+        await source.confirmFolder(id: id)
+        await source.tick()
+        let deliveredOff = transport.deliveredUploads.flatMap(\.items).map(\.path)
+        #expect(deliveredOff == ["archive.dmg"])
+        #expect(reader.fetchedPaths.isEmpty)
+        #expect(reader.readAttemptsOnPlaceholder.isEmpty)
+        let afterOff = try #require(source.snapshot.folders.first(where: { $0.id == id }))
+        #expect(afterOff.cloudWaiting == 2)
+        #expect(afterOff.cloudWaitingBytes > 0)
+
+        // Turn downloads on -> tick downloads ONLY note.md and report.pdf (never old.md), delivers, and releases both!
+        await source.setDownloadsFromCloud(id: id, on: true)
+        await source.tick()
+        await source.waitForCloudReleases()
+
+        #expect(Set(reader.fetchedPaths) == ["note.md", "report.pdf"])
+        #expect(!reader.fetchedPaths.contains("old.md"))
+        #expect(!reader.fetchedPaths.contains("archive.dmg"))
+        let deliveredAll = Set(transport.deliveredUploads.flatMap(\.items).map(\.path))
+        #expect(deliveredAll == ["archive.dmg", "note.md", "report.pdf"])
+        #expect(Set(reader.releasedCalls.map(\.path)) == ["note.md", "report.pdf"])
+        #expect(reader.placeholderPaths.contains("note.md"))
+        #expect(reader.placeholderPaths.contains("report.pdf"))
+
+        // Next tick sees both back as placeholders: zero `.removed` events and zero re-downloads!
+        let deliveredCountBefore = transport.deliveredUploads.count
+        let fetchCountBefore = reader.fetchedPaths.count
+        await source.tick()
+        #expect(transport.deliveredUploads.count == deliveredCountBefore)
+        #expect(reader.fetchedPaths.count == fetchCountBefore)
+        #expect(source.snapshot.folders.first(where: { $0.id == id })?.cloudWaiting == 0)
+    }
+
+    @Test @MainActor func cloudNeverReleasesOwnerDownloadedOrThirdPartyStorageFiles() async throws {
+        let base = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let icloudDir = base.appendingPathComponent("iCloudFolder", isDirectory: true)
+        let thirdPartyDir = base.appendingPathComponent("DropboxFolder", isDirectory: true)
+        let state = base.appendingPathComponent("state", isDirectory: true)
+        try FileManager.default.createDirectory(at: icloudDir, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: thirdPartyDir, withIntermediateDirectories: true)
+
+        let tNow = Date(timeIntervalSince1970: 1_795_800_000)
+        let tFile = tNow.addingTimeInterval(-3_600)
+        try writeFile(icloudDir.appendingPathComponent("owner-opened.md"), text: "owner opened in finder\n", modified: tFile)
+        try writeFile(thirdPartyDir.appendingPathComponent("dropbox-note.md"), text: "from dropbox\n", modified: tFile)
+
+        // 1. iCloud file that was already local before fetchFromCloud ran -> never released.
+        let icloudReader = MockCloudReader(rootPath: icloudDir.path, provider: .icloud, placeholderPaths: ["owner-opened.md"])
+        icloudReader.alreadyLocalPaths = ["owner-opened.md"]
+        let icloudTransport = MockFolderTransport()
+        let icloudEngine = FolderSourceEngine(directory: state.appendingPathComponent("ic"), reader: icloudReader)
+        let icloudSource = FolderSource(
+            engine: icloudEngine,
+            reader: icloudReader,
+            transport: icloudTransport,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:9999" },
+            now: { tNow },
+            runsLoop: false
+        )
+        guard case .added(let icID) = await icloudSource.pickFolder(url: icloudDir) else { return }
+        await icloudSource.setDownloadsFromCloud(id: icID, on: true)
+        await icloudSource.confirmFolder(id: icID)
+        await icloudSource.tick()
+        await icloudSource.waitForCloudReleases()
+        #expect(icloudTransport.deliveredUploads.flatMap(\.items).map(\.path) == ["owner-opened.md"])
+        #expect(icloudReader.releasedCalls.isEmpty)
+
+        // 2. Third-party cloud storage downloads and delivers, but never evicts.
+        let tpReader = MockCloudReader(rootPath: thirdPartyDir.path, provider: .thirdPartyStorage, placeholderPaths: ["dropbox-note.md"])
+        let tpTransport = MockFolderTransport()
+        let tpEngine = FolderSourceEngine(directory: state.appendingPathComponent("tp"), reader: tpReader)
+        let tpSource = FolderSource(
+            engine: tpEngine,
+            reader: tpReader,
+            transport: tpTransport,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:9999" },
+            now: { tNow },
+            runsLoop: false
+        )
+        guard case .added(let tpID) = await tpSource.pickFolder(url: thirdPartyDir) else { return }
+        #expect(tpSource.snapshot.folders.first(where: { $0.id == tpID })?.cloudProvider == .thirdPartyStorage)
+        await tpSource.setDownloadsFromCloud(id: tpID, on: true)
+        await tpSource.confirmFolder(id: tpID)
+        await tpSource.tick()
+        await tpSource.waitForCloudReleases()
+        #expect(tpTransport.deliveredUploads.flatMap(\.items).map(\.path) == ["dropbox-note.md"])
+        #expect(tpReader.releasedCalls.isEmpty)
+        #expect(!tpReader.placeholderPaths.contains("dropbox-note.md"))
+    }
+
+    @Test @MainActor func cloudDownloadsWaitDuringPauseAndSystemHoldReasons() async throws {
+        let base = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let folder = base.appendingPathComponent("Held", isDirectory: true)
+        let state = base.appendingPathComponent("state", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+
+        let tNow = Date(timeIntervalSince1970: 1_795_800_000)
+        try writeFile(folder.appendingPathComponent("wait.md"), text: "wait for eligible\n", modified: tNow.addingTimeInterval(-3_600))
+
+        let reader = MockCloudReader(rootPath: folder.path, provider: .icloud, placeholderPaths: ["wait.md"])
+        let transport = MockFolderTransport()
+        let isOwnerPaused = MutableBox(false)
+        let isSyncPaused = MutableBox(false)
+        let holdReason = MutableBox<FolderCloudHoldReason?>(.lowPower)
+
+        let engine = FolderSourceEngine(directory: state, reader: reader)
+        let source = FolderSource(
+            engine: engine,
+            reader: reader,
+            transport: transport,
+            ownerPaused: { isOwnerPaused.value },
+            paired: { true },
+            syncPaused: { isSyncPaused.value },
+            serverURL: { "http://127.0.0.1:9999" },
+            cloudFetchHoldReason: { holdReason.value },
+            now: { tNow },
+            runsLoop: false
+        )
+
+        guard case .added(let id) = await source.pickFolder(url: folder) else { return }
+        await source.setDownloadsFromCloud(id: id, on: true)
+        await source.confirmFolder(id: id)
+
+        // Check every system hold reason blocks downloads and surfaces the hold reason on the snapshot.
+        for reason in [FolderCloudHoldReason.lowPower, .meteredNetwork, .offline, .sleeping] {
+            holdReason.value = reason
+            await source.tick()
+            #expect(reader.fetchedPaths.isEmpty)
+            #expect(source.snapshot.folders.first(where: { $0.id == id })?.cloudHoldReason == reason)
+        }
+
+        // Clear system hold, verify whole-Mac pause, sync pause, and folder pause each block downloads.
+        holdReason.value = nil
+        isOwnerPaused.value = true
+        await source.tick()
+        #expect(reader.fetchedPaths.isEmpty)
+        isOwnerPaused.value = false
+
+        isSyncPaused.value = true
+        await source.tick()
+        #expect(reader.fetchedPaths.isEmpty)
+        isSyncPaused.value = false
+
+        await source.pauseFolder(id: id)
+        await source.tick()
+        #expect(reader.fetchedPaths.isEmpty)
+
+        // Resume -> downloads and delivers cleanly!
+        await source.resumeFolder(id: id)
+        await source.tick()
+        await source.waitForCloudReleases()
+        #expect(reader.fetchedPaths == ["wait.md"])
+        #expect(transport.deliveredUploads.flatMap(\.items).map(\.path) == ["wait.md"])
+        #expect(source.snapshot.folders.first(where: { $0.id == id })?.cloudHoldReason == nil)
+    }
+
+    @Test @MainActor func cloudFailureSetsAsideFileAppliesBackoffAndRespectsBatchCap() async throws {
+        let base = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let folder = base.appendingPathComponent("Many", isDirectory: true)
+        let state = base.appendingPathComponent("state", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+
+        let clock = TestClock(Date(timeIntervalSince1970: 1_795_800_000))
+        var placeholders: Set<String> = []
+        for i in 0..<20 {
+            let name = String(format: "f%02d.md", i)
+            placeholders.insert(name)
+            try writeFile(
+                folder.appendingPathComponent(name),
+                text: "file \(i)\n",
+                modified: clock.now().addingTimeInterval(TimeInterval(-7_200 + i * 60))
+            )
+        }
+
+        let reader = MockCloudReader(rootPath: folder.path, provider: .icloud, placeholderPaths: placeholders)
+        // Newest file fails so it would stall everything without per-file set-aside.
+        reader.failFetchPaths = ["f19.md"]
+        let transport = MockFolderTransport()
+        let engine = FolderSourceEngine(directory: state, reader: reader)
+        let source = FolderSource(
+            engine: engine,
+            reader: reader,
+            transport: transport,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:9999" },
+            now: { clock.now() },
+            runsLoop: false
+        )
+
+        guard case .added(let id) = await source.pickFolder(url: folder) else { return }
+        await source.setDownloadsFromCloud(id: id, on: true)
+        await source.confirmFolder(id: id)
+
+        // Tick 1: tries newest (f19.md), fails -> backs off globally for 2 min and sets f19.md aside for 30 min.
+        await source.tick()
+        #expect(reader.fetchedPaths == ["f19.md"])
+
+        // Tick 2 (+60s, still in 2-min backoff): zero attempts.
+        clock.advance(by: 60)
+        await source.tick()
+        #expect(reader.fetchedPaths == ["f19.md"])
+
+        // Tick 3 (+130s, past 2-min backoff, inside 30-min set-aside): skips f19.md, downloads 16 newest remaining.
+        clock.advance(by: 70)
+        await source.tick()
+        await source.waitForCloudReleases()
+        let wave1 = Array(reader.fetchedPaths.dropFirst())
+        #expect(wave1.count == FolderSourceWireConstants.maxCloudDownloadsPerCheck)
+        #expect(wave1.first == "f18.md")
+        #expect(!wave1.contains("f19.md"))
+
+        // Tick 4 (+15s): downloads remaining 3 non-failed files (f02, f01, f00); f19 still set aside.
+        clock.advance(by: 15)
+        await source.tick()
+        await source.waitForCloudReleases()
+        let wave2 = Array(reader.fetchedPaths.dropFirst(1 + wave1.count))
+        #expect(Set(wave2) == ["f02.md", "f01.md", "f00.md"])
+
+        // After 30 minutes, f19.md leaves set-aside and succeeds when provider recovers.
+        reader.failFetchPaths.removeAll()
+        clock.advance(by: FolderSourceWireConstants.cloudFileRetrySeconds + 60)
+        await source.tick()
+        await source.waitForCloudReleases()
+        #expect(reader.fetchedPaths.last == "f19.md")
+        #expect(transport.deliveredUploads.flatMap(\.items).count == 20)
+    }
+
+    @Test @MainActor func cloudUnwantedDownloadReleasesWithoutLoopAndBoundedWhenUnpaired() async throws {
+        let base = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let folder = base.appendingPathComponent("Unwanted", isDirectory: true)
+        let state = base.appendingPathComponent("state", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+
+        let tNow = Date(timeIntervalSince1970: 1_795_800_000)
+        try writeFile(folder.appendingPathComponent("config.json"), text: "{\"hello\":\"not-a-transcript\"}\n", modified: tNow.addingTimeInterval(-3_600))
+
+        let reader = MockCloudReader(rootPath: folder.path, provider: .icloud, placeholderPaths: ["config.json"])
+        let transport = MockFolderTransport()
+        var supported = FolderSupportedList.defaults
+        supported.transcriptExtensions = ["vtt", "srt", "json"]
+        transport.supported = supported
+        let engine = FolderSourceEngine(directory: state, reader: reader)
+        await engine.setSupportedList(supported)
+
+        let source = FolderSource(
+            engine: engine,
+            reader: reader,
+            transport: transport,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:9999" },
+            now: { tNow },
+            runsLoop: false
+        )
+
+        guard case .added(let id) = await source.pickFolder(url: folder) else { return }
+        await source.setKinds(id: id, kinds: FolderKinds(notes: false, documents: false, transcripts: true, screenshots: false, photos: false, other: false))
+        await source.setDownloadsFromCloud(id: id, on: true)
+        await source.confirmFolder(id: id)
+
+        // Tick 1: downloads config.json to inspect transcript layout -> not a transcript -> releases immediately!
+        await source.tick()
+        await source.waitForCloudReleases()
+        #expect(reader.fetchedPaths == ["config.json"])
+        #expect(reader.releasedCalls.map(\.path) == ["config.json"])
+        #expect(transport.deliveredUploads.isEmpty)
+
+        // Tick 2: does NOT re-download config.json in a loop!
+        await source.tick()
+        #expect(reader.fetchedPaths == ["config.json"])
+        #expect(source.snapshot.folders.first(where: { $0.id == id })?.cloudWaiting == 0)
+
+        // Unpaired bound: at most 16 unreleased downloads per folder while unpaired.
+        let folder2 = base.appendingPathComponent("Unpaired", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder2, withIntermediateDirectories: true)
+        var placeholders2: Set<String> = []
+        for i in 0..<20 {
+            let name = String(format: "u%02d.md", i)
+            placeholders2.insert(name)
+            try writeFile(folder2.appendingPathComponent(name), text: "unpaired \(i)\n", modified: tNow.addingTimeInterval(TimeInterval(-3_600 + i * 60)))
+        }
+        let reader2 = MockCloudReader(rootPath: folder2.path, provider: .icloud, placeholderPaths: placeholders2)
+        let isPaired = MutableBox(false)
+        let engine2 = FolderSourceEngine(directory: base.appendingPathComponent("state2"), reader: reader2)
+        let source2 = FolderSource(
+            engine: engine2,
+            reader: reader2,
+            transport: transport,
+            ownerPaused: { false },
+            paired: { isPaired.value },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:9999" },
+            now: { tNow },
+            runsLoop: false
+        )
+        guard case .added(let id2) = await source2.pickFolder(url: folder2) else { return }
+        await source2.setDownloadsFromCloud(id: id2, on: true)
+        await source2.confirmFolder(id: id2)
+
+        await source2.tick()
+        #expect(reader2.fetchedPaths.count == FolderSourceWireConstants.maxCloudDownloadsPerCheck)
+        // Second tick while still unpaired must download ZERO more so SSD stays bounded.
+        await source2.tick()
+        #expect(reader2.fetchedPaths.count == FolderSourceWireConstants.maxCloudDownloadsPerCheck)
+
+        // Once paired, the first 16 deliver and release, then the remaining 4 download.
+        isPaired.value = true
+        await source2.tick()
+        await source2.waitForCloudReleases()
+        await source2.tick()
+        await source2.waitForCloudReleases()
+        #expect(reader2.fetchedPaths.count == 20)
+    }
+
+    @Test func packagesAreSkippedAndLegacyTrackedPartsRetireWithoutRemovedEvents() async throws {
+        let base = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let root = base.appendingPathComponent("Docs", isDirectory: true)
+        let state = base.appendingPathComponent("state", isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: state, withIntermediateDirectories: true)
+
+        let t0 = Date(timeIntervalSince1970: 1_795_800_000)
+        try writeFile(root.appendingPathComponent("sibling.md"), text: "normal file\n", modified: t0.addingTimeInterval(-3_600))
+        try writeFile(root.appendingPathComponent("doc.rtfd/TXT.rtf"), text: "{\\rtf1 hello}", modified: t0.addingTimeInterval(-3_600))
+        try writeFile(root.appendingPathComponent("doc.rtfd/image.png"), data: Data([0x89, 0x50, 0x4E, 0x47]), modified: t0.addingTimeInterval(-3_600))
+        try writeFile(root.appendingPathComponent("deck.pages/index.xml"), text: "<deck/>", modified: t0.addingTimeInterval(-3_600))
+
+        let reader = FolderSourceMacReader()
+        let walk = reader.walk(rootPath: root.path, bookmark: nil)
+        #expect(walk.status == .ok)
+        #expect(walk.complete)
+        #expect(walk.files.map(\.relativePath) == ["sibling.md"])
+        #expect(Set(walk.packagePrefixes) == ["deck.pages", "doc.rtfd"])
+
+        // Seed a legacy v1 ledger (with NO new cloud fields) containing previously tracked package parts
+        // plus one unsent pending package-part event and a delivered sibling.
+        let canonicalRoot = FolderSourceClassify.canonicalPath(root.path)
+        let siblingStat = try FileManager.default.attributesOfItem(atPath: root.appendingPathComponent("sibling.md").path)
+        let siblingSize = (siblingStat[.size] as? NSNumber)?.int64Value ?? 12
+        let legacyLedger = """
+        {
+          "v": 1,
+          "folders": [
+            {
+              "id": "docs-1234abcd",
+              "path": "\(canonicalRoot)",
+              "name": "Docs",
+              "mode": "on",
+              "returning": true,
+              "widening": false,
+              "kinds": { "notes": true, "documents": true, "transcripts": true, "screenshots": true, "photos": true, "other": true },
+              "span": "last30Days",
+              "backfillDone": 0,
+              "deliveredTotal": 2,
+              "fallbackToDetails": 0,
+              "cantRead": 0,
+              "files": {
+                "sibling.md": {
+                  "relPath": "sibling.md",
+                  "device": 1,
+                  "inode": 1,
+                  "sizeBytes": \(siblingSize),
+                  "modifiedMs": \(Int64(t0.addingTimeInterval(-3_600).timeIntervalSince1970 * 1000)),
+                  "fileExtension": "md",
+                  "kind": "notes",
+                  "delivery": "content",
+                  "deliveredToJournal": true,
+                  "excludedBeforeSpan": false
+                },
+                "doc.rtfd/TXT.rtf": {
+                  "relPath": "doc.rtfd/TXT.rtf",
+                  "device": 1,
+                  "inode": 2,
+                  "sizeBytes": 12,
+                  "modifiedMs": \(Int64(t0.addingTimeInterval(-3_600).timeIntervalSince1970 * 1000)),
+                  "fileExtension": "rtf",
+                  "kind": "other",
+                  "delivery": "metadataOnly",
+                  "deliveredToJournal": true,
+                  "excludedBeforeSpan": false
+                }
+              },
+              "pending": [
+                {
+                  "id": "ev-pkg-1",
+                  "relPath": "doc.rtfd/image.png",
+                  "verb": "added",
+                  "kind": "photos",
+                  "delivery": "content",
+                  "eventMs": \(Int64(t0.addingTimeInterval(-3_600).timeIntervalSince1970 * 1000)),
+                  "observedMs": \(Int64(t0.addingTimeInterval(-3_600).timeIntervalSince1970 * 1000)),
+                  "atRFC3339": "2026-11-27T14:00:00Z",
+                  "observedRFC3339": "2026-11-27T14:00:00Z",
+                  "window": { "day": "2026-11-27", "segment": "168" },
+                  "windowEndMs": \(Int64(t0.addingTimeInterval(-3_000).timeIntervalSince1970 * 1000)),
+                  "isRevision": false,
+                  "backfill": false,
+                  "isFallbackDetailsOnly": false,
+                  "tries": 0
+                }
+              ]
+            }
+          ]
+        }
+        """
+        try Data(legacyLedger.utf8).write(to: state.appendingPathComponent("ledger.json"))
+
+        let engine = FolderSourceEngine(directory: state, reader: reader)
+        let initialSnap = await engine.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready)
+        #expect(initialSnap.folders.count == 1)
+        #expect(!initialSnap.folders[0].downloadsFromCloud)
+
+        // Scan retires both doc.rtfd/TXT.rtf and pending doc.rtfd/image.png silently with ZERO `.removed` events!
+        await engine.scanAll(now: t0)
+        #expect(await engine.nextDelivery(now: t0.addingTimeInterval(600), ownerPaused: false) == nil)
+
+        // Deleting the package afterward STILL emits ZERO `.removed` events.
+        try FileManager.default.removeItem(at: root.appendingPathComponent("doc.rtfd"))
+        await engine.scanAll(now: t0.addingTimeInterval(10))
+        #expect(await engine.nextDelivery(now: t0.addingTimeInterval(600), ownerPaused: false) == nil)
+
+        // Deleting the real sibling file DOES emit `.removed`.
+        try FileManager.default.removeItem(at: root.appendingPathComponent("sibling.md"))
+        await engine.scanAll(now: t0.addingTimeInterval(20))
+        let rem = try #require(await engine.nextDelivery(now: t0.addingTimeInterval(600), ownerPaused: false))
+        #expect(rem.items.count == 1)
+        #expect(rem.items[0].verb == .removed)
+        #expect(rem.items[0].path == "sibling.md")
+    }
+
+    @Test @MainActor func cloudTurningOffReleasesInFlightAndEditedCopyStaysLocalAndDatalessRenamePreservesTracking() async throws {
+        let base = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let folder = base.appendingPathComponent("Lifecycle", isDirectory: true)
+        let state = base.appendingPathComponent("state", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+
+        let clock = TestClock(Date(timeIntervalSince1970: 1_795_800_000))
+        try writeFile(folder.appendingPathComponent("stay-edited.md"), text: "v1\n", modified: clock.now().addingTimeInterval(-3_600))
+        try writeFile(folder.appendingPathComponent("in-flight.md"), text: "flight\n", modified: clock.now().addingTimeInterval(-3_600))
+
+        let reader = MockCloudReader(rootPath: folder.path, provider: .icloud, placeholderPaths: ["stay-edited.md", "in-flight.md"])
+        let transport = MockFolderTransport()
+        let isPaired = MutableBox(false)
+        let engine = FolderSourceEngine(directory: state, reader: reader)
+        let source = FolderSource(
+            engine: engine,
+            reader: reader,
+            transport: transport,
+            ownerPaused: { false },
+            paired: { isPaired.value },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:9999" },
+            now: { clock.now() },
+            runsLoop: false
+        )
+
+        guard case .added(let id) = await source.pickFolder(url: folder) else { return }
+        await source.setDownloadsFromCloud(id: id, on: true)
+        await source.confirmFolder(id: id)
+
+        // Download both while unpaired so both sit in pending with fetchedFromCloud = true.
+        await source.tick()
+        #expect(Set(reader.fetchedPaths) == ["stay-edited.md", "in-flight.md"])
+
+        // Turn downloads OFF before delivery, AND edit stay-edited.md on disk!
+        await source.setDownloadsFromCloud(id: id, on: false)
+        clock.advance(by: 30)
+        try writeFile(folder.appendingPathComponent("stay-edited.md"), text: "v2 edited by owner\n", modified: clock.now())
+
+        // Pair and deliver: in-flight.md delivers AND releases even though toggle is now off;
+        // stay-edited.md is NOT released because the owner edited it!
+        isPaired.value = true
+        clock.advance(by: 600)
+        await source.tick()
+        await source.waitForCloudReleases()
+        #expect(reader.releasedCalls.map(\.path) == ["in-flight.md"])
+        #expect(reader.placeholderPaths.contains("in-flight.md"))
+        #expect(!reader.placeholderPaths.contains("stay-edited.md"))
+
+        // Rename evicted in-flight.md while still a placeholder -> emits `.renamed` with zero download & zero `.removed`.
+        let fetchesBeforeRename = reader.fetchedPaths.count
+        try FileManager.default.moveItem(
+            at: folder.appendingPathComponent("in-flight.md"),
+            to: folder.appendingPathComponent("renamed-cloud.md")
+        )
+        reader.placeholderPaths.remove("in-flight.md")
+        reader.placeholderPaths.insert("renamed-cloud.md")
+        clock.advance(by: 10)
+        await source.tick()
+        clock.advance(by: 400)
+        await source.tick()
+        #expect(reader.fetchedPaths.count == fetchesBeforeRename)
+        let verbsForMove = transport.deliveredUploads.flatMap(\.items).filter { $0.path == "renamed-cloud.md" || ($0.path == "in-flight.md" && $0.verb == .removed) }
+        #expect(verbsForMove.count == 1)
+        #expect(verbsForMove[0].verb == .renamed)
+        #expect(verbsForMove[0].previousPath == "in-flight.md")
+    }
+
+    @Test @MainActor func cloudRepairExternalEvictionFutureTimestampAndMidFlightTurnOffAreSafe() async throws {
+        let base = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let folder = base.appendingPathComponent("EdgeCases", isDirectory: true)
+        let state = base.appendingPathComponent("state", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+
+        let clock = TestClock(Date(timeIntervalSince1970: 1_795_800_000))
+        // Include a cloud photo, a cloud note, and a future-dated cloud note.
+        try writeFile(folder.appendingPathComponent("photo.png"), data: Data([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]), modified: clock.now().addingTimeInterval(-3_600))
+        try writeFile(folder.appendingPathComponent("note.md"), text: "re-pair note\n", modified: clock.now().addingTimeInterval(-3_600))
+        try writeFile(folder.appendingPathComponent("future.md"), text: "clock skew note\n", modified: clock.now().addingTimeInterval(3_600))
+
+        let reader = MockCloudReader(rootPath: folder.path, provider: .icloud, placeholderPaths: ["photo.png", "note.md", "future.md"])
+        let transport = MockFolderTransport()
+        let isPaired = MutableBox(true)
+        let engine = FolderSourceEngine(directory: state, reader: reader)
+        let source = FolderSource(
+            engine: engine,
+            reader: reader,
+            transport: transport,
+            ownerPaused: { false },
+            paired: { isPaired.value },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:9999" },
+            now: { clock.now() },
+            runsLoop: false
+        )
+
+        guard case .added(let id) = await source.pickFolder(url: folder) else { return }
+        await source.setDownloadsFromCloud(id: id, on: true)
+        await source.confirmFolder(id: id)
+
+        // 1. Future-dated cloud file downloads, settles immediately (clamped to now), delivers after window closes, and releases!
+        await source.tick()
+        clock.advance(by: 400)
+        await source.tick()
+        await source.waitForCloudReleases()
+        let firstDelivered = Set(transport.deliveredUploads.flatMap(\.items).map(\.path))
+        #expect(firstDelivered == ["photo.png", "note.md", "future.md"])
+        #expect(reader.placeholderPaths.isSuperset(of: ["photo.png", "note.md", "future.md"]))
+
+        // 2. Re-pair (`restartFirstSetup`) clears stale hashes and re-delivers both cloud note AND cloud photo without looping!
+        transport.deliveredUploads.removeAll()
+        reader.fetchedPaths.removeAll()
+        await source.restartFirstSetup()
+        await source.selectSpan(id: id, span: .allOfIt)
+        await source.confirmFolder(id: id)
+        await source.tick()
+        clock.advance(by: 400)
+        await source.tick()
+        await source.waitForCloudReleases()
+        let repairedDelivered = Set(transport.deliveredUploads.flatMap(\.items).map(\.path))
+        #expect(repairedDelivered == ["photo.png", "note.md", "future.md"])
+        let fetchesAfterRepair = reader.fetchedPaths.count
+        await source.tick()
+        #expect(reader.fetchedPaths.count == fetchesAfterRepair)
+
+        // 3. External eviction of all 16 downloaded files while unpaired must NOT deadlock headroom!
+        let folder2 = base.appendingPathComponent("DeadlockCheck", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder2, withIntermediateDirectories: true)
+        var placeholders2: Set<String> = []
+        for i in 0..<16 {
+            let name = String(format: "d%02d.md", i)
+            placeholders2.insert(name)
+            try writeFile(folder2.appendingPathComponent(name), text: "item \(i)\n", modified: clock.now().addingTimeInterval(-3_600))
+        }
+        let reader2 = MockCloudReader(rootPath: folder2.path, provider: .icloud, placeholderPaths: placeholders2)
+        let transport2 = MockFolderTransport()
+        let isPaired2 = MutableBox(false)
+        let engine2 = FolderSourceEngine(directory: base.appendingPathComponent("state-deadlock"), reader: reader2)
+        let source2 = FolderSource(
+            engine: engine2,
+            reader: reader2,
+            transport: transport2,
+            ownerPaused: { false },
+            paired: { isPaired2.value },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:9999" },
+            now: { clock.now() },
+            runsLoop: false
+        )
+        guard case .added(let id2) = await source2.pickFolder(url: folder2) else { return }
+        await source2.setDownloadsFromCloud(id: id2, on: true)
+        await source2.confirmFolder(id: id2)
+        await source2.tick()
+        #expect(reader2.fetchedPaths.count == 16)
+
+        // Simulate macOS Optimize Mac Storage evicting all 16 files before delivery!
+        reader2.placeholderPaths = placeholders2
+        isPaired2.value = true
+        await source2.tick()
+        await source2.waitForCloudReleases()
+        #expect(transport2.deliveredUploads.flatMap(\.items).count == 16)
+
+        // 4. Mid-flight turnOffFolder releases a download that finishes after the folder turned off.
+        let folder3 = base.appendingPathComponent("MidFlight", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder3, withIntermediateDirectories: true)
+        let mfFile = folder3.appendingPathComponent("late.md")
+        try writeFile(mfFile, text: "late\n", modified: clock.now().addingTimeInterval(-3_600))
+        let reader3 = MockCloudReader(rootPath: folder3.path, provider: .icloud, placeholderPaths: [])
+        let engine3 = FolderSourceEngine(directory: base.appendingPathComponent("state-mf"), reader: reader3)
+        guard case .added(let id3) = await engine3.checkAndAddFolder(rawPath: folder3.path, overlapContext: .init()) else { return }
+        _ = await engine3.confirmFolder(id: id3, now: clock.now())
+        _ = await engine3.turnOffFolder(id: id3)
+        var st = stat()
+        #expect(lstat(mfFile.path, &st) == 0)
+        let modMs = Int64(st.st_mtimespec.tv_sec) * 1000 + Int64(st.st_mtimespec.tv_nsec) / 1_000_000
+        let accepted = await engine3.recordCloudFetched(
+            folderID: id3,
+            expectedRootPath: FolderSourceClassify.canonicalPath(folder3.path),
+            relPath: "late.md",
+            absPath: mfFile.path,
+            bookmark: nil,
+            sizeBytes: Int64(st.st_size),
+            modifiedMs: modMs
+        )
+        #expect(!accepted)
+        await engine3.waitForCloudReleases()
+        #expect(reader3.releasedCalls.map(\.path) == ["late.md"])
+    }
 }

@@ -1,0 +1,16 @@
+{
+  "description": "footnote when iCloud downloads switch is off",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "b07fb931e1d25e3407718b16e97ea7dda509cd6a60eaad775647d170f41be9c9",
+  "risk": "routine",
+  "auto_merge": true
+}

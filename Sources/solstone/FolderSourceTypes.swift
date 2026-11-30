@@ -27,6 +27,33 @@ enum FolderSourceWireConstants {
     static let maxWhereFroms = 16
     static let maxXattrs = 32
     static let settleDelaySeconds: TimeInterval = 2
+    /// Most cloud downloads one check runs for one folder; later checks carry on.
+    static let maxCloudDownloadsPerCheck = 16
+    /// Time one check may spend downloading cloud-only files per folder.
+    static let cloudDownloadBudgetSeconds: TimeInterval = 20
+    /// Longest wait for one file's cloud download.
+    static let cloudDownloadTimeoutSeconds: TimeInterval = 30
+    /// Pause after a failed cloud download before asking the provider again.
+    static let cloudDownloadBackoffSeconds: TimeInterval = 120
+    /// How long one failing file is set aside so it cannot stall the rest of the folder.
+    static let cloudFileRetrySeconds: TimeInterval = 1_800
+    /// Poll cadence while cloud-only files still wait to download (seconds).
+    static let cloudDownloadPollSeconds: TimeInterval = 10
+}
+
+/// Which cloud storage backend manages a folder on this Mac, if any.
+enum FolderCloudProvider: String, Codable, Equatable, Sendable {
+    case none
+    case icloud
+    case thirdPartyStorage
+}
+
+/// Why cloud downloads are currently waiting instead of starting right now.
+enum FolderCloudHoldReason: String, Codable, Equatable, Sendable {
+    case sleeping
+    case lowPower
+    case meteredNetwork
+    case offline
 }
 
 /// Owner-chosen file kinds for one configured folder. All six default on.
@@ -352,6 +379,10 @@ struct FolderPreviewSummary: Equatable, Sendable {
     var contentItems: Int = 0
     var contentBytes: Int64 = 0
     var metadataOnlyItems: Int = 0
+    /// Cloud-only files in range that could come in as content once downloaded.
+    /// Included in `totalItems`/`contentItems` only when downloads from cloud are on.
+    var cloudItems: Int = 0
+    var cloudBytes: Int64 = 0
     var earliestMs: Int64?
     var latestMs: Int64?
     var unreadable: Int = 0
@@ -467,6 +498,11 @@ struct FolderSummary: Identifiable, Equatable, Sendable {
     var cantRead: Int
     var fallbackToDetails: Int
     var pausedByMac: Bool
+    var cloudProvider: FolderCloudProvider = .none
+    var downloadsFromCloud: Bool = false
+    var cloudWaiting: Int = 0
+    var cloudWaitingBytes: Int64 = 0
+    var cloudHoldReason: FolderCloudHoldReason? = nil
 
     var isBackfilling: Bool {
         guard let total = backfillTotal, total > 0 else { return false }

@@ -19555,6 +19555,181 @@
       "locales": []
     },
     {
+      "id": "macos.folders.cloud.confirmbody.icloud",
+      "source": "cf3c6ea2de5293b1214e5a3fb4f877f5584e816e9cc82c284e7d266c6e0dd83e",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.confirmbody.storage",
+      "source": "812cba0b72cad52bd206049e3e42c6bae9905b59010e02083856561656a74840",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.confirmsize",
+      "source": "cfe45b75978704bff1a0edb5c8738a9637a92c93710f31439f8077dd42791457",
+      "contract": "68fb0a44f8054f4a4d3821122aeac00f447eaee6a65b20851adc59131f0ac506",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.confirmtitle.icloud",
+      "source": "790fc1b91e447b29d1cf5e818af5fc055aa7e98f810a091d4c4812211d6f3b39",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.confirmtitle.storage",
+      "source": "c083478dd298db0ce4a38aa77ba57893aa4a0899a7739586663691d2e70e82e9",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.downloading.icloud",
+      "source": "aef85d451035b52b34a90ff6d999923d37b1ba277fdb96a5af5bb2e41f8590af",
+      "contract": "e22d6d7545584e9888c94fe309dd2b067b8abd37839d85dba255137f1d1e2c91",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.downloading.storage",
+      "source": "8ede1f1905622ba62e66862dbbff1640a8ca902e3134692a9a8312944b690fa3",
+      "contract": "e22d6d7545584e9888c94fe309dd2b067b8abd37839d85dba255137f1d1e2c91",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.heading.icloud",
+      "source": "a4b80d72719334f8c90e4e13468f48f3b9ecde447f678a6ff7ba403899db4bda",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.heading.storage",
+      "source": "50ca3c34e6cdfc26f2938c73d36dcf2e0c431f6a5e94279e7ac7d5e1df235ca3",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.hold.lowpower",
+      "source": "fae98cae6f3533048bdfdc216e2ab6c3d18e7a1e7aeecce92cbdf6f049a89c63",
+      "contract": "e22d6d7545584e9888c94fe309dd2b067b8abd37839d85dba255137f1d1e2c91",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.hold.metered",
+      "source": "2babeef45814f29e32ff452a14f8de3341cfcd4a7c8edc7138923d46842d73a0",
+      "contract": "e22d6d7545584e9888c94fe309dd2b067b8abd37839d85dba255137f1d1e2c91",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.hold.offline",
+      "source": "56312b6e82b036135132c945a65f1319be3ecf91bf2548649abc0f2982ef619b",
+      "contract": "e22d6d7545584e9888c94fe309dd2b067b8abd37839d85dba255137f1d1e2c91",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.hold.sleeping",
+      "source": "b4b5f00f9538f1ecc6b47aa6e8f767cdbab98d15d3c002b51594447856db1bc0",
+      "contract": "e22d6d7545584e9888c94fe309dd2b067b8abd37839d85dba255137f1d1e2c91",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.offnote.icloud",
+      "source": "b07fb931e1d25e3407718b16e97ea7dda509cd6a60eaad775647d170f41be9c9",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.offnote.storage",
+      "source": "3699197e3c07c3444513503501f5e40f0af4f8387a79a8495dcd5a053d88fcf0",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.onnote.icloud",
+      "source": "70d4b7871e792abf22e2be47f19733c648b0be8485fdcaf591fb9716138b4b71",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.onnote.storage",
+      "source": "283c1a50b547bda305dc72bdcab3c467aa6d3446fe984d020e45d9745b1d12f5",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.previewoff.icloud",
+      "source": "133c90a249a2e3005c1e1ad5d48665802c7699c413658f32ee928b9d33598e49",
+      "contract": "1247dbfca42c1b020932cda40ea15c2b32f9cb59681935522bd3e03fb9bab326",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.previewoff.storage",
+      "source": "2700b391bd18ca89c9f202aad7c8f12b96c6b97f4dd2aba7243eb5aa7c30126b",
+      "contract": "1247dbfca42c1b020932cda40ea15c2b32f9cb59681935522bd3e03fb9bab326",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.previewon.icloud",
+      "source": "046e8edf02818dece755977e7ed64a22bd2afdb98e6620dff16c24bf1f059d39",
+      "contract": "1247dbfca42c1b020932cda40ea15c2b32f9cb59681935522bd3e03fb9bab326",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.previewon.storage",
+      "source": "e5cd6e99584920df935209128cf1dce776cd244a6f45347ce931bd27cf063fa6",
+      "contract": "1247dbfca42c1b020932cda40ea15c2b32f9cb59681935522bd3e03fb9bab326",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.toggle.icloud",
+      "source": "379320169c9f53d851dd1ab7f6a3bb7cecd996271e570af80272e79e0135ceeb",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.toggle.storage",
+      "source": "971e9d63956902619f16d2b4418b2f31307115b3c88b4f8cffaae7e28ef8541c",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.waitingoff.icloud",
+      "source": "ff1d68384aabfbd0527b71071b1a74dc076bc8c66eb67c72e295f2192f05b026",
+      "contract": "e22d6d7545584e9888c94fe309dd2b067b8abd37839d85dba255137f1d1e2c91",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.folders.cloud.waitingoff.storage",
+      "source": "b24187fe51b7c4400760f082373c0e39e1897a97fd946711b1a987a7ab775bc2",
+      "contract": "e22d6d7545584e9888c94fe309dd2b067b8abd37839d85dba255137f1d1e2c91",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.folders.estdays",
       "source": "ca1337f118be123c08129ccdbadc88b33dc93aed1b1f6bf4c64aee6e8b95db86",
       "contract": "e22d6d7545584e9888c94fe309dd2b067b8abd37839d85dba255137f1d1e2c91",
@@ -19682,7 +19857,7 @@
     },
     {
       "id": "macos.folders.icloudnote",
-      "source": "f0ae68d00df518fcd71d93a2ca5d55200f26dd02fa1ae5255c0a777bf4a58e77",
+      "source": "dc8c3b1716e34342b648940e57c2b3db29b198b3bcc16d34c2831fb147ec4b88",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": []

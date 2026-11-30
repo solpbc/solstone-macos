@@ -1,0 +1,16 @@
+{
+  "description": "iCloud downloads section heading",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "a4b80d72719334f8c90e4e13468f48f3b9ecde447f678a6ff7ba403899db4bda",
+  "risk": "routine",
+  "auto_merge": true
+}

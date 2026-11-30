@@ -145,6 +145,66 @@ enum FolderSourceCopy {
     static func fallback(_ count: Int) -> String? {
         count > 0 ? MacStrings.macos_folders_fallback(count) : nil
     }
+    static func cloudHeading(for provider: FolderCloudProvider) -> String {
+        provider == .icloud
+            ? MacStrings.macos_folders_cloud_heading_icloud()
+            : MacStrings.macos_folders_cloud_heading_storage()
+    }
+    static func cloudToggle(for provider: FolderCloudProvider) -> String {
+        provider == .icloud
+            ? MacStrings.macos_folders_cloud_toggle_icloud()
+            : MacStrings.macos_folders_cloud_toggle_storage()
+    }
+    static func cloudPreviewLine(count: Int, bytes: Int64, on: Bool, provider: FolderCloudProvider) -> String {
+        let size = FolderSourceClassify.formatBytes(bytes)
+        switch (provider == .icloud, on) {
+        case (true, true): return MacStrings.macos_folders_cloud_previewon_icloud(count, size)
+        case (true, false): return MacStrings.macos_folders_cloud_previewoff_icloud(count, size)
+        case (false, true): return MacStrings.macos_folders_cloud_previewon_storage(count, size)
+        case (false, false): return MacStrings.macos_folders_cloud_previewoff_storage(count, size)
+        }
+    }
+    static func cloudWaitingOff(count: Int, provider: FolderCloudProvider) -> String {
+        provider == .icloud
+            ? MacStrings.macos_folders_cloud_waitingoff_icloud(count)
+            : MacStrings.macos_folders_cloud_waitingoff_storage(count)
+    }
+    static func cloudDownloading(count: Int, provider: FolderCloudProvider) -> String {
+        provider == .icloud
+            ? MacStrings.macos_folders_cloud_downloading_icloud(count)
+            : MacStrings.macos_folders_cloud_downloading_storage(count)
+    }
+    static func cloudHoldStatus(count: Int, reason: FolderCloudHoldReason) -> String {
+        switch reason {
+        case .lowPower: return MacStrings.macos_folders_cloud_hold_lowpower(count)
+        case .meteredNetwork: return MacStrings.macos_folders_cloud_hold_metered(count)
+        case .offline: return MacStrings.macos_folders_cloud_hold_offline(count)
+        case .sleeping: return MacStrings.macos_folders_cloud_hold_sleeping(count)
+        }
+    }
+    static func cloudOffNote(for provider: FolderCloudProvider) -> String {
+        provider == .icloud
+            ? MacStrings.macos_folders_cloud_offnote_icloud()
+            : MacStrings.macos_folders_cloud_offnote_storage()
+    }
+    static func cloudOnNote(for provider: FolderCloudProvider) -> String {
+        provider == .icloud
+            ? MacStrings.macos_folders_cloud_onnote_icloud()
+            : MacStrings.macos_folders_cloud_onnote_storage()
+    }
+    static func cloudConfirmTitle(for provider: FolderCloudProvider) -> String {
+        provider == .icloud
+            ? MacStrings.macos_folders_cloud_confirmtitle_icloud()
+            : MacStrings.macos_folders_cloud_confirmtitle_storage()
+    }
+    static func cloudConfirmBody(for provider: FolderCloudProvider, bytes: Int64) -> String {
+        let base = provider == .icloud
+            ? MacStrings.macos_folders_cloud_confirmbody_icloud()
+            : MacStrings.macos_folders_cloud_confirmbody_storage()
+        guard bytes > 0 else { return base }
+        let sizeLine = MacStrings.macos_folders_cloud_confirmsize(FolderSourceClassify.formatBytes(bytes))
+        return "\(base)\n\n\(sizeLine)"
+    }
     static func itemCount(_ count: Int) -> String {
         let formatter = NumberFormatter()
         formatter.numberStyle = .decimal

@@ -1,9 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+import AppKit
 import Darwin
 import Foundation
+import JournalMarkKit
+import SetupChrome
 import SPLTunnel
+import SwiftUI
 import Testing
 @testable import solstone
 
@@ -411,5 +415,375 @@ struct FolderSourceLiveE2ETests {
             let data = try encoder.encode(report)
             try data.write(to: URL(fileURLWithPath: reportPath))
         }
+    }
+}
+
+/// Live hardware E2E test for cloud-only iCloud Drive files over a real SPL mTLS tunnel.
+/// Runs only when `SOLSTONE_LIVE_CLOUD_E2E_PAIR_LINK` and `SOLSTONE_LIVE_CLOUD_E2E_ICLOUD_DIR` are set;
+/// skipped in routine `make ci`.
+@Suite(
+    "NativeIntegration cloud folder live E2E",
+    .serialized,
+    .enabled(
+        if: ProcessInfo.processInfo.environment["SOLSTONE_LIVE_CLOUD_E2E_PAIR_LINK"] != nil
+            && ProcessInfo.processInfo.environment["SOLSTONE_LIVE_CLOUD_E2E_ICLOUD_DIR"] != nil,
+        "set SOLSTONE_LIVE_CLOUD_E2E_PAIR_LINK and SOLSTONE_LIVE_CLOUD_E2E_ICLOUD_DIR to run live cloud folder E2E"
+    )
+)
+@MainActor
+struct FolderSourceCloudLiveE2ETests {
+    private struct CloudReport: Codable {
+        var cloudProvider: String
+        var datalessBefore: [String: Bool]
+        var previewOffCloudItems: Int
+        var previewOffTotalItems: Int
+        var previewOffMetadataOnlyItems: Int
+        var datalessAfterOffTick: [String: Bool]
+        var cloudWaitingAfterOffTick: Int
+        var deliveredAfterOffTick: Int
+        var datalessAfterOnTickAndRelease: [String: Bool]
+        var cloudWaitingAfterOnTick: Int
+        var deliveredAfterOnTick: Int
+        var segmentsOnDayCount: Int
+        var noRemovedAfterEviction: Bool
+    }
+
+    @Test func evictedICloudDriveFolderOffNoDownloadOnDownloadDeliverEvict() async throws {
+        let env = ProcessInfo.processInfo.environment
+        let pairLink = try #require(env["SOLSTONE_LIVE_CLOUD_E2E_PAIR_LINK"])
+        let iCloudDir = try #require(env["SOLSTONE_LIVE_CLOUD_E2E_ICLOUD_DIR"])
+        let reportPath = env["SOLSTONE_LIVE_CLOUD_E2E_REPORT"]
+
+        let stateDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("solstone-cloud-live-e2e-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: stateDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: stateDir) }
+
+        let probeNames = ["note.md", "doc.pdf", "sub/inner.md", "data.bin", "doc.rtfd"]
+        func snapshotDataless() -> [String: Bool] {
+            var out: [String: Bool] = [:]
+            for rel in probeNames {
+                let abs = (iCloudDir as NSString).appendingPathComponent(rel)
+                var st = stat()
+                if lstat(abs, &st) == 0 {
+                    out[rel] = FolderSyncFile.isDataless(flags: st.st_flags)
+                }
+            }
+            return out
+        }
+
+        let datalessBefore = snapshotDataless()
+        for rel in probeNames {
+            #expect(datalessBefore[rel] == true, "expected \(rel) to start SF_DATALESS")
+        }
+
+        let pairURL = try PairURL(string: pairLink)
+        let unreachableRelay = try #require(URL(string: "https://127.0.0.1:1"))
+        let pairing = try await PairClient(clientInfo: SPLRuntime.clientInfo).pair(
+            pairURL: pairURL,
+            deviceLabel: "mac-cloud-folder-e2e",
+            relayEndpoint: unreachableRelay
+        )
+        let tunnelTransport = SPLTunnelTransport()
+        let connection = try await tunnelTransport.connect(
+            pairing: pairing,
+            candidates: TransportEndpoint.candidates(for: pairing)
+        )
+        defer {
+            Task { await tunnelTransport.disconnect() }
+        }
+        let serverURL = "http://127.0.0.1:\(connection.localPort)"
+
+        let client = UploadClient()
+        let liveTransport = FolderLiveTransport(journal: client)
+        let reader = FolderSourceMacReader()
+        let tz = TimeZone.current
+        let nowDate = Date()
+        let engine = FolderSourceEngine(
+            directory: stateDir.appendingPathComponent("folders", isDirectory: true),
+            reader: reader,
+            timeZone: { tz }
+        )
+        let source = FolderSource(
+            engine: engine,
+            reader: reader,
+            transport: liveTransport,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { serverURL },
+            cloudFetchHoldReason: { nil },
+            now: { nowDate },
+            runsLoop: false
+        )
+
+        // 1. Add evicted iCloud folder: default off, preview counts cloud-only separately, zero downloads.
+        let url = URL(fileURLWithPath: iCloudDir, isDirectory: true)
+        guard case .added(let id) = await source.pickFolder(url: url) else {
+            Issue.record("failed to pick iCloud fixture dir")
+            return
+        }
+        await source.selectSpan(id: id, span: .allOfIt)
+
+        let previewSnap = try #require(source.snapshot.folders.first(where: { $0.id == id }))
+        #expect(previewSnap.cloudProvider == .icloud)
+        #expect(!previewSnap.downloadsFromCloud)
+        #expect(previewSnap.preview.cloudItems == 3)
+        #expect(previewSnap.preview.metadataOnlyItems == 1)
+        #expect(previewSnap.preview.contentItems == 0)
+
+        // 2. Confirm with downloads off -> tick delivers details-only `data.bin` without hydrating anything.
+        await source.confirmFolder(id: id)
+        await source.tick()
+        await source.waitForCloudReleases()
+
+        let datalessAfterOff = snapshotDataless()
+        for rel in probeNames {
+            #expect(datalessAfterOff[rel] == true, "expected \(rel) to stay SF_DATALESS while toggle is off")
+        }
+        let snapOff = try #require(source.snapshot.folders.first(where: { $0.id == id }))
+        #expect(snapOff.cloudWaiting == 3)
+        #expect(snapOff.deliveredTotal == 1)
+
+        // 3. Turn downloads on -> tick downloads ONLY note.md, doc.pdf, sub/inner.md, delivers, and evicts them!
+        await source.setDownloadsFromCloud(id: id, on: true)
+        await source.tick()
+        await source.waitForCloudReleases()
+
+        // Allow iCloud's eviction flag to settle briefly if needed.
+        var datalessAfterOn = snapshotDataless()
+        for _ in 0..<20 {
+            if datalessAfterOn["note.md"] == true
+                && datalessAfterOn["doc.pdf"] == true
+                && datalessAfterOn["sub/inner.md"] == true {
+                break
+            }
+            try await Task.sleep(for: .milliseconds(250))
+            datalessAfterOn = snapshotDataless()
+        }
+
+        let snapOn = try #require(source.snapshot.folders.first(where: { $0.id == id }))
+        #expect(snapOn.cloudWaiting == 0)
+        #expect(snapOn.deliveredTotal == 4)
+        for rel in probeNames {
+            #expect(datalessAfterOn[rel] == true, "expected \(rel) to be SF_DATALESS after delivery+release")
+        }
+
+        // 4. Subsequent tick sees evicted files with zero removals and zero re-deliveries.
+        await source.tick()
+        let snapAfterRecheck = try #require(source.snapshot.folders.first(where: { $0.id == id }))
+        let noRemoved = snapAfterRecheck.deliveredTotal == snapOn.deliveredTotal && snapAfterRecheck.waiting == 0
+        #expect(noRemoved)
+
+        // Check real segments in the isolated journal using the actual mtime day of note.md.
+        var noteSt = stat()
+        let noteAbs = (iCloudDir as NSString).appendingPathComponent("note.md")
+        let segEpoch: Int64 = (lstat(noteAbs, &noteSt) == 0) ? Int64(noteSt.st_mtimespec.tv_sec) : (Int64(nowDate.timeIntervalSince1970) - 3600)
+        let stamp = ObsidianStamp(epochSeconds: segEpoch, timeZone: tz)
+        let segDay = try await client.getSegmentsDay(serverURL: serverURL, day: stamp.window.day, source: FolderSourceWireConstants.source)
+        #expect(segDay.total >= 1)
+
+        let report = CloudReport(
+            cloudProvider: previewSnap.cloudProvider.rawValue,
+            datalessBefore: datalessBefore,
+            previewOffCloudItems: previewSnap.preview.cloudItems,
+            previewOffTotalItems: previewSnap.preview.totalItems,
+            previewOffMetadataOnlyItems: previewSnap.preview.metadataOnlyItems,
+            datalessAfterOffTick: datalessAfterOff,
+            cloudWaitingAfterOffTick: snapOff.cloudWaiting,
+            deliveredAfterOffTick: snapOff.deliveredTotal,
+            datalessAfterOnTickAndRelease: datalessAfterOn,
+            cloudWaitingAfterOnTick: snapOn.cloudWaiting,
+            deliveredAfterOnTick: snapOn.deliveredTotal,
+            segmentsOnDayCount: segDay.total,
+            noRemovedAfterEviction: noRemoved
+        )
+        if let reportPath {
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+            let data = try encoder.encode(report)
+            try data.write(to: URL(fileURLWithPath: reportPath))
+        }
+    }
+}
+
+/// Renders real SwiftUI `FolderSourcePaneView` cloud states to PNGs when `SOLSTONE_CLOUD_SNAPSHOT_DIR` is set.
+@Suite(
+    "NativeIntegration cloud folder UI snapshots",
+    .serialized,
+    .enabled(
+        if: ProcessInfo.processInfo.environment["SOLSTONE_CLOUD_SNAPSHOT_DIR"] != nil,
+        "set SOLSTONE_CLOUD_SNAPSHOT_DIR to render cloud folder UI screenshots"
+    )
+)
+@MainActor
+struct FolderCloudUISnapshotTests {
+    @Test func renderCloudFolderUIStates() throws {
+        let outDir = try #require(ProcessInfo.processInfo.environment["SOLSTONE_CLOUD_SNAPSHOT_DIR"])
+        let dirURL = URL(fileURLWithPath: outDir, isDirectory: true)
+        try FileManager.default.createDirectory(at: dirURL, withIntermediateDirectories: true)
+
+        _ = NSApplication.shared
+        JournalMarkFont.register()
+
+        func renderView<V: View>(_ view: V, size: CGSize, name: String, dark: Bool = false) throws {
+            let framed = view
+                .frame(width: size.width, alignment: .topLeading)
+                .padding(20)
+                .background(Color(nsColor: .windowBackgroundColor))
+                .tint(SetupChromeColor.solOrange)
+                .environment(\.colorScheme, dark ? .dark : .light)
+            let host = NSHostingView(rootView: framed)
+            host.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
+            host.frame = NSRect(origin: .zero, size: size)
+            host.layoutSubtreeIfNeeded()
+            let fit = host.fittingSize
+            let renderSize = CGSize(width: size.width, height: max(size.height, fit.height + 24))
+            host.frame = NSRect(origin: .zero, size: renderSize)
+            host.layoutSubtreeIfNeeded()
+            let rep = try #require(host.bitmapImageRepForCachingDisplay(in: host.bounds))
+            host.cacheDisplay(in: host.bounds, to: rep)
+            let png = try #require(rep.representation(using: .png, properties: [:]))
+            try png.write(to: dirURL.appendingPathComponent("\(name).png"))
+            #expect(png.count > 10_000)
+        }
+
+        func makePane(folder: FolderSummary) -> some View {
+            let appState = AppState(
+                config: AppConfig(),
+                nativeSetupEnabled: false,
+                automaticObservationPipelineEnabled: false
+            )
+            let snap = FoldersSnapshot.compose(
+                folders: [folder],
+                paired: true,
+                ownerPaused: false,
+                journalNeedsUpdate: false,
+                facets: [],
+                facetsState: .ready,
+                busy: false
+            )
+            return FolderSourcePaneView(
+                appState: appState,
+                header: { title in
+                    AnyView(
+                        HStack(spacing: 8) {
+                            Image(systemName: DeckSource.folders.systemImage)
+                                .foregroundStyle(SetupChromeColor.solOrange)
+                            Text(title).font(DeckStyle.name(18))
+                        }
+                    )
+                },
+                initialSelectedFolderID: folder.id,
+                overrideSnapshot: snap
+            )
+        }
+
+        let now = Date()
+        let basePreviewOff = FolderPreviewSummary(
+            span: .last30Days,
+            totalItems: 2,
+            contentItems: 1,
+            contentBytes: 18_400,
+            metadataOnlyItems: 1,
+            cloudItems: 3,
+            cloudBytes: 4_404_019,
+            earliestMs: Int64(now.addingTimeInterval(-14 * 86_400).timeIntervalSince1970 * 1000),
+            latestMs: Int64(now.timeIntervalSince1970 * 1000)
+        )
+        let setupOff = FolderSummary(
+            id: "icloud-docs",
+            name: "Documents",
+            path: "/Users/example/Documents",
+            displayPath: "~/Documents",
+            mode: .settingUp,
+            state: .settingUp,
+            attention: nil,
+            kinds: .allOn,
+            facet: nil,
+            span: .last30Days,
+            returning: false,
+            widening: false,
+            overlap: nil,
+            preview: basePreviewOff,
+            backfillDone: 0,
+            backfillTotal: nil,
+            waiting: 0,
+            deliveredTotal: 0,
+            lastAddedAt: nil,
+            lastCheckedAt: nil,
+            cantRead: 0,
+            fallbackToDetails: 0,
+            pausedByMac: false,
+            cloudProvider: .icloud,
+            downloadsFromCloud: false,
+            cloudWaiting: 0,
+            cloudWaitingBytes: 0,
+            cloudHoldReason: nil
+        )
+        try renderView(makePane(folder: setupOff), size: CGSize(width: 560, height: 820), name: "01-icloud-setup-off-light")
+        try renderView(makePane(folder: setupOff), size: CGSize(width: 560, height: 820), name: "02-icloud-setup-off-dark", dark: true)
+
+        var setupOn = setupOff
+        setupOn.downloadsFromCloud = true
+        setupOn.preview.totalItems = 5
+        setupOn.preview.contentItems = 4
+        setupOn.preview.contentBytes = 18_400 + 4_404_019
+        try renderView(makePane(folder: setupOn), size: CGSize(width: 560, height: 820), name: "03-icloud-setup-on-light")
+
+        var steadyOff = setupOff
+        steadyOff.mode = .on
+        steadyOff.state = .on
+        steadyOff.preview = FolderPreviewSummary(span: .last30Days)
+        steadyOff.deliveredTotal = 2
+        steadyOff.lastCheckedAt = now.addingTimeInterval(-30)
+        steadyOff.cloudWaiting = 3
+        steadyOff.cloudWaitingBytes = 4_404_019
+        try renderView(makePane(folder: steadyOff), size: CGSize(width: 560, height: 740), name: "04-icloud-steady-off-light")
+
+        var steadyHeld = steadyOff
+        steadyHeld.downloadsFromCloud = true
+        steadyHeld.cloudHoldReason = .lowPower
+        try renderView(makePane(folder: steadyHeld), size: CGSize(width: 560, height: 740), name: "05-icloud-steady-lowpower-light")
+
+        var dropboxOn = steadyOff
+        dropboxOn.id = "dropbox-work"
+        dropboxOn.name = "Dropbox"
+        dropboxOn.path = "/Users/example/Library/CloudStorage/Dropbox"
+        dropboxOn.displayPath = "~/Library/CloudStorage/Dropbox"
+        dropboxOn.cloudProvider = .thirdPartyStorage
+        dropboxOn.downloadsFromCloud = true
+        dropboxOn.cloudHoldReason = nil
+        try renderView(makePane(folder: dropboxOn), size: CGSize(width: 560, height: 740), name: "06-cloud-storage-on-light")
+
+        // Render the exact confirmation sheet copy for both iCloud Drive and third-party storage.
+        func confirmCard(provider: FolderCloudProvider, bytes: Int64) -> some View {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(FolderSourceCopy.cloudConfirmTitle(for: provider))
+                    .font(.headline)
+                Text(FolderSourceCopy.cloudConfirmBody(for: provider, bytes: bytes))
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: 8) {
+                    Spacer()
+                    Button(FolderSourceCopy.cancel) {}
+                    Button(FolderSourceCopy.cloudToggle(for: provider)) {}
+                        .buttonStyle(.borderedProminent)
+                        .tint(SetupChromeColor.solOrange)
+                }
+            }
+            .padding(16)
+            .background(RoundedRectangle(cornerRadius: 12).fill(Color(nsColor: .windowBackgroundColor)))
+            .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.primary.opacity(0.12), lineWidth: 1))
+        }
+        try renderView(
+            VStack(spacing: 16) {
+                confirmCard(provider: .icloud, bytes: 4_404_019)
+                confirmCard(provider: .thirdPartyStorage, bytes: 12_897_484)
+            },
+            size: CGSize(width: 480, height: 420),
+            name: "07-cloud-confirm-dialogs-light"
+        )
     }
 }

@@ -1,0 +1,16 @@
+{
+  "description": "switch label to download cloud-storage-only files",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "971e9d63956902619f16d2b4418b2f31307115b3c88b4f8cffaae7e28ef8541c",
+  "risk": "routine",
+  "auto_merge": true
+}

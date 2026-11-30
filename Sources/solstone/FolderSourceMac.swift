@@ -7,8 +7,9 @@ import CoreServices
 import CryptoKit
 import Darwin
 import Foundation
+import Network
 
-/// One local regular file discovered during a non-hydrating recursive folder walk.
+/// One regular file discovered during a non-hydrating recursive folder walk.
 struct FolderScannedFile: Equatable, Sendable {
     var relativePath: String
     var absolutePath: String
@@ -19,6 +20,9 @@ struct FolderScannedFile: Equatable, Sendable {
     var device: UInt64
     var inode: UInt64
     var isSymlink: Bool
+    /// True when the file's bytes are only in cloud storage (`SF_DATALESS`):
+    /// name, size and dates are real, and nothing may read bytes without downloading first.
+    var isPlaceholder: Bool = false
 }
 
 /// Output of one non-hydrating recursive folder walk.
@@ -31,15 +35,19 @@ struct FolderWalkResult: Equatable, Sendable {
     }
 
     var status: RootStatus = .ok
-    /// True only when every non-dataless subdirectory was enumerated completely.
+    /// True only when every non-package subdirectory was enumerated completely.
     var complete: Bool = true
     var files: [FolderScannedFile] = []
-    /// Relative paths of dataless iCloud files, legacy `.icloud` stubs, or in-progress downloads.
+    /// Relative paths of legacy `.icloud` stubs or in-progress downloads.
     /// Tracked entries matching these paths must not be treated as deleted.
     var deferredPaths: Set<String> = []
-    /// Relative directory prefixes (without trailing slash) that were unreadable or dataless.
+    /// Relative directory prefixes (without trailing slash) that were unreadable or failed to list.
     /// Tracked entries under these prefixes must not be treated as deleted.
     var unreachablePrefixes: [String] = []
+    /// Relative directory prefixes (without trailing slash) skipped because macOS treats them as
+    /// atomic document/app packages (e.g. `.pages`, `.key`, `.rtfd`). Previously tracked internal
+    /// parts under these prefixes are retired locally without emitting journal removals.
+    var packagePrefixes: [String] = []
     var unreadableDirs: Int = 0
 }
 
@@ -58,19 +66,39 @@ struct FolderFileProbe: Equatable, Sendable {
     var isDataless: Bool
 }
 
+/// Result of requesting one cloud-only file's bytes from its provider.
+enum FolderCloudFetchResult: Equatable, Sendable {
+    /// File was cloud-only and this app downloaded its bytes locally.
+    /// Carries the post-download size and mtime so callers can release it safely if the folder changes mid-flight.
+    case downloaded(sizeBytes: Int64, modifiedMs: Int64)
+    /// File was already local before this app requested it; do not evict it later.
+    case alreadyLocal
+    /// Download failed, timed out, or the file was no longer eligible.
+    case failed
+}
+
 /// Protocol abstracting macOS filesystem, metadata, image conversion, and access checks for tests.
 protocol FolderSystemReading: Sendable {
     func homePath() -> String
     func checkFolderAccess(path: String) -> FolderWalkResult.RootStatus
     func isThirdPartyStoragePath(_ path: String) -> Bool
+    func cloudProvider(for path: String) -> FolderCloudProvider
     func walk(rootPath: String, bookmark: Data?) -> FolderWalkResult
     func probeFile(path: String, rootPath: String, bookmark: Data?) -> FolderFileProbe?
     func readMetadata(path: String, canonicalRoot: String, isImage: Bool) -> (isScreenshot: Bool, platform: FolderPlatformMetadata?)
     func readAndHash(path: String, canonicalRoot: String, expectedDevice: UInt64?, expectedInode: UInt64?, maxInlineBytes: Int?) -> FolderFileReadResult?
     func stageFile(sourcePath: String, canonicalRoot: String, destinationURL: URL, expectedSHA256: String?, convertToPNG: Bool, maxImagePixels: Int64, maxBytes: Int64) -> FolderStagedFileResult
+    /// Download one cloud-only file so its bytes are local. Blocks until local, failed, or `timeout` elapses.
+    func fetchFromCloud(path: String, rootPath: String, bookmark: Data?, timeout: TimeInterval) -> FolderCloudFetchResult
+    /// Remove the local copy of an iCloud file this app downloaded, only if unchanged since it was read.
+    func releaseCloudDownload(path: String, rootPath: String, bookmark: Data?, sizeBytes: Int64, modifiedMs: Int64)
 }
 
 extension FolderSystemReading {
+    func cloudProvider(for path: String) -> FolderCloudProvider {
+        isThirdPartyStoragePath(path) ? .thirdPartyStorage : .none
+    }
+
     func probeFile(path: String, rootPath: String, bookmark: Data?) -> FolderFileProbe? {
         guard let p = FolderSyncFile.probe(path: path) else { return nil }
         return FolderFileProbe(
@@ -79,6 +107,12 @@ extension FolderSystemReading {
             isDataless: p.isDataless
         )
     }
+
+    func fetchFromCloud(path: String, rootPath: String, bookmark: Data?, timeout: TimeInterval) -> FolderCloudFetchResult {
+        .failed
+    }
+
+    func releaseCloudDownload(path: String, rootPath: String, bookmark: Data?, sizeBytes: Int64, modifiedMs: Int64) {}
 }
 
 enum FolderStagedFileResult: Equatable, Sendable {
@@ -107,9 +141,7 @@ struct FolderSourceMacReader: FolderSystemReading {
         let url = URL(fileURLWithPath: path, isDirectory: true)
         let listing = FolderSyncFiles.withAccess(to: url) {
             FolderSyncFiles.withoutMaterialization {
-                let status = FolderSyncFiles.directoryStatus(path)
-                guard status == .complete else { return status }
-                return FolderSyncFiles.canList(path) ? .complete : .denied
+                Self.canListDirectory(path)
             } ?? .failed
         }
         switch listing {
@@ -122,9 +154,31 @@ struct FolderSourceMacReader: FolderSystemReading {
 
     func isThirdPartyStoragePath(_ path: String) -> Bool {
         let expanded = (path as NSString).expandingTildeInPath
+        let canonical = FolderSourceClassify.canonicalPath(expanded)
         let home = homePath()
         let cloudStorage = home + "/Library/CloudStorage/"
-        return expanded.hasPrefix(cloudStorage) || expanded == home + "/Library/CloudStorage"
+        let cloudStorageRoot = home + "/Library/CloudStorage"
+        return expanded.hasPrefix(cloudStorage)
+            || expanded == cloudStorageRoot
+            || canonical.hasPrefix(cloudStorage)
+            || canonical == cloudStorageRoot
+    }
+
+    func cloudProvider(for path: String) -> FolderCloudProvider {
+        if isThirdPartyStoragePath(path) {
+            return .thirdPartyStorage
+        }
+        let expanded = (path as NSString).expandingTildeInPath
+        let canonical = FolderSourceClassify.canonicalPath(expanded)
+        let home = homePath()
+        let mobileDocs = home + "/Library/Mobile Documents/"
+        if expanded.hasPrefix(mobileDocs) || canonical.hasPrefix(mobileDocs) {
+            return .icloud
+        }
+        let isUbiq = FolderSyncFiles.withoutMaterialization {
+            FileManager.default.isUbiquitousItem(at: URL(fileURLWithPath: canonical, isDirectory: true))
+        } ?? false
+        return isUbiq ? .icloud : .none
     }
 
     func walk(rootPath: String, bookmark: Data?) -> FolderWalkResult {
@@ -138,33 +192,41 @@ struct FolderSourceMacReader: FolderSystemReading {
     }
 
     private static func walkUnlocked(rootPath: String) -> FolderWalkResult {
-        let rootStatus = FolderSyncFiles.directoryStatus(rootPath)
-        switch rootStatus {
-        case .complete:
-            break
-        case .missing:
-            return FolderWalkResult(status: .missing, complete: false)
-        case .denied:
-            return FolderWalkResult(status: .accessOff, complete: false)
-        case .deferred, .failed:
-            return FolderWalkResult(status: .unreadable, complete: false)
-        }
-
-        guard let canonicalRoot = FolderSourceClassify.realpathString(rootPath) else {
-            return FolderWalkResult(status: .unreadable, complete: false)
-        }
-
         var rootStat = stat()
-        guard stat(canonicalRoot, &rootStat) == 0 else {
+        guard stat(rootPath, &rootStat) == 0 else {
+            let status: FolderWalkResult.RootStatus
+            switch errno {
+            case ENOENT: status = .missing
+            case EPERM, EACCES: status = .accessOff
+            default: status = .unreadable
+            }
+            return FolderWalkResult(status: status, complete: false)
+        }
+        guard (rootStat.st_mode & S_IFMT) == S_IFDIR else {
+            return FolderWalkResult(status: .unreadable, complete: false)
+        }
+
+        let canonicalRoot: String
+        if let resolved = FolderSourceClassify.realpathString(rootPath) {
+            canonicalRoot = resolved
+        } else if FolderSyncFile.isDataless(flags: rootStat.st_flags),
+                  let resolved = Self.withMaterialization(true, { FolderSourceClassify.realpathString(rootPath) }) ?? nil {
+            canonicalRoot = resolved
+        } else {
+            return FolderWalkResult(status: .unreadable, complete: false)
+        }
+
+        var canonicalStat = stat()
+        guard stat(canonicalRoot, &canonicalStat) == 0 else {
             return FolderWalkResult(status: errno == ENOENT ? .missing : (errno == EPERM || errno == EACCES ? .accessOff : .unreadable), complete: false)
         }
 
         var result = FolderWalkResult(status: .ok, complete: true)
-        var visitedDirs: Set<DirIdentity> = [DirIdentity(dev: rootStat.st_dev, ino: rootStat.st_ino)]
+        var visitedDirs: Set<DirIdentity> = [DirIdentity(dev: canonicalStat.st_dev, ino: canonicalStat.st_ino)]
 
         func descend(dirPath: String, relPrefix: String) {
             var children: [FolderSyncFile] = []
-            let listing = FolderSyncFiles.list(dirPath) { entry in
+            let listing = Self.listDirectory(dirPath) { entry in
                 children.append(entry)
             }
             switch listing {
@@ -224,39 +286,47 @@ struct FolderSourceMacReader: FolderSystemReading {
                 let mode = entry.info.st_mode & S_IFMT
 
                 if mode == S_IFLNK {
-                    guard FolderSourceClassify.symlinkStaysInside(canonicalRoot: canonicalRoot, entryPath: entry.path) else {
+                    guard let resolved = FolderSourceClassify.realpathString(entry.path),
+                          resolved == canonicalRoot || resolved.hasPrefix(canonicalRoot + "/") else {
                         continue
                     }
                     var targetInfo = stat()
-                    guard stat(entry.path, &targetInfo) == 0 else { continue }
-                    if FolderSyncFile.isDataless(flags: targetInfo.st_flags) {
-                        result.deferredPaths.insert(relPath)
-                        continue
-                    }
+                    guard lstat(resolved, &targetInfo) == 0 else { continue }
+                    // Check target type before the dataless flag so dataless dirs are walked
+                    // and dataless files are returned as placeholders.
                     let targetMode = targetInfo.st_mode & S_IFMT
                     if targetMode == S_IFDIR {
+                        if Self.isPackageDirectory(resolved) {
+                            result.packagePrefixes.append(relPath)
+                            continue
+                        }
                         let identity = DirIdentity(dev: targetInfo.st_dev, ino: targetInfo.st_ino)
                         if visitedDirs.insert(identity).inserted {
-                            descend(dirPath: entry.path, relPrefix: relPath)
+                            descend(dirPath: resolved, relPrefix: relPath)
                         }
                     } else if targetMode == S_IFREG {
                         guard FolderSourceClassify.isValidRelativePath(relPath) else { continue }
                         result.files.append(makeScannedFile(
                             relPath: relPath,
-                            absPath: entry.path,
+                            absPath: resolved,
                             info: targetInfo,
-                            isSymlink: true
+                            isSymlink: true,
+                            isPlaceholder: FolderSyncFile.isDataless(flags: targetInfo.st_flags)
                         ))
                     }
                     continue
                 }
 
                 if entry.isDirectory {
-                    if entry.isDataless {
-                        result.complete = false
-                        result.unreachablePrefixes.append(relPath)
+                    // Packages (Pages, Keynote, Numbers, RTFD, app bundles) are single documents to
+                    // the owner, not folders of parts. Checking `.isPackageKey` does not materialize.
+                    if Self.isPackageDirectory(entry.path) {
+                        result.packagePrefixes.append(relPath)
                         continue
                     }
+                    // Type before dataless: a cloud subfolder not yet listed on this Mac is dataless
+                    // too, and `listDirectory` lists its names in a scoped materialization window
+                    // without downloading any regular file contents.
                     let identity = DirIdentity(dev: entry.info.st_dev, ino: entry.info.st_ino)
                     if visitedDirs.insert(identity).inserted {
                         descend(dirPath: entry.path, relPrefix: relPath)
@@ -265,17 +335,14 @@ struct FolderSourceMacReader: FolderSystemReading {
                 }
 
                 if entry.isRegular {
-                    // Never read xattrs, Spotlight metadata, or bytes for an evicted iCloud file.
-                    if entry.isDataless {
-                        result.deferredPaths.insert(relPath)
-                        continue
-                    }
                     guard FolderSourceClassify.isValidRelativePath(relPath) else { continue }
+                    // Dataless files are returned with their real metadata and never opened here.
                     result.files.append(makeScannedFile(
                         relPath: relPath,
                         absPath: entry.path,
                         info: entry.info,
-                        isSymlink: false
+                        isSymlink: false,
+                        isPlaceholder: entry.isDataless
                     ))
                 }
             }
@@ -285,13 +352,123 @@ struct FolderSourceMacReader: FolderSystemReading {
         return result
     }
 
+    private static func isPackageDirectory(_ path: String) -> Bool {
+        let url = URL(fileURLWithPath: path, isDirectory: true)
+        return (try? url.resourceValues(forKeys: [.isPackageKey]))?.isPackage == true
+    }
+
+    private static func canListDirectory(_ path: String) -> FolderSyncFiles.Listing {
+        var info = stat()
+        guard stat(path, &info) == 0 else { return classifyErrno(errno) }
+        guard (info.st_mode & S_IFMT) == S_IFDIR else { return .failed }
+        let unlisted = FolderSyncFile.isDataless(flags: info.st_flags)
+        let openCheck: () -> FolderSyncFiles.Listing = {
+            guard let handle = opendir(path) else { return classifyErrno(errno) }
+            closedir(handle)
+            return .complete
+        }
+        if unlisted {
+            return withMaterialization(true, openCheck) ?? .failed
+        }
+        return openCheck()
+    }
+
+    /// List one canonicalized directory level without ever materializing regular file contents.
+    /// Opens with `O_NOFOLLOW_ANY` so a symlink swapped between `lstat` and open cannot escape the
+    /// folder root while materialization is temporarily enabled for a dataless directory.
+    private static func listDirectory(_ path: String, visit: (FolderSyncFile) -> Void) -> FolderSyncFiles.Listing {
+        var info = stat()
+        guard lstat(path, &info) == 0 else { return classifyErrno(errno) }
+        guard (info.st_mode & S_IFMT) == S_IFDIR else { return .failed }
+        let unlisted = FolderSyncFile.isDataless(flags: info.st_flags)
+
+        let readNames: () -> (FolderSyncFiles.Listing, [String]) = {
+            let fd = open(path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW_ANY | O_CLOEXEC)
+            guard fd >= 0 else { return (classifyErrno(errno), []) }
+            var openedInfo = stat()
+            guard fstat(fd, &openedInfo) == 0, (openedInfo.st_mode & S_IFMT) == S_IFDIR else {
+                let err = errno
+                close(fd)
+                return (classifyErrno(err), [])
+            }
+            guard let handle = fdopendir(fd) else {
+                let err = errno
+                close(fd)
+                return (classifyErrno(err), [])
+            }
+            defer { closedir(handle) }
+            var names: [String] = []
+            while true {
+                errno = 0
+                guard let entry = readdir(handle) else {
+                    return (errno == 0 ? .complete : classifyErrno(errno), names)
+                }
+                guard let name = direntName(entry), name != ".", name != ".." else { continue }
+                names.append(name)
+            }
+        }
+
+        let (dirStatus, names): (FolderSyncFiles.Listing, [String])
+        if unlisted {
+            guard let listed = withMaterialization(true, readNames) else { return .failed }
+            (dirStatus, names) = listed
+        } else {
+            (dirStatus, names) = readNames()
+        }
+        guard dirStatus == .complete else { return dirStatus }
+
+        var result: FolderSyncFiles.Listing = .complete
+        for name in names {
+            let child = path + "/" + name
+            var childInfo = stat()
+            guard lstat(child, &childInfo) == 0 else {
+                if errno != ENOENT { result = .failed }
+                continue
+            }
+            visit(FolderSyncFile(path: child, name: name, info: childInfo))
+        }
+        return result
+    }
+
+    private static func withMaterialization<T>(_ on: Bool, _ work: () -> T) -> T? {
+        let type = IOPOL_TYPE_VFS_MATERIALIZE_DATALESS_FILES
+        let scope = IOPOL_SCOPE_THREAD
+        let previous = getiopolicy_np(type, scope)
+        let wanted = on ? IOPOL_MATERIALIZE_DATALESS_FILES_ON : IOPOL_MATERIALIZE_DATALESS_FILES_OFF
+        guard previous >= 0, setiopolicy_np(type, scope, wanted) == 0 else { return nil }
+        defer { _ = setiopolicy_np(type, scope, previous) }
+        return work()
+    }
+
+    private static func classifyErrno(_ code: Int32) -> FolderSyncFiles.Listing {
+        switch code {
+        case EPERM, EACCES: return .denied
+        case ENOENT: return .missing
+        default: return .failed
+        }
+    }
+
+    private static func direntName(_ entry: UnsafeMutablePointer<dirent>) -> String? {
+        let length = Int(entry.pointee.d_namlen)
+        return withUnsafePointer(to: &entry.pointee.d_name) { pointer in
+            pointer.withMemoryRebound(to: UInt8.self, capacity: length) { bytes in
+                String(validating: UnsafeBufferPointer(start: bytes, count: length), as: UTF8.self)
+            }
+        }
+    }
+
+    private static func statModifiedMs(_ info: stat) -> Int64 {
+        Int64(info.st_mtimespec.tv_sec) * 1000 + Int64(info.st_mtimespec.tv_nsec) / 1_000_000
+    }
+
     private static func makeScannedFile(
         relPath: String,
         absPath: String,
         info: stat,
-        isSymlink: Bool
+        isSymlink: Bool,
+        isPlaceholder: Bool
     ) -> FolderScannedFile {
-        let modifiedMs = Int64(info.st_mtimespec.tv_sec) * 1000 + Int64(info.st_mtimespec.tv_nsec) / 1_000_000
+        let modifiedMs = statModifiedMs(info)
         let birthSec = Int64(info.st_birthtimespec.tv_sec)
         let createdMs: Int64? = birthSec > 0
             ? birthSec * 1000 + Int64(info.st_birthtimespec.tv_nsec) / 1_000_000
@@ -306,7 +483,8 @@ struct FolderSourceMacReader: FolderSystemReading {
             createdMs: createdMs,
             device: UInt64(info.st_dev),
             inode: UInt64(info.st_ino),
-            isSymlink: isSymlink
+            isSymlink: isSymlink,
+            isPlaceholder: isPlaceholder
         )
     }
 
@@ -314,8 +492,10 @@ struct FolderSourceMacReader: FolderSystemReading {
         let accessURL = Self.resolveAccessURL(path: rootPath, bookmark: bookmark)
         return FolderSyncFiles.withAccess(to: accessURL) {
             FolderSyncFiles.withoutMaterialization {
+                let canonicalRoot = FolderSourceClassify.canonicalPath(accessURL.path)
+                let rootPrefix = canonicalRoot.hasSuffix("/") ? canonicalRoot : canonicalRoot + "/"
                 guard let target = FolderSourceClassify.realpathString(path),
-                      target.hasPrefix(rootPath.hasSuffix("/") ? rootPath : rootPath + "/"),
+                      target.hasPrefix(rootPrefix),
                       let p = FolderSyncFile.probe(path: target) else { return nil }
                 return FolderFileProbe(
                     isRegular: p.isRegular,
@@ -323,6 +503,89 @@ struct FolderSourceMacReader: FolderSystemReading {
                     isDataless: p.isDataless
                 )
             } ?? nil
+        }
+    }
+
+    func fetchFromCloud(path: String, rootPath: String, bookmark: Data?, timeout: TimeInterval) -> FolderCloudFetchResult {
+        let accessURL = Self.resolveAccessURL(path: rootPath, bookmark: bookmark)
+        return FolderSyncFiles.withAccess(to: accessURL) {
+            let precheck: (target: String, rootPrefix: String, alreadyLocal: Bool)? = FolderSyncFiles.withoutMaterialization {
+                let canonicalRoot = FolderSourceClassify.canonicalPath(accessURL.path)
+                let rootPrefix = canonicalRoot.hasSuffix("/") ? canonicalRoot : canonicalRoot + "/"
+                guard let target = FolderSourceClassify.realpathString(path),
+                      target.hasPrefix(rootPrefix) else { return nil }
+                var before = stat()
+                guard lstat(target, &before) == 0, (before.st_mode & S_IFMT) == S_IFREG else { return nil }
+                return (target, rootPrefix, !FolderSyncFile.isDataless(flags: before.st_flags))
+            } ?? nil
+            guard let precheck else { return .failed }
+            if precheck.alreadyLocal { return .alreadyLocal }
+
+            let fileURL = URL(fileURLWithPath: precheck.target, isDirectory: false)
+            let coordinator = NSFileCoordinator()
+            let watchdog = FolderCoordinatorWatchdog(coordinator)
+            DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + max(1, timeout)) {
+                watchdog.fire()
+            }
+            var coordError: NSError?
+            var downloadedInfo: (sizeBytes: Int64, modifiedMs: Int64)?
+            coordinator.coordinate(readingItemAt: fileURL, options: .withoutChanges, error: &coordError) { url in
+                guard let coordResolved = FolderSourceClassify.realpathString(url.path),
+                      coordResolved.hasPrefix(precheck.rootPrefix) else { return }
+                downloadedInfo = Self.withMaterialization(true) {
+                    // Open with O_NONBLOCK first so a swapped FIFO/device can never wedge the coordinator.
+                    let fd = open(coordResolved, O_RDONLY | O_NOFOLLOW_ANY | O_CLOEXEC | O_NONBLOCK)
+                    guard fd >= 0 else { return nil }
+                    defer { close(fd) }
+                    var beforeRead = stat()
+                    guard fstat(fd, &beforeRead) == 0, (beforeRead.st_mode & S_IFMT) == S_IFREG else {
+                        return nil
+                    }
+                    let flags = fcntl(fd, F_GETFL)
+                    if flags >= 0 {
+                        _ = fcntl(fd, F_SETFL, flags & ~O_NONBLOCK)
+                    }
+                    var byte: UInt8 = 0
+                    _ = read(fd, &byte, 1)
+                    var after = stat()
+                    guard fstat(fd, &after) == 0,
+                          (after.st_mode & S_IFMT) == S_IFREG,
+                          !FolderSyncFile.isDataless(flags: after.st_flags) else {
+                        return nil
+                    }
+                    return (Int64(after.st_size), Self.statModifiedMs(after))
+                } ?? nil
+            }
+            watchdog.finish()
+            guard coordError == nil, let info = downloadedInfo else { return .failed }
+            return .downloaded(sizeBytes: info.sizeBytes, modifiedMs: info.modifiedMs)
+        }
+    }
+
+    func releaseCloudDownload(path: String, rootPath: String, bookmark: Data?, sizeBytes: Int64, modifiedMs: Int64) {
+        // Only iCloud Drive supports client-initiated eviction via `evictUbiquitousItem(at:)`.
+        // Third-party File Provider domains under `~/Library/CloudStorage` have no public client
+        // eviction API; their copies stay until the provider frees them.
+        guard cloudProvider(for: rootPath) == .icloud else { return }
+        let accessURL = Self.resolveAccessURL(path: rootPath, bookmark: bookmark)
+        FolderSyncFiles.withAccess(to: accessURL) {
+            let targetToEvict: String? = FolderSyncFiles.withoutMaterialization {
+                let canonicalRoot = FolderSourceClassify.canonicalPath(accessURL.path)
+                let rootPrefix = canonicalRoot.hasSuffix("/") ? canonicalRoot : canonicalRoot + "/"
+                guard let target = FolderSourceClassify.realpathString(path),
+                      target.hasPrefix(rootPrefix) else { return nil }
+                var st = stat()
+                // Only release the exact copy this app downloaded and read; any edit since stays put.
+                guard lstat(target, &st) == 0,
+                      (st.st_mode & S_IFMT) == S_IFREG,
+                      !FolderSyncFile.isDataless(flags: st.st_flags),
+                      Int64(st.st_size) == sizeBytes,
+                      Self.statModifiedMs(st) == modifiedMs else { return nil }
+                return target
+            } ?? nil
+            guard let targetToEvict else { return }
+            // Never wrap `evictUbiquitousItem(at:)` in NSFileCoordinator (Apple docs warn it can deadlock).
+            try? FileManager.default.evictUbiquitousItem(at: URL(fileURLWithPath: targetToEvict, isDirectory: false))
         }
     }
 
@@ -685,5 +948,134 @@ enum FolderSourceMacUI {
     @MainActor
     static func openFilesSettings() {
         ScreenshotMac.openFilesSettings()
+    }
+}
+
+/// Cancels a coordinated read that is still waiting when its watchdog timeout expires.
+private final class FolderCoordinatorWatchdog: @unchecked Sendable {
+    private let lock = NSLock()
+    private let coordinator: NSFileCoordinator
+    private var done = false
+
+    init(_ coordinator: NSFileCoordinator) {
+        self.coordinator = coordinator
+    }
+
+    func fire() {
+        lock.withLock {
+            if !done {
+                coordinator.cancel()
+            }
+        }
+    }
+
+    func finish() {
+        lock.withLock { done = true }
+    }
+}
+
+/// Tracks macOS system conditions under which cloud downloads should wait:
+/// system sleep / inactive console session, Low Power Mode, offline, and Low Data Mode / Personal Hotspot.
+@MainActor
+final class MacCloudDownloadPolicy {
+    var onHoldReasonChanged: (@MainActor (FolderCloudHoldReason?) -> Void)?
+
+    private var isSleeping = false
+    private var isSessionActive = true
+    private var isLowPowerMode = ProcessInfo.processInfo.isLowPowerModeEnabled
+    private var networkKnown = false
+    private var networkSatisfied = false
+    private var networkMetered = false
+
+    private var pathMonitor: NWPathMonitor?
+    private let monitorQueue = DispatchQueue(label: "app.solstone.folders.cloud-network", qos: .utility)
+    private var observers: [NSObjectProtocol] = []
+    private var workspaceObservers: [NSObjectProtocol] = []
+    private var started = false
+
+    var holdReason: FolderCloudHoldReason? {
+        if isSleeping || !isSessionActive { return .sleeping }
+        if isLowPowerMode { return .lowPower }
+        if !networkKnown || !networkSatisfied { return .offline }
+        if networkMetered { return .meteredNetwork }
+        return nil
+    }
+
+    func start() {
+        guard !started else { return }
+        started = true
+        isLowPowerMode = ProcessInfo.processInfo.isLowPowerModeEnabled
+
+        let powerObs = NotificationCenter.default.addObserver(
+            forName: .NSProcessInfoPowerStateDidChange,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in
+                self?.updateState { $0.isLowPowerMode = ProcessInfo.processInfo.isLowPowerModeEnabled }
+            }
+        }
+        observers.append(powerObs)
+
+        let ws = NSWorkspace.shared.notificationCenter
+        workspaceObservers.append(ws.addObserver(forName: NSWorkspace.willSleepNotification, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in
+                self?.updateState { $0.isSleeping = true }
+            }
+        })
+        workspaceObservers.append(ws.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in
+                self?.updateState { $0.isSleeping = false }
+            }
+        })
+        workspaceObservers.append(ws.addObserver(forName: NSWorkspace.sessionDidResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in
+                self?.updateState { $0.isSessionActive = false }
+            }
+        })
+        workspaceObservers.append(ws.addObserver(forName: NSWorkspace.sessionDidBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in
+                self?.updateState { $0.isSessionActive = true }
+            }
+        })
+
+        let monitor = NWPathMonitor()
+        monitor.pathUpdateHandler = { [weak self] path in
+            let satisfied = path.status == .satisfied
+            let metered = path.isExpensive || path.isConstrained
+            Task { @MainActor in
+                self?.updateState { policy in
+                    policy.networkKnown = true
+                    policy.networkSatisfied = satisfied
+                    policy.networkMetered = metered
+                }
+            }
+        }
+        monitor.start(queue: monitorQueue)
+        pathMonitor = monitor
+    }
+
+    func stop() {
+        started = false
+        pathMonitor?.cancel()
+        pathMonitor = nil
+        for obs in observers {
+            NotificationCenter.default.removeObserver(obs)
+        }
+        observers.removeAll()
+        let ws = NSWorkspace.shared.notificationCenter
+        for obs in workspaceObservers {
+            ws.removeObserver(obs)
+        }
+        workspaceObservers.removeAll()
+    }
+
+    private func updateState(_ mutate: (MacCloudDownloadPolicy) -> Void) {
+        let before = holdReason
+        mutate(self)
+        let after = holdReason
+        if before != after {
+            onHoldReasonChanged?(after)
+        }
     }
 }

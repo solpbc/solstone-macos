@@ -7,7 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- for folders in iCloud Drive and other cloud storage apps, the solstone app can now download cloud-only files so they can go into your journal, off by default per folder. turning it on confirms what will download and roughly how much. downloads wait during sleep, low power mode, or on a metered or low-data connection, and the solstone app frees iCloud copies it downloaded once your journal has them.
+
 ### Fixed
+
+- the solstone app no longer treats macos packages like Pages, Keynote, Numbers, or RTFD documents as folders of separate files.
+- files offloaded to cloud storage (or renamed locally while cloud-only) aren't mistakenly marked as removed.
 
 - while a folder is sending files to your journal, its progress updates as each group of files arrives.
 

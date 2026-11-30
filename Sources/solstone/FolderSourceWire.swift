@@ -82,6 +82,11 @@ struct FolderSegmentUpload: Equatable, Sendable {
         var expectedSHA256: String?
         var inlineNoteData: Data? = nil
         var convertToPNG: Bool = false
+
+        /// Content deliveries need the file's bytes on this Mac; details-only events only need the file to exist.
+        var requiresLocalBytes: Bool {
+            verb != .removed && (sourcePath != nil || inlineNoteData != nil)
+        }
     }
 
     var folderID: String
@@ -491,7 +496,8 @@ struct FolderLiveTransport: FolderSourceTransport {
         for item in upload.items where item.verb != .removed {
             let path = (upload.rootPath as NSString).appendingPathComponent(item.path)
             guard let probe = reader.probeFile(path: path, rootPath: upload.rootPath, bookmark: upload.bookmark),
-                  probe.isRegular, !probe.isDataless else { return .retry }
+                  probe.isRegular,
+                  (!item.requiresLocalBytes || !probe.isDataless) else { return .retry }
         }
 
         let jsonlName: String

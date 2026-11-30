@@ -2567,7 +2567,93 @@ macos.folders.unreadable = can't read { $folder }.
 
 macos.folders.accessoff = access to { $folder } is off for the solstone app.
 
-macos.folders.icloudnote = files stored only in iCloud stay in iCloud until you open them on this mac.
+macos.folders.icloudnote = files stored only in iCloud or another cloud storage app stay there unless you turn on cloud downloads for that folder, or open them on this mac.
+
+macos.folders.cloud.heading.icloud = iCloud
+
+macos.folders.cloud.heading.storage = cloud storage
+
+macos.folders.cloud.toggle.icloud = download from iCloud
+
+macos.folders.cloud.toggle.storage = download from cloud storage
+
+macos.folders.cloud.previewoff.icloud = { $count ->
+    [one] 1 more is only in iCloud ({ $size })
+   *[other] { $count } more are only in iCloud ({ $size })
+}
+
+macos.folders.cloud.previewoff.storage = { $count ->
+    [one] 1 more is only in cloud storage ({ $size })
+   *[other] { $count } more are only in cloud storage ({ $size })
+}
+
+macos.folders.cloud.previewon.icloud = { $count ->
+    [one] 1 of these downloads from iCloud first ({ $size })
+   *[other] { $count } of these download from iCloud first ({ $size })
+}
+
+macos.folders.cloud.previewon.storage = { $count ->
+    [one] 1 of these downloads from cloud storage first ({ $size })
+   *[other] { $count } of these download from cloud storage first ({ $size })
+}
+
+macos.folders.cloud.waitingoff.icloud = { $count ->
+    [one] 1 file is only in iCloud, so it can't come in yet.
+   *[other] { $count } files are only in iCloud, so they can't come in yet.
+}
+
+macos.folders.cloud.waitingoff.storage = { $count ->
+    [one] 1 file is only in cloud storage, so it can't come in yet.
+   *[other] { $count } files are only in cloud storage, so they can't come in yet.
+}
+
+macos.folders.cloud.downloading.icloud = { $count ->
+    [one] 1 file to download from iCloud.
+   *[other] { $count } files to download from iCloud.
+}
+
+macos.folders.cloud.downloading.storage = { $count ->
+    [one] 1 file to download from cloud storage.
+   *[other] { $count } files to download from cloud storage.
+}
+
+macos.folders.cloud.hold.lowpower = { $count ->
+    [one] 1 file waiting to download. paused while low power mode is on.
+   *[other] { $count } files waiting to download. paused while low power mode is on.
+}
+
+macos.folders.cloud.hold.metered = { $count ->
+    [one] 1 file waiting to download. paused on a metered or low-data connection.
+   *[other] { $count } files waiting to download. paused on a metered or low-data connection.
+}
+
+macos.folders.cloud.hold.offline = { $count ->
+    [one] 1 file waiting to download. paused while offline.
+   *[other] { $count } files waiting to download. paused while offline.
+}
+
+macos.folders.cloud.hold.sleeping = { $count ->
+    [one] 1 file waiting to download. paused while this mac is asleep.
+   *[other] { $count } files waiting to download. paused while this mac is asleep.
+}
+
+macos.folders.cloud.offnote.icloud = contents of files stored only in iCloud can't come in until you turn this on or open them on this mac.
+
+macos.folders.cloud.offnote.storage = contents of files stored only in cloud storage can't come in until you turn this on or open them on this mac.
+
+macos.folders.cloud.onnote.icloud = only files whose contents might come in are downloaded. what matches goes into your journal, and each downloaded copy is removed from this mac afterward.
+
+macos.folders.cloud.onnote.storage = only files whose contents might come in are downloaded. what matches goes into your journal, and the downloaded copy stays on this mac until your storage app frees it.
+
+macos.folders.cloud.confirmtitle.icloud = download from iCloud?
+
+macos.folders.cloud.confirmtitle.storage = download from cloud storage?
+
+macos.folders.cloud.confirmbody.icloud = turning this on downloads only files whose contents might come in. what matches goes into your journal, and each downloaded copy is removed from this mac afterward. your files stay in iCloud, unchanged. downloads wait during low power mode, sleep, or on a metered or low-data connection.
+
+macos.folders.cloud.confirmbody.storage = turning this on downloads only files whose contents might come in. what matches goes into your journal, and the downloaded copy stays on this mac until your storage app frees it. your files stay in cloud storage, unchanged. downloads wait during low power mode, sleep, or on a metered or low-data connection.
+
+macos.folders.cloud.confirmsize = about { $size } to download.
 
 macos.folders.cantread = { $count ->
     [one] couldn't read 1 file.

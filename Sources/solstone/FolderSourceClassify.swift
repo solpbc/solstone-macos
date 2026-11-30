@@ -199,6 +199,60 @@ enum FolderSourceClassify {
         return (fileKind, delivery)
     }
 
+    /// Whether a cloud-only file whose bytes are not on this Mac could come in as content once
+    /// downloaded. Decided from name, extension, size, and enabled kinds alone so nothing is
+    /// downloaded that the folder would only describe or ignore.
+    static func couldBeContent(
+        extension ext: String?,
+        sizeBytes: Int64,
+        kinds: FolderKinds,
+        supported: FolderSupportedList
+    ) -> Bool {
+        guard sizeBytes >= 0 && sizeBytes <= supported.maxContentBytes else { return false }
+        let lowerExt = (ext ?? "").trimmingCharacters(in: CharacterSet(charactersIn: ".")).lowercased()
+        guard !lowerExt.isEmpty else { return false }
+        var possible: [FolderFileKind] = []
+        if supported.isImageExtension(lowerExt) {
+            possible += [.screenshots, .photos]
+        }
+        if supported.transcriptExtensions.contains(lowerExt) {
+            let limit = supported.classificationLimit(for: lowerExt)
+            if lowerExt == "vtt" || lowerExt == "srt" || (limit >= 0 && sizeBytes <= limit) {
+                possible.append(.transcripts)
+            }
+        }
+        if supported.noteExtensions.contains(lowerExt) {
+            possible += sizeBytes > supported.maxNoteBytes ? [.documents] : [.notes, .documents]
+        }
+        if supported.documentExtensions.contains(lowerExt) {
+            possible.append(.documents)
+        }
+        return possible.contains { kinds.includes($0) }
+    }
+
+    /// Best guess at the kind a cloud-only content candidate will resolve to, for preview estimates.
+    static func expectedCloudKind(
+        extension ext: String?,
+        sizeBytes: Int64,
+        kinds: FolderKinds,
+        supported: FolderSupportedList
+    ) -> FolderFileKind {
+        let lowerExt = (ext ?? "").trimmingCharacters(in: CharacterSet(charactersIn: ".")).lowercased()
+        if supported.isImageExtension(lowerExt) {
+            return (kinds.photos || !kinds.screenshots) ? .photos : .screenshots
+        }
+        if supported.transcriptExtensions.contains(lowerExt) && !supported.noteExtensions.contains(lowerExt) {
+            return .transcripts
+        }
+        if supported.noteExtensions.contains(lowerExt) {
+            return sizeBytes > supported.maxNoteBytes ? .documents : (kinds.notes ? .notes : .documents)
+        }
+        if supported.documentExtensions.contains(lowerExt) {
+            return .documents
+        }
+        return .other
+    }
+
     /// Compute a compact net line diff between `before` and `after`.
     /// Returns `nil` when the net line content is unchanged (including revert-to-baseline).
     static func netLineDiff(before: String, after: String) -> String? {

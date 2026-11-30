@@ -30,17 +30,31 @@ private enum FolderPickNotice: Equatable {
     case refusedStorageProvider
 }
 
-private struct FolderSourcePaneView: View {
+struct FolderSourcePaneView: View {
     let appState: AppState
     let header: (String) -> AnyView
+    private let overrideSnapshot: FoldersSnapshot?
 
     @State private var selectedFolderID: String?
     @State private var pickNotice: FolderPickNotice?
     @State private var removingFolder: FolderSummary?
+    @State private var confirmingCloudFolder: FolderSummary?
     @Environment(\.colorScheme) private var scheme
 
+    init(
+        appState: AppState,
+        header: @escaping (String) -> AnyView,
+        initialSelectedFolderID: String? = nil,
+        overrideSnapshot: FoldersSnapshot? = nil
+    ) {
+        self.appState = appState
+        self.header = header
+        self.overrideSnapshot = overrideSnapshot
+        self._selectedFolderID = State(initialValue: initialSelectedFolderID)
+    }
+
     private var snapshot: FoldersSnapshot {
-        appState.folderSource?.snapshot ?? appState.deckInputs.folders
+        overrideSnapshot ?? appState.folderSource?.snapshot ?? appState.deckInputs.folders
     }
 
     private var selectedFolder: FolderSummary? {
@@ -281,6 +295,10 @@ private struct FolderSourcePaneView: View {
             kindsSection(folder)
             facetSection(folder)
 
+            if showsCloudSection(folder) {
+                cloudSection(folder)
+            }
+
             if folder.mode == .settingUp || folder.widening {
                 spanAndPreviewSection(folder)
             }
@@ -312,6 +330,104 @@ private struct FolderSourcePaneView: View {
             .foregroundStyle(DeckStyle.attentionInk)
             .accessibilityIdentifier(AXID.Settings.Sources.foldersRemove)
         }
+        .confirmationDialog(
+            confirmingCloudFolder.map { FolderSourceCopy.cloudConfirmTitle(for: $0.cloudProvider) } ?? "",
+            isPresented: Binding(
+                get: { confirmingCloudFolder != nil },
+                set: { if !$0 { confirmingCloudFolder = nil } }
+            ),
+            titleVisibility: .visible
+        ) {
+            if let pending = confirmingCloudFolder {
+                let current = snapshot.folders.first(where: { $0.id == pending.id }) ?? pending
+                Button(FolderSourceCopy.cloudToggle(for: current.cloudProvider)) {
+                    let targetID = current.id
+                    confirmingCloudFolder = nil
+                    Task { await appState.folderSource?.setDownloadsFromCloud(id: targetID, on: true) }
+                }
+                .accessibilityIdentifier(AXID.Settings.Sources.foldersCloudConfirm)
+                Button(FolderSourceCopy.cancel, role: .cancel) {
+                    confirmingCloudFolder = nil
+                }
+            }
+        } message: {
+            if let pending = confirmingCloudFolder {
+                let current = snapshot.folders.first(where: { $0.id == pending.id }) ?? pending
+                Text(FolderSourceCopy.cloudConfirmBody(
+                    for: current.cloudProvider,
+                    bytes: cloudConfirmBytes(for: current)
+                ))
+            }
+        }
+    }
+
+    private func showsCloudSection(_ folder: FolderSummary) -> Bool {
+        folder.cloudProvider != .none
+            || folder.downloadsFromCloud
+            || folder.cloudWaiting > 0
+            || folder.preview.cloudItems > 0
+    }
+
+    private func cloudConfirmBytes(for folder: FolderSummary) -> Int64 {
+        if folder.mode == .settingUp || folder.widening {
+            return folder.preview.cloudBytes
+        }
+        return folder.cloudWaitingBytes
+    }
+
+    private func cloudSection(_ folder: FolderSummary) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(FolderSourceCopy.cloudHeading(for: folder.cloudProvider))
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(.secondary)
+                .accessibilityAddTraits(.isHeader)
+
+            Toggle(FolderSourceCopy.cloudToggle(for: folder.cloudProvider), isOn: Binding(
+                get: { folder.downloadsFromCloud },
+                set: { next in
+                    if next {
+                        confirmingCloudFolder = folder
+                    } else {
+                        Task { await appState.folderSource?.setDownloadsFromCloud(id: folder.id, on: false) }
+                    }
+                }
+            ))
+            .toggleStyle(.switch)
+            .tint(SetupChromeColor.solOrange)
+            .disabled((folder.mode == .settingUp || folder.widening) && folder.preview.scanning)
+            .accessibilityIdentifier(AXID.Settings.Sources.foldersCloudToggle)
+
+            if folder.mode != .settingUp && !folder.widening && folder.cloudWaiting > 0 {
+                if let status = cloudSteadyStatus(folder) {
+                    Text(status)
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier(AXID.Settings.Sources.foldersCloudStatus)
+                }
+            }
+
+            Text(folder.downloadsFromCloud
+                 ? FolderSourceCopy.cloudOnNote(for: folder.cloudProvider)
+                 : FolderSourceCopy.cloudOffNote(for: folder.cloudProvider))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func cloudSteadyStatus(_ folder: FolderSummary) -> String? {
+        guard folder.cloudWaiting > 0 else { return nil }
+        if !folder.downloadsFromCloud {
+            return FolderSourceCopy.cloudWaitingOff(count: folder.cloudWaiting, provider: folder.cloudProvider)
+        }
+        if let hold = folder.cloudHoldReason {
+            return FolderSourceCopy.cloudHoldStatus(count: folder.cloudWaiting, reason: hold)
+        }
+        if folder.mode == .on && !folder.pausedByMac && folder.attention == nil {
+            return FolderSourceCopy.cloudDownloading(count: folder.cloudWaiting, provider: folder.cloudProvider)
+        }
+        return nil
     }
 
     private func folderVerdictRow(_ folder: FolderSummary) -> some View {
@@ -644,6 +760,19 @@ private struct FolderSourcePaneView: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
+                }
+
+                if preview.cloudItems > 0 {
+                    Text(FolderSourceCopy.cloudPreviewLine(
+                        count: preview.cloudItems,
+                        bytes: preview.cloudBytes,
+                        on: folder.downloadsFromCloud,
+                        provider: folder.cloudProvider
+                    ))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier(AXID.Settings.Sources.foldersPreviewCloud)
                 }
 
                 if folder.span != .fromToday && preview.totalItems > 0 {

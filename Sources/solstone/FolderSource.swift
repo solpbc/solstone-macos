@@ -19,6 +19,8 @@ final class FolderSource {
     private let syncPaused: @MainActor () -> Bool
     private let serverURL: @Sendable () async -> String?
     private let overlapContext: @MainActor () -> FolderSourceEngine.OverlapContext
+    private let cloudFetchHoldReason: @MainActor () -> FolderCloudHoldReason?
+    private let cloudPolicy: MacCloudDownloadPolicy?
     private let now: @Sendable () -> Date
     private let runsLoop: Bool
 
@@ -30,6 +32,8 @@ final class FolderSource {
     private var facetsState: FolderFacetsState = .unpaired
     private var pairingGeneration: UInt64 = 0
     private var supportedRefreshDue = Date.distantPast
+    private var cloudBackoffUntil = Date.distantPast
+    private var cloudFileSetAside: [String: [String: Date]] = [:]
 
     init(
         engine: FolderSourceEngine,
@@ -40,6 +44,8 @@ final class FolderSource {
         syncPaused: @escaping @MainActor () -> Bool,
         serverURL: @escaping @Sendable () async -> String?,
         overlapContext: @escaping @MainActor () -> FolderSourceEngine.OverlapContext = { .init() },
+        cloudFetchHoldReason: @escaping @MainActor () -> FolderCloudHoldReason? = { nil },
+        cloudPolicy: MacCloudDownloadPolicy? = nil,
         now: @escaping @Sendable () -> Date = Date.init,
         runsLoop: Bool = true
     ) {
@@ -51,6 +57,8 @@ final class FolderSource {
         self.syncPaused = syncPaused
         self.serverURL = serverURL
         self.overlapContext = overlapContext
+        self.cloudFetchHoldReason = cloudFetchHoldReason
+        self.cloudPolicy = cloudPolicy
         self.now = now
         self.runsLoop = runsLoop
     }
@@ -73,7 +81,8 @@ final class FolderSource {
             totals: sourceTotals,
             onDelivered: reportDelivery
         )
-        return FolderSource(
+        let policy = MacCloudDownloadPolicy()
+        let source = FolderSource(
             engine: engine,
             reader: reader,
             transport: FolderLiveTransport(journal: journal),
@@ -84,24 +93,57 @@ final class FolderSource {
                 guard case .url(let url) = await resolver.resolve() else { return nil }
                 return url
             },
-            overlapContext: overlapContext
+            overlapContext: overlapContext,
+            cloudFetchHoldReason: { policy.holdReason },
+            cloudPolicy: policy
         )
+        policy.onHoldReasonChanged = { [weak source] reason in
+            guard let source else { return }
+            Task { @MainActor in
+                await source.publishSnapshot()
+                if reason == nil {
+                    source.nudge()
+                }
+            }
+        }
+        return source
     }
 
     func start() async {
         shuttingDown = false
+        cloudPolicy?.start()
         await publishSnapshot()
         guard runsLoop, !shuttingDown else { return }
         worker.start { [weak self] in
             guard let self else { return nil }
             await self.tick()
-            return self.snapshot.busy ? .seconds(2) : .seconds(15)
+            if self.snapshot.busy {
+                return .seconds(2)
+            }
+            if self.hasActiveCloudDownloadsWaiting {
+                return .seconds(Int(FolderSourceWireConstants.cloudDownloadPollSeconds))
+            }
+            return .seconds(15)
         }
     }
 
     func shutdown() {
         shuttingDown = true
+        cloudPolicy?.stop()
         worker.stop()
+    }
+
+    func waitForCloudReleases() async {
+        await engine.waitForCloudReleases()
+    }
+
+    private var hasActiveCloudDownloadsWaiting: Bool {
+        guard !shuttingDown, !ownerPaused(), !syncPaused(), cloudFetchHoldReason() == nil else {
+            return false
+        }
+        return snapshot.folders.contains {
+            $0.mode == .on && $0.attention == nil && $0.downloadsFromCloud && $0.cloudWaiting > 0
+        }
     }
 
     func nudge() {
@@ -130,7 +172,9 @@ final class FolderSource {
         let bookmark = FolderSourceMacReader.makeBookmark(for: url)
         let ok = await engine.repointFolder(id: id, newPath: url.path, bookmark: bookmark)
         if ok {
-            await engine.scanAll(now: now())
+            cloudFileSetAside[id] = nil
+            let outcome = await engine.scanAll(now: now())
+            recordFailedCloudArrivals(outcome.failedCloudArrivals, at: now())
         }
         await publishSnapshot()
         nudge()
@@ -140,9 +184,32 @@ final class FolderSource {
     func setKinds(id: String, kinds: FolderKinds) async {
         let changed = await engine.updateKinds(id: id, kinds: kinds)
         await publishSnapshot()
-        if changed, let summary = snapshot.folders.first(where: { $0.id == id }),
-           summary.mode == .settingUp || summary.widening {
+        guard changed, let summary = snapshot.folders.first(where: { $0.id == id }) else { return }
+        if summary.mode == .settingUp || summary.widening {
             await refreshPreview(id: id)
+        } else if summary.mode == .on || summary.mode == .paused {
+            let skip = cloudFileSetAside[id].map { Set($0.keys) } ?? []
+            let outcome = await engine.scanFolder(id: id, now: now(), cloudSkipPaths: skip)
+            recordFailedCloudArrivals(outcome.failedCloudArrivals, at: now())
+            await publishSnapshot()
+            nudge()
+        }
+    }
+
+    func setDownloadsFromCloud(id: String, on: Bool) async {
+        let changed = await engine.setDownloadsFromCloud(id: id, on: on)
+        if on {
+            cloudBackoffUntil = .distantPast
+            cloudFileSetAside[id] = nil
+        }
+        await publishSnapshot()
+        guard changed else { return }
+        if let summary = snapshot.folders.first(where: { $0.id == id }) {
+            if summary.mode == .settingUp || summary.widening {
+                await refreshPreview(id: id)
+            } else if on && summary.mode == .on {
+                nudge()
+            }
         }
     }
 
@@ -187,6 +254,7 @@ final class FolderSource {
     }
 
     func turnOffFolder(id: String) async {
+        cloudFileSetAside[id] = nil
         _ = await engine.turnOffFolder(id: id)
         await publishSnapshot()
     }
@@ -200,12 +268,15 @@ final class FolderSource {
     }
 
     func removeFolder(id: String) async {
+        cloudFileSetAside[id] = nil
         _ = await engine.removeFolder(id: id)
         await publishSnapshot()
     }
 
     func retryScan() async {
-        await engine.scanAll(now: now())
+        cloudBackoffUntil = .distantPast
+        cloudFileSetAside.removeAll()
+        _ = await engine.scanAll(now: now())
         await publishSnapshot()
         nudge()
     }
@@ -216,6 +287,8 @@ final class FolderSource {
         pairingGeneration &+= 1
         capability.reset()
         backoff.reset()
+        cloudBackoffUntil = .distantPast
+        cloudFileSetAside.removeAll()
         supportedRefreshDue = .distantPast
         facets = []
         facetsState = paired() ? .offline : .unpaired
@@ -318,8 +391,17 @@ final class FolderSource {
             if !paired() { facetsState = .unpaired }
         }
 
+        pruneCloudSetAside(now: currentNow)
+        let skipMap = currentCloudSkipMap()
+
         // Scanning stays local even while the connection or delivery is paused.
-        await engine.scanAll(now: currentNow)
+        let scanOutcome = await engine.scanAll(now: currentNow, cloudSkipPaths: skipMap)
+        recordFailedCloudArrivals(scanOutcome.failedCloudArrivals, at: currentNow)
+
+        if !scanOutcome.fetchTargets.isEmpty {
+            await runCloudFetchBatch(targets: scanOutcome.fetchTargets, generation: generation)
+        }
+
         guard let url, generation == pairingGeneration, hasCapability else {
             await publishSnapshot()
             return
@@ -358,6 +440,134 @@ final class FolderSource {
         await publishSnapshot()
     }
 
+    private func runCloudFetchBatch(
+        targets: [FolderSourceEngine.CloudFetchTarget],
+        generation: UInt64
+    ) async {
+        guard !shuttingDown, !ownerPaused(), !syncPaused(), generation == pairingGeneration else { return }
+        guard cloudFetchHoldReason() == nil else { return }
+        guard now() >= cloudBackoffUntil else { return }
+
+        var folderOrder: [String] = []
+        var byFolder: [String: [FolderSourceEngine.CloudFetchTarget]] = [:]
+        for target in targets {
+            if byFolder[target.folderID] == nil {
+                folderOrder.append(target.folderID)
+            }
+            byFolder[target.folderID, default: []].append(target)
+        }
+
+        let budget = FolderSourceWireConstants.cloudDownloadBudgetSeconds
+        let maxFiles = FolderSourceWireConstants.maxCloudDownloadsPerCheck
+        let timeout = FolderSourceWireConstants.cloudDownloadTimeoutSeconds
+
+        for folderID in folderOrder {
+            guard let folderTargets = byFolder[folderID], !folderTargets.isEmpty else { continue }
+            let folderStart = now()
+            let monotonicStart = ContinuousClock.now
+            var attempted = 0
+            var fetchedAny = false
+            var hitBackoff = false
+            var folderAborted = false
+
+            for target in folderTargets {
+                guard attempted < maxFiles else { break }
+                let elapsedClock = now().timeIntervalSince(folderStart)
+                let elapsedWall = ContinuousClock.now - monotonicStart
+                guard elapsedClock < budget && elapsedWall < .seconds(budget) else { break }
+                guard !shuttingDown, !ownerPaused(), !syncPaused(), generation == pairingGeneration else {
+                    hitBackoff = true
+                    break
+                }
+                guard cloudFetchHoldReason() == nil, now() >= cloudBackoffUntil else {
+                    hitBackoff = true
+                    break
+                }
+                guard await engine.isCloudDownloadActive(folderID: folderID) else { break }
+
+                attempted += 1
+                let reader = self.reader
+                let result = await Task.detached(priority: .utility) {
+                    reader.fetchFromCloud(
+                        path: target.absPath,
+                        rootPath: target.rootPath,
+                        bookmark: target.bookmark,
+                        timeout: timeout
+                    )
+                }.value
+
+                switch result {
+                case .downloaded(let sizeBytes, let modifiedMs):
+                    let accepted = await engine.recordCloudFetched(
+                        folderID: folderID,
+                        expectedRootPath: target.rootPath,
+                        relPath: target.relPath,
+                        absPath: target.absPath,
+                        bookmark: target.bookmark,
+                        sizeBytes: sizeBytes,
+                        modifiedMs: modifiedMs
+                    )
+                    if accepted {
+                        fetchedAny = true
+                    } else {
+                        folderAborted = true
+                    }
+                case .alreadyLocal:
+                    fetchedAny = true
+                case .failed:
+                    let failedAt = now()
+                    cloudFileSetAside[folderID, default: [:]][target.relPath] =
+                        failedAt.addingTimeInterval(FolderSourceWireConstants.cloudFileRetrySeconds)
+                    cloudBackoffUntil = failedAt.addingTimeInterval(FolderSourceWireConstants.cloudDownloadBackoffSeconds)
+                    hitBackoff = true
+                }
+                if hitBackoff || folderAborted { break }
+            }
+
+            if fetchedAny {
+                let skip = cloudFileSetAside[folderID].map { Set($0.keys) } ?? []
+                let rescan = await engine.scanFolder(id: folderID, now: now(), cloudSkipPaths: skip)
+                recordFailedCloudArrivals(rescan.failedCloudArrivals, at: now())
+            }
+            if hitBackoff { return }
+        }
+    }
+
+    private func recordFailedCloudArrivals(_ failed: [String: [String]], at moment: Date) {
+        guard !failed.isEmpty else { return }
+        var sawAny = false
+        for (folderID, paths) in failed where !paths.isEmpty {
+            sawAny = true
+            for relPath in paths {
+                cloudFileSetAside[folderID, default: [:]][relPath] =
+                    moment.addingTimeInterval(FolderSourceWireConstants.cloudFileRetrySeconds)
+            }
+        }
+        if sawAny {
+            cloudBackoffUntil = max(
+                cloudBackoffUntil,
+                moment.addingTimeInterval(FolderSourceWireConstants.cloudDownloadBackoffSeconds)
+            )
+        }
+    }
+
+    private func pruneCloudSetAside(now: Date) {
+        for folderID in Array(cloudFileSetAside.keys) {
+            cloudFileSetAside[folderID] = cloudFileSetAside[folderID]?.filter { $0.value > now }
+            if cloudFileSetAside[folderID]?.isEmpty == true {
+                cloudFileSetAside.removeValue(forKey: folderID)
+            }
+        }
+    }
+
+    private func currentCloudSkipMap() -> [String: Set<String>] {
+        var result: [String: Set<String>] = [:]
+        for (folderID, entries) in cloudFileSetAside where !entries.isEmpty {
+            result[folderID] = Set(entries.keys)
+        }
+        return result
+    }
+
     private func refreshSupported(serverURL: String) async {
         let generation = pairingGeneration
         guard let list = try? await transport.fetchSupported(serverURL: serverURL),
@@ -386,12 +596,14 @@ final class FolderSource {
 
     private func publishSnapshot() async {
         let journalNeedsUpdate = paired() && capability.supported == false
+        let holdReason: FolderCloudHoldReason? = (!ownerPaused() && !syncPaused()) ? cloudFetchHoldReason() : nil
         snapshot = await engine.snapshot(
             paired: paired(),
             ownerPaused: ownerPaused(),
             journalNeedsUpdate: journalNeedsUpdate,
             facets: facets,
-            facetsState: facetsState
+            facetsState: facetsState,
+            cloudHoldReason: holdReason
         )
     }
 }

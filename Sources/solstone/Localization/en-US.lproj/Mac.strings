@@ -1178,6 +1178,32 @@
 	<string>choose at least one kind to bring in.</string>
 	<key>m6d61636f732e666f6c646572732e63686f6f7365666f6c646572</key>
 	<string>choose a folder</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d626f64792e69636c6f7564</key>
+	<string>turning this on downloads only files whose contents might come in. what matches goes into your journal, and each downloaded copy is removed from this mac afterward. your files stay in iCloud, unchanged. downloads wait during low power mode, sleep, or on a metered or low-data connection.</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d626f64792e73746f72616765</key>
+	<string>turning this on downloads only files whose contents might come in. what matches goes into your journal, and the downloaded copy stays on this mac until your storage app frees it. your files stay in cloud storage, unchanged. downloads wait during low power mode, sleep, or on a metered or low-data connection.</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d73697a65</key>
+	<string>about %1$@ to download.</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d7469746c652e69636c6f7564</key>
+	<string>download from iCloud?</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d7469746c652e73746f72616765</key>
+	<string>download from cloud storage?</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e68656164696e672e69636c6f7564</key>
+	<string>iCloud</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e68656164696e672e73746f72616765</key>
+	<string>cloud storage</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e6f66666e6f74652e69636c6f7564</key>
+	<string>contents of files stored only in iCloud can't come in until you turn this on or open them on this mac.</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e6f66666e6f74652e73746f72616765</key>
+	<string>contents of files stored only in cloud storage can't come in until you turn this on or open them on this mac.</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e6f6e6e6f74652e69636c6f7564</key>
+	<string>only files whose contents might come in are downloaded. what matches goes into your journal, and each downloaded copy is removed from this mac afterward.</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e6f6e6e6f74652e73746f72616765</key>
+	<string>only files whose contents might come in are downloaded. what matches goes into your journal, and the downloaded copy stays on this mac until your storage app frees it.</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e746f67676c652e69636c6f7564</key>
+	<string>download from iCloud</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e746f67676c652e73746f72616765</key>
+	<string>download from cloud storage</string>
 	<key>m6d61636f732e666f6c646572732e657374676c6f7373</key>
 	<string>files touched within 5 minutes share one segment. details-only files take no thoughts.</string>
 	<key>m6d61636f732e666f6c646572732e65737468656164696e67</key>
@@ -1207,7 +1233,7 @@
 	<key>m6d61636f732e666f6c646572732e66696e6973687365747570</key>
 	<string>finish setting up %1$@.</string>
 	<key>m6d61636f732e666f6c646572732e69636c6f75646e6f7465</key>
-	<string>files stored only in iCloud stay in iCloud until you open them on this mac.</string>
+	<string>files stored only in iCloud or another cloud storage app stay there unless you turn on cloud downloads for that folder, or open them on this mac.</string>
 	<key>m6d61636f732e666f6c646572732e696e74726f</key>
 	<string>while this is on, the solstone app takes in changes from the folders you choose and adds them to your journal in five-minute segments.</string>
 	<key>m6d61636f732e666f6c646572732e6a6f75726e616c757064617465</key>

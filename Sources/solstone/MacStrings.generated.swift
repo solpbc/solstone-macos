@@ -3079,6 +3079,131 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_folders_cloud_confirmbody_icloud() -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d626f64792e69636c6f7564", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_confirmbody_storage() -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d626f64792e73746f72616765", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_confirmsize(_ size: String) -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d73697a65", [size])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_confirmtitle_icloud() -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d7469746c652e69636c6f7564", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_confirmtitle_storage() -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d7469746c652e73746f72616765", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_downloading_icloud(_ count: Int) -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e646f776e6c6f6164696e672e69636c6f7564", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_downloading_storage(_ count: Int) -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e646f776e6c6f6164696e672e73746f72616765", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_heading_icloud() -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e68656164696e672e69636c6f7564", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_heading_storage() -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e68656164696e672e73746f72616765", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_hold_lowpower(_ count: Int) -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e686f6c642e6c6f77706f776572", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_hold_metered(_ count: Int) -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e686f6c642e6d657465726564", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_hold_offline(_ count: Int) -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e686f6c642e6f66666c696e65", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_hold_sleeping(_ count: Int) -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e686f6c642e736c656570696e67", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_offnote_icloud() -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e6f66666e6f74652e69636c6f7564", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_offnote_storage() -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e6f66666e6f74652e73746f72616765", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_onnote_icloud() -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e6f6e6e6f74652e69636c6f7564", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_onnote_storage() -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e6f6e6e6f74652e73746f72616765", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_previewoff_icloud(_ count: Int, _ size: String) -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e707265766965776f66662e69636c6f7564", [Int64(count), size, String(count)])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_previewoff_storage(_ count: Int, _ size: String) -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e707265766965776f66662e73746f72616765", [Int64(count), size, String(count)])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_previewon_icloud(_ count: Int, _ size: String) -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e707265766965776f6e2e69636c6f7564", [Int64(count), size, String(count)])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_previewon_storage(_ count: Int, _ size: String) -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e707265766965776f6e2e73746f72616765", [Int64(count), size, String(count)])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_toggle_icloud() -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e746f67676c652e69636c6f7564", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_toggle_storage() -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e746f67676c652e73746f72616765", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_waitingoff_icloud(_ count: Int) -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e77616974696e676f66662e69636c6f7564", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
+    static func macos_folders_cloud_waitingoff_storage(_ count: Int) -> String {
+        render("m6d61636f732e666f6c646572732e636c6f75642e77616974696e676f66662e73746f72616765", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
     static func macos_folders_estdays(_ count: Int) -> String {
         render("m6d61636f732e666f6c646572732e65737464617973", [Int64(count), String(count)])
     }

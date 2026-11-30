@@ -6490,6 +6490,520 @@
         }
       }
     },
+    "m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d626f64792e69636c6f7564": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turning this on downloads only files whose contents might come in. what matches goes into your journal, and each downloaded copy is removed from this mac afterward. your files stay in iCloud, unchanged. downloads wait during low power mode, sleep, or on a metered or low-data connection."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d626f64792e73746f72616765": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turning this on downloads only files whose contents might come in. what matches goes into your journal, and the downloaded copy stays on this mac until your storage app frees it. your files stay in cloud storage, unchanged. downloads wait during low power mode, sleep, or on a metered or low-data connection."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d73697a65": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "about %1$@ to download."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d7469746c652e69636c6f7564": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "download from iCloud?"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d7469746c652e73746f72616765": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "download from cloud storage?"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e646f776e6c6f6164696e672e69636c6f7564": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 file to download from iCloud."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ files to download from iCloud."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e646f776e6c6f6164696e672e73746f72616765": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 file to download from cloud storage."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ files to download from cloud storage."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e68656164696e672e69636c6f7564": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e68656164696e672e73746f72616765": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cloud storage"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e686f6c642e6c6f77706f776572": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 file waiting to download. paused while low power mode is on."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ files waiting to download. paused while low power mode is on."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e686f6c642e6d657465726564": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 file waiting to download. paused on a metered or low-data connection."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ files waiting to download. paused on a metered or low-data connection."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e686f6c642e6f66666c696e65": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 file waiting to download. paused while offline."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ files waiting to download. paused while offline."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e686f6c642e736c656570696e67": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 file waiting to download. paused while this mac is asleep."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ files waiting to download. paused while this mac is asleep."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e6f66666e6f74652e69636c6f7564": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "contents of files stored only in iCloud can't come in until you turn this on or open them on this mac."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e6f66666e6f74652e73746f72616765": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "contents of files stored only in cloud storage can't come in until you turn this on or open them on this mac."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e6f6e6e6f74652e69636c6f7564": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "only files whose contents might come in are downloaded. what matches goes into your journal, and each downloaded copy is removed from this mac afterward."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e6f6e6e6f74652e73746f72616765": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "only files whose contents might come in are downloaded. what matches goes into your journal, and the downloaded copy stays on this mac until your storage app frees it."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e707265766965776f66662e69636c6f7564": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 more is only in iCloud (%2$@)"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%3$@ more are only in iCloud (%2$@)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e707265766965776f66662e73746f72616765": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 more is only in cloud storage (%2$@)"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%3$@ more are only in cloud storage (%2$@)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e707265766965776f6e2e69636c6f7564": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 of these downloads from iCloud first (%2$@)"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%3$@ of these download from iCloud first (%2$@)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e707265766965776f6e2e73746f72616765": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 of these downloads from cloud storage first (%2$@)"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%3$@ of these download from cloud storage first (%2$@)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e746f67676c652e69636c6f7564": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "download from iCloud"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e746f67676c652e73746f72616765": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "download from cloud storage"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e77616974696e676f66662e69636c6f7564": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 file is only in iCloud, so it can't come in yet."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ files are only in iCloud, so they can't come in yet."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e636c6f75642e77616974696e676f66662e73746f72616765": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 file is only in cloud storage, so it can't come in yet."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ files are only in cloud storage, so they can't come in yet."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "m6d61636f732e666f6c646572732e65737464617973": {
       "localizations": {
         "en-US": {
@@ -6763,7 +7277,7 @@
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "files stored only in iCloud stay in iCloud until you open them on this mac."
+            "value": "files stored only in iCloud or another cloud storage app stay there unless you turn on cloud downloads for that folder, or open them on this mac."
           }
         }
       }

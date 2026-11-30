@@ -1,0 +1,16 @@
+{
+  "description": "confirmation title before enabling cloud storage downloads",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "c083478dd298db0ce4a38aa77ba57893aa4a0899a7739586663691d2e70e82e9",
+  "risk": "routine",
+  "auto_merge": true
+}
