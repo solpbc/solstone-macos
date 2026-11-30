@@ -23,6 +23,7 @@ final class FolderSource {
     private let cloudPolicy: MacCloudDownloadPolicy?
     private let now: @Sendable () -> Date
     private let runsLoop: Bool
+    private let cloudFetchDeadline: TimeInterval
 
     private let worker = FolderSyncWorker()
     private var capability = FolderSyncCapability(FolderSourceWireConstants.capability, policy: .untilSupported(recheck: 60))
@@ -47,7 +48,8 @@ final class FolderSource {
         cloudFetchHoldReason: @escaping @MainActor () -> FolderCloudHoldReason? = { nil },
         cloudPolicy: MacCloudDownloadPolicy? = nil,
         now: @escaping @Sendable () -> Date = Date.init,
-        runsLoop: Bool = true
+        runsLoop: Bool = true,
+        cloudFetchDeadline: TimeInterval = FolderSourceWireConstants.cloudDownloadTimeoutSeconds + 10
     ) {
         self.engine = engine
         self.reader = reader
@@ -61,6 +63,7 @@ final class FolderSource {
         self.cloudPolicy = cloudPolicy
         self.now = now
         self.runsLoop = runsLoop
+        self.cloudFetchDeadline = cloudFetchDeadline
     }
 
     static func make(
@@ -486,15 +489,12 @@ final class FolderSource {
                 guard await engine.isCloudDownloadActive(folderID: folderID) else { break }
 
                 attempted += 1
-                let reader = self.reader
-                let result = await Task.detached(priority: .utility) {
-                    reader.fetchFromCloud(
-                        path: target.absPath,
-                        rootPath: target.rootPath,
-                        bookmark: target.bookmark,
-                        timeout: timeout
-                    )
-                }.value
+                let result = await Self.boundedCloudFetch(
+                    reader: reader,
+                    target: target,
+                    timeout: timeout,
+                    deadline: cloudFetchDeadline
+                )
 
                 switch result {
                 case .downloaded(let sizeBytes, let modifiedMs):
@@ -530,6 +530,44 @@ final class FolderSource {
                 recordFailedCloudArrivals(rescan.failedCloudArrivals, at: now())
             }
             if hitBackoff { return }
+        }
+    }
+
+    /// Run one provider download off the main actor, but never wait past `deadline`.
+    /// The coordinator watchdog only covers waiting to start; a provider that downloads inside the
+    /// read itself (File Provider apps under `~/Library/CloudStorage`) can block that thread for as
+    /// long as it likes. Past the deadline the file counts as failed (set aside, backoff) so the
+    /// folder loop keeps scanning and delivering. A download that lands after giving up is released
+    /// again where the provider allows it, so nothing stays local that the ledger doesn't know about.
+    nonisolated static func boundedCloudFetch(
+        reader: any FolderSystemReading,
+        target: FolderSourceEngine.CloudFetchTarget,
+        timeout: TimeInterval,
+        deadline: TimeInterval
+    ) async -> FolderCloudFetchResult {
+        let gate = FolderCloudFetchGate()
+        return await withCheckedContinuation { continuation in
+            gate.install(continuation)
+            DispatchQueue.global(qos: .utility).async {
+                let result = reader.fetchFromCloud(
+                    path: target.absPath,
+                    rootPath: target.rootPath,
+                    bookmark: target.bookmark,
+                    timeout: timeout
+                )
+                if !gate.resume(result), case .downloaded(let sizeBytes, let modifiedMs) = result {
+                    reader.releaseCloudDownload(
+                        path: target.absPath,
+                        rootPath: target.rootPath,
+                        bookmark: target.bookmark,
+                        sizeBytes: sizeBytes,
+                        modifiedMs: modifiedMs
+                    )
+                }
+            }
+            DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + max(0, deadline)) {
+                _ = gate.resume(.failed)
+            }
         }
     }
 
@@ -605,5 +643,28 @@ final class FolderSource {
             facetsState: facetsState,
             cloudHoldReason: holdReason
         )
+    }
+}
+
+/// Resumes a cloud-fetch continuation exactly once: with the provider's answer, or `.failed` at the deadline.
+private final class FolderCloudFetchGate: @unchecked Sendable {
+    private let lock = NSLock()
+    private var continuation: CheckedContinuation<FolderCloudFetchResult, Never>?
+    private var resumed = false
+
+    func install(_ continuation: CheckedContinuation<FolderCloudFetchResult, Never>) {
+        lock.withLock { self.continuation = continuation }
+    }
+
+    /// Returns true when this call delivered the result, false when the other side already had.
+    func resume(_ result: FolderCloudFetchResult) -> Bool {
+        let pending: CheckedContinuation<FolderCloudFetchResult, Never>? = lock.withLock {
+            guard !resumed else { return nil }
+            resumed = true
+            defer { continuation = nil }
+            return continuation
+        }
+        pending?.resume(returning: result)
+        return pending != nil
     }
 }

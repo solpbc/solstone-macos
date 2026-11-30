@@ -915,6 +915,8 @@ struct FolderSourceTests {
         var provider: FolderCloudProvider
         var placeholderPaths: Set<String>
         var failFetchPaths: Set<String> = []
+        var hangFetchPaths: Set<String> = []
+        let hangRelease = DispatchSemaphore(value: 0)
         var alreadyLocalPaths: Set<String> = []
         var fetchedPaths: [String] = []
         var releasedCalls: [(path: String, sizeBytes: Int64, modifiedMs: Int64)] = []
@@ -983,6 +985,19 @@ struct FolderSourceTests {
 
         func fetchFromCloud(path: String, rootPath: String, bookmark: Data?, timeout: TimeInterval) -> FolderCloudFetchResult {
             guard let rel = relPath(for: path) else { return .failed }
+            if lock.withLock({ hangFetchPaths.contains(rel) }) {
+                // A provider that downloads inside the read and does not come back until released.
+                lock.withLock { fetchedPaths.append(rel) }
+                // Bounded so a regression fails the timing expectation instead of hanging the suite.
+                _ = hangRelease.wait(timeout: .now() + 10)
+                return lock.withLock {
+                    placeholderPaths.remove(rel)
+                    var st = stat()
+                    guard lstat(path, &st) == 0 else { return .failed }
+                    let modMs = Int64(st.st_mtimespec.tv_sec) * 1000 + Int64(st.st_mtimespec.tv_nsec) / 1_000_000
+                    return .downloaded(sizeBytes: Int64(st.st_size), modifiedMs: modMs)
+                }
+            }
             return lock.withLock {
                 fetchedPaths.append(rel)
                 if failFetchPaths.contains(rel) { return .failed }
@@ -1380,6 +1395,60 @@ struct FolderSourceTests {
         await source.waitForCloudReleases()
         #expect(reader.fetchedPaths.last == "f19.md")
         #expect(transport.deliveredUploads.flatMap(\.items).count == 20)
+    }
+
+    @Test(.timeLimit(.minutes(1))) @MainActor
+    func cloudFetchThatHangsIsBoundedSetAsideAndReleasedWhenItLandsLate() async throws {
+        let base = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let folder = base.appendingPathComponent("Hang", isDirectory: true)
+        let state = base.appendingPathComponent("state", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+
+        let clock = TestClock(Date(timeIntervalSince1970: 1_795_800_000))
+        try writeFile(folder.appendingPathComponent("a.md"), text: "older\n", modified: clock.now().addingTimeInterval(-7_200))
+        try writeFile(folder.appendingPathComponent("b.md"), text: "newer\n", modified: clock.now().addingTimeInterval(-3_600))
+
+        let reader = MockCloudReader(rootPath: folder.path, provider: .icloud, placeholderPaths: ["a.md", "b.md"])
+        reader.hangFetchPaths = ["b.md"]
+        let transport = MockFolderTransport()
+        let engine = FolderSourceEngine(directory: state, reader: reader)
+        let source = FolderSource(
+            engine: engine,
+            reader: reader,
+            transport: transport,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:9999" },
+            now: { clock.now() },
+            runsLoop: false,
+            cloudFetchDeadline: 0.3
+        )
+
+        guard case .added(let id) = await source.pickFolder(url: folder) else { return }
+        await source.setDownloadsFromCloud(id: id, on: true)
+        await source.confirmFolder(id: id)
+
+        // The newest file's provider never answers: the check still returns, and the file counts as failed.
+        let started = ContinuousClock.now
+        await source.tick()
+        #expect(ContinuousClock.now - started < .seconds(5))
+        #expect(reader.fetchedPaths == ["b.md"])
+
+        // The provider finally delivers after we gave up: that copy is released again, not left behind.
+        reader.hangRelease.signal()
+        for _ in 0..<100 where reader.releasedCalls.isEmpty {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        #expect(reader.releasedCalls.map(\.path) == ["b.md"])
+
+        // Past the 2 min backoff, b.md is still set aside, so the folder moves on to a.md.
+        reader.hangFetchPaths.removeAll()
+        clock.advance(by: FolderSourceWireConstants.cloudDownloadBackoffSeconds + 10)
+        await source.tick()
+        await source.waitForCloudReleases()
+        #expect(reader.fetchedPaths == ["b.md", "a.md"])
     }
 
     @Test @MainActor func cloudUnwantedDownloadReleasesWithoutLoopAndBoundedWhenUnpaired() async throws {
