@@ -346,6 +346,7 @@ final class FolderSource {
                 switch answer {
                 case .delivered, .deliveredWithRefused, .allFilesRefused, .invalid:
                     backoff.reset()
+                    await publishSnapshot()
                 case .ahead, .retry:
                     backoff.deferUntilRetry(from: now())
                     await publishSnapshot()

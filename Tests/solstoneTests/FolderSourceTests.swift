@@ -448,6 +448,54 @@ struct FolderSourceTests {
 
     // MARK: - Engine scenarios (note revert, 1h revision, rename, delete-before-send, pause, refused, restartFirstSetup)
 
+    @MainActor
+    @Test func folderProgressPublishesBeforeSendingTheNextWindow() async throws {
+        @MainActor final class Journal: FolderSourceTransport {
+            weak var source: FolderSource?
+            var deliveredBeforeSend: [Int?] = []
+
+            func capabilities(serverURL: String) async throws -> [String] { [FolderSourceWireConstants.capability] }
+            func fetchFacets(serverURL: String) async throws -> [FolderFacet] { [] }
+            func fetchSupported(serverURL: String) async throws -> FolderSupportedList { .defaults }
+            func fetchEstimate(serverURL: String, request: FolderEstimateRequest) async throws -> FolderBackfillEstimate {
+                throw URLError(.unsupportedURL)
+            }
+            func sendSegment(_ upload: FolderSegmentUpload, reader: any FolderSystemReading,
+                             supported: FolderSupportedList, serverURL: String,
+                             isCurrent: @Sendable () async -> Bool) async -> FolderDeliveryAnswer {
+                deliveredBeforeSend.append(source?.snapshot.folders.first?.deliveredTotal)
+                return deliveredBeforeSend.count == 1 ? .delivered() : .invalid
+            }
+        }
+
+        let root = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let folder = root.appendingPathComponent("Photos", isDirectory: true)
+        let now = Date(timeIntervalSince1970: 1_795_700_000)
+        for minutes in [0, 10, 20] {
+            try writeFile(folder.appendingPathComponent("\(minutes).jpg"), data: Data([UInt8(minutes)]),
+                          modified: now.addingTimeInterval(TimeInterval(-60 * minutes)))
+        }
+        let engine = FolderSourceEngine(directory: root.appendingPathComponent("state"))
+        guard case .added(let id) = await engine.checkAndAddFolder(rawPath: folder.path, overlapContext: .init()) else {
+            Issue.record("could not select test folder")
+            return
+        }
+        let journal = Journal()
+        let source = FolderSource(engine: engine, transport: journal, ownerPaused: { false }, paired: { true },
+                                  syncPaused: { false }, serverURL: { "http://localhost" }, now: { now }, runsLoop: false)
+        journal.source = source
+        await source.confirmFolder(id: id)
+        // Today's open window will be regular activity once it closes.
+        #expect(source.snapshot.folders.first?.backfillTotal == 2)
+        await source.tick()
+        #expect(journal.deliveredBeforeSend == [0, 1])
+        let summary = try #require(source.snapshot.folders.first)
+        #expect(summary.deliveredTotal == 1)
+        #expect(summary.waiting == 1)
+        #expect(summary.backfillTotal == nil, "a rejected historical window cannot keep the folder in backfill forever")
+    }
+
     @Test func engineHandlesEndToEndLifecycleInvariants() async throws {
         let base = try makeTempDir()
         defer { try? FileManager.default.removeItem(at: base) }

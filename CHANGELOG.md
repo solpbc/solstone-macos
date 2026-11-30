@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- while a folder is sending files to your journal, its progress updates as each group of files arrives.
+
 - in the solstone app's journal window, saving or downloading a file from your journal (like service logs or an email attachment) now opens a save dialog. before, nothing opened.
 
 ## [2.0.82] - 2026-11-29

@@ -87,9 +87,6 @@ actor FolderSourceEngine {
                 details.inlineNoteText = nil
                 return details
             }
-            let remaining = pending.filter(\.backfill).count
-            backfillTotal = remaining > 0 ? backfillDone + remaining : nil
-            if remaining == 0 { backfillDone = 0 }
         }
         var returning: Bool = false
         var widening: Bool = false
@@ -100,7 +97,6 @@ actor FolderSourceEngine {
         var spanFromMs: Int64?
         var files: [String: TrackedFile] = [:]
         var pending: [PendingEvent] = []
-        var backfillTotal: Int?
         var backfillDone: Int = 0
         var deliveredTotal: Int = 0
         var lastAddedMs: Int64?
@@ -295,7 +291,6 @@ actor FolderSourceEngine {
         ledger.folders[idx].pausedBeforeSetup = nil
         ledger.folders[idx].widening = false
         ledger.folders[idx].pending.removeAll()
-        ledger.folders[idx].backfillTotal = nil
         ledger.folders[idx].backfillDone = 0
         ledger.folders[idx].attention = nil
         previews[id] = nil
@@ -336,7 +331,6 @@ actor FolderSourceEngine {
                 ledger.folders[idx].pending[event].retryAtMs = nil
                 ledger.folders[idx].pending[event].tries = 0
             }
-            ledger.folders[idx].backfillTotal = nil
             ledger.folders[idx].backfillDone = 0
             ledger.folders[idx].deliveredTotal = 0
             ledger.folders[idx].spanFromMs = nil
@@ -518,7 +512,9 @@ actor FolderSourceEngine {
         }
 
         let waitingPaths = Set(ledger.folders[idx].pending.filter { $0.verb != .removed }.map(\.relPath))
-        var queuedNow = 0
+        if !ledger.folders[idx].pending.contains(where: \.backfill) {
+            ledger.folders[idx].backfillDone = 0
+        }
         for file in walk.files {
             if waitingPaths.contains(file.relativePath) { continue }
             if let existing = ledger.folders[idx].files[file.relativePath], existing.deliveredToJournal {
@@ -670,12 +666,8 @@ actor FolderSourceEngine {
                 lastSentHash: nil,
                 lastNoteText: nil
             )
-            queuedNow += 1
         }
 
-        if queuedNow > 0 {
-            ledger.folders[idx].backfillTotal = (ledger.folders[idx].backfillDone) + queuedNow
-        }
         previews[id] = nil
         save()
         return true
@@ -1497,10 +1489,6 @@ actor FolderSourceEngine {
         if backfillCount > 0 {
             ledger.folders[idx].backfillDone += backfillCount
         }
-        if let total = ledger.folders[idx].backfillTotal, ledger.folders[idx].backfillDone >= total {
-            ledger.folders[idx].backfillTotal = nil
-            ledger.folders[idx].backfillDone = 0
-        }
     }
 
     private func degradeToDetailsOnly(idx: Int, uploadedIDs: Set<String>, refusedPaths: Set<String>) {
@@ -1553,6 +1541,7 @@ actor FolderSourceEngine {
             } else {
                 state = .on
             }
+            let waitingBackfill = f.pending.count(where: \.backfill)
             let preview = previews[f.id] ?? FolderPreviewSummary(span: f.span)
             return FolderSummary(
                 id: f.id,
@@ -1569,8 +1558,8 @@ actor FolderSourceEngine {
                 widening: f.widening,
                 overlap: f.overlap,
                 preview: preview,
-                backfillDone: f.backfillDone,
-                backfillTotal: f.backfillTotal,
+                backfillDone: waitingBackfill > 0 ? f.backfillDone : 0,
+                backfillTotal: waitingBackfill > 0 ? f.backfillDone + waitingBackfill : nil,
                 waiting: f.pending.count,
                 deliveredTotal: f.deliveredTotal,
                 lastAddedAt: f.lastAddedMs.map { Date(timeIntervalSince1970: Double($0) / 1000.0) },
