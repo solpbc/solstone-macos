@@ -21051,6 +21051,13 @@
       ]
     },
     {
+      "id": "macos.list.orpair",
+      "source": "feec2e8c8dc9d753666c82c2f21a0617cb6c91cf9f4bbbeeac428957e9b9ab6f",
+      "contract": "4295a6c62db0a9315316c7c061583b2ad05ddcd069e0e55fd22e0e6eb764d5fa",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.localaccess.noreason",
       "source": "6eeeb9ef4ebb9ba64d4060aaec4ce5d5429331e4787a27b9a42215745b51d633",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -21913,6 +21920,13 @@
           "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
         }
       ]
+    },
+    {
+      "id": "macos.pairingcoordinator.localnetworkaccessisoff",
+      "source": "16bc3e1e61be69cfbb6c1cc87a8c31dc5b99a29637772c89417700f51e6627a6",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
     },
     {
       "id": "macos.pairingcoordinator.losttheconnectiontoyourjournalbeforeitanswere",

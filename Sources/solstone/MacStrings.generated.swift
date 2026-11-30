@@ -3629,6 +3629,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_list_orpair(_ first: String, _ last: String) -> String {
+        render("m6d61636f732e6c6973742e6f7270616972", [first, last])
+    }
+
+    @usableFromInline
     static func macos_logs_previewsubset(_ shown: String, _ total: String) -> String {
         render("m6d61636f732e6c6f67732e70726576696577737562736574", [shown, total])
     }
@@ -3756,6 +3761,11 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_pairingcoordinator_couldntreachyourjournalmakesureitsrunningthen() -> String {
         render("m6d61636f732e70616972696e67636f6f7264696e61746f722e636f756c646e747265616368796f75726a6f75726e616c6d616b657375726569747372756e6e696e677468656e", [])
+    }
+
+    @usableFromInline
+    static func macos_pairingcoordinator_localnetworkaccessisoff() -> String {
+        render("m6d61636f732e70616972696e67636f6f7264696e61746f722e6c6f63616c6e6574776f726b61636365737369736f6666", [])
     }
 
     @usableFromInline

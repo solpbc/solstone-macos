@@ -1786,6 +1786,11 @@ struct PairingCoordinatorTests {
         #expect(PairingCoordinator.failure(for: PairError.lanCandidatesExhausted(sawCAFingerprintMismatch: true)) == .instanceMismatch)
     }
 
+    @Test func localNetworkAccessOffIsItsOwnFailure() async throws {
+        await expectCeremonyFailure(PairError.localNetworkDenied, mapsTo: .localNetworkDenied)
+        #expect(PairingFailure.localNetworkDenied.axToken == "local_network_denied")
+    }
+
     @Test func underlyingRelayNetworkFailureMapsToNetwork() async throws {
         await expectCeremonyFailure(PairError.relayRequestFailed(underlying: URLError(.cannotConnectToHost)), mapsTo: .network)
         #expect(PairingCoordinator.failure(for: PairError.relayResponseInvalid(status: nil)) == .network)

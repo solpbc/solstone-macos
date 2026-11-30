@@ -41,6 +41,8 @@ enum PairingFailure: Equatable, Sendable {
     case connectionDropped
     case invalidLink(String)
     case localSetup
+    /// macOS would not let the app reach the local network: Local Network access is off.
+    case localNetworkDenied
 }
 
 @MainActor
@@ -1171,7 +1173,7 @@ final class PairingCoordinator {
                 )
             )
             let failure = Self.failure(for: error)
-            failedAddress = failure == .homeUnreachable ? Self.singleCandidateAddress(pairURL) : nil
+            failedAddress = failure == .homeUnreachable ? Self.candidateAddresses(pairURL) : nil
             state = .failed(failure)
             return nil
         }
@@ -1306,6 +1308,8 @@ final class PairingCoordinator {
             return .network
         case .relayInstanceMismatch, .directInstanceMismatch:
             return .instanceMismatch
+        case .localNetworkDenied:
+            return .localNetworkDenied
         case .relayAccessInvalid:
             return .network
         case .attestationRejected(let status):
@@ -1356,11 +1360,17 @@ final class PairingCoordinator {
         }
     }
 
-    static func singleCandidateAddress(_ pairURL: PairURL) -> String? {
+    /// Every address the link gave, as the owner reads them: `a`, `a or b`, `a, b or c`.
+    static func candidateAddresses(_ pairURL: PairURL) -> String? {
         let addresses = JournalAddressText.distinct(pairURL.candidates.map {
             JournalAddressText.format(host: $0.address, port: Int($0.port))
         })
-        return addresses.count == 1 ? addresses[0] : nil
+        guard let last = addresses.last else { return nil }
+        guard addresses.count > 1 else { return last }
+        if MacStrings.language != "en-US" {
+            return addresses.formatted(.list(type: .or).locale(Locale(identifier: MacStrings.language)))
+        }
+        return MacStrings.macos_list_orpair(addresses.dropLast().joined(separator: ", "), last)
     }
 
     static func invalidLinkReason(_ error: PairURLError) -> String {
@@ -1429,6 +1439,8 @@ extension PairingFailure {
             return reason
         case .localSetup:
             return MacStrings.macos_pairingcoordinator_pairingcouldntstartonthismactryagain()
+        case .localNetworkDenied:
+            return MacStrings.macos_pairingcoordinator_localnetworkaccessisoff()
         }
     }
 }

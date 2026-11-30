@@ -8074,6 +8074,16 @@
         }
       }
     },
+    "m6d61636f732e6c6973742e6f7270616972": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ or %2$@"
+          }
+        }
+      }
+    },
     "m6d61636f732e6c6f67732e70726576696577737562736574": {
       "localizations": {
         "en-US": {
@@ -8330,6 +8340,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "couldn't reach your journal. make sure it's running, then try again."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70616972696e67636f6f7264696e61746f722e6c6f63616c6e6574776f726b61636365737369736f6666": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "local network access is off for the solstone app, so it couldn't reach your journal. switch on solstone in System Settings › Privacy & Security › Local Network, then try again."
           }
         }
       }

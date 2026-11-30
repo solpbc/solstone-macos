@@ -1354,6 +1354,8 @@
 	<string>open journal app</string>
 	<key>m6d61636f732e6c6973742e616e6470616972</key>
 	<string>%1$@ and %2$@</string>
+	<key>m6d61636f732e6c6973742e6f7270616972</key>
+	<string>%1$@ or %2$@</string>
 	<key>m6d61636f732e6c6f67732e70726576696577737562736574</key>
 	<string>showing the newest %1$@ of %2$@ entries. saving writes all of them.</string>
 	<key>m6d61636f732e6d656e752e71756974736f6c73746f6e65</key>
@@ -1406,6 +1408,8 @@
 	<string>couldn't reach your journal at %1$@. make sure it's running, then try again.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e636f756c646e747265616368796f75726a6f75726e616c6d616b657375726569747372756e6e696e677468656e</key>
 	<string>couldn't reach your journal. make sure it's running, then try again.</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e6c6f63616c6e6574776f726b61636365737369736f6666</key>
+	<string>local network access is off for the solstone app, so it couldn't reach your journal. switch on solstone in System Settings › Privacy &amp; Security › Local Network, then try again.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e6c6f7374746865636f6e6e656374696f6e746f796f75726a6f75726e616c6265666f72656974616e7377657265</key>
 	<string>lost the connection to your journal before it answered. try again.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e67636f756c646e747265616368796f75726a6f75726e616c636865636b796f7572636f6e6e6563</key>

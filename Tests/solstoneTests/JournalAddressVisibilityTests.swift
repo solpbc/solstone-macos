@@ -281,7 +281,7 @@ struct JournalAddressVisibilityTests {
         #expect(relayOff == "off")
     }
 
-    @Test func pairingFailureNamesTheOneAddressItDialed() async throws {
+    @Test func pairingFailureNamesEveryAddressItDialed() async throws {
         let single = makeFailingCoordinator()
         await single.submitPairingLink(singleCandidatePairLink)
         #expect(single.state == .failed(.homeUnreachable))
@@ -292,9 +292,9 @@ struct JournalAddressVisibilityTests {
         let multiple = makeFailingCoordinator()
         await multiple.submitPairingLink(twoCandidatePairLink)
         #expect(multiple.state == .failed(.homeUnreachable))
-        #expect(multiple.failedAddress == nil)
+        #expect(multiple.failedAddress == "10.0.0.7:7070 or 100.64.3.9:7070")
         #expect(PairingFailure.homeUnreachable.message(address: multiple.failedAddress)
-            == "couldn't reach your journal. make sure it's running, then try again.")
+            == "couldn't reach your journal at 10.0.0.7:7070 or 100.64.3.9:7070. make sure it's running, then try again.")
     }
 
     private func makeFailingCoordinator() -> PairingCoordinator {

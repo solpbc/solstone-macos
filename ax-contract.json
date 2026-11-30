@@ -930,7 +930,8 @@
       "network",
       "connection_dropped",
       "invalid_link",
-      "local_setup"
+      "local_setup",
+      "local_network_denied"
     ],
     "PairingFlowState" : [
       "idle",

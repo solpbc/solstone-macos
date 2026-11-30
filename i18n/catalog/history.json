@@ -13116,6 +13116,33 @@
       "selector": null
     },
     {
+      "id": "macos.list.orpair",
+      "resource": "m6d61636f732e6c6973742e6f7270616972",
+      "namespace": "macos.list",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "first",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "last",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.localaccess.noreason",
       "resource": "m6d61636f732e6c6f63616c6163636573732e6e6f726561736f6e",
       "namespace": "macos.localaccess",
@@ -13585,6 +13612,18 @@
     {
       "id": "macos.pairingcoordinator.couldntreachyourjournalmakesureitsrunningthen",
       "resource": "m6d61636f732e70616972696e67636f6f7264696e61746f722e636f756c646e747265616368796f75726a6f75726e616c6d616b657375726569747372756e6e696e677468656e",
+      "namespace": "macos.pairingcoordinator",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.pairingcoordinator.localnetworkaccessisoff",
+      "resource": "m6d61636f732e70616972696e67636f6f7264696e61746f722e6c6f63616c6e6574776f726b61636365737369736f6666",
       "namespace": "macos.pairingcoordinator",
       "owner": "macos",
       "tombstone": false,

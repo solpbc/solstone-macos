@@ -1158,6 +1158,8 @@ macos.pairingcoordinator.couldntreachyourjournalatmakesureitsrunningth = couldn'
 
 macos.pairingcoordinator.couldntreachyourjournalmakesureitsrunningthen = couldn't reach your journal. make sure it's running, then try again.
 
+macos.pairingcoordinator.localnetworkaccessisoff = local network access is off for the solstone app, so it couldn't reach your journal. switch on solstone in System Settings › Privacy & Security › Local Network, then try again.
+
 macos.pairingcoordinator.losttheconnectiontoyourjournalbeforeitanswere = lost the connection to your journal before it answered. try again.
 
 macos.pairingcoordinator.pairingcouldntreachyourjournalcheckyourconnec = pairing couldn't reach your journal. check your connection and try again.
@@ -2138,6 +2140,8 @@ macos.accessibility.downloadrow = { $name }, { $detail }
 macos.accessibility.downloadaction = { $name } { $action }
 
 macos.list.andpair = { $first } and { $last }
+
+macos.list.orpair = { $first } or { $last }
 
 macos.localaccess.noreason = no reason given
 

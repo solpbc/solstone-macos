@@ -384,7 +384,8 @@ extension PairingFailure {
         "network",
         "connection_dropped",
         "invalid_link",
-        "local_setup"
+        "local_setup",
+        "local_network_denied"
     ]
 
     var axToken: String {
@@ -405,6 +406,8 @@ extension PairingFailure {
             return "invalid_link"
         case .localSetup:
             return "local_setup"
+        case .localNetworkDenied:
+            return "local_network_denied"
         }
     }
 }

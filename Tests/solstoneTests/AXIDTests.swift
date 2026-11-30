@@ -297,7 +297,8 @@ struct AXIDTests {
             .network,
             .connectionDropped,
             .invalidLink("bad"),
-            .localSetup
+            .localSetup,
+            .localNetworkDenied
         ]
     }
 

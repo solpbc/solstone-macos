@@ -1,0 +1,25 @@
+{
+  "description": "{ $first } or { $last }",
+  "context": "Native app presentation. Joins a list of alternatives, such as the journal addresses a pairing link gave: first is every item but the last, already joined with commas. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "first",
+      "type": "string"
+    },
+    {
+      "name": "last",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "feec2e8c8dc9d753666c82c2f21a0617cb6c91cf9f4bbbeeac428957e9b9ab6f",
+  "risk": "routine",
+  "auto_merge": true
+}

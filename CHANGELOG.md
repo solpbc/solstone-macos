@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- when a pairing link lists several addresses and your journal doesn't answer on any of them, pairing now gives up much sooner, instead of waiting on each address in turn, and the message names the addresses it tried.
+- when local network access is off for the solstone app, pairing now says so and where to switch it on. before, it said it couldn't reach your journal.
+
 ## [2.0.83] - 2026-11-30
 
 ### Added
