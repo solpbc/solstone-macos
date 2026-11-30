@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/solpbc/spl-swift.git",
       "state" : {
-        "revision" : "5bcf10bb6eb4f5a7ef09446c08734852b51cf0c5",
-        "version" : "0.10.4"
+        "revision" : "ec38294eac3e7835dd158d33b1f35708b9a9dede",
+        "version" : "0.10.5"
       }
     },
     {

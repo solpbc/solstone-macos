@@ -66,6 +66,10 @@ final class PairingCoordinator {
         didSet {
             // A held pairing lives only while its question is open, so no later state can commit it.
             if state != .switchMarkPending { heldSwitch = nil }
+            // Every refusal leaves its reason in the log, including one that never dialled.
+            if case .failed(let failure) = state {
+                pairingLog.notice("pairing failed reason=\(failure.axToken, privacy: .public)")
+            }
         }
     }
     /// Never written anywhere. Quitting loses it, and the stored pairing simply carries on.
