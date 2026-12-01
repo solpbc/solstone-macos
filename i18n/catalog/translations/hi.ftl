@@ -1,0 +1,2675 @@
+macos.about.apublicbenefitcorporationyourdatais = एक public benefit corporation। बाध्यकारी कानूनी करार के तहत आपका डेटा कभी बेचा या साझा नहीं किया जाता।
+
+macos.about.bysolpbc.mark = { $company } की ओर से
+
+macos.about.copied = कॉपी हो गया
+
+macos.about.displayaged = { $line } · आख़िरी बार { $age } दिखा
+
+macos.about.displayappname = macOS के लिए solstone ऐप
+
+macos.about.displayjournalname = जर्नल
+
+macos.about.displayunknown = { $name } अज्ञात
+
+macos.about.displayversion = { $name } { $version }
+
+macos.about.solstone = solstone
+
+macos.about.solstoneapp = solstone.app
+
+macos.about.sourcecodeongithub = GitHub पर सोर्स कोड
+
+macos.aboutpresentation.journalversionunknown = जर्नल का वर्शन पता नहीं
+
+macos.accessibility.downloadaction = { $name } { $action }
+
+macos.accessibility.downloadrow = { $name }, { $detail }
+
+macos.accessibility.privatewindowskept = Safari, Chrome, Edge और Brave की निजी विंडो आपके जर्नल में शामिल नहीं होतीं
+
+macos.accessibility.privatewindowsnotworking = Safari, Chrome, Edge और Brave की जाँच काम नहीं कर रही, इसलिए उनकी निजी विंडो आपके जर्नल तक पहुँच रही हैं
+
+macos.accessibility.removeitem = { $name } हटाएँ
+
+macos.app.allgoodonsyncedto = सब ठीक · चालू, { $journalslot } से सिंक
+
+macos.app.cantreachyourjournalrightnow = अभी आपके जर्नल तक पहुँच नहीं है
+
+macos.app.cantsyncovertheinternetyet = इंटरनेट से सिंक अभी नहीं हो सकता
+
+macos.app.catchingupofsegments = बाकी भेजे जा रहे हैं · { $total } में से { $checked } खंड
+
+macos.app.catchingupretryinganupload = बाकी भेजे जा रहे हैं · फिर अपलोड की कोशिश
+
+macos.app.catchingupsendingthelatest = बाकी भेजे जा रहे हैं · सबसे नया डेटा भेज रहे हैं
+
+macos.app.connectionunavailable = कनेक्शन उपलब्ध नहीं
+
+macos.app.couldntaddthistoyourjournal = यह आपके जर्नल में नहीं जुड़ सका
+
+macos.app.couldntsetup = { $value }: सेटअप नहीं हो सका ({ $reason })
+
+macos.app.couldntunderstandyourjournal = आपके जर्नल का जवाब समझ नहीं आया
+
+macos.app.dago = { $value } दिन पहले
+
+macos.app.finishsettingupinthejournalapp = जर्नल ऐप में सेटअप पूरा करें। आपका जर्नल तैयार होने पर यहाँ दिखेगा।
+
+macos.app.firstlastrepeat = { $value } · पहली बार { $value2 } · आख़िरी बार { $value3 } · दोहराव { $value4 }
+
+macos.app.hago = { $value } घंटे पहले
+
+macos.app.invalidjournaladdress = जर्नल का पता अमान्य है
+
+macos.app.journalappbuildistoooldfor = डिस्क पर जर्नल ढूँढने के लिए जर्नल ऐप का बिल्ड बहुत पुराना है
+
+macos.app.journalconnectionerror = जर्नल से कनेक्शन में गड़बड़ी
+
+macos.app.journalhealthyonthismac = इस Mac पर जर्नल ठीक चल रहा है
+
+macos.app.mago = { $value } मिनट पहले
+
+macos.app.minago.native = { $value0 }{ $slot0 }मिनट पहले
+
+macos.app.noacquireravailable = इंस्टॉलर पाने का साधन उपलब्ध नहीं
+
+macos.app.nothingtoaddyet = अभी जोड़ने के लिए कुछ नहीं
+
+macos.app.openjournalsettings = जर्नल की सेटिंग खोलें
+
+macos.app.openyourjournalpaneltoconnectthis = इस Mac को फिर कनेक्ट करने के लिए जर्नल का पैनल खोलें
+
+macos.app.pageshuman = solstone रुका है
+
+macos.app.pairedbutthelocalconnectioncouldnt = जोड़ी बनी है, लेकिन लोकल कनेक्शन शुरू नहीं हो सका
+
+macos.app.pairedbutthismaccouldntread = जोड़ी बनी है, लेकिन यह Mac जोड़ी की जानकारी नहीं पढ़ सका
+
+macos.app.pairinglinkismalformed = जोड़ी बनाने वाले लिंक का स्वरूप गलत है
+
+macos.app.pairingwasrevokedpairagaintoreconnect = जोड़ी हटा दी गई। फिर कनेक्ट करने के लिए जोड़ी बनाएँ।
+
+macos.app.ready = { $value }: तैयार
+
+macos.app.relinkinjournalsettingstoresume = सिंक फिर शुरू करने के लिए जर्नल की सेटिंग में फिर जोड़ें।
+
+macos.app.repairedatlaunch = { $value }: शुरू होते समय ठीक किया गया
+
+macos.app.segmentkeptonthismac.native.plural = { $count ->
+    [one] इस Mac पर { $count } खंड सहेजे गए
+    *[other] इस Mac पर { $count } खंड सहेजे गए
+    }
+
+macos.app.segmentsonthismac = इस Mac पर खंड
+
+macos.app.settings = सेटिंग… · { $value }
+
+macos.app.settingschangedstartingover = सेटिंग बदल गईं, फिर से शुरू हो रहा है
+
+macos.app.settingslastdeliverynotlinked = आपका जर्नल जुड़ा नहीं है
+
+macos.app.setupconnectingtoyourjournal = आपके जर्नल से कनेक्शन बन रहा है…
+
+macos.app.setupvalue = { $brandnames } तैयार
+
+macos.app.solstoneispaused = solstone रुका है
+
+macos.app.solstonejournallinkneedsattention = solstone · जर्नल के लिंक पर ध्यान दें
+
+macos.app.synccheckcomplete = सिंक की जाँच पूरी
+
+macos.app.synchasntcheckedyet = सिंक की जाँच अभी नहीं हुई
+
+macos.app.syncingtoyourjournal = आपके जर्नल से सिंक जारी है
+
+macos.app.syncingtoyourjournal2 = आपके जर्नल से सिंक जारी है…
+
+macos.app.syncpaused = सिंक रुका है
+
+macos.app.thispairinglinkcontainsanaddressthat = जोड़ी बनाने के इस लिंक में ऐसा पता है जिससे सीधे जोड़ी नहीं बन सकती। अपने जर्नल से नया लिंक लें और फिर कोशिश करें।
+
+macos.app.waitingforaconnection = कनेक्शन की प्रतीक्षा
+
+macos.app.waitingforadirectnetworkrouteor = सीधे नेटवर्क रास्ते या रिले कनेक्शन की प्रतीक्षा
+
+macos.app.waitingtoretry = फिर कोशिश करने की प्रतीक्षा
+
+macos.app.yourjournalcouldntread = आपका जर्नल इसे नहीं पढ़ सका: { $value }
+
+macos.app.yourjournalisnttakingthisin = आपका जर्नल इसे नहीं ले रहा है
+
+macos.app.yourjournalneedsanewlink = आपके जर्नल को नए लिंक की ज़रूरत है
+
+macos.app.yourjournalrefusedthissync = आपके जर्नल ने यह सिंक स्वीकार नहीं किया।
+
+macos.appplacementrepair.installandreopen = इंस्टॉल करके फिर खोलें
+
+macos.appplacementrepair.installsolstoneinapplications = solstone को Applications में इंस्टॉल करें
+
+macos.appplacementrepair.movesolstoneapptoapplicationsinfinderthenopen = Finder में solstone.app को Applications में ले जाएँ, फिर उसे वहीं से खोलें।
+
+macos.appplacementrepair.openapplications = Applications खोलें
+
+macos.appplacementrepair.solstonecouldntmoveitself = solstone अपनी जगह नहीं बदल सका
+
+macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstone ऐसी जगह से चल रहा है जो अगली बार शुरू होने पर उसे शायद न मिले। इसलिए हो सकता है कि macOS को उसकी स्क्रीन रिकॉर्डिंग की अनुमति याद न रहे। solstone को Applications में इंस्टॉल करें। वह भरोसेमंद जगह है और ऐप फिर खुल जाएगा।
+
+macos.audio.recovered = { $count ->
+    [one] { $names } से ऑडियो पहले रुक गया था और अब लौट आया है। इस खंड का कुछ हिस्सा गायब हो सकता है।
+    *[other] { $names } से ऑडियो पहले रुक गया था और अब लौट आया है। इस खंड का कुछ हिस्सा गायब हो सकता है।
+    }
+
+macos.audio.recovering = { $count ->
+    [one] अभी { $names } से ऑडियो नहीं आ रहा है। solstone ऐप अपने आप फिर कोशिश कर रहा है।
+    *[other] अभी { $names } से ऑडियो नहीं आ रहा है। solstone ऐप अपने आप फिर कोशिश कर रहा है।
+    }
+
+macos.browser.held = रुका हुआ
+
+macos.browser.hoursago = { $count ->
+    [one] { $count } घंटा पहले
+    *[other] { $count } घंटे पहले
+    }
+
+macos.browser.leftoutspoken = { $count ->
+    [one] स्क्रीन से solstone ऐप जो लेता है उसमें { $names } शामिल नहीं है
+    *[other] स्क्रीन से solstone ऐप जो लेता है उसमें { $names } शामिल नहीं हैं
+    }
+
+macos.browser.yesterday = बीता कल
+
+macos.capture.alldisplays = सभी डिस्प्ले डिस्कनेक्ट हो गए
+
+macos.capture.audiooutput = ऑडियो आउटपुट नहीं बन सका
+
+macos.capture.directory = खंड की डायरेक्टरी नहीं बन सकी: { $error }
+
+macos.capture.filter = डिस्प्ले { $display } के लिए SCContentFilter मौजूद नहीं है
+
+macos.capture.finishedaudio = इस खंड में ऑडियो लेना पूरा हो गया है।
+
+macos.capture.newsegment = नया खंड शुरू नहीं हो सका: { $error }
+
+macos.capture.nodisplays = स्क्रीन का डेटा लेने के लिए कोई डिस्प्ले उपलब्ध नहीं
+
+macos.capture.notinitialized = स्क्रीन और ऑडियो लेने वाला घटक शुरू नहीं हुआ
+
+macos.capture.resume = { $trigger } के बाद फिर शुरू नहीं हो सका: { $error }
+
+macos.capture.resumepausedeadline = रोक की समय सीमा
+
+macos.capture.resumeprotectedvideocleared = सुरक्षित वीडियो हट गया
+
+macos.capture.resumerecovery = रिकवरी
+
+macos.capture.resumeunlock = अनलॉक
+
+macos.capture.resumeuser = अपने हाथ से फिर शुरू करना
+
+macos.capture.resumewake = स्लीप से जागना
+
+macos.capture.rotationtimeout = अगले खंड पर जाने की समय सीमा पूरी हुई
+
+macos.capture.screenshot = डिस्प्ले { $display } से स्क्रीनशॉट लेने वाला घटक नहीं बन सका
+
+macos.connection.samemac = इस Mac पर आपके जर्नल से कनेक्ट है
+
+macos.connection.throughjournal = सिंक आपके जर्नल के ज़रिए कनेक्ट हो सकता है
+
+macos.copy.accessibilitycaution = निदान की जानकारी कॉपी नहीं हो सकी
+
+macos.copy.accessibilityexplanation = माइक्रोफ़ोन
+
+macos.copy.addto = { $browser } में जोड़ें
+
+macos.copy.audiosourcemicrophone = एक माइक्रोफ़ोन
+
+macos.copy.browsers = ब्राउज़र · { $brands }
+
+macos.copy.connectednowlastpage = अभी कनेक्ट है · आख़िरी पेज { $relative }
+
+macos.copy.connectedto = { $mark } से कनेक्ट है
+
+macos.copy.couldntopenthestorepagein = { $browser } में स्टोर पेज नहीं खुल सका।
+
+macos.copy.couldntrepair = ठीक नहीं हो सका: { $reason }
+
+macos.copy.createjournalonthismac = इस Mac पर नया जर्नल बनाएँ
+
+macos.copy.descriptionparagraph1 = निदान की जानकारी कॉपी करें
+
+macos.copy.diagnosticsbrowsersetuplabel = ब्राउज़र सेटअप
+
+macos.copy.diagnosticsbrowsersseenlabel = पहचाने गए ब्राउज़र
+
+macos.copy.error = गड़बड़ी: { $message } →
+
+macos.copy.errorinvalidaddress = वेबसाइट का पता डालें, जैसे bank.com।
+
+macos.copy.errorlimitreached = आप 200 तक वेबसाइटें शामिल होने से रोक सकते हैं।
+
+macos.copy.errorloginitem = आपका Mac "लॉग इन पर शुरू करें" सेटिंग नहीं बदल सका। स्विच से फिर कोशिश करें।
+
+macos.copy.errorsaveconfig = बदलाव सहेजा नहीं जा सका। फिर कोशिश करें।
+
+macos.copy.input = इनपुट { $number }, { $label }
+
+macos.copy.input2 = इनपुट { $number }
+
+macos.copy.journaladdressestriedlabel = आज़माए गए पते
+
+macos.copy.journalappdownload = जर्नल ऐप डाउनलोड करें
+
+macos.copy.journalconnectedthroughlabel = कनेक्शन का ज़रिया
+
+macos.copy.journalconnectedthroughrelay = रिले
+
+macos.copy.journalmarkconfirmaction = अपने जर्नल के निशान की पुष्टि करें
+
+macos.copy.journalmarkconfirmedline = यह आपका जर्नल है
+
+macos.copy.journalmarkconfirmsubtext = आपका जर्नल अपने नेटवर्क ऐप में यही निशान दिखाता है। दोनों निशान बिल्कुल एक जैसे होने चाहिए।
+
+macos.copy.journalmarkheld = आपके जर्नल के निशान की पुष्टि की प्रतीक्षा है
+
+macos.copy.journalmarkheldcaption = आपकी पुष्टि से पहले भेजने की प्रतीक्षा में जो कुछ है, वह आपके जर्नल में नहीं जाएगा।
+
+macos.copy.journalmarkmismatchbody = माइक्रोफ़ोन चालू करें
+
+macos.copy.journalmarkmismatchfreshlink = नया लिंक लें
+
+macos.copy.journalmarkmismatchsupport = support@solstone.app पर ईमेल करें
+
+macos.copy.journalmarkmismatchtitle = माइक्रोफ़ोन तब तक बंद रहता है जब तक आप उसे चालू नहीं करते। आप जो चालू करते हैं, उससे आया डेटा आपके जर्नल में जाता है।
+
+macos.copy.journalmarkunverifiedbody = सेटअप की प्रगति सहेजी नहीं जा सकी।
+
+macos.copy.journalmodeanothermachinelabel = दूसरा डिवाइस
+
+macos.copy.journalmodethismaclabel = यह Mac
+
+macos.copy.journalwindowerror = आपका जर्नल लोड नहीं हो सका
+
+macos.copy.lastpage = आख़िरी पेज { $relative }
+
+macos.copy.lastseen = आख़िरी बार { $relative } दिखा
+
+macos.copy.limitsdisclosure = निदान की जानकारी क्लिपबोर्ड पर कॉपी हो गई
+
+macos.copy.linkingagaintakesapairinglinkget = फिर से जोड़ने के लिए जोड़ी बनाने का लिंक चाहिए। अपने जर्नल के नेटवर्क ऐप से लिंक लें और नीचे पेस्ट करें।
+
+macos.copy.menubara11yawaitingmarkconfirmation = solstone · अपने जर्नल के निशान की पुष्टि करें
+
+macos.copy.menubara11yerror = solstone · गड़बड़ी
+
+macos.copy.menubara11yjournalsetupneeded = solstone · जर्नल का सेटअप ज़रूरी है
+
+macos.copy.menubara11yneedsattention = solstone · ध्यान देने की ज़रूरत है
+
+macos.copy.menubara11yobservingconnected = solstone · चालू, कनेक्ट है
+
+macos.copy.menubara11yobservingsavedlocally = solstone · चालू, इसी डिवाइस पर सहेजा गया
+
+macos.copy.menubara11yobservingsyncpaused = solstone · चालू, सिंक रुका है
+
+macos.copy.menubara11ypaused = solstone · रुका है
+
+macos.copy.menubara11ypermissionsneeded = solstone · अनुमतियाँ चाहिए
+
+macos.copy.menubara11ystarting = solstone · शुरू हो रहा है
+
+macos.copy.menubara11ywaitingforjournal = solstone · जर्नल की प्रतीक्षा
+
+macos.copy.menubarawaitingmarkconfirmation = चालू · अपने जर्नल के निशान की पुष्टि करें →
+
+macos.copy.menubarbrowsersnoneyet = ब्राउज़र · अभी कोई नहीं
+
+macos.copy.menubarbrowserspaused = ब्राउज़र · solstone रुका है
+
+macos.copy.menubarlocalonlysetupjournal = चालू · अपना जर्नल सेट अप करें →
+
+macos.copy.menubarnosourceopensettings = अनुमति की प्रतीक्षा · अनुमतियाँ खोलें →
+
+macos.copy.menubarobservationwedgeopensettings = ध्यान देने की ज़रूरत है · सेटिंग खोलें →
+
+macos.copy.menubarobservingconnected = चालू, कनेक्ट है
+
+macos.copy.menubarobservingofflinesavedlocally = चालू, ऑफ़लाइन (इसी डिवाइस पर सहेजा गया) →
+
+macos.copy.menubarsourcesoffopensettings = सभी डेटा स्रोत बंद हैं · डेटा स्रोत खोलें →
+
+macos.copy.menubarsourcesoffopensettings2 = दोनों डेटा स्रोत बंद हैं · डेटा स्रोत खोलें →
+
+macos.copy.menubarsyncpaused = चालू, सिंक रुका है
+
+macos.copy.microphonealwayscallmode = "हमेशा" पर सेट होने से यह हेडसेट कॉल मोड में रहता है, इसलिए इसमें सुनाई देने वाली हर चीज़ फ़ोन कॉल जैसी लगती है।
+
+macos.copy.microphoneinputschanged = इस इंटरफ़ेस के इनपुट बदल गए हैं। अपने जर्नल के लिए इनपुट चुनें।
+
+macos.copy.microphonelayoutunavailable = इस इंटरफ़ेस के इनपुट पढ़े नहीं जा सकते।
+
+macos.copy.microphonemodehelp = Bluetooth हेडसेट का माइक्रोफ़ोन चालू रहने पर उसकी आवाज़ की गुणवत्ता घटती है। इसलिए डिफ़ॉल्ट रूप से उसकी आवाज़ आपके जर्नल में तभी जाती है जब कोई दूसरा ऐप, जैसे कॉल ऐप, उसे पहले से इस्तेमाल कर रहा हो।
+
+macos.copy.microphonemodewheninuse = जब कोई दूसरा ऐप इसे इस्तेमाल करे
+
+macos.copy.microphoneneedschoice = इस इंटरफ़ेस में दो से ज़्यादा इनपुट हैं। अपने जर्नल के लिए इनपुट चुनें।
+
+macos.copy.microphonesemptyaccessdescription = अनुमतियों में माइक्रोफ़ोन की अनुमति जाँचें।
+
+macos.copy.microphonesemptyconnectdescription = माइक्रोफ़ोन कनेक्ट करें। Bluetooth के लिए, सिस्टम सेटिंग्ज़ में देखें कि वह कनेक्ट है।
+
+macos.copy.microphonesemptyopenpermissions = अनुमतियाँ खोलें
+
+macos.copy.microphonesemptyopensound = आवाज़ की सेटिंग खोलें
+
+macos.copy.microphonesemptytitle = कोई माइक्रोफ़ोन उपलब्ध नहीं
+
+macos.copy.microphoneslistcaption = चालू हर माइक्रोफ़ोन की आवाज़ आपके जर्नल में जाती है।
+
+macos.copy.on = चालू · { $host }
+
+macos.copy.pairingdisconnectconfirm = इस Mac को अपने जर्नल से डिस्कनेक्ट करें? आपका जर्नल सब कुछ रखता है। आप जब चाहें फिर जोड़ी बना सकते हैं।
+
+macos.copy.pairingnotentitledrecovery = आपके जर्नल से जोड़ी बनी है, लेकिन भुगतान वाला प्लान चालू नहीं है, इसलिए इंटरनेट से सिंक नहीं हो सकता। जब भी आपका जर्नल पहुँच में हो, आप बिना प्लान के सीधे उस तक पहुँच सकते हैं।
+
+macos.copy.pairingsavefailed = जोड़ी बन गई, लेकिन यह Mac उसे सहेज नहीं सका। फिर कोशिश करें।
+
+macos.copy.permissionsopenaction = अनुमतियाँ खोलें →
+
+macos.copy.profiles.native = { $value0 }{ $slot0 }·{ $slot1 }{ $value1 }{ $slot2 }प्रोफ़ाइल
+
+macos.copy.samemachinelinkalreadylinked = इस Mac पर आपका जर्नल पहले से जुड़ा है।
+
+macos.copy.samemachinelinkcredentialsunavailable = यह Mac सहेजा हुआ कनेक्शन नहीं पढ़ सका, इसलिए अभी जुड़ नहीं सकता। फिर कोशिश करें या solstone दोबारा शुरू करें।
+
+macos.copy.samemachinelinkotherjournal = इस Mac की जोड़ी पहले से दूसरे डिवाइस पर मौजूद जर्नल से बनी है।
+
+macos.copy.samemachinelinkrefused = इस Mac पर आपके जर्नल ने जुड़ने का अनुरोध स्वीकार नहीं किया। फिर कोशिश करें या अपने जर्नल के नेटवर्क ऐप से जोड़ी बनाने का लिंक लेकर नीचे पेस्ट करें।
+
+macos.copy.samemachinelinkunexpected = इस Mac पर आपके जर्नल ने ऐसा जवाब भेजा जिसे solstone ऐप इस्तेमाल नहीं कर सका। फिर कोशिश करें या अपने जर्नल के नेटवर्क ऐप से जोड़ी बनाने का लिंक लेकर नीचे पेस्ट करें।
+
+macos.copy.samemachinelinkunfinished = जोड़ना पूरा नहीं हुआ। फिर कोशिश करें।
+
+macos.copy.samemachinelinkunreachable = इस Mac पर आपके जर्नल तक नहीं पहुँच सके। देखें कि जर्नल ऐप खुला है, फिर कोशिश करें।
+
+macos.copy.screenintakecouldnotstart = एक स्क्रीन से डेटा लेना शुरू नहीं हो सका। सेटिंग खोलें।
+
+macos.copy.screenintakestopped = एक स्क्रीन से डेटा नहीं आ रहा है। सेटिंग खोलें।
+
+macos.copy.settingsattentionjournal = जर्नल का सेटअप ज़रूरी है
+
+macos.copy.settingsattentionpermissions = अनुमतियाँ चाहिए
+
+macos.copy.settingsattentionprivatewindows = Safari, Chrome, Edge और Brave की निजी विंडो की जाँच नहीं हो पा रही
+
+macos.copy.settingsattentionupdateavailable = अपडेट उपलब्ध है
+
+macos.copy.settingsattentionupdatecheckfailed = अपडेट की जाँच विफल
+
+macos.copy.settingsdiagnosticsappversion = ऐप का वर्शन
+
+macos.copy.settingsdiagnosticscheckedat = जाँच का समय
+
+macos.copy.settingsdiagnosticshide = निदान की जानकारी छिपाएँ
+
+macos.copy.settingsdiagnosticsingestreason = जर्नल में डेटा लेना
+
+macos.copy.settingsdiagnosticsingestroute = जर्नल में डेटा लेने का पता
+
+macos.copy.settingsdiagnosticsintro = समस्या ढूँढने के लिए छोटा सार।
+
+macos.copy.settingsdiagnosticsjournallink = जर्नल का लिंक
+
+macos.copy.settingsdiagnosticslastjournalconnection = जर्नल से आख़िरी कनेक्शन
+
+macos.copy.settingsdiagnosticsnoconnection = अभी तक कनेक्शन नहीं
+
+macos.copy.settingsdiagnosticsnolinkrefusals = कुछ भी ठुकराया नहीं गया या समय से पहले बंद नहीं हुआ
+
+macos.copy.settingsdiagnosticsnorecentcodes = हाल की स्थिति के कोई कोड नहीं
+
+macos.copy.settingsdiagnosticsrecentstatecodes = हाल की स्थिति के कोड
+
+macos.copy.settingsdiagnosticsshow = निदान की जानकारी दिखाएँ
+
+macos.copy.settingslastdeliverylabel = जर्नल में आख़िरी बार जोड़ा गया
+
+macos.copy.settingslastdeliverynever = अभी तक कुछ नहीं जोड़ा गया
+
+macos.copy.settingslocaljournalfoundexisting = इस Mac पर पहले से मौजूद जर्नल मिला
+
+macos.copy.settingslocaljournalinstallexisting = इसे फिर ऑनलाइन लाने के लिए जर्नल ऐप इंस्टॉल करें
+
+macos.copy.settingslocaljournalopenexisting = इसे फिर ऑनलाइन लाने के लिए जर्नल ऐप खोलें
+
+macos.copy.settingslogexportaction = हाल के लॉग दिखाएँ
+
+macos.copy.settingslogexportempty = पिछले 24 घंटों में कोई लॉग नहीं
+
+macos.copy.settingslogexportfailed = हाल के लॉग नहीं पढ़े जा सके
+
+macos.copy.settingslogexportintro = इस Mac पर solstone के पिछले 24 घंटे तक के लॉग पढ़ें। ज़रूरत हो तो एक कॉपी सहेजें।
+
+macos.copy.settingslogexportpartial = कुछ लॉग नहीं पढ़े जा सके
+
+macos.copy.settingslogexportpreviewsubset = %d सबसे नई प्रविष्टियाँ दिख रही हैं, कुल %d में से। सहेजने पर सभी लिखी जाएँगी।
+
+macos.copy.settingslogexportworking = हाल के लॉग पढ़े जा रहे हैं…
+
+macos.copy.settingslogexportwritefailed = कॉपी सहेजी नहीं जा सकी
+
+macos.copy.settingsnextcheckstatus = आगे: स्थिति जाँचें →
+
+macos.copy.settingsnextconnectjournal = आगे: अपना जर्नल कनेक्ट करें →
+
+macos.copy.settingsnextgrantpermissions = आगे: अनुमतियाँ दें →
+
+macos.copy.settingsobservationattention = आपके ध्यान की ज़रूरत है
+
+macos.copy.settingsobservationerror = कुछ गड़बड़ है
+
+macos.copy.settingsobservationnojournal = चालू · कोई जर्नल नहीं
+
+macos.copy.settingsobservationnotreaching = चालू · आपके जर्नल तक नहीं पहुँच रहा
+
+macos.copy.settingsobservationobserving = चालू · आपके जर्नल तक पहुँच रहा है
+
+macos.copy.settingsobservationprotectedvideo = सुरक्षित वीडियो के लिए रुका हुआ
+
+macos.copy.settingsobservationsavedlocally = चालू · इस Mac पर सहेजा गया, अभी आपके जर्नल तक नहीं पहुँच रहा
+
+macos.copy.settingspermissionscheckstatus = स्थिति जाँचें →
+
+macos.copy.settingspermissionsenablemicrophone = माइक्रोफ़ोन की अनुमति दें
+
+macos.copy.settingspermissionsenablescreenrecording = स्क्रीन रिकॉर्डिंग की अनुमति दें →
+
+macos.copy.settingspermissionslivenotrunning = अनुमति मिली है, अभी चालू नहीं
+
+macos.copy.settingspermissionsliveoffhint = डेटा स्रोतों में बंद है।
+
+macos.copy.settingspermissionsliveonhint = आप किसी भी समय सब कुछ रोक सकते हैं।
+
+macos.copy.settingspermissionslivepausedactivityhint = इस ऐप के रुके रहने पर सिर्फ़ स्क्रीन गतिविधि आपके जर्नल में जाती है।
+
+macos.copy.settingspermissionslivepausedhint = यह ऐप रुका हो तो इससे कुछ भी नया आपके जर्नल में नहीं जाता।
+
+macos.copy.settingspermissionsmicdenied = माइक्रोफ़ोन की अनुमति बंद है। अनुरोध छूट गया हो या उसे ठुकराया हो, तो सिस्टम सेटिंग्ज़ में solstone चालू करें।
+
+macos.copy.settingspermissionsmicrestricted = इस Mac ने माइक्रोफ़ोन की अनुमति सीमित की है।
+
+macos.copy.settingspermissionsmicrophonebreadcrumb = सिस्टम सेटिंग्ज़ › गोपनीयता और सुरक्षा › माइक्रोफ़ोन
+
+macos.copy.settingspermissionsopensystemsettings = सिस्टम सेटिंग्ज़ खोलें →
+
+macos.copy.settingspermissionsscreenexplainer = अनुमति दें ताकि आप जो साझा करें, वह आपके जर्नल में जा सके।
+
+macos.copy.settingspermissionsscreenrecordingbreadcrumb = सिस्टम सेटिंग्ज़ › गोपनीयता और सुरक्षा › स्क्रीन और सिस्टम ऑडियो रिकॉर्डिंग
+
+macos.copy.settingspermissionsscreenrecordingresethint = अगर solstone पहले से Applications में है पर स्क्रीन और सिस्टम ऑडियो रिकॉर्डिंग में नहीं दिखता, तो solstone की कोई पुरानी प्रविष्टि हटाएँ और स्क्रीन रिकॉर्डिंग की अनुमति फिर देने की कोशिश करें।
+
+macos.copy.settingspermissionsscreenreopen = पहले से चालू है? solstone फिर खोलें
+
+macos.copy.settingspermissionsscreenwaiting = सिस्टम सेटिंग्ज़ में solstone चालू करने की प्रतीक्षा…
+
+macos.copy.settingsprereqpermissions = आपको अनुमतियाँ भी देनी होंगी →
+
+macos.copy.settingssetupgrouptitle = अपना सेटअप जाँचें
+
+macos.copy.settingssetupjournalappaction = जर्नल की सेटिंग खोलें →
+
+macos.copy.settingssetupjournalapplabel = जर्नल ऐप
+
+macos.copy.settingssetupjournalappneedsattention = इंस्टॉल नहीं है
+
+macos.copy.settingssetupjournallinkaction = अपना जर्नल कनेक्ट करें →
+
+macos.copy.settingssetupjournallinkneedsattention = जुड़ा नहीं है
+
+macos.copy.settingssetupscreenrecordingaction = पहुँच दें →
+
+macos.copy.settingssetupscreenrecordinglabel = स्क्रीन रिकॉर्डिंग
+
+macos.copy.settingssetupsharedcouldnotcheck = जाँच नहीं हो सकी
+
+macos.copy.settingssetupsharednotgranted = अनुमति नहीं मिली
+
+macos.copy.settingssetupsharednotrequired = इस Mac पर ज़रूरत नहीं
+
+macos.copy.settingssetupsolappaction = Applications खोलें →
+
+macos.copy.settingssetupsolapplabel = solstone ऐप
+
+macos.copy.settingssetupsolappneedsattention = जगह बदलनी होगी
+
+macos.copy.settingssetupsolappready = Applications में
+
+macos.copy.settingssetupverdictready = आपका सेटअप तैयार है
+
+macos.copy.settingssetupverdictunavailable = सेटअप की कुछ जाँचें उपलब्ध नहीं हैं
+
+macos.copy.settingstryagaininflight = फिर कोशिश जारी है…
+
+macos.copy.setupacknowledgementfailed = आपके जर्नल को जवाब नहीं मिला। फिर कोशिश करें।
+
+macos.copy.setupconnectedexplanation = इस Mac पर solstone ऐप और आपका जर्नल कनेक्ट हैं। आप जो चालू करते हैं, उससे आया डेटा आपके जर्नल में जाता है।
+
+macos.copy.setupconnectjournalchoice = पहले से मौजूद जर्नल से कनेक्ट करें
+
+macos.copy.setupconnecttoyourjournal = अपने जर्नल से कनेक्ट करें
+
+macos.copy.setupcouldntfinish = सेटअप पूरा नहीं हो सका। फिर कोशिश करें।
+
+macos.copy.setupcouldntinstalljournalapp = जर्नल ऐप Applications में इंस्टॉल नहीं हो सका। ऐप डाउनलोड करें और खींचकर Applications में रखें। आपका Mac पूछे तो एडमिन का नाम और पासवर्ड भरें। फिर कोशिश करें।
+
+macos.copy.setupcouldntreachyourjournal = आपके जर्नल तक नहीं पहुँच सके। फिर कोशिश करें।
+
+macos.copy.setupcouldntverifymark = आपके जर्नल के निशान की पुष्टि नहीं हो सकी। फिर कोशिश करें।
+
+macos.copy.setupcreatejournalchoice = इस Mac पर अपना जर्नल बनाएँ
+
+macos.copy.setupjournalcardbody = solstone ऐप जो कुछ लेता है, वह आपके जर्नल में जाता है। आपका जर्नल आपके चुने हुए कंप्यूटर पर रहता है।
+
+macos.copy.setupjournalstillbeingsetup = आपके जर्नल का सेटअप अभी जारी है।
+
+macos.copy.setupmicrophonestatusoff = माइक्रोफ़ोन बंद
+
+macos.copy.setupmicrophonestatuson = माइक्रोफ़ोन चालू
+
+macos.copy.setupmicrophonestatuspaused = माइक्रोफ़ोन रुका है
+
+macos.copy.setupopeningyourjournal = आपका जर्नल खुल रहा है…
+
+macos.copy.setupopenthejournalapptocontinue = जारी रखने के लिए जर्नल ऐप खोलें।
+
+macos.copy.setupscreenandcomputersound = स्क्रीन और कंप्यूटर की आवाज़
+
+macos.copy.setupscreenexplainer = आपकी स्क्रीन, कंप्यूटर की आवाज़, इस्तेमाल किए गए ऐप और उनकी विंडो के शीर्षक आपके जर्नल में जाते हैं। ये तब तक बंद रहते हैं जब तक आप इन्हें चालू नहीं करते।
+
+macos.copy.setupscreenheadline = अपनी स्क्रीन और कंप्यूटर की आवाज़ साझा करें
+
+macos.copy.setupscreenleftout = 1Password, Bitwarden और सेटिंग में दिए गए दूसरे पासवर्ड मैनेजर ऐप शामिल नहीं होते। ब्राउज़र के अंदर का पासवर्ड मैनेजर शामिल होता है।
+
+macos.copy.setupscreenshowshere = चालू होने पर आपकी स्क्रीन यहाँ दिखेगी।
+
+macos.copy.setupscreenstatusoff = स्क्रीन बंद
+
+macos.copy.setupscreenstatuson = स्क्रीन चालू
+
+macos.copy.setupscreenstatuspaused = स्क्रीन रुकी है
+
+macos.copy.setupscreenstorage = आप जो साझा करते हैं, वह इस Mac पर तब तक रहता है जब तक आपके अपने डिवाइस पर आपके जर्नल में न पहुँच जाए। आपका जर्नल हमेशा निजी है, सिर्फ़ आपका।
+
+macos.copy.setupturnonscreen = स्क्रीन और कंप्यूटर की आवाज़ चालू करें
+
+macos.copy.setupwelcomeheadline = solstone में आपका स्वागत है।
+
+macos.copy.shortcuterrorcmdorctrl = Command या Control के साथ कोई दूसरी कुंजी इस्तेमाल करें।
+
+macos.copy.shortcuterrorconflict = macOS यह शॉर्टकट इस्तेमाल करता है। कोई दूसरा चुनें।
+
+macos.copy.shortcuterrorunavailable = यह शॉर्टकट उपलब्ध नहीं है। कोई दूसरा चुनें।
+
+macos.copy.shortcutmenurecovery = शॉर्टकट उपलब्ध नहीं है। दूसरा चुनने के लिए सेटिंग खोलें।
+
+macos.copy.shortcutpermissionnote = macOS की कोई अतिरिक्त अनुमति नहीं चाहिए।
+
+macos.copy.shortcutpress = शॉर्टकट दबाएँ
+
+macos.copy.shortcutsectiondescription = किसी भी ऐप से रोकें या फिर शुरू करें
+
+macos.copy.shortcutsectiontitle = कीबोर्ड शॉर्टकट
+
+macos.copy.shortcutset = शॉर्टकट सेट करें
+
+macos.copy.sourcesbrowsercannotstart = ब्राउज़र पेज लेना अभी शुरू नहीं हो सकता।
+
+macos.copy.sourcesbrowserdeliveryfailed = इस Mac पर सहेजा गया, अभी आपके जर्नल तक नहीं पहुँच रहा
+
+macos.copy.sourcesbrowserdiscardfailed = हटाना पूरा नहीं हो सका। जो बचा है वह अभी इस Mac पर है।
+
+macos.copy.sourcesbrowserdraining = ब्राउज़र पेज बंद हैं। ब्राउज़र से नया डेटा नहीं लिया जाता। बंद करने के बाद भी इस Mac पर पहले से सहेजा हुआ डेटा भेजा जाता है।
+
+macos.copy.sourcesbrowserfull = ब्राउज़र से साझा किए गए डेटा के लिए इस Mac पर जगह भर गई है।
+
+macos.copy.sourcesbrowserheadlineready = चालू · सिर्फ़ ब्राउज़र पेज
+
+macos.copy.sourcesbrowserheadlinewaiting = चालू · ब्राउज़र के कनेक्ट होने की प्रतीक्षा
+
+macos.copy.sourcesbrowserintakeoff = ब्राउज़र पेज बंद हैं। ब्राउज़र से नया डेटा नहीं लिया जाता।
+
+macos.copy.sourcesbrowserlostandheld = कुछ ब्राउज़र पेज सहेजे नहीं जा सके, इसलिए वे आपके जर्नल में नहीं जाएँगे। अभी नए ब्राउज़र पेज नहीं लिए जा रहे हैं।
+
+macos.copy.sourcesbrowserneedsappupdate = solstone ऐप का अपडेट चाहिए
+
+macos.copy.sourcesbrowserneedsextupdate = एक्सटेंशन का अपडेट चाहिए
+
+macos.copy.sourcesbrowsernewerextension = किसी ब्राउज़र में solstone एक्सटेंशन को solstone ऐप का नया वर्शन चाहिए। अपडेट देखें।
+
+macos.copy.sourcesbrowserpaused = बाकी solstone ऐप के साथ रुका है, जब तक solstone एक्सटेंशन को चलते रहने के लिए सेट न किया गया हो। रोकने पर पहले से लिया गया डेटा भेजना नहीं रुकता।
+
+macos.copy.sourcesbrowserregistrationbroken = आपके ब्राउज़र इस Mac पर solstone ऐप नहीं ढूँढ पा रहे हैं।
+
+macos.copy.sourcesbrowsersafarioff = Safari में बंद है। चालू करने के लिए एक्सटेंशन में solstone देखें।
+
+macos.copy.sourcesbrowsersafarion = Safari में चालू
+
+macos.copy.sourcesbrowsersafarisettingsaction = Safari की सेटिंग खोलें
+
+macos.copy.sourcesbrowsersafarisettingsfailed = Safari की सेटिंग नहीं खुल सकी। Safari में सेटिंग खोलें, फिर एक्सटेंशन खोलें।
+
+macos.copy.sourcesbrowsersafariunavailable = Safari में solstone एक्सटेंशन की जाँच नहीं हो सकती
+
+macos.copy.sourcesbrowsersnohistory = अभी कोई ब्राउज़र कनेक्ट नहीं हुआ
+
+macos.copy.sourcesbrowserstale = कुछ ब्राउज़र पेज एक हफ़्ते से ज़्यादा समय से आपके जर्नल में जाने की प्रतीक्षा में हैं। वे अभी इस Mac पर सहेजे हुए हैं।
+
+macos.copy.sourcesbrowserunknown = ब्राउज़र की स्थिति अभी पता नहीं है।
+
+macos.copy.sourcesgrantorchange = नीचे अनुमति दें या दूसरा डेटा स्रोत चालू करें।
+
+macos.copy.sourceshelp = यहाँ आप जो चालू करते हैं, उससे आया डेटा आपके जर्नल में जाता है।
+
+macos.copy.sourcesnone = सभी डेटा स्रोत बंद हैं
+
+macos.copy.sourcesnone2 = दोनों डेटा स्रोत बंद हैं
+
+macos.copy.sourcesnonegranted = आपने जिसे चालू किया है, उसे अभी अनुमति नहीं मिली
+
+macos.copy.sourcesnonereason = किसी डेटा स्रोत को फिर चालू करने तक नया डेटा नहीं लिया जाता। डेटा स्रोत बंद करने पर भी इस Mac पर पहले से सहेजा हुआ डेटा भेजा जाता है।
+
+macos.copy.sourcesnonereason2 = कोई डेटा स्रोत फिर चालू करने तक आपके जर्नल में कुछ नहीं जा रहा।
+
+macos.copy.sourcesopenaction = डेटा स्रोत खोलें →
+
+macos.copy.sourcesrestart = अभी फिर शुरू करें
+
+macos.copy.sourcesrestartready = अनुमति मिल गई। आपकी स्क्रीन का डेटा आपके जर्नल में जाने से पहले solstone को फिर शुरू करना होगा।
+
+macos.copy.sourcesscreendenied = स्क्रीन की अनुमति नहीं मिली। माइक्रोफ़ोन अलग से चल सकता है।
+
+macos.copy.sourcessegmentsexplainer = यहाँ चालू की गई स्क्रीन और ऑडियो आपके जर्नल में 5 मिनट के खंडों में जाते हैं। जब तक जर्नल इनके मिलने की पुष्टि नहीं करता, ये इसी Mac पर रहते हैं। पुष्टि के बाद डिफ़ॉल्ट रूप से यहाँ की कॉपी हटा दी जाती है।
+
+macos.copy.sourcesunavailable = आपने जो डेटा स्रोत चालू किया, वह शुरू नहीं हुआ
+
+macos.copy.sourcesunavailablereason = हो सकता है कोई दूसरा ऐप डिवाइस इस्तेमाल कर रहा हो या डिवाइस जुड़ा न हो।
+
+macos.copy.stepof = { $m } में से चरण { $n }
+
+macos.copy.theappisntavailable = ऐप उपलब्ध नहीं है
+
+macos.copy.theappsconnectioncouldntbe = ऐप के कनेक्शन की जाँच नहीं हो सकी
+
+macos.copy.theappsfilescouldntbe = ऐप की फ़ाइलों की जाँच नहीं हो सकी
+
+macos.copy.thebrowsersetupcouldntbechanged = ब्राउज़र का सेटअप नहीं बदला जा सका
+
+macos.copy.thesetupcouldntbechecked = सेटअप की जाँच नहीं हो सकी
+
+macos.copy.thismacissetupfora = यह Mac { $address } पर एक जर्नल के लिए सेट अप है। फिर जोड़ने के लिए उसी जर्नल से जोड़ी बनाने का लिंक चाहिए। उसके नेटवर्क ऐप से लिंक लें और नीचे पेस्ट करें।
+
+macos.copy.tried = { $last } आज़माया
+
+macos.copy.triedand = { $value } और { $last } आज़माए
+
+macos.copy.yourjournalendedrequestsearlylast.native = आपके जर्नल ने{ $slot0 }{ $value0 }{ $slot1 }अनुरोध समय से पहले बंद किए · आख़िरी{ $slot2 }{ $value1 }
+
+macos.copy.yourjournalturnedawayrequestsatits.native = आपके जर्नल ने सीमा पर{ $slot0 }{ $value0 }{ $slot1 }अनुरोध ठुकराए · आख़िरी{ $slot2 }{ $value1 }
+
+macos.desktop.shared.about.opensourcelocalfirst = ओपन सोर्स, मुख्य रूप से डिवाइस पर काम करने वाला।
+
+macos.desktop.shared.about.pendingsettingstab = जर्नल
+
+macos.desktop.shared.about.setupwelcomebody1 = आप जो साझा करें, solstone ऐप उसे लेता है। वह सब आपके जर्नल में जाता है।
+
+macos.desktop.shared.about.textcontent = कॉपी करें
+
+macos.desktop.shared.about.textcontent2 = कॉपी नहीं हो सका। टेक्स्ट चुनें और कॉपी करें।
+
+macos.desktop.shared.app.aboutsolstone = solstone के बारे में
+
+macos.desktop.shared.app.emptytext = अभी कोई नहीं
+
+macos.desktop.shared.app.justnow = अभी-अभी
+
+macos.desktop.shared.app.microphonemodeoff = बंद
+
+macos.desktop.shared.app.notpaired = जोड़ी नहीं बनी
+
+macos.desktop.shared.app.offlinetitle = आपके जर्नल तक पहुँच नहीं
+
+macos.desktop.shared.app.settingsdiagnosticson = चालू
+
+macos.desktop.shared.app.sourcestitle = डेटा स्रोत
+
+macos.desktop.shared.copy.checkagain = फिर जाँचें
+
+macos.desktop.shared.copy.choosedevice = डिवाइस चुनें
+
+macos.desktop.shared.copy.decidingtitle = आपका चुनाव सहेजा जा रहा है
+
+macos.desktop.shared.copy.decisionrefusedbody = आपका जर्नल यह चुनाव लागू नहीं कर सका। आपका मौजूदा कनेक्शन अब भी काम करता है।
+
+macos.desktop.shared.copy.decisionrefusedtitle = चुनाव पर ध्यान देने की ज़रूरत है
+
+macos.desktop.shared.copy.decisionunknownbody = आपके जर्नल ने अभी नतीजे की पुष्टि नहीं की है।
+
+macos.desktop.shared.copy.decisionunknowntitle = आपके चुनाव की जाँच जारी है
+
+macos.desktop.shared.copy.deferchoice = अभी नहीं
+
+macos.desktop.shared.copy.journalmarkconfirmbutton = हाँ, यह मेरा जर्नल है
+
+macos.desktop.shared.copy.journalmarkconfirmquestion = क्या यह आपके जर्नल से मेल खाता है?
+
+macos.desktop.shared.copy.journalmarkmismatchbutton = यह मेल नहीं खाता
+
+macos.desktop.shared.copy.journalmarkunverifiedcancelbutton = जोड़ी बनाना रद्द करें
+
+macos.desktop.shared.copy.journalmarkunverifiedcontinuebutton = फिर भी जारी रखें
+
+macos.desktop.shared.copy.journalmarkunverifiedtitle = पुष्टि नहीं हो सकी
+
+macos.desktop.shared.copy.keepboth = दोनों रखें
+
+macos.desktop.shared.copy.listunavailablebody = आपके जर्नल में मौजूद डिवाइस लोड नहीं हो सके। जर्नल तक पहुँच होने पर फिर कोशिश करें।
+
+macos.desktop.shared.copy.listunavailabletitle = डिवाइस उपलब्ध नहीं
+
+macos.desktop.shared.copy.menubarbrowsersnoneconnected = ब्राउज़र · अभी कोई कनेक्ट नहीं
+
+macos.desktop.shared.copy.menubarbrowsersoff = ब्राउज़र · बंद
+
+macos.desktop.shared.copy.offlinebody = भेजने की प्रतीक्षा में जो कुछ है, वह इस डिवाइस पर रहता है। अपने जर्नल तक पहुँच होने पर फिर कोशिश करें।
+
+macos.desktop.shared.copy.pickerempty = और किसी डिवाइस की जोड़ी नहीं बनी है
+
+macos.desktop.shared.copy.replaceconfirmbody = इस डिवाइस का नाम और इतिहास आगे भी रहेगा। चुने हुए डिवाइस की आपके जर्नल तक पहुँच हट जाएगी।
+
+macos.desktop.shared.copy.replaceconfirmtitle.argument = "{ $selecteddevicelabel }" की जगह यह डिवाइस रखें?
+
+macos.desktop.shared.copy.replaceconfirmtitlefallback = चुने हुए डिवाइस की जगह यह डिवाइस रखें?
+
+macos.desktop.shared.copy.replacedevice = डिवाइस बदलें
+
+macos.desktop.shared.copy.replaceofferbody = आप दोनों रख सकते हैं या वह डिवाइस चुन सकते हैं जिसकी जगह यह लेगा।
+
+macos.desktop.shared.copy.replaceoffertitle = क्या यह आपके किसी डिवाइस की जगह ले रहा है?
+
+macos.desktop.shared.copy.settingsjournalopen = जर्नल खोलें
+
+macos.desktop.shared.copy.settingslogexportsave = कॉपी सहेजें…
+
+macos.desktop.shared.copy.settingslogexporttitle = हाल के लॉग
+
+macos.desktop.shared.copy.settingstabattentiona11y = ध्यान देने की ज़रूरत है
+
+macos.desktop.shared.copy.settingstabupdatesdonea11y = solstone का नया वर्शन पहले से है
+
+macos.desktop.shared.copy.setupapplabel = solstone ऐप
+
+macos.desktop.shared.copy.setupback = वापस जाएँ
+
+macos.desktop.shared.copy.setupconnectedtoyourjournal = आपके जर्नल से कनेक्ट है
+
+macos.desktop.shared.copy.setupcontinue = जारी रखें
+
+macos.desktop.shared.copy.setupjournalcardheading = आपका जर्नल
+
+macos.desktop.shared.copy.setupmicrophoneheadline = अपनी बातचीत साझा करें
+
+macos.desktop.shared.copy.setupopenyourjournal = अपना जर्नल खोलें
+
+macos.desktop.shared.copy.setupscreenframecaption = कुछ पल पहले की आपकी स्क्रीन
+
+macos.desktop.shared.copy.setupwelcomebody2 = आपका जर्नल हमेशा निजी है, सिर्फ़ आपका।
+
+macos.desktop.shared.copy.setupwindowtitle = solstone सेट अप करें
+
+macos.desktop.shared.copy.sourcesbrowserconnectednow = अभी कनेक्ट है
+
+macos.desktop.shared.copy.sourcesbrowserdiscard = भेजने की प्रतीक्षा वाले ब्राउज़र पेज हटाएँ
+
+macos.desktop.shared.copy.sourcesbrowserdiscardcommit = पेज हटाएँ
+
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = भेजने की प्रतीक्षा वाले ब्राउज़र पेज इस डिवाइस से हट जाएँगे।
+
+macos.desktop.shared.copy.sourcesbrowserheld = अभी नए ब्राउज़र पेज नहीं लिए जा रहे हैं।
+
+macos.desktop.shared.copy.sourcesbrowserpages = ब्राउज़र पेज
+
+macos.desktop.shared.copy.storageunavailablebody = यह डिवाइस अपना सहेजा हुआ कनेक्शन नहीं पढ़ सका। भेजने की प्रतीक्षा में जो कुछ है, उसे हटाया नहीं गया है।
+
+macos.desktop.shared.copy.storageunavailabletitle = सहेजा हुआ कनेक्शन उपलब्ध नहीं
+
+macos.desktop.shared.copy.targetmissingbody = वह डिवाइस अब आपके जर्नल की सूची में नहीं है। कोई दूसरा डिवाइस चुनें या दोनों रखें।
+
+macos.desktop.shared.copy.targetmissingtitle = डिवाइस अब उपलब्ध नहीं है
+
+macos.desktop.shared.copy.technicaldetails = तकनीकी विवरण
+
+macos.desktop.shared.copy.tryagain = फिर कोशिश करें
+
+macos.desktop.shared.settings.add = जोड़ें
+
+macos.desktop.shared.settings.alignitems = शुरू करें
+
+macos.desktop.shared.settings.excludedapps = शामिल न किए गए ऐप
+
+macos.desktop.shared.settings.gethelp = मदद लें
+
+macos.desktop.shared.settings.help = मदद
+
+macos.desktop.shared.settings.reportaproblem = समस्या बताएँ
+
+macos.desktop.shared.settings.severity = ठीक
+
+macos.desktop.shared.settings.textcontent = फिर कोशिश करें
+
+macos.desktop.shared.settings.updates = अपडेट
+
+macos.desktop.shared.settings.windowtitles = विंडो के शीर्षक
+
+macos.desktop.shared.setup.cancel = रद्द करें
+
+macos.desktop.shared.setup.pair = जोड़ी बनाएँ
+
+macos.desktop.shared.setup.startatlogin = लॉग इन पर शुरू करें
+
+macos.desktop.shared.setup.wizardpausefailure = रोकें
+
+macos.desktop.shared.setup.wizardpausefailure2 = फिर शुरू करें
+
+macos.desktop.shared.updates.automaticupdates = अपने आप होने वाले अपडेट
+
+macos.desktop.shared.updates.checkforupdatesautomatically = अपडेट अपने आप जाँचें
+
+macos.desktop.shared.updates.checknow = अभी अपडेट की जाँच करें
+
+macos.desktop.shared.updates.dismiss = खारिज करें
+
+macos.desktop.shared.updates.download = डाउनलोड करें
+
+macos.desktop.shared.updates.downloadupdatesinthebackground = बैकग्राउंड में अपडेट डाउनलोड करें
+
+macos.desktop.shared.updates.everyday = हर दिन
+
+macos.desktop.shared.updates.everymonth = हर महीने
+
+macos.desktop.shared.updates.everyweek = हर हफ़्ते
+
+macos.desktop.shared.updates.howoften = कितनी बार
+
+macos.desktop.shared.updates.nevercheckedforupdates = अपडेट के लिए कभी जाँच नहीं हुई
+
+macos.desktop.shared.updates.textcontent = पूरे नोट ऑनलाइन पढ़ें
+
+macos.desktop.shared.updates.whatsnew = नया क्या है
+
+macos.desktopactivitysource.activitycouldntbesavedcheckfreespaceonthismac = स्क्रीन गतिविधि सहेजी नहीं जा सकी। इस Mac पर खाली जगह जाँचें।
+
+macos.desktopactivitysource.activityisoff = स्क्रीन गतिविधि बंद है
+
+macos.desktopactivitysource.activityison = स्क्रीन गतिविधि चालू है
+
+macos.desktopactivitysource.activityispaused = स्क्रीन गतिविधि रुकी है
+
+macos.desktopglance.connected = कनेक्ट है ·{ $slot0 }{ $value0 }
+
+macos.desktopglance.connectedallcaughtup = कनेक्ट है · सिंक पूरा है
+
+macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = यहाँ चुनी गई या इस विंडो पर छोड़ी गई कोई भी फ़ाइल जोड़ता है। आपका जर्नल पता लगाता है कि वह क्या है।
+
+macos.desktopimportpage.allimporthistory = आपके जर्नल में इंपोर्ट का पूरा इतिहास
+
+macos.desktopimportpage.cancelitem = { $name } रद्द करें
+
+macos.desktopimportpage.checkingcompletefile = पूरी फ़ाइल की जाँच जारी है
+
+macos.desktopimportpage.checkingfile = फ़ाइल की जाँच जारी है
+
+macos.desktopimportpage.checkingyourjournal = आपके जर्नल की जाँच जारी है।
+
+macos.desktopimportpage.choosefiles = फ़ाइलें चुनें…
+
+macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = इस डिवाइस पर इंपोर्ट पढ़े नहीं जा सके। कुछ भी हटाया नहीं गया है। फिर कोशिश करने के लिए solstone ऐप दोबारा शुरू करें।
+
+macos.desktopimportpage.expired = समय सीमा पूरी
+
+macos.desktopimportpage.files = फ़ाइलें
+
+macos.desktopimportpage.import = इंपोर्ट
+
+macos.desktopimportpage.importsneedyou = इंपोर्ट पर ध्यान दें
+
+macos.desktopimportpage.importswaitonthisdeviceuntilyouconnectajourna = इंपोर्ट इस डिवाइस पर तब तक रहते हैं जब तक आप किसी जर्नल से कनेक्ट नहीं करते।
+
+macos.desktopimportpage.importswaituntilyouconfirmyourjournalsmark = आपके जर्नल के निशान की पुष्टि होने तक इंपोर्ट रुके रहते हैं।
+
+macos.desktopimportpage.importswaituntilyourjournalisupdated = जर्नल अपडेट होने तक इंपोर्ट रुके रहते हैं।
+
+macos.desktopimportpage.insufficientspace = जहाँ आपका जर्नल रहता है, वहाँ इस { $total } की फ़ाइल के लिए जगह नहीं है। वहाँ जगह खाली करें या अधूरे इंपोर्ट रद्द करें, फिर कोशिश करें।
+
+macos.desktopimportpage.integritymismatch = फ़ाइल सही सलामत नहीं पहुँची। उसे फिर भेजने की कोशिश करें।
+
+macos.desktopimportpage.inyourjournal = आपके जर्नल में है।
+
+macos.desktopimportpage.inyourjournalrelative = आपके जर्नल में · { $relative }
+
+macos.desktopimportpage.itsalreadygonefromthisdevice = यह इस डिवाइस से पहले ही हट चुका है।
+
+macos.desktopimportpage.itsalreadyinyourjournal = यह पहले से आपके जर्नल में है।
+
+macos.desktopimportpage.itslargerthanyourjournaltakes = यह आपके जर्नल की आकार सीमा से बड़ी है
+
+macos.desktopimportpage.itssendingnowsonothingchanged = यह अभी भेजी जा रही है, इसलिए कुछ नहीं बदला।
+
+macos.desktopimportpage.moreimports = और इंपोर्ट
+
+macos.desktopimportpage.moreimportssubline = आपके जर्नल में गाइड, विकल्प और इंपोर्ट का इतिहास
+
+macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = अभी आपके जर्नल में नहीं जा रहे हैं। हर आइटम के साथ वजह दी गई है।
+
+macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = कुछ नहीं बदला। हो सकता है इसकी स्थिति आगे बढ़ गई हो। सूची देखें।
+
+macos.desktopimportpage.nothingwassavedonthisdevice = इस डिवाइस पर कुछ नहीं सहेजा गया।
+
+macos.desktopimportpage.nothingyet = अभी कुछ नहीं है।
+
+macos.desktopimportpage.openimporttoreview = समीक्षा और शुरुआत के लिए इंपोर्ट खोलें।
+
+macos.desktopimportpage.openimporttoseewhy = वजह जानने के लिए इंपोर्ट खोलें।
+
+macos.desktopimportpage.openscreenshots = स्क्रीनशॉट खोलें
+
+macos.desktopimportpage.paused = रुका है
+
+macos.desktopimportpage.pauseddetail = { $total } में से { $sent } पर रुका है। मुमकिन होते ही यहीं से जारी होगा।
+
+macos.desktopimportpage.pausedsubline = { $total } में से { $sent } पर रुका है
+
+macos.desktopimportpage.pillready.plural = { $count ->
+    [one] { $count } समीक्षा के लिए तैयार
+    *[other] { $count } समीक्षा के लिए तैयार
+    }
+
+macos.desktopimportpage.progressbytes = { $total } में से { $sent } ({ $percent }%)
+
+macos.desktopimportpage.readytoreview = समीक्षा के लिए तैयार
+
+macos.desktopimportpage.recent = हाल के
+
+macos.desktopimportpage.recentrowa11y = { $name }, आपके जर्नल में, { $relative }। अपने जर्नल में खोलें।
+
+macos.desktopimportpage.recentrowplaina11y = { $name }, आपके जर्नल में, { $relative }।
+
+macos.desktopimportpage.remove = हटाएँ
+
+macos.desktopimportpage.remove2 = { $value0 }{ $slot0 }हटाएँ?
+
+macos.desktopimportpage.resumingfrom = { $total } में से { $sent } से फिर शुरू हो रहा है
+
+macos.desktopimportpage.reviewdetail = आपके जर्नल में सहेजा गया है। शुरू करने के लिए पहले देखें और पुष्टि करें।
+
+macos.desktopimportpage.reviewdetailhour = आपके जर्नल में सहेजा गया है। एक घंटे के अंदर समीक्षा करें, उसके बाद आपका जर्नल प्रतीक्षा वाली कॉपी हटा देगा।
+
+macos.desktopimportpage.reviewexpired = आपके जर्नल में प्रतीक्षा वाली कॉपी की समय सीमा पूरी हो गई। इस डिवाइस पर फ़ाइल अब भी है।
+
+macos.desktopimportpage.reviewinyourjournal = अपने जर्नल में समीक्षा करें
+
+macos.desktopimportpage.reviewiteminyourjournal = अपने जर्नल में { $name } की समीक्षा करें
+
+macos.desktopimportpage.savedonthisdevice = इस डिवाइस पर सहेजे गए:{ $slot0 }{ $value0 }
+
+macos.desktopimportpage.savingonthisdeviceof = इस डिवाइस पर सहेजे जा रहे हैं:{ $slot0 }{ $value1 }{ $slot1 }में से{ $slot2 }{ $value0 }
+
+macos.desktopimportpage.screenshotscomeinontheirown = स्क्रीनशॉट अपने आप आते हैं।
+
+macos.desktopimportpage.sendagaintoreview = समीक्षा के लिए फिर भेजें
+
+macos.desktopimportpage.sending = भेजा जा रहा है
+
+macos.desktopimportpage.sendingtoyourjournal = आपके जर्नल में भेजा जा रहा है…
+
+macos.desktopimportpage.senditemagaintoreview = { $name } को समीक्षा के लिए फिर भेजें
+
+macos.desktopimportpage.setupscreenshots = स्क्रीनशॉट का सेटअप करें
+
+macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = आप जो जोड़ रहे थे, वह पूरी तरह सहेजा नहीं जा सका। फिर से जोड़ें।
+
+macos.desktopimportpage.stateannouncement = { $name }, { $state }
+
+macos.desktopimportpage.statusreadyheadline.plural = { $count ->
+    [one] { $count } इंपोर्ट समीक्षा के लिए तैयार
+    *[other] { $count } इंपोर्ट समीक्षा के लिए तैयार
+    }
+
+macos.desktopimportpage.thecopyisalreadygonesothisonlyclearsitfromher = कॉपी पहले ही हट चुकी है, इसलिए इससे सिर्फ़ यहाँ की प्रविष्टि हटती है।
+
+macos.desktopimportpage.thecopyonthisdeviceismissing = इस डिवाइस पर कॉपी नहीं मिली
+
+macos.desktopimportpage.thereisntenoughroomonthisdevice = इस डिवाइस पर पर्याप्त जगह नहीं है
+
+macos.desktopimportpage.thiscouldntbereadadditagain = इसे पढ़ा नहीं जा सका। फिर जोड़ें।
+
+macos.desktopimportpage.thisdevicecantconvertthisphoto = यह डिवाइस इस फ़ोटो का फ़ॉर्मैट नहीं बदल सकता
+
+macos.desktopimportpage.thisremovesthecopyonthisdevicesoitwontreachyo = इससे इस डिवाइस पर रखी कॉपी हट जाती है, इसलिए यह आपके जर्नल तक नहीं पहुँचेगी।
+
+macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = इससे इस डिवाइस की कॉपी हट जाती है। आपके जर्नल में प्रतीक्षा वाली कॉपी वहीं रहती है, जब तक आप उसे हटाएँ या उसकी समय सीमा पूरी हो जाए।
+
+macos.desktopimportpage.tilefiles.plural = { $count ->
+    [one] { $count } फ़ाइल
+    *[other] { $count } फ़ाइलें
+    }
+
+macos.desktopimportpage.tileitems.plural = { $count ->
+    [one] { $count } आइटम
+    *[other] { $count } आइटम
+    }
+
+macos.desktopimportpage.tileprogress = { $total } में से { $sent }
+
+macos.desktopimportpage.tileprogressmore.plural = { $count ->
+    [one] { $total } में से { $sent } · { $count } और प्रतीक्षा में
+    *[other] { $total } में से { $sent } · { $count } और प्रतीक्षा में
+    }
+
+macos.desktopimportpage.tileready.plural = { $count ->
+    [one] { $count } आपके जर्नल में तैयार
+    *[other] { $count } आपके जर्नल में तैयार
+    }
+
+macos.desktopimportpage.tilevalue = { $state }। { $subline }।
+
+macos.desktopimportpage.tilewaiting.plural = { $count ->
+    [one] { $count } प्रतीक्षा में
+    *[other] { $count } प्रतीक्षा में
+    }
+
+macos.desktopimportpage.trynow = अभी आज़माएँ
+
+macos.desktopimportpage.trynowitem = अभी आज़माएँ, { $name }
+
+macos.desktopimportpage.uploadexpired = यह अधूरा इंपोर्ट अब आपके जर्नल में प्रतीक्षा में नहीं है। शुरू से करने के लिए फिर कोशिश करें।
+
+macos.desktopimportpage.waiting = प्रतीक्षा में
+
+macos.desktopimportpage.waitingforjournal = आपके जर्नल की प्रतीक्षा
+
+macos.desktopimportpage.waitingforreconnect = आपके जर्नल के फिर कनेक्ट होने की प्रतीक्षा है।
+
+macos.desktopimportpage.waitingforyourreview = आपकी समीक्षा की प्रतीक्षा
+
+macos.desktopimportpage.waitingtogotoyourjournal = आपके जर्नल में जाने की प्रतीक्षा
+
+macos.desktopimportpage.yourjournalcanttakethiskindoffile = आपका जर्नल इस तरह की फ़ाइल नहीं ले सकता
+
+macos.desktopimportpage.yourjournalstoppedacceptingthisdeviceimportsw = आपके जर्नल ने इस डिवाइस को स्वीकार करना बंद कर दिया। फिर से जोड़ी बनाने तक इंपोर्ट यहीं रहते हैं।
+
+macos.desktopshellchrome.closed = बंद
+
+macos.desktopshellchrome.open = खुला
+
+macos.desktopshellchrome.sidebar = साइडबार
+
+macos.desktopshellmodel.activitycouldntbesavedcheckfreespaceonthismac = स्क्रीन गतिविधि सहेजी नहीं जा सकी। इस Mac पर खाली जगह जाँचें।
+
+macos.desktopshellmodel.activityisstillon = स्क्रीन गतिविधि अब भी चालू है।
+
+macos.desktopshellmodel.addthesolstoneextensiontoabrowseronthismac = इस Mac पर किसी ब्राउज़र में solstone एक्सटेंशन जोड़ें।
+
+macos.desktopshellmodel.ascreencouldntstart = एक स्क्रीन से डेटा लेना शुरू नहीं हो सका।
+
+macos.desktopshellmodel.ascreenisntcomingthrough = एक स्क्रीन से डेटा नहीं आ रहा है।
+
+macos.desktopshellmodel.audio = ऑडियो
+
+macos.desktopshellmodel.browserpagesstartonceyoupairthismacwithajourn = इस Mac की किसी जर्नल से जोड़ी बनाने पर ब्राउज़र पेज आने शुरू होंगे।
+
+macos.desktopshellmodel.checkforupdates = अपडेट की जाँच करें…
+
+macos.desktopshellmodel.chooseavaulttostart = शुरू करने के लिए वॉल्ट चुनें।
+
+macos.desktopshellmodel.confirmthemarkwaiting = निशान की पुष्टि करें ·{ $slot0 }{ $value0 }{ $slot1 }प्रतीक्षा में
+
+macos.desktopshellmodel.connected = कनेक्ट है
+
+macos.desktopshellmodel.goodafternoon = शुभ दोपहर
+
+macos.desktopshellmodel.goodevening = शुभ संध्या
+
+macos.desktopshellmodel.goodmorning = सुप्रभात
+
+macos.desktopshellmodel.hoursago.plural = { $count ->
+    [one] { $count } घंटा पहले
+    *[other] { $count } घंटे पहले
+    }
+
+macos.desktopshellmodel.items.plural = { $count ->
+    [one] { $count } आइटम
+    *[other] { $display } आइटम
+    }
+
+macos.desktopshellmodel.lessthanaminute = एक मिनट से कम
+
+macos.desktopshellmodel.microphoneaccessisoffforthesolstoneapp = solstone ऐप के लिए माइक्रोफ़ोन की अनुमति बंद है।
+
+macos.desktopshellmodel.minago = { $value0 }{ $slot0 }मिनट पहले
+
+macos.desktopshellmodel.minutes.plural = { $count ->
+    [one] { $count } मिनट
+    *[other] { $display } मिनट
+    }
+
+macos.desktopshellmodel.needsattention = { $value0 }{ $slot0 }पर ध्यान देने की ज़रूरत है
+
+macos.desktopshellmodel.notes.plural = { $count ->
+    [one] { $count } नोट
+    *[other] { $display } नोट
+    }
+
+macos.desktopshellmodel.nothingyet = अभी कुछ नहीं
+
+macos.desktopshellmodel.notreachingyourjournalrightnow = अभी आपके जर्नल तक नहीं पहुँच रहा
+
+macos.desktopshellmodel.offlinewaiting = ऑफ़लाइन ·{ $slot0 }{ $value0 }{ $slot1 }प्रतीक्षा में
+
+macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = जिन साइटों की आप अनुमति देते हैं, उनके पेज का टेक्स्ट और मोटा लेआउट solstone एक्सटेंशन लेता है। वह सब आपके जर्नल में जाता है।
+
+macos.desktopshellmodel.opensettings = सेटिंग खोलें
+
+macos.desktopshellmodel.pages.plural = { $count ->
+    [one] { $count } पेज
+    *[other] { $display } पेज
+    }
+
+macos.desktopshellmodel.pairagain = फिर जोड़ी बनाएँ
+
+macos.desktopshellmodel.pairagainwaiting = फिर जोड़ी बनाएँ ·{ $slot0 }{ $value0 }{ $slot1 }प्रतीक्षा में
+
+macos.desktopshellmodel.pausedlessthanaminuteleft = रुका है, एक मिनट से कम बाकी
+
+macos.desktopshellmodel.pausedminleft = रुका है,{ $slot0 }{ $value0 }{ $slot1 }मिनट बाकी
+
+macos.desktopshellmodel.pauseduntilyouresume = आपके फिर शुरू करने तक रुका है
+
+macos.desktopshellmodel.readytosetup = सेटअप के लिए तैयार
+
+macos.desktopshellmodel.screenrecordingisoffforthesolstoneapp = solstone ऐप के लिए स्क्रीन रिकॉर्डिंग बंद है।
+
+macos.desktopshellmodel.settingup = सेटअप जारी है
+
+macos.desktopshellmodel.since = { $value0 },{ $slot0 }{ $value1 } से
+
+macos.desktopshellmodel.syncing = { $value0 }{ $slot0 }सिंक हो रहे हैं
+
+macos.desktopshellmodel.syncpausedwaiting = सिंक रुका है ·{ $slot0 }{ $value0 }{ $slot1 }प्रतीक्षा में
+
+macos.desktopshellmodel.thesolstoneappneedsmicrophoneaccess = solstone ऐप को माइक्रोफ़ोन की अनुमति चाहिए।
+
+macos.desktopshellmodel.thesolstoneappneedsscreenrecordingaccess = solstone ऐप को स्क्रीन रिकॉर्डिंग की अनुमति चाहिए।
+
+macos.desktopshellmodel.thesolstoneapptakesinyourtmuxsessionsandallof = solstone ऐप आपके tmux सत्र लेता है और वे सभी आपके जर्नल में जाते हैं। इसके लिए इस Mac पर tmux चाहिए। यह किसी भी टर्मिनल सत्र में काम करता है, तब भी जब आप SSH से इस Mac से जुड़ते हैं।
+
+macos.desktopshellmodel.tmuxisntinstalled = tmux इंस्टॉल नहीं है।
+
+macos.desktopshellmodel.turnitonanytime = इसे किसी भी समय चालू कर सकते हैं।
+
+macos.desktopshellmodel.updateready = अपडेट तैयार · बंद करके फिर खोलने पर इंस्टॉल होगा
+
+macos.desktopshellmodel.waiting = { $value0 }{ $slot0 }प्रतीक्षा में
+
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = इसके चालू रहने पर solstone ऐप आपके माइक्रोफ़ोन की आवाज़ लेता है और वह सब आपके जर्नल में जाती है।
+
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = इसके चालू रहने पर solstone ऐप आपकी स्क्रीन पर दिख रही चीज़ें, Mac की आवाज़ और इस्तेमाल हो रहे ऐप और विंडो की जानकारी लेता है। यह सब आपके जर्नल में जाता है।
+
+macos.desktopshellmodel.withcomputersound = कंप्यूटर की आवाज़ के साथ
+
+macos.desktopshellmodel.withcomputersoundandactivity = कंप्यूटर की आवाज़ और स्क्रीन गतिविधि के साथ
+
+macos.desktopshellmodel.yesterday = बीता कल
+
+macos.desktopshellviews.addmore = और जोड़ें
+
+macos.desktopshellviews.addmoresources = और डेटा स्रोत जोड़ें
+
+macos.desktopshellviews.alreadyonhome = पहले से होम पर है
+
+macos.desktopshellviews.close = बंद करें
+
+macos.desktopshellviews.home = ‹ होम
+
+macos.desktopshellviews.home2 = होम
+
+macos.desktopsource.goesalongwithit = इसके साथ जाता है
+
+macos.desktopsource.lasttakenin = आख़िरी बार लिया गया
+
+macos.desktopsource.leftout = शामिल नहीं है
+
+macos.desktopsource.microphones = माइक्रोफ़ोन
+
+macos.desktopsource.sofar = अब तक
+
+macos.desktopsource.thislistappliesto = यह सूची स्क्रीन गतिविधि पर भी लागू होती है
+
+macos.desktopsource.thislistappliesto2 = यह सूची स्क्रीन गतिविधि और ब्राउज़र पर भी लागू होती है
+
+macos.desktopsource.thislistappliesto3 = यह सूची स्क्रीन और स्क्रीन गतिविधि पर भी लागू होती है
+
+macos.desktopstatuspane.allcaughtup = सिंक पूरा है
+
+macos.desktopstatuspane.confirmthemark = निशान की पुष्टि करें
+
+macos.desktopstatuspane.connectajournal = जर्नल से कनेक्ट करें
+
+macos.desktopstatuspane.connecting = कनेक्शन बन रहा है…
+
+macos.desktopstatuspane.connection = कनेक्शन
+
+macos.desktopstatuspane.everythingisinyour = सब कुछ आपके जर्नल में है
+
+macos.desktopstatuspane.nothingwaitingtosync = सिंक के लिए कुछ भी प्रतीक्षा में नहीं है
+
+macos.desktopstatuspane.onthisdevice = इस डिवाइस पर
+
+macos.desktopstatuspane.remove = { $value0 }{ $slot0 }हटाएँ?
+
+macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = इससे इस डिवाइस की कॉपी हट जाती है। आपके जर्नल ने जो हिस्सा नहीं लिया, वह उस तक नहीं पहुँचेगा।
+
+macos.desktopstatuspane.waitingtosync = सिंक होने की प्रतीक्षा
+
+macos.desktopstatuspane.yourjournalcouldnttakeallofthis = आपका जर्नल यह सब नहीं ले सका।
+
+macos.diagnostics.backlog = pending={ $count } · oldest_pending_folder_age_s={ $age } · preserved_failure_folders={ $preserved } (डिलीवरी की स्थिति पता नहीं)
+
+macos.diagnostics.unavailable = उपलब्ध नहीं
+
+macos.folders.accessoff = solstone ऐप के लिए { $folder } की अनुमति बंद है।
+
+macos.folders.addfolder = फ़ोल्डर जोड़ें
+
+macos.folders.alreadyadded = { $folder } पहले से जुड़ा है।
+
+macos.folders.backfillstatus = हाल के दिनों के बाद पुराने दिनों की प्रोसेसिंग होती है। अपने जर्नल में स्थिति वाले पेज पर प्रगति देखें।
+
+macos.folders.bringin = { $count ->
+    [one] { $count } आइटम जोड़ें
+    *[other] { $count } आइटम जोड़ें
+    }
+
+macos.folders.bringinolder = पुरानी फ़ाइलें जोड़ें
+
+macos.folders.cantread = { $count ->
+    [one] पढ़ने में विफल: { $count } फ़ाइल।
+    *[other] पढ़ने में विफल: { $count } फ़ाइलें।
+    }
+
+macos.folders.checkingfolder = इस फ़ोल्डर की जाँच जारी है…
+
+macos.folders.chooseatleastone = जोड़ने के लिए कम से कम एक प्रकार चुनें।
+
+macos.folders.choosefolder = फ़ोल्डर चुनें
+
+macos.folders.cloud.confirmbody.icloud = इसे चालू करने पर सिर्फ़ वे फ़ाइलें डाउनलोड होती हैं जिनकी सामग्री ली जा सकती है। जो मेल खाती है, वह आपके जर्नल में जाती है। बाद में हर डाउनलोड की गई कॉपी इस Mac से हट जाती है। आपकी फ़ाइलें iCloud में बिना बदलाव के रहती हैं। कम पावर वाले मोड या स्लीप के दौरान, और डेटा इस्तेमाल मापने वाले या कम डेटा वाले कनेक्शन पर डाउनलोड रुकते हैं।
+
+macos.folders.cloud.confirmbody.storage = इसे चालू करने पर सिर्फ़ वे फ़ाइलें डाउनलोड होती हैं जिनकी सामग्री ली जा सकती है। जो मेल खाती है, वह आपके जर्नल में जाती है। डाउनलोड की गई कॉपी इस Mac पर तब तक रहती है जब तक आपका स्टोरेज ऐप उसकी जगह खाली नहीं करता। आपकी फ़ाइलें क्लाउड स्टोरेज में बिना बदलाव के रहती हैं। कम पावर वाले मोड या स्लीप के दौरान, और डेटा इस्तेमाल मापने वाले या कम डेटा वाले कनेक्शन पर डाउनलोड रुकते हैं।
+
+macos.folders.cloud.confirmsize = डाउनलोड का आकार करीब { $size } है।
+
+macos.folders.cloud.confirmtitle.icloud = iCloud से डाउनलोड करें?
+
+macos.folders.cloud.confirmtitle.storage = क्लाउड स्टोरेज से डाउनलोड करें?
+
+macos.folders.cloud.downloading.icloud = { $count ->
+    [one] iCloud से डाउनलोड के लिए { $count } फ़ाइल।
+    *[other] iCloud से डाउनलोड के लिए { $count } फ़ाइलें।
+    }
+
+macos.folders.cloud.downloading.storage = { $count ->
+    [one] क्लाउड स्टोरेज से डाउनलोड के लिए { $count } फ़ाइल।
+    *[other] क्लाउड स्टोरेज से डाउनलोड के लिए { $count } फ़ाइलें।
+    }
+
+macos.folders.cloud.heading.icloud = iCloud
+
+macos.folders.cloud.heading.storage = क्लाउड स्टोरेज
+
+macos.folders.cloud.hold.lowpower = { $count ->
+    [one] डाउनलोड की प्रतीक्षा में { $count } फ़ाइल। कम पावर वाला मोड चालू रहने तक डाउनलोड रुका है।
+    *[other] डाउनलोड की प्रतीक्षा में { $count } फ़ाइलें। कम पावर वाला मोड चालू रहने तक डाउनलोड रुका है।
+    }
+
+macos.folders.cloud.hold.metered = { $count ->
+    [one] डाउनलोड की प्रतीक्षा में { $count } फ़ाइल। डेटा इस्तेमाल मापने वाले या कम डेटा वाले कनेक्शन पर डाउनलोड रुका है।
+    *[other] डाउनलोड की प्रतीक्षा में { $count } फ़ाइलें। डेटा इस्तेमाल मापने वाले या कम डेटा वाले कनेक्शन पर डाउनलोड रुका है।
+    }
+
+macos.folders.cloud.hold.offline = { $count ->
+    [one] डाउनलोड की प्रतीक्षा में { $count } फ़ाइल। ऑफ़लाइन रहने तक डाउनलोड रुका है।
+    *[other] डाउनलोड की प्रतीक्षा में { $count } फ़ाइलें। ऑफ़लाइन रहने तक डाउनलोड रुका है।
+    }
+
+macos.folders.cloud.hold.sleeping = { $count ->
+    [one] डाउनलोड की प्रतीक्षा में { $count } फ़ाइल। इस Mac के स्लीप में रहने तक डाउनलोड रुका है।
+    *[other] डाउनलोड की प्रतीक्षा में { $count } फ़ाइलें। इस Mac के स्लीप में रहने तक डाउनलोड रुका है।
+    }
+
+macos.folders.cloud.offnote.icloud = सिर्फ़ iCloud में रखी फ़ाइलों की सामग्री तब तक नहीं ली जा सकती, जब तक आप इसे चालू न करें या इस Mac पर वे फ़ाइलें न खोलें।
+
+macos.folders.cloud.offnote.storage = सिर्फ़ क्लाउड स्टोरेज में रखी फ़ाइलों की सामग्री तब तक नहीं ली जा सकती, जब तक आप इसे चालू न करें या इस Mac पर वे फ़ाइलें न खोलें।
+
+macos.folders.cloud.onnote.icloud = सिर्फ़ वे फ़ाइलें डाउनलोड होती हैं जिनकी सामग्री ली जा सकती है। जो मेल खाती है, वह आपके जर्नल में जाती है। बाद में हर डाउनलोड की गई कॉपी इस Mac से हट जाती है।
+
+macos.folders.cloud.onnote.storage = सिर्फ़ वे फ़ाइलें डाउनलोड होती हैं जिनकी सामग्री ली जा सकती है। जो मेल खाती है, वह आपके जर्नल में जाती है। डाउनलोड की गई कॉपी इस Mac पर तब तक रहती है जब तक आपका स्टोरेज ऐप उसकी जगह खाली नहीं करता।
+
+macos.folders.cloud.previewoff.icloud = { $count ->
+    [one] सिर्फ़ iCloud में { $count } और फ़ाइल ({ $size })
+    *[other] सिर्फ़ iCloud में { $count } और फ़ाइलें ({ $size })
+    }
+
+macos.folders.cloud.previewoff.storage = { $count ->
+    [one] सिर्फ़ क्लाउड स्टोरेज में { $count } और फ़ाइल ({ $size })
+    *[other] सिर्फ़ क्लाउड स्टोरेज में { $count } और फ़ाइलें ({ $size })
+    }
+
+macos.folders.cloud.previewon.icloud = { $count ->
+    [one] इनमें से { $count } का डाउनलोड पहले iCloud से होगा ({ $size })
+    *[other] इनमें से { $count } का डाउनलोड पहले iCloud से होगा ({ $size })
+    }
+
+macos.folders.cloud.previewon.storage = { $count ->
+    [one] इनमें से { $count } का डाउनलोड पहले क्लाउड स्टोरेज से होगा ({ $size })
+    *[other] इनमें से { $count } का डाउनलोड पहले क्लाउड स्टोरेज से होगा ({ $size })
+    }
+
+macos.folders.cloud.toggle.icloud = iCloud से डाउनलोड करें
+
+macos.folders.cloud.toggle.storage = क्लाउड स्टोरेज से डाउनलोड करें
+
+macos.folders.cloud.waitingoff.icloud = { $count ->
+    [one] फ़िलहाल नहीं ली जा सकीं: सिर्फ़ iCloud में मौजूद { $count } फ़ाइल।
+    *[other] फ़िलहाल नहीं ली जा सकीं: सिर्फ़ iCloud में मौजूद { $count } फ़ाइलें।
+    }
+
+macos.folders.cloud.waitingoff.storage = { $count ->
+    [one] फ़िलहाल नहीं ली जा सकीं: सिर्फ़ क्लाउड स्टोरेज में मौजूद { $count } फ़ाइल।
+    *[other] फ़िलहाल नहीं ली जा सकीं: सिर्फ़ क्लाउड स्टोरेज में मौजूद { $count } फ़ाइलें।
+    }
+
+macos.folders.estdays = { $count ->
+    [one] { $count } दिन
+    *[other] { $count } दिन
+    }
+
+macos.folders.estgloss = जिन फ़ाइलों के बदलाव का समय एक ही 5 मिनट की अवधि में है, वे उसी खंड में जाती हैं। सिर्फ़ विवरण वाली फ़ाइलों को विश्लेषण की ज़रूरत नहीं होती।
+
+macos.folders.estheading = आपके जर्नल में अनुमानित काम
+
+macos.folders.estoffline = जर्नल के ऑफ़लाइन होने पर उसका अनुमान उपलब्ध नहीं है। आप फिर भी पुष्टि कर सकते हैं। फ़ाइलें इस Mac पर प्रतीक्षा में रहेंगी।
+
+macos.folders.estsegments = { $count ->
+    [one] करीब { $count } खंड
+    *[other] करीब { $count } खंड
+    }
+
+macos.folders.estthoughts = { $count ->
+    [one] करीब { $count } बार विश्लेषण
+    *[other] करीब { $count } बार विश्लेषण
+    }
+
+macos.folders.estunpaired = अनुमान देखने के लिए जर्नल से कनेक्ट करें। आप फिर भी पुष्टि कर सकते हैं। फ़ाइलें इस Mac पर प्रतीक्षा में रहेंगी।
+
+macos.folders.estvalues = { $segments } · { $days } · { $thoughts }
+
+macos.folders.facetheading = पहलू (ज़रूरी नहीं)
+
+macos.folders.facethelpactive = इस फ़ोल्डर के नए खंड { $facet } में जाते हैं।
+
+macos.folders.facethelpnone = इस फ़ोल्डर के खंडों में जोड़ने के लिए पहलू चुनें।
+
+macos.folders.facethelpsetup = इस फ़ोल्डर का हर खंड { $facet } में जाता है।
+
+macos.folders.facetjournalupdate = पहलू चुनने के लिए अपना जर्नल अपडेट करें।
+
+macos.folders.facetnone = कोई नहीं
+
+macos.folders.facetoffline = आपका जर्नल ऑफ़लाइन होने पर पहलू उपलब्ध नहीं हैं।
+
+macos.folders.facetunpaired = पहलू चुनने के लिए जर्नल से कनेक्ट करें।
+
+macos.folders.fallback = { $count ->
+    [one] { $count } फ़ाइल की सामग्री नहीं जुड़ सकी, इसलिए सिर्फ़ विवरण आया।
+    *[other] { $count } फ़ाइलों की सामग्री नहीं जुड़ सकी, इसलिए सिर्फ़ विवरण आया।
+    }
+
+macos.folders.finishsetup = { $folder } का सेटअप पूरा करें।
+
+macos.folders.icloudnote = सिर्फ़ iCloud या किसी दूसरे क्लाउड स्टोरेज ऐप में रखी फ़ाइलें वहीं रहती हैं, जब तक आप उस फ़ोल्डर के लिए क्लाउड डाउनलोड चालू न करें या उन्हें इस Mac पर न खोलें।
+
+macos.folders.intro = इसके चालू रहने पर solstone ऐप आपके चुने हुए फ़ोल्डरों से बदलाव लेता है और उन्हें 5 मिनट के खंडों में आपके जर्नल में जोड़ता है।
+
+macos.folders.journalupdate = जर्नल के अपडेट की प्रतीक्षा है। बदलाव इस Mac पर रहते हैं।
+
+macos.folders.kind.documents = दस्तावेज़
+
+macos.folders.kind.documents.desc = PDF और लंबे टेक्स्ट दस्तावेज़। एक घंटे तक कोई बदलाव न सहेजे जाने पर नया संस्करण आता है।
+
+macos.folders.kind.notes = नोट
+
+macos.folders.kind.notes.desc = Markdown और टेक्स्ट वाले नोट। बदलाव आपके संपादन करते ही आते हैं।
+
+macos.folders.kind.other = दूसरी फ़ाइलें (सिर्फ़ नाम और विवरण)
+
+macos.folders.kind.other.desc = इंस्टॉलर, ऑडियो, वीडियो और दूसरी फ़ाइलें। सिर्फ़ नाम, आकार और फ़ाइल का विवरण आता है। फ़ाइल की सामग्री कभी नहीं आती।
+
+macos.folders.kind.photos = फ़ोटो
+
+macos.folders.kind.photos.desc = फ़ोटो और दूसरी तस्वीरें।
+
+macos.folders.kind.screenshots = स्क्रीनशॉट
+
+macos.folders.kind.screenshots.desc = इस फ़ोल्डर में सहेजे गए स्क्रीनशॉट।
+
+macos.folders.kind.transcripts = बातचीत का टेक्स्ट
+
+macos.folders.kind.transcripts.desc = सबटाइटल और सहेजा हुआ बातचीत का टेक्स्ट।
+
+macos.folders.kindsgoingforward = फ़ाइल के प्रकारों में बदलाव आगे से लागू होते हैं। आपके जर्नल में पहले से जो है, वह रहता है।
+
+macos.folders.label = फ़ोल्डर
+
+macos.folders.many = { $count ->
+    [one] { $count } फ़ोल्डर
+    *[other] { $count } फ़ोल्डर
+    }
+
+macos.folders.missing = { $folder } अब इस Mac पर नहीं है।
+
+macos.folders.needattentionmany = { $count ->
+    [one] { $count } फ़ोल्डर पर ध्यान देने की ज़रूरत है
+    *[other] { $count } फ़ोल्डरों पर ध्यान देने की ज़रूरत है
+    }
+
+macos.folders.norepeat = जो आइटम आपके जर्नल में पहले से हैं, उन्हें दोबारा नहीं लिया जाता।
+
+macos.folders.nothinguntilconfirm = जब तक आप पुष्टि नहीं करते, इस फ़ोल्डर से कुछ भी नहीं आता।
+
+macos.folders.off = यह फ़ोल्डर बंद है। आपके जर्नल में पहले से जो है, वह रहता है।
+
+macos.folders.oneintro = इसके चालू रहने पर solstone ऐप { $folder } से बदलाव लेता है और उन्हें 5 मिनट के खंडों में आपके जर्नल में जोड़ता है।
+
+macos.folders.openfolder = { $folder } खोलें
+
+macos.folders.otheroff = सिर्फ़ आपके चुने हुए प्रकारों की फ़ाइलें आपके जर्नल में जाती हैं। अगर उनमें से कोई फ़ाइल बहुत बड़ी है या पढ़ी नहीं जा सकती, तो सिर्फ़ उसका नाम और विवरण जाता है।
+
+macos.folders.otheron = आपके चुने हुए प्रकारों के बाहर की फ़ाइलों के सिर्फ़ नाम और विवरण आपके जर्नल में जाते हैं। इनमें वे प्रकार भी शामिल हैं जिनकी पहचान नहीं हुई। आपके चुने हुए प्रकारों की जो फ़ाइलें बहुत बड़ी हैं या पढ़ी नहीं जा सकतीं, उनके भी सिर्फ़ नाम और विवरण आते हैं।
+
+macos.folders.overlapbody = दोनों जगह मौजूद फ़ाइलें आपके जर्नल में दो बार आ सकती हैं। कोई दूसरा फ़ोल्डर चुनें या यही फ़ोल्डर इस्तेमाल करें।
+
+macos.folders.overlapchoose = दूसरा फ़ोल्डर चुनें
+
+macos.folders.overlapfact = एक फ़ोल्डर दूसरे के अंदर है: { $other }।
+
+macos.folders.overlapfolder = आपका { $name } फ़ोल्डर
+
+macos.folders.overlapheading = यह फ़ोल्डर और { $other }, दोनों में से एक दूसरे के अंदर है।
+
+macos.folders.overlapobsidian = आपका Obsidian वॉल्ट ({ $name })
+
+macos.folders.overlapoverride = फिर भी यह फ़ोल्डर इस्तेमाल करें
+
+macos.folders.overlapscreenshots = आपका स्क्रीनशॉट फ़ोल्डर ({ $name })
+
+macos.folders.pageprogress = { $total } में से { $done } आइटम आपके जर्नल में
+
+macos.folders.pausedfolder = आपने इस फ़ोल्डर का सिंक रोका है। आपके फिर शुरू करने तक बदलाव इस Mac पर रहते हैं।
+
+macos.folders.pausedmac = बदलाव इस Mac पर रहते हैं।
+
+macos.folders.preview = पहले देखें
+
+macos.folders.previewboth = { $content } · { $meta }
+
+macos.folders.previewcontentonly = { $count ->
+    [one] सामग्री के साथ { $count } फ़ाइल ({ $size })
+    *[other] सामग्री के साथ { $count } फ़ाइलें ({ $size })
+    }
+
+macos.folders.previewcount = { $count ->
+    [one] { $count } आइटम
+    *[other] { $count } आइटम
+    }
+
+macos.folders.previewfailed = अंदर के आइटम गिनने के लिए यह फ़ोल्डर पढ़ा नहीं जा सका।
+
+macos.folders.previewmetaonly = { $count ->
+    [one] { $count } दूसरी फ़ाइल (सिर्फ़ विवरण)
+    *[other] { $count } दूसरी फ़ाइलें (सिर्फ़ विवरण)
+    }
+
+macos.folders.previewspan = { $count ->
+    [one] { $count } आइटम · { $start } से { $end } तक
+    *[other] { $count } आइटम · { $start } से { $end } तक
+    }
+
+macos.folders.previewzero = मौजूदा आइटम में से 0 चुने गए
+
+macos.folders.refused = solstone ऐप यह फ़ोल्डर नहीं खोल सकता। कोई दूसरा फ़ोल्डर चुनें।
+
+macos.folders.refusedstorage = वह स्टोरेज ऐप solstone ऐप को यह फ़ोल्डर खोलने नहीं देता। इस Mac पर एक फ़ोल्डर चुनें।
+
+macos.folders.remove = फ़ोल्डर हटाएँ
+
+macos.folders.removebody = इस फ़ोल्डर से अब कुछ भी आपके जर्नल में नहीं जाएगा। आपके जर्नल में पहले से जो है, वह रहेगा। { $folder } में कुछ भी नहीं बदलेगा।
+
+macos.folders.removeheading = solstone ऐप से { $folder } हटाएँ?
+
+macos.folders.scopenote = सबफ़ोल्डर शामिल हैं। अधूरे डाउनलोड पूरे होने तक प्रतीक्षा में रहते हैं। छिपी हुई फ़ाइलें छोड़ दी जाती हैं।
+
+macos.folders.split = { $on } चालू · { $paused } रुके हैं
+
+macos.folders.stays = फ़ोल्डर से फ़ाइल मिटाने, रोकने या इसे बंद करने पर आपके जर्नल में पहले से जो है, वह रहता है।
+
+macos.folders.tileprogress = { $folder } · { $total } में से { $done } आपके जर्नल में
+
+macos.folders.two = { $first }, { $second }
+
+macos.folders.unpaired = किसी जर्नल से कनेक्ट करने तक बदलाव इस Mac पर रहते हैं।
+
+macos.folders.unreadable = { $folder } पढ़ा नहीं जा सकता।
+
+macos.folders.waiting = { $count } सिंक की प्रतीक्षा में
+
+macos.folders.waitingfolder = { $folder } · { $count } सिंक की प्रतीक्षा में
+
+macos.folders.whatcomesin = क्या आता है
+
+macos.importlogic.yourjournalcouldntacceptthis = आपका जर्नल इसे स्वीकार नहीं कर सका।
+
+macos.info.cfbundledisplayname = solstone
+
+macos.info.cfbundlename = solstone
+
+macos.info.nshumanreadablecopyright.mark = © 2026 { $company }। सभी अधिकार सुरक्षित हैं।
+
+macos.info.nslocalnetworkusagedescription = आप जो साझा करें, solstone ऐप उसे लेता है। वह सब आपके जर्नल में जाता है।
+
+macos.info.nsmicrophoneusagedescription = आप जो साझा करें, solstone ऐप उसे लेता है। वह सब आपके जर्नल में जाता है।
+
+macos.info.nsscreencaptureusagedescription = आप जो साझा करें, solstone ऐप उसे लेता है। वह सब आपके जर्नल में जाता है।
+
+macos.info.nssystemaudiorecordingusagedescription = आप जो साझा करें, solstone ऐप उसे लेता है। वह सब आपके जर्नल में जाता है।
+
+macos.journalimporthost.allfiles = सभी फ़ाइलें
+
+macos.journalimporthost.filetypefilter = फ़ाइल के प्रकार
+
+macos.journallocalhttpclient.noanswer = कोई जवाब नहीं:{ $slot0 }{ $value0 }
+
+macos.journallocalhttpclient.status = स्थिति{ $slot0 }{ $value0 }:{ $slot1 }{ $value1 }
+
+macos.journallocalhttpclient.theanswerheldno = जवाब में इस्तेमाल करने लायक लिंक नहीं था
+
+macos.journalmarkgeneric.mark = निशान
+
+macos.journalmarkgeneric.not = नहीं
+
+macos.journalmarkgeneric.presented = दिखाया गया
+
+macos.journalmarkgeneric.unavailable = उपलब्ध नहीं
+
+macos.journalmarkgeneric.your = आपका
+
+macos.journalmarkgeneric.yourjournalmarknotreadyet = आपका जर्नल, निशान अभी पढ़ा नहीं गया
+
+macos.journalmarkgeneric.yourjournalnotsetupyet = आपका जर्नल, सेटअप अभी बाकी है
+
+macos.journalmarkgeneric.yourjournalsmarkunavailablerightnow = आपके जर्नल का निशान, अभी उपलब्ध नहीं
+
+macos.journalupdatedestinationview.openingjournal = जर्नल खुल रहा है…
+
+macos.journalupdatedestinationview.openjournalapp = जर्नल ऐप खोलें
+
+macos.list.andpair = { $first } और { $last }
+
+macos.list.orpair = { $first } या { $last }
+
+macos.localaccess.noreason = कोई वजह नहीं दी गई
+
+macos.logs.previewsubset = { $shown } सबसे नई प्रविष्टियाँ दिख रही हैं, कुल { $total } में से। सहेजने पर सभी लिखी जाएँगी।
+
+macos.menu.quitsolstone = solstone बंद करें
+
+macos.menu.yourjournalneedsanewlink = आपके जर्नल को नए लिंक की ज़रूरत है →
+
+macos.migration.checkingforthejournalapp = जर्नल ऐप ढूँढा जा रहा है
+
+macos.migration.checkingthejournalapp = जर्नल ऐप की जाँच जारी है
+
+macos.migration.checkingthesavedjournalkey = सहेजी गई जर्नल कुंजी की जाँच जारी है
+
+macos.migration.couldntfindapplicationssolstonedidnot = /Applications नहीं मिला। solstone ने आपके जर्नल का लिंक नहीं बदला।
+
+macos.migration.gettingjournalready = जर्नल तैयार हो रहा है
+
+macos.migration.gettingthejournalapp = जर्नल ऐप लिया जा रहा है
+
+macos.migration.installingthejournalapp = जर्नल ऐप इंस्टॉल हो रहा है
+
+macos.migration.journaldidntfinishsetupintime = जर्नल का सेटअप समय पर पूरा नहीं हुआ। solstone ने आपके जर्नल का लिंक नहीं बदला।
+
+macos.migration.journalhandoffcouldntfinishsolstonedid = जर्नल सौंपने की प्रक्रिया पूरी नहीं हो सकी। solstone ने आपके जर्नल का लिंक नहीं बदला।
+
+macos.migration.journalhandoffstoppedsolstonedidnotchange = जर्नल सौंपने की प्रक्रिया रुक गई। solstone ने आपके जर्नल का लिंक नहीं बदला।
+
+macos.migration.journalisstillopenquitjournaland = जर्नल अभी खुला है। जर्नल बंद करें और फिर कोशिश करें।
+
+macos.migration.linkingsolstonetothejournalapp = solstone को जर्नल ऐप से जोड़ा जा रहा है
+
+macos.migration.openingjournal = जर्नल खुल रहा है
+
+macos.migration.preparingyourjournal = आपका जर्नल तैयार हो रहा है
+
+macos.migration.readytomoveyourjournalintoits = आपका जर्नल अपने ऐप में जाने के लिए तैयार है
+
+macos.migration.sendingkeptsegmentstoyourjournal = सहेजे गए खंड आपके जर्नल में भेजे जा रहे हैं
+
+macos.migration.solstonecouldntfindyourjournalfolder = solstone को आपके जर्नल का फ़ोल्डर नहीं मिला। सेटिंग खोलें और अपना जर्नल फिर चुनें।
+
+macos.migration.thejournalappisntavailableyet = जर्नल ऐप अभी उपलब्ध नहीं है। solstone इस Mac पर सब कुछ सुरक्षित रख रहा है
+
+macos.migration.thisjournaldidntacceptsolstones = इस जर्नल ने solstone की सहेजी हुई कुंजी स्वीकार नहीं की। solstone ने आपका लिंक नहीं बदला।
+
+macos.migration.waitingforjournaltofinishsetup = जर्नल का सेटअप पूरा होने की प्रतीक्षा
+
+macos.migration.yourjournalappisready = आपका जर्नल ऐप तैयार है
+
+macos.pairingcoordinator.couldntreachyourjournalatmakesureitsrunningth = { $value0 }{ $slot0 }पर आपके जर्नल तक नहीं पहुँच सके। देखें कि वह चल रहा है, फिर कोशिश करें।
+
+macos.pairingcoordinator.couldntreachyourjournalmakesureitsrunningthen = आपके जर्नल तक नहीं पहुँच सके। देखें कि वह चल रहा है, फिर कोशिश करें।
+
+macos.pairingcoordinator.localnetworkaccessisoff = solstone ऐप के लिए लोकल नेटवर्क की अनुमति बंद है, इसलिए वह आपके जर्नल तक नहीं पहुँच सका। सिस्टम सेटिंग्ज़ › गोपनीयता और सुरक्षा › लोकल नेटवर्क में solstone चालू करें, फिर कोशिश करें।
+
+macos.pairingcoordinator.losttheconnectiontoyourjournalbeforeitanswere = जवाब आने से पहले आपके जर्नल से कनेक्शन टूट गया। फिर कोशिश करें।
+
+macos.pairingcoordinator.pairingcouldntreachyourjournalcheckyourconnec = जोड़ी बनाने के लिए आपके जर्नल तक नहीं पहुँच सके। अपना कनेक्शन जाँचें और फिर कोशिश करें।
+
+macos.pairingcoordinator.pairingcouldntstartonthismactryagain = इस Mac पर जोड़ी बनाना शुरू नहीं हो सका। फिर कोशिश करें।
+
+macos.pairingcoordinator.pairinglinkaddresstypeisunsupported = जोड़ी बनाने के लिंक में पते का प्रकार समर्थित नहीं है:{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkcontainsaninvalidcharacter = जोड़ी बनाने के लिंक में अमान्य वर्ण है:{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkcontainsinvalidencodeddata = जोड़ी बनाने के लिंक में अमान्य एन्कोड किया हुआ डेटा है
+
+macos.pairingcoordinator.pairinglinkdatalengthisinvalidbytes = जोड़ी बनाने के लिंक में डेटा की लंबाई अमान्य है:{ $slot0 }{ $value0 }{ $slot1 }bytes
+
+macos.pairingcoordinator.pairinglinkfingerprinttypeisunsupported = जोड़ी बनाने के लिंक में फ़िंगरप्रिंट का प्रकार समर्थित नहीं है:{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkismissingitscode = जोड़ी बनाने के लिंक में कोड नहीं है
+
+macos.pairingcoordinator.pairinglinkmustusegosolstoneapp = जोड़ी बनाने के लिंक में go.solstone.app होना चाहिए
+
+macos.pairingcoordinator.pairinglinkmustusegosolstoneappgot = जोड़ी बनाने के लिंक में go.solstone.app होना चाहिए। मिला:{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkmustusehttps = जोड़ी बनाने के लिंक में https होना चाहिए
+
+macos.pairingcoordinator.pairinglinkmustusehttpsgot = जोड़ी बनाने के लिंक में https होना चाहिए। मिला:{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkpathmustbepgot = जोड़ी बनाने के लिंक का पाथ /p होना चाहिए। मिला:{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkrelayoriginisinvalid = जोड़ी बनाने के लिंक का रिले ओरिजिन अमान्य है
+
+macos.pairingcoordinator.pairinglinkversionisunsupported = जोड़ी बनाने के लिंक का वर्शन समर्थित नहीं है:{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = यह लिंक किसी और जर्नल के लिए है। जिस जर्नल से जुड़ना है, उससे नया लिंक लें।
+
+macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = जोड़ी बनाने की विंडो बंद हो गई या समय सीमा पूरी हो गई। अपने जर्नल के नेटवर्क ऐप से नया लिंक लें और फिर कोशिश करें।
+
+macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = आपके जर्नल ने जोड़ी बनाने का यह लिंक स्वीकार नहीं किया। उसके नेटवर्क ऐप से नया लिंक लें और फिर कोशिश करें।
+
+macos.pause.deckhours = { $count ->
+    [one] रुका है, { $count } घंटा बाकी
+    *[other] रुका है, { $count } घंटे बाकी
+    }
+
+macos.pause.deckhoursminutes = { $count ->
+    [one] रुका है, { $count } घंटा { $minutes } मिनट बाकी
+    *[other] रुका है, { $count } घंटे { $minutes } मिनट बाकी
+    }
+
+macos.pause.menuhours = रुका है, { $hours } घंटे बाकी
+
+macos.pause.menuhoursminutes = रुका है, { $hours } घंटे { $minutes } मिनट बाकी
+
+macos.pause.menuminutes = रुका है, { $minutes } मिनट बाकी
+
+macos.pause.menuseconds = रुका है, { $seconds } सेकंड बाकी
+
+macos.pausemanager.hrs = { $value0 }{ $slot0 }घंटे
+
+macos.pausemanager.hrsmins = { $value0 }{ $slot0 }घंटे{ $slot1 }{ $value1 }{ $slot2 }मिनट
+
+macos.pausemanager.mins.plural = { $count ->
+    [one] { $count } मिनट
+    *[other] { $count } मिनट
+    }
+
+macos.pausemanager.n1hr = 1 घंटा
+
+macos.pausemanager.secs = { $value0 }{ $slot0 }सेकंड
+
+macos.screenshot.accesstoyourfolder = solstone ऐप के लिए आपके { $name } फ़ोल्डर की अनुमति बंद है।
+
+macos.screenshot.allofit = सब कुछ
+
+macos.screenshot.allow = अनुमति दें
+
+macos.screenshot.ascreenshotalreadyin = आपके जर्नल में पहले से मौजूद स्क्रीनशॉट वहीं रहता है, भले ही आप उसे फ़ोल्डर से मिटा दें।
+
+macos.screenshot.ascreenshotcopiedto = क्लिपबोर्ड पर कॉपी किया गया स्क्रीनशॉट सहेजा नहीं जाता, इसलिए वह नहीं आता।
+
+macos.screenshot.checking = जाँच जारी है…
+
+macos.screenshot.chooseafolder = फ़ोल्डर चुनें…
+
+macos.screenshot.choosehowfarback = कितने पुराने स्क्रीनशॉट चाहिए, यह चुनें और फिर उन्हें जोड़ें।
+
+macos.screenshot.couldntcountyour = आपके स्क्रीनशॉट की गिनती नहीं हो सकी।
+
+macos.screenshot.folder = फ़ोल्डर
+
+macos.screenshot.from = { $line } से
+
+macos.screenshot.frombeforetoday = आज से पहले के
+
+macos.screenshot.lastchecked = आख़िरी जाँच
+
+macos.screenshot.moreaboutthis = इसके बारे में और जानें
+
+macos.screenshot.nothingfrombeforetoday = आज से पहले का कुछ नहीं
+
+macos.screenshot.ofinyourjournal = { $total } में से { $done } आपके जर्नल में
+
+macos.screenshot.ofscreenshotsinyour = { $total } में से { $done } स्क्रीनशॉट आपके जर्नल में
+
+macos.screenshot.onlywhatthesolstone = सिर्फ़ वे फ़ाइलें आती हैं जिन्हें solstone ऐप स्क्रीनशॉट के तौर पर पहचान पाता है।
+
+macos.screenshot.opensystemsettings = सिस्टम सेटिंग्ज़ खोलें
+
+macos.screenshot.otherfilesinstay = { $name } में दूसरी फ़ाइलें अपनी जगह रहती हैं।
+
+macos.screenshot.otherfilesonyour = आपके { $name } पर दूसरी फ़ाइलें अपनी जगह रहती हैं।
+
+macos.screenshot.screenshots2 = स्क्रीनशॉट
+
+macos.screenshot.screenshotsalreadyinyour = आपके जर्नल में पहले से मौजूद स्क्रीनशॉट फिर से नहीं लिए जाते।
+
+macos.screenshot.screenshotsnowsaveto = स्क्रीनशॉट अब { $name } में सहेजे जाते हैं। solstone ऐप को उस फ़ोल्डर की अनुमति चाहिए।
+
+macos.screenshot.screenshotsonthismac = इस Mac के स्क्रीनशॉट आपके { $name } में सहेजे जाते हैं। solstone ऐप को उस फ़ोल्डर की अनुमति चाहिए।
+
+macos.screenshot.screenshotsyoutakewhile = रुके रहने के दौरान लिए गए स्क्रीनशॉट नहीं आते।
+
+macos.screenshot.startfromtoday = आज से शुरू करें
+
+macos.screenshot.thelast30days = पिछले 30 दिन
+
+macos.screenshot.thelast6months = पिछले 6 महीने
+
+macos.screenshot.thelastyear = बीते 12 महीने
+
+macos.screenshot.waitingforajournal = जर्नल के अपडेट की प्रतीक्षा है। आपके स्क्रीनशॉट इस Mac पर रहते हैं।
+
+macos.screenshot.waitingtogoto = आपके जर्नल में जाने की प्रतीक्षा
+
+macos.screenshot.whatsalreadyin = रोकने या बंद करने पर आपके जर्नल में पहले से जो है, वह रहता है।
+
+macos.screenshot.whilethisison = इसके चालू रहने पर solstone ऐप इस Mac पर लिए गए आपके स्क्रीनशॉट लेता है। आपका जर्नल हर स्क्रीनशॉट को उसी मिनट पर रखता है जिस मिनट आपने उसे लिया था।
+
+macos.screenshot.youllseehow = कोई भी स्क्रीनशॉट आने से पहले आपको उनकी गिनती दिखेगी।
+
+macos.screenshotcopy.screenshots.plural = { $count ->
+    [one] { $count } स्क्रीनशॉट
+    *[other] { $display } स्क्रीनशॉट
+    }
+
+macos.screenshots.bringin = { $count ->
+    [one] { $count } स्क्रीनशॉट जोड़ें
+    *[other] { $count } स्क्रीनशॉट जोड़ें
+    }
+
+macos.screenshots.cannotbring = { $count ->
+    [one] { $count } स्क्रीनशॉट नहीं आ सकता, इसलिए वह फ़ोल्डर में रहेगा।
+    *[other] { $count } स्क्रीनशॉट नहीं आ सकते, इसलिए वे फ़ोल्डर में रहेंगे।
+    }
+
+macos.screenshots.cannotread = { $count ->
+    [one] नहीं पढ़े जा सके: { $count } स्क्रीनशॉट।
+    *[other] नहीं पढ़े जा सके: { $count } स्क्रीनशॉट।
+    }
+
+macos.settings.activity = स्क्रीन गतिविधि
+
+macos.settings.activityfollowsyourexclusionsitcontinueswhile = स्क्रीन गतिविधि में आपकी चुनी हुई चीज़ें शामिल नहीं होतीं। सुरक्षित वीडियो के लिए स्क्रीन और ऑडियो रुकने पर भी स्क्रीन गतिविधि जारी रहती है। किसी शीर्षक का दिखना यह साबित नहीं करता कि आपने उसे देखा या पढ़ा।
+
+macos.settings.address = पता
+
+macos.settings.addressesincludethesiteandpathwithout = पते में साइट और पाथ होते हैं। क्वेरी स्ट्रिंग या फ़्रैगमेंट शामिल नहीं होते।
+
+macos.settings.advanced = उन्नत
+
+macos.settings.agentinstructions = एजेंट के लिए निर्देश
+
+macos.settings.alreadyallowedreopensolstone = अनुमति पहले से है? solstone फिर खोलें
+
+macos.settings.alreadypaired = जोड़ी पहले से बनी है ✓
+
+macos.settings.alsochecksafarichromeedgeandbrave = Safari, Chrome, Edge और Brave भी जाँचें
+
+macos.settings.audioprocessing = ऑडियो प्रोसेसिंग
+
+macos.settings.bankcom = bank.com
+
+macos.settings.boostmicrophoneinputlevelchangestakeeffect = माइक्रोफ़ोन के इनपुट का स्तर बढ़ाएँ। बदलाव तुरंत लागू होते हैं।
+
+macos.settings.browseraddresses = ब्राउज़र के पते
+
+macos.settings.browseraddressesareunavailable = ब्राउज़र के पते उपलब्ध नहीं हैं
+
+macos.settings.checkedonfirefox157settoenglish = अंग्रेज़ी में सेट Firefox 157 पर जाँच की गई। ब्राउज़र अपडेट या दूसरी भाषा से शीर्षक बदल सकता है और तब निजी विंडो आपके जर्नल तक पहुँच सकती है। कोई वेब पेज अपना शीर्षक वैसे ही खत्म कर सकता है जैसे Firefox निजी विंडो के शीर्षक को चिह्नित करता है। तब उसे दिखाने वाली सामान्य Firefox विंडो भी शामिल नहीं होती। Safari, Chrome, Edge और Brave उस शीर्षक में निजी मोड नहीं दिखाते। नीचे दिया विकल्प उन्हें दूसरे तरीके से जाँचता है। दूसरे ब्राउज़र की पहचान नहीं की जाती, इसलिए उनकी निजी विंडो आपके जर्नल तक पहुँचती हैं। किसी ब्राउज़र की सभी विंडो बाहर रखने के लिए ऊपर उसे शामिल न किए गए ऐप में जोड़ें।
+
+macos.settings.chooseanopenapp = कोई खुला ऐप चुनें…
+
+macos.settings.connect = कनेक्ट करें
+
+macos.settings.currentlyopenapps = अभी खुले ऐप
+
+macos.settings.currentlyusing = अभी इस्तेमाल में
+
+macos.settings.debug = डीबग
+
+macos.settings.details = विवरण
+
+macos.settings.disconnect = डिस्कनेक्ट करें
+
+macos.settings.disconnected = डिस्कनेक्ट है
+
+macos.settings.disconnectthismacfromyourjournalkeeps = इस Mac को { $value } से डिस्कनेक्ट करें? आपका जर्नल सब कुछ रखता है। आप जब चाहें फिर जोड़ी बना सकते हैं।
+
+macos.settings.foundyourjournalonthismac = इस Mac पर आपका जर्नल मिला
+
+macos.settings.gain = गेन
+
+macos.settings.general = सामान्य
+
+macos.settings.grantaccesstoseeopenapps = खुले ऐप देखने की अनुमति दें
+
+macos.settings.hidewindowswhosetitlecontainsthesekeywords = ऐसी विंडो छिपाएँ जिनके शीर्षक में ये कीवर्ड हों।
+
+macos.settings.httpslinksolstoneapp = { $url }
+
+macos.settings.iconstates = आइकन की स्थितियाँ
+
+macos.settings.ifitconnectsagainitcomesback = यह फिर कनेक्ट हुआ तो अपनी डिफ़ॉल्ट सेटिंग के साथ लौटेगा। इसे बंद रखना हो तो स्विच बंद करें।
+
+macos.settings.ifsolstoneisoninsystemsettings = अगर सिस्टम सेटिंग्ज़ में solstone चालू है और फिर खोलना काम नहीं करता, तो माइनस बटन से solstone को उस सूची से हटाएँ। फिर यह विकल्प बंद करके चालू करें।
+
+macos.settings.keepactivityonwhilepaused = रुके रहने पर भी स्क्रीन गतिविधि चालू रखें
+
+macos.settings.keepconfirmedsegmentsfordebugging = डीबग के लिए पुष्टि वाले खंड रखें
+
+macos.settings.keepprivatewindowsoutofyourjournal = अपने जर्नल में निजी विंडो शामिल न करें: अंग्रेज़ी पर सेट Firefox
+
+macos.settings.keepssolstonerunninglocallybutstopssending = solstone यहीं चलता रहता है, लेकिन आपके जर्नल में भेजना रुक जाता है
+
+macos.settings.keptonthismac = इस Mac पर सहेजा गया
+
+macos.settings.key = कुंजी
+
+macos.settings.leaveout = शामिल न करें
+
+macos.settings.localaddressnameportorhttps = स्थानीय पता, name:port या https://...
+
+macos.settings.lookingforyourjournalonthismac = इस Mac पर आपका जर्नल ढूँढा जा रहा है
+
+macos.settings.macosisblockingtheseyoucanturn = macOS इन्हें रोक रहा है। आप इन्हें किसी भी समय फिर चालू कर सकते हैं।
+
+macos.settings.mb = { $used } MB
+
+macos.settings.mb2 = { $storageusedmb } MB
+
+macos.settings.microphonegain = माइक्रोफ़ोन गेन
+
+macos.settings.microphonepriority = माइक्रोफ़ोन की प्राथमिकता
+
+macos.settings.mubi = mubi
+
+macos.settings.n1minutesegments = 1 मिनट के खंड
+
+macos.settings.needahandreach = मदद चाहिए? हमसे संपर्क करें। हमें मदद करने में खुशी होगी।
+
+macos.settings.noappsexcluded = कोई ऐप बाहर नहीं रखा गया
+
+macos.settings.nopatternsadded = कोई पैटर्न नहीं जोड़ा गया
+
+macos.settings.notconfigured = कॉन्फ़िगर नहीं है
+
+macos.settings.nothingavailablerightnow = अभी कुछ भी उपलब्ध नहीं
+
+macos.settings.nothingmovedyourjournalwasalwayshere = कुछ भी अपनी जगह से नहीं हटा। आपका जर्नल हमेशा यहीं था। इसका निशान इसकी पहचान है।
+
+macos.settings.notifications = सूचनाएँ
+
+macos.settings.notificationsareturnedoffforsolstone = solstone के लिए सूचनाएँ बंद हैं
+
+macos.settings.nowebsitesleftout = कोई वेबसाइट बाहर नहीं रखी गई
+
+macos.settings.onsolstonecanreadthesebrowserswindow = चालू होने पर solstone इन ब्राउज़र की विंडो के शीर्षक पढ़ सकता है, इसलिए उनकी निजी विंडो आपके जर्नल में शामिल नहीं होतीं।
+
+macos.settings.openinfinder = Finder में खोलें
+
+macos.settings.opennotificationsettings = सूचनाओं की सेटिंग खोलें
+
+macos.settings.opensystemsettings = सिस्टम सेटिंग्ज़ खोलें
+
+macos.settings.paired = जोड़ी बनी है ✓
+
+macos.settings.pairing = जोड़ी बनाना
+
+macos.settings.pairinglink = जोड़ी बनाने का लिंक
+
+macos.settings.pairtoajournalonanotherdevice = किसी दूसरे डिवाइस के जर्नल से जोड़ी बनाएँ
+
+macos.settings.pairtoanotherjournal = दूसरे जर्नल से जोड़ी बनाएँ
+
+macos.settings.pastekeyfromyourjournal = अपने जर्नल से कुंजी पेस्ट करें
+
+macos.settings.pausesync = सिंक रोकें
+
+macos.settings.preservedsegments = सहेजकर रखे गए खंड
+
+macos.settings.privatebrowsing = निजी ब्राउज़िंग
+
+macos.settings.protectedvideo = सुरक्षित वीडियो
+
+macos.settings.readsthewindowtitleandmatchesprivate = यह विंडो का शीर्षक पढ़कर अंग्रेज़ी में सेट Firefox की निजी विंडो पहचानता है। Safari, Chrome, Edge और Brave उस शीर्षक में निजी मोड नहीं दिखाते। नीचे दिया विकल्प उन्हें दूसरे तरीके से जाँचता है। दूसरे ब्राउज़र की पहचान नहीं की जाती, इसलिए उनकी निजी विंडो आपके जर्नल तक पहुँचती हैं। किसी ब्राउज़र की सभी विंडो बाहर रखने के लिए ऊपर उसे शामिल न किए गए ऐप में जोड़ें।
+
+macos.settings.recheckalldaysincludingpreviouslysynced = पहले सिंक हुए दिनों समेत सभी दिन फिर जाँचें
+
+macos.settings.redditfacebooketc = Reddit, Facebook वगैरह
+
+macos.settings.removeapp = ऐप हटाएँ
+
+macos.settings.removepattern = पैटर्न हटाएँ
+
+macos.settings.resyncall = सब फिर सिंक करें
+
+macos.settings.safari = Safari
+
+macos.settings.segmentsarekeptonthismacuntil = आपका जर्नल लौटने तक खंड इस Mac पर सहेजे रहते हैं
+
+macos.settings.setupguidesolstoneappinstall = सेटअप गाइड: solstone.app/install
+
+macos.settings.setupthepaidplan = भुगतान वाला प्लान सेट अप करें ↗
+
+macos.settings.silencesbackgroundmusicwhennobodystalking = कोई बोल नहीं रहा हो तो बैकग्राउंड संगीत बंद करता है
+
+macos.settings.stopleavingout = फिर शामिल करें
+
+macos.settings.storagefolder = स्टोरेज फ़ोल्डर
+
+macos.settings.storagesettings = स्टोरेज सेटिंग →
+
+macos.settings.strongerboostcanpickupmorebackground = ज़्यादा गेन से शांत कमरे में भी बैकग्राउंड की ज़्यादा आवाज़ आ सकती है।
+
+macos.settings.supportsolstoneapp = support@solstone.app
+
+macos.settings.switch = बदलें
+
+macos.settings.switched = बदल गया ✓
+
+macos.settings.sync = सिंक
+
+macos.settings.systemsettings = सिस्टम सेटिंग्ज़
+
+macos.settings.systemsettingsnotificationssolstone = सिस्टम सेटिंग्ज़ → सूचनाएँ → solstone
+
+macos.settings.testconnection = कनेक्शन जाँचें
+
+macos.settings.theirprivatewindowsreachyourjournal = उनकी निजी विंडो आपके जर्नल तक पहुँचती हैं।
+
+macos.settings.thisissolstoneformacosthesolstone = यह macOS के लिए solstone है।{ $ws }आप जो साझा करें, solstone ऐप उसे लेता है। वह सब आपके जर्नल में जाता है।{ $ws }इंस्टॉल की जगह: { $value }{ $ws }फ़ाइलें: { $path }{ $ws }लॉग: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }आपके जर्नल का पता: { $value3 }{ $ws2 }अगर डेटा लेना चालू नहीं है, तो सेटिंग → अनुमतियाँ देखें।{ $ws }अगर सिंक नहीं हो रहा, तो सेटिंग → जर्नल देखें।{ $ws }सोर्स: { $url }
+
+macos.settings.thislinkisforadifferentjournal = यह लिंक किसी और जर्नल के लिए है। उस जर्नल पर जाएँ?
+
+macos.settings.thisreadsthewindowtitleandkeeps = यह विंडो का शीर्षक पढ़कर Firefox की निजी विंडो को आपके जर्नल से बाहर रखता है। Firefox की नई विंडो जाँच के दौरान थोड़ी देर आपके जर्नल से बाहर रहती है।
+
+macos.settings.titlepatterns = शीर्षक के पैटर्न
+
+macos.settings.turnonbanners = बैनर चालू करें
+
+macos.settings.unsyncedsegmentsareneverdeleted = जिन खंडों का सिंक नहीं हुआ, वे कभी मिटाए नहीं जाते।
+
+macos.settings.use1minutesegmentsinsteadof5 = जाँच के लिए 5 मिनट की जगह 1 मिनट के खंड इस्तेमाल करें
+
+macos.settings.viewstatus = स्थिति देखें →
+
+macos.settings.wantsolstonesnotestoshowup = क्या solstone के नोट बैनर और आवाज़ के साथ दिखाएँ?
+
+macos.settings.websitesyouleaveout = शामिल न की गई वेबसाइटें
+
+macos.settings.whenonsegmentsyourjournalhasconfirmed = इसे चालू करने पर आपके जर्नल से पुष्टि वाले खंड हटाने की जगह इस Mac पर एक अलग फ़ोल्डर में रखे जाते हैं। आपके खुद मिटाने तक वे जमा होते रहते हैं।
+
+macos.settings.where = कहाँ
+
+macos.settings.windowsfromtheseappsarealwaysexcluded = इन ऐप की विंडो कभी शामिल नहीं होतीं।
+
+macos.settings.windowtitlesareunavailable = विंडो के शीर्षक उपलब्ध नहीं हैं
+
+macos.settings.workingwithacodingagenthandit = किसी कोडिंग एजेंट के साथ काम कर रहे हैं? उसे यह जानकारी दें।
+
+macos.settings.x = { $value }x
+
+macos.settings.youcanrevieworrevoketheseanytime = आप कभी भी यहाँ उनकी समीक्षा कर सकते हैं या अनुमति वापस ले सकते हैं:
+
+macos.settings.yourjournalisgettingitsownapp = आपके जर्नल को अपना ऐप मिल रहा है
+
+macos.settings.yourmemoriesaresentonlytoyour = आपकी यादें सिर्फ़ आपके सेट किए हुए जर्नल में भेजी जाती हैं। न कुछ और भेजा जाता है, न कहीं और।
+
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = रोकने पर और स्क्रीन व कंप्यूटर की आवाज़ बंद होने पर भी स्क्रीन गतिविधि जारी रहती है।
+
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = आपके जर्नल में ऐप के नाम, विंडो के शीर्षक और सक्रिय या निष्क्रिय समय जोड़ता है।{ $slot0 }{ $value0 } की अनुमति देने पर ब्राउज़र के पते भी जोड़ता है। यह स्क्रीन और कंप्यूटर की आवाज़ के साथ शुरू होता और रुकता है।
+
+macos.settingsview.allowforactivity = स्क्रीन गतिविधि के लिए{ $slot0 }{ $value0 }{ $slot1 }की अनुमति दें
+
+macos.settingsview.appname = ऐप का नाम
+
+macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = टाइप किया गया नाम तभी काम करता है जब वह ऐप के उस नाम से बिल्कुल मेल खाए जो "अभी खुले ऐप" में दिखता है।
+
+macos.settingsview.calculating = गणना जारी है
+
+macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = अंग्रेज़ी में सेट Safari 27, Chrome 154, Edge 154 और Brave 1.96 पर जाँच की गई। ब्राउज़र अपडेट या दूसरी भाषा से शीर्षक बदल सकता है और तब निजी विंडो आपके जर्नल तक पहुँच सकती है। इन ब्राउज़र की नई विंडो जाँच के दौरान थोड़ी देर आपके जर्नल में शामिल नहीं होती। इसे बंद करने से शीर्षक पढ़ना रुकता है। अनुमति भी हटाने के लिए सिस्टम सेटिंग्ज़ में गोपनीयता और सुरक्षा के तहत{ $slot0 }{ $value0 }में solstone बंद करें।
+
+macos.settingsview.disablemicrophone = माइक्रोफ़ोन बंद करें
+
+macos.settingsview.pausescreenandaudiowhileprotectedvideoisonscr = सुरक्षित वीडियो स्क्रीन पर हो तो स्क्रीन और ऑडियो रोकें
+
+macos.settingsview.pausesscreenandaudiowhilesupportedstreamingvi = समर्थित स्ट्रीमिंग वीडियो ऐप या वेबसाइट दिखने पर स्क्रीन और ऑडियो रोकता है ताकि वीडियो काला न हो। सेवा और विंडो के शीर्षक का छोटा नोट आपके जर्नल में जाता है।
+
+macos.settingsview.silencemusicincomputersound = कंप्यूटर की आवाज़ में संगीत बंद करें
+
+macos.settingsview.silencesportionsofcomputersoundwheremusicisde = कंप्यूटर की आवाज़ के उन हिस्सों को म्यूट करता है जहाँ संगीत पहचाना जाता है और कोई बोल नहीं रहा होता।
+
+macos.settingsview.thisneedssolstoneusesittoreadthewindowtitlest = इसके लिए{ $slot0 }{ $value0 }की ज़रूरत है। solstone इससे वे विंडो शीर्षक पढ़ता है जो ये ब्राउज़र सुलभता टूल को देते हैं। वह यह भी जाँचता है कि अनुमति काम करती है। इससे स्क्रीन गतिविधि आपके जर्नल में ब्राउज़र के पते भी जोड़ सकती है, जब तक उसे स्क्रीन गतिविधि में बंद न करें। इसे चालू करने पर अनुमति माँगी जाती है।
+
+macos.settingsview.turningthisonasksforsolstoneusesittoreadthese = इसे चालू करने पर{ $slot0 }{ $value0 }माँगी जाती है। solstone इससे इन ब्राउज़र की विंडो के शीर्षक पढ़ता है और जाँचता है कि अनुमति काम करती है। इससे स्क्रीन गतिविधि आपके जर्नल में ब्राउज़र के पते भी जोड़ सकती है, जब तक उसे स्क्रीन गतिविधि में बंद न करें।
+
+macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks = { $value0 }{ $slot0 }की प्रतीक्षा है। सिस्टम सेटिंग्ज़ में solstone को अनुमति दें। वहाँ आपके Mac का पासवर्ड पूछा जाता है। तब तक Safari, Chrome, Edge और Brave की निजी विंडो आपके जर्नल तक पहुँचती हैं।
+
+macos.setup.downloadfailed = डाउनलोड नहीं हो सका।
+
+macos.setup.downloadprogressisntavailable = डाउनलोड की प्रगति उपलब्ध नहीं है।
+
+macos.setup.localthinking = स्थानीय विश्लेषण
+
+macos.setup.n15minutes = 15 मिनट
+
+macos.setup.n1hour = 1 घंटा
+
+macos.setup.n30minutes = 30 मिनट
+
+macos.setup.notstarted = शुरू नहीं हुआ
+
+macos.setup.of = { $totalstr } में से { $done }
+
+macos.setup.orpairtoajournalonanother = या किसी दूसरे डिवाइस के जर्नल से जोड़ी बनाएँ
+
+macos.setup.pairinglinkplaceholder = जोड़ी बनाने का लिंक पेस्ट करें
+
+macos.setup.speechrecognition = बोली की पहचान
+
+macos.setup.thesolstoneappisalreadyconnectedto = solstone ऐप पहले से एक जर्नल से कनेक्ट है।
+
+macos.setup.thesolstoneappisalreadyfinishinganother = solstone ऐप पहले से एक और सेटअप पूरा कर रहा है।
+
+macos.setup.untiliresume = मेरे फिर शुरू करने तक
+
+macos.setupdownloadfooter.cancelled = रद्द हो गया
+
+macos.setupdownloadfooter.downloading = डाउनलोड हो रहा है…
+
+macos.setupdownloadfooter.ready = तैयार
+
+macos.setupdownloadpresentation.cancelled = रद्द हो गया
+
+macos.setupscreenframe.screen = स्क्रीन
+
+macos.shared.sa12 = { $count ->
+    [one] { $count } दूसरे डिवाइस से
+    *[other] { $count } दूसरे डिवाइसों से
+    }
+
+macos.shared.sa3 = { $device } · { $state } · { $relative }
+
+macos.shared.sa3state = { $device } · { $state }
+
+macos.shared.sa3time = { $device } · { $relative }
+
+macos.shared.sa4 = { $detail } · { $state } · { $relative }
+
+macos.shared.sa4state = { $detail } · { $state }
+
+macos.shared.sa4statetime = { $state } · { $relative }
+
+macos.shared.sa4time = { $detail } · { $relative }
+
+macos.shared.sa5 = इन पर भी
+
+macos.shortcut.key = कुंजी{ $code }
+
+macos.shortcut.space = Space
+
+macos.solstonecaptureapp.settings = सेटिंग…
+
+macos.solstonelogsubsystem.anotherpartofsolstone = solstone का एक और हिस्सा
+
+macos.solstonelogsubsystem.thehelperthatkeepsthemrunning = उन्हें चालू रखने वाला सहायक
+
+macos.solstonelogsubsystem.theprivatenetwork = निजी नेटवर्क
+
+macos.source.hours = { $count ->
+    [one] { $count } घंटा
+    *[other] { $display } घंटे
+    }
+
+macos.sources.statuson = चालू · { $sources }
+
+macos.sources.statuspaused = रुका है · { $sources }
+
+macos.status.deliveredempty = आपके जर्नल में आख़िरी बार { $relative } जोड़ा गया · कुछ भी प्रतीक्षा में नहीं
+
+macos.status.deliveredwaiting = आपके जर्नल में आख़िरी बार { $relative } जोड़ा गया · { $waiting } प्रतीक्षा में
+
+macos.status.footerattention = { $count ->
+    [one] सब कुछ इस Mac पर रहता है · अनुमतियों पर ध्यान दें · { $count } माइक्रोफ़ोन
+    *[other] सब कुछ इस Mac पर रहता है · अनुमतियों पर ध्यान दें · { $count } माइक्रोफ़ोन
+    }
+
+macos.status.footergranted = { $count ->
+    [one] सब कुछ इस Mac पर रहता है · अनुमतियाँ मिलीं · { $count } माइक्रोफ़ोन
+    *[other] सब कुछ इस Mac पर रहता है · अनुमतियाँ मिलीं · { $count } माइक्रोफ़ोन
+    }
+
+macos.status.neverempty = अभी तक कुछ नहीं जोड़ा गया · कुछ भी प्रतीक्षा में नहीं
+
+macos.status.neverwaiting = अभी तक कुछ नहीं जोड़ा गया · { $waiting } प्रतीक्षा में
+
+macos.status.relinkwaiting = { $count ->
+    [one] इस Mac पर { $count } खंड प्रतीक्षा में। सिंक फिर शुरू करने के लिए जर्नल की सेटिंग में फिर जोड़ें।
+    *[other] इस Mac पर { $count } खंड प्रतीक्षा में। सिंक फिर शुरू करने के लिए जर्नल की सेटिंग में फिर जोड़ें।
+    }
+
+macos.statushealthsummary.morewaiting = { $value0 }{ $slot0 }और प्रतीक्षा में
+
+macos.statushealthsummary.nothingislostsyncresumeswhenitsback = कुछ भी खोया नहीं है · इसके लौटने पर सिंक फिर शुरू होगा
+
+macos.statushealthsummary.nothingisreachingyourjournalyet = अभी आपके जर्नल तक कुछ भी नहीं पहुँच रहा
+
+macos.statushealthsummary.paused = रुका है ·{ $slot0 }{ $value0 }
+
+macos.statushealthsummary.retryingthelastupload = आख़िरी अपलोड की फिर कोशिश हो रही है
+
+macos.statushealthsummary.segmentwaiting.plural = { $count ->
+    [one] { $count } खंड प्रतीक्षा में
+    *[other] { $count } खंड प्रतीक्षा में
+    }
+
+macos.statushealthsummary.segmentwaitinghere.plural = { $count ->
+    [one] { $count } खंड यहाँ प्रतीक्षा में
+    *[other] { $count } खंड यहाँ प्रतीक्षा में
+    }
+
+macos.statushealthsummary.segmentwaitingherekeptonthismacuntilyourjourn.plural = { $count ->
+    [one] { $count } खंड यहाँ प्रतीक्षा में · इस Mac पर तब तक सहेजकर रखे जाएँगे जब तक आपका जर्नल उस दिन को पढ़ न सके
+    *[other] { $count } खंड यहाँ प्रतीक्षा में · इस Mac पर तब तक सहेजकर रखे जाएँगे जब तक आपका जर्नल उस दिन को पढ़ न सके
+    }
+
+macos.statushealthsummary.segmentwaitingherenothingislostsyncresumeswhe.plural = { $count ->
+    [one] { $count } खंड यहाँ प्रतीक्षा में · कुछ भी खोया नहीं है, इसके लौटने पर सिंक फिर शुरू होगा
+    *[other] { $count } खंड यहाँ प्रतीक्षा में · कुछ भी खोया नहीं है, इसके लौटने पर सिंक फिर शुरू होगा
+    }
+
+macos.statushealthsummary.syncedto = { $value0 }{ $slot0 }से सिंक
+
+macos.statushealthsummary.syncresumesonceyourjournalcanreadthatday = आपका जर्नल उस दिन को पढ़ सके तो सिंक फिर शुरू होगा
+
+macos.statushealthsummary.syncresumeswhenthejournalconnectionisready = जर्नल का कनेक्शन तैयार होने पर सिंक फिर शुरू होगा
+
+macos.statushealthsummary.yourjournalisfine = आपका जर्नल ठीक है
+
+macos.storage.nextsave = अगली बार { $minutes }:{ $seconds } में सहेजा जाएगा
+
+macos.terminal.heldsegments = { $count ->
+    [one] इस Mac पर रह गए पुराने खंड जो भेजे नहीं जा सके: { $count }
+    *[other] इस Mac पर रह गए पुराने खंड जो भेजे नहीं जा सके: { $count }
+    }
+
+macos.terminalcontinuityplan.status = स्थिति{ $slot0 }{ $value0 }
+
+macos.terminaltakeover.journalunreachable = जर्नल तक पहुँच नहीं
+
+macos.ui.accessibility = सुलभता
+
+macos.ui.addresses = पते
+
+macos.ui.addthesolstoneextension = इस Mac पर किसी ब्राउज़र में solstone एक्सटेंशन जोड़ें। आप जो साझा करते हैं, वह आपके जर्नल में जाता है।
+
+macos.ui.always = हमेशा
+
+macos.ui.browsers = ब्राउज़र
+
+macos.ui.cantbesent.native.plural = { $count ->
+    [one] भेजना संभव नहीं: { $count } खंड
+    *[other] भेजना संभव नहीं: { $count } खंड
+    }
+
+macos.ui.checking = जाँच जारी है
+
+macos.ui.choose = चुनें
+
+macos.ui.chooseyourobsidianvault = अपना Obsidian वॉल्ट चुनें
+
+macos.ui.claimednotverified = दावा किया गया, पुष्टि नहीं हुई
+
+macos.ui.clear = साफ़ करें
+
+macos.ui.configured = कॉन्फ़िगर है
+
+macos.ui.connecting = कनेक्शन बन रहा है
+
+macos.ui.couldntopenyour = आपका जर्नल ब्राउज़र में नहीं खुल सका। फिर कोशिश करें।
+
+macos.ui.devicecontrolanddata = डिवाइस नियंत्रण और डेटा तक पहुँच
+
+macos.ui.diagnostics = निदान की जानकारी
+
+macos.ui.discarded = हटा दिया गया
+
+macos.ui.error = गड़बड़ी
+
+macos.ui.finish = पूरा करें
+
+macos.ui.fromanotherdevice = दूसरे डिवाइस से
+
+macos.ui.granted = अनुमति मिली
+
+macos.ui.howthisworks = यह कैसे काम करता है
+
+macos.ui.installed = इंस्टॉल है
+
+macos.ui.lastupdated = , आख़िरी अपडेट { $value }
+
+macos.ui.linked = जुड़ा है
+
+macos.ui.macoshasofffor = macOS में solstone के लिए { $value } बंद है।
+
+macos.ui.moveit = ले जाएँ
+
+macos.ui.movesolstonefortmux = solstone for tmux यहाँ लाएँ?
+
+macos.ui.movingsolstonefortmux = solstone for tmux यहाँ लाया जा रहा है
+
+macos.ui.newterminalhistoryfrom = यहाँ से नया टर्मिनल इतिहास। आपके जर्नल में पहले से जो है, वह रहेगा ({ $reason })
+
+macos.ui.noidentitypresented = पहचान नहीं दिखाई गई
+
+macos.ui.notchanged = कोई बदलाव नहीं हुआ
+
+macos.ui.nothingthismachas = इस Mac ने जो कुछ सहेजा है, उसमें से कुछ भी इस लिंक से उस जर्नल में नहीं गया। हो सकता है आपने गलत लिंक पेस्ट किया हो या कुछ ठीक न हो। फिर कोशिश करें या हमसे संपर्क करें, हम मदद करेंगे।
+
+macos.ui.notonthismac.native = { $value0 }{ $slot0 }अभी इस Mac पर नहीं
+
+macos.ui.obsidian = Obsidian
+
+macos.ui.obsidianison = Obsidian चालू है · { $vaultname }
+
+macos.ui.obsidianison2 = Obsidian चालू है
+
+macos.ui.obsidianispausedyour = Obsidian रुका है। आपके नोट इस Mac पर प्रतीक्षा में हैं।
+
+macos.ui.obsidianneedsattention = Obsidian पर ध्यान देने की ज़रूरत है
+
+macos.ui.ofnotesinyour = { $found } में से { $sent } नोट आपके जर्नल में
+
+macos.ui.over4mbnot.native = { $value0 }{ $slot0 }4 MB से बड़े, भेजे नहीं गए
+
+macos.ui.pairthisappwith = इस ऐप की अपने जर्नल से जोड़ी बनाएँ
+
+macos.ui.partofthisvault = इस वॉल्ट का कुछ हिस्सा पढ़ा नहीं जा सकता। बाकी वॉल्ट आपके जर्नल में जाता रहेगा।
+
+macos.ui.paused = रुका है
+
+macos.ui.pausedoreverysource = रुका है या सभी डेटा स्रोत बंद हैं
+
+macos.ui.problem = समस्या: { $value }
+
+macos.ui.relay = रिले
+
+macos.ui.repair = ठीक करें
+
+macos.ui.repaired = ठीक हो गया
+
+macos.ui.screenpausedforwebsites = शामिल न की गई वेबसाइटों के लिए स्क्रीन रुकी है
+
+macos.ui.solstonefortmuxis = solstone for tmux इस Mac पर अभी इंस्टॉल है, इसलिए टर्मिनल अभी बंद रहता है।
+
+macos.ui.solstonefortmuxis2 = solstone for tmux अभी चल रहा है।
+
+macos.ui.solstoneisalreadyrunning = solstone पहले से चल रहा है। उसे मेनू बार में देखें।
+
+macos.ui.solstoneistheapp = solstone आपके मेनू बार का ऐप है। यहाँ चलाने के लिए इसके कोई कमांड नहीं हैं।{ $ws }इसे खोलने के लिए: open -a solstone{ $ws }जर्नल के कमांड के लिए जर्नल ऐप के मेनू में "एडमिन टर्मिनल खोलें" चुनें।
+
+macos.ui.somenotescouldnt = कुछ नोट आपके जर्नल में नहीं जा सके। अगली बार शुरू होने पर solstone ऐप फिर कोशिश करेगा।
+
+macos.ui.somethingansweredinsteadof = आपके जर्नल की जगह किसी और ने जवाब दिया
+
+macos.ui.somethingansweredthismac = इस Mac को रिले से जवाब मिला, लेकिन वह इस Mac से जोड़ा गया जर्नल नहीं है। सीधे कनेक्शन के मुकाबले इसमें कम निश्चितता है।
+
+macos.ui.somethingansweredthismac2 = इस Mac को { $address } पर जवाब मिला, लेकिन वह इस Mac से जोड़ा गया जर्नल नहीं है। हो सकता है कोई दूसरा डिवाइस अब उस पते का इस्तेमाल कर रहा हो या आपके जर्नल की पहचान रीसेट हुई हो। अगर "जिसने जवाब दिया" के नीचे का निशान आपके जर्नल के अभी दिख रहे निशान से मेल खाता है, तो इस Mac की फिर जोड़ी बनाएँ।
+
+macos.ui.somethingsolstonefortmux = solstone for tmux की छोड़ी हुई कोई चीज़ पढ़ी नहीं जा सकी।
+
+macos.ui.starting = शुरू हो रहा है…
+
+macos.ui.takesinyourtmux = आपके tmux सत्र लेता है और वे सभी आपके जर्नल में जाते हैं। इसके लिए इस Mac पर tmux चाहिए। यह किसी भी टर्मिनल सत्र में काम करता है, तब भी जब आप SSH से इस Mac से जुड़ते हैं।
+
+macos.ui.terminal = टर्मिनल
+
+macos.ui.terminalpaused = टर्मिनल: रुका है
+
+macos.ui.terminalrunning = टर्मिनल: चल रहा है
+
+macos.ui.terminalstoppedbyan = टर्मिनल: गड़बड़ी से रुका, फिर शुरू हो रहा है
+
+macos.ui.terminaltmuxisnt = टर्मिनल: tmux इंस्टॉल नहीं है
+
+macos.ui.thatfolderisnt = वह फ़ोल्डर Obsidian वॉल्ट नहीं है, इसलिए कुछ भी नहीं भेजा गया।
+
+macos.ui.thecheckofyour = आपके जर्नल के निशान की जाँच पूरी नहीं हुई। इससे यह पता नहीं चलता कि निशान अलग हैं।
+
+macos.ui.thejournalrunningon = इस Mac पर चल रहा जर्नल आपका नहीं है। इसलिए solstone ऐप उससे कनेक्ट नहीं होगा, उसे नहीं खोलेगा और उसका निशान नहीं दिखाएगा। साझा Mac पर आम तौर पर यह किसी और का जर्नल होता है।
+
+macos.ui.therecordofmoving = solstone for tmux को यहाँ लाने का रिकॉर्ड नहीं पढ़ा जा सकता: { $path }। सहायता से संपर्क करें और इसे न मिटाएँ।
+
+macos.ui.thesolstoneappcan = solstone ऐप इस वॉल्ट को नहीं पढ़ सकता। देखें कि फ़ोल्डर अब भी वहाँ है। सिस्टम सेटिंग्ज़ में गोपनीयता और सुरक्षा के तहत उसकी अनुमति जाँचें।
+
+macos.ui.thesolstoneappcouldn = solstone ऐप वह फ़ोल्डर नहीं पढ़ सका। सिस्टम सेटिंग्ज़ में गोपनीयता और सुरक्षा के तहत उसकी अनुमति जाँचें।
+
+macos.ui.thesolstoneapptakes = solstone ऐप इस Mac के एक वॉल्ट के नोट लेता है। सभी नोट आपके जर्नल में जाते हैं, फिर हर नोट में जब भी बदलाव हो। आपका वॉल्ट जैसा है, वैसा रहता है।
+
+macos.ui.thesolstoneextensionshows = आप किसी ब्राउज़र से जो साझा करते हैं, उसके लिए solstone एक्सटेंशन उस ब्राउज़र के टूलबार में वही आइकन दिखाता है।
+
+macos.ui.thesolstoneextensionworks = solstone एक्सटेंशन Chrome, Edge, Firefox और Safari में काम करता है।
+
+macos.ui.thesolstonefortmux = इस Mac पर solstone for tmux का लॉग इन आइटम solstone ने इंस्टॉल नहीं किया था, इसलिए कुछ नहीं बदला।
+
+macos.ui.thisappisnt = इस ऐप की अभी जोड़ी नहीं बनी है। जोड़ी बनने तक आपके जर्नल में कुछ भी नहीं जाता।
+
+macos.ui.thisfoldersname = इस फ़ोल्डर का नाम इस्तेमाल नहीं हो सकता। नाम बदलें, फिर कोशिश करें।
+
+macos.ui.thismovessolstonefor = इससे solstone for tmux इस ऐप में आ जाता है और solstone for tmux हमेशा के लिए बंद हो जाता है। उसका जो डेटा भेजने की प्रतीक्षा में है, वह इस ऐप से आपके जर्नल में जाता है। जो नहीं जा सकता, वह इस Mac पर रहता है।
+
+macos.ui.thisneedsattentionplease = इस पर ध्यान देने की ज़रूरत है। सहायता से संपर्क करें।
+
+macos.ui.turningthisoffremoves = इसे बंद करने से आपके जर्नल से कुछ भी नहीं हटता।
+
+macos.ui.turnoff = बंद करें
+
+macos.ui.unknownjournalseenat = { $address } पर अज्ञात जर्नल मिला
+
+macos.ui.unknownjournalseenthrough = रिले के ज़रिए अज्ञात जर्नल मिला
+
+macos.ui.vaultsonthismac = इस Mac पर वॉल्ट
+
+macos.ui.viewdetails = विवरण देखें
+
+macos.ui.waiting = प्रतीक्षा में: { $answer }
+
+macos.ui.waitingforajournal = जर्नल के अपडेट की प्रतीक्षा है। आपके नोट इस Mac पर रहते हैं।
+
+macos.ui.waitingtosync.native = { $value0 }{ $slot0 }सिंक की प्रतीक्षा में
+
+macos.ui.whatanswered = जिसने जवाब दिया
+
+macos.ui.yourcurrentpairingstays = आपकी मौजूदा जोड़ी इस्तेमाल में रहती है। इस Mac ने जो कुछ सहेजा है, उसमें से कुछ भी इस लिंक से उस जर्नल में नहीं गया।
+
+macos.ui.yourjournalalreadyhas = आपके जर्नल में { $vault } नाम का वॉल्ट पहले से है { $from }{ $when }। आगे बढ़ने पर दोनों डिवाइसों से बदलाव आपके जर्नल में जाएँगे।
+
+macos.uicopy.allowfirstsosolstonecantellwhichwebsiteawindo = पहले{ $slot0 }{ $value0 }की{ $slot1 }अनुमति दें, ताकि solstone पहचान सके कि विंडो में कौन सी वेबसाइट दिख रही है।
+
+macos.uicopy.and = { $value0 }{ $slot0 }और{ $slot1 }{ $value1 }
+
+macos.uicopy.brave = Brave
+
+macos.uicopy.cantfindthesolstoneapp = solstone ऐप नहीं मिल रहा
+
+macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = Safari, Chrome, Edge और Brave पर, और वर्शन 162 से Firefox और Firefox Beta पर जाँच की गई है। Firefox के पुराने वर्शन, Firefox Developer Edition और Nightly, Firefox पर बने Zen या LibreWolf जैसे ब्राउज़र, दूसरे ब्राउज़र, Chrome, Edge और Brave के बीटा और प्रीव्यू वर्शन, और Safari से Dock में जोड़े गए वेब ऐप की जाँच नहीं होती। किसी को बाहर रखने के लिए उसे शामिल न किए गए ऐप में जोड़ें। टैब या पेज बदलने पर solstone ऐप जाँच के लिए थोड़ी देर आपकी स्क्रीन का डेटा लेना रोकता है। अगर पेज ऐसी वेबसाइट का है जिसे आपने शामिल नहीं किया है, तो यह कुछ सेकंड तक रुकता है। Chrome, Edge, Brave या Firefox की विंडो में दो पेज साथ दिखें तो solstone पहचान नहीं सकता कि वहाँ कौन सी वेबसाइटें हैं। इसलिए थोड़ी देर बाद उस ब्राउज़र से स्क्रीन का डेटा लेना रुक जाता है, जब तक विंडो में फिर सिर्फ़ एक पेज दिखे। Firefox का मुख्य मेनू, कोई Firefox पैनल, टैब प्रीव्यू, Library या उसका AI चैटबॉट साइडबार खुला हो, तो भी Firefox से स्क्रीन का डेटा नहीं लिया जाता। किसी दूसरी वेबसाइट के पेज के अंदर दिखाई गई वेबसाइट पहचानी नहीं जाती। यही बात Chrome, Edge या Brave के साइड पैनल या साइडबार, और Firefox एक्सटेंशन के साइडबार में खुली वेबसाइट पर लागू होती है। शामिल न की गई वेबसाइट का टैब शीर्षक ब्राउज़र के टैब बार में फिर भी दिख सकता है। छोटी की गई ब्राउज़र विंडो की तस्वीर Dock में फिर भी दिख सकती है। विंडो का शीर्षक बदले बिना बदलने वाला पेज या आधे सेकंड से कम खुला पेज छूट सकता है। Chrome, Edge या Brave में उसकी तस्वीर पेज छोड़ने के बाद कुछ सेकंड तक स्क्रीन पर रह सकती है और आपके जर्नल में जा सकती है। solstone एक्सटेंशन भी यह सूची इस्तेमाल करता है। Safari में वह इस ऐप के साथ आता है। दूसरे ब्राउज़र में यह वर्शन 0.5.0 से लागू है। एक्सटेंशन में जिस वेबसाइट को शामिल नहीं करते, वह यहाँ दिखती है। वहाँ उसे फिर शामिल करने पर वह इस सूची से हट जाती है, इसलिए उसे दिखाने वाली Safari, Chrome, Edge, Brave और Firefox की विंडो फिर आपकी स्क्रीन और गतिविधि से आपके जर्नल में जाती हैं। पुराने एक्सटेंशन में साइट को एक्सटेंशन में भी शामिल न करें। जब कोई भी वेबसाइट शामिल न की गई हो, तो Safari और macOS का अपना प्लेयर इस्तेमाल करने वाले अन्य ऐप का Picture in Picture, solstone ऐप के स्क्रीन से लिए जाने वाले डेटा में शामिल नहीं होता। Chrome, Edge या Brave का Picture in Picture उस ब्राउज़र की विंडो माना जाता है। उसमें शामिल न की गई वेबसाइट दिखने तक उस ब्राउज़र से स्क्रीन का डेटा नहीं लिया जाता। Firefox का Picture in Picture खुला रहने तक Firefox से स्क्रीन का डेटा नहीं लिया जाता, चाहे उसमें कुछ भी दिखे।
+
+macos.uicopy.checkingfor = { $value0 }{ $slot0 }की जाँच जारी है…
+
+macos.uicopy.chrome = Chrome
+
+macos.uicopy.computersound = कंप्यूटर की आवाज़
+
+macos.uicopy.copythefulllinkfromyourchatandopenitagain = अपनी चैट से पूरा लिंक कॉपी करें और फिर खोलें।
+
+macos.uicopy.edge = Edge
+
+macos.uicopy.firefox = Firefox
+
+macos.uicopy.leftoutofscreen = { $value0 }{ $slot0 }स्क्रीन में शामिल नहीं →
+
+macos.uicopy.microphonepermissionnotgrantedscreenandcomput = माइक्रोफ़ोन की अनुमति नहीं मिली। स्क्रीन और कंप्यूटर की आवाज़ अपने आप चल सकते हैं।
+
+macos.uicopy.microphonescreenandcomputersound = माइक्रोफ़ोन, स्क्रीन और कंप्यूटर की आवाज़
+
+macos.uicopy.microphoneunavailablescreenandcomputersoundar = माइक्रोफ़ोन उपलब्ध नहीं। स्क्रीन और कंप्यूटर की आवाज़ चल रहे हैं।
+
+macos.uicopy.notconnectedyet = अभी कनेक्ट नहीं
+
+macos.uicopy.safariisleftoutofwhatthesolstoneapptakesinfro = solstone ऐप आपकी स्क्रीन से जो लेता है, उसमें Safari शामिल नहीं है
+
+macos.uicopy.safarileftoutofscreen = Safari स्क्रीन में शामिल नहीं →
+
+macos.uicopy.screenandaudiocouldntstartcheckpermissionsins = स्क्रीन और ऑडियो शुरू नहीं हो सके। सेटिंग में अनुमतियाँ जाँचें, फिर कोशिश करें।
+
+macos.uicopy.screenandaudiostoppedandcouldntstartagainonth = स्क्रीन और ऑडियो रुक गए और अपने आप फिर शुरू नहीं हो सके।
+
+macos.uicopy.screenandcomputersoundunavailablemicrophoneis = स्क्रीन और कंप्यूटर की आवाज़ उपलब्ध नहीं। माइक्रोफ़ोन चल रहा है।
+
+macos.uicopy.solstonecantreadpageaddressesinrightnowsostay = solstone अभी{ $slot0 }{ $value0 }{ $slot1 }में पेज के पते नहीं पढ़ सकता। जब तक पढ़ न सके, आपकी स्क्रीन से लिए गए डेटा में{ $slot2 }{ $value1 }{ $slot3 }शामिल नहीं होता।
+
+macos.uicopy.thingsneedattention.plural = { $count ->
+    [one] { $count } चीज़ पर ध्यान देने की ज़रूरत है
+    *[other] { $count } चीज़ों पर ध्यान देने की ज़रूरत है
+    }
+
+macos.uicopy.thisjournallinkisntvalid = जर्नल का यह लिंक मान्य नहीं है।
+
+macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = जाँच के लिए solstone{ $slot0 }{ $value0 }से Safari, Chrome, Edge, Brave और Firefox की हर विंडो में दिख रहे पेज का पता पढ़ता है और इस Mac पर इसी सूची से मिलाता है। ब्राउज़र के पते बंद न किए हों तो पता स्क्रीन गतिविधि में जाता है। Firefox में ये पते पढ़ने से Firefox की अपनी सुलभता सुविधा चालू होती है। वह थोड़ी ज़्यादा मेमोरी इस्तेमाल करती है और Firefox बंद करने तक चालू रहती है।
+
+macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = वेबसाइटें बाहर रखने के लिए solstone को{ $slot0 }{ $value0 }की ज़रूरत है, ताकि वह पढ़ सके कि Safari, Chrome, Edge, Brave और Firefox की हर विंडो में कौन सी वेबसाइट दिख रही है। अनुमति के बाद स्क्रीन गतिविधि आपके जर्नल में ब्राउज़र के पते भी जोड़ती है, सिवाय उन वेबसाइटों के जिन्हें आपने बाहर रखा है। आप स्क्रीन गतिविधि में पते बंद कर सकते हैं।
+
+macos.uicopy.turnedoffinsafari = Safari में बंद किया गया
+
+macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = अनुमति मिलने तक ये वेबसाइटें आपके जर्नल से बाहर नहीं रखी जातीं।
+
+macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = अगर आपकी स्क्रीन पर Safari, Chrome, Edge, Brave या Firefox (वर्शन 162 से) की किसी भी विंडो में शामिल न की गई वेबसाइट दिखे, भले ही वह दूसरी विंडो के पीछे हो, तो solstone ऐप उस ब्राउज़र से स्क्रीन का डेटा नहीं लेता। वेबसाइट का शीर्षक और पता स्क्रीन गतिविधि में भी शामिल नहीं होते। आपकी बाकी स्क्रीन आपके जर्नल में जाती रहती है। bank.com को बाहर रखने पर login.bank.com भी बाहर रहता है।
+
+macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = { $value0 }{ $slot0 }से स्क्रीन गतिविधि आपके जर्नल में ब्राउज़र के पते जोड़ सकती है। स्क्रीन रिकॉर्डिंग उपलब्ध न हो तो विंडो के शीर्षक भी जोड़ सकती है। जिन वेबसाइटों को आपने बाहर रखा है, उनके लिए ब्राउज़र की जाँच इसी अनुमति का इस्तेमाल करती है, चाहे यह सेटिंग चालू हो या बंद।
+
+macos.unknownjournalnotice.relink = फिर जोड़ें
+
+macos.updatecontroller.theupdatercouldntstart = अपडेट करने वाला घटक शुरू नहीं हो सका।
+
+macos.updatecontroller.theupdatesystemcouldntbeprepared = अपडेट सिस्टम तैयार नहीं हो सका।
+
+macos.updates.adownloadisalreadyinprogress = डाउनलोड पहले से जारी है
+
+macos.updates.adownloadisfinishingup = डाउनलोड पूरा हो रहा है
+
+macos.updates.aninstallhandoffisalreadyinprogress = इंस्टॉलर को सौंपने की प्रक्रिया पहले से जारी है
+
+macos.updates.anupdateneedsachoicefirst = अपडेट से पहले एक विकल्प चुनना है
+
+macos.updates.automaticchecksareoffyoucanstill = अपने आप होने वाली जाँच बंद है। आप अब भी खुद जाँच सकते हैं।
+
+macos.updates.checkingforupdates = अपडेट की जाँच जारी है
+
+macos.updates.chooseupdatesinthejournalapps = जर्नल ऐप के साइडबार में "अपडेट" चुनें।
+
+macos.updates.debugreleasenotes130 = ### जोड़ा गया{ $ws }- अब स्क्रीन का विश्लेषण पूरी तरह अपने Apple Silicon Mac पर चला सकते हैं। सेटिंग में डिवाइस पर चलाने का विकल्प चुनें। काम यहीं होता है और उन फ़्रेम की कोई जानकारी क्लाउड प्रदाता को नहीं जाती। इसे अपनी मर्ज़ी से चालू करें। अभी यह सिर्फ़ दृश्य विश्लेषण के लिए है और Mac में कम से कम 16 GB मेमोरी चाहिए। पहली बार चालू करने पर मॉडल एक बार डाउनलोड होता है।{ $ws }- अब मेनू बार बताता है कि आपके जर्नल पर कब ध्यान देने की ज़रूरत है और फिर शुरू करने या सेटअप के लिए सेटिंग खोलता है।{ $ws }- अब कुछ अलग से इंस्टॉल किए बिना अपने Anthropic या OpenAI खाते से solstone चला सकते हैं। सेटिंग में प्रदाता चालू करें और अपनी कुंजी पेस्ट करें। solstone ज़रूरी चीज़ें अपने आप इंस्टॉल करता है।{ $ws2 }### बदलाव{ $ws }- टाइमलाइन का दृश्य फिर बनाया गया है। यह किसी भी विंडो की चौड़ाई में फ़िट होता है। हर प्रविष्टि कहाँ से आई, यह उस दिन के लिंक के साथ दिखता है। नए दिनों का सार बनते ही दृश्य वहीं अपडेट हो जाता है।{ $ws }- लंबी काम की सूचियाँ जल्दी लोड होती हैं। solstone अब पूरी सूची एक साथ दिखाने की जगह पहले हिस्से के साथ "और दिखाएँ" का विकल्प देता है।{ $ws }- फ़ोन की जोड़ी बनाना ज़्यादा भरोसेमंद है और अब मेनू में "रुका है - 8 मिनट बाकी" दिखता है, ताकि solstone के फिर शुरू होने तक बचा समय साफ़ पता चले।{ $ws2 }### सुधार{ $ws }- आपके जर्नल के जो वीडियो और ऑडियो पहले नहीं चलते थे, अब सही चलते हैं। जो इक्का-दुक्का फ़ाइल अब भी नहीं चलती, उसके लिए साफ़ संदेश दिखता है।{ $ws }- तेज़ी से लगातार बोली जाने पर बातचीत को टेक्स्ट में बदलना पहले पूरी तरह विफल हो सकता था। अब यह अपने आप फिर चलने लगता है और जिन खंडों में यह विफल हुआ, वे चुपचाप गायब होने के बजाय दिखते हैं।{ $ws }- नए सिरे से शुरू करने पर कभी-कभी पेज लोड होते हुए अटक जाते थे और 1.2.1 में रुकी और गड़बड़ी वाली स्थितियों के मेनू बार आइकन से सूरज गायब था। दोनों ठीक किए गए हैं और अंदरूनी स्थिरता भी सुधारी गई है।
+
+macos.updates.debugstate = डीबग की स्थिति
+
+macos.updates.deferredwillcontinueafterjournalsetup = रुका है, जर्नल के सेटअप के बाद जारी रहेगा।
+
+macos.updates.deferredwillcontinueafteryourjournalis = रुका है, आपका जर्नल तैयार होने पर जारी रहेगा।
+
+macos.updates.downloadcomplete = डाउनलोड पूरा, { $finalizingsuffix }।
+
+macos.updates.downloaded = { $received } डाउनलोड हो गया।
+
+macos.updates.downloading = { $version } डाउनलोड हो रहा है
+
+macos.updates.downloadinganupdateinthebackground = बैकग्राउंड में अपडेट डाउनलोड हो रहा है…
+
+macos.updates.downloadinginthebackground = { $version } बैकग्राउंड में डाउनलोड हो रहा है…
+
+macos.updates.enableautomaticchecks = अपने आप जाँच चालू करें
+
+macos.updates.finalizing = आख़िरी चरण जारी है
+
+macos.updates.finishingupinthebackground = { $version } का आख़िरी चरण बैकग्राउंड में है…
+
+macos.updates.finishingupinthebackground2 = बैकग्राउंड में आख़िरी चरण जारी है…
+
+macos.updates.installandrestart = इंस्टॉल करें और { $value } फिर शुरू करें
+
+macos.updates.installing = { $version } इंस्टॉल हो रहा है
+
+macos.updates.ishandingofftotheinstaller = { $value } इंस्टॉलर को काम सौंप रहा है।
+
+macos.updates.isreadytodownload = { $value } { $version } डाउनलोड के लिए तैयार है।
+
+macos.updates.isreadywhenyouare = { $value } { $version } तैयार है, जब चाहें आगे बढ़ें
+
+macos.updates.itllbeappliedthenexttime = अगली बार { $value } बंद करके फिर खोलने पर यह अपडेट लग जाएगा।
+
+macos.updates.journalupdatehelp = जर्नल के अपडेट में मदद
+
+macos.updates.lastchecked = आख़िरी जाँच { $relative }
+
+macos.updates.lastcheckedcheckfailed = आख़िरी जाँच { $relative } · जाँच विफल
+
+macos.updates.lastcheckednoupdatefound = आख़िरी जाँच { $relative } · कोई अपडेट नहीं मिला
+
+macos.updates.lastcheckedversionfound = आख़िरी जाँच { $relative } · वर्शन { $version } मिला
+
+macos.updates.lastcheckedversionreadytoinstall = आख़िरी जाँच { $relative } · वर्शन { $version } इंस्टॉल करने के लिए तैयार
+
+macos.updates.launcherror = इस जर्नल के लिए जर्नल ऐप नहीं खुल सका। जर्नल के अपडेट की मदद देखें।
+
+macos.updates.launcherror2 = जर्नल ऐप नहीं खुल सका। जर्नल के अपडेट की मदद देखें।
+
+macos.updates.lookingforthelatestversionnow = सबसे नया वर्शन अभी ढूँढा जा रहा है।
+
+macos.updates.nousagedataiseversentupdate = इस्तेमाल का कोई डेटा कभी नहीं भेजा जाता। अपडेट की जाँच में वर्शन की सूची मँगाई जाती है, फिर अपडेट बैकग्राउंड में डाउनलोड होता है।
+
+macos.updates.ofdownloaded = { $total } में से { $received } डाउनलोड हो गया।
+
+macos.updates.pairedjournal = जोड़ी वाला जर्नल { $value }
+
+macos.updates.preparingthedownloadedupdate = डाउनलोड हुआ अपडेट तैयार हो रहा है
+
+macos.updates.readytoinstall = { $version } इंस्टॉल करने के लिए तैयार
+
+macos.updates.readytoinstallv = v{ $version } इंस्टॉल करने के लिए तैयार
+
+macos.updates.restarttoinstall = इंस्टॉल करने के लिए { $value } फिर शुरू करें
+
+macos.updates.retrying = फिर कोशिश जारी है…
+
+macos.updates.solstoneandyourjournalupdateseparatelytheir = solstone और आपका जर्नल अलग-अलग अपडेट होते हैं। उनके वर्शन नंबर अलग हो सकते हैं।
+
+macos.updates.theupdateisdownloadedandreadywhen = अपडेट डाउनलोड हो चुका है और आपके आगे बढ़ने के लिए तैयार है। { $restartexplanation }
+
+macos.updates.theupdateisdownloadedandwillinstall = अपडेट डाउनलोड हो चुका है और { $value } फिर खुलने पर इंस्टॉल होगा। { $restartexplanation }
+
+macos.updates.thisbuildcantcheckforupdates = यह बिल्ड अपने आप अपडेट की जाँच नहीं कर सकता। { $host } से सबसे नया वर्शन डाउनलोड करें।
+
+macos.updates.updatechecksarentrunningrightnow = अपडेट की जाँच अभी नहीं चल रही है
+
+macos.updates.updatesareunavailableinthisbuild = इस बिल्ड में अपडेट उपलब्ध नहीं हैं
+
+macos.updates.updatesunavailable = अपडेट उपलब्ध नहीं हैं
+
+macos.updates.updateyourjournalonthecomputerthat = अपना जर्नल उसी कंप्यूटर पर अपडेट करें जिस पर वह चलता है।
+
+macos.updates.versionisavailable = वर्शन { $version } उपलब्ध है
+
+macos.updates.waitingfortheupdatertofinish = अपडेट करने वाले घटक के पूरा होने की प्रतीक्षा है
+
+macos.updates.wecouldntcheckrightnow = अभी जाँच नहीं हो सकी।
+
+macos.updates.wecouldntcheckrightnowversion = अभी जाँच नहीं हो सकी। वर्शन { $version } पहले मिला था।
+
+macos.updates.willletyouknowwhentheupdate = अपडेट इंस्टॉल करने के लिए तैयार होने पर { $value } आपको बताएगा।
+
+macos.updatescopy.anupdatehasbeenreadyforafewdaysrestarttheappn = अपडेट कुछ दिनों से तैयार है। इंस्टॉल करने के लिए अभी{ $slot0 }{ $value0 }{ $slot1 }ऐप फिर शुरू करें या "बाद में" चुनें।{ $slot2 }{ $value1 }
+
+macos.updatescopy.deferredupdate = टाला गया अपडेट
+
+macos.updatescopy.deferredupdate2 = टाला गया अपडेट{ $slot0 }{ $value0 }
+
+macos.updatescopy.intakewillpausewhilethesolstoneapprestarts = solstone ऐप के फिर शुरू होते समय डेटा लेना रुकेगा।
+
+macos.updatescopy.iswaitingtoinstall = { $value0 }{ $slot0 }{ $value1 }{ $slot1 }इंस्टॉल होने की प्रतीक्षा में है
+
+macos.updatescopy.later = बाद में
+
+macos.updatescopy.yourjournalwillbeunavailablewhilethejournalap = जर्नल ऐप के फिर शुरू होते समय आपका जर्नल उपलब्ध नहीं होगा।
+
+macos.updatestabview.unknown = अज्ञात
+
+macos.upload.invalidurl = अमान्य URL
+
+macos.upload.notconfigured = कॉन्फ़िगर नहीं है
+
+macos.uploadclient.cantreachyourjournalatthisaddresscheckthatits = इस पते पर आपके जर्नल तक पहुँच नहीं है। देखें कि वह चल रहा है और उस तक पहुँचा जा सकता है।
+
+macos.uploadclient.connectiontimedout = कनेक्शन की समय सीमा पूरी हुई
+
+macos.uploadclient.couldntpreparefilesforupload = अपलोड के लिए फ़ाइलें तैयार नहीं हो सकीं
+
+macos.uploadclient.invalidjournalresponse = जर्नल का जवाब अमान्य है
+
+macos.uploadclient.journalerror = जर्नल में गड़बड़ी ({ $value0 })
+
+macos.uploadclient.journalnotfound = जर्नल नहीं मिला
+
+macos.uploadclient.nofilestoupload = अपलोड के लिए कोई फ़ाइल नहीं है
+
+macos.uploadclient.nointernetconnection = इंटरनेट कनेक्शन नहीं है
+
+macos.uploadclient.uploadexceedsjournallimits = अपलोड जर्नल की सीमाओं से बड़ा है
+
+macos.version.journalunknown = जर्नल की जानकारी नहीं है
+
+macos.version.lastknown = { $version } (आख़िरी ज्ञात वर्शन)
+
+macos.version.unknown = अज्ञात
