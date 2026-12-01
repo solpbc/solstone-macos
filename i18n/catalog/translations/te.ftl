@@ -1665,7 +1665,7 @@ macos.settings.protectedvideo = రక్షిత వీడియో
 
 macos.settings.readsthewindowtitleandmatchesprivate = ఇంగ్లీష్‌లో సెట్ చేసిన Firefoxలో విండో శీర్షికను చదివి ప్రైవేట్ విండోలను గుర్తిస్తుంది. Safari, Chrome, Edge, Brave ఆ శీర్షికలో ప్రైవేట్ మోడ్‌ను చూపవు. కింద ఉన్న ఆప్షన్ వాటిని వేరే విధంగా సరిచూస్తుంది. ఇతర బ్రౌజర్‌లను సరిచూడదు కాబట్టి వాటి ప్రైవేట్ విండోలు మీ జర్నల్‌కు చేరతాయి. ఒక బ్రౌజర్‌లోని విండోలన్నీ మినహాయించాలంటే, దాన్ని మినహాయించిన యాప్‌లకు చేర్చండి.
 
-macos.settings.recheckalldaysincludingpreviouslysynced = ముందే సింక్ అయినవాటితో సహా, అన్ని రోజులను మళ్ళీ సరిచూడండి
+macos.settings.recheckalldaysincludingpreviouslysynced = ఇప్పటికే సింక్ అయిన రోజులతో సహా అన్నింటినీ మళ్ళీ సరిచూడండి
 
 macos.settings.redditfacebooketc = reddit, facebook, మొదలైనవి.
 
@@ -1691,7 +1691,7 @@ macos.settings.storagefolder = నిల్వ ఫోల్డర్
 
 macos.settings.storagesettings = నిల్వ సెట్టింగ్‌లు →
 
-macos.settings.strongerboostcanpickupmorebackground = బలమైన పెంపు నిశ్శబ్ద గదుల్లో మరింత బ్యాక్‌గ్రౌండ్ చప్పుడును పట్టుకోవచ్చు.
+macos.settings.strongerboostcanpickupmorebackground = ధ్వనిని మరింత పెంచితే, నిశ్శబ్దమైన గదుల్లో నేపథ్య శబ్దం కూడా ఎక్కువగా వినిపించవచ్చు.
 
 macos.settings.supportsolstoneapp = support@solstone.app
 
@@ -1725,7 +1725,7 @@ macos.settings.use1minutesegmentsinsteadof5 = పరీక్ష కోసం 5 
 
 macos.settings.viewstatus = స్థితిని చూడండి →
 
-macos.settings.wantsolstonesnotestoshowup = solstone నోట్‌లు బ్యానర్‌తోనూ శబ్దంతోనూ కనిపించాలా?
+macos.settings.wantsolstonesnotestoshowup = solstone నోటిఫికేషన్‌లు బ్యానర్‌గా కనిపించి, శబ్దం కూడా రావాలా?
 
 macos.settings.websitesyouleaveout = మీరు మినహాయించే వెబ్‌సైట్‌లు
 
@@ -1749,7 +1749,7 @@ macos.settings.yourmemoriesaresentonlytoyour = మీ జ్ఞాపకాల�
 
 macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = మీరు పాజ్ చేసినా, స్క్రీన్ మరియు కంప్యూటర్ శబ్దం ఆఫ్‌లో ఉన్నా, స్క్రీన్ కార్యకలాపం కొనసాగుతుంది.
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = మీ జర్నల్‌కు యాప్ పేర్లను, విండో టైటిల్‌లను, పనిలో ఉన్న లేదా పని లేని సమయాన్ని చేర్చుతుంది, మీరు అనుమతిస్తే బ్రౌజర్ చిరునామాలను కూడా{ $slot0 }{ $value0 }. అది స్క్రీన్ మరియు కంప్యూటర్ శబ్దంతో పాటు స్టార్ట్ అవుతుంది, పాజ్ అవుతుంది.
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = మీ జర్నల్‌కు యాప్ పేర్లు, విండో టైటిల్‌లు, పనిలో ఉన్న లేదా పని లేని సమయాన్ని చేర్చుతుంది. మీరు{ $slot0 }{ $value0 } అనుమతిస్తే బ్రౌజర్ చిరునామాలను కూడా చేర్చుతుంది. స్క్రీన్‌, కంప్యూటర్ ధ్వనితో పాటే స్టార్ట్ అవుతుంది, పాజ్ అవుతుంది.
 
 macos.settingsview.allowforactivity = అనుమతించండి{ $slot0 }{ $value0 }{ $slot1 }స్క్రీన్ కార్యకలాపం కోసం
 
@@ -1765,7 +1765,7 @@ macos.settingsview.disablemicrophone = మైక్రోఫోన్‌ను �
 
 macos.settingsview.pausescreenandaudiowhileprotectedvideoisonscr = రక్షిత వీడియో స్క్రీన్‌పై ఉన్నప్పుడు స్క్రీన్‌ను మరియు ఆడియోను పాజ్ చేయండి
 
-macos.settingsview.pausesscreenandaudiowhilesupportedstreamingvi = మద్దతు ఉన్న ప్రసార వీడియో యాప్‌లు లేదా వెబ్‌సైట్‌లు కనిపించినప్పుడు స్క్రీన్‌ను మరియు ఆడియోను పాజ్ చేస్తుంది, వీడియో నల్లగా మారకుండా. సేవ మరియు విండో టైటిల్ యొక్క చిన్న గమనిక మీ జర్నల్‌లోకి వెళ్తుంది.
+macos.settingsview.pausesscreenandaudiowhilesupportedstreamingvi = మద్దతు ఉన్న వీడియో స్ట్రీమింగ్ యాప్‌లు లేదా వెబ్‌సైట్‌లు కనిపిస్తున్నప్పుడు, వీడియో నల్లగా మారకుండా స్క్రీన్‌, ఆడియోను పాజ్ చేస్తుంది. ఏ సేవ తెరిచి ఉందో, విండో టైటిల్ ఏంటో తెలిపే చిన్న గమనిక మీ జర్నల్‌కు చేరుతుంది.
 
 macos.settingsview.silencemusicincomputersound = కంప్యూటర్ శబ్దంలో సంగీతాన్ని నిశ్శబ్దం చేయండి
 
@@ -1838,13 +1838,13 @@ macos.shared.sa5 = వీటిలో కూడా
 
 macos.shortcut.key = కీ{ $code }
 
-macos.shortcut.space = స్పేస్
+macos.shortcut.space = స్పేస్ కీ
 
 macos.solstonecaptureapp.settings = సెట్టింగ్‌లు…
 
 macos.solstonelogsubsystem.anotherpartofsolstone = solstone యొక్క మరో భాగం
 
-macos.solstonelogsubsystem.thehelperthatkeepsthemrunning = వాటిని నడుస్తూ ఉంచే సహాయకం
+macos.solstonelogsubsystem.thehelperthatkeepsthemrunning = వాటిని నడిపించే సహాయక భాగం
 
 macos.solstonelogsubsystem.theprivatenetwork = ప్రైవేట్ నెట్‌వర్క్
 
@@ -1882,7 +1882,7 @@ macos.status.relinkwaiting = { $count ->
 
 macos.statushealthsummary.morewaiting = { $value0 }{ $slot0 }మరిన్ని వేచి ఉన్నాయి
 
-macos.statushealthsummary.nothingislostsyncresumeswhenitsback = ఏమీ పోలేదు · అది తిరిగి వచ్చాక సింక్ కొనసాగుతుంది
+macos.statushealthsummary.nothingislostsyncresumeswhenitsback = ఏదీ పోదు · మీ జర్నల్ మళ్ళీ అందుబాటులోకి రాగానే సింక్ కొనసాగుతుంది
 
 macos.statushealthsummary.nothingisreachingyourjournalyet = మీ జర్నల్‌కు ఇంకా ఏమీ చేరడం లేదు
 
@@ -1921,13 +1921,13 @@ macos.statushealthsummary.yourjournalisfine = మీ జర్నల్ బా�
 macos.storage.nextsave = తర్వాతి సేవ్ { $minutes }:{ $seconds } లో
 
 macos.terminal.heldsegments = { $count ->
-    [one] { $count } పాత సెగ్మెంట్ వెళ్ళలేకపోయి ఈ mac లోనే ఉండిపోయింది
-   *[other] { $count } పాత సెగ్మెంట్‌లు వెళ్ళలేకపోయి ఈ mac లోనే ఉండిపోయాయి
+    [one] { $count } పాత సెగ్మెంట్‌ను పంపలేకపోయాం. అది ఈ mac‌లోనే ఉంది
+   *[other] { $count } పాత సెగ్మెంట్‌లను పంపలేకపోయాం. అవి ఈ mac‌లోనే ఉన్నాయి
 }
 
 macos.terminalcontinuityplan.status = స్థితి{ $slot0 }{ $value0 }
 
-macos.terminaltakeover.journalunreachable = జర్నల్‌కు చేరలేం
+macos.terminaltakeover.journalunreachable = జర్నల్‌తో కనెక్ట్ కాలేదు
 
 macos.ui.accessibility = యాక్సెసిబిలిటీ
 
@@ -1960,7 +1960,7 @@ macos.ui.connecting = కనెక్ట్ అవుతోంది
 
 macos.ui.couldntopenyour = మీ జర్నల్‌ను మీ బ్రౌజర్‌లో తెరవలేకపోయింది. మళ్ళీ ప్రయత్నించండి.
 
-macos.ui.devicecontrolanddata = పరికర నియంత్రణ మరియు డేటా యాక్సెస్
+macos.ui.devicecontrolanddata = Device Control and Data Access
 
 macos.ui.diagnostics = డయాగ్నస్టిక్స్
 
@@ -1986,9 +1986,9 @@ macos.ui.macoshasofffor = macOS లో solstone కోసం { $value } ఆఫ�
 
 macos.ui.moveit = దీన్ని తరలించండి
 
-macos.ui.movesolstonefortmux = solstone for tmux‌ను లోపలికి తరలించాలా?
+macos.ui.movesolstonefortmux = solstone for tmux‌ను ఈ యాప్‌లోకి తరలించాలా?
 
-macos.ui.movingsolstonefortmux = solstone for tmux‌ను లోపలికి తరలిస్తోంది
+macos.ui.movingsolstonefortmux = solstone for tmux‌ను ఈ యాప్‌లోకి తరలిస్తోంది
 
 macos.ui.newterminalhistoryfrom = ఇక్కడి నుండి కొత్త టర్మినల్ చరిత్ర, మీ జర్నల్‌లో ఇప్పటికే ఉన్నది అలాగే ఉంటుంది ({ $reason })
 
@@ -2020,7 +2020,7 @@ macos.ui.partofthisvault = ఈ వాల్ట్‌లో కొంత భా�
 
 macos.ui.paused = పాజ్ అయి ఉంది
 
-macos.ui.pausedoreverysource = పాజ్ అయి ఉంది, లేదా ప్రతి మూలం ఆఫ్
+macos.ui.pausedoreverysource = పాజ్ అయి ఉంది, లేదా అన్ని మూలాలూ ఆఫ్‌లో ఉన్నాయి
 
 macos.ui.problem = సమస్య: { $value }
 
@@ -2030,7 +2030,7 @@ macos.ui.repair = బాగుచేయండి
 
 macos.ui.repaired = బాగుచేయబడింది
 
-macos.ui.screenpausedforwebsites = మీరు మినహాయించిన వెబ్‌సైట్‌ల కోసం స్క్రీన్ పాజ్ అయి ఉంది
+macos.ui.screenpausedforwebsites = మీరు మినహాయించిన వెబ్‌సైట్‌ల వల్ల స్క్రీన్ పాజ్ అయి ఉంది
 
 macos.ui.solstonefortmuxis = solstone for tmux ఈ mac లో ఇంకా ఇన్‌స్టాల్ అయి ఉంది, కాబట్టి టర్మినల్ ప్రస్తుతం ఆఫ్‌లోనే ఉంటుంది.
 
@@ -2040,13 +2040,13 @@ macos.ui.solstoneisalreadyrunning = solstone ఇప్పటికే నడు�
 
 macos.ui.solstoneistheapp = solstone మీ మెనూ బార్‌లోని యాప్, ఇక్కడ నడిపే కమాండ్‌లు దీనికి లేవు.{ $ws }దీన్ని తెరవడానికి: open -a solstone{ $ws }జర్నల్ కమాండ్‌ల కోసం, జర్నల్ యాప్ మెనూ‌లో "అడ్మిన్ టర్మినల్ తెరవండి" ఎంచుకోండి.
 
-macos.ui.somenotescouldnt = కొన్ని నోట్‌లు మీ జర్నల్‌లోకి వెళ్ళలేకపోయాయి. solstone యాప్ తర్వాతి రీస్టార్ట్‌లో వాటిని మళ్ళీ ప్రయత్నిస్తుంది.
+macos.ui.somenotescouldnt = కొన్ని నోట్‌లను మీ జర్నల్‌కు పంపలేకపోయాం. solstone యాప్ మళ్ళీ స్టార్ట్ అయినప్పుడు వాటిని పంపడానికి ప్రయత్నిస్తుంది.
 
 macos.ui.somethingansweredinsteadof = మీ జర్నల్ బదులు ఏదో సమాధానం ఇచ్చింది
 
-macos.ui.somethingansweredthismac = రిలే ద్వారా ఈ mac కు ఏదో సమాధానం ఇచ్చింది, అది ఈ mac పెయిర్ అయిన జర్నల్ కాదు. ఇది నేరుగా కనెక్షన్ కంటే తక్కువ ఖచ్చితం.
+macos.ui.somethingansweredthismac = రిలే ద్వారా ఈ mac‌కు ఏదో సమాధానం ఇచ్చింది. అది ఈ mac పెయిర్ అయిన జర్నల్ కాదు. నేరుగా కనెక్ట్ అయినప్పుడు ఉన్నంత ఖచ్చితత్వం ఈ సమాధానం గురించి లేదు.
 
-macos.ui.somethingansweredthismac2 = ఈ mac కు { $address } వద్ద ఏదో సమాధానం ఇచ్చింది, అది ఈ mac పెయిర్ అయిన జర్నల్ కాదు. ఆ చిరునామాను ఇప్పుడు మరో పరికరం వాడుతూ ఉండవచ్చు, లేదా మీ జర్నల్, దాని గుర్తింపు రీసెట్ అయి ఉంటే. "ఏది సమాధానం ఇచ్చింది" కింద మార్క్ మీ జర్నల్ ఇప్పుడు చూపించే దానితో సరిపోతే, ఈ mac‌ను మళ్ళీ పెయిరింగ్ చేయండి.
+macos.ui.somethingansweredthismac2 = ఈ mac‌కు { $address } వద్ద ఏదో సమాధానం ఇచ్చింది. అది ఈ mac పెయిర్ అయిన జర్నల్ కాదు. ఇప్పుడు ఆ చిరునామాను మరో పరికరం వాడుతూ ఉండవచ్చు. గుర్తింపు రీసెట్ అయి ఉంటే అది మీ జర్నల్ కూడా కావచ్చు. "ఏది సమాధానం ఇచ్చింది" కింద కనిపించే మార్క్ ఇప్పుడు మీ జర్నల్ చూపించే మార్క్‌తో సరిపోతే, ఈ mac‌ను మళ్ళీ పెయిరింగ్ చేయండి.
 
 macos.ui.somethingsolstonefortmux = solstone for tmux వదిలినది చదవలేకపోయింది.
 
@@ -2066,13 +2066,13 @@ macos.ui.terminaltmuxisnt = టర్మినల్: tmux ఇన్‌స్ట
 
 macos.ui.thatfolderisnt = ఆ ఫోల్డర్ Obsidian వాల్ట్ కాదు, కాబట్టి ఏదీ పంపలేదు.
 
-macos.ui.thecheckofyour = మీ జర్నల్ మార్క్ సరిచూపు పూర్తి కాలేదు. మార్కు‌లు విభేదిస్తున్నాయని కాదు.
+macos.ui.thecheckofyour = మీ జర్నల్ మార్క్‌ను సరిచూడడం పూర్తి కాలేదు. అంతమాత్రాన రెండు మార్క్‌లు సరిపోలడం లేదని కాదు.
 
 macos.ui.thejournalrunningon = ఈ mac లో నడుస్తున్న జర్నల్ మీది కాదు, కాబట్టి solstone యాప్ దానితో కనెక్ట్ కాదు, దాన్ని తెరవదు, దాని మార్క్ చూపించదు. పంచుకున్న mac లో, అది సాధారణంగా మరొకరి జర్నల్.
 
 macos.ui.therecordofmoving = solstone for tmux తరలింపు నమోదు చదవలేం: { $path }. దయచేసి సపోర్ట్‌ను సంప్రదించండి, దీన్ని తొలగించవద్దు.
 
-macos.ui.thesolstoneappcan = solstone యాప్ ఈ వాల్ట్‌ను చదవలేదు. ఫోల్డర్ ఇంకా అక్కడ ఉందో సరిచూడండి, సిస్టమ్ సెట్టింగ్‌లలో గోప్యత & భద్రత కింద దాని యాక్సెస్ కూడా.
+macos.ui.thesolstoneappcan = solstone యాప్ ఈ వాల్ట్‌ను చదవలేకపోతోంది. ఫోల్డర్ ఇంకా ఉందో, దాన్ని చదివే అనుమతి System Settings → Privacy & Securityలో ఉందో సరిచూడండి.
 
 macos.ui.thesolstoneappcouldn = solstone యాప్ ఆ ఫోల్డర్‌ను చదవలేకపోయింది. సిస్టమ్ సెట్టింగ్‌లలో గోప్యత & భద్రత కింద దాని యాక్సెస్ సరిచూడండి.
 
@@ -2088,7 +2088,7 @@ macos.ui.thisappisnt = ఈ యాప్ ఇంకా పెయిర్ కా�
 
 macos.ui.thisfoldersname = ఈ ఫోల్డర్ పేరు వాడలేం. దాని పేరు మార్చండి, తర్వాత మళ్ళీ ప్రయత్నించండి.
 
-macos.ui.thismovessolstonefor = ఇది solstone for tmux‌ను ఈ యాప్‌లోకి తరలిస్తుంది, solstone for tmux శాశ్వతంగా ఆగుతుంది. దాని దగ్గర ఇంకా వేచి ఉన్నది ఈ యాప్ ద్వారా మీ జర్నల్‌లోకి వెళ్తుంది, వెళ్ళలేనిది ఈ mac లోనే ఉంటుంది.
+macos.ui.thismovessolstonefor = ఇది solstone for tmux‌ను ఈ యాప్‌లోకి తరలిస్తుంది. solstone for tmux శాశ్వతంగా ఆగుతుంది. పంపాల్సినవి ఈ యాప్ ద్వారా మీ జర్నల్‌కు చేరతాయి. పంపలేనివి ఈ mac‌లోనే ఉంటాయి.
 
 macos.ui.thisneedsattentionplease = దీనికి శ్రద్ధ కావాలి: దయచేసి సపోర్ట్‌ను సంప్రదించండి
 
@@ -2156,7 +2156,7 @@ macos.uicopy.screenandaudiostoppedandcouldntstartagainonth = స్క్రీ�
 
 macos.uicopy.screenandcomputersoundunavailablemicrophoneis = స్క్రీన్ మరియు కంప్యూటర్ ధ్వని అందుబాటులో లేవు. మైక్రోఫోన్ నడుస్తోంది.
 
-macos.uicopy.solstonecantreadpageaddressesinrightnowsostay = ఇప్పుడు{ $slot0 }{ $value0 }{ $slot1 }లో పేజీ చిరునామాలు solstone చదవలేదు, కాబట్టి అది చదవగలిగే వరకు మీ స్క్రీన్ నుండి అది స్వీకరించేదాని నుండి{ $slot2 }{ $value1 }{ $slot3 }బయట ఉంటుంది.
+macos.uicopy.solstonecantreadpageaddressesinrightnowsostay = ప్రస్తుతం{ $slot0 }{ $value0 }{ $slot1 }లో పేజీ చిరునామాలను solstone చదవలేకపోతోంది. చదవగలిగే వరకు{ $slot2 }{ $value1 }{ $slot3 }నుంచి స్క్రీన్ డేటాను స్వీకరించదు.
 
 macos.uicopy.thingsneedattention.plural = { $count ->
     [one] 1 విషయానికి శ్రద్ధ కావాలి
@@ -2191,7 +2191,7 @@ macos.updates.aninstallhandoffisalreadyinprogress = ఒక ఇన్‌స్ట
 
 macos.updates.anupdateneedsachoicefirst = ఒక అప్‌డేట్‌కు ముందు ఒక ఎంపిక కావాలి
 
-macos.updates.automaticchecksareoffyoucanstill = స్వయంచాలక సరిచూపులు ఆఫ్‌లో ఉన్నాయి. మీరు ఇంకా మాన్యువల్‌గా సరిచూడవచ్చు.
+macos.updates.automaticchecksareoffyoucanstill = అప్‌డేట్‌లను ఆటోమేటిక్‌గా సరిచూడడం ఆఫ్‌లో ఉంది. మీరు స్వయంగా సరిచూడవచ్చు.
 
 macos.updates.checkingforupdates = అప్‌డేట్‌లు సరిచూస్తోంది
 
@@ -2215,7 +2215,7 @@ macos.updates.downloadinganupdateinthebackground = బ్యాక్‌గ్�
 
 macos.updates.downloadinginthebackground = బ్యాక్‌గ్రౌండ్‌లో { $version } డౌన్‌లోడ్ అవుతోంది…
 
-macos.updates.enableautomaticchecks = స్వయంచాలక సరిచూపులను ఎనేబుల్ చేయండి
+macos.updates.enableautomaticchecks = అప్‌డేట్‌లను ఆటోమేటిక్‌గా సరిచూడడం ఎనేబుల్ చేయండి
 
 macos.updates.finalizing = ముగిస్తోంది
 
@@ -2253,7 +2253,7 @@ macos.updates.launcherror2 = జర్నల్ యాప్‌ను తెర�
 
 macos.updates.lookingforthelatestversionnow = ఇప్పుడు తాజా వెర్షన్‌ను వెతుకుతోంది.
 
-macos.updates.nousagedataiseversentupdate = వినియోగ డేటా ఎప్పుడూ పంపబడదు. అప్‌డేట్ సరిచూపులు వెర్షన్ జాబితాను తెచ్చుకుంటాయి, తర్వాత అప్‌డేట్‌ను బ్యాక్‌గ్రౌండ్‌లో డౌన్‌లోడ్ చేసుకుంటాయి.
+macos.updates.nousagedataiseversentupdate = వినియోగ డేటా ఎప్పుడూ పంపబడదు. అప్‌డేట్‌ల కోసం సరిచూసేటప్పుడు వెర్షన్‌ల జాబితాను తెచ్చుకుంటుంది. ఆ తర్వాత అప్‌డేట్‌ బ్యాక్‌గ్రౌండ్‌లో డౌన్‌లోడ్ అవుతుంది.
 
 macos.updates.ofdownloaded = { $received } / { $total } డౌన్‌లోడ్ అయింది.
 
@@ -2271,7 +2271,7 @@ macos.updates.retrying = మళ్ళీ ప్రయత్నిస్తోం
 
 macos.updates.solstoneandyourjournalupdateseparatelytheir = solstone మరియు మీ జర్నల్ విడివిడిగా అప్‌డేట్ అవుతాయి. వాటి వెర్షన్ సంఖ్యలు వేరుగా ఉండవచ్చు.
 
-macos.updates.theupdateisdownloadedandreadywhen = అప్‌డేట్ డౌన్‌లోడ్ అయింది, మీరు సిద్ధమైనప్పుడు సిద్ధంగా ఉంది. { $restartexplanation }
+macos.updates.theupdateisdownloadedandreadywhen = అప్‌డేట్ డౌన్‌లోడ్ అయింది. మీరు సిద్ధమైనప్పుడు ఇన్‌స్టాల్ చేయవచ్చు. { $restartexplanation }
 
 macos.updates.theupdateisdownloadedandwillinstall = అప్‌డేట్ డౌన్‌లోడ్ అయింది, { $value } మళ్ళీ తెరిచినప్పుడు ఇన్‌స్టాల్ అవుతుంది. { $restartexplanation }
 
@@ -2297,9 +2297,9 @@ macos.updates.willletyouknowwhentheupdate = అప్‌డేట్ ఇన్�
 
 macos.updatescopy.anupdatehasbeenreadyforafewdaysrestarttheappn = ఒక అప్‌డేట్ కొన్ని రోజులుగా సిద్ధంగా ఉంది. దీన్ని ఇన్‌స్టాల్ చేయడానికి{ $slot0 }{ $value0 }{ $slot1 }యాప్‌ను ఇప్పుడు రీస్టార్ట్ చేయండి, లేదా తర్వాత ఎంచుకోండి.{ $slot2 }{ $value1 }
 
-macos.updatescopy.deferredupdate = వాయిదా అప్‌డేట్
+macos.updatescopy.deferredupdate = వాయిదాలో ఉన్న అప్‌డేట్
 
-macos.updatescopy.deferredupdate2 = వాయిదా అప్‌డేట్{ $slot0 }{ $value0 }
+macos.updatescopy.deferredupdate2 = వాయిదాలో ఉన్న అప్‌డేట్{ $slot0 }{ $value0 }
 
 macos.updatescopy.intakewillpausewhilethesolstoneapprestarts = solstone యాప్ రీస్టార్ట్ అయ్యేంతవరకు తీసుకోలు పాజ్ అవుతుంది.
 
@@ -2315,7 +2315,7 @@ macos.upload.invalidurl = చెల్లని URL
 
 macos.upload.notconfigured = కాన్ఫిగ్ కాలేదు
 
-macos.uploadclient.cantreachyourjournalatthisaddresscheckthatits = ఈ చిరునామా వద్ద మీ జర్నల్‌కు చేరలేం. అది నడుస్తోందో, చేరగలిగేదో సరిచూడండి.
+macos.uploadclient.cantreachyourjournalatthisaddresscheckthatits = ఈ చిరునామాలో మీ జర్నల్‌తో కనెక్ట్ కాలేదు. అది నడుస్తోందో, అక్కడ కనెక్ట్ అవ్వగలరో సరిచూడండి.
 
 macos.uploadclient.connectiontimedout = కనెక్షన్ టైమ్‌అవుట్ అయింది
 
