@@ -10,7 +10,7 @@ macos.about.displayappname = solstone-App für den Mac
 
 macos.about.displayjournalname = journal
 
-macos.about.displayunknown = { $name } unbekannt
+macos.about.displayunknown = { $name }: Version unbekannt
 
 macos.about.displayversion = { $name } { $version }
 
@@ -26,9 +26,9 @@ macos.accessibility.downloadaction = { $name }, { $action }
 
 macos.accessibility.downloadrow = { $name }: { $detail }
 
-macos.accessibility.privatewindowskept = private Fenster in Safari, Chrome, Edge und Brave werden aus deinem Journal herausgehalten
+macos.accessibility.privatewindowskept = private Fenster in Safari, Chrome, Edge und Brave bleiben aus deinem Journal ausgeschlossen
 
-macos.accessibility.privatewindowsnotworking = das Prüfen von Safari, Chrome, Edge und Brave funktioniert nicht. deshalb erreichen ihre privaten Fenster dein Journal
+macos.accessibility.privatewindowsnotworking = die Prüfung in Safari, Chrome, Edge und Brave funktioniert nicht. deshalb gelangen ihre privaten Fenster in dein Journal
 
 macos.accessibility.removeitem = { $name } entfernen
 
@@ -62,7 +62,7 @@ macos.app.hago = vor { $value } h
 
 macos.app.invalidjournaladdress = ungültige Journal-Adresse
 
-macos.app.journalappbuildistoooldfor = Build der Journal-App ist zu alt für die Erkennung eines Journals auf dem Datenträger
+macos.app.journalappbuildistoooldfor = Journal-App zu alt, um ein Journal auf dem Datenträger zu finden
 
 macos.app.journalconnectionerror = Journal-Verbindungsfehler
 
@@ -72,7 +72,7 @@ macos.app.mago = vor { $value } min
 
 macos.app.minago.native = vor { $value0 }{ $slot0 }min
 
-macos.app.noacquireravailable = kein Übernehmer verfügbar
+macos.app.noacquireravailable = Journal-App kann nicht bezogen werden
 
 macos.app.nothingtoaddyet = noch nichts hinzuzufügen
 
@@ -109,7 +109,7 @@ macos.app.settingschangedstartingover = Einstellungen geändert, es geht von vor
 
 macos.app.settingslastdeliverynotlinked = dein Journal ist nicht verknüpft
 
-macos.app.setupconnectingtoyourjournal = Verbindung zu deinem Journal…
+macos.app.setupconnectingtoyourjournal = wird mit deinem Journal verbunden…
 
 macos.app.setupvalue = { $brandnames } bereit
 
@@ -127,7 +127,7 @@ macos.app.syncingtoyourjournal2 = wird mit deinem Journal abgeglichen…
 
 macos.app.syncpaused = Abgleich pausiert
 
-macos.app.thispairinglinkcontainsanaddressthat = dieser Kopplungslink enthält eine Adresse, die sich nicht für die direkte Kopplung verwenden lässt. hol einen frischen Link aus deinem Journal und versuch es noch einmal.
+macos.app.thispairinglinkcontainsanaddressthat = die Adresse in diesem Kopplungslink ist für eine direkte Kopplung ungeeignet. hol einen neuen Link aus deinem Journal und versuch es noch einmal.
 
 macos.app.waitingforaconnection = wartet auf eine Verbindung
 
@@ -147,13 +147,13 @@ macos.appplacementrepair.installandreopen = installieren und erneut öffnen
 
 macos.appplacementrepair.installsolstoneinapplications = solstone im Ordner Programme installieren
 
-macos.appplacementrepair.movesolstoneapptoapplicationsinfinderthenopen = verschiebe solstone.app im Finder in den Ordner Programme und öffne sie dort.
+macos.appplacementrepair.movesolstoneapptoapplicationsinfinderthenopen = verschiebe solstone.app im Finder in den Ordner Programme und öffne die App dort.
 
 macos.appplacementrepair.openapplications = Programme öffnen
 
 macos.appplacementrepair.solstonecouldntmoveitself = solstone konnte sich nicht selbst verschieben
 
-macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstone läuft von einem Ort, den es beim nächsten Start vielleicht nicht wiederfindet. deshalb merkt sich Mac die Berechtigung für die Bildschirmaufnahme vielleicht nicht. installiere solstone in den Ordner Programme, einen verlässlichen Ort, und es öffnet sich wieder.
+macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstone läuft von einem Speicherort, den die App beim nächsten Start möglicherweise nicht wiederfindet. deshalb merkt sich macOS die Berechtigung für die Bildschirmaufnahme vielleicht nicht. installiere solstone am verlässlichen Speicherort Programme. die App öffnet sich dann erneut.
 
 macos.audio.recovered = { $count ->
     [one] { $names } ist vorhin ausgefallen und wieder da. ein Teil dieses Segments kann fehlen.
@@ -197,7 +197,7 @@ macos.capture.notinitialized = Manager der Bildschirmaufnahme nicht initialisier
 
 macos.capture.resume = Das Fortsetzen nach { $trigger } ist nicht gelungen: { $error }
 
-macos.capture.resumepausedeadline = Pausenfrist
+macos.capture.resumepausedeadline = Ablauf der Pause
 
 macos.capture.resumeprotectedvideocleared = Ende des geschützten Videos
 
@@ -205,19 +205,19 @@ macos.capture.resumerecovery = Wiederherstellung
 
 macos.capture.resumeunlock = Entsperren
 
-macos.capture.resumeuser = manuell
+macos.capture.resumeuser = einem manuellen Versuch
 
 macos.capture.resumewake = Aufwachen
 
 macos.capture.rotationtimeout = Zeitüberschreitung bei der Segmentrotation
 
-macos.capture.screenshot = Bildschirmfoto für Display { $display } konnte nicht erstellt werden
+macos.capture.screenshot = Bildschirmfoto-Modul für Display { $display } konnte nicht eingerichtet werden
 
 macos.connection.samemac = verbunden mit deinem Journal auf diesem Mac
 
 macos.connection.throughjournal = der Abgleich kann über dein Journal die Verbindung herstellen
 
-macos.copy.accessibilitycaution = das Kopieren der Diagnose ist nicht gelungen
+macos.copy.accessibilitycaution = Diagnose konnte nicht kopiert werden
 
 macos.copy.accessibilityexplanation = Mikrofon
 
@@ -231,7 +231,7 @@ macos.copy.connectednowlastpage = jetzt verbunden · letzte Seite { $relative }
 
 macos.copy.connectedto = verbunden mit { $mark }
 
-macos.copy.couldntopenthestorepagein = das Öffnen der Store-Seite in { $browser } ist nicht gelungen.
+macos.copy.couldntopenthestorepagein = die Store-Seite konnte in { $browser } nicht geöffnet werden.
 
 macos.copy.couldntrepair = die Reparatur ist nicht gelungen: { $reason }
 
@@ -241,7 +241,7 @@ macos.copy.descriptionparagraph1 = Diagnose kopieren
 
 macos.copy.diagnosticsbrowsersetuplabel = Browser-Einrichtung
 
-macos.copy.diagnosticsbrowsersseenlabel = gesehene Browser
+macos.copy.diagnosticsbrowsersseenlabel = erkannte Browser
 
 macos.copy.error = Fehler: { $message } →
 
@@ -249,9 +249,9 @@ macos.copy.errorinvalidaddress = gib eine Website-Adresse ein, wie bank.com.
 
 macos.copy.errorlimitreached = du kannst bis zu 200 Websites auslassen.
 
-macos.copy.errorloginitem = dein Mac wollte "beim Anmelden starten" nicht ändern. nutze den Schalter und versuch es noch einmal.
+macos.copy.errorloginitem = dein Mac konnte "beim Anmelden starten" nicht ändern. nutze den Schalter und versuch es noch einmal.
 
-macos.copy.errorsaveconfig = diese Änderung zu speichern ist nicht gelungen. versuch es noch einmal.
+macos.copy.errorsaveconfig = diese Änderung konnte nicht gespeichert werden. versuch es noch einmal.
 
 macos.copy.input = Eingang { $number }, { $label }
 
@@ -273,17 +273,17 @@ macos.copy.journalmarkconfirmsubtext = dein Journal zeigt dieselbe mark in seine
 
 macos.copy.journalmarkheld = wartet darauf, dass du die mark deines Journals bestätigst
 
-macos.copy.journalmarkheldcaption = nichts, was wartet, geht in dein Journal, bis du es tust.
+macos.copy.journalmarkheldcaption = bis du die mark bestätigst, gelangt nichts Wartendes in dein Journal.
 
 macos.copy.journalmarkmismatchbody = Mikrofon einschalten
 
-macos.copy.journalmarkmismatchfreshlink = frischen Link holen
+macos.copy.journalmarkmismatchfreshlink = neuen Link holen
 
 macos.copy.journalmarkmismatchsupport = E-Mail an support@solstone.app
 
 macos.copy.journalmarkmismatchtitle = das Mikrofon bleibt aus, bis du es einschaltest. was du einschaltest, geht in dein Journal.
 
-macos.copy.journalmarkunverifiedbody = den Fortschritt der Ersteinrichtung zu speichern ist nicht gelungen.
+macos.copy.journalmarkunverifiedbody = der Fortschritt der Ersteinrichtung konnte nicht gespeichert werden.
 
 macos.copy.journalmodeanothermachinelabel = anderes Gerät
 
@@ -317,7 +317,7 @@ macos.copy.menubara11ypaused = solstone · pausiert
 
 macos.copy.menubara11ypermissionsneeded = solstone · Berechtigungen nötig
 
-macos.copy.menubara11ystarting = solstone · startet
+macos.copy.menubara11ystarting = solstone · wird gestartet
 
 macos.copy.menubara11ywaitingforjournal = solstone · wartet auf das Journal
 
@@ -343,13 +343,13 @@ macos.copy.menubarsourcesoffopensettings2 = beide Quellen sind aus · Quellen ö
 
 macos.copy.menubarsyncpaused = an, Abgleich pausiert
 
-macos.copy.microphonealwayscallmode = auf immer gestellt bleibt dieses Headset im Anrufmodus. deshalb klingt alles, was du darüber hörst, wie ein Telefonat.
+macos.copy.microphonealwayscallmode = bei "immer" bleibt dieses Headset im Anrufmodus. deshalb klingt darüber alles wie bei einem Telefonat.
 
 macos.copy.microphoneinputschanged = die Eingänge dieser Schnittstelle haben sich geändert. wähle einen Eingang für dein Journal.
 
 macos.copy.microphonelayoutunavailable = die Eingänge dieser Schnittstelle lassen sich nicht lesen.
 
-macos.copy.microphonemodehelp = ein Bluetooth-Headset klingt schlechter, solange sein Mikrofon offen ist. deshalb geht es standardmäßig nur dann in dein Journal, wenn eine andere App, etwa eine Telefon-App, es schon verwendet.
+macos.copy.microphonemodehelp = ein Bluetooth-Headset klingt schlechter, wenn sein Mikrofon aktiv ist. standardmäßig geht sein Ton nur dann in dein Journal, wenn eine andere App, etwa eine Anruf-App, das Headset schon nutzt.
 
 macos.copy.microphonemodewheninuse = wenn eine andere App es verwendet
 
@@ -361,17 +361,17 @@ macos.copy.microphonesemptyconnectdescription = schließ ein Mikrofon an. prüfe
 
 macos.copy.microphonesemptyopenpermissions = Berechtigungen öffnen
 
-macos.copy.microphonesemptyopensound = Toneinstellungen öffnen
+macos.copy.microphonesemptyopensound = Einstellungen für Ton öffnen
 
 macos.copy.microphonesemptytitle = keine Mikrofone verfügbar
 
-macos.copy.microphoneslistcaption = jedes Mikrofon, das an ist, geht in dein Journal.
+macos.copy.microphoneslistcaption = der Ton von jedem Mikrofon, das an ist, geht in dein Journal.
 
 macos.copy.on = an · { $host }
 
 macos.copy.pairingdisconnectconfirm = diesen Mac von deinem Journal trennen? dein Journal behält alles. du kannst jederzeit wieder koppeln.
 
-macos.copy.pairingnotentitledrecovery = dein Journal ist gekoppelt, aber nicht im kostenpflichtigen Plan. deshalb kann es nicht über das Internet abgleichen. du kannst es weiter direkt erreichen, ohne den Plan, wann immer dein Journal erreichbar ist.
+macos.copy.pairingnotentitledrecovery = dein Journal ist gekoppelt. ohne den kostenpflichtigen Plan ist kein Abgleich über das Internet möglich. du kannst weiterhin eine direkte Verbindung herstellen, wann immer dein Journal erreichbar ist.
 
 macos.copy.pairingsavefailed = die Kopplung hat geklappt, aber dieser Mac konnte sie nicht speichern. versuch es noch einmal.
 
@@ -381,7 +381,7 @@ macos.copy.profiles.native = { $value0 }{ $slot0 }·{ $slot1 }{ $value1 }{ $slot
 
 macos.copy.samemachinelinkalreadylinked = schon mit deinem Journal auf diesem Mac verknüpft.
 
-macos.copy.samemachinelinkcredentialsunavailable = dieser Mac konnte seine gespeicherte Verbindung nicht lesen. deshalb kann er noch nicht verknüpfen. versuch es noch einmal oder starte solstone neu.
+macos.copy.samemachinelinkcredentialsunavailable = dieser Mac konnte die gespeicherte Verbindung nicht lesen und kann sich noch nicht verknüpfen. versuch es noch einmal oder starte solstone neu.
 
 macos.copy.samemachinelinkotherjournal = dieser Mac ist schon mit einem Journal auf einem anderen Gerät gekoppelt.
 
@@ -389,13 +389,13 @@ macos.copy.samemachinelinkrefused = dein Journal auf diesem Mac hat die Anfrage 
 
 macos.copy.samemachinelinkunexpected = dein Journal auf diesem Mac hat etwas zurückgeschickt, das die solstone-App nicht verwenden konnte. versuch es noch einmal oder füge unten einen Kopplungslink aus der Netzwerk-App deines Journals ein.
 
-macos.copy.samemachinelinkunfinished = das Verknüpfen wurde nicht fertig. versuch es noch einmal.
+macos.copy.samemachinelinkunfinished = Verknüpfung nicht abgeschlossen. versuch es noch einmal.
 
 macos.copy.samemachinelinkunreachable = dein Journal auf diesem Mac war nicht erreichbar. stell sicher, dass die Journal-App offen ist, und versuch es noch einmal.
 
-macos.copy.screenintakecouldnotstart = ein Bildschirm konnte nicht starten. öffne die Einstellungen.
+macos.copy.screenintakecouldnotstart = die Annahme von Bildschirmdaten konnte nicht starten. öffne die Einstellungen.
 
-macos.copy.screenintakestopped = ein Bildschirm kommt nicht durch. öffne die Einstellungen.
+macos.copy.screenintakestopped = ein Bildschirm liefert keine Daten. öffne die Einstellungen.
 
 macos.copy.settingsattentionjournal = Journal-Ersteinrichtung nötig
 
@@ -405,7 +405,7 @@ macos.copy.settingsattentionprivatewindows = private Fenster in Safari, Chrome, 
 
 macos.copy.settingsattentionupdateavailable = Aktualisierung verfügbar
 
-macos.copy.settingsattentionupdatecheckfailed = die Prüfung auf Aktualisierungen ist nicht gelungen
+macos.copy.settingsattentionupdatecheckfailed = die Suche nach Aktualisierungen ist fehlgeschlagen
 
 macos.copy.settingsdiagnosticsappversion = App-Version
 
@@ -449,15 +449,15 @@ macos.copy.settingslogexportempty = keine Protokolle in den letzten 24 Stunden
 
 macos.copy.settingslogexportfailed = die letzten Protokolle konnten nicht gelesen werden
 
-macos.copy.settingslogexportintro = lies bis zu den letzten 24 Stunden der Protokolle von solstone auf diesem Mac. speichere eine Kopie, wenn du eine willst.
+macos.copy.settingslogexportintro = lies die Protokolle von solstone auf diesem Mac bis zu 24 Stunden zurück. wenn du möchtest, speichere eine Kopie.
 
 macos.copy.settingslogexportpartial = einige Protokolle konnten nicht gelesen werden
 
-macos.copy.settingslogexportpreviewsubset = zeigt die neuesten %d von %d Einträgen. das Speichern schreibt sie alle.
+macos.copy.settingslogexportpreviewsubset = die neuesten %d von %d Einträgen. gespeichert werden alle.
 
 macos.copy.settingslogexportworking = letzte Protokolle werden gelesen…
 
-macos.copy.settingslogexportwritefailed = die Kopie zu speichern ist nicht gelungen
+macos.copy.settingslogexportwritefailed = Kopie konnte nicht gespeichert werden
 
 macos.copy.settingsnextcheckstatus = weiter: Status prüfen →
 
@@ -507,7 +507,7 @@ macos.copy.settingspermissionsscreenexplainer = gewähre den Zugriff, damit das,
 
 macos.copy.settingspermissionsscreenrecordingbreadcrumb = Systemeinstellungen › Datenschutz & Sicherheit › Aufnahme von Bildschirm & Systemaudio
 
-macos.copy.settingspermissionsscreenrecordingresethint = wenn solstone schon in Programme ist, aber unter Aufnahme von Bildschirm & Systemaudio nicht erscheint, entferne jeden alten solstone-Eintrag und versuch, die Bildschirmaufnahme erneut zu aktivieren.
+macos.copy.settingspermissionsscreenrecordingresethint = wenn solstone im Ordner Programme liegt, aber unter "Aufnahme von Bildschirm & Systemaudio" fehlt, entferne alte solstone-Einträge und versuch erneut, die Bildschirmaufnahme zu aktivieren.
 
 macos.copy.settingspermissionsscreenreopen = schon eingeschaltet? öffne solstone neu
 
@@ -515,7 +515,7 @@ macos.copy.settingspermissionsscreenwaiting = wartet, bis du solstone in den Sys
 
 macos.copy.settingsprereqpermissions = du musst außerdem Berechtigungen gewähren →
 
-macos.copy.settingssetupgrouptitle = meine Ersteinrichtung prüfen
+macos.copy.settingssetupgrouptitle = Ersteinrichtung prüfen
 
 macos.copy.settingssetupjournalappaction = Journaleinstellungen öffnen →
 
@@ -561,7 +561,7 @@ macos.copy.setupconnecttoyourjournal = mit deinem Journal verbinden
 
 macos.copy.setupcouldntfinish = die Ersteinrichtung konnte nicht abgeschlossen werden. versuch es noch einmal.
 
-macos.copy.setupcouldntinstalljournalapp = die Journal-App konnte nicht in Programme installiert werden. lade sie herunter, zieh sie in Programme und gib den Namen und das Passwort einer Person mit Administratorrechten ein, wenn dein Mac danach fragt. versuch es dann noch einmal.
+macos.copy.setupcouldntinstalljournalapp = die Journal-App konnte nicht im Ordner Programme installiert werden. lade sie herunter und zieh sie in Programme. gib bei der Abfrage deines Macs Name und Passwort eines Admin-Kontos ein. versuch es dann noch einmal.
 
 macos.copy.setupcouldntreachyourjournal = dein Journal war nicht erreichbar. versuch es noch einmal.
 
@@ -569,7 +569,7 @@ macos.copy.setupcouldntverifymark = die mark deines Journals konnte nicht überp
 
 macos.copy.setupcreatejournalchoice = dein Journal auf diesem Mac erstellen
 
-macos.copy.setupjournalcardbody = alles, was die solstone-App entgegennimmt, geht in dein Journal. dein Journal lebt auf einem Computer, den du wählst.
+macos.copy.setupjournalcardbody = alles, was die solstone-App entgegennimmt, geht in dein Journal. du wählst den Computer, auf dem es liegt.
 
 macos.copy.setupjournalstillbeingsetup = dein Journal wird noch eingerichtet.
 
@@ -585,7 +585,7 @@ macos.copy.setupopenthejournalapptocontinue = öffne die Journal-App, um fortzuf
 
 macos.copy.setupscreenandcomputersound = Bildschirm und Computerton
 
-macos.copy.setupscreenexplainer = dein Bildschirm und sein Computerton gehen in dein Journal, mit den Apps, die du nutzt, und ihren Fenstertiteln. beides bleibt aus, bis du es einschaltest.
+macos.copy.setupscreenexplainer = dein Bildschirm und der Computerton gehen in dein Journal, samt genutzten Apps und ihren Fenstertiteln. beides bleibt aus, bis du es einschaltest.
 
 macos.copy.setupscreenheadline = deinen Bildschirm und den Computerton teilen
 
@@ -613,9 +613,9 @@ macos.copy.shortcuterrorunavailable = dieses Tastaturkürzel ist nicht verfügba
 
 macos.copy.shortcutmenurecovery = Tastaturkürzel nicht verfügbar. öffne die Einstellungen, um ein anderes zu wählen.
 
-macos.copy.shortcutpermissionnote = keine zusätzliche Mac-Berechtigung ist nötig.
+macos.copy.shortcutpermissionnote = keine zusätzliche macOS-Berechtigung nötig.
 
-macos.copy.shortcutpress = drück ein Tastaturkürzel
+macos.copy.shortcutpress = drück eine Tastenkombination
 
 macos.copy.shortcutsectiondescription = aus jeder App pausieren oder fortsetzen
 
@@ -623,13 +623,13 @@ macos.copy.shortcutsectiontitle = Tastaturkürzel
 
 macos.copy.shortcutset = Kürzel festlegen
 
-macos.copy.sourcesbrowsercannotstart = Browserseiten können gerade nicht starten.
+macos.copy.sourcesbrowsercannotstart = die Annahme von Browserseiten startet gerade nicht.
 
 macos.copy.sourcesbrowserdeliveryfailed = auf diesem Mac behalten, dein Journal gerade nicht erreichbar
 
 macos.copy.sourcesbrowserdiscardfailed = das Verwerfen ist nicht gelungen. der Rest ist noch auf diesem Mac.
 
-macos.copy.sourcesbrowserdraining = Browserseiten sind aus. aus deinen Browsern wird nichts Neues entgegengenommen; das Ausschalten hält nicht zurück, was auf diesem Mac schon behalten ist.
+macos.copy.sourcesbrowserdraining = Browserseiten sind aus. aus deinen Browsern wird nichts Neues entgegengenommen. was schon auf diesem Mac gespeichert ist, kann weiter gesendet werden.
 
 macos.copy.sourcesbrowserfull = der Platz auf diesem Mac für das, was du aus deinen Browsern teilst, ist voll.
 
@@ -639,7 +639,7 @@ macos.copy.sourcesbrowserheadlinewaiting = an · wartet auf Browserverbindung
 
 macos.copy.sourcesbrowserintakeoff = Browserseiten sind aus. aus deinen Browsern wird nichts Neues entgegengenommen.
 
-macos.copy.sourcesbrowserlostandheld = einige Browserseiten konnten nicht behalten werden, sie gehen also nicht in dein Journal. neue Browserseiten werden gerade nicht entgegengenommen.
+macos.copy.sourcesbrowserlostandheld = einige Browserseiten konnten nicht gespeichert werden und gehen nicht in dein Journal. neue Browserseiten werden gerade nicht entgegengenommen.
 
 macos.copy.sourcesbrowserneedsappupdate = braucht eine Aktualisierung der solstone-App
 
@@ -663,7 +663,7 @@ macos.copy.sourcesbrowsersafariunavailable = die solstone-Erweiterung in Safari 
 
 macos.copy.sourcesbrowsersnohistory = noch kein Browser verbunden
 
-macos.copy.sourcesbrowserstale = einige Browserseiten warten seit über einer Woche darauf, in dein Journal zu gehen. sie sind auf diesem Mac noch behalten.
+macos.copy.sourcesbrowserstale = einige Browserseiten warten seit über einer Woche darauf, in dein Journal zu gelangen. sie sind noch auf diesem Mac gespeichert.
 
 macos.copy.sourcesbrowserunknown = der Browserstatus ist noch nicht bekannt.
 
@@ -675,11 +675,11 @@ macos.copy.sourcesnone = jede Quelle ist aus
 
 macos.copy.sourcesnone2 = beide Quellen sind aus
 
-macos.copy.sourcesnonegranted = was du eingeschaltet hast, ist noch nicht gewährt
+macos.copy.sourcesnonegranted = noch keine Berechtigung für die eingeschaltete Quelle
 
-macos.copy.sourcesnonereason = nichts Neues wird entgegengenommen, bis du eins wieder einschaltest. Quellen auszuschalten hält nicht zurück, was auf diesem Mac schon behalten ist.
+macos.copy.sourcesnonereason = du musst eine Quelle einschalten, damit neue Daten angenommen werden. was auf diesem Mac schon gespeichert ist, kann weiter gesendet werden.
 
-macos.copy.sourcesnonereason2 = nichts geht in dein Journal, bis du eins wieder einschaltest.
+macos.copy.sourcesnonereason2 = nichts geht in dein Journal, bis du eine Quelle wieder einschaltest.
 
 macos.copy.sourcesopenaction = Quellen öffnen →
 
@@ -689,7 +689,7 @@ macos.copy.sourcesrestartready = gewährt. solstone muss neu starten, bevor das,
 
 macos.copy.sourcesscreendenied = Bildschirmberechtigung nicht gewährt. das Mikrofon kann allein laufen.
 
-macos.copy.sourcessegmentsexplainer = Bildschirme und Audio, die du hier einschaltest, gehen in Segmenten von fünf Minuten in dein Journal. bis dein Journal den Empfang bestätigt, warten sie auf diesem Mac. standardmäßig wird die bestätigte lokale Kopie entfernt.
+macos.copy.sourcessegmentsexplainer = Bildschirmdaten und Ton, die du hier einschaltest, gehen in Fünf-Minuten-Segmenten in dein Journal. bis dein Journal den Empfang bestätigt bleiben sie auf diesem Mac. die bestätigte lokale Kopie wird standardmäßig entfernt.
 
 macos.copy.sourcesunavailable = die Quelle, die du eingeschaltet hast, ist nicht gestartet
 
@@ -707,7 +707,7 @@ macos.copy.thebrowsersetupcouldntbechanged = die Browser-Einrichtung konnte nich
 
 macos.copy.thesetupcouldntbechecked = die Ersteinrichtung konnte nicht geprüft werden
 
-macos.copy.thismacissetupfora = dieser Mac ist für ein Journal unter { $address } eingerichtet, zum erneuten Verknüpfen brauchst du also einen Kopplungslink von diesem Journal. hol ihn aus der Netzwerk-App dieses Journals und füge ihn unten ein.
+macos.copy.thismacissetupfora = dieser Mac ist für ein Journal unter { $address } eingerichtet. zum erneuten Verknüpfen brauchst du einen Kopplungslink aus der Netzwerk-App dieses Journals. füge ihn unten ein.
 
 macos.copy.tried = versucht { $last }
 
@@ -715,7 +715,7 @@ macos.copy.triedand = versucht { $value } und { $last }
 
 macos.copy.yourjournalendedrequestsearlylast.native = dein Journal hat{ $slot0 }{ $value0 }{ $slot1 }Anfragen vorzeitig beendet · zuletzt{ $slot2 }{ $value1 }
 
-macos.copy.yourjournalturnedawayrequestsatits.native = dein Journal hat{ $slot0 }{ $value0 }{ $slot1 }Anfragen an seinem Limit abgewiesen · zuletzt{ $slot2 }{ $value1 }
+macos.copy.yourjournalturnedawayrequestsatits.native = dein Journal hat{ $slot0 }{ $value0 }{ $slot1 }Anfragen abgewiesen, weil sein Limit erreicht war · zuletzt{ $slot2 }{ $value1 }
 
 macos.desktop.shared.about.opensourcelocalfirst = quelloffen, lokal zuerst.
 
@@ -761,9 +761,9 @@ macos.desktop.shared.copy.deferchoice = nicht jetzt
 
 macos.desktop.shared.copy.journalmarkconfirmbutton = ja, das ist mein Journal
 
-macos.desktop.shared.copy.journalmarkconfirmquestion = passt das zu deinem Journal?
+macos.desktop.shared.copy.journalmarkconfirmquestion = stimmt das mit deinem Journal überein?
 
-macos.desktop.shared.copy.journalmarkmismatchbutton = das passt nicht
+macos.desktop.shared.copy.journalmarkmismatchbutton = das stimmt nicht überein
 
 macos.desktop.shared.copy.journalmarkunverifiedcancelbutton = Kopplung abbrechen
 
@@ -2124,7 +2124,7 @@ macos.uicopy.brave = Brave
 
 macos.uicopy.cantfindthesolstoneapp = die solstone-App ist nicht zu finden
 
-macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = geprüft in Safari, Chrome, Edge und Brave. Firefox, andere Browser, Beta- und Vorschauversionen davon und Web-Apps, die aus Safari ins Dock gelegt wurden, werden nicht geprüft; um eine auszulassen, füge sie zu den ausgeschlossenen Apps hinzu. wenn du Tabs oder Seiten wechselst, hört die solstone-App einen Moment auf, deinen Bildschirm entgegenzunehmen, während sie prüft, und für ein paar Sekunden, wenn die Seite eine ist, die du auslässt. während ein Fenster von Chrome, Edge oder Brave zwei Seiten nebeneinander zeigt, kann solstone nicht erkennen, welche Websites es zeigt, deshalb bleibt dieser Browser nach einem Moment außen vor bei dem, was die solstone-App von deinem Bildschirm entgegennimmt, bis das Fenster wieder eine Seite zeigt. eine Website, die innerhalb der Seite einer anderen Website angezeigt wird, wird nicht erkannt. ebenso wenig eine Website, die in einem Seitenpanel oder einer Seitenleiste von Chrome, Edge oder Brave offen ist. der Tab-Titel einer ausgelassenen Website kann weiter in der Tableiste eines Browsers zu sehen sein. das Bild eines minimierten Browserfensters im Dock kann weiter zu sehen sein. eine Seite, die sich ändert, ohne ihren Fenstertitel zu ändern, oder eine Seite, die weniger als eine halbe Sekunde offen ist, kann übersehen werden, und in Chrome, Edge oder Brave kann ihr Bild noch ein paar Sekunden, nachdem du sie verlässt, auf dem Bildschirm bleiben und in dein Journal gehen. die solstone-Erweiterung nutzt diese Liste auch: in Safari, wo sie mit dieser App kommt, und ab Version 0.5.0 in anderen Browsern. eine Website, die du in der Erweiterung auslässt, erscheint hier, und eine, die du dort nicht mehr auslässt, kommt von dieser Liste herunter, sodass Fenster von Safari, Chrome, Edge und Brave, die sie zeigen, wieder in dein Journal gehen, auf deinem Bildschirm und in der Bildschirmaktivität. mit einer älteren Erweiterung lass die Website auch in der Erweiterung aus. solange irgendeine Website ausgelassen ist, bleibt Bild-in-Bild von Safari und von anderen Apps, die den eigenen Player des Mac nutzen, außen vor bei dem, was die solstone-App von deinem Bildschirm entgegennimmt. Bild-in-Bild von Chrome, Edge oder Brave zählt als Fenster dieses Browsers: solange es etwas von einer Website zeigt, die du auslässt, bleibt dieser Browser außen vor bei dem, was die solstone-App von deinem Bildschirm entgegennimmt.
+macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = geprüft wird in Safari, Chrome, Edge und Brave sowie ab Version 162 in Firefox und Firefox Beta. ältere Firefox-Versionen, Firefox Developer Edition und Nightly, auf Firefox basierende Browser wie Zen oder LibreWolf, andere Browser, Beta- und Vorschauversionen von Chrome, Edge und Brave sowie aus Safari zum Dock hinzugefügte Web-Apps werden nicht geprüft. um einen davon auszulassen, füge ihn zu den ausgeschlossenen Apps hinzu. wenn du Tabs oder Seiten wechselst, nimmt die solstone-App kurz nichts von deinem Bildschirm entgegen, während sie prüft. bei einer Seite, die du auslässt, dauert die Pause ein paar Sekunden. wenn ein Fenster von Chrome, Edge, Brave oder Firefox zwei Seiten nebeneinander zeigt, kann solstone nicht feststellen, welche Websites zu sehen sind. nach einem kurzen Moment lässt die solstone-App diesen Browser bei der Annahme von Bildschirmdaten aus, bis das Fenster wieder nur eine Seite zeigt. Firefox bleibt dabei auch außen vor, solange sein Hauptmenü, ein Firefox-Panel, eine Tab-Vorschau, die Bibliothek oder die Seitenleiste des KI-Chatbots geöffnet ist. eine Website innerhalb der Seite einer anderen Website wird nicht erkannt. das gilt auch für Websites in einem Seitenpanel oder einer Seitenleiste von Chrome, Edge oder Brave oder in der Seitenleiste einer Firefox-Erweiterung. der Titel einer ausgelassenen Website kann weiterhin in der Tab-Leiste zu sehen sein. auch das Bild eines minimierten Browserfensters kann im Dock sichtbar bleiben. eine Seite, die sich ohne Änderung des Fenstertitels ändert oder weniger als eine halbe Sekunde geöffnet ist, kann übersehen werden. in Chrome, Edge oder Brave kann ihr Bild noch einige Sekunden auf dem Bildschirm bleiben und in dein Journal gelangen, nachdem du die Seite verlassen hast. auch die solstone-Erweiterung nutzt diese Liste: in Safari ist sie in dieser App enthalten, in anderen Browsern nutzt sie die Liste ab Version 0.5.0. eine Website, die du in der Erweiterung auslässt, erscheint hier. machst du das dort rückgängig, verschwindet sie aus der Liste. Fenster von Safari, Chrome, Edge, Brave und Firefox, die sie zeigen, gelangen dann wieder in dein Journal, über den Bildschirm und die Bildschirmaktivität. mit einer älteren Erweiterung lass die Website auch in der Erweiterung aus. solange eine Website ausgelassen wird, lässt die solstone-App Bild-in-Bild aus Safari und anderen Apps mit dem macOS-eigenen Player bei der Annahme von Bildschirmdaten aus. Bild-in-Bild von Chrome, Edge oder Brave gilt als Fenster des jeweiligen Browsers. zeigt es Inhalte einer Website, die du auslässt, lässt die solstone-App diesen Browser bei der Annahme von Bildschirmdaten aus. solange der Bild-im-Bild-Modus von Firefox geöffnet ist, bleibt Firefox bei der Annahme von Bildschirmdaten außen vor, egal, was angezeigt wird.
 
 macos.uicopy.checkingfor = sucht nach{ $slot0 }{ $value0 }…
 
@@ -2165,15 +2165,15 @@ macos.uicopy.thingsneedattention.plural = { $count ->
 
 macos.uicopy.thisjournallinkisntvalid = dieser Journal-Link ist nicht gültig.
 
-macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = zum Prüfen liest solstone die Adresse der Seite, die jedes Fenster von Safari, Chrome, Edge und Brave zeigt, mit{ $slot0 }{ $value0 }, und vergleicht sie mit dieser Liste auf diesem Mac. die Adresse geht in die Bildschirmaktivität, es sei denn, du schaltest die Browseradressen aus.
+macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = zum Prüfen nutzt solstone{ $slot0 }{ $value0 }, um die Seitenadresse in jedem Fenster von Safari, Chrome, Edge, Brave und Firefox zu lesen und auf diesem Mac mit dieser Liste zu vergleichen. die Adresse geht in die Bildschirmaktivität ein, sofern du die Browseradressen nicht ausschaltest. beim Lesen dieser Adressen in Firefox werden die Bedienungshilfen von Firefox selbst eingeschaltet. sie belegen etwas mehr Arbeitsspeicher und bleiben an, bis du Firefox beendest.
 
-macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = um Websites auszulassen, braucht solstone{ $slot0 }{ $value0 }, damit es lesen kann, welche Website jedes Fenster von Safari, Chrome, Edge und Brave zeigt. sobald das erlaubt ist, fügt die Bildschirmaktivität auch Browseradressen deinem Journal hinzu, außer bei Websites, die du auslässt. Adressen kannst du unter Bildschirmaktivität ausschalten.
+macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = um Websites auszulassen, benötigt solstone{ $slot0 }{ $value0 }. damit kann die App lesen, welche Website jedes Fenster von Safari, Chrome, Edge, Brave und Firefox zeigt. erteilst du die Berechtigung, fügt die Bildschirmaktivität auch Browseradressen zu deinem Journal hinzu, außer für Websites, die du auslässt. unter Bildschirmaktivität kannst du die Adressen ausschalten.
 
 macos.uicopy.turnedoffinsafari = ausgeschaltet in Safari
 
 macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = bis es erlaubt ist, werden diese Websites nicht aus deinem Journal herausgehalten.
 
-macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = während eine Website, die du auslässt, in irgendeinem Fenster von Safari, Chrome, Edge oder Brave auf deinem Bildschirm zu sehen ist, auch eines hinter anderen Fenstern, bleibt dieser Browser außen vor bei dem, was die solstone-App von deinem Bildschirm entgegennimmt, und Titel und Adresse der Website bleiben aus der Bildschirmaktivität draußen. der Rest deines Bildschirms geht weiter in dein Journal. bank.com auszulassen lässt auch login.bank.com aus.
+macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = solange eine Website, die du auslässt, in einem Fenster von Safari, Chrome, Edge, Brave oder Firefox (ab Version 162) auf deinem Bildschirm zu sehen ist, lässt die solstone-App den ganzen Browser bei der Annahme von Bildschirmdaten aus. das gilt auch für ein Fenster hinter anderen Fenstern. Titel und Adresse der Website bleiben aus der Bildschirmaktivität ausgeschlossen. der Rest deines Bildschirms geht weiter in dein Journal. wenn du bank.com auslässt, lässt du auch login.bank.com aus.
 
 macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = mit{ $slot0 }{ $value0 } kann die Bildschirmaktivität Browseradressen deinem Journal hinzufügen, und Fenstertitel, wenn die Bildschirmaufnahme nicht verfügbar ist. Browser auf die Websites zu prüfen, die du auslässt, nutzt denselben Zugriff, ob diese Einstellung an oder aus ist.
 
