@@ -438,19 +438,19 @@ macos.copy.settingslocaljournalinstallexisting = ติดตั้งแอป 
 
 macos.copy.settingslocaljournalopenexisting = เปิดแอป journal เพื่อให้กลับมาออนไลน์
 
-macos.copy.settingslogexportaction = แสดงบันทึกล่าสุด
+macos.copy.settingslogexportaction = แสดงบันทึกระบบล่าสุด
 
-macos.copy.settingslogexportempty = ไม่มีบันทึกใน 24 ชั่วโมงที่ผ่านมา
+macos.copy.settingslogexportempty = ไม่มีบันทึกระบบใน 24 ชั่วโมงที่ผ่านมา
 
-macos.copy.settingslogexportfailed = อ่านบันทึกล่าสุดไม่ได้
+macos.copy.settingslogexportfailed = อ่านบันทึกระบบล่าสุดไม่ได้
 
-macos.copy.settingslogexportintro = อ่านบันทึกของ solstone บน mac เครื่องนี้ย้อนหลังได้สูงสุด 24 ชั่วโมง บันทึกสำเนาได้หากต้องการ
+macos.copy.settingslogexportintro = อ่านบันทึกระบบของ solstone บน mac เครื่องนี้ย้อนหลังได้สูงสุด 24 ชั่วโมง บันทึกสำเนาได้หากต้องการ
 
-macos.copy.settingslogexportpartial = อ่านบันทึกบางรายการไม่ได้
+macos.copy.settingslogexportpartial = อ่านบันทึกระบบบางรายการไม่ได้
 
 macos.copy.settingslogexportpreviewsubset = แสดง %d รายการล่าสุดจากทั้งหมด %d รายการ เมื่อบันทึกจะได้ทุกรายการ
 
-macos.copy.settingslogexportworking = กำลังอ่านบันทึกล่าสุด…
+macos.copy.settingslogexportworking = กำลังอ่านบันทึกระบบล่าสุด…
 
 macos.copy.settingslogexportwritefailed = บันทึกสำเนาไม่ได้
 
@@ -622,7 +622,7 @@ macos.copy.sourcesbrowsercannotstart = ตอนนี้เริ่มรั�
 
 macos.copy.sourcesbrowserdeliveryfailed = เก็บไว้บน mac เครื่องนี้ ตอนนี้ยังไปไม่ถึง journal ของคุณ
 
-macos.copy.sourcesbrowserdiscardfailed = ทิ้งไม่เสร็จ ส่วนที่เหลือยังอยู่บน mac เครื่องนี้
+macos.copy.sourcesbrowserdiscardfailed = ละทิ้งไม่เสร็จ ส่วนที่เหลือยังอยู่บน mac เครื่องนี้
 
 macos.copy.sourcesbrowserdraining = ปิดหน้าเว็บแล้ว ไม่มีการรับข้อมูลใหม่จากเบราว์เซอร์ ข้อมูลที่เก็บไว้บน mac เครื่องนี้แล้วจะยังส่งต่อได้
 
@@ -796,7 +796,7 @@ macos.desktop.shared.copy.settingsjournalopen = เปิด journal
 
 macos.desktop.shared.copy.settingslogexportsave = บันทึกสำเนา…
 
-macos.desktop.shared.copy.settingslogexporttitle = บันทึกล่าสุด
+macos.desktop.shared.copy.settingslogexporttitle = บันทึกระบบล่าสุด
 
 macos.desktop.shared.copy.settingstabattentiona11y = ต้องตรวจสอบ
 
@@ -824,9 +824,9 @@ macos.desktop.shared.copy.setupwindowtitle = ตั้งค่า solstone
 
 macos.desktop.shared.copy.sourcesbrowserconnectednow = เชื่อมต่ออยู่
 
-macos.desktop.shared.copy.sourcesbrowserdiscard = ทิ้งหน้าเว็บที่รอส่ง
+macos.desktop.shared.copy.sourcesbrowserdiscard = ละทิ้งหน้าเว็บที่รอส่ง
 
-macos.desktop.shared.copy.sourcesbrowserdiscardcommit = ทิ้งหน้าเว็บ
+macos.desktop.shared.copy.sourcesbrowserdiscardcommit = ละทิ้งหน้าเว็บ
 
 macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = หน้าเว็บที่ยังรอส่งจะถูกนำออกจากอุปกรณ์นี้
 
@@ -1050,7 +1050,7 @@ macos.desktopimportpage.thisdevicecantconvertthisphoto = อุปกรณ์�
 
 macos.desktopimportpage.thisremovesthecopyonthisdevicesoitwontreachyo = การดำเนินการนี้จะนำสำเนาบนอุปกรณ์นี้ออก สำเนาจึงจะไม่เข้าสู่ journal ของคุณ
 
-macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = การดำเนินการนี้จะนำสำเนาบนอุปกรณ์นี้ออก สำเนาที่รออยู่ใน journal ของคุณจะยังอยู่จนกว่าคุณจะทิ้งหรือจนกว่าจะหมดอายุ
+macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = การดำเนินการนี้จะนำสำเนาบนอุปกรณ์นี้ออก สำเนาที่รออยู่ใน journal ของคุณจะยังอยู่จนกว่าคุณจะละทิ้งหรือจนกว่าจะหมดอายุ
 
 macos.desktopimportpage.tilefiles.plural = { $count ->
    *[other] ไฟล์ { $count } ไฟล์
@@ -1666,7 +1666,7 @@ macos.pairingcoordinator.pairinglinkcontainsinvalidencodeddata = ลิงก์
 
 macos.pairingcoordinator.pairinglinkdatalengthisinvalidbytes = ความยาวข้อมูลในลิงก์จับคู่ไม่ถูกต้อง:{ $slot0 }{ $value0 }{ $slot1 }ไบต์
 
-macos.pairingcoordinator.pairinglinkfingerprinttypeisunsupported = ไม่รองรับประเภทลายนิ้วมือในลิงก์จับคู่:{ $slot0 }{ $value0 }
+macos.pairingcoordinator.pairinglinkfingerprinttypeisunsupported = ไม่รองรับประเภทลายนิ้วมือของคีย์ในลิงก์จับคู่:{ $slot0 }{ $value0 }
 
 macos.pairingcoordinator.pairinglinkismissingitscode = ลิงก์จับคู่ไม่มีรหัส
 
@@ -1994,7 +1994,7 @@ macos.settings.testconnection = ทดสอบการเชื่อมต่
 
 macos.settings.theirprivatewindowsreachyourjournal = หน้าต่างส่วนตัวของเบราว์เซอร์เหล่านั้นจะเข้าสู่ journal ของคุณ
 
-macos.settings.thisissolstoneformacosthesolstone = นี่คือ solstone สำหรับ macos{ $ws }แอป solstone รับสิ่งที่คุณแชร์ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ{ $ws }ตำแหน่งที่ติดตั้ง: { $value }{ $ws }ไฟล์: { $path }{ $ws }บันทึก: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }ที่อยู่ของ journal ของคุณ: { $value3 }{ $ws2 }หากการรับข้อมูลไม่ทำงาน ให้ตรวจสอบ "การตั้งค่า" → "สิทธิ์"{ $ws }หากไม่ซิงก์ ให้ตรวจสอบ "การตั้งค่า" → "journal"{ $ws }ซอร์ส: { $url }
+macos.settings.thisissolstoneformacosthesolstone = นี่คือ solstone สำหรับ macos{ $ws }แอป solstone รับสิ่งที่คุณแชร์ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ{ $ws }ตำแหน่งที่ติดตั้ง: { $value }{ $ws }ไฟล์: { $path }{ $ws }บันทึกระบบ: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }ที่อยู่ของ journal ของคุณ: { $value3 }{ $ws2 }หากการรับข้อมูลไม่ทำงาน ให้ตรวจสอบ "การตั้งค่า" → "สิทธิ์"{ $ws }หากไม่ซิงก์ ให้ตรวจสอบ "การตั้งค่า" → "journal"{ $ws }ซอร์ส: { $url }
 
 macos.settings.thislinkisforadifferentjournal = ลิงก์นี้ใช้กับ journal อื่น สลับไปยัง journal นั้นไหม?
 
@@ -2238,7 +2238,7 @@ macos.ui.devicecontrolanddata = การควบคุมอุปกรณ์
 
 macos.ui.diagnostics = ข้อมูลวินิจฉัย
 
-macos.ui.discarded = ทิ้งแล้ว
+macos.ui.discarded = ละทิ้งแล้ว
 
 macos.ui.error = ข้อผิดพลาด
 
@@ -2312,7 +2312,7 @@ macos.ui.solstonefortmuxis2 = solstone สำหรับ tmux ยังทำ�
 
 macos.ui.solstoneisalreadyrunning = solstone ทำงานอยู่แล้ว ดูได้ที่แถบเมนู
 
-macos.ui.solstoneistheapp = solstone คือแอปในแถบเมนูและไม่มีคำสั่งให้เรียกใช้ที่นี่{ $ws }เปิดแอปด้วย: open -a solstone{ $ws }หากต้องการใช้คำสั่ง journal ให้เลือก "เปิดเทอร์มินัลผู้ดูแลระบบ" ในเมนูแอป journal
+macos.ui.solstoneistheapp = solstone คือแอปในแถบเมนูและไม่มีคำสั่งให้เรียกใช้ที่นี่{ $ws }เปิดแอปด้วย: open -a solstone{ $ws }หากต้องการใช้คำสั่ง journal ให้เลือก "เปิดเทอร์มินัลที่เปิดด้วยสิทธิ์ผู้ดูแลระบบ" ในเมนูแอป journal
 
 macos.ui.somenotescouldnt = โน้ตบางรายการเข้าสู่ journal ของคุณไม่ได้ แอป solstone จะลองอีกครั้งเมื่อเริ่มใหม่ครั้งถัดไป
 
