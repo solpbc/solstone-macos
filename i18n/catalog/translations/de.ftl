@@ -1665,7 +1665,7 @@ macos.settings.protectedvideo = geschütztes Video
 
 macos.settings.readsthewindowtitleandmatchesprivate = liest den Fenstertitel und erkennt private Fenster in Firefox auf Englisch. Safari, Chrome, Edge und Brave zeigen den privaten Modus nicht in diesem Titel; die Option unten prüft sie anders. andere Browser werden nicht erkannt, deshalb erreichen ihre privaten Fenster dein Journal. um jedes Fenster eines Browsers aus deinem Journal fernzuhalten, füge diesen Browser zu den ausgeschlossenen Apps hinzu.
 
-macos.settings.recheckalldaysincludingpreviouslysynced = alle Tage erneut prüfen, auch schon abgeglichene
+macos.settings.recheckalldaysincludingpreviouslysynced = alle Tage erneut prüfen, auch die schon abgeglichenen
 
 macos.settings.redditfacebooketc = reddit, facebook usw.
 
@@ -1683,7 +1683,7 @@ macos.settings.setupguidesolstoneappinstall = Einrichtungsanleitung: solstone.ap
 
 macos.settings.setupthepaidplan = bezahlten Tarif einrichten ↗
 
-macos.settings.silencesbackgroundmusicwhennobodystalking = schaltet Hintergrundmusik stumm, wenn niemand spricht.
+macos.settings.silencesbackgroundmusicwhennobodystalking = schaltet Hintergrundmusik stumm, wenn niemand spricht
 
 macos.settings.stopleavingout = nicht mehr auslassen
 
@@ -1691,7 +1691,7 @@ macos.settings.storagefolder = Speicherordner
 
 macos.settings.storagesettings = Speichereinstellungen →
 
-macos.settings.strongerboostcanpickupmorebackground = stärkere Anhebung fängt in stillen Räumen mehr Hintergrundgeräusche ein.
+macos.settings.strongerboostcanpickupmorebackground = stärkere Anhebung kann in ruhigen Räumen mehr Hintergrundgeräusche aufnehmen.
 
 macos.settings.supportsolstoneapp = support@solstone.app
 
@@ -1721,7 +1721,7 @@ macos.settings.turnonbanners = Banner einschalten
 
 macos.settings.unsyncedsegmentsareneverdeleted = nicht abgeglichene Segmente werden nie gelöscht.
 
-macos.settings.use1minutesegmentsinsteadof5 = nutze 1-Minuten-Segmente statt 5-Minuten zum Testen
+macos.settings.use1minutesegmentsinsteadof5 = zum Testen 1-Minuten-Segmente statt 5-Minuten-Segmente nutzen
 
 macos.settings.viewstatus = Status ansehen →
 
@@ -1737,7 +1737,7 @@ macos.settings.windowsfromtheseappsarealwaysexcluded = Fenster dieser Apps sind 
 
 macos.settings.windowtitlesareunavailable = Fenstertitel nicht verfügbar
 
-macos.settings.workingwithacodingagenthandit = mit einem Coding-Agenten? gib ihm diesen Kontext.
+macos.settings.workingwithacodingagenthandit = arbeitest du mit einem Coding-Agenten? gib ihm diesen Kontext.
 
 macos.settings.x = { $value }-fach
 
@@ -1775,7 +1775,7 @@ macos.settingsview.thisneedssolstoneusesittoreadthewindowtitlest = das braucht{ 
 
 macos.settingsview.turningthisonasksforsolstoneusesittoreadthese = das Einschalten fragt nach{ $slot0 }{ $value0 }. solstone nutzt es, um die Fenstertitel dieser Browser zu lesen und um zu prüfen, ob der Zugriff funktioniert. wenn du es erlaubst, kann die Bildschirmaktivität auch Browseradressen deinem Journal hinzufügen, es sei denn, du schaltest das unter Bildschirmaktivität aus.
 
-macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks = wartet auf{ $slot0 }{ $value0 }. erlaube solstone in den Systemeinstellungen; sie fragt nach dem Passwort deines Macs. bis dahin erreichen private Fenster in Safari, Chrome, Edge und Brave dein Journal.
+macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks = wartet auf{ $slot0 }{ $value0 }. erlaube solstone den Zugriff in den Systemeinstellungen. diese fragen nach dem Passwort deines Macs. bis dahin erreichen private Fenster in Safari, Chrome, Edge und Brave dein Journal.
 
 macos.setup.downloadfailed = Download fehlgeschlagen.
 
@@ -1956,7 +1956,7 @@ macos.ui.clear = leeren
 
 macos.ui.configured = konfiguriert
 
-macos.ui.connecting = verbindet
+macos.ui.connecting = wird verbunden
 
 macos.ui.couldntopenyour = dein Journal ließ sich im Browser nicht öffnen. versuch es noch einmal.
 
@@ -1996,7 +1996,7 @@ macos.ui.noidentitypresented = keine Identität vorgelegt
 
 macos.ui.notchanged = unverändert
 
-macos.ui.nothingthismachas = nichts, was dieser Mac behalten hat, ging durch diesen Link an jenes Journal. vielleicht hast du den falschen Link eingefügt, oder etwas stimmt nicht. versuch es noch einmal, oder erreich uns, wir helfen.
+macos.ui.nothingthismachas = nichts, was dieser Mac gespeichert hat, wurde über diesen Link an das andere Journal gesendet. vielleicht hast du den falschen Link eingefügt oder etwas stimmt nicht. versuch es noch einmal oder melde dich bei uns. wir helfen dir.
 
 macos.ui.notonthismac.native = { $value0 }{ $slot0 }noch nicht auf diesem Mac
 
@@ -2020,7 +2020,7 @@ macos.ui.partofthisvault = ein Teil dieses Tresors lässt sich nicht lesen. der 
 
 macos.ui.paused = pausiert
 
-macos.ui.pausedoreverysource = pausiert, oder jede Quelle aus
+macos.ui.pausedoreverysource = pausiert oder alle Quellen aus
 
 macos.ui.problem = Problem: { $value }
 
@@ -2040,11 +2040,11 @@ macos.ui.solstoneisalreadyrunning = solstone läuft schon. such es in deiner Men
 
 macos.ui.solstoneistheapp = solstone ist die App in deiner Menüleiste und hat hier keine Befehle zum Ausführen.{ $ws }zum Öffnen: open -a solstone{ $ws }für Befehle des Journals wähle "Admin-Terminal öffnen" im Menü der Journal-App.
 
-macos.ui.somenotescouldnt = manche Notizen gelangten nicht in dein Journal. die solstone-App versucht sie beim nächsten Start erneut.
+macos.ui.somenotescouldnt = manche Notizen konnten nicht an dein Journal gesendet werden. die solstone-App versucht beim nächsten Start erneut, sie zu senden.
 
 macos.ui.somethingansweredinsteadof = etwas antwortete statt deines Journals
 
-macos.ui.somethingansweredthismac = etwas hat diesem Mac über das Relay geantwortet, und es ist nicht das Journal, mit dem dieser Mac gekoppelt ist. das ist weniger sicher als eine direkte Verbindung.
+macos.ui.somethingansweredthismac = etwas hat diesem Mac über das Relay geantwortet. es ist nicht das Journal, mit dem dieser Mac gekoppelt ist. bei einer direkten Verbindung lässt sich die Antwort eindeutiger zuordnen.
 
 macos.ui.somethingansweredthismac2 = etwas hat diesem Mac an { $address } geantwortet, und es ist nicht das Journal, mit dem dieser Mac gekoppelt ist. das könnte ein anderes Gerät sein, das diese Adresse jetzt nutzt, oder dein Journal, falls seine Identität zurückgesetzt wurde. wenn die mark unter "was geantwortet hat" mit der übereinstimmt, die dein Journal jetzt zeigt, kopple diesen Mac erneut.
 
@@ -2082,7 +2082,7 @@ macos.ui.thesolstoneextensionshows = die solstone-Erweiterung zeigt dieselben Sy
 
 macos.ui.thesolstoneextensionworks = die solstone-Erweiterung funktioniert in Chrome, Edge, Firefox und Safari.
 
-macos.ui.thesolstonefortmux = das Anmeldeobjekt von solstone für tmux auf diesem Mac ist keines, das solstone installiert hat, also wurde nichts geändert.
+macos.ui.thesolstonefortmux = das Anmeldeobjekt von solstone für tmux auf diesem Mac wurde nicht von solstone installiert. deshalb wurde nichts geändert.
 
 macos.ui.thisappisnt = diese App ist noch nicht gekoppelt, also geht nichts in dein Journal, bis du sie koppelst.
 
@@ -2124,7 +2124,7 @@ macos.uicopy.brave = Brave
 
 macos.uicopy.cantfindthesolstoneapp = die solstone-App ist nicht zu finden
 
-macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = geprüft wird in Safari, Chrome, Edge und Brave sowie ab Version 162 in Firefox und Firefox Beta. ältere Firefox-Versionen, Firefox Developer Edition und Nightly, auf Firefox basierende Browser wie Zen oder LibreWolf, andere Browser, Beta- und Vorschauversionen von Chrome, Edge und Brave sowie aus Safari zum Dock hinzugefügte Web-Apps werden nicht geprüft. um einen davon auszulassen, füge ihn zu den ausgeschlossenen Apps hinzu. wenn du Tabs oder Seiten wechselst, nimmt die solstone-App kurz nichts von deinem Bildschirm entgegen, während sie prüft. bei einer Seite, die du auslässt, dauert die Pause ein paar Sekunden. wenn ein Fenster von Chrome, Edge, Brave oder Firefox zwei Seiten nebeneinander zeigt, kann solstone nicht feststellen, welche Websites zu sehen sind. nach einem kurzen Moment lässt die solstone-App diesen Browser bei der Annahme von Bildschirmdaten aus, bis das Fenster wieder nur eine Seite zeigt. Firefox bleibt dabei auch außen vor, solange sein Hauptmenü, ein Firefox-Panel, eine Tab-Vorschau, die Bibliothek oder die Seitenleiste des KI-Chatbots geöffnet ist. eine Website innerhalb der Seite einer anderen Website wird nicht erkannt. das gilt auch für Websites in einem Seitenpanel oder einer Seitenleiste von Chrome, Edge oder Brave oder in der Seitenleiste einer Firefox-Erweiterung. der Titel einer ausgelassenen Website kann weiterhin in der Tab-Leiste zu sehen sein. auch das Bild eines minimierten Browserfensters kann im Dock sichtbar bleiben. eine Seite, die sich ohne Änderung des Fenstertitels ändert oder weniger als eine halbe Sekunde geöffnet ist, kann übersehen werden. in Chrome, Edge oder Brave kann ihr Bild noch einige Sekunden auf dem Bildschirm bleiben und in dein Journal gelangen, nachdem du die Seite verlassen hast. auch die solstone-Erweiterung nutzt diese Liste: in Safari ist sie in dieser App enthalten, in anderen Browsern nutzt sie die Liste ab Version 0.5.0. eine Website, die du in der Erweiterung auslässt, erscheint hier. machst du das dort rückgängig, verschwindet sie aus der Liste. Fenster von Safari, Chrome, Edge, Brave und Firefox, die sie zeigen, gelangen dann wieder in dein Journal, über den Bildschirm und die Bildschirmaktivität. mit einer älteren Erweiterung lass die Website auch in der Erweiterung aus. solange eine Website ausgelassen wird, lässt die solstone-App Bild-in-Bild aus Safari und anderen Apps mit dem macOS-eigenen Player bei der Annahme von Bildschirmdaten aus. Bild-in-Bild von Chrome, Edge oder Brave gilt als Fenster des jeweiligen Browsers. zeigt es Inhalte einer Website, die du auslässt, lässt die solstone-App diesen Browser bei der Annahme von Bildschirmdaten aus. solange der Bild-im-Bild-Modus von Firefox geöffnet ist, bleibt Firefox bei der Annahme von Bildschirmdaten außen vor, egal, was angezeigt wird.
+macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = geprüft wird in Safari, Chrome, Edge und Brave sowie ab Version 162 in Firefox und Firefox Beta. ältere Firefox-Versionen, Firefox Developer Edition und Nightly, auf Firefox basierende Browser wie Zen oder LibreWolf, andere Browser, Beta- und Vorschauversionen von Chrome, Edge und Brave sowie aus Safari zum Dock hinzugefügte Web-Apps werden nicht geprüft. um einen davon auszulassen, füge ihn zu den ausgeschlossenen Apps hinzu. wenn du Tabs oder Seiten wechselst, nimmt die solstone-App kurz nichts von deinem Bildschirm entgegen, während sie prüft. bei einer Seite, die du auslässt, dauert die Pause ein paar Sekunden. wenn ein Fenster von Chrome, Edge, Brave oder Firefox zwei Seiten nebeneinander zeigt, kann solstone nicht feststellen, welche Websites zu sehen sind. nach einem kurzen Moment lässt die solstone-App diesen Browser bei der Annahme von Bildschirmdaten aus, bis das Fenster wieder nur eine Seite zeigt. Firefox bleibt dabei auch außen vor, solange sein Hauptmenü, ein Firefox-Panel, eine Tab-Vorschau, die Bibliothek oder die Seitenleiste des KI-Chatbots geöffnet ist. eine Website innerhalb der Seite einer anderen Website wird nicht erkannt. das gilt auch für Websites in einem seitlichen Panel oder einer Seitenleiste von Chrome, Edge oder Brave oder in der Seitenleiste einer Firefox-Erweiterung. der Titel einer ausgelassenen Website kann weiterhin in der Tab-Leiste zu sehen sein. auch das Bild eines minimierten Browserfensters kann im Dock sichtbar bleiben. eine Seite, die sich ohne Änderung des Fenstertitels ändert oder weniger als eine halbe Sekunde geöffnet ist, kann übersehen werden. in Chrome, Edge oder Brave kann ihr Bild noch einige Sekunden auf dem Bildschirm bleiben und in dein Journal gelangen, nachdem du die Seite verlassen hast. auch die solstone-Erweiterung nutzt diese Liste: in Safari ist sie in dieser App enthalten, in anderen Browsern nutzt sie die Liste ab Version 0.5.0. eine Website, die du in der Erweiterung auslässt, erscheint hier. machst du das dort rückgängig, verschwindet sie aus der Liste. Fenster von Safari, Chrome, Edge, Brave und Firefox, die sie zeigen, gelangen dann wieder in dein Journal, über den Bildschirm und die Bildschirmaktivität. mit einer älteren Erweiterung lass die Website auch in der Erweiterung aus. solange eine Website ausgelassen wird, lässt die solstone-App Bild-in-Bild aus Safari und anderen Apps mit dem macOS-eigenen Player bei der Annahme von Bildschirmdaten aus. Bild-in-Bild von Chrome, Edge oder Brave gilt als Fenster des jeweiligen Browsers. zeigt es Inhalte einer Website, die du auslässt, lässt die solstone-App diesen Browser bei der Annahme von Bildschirmdaten aus. solange der Bild-im-Bild-Modus von Firefox geöffnet ist, bleibt Firefox bei der Annahme von Bildschirmdaten außen vor, egal, was angezeigt wird.
 
 macos.uicopy.checkingfor = sucht nach{ $slot0 }{ $value0 }…
 
@@ -2185,11 +2185,11 @@ macos.updatecontroller.theupdatesystemcouldntbeprepared = das Aktualisierungssys
 
 macos.updates.adownloadisalreadyinprogress = ein Download läuft schon
 
-macos.updates.adownloadisfinishingup = ein Download wird fertig
+macos.updates.adownloadisfinishingup = ein Download wird abgeschlossen
 
 macos.updates.aninstallhandoffisalreadyinprogress = eine Installationsübergabe läuft schon
 
-macos.updates.anupdateneedsachoicefirst = eine Aktualisierung braucht zuerst eine Wahl
+macos.updates.anupdateneedsachoicefirst = entscheide zuerst über die Aktualisierung
 
 macos.updates.automaticchecksareoffyoucanstill = automatische Prüfungen sind aus. du kannst trotzdem von Hand prüfen.
 
@@ -2197,7 +2197,7 @@ macos.updates.checkingforupdates = wird nach Aktualisierungen gesucht
 
 macos.updates.chooseupdatesinthejournalapps = wähle Aktualisierungen in der Seitenleiste der Journal-App.
 
-macos.updates.debugreleasenotes130 = ### Hinzugefügt{ $ws }- du kannst die Bildschirmanalyse jetzt ganz auf deinem eigenen Mac mit Apple Silicon laufen lassen. wähle in den Einstellungen die Option auf dem Gerät, und diese Arbeit läuft lokal, wobei nichts über diese Bildschirmbilder an einen Cloud-Anbieter geht. es ist Opt-in, vorerst nur fürs Sehen, und braucht einen Mac mit mindestens 16 GB Arbeitsspeicher. das Modell wird einmal heruntergeladen, wenn du die Option das erste Mal einschaltest.{ $ws }- die Menüleiste sagt dir jetzt, wenn dein Journal Aufmerksamkeit braucht, und öffnet die Einstellungen für einen Neustart oder die Einrichtung.{ $ws }- du kannst solstone jetzt mit deinem Konto bei Anthropic oder OpenAI laufen lassen, ohne etwas getrennt zu installieren. aktiviere den Anbieter in den Einstellungen und füge deinen Schlüssel ein, dann installiert solstone von selbst, was es braucht.{ $ws2 }### Geändert{ $ws }- die Zeitachsenansicht ist neu aufgebaut. sie passt in jede Fensterbreite, zeigt, woher jeder Eintrag kommt, mit einem Link zu diesem Tag, und aktualisiert sich an Ort und Stelle, wenn neue Tage dazukommen.{ $ws }- lange Aufgabenlisten laden schneller. solstone zeigt jetzt einen fokussierten ersten Bildschirm mit einer Steuerung "mehr anzeigen", statt die ganze Liste vorab darzustellen.{ $ws }- das Koppeln eines Telefons ist verlässlicher, und der pausierte Zustand im Menü lautet jetzt "pausiert - noch 8 min", damit die restliche Pausenzeit klar ist, wenn solstone weitermacht.{ $ws2 }### Behoben{ $ws }- Videos und Audio in deinem Journal, die sich nicht abspielen ließen, werden jetzt richtig abgespielt, mit einer klareren Meldung bei der seltenen Datei, die es immer noch nicht kann.{ $ws }- wenn die Transkription auf einen dichten Abschnitt von Gesprochenem traf, konnte sie ganz scheitern; sie kommt jetzt von selbst wieder, und Segmente, die gescheitert sind, werden angezeigt, statt lautlos zu verschwinden.{ $ws }- Seiten blieben bei einem Kaltstart manchmal beim Laden hängen, und die Menüleistensymbole für pausiert und Fehler hatten in 1.2.1 ihre Sonne verloren. beides ist behoben, zusammen mit internen Stabilitätsverbesserungen.
+macos.updates.debugreleasenotes130 = ### Hinzugefügt{ $ws }- du kannst die Bildschirmanalyse jetzt ganz auf deinem eigenen Mac mit Apple Silicon laufen lassen. wähle in den Einstellungen die Option auf dem Gerät, und diese Arbeit läuft lokal, wobei nichts über diese Bildschirmbilder an einen Cloud-Anbieter geht. du schaltest die Funktion selbst ein. sie analysiert vorerst nur Bilder und braucht einen Mac mit mindestens 16 GB Arbeitsspeicher. das Modell wird einmal heruntergeladen, wenn du die Option das erste Mal einschaltest.{ $ws }- die Menüleiste sagt dir jetzt, wenn dein Journal Aufmerksamkeit braucht, und öffnet die Einstellungen für einen Neustart oder die Einrichtung.{ $ws }- du kannst solstone jetzt mit deinem Konto bei Anthropic oder OpenAI laufen lassen, ohne etwas getrennt zu installieren. aktiviere den Anbieter in den Einstellungen und füge deinen Schlüssel ein, dann installiert solstone von selbst, was es braucht.{ $ws2 }### Geändert{ $ws }- die Zeitachsenansicht ist neu aufgebaut. sie passt in jede Fensterbreite, zeigt, woher jeder Eintrag kommt, mit einem Link zu diesem Tag, und aktualisiert sich an Ort und Stelle, wenn neue Tage dazukommen.{ $ws }- lange Aufgabenlisten laden schneller. solstone zeigt jetzt einen fokussierten ersten Bildschirm mit einer Steuerung "mehr anzeigen", statt die ganze Liste vorab darzustellen.{ $ws }- das Koppeln eines Telefons ist verlässlicher, und der pausierte Zustand im Menü lautet jetzt "pausiert - noch 8 min", damit die restliche Pausenzeit klar ist, wenn solstone weitermacht.{ $ws2 }### Behoben{ $ws }- Videos und Audio in deinem Journal, die sich nicht abspielen ließen, werden jetzt richtig abgespielt, mit einer klareren Meldung bei der seltenen Datei, die es immer noch nicht kann.{ $ws }- wenn die Transkription auf einen dichten Abschnitt von Gesprochenem traf, konnte sie ganz scheitern; sie kommt jetzt von selbst wieder, und Segmente, die gescheitert sind, werden angezeigt, statt lautlos zu verschwinden.{ $ws }- Seiten blieben bei einem Kaltstart manchmal beim Laden hängen, und die Menüleistensymbole für pausiert und Fehler hatten in 1.2.1 ihre Sonne verloren. beides ist behoben, zusammen mit internen Stabilitätsverbesserungen.
 
 macos.updates.debugstate = Debugstatus
 
@@ -2319,7 +2319,7 @@ macos.uploadclient.cantreachyourjournalatthisaddresscheckthatits = dein Journal 
 
 macos.uploadclient.connectiontimedout = Zeitüberschreitung der Verbindung
 
-macos.uploadclient.couldntpreparefilesforupload = Dateien konnten nicht fürs Hochladen vorbereitet werden.
+macos.uploadclient.couldntpreparefilesforupload = Dateien konnten nicht fürs Hochladen vorbereitet werden
 
 macos.uploadclient.invalidjournalresponse = ungültige Antwort des Journals
 
