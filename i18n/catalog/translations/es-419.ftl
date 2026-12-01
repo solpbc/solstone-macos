@@ -4,16 +4,6 @@ macos.about.bysolpbc.mark = por { $company }
 
 macos.about.copied = copiado
 
-macos.about.displayaged = { $line } · visto por última vez { $age }
-
-macos.about.displayappname = app de solstone para macos
-
-macos.about.displayjournalname = journal
-
-macos.about.displayunknown = { $name }: versión desconocida
-
-macos.about.displayversion = { $name } { $version }
-
 macos.about.solstone = solstone
 
 macos.about.solstoneapp = solstone.app
@@ -21,16 +11,6 @@ macos.about.solstoneapp = solstone.app
 macos.about.sourcecodeongithub = código fuente en github
 
 macos.aboutpresentation.journalversionunknown = versión del diario desconocida
-
-macos.accessibility.downloadaction = { $name } { $action }
-
-macos.accessibility.downloadrow = { $name }, { $detail }
-
-macos.accessibility.privatewindowskept = las ventanas privadas de Safari, Chrome, Edge y Brave quedan fuera de tu diario
-
-macos.accessibility.privatewindowsnotworking = la revisión de Safari, Chrome, Edge y Brave no funciona, así que sus ventanas privadas llegan a tu diario
-
-macos.accessibility.removeitem = quitar { $name }
 
 macos.app.allgoodonsyncedto = todo bien · activado, sincronizado con { $journalslot }
 
@@ -96,12 +76,6 @@ macos.app.relinkinjournalsettingstoresume = vuelve a vincular en la configuraci�
 
 macos.app.repairedatlaunch = { $value }: reparado al iniciar
 
-macos.app.segmentkeptonthismac.native.plural = { $count ->
-    [one] { $count } segmento guardado en esta mac
-    [many] { $count } segmentos guardados en esta mac
-   *[other] { $count } segmentos guardados en esta mac
-}
-
 macos.app.segmentsonthismac = segmentos en esta mac
 
 macos.app.settings = configuración… · { $value }
@@ -155,72 +129,6 @@ macos.appplacementrepair.openapplications = abrir Aplicaciones
 macos.appplacementrepair.solstonecouldntmoveitself = solstone no pudo moverse
 
 macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstone se está ejecutando desde una ubicación que podría no encontrar de nuevo en el próximo arranque, así que macOS podría no recordar su permiso de grabación de pantalla. instala solstone en Aplicaciones, un lugar confiable, y se volverá a abrir.
-
-macos.audio.recovered = { $count ->
-    [one] { $names } se desconectó antes y ya volvió. puede faltar parte de este segmento.
-    [many] { $names } se desconectaron antes y ya volvieron. puede faltar parte de este segmento.
-   *[other] { $names } se desconectaron antes y ya volvieron. puede faltar parte de este segmento.
-}
-
-macos.audio.recovering = { $count ->
-    [one] { $names } no está llegando ahora. la app de solstone vuelve a intentarlo sola.
-    [many] { $names } no están llegando ahora. la app de solstone vuelve a intentarlo sola.
-   *[other] { $names } no están llegando ahora. la app de solstone vuelve a intentarlo sola.
-}
-
-macos.browser.held = retenido
-
-macos.browser.hoursago = { $count ->
-    [one] hace 1 hora
-    [many] hace { $count } horas
-   *[other] hace { $count } horas
-}
-
-macos.browser.leftoutspoken = { $count ->
-    [one] { $names } queda fuera de lo que la app de solstone recibe de tu pantalla
-    [many] { $names } quedan fuera de lo que la app de solstone recibe de tu pantalla
-   *[other] { $names } quedan fuera de lo que la app de solstone recibe de tu pantalla
-}
-
-macos.browser.yesterday = ayer
-
-macos.capture.alldisplays = todas las pantallas desconectadas
-
-macos.capture.audiooutput = No se pudo crear la salida de audio
-
-macos.capture.directory = No se pudo crear el directorio del segmento: { $error }
-
-macos.capture.filter = Falta SCContentFilter para la pantalla { $display }
-
-macos.capture.finishedaudio = este segmento ya no recibe audio.
-
-macos.capture.newsegment = No se pudo iniciar un nuevo segmento: { $error }
-
-macos.capture.nodisplays = No hay pantallas disponibles para capturar
-
-macos.capture.notinitialized = Administrador de captura no inicializado
-
-macos.capture.resume = No se pudo reanudar después de { $trigger }: { $error }
-
-macos.capture.resumepausedeadline = el fin de la pausa
-
-macos.capture.resumeprotectedvideocleared = el fin de la pausa por video protegido
-
-macos.capture.resumerecovery = recuperación
-
-macos.capture.resumeunlock = desbloqueo
-
-macos.capture.resumeuser = un intento manual
-
-macos.capture.resumewake = que la mac saliera del reposo
-
-macos.capture.rotationtimeout = Se agotó el tiempo de rotación del segmento
-
-macos.capture.screenshot = No se pudo preparar la captura de pantalla para la pantalla { $display }
-
-macos.connection.samemac = conectado a tu diario en esta mac
-
-macos.connection.throughjournal = la sincronización puede conectarse a través de tu diario
 
 macos.copy.accessibilitycaution = no se pudieron copiar los diagnósticos
 
@@ -792,8 +700,6 @@ macos.desktop.shared.copy.pickerempty = no hay otros dispositivos vinculados
 
 macos.desktop.shared.copy.replaceconfirmbody = este dispositivo hereda el nombre y el historial del que elegiste, que perderá acceso a tu diario.
 
-macos.desktop.shared.copy.replaceconfirmtitle.argument = ¿reemplazar "{ $selecteddevicelabel }"?
-
 macos.desktop.shared.copy.replaceconfirmtitlefallback = ¿reemplazar el dispositivo seleccionado?
 
 macos.desktop.shared.copy.replacedevice = reemplazar dispositivo
@@ -926,15 +832,13 @@ macos.desktopglance.connectedallcaughtup = conectado · todo al día
 
 macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = agrega cualquier archivo que elijas aquí o sueltes en esta ventana. tu diario averigua qué es.
 
-macos.desktopimportpage.allimporthistory = todo el historial de importación en tu diario
-
 macos.desktopimportpage.checkingyourjournal = revisando tu diario.
 
 macos.desktopimportpage.choosefiles = elegir archivos…
 
-macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = no se pudieron leer las importaciones en este dispositivo. no se quitó nada. reinicia la app de solstone para volver a intentarlo.
+macos.desktopimportpage.moreimports = más importaciones
 
-macos.desktopimportpage.expired = vencido
+macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = no se pudieron leer las importaciones en este dispositivo. no se quitó nada. reinicia la app de solstone para volver a intentarlo.
 
 macos.desktopimportpage.files = archivos
 
@@ -950,8 +854,6 @@ macos.desktopimportpage.importswaituntilyourjournalisupdated = las importaciones
 
 macos.desktopimportpage.inyourjournal = en tu diario.
 
-macos.desktopimportpage.inyourjournalrelative = en tu diario · { $relative }
-
 macos.desktopimportpage.itsalreadygonefromthisdevice = ya no está en este dispositivo.
 
 macos.desktopimportpage.itsalreadyinyourjournal = ya está en tu diario.
@@ -959,10 +861,6 @@ macos.desktopimportpage.itsalreadyinyourjournal = ya está en tu diario.
 macos.desktopimportpage.itslargerthanyourjournaltakes = supera el tamaño que admite tu diario
 
 macos.desktopimportpage.itssendingnowsonothingchanged = se está enviando ahora, así que no cambió nada.
-
-macos.desktopimportpage.moreimports = más importaciones
-
-macos.desktopimportpage.moreimportssubline = guías, opciones y el historial de importación en tu diario
 
 macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = por ahora no van a tu diario. cada uno dice por qué.
 
@@ -972,39 +870,15 @@ macos.desktopimportpage.nothingwassavedonthisdevice = no se guardó nada en este
 
 macos.desktopimportpage.nothingyet = todavía no hay nada.
 
-macos.desktopimportpage.openimporttoreview = abre la importación para revisar y empezar.
-
 macos.desktopimportpage.openimporttoseewhy = abre la importación para ver por qué.
 
 macos.desktopimportpage.openscreenshots = abrir capturas de pantalla
 
-macos.desktopimportpage.pillready.plural = { $count ->
-    [one] 1 lista para revisar
-    [many] { $count } listas para revisar
-   *[other] { $count } listas para revisar
-}
-
-macos.desktopimportpage.readytoreview = lista para revisar
-
 macos.desktopimportpage.recent = recientes
-
-macos.desktopimportpage.recentrowa11y = { $name }, en tu diario, { $relative }. abrir en tu diario.
-
-macos.desktopimportpage.recentrowplaina11y = { $name }, en tu diario, { $relative }.
 
 macos.desktopimportpage.remove = quitar
 
 macos.desktopimportpage.remove2 = ¿quitar{ $slot0 }{ $value0 }?
-
-macos.desktopimportpage.reviewdetail = se guardó en tu diario. previsualiza y confirma para empezar.
-
-macos.desktopimportpage.reviewdetailhour = se guardó en tu diario. revisa en menos de una hora, antes de que tu diario quite la copia en espera.
-
-macos.desktopimportpage.reviewexpired = la copia en espera en tu diario venció. este dispositivo todavía guarda el archivo.
-
-macos.desktopimportpage.reviewinyourjournal = revisar en tu diario
-
-macos.desktopimportpage.reviewiteminyourjournal = revisar { $name } en tu diario
 
 macos.desktopimportpage.savedonthisdevice = guardado en este dispositivo:{ $slot0 }{ $value0 }
 
@@ -1012,25 +886,13 @@ macos.desktopimportpage.savingonthisdeviceof = guardando en este dispositivo:{ $
 
 macos.desktopimportpage.screenshotscomeinontheirown = las capturas de pantalla llegan automáticamente.
 
-macos.desktopimportpage.sendagaintoreview = enviar de nuevo para revisar
-
 macos.desktopimportpage.sending = enviando
 
 macos.desktopimportpage.sendingtoyourjournal = enviando a tu diario…
 
-macos.desktopimportpage.senditemagaintoreview = enviar { $name } de nuevo para revisar
-
 macos.desktopimportpage.setupscreenshots = configurar capturas de pantalla
 
 macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = algo que estabas agregando no terminó de guardarse. agrégalo de nuevo.
-
-macos.desktopimportpage.stateannouncement = { $name }, { $state }
-
-macos.desktopimportpage.statusreadyheadline.plural = { $count ->
-    [one] 1 importación lista para revisar
-    [many] { $count } importaciones listas para revisar
-   *[other] { $count } importaciones listas para revisar
-}
 
 macos.desktopimportpage.thecopyisalreadygonesothisonlyclearsitfromher = la copia ya no está, así que esto solo la quita de aquí.
 
@@ -1046,43 +908,9 @@ macos.desktopimportpage.thisremovesthecopyonthisdevicesoitwontreachyo = esto qui
 
 macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = esto quita la copia de este dispositivo. la copia en espera en tu diario se queda ahí hasta que la descartes o venza.
 
-macos.desktopimportpage.tilefiles.plural = { $count ->
-    [one] 1 archivo
-    [many] { $count } archivos
-   *[other] { $count } archivos
-}
-
-macos.desktopimportpage.tileitems.plural = { $count ->
-    [one] 1 elemento
-    [many] { $count } elementos
-   *[other] { $count } elementos
-}
-
-macos.desktopimportpage.tileready.plural = { $count ->
-    [one] 1 lista en tu diario
-    [many] { $count } listas en tu diario
-   *[other] { $count } listas en tu diario
-}
-
-macos.desktopimportpage.tilevalue = { $state }. { $subline }.
-
-macos.desktopimportpage.tilewaiting.plural = { $count ->
-    [one] 1 en espera
-    [many] { $count } en espera
-   *[other] { $count } en espera
-}
-
 macos.desktopimportpage.trynow = intentar ahora
 
-macos.desktopimportpage.trynowitem = intentar ahora, { $name }
-
 macos.desktopimportpage.waiting = en espera
-
-macos.desktopimportpage.waitingforjournal = en espera de tu diario
-
-macos.desktopimportpage.waitingforreconnect = en espera de que tu diario vuelva a conectarse.
-
-macos.desktopimportpage.waitingforyourreview = en espera de tu revisión
 
 macos.desktopimportpage.waitingtogotoyourjournal = en espera de envío a tu diario
 
@@ -1124,37 +952,13 @@ macos.desktopshellmodel.goodevening = buenas noches
 
 macos.desktopshellmodel.goodmorning = buenos días
 
-macos.desktopshellmodel.hoursago.plural = { $count ->
-    [one] hace 1 hora
-    [many] hace { $count } horas
-   *[other] hace { $count } horas
-}
-
-macos.desktopshellmodel.items.plural = { $count ->
-    [one] 1 elemento
-    [many] { $display } elementos
-   *[other] { $display } elementos
-}
-
 macos.desktopshellmodel.lessthanaminute = menos de un minuto
 
 macos.desktopshellmodel.microphoneaccessisoffforthesolstoneapp = el acceso al micrófono está desactivado para la app de solstone.
 
 macos.desktopshellmodel.minago = hace { $value0 }{ $slot0 }min
 
-macos.desktopshellmodel.minutes.plural = { $count ->
-    [one] 1 minuto
-    [many] { $display } minutos
-   *[other] { $display } minutos
-}
-
 macos.desktopshellmodel.needsattention = { $value0 }{ $slot0 }necesita atención
-
-macos.desktopshellmodel.notes.plural = { $count ->
-    [one] 1 nota
-    [many] { $display } notas
-   *[other] { $display } notas
-}
 
 macos.desktopshellmodel.nothingyet = todavía no hay nada
 
@@ -1165,12 +969,6 @@ macos.desktopshellmodel.offlinewaiting = sin conexión ·{ $slot0 }{ $value0 }{ 
 macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = en los sitios que permites, la extensión de solstone recibe el texto y la disposición aproximada de la página, y todo va a tu diario.
 
 macos.desktopshellmodel.opensettings = abrir configuración
-
-macos.desktopshellmodel.pages.plural = { $count ->
-    [one] 1 página
-    [many] { $display } páginas
-   *[other] { $display } páginas
-}
 
 macos.desktopshellmodel.pairagain = vincular de nuevo
 
@@ -1270,17 +1068,11 @@ macos.desktopstatuspane.waitingtosync = en espera de sincronizar
 
 macos.desktopstatuspane.yourjournalcouldnttakeallofthis = tu diario no pudo recibir todo esto.
 
-macos.diagnostics.backlog = pending={ $count } · oldest_pending_folder_age_s={ $age } · preserved_failure_folders={ $preserved } (entrega desconocida)
-
-macos.diagnostics.unavailable = no disponible
-
 macos.importlogic.yourjournalcouldntacceptthis = tu diario no pudo aceptar esto.
 
 macos.info.cfbundledisplayname = solstone
 
 macos.info.cfbundlename = solstone
-
-macos.info.nshumanreadablecopyright.mark = © 2026 { $company }. todos los derechos reservados.
 
 macos.info.nslocalnetworkusagedescription = la app de solstone recibe lo que compartes con ella, y todo va a tu diario.
 
@@ -1289,10 +1081,6 @@ macos.info.nsmicrophoneusagedescription = la app de solstone recibe lo que compa
 macos.info.nsscreencaptureusagedescription = la app de solstone recibe lo que compartes con ella, y todo va a tu diario.
 
 macos.info.nssystemaudiorecordingusagedescription = la app de solstone recibe lo que compartes con ella, y todo va a tu diario.
-
-macos.journalimporthost.allfiles = todos los archivos
-
-macos.journalimporthost.filetypefilter = tipos de archivo
 
 macos.journallocalhttpclient.noanswer = sin respuesta:{ $slot0 }{ $value0 }
 
@@ -1319,12 +1107,6 @@ macos.journalmarkgeneric.yourjournalsmarkunavailablerightnow = la marca de tu di
 macos.journalupdatedestinationview.openingjournal = abriendo journal…
 
 macos.journalupdatedestinationview.openjournalapp = abrir la app del diario
-
-macos.list.andpair = { $first } y { $last }
-
-macos.localaccess.noreason = no se dio un motivo
-
-macos.logs.previewsubset = se muestran las { $shown } entradas más recientes de { $total }. al guardar se incluyen todas.
 
 macos.menu.quitsolstone = salir de solstone
 
@@ -1376,6 +1158,8 @@ macos.pairingcoordinator.couldntreachyourjournalatmakesureitsrunningth = no se p
 
 macos.pairingcoordinator.couldntreachyourjournalmakesureitsrunningthen = no se pudo conectar con tu diario. asegúrate de que esté en ejecución, luego vuelve a intentarlo.
 
+macos.pairingcoordinator.localnetworkaccessisoff = el acceso a la red local está desactivado para la app de solstone, así que no se pudo conectar con tu diario. activa solstone en Configuración del Sistema › Privacidad y seguridad › Red local y vuelve a intentarlo.
+
 macos.pairingcoordinator.losttheconnectiontoyourjournalbeforeitanswere = se perdió la conexión con tu diario antes de que respondiera. vuelve a intentarlo.
 
 macos.pairingcoordinator.pairingcouldntreachyourjournalcheckyourconnec = no se pudo conectar con tu diario para vincularlo. revisa tu conexión y vuelve a intentarlo.
@@ -1414,35 +1198,9 @@ macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = esta ve
 
 macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = tu diario no aceptó este enlace de vinculación. obtén un enlace nuevo de su app de red y vuelve a intentarlo.
 
-macos.pause.deckhours = { $count ->
-    [one] en pausa, queda 1 hora
-    [many] en pausa, quedan { $count } horas
-   *[other] en pausa, quedan { $count } horas
-}
-
-macos.pause.deckhoursminutes = { $count ->
-    [one] en pausa, queda 1 hora { $minutes } min
-    [many] en pausa, quedan { $count } horas { $minutes } min
-   *[other] en pausa, quedan { $count } horas { $minutes } min
-}
-
-macos.pause.menuhours = en pausa, quedan { $hours } h
-
-macos.pause.menuhoursminutes = en pausa, quedan { $hours } h { $minutes } min
-
-macos.pause.menuminutes = en pausa, quedan { $minutes } min
-
-macos.pause.menuseconds = en pausa, quedan { $seconds } seg
-
 macos.pausemanager.hrs = { $value0 }{ $slot0 }h
 
 macos.pausemanager.hrsmins = { $value0 }{ $slot0 }h{ $slot1 }{ $value1 }{ $slot2 }min
-
-macos.pausemanager.mins.plural = { $count ->
-    [one] 1 min
-    [many] { $count } min
-   *[other] { $count } min
-}
 
 macos.pausemanager.n1hr = 1 h
 
@@ -1517,30 +1275,6 @@ macos.screenshot.whatsalreadyin = lo que ya está en tu diario se queda cuando p
 macos.screenshot.whilethisison = mientras está activado, la app de solstone recibe las capturas de pantalla que tomas en esta mac y tu diario conserva cada una con el minuto en que la tomaste.
 
 macos.screenshot.youllseehow = verás cuántas capturas de pantalla hay antes de que entre alguna.
-
-macos.screenshotcopy.screenshots.plural = { $count ->
-    [one] 1 captura de pantalla
-    [many] { $display } capturas de pantalla
-   *[other] { $display } capturas de pantalla
-}
-
-macos.screenshots.bringin = { $count ->
-    [one] importar 1 captura de pantalla
-    [many] importar { $count } capturas de pantalla
-   *[other] importar { $count } capturas de pantalla
-}
-
-macos.screenshots.cannotbring = { $count ->
-    [one] 1 captura de pantalla no puede entrar, así que permanece en la carpeta.
-    [many] { $count } capturas de pantalla no pueden entrar, así que permanecen en la carpeta.
-   *[other] { $count } capturas de pantalla no pueden entrar, así que permanecen en la carpeta.
-}
-
-macos.screenshots.cannotread = { $count ->
-    [one] no se pudo leer 1 captura de pantalla.
-    [many] no se pudieron leer { $count } capturas de pantalla.
-   *[other] no se pudieron leer { $count } capturas de pantalla.
-}
 
 macos.settings.activity = actividad
 
@@ -1838,32 +1572,6 @@ macos.setupdownloadpresentation.cancelled = cancelado
 
 macos.setupscreenframe.screen = pantalla
 
-macos.shared.sa12 = { $count ->
-    [one] de otro dispositivo
-    [many] de otros { $count } dispositivos
-   *[other] de otros { $count } dispositivos
-}
-
-macos.shared.sa3 = { $device } · { $state } · { $relative }
-
-macos.shared.sa3state = { $device } · { $state }
-
-macos.shared.sa3time = { $device } · { $relative }
-
-macos.shared.sa4 = { $detail } · { $state } · { $relative }
-
-macos.shared.sa4state = { $detail } · { $state }
-
-macos.shared.sa4statetime = { $state } · { $relative }
-
-macos.shared.sa4time = { $detail } · { $relative }
-
-macos.shared.sa5 = también en
-
-macos.shortcut.key = Tecla{ $code }
-
-macos.shortcut.space = Espacio
-
 macos.solstonecaptureapp.settings = configuración…
 
 macos.solstonelogsubsystem.anotherpartofsolstone = otra parte de solstone
@@ -1871,42 +1579,6 @@ macos.solstonelogsubsystem.anotherpartofsolstone = otra parte de solstone
 macos.solstonelogsubsystem.thehelperthatkeepsthemrunning = el componente que los mantiene en ejecución
 
 macos.solstonelogsubsystem.theprivatenetwork = la red privada
-
-macos.source.hours = { $count ->
-    [one] 1 hora
-    [many] { $display } horas
-   *[other] { $display } horas
-}
-
-macos.sources.statuson = activado · { $sources }
-
-macos.sources.statuspaused = en pausa · { $sources }
-
-macos.status.deliveredempty = última vez que llegó a tu diario: { $relative } · nada en espera
-
-macos.status.deliveredwaiting = última vez que llegó a tu diario: { $relative } · { $waiting } en espera
-
-macos.status.footerattention = { $count ->
-    [one] todo se queda en esta mac · permisos necesitan atención · 1 micrófono
-    [many] todo se queda en esta mac · permisos necesitan atención · { $count } micrófonos
-   *[other] todo se queda en esta mac · permisos necesitan atención · { $count } micrófonos
-}
-
-macos.status.footergranted = { $count ->
-    [one] todo se queda en esta mac · permisos concedidos · 1 micrófono
-    [many] todo se queda en esta mac · permisos concedidos · { $count } micrófonos
-   *[other] todo se queda en esta mac · permisos concedidos · { $count } micrófonos
-}
-
-macos.status.neverempty = todavía no hay nada agregado · nada en espera
-
-macos.status.neverwaiting = todavía no hay nada agregado · { $waiting } en espera
-
-macos.status.relinkwaiting = { $count ->
-    [one] { $count } segmento en espera en esta mac. vuelve a vincular en la configuración del diario para reanudar la sincronización.
-    [many] { $count } segmentos en espera en esta mac. vuelve a vincular en la configuración del diario para reanudar la sincronización.
-   *[other] { $count } segmentos en espera en esta mac. vuelve a vincular en la configuración del diario para reanudar la sincronización.
-}
 
 macos.statushealthsummary.morewaiting = { $value0 }{ $slot0 }más en espera
 
@@ -1918,30 +1590,6 @@ macos.statushealthsummary.paused = en pausa ·{ $slot0 }{ $value0 }
 
 macos.statushealthsummary.retryingthelastupload = reintentando la última subida
 
-macos.statushealthsummary.segmentwaiting.plural = { $count ->
-    [one] { $count } segmento en espera
-    [many] { $count } segmentos en espera
-   *[other] { $count } segmentos en espera
-}
-
-macos.statushealthsummary.segmentwaitinghere.plural = { $count ->
-    [one] { $count } segmento en espera aquí
-    [many] { $count } segmentos en espera aquí
-   *[other] { $count } segmentos en espera aquí
-}
-
-macos.statushealthsummary.segmentwaitingherekeptonthismacuntilyourjourn.plural = { $count ->
-    [one] { $count } segmento en espera aquí · conservado en esta mac hasta que tu diario pueda leer ese día
-    [many] { $count } segmentos en espera aquí · conservados en esta mac hasta que tu diario pueda leer ese día
-   *[other] { $count } segmentos en espera aquí · conservados en esta mac hasta que tu diario pueda leer ese día
-}
-
-macos.statushealthsummary.segmentwaitingherenothingislostsyncresumeswhe.plural = { $count ->
-    [one] { $count } segmento en espera aquí · no se pierde nada, la sincronización se reanuda cuando vuelva
-    [many] { $count } segmentos en espera aquí · no se pierde nada, la sincronización se reanuda cuando vuelva
-   *[other] { $count } segmentos en espera aquí · no se pierde nada, la sincronización se reanuda cuando vuelva
-}
-
 macos.statushealthsummary.syncedto = sincronizado con{ $slot0 }{ $value0 }
 
 macos.statushealthsummary.syncresumesonceyourjournalcanreadthatday = la sincronización se reanuda una vez que tu diario pueda leer ese día
@@ -1949,14 +1597,6 @@ macos.statushealthsummary.syncresumesonceyourjournalcanreadthatday = la sincroni
 macos.statushealthsummary.syncresumeswhenthejournalconnectionisready = la sincronización se reanuda cuando la conexión del diario está lista
 
 macos.statushealthsummary.yourjournalisfine = tu diario está bien
-
-macos.storage.nextsave = siguiente guardado en { $minutes }:{ $seconds }
-
-macos.terminal.heldsegments = { $count ->
-    [one] no se pudo enviar { $count } segmento anterior y quedó en esta mac
-    [many] no se pudieron enviar { $count } segmentos anteriores y quedaron en esta mac
-   *[other] no se pudieron enviar { $count } segmentos anteriores y quedaron en esta mac
-}
 
 macos.terminalcontinuityplan.status = estado{ $slot0 }{ $value0 }
 
@@ -1971,12 +1611,6 @@ macos.ui.addthesolstoneextension = agrega la extensión de solstone a un navegad
 macos.ui.always = siempre
 
 macos.ui.browsers = navegadores
-
-macos.ui.cantbesent.native.plural = { $count ->
-    [one] { $count } segmento no se puede enviar
-    [many] { $count } segmentos no se pueden enviar
-   *[other] { $count } segmentos no se pueden enviar
-}
 
 macos.ui.checking = revisando
 
@@ -2170,6 +1804,8 @@ macos.uicopy.copythefulllinkfromyourchatandopenitagain = copia el enlace complet
 
 macos.uicopy.edge = Edge
 
+macos.uicopy.firefox = Firefox
+
 macos.uicopy.leftoutofscreen = { $value0 }{ $slot0 }fuera de la pantalla →
 
 macos.uicopy.microphonepermissionnotgrantedscreenandcomput = permiso del micrófono no concedido. la pantalla y el sonido de la computadora pueden ejecutarse por su cuenta.
@@ -2191,12 +1827,6 @@ macos.uicopy.screenandaudiostoppedandcouldntstartagainonth = la pantalla y el au
 macos.uicopy.screenandcomputersoundunavailablemicrophoneis = pantalla y sonido de la computadora no disponibles. el micrófono está en ejecución.
 
 macos.uicopy.solstonecantreadpageaddressesinrightnowsostay = solstone no puede leer las direcciones de las páginas en{ $slot0 }{ $value0 }{ $slot1 }en este momento, así que{ $slot2 }{ $value1 }{ $slot3 }queda fuera de lo que recibe de tu pantalla hasta que pueda.
-
-macos.uicopy.thingsneedattention.plural = { $count ->
-    [one] 1 cosa necesita atención
-    [many] { $count } cosas necesitan atención
-   *[other] { $count } cosas necesitan atención
-}
 
 macos.uicopy.thisjournallinkisntvalid = este enlace del diario no es válido.
 
@@ -2346,10 +1976,6 @@ macos.updatescopy.yourjournalwillbeunavailablewhilethejournalap = tu diario no e
 
 macos.updatestabview.unknown = desconocido
 
-macos.upload.invalidurl = URL no válida
-
-macos.upload.notconfigured = Sin configurar
-
 macos.uploadclient.cantreachyourjournalatthisaddresscheckthatits = no se puede conectar con tu diario en esta dirección. revisa que esté en ejecución y que puedas conectarte.
 
 macos.uploadclient.connectiontimedout = Se agotó el tiempo de conexión
@@ -2368,8 +1994,742 @@ macos.uploadclient.nointernetconnection = Sin conexión a internet
 
 macos.uploadclient.uploadexceedsjournallimits = la carga supera los límites del diario
 
-macos.version.journalunknown = diario desconocido
+macos.app.segmentkeptonthismac.native.plural = { $count ->
+    [one] { $count } segmento guardado en esta mac
+    [many] { $count } segmentos guardados en esta mac
+   *[other] { $count } segmentos guardados en esta mac
+}
+
+macos.statushealthsummary.segmentwaitinghere.plural = { $count ->
+    [one] { $count } segmento en espera aquí
+    [many] { $count } segmentos en espera aquí
+   *[other] { $count } segmentos en espera aquí
+}
+
+macos.statushealthsummary.segmentwaitingherekeptonthismacuntilyourjourn.plural = { $count ->
+    [one] { $count } segmento en espera aquí · conservado en esta mac hasta que tu diario pueda leer ese día
+    [many] { $count } segmentos en espera aquí · conservados en esta mac hasta que tu diario pueda leer ese día
+   *[other] { $count } segmentos en espera aquí · conservados en esta mac hasta que tu diario pueda leer ese día
+}
+
+macos.statushealthsummary.segmentwaitingherenothingislostsyncresumeswhe.plural = { $count ->
+    [one] { $count } segmento en espera aquí · no se pierde nada, la sincronización se reanuda cuando vuelva
+    [many] { $count } segmentos en espera aquí · no se pierde nada, la sincronización se reanuda cuando vuelva
+   *[other] { $count } segmentos en espera aquí · no se pierde nada, la sincronización se reanuda cuando vuelva
+}
+
+macos.statushealthsummary.segmentwaiting.plural = { $count ->
+    [one] { $count } segmento en espera
+    [many] { $count } segmentos en espera
+   *[other] { $count } segmentos en espera
+}
+
+macos.ui.cantbesent.native.plural = { $count ->
+    [one] { $count } segmento no se puede enviar
+    [many] { $count } segmentos no se pueden enviar
+   *[other] { $count } segmentos no se pueden enviar
+}
+
+macos.desktopshellmodel.minutes.plural = { $count ->
+    [one] 1 minuto
+    [many] { $display } minutos
+   *[other] { $display } minutos
+}
+
+macos.desktopshellmodel.pages.plural = { $count ->
+    [one] 1 página
+    [many] { $display } páginas
+   *[other] { $display } páginas
+}
+
+macos.desktopshellmodel.notes.plural = { $count ->
+    [one] 1 nota
+    [many] { $display } notas
+   *[other] { $display } notas
+}
+
+macos.desktopshellmodel.hoursago.plural = { $count ->
+    [one] hace 1 hora
+    [many] hace { $count } horas
+   *[other] hace { $count } horas
+}
+
+macos.pausemanager.mins.plural = { $count ->
+    [one] 1 min
+    [many] { $count } min
+   *[other] { $count } min
+}
+
+macos.screenshotcopy.screenshots.plural = { $count ->
+    [one] 1 captura de pantalla
+    [many] { $display } capturas de pantalla
+   *[other] { $display } capturas de pantalla
+}
+
+macos.uicopy.thingsneedattention.plural = { $count ->
+    [one] 1 cosa necesita atención
+    [many] { $count } cosas necesitan atención
+   *[other] { $count } cosas necesitan atención
+}
+
+macos.terminal.heldsegments = { $count ->
+    [one] no se pudo enviar { $count } segmento anterior y quedó en esta mac
+    [many] no se pudieron enviar { $count } segmentos anteriores y quedaron en esta mac
+   *[other] no se pudieron enviar { $count } segmentos anteriores y quedaron en esta mac
+}
+
+macos.audio.recovering = { $count ->
+    [one] { $names } no está llegando ahora. la app de solstone vuelve a intentarlo sola.
+    [many] { $names } no están llegando ahora. la app de solstone vuelve a intentarlo sola.
+   *[other] { $names } no están llegando ahora. la app de solstone vuelve a intentarlo sola.
+}
+
+macos.audio.recovered = { $count ->
+    [one] { $names } se desconectó antes y ya volvió. puede faltar parte de este segmento.
+    [many] { $names } se desconectaron antes y ya volvieron. puede faltar parte de este segmento.
+   *[other] { $names } se desconectaron antes y ya volvieron. puede faltar parte de este segmento.
+}
+
+macos.status.relinkwaiting = { $count ->
+    [one] { $count } segmento en espera en esta mac. vuelve a vincular en la configuración del diario para reanudar la sincronización.
+    [many] { $count } segmentos en espera en esta mac. vuelve a vincular en la configuración del diario para reanudar la sincronización.
+   *[other] { $count } segmentos en espera en esta mac. vuelve a vincular en la configuración del diario para reanudar la sincronización.
+}
+
+macos.browser.leftoutspoken = { $count ->
+    [one] { $names } queda fuera de lo que la app de solstone recibe de tu pantalla
+    [many] { $names } quedan fuera de lo que la app de solstone recibe de tu pantalla
+   *[other] { $names } quedan fuera de lo que la app de solstone recibe de tu pantalla
+}
+
+macos.source.hours = { $count ->
+    [one] 1 hora
+    [many] { $display } horas
+   *[other] { $display } horas
+}
+
+macos.pause.menuhours = en pausa, quedan { $hours } h
+
+macos.pause.menuhoursminutes = en pausa, quedan { $hours } h { $minutes } min
+
+macos.pause.menuminutes = en pausa, quedan { $minutes } min
+
+macos.pause.menuseconds = en pausa, quedan { $seconds } seg
+
+macos.pause.deckhours = { $count ->
+    [one] en pausa, queda 1 hora
+    [many] en pausa, quedan { $count } horas
+   *[other] en pausa, quedan { $count } horas
+}
+
+macos.pause.deckhoursminutes = { $count ->
+    [one] en pausa, queda 1 hora { $minutes } min
+    [many] en pausa, quedan { $count } horas { $minutes } min
+   *[other] en pausa, quedan { $count } horas { $minutes } min
+}
+
+macos.status.footergranted = { $count ->
+    [one] todo se queda en esta mac · permisos concedidos · 1 micrófono
+    [many] todo se queda en esta mac · permisos concedidos · { $count } micrófonos
+   *[other] todo se queda en esta mac · permisos concedidos · { $count } micrófonos
+}
+
+macos.status.footerattention = { $count ->
+    [one] todo se queda en esta mac · permisos necesitan atención · 1 micrófono
+    [many] todo se queda en esta mac · permisos necesitan atención · { $count } micrófonos
+   *[other] todo se queda en esta mac · permisos necesitan atención · { $count } micrófonos
+}
+
+macos.status.deliveredempty = última vez que llegó a tu diario: { $relative } · nada en espera
+
+macos.status.deliveredwaiting = última vez que llegó a tu diario: { $relative } · { $waiting } en espera
+
+macos.status.neverempty = todavía no hay nada agregado · nada en espera
+
+macos.status.neverwaiting = todavía no hay nada agregado · { $waiting } en espera
+
+macos.about.displayappname = app de solstone para macos
+
+macos.about.displayjournalname = journal
+
+macos.about.displayunknown = { $name }: versión desconocida
+
+macos.about.displayversion = { $name } { $version }
+
+macos.about.displayaged = { $line } · visto por última vez { $age }
+
+macos.accessibility.downloadrow = { $name }, { $detail }
+
+macos.accessibility.downloadaction = { $name } { $action }
+
+macos.list.andpair = { $first } y { $last }
+
+macos.list.orpair = { $first } o { $last }
+
+macos.localaccess.noreason = no se dio un motivo
+
+macos.logs.previewsubset = se muestran las { $shown } entradas más recientes de { $total }. al guardar se incluyen todas.
+
+macos.storage.nextsave = siguiente guardado en { $minutes }:{ $seconds }
+
+macos.screenshots.bringin = { $count ->
+    [one] importar 1 captura de pantalla
+    [many] importar { $count } capturas de pantalla
+   *[other] importar { $count } capturas de pantalla
+}
+
+macos.screenshots.cannotbring = { $count ->
+    [one] 1 captura de pantalla no puede entrar, así que permanece en la carpeta.
+    [many] { $count } capturas de pantalla no pueden entrar, así que permanecen en la carpeta.
+   *[other] { $count } capturas de pantalla no pueden entrar, así que permanecen en la carpeta.
+}
+
+macos.screenshots.cannotread = { $count ->
+    [one] no se pudo leer 1 captura de pantalla.
+    [many] no se pudieron leer { $count } capturas de pantalla.
+   *[other] no se pudieron leer { $count } capturas de pantalla.
+}
+
+macos.accessibility.privatewindowskept = las ventanas privadas de Safari, Chrome, Edge y Brave quedan fuera de tu diario
+
+macos.accessibility.privatewindowsnotworking = la revisión de Safari, Chrome, Edge y Brave no funciona, así que sus ventanas privadas llegan a tu diario
+
+macos.connection.samemac = conectado a tu diario en esta mac
+
+macos.connection.throughjournal = la sincronización puede conectarse a través de tu diario
+
+macos.sources.statuspaused = en pausa · { $sources }
+
+macos.sources.statuson = activado · { $sources }
+
+macos.browser.hoursago = { $count ->
+    [one] hace 1 hora
+    [many] hace { $count } horas
+   *[other] hace { $count } horas
+}
+
+macos.browser.yesterday = ayer
+
+macos.browser.held = retenido
+
+macos.desktop.shared.copy.replaceconfirmtitle.argument = ¿reemplazar "{ $selecteddevicelabel }"?
+
+macos.version.unknown = desconocido
 
 macos.version.lastknown = { $version } (última versión conocida)
 
-macos.version.unknown = desconocido
+macos.version.journalunknown = diario desconocido
+
+macos.info.nshumanreadablecopyright.mark = © 2026 { $company }. todos los derechos reservados.
+
+macos.accessibility.removeitem = quitar { $name }
+
+macos.upload.notconfigured = Sin configurar
+
+macos.upload.invalidurl = URL no válida
+
+macos.capture.alldisplays = todas las pantallas desconectadas
+
+macos.capture.directory = No se pudo crear el directorio del segmento: { $error }
+
+macos.capture.rotationtimeout = Se agotó el tiempo de rotación del segmento
+
+macos.capture.newsegment = No se pudo iniciar un nuevo segmento: { $error }
+
+macos.capture.resume = No se pudo reanudar después de { $trigger }: { $error }
+
+macos.capture.nodisplays = No hay pantallas disponibles para capturar
+
+macos.capture.notinitialized = Administrador de captura no inicializado
+
+macos.capture.screenshot = No se pudo preparar la captura de pantalla para la pantalla { $display }
+
+macos.capture.audiooutput = No se pudo crear la salida de audio
+
+macos.capture.finishedaudio = este segmento ya no recibe audio.
+
+macos.capture.filter = Falta SCContentFilter para la pantalla { $display }
+
+macos.shortcut.space = Espacio
+
+macos.shortcut.key = Tecla{ $code }
+
+macos.diagnostics.backlog = pending={ $count } · oldest_pending_folder_age_s={ $age } · preserved_failure_folders={ $preserved } (entrega desconocida)
+
+macos.capture.resumewake = que la mac saliera del reposo
+
+macos.capture.resumeunlock = desbloqueo
+
+macos.capture.resumeuser = un intento manual
+
+macos.capture.resumepausedeadline = el fin de la pausa
+
+macos.capture.resumerecovery = recuperación
+
+macos.capture.resumeprotectedvideocleared = el fin de la pausa por video protegido
+
+macos.diagnostics.unavailable = no disponible
+
+macos.shared.sa12 = { $count ->
+    [one] de otro dispositivo
+    [many] de otros { $count } dispositivos
+   *[other] de otros { $count } dispositivos
+}
+
+macos.shared.sa5 = también en
+
+macos.shared.sa3 = { $device } · { $state } · { $relative }
+
+macos.shared.sa3time = { $device } · { $relative }
+
+macos.shared.sa3state = { $device } · { $state }
+
+macos.shared.sa4 = { $detail } · { $state } · { $relative }
+
+macos.shared.sa4time = { $detail } · { $relative }
+
+macos.shared.sa4state = { $detail } · { $state }
+
+macos.shared.sa4statetime = { $state } · { $relative }
+
+macos.journalimporthost.allfiles = todos los archivos
+
+macos.desktopimportpage.moreimportssubline = guías, opciones y el historial de importación en tu diario
+
+macos.desktopimportpage.waitingforyourreview = en espera de tu revisión
+
+macos.desktopimportpage.readytoreview = lista para revisar
+
+macos.desktopimportpage.expired = vencido
+
+macos.desktopimportpage.reviewdetail = se guardó en tu diario. previsualiza y confirma para empezar.
+
+macos.desktopimportpage.reviewdetailhour = se guardó en tu diario. revisa en menos de una hora, antes de que tu diario quite la copia en espera.
+
+macos.desktopimportpage.reviewexpired = la copia en espera en tu diario venció. este dispositivo todavía guarda el archivo.
+
+macos.desktopimportpage.reviewinyourjournal = revisar en tu diario
+
+macos.desktopimportpage.sendagaintoreview = enviar de nuevo para revisar
+
+macos.desktopimportpage.waitingforreconnect = en espera de que tu diario vuelva a conectarse.
+
+macos.desktopimportpage.waitingforjournal = en espera de tu diario
+
+macos.desktopimportpage.allimporthistory = todo el historial de importación en tu diario
+
+macos.desktopimportpage.openimporttoreview = abre la importación para revisar y empezar.
+
+macos.journalimporthost.filetypefilter = tipos de archivo
+
+macos.desktopimportpage.reviewiteminyourjournal = revisar { $name } en tu diario
+
+macos.desktopimportpage.senditemagaintoreview = enviar { $name } de nuevo para revisar
+
+macos.desktopimportpage.inyourjournalrelative = en tu diario · { $relative }
+
+macos.desktopimportpage.recentrowa11y = { $name }, en tu diario, { $relative }. abrir en tu diario.
+
+macos.desktopimportpage.recentrowplaina11y = { $name }, en tu diario, { $relative }.
+
+macos.desktopimportpage.tilevalue = { $state }. { $subline }.
+
+macos.desktopimportpage.trynowitem = intentar ahora, { $name }
+
+macos.desktopimportpage.stateannouncement = { $name }, { $state }
+
+macos.desktopimportpage.tilewaiting.plural = { $count ->
+    [one] 1 en espera
+    [many] { $count } en espera
+   *[other] { $count } en espera
+}
+
+macos.desktopimportpage.tilefiles.plural = { $count ->
+    [one] 1 archivo
+    [many] { $count } archivos
+   *[other] { $count } archivos
+}
+
+macos.desktopimportpage.tileready.plural = { $count ->
+    [one] 1 lista en tu diario
+    [many] { $count } listas en tu diario
+   *[other] { $count } listas en tu diario
+}
+
+macos.desktopimportpage.tileitems.plural = { $count ->
+    [one] 1 elemento
+    [many] { $count } elementos
+   *[other] { $count } elementos
+}
+
+macos.desktopimportpage.pillready.plural = { $count ->
+    [one] 1 lista para revisar
+    [many] { $count } listas para revisar
+   *[other] { $count } listas para revisar
+}
+
+macos.desktopimportpage.statusreadyheadline.plural = { $count ->
+    [one] 1 importación lista para revisar
+    [many] { $count } importaciones listas para revisar
+   *[other] { $count } importaciones listas para revisar
+}
+
+macos.desktopshellmodel.items.plural = { $count ->
+    [one] 1 elemento
+    [many] { $display } elementos
+   *[other] { $display } elementos
+}
+
+macos.desktopimportpage.paused = en pausa
+
+macos.desktopimportpage.checkingfile = revisando el archivo
+
+macos.desktopimportpage.tileprogress = { $sent } de { $total }
+
+macos.desktopimportpage.tileprogressmore.plural = { $count ->
+    [one] { $sent } de { $total } · 1 más en espera
+    [many] { $sent } de { $total } · { $count } más en espera
+   *[other] { $sent } de { $total } · { $count } más en espera
+}
+
+macos.desktopimportpage.progressbytes = { $sent } de { $total } ({ $percent } %)
+
+macos.desktopimportpage.checkingcompletefile = revisando el archivo completo
+
+macos.desktopimportpage.pauseddetail = en pausa en { $sent } de { $total }. se reanudará desde aquí cuando sea posible.
+
+macos.desktopimportpage.pausedsubline = en pausa en { $sent } de { $total }
+
+macos.desktopimportpage.resumingfrom = reanudando desde { $sent } de { $total }
+
+macos.desktopimportpage.insufficientspace = no hay suficiente espacio para este archivo de { $total } donde está tu diario. libera espacio ahí o cancela las importaciones sin terminar y vuelve a intentarlo.
+
+macos.desktopimportpage.integritymismatch = el archivo no llegó intacto. intenta enviarlo de nuevo.
+
+macos.desktopimportpage.uploadexpired = esta importación sin terminar ya no está en espera en tu diario. vuelve a intentarlo para empezar de nuevo.
+
+macos.desktopimportpage.cancelitem = cancelar { $name }
+
+macos.folders.label = carpetas
+
+macos.folders.addfolder = agregar una carpeta
+
+macos.folders.choosefolder = elegir una carpeta
+
+macos.folders.intro = mientras esta fuente está activada, la app de solstone recibe los cambios de las carpetas que elijas y los agrega a tu diario en segmentos de cinco minutos.
+
+macos.folders.oneintro = mientras esta fuente está activada, la app de solstone recibe los cambios de { $folder } y los agrega a tu diario en segmentos de cinco minutos.
+
+macos.folders.two = { $first }, { $second }
+
+macos.folders.many = { $count ->
+    [one] 1 carpeta
+    [many] { $count } carpetas
+   *[other] { $count } carpetas
+}
+
+macos.folders.split = { $on } activadas · { $paused } en pausa
+
+macos.folders.tileprogress = { $folder } · { $done } de { $total } en tu diario
+
+macos.folders.pageprogress = { $done } de { $total } elementos en tu diario
+
+macos.folders.waiting = { $count } en espera de sincronizarse
+
+macos.folders.waitingfolder = { $folder } · { $count } en espera de sincronizarse
+
+macos.folders.unpaired = los cambios se quedan en esta mac hasta que conectes un diario.
+
+macos.folders.journalupdate = en espera de una actualización del diario. los cambios se quedan en esta mac.
+
+macos.folders.finishsetup = termina de configurar { $folder }.
+
+macos.folders.pausedfolder = pausaste la sincronización de esta carpeta. los cambios se quedan en esta mac hasta que la reanudes.
+
+macos.folders.pausedmac = los cambios se quedan en esta mac.
+
+macos.folders.off = esta carpeta está desactivada. lo que ya está en tu diario se queda.
+
+macos.folders.stays = lo que ya está en tu diario se queda si eliminas un archivo de la carpeta, pausas o desactivas esta fuente.
+
+macos.folders.otheron = de los archivos de tipos que no elegiste, incluso los de tipos no reconocidos, solo se agregan los nombres y detalles a tu diario. de los tipos que sí elegiste, también se agregan solo los nombres y detalles si los archivos son demasiado grandes o no se pueden leer.
+
+macos.folders.otheroff = solo los tipos que elijas se agregan a tu diario. si uno de esos archivos es demasiado grande o no se puede leer, solo se agregan su nombre y detalles.
+
+macos.folders.needattentionmany = { $count ->
+    [one] 1 carpeta requiere atención
+    [many] { $count } carpetas requieren atención
+   *[other] { $count } carpetas requieren atención
+}
+
+macos.folders.alreadyadded = { $folder } ya está agregada.
+
+macos.folders.openfolder = abrir { $folder }
+
+macos.folders.remove = quitar carpeta
+
+macos.folders.removeheading = ¿quitar { $folder } de la app de solstone?
+
+macos.folders.removebody = no se agregará nada más de esta carpeta a tu diario. lo que ya está en tu diario se queda y nada cambia en { $folder }.
+
+macos.folders.overlapheading = esta carpeta se superpone con { $other }.
+
+macos.folders.overlapbody = los archivos que estén en ambos lugares podrían llegar dos veces a tu diario. puedes elegir otra carpeta o usar esta de todos modos.
+
+macos.folders.overlapchoose = elegir otra carpeta
+
+macos.folders.overlapoverride = usar esta carpeta de todos modos
+
+macos.folders.overlapfact = se superpone con { $other }.
+
+macos.folders.overlapobsidian = tu bóveda de Obsidian ({ $name })
+
+macos.folders.overlapscreenshots = tu carpeta de capturas de pantalla ({ $name })
+
+macos.folders.overlapfolder = tu carpeta { $name }
+
+macos.folders.whatcomesin = qué se recibe
+
+macos.folders.kind.notes = notas
+
+macos.folders.kind.notes.desc = notas en markdown y texto. los cambios se reciben a medida que editas.
+
+macos.folders.kind.documents = documentos
+
+macos.folders.kind.documents.desc = archivos PDF y documentos de texto más largos. las revisiones se reciben después de una hora sin guardar cambios.
+
+macos.folders.kind.transcripts = transcripciones
+
+macos.folders.kind.transcripts.desc = subtítulos y transcripciones guardadas.
+
+macos.folders.kind.screenshots = capturas de pantalla
+
+macos.folders.kind.screenshots.desc = capturas de pantalla guardadas en esta carpeta.
+
+macos.folders.kind.photos = fotos
+
+macos.folders.kind.photos.desc = fotos y otras imágenes.
+
+macos.folders.kind.other = otros archivos (solo nombres y detalles)
+
+macos.folders.kind.other.desc = instaladores, audio, video y otros archivos. solo se reciben los nombres, tamaños y detalles de los archivos, nunca su contenido.
+
+macos.folders.chooseatleastone = elige al menos un tipo para agregar.
+
+macos.folders.kindsgoingforward = los cambios en estos tipos se aplican de ahora en adelante. lo que ya está en tu diario se queda.
+
+macos.folders.facetheading = faceta (opcional)
+
+macos.folders.facetnone = ninguna
+
+macos.folders.facethelpnone = elige una faceta para agregarla a los segmentos de esta carpeta.
+
+macos.folders.facethelpsetup = cada segmento de esta carpeta se agrega a { $facet }.
+
+macos.folders.facethelpactive = los segmentos nuevos de esta carpeta se agregan a { $facet }.
+
+macos.folders.facetunpaired = conecta un diario para elegir una faceta.
+
+macos.folders.facetjournalupdate = actualiza tu diario para elegir una faceta.
+
+macos.folders.facetoffline = las facetas no están disponibles mientras tu diario esté sin conexión.
+
+macos.folders.preview = vista previa
+
+macos.folders.checkingfolder = revisando esta carpeta…
+
+macos.folders.previewspan = { $count ->
+    [one] 1 elemento · del { $start } al { $end }
+    [many] { $count } elementos · del { $start } al { $end }
+   *[other] { $count } elementos · del { $start } al { $end }
+}
+
+macos.folders.previewcount = { $count ->
+    [one] 1 elemento
+    [many] { $count } elementos
+   *[other] { $count } elementos
+}
+
+macos.folders.previewzero = 0 elementos existentes seleccionados
+
+macos.folders.previewboth = { $content } · { $meta }
+
+macos.folders.previewcontentonly = { $count ->
+    [one] 1 archivo con contenido ({ $size })
+    [many] { $count } archivos con contenido ({ $size })
+   *[other] { $count } archivos con contenido ({ $size })
+}
+
+macos.folders.previewmetaonly = { $count ->
+    [one] 1 archivo más (solo detalles)
+    [many] { $count } archivos más (solo detalles)
+   *[other] { $count } archivos más (solo detalles)
+}
+
+macos.folders.estheading = trabajo estimado en tu diario
+
+macos.folders.estsegments = { $count ->
+    [one] ~1 segmento
+    [many] ~{ $count } segmentos
+   *[other] ~{ $count } segmentos
+}
+
+macos.folders.estdays = { $count ->
+    [one] 1 día
+    [many] { $count } días
+   *[other] { $count } días
+}
+
+macos.folders.estthoughts = { $count ->
+    [one] ~1 pensamiento
+    [many] ~{ $count } pensamientos
+   *[other] ~{ $count } pensamientos
+}
+
+macos.folders.estvalues = { $segments } · { $days } · { $thoughts }
+
+macos.folders.estgloss = los archivos que se modifican en un intervalo de 5 minutos comparten un segmento. los archivos de los que solo se guardan detalles no requieren pensamientos.
+
+macos.folders.estunpaired = conecta un diario para ver un estimado. puedes confirmar de todos modos y los archivos se quedarán en esta mac.
+
+macos.folders.estoffline = el estimado no está disponible mientras tu diario esté sin conexión. puedes confirmar de todos modos y los archivos se quedarán en esta mac.
+
+macos.folders.scopenote = incluye las subcarpetas. los archivos esperan a que se complete la descarga y se omiten los archivos ocultos.
+
+macos.folders.nothinguntilconfirm = no se agrega nada de esta carpeta hasta que confirmes.
+
+macos.folders.norepeat = los elementos que ya están en tu diario no se vuelven a agregar.
+
+macos.folders.bringin = { $count ->
+    [one] agregar 1 elemento
+    [many] agregar { $count } elementos
+   *[other] agregar { $count } elementos
+}
+
+macos.folders.previewfailed = no se pudo leer esta carpeta para contar lo que contiene.
+
+macos.folders.bringinolder = agregar archivos anteriores
+
+macos.folders.backfillstatus = los días más antiguos se procesan después de los recientes. sigue el progreso en la página de estado de tu diario.
+
+macos.folders.missing = { $folder } ya no está en esta mac.
+
+macos.folders.unreadable = no se puede leer { $folder }.
+
+macos.folders.accessoff = el acceso a { $folder } está desactivado para la app de solstone.
+
+macos.folders.icloudnote = los archivos guardados solo en iCloud o en otra app de almacenamiento en la nube se quedan ahí hasta que actives las descargas de la nube para esta carpeta o los abras en esta mac.
+
+macos.folders.cloud.heading.icloud = iCloud
+
+macos.folders.cloud.heading.storage = almacenamiento en la nube
+
+macos.folders.cloud.toggle.icloud = descargar de iCloud
+
+macos.folders.cloud.toggle.storage = descargar del almacenamiento en la nube
+
+macos.folders.cloud.previewoff.icloud = { $count ->
+    [one] 1 archivo más está solo en iCloud ({ $size })
+    [many] { $count } archivos más están solo en iCloud ({ $size })
+   *[other] { $count } archivos más están solo en iCloud ({ $size })
+}
+
+macos.folders.cloud.previewoff.storage = { $count ->
+    [one] 1 archivo más está solo en el almacenamiento en la nube ({ $size })
+    [many] { $count } archivos más están solo en el almacenamiento en la nube ({ $size })
+   *[other] { $count } archivos más están solo en el almacenamiento en la nube ({ $size })
+}
+
+macos.folders.cloud.previewon.icloud = { $count ->
+    [one] 1 de estos archivos se descarga primero de iCloud ({ $size })
+    [many] { $count } de estos archivos se descargan primero de iCloud ({ $size })
+   *[other] { $count } de estos archivos se descargan primero de iCloud ({ $size })
+}
+
+macos.folders.cloud.previewon.storage = { $count ->
+    [one] 1 de estos archivos se descarga primero del almacenamiento en la nube ({ $size })
+    [many] { $count } de estos archivos se descargan primero del almacenamiento en la nube ({ $size })
+   *[other] { $count } de estos archivos se descargan primero del almacenamiento en la nube ({ $size })
+}
+
+macos.folders.cloud.waitingoff.icloud = { $count ->
+    [one] 1 archivo está solo en iCloud, así que todavía no se puede agregar.
+    [many] { $count } archivos están solo en iCloud, así que todavía no se pueden agregar.
+   *[other] { $count } archivos están solo en iCloud, así que todavía no se pueden agregar.
+}
+
+macos.folders.cloud.waitingoff.storage = { $count ->
+    [one] 1 archivo está solo en el almacenamiento en la nube, así que todavía no se puede agregar.
+    [many] { $count } archivos están solo en el almacenamiento en la nube, así que todavía no se pueden agregar.
+   *[other] { $count } archivos están solo en el almacenamiento en la nube, así que todavía no se pueden agregar.
+}
+
+macos.folders.cloud.downloading.icloud = { $count ->
+    [one] 1 archivo por descargar de iCloud.
+    [many] { $count } archivos por descargar de iCloud.
+   *[other] { $count } archivos por descargar de iCloud.
+}
+
+macos.folders.cloud.downloading.storage = { $count ->
+    [one] 1 archivo por descargar del almacenamiento en la nube.
+    [many] { $count } archivos por descargar del almacenamiento en la nube.
+   *[other] { $count } archivos por descargar del almacenamiento en la nube.
+}
+
+macos.folders.cloud.hold.lowpower = { $count ->
+    [one] 1 archivo en espera de descarga. en pausa mientras el modo de bajo consumo está activado.
+    [many] { $count } archivos en espera de descarga. en pausa mientras el modo de bajo consumo está activado.
+   *[other] { $count } archivos en espera de descarga. en pausa mientras el modo de bajo consumo está activado.
+}
+
+macos.folders.cloud.hold.metered = { $count ->
+    [one] 1 archivo en espera de descarga. en pausa en conexiones de uso medido o con ahorro de datos.
+    [many] { $count } archivos en espera de descarga. en pausa en conexiones de uso medido o con ahorro de datos.
+   *[other] { $count } archivos en espera de descarga. en pausa en conexiones de uso medido o con ahorro de datos.
+}
+
+macos.folders.cloud.hold.offline = { $count ->
+    [one] 1 archivo en espera de descarga. en pausa mientras no haya conexión.
+    [many] { $count } archivos en espera de descarga. en pausa mientras no haya conexión.
+   *[other] { $count } archivos en espera de descarga. en pausa mientras no haya conexión.
+}
+
+macos.folders.cloud.hold.sleeping = { $count ->
+    [one] 1 archivo en espera de descarga. en pausa mientras esta mac está en reposo.
+    [many] { $count } archivos en espera de descarga. en pausa mientras esta mac está en reposo.
+   *[other] { $count } archivos en espera de descarga. en pausa mientras esta mac está en reposo.
+}
+
+macos.folders.cloud.offnote.icloud = el contenido de los archivos guardados solo en iCloud no se puede agregar hasta que actives esta opción o los abras en esta mac.
+
+macos.folders.cloud.offnote.storage = el contenido de los archivos guardados solo en el almacenamiento en la nube no se puede agregar hasta que actives esta opción o los abras en esta mac.
+
+macos.folders.cloud.onnote.icloud = solo se descargan archivos cuyo contenido se podría agregar. lo que coincida se agrega a tu diario y luego se quita cada copia descargada de esta mac.
+
+macos.folders.cloud.onnote.storage = solo se descargan archivos cuyo contenido se podría agregar. lo que coincida se agrega a tu diario y la copia descargada se queda en esta mac hasta que tu app de almacenamiento la libere.
+
+macos.folders.cloud.confirmtitle.icloud = ¿descargar de iCloud?
+
+macos.folders.cloud.confirmtitle.storage = ¿descargar del almacenamiento en la nube?
+
+macos.folders.cloud.confirmbody.icloud = al activar esta opción, solo se descargan archivos cuyo contenido se podría agregar. lo que coincida se agrega a tu diario y luego se quita cada copia descargada de esta mac. tus archivos se quedan en iCloud sin cambios. las descargas esperan si está activado el modo de bajo consumo, si la mac está en reposo o si la conexión es de uso medido o tiene ahorro de datos.
+
+macos.folders.cloud.confirmbody.storage = al activar esta opción, solo se descargan archivos cuyo contenido se podría agregar. lo que coincida se agrega a tu diario y la copia descargada se queda en esta mac hasta que tu app de almacenamiento la libere. tus archivos se quedan en el almacenamiento en la nube sin cambios. las descargas esperan si está activado el modo de bajo consumo, si la mac está en reposo o si la conexión es de uso medido o tiene ahorro de datos.
+
+macos.folders.cloud.confirmsize = se descargarán aproximadamente { $size }.
+
+macos.folders.cantread = { $count ->
+    [one] no se pudo leer 1 archivo.
+    [many] no se pudieron leer { $count } archivos.
+   *[other] no se pudieron leer { $count } archivos.
+}
+
+macos.folders.fallback = { $count ->
+    [one] no se pudo agregar el contenido de 1 archivo, así que solo se agregaron sus detalles.
+    [many] no se pudo agregar el contenido de { $count } archivos, así que solo se agregaron sus detalles.
+   *[other] no se pudo agregar el contenido de { $count } archivos, así que solo se agregaron sus detalles.
+}
+
+macos.folders.refused = la app de solstone no puede abrir esta carpeta. elige otra.
+
+macos.folders.refusedstorage = esa app de almacenamiento no permite que la app de solstone abra esta carpeta. elige una carpeta de esta mac.
