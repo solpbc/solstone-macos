@@ -2373,3 +2373,363 @@ macos.version.journalunknown = diario sconosciuto
 macos.version.lastknown = { $version } (ultima versione nota)
 
 macos.version.unknown = sconosciuto
+
+macos.pairingcoordinator.localnetworkaccessisoff = l'accesso alla rete locale è disattivo per l'app di solstone, che non ha potuto connettersi al tuo diario. attiva solstone in Impostazioni di Sistema › Privacy e sicurezza › Rete locale, poi riprova.
+
+macos.uicopy.firefox = Firefox
+
+macos.list.orpair = { $first } o { $last }
+
+macos.desktopimportpage.paused = in pausa
+
+macos.desktopimportpage.checkingfile = controllo del file
+
+macos.desktopimportpage.tileprogress = { $sent } su { $total }
+
+macos.desktopimportpage.tileprogressmore.plural = { $count ->
+    [one] { $sent } su { $total } · 1 ancora in attesa
+    [many] { $sent } su { $total } · { $count } ancora in attesa
+   *[other] { $sent } su { $total } · { $count } ancora in attesa
+    }
+
+macos.desktopimportpage.progressbytes = { $sent } su { $total } ({ $percent }%)
+
+macos.desktopimportpage.checkingcompletefile = controllo del file completo
+
+macos.desktopimportpage.pauseddetail = in pausa a { $sent } su { $total }. riprenderà da qui appena possibile.
+
+macos.desktopimportpage.pausedsubline = in pausa a { $sent } su { $total }
+
+macos.desktopimportpage.resumingfrom = ripresa da { $sent } su { $total }
+
+macos.desktopimportpage.insufficientspace = non c'è spazio per questo file da { $total } dove tieni il diario. libera spazio lì o annulla le importazioni incomplete, poi riprova.
+
+macos.desktopimportpage.integritymismatch = il file non è arrivato integro. prova a inviarlo di nuovo.
+
+macos.desktopimportpage.uploadexpired = questa importazione incompleta non è più in attesa nel tuo diario. riprova per ricominciare.
+
+macos.desktopimportpage.cancelitem = annulla { $name }
+
+macos.folders.label = cartelle
+
+macos.folders.addfolder = aggiungi una cartella
+
+macos.folders.choosefolder = scegli una cartella
+
+macos.folders.intro = mentre questa fonte è attiva, l'app di solstone prende le modifiche dalle cartelle che scegli e le aggiunge al tuo diario in segmenti di cinque minuti.
+
+macos.folders.oneintro = mentre è attiva, l'app di solstone prende le modifiche da { $folder } e le aggiunge al tuo diario in segmenti di cinque minuti.
+
+macos.folders.two = { $first }, { $second }
+
+macos.folders.many = { $count ->
+    [one] 1 cartella
+    [many] { $count } di cartelle
+   *[other] { $count } cartelle
+    }
+
+macos.folders.split = { $on } attive · { $paused } in pausa
+
+macos.folders.tileprogress = { $folder } · { $done } su { $total } nel tuo diario
+
+macos.folders.pageprogress = { $done } elementi su { $total } nel tuo diario
+
+macos.folders.waiting = { $count } in attesa di sincronizzazione
+
+macos.folders.waitingfolder = { $folder } · { $count } in attesa di sincronizzazione
+
+macos.folders.unpaired = le modifiche restano in attesa su questo mac finché non connetti un diario.
+
+macos.folders.journalupdate = in attesa di un aggiornamento del diario. le modifiche restano in attesa su questo mac.
+
+macos.folders.finishsetup = completa la configurazione di { $folder }.
+
+macos.folders.pausedfolder = hai messo in pausa la sincronizzazione di questa cartella. le modifiche restano in attesa su questo mac finché non riprendi.
+
+macos.folders.pausedmac = le modifiche restano in attesa su questo mac.
+
+macos.folders.off = questa cartella è disattiva. quello che è già nel tuo diario resta.
+
+macos.folders.stays = quello che è già nel tuo diario resta se elimini un file dalla cartella, metti in pausa o disattivi questa fonte.
+
+macos.folders.otheron = per i file dei tipi che non scegli, anche quelli non riconosciuti, nel tuo diario arrivano solo il nome e i dettagli. lo stesso vale per i file dei tipi scelti troppo grandi o illeggibili.
+
+macos.folders.otheroff = nel tuo diario arrivano solo i tipi che scegli. se un file è troppo grande o illeggibile, arrivano solo il nome e i dettagli.
+
+macos.folders.needattentionmany = { $count ->
+    [one] 1 cartella richiede attenzione
+    [many] { $count } di cartelle richiedono attenzione
+   *[other] { $count } cartelle richiedono attenzione
+    }
+
+macos.folders.alreadyadded = { $folder } è già tra le cartelle aggiunte.
+
+macos.folders.openfolder = apri { $folder }
+
+macos.folders.remove = rimuovi cartella
+
+macos.folders.removeheading = vuoi rimuovere { $folder } dall'app di solstone?
+
+macos.folders.removebody = da questa cartella non arriverà più niente nel tuo diario. quello che c'è già nel tuo diario resta e in { $folder } non cambia niente.
+
+macos.folders.overlapheading = questa cartella si sovrappone a { $other }.
+
+macos.folders.overlapbody = i file presenti in entrambe le cartelle potrebbero arrivare due volte nel tuo diario. scegli un'altra cartella o usa comunque questa.
+
+macos.folders.overlapchoose = scegli un'altra cartella
+
+macos.folders.overlapoverride = usa comunque questa cartella
+
+macos.folders.overlapfact = si sovrappone a { $other }.
+
+macos.folders.overlapobsidian = il tuo vault di Obsidian ({ $name })
+
+macos.folders.overlapscreenshots = la tua cartella degli screenshot ({ $name })
+
+macos.folders.overlapfolder = la tua cartella { $name }
+
+macos.folders.whatcomesin = cosa arriva
+
+macos.folders.kind.notes = note
+
+macos.folders.kind.notes.desc = note markdown e di testo. le modifiche arrivano mentre le fai.
+
+macos.folders.kind.documents = documenti
+
+macos.folders.kind.documents.desc = PDF e documenti di testo più lunghi. le revisioni arrivano dopo un'ora senza salvataggi.
+
+macos.folders.kind.transcripts = trascrizioni
+
+macos.folders.kind.transcripts.desc = sottotitoli e trascrizioni salvate.
+
+macos.folders.kind.screenshots = screenshot
+
+macos.folders.kind.screenshots.desc = screenshot salvati in questa cartella.
+
+macos.folders.kind.photos = foto
+
+macos.folders.kind.photos.desc = foto e altre immagini.
+
+macos.folders.kind.other = altri file (solo nomi e dettagli)
+
+macos.folders.kind.other.desc = programmi di installazione, audio, video e altri file. arrivano solo nomi, dimensioni e dettagli, mai il contenuto dei file.
+
+macos.folders.chooseatleastone = scegli almeno un tipo da importare.
+
+macos.folders.kindsgoingforward = le modifiche ai tipi valgono da ora in poi. quello che è già nel tuo diario resta.
+
+macos.folders.facetheading = faccetta (facoltativa)
+
+macos.folders.facetnone = nessuna
+
+macos.folders.facethelpnone = scegli una faccetta da associare ai segmenti di questa cartella.
+
+macos.folders.facethelpsetup = ogni segmento di questa cartella va in { $facet }.
+
+macos.folders.facethelpactive = i nuovi segmenti di questa cartella vanno in { $facet }.
+
+macos.folders.facetunpaired = connetti un diario per scegliere una faccetta.
+
+macos.folders.facetjournalupdate = aggiorna il tuo diario per scegliere una faccetta.
+
+macos.folders.facetoffline = faccette non disponibili mentre il tuo diario è non in linea.
+
+macos.folders.preview = anteprima
+
+macos.folders.checkingfolder = controllo della cartella…
+
+macos.folders.previewspan = { $count ->
+    [one] 1 elemento · da { $start } a { $end }
+    [many] { $count } di elementi · da { $start } a { $end }
+   *[other] { $count } elementi · da { $start } a { $end }
+    }
+
+macos.folders.previewcount = { $count ->
+    [one] 1 elemento
+    [many] { $count } di elementi
+   *[other] { $count } elementi
+    }
+
+macos.folders.previewzero = 0 elementi esistenti selezionati
+
+macos.folders.previewboth = { $content } · { $meta }
+
+macos.folders.previewcontentonly = { $count ->
+    [one] 1 file con contenuto ({ $size })
+    [many] { $count } di file con contenuto ({ $size })
+   *[other] { $count } file con contenuto ({ $size })
+    }
+
+macos.folders.previewmetaonly = { $count ->
+    [one] 1 altro file (solo dettagli)
+    [many] { $count } di altri file (solo dettagli)
+   *[other] { $count } altri file (solo dettagli)
+    }
+
+macos.folders.estheading = stima del lavoro nel tuo diario
+
+macos.folders.estsegments = { $count ->
+    [one] ~1 segmento
+    [many] ~{ $count } di segmenti
+   *[other] ~{ $count } segmenti
+    }
+
+macos.folders.estdays = { $count ->
+    [one] 1 giorno
+    [many] { $count } di giorni
+   *[other] { $count } giorni
+    }
+
+macos.folders.estthoughts = { $count ->
+    [one] ~1 ragionamento
+    [many] ~{ $count } di ragionamenti
+   *[other] ~{ $count } ragionamenti
+    }
+
+macos.folders.estvalues = { $segments } · { $days } · { $thoughts }
+
+macos.folders.estgloss = i file modificati entro 5 minuti condividono un segmento. i file di cui arrivano solo i dettagli non richiedono ragionamenti.
+
+macos.folders.estunpaired = connetti un diario per vedere una stima. puoi comunque confermare e i file resteranno in attesa su questo mac.
+
+macos.folders.estoffline = la stima non è disponibile mentre il tuo diario è non in linea. puoi comunque confermare e i file resteranno in attesa su questo mac.
+
+macos.folders.scopenote = include le sottocartelle. i download in corso aspettano di finire e i file nascosti vengono ignorati.
+
+macos.folders.nothinguntilconfirm = da questa cartella non arriva niente finché non confermi.
+
+macos.folders.norepeat = gli elementi già nel tuo diario non vengono importati di nuovo.
+
+macos.folders.bringin = { $count ->
+    [one] importa 1 elemento
+    [many] importa { $count } di elementi
+   *[other] importa { $count } elementi
+    }
+
+macos.folders.previewfailed = impossibile leggere questa cartella per contare gli elementi.
+
+macos.folders.bringinolder = importa i file meno recenti
+
+macos.folders.backfillstatus = i giorni meno recenti vengono elaborati dopo quelli recenti. segui l'avanzamento nello stato del tuo diario.
+
+macos.folders.missing = { $folder } non è più su questo mac.
+
+macos.folders.unreadable = impossibile leggere { $folder }.
+
+macos.folders.accessoff = l'accesso a { $folder } è disattivo per l'app di solstone.
+
+macos.folders.icloudnote = i file che sono solo in iCloud o in un'altra app di archiviazione cloud restano lì finché non attivi i download cloud per quella cartella o li apri su questo mac.
+
+macos.folders.cloud.heading.icloud = iCloud
+
+macos.folders.cloud.heading.storage = archivio cloud
+
+macos.folders.cloud.toggle.icloud = scarica da iCloud
+
+macos.folders.cloud.toggle.storage = scarica dall'archivio cloud
+
+macos.folders.cloud.previewoff.icloud = { $count ->
+    [one] 1 altro file è solo in iCloud ({ $size })
+    [many] { $count } di altri file sono solo in iCloud ({ $size })
+   *[other] { $count } altri file sono solo in iCloud ({ $size })
+    }
+
+macos.folders.cloud.previewoff.storage = { $count ->
+    [one] 1 altro file è solo nell'archivio cloud ({ $size })
+    [many] { $count } di altri file sono solo nell'archivio cloud ({ $size })
+   *[other] { $count } altri file sono solo nell'archivio cloud ({ $size })
+    }
+
+macos.folders.cloud.previewon.icloud = { $count ->
+    [one] 1 di questi file si scarica prima da iCloud ({ $size })
+    [many] prima si scaricano { $count } di questi file da iCloud ({ $size })
+   *[other] prima si scaricano { $count } di questi file da iCloud ({ $size })
+    }
+
+macos.folders.cloud.previewon.storage = { $count ->
+    [one] 1 di questi file si scarica prima dall'archivio cloud ({ $size })
+    [many] prima si scaricano { $count } di questi file dall'archivio cloud ({ $size })
+   *[other] prima si scaricano { $count } di questi file dall'archivio cloud ({ $size })
+    }
+
+macos.folders.cloud.waitingoff.icloud = { $count ->
+    [one] 1 file è solo in iCloud e non può ancora arrivare.
+    [many] { $count } di file sono solo in iCloud e non possono ancora arrivare.
+   *[other] { $count } file sono solo in iCloud e non possono ancora arrivare.
+    }
+
+macos.folders.cloud.waitingoff.storage = { $count ->
+    [one] 1 file è solo nell'archivio cloud e non può ancora arrivare.
+    [many] { $count } di file sono solo nell'archivio cloud e non possono ancora arrivare.
+   *[other] { $count } file sono solo nell'archivio cloud e non possono ancora arrivare.
+    }
+
+macos.folders.cloud.downloading.icloud = { $count ->
+    [one] 1 file da scaricare da iCloud.
+    [many] { $count } di file da scaricare da iCloud.
+   *[other] { $count } file da scaricare da iCloud.
+    }
+
+macos.folders.cloud.downloading.storage = { $count ->
+    [one] 1 file da scaricare dall'archivio cloud.
+    [many] { $count } di file da scaricare dall'archivio cloud.
+   *[other] { $count } file da scaricare dall'archivio cloud.
+    }
+
+macos.folders.cloud.hold.lowpower = { $count ->
+    [one] 1 file da scaricare. in pausa mentre il risparmio energetico è attivo.
+    [many] { $count } di file da scaricare. in pausa mentre il risparmio energetico è attivo.
+   *[other] { $count } file da scaricare. in pausa mentre il risparmio energetico è attivo.
+    }
+
+macos.folders.cloud.hold.metered = { $count ->
+    [one] 1 file da scaricare. in pausa su una connessione a consumo o a basso consumo di dati.
+    [many] { $count } di file da scaricare. in pausa su una connessione a consumo o a basso consumo di dati.
+   *[other] { $count } file da scaricare. in pausa su una connessione a consumo o a basso consumo di dati.
+    }
+
+macos.folders.cloud.hold.offline = { $count ->
+    [one] 1 file da scaricare. in pausa finché sei non in linea.
+    [many] { $count } di file da scaricare. in pausa finché sei non in linea.
+   *[other] { $count } file da scaricare. in pausa finché sei non in linea.
+    }
+
+macos.folders.cloud.hold.sleeping = { $count ->
+    [one] 1 file da scaricare. in pausa mentre questo mac è in sospensione.
+    [many] { $count } di file da scaricare. in pausa mentre questo mac è in sospensione.
+   *[other] { $count } file da scaricare. in pausa mentre questo mac è in sospensione.
+    }
+
+macos.folders.cloud.offnote.icloud = il contenuto dei file che sono solo in iCloud non può arrivare finché non attivi questa opzione o li apri su questo mac.
+
+macos.folders.cloud.offnote.storage = il contenuto dei file che sono solo nell'archivio cloud non può arrivare finché non attivi questa opzione o li apri su questo mac.
+
+macos.folders.cloud.onnote.icloud = vengono scaricati solo i file il cui contenuto potrebbe essere importato. quelli che corrispondono alle tue scelte vanno nel tuo diario e ogni copia scaricata viene poi rimossa da questo mac.
+
+macos.folders.cloud.onnote.storage = vengono scaricati solo i file il cui contenuto potrebbe essere importato. quelli che corrispondono alle tue scelte vanno nel tuo diario e la copia scaricata resta su questo mac finché l'app di archiviazione non libera lo spazio.
+
+macos.folders.cloud.confirmtitle.icloud = vuoi scaricare da iCloud?
+
+macos.folders.cloud.confirmtitle.storage = vuoi scaricare dall'archivio cloud?
+
+macos.folders.cloud.confirmbody.icloud = se attivi questa opzione, vengono scaricati solo i file il cui contenuto potrebbe essere importato. quelli che corrispondono alle tue scelte vanno nel tuo diario e ogni copia scaricata viene poi rimossa da questo mac. i tuoi file restano invariati in iCloud. i download restano in attesa con il risparmio energetico attivo, in sospensione o con una connessione a consumo o a basso consumo di dati.
+
+macos.folders.cloud.confirmbody.storage = se attivi questa opzione, vengono scaricati solo i file il cui contenuto potrebbe essere importato. quelli che corrispondono alle tue scelte vanno nel tuo diario e la copia scaricata resta su questo mac finché l'app di archiviazione non libera lo spazio. i tuoi file restano invariati nell'archivio cloud. i download restano in attesa con il risparmio energetico attivo, in sospensione o con una connessione a consumo o a basso consumo di dati.
+
+macos.folders.cloud.confirmsize = circa { $size } da scaricare.
+
+macos.folders.cantread = { $count ->
+    [one] impossibile leggere 1 file.
+    [many] impossibile leggere { $count } di file.
+   *[other] impossibile leggere { $count } file.
+    }
+
+macos.folders.fallback = { $count ->
+    [one] impossibile aggiungere il contenuto di 1 file. sono arrivati solo i suoi dettagli.
+    [many] impossibile aggiungere il contenuto di { $count } di file. sono arrivati solo i loro dettagli.
+   *[other] impossibile aggiungere il contenuto di { $count } file. sono arrivati solo i loro dettagli.
+    }
+
+macos.folders.refused = l'app di solstone non può aprire questa cartella. scegline un'altra.
+
+macos.folders.refusedstorage = l'app di archiviazione non consente all'app di solstone di aprire questa cartella. scegli una cartella su questo mac.
