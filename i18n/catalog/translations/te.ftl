@@ -4,13 +4,13 @@ macos.about.bysolpbc.mark = { $company } ద్వారా
 
 macos.about.copied = కాపీ అయింది
 
-macos.about.displayaged = { $line } · చివరిసారి కనిపించింది { $age }
+macos.about.displayaged = { $line } · చివరిసారి కనిపించిన సమయం: { $age }
 
 macos.about.displayappname = solstone macos యాప్
 
 macos.about.displayjournalname = journal
 
-macos.about.displayunknown = { $name } తెలియదు
+macos.about.displayunknown = { $name }: వెర్షన్ తెలియదు
 
 macos.about.displayversion = { $name } { $version }
 
@@ -28,7 +28,7 @@ macos.accessibility.downloadrow = { $name }, { $detail }
 
 macos.accessibility.privatewindowskept = Safari, Chrome, Edge మరియు Brave లోని ప్రైవేట్ విండోలు మీ జర్నల్‌లోకి రావు
 
-macos.accessibility.privatewindowsnotworking = Safari, Chrome, Edge మరియు Brave సరిచూపు పని చేయడం లేదు, కాబట్టి వాటి ప్రైవేట్ విండోలు మీ జర్నల్‌కు చేరుతున్నాయి
+macos.accessibility.privatewindowsnotworking = Safari, Chrome, Edge, Braveలో తనిఖీ పనిచేయడం లేదు. అందువల్ల వాటిలోని ప్రైవేట్ విండోలు మీ జర్నల్‌లోకి చేరుతున్నాయి
 
 macos.accessibility.removeitem = { $name } తీసివేయండి
 
@@ -36,13 +36,13 @@ macos.app.allgoodonsyncedto = అంతా బాగుంది · ఆన్, �
 
 macos.app.cantreachyourjournalrightnow = ఇప్పుడు మీ జర్నల్‌తో కనెక్ట్ కాలేదు
 
-macos.app.cantsyncovertheinternetyet = ఇంటర్నెట్ ద్వారా ఇంకా సింక్ కాలేదు
+macos.app.cantsyncovertheinternetyet = ఇంటర్నెట్ సింక్ ఇంకా సాధ్యం కాదు
 
-macos.app.catchingupofsegments = తాజా చేస్తోంది · { $checked } / { $total } సెగ్మెంట్‌లు
+macos.app.catchingupofsegments = సింక్ అవుతోంది · { $total } సెగ్మెంట్‌లలో { $checked }
 
-macos.app.catchingupretryinganupload = తాజా చేస్తోంది · అప్‌లోడ్‌ను మళ్ళీ ప్రయత్నిస్తోంది
+macos.app.catchingupretryinganupload = సింక్ అవుతోంది · ఓ అప్‌లోడ్‌ను మళ్ళీ ప్రయత్నిస్తోంది
 
-macos.app.catchingupsendingthelatest = తాజా చేస్తోంది · తాజాదాన్ని పంపుతోంది
+macos.app.catchingupsendingthelatest = సింక్ అవుతోంది · తాజావి పంపుతోంది
 
 macos.app.connectionunavailable = కనెక్షన్ అందుబాటులో లేదు
 
@@ -58,21 +58,21 @@ macos.app.finishsettingupinthejournalapp = జర్నల్ యాప్‌ల
 
 macos.app.firstlastrepeat = { $value } · మొదటి { $value2 } · చివరి { $value3 } · రిపీట్ { $value4 }
 
-macos.app.hago = { $value }h క్రితం
+macos.app.hago = { $value } గం క్రితం
 
 macos.app.invalidjournaladdress = చెల్లని జర్నల్ చిరునామా
 
-macos.app.journalappbuildistoooldfor = డిస్క్‌పై జర్నల్ కనుగోలుకు జర్నల్ యాప్ బిల్డ్ మరీ పాతది
+macos.app.journalappbuildistoooldfor = డిస్క్‌లో జర్నల్‌ను కనుగొనడానికి జర్నల్ యాప్ చాలా పాతది
 
 macos.app.journalconnectionerror = జర్నల్ కనెక్షన్ లోపం
 
 macos.app.journalhealthyonthismac = ఈ mac‌లో జర్నల్ సరిగా ఉంది
 
-macos.app.mago = { $value }m క్రితం
+macos.app.mago = { $value } ని క్రితం
 
 macos.app.minago.native = { $value0 }{ $slot0 }ని క్రితం
 
-macos.app.noacquireravailable = అక్వయిరర్ అందుబాటులో లేదు
+macos.app.noacquireravailable = జర్నల్ యాప్‌ను పొందలేకపోయింది.
 
 macos.app.nothingtoaddyet = ఇంకా చేర్చడానికి ఏమీ లేదు
 
@@ -88,7 +88,7 @@ macos.app.pairedbutthismaccouldntread = పెయిర్ అయింది, �
 
 macos.app.pairinglinkismalformed = పెయిరింగ్ లింక్ ఆకృతి తప్పు
 
-macos.app.pairingwasrevokedpairagaintoreconnect = పెయిరింగ్ రివోక్ చేయబడింది. మళ్ళీ కనెక్ట్ అవ్వడానికి మళ్ళీ పెయిరింగ్ చేయండి.
+macos.app.pairingwasrevokedpairagaintoreconnect = పెయిరింగ్ రివోక్ అయింది. కనెక్షన్ కోసం మళ్ళీ పెయిరింగ్ చేయండి.
 
 macos.app.ready = { $value }: సిద్ధంగా ఉంది
 
@@ -115,9 +115,9 @@ macos.app.setupvalue = { $brandnames } సిద్ధంగా ఉంది
 
 macos.app.solstoneispaused = solstone పాజ్ అయి ఉంది
 
-macos.app.solstonejournallinkneedsattention = solstone · జర్నల్ లింక్‌కు శ్రద్ధ కావాలి
+macos.app.solstonejournallinkneedsattention = solstone · జర్నల్ లింక్‌ను చూడాలి
 
-macos.app.synccheckcomplete = సింక్ సరిచూపు పూర్తయింది
+macos.app.synccheckcomplete = సింక్ తనిఖీ పూర్తయింది
 
 macos.app.synchasntcheckedyet = సింక్ ఇంకా సరిచూడలేదు
 
@@ -127,7 +127,7 @@ macos.app.syncingtoyourjournal2 = మీ జర్నల్‌కు సిం�
 
 macos.app.syncpaused = సింక్ పాజ్ అయి ఉంది
 
-macos.app.thispairinglinkcontainsanaddressthat = ఈ పెయిరింగ్ లింక్‌లో డైరెక్ట్ పెయిరింగ్‌కు పనికిరాని చిరునామా ఉంది. మీ జర్నల్ నుండి తాజా లింక్ తీసుకుని మళ్ళీ ప్రయత్నించండి.
+macos.app.thispairinglinkcontainsanaddressthat = ఈ పెయిరింగ్ లింక్‌లోని చిరునామాతో డైరెక్ట్ పెయిరింగ్ చేయలేరు. మీ జర్నల్ నుంచి కొత్త లింక్ తీసుకుని మళ్ళీ ప్రయత్నించండి.
 
 macos.app.waitingforaconnection = కనెక్షన్ కోసం వేచి ఉంది
 
@@ -153,7 +153,7 @@ macos.appplacementrepair.openapplications = Applications తెరవండి
 
 macos.appplacementrepair.solstonecouldntmoveitself = solstone తనను తాను తరలించలేకపోయింది
 
-macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstone తర్వాతి లాంచ్‌లో మళ్ళీ దొరకకపోయే లొకేషన్ నుండి నడుస్తోంది, కాబట్టి macOS దాని స్క్రీన్ రికార్డింగ్ అనుమతిని గుర్తుంచుకోకపోవచ్చు. solstone‌ను నమ్మకమైన చోటు అయిన Applications‌లో ఇన్‌స్టాల్ చేయండి, అప్పుడు అది మళ్ళీ తెరుచుకుంటుంది.
+macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstone ఇప్పుడు ఉన్న చోటు నుంచి నడుస్తోంది. తర్వాత తెరిచినప్పుడు ఆ చోటు దొరకకపోతే, macOS స్క్రీన్ రికార్డింగ్ అనుమతిని గుర్తుంచుకోకపోవచ్చు. solstone‌ను Applications ఫోల్డర్‌లో ఇన్‌స్టాల్ చేయండి. అది నమ్మకమైన చోటు. యాప్ మళ్ళీ తెరుచుకుంటుంది.
 
 macos.audio.recovered = { $count ->
     [one] { $names } ముందు తెగిపోయి తిరిగి వచ్చింది. ఈ సెగ్మెంట్‌లో కొంత భాగం లేకపోవచ్చు.
@@ -187,31 +187,31 @@ macos.capture.directory = సెగ్మెంట్ డైరెక్టర�
 
 macos.capture.filter = స్క్రీన్ { $display } కోసం SCContentFilter లేదు
 
-macos.capture.finishedaudio = ఈ సెగ్మెంట్ ఆడియో స్వీకరించడం పూర్తి చేసింది.
+macos.capture.finishedaudio = ఈ సెగ్మెంట్ ఇక ఆడియోను స్వీకరించదు.
 
-macos.capture.newsegment = కొత్త సెగ్మెంట్‌ను స్టార్ట్ చేయలేకపోయింది: { $error }
+macos.capture.newsegment = కొత్త సెగ్మెంట్‌ను ప్రారంభించలేకపోయింది: { $error }
 
-macos.capture.nodisplays = క్యాప్చర్ కోసం స్క్రీన్‌లు అందుబాటులో లేవు
+macos.capture.nodisplays = రికార్డింగ్ కోసం స్క్రీన్‌లు అందుబాటులో లేవు
 
-macos.capture.notinitialized = క్యాప్చర్ మేనేజర్ ఇనిషియలైజ్ కాలేదు
+macos.capture.notinitialized = రికార్డింగ్ మేనేజర్ సిద్ధంగా లేదు
 
 macos.capture.resume = { $trigger } తర్వాత కొనసాగించలేకపోయింది: { $error }
 
-macos.capture.resumepausedeadline = pauseDeadline
+macos.capture.resumepausedeadline = పాజ్ గడువు ముగిసిన
 
-macos.capture.resumeprotectedvideocleared = protectedVideoCleared
+macos.capture.resumeprotectedvideocleared = పాజ్‌కు కారణమైన రక్షిత వీడియో ముగిసిన
 
 macos.capture.resumerecovery = రికవరీ
 
 macos.capture.resumeunlock = అన్‌లాక్
 
-macos.capture.resumeuser = మీరు
+macos.capture.resumeuser = మీరు మళ్ళీ ప్రారంభించడానికి ప్రయత్నించిన
 
-macos.capture.resumewake = మేల్కొలుపు
+macos.capture.resumewake = mac నిద్ర స్థితి నుంచి మేల్కొన్న
 
 macos.capture.rotationtimeout = సెగ్మెంట్ రొటేషన్ గడువు అయింది
 
-macos.capture.screenshot = స్క్రీన్ { $display } కోసం స్క్రీన్‌షాట్ క్యాప్చరర్‌ను సృష్టించలేకపోయింది
+macos.capture.screenshot = స్క్రీన్ { $display } కోసం స్క్రీన్‌షాట్ తీసే భాగాన్ని సిద్ధం చేయలేకపోయింది
 
 macos.connection.samemac = ఈ mac‌లో మీ జర్నల్‌కు కనెక్ట్ అయి ఉంది
 
@@ -221,7 +221,7 @@ macos.copy.accessibilitycaution = డయాగ్నస్టిక్స్ క
 
 macos.copy.accessibilityexplanation = మైక్రోఫోన్
 
-macos.copy.addto = { $browser } కోసం చేర్చండి
+macos.copy.addto = బ్రౌజర్‌కు చేర్చండి: { $browser }
 
 macos.copy.audiosourcemicrophone = ఒక మైక్రోఫోన్
 
@@ -231,7 +231,7 @@ macos.copy.connectednowlastpage = ఇప్పుడు కనెక్ట్ �
 
 macos.copy.connectedto = { $mark } తో కనెక్ట్ అయి ఉంది
 
-macos.copy.couldntopenthestorepagein = స్టోర్ పేజీని తెరవలేకపోయింది: { $browser }.
+macos.copy.couldntopenthestorepagein = స్టోర్ పేజీ తెరవలేకపోయింది (బ్రౌజర్: { $browser }).
 
 macos.copy.couldntrepair = బాగుచేయలేకపోయింది: { $reason }
 
@@ -273,13 +273,13 @@ macos.copy.journalmarkconfirmsubtext = మీ జర్నల్ తన నె�
 
 macos.copy.journalmarkheld = మీ జర్నల్ మార్క్‌ను మీరు నిర్ధారించేందుకు వేచి ఉంది
 
-macos.copy.journalmarkheldcaption = మీరు చేసే వరకు వేచి ఉన్నది ఏదీ మీ జర్నల్‌లోకి వెళ్లదు.
+macos.copy.journalmarkheldcaption = మార్క్ నిర్ధారించే వరకు వేచి ఉన్నదేదీ మీ జర్నల్‌కు చేరదు.
 
 macos.copy.journalmarkmismatchbody = మైక్రోఫోన్ ఆన్ చేయండి
 
-macos.copy.journalmarkmismatchfreshlink = తాజా లింక్ తీసుకోండి
+macos.copy.journalmarkmismatchfreshlink = కొత్త లింక్ తీసుకోండి
 
-macos.copy.journalmarkmismatchsupport = ఈమెయిల్ support@solstone.app
+macos.copy.journalmarkmismatchsupport = ఈమెయిల్ పంపండి: support@solstone.app
 
 macos.copy.journalmarkmismatchtitle = మీరు ఆన్ చేసే వరకు మైక్రోఫోన్ ఆఫ్‌లోనే ఉంటుంది. మీరు ఆన్ చేసేది మీ జర్నల్‌లోకి వెళ్తుంది.
 
@@ -305,7 +305,7 @@ macos.copy.menubara11yerror = solstone · లోపం
 
 macos.copy.menubara11yjournalsetupneeded = solstone · జర్నల్ సెటప్ కావాలి
 
-macos.copy.menubara11yneedsattention = solstone · శ్రద్ధ కావాలి
+macos.copy.menubara11yneedsattention = solstone · చూడాలి
 
 macos.copy.menubara11yobservingconnected = solstone · ఆన్, కనెక్ట్ అయి ఉంది
 
@@ -331,7 +331,7 @@ macos.copy.menubarlocalonlysetupjournal = ఆన్ · మీ జర్నల్
 
 macos.copy.menubarnosourceopensettings = అనుమతి కోసం వేచి ఉంది · అనుమతులు తెరవండి →
 
-macos.copy.menubarobservationwedgeopensettings = శ్రద్ధ కావాలి · సెట్టింగ్‌లు తెరవండి →
+macos.copy.menubarobservationwedgeopensettings = చూడాలి · సెట్టింగ్‌లు తెరవండి →
 
 macos.copy.menubarobservingconnected = ఆన్, కనెక్ట్ అయి ఉంది
 
@@ -349,7 +349,7 @@ macos.copy.microphoneinputschanged = ఈ ఇంటర్‌ఫేస్ ఇన�
 
 macos.copy.microphonelayoutunavailable = ఈ ఇంటర్‌ఫేస్ ఇన్‌పుట్‌లు చదవలేకపోతున్నాయి.
 
-macos.copy.microphonemodehelp = bluetooth హెడ్‌సెట్ మైక్రోఫోన్ తెరిచి ఉన్నప్పుడు అధ్వాన్నంగా వినిపిస్తుంది, కాబట్టి డిఫాల్ట్‌గా అది మరొక యాప్, ఉదాహరణకు కాల్ యాప్, దాన్ని ఇప్పటికే వాడుతున్నప్పుడు మాత్రమే మీ జర్నల్‌లోకి వెళ్తుంది.
+macos.copy.microphonemodehelp = bluetooth హెడ్‌సెట్ మైక్రోఫోన్ ఆన్‌లో ఉంటే ఆడియో నాణ్యత తగ్గుతుంది. డిఫాల్ట్‌గా, కాల్ యాప్ లాంటి మరో యాప్ ఆ హెడ్‌సెట్‌ను అప్పటికే వాడుతున్నప్పుడు మాత్రమే దాని ఆడియో మీ జర్నల్‌లోకి వెళ్తుంది.
 
 macos.copy.microphonemodewheninuse = మరొక యాప్ దాన్ని వాడుతున్నప్పుడు
 
@@ -365,13 +365,13 @@ macos.copy.microphonesemptyopensound = సౌండ్ సెట్టింగ�
 
 macos.copy.microphonesemptytitle = మైక్రోఫోన్‌లు అందుబాటులో లేవు
 
-macos.copy.microphoneslistcaption = ఆన్‌లో ఉన్న ప్రతి మైక్రోఫోన్ మీ జర్నల్‌లోకి వెళ్తుంది.
+macos.copy.microphoneslistcaption = ఆన్‌లో ఉన్న ప్రతి మైక్రోఫోన్ ఆడియో మీ జర్నల్‌కు చేరుతుంది.
 
 macos.copy.on = ఆన్ · { $host }
 
 macos.copy.pairingdisconnectconfirm = ఈ mac‌ను మీ జర్నల్ నుండి డిస్‌కనెక్ట్ చేయాలా? మీ జర్నల్ అంతా ఉంచుకుంటుంది. మీరు ఎప్పుడైనా మళ్ళీ పెయిరింగ్ చేయవచ్చు.
 
-macos.copy.pairingnotentitledrecovery = మీ జర్నల్ పెయిర్ అయింది, కానీ అది చెల్లించే ప్లాన్‌లో లేదు, కాబట్టి ఇంటర్నెట్ ద్వారా సింక్ కాలేదు. ప్లాన్ లేకుండా, మీ జర్నల్ కనెక్ట్ అవ్వగలిగే ప్రతిసారీ, మీరు ఇంకా నేరుగా కనెక్ట్ అవ్వవచ్చు.
+macos.copy.pairingnotentitledrecovery = మీ జర్నల్ పెయిర్ అయింది. చెల్లింపు ప్లాన్ లేకపోవడంతో ఇంటర్నెట్ ద్వారా సింక్ చేయడం సాధ్యం కాదు. మీ జర్నల్ అందుబాటులో ఉన్నప్పుడు ప్లాన్ లేకుండానే నేరుగా కనెక్ట్ అవ్వవచ్చు.
 
 macos.copy.pairingsavefailed = పెయిరింగ్ పని చేసింది, కానీ ఈ mac దాన్ని సేవ్ చేయలేకపోయింది. మళ్ళీ ప్రయత్నించండి.
 
@@ -393,9 +393,9 @@ macos.copy.samemachinelinkunfinished = లింక్ పూర్తి కా
 
 macos.copy.samemachinelinkunreachable = ఈ mac‌లో మీ జర్నల్‌తో కనెక్ట్ కాలేదు. జర్నల్ యాప్ తెరిచి ఉందని చూసుకోండి, ఆపై మళ్ళీ ప్రయత్నించండి.
 
-macos.copy.screenintakecouldnotstart = ఒక స్క్రీన్ స్టార్ట్ కాలేకపోయింది. సెట్టింగ్‌లు తెరవండి.
+macos.copy.screenintakecouldnotstart = స్క్రీన్ డేటా స్వీకరణ మొదలవలేదు. సెట్టింగ్‌లు తెరవండి.
 
-macos.copy.screenintakestopped = ఒక స్క్రీన్ రావడం లేదు. సెట్టింగ్‌లు తెరవండి.
+macos.copy.screenintakestopped = స్క్రీన్ నుంచి డేటా రావడం లేదు. సెట్టింగ్‌లు తెరవండి.
 
 macos.copy.settingsattentionjournal = జర్నల్ సెటప్ కావాలి
 
@@ -405,7 +405,7 @@ macos.copy.settingsattentionprivatewindows = Safari, Chrome, Edge మరియ�
 
 macos.copy.settingsattentionupdateavailable = అప్‌డేట్ అందుబాటులో ఉంది
 
-macos.copy.settingsattentionupdatecheckfailed = అప్‌డేట్ సరిచూపు విఫలమైంది
+macos.copy.settingsattentionupdatecheckfailed = అప్‌డేట్‌లు సరిచూడలేకపోయింది
 
 macos.copy.settingsdiagnosticsappversion = యాప్ వెర్షన్
 
@@ -427,9 +427,9 @@ macos.copy.settingsdiagnosticsnoconnection = ఇంకా కనెక్షన�
 
 macos.copy.settingsdiagnosticsnolinkrefusals = ఏదీ తిరస్కరించబడలేదు, ఏదీ ముందే ఆగలేదు
 
-macos.copy.settingsdiagnosticsnorecentcodes = ఇటీవలి స్టేట్ కోడ్‌లు లేవు
+macos.copy.settingsdiagnosticsnorecentcodes = ఇటీవలి స్థితి కోడ్‌లు లేవు
 
-macos.copy.settingsdiagnosticsrecentstatecodes = ఇటీవలి స్టేట్ కోడ్‌లు
+macos.copy.settingsdiagnosticsrecentstatecodes = ఇటీవలి స్థితి కోడ్‌లు
 
 macos.copy.settingsdiagnosticsshow = డయాగ్నస్టిక్స్ చూపండి
 
@@ -449,11 +449,11 @@ macos.copy.settingslogexportempty = గత 24 గంటల్లో లాగ్
 
 macos.copy.settingslogexportfailed = ఇటీవలి లాగ్‌లు చదవలేకపోయాయి
 
-macos.copy.settingslogexportintro = ఈ mac‌లోని solstone లాగ్‌లలో గత 24 గంటల వరకు చదవండి. కావాలంటే ఒక కాపీ సేవ్ చేయండి.
+macos.copy.settingslogexportintro = ఈ mac‌లో గత 24 గంటల వరకు ఉన్న solstone లాగ్‌లను చదవండి. కావాలంటే కాపీ సేవ్ చేయండి.
 
 macos.copy.settingslogexportpartial = కొన్ని లాగ్‌లు చదవలేకపోయాయి
 
-macos.copy.settingslogexportpreviewsubset = కొత్తవి %d / %d ఎంట్రీలు చూపిస్తోంది. సేవ్ చేస్తే అన్నీ రాస్తుంది.
+macos.copy.settingslogexportpreviewsubset = చూపిస్తున్న ఇటీవలి నమోదులు: %d / %d. సేవ్ చేస్తే అన్నీ ఉంటాయి.
 
 macos.copy.settingslogexportworking = ఇటీవలి లాగ్‌లు చదువుతోంది…
 
@@ -471,21 +471,21 @@ macos.copy.settingsobservationerror = ఏదో పని చేయడం లే
 
 macos.copy.settingsobservationnojournal = ఆన్ · జర్నల్ లేదు
 
-macos.copy.settingsobservationnotreaching = ఆన్ · మీ జర్నల్‌తో కనెక్ట్ కావడం లేదు
+macos.copy.settingsobservationnotreaching = ఆన్ · మీ జర్నల్‌కు కనెక్ట్ కావడం లేదు
 
-macos.copy.settingsobservationobserving = ఆన్ · మీ జర్నల్‌తో కనెక్ట్ అవుతోంది
+macos.copy.settingsobservationobserving = ఆన్ · మీ జర్నల్‌కు కనెక్ట్ అయి ఉంది
 
-macos.copy.settingsobservationprotectedvideo = రక్షిత వీడియో కోసం పాజ్ అయి ఉంది
+macos.copy.settingsobservationprotectedvideo = రక్షిత వీడియో వల్ల పాజ్ అయి ఉంది
 
 macos.copy.settingsobservationsavedlocally = ఆన్ · ఈ mac‌లో సేవ్ అయింది, ఇప్పుడు మీ జర్నల్‌కు చేరడం లేదు
 
 macos.copy.settingspermissionscheckstatus = స్థితి సరిచూడండి →
 
-macos.copy.settingspermissionsenablemicrophone = మైక్రోఫోన్ ఎనేబుల్ చేయండి
+macos.copy.settingspermissionsenablemicrophone = మైక్రోఫోన్ ఆన్ చేయండి
 
-macos.copy.settingspermissionsenablescreenrecording = స్క్రీన్ రికార్డింగ్ ఎనేబుల్ చేయండి →
+macos.copy.settingspermissionsenablescreenrecording = స్క్రీన్ రికార్డింగ్ ఆన్ చేయండి →
 
-macos.copy.settingspermissionslivenotrunning = అనుమతి ఉంది, ఇప్పుడు ఆన్ లేదు
+macos.copy.settingspermissionslivenotrunning = అనుమతి ఉంది, ప్రస్తుతం ఆఫ్
 
 macos.copy.settingspermissionsliveoffhint = మూలాల్లో ఆఫ్ చేయబడింది.
 
@@ -507,7 +507,7 @@ macos.copy.settingspermissionsscreenexplainer = మీరు పంచుకు�
 
 macos.copy.settingspermissionsscreenrecordingbreadcrumb = System Settings › Privacy & Security › Screen & System Audio Recording
 
-macos.copy.settingspermissionsscreenrecordingresethint = solstone ఇప్పటికే Applications‌లో ఉన్నా Screen & System Audio Recording‌లో కనిపించకపోతే, పాత solstone ఎంట్రీని తీసివేసి స్క్రీన్ రికార్డింగ్‌ను మళ్ళీ ఎనేబుల్ చేయండి.
+macos.copy.settingspermissionsscreenrecordingresethint = solstone Applications‌లో ఉండి "Screen & System Audio Recording"లో కనిపించకపోతే, పాత solstone నమోదులు తీసివేయండి. స్క్రీన్ రికార్డింగ్ ఆన్ చేయడానికి మళ్ళీ ప్రయత్నించండి.
 
 macos.copy.settingspermissionsscreenreopen = ఇప్పటికే ఆన్ చేశారా? solstone‌ను మళ్ళీ తెరవండి
 
@@ -547,13 +547,13 @@ macos.copy.settingssetupsolappready = Applications‌లో
 
 macos.copy.settingssetupverdictready = మీ సెటప్ సిద్ధంగా ఉంది
 
-macos.copy.settingssetupverdictunavailable = కొన్ని సెటప్ సరిచూపులు అందుబాటులో లేవు
+macos.copy.settingssetupverdictunavailable = కొన్ని సెటప్ తనిఖీలు అందుబాటులో లేవు
 
 macos.copy.settingstryagaininflight = మళ్ళీ ప్రయత్నిస్తోంది…
 
 macos.copy.setupacknowledgementfailed = మీ జర్నల్‌కు జవాబు రాలేదు. మళ్ళీ ప్రయత్నించండి.
 
-macos.copy.setupconnectedexplanation = ఈ mac‌లోని solstone యాప్, మీ జర్నల్ కనెక్ట్ అయి ఉన్నాయి. మీరు ఆన్ చేసేది మీ జర్నల్‌లోకి వెళుతుంది.
+macos.copy.setupconnectedexplanation = ఈ mac‌లోని solstone యాప్, మీ జర్నల్‌తో కనెక్ట్ అయి ఉంది. మీరు ఆన్ చేసేది మీ జర్నల్‌లోకి వెళ్తుంది.
 
 macos.copy.setupconnectjournalchoice = ఇప్పటికే మీ దగ్గర ఉన్న జర్నల్‌తో కనెక్ట్ అవ్వండి
 
@@ -585,7 +585,7 @@ macos.copy.setupopenthejournalapptocontinue = కొనసాగించడా�
 
 macos.copy.setupscreenandcomputersound = స్క్రీన్, కంప్యూటర్ ధ్వని
 
-macos.copy.setupscreenexplainer = మీ స్క్రీన్, దాని కంప్యూటర్ ధ్వని మీ జర్నల్‌లోకి వెళుతాయి, మీరు వాడే యాప్‌లతో, వాటి విండో టైటిల్‌లతో. మీరు ఆన్ చేసే వరకు అవి ఆఫ్‌లో ఉంటాయి.
+macos.copy.setupscreenexplainer = మీ స్క్రీన్, కంప్యూటర్ ధ్వని, మీరు వాడే యాప్‌లు, వాటి విండో టైటిళ్లు మీ జర్నల్‌లోకి వెళ్తాయి. మీరు ఆన్ చేసే వరకు అవి ఆఫ్‌లో ఉంటాయి.
 
 macos.copy.setupscreenheadline = మీ స్క్రీన్‌ను, కంప్యూటర్ ధ్వనిని పంచుకోండి
 
@@ -605,7 +605,7 @@ macos.copy.setupturnonscreen = స్క్రీన్‌ను, కంప్�
 
 macos.copy.setupwelcomeheadline = solstone‌కు స్వాగతం.
 
-macos.copy.shortcuterrorcmdorctrl = మరో కీతో command లేదా control వాడండి.
+macos.copy.shortcuterrorcmdorctrl = మరో కీతో Command లేదా Control వాడండి.
 
 macos.copy.shortcuterrorconflict = ఈ షార్ట్‌కట్‌ను macos వాడుతోంది. మరొకటి ఎంచుకోండి.
 
@@ -615,7 +615,7 @@ macos.copy.shortcutmenurecovery = షార్ట్‌కట్ అందుబ
 
 macos.copy.shortcutpermissionnote = అదనపు macos అనుమతి అవసరం లేదు.
 
-macos.copy.shortcutpress = ఒక షార్ట్‌కట్ నొక్కండి
+macos.copy.shortcutpress = షార్ట్‌కట్ కీలు నొక్కండి
 
 macos.copy.shortcutsectiondescription = ఏ యాప్‌లోనైనా పాజ్ చేయండి లేదా కొనసాగించండి
 
@@ -623,13 +623,13 @@ macos.copy.shortcutsectiontitle = కీబోర్డ్ షార్ట్‌
 
 macos.copy.shortcutset = షార్ట్‌కట్ సెట్ చేయండి
 
-macos.copy.sourcesbrowsercannotstart = బ్రౌజర్ పేజీలు ఇప్పుడు స్టార్ట్ అవ్వలేవు.
+macos.copy.sourcesbrowsercannotstart = ప్రస్తుతం బ్రౌజర్ పేజీలను స్వీకరించడం మొదలుపెట్టడం సాధ్యం కాదు.
 
 macos.copy.sourcesbrowserdeliveryfailed = ఈ mac‌లో ఉంచబడింది, ఇప్పుడు మీ జర్నల్‌కు చేరడం లేదు
 
-macos.copy.sourcesbrowserdiscardfailed = వదలడం పూర్తి చేయలేకపోయింది. మిగిలినది ఇంకా ఈ mac‌లోనే ఉంది.
+macos.copy.sourcesbrowserdiscardfailed = విస్మరించడం పూర్తికాలేదు. మిగిలినది ఇంకా ఈ mac‌లోనే ఉంది.
 
-macos.copy.sourcesbrowserdraining = బ్రౌజర్ పేజీలు ఆఫ్. మీ బ్రౌజర్‌ల నుండి కొత్తది ఏదీ స్వీకరించబడదు. వాటిని ఆఫ్ చేయడం ఈ mac‌లో ఇప్పటికే ఉంచినదాన్ని అడ్డుకోదు.
+macos.copy.sourcesbrowserdraining = బ్రౌజర్ పేజీలు ఆఫ్‌లో ఉన్నాయి. మీ బ్రౌజర్‌ల నుంచి కొత్తదేదీ స్వీకరించబడదు. ఈ mac‌లో ఇప్పటికే ఉంచినది ఇంకా పంపవచ్చు.
 
 macos.copy.sourcesbrowserfull = మీ బ్రౌజర్‌ల నుండి మీరు పంచుకున్నదానికి ఈ mac‌లో చోటు నిండింది.
 
@@ -647,7 +647,7 @@ macos.copy.sourcesbrowserneedsextupdate = ఎక్స్‌టెన్షన�
 
 macos.copy.sourcesbrowsernewerextension = బ్రౌజర్‌లోని solstone ఎక్స్‌టెన్షన్‌కు కొత్త solstone యాప్ కావాలి. అప్‌డేట్‌ల కింద చూడండి.
 
-macos.copy.sourcesbrowserpaused = solstone ఎక్స్‌టెన్షన్ కొనసాగేలా సెట్ చేసి ఉంటే తప్ప, solstone యాప్‌లో మిగతాదానితో పాటు పాజ్ అయి ఉంది. పాజ్ చేయడం ఇప్పటికే స్వీకరించినదాన్ని అడ్డుకోదు.
+macos.copy.sourcesbrowserpaused = solstone ఎక్స్‌టెన్షన్ కొనసాగేలా సెట్ చేసి ఉంటే తప్ప, solstone యాప్‌లోని మిగతా వాటితో పాటు ఇది పాజ్ అవుతుంది. ఇప్పటికే స్వీకరించినది ఇంకా పంపవచ్చు.
 
 macos.copy.sourcesbrowserregistrationbroken = మీ బ్రౌజర్‌లు ఈ mac‌లోని solstone యాప్‌ను కనుగొనలేవు.
 
@@ -677,7 +677,7 @@ macos.copy.sourcesnone2 = రెండు మూలాలూ ఆఫ్
 
 macos.copy.sourcesnonegranted = మీరు ఆన్ చేసినదానికి ఇంకా అనుమతి లేదు
 
-macos.copy.sourcesnonereason = మీరు ఒకదాన్ని మళ్ళీ ఆన్ చేసే వరకు కొత్తది ఏదీ స్వీకరించబడదు. మూలాలను ఆఫ్ చేయడం ఈ mac‌లో ఇప్పటికే ఉంచినదాన్ని అడ్డుకోదు.
+macos.copy.sourcesnonereason = మీరు ఓ మూలాన్ని మళ్ళీ ఆన్ చేసే వరకు కొత్తదేదీ స్వీకరించబడదు. ఈ mac‌లో ఇప్పటికే ఉంచినది ఇంకా పంపవచ్చు.
 
 macos.copy.sourcesnonereason2 = మీరు ఒకదాన్ని మళ్ళీ ఆన్ చేసే వరకు మీ జర్నల్‌లోకి ఏదీ వెళ్లదు.
 
@@ -685,13 +685,13 @@ macos.copy.sourcesopenaction = మూలాలు తెరవండి →
 
 macos.copy.sourcesrestart = ఇప్పుడు రీస్టార్ట్ చేయండి
 
-macos.copy.sourcesrestartready = అనుమతి ఉంది. మీ స్క్రీన్‌లో ఉన్నది మీ జర్నల్‌లోకి వెళ్లాలంటే solstone రీస్టార్ట్ కావాలి.
+macos.copy.sourcesrestartready = అనుమతి ఉంది. స్క్రీన్ డేటా మీ జర్నల్‌కు చేరాలంటే solstone రీస్టార్ట్ కావాలి.
 
-macos.copy.sourcesscreendenied = స్క్రీన్ అనుమతి ఇవ్వలేదు. మైక్రోఫోన్ ఒంటరిగా నడవగలదు.
+macos.copy.sourcesscreendenied = స్క్రీన్‌కు అనుమతి లేదు. మైక్రోఫోన్ ఒక్కటే పనిచేయగలదు.
 
-macos.copy.sourcessegmentsexplainer = మీరు ఇక్కడ ఆన్ చేసే స్క్రీన్‌లు, ఆడియో ఐదు నిమిషాల సెగ్మెంట్‌లుగా మీ జర్నల్‌లోకి వెళుతాయి. మీ జర్నల్ అందినట్లు నిర్ధారించే వరకు అవి ఈ mac‌లో వేచి ఉంటాయి. డిఫాల్ట్‌గా, నిర్ధారించిన లోకల్ కాపీ తీసివేయబడుతుంది.
+macos.copy.sourcessegmentsexplainer = మీరు ఇక్కడ ఆన్ చేసిన స్క్రీన్ డేటా, ఆడియో ఐదు నిమిషాల సెగ్మెంట్‌లుగా మీ జర్నల్‌లోకి వెళ్తాయి. అవి అందాయని మీ జర్నల్ నిర్ధారించే వరకు అవి ఈ mac‌లోనే ఉంటాయి. డిఫాల్ట్‌గా, అందినట్లు నిర్ధారించిన లోకల్ కాపీ తీసివేయబడుతుంది.
 
-macos.copy.sourcesunavailable = మీరు ఆన్ చేసిన మూలం స్టార్ట్ కాలేదు
+macos.copy.sourcesunavailable = మీరు ఆన్ చేసిన మూలం ప్రారంభం కాలేదు
 
 macos.copy.sourcesunavailablereason = పరికరం మరో యాప్ వాడుతూ ఉండవచ్చు, లేదా అన్‌ప్లగ్ అయి ఉండవచ్చు.
 
@@ -713,15 +713,15 @@ macos.copy.tried = { $last } ప్రయత్నించింది
 
 macos.copy.triedand = { $value } మరియు { $last } ప్రయత్నించింది
 
-macos.copy.yourjournalendedrequestsearlylast.native = మీ జర్నల్{ $slot0 }{ $value0 }{ $slot1 }అభ్యర్థనలను ముందే ముగించింది · చివరి{ $slot2 }{ $value1 }
+macos.copy.yourjournalendedrequestsearlylast.native = మీ జర్నల్{ $slot0 }{ $value0 }{ $slot1 }అభ్యర్థనలను ముందే ముగించింది · చివరిసారి:{ $slot2 }{ $value1 }
 
-macos.copy.yourjournalturnedawayrequestsatits.native = మీ జర్నల్{ $slot0 }{ $value0 }{ $slot1 }అభ్యర్థనలను తన పరిమితి వద్ద తిరస్కరించింది · చివరి{ $slot2 }{ $value1 }
+macos.copy.yourjournalturnedawayrequestsatits.native = మీ జర్నల్ తన పరిమితికి చేరి{ $slot0 }{ $value0 }{ $slot1 }అభ్యర్థనలను తిరస్కరించింది · చివరిసారి:{ $slot2 }{ $value1 }
 
 macos.desktop.shared.about.opensourcelocalfirst = ఓపెన్ సోర్స్, లోకల్ ఫస్ట్.
 
-macos.desktop.shared.about.pendingsettingstab = journal
+macos.desktop.shared.about.pendingsettingstab = జర్నల్
 
-macos.desktop.shared.about.setupwelcomebody1 = solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది, మరియు అంతా మీ జర్నల్‌లోకి వెళుతుంది.
+macos.desktop.shared.about.setupwelcomebody1 = solstone యాప్ మీరు దానితో పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.
 
 macos.desktop.shared.about.textcontent = కాపీ చేయండి
 
@@ -763,7 +763,7 @@ macos.desktop.shared.copy.journalmarkconfirmbutton = అవును, ఇది 
 
 macos.desktop.shared.copy.journalmarkconfirmquestion = ఇది మీ జర్నల్‌తో సరిపోతుందా?
 
-macos.desktop.shared.copy.journalmarkmismatchbutton = అది సరిపోదు
+macos.desktop.shared.copy.journalmarkmismatchbutton = అది సరిపోలడం లేదు
 
 macos.desktop.shared.copy.journalmarkunverifiedcancelbutton = పెయిరింగ్ రద్దు చేయండి
 
@@ -773,7 +773,7 @@ macos.desktop.shared.copy.journalmarkunverifiedtitle = ధృవీకరిం�
 
 macos.desktop.shared.copy.keepboth = రెండూ ఉంచండి
 
-macos.desktop.shared.copy.listunavailablebody = మీ జర్నల్‌లోని పరికరాలను లోడ్ చేయలేకపోయింది. మీ జర్నల్ కనెక్ట్ అవ్వగలిగినప్పుడు మళ్ళీ ప్రయత్నించండి.
+macos.desktop.shared.copy.listunavailablebody = మీ జర్నల్‌లోని పరికరాలను లోడ్ చేయలేకపోయింది. జర్నల్‌కు కనెక్ట్ చేయగలిగినప్పుడు మళ్ళీ ప్రయత్నించండి.
 
 macos.desktop.shared.copy.listunavailabletitle = పరికరాలు అందుబాటులో లేవు
 
@@ -781,7 +781,7 @@ macos.desktop.shared.copy.menubarbrowsersnoneconnected = బ్రౌజర్�
 
 macos.desktop.shared.copy.menubarbrowsersoff = బ్రౌజర్‌లు · ఆఫ్
 
-macos.desktop.shared.copy.offlinebody = పంపడానికి వేచి ఉన్నది ఈ పరికరంలోనే ఉంటుంది. మీ జర్నల్ కనెక్ట్ అవ్వగలిగినప్పుడు మళ్ళీ ప్రయత్నించండి.
+macos.desktop.shared.copy.offlinebody = పంపడానికి వేచి ఉన్నది ఈ పరికరంలోనే ఉంటుంది. మీ జర్నల్‌కు కనెక్ట్ చేయగలిగినప్పుడు మళ్ళీ ప్రయత్నించండి.
 
 macos.desktop.shared.copy.pickerempty = పెయిర్ అయిన ఇతర పరికరాలు లేవు
 
@@ -803,7 +803,7 @@ macos.desktop.shared.copy.settingslogexportsave = కాపీని సేవ�
 
 macos.desktop.shared.copy.settingslogexporttitle = ఇటీవలి లాగ్‌లు
 
-macos.desktop.shared.copy.settingstabattentiona11y = శ్రద్ధ కావాలి
+macos.desktop.shared.copy.settingstabattentiona11y = చూడాలి
 
 macos.desktop.shared.copy.settingstabupdatesdonea11y = solstone తాజాగా ఉంది
 
@@ -2124,7 +2124,7 @@ macos.uicopy.brave = Brave
 
 macos.uicopy.cantfindthesolstoneapp = solstone యాప్ కనబడలేదు
 
-macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = Safari, Chrome, Edge మరియు Brave లో సరిచూస్తుంది. Firefox, ఇతర బ్రౌజర్‌లు, వీటి బీటా మరియు ప్రివ్యూ వెర్షన్‌లు, Safari నుండి Dock కు చేర్చిన వెబ్ యాప్‌లు సరిచూడబడవు; ఒకదాన్ని బయట ఉంచాలంటే, దాన్ని మినహాయించిన యాప్‌లకు చేర్చండి. మీరు ట్యాబ్‌లు లేదా పేజీలు మార్చినప్పుడు, solstone యాప్ సరిచూసేంతవరకు ఒక క్షణం మీ స్క్రీన్‌ను స్వీకరించడం ఆపుతుంది, మీరు మినహాయించిన పేజీ అయితే కొన్ని సెకన్లు. Chrome, Edge లేదా Brave విండో రెండు పేజీలను పక్కపక్కన చూపించినప్పుడు, solstone ఏ వెబ్‌సైట్‌లు చూపిస్తోందో చెప్పలేదు, కాబట్టి ఒక క్షణం తర్వాత విండో మళ్ళీ ఒక పేజీ చూపించే వరకు ఆ బ్రౌజర్ solstone యాప్ మీ స్క్రీన్ నుండి స్వీకరించేదాని నుండి బయట ఉంటుంది. మరో వెబ్‌సైట్ పేజీ లోపల చూపించిన వెబ్‌సైట్ గుర్తించబడదు. Chrome, Edge లేదా Brave సైడ్ ప్యానెల్ లేదా సైడ్‌బార్‌లో తెరిచిన వెబ్‌సైట్ కూడా అలాగే. మినహాయించిన వెబ్‌సైట్ ట్యాబ్ టైటిల్ బ్రౌజర్ ట్యాబ్ బార్‌లో ఇంకా కనబడవచ్చు. కుదించిన బ్రౌజర్ విండో చిత్రం Dock లో ఇంకా కనబడవచ్చు. విండో టైటిల్ మారకుండా మారే పేజీ, లేదా అర సెకను కంటే తక్కువ తెరిచిన పేజీ, తప్పిపోవచ్చు, Chrome, Edge లేదా Brave లో దాని చిత్రం స్క్రీన్‌పై ఉండి, మీరు దాన్ని వదిలిన తర్వాత కొన్ని సెకన్లు మీ జర్నల్‌లోకి వెళ్ళవచ్చు. solstone ఎక్స్‌టెన్షన్ కూడా ఈ జాబితాను వాడుతుంది: Safari లో, ఇక్కడ ఈ యాప్‌తో వస్తుంది, ఇతర బ్రౌజర్‌లలో వెర్షన్ 0.5.0 నుండి. మీరు ఎక్స్‌టెన్షన్‌లో మినహాయించిన వెబ్‌సైట్ ఇక్కడ కనబడుతుంది, అక్కడ మినహాయించడం ఆపినది ఈ జాబితా నుండి పోతుంది, కాబట్టి దాన్ని చూపించే Safari, Chrome, Edge మరియు Brave విండోలు మళ్ళీ మీ జర్నల్‌లోకి వెళ్తాయి, మీ స్క్రీన్‌లో మరియు కార్యకలాపంలో. పాత ఎక్స్‌టెన్షన్‌తో, సైట్‌ను ఎక్స్‌టెన్షన్‌లో కూడా మినహాయించండి. ఏ వెబ్‌సైట్ అయినా మినహాయించబడి ఉన్నప్పుడు, Safari నుండి Picture in Picture, మరియు macOS సొంత ప్లేయర్ వాడే ఇతర యాప్‌ల నుండి, solstone యాప్ మీ స్క్రీన్ నుండి స్వీకరించేదాని నుండి బయట ఉంటుంది. Chrome, Edge లేదా Brave నుండి Picture in Picture ఆ బ్రౌజర్ విండోగా లెక్క. అది మీరు మినహాయించిన వెబ్‌సైట్ నుండి ఏదైనా చూపించినప్పుడు, ఆ బ్రౌజర్ solstone యాప్ మీ స్క్రీన్ నుండి స్వీకరించేదాని నుండి బయట ఉంటుంది.
+macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = Safari, Chrome, Edge, Braveలో solstone సరిచూస్తుంది. Firefox, Firefox Betaలో 162 వెర్షన్ నుంచి సరిచూస్తుంది. పాత Firefox వెర్షన్‌లు, Firefox Developer Edition, Nightly, Zen లేదా LibreWolf వంటి Firefox ఆధారిత బ్రౌజర్‌లు, ఇతర బ్రౌజర్‌లు, Chrome, Edge, Brave బీటా లేదా ప్రివ్యూ వెర్షన్‌లు, Safari నుంచి Dockకు చేర్చిన వెబ్ యాప్‌లు తనిఖీ పరిధిలోకి రావు. వాటిలో దేన్నైనా మినహాయించాలంటే మినహాయించిన యాప్‌ల జాబితాలో చేర్చండి. మీరు ట్యాబ్ లేదా పేజీ మార్చినప్పుడు, solstone యాప్ తనిఖీ చేస్తున్నంతసేపు మీ స్క్రీన్ నుంచి డేటా తీసుకోవడం కొద్దిసేపు ఆపుతుంది. మీరు మినహాయించిన పేజీ అయితే కొన్ని సెకన్లు ఆపుతుంది. Chrome, Edge, Brave లేదా Firefox విండో రెండు పేజీలను పక్కపక్కన చూపిస్తే, అవి ఏ వెబ్‌సైట్‌లోనివో solstone గుర్తించలేదు. కొద్దిసేపటి తర్వాత ఆ బ్రౌజర్ నుంచి స్క్రీన్ డేటా తీసుకోవడం ఆగుతుంది. ఆ విండో మళ్ళీ ఒకే పేజీ చూపించే వరకు అదే స్థితి కొనసాగుతుంది. Firefox ప్రధాన మెనూ, Firefox ప్యానెల్, ట్యాబ్ ప్రివ్యూ, Library లేదా AI చాట్‌బాట్ సైడ్‌బార్ తెరిచి ఉన్నప్పుడూ ఆ బ్రౌజర్ నుంచి స్క్రీన్ డేటా స్వీకరించబడదు. ఒక వెబ్‌సైట్ పేజీలో కనిపించే మరో వెబ్‌సైట్‌ను గుర్తించలేదు. Chrome, Edge, Brave సైడ్ ప్యానెల్ లేదా సైడ్‌బార్‌లో తెరిచిన సైట్, Firefox ఎక్స్‌టెన్షన్ సైడ్‌బార్‌లో తెరిచిన సైట్ కూడా గుర్తించబడవు. మీరు మినహాయించిన సైట్ ట్యాబ్ టైటిల్ బ్రౌజర్ ట్యాబ్ బార్‌లో ఇంకా కనిపించవచ్చు. చిన్నదిగా చేసి Dockలో ఉంచిన బ్రౌజర్ విండో చిత్రం కూడా కనిపించవచ్చు. విండో టైటిల్ మారకుండా మారిన పేజీ లేదా అర సెకను కంటే తక్కువసేపు తెరిచిన పేజీ తనిఖీలో కనిపించకపోవచ్చు. Chrome, Edge లేదా Braveలో ఆ పేజీ నుంచి బయటకు వచ్చాక కూడా కొన్ని సెకన్ల పాటు దాని చిత్రం స్క్రీన్‌పై ఉండి మీ జర్నల్‌లోకి వెళ్ళవచ్చు. solstone ఎక్స్‌టెన్షన్ కూడా ఈ జాబితాను వాడుతుంది. Safariలో అది ఈ యాప్‌తో వస్తుంది. ఇతర బ్రౌజర్‌లలో 0.5.0 వెర్షన్ నుంచి ఈ జాబితాను వాడుతుంది. ఎక్స్‌టెన్షన్‌లో మీరు మినహాయించిన సైట్ ఇక్కడ కనిపిస్తుంది. అక్కడ మినహాయింపు తీసేస్తే అది ఈ జాబితా నుంచి పోతుంది. ఆ సైట్‌ను చూపించే Safari, Chrome, Edge, Brave, Firefox విండోలు స్క్రీన్ డేటా, స్క్రీన్ కార్యకలాపం ద్వారా మళ్ళీ మీ జర్నల్‌లోకి వెళ్తాయి. పాత ఎక్స్‌టెన్షన్ వాడుతుంటే దానిలోనూ సైట్‌ను మినహాయించండి. ఏదైనా వెబ్‌సైట్ మినహాయించి ఉంటే, Safari లేదా macOS సొంత ప్లేయర్ వాడే యాప్‌ల Picture in Picture డేటాను solstone యాప్ మీ స్క్రీన్ నుంచి స్వీకరించదు. Chrome, Edge లేదా Braveలో Picture in Picture ఆ బ్రౌజర్ విండోగానే లెక్క. మీరు మినహాయించిన సైట్ నుంచి అది ఏదైనా చూపిస్తున్నంతసేపూ ఆ బ్రౌజర్ నుంచి స్క్రీన్ డేటా స్వీకరించబడదు. Firefoxలో Picture in Picture తెరిచి ఉంటే, అది ఏది చూపించినా Firefox నుంచి స్క్రీన్ డేటా స్వీకరించబడదు.
 
 macos.uicopy.checkingfor = సరిచూస్తోంది{ $slot0 }{ $value0 }…
 
@@ -2165,15 +2165,15 @@ macos.uicopy.thingsneedattention.plural = { $count ->
 
 macos.uicopy.thisjournallinkisntvalid = ఈ జర్నల్ లింక్ చెల్లదు.
 
-macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = సరిచూడటానికి, solstone ప్రతి Safari, Chrome, Edge మరియు Brave విండో చూపించే పేజీ చిరునామాను{ $slot0 }{ $value0 }తో చదువుతుంది, ఈ mac లోని ఈ జాబితాతో పోల్చుతుంది. మీరు బ్రౌజర్ చిరునామాలు ఆఫ్ చేస్తే తప్ప, చిరునామా కార్యకలాపంలోకి వెళ్తుంది.
+macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = తనిఖీ కోసం solstone{ $slot0 }{ $value0 } సాయంతో ప్రతి Safari, Chrome, Edge, Brave, Firefox విండో చూపించే పేజీ చిరునామాను చదువుతుంది. ఈ mac‌లోని జాబితాతో దాన్ని పోల్చుతుంది. మీరు బ్రౌజర్ చిరునామాలను ఆఫ్ చేయకపోతే ఆ చిరునామా స్క్రీన్ కార్యకలాపంలోకి చేరుతుంది. Firefoxలో ఈ చిరునామాలను చదివితే Firefox సొంత యాక్సెసిబిలిటీ సదుపాయం ఆన్ అవుతుంది. అది కొంచెం ఎక్కువ మెమరీ వాడుతుంది. మీరు Firefox నుంచి బయటకు వచ్చే వరకు ఆన్‌లో ఉంటుంది.
 
-macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = వెబ్‌సైట్‌లను మినహాయించడానికి solstone కు{ $slot0 }{ $value0 } కావాలి, ప్రతి Safari, Chrome, Edge మరియు Brave విండో ఏ వెబ్‌సైట్ చూపిస్తుందో చదవడానికి. అనుమతించాక, మీరు మినహాయించిన వెబ్‌సైట్‌లు తప్ప, కార్యకలాపం బ్రౌజర్ చిరునామాలను కూడా మీ జర్నల్‌కు చేరుస్తుంది. కార్యకలాపం కింద చిరునామాలు ఆఫ్ చేయవచ్చు.
+macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = వెబ్‌సైట్‌లను మినహాయించడానికి solstoneకు ఇది కావాలి:{ $slot0 }{ $value0 }. దాని ద్వారా ప్రతి Safari, Chrome, Edge, Brave, Firefox విండో ఏ వెబ్‌సైట్ చూపిస్తోందో చదవగలదు. మీరు అనుమతి ఇచ్చాక, మినహాయించిన సైట్‌ల చిరునామాలు తప్ప మిగతా బ్రౌజర్ చిరునామాలు స్క్రీన్ కార్యకలాపం ద్వారా మీ జర్నల్‌కు చేరతాయి. స్క్రీన్ కార్యకలాపం సెట్టింగ్‌లో చిరునామాలను ఆఫ్ చేయవచ్చు.
 
 macos.uicopy.turnedoffinsafari = Safari లో ఆఫ్ చేయబడింది
 
 macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = అనుమతించే వరకు, ఈ వెబ్‌సైట్‌లు మీ జర్నల్ నుండి బయట ఉంచబడవు.
 
-macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = మీ స్క్రీన్‌పై ఏ Safari, Chrome, Edge లేదా Brave విండో‌లోనైనా, ఇతర విండోల వెనుక ఉన్నదానిలో కూడా, మీరు మినహాయించిన వెబ్‌సైట్ కనబడుతున్నంతవరకు, ఆ బ్రౌజర్ solstone యాప్ మీ స్క్రీన్ నుండి స్వీకరించేదాని నుండి బయట ఉంటుంది, వెబ్‌సైట్ టైటిల్ మరియు చిరునామా కార్యకలాపం నుండి బయట ఉంటాయి. మీ స్క్రీన్ మిగతా భాగం మీ జర్నల్‌లోకి వెళ్తూనే ఉంటుంది. bank.com ను మినహాయిస్తే login.bank.com కూడా మినహాయించబడుతుంది.
+macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = మీరు మినహాయించిన వెబ్‌సైట్ Safari, Chrome, Edge, Brave లేదా Firefox విండోలో కనిపిస్తున్నంతసేపు solstone యాప్ ఆ బ్రౌజర్ నుంచి స్క్రీన్ డేటా స్వీకరించదు. Firefoxలో ఇది 162 వెర్షన్ నుంచి వర్తిస్తుంది. ఆ విండో ఇతర విండోల వెనుక ఉన్నా ఇదే వర్తిస్తుంది. వెబ్‌సైట్ టైటిల్, చిరునామా స్క్రీన్ కార్యకలాపంలో చేరవు. మీ స్క్రీన్‌లో మిగతాది మీ జర్నల్‌లోకి వెళ్తూనే ఉంటుంది. bank.comను మినహాయిస్తే login.bank.com కూడా మినహాయించబడుతుంది.
 
 macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = { $slot0 }{ $value0 }తో, కార్యకలాపం బ్రౌజర్ చిరునామాలను మీ జర్నల్‌కు చేర్చగలదు, స్క్రీన్ రికార్డింగ్ అందుబాటులో లేనప్పుడు విండో టైటిల్‌లు కూడా. మీరు మినహాయించిన వెబ్‌సైట్‌ల కోసం బ్రౌజర్‌లను సరిచూడటం అదే యాక్సెస్‌ను వాడుతుంది, ఈ సెట్టింగ్ ఆన్‌లో ఉన్నా ఆఫ్‌లో ఉన్నా.
 
