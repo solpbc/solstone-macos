@@ -853,7 +853,7 @@ macos.desktop.shared.copy.tryagain = మళ్ళీ ప్రయత్నిం
 
 macos.desktop.shared.settings.add = చేర్చండి
 
-macos.desktop.shared.settings.alignitems =start
+macos.desktop.shared.settings.alignitems = ప్రారంభించండి
 
 macos.desktop.shared.settings.excludedapps = మినహాయించబడిన యాప్‌లు
 
@@ -875,7 +875,7 @@ macos.desktop.shared.setup.cancel = రద్దు చేయండి
 
 macos.desktop.shared.setup.pair = పెయిరింగ్ చేయండి
 
-macos.desktop.shared.setup.startatlogin = లాగిన్‌లో స్టార్ట్ చేయండి
+macos.desktop.shared.setup.startatlogin = లాగిన్‌లో ప్రారంభించండి
 
 macos.desktop.shared.setup.wizardpausefailure = పాజ్ చేయండి
 
@@ -889,7 +889,7 @@ macos.desktop.shared.updates.checknow = ఇప్పుడు సరిచూడ
 
 macos.desktop.shared.updates.dismiss = వదిలివేయండి
 
-macos.desktop.shared.updates.download = డౌన్‌లోడ్
+macos.desktop.shared.updates.download = డౌన్‌లోడ్ చేయండి
 
 macos.desktop.shared.updates.downloadupdatesinthebackground = అప్‌డేట్‌లను బ్యాక్‌గ్రౌండ్‌లో డౌన్‌లోడ్ చేయండి
 
@@ -907,7 +907,7 @@ macos.desktop.shared.updates.textcontent = పూర్తి నోట్‌ల
 
 macos.desktop.shared.updates.whatsnew = కొత్తవి ఏమిటి
 
-macos.desktopactivitysource.activitycouldntbesavedcheckfreespaceonthismac = స్క్రీన్ కార్యకలాపం సేవ్ కాలేదు. ఈ mac‌లో ఖాళీ చోటు సరిచూడండి.
+macos.desktopactivitysource.activitycouldntbesavedcheckfreespaceonthismac = స్క్రీన్ కార్యకలాపం సేవ్ కాలేదు. ఈ mac‌లో ఖాళీ స్థలం సరిచూడండి.
 
 macos.desktopactivitysource.activityisoff = స్క్రీన్ కార్యకలాపం ఆఫ్
 
@@ -919,7 +919,7 @@ macos.desktopglance.connected = కనెక్ట్ అయి ఉంది ·{
 
 macos.desktopglance.connectedallcaughtup = కనెక్ట్ అయి ఉంది · తాజాగా ఉంది
 
-macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = మీరు ఇక్కడ ఎంచుకునే లేదా ఈ విండోపై డ్రాప్ చేసే ఏ ఫైల్‌నైనా చేరుస్తుంది. అది ఏమిటో మీ జర్నల్ తేల్చుతుంది.
+macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = మీరు ఇక్కడ ఎంచుకునే లేదా ఈ విండోపైకి లాగి వదిలే ఏ ఫైల్‌నైనా చేరుస్తుంది. అది ఏ రకం ఫైలో మీ జర్నల్ గుర్తిస్తుంది.
 
 macos.desktopimportpage.allimporthistory = మీ జర్నల్‌లో ఇంపోర్ట్ చరిత్ర అంతా
 
@@ -935,13 +935,13 @@ macos.desktopimportpage.files = ఫైల్‌లు
 
 macos.desktopimportpage.import = ఇంపోర్ట్
 
-macos.desktopimportpage.importsneedyou = ఇంపోర్ట్‌లకు మీరు కావాలి
+macos.desktopimportpage.importsneedyou = ఇంపోర్ట్‌లకు మీ శ్రద్ధ అవసరం
 
 macos.desktopimportpage.importswaitonthisdeviceuntilyouconnectajourna = మీరు ఒక జర్నల్‌ను కనెక్ట్ చేసే వరకు ఇంపోర్ట్‌లు ఈ పరికరంలో వేచి ఉంటాయి.
 
 macos.desktopimportpage.importswaituntilyouconfirmyourjournalsmark = మీరు మీ జర్నల్ మార్క్‌ను నిర్ధారించే వరకు ఇంపోర్ట్‌లు వేచి ఉంటాయి.
 
-macos.desktopimportpage.importswaituntilyourjournalisupdated = మీ జర్నల్ అప్‌డేట్ అయే వరకు ఇంపోర్ట్‌లు వేచి ఉంటాయి.
+macos.desktopimportpage.importswaituntilyourjournalisupdated = మీ జర్నల్ అప్‌డేట్ అయ్యే వరకు ఇంపోర్ట్‌లు వేచి ఉంటాయి.
 
 macos.desktopimportpage.inyourjournal = మీ జర్నల్‌లో.
 
@@ -953,7 +953,7 @@ macos.desktopimportpage.itsalreadyinyourjournal = అది ఇప్పటి�
 
 macos.desktopimportpage.itslargerthanyourjournaltakes = ఇది మీ జర్నల్ స్వీకరించే దానికంటే పెద్దది
 
-macos.desktopimportpage.itssendingnowsonothingchanged = అది ఇప్పుడు పంపిస్తోంది, కాబట్టి ఏమీ మారలేదు.
+macos.desktopimportpage.itssendingnowsonothingchanged = ఇది ఇప్పుడు పంపబడుతోంది కాబట్టి ఏమీ మారలేదు.
 
 macos.desktopimportpage.moreimports = మరిన్ని ఇంపోర్ట్‌లు
 
@@ -961,7 +961,7 @@ macos.desktopimportpage.moreimportssubline = మీ జర్నల్‌లో 
 
 macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = ఇప్పుడు మీ జర్నల్‌కు వెళ్లడం లేదు. ప్రతి ఒక్కటీ ఎందుకో చెబుతుంది.
 
-macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = ఏమీ మారలేదు. అది ముందుకు వెళ్లి ఉండవచ్చు; జాబితా సరిచూడండి.
+macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = ఈ చర్య వల్ల ఏమీ మారలేదు. ఇంపోర్ట్ అప్పటికే మరో స్థితిలో ఉండవచ్చు. జాబితాను సరిచూడండి.
 
 macos.desktopimportpage.nothingwassavedonthisdevice = ఈ పరికరంలో ఏమీ సేవ్ కాలేదు.
 
@@ -1008,15 +1008,15 @@ macos.desktopimportpage.screenshotscomeinontheirown = స్క్రీన్�
 
 macos.desktopimportpage.sendagaintoreview = సమీక్షకు మళ్ళీ పంపండి
 
-macos.desktopimportpage.sending = పంపిస్తోంది
+macos.desktopimportpage.sending = పంపబడుతోంది
 
-macos.desktopimportpage.sendingtoyourjournal = మీ జర్నల్‌కు పంపిస్తోంది…
+macos.desktopimportpage.sendingtoyourjournal = మీ జర్నల్‌కు పంపబడుతోంది…
 
 macos.desktopimportpage.senditemagaintoreview = సమీక్షకు { $name } మళ్ళీ పంపండి
 
 macos.desktopimportpage.setupscreenshots = స్క్రీన్‌షాట్‌లు సెటప్ చేయండి
 
-macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = మీరు చేర్చేది సేవ్ అయిపోలేదు. మళ్ళీ చేర్చండి.
+macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = మీరు చేర్చుతున్నది పూర్తిగా సేవ్ కాలేదు. మళ్లీ చేర్చండి.
 
 macos.desktopimportpage.stateannouncement = { $name }, { $state }
 
@@ -1025,7 +1025,7 @@ macos.desktopimportpage.statusreadyheadline.plural = { $count ->
    *[other] { $count } ఇంపోర్ట్‌లు సమీక్షించడానికి సిద్ధంగా ఉన్నాయి
 }
 
-macos.desktopimportpage.thecopyisalreadygonesothisonlyclearsitfromher = కాపీ ఇప్పటికే పోయింది, కాబట్టి ఇది దాన్ని ఇక్కడి నుండి మాత్రమే తీసివేస్తుంది.
+macos.desktopimportpage.thecopyisalreadygonesothisonlyclearsitfromher = కాపీ ఇప్పటికే లేదు. దీన్ని ఎంచుకుంటే ఇక్కడి నుంచి మాత్రమే తీసివేయబడుతుంది.
 
 macos.desktopimportpage.thecopyonthisdeviceismissing = ఈ పరికరంలోని కాపీ లేదు
 
@@ -1037,7 +1037,7 @@ macos.desktopimportpage.thisdevicecantconvertthisphoto = ఈ పరికరం 
 
 macos.desktopimportpage.thisremovesthecopyonthisdevicesoitwontreachyo = ఇది ఈ పరికరంలోని కాపీని తీసివేస్తుంది, కాబట్టి అది మీ జర్నల్‌కు చేరదు.
 
-macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = ఇది ఈ పరికరంలోని కాపీని తీసివేస్తుంది. మీ జర్నల్‌లో వేచి ఉన్న కాపీ, మీరు దాన్ని వదిలే వరకు లేదా అది గడువు అయే వరకు, అక్కడే ఉంటుంది.
+macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = ఇది ఈ పరికరంలోని కాపీని తీసివేస్తుంది. మీరు వదిలే వరకు లేదా గడువు ముగిసే వరకు మీ జర్నల్‌లోని కాపీ అక్కడే ఉంటుంది.
 
 macos.desktopimportpage.tilefiles.plural = { $count ->
     [one] 1 ఫైల్
@@ -1073,7 +1073,7 @@ macos.desktopimportpage.waitingforreconnect = మీ జర్నల్ మళ�
 
 macos.desktopimportpage.waitingforyourreview = మీ సమీక్ష కోసం వేచి ఉంది
 
-macos.desktopimportpage.waitingtogotoyourjournal = మీ జర్నల్‌కు వెళ్లేందుకు వేచి ఉంది
+macos.desktopimportpage.waitingtogotoyourjournal = మీ జర్నల్‌కు పంపడానికి వేచి ఉంది
 
 macos.desktopimportpage.yourjournalcanttakethiskindoffile = మీ జర్నల్ ఈ రకం ఫైల్‌ను స్వీకరించలేకపోతోంది
 
@@ -1081,29 +1081,29 @@ macos.desktopimportpage.yourjournalstoppedacceptingthisdeviceimportsw = మీ �
 
 macos.desktopshellchrome.closed = మూసి ఉంది
 
-macos.desktopshellchrome.open = తెరవండి
+macos.desktopshellchrome.open = తెరిచి ఉంది
 
 macos.desktopshellchrome.sidebar = సైడ్‌బార్
 
-macos.desktopshellmodel.activitycouldntbesavedcheckfreespaceonthismac = స్క్రీన్ కార్యకలాపం సేవ్ కాలేదు. ఈ mac‌లో ఖాళీ చోటు సరిచూడండి.
+macos.desktopshellmodel.activitycouldntbesavedcheckfreespaceonthismac = స్క్రీన్ కార్యకలాపం సేవ్ కాలేదు. ఈ mac‌లో ఖాళీ స్థలం సరిచూడండి.
 
 macos.desktopshellmodel.activityisstillon = కార్యకలాపం ఇంకా ఆన్‌లో ఉంది.
 
 macos.desktopshellmodel.addthesolstoneextensiontoabrowseronthismac = ఈ mac‌లోని బ్రౌజర్‌కు solstone ఎక్స్‌టెన్షన్‌ను చేర్చండి.
 
-macos.desktopshellmodel.ascreencouldntstart = ఒక స్క్రీన్ స్టార్ట్ కాలేదు.
+macos.desktopshellmodel.ascreencouldntstart = ఒక స్క్రీన్ నుంచి డేటా స్వీకరించడం ప్రారంభం కాలేదు.
 
-macos.desktopshellmodel.ascreenisntcomingthrough = ఒక స్క్రీన్ రావడం లేదు.
+macos.desktopshellmodel.ascreenisntcomingthrough = ఒక స్క్రీన్ నుంచి డేటా రావడం ఆగిపోయింది.
 
 macos.desktopshellmodel.audio = ఆడియో
 
-macos.desktopshellmodel.browserpagesstartonceyoupairthismacwithajourn = మీరు ఈ mac‌ను ఒక జర్నల్‌తో పెయిరింగ్ చేసిన తర్వాత బ్రౌజర్ పేజీలు స్టార్ట్ అవుతాయి.
+macos.desktopshellmodel.browserpagesstartonceyoupairthismacwithajourn = ఈ mac‌ను జర్నల్‌తో పెయిరింగ్ చేసిన తర్వాత బ్రౌజర్ పేజీలు రావడం మొదలవుతుంది.
 
 macos.desktopshellmodel.checkforupdates = అప్‌డేట్‌లు సరిచూడండి…
 
-macos.desktopshellmodel.chooseavaulttostart = స్టార్ట్ చేయడానికి ఒక వాల్ట్‌ను ఎంచుకోండి.
+macos.desktopshellmodel.chooseavaulttostart = ప్రారంభించడానికి ఒక వాల్ట్‌ను ఎంచుకోండి.
 
-macos.desktopshellmodel.confirmthemarkwaiting = మార్క్‌ను నిర్ధారించండి ·{ $slot0 }{ $value0 }{ $slot1 }వేచి ఉంది
+macos.desktopshellmodel.confirmthemarkwaiting = మార్క్‌ను నిర్ధారించండి ·{ $slot0 }{ $value0 }{ $slot1 }వేచి ఉన్నవి
 
 macos.desktopshellmodel.connected = కనెక్ట్ అయి ఉంది
 
@@ -1127,7 +1127,7 @@ macos.desktopshellmodel.lessthanaminute = ఒక నిమిషం కంటే
 
 macos.desktopshellmodel.microphoneaccessisoffforthesolstoneapp = solstone యాప్‌కు మైక్రోఫోన్ యాక్సెస్ ఆఫ్‌లో ఉంది.
 
-macos.desktopshellmodel.minago = { $value0 }{ $slot0 }ని క్రితం
+macos.desktopshellmodel.minago = { $value0 }{ $slot0 }నిమిషాల క్రితం
 
 macos.desktopshellmodel.minutes.plural = { $count ->
     [one] 1 నిమిషం
@@ -1143,9 +1143,9 @@ macos.desktopshellmodel.notes.plural = { $count ->
 
 macos.desktopshellmodel.nothingyet = ఇంకా ఏమీ లేదు
 
-macos.desktopshellmodel.notreachingyourjournalrightnow = ఇప్పుడు మీ జర్నల్‌కు చేరడం లేదు
+macos.desktopshellmodel.notreachingyourjournalrightnow = ప్రస్తుతం మీ జర్నల్‌తో కనెక్షన్ లేదు
 
-macos.desktopshellmodel.offlinewaiting = ఆఫ్‌లైన్ ·{ $slot0 }{ $value0 }{ $slot1 }వేచి ఉంది
+macos.desktopshellmodel.offlinewaiting = ఆఫ్‌లైన్ ·{ $slot0 }{ $value0 }{ $slot1 }వేచి ఉన్నవి
 
 macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = మీరు అనుమతించిన సైట్‌లలో, solstone ఎక్స్‌టెన్షన్ పేజీ వచనాన్ని మరియు సుమారు లేఅవుట్‌ను స్వీకరిస్తుంది, మరియు అంతా మీ జర్నల్‌లోకి వెళుతుంది.
 
@@ -1158,11 +1158,11 @@ macos.desktopshellmodel.pages.plural = { $count ->
 
 macos.desktopshellmodel.pairagain = మళ్ళీ పెయిరింగ్ చేయండి
 
-macos.desktopshellmodel.pairagainwaiting = మళ్ళీ పెయిరింగ్ చేయండి ·{ $slot0 }{ $value0 }{ $slot1 }వేచి ఉంది
+macos.desktopshellmodel.pairagainwaiting = మళ్లీ పెయిరింగ్ చేయండి ·{ $slot0 }{ $value0 }{ $slot1 }వేచి ఉన్నవి
 
 macos.desktopshellmodel.pausedlessthanaminuteleft = పాజ్ అయి ఉంది, ఒక నిమిషం కంటే తక్కువ మిగిలి ఉంది
 
-macos.desktopshellmodel.pausedminleft = పాజ్ అయి ఉంది,{ $slot0 }{ $value0 }{ $slot1 }ని మిగిలి ఉంది
+macos.desktopshellmodel.pausedminleft = పాజ్ అయి ఉంది,{ $slot0 }{ $value0 }{ $slot1 }నిమిషాలు మిగిలాయి
 
 macos.desktopshellmodel.pauseduntilyouresume = మీరు కొనసాగించే వరకు పాజ్ అయి ఉంది
 
@@ -1174,9 +1174,9 @@ macos.desktopshellmodel.settingup = సెటప్ చేస్తోంది
 
 macos.desktopshellmodel.since = { $value0 },{ $slot0 }{ $value1 } నుండి
 
-macos.desktopshellmodel.syncing = { $value0 }{ $slot0 }సింక్ అవుతోంది
+macos.desktopshellmodel.syncing = { $value0 }{ $slot0 }సింక్ అవుతున్నవి
 
-macos.desktopshellmodel.syncpausedwaiting = సింక్ పాజ్ అయి ఉంది ·{ $slot0 }{ $value0 }{ $slot1 }వేచి ఉంది
+macos.desktopshellmodel.syncpausedwaiting = సింక్ పాజ్ అయి ఉంది ·{ $slot0 }{ $value0 }{ $slot1 }వేచి ఉన్నవి
 
 macos.desktopshellmodel.thesolstoneappneedsmicrophoneaccess = solstone యాప్‌కు మైక్రోఫోన్ యాక్సెస్ కావాలి.
 
@@ -1188,9 +1188,9 @@ macos.desktopshellmodel.tmuxisntinstalled = tmux ఇన్‌స్టాల్ 
 
 macos.desktopshellmodel.turnitonanytime = ఎప్పుడైనా ఆన్ చేయండి.
 
-macos.desktopshellmodel.updateready = అప్‌డేట్ సిద్ధం · మీరు క్విట్ చేసి మళ్ళీ తెరిచినప్పుడు ఇన్‌స్టాల్ అవుతుంది
+macos.desktopshellmodel.updateready = అప్‌డేట్ సిద్ధం · యాప్‌ను మూసి మళ్లీ తెరిచినప్పుడు ఇన్‌స్టాల్ అవుతుంది
 
-macos.desktopshellmodel.waiting = { $value0 }{ $slot0 }వేచి ఉంది
+macos.desktopshellmodel.waiting = { $value0 }{ $slot0 }వేచి ఉన్నవి
 
 macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = ఇది ఆన్‌లో ఉన్నప్పుడు, solstone యాప్ మీ మైక్రోఫోన్‌ల నుండి ధ్వనిని స్వీకరిస్తుంది, మరియు అంతా మీ జర్నల్‌లోకి వెళుతుంది.
 
@@ -1254,7 +1254,7 @@ macos.desktopstatuspane.waitingtosync = సింక్ కోసం వేచ�
 
 macos.desktopstatuspane.yourjournalcouldnttakeallofthis = మీ జర్నల్ దీనంతటినీ స్వీకరించలేకపోయింది.
 
-macos.diagnostics.backlog = pending={ $count } · oldest_pending_folder_age_s={ $age } · preserved_failure_folders={ $preserved } (చేరవేత తెలియదు)
+macos.diagnostics.backlog = pending={ $count } · oldest_pending_folder_age_s={ $age } · preserved_failure_folders={ $preserved } (పంపినది చేరిందో తెలియదు)
 
 macos.diagnostics.unavailable = అందుబాటులో లేదు
 
@@ -1308,7 +1308,7 @@ macos.list.andpair = { $first } మరియు { $last }
 
 macos.localaccess.noreason = కారణం ఇవ్వలేదు
 
-macos.logs.previewsubset = కొత్త { $shown } / { $total } ఎంట్రీలు చూపిస్తోంది. సేవ్ అన్నిటినీ రాస్తుంది.
+macos.logs.previewsubset = మొత్తం { $total } నమోదుల్లో ఇటీవలి { $shown } కనిపిస్తున్నాయి. సేవ్ చేస్తే అన్నీ రాయబడతాయి.
 
 macos.menu.quitsolstone = solstone నుండి నిష్క్రమించండి
 
@@ -1324,15 +1324,15 @@ macos.migration.couldntfindapplicationssolstonedidnot = /Applications కను�
 
 macos.migration.gettingjournalready = journal‌ను సిద్ధం చేస్తోంది
 
-macos.migration.gettingthejournalapp = జర్నల్ యాప్‌ను తెస్తోంది
+macos.migration.gettingthejournalapp = జర్నల్ యాప్ డౌన్‌లోడ్ అవుతోంది
 
 macos.migration.installingthejournalapp = జర్నల్ యాప్‌ను ఇన్‌స్టాల్ చేస్తోంది
 
 macos.migration.journaldidntfinishsetupintime = journal సెటప్ సమయానికి పూర్తి కాలేదు. solstone మీ జర్నల్ లింక్‌ను మార్చలేదు.
 
-macos.migration.journalhandoffcouldntfinishsolstonedid = journal హ్యాండాఫ్ పూర్తి కాలేదు. solstone మీ జర్నల్ లింక్‌ను మార్చలేదు.
+macos.migration.journalhandoffcouldntfinishsolstonedid = జర్నల్ హ్యాండాఫ్ పూర్తి కాలేదు. solstone మీ జర్నల్ లింక్‌ను మార్చలేదు.
 
-macos.migration.journalhandoffstoppedsolstonedidnotchange = journal హ్యాండాఫ్ ఆగింది. solstone మీ జర్నల్ లింక్‌ను మార్చలేదు.
+macos.migration.journalhandoffstoppedsolstonedidnotchange = జర్నల్ హ్యాండాఫ్ ఆగింది. solstone మీ జర్నల్ లింక్‌ను మార్చలేదు.
 
 macos.migration.journalisstillopenquitjournaland = journal ఇంకా తెరిచి ఉంది. journal క్విట్ చేసి మళ్ళీ ప్రయత్నించండి.
 
@@ -1356,15 +1356,15 @@ macos.migration.waitingforjournaltofinishsetup = journal సెటప్ పూ�
 
 macos.migration.yourjournalappisready = మీ జర్నల్ యాప్ సిద్ధంగా ఉంది
 
-macos.pairingcoordinator.couldntreachyourjournalatmakesureitsrunningth = { $slot0 }{ $value0 } వద్ద మీ జర్నల్‌తో కనెక్ట్ కాలేదు. అది నడుస్తోందో సరిచూడండి, తర్వాత మళ్ళీ ప్రయత్నించండి.
+macos.pairingcoordinator.couldntreachyourjournalatmakesureitsrunningth = { $slot0 }{ $value0 } వద్ద మీ జర్నల్‌తో కనెక్ట్ కాలేకపోయింది. అది నడుస్తోందో సరిచూడండి. తర్వాత మళ్ళీ ప్రయత్నించండి.
 
 macos.pairingcoordinator.couldntreachyourjournalmakesureitsrunningthen = మీ జర్నల్‌తో కనెక్ట్ కాలేకపోయింది. అది నడుస్తోందని నిర్ధారించుకుని, మళ్ళీ ప్రయత్నించండి.
 
 macos.pairingcoordinator.losttheconnectiontoyourjournalbeforeitanswere = అది సమాధానం ఇవ్వకముందే మీ జర్నల్‌తో కనెక్షన్ పోయింది. మళ్ళీ ప్రయత్నించండి.
 
-macos.pairingcoordinator.pairingcouldntreachyourjournalcheckyourconnec = పెయిరింగ్ మీ జర్నల్‌తో కనెక్ట్ కాలేదు. మీ కనెక్షన్‌ను సరిచూడండి, మళ్ళీ ప్రయత్నించండి.
+macos.pairingcoordinator.pairingcouldntreachyourjournalcheckyourconnec = పెయిరింగ్ కోసం మీ జర్నల్‌తో కనెక్ట్ కాలేకపోయింది. మీ కనెక్షన్‌ను సరిచూసి మళ్ళీ ప్రయత్నించండి.
 
-macos.pairingcoordinator.pairingcouldntstartonthismactryagain = ఈ mac‌లో పెయిరింగ్ స్టార్ట్ కాలేదు. మళ్ళీ ప్రయత్నించండి.
+macos.pairingcoordinator.pairingcouldntstartonthismactryagain = ఈ mac‌లో పెయిరింగ్ ప్రారంభం కాలేదు. మళ్ళీ ప్రయత్నించండి.
 
 macos.pairingcoordinator.pairinglinkaddresstypeisunsupported = పెయిరింగ్ లింక్ చిరునామా రకానికి మద్దతు లేదు:{ $slot0 }{ $value0 }
 
@@ -1380,13 +1380,13 @@ macos.pairingcoordinator.pairinglinkismissingitscode = పెయిరింగ�
 
 macos.pairingcoordinator.pairinglinkmustusegosolstoneapp = పెయిరింగ్ లింక్ go.solstone.app ఉపయోగించాలి
 
-macos.pairingcoordinator.pairinglinkmustusegosolstoneappgot = పెయిరింగ్ లింక్ go.solstone.app ఉపయోగించాలి, కాగా వచ్చింది{ $slot0 }{ $value0 }
+macos.pairingcoordinator.pairinglinkmustusegosolstoneappgot = పెయిరింగ్ లింక్‌లో go.solstone.app ఉండాలి. లింక్‌లో ఉన్నది:{ $slot0 }{ $value0 }
 
 macos.pairingcoordinator.pairinglinkmustusehttps = పెయిరింగ్ లింక్ https ఉపయోగించాలి
 
-macos.pairingcoordinator.pairinglinkmustusehttpsgot = పెయిరింగ్ లింక్ https ఉపయోగించాలి, కాగా వచ్చింది{ $slot0 }{ $value0 }
+macos.pairingcoordinator.pairinglinkmustusehttpsgot = పెయిరింగ్ లింక్ https ఉపయోగించాలి. లింక్‌లో ఉన్నది:{ $slot0 }{ $value0 }
 
-macos.pairingcoordinator.pairinglinkpathmustbepgot = పెయిరింగ్ లింక్ పాత్ /p అయి ఉండాలి, కాగా వచ్చింది{ $slot0 }{ $value0 }
+macos.pairingcoordinator.pairinglinkpathmustbepgot = పెయిరింగ్ లింక్ పాత్ /p అయి ఉండాలి. లింక్‌లో ఉన్నది:{ $slot0 }{ $value0 }
 
 macos.pairingcoordinator.pairinglinkrelayoriginisinvalid = పెయిరింగ్ లింక్ రిలే ఆరిజిన్ చెల్లదు
 
@@ -1437,7 +1437,7 @@ macos.screenshot.allow = అనుమతించండి
 
 macos.screenshot.ascreenshotalreadyin = మీరు ఫోల్డర్ నుండి తొలగించినా, మీ జర్నల్‌లో ఇప్పటికే ఉన్న స్క్రీన్‌షాట్ అక్కడే ఉంటుంది.
 
-macos.screenshot.ascreenshotcopiedto = క్లిప్‌బోర్డ్‌కు కాపీ అయిన స్క్రీన్‌షాట్ సేవ్ అవదు, కాబట్టి అది లోపలికి రాదు.
+macos.screenshot.ascreenshotcopiedto = క్లిప్‌బోర్డ్‌కు కాపీ చేసిన స్క్రీన్‌షాట్ సేవ్ కాదు, కాబట్టి అది స్వీకరించబడదు.
 
 macos.screenshot.checking = సరిచూస్తోంది…
 
@@ -1451,19 +1451,19 @@ macos.screenshot.folder = ఫోల్డర్
 
 macos.screenshot.from = { $line } నుండి
 
-macos.screenshot.frombeforetoday = ఈ రోజుకు ముందు నుండి
+macos.screenshot.frombeforetoday = ఈ రోజుకు ముందువి
 
 macos.screenshot.lastchecked = చివరిసారి సరిచూసింది
 
 macos.screenshot.moreaboutthis = దీని గురించి మరింత
 
-macos.screenshot.nothingfrombeforetoday = ఈ రోజుకు ముందు నుండి ఏమీ లేదు
+macos.screenshot.nothingfrombeforetoday = ఈ రోజుకు ముందువి ఏమీ లేవు
 
 macos.screenshot.ofinyourjournal = మీ జర్నల్‌లో { $done } / { $total }
 
 macos.screenshot.ofscreenshotsinyour = మీ జర్నల్‌లో { $done } / { $total } స్క్రీన్‌షాట్‌లు
 
-macos.screenshot.onlywhatthesolstone = solstone యాప్ స్క్రీన్‌షాట్ అని గుర్తించగలిగింది మాత్రమే లోపలికి వస్తుంది.
+macos.screenshot.onlywhatthesolstone = solstone యాప్ స్క్రీన్‌షాట్‌గా గుర్తించగలిగినవే స్వీకరించబడతాయి.
 
 macos.screenshot.opensystemsettings = System Settings తెరవండి
 
@@ -1479,7 +1479,7 @@ macos.screenshot.screenshotsnowsaveto = స్క్రీన్‌షాట్�
 
 macos.screenshot.screenshotsonthismac = ఈ mac‌లోని స్క్రీన్‌షాట్‌లు మీ { $name } లో సేవ్ అవుతాయి. solstone యాప్‌కు ఆ ఫోల్డర్ యాక్సెస్ కావాలి.
 
-macos.screenshot.screenshotsyoutakewhile = ఇది పాజ్ అయి ఉన్నప్పుడు మీరు తీసే స్క్రీన్‌షాట్‌లు లోపలికి రావు.
+macos.screenshot.screenshotsyoutakewhile = పాజ్‌లో మీరు తీసే స్క్రీన్‌షాట్‌లు స్వీకరించబడవు.
 
 macos.screenshot.startfromtoday = ఈ రోజు నుండి ప్రారంభించండి
 
@@ -1491,11 +1491,11 @@ macos.screenshot.thelastyear = గత సంవత్సరం
 
 macos.screenshot.waitingforajournal = జర్నల్ అప్‌డేట్ కోసం వేచి ఉంది. మీ స్క్రీన్‌షాట్‌లు ఈ mac‌లో వేచి ఉన్నాయి.
 
-macos.screenshot.waitingtogoto = మీ జర్నల్‌కు వెళ్లేందుకు వేచి ఉంది
+macos.screenshot.waitingtogoto = మీ జర్నల్‌కు పంపడానికి వేచి ఉంది
 
 macos.screenshot.whatsalreadyin = మీరు పాజ్ చేసినా, లేదా దీన్ని ఆఫ్ చేసినా, మీ జర్నల్‌లో ఇప్పటికే ఉన్నది అలాగే ఉంటుంది.
 
-macos.screenshot.whilethisison = ఇది ఆన్‌లో ఉన్నప్పుడు, solstone యాప్ ఈ mac‌లో మీరు తీసే స్క్రీన్‌షాట్‌లను స్వీకరిస్తుంది, మీ జర్నల్ ప్రతిదాన్ని మీరు తీసిన నిమిషానికి ఉంచుకుంటుంది.
+macos.screenshot.whilethisison = ఇది ఆన్‌లో ఉన్నప్పుడు solstone యాప్ ఈ mac‌లో మీరు తీసే స్క్రీన్‌షాట్‌లను స్వీకరిస్తుంది, మీ జర్నల్ ప్రతి స్క్రీన్‌షాట్‌తో పాటు మీరు దాన్ని తీసిన నిమిషాన్ని ఉంచుకుంటుంది.
 
 macos.screenshot.youllseehow = ఏవీ లోపలికి రాకముందే, స్క్రీన్‌షాట్‌లు ఎన్ని ఉన్నాయో మీరు చూస్తారు.
 
@@ -1510,8 +1510,8 @@ macos.screenshots.bringin = { $count ->
 }
 
 macos.screenshots.cannotbring = { $count ->
-    [one] 1 స్క్రీన్‌షాట్ లోపలికి రాలేదు, కాబట్టి అది ఫోల్డర్‌లోనే ఉంటుంది.
-   *[other] { $count } స్క్రీన్‌షాట్‌లు లోపలికి రాలేవు, కాబట్టి అవి ఫోల్డర్‌లోనే ఉంటాయి.
+    [one] 1 స్క్రీన్‌షాట్‌ను స్వీకరించడం సాధ్యం కాదు, కాబట్టి అది ఫోల్డర్‌లోనే ఉంటుంది.
+   *[other] { $count } స్క్రీన్‌షాట్‌లను స్వీకరించడం సాధ్యం కాదు, కాబట్టి అవి ఫోల్డర్‌లోనే ఉంటాయి.
 }
 
 macos.screenshots.cannotread = { $count ->
@@ -1519,9 +1519,9 @@ macos.screenshots.cannotread = { $count ->
    *[other] { $count } స్క్రీన్‌షాట్‌లను చదవలేకపోయింది.
 }
 
-macos.settings.activity = కార్యకలాపం
+macos.settings.activity = స్క్రీన్ కార్యకలాపం
 
-macos.settings.activityfollowsyourexclusionsitcontinueswhile = స్క్రీన్ కార్యకలాపం మీ మినహాయింపులను అనుసరిస్తుంది. రక్షిత వీడియో కోసం స్క్రీన్ మరియు ఆడియో పక్కకు తప్పుకున్నప్పుడు అది కొనసాగుతుంది. టైటిల్ ఉందని మీరు దాన్ని చూశారని లేదా చదివారని అర్థం కాదు.
+macos.settings.activityfollowsyourexclusionsitcontinueswhile = స్క్రీన్ కార్యకలాపం మీ మినహాయింపులను పాటిస్తుంది. రక్షిత వీడియో వల్ల స్క్రీన్, ఆడియో ఆగినా అది కొనసాగుతుంది. శీర్షిక ఉందంటే మీరు చూశారని లేదా చదివారని అర్థం కాదు.
 
 macos.settings.address = చిరునామా
 
@@ -1547,7 +1547,7 @@ macos.settings.browseraddresses = బ్రౌజర్ చిరునామా
 
 macos.settings.browseraddressesareunavailable = బ్రౌజర్ చిరునామాలు అందుబాటులో లేవు
 
-macos.settings.checkedonfirefox157settoenglish = ఇంగ్లీష్‌లో ఉన్న Firefox 157 పై సరిచూశాం; బ్రౌజర్ అప్‌డేట్ లేదా ఇంకో భాష టైటిల్‌ను మార్చవచ్చు, అప్పుడు అక్కడి ప్రైవేట్ విండో మీ జర్నల్‌కు చేరవచ్చు. ఒక వెబ్ పేజీ తన టైటిల్‌ను Firefox ప్రైవేట్ విండోను గుర్తించే విధంగా ముగించవచ్చు, అప్పుడు దాన్ని చూపించే సాధారణ Firefox విండో కూడా మినహాయించబడుతుంది. Safari, Chrome, Edge మరియు Brave ఆ టైటిల్‌లో ప్రైవేట్ మోడ్‌ను చూపించవు; కింద ఉన్న ఆప్షన్ వాటిని ఇంకో విధంగా సరిచూస్తుంది. ఇతర బ్రౌజర్‌లు సరిపోలవు, కాబట్టి వాటి ప్రైవేట్ విండోలు మీ జర్నల్‌కు చేరతాయి. ఒక బ్రౌజర్ విండోలన్నిటినీ మీ జర్నల్ నుండి మినహాయించాలంటే, ఆ బ్రౌజర్‌ను పైన మినహాయించిన యాప్‌లకు చేర్చండి.
+macos.settings.checkedonfirefox157settoenglish = ఇంగ్లీష్‌లో సెట్ చేసిన Firefox 157లో సరిచూశాం. బ్రౌజర్ అప్‌డేట్ లేదా మరో భాష వల్ల విండో శీర్షిక మారవచ్చు. అప్పుడు ప్రైవేట్ విండో మీ జర్నల్‌కు చేరవచ్చు. Firefox ప్రైవేట్ విండోలకు వాడే గుర్తుతో వెబ్ పేజీ శీర్షిక ముగిస్తే, ఆ పేజీని చూపే సాధారణ Firefox విండో కూడా మినహాయించబడుతుంది. Safari, Chrome, Edge, Brave ఆ శీర్షికలో ప్రైవేట్ మోడ్‌ను చూపవు. కింద ఉన్న ఆప్షన్ వాటిని వేరే విధంగా సరిచూస్తుంది. ఇతర బ్రౌజర్‌లను సరిచూడదు కాబట్టి వాటి ప్రైవేట్ విండోలు మీ జర్నల్‌కు చేరతాయి. ఒక బ్రౌజర్‌లోని అన్ని విండోలను మినహాయించాలంటే, పైన ఉన్న మినహాయించిన యాప్‌ల జాబితాకు ఆ బ్రౌజర్‌ను చేర్చండి.
 
 macos.settings.chooseanopenapp = తెరిచి ఉన్న యాప్‌ను ఎంచుకోండి…
 
@@ -1581,7 +1581,7 @@ macos.settings.httpslinksolstoneapp = { $url }
 
 macos.settings.iconstates = ఐకాన్ స్థితులు
 
-macos.settings.ifitconnectsagainitcomesback = అది మళ్ళీ కనెక్ట్ అయితే, అది డిఫాల్ట్ సెట్టింగ్‌కు తిరిగి వస్తుంది. దాన్ని ఆఫ్‌లో ఉంచాలంటే, బదులుగా దాన్ని ఆఫ్ చేయండి.
+macos.settings.ifitconnectsagainitcomesback = మైక్రోఫోన్ మళ్ళీ కనెక్ట్ అయితే డిఫాల్ట్ సెట్టింగ్‌తో తిరిగి వస్తుంది. ఆఫ్‌లోనే ఉంచాలంటే తీసివేయకుండా ఆఫ్ చేయండి.
 
 macos.settings.ifsolstoneisoninsystemsettings = System Settings లో solstone ఆన్‌లో ఉండి మళ్ళీ తెరవడం పని చేయకపోతే, మైనస్ బటన్‌తో ఆ జాబితా నుండి solstone‌ను తీసివేసి, ఈ ఆప్షన్‌ను ఆఫ్ చేసి మళ్ళీ ఆన్ చేయండి.
 
@@ -1603,7 +1603,7 @@ macos.settings.localaddressnameportorhttps = లోకల్ చిరునా�
 
 macos.settings.lookingforyourjournalonthismac = ఈ mac‌లో మీ జర్నల్ కోసం వెతుకుతోంది
 
-macos.settings.macosisblockingtheseyoucanturn = macOS వీటిని అడ్డుకుంటోంది. మీరు వీటిని ఎప్పుడైనా మళ్ళీ ఆన్ చేయవచ్చు.
+macos.settings.macosisblockingtheseyoucanturn = macOS నోటిఫికేషన్‌లను అడ్డుకుంటోంది. మీరు వాటిని ఎప్పుడైనా మళ్ళీ ఆన్ చేయవచ్చు.
 
 macos.settings.mb = { $used } MB
 
@@ -1615,7 +1615,7 @@ macos.settings.microphonepriority = మైక్రోఫోన్ ప్రా�
 
 macos.settings.mubi = mubi
 
-macos.settings.n1minutesegments = 1 ని సెగ్మెంట్‌లు
+macos.settings.n1minutesegments = 1 నిమిషం సెగ్మెంట్‌లు
 
 macos.settings.needahandreach = సహాయం కావాలా? మమ్మల్ని సంప్రదించండి. సహాయం చేయడానికి సంతోషంగా ఉన్నాం.
 
@@ -1627,7 +1627,7 @@ macos.settings.notconfigured = కాన్ఫిగర్ చేయలేదు
 
 macos.settings.nothingavailablerightnow = ఇప్పుడు అందుబాటులో ఏమీ లేదు
 
-macos.settings.nothingmovedyourjournalwasalwayshere = ఏమీ తరలలేదు. మీ జర్నల్ ఎప్పుడూ ఇక్కడే ఉంది. మీరు దాన్ని దాని మార్క్ ద్వారా గుర్తిస్తారు.
+macos.settings.nothingmovedyourjournalwasalwayshere = ఏదీ తరలించబడలేదు. మీ జర్నల్ ఎప్పుడూ ఇక్కడే ఉంది. అది మీ జర్నల్ అని దాని మార్క్‌తో గుర్తించవచ్చు.
 
 macos.settings.notifications = నోటిఫికేషన్‌లు
 
@@ -1663,7 +1663,7 @@ macos.settings.privatebrowsing = ప్రైవేట్ బ్రౌజిం�
 
 macos.settings.protectedvideo = రక్షిత వీడియో
 
-macos.settings.readsthewindowtitleandmatchesprivate = ఇంగ్లీష్‌లో ఉన్న Firefox లో విండో టైటిల్‌ను చదివి ప్రైవేట్ విండోలను సరిపోలుస్తుంది. Safari, Chrome, Edge మరియు Brave ఆ టైటిల్‌లో ప్రైవేట్ మోడ్‌ను చూపించవు; కింద ఉన్న ఆప్షన్ వాటిని ఇంకో విధంగా సరిచూస్తుంది. ఇతర బ్రౌజర్‌లు సరిపోలవు, కాబట్టి వాటి ప్రైవేట్ విండోలు మీ జర్నల్‌కు చేరతాయి. ఒక బ్రౌజర్ విండోలన్నిటినీ మీ జర్నల్ నుండి మినహాయించాలంటే, ఆ బ్రౌజర్‌ను మినహాయించిన యాప్‌లకు చేర్చండి.
+macos.settings.readsthewindowtitleandmatchesprivate = ఇంగ్లీష్‌లో సెట్ చేసిన Firefoxలో విండో శీర్షికను చదివి ప్రైవేట్ విండోలను గుర్తిస్తుంది. Safari, Chrome, Edge, Brave ఆ శీర్షికలో ప్రైవేట్ మోడ్‌ను చూపవు. కింద ఉన్న ఆప్షన్ వాటిని వేరే విధంగా సరిచూస్తుంది. ఇతర బ్రౌజర్‌లను సరిచూడదు కాబట్టి వాటి ప్రైవేట్ విండోలు మీ జర్నల్‌కు చేరతాయి. ఒక బ్రౌజర్‌లోని విండోలన్నీ మినహాయించాలంటే, దాన్ని మినహాయించిన యాప్‌లకు చేర్చండి.
 
 macos.settings.recheckalldaysincludingpreviouslysynced = ముందే సింక్ అయినవాటితో సహా, అన్ని రోజులను మళ్ళీ సరిచూడండి
 
