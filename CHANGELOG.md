@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.84] - 2026-12-01
+
 ### Fixed
 
 - when a pairing link lists several addresses and your journal doesn't answer on any of them, pairing now gives up much sooner, instead of waiting on each address in turn, and the message names the addresses it tried.
