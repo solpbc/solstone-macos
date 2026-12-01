@@ -1688,7 +1688,7 @@ macos.settings.protectedvideo = video protegido
 
 macos.settings.readsthewindowtitleandmatchesprivate = lee el título de la ventana para detectar las ventanas privadas en Firefox configurado en inglés. Safari, Chrome, Edge y Brave no indican el modo privado en ese título. la opción de abajo los revisa de otra manera. los demás navegadores no se revisan, así que sus ventanas privadas llegan a tu diario. para excluir todas las ventanas de un navegador, agrégalo a las apps excluidas.
 
-macos.settings.recheckalldaysincludingpreviouslysynced = volver a revisar todos los días, incluidos los ya sincronizados
+macos.settings.recheckalldaysincludingpreviouslysynced = revisar todos los días, incluso los ya sincronizados
 
 macos.settings.redditfacebooketc = reddit, facebook, etc.
 
@@ -1696,7 +1696,7 @@ macos.settings.removeapp = quitar app
 
 macos.settings.removepattern = quitar patrón
 
-macos.settings.resyncall = volver a sincronizar todo
+macos.settings.resyncall = resincronizar todo
 
 macos.settings.safari = Safari
 
@@ -1714,13 +1714,13 @@ macos.settings.storagefolder = carpeta de almacenamiento
 
 macos.settings.storagesettings = configuración de almacenamiento →
 
-macos.settings.strongerboostcanpickupmorebackground = un refuerzo más fuerte puede captar más ruido de fondo en habitaciones silenciosas.
+macos.settings.strongerboostcanpickupmorebackground = una mayor amplificación puede captar más ruido de fondo en lugares silenciosos.
 
 macos.settings.supportsolstoneapp = support@solstone.app
 
 macos.settings.switch = cambiar
 
-macos.settings.switched = cambiado ✓
+macos.settings.switched = cambio hecho ✓
 
 macos.settings.sync = sincronización
 
@@ -1734,13 +1734,13 @@ macos.settings.theirprivatewindowsreachyourjournal = sus ventanas privadas llega
 
 macos.settings.thisissolstoneformacosthesolstone = esto es solstone para macos.{ $ws }la app de solstone recibe lo que compartes con ella, y todo va a tu diario.{ $ws }instalado en: { $value }{ $ws }archivos: { $path }{ $ws }registros: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }dirección de tu diario: { $value3 }{ $ws2 }si la recepción no está en ejecución, revisa configuración → permisos.{ $ws }si no está sincronizando, revisa configuración → diario.{ $ws }fuente: { $url }
 
-macos.settings.thislinkisforadifferentjournal = este enlace es para otro diario. ¿cambiar a ese?
+macos.settings.thislinkisforadifferentjournal = este enlace es para otro diario. ¿quieres cambiar de diario?
 
 macos.settings.thisreadsthewindowtitleandkeeps = esto lee el título de la ventana y mantiene las ventanas privadas de Firefox fuera de tu diario. una ventana nueva de Firefox queda fuera de tu diario por un momento mientras se revisa.
 
 macos.settings.titlepatterns = patrones de título
 
-macos.settings.turnonbanners = activar banners
+macos.settings.turnonbanners = activar tiras
 
 macos.settings.unsyncedsegmentsareneverdeleted = los segmentos no sincronizados nunca se eliminan.
 
@@ -1748,11 +1748,11 @@ macos.settings.use1minutesegmentsinsteadof5 = usar segmentos de 1 minuto en luga
 
 macos.settings.viewstatus = ver estado →
 
-macos.settings.wantsolstonesnotestoshowup = ¿quieres que las notas de solstone aparezcan con un banner y sonido?
+macos.settings.wantsolstonesnotestoshowup = ¿quieres recibir las notificaciones de solstone con un aviso en pantalla y sonido?
 
 macos.settings.websitesyouleaveout = sitios web que dejas fuera
 
-macos.settings.whenonsegmentsyourjournalhasconfirmed = cuando está activado, los segmentos que tu diario ha confirmado se mueven a una carpeta separada en esta mac en lugar de quitarse. se acumulan hasta que los eliminas tú mismo.
+macos.settings.whenonsegmentsyourjournalhasconfirmed = si lo activas, los segmentos que tu diario confirma pasan a otra carpeta de esta mac en vez de quitarse. se acumulan hasta que los eliminas.
 
 macos.settings.where = dónde
 
@@ -1764,11 +1764,11 @@ macos.settings.workingwithacodingagenthandit = ¿trabajas con un agente de códi
 
 macos.settings.x = { $value }x
 
-macos.settings.youcanrevieworrevoketheseanytime = puedes revisar o revocar estos en cualquier momento en
+macos.settings.youcanrevieworrevoketheseanytime = puedes revisarlos o revocarlos cuando quieras en
 
 macos.settings.yourjournalisgettingitsownapp = tu diario va a tener su propia app
 
-macos.settings.yourmemoriesaresentonlytoyour = tus recuerdos se envían solo a tu diario configurado. nada más, en ningún otro lugar.
+macos.settings.yourmemoriesaresentonlytoyour = tus recuerdos se envían solo al diario que configuraste. nada más, a ningún otro lugar.
 
 macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = la actividad sigue cuando pausas, y cuando la pantalla y el sonido de la computadora están desactivados.
 
@@ -1782,13 +1782,13 @@ macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = un nombre esc
 
 macos.settingsview.calculating = calculando
 
-macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = revisado en Safari 27, Chrome 154, Edge 154 y Brave 1.96 configurados en inglés; una actualización del navegador u otro idioma puede cambiar un título, y entonces una ventana privada de ahí puede llegar a tu diario. una ventana nueva de estos navegadores queda fuera de tu diario por un momento mientras se revisa. desactivar esto detiene las lecturas; para quitar también el acceso, desactiva solstone en Configuración del Sistema, bajo Privacidad y seguridad, en{ $slot0 }{ $value0 }.
+macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = se revisó en Safari 27, Chrome 154, Edge 154 y Brave 1.96 configurados en inglés. una actualización o un cambio de idioma del navegador puede cambiar el título de una ventana. en ese caso, una ventana privada puede llegar a tu diario. las ventanas nuevas de estos navegadores quedan fuera de tu diario un momento mientras se revisan. si desactivas esta opción, se dejan de leer los títulos. para revocar también el acceso, desactiva solstone en Configuración del Sistema → Privacidad y seguridad →{ $slot0 }{ $value0 }.
 
 macos.settingsview.disablemicrophone = desactivar el micrófono
 
-macos.settingsview.pausescreenandaudiowhileprotectedvideoisonscr = pausar la pantalla y el audio mientras hay video protegido en pantalla
+macos.settingsview.pausescreenandaudiowhileprotectedvideoisonscr = pausar la pantalla y el audio mientras se muestra un video protegido
 
-macos.settingsview.pausesscreenandaudiowhilesupportedstreamingvi = pausa la pantalla y el audio mientras las apps o los sitios web compatibles de video en transmisión están visibles, para que el video no se ponga negro. una nota breve del servicio y del título de la ventana va a tu diario.
+macos.settingsview.pausesscreenandaudiowhilesupportedstreamingvi = pausa la pantalla y el audio mientras se muestran apps o sitios compatibles de video en streaming, para que el video no se ponga negro. se agrega a tu diario una nota breve con el servicio y el título de la ventana.
 
 macos.settingsview.silencemusicincomputersound = silenciar la música en el sonido de la computadora
 
@@ -1798,7 +1798,7 @@ macos.settingsview.thisneedssolstoneusesittoreadthewindowtitlest = esto necesita
 
 macos.settingsview.turningthisonasksforsolstoneusesittoreadthese = activar esto solicita{ $slot0 }{ $value0 }. solstone usa ese permiso para leer los títulos de ventana de estos navegadores y para revisar que el acceso funcione. permitirlo también permite que la actividad agregue direcciones del navegador a tu diario, a menos que desactives eso en actividad.
 
-macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks = en espera de{ $slot0 }{ $value0 }. permite a solstone en Configuración del Sistema; pide la contraseña de tu mac. hasta entonces, las ventanas privadas de Safari, Chrome, Edge y Brave llegan a tu diario.
+macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks = en espera de{ $slot0 }{ $value0 }. autoriza a solstone en Configuración del Sistema. se te pedirá la contraseña de tu mac. hasta entonces, las ventanas privadas de Safari, Chrome, Edge y Brave llegan a tu diario.
 
 macos.setup.downloadfailed = no se pudo descargar.
 
@@ -1868,7 +1868,7 @@ macos.solstonecaptureapp.settings = configuración…
 
 macos.solstonelogsubsystem.anotherpartofsolstone = otra parte de solstone
 
-macos.solstonelogsubsystem.thehelperthatkeepsthemrunning = el ayudante que los mantiene en ejecución
+macos.solstonelogsubsystem.thehelperthatkeepsthemrunning = el componente que los mantiene en ejecución
 
 macos.solstonelogsubsystem.theprivatenetwork = la red privada
 
@@ -1882,9 +1882,9 @@ macos.sources.statuson = activado · { $sources }
 
 macos.sources.statuspaused = en pausa · { $sources }
 
-macos.status.deliveredempty = último agregado a tu diario { $relative } · nada en espera
+macos.status.deliveredempty = última vez que llegó a tu diario: { $relative } · nada en espera
 
-macos.status.deliveredwaiting = último agregado a tu diario { $relative } · { $waiting } en espera
+macos.status.deliveredwaiting = última vez que llegó a tu diario: { $relative } · { $waiting } en espera
 
 macos.status.footerattention = { $count ->
     [one] todo se queda en esta mac · permisos necesitan atención · 1 micrófono
@@ -1910,7 +1910,7 @@ macos.status.relinkwaiting = { $count ->
 
 macos.statushealthsummary.morewaiting = { $value0 }{ $slot0 }más en espera
 
-macos.statushealthsummary.nothingislostsyncresumeswhenitsback = no se pierde nada · la sincronización se reanuda cuando vuelva
+macos.statushealthsummary.nothingislostsyncresumeswhenitsback = no se pierde nada · la sincronización se reanuda cuando tu diario vuelva a estar disponible
 
 macos.statushealthsummary.nothingisreachingyourjournalyet = todavía no está llegando nada a tu diario
 
@@ -1953,14 +1953,14 @@ macos.statushealthsummary.yourjournalisfine = tu diario está bien
 macos.storage.nextsave = siguiente guardado en { $minutes }:{ $seconds }
 
 macos.terminal.heldsegments = { $count ->
-    [one] { $count } segmento antiguo no pudo irse y se quedó en esta mac
-    [many] { $count } segmentos antiguos no pudieron irse y se quedaron en esta mac
-   *[other] { $count } segmentos antiguos no pudieron irse y se quedaron en esta mac
+    [one] no se pudo enviar { $count } segmento anterior y quedó en esta mac
+    [many] no se pudieron enviar { $count } segmentos anteriores y quedaron en esta mac
+   *[other] no se pudieron enviar { $count } segmentos anteriores y quedaron en esta mac
 }
 
 macos.terminalcontinuityplan.status = estado{ $slot0 }{ $value0 }
 
-macos.terminaltakeover.journalunreachable = diario inalcanzable
+macos.terminaltakeover.journalunreachable = no se puede conectar con tu diario
 
 macos.ui.accessibility = Accesibilidad
 
@@ -1994,7 +1994,7 @@ macos.ui.connecting = conectando
 
 macos.ui.couldntopenyour = no se pudo abrir tu diario en tu navegador. vuelve a intentarlo.
 
-macos.ui.devicecontrolanddata = Control de dispositivos y acceso a datos
+macos.ui.devicecontrolanddata = Control de dispositivos y acceso a los datos
 
 macos.ui.diagnostics = diagnósticos
 
@@ -2030,7 +2030,7 @@ macos.ui.noidentitypresented = ninguna identidad presentada
 
 macos.ui.notchanged = sin cambios
 
-macos.ui.nothingthismachas = nada de lo que esta mac ha guardado fue a ese diario por este enlace. puede que hayas pegado el enlace equivocado, o algo no está bien. vuelve a intentarlo, o contáctanos y te ayudaremos.
+macos.ui.nothingthismachas = nada de lo que guardó esta mac se envió a ese diario por este enlace. tal vez pegaste el enlace equivocado o algo falló. vuelve a intentarlo o contáctanos para ayudarte.
 
 macos.ui.notonthismac.native = { $value0 }{ $slot0 }todavía no en esta mac
 
@@ -2040,7 +2040,7 @@ macos.ui.obsidianison = Obsidian está activado · { $vaultname }
 
 macos.ui.obsidianison2 = Obsidian está activado
 
-macos.ui.obsidianispausedyour = Obsidian está en pausa. tus notas esperan en esta mac.
+macos.ui.obsidianispausedyour = Obsidian está en pausa. tus notas siguen en esta mac.
 
 macos.ui.obsidianneedsattention = Obsidian necesita atención
 
@@ -2050,7 +2050,7 @@ macos.ui.over4mbnot.native = { $value0 }{ $slot0 }de más de 4 MB, sin enviar
 
 macos.ui.pairthisappwith = vincular esta app con tu diario
 
-macos.ui.partofthisvault = parte de esta bóveda no se puede leer. el resto de la bóveda sigue yendo a tu diario.
+macos.ui.partofthisvault = no se puede leer una parte de esta bóveda. el resto sigue llegando a tu diario.
 
 macos.ui.paused = en pausa
 
@@ -2064,7 +2064,7 @@ macos.ui.repair = reparar
 
 macos.ui.repaired = reparado
 
-macos.ui.screenpausedforwebsites = pantalla en pausa para los sitios web que dejaste fuera
+macos.ui.screenpausedforwebsites = pantalla en pausa por los sitios web que dejas fuera
 
 macos.ui.solstonefortmuxis = solstone para tmux sigue instalado en esta mac, así que la terminal permanece desactivada por ahora.
 
@@ -2074,7 +2074,7 @@ macos.ui.solstoneisalreadyrunning = solstone ya está en ejecución. búscalo en
 
 macos.ui.solstoneistheapp = solstone es la app de tu barra de menús, y no tiene comandos para ejecutar aquí.{ $ws }para abrirla: open -a solstone{ $ws }para los comandos del diario, elige "abrir terminal de administración" en el menú de la app del diario.
 
-macos.ui.somenotescouldnt = algunas notas no pudieron ir a tu diario. la app de solstone las vuelve a intentar la próxima vez que se reinicie.
+macos.ui.somenotescouldnt = algunas notas no llegaron a tu diario. la app de solstone intentará enviarlas de nuevo cuando se reinicie.
 
 macos.ui.somethingansweredinsteadof = algo respondió en lugar de tu diario
 
@@ -2094,7 +2094,7 @@ macos.ui.terminalpaused = terminal: en pausa
 
 macos.ui.terminalrunning = terminal: en ejecución
 
-macos.ui.terminalstoppedbyan = terminal: detenida por un error, reiniciando
+macos.ui.terminalstoppedbyan = terminal: se detuvo por un error, se está reiniciando
 
 macos.ui.terminaltmuxisnt = terminal: tmux no está instalado
 
@@ -2104,7 +2104,7 @@ macos.ui.thecheckofyour = la revisión de la marca de tu diario no terminó. eso
 
 macos.ui.thejournalrunningon = el diario que se ejecuta en esta mac no es tuyo, así que la app de solstone no se conectará a él, no lo abrirá ni mostrará su marca. en una mac compartida, suele ser el diario de otra persona.
 
-macos.ui.therecordofmoving = no se puede leer el registro del movimiento de solstone para tmux: { $path }. por favor, contacta a soporte y no lo elimines.
+macos.ui.therecordofmoving = no se puede leer el registro del traspaso de solstone para tmux: { $path }. por favor, contacta a soporte y no lo elimines.
 
 macos.ui.thesolstoneappcan = la app de solstone no puede leer esta bóveda. revisa que la carpeta siga ahí, y su acceso en Configuración del Sistema, en Privacidad y seguridad.
 
@@ -2122,7 +2122,7 @@ macos.ui.thisappisnt = esta app todavía no está vinculada, así que nada va a 
 
 macos.ui.thisfoldersname = no se puede usar el nombre de esta carpeta. renómbrala y vuelve a intentarlo.
 
-macos.ui.thismovessolstonefor = esto mueve solstone para tmux a esta app, y solstone para tmux se detiene para siempre. lo que todavía tiene en espera va a tu diario por esta app, y lo que no puede ir se queda en esta mac.
+macos.ui.thismovessolstonefor = esto traspasa solstone para tmux a esta app y solstone para tmux se detiene para siempre. lo que esté en espera llega a tu diario por esta app. lo que no se pueda enviar se queda en esta mac.
 
 macos.ui.thisneedsattentionplease = esto necesita atención: por favor, contacta a soporte
 
@@ -2140,13 +2140,13 @@ macos.ui.viewdetails = ver detalles
 
 macos.ui.waiting = en espera: { $answer }
 
-macos.ui.waitingforajournal = en espera de una actualización del diario. tus notas esperan en esta mac.
+macos.ui.waitingforajournal = en espera de una actualización del diario. tus notas siguen en esta mac.
 
 macos.ui.waitingtosync.native = { $value0 }{ $slot0 }en espera de sincronizar
 
 macos.ui.whatanswered = qué respondió
 
-macos.ui.yourcurrentpairingstays = tu vinculación actual sigue en uso. nada de lo que esta mac ha guardado fue a ese diario por este enlace.
+macos.ui.yourcurrentpairingstays = tu vinculación actual sigue en uso. esta mac no envió nada de lo que guardó a ese diario por este enlace.
 
 macos.ui.yourjournalalreadyhas = tu diario ya tiene una bóveda llamada { $vault } { $from }{ $when }. si continúas, los cambios de ambos dispositivos van a tu diario.
 
@@ -2170,7 +2170,7 @@ macos.uicopy.copythefulllinkfromyourchatandopenitagain = copia el enlace complet
 
 macos.uicopy.edge = Edge
 
-macos.uicopy.leftoutofscreen = { $value0 }{ $slot0 }dejados fuera de la pantalla →
+macos.uicopy.leftoutofscreen = { $value0 }{ $slot0 }fuera de la pantalla →
 
 macos.uicopy.microphonepermissionnotgrantedscreenandcomput = permiso del micrófono no concedido. la pantalla y el sonido de la computadora pueden ejecutarse por su cuenta.
 
@@ -2182,7 +2182,7 @@ macos.uicopy.notconnectedyet = todavía sin conexión
 
 macos.uicopy.safariisleftoutofwhatthesolstoneapptakesinfro = Safari queda fuera de lo que la app de solstone recibe de tu pantalla
 
-macos.uicopy.safarileftoutofscreen = Safari dejado fuera de la pantalla →
+macos.uicopy.safarileftoutofscreen = Safari fuera de la pantalla →
 
 macos.uicopy.screenandaudiocouldntstartcheckpermissionsins = la pantalla y el audio no se pudieron iniciar. revisa los permisos en configuración y vuelve a intentarlo.
 
@@ -2206,7 +2206,7 @@ macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = para dejar sitios w
 
 macos.uicopy.turnedoffinsafari = desactivado en Safari
 
-macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = hasta que se permita, estos sitios web no se mantienen fuera de tu diario.
+macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = hasta que concedas el permiso, estos sitios web no se excluyen de tu diario.
 
 macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = mientras un sitio que dejas fuera se vea en cualquier ventana de Safari, Chrome, Edge, Brave o Firefox (a partir de Firefox 162), aunque esté detrás de otras ventanas, ese navegador queda fuera de lo que la app de solstone recibe de tu pantalla. el título y la dirección del sitio también quedan fuera de la actividad. el resto de tu pantalla sigue yendo a tu diario. si dejas fuera bank.com, también queda fuera login.bank.com.
 
@@ -2224,9 +2224,9 @@ macos.updates.adownloadisfinishingup = una descarga está terminando
 
 macos.updates.aninstallhandoffisalreadyinprogress = un traspaso de instalación ya está en curso
 
-macos.updates.anupdateneedsachoicefirst = una actualización necesita una elección primero
+macos.updates.anupdateneedsachoicefirst = elige qué hacer con la actualización
 
-macos.updates.automaticchecksareoffyoucanstill = las revisiones automáticas están desactivadas. todavía puedes revisar manualmente.
+macos.updates.automaticchecksareoffyoucanstill = la búsqueda automática está desactivada. puedes buscar actualizaciones manualmente.
 
 macos.updates.checkingforupdates = buscando actualizaciones
 
@@ -2250,7 +2250,7 @@ macos.updates.downloadinganupdateinthebackground = descargando una actualizació
 
 macos.updates.downloadinginthebackground = descargando { $version } en segundo plano…
 
-macos.updates.enableautomaticchecks = activar las revisiones automáticas
+macos.updates.enableautomaticchecks = activar búsqueda automática
 
 macos.updates.finalizing = finalizando
 
@@ -2268,27 +2268,27 @@ macos.updates.isreadytodownload = { $value } { $version } está listo para desca
 
 macos.updates.isreadywhenyouare = { $value } { $version } está listo cuando lo estés
 
-macos.updates.itllbeappliedthenexttime = se aplicará la próxima vez que salgas y vuelvas a abrir { $value }.
+macos.updates.itllbeappliedthenexttime = se aplicará la próxima vez que cierres y vuelvas a abrir { $value }.
 
 macos.updates.journalupdatehelp = ayuda para actualizar el diario
 
-macos.updates.lastchecked = última revisión { $relative }
+macos.updates.lastchecked = última búsqueda { $relative }
 
-macos.updates.lastcheckedcheckfailed = última revisión { $relative } · revisión fallida
+macos.updates.lastcheckedcheckfailed = última búsqueda { $relative } · falló la búsqueda
 
 macos.updates.lastcheckednoupdatefound = última búsqueda { $relative } · no se encontró actualización
 
-macos.updates.lastcheckedversionfound = última revisión { $relative } · se encontró la versión { $version }
+macos.updates.lastcheckedversionfound = última búsqueda { $relative } · se encontró la versión { $version }
 
-macos.updates.lastcheckedversionreadytoinstall = última revisión { $relative } · versión { $version } lista para instalar
+macos.updates.lastcheckedversionreadytoinstall = última búsqueda { $relative } · versión { $version } lista para instalar
 
-macos.updates.launcherror = no se pudo abrir la app del diario para este diario. sigue la ayuda para actualizar el diario.
+macos.updates.launcherror = no se pudo abrir la app para este diario. consulta la ayuda para actualizarlo.
 
-macos.updates.launcherror2 = no se pudo abrir la app del diario. sigue la ayuda para actualizar el diario.
+macos.updates.launcherror2 = no se pudo abrir la app del diario. consulta la ayuda para actualizarlo.
 
 macos.updates.lookingforthelatestversionnow = buscando la versión más reciente ahora.
 
-macos.updates.nousagedataiseversentupdate = nunca se envían datos de uso. las búsquedas de actualizaciones obtienen la lista de versiones y luego descargan la actualización en sí en segundo plano.
+macos.updates.nousagedataiseversentupdate = nunca se envían datos de uso. al buscar actualizaciones, se obtiene la lista de versiones y luego se descarga la actualización en segundo plano.
 
 macos.updates.ofdownloaded = { $received } de { $total } descargado.
 
@@ -2324,9 +2324,9 @@ macos.updates.versionisavailable = la versión { $version } está disponible
 
 macos.updates.waitingfortheupdatertofinish = en espera de que el actualizador termine
 
-macos.updates.wecouldntcheckrightnow = no se pudo revisar en este momento.
+macos.updates.wecouldntcheckrightnow = no se pudo buscar actualizaciones ahora.
 
-macos.updates.wecouldntcheckrightnowversion = no se pudo revisar en este momento. la versión { $version } se encontró antes.
+macos.updates.wecouldntcheckrightnowversion = no se pudo buscar actualizaciones ahora. ya se había encontrado la versión { $version }.
 
 macos.updates.willletyouknowwhentheupdate = { $value } te avisará cuando la actualización esté lista para instalar.
 
@@ -2338,7 +2338,7 @@ macos.updatescopy.deferredupdate2 = actualización diferida{ $slot0 }{ $value0 }
 
 macos.updatescopy.intakewillpausewhilethesolstoneapprestarts = la recepción se pondrá en pausa mientras la app de solstone se reinicia.
 
-macos.updatescopy.iswaitingtoinstall = { $value0 }{ $slot0 }{ $value1 }{ $slot1 }está en espera de instalarse
+macos.updatescopy.iswaitingtoinstall = { $value0 }{ $slot0 }{ $value1 }{ $slot1 }está pendiente de instalación
 
 macos.updatescopy.later = más tarde
 
@@ -2350,7 +2350,7 @@ macos.upload.invalidurl = URL no válida
 
 macos.upload.notconfigured = Sin configurar
 
-macos.uploadclient.cantreachyourjournalatthisaddresscheckthatits = no se puede conectar con tu diario en esta dirección. revisa que esté en ejecución y que se pueda conectar con él.
+macos.uploadclient.cantreachyourjournalatthisaddresscheckthatits = no se puede conectar con tu diario en esta dirección. revisa que esté en ejecución y que puedas conectarte.
 
 macos.uploadclient.connectiontimedout = Se agotó el tiempo de conexión
 
@@ -2366,10 +2366,10 @@ macos.uploadclient.nofilestoupload = No hay archivos para subir
 
 macos.uploadclient.nointernetconnection = Sin conexión a internet
 
-macos.uploadclient.uploadexceedsjournallimits = la subida supera los límites del diario
+macos.uploadclient.uploadexceedsjournallimits = la carga supera los límites del diario
 
 macos.version.journalunknown = diario desconocido
 
-macos.version.lastknown = { $version } (último conocido)
+macos.version.lastknown = { $version } (última versión conocida)
 
 macos.version.unknown = desconocido
