@@ -44,7 +44,7 @@ macos.app.catchingupretryinganupload = နောက်ကျသမျှ ဖြ�
 
 macos.app.catchingupsendingthelatest = နောက်ကျသမျှ ဖြည့်နေ · နောက်ဆုံးရသမျှ ပို့နေသည်
 
-macos.app.connectionunavailable = ချိတ်ဆက်မှု မရပါ
+macos.app.connectionunavailable = ချိတ်ဆက်မှု မရနိုင်ပါ
 
 macos.app.couldntaddthistoyourjournal = ဒါကို ဂျာနယ်ထဲ ထည့်မရပါ
 
@@ -70,7 +70,7 @@ macos.app.journalhealthyonthismac = ဒီ mac ပေါ်က ဂျာနယ�
 
 macos.app.mago = လွန်ခဲ့သော { $value } မိနစ်
 
-macos.app.minago.native = လွန်ခဲ့သော { $value0 }{ $slot0 }မိနစ်
+macos.app.minago.native = { $value0 }{ $slot0 }မိနစ်က
 
 macos.app.noacquireravailable = ရယူပေးမည့် အစိတ်အပိုင်း မရှိပါ
 
@@ -122,7 +122,7 @@ macos.app.synchasntcheckedyet = ထပ်တူညှိမှု မစစ်�
 
 macos.app.syncingtoyourjournal = ဂျာနယ်နှင့် ထပ်တူညှိနေသည်
 
-macos.app.syncingtoyourjournal2 = ဂျာနယ်နှင့် ထပ်တူညှိနေသည်…
+macos.app.syncingtoyourjournal2 = ဂျာနယ်ထဲ ပို့နေသည်…
 
 macos.app.syncpaused = ထပ်တူညှိမှု ခဏရပ်ထားသည်
 
@@ -240,7 +240,7 @@ macos.copy.diagnosticsbrowsersseenlabel = တွေ့ရှိသည့် ဘ�
 
 macos.copy.error = အမှား: { $message } →
 
-macos.copy.errorinvalidaddress = bank.com ကဲ့သို့ ဝက်ဘ်ဆိုက်လိပ်စာ ထည့်ပါ။
+macos.copy.errorinvalidaddress = bank.com ကဲ့သို့ ဝဘ်ဆိုက်လိပ်စာ ထည့်ပါ။
 
 macos.copy.errorlimitreached = ဝက်ဘ်ဆိုက် 200 ခုအထိ ချန်ထားနိုင်သည်။
 
@@ -256,23 +256,23 @@ macos.copy.journaladdressestriedlabel = စမ်းခဲ့သည့် လိ
 
 macos.copy.journalappdownload = ဂျာနယ်အက်ပ် ဒေါင်းလုဒ်လုပ်
 
-macos.copy.journalconnectedthroughlabel = ချိတ်ဆက်ရာ
+macos.copy.journalconnectedthroughlabel = ချိတ်ဆက်ရာ လမ်းကြောင်း
 
 macos.copy.journalconnectedthroughrelay = ရီလေး
 
 macos.copy.journalmarkconfirmaction = ဂျာနယ်အမှတ်အသား အတည်ပြု
 
-macos.copy.journalmarkconfirmedline = ဒါ သင့်ဂျာနယ်ပါ
+macos.copy.journalmarkconfirmedline = ဒါက သင့်ဂျာနယ်ပါ
 
-macos.copy.journalmarkconfirmsubtext = ဂျာနယ်၏ ကွန်ရက်အက်ပ်မှာ ဒီအမှတ်အသားအတိုင်း ပြထားသည်။ အတိအကျ တူရမည်။
+macos.copy.journalmarkconfirmsubtext = ဂျာနယ်၏ ကွန်ရက်အက်ပ်မှာ ဒီအမှတ်အသားကို ပြထားသည်။ အတိအကျ ကိုက်ညီရမည်။
 
 macos.copy.journalmarkheld = ဂျာနယ်အမှတ်အသား အတည်ပြုရန် စောင့်နေသည်
 
-macos.copy.journalmarkheldcaption = အတည်မပြုမချင်း စောင့်နေသည့်အရာများ ဂျာနယ်ထဲ မဝင်ပါ။
+macos.copy.journalmarkheldcaption = အတည်မပြုမချင်း စောင့်နေသည့်အရာများ သင့်ဂျာနယ်ထဲ မရောက်ပါ။
 
 macos.copy.journalmarkmismatchbody = မိုက်ခရိုဖုန်း ဖွင့်
 
-macos.copy.journalmarkmismatchfreshlink = လင့်ခ်အသစ် ယူ
+macos.copy.journalmarkmismatchfreshlink = လင့်ခ်အသစ် ရယူ
 
 macos.copy.journalmarkmismatchsupport = support@solstone.app ထံ အီးမေးလ်ပို့
 
@@ -328,7 +328,7 @@ macos.copy.menubarnosourceopensettings = ခွင့်ပြုချက်တ
 
 macos.copy.menubarobservationwedgeopensettings = စစ်ဆေးရန်လိုသည် · ဆက်တင်များ ဖွင့် →
 
-macos.copy.menubarobservingconnected = ဖွင့်ထား၊ ချိတ်ဆက်ထား
+macos.copy.menubarobservingconnected = ဖွင့်ထားသည်၊ ချိတ်ဆက်ထားသည်
 
 macos.copy.menubarobservingofflinesavedlocally = ဖွင့်ထား၊ အော့ဖ်လိုင်း (စက်တွင်း သိမ်းထားသည်) →
 
@@ -394,7 +394,7 @@ macos.copy.screenintakestopped = မျက်နှာပြင်တစ်ခ�
 
 macos.copy.settingsattentionjournal = ဂျာနယ်ကို ကနဦး စီစဉ်သတ်မှတ်ရန် လိုသည်
 
-macos.copy.settingsattentionpermissions = စနစ်ခွင့်ပြုချက်များ လိုသည်
+macos.copy.settingsattentionpermissions = ခွင့်ပြုချက်များ လိုသည်
 
 macos.copy.settingsattentionprivatewindows = Safari၊ Chrome၊ Edge နှင့် Brave တို့၏ သီးသန့်ဝင်းဒိုးများကို စစ်ဆေးမရပါ
 
@@ -716,7 +716,7 @@ macos.desktop.shared.about.opensourcelocalfirst = အရင်းကုဒ်ဖ
 
 macos.desktop.shared.about.pendingsettingstab = ဂျာနယ်
 
-macos.desktop.shared.about.setupwelcomebody1 = solstone အက်ပ်က မျှဝေသည့်အရာများကို လက်ခံသည်။ အားလုံး ဂျာနယ်ထဲ ရောက်သည်။
+macos.desktop.shared.about.setupwelcomebody1 = solstone အက်ပ်က ၎င်းနှင့် မျှဝေသည့်အရာကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။
 
 macos.desktop.shared.about.textcontent = ကူးယူ
 
@@ -730,21 +730,21 @@ macos.desktop.shared.app.justnow = ခုနက
 
 macos.desktop.shared.app.microphonemodeoff = ပိတ်
 
-macos.desktop.shared.app.notpaired = မတွဲချိတ်ရသေးပါ
+macos.desktop.shared.app.notpaired = မတွဲချိတ်ထားပါ
 
-macos.desktop.shared.app.offlinetitle = ဂျာနယ်ကို မချိတ်ဆက်နိုင်ပါ
+macos.desktop.shared.app.offlinetitle = သင့်ဂျာနယ်ကို ချိတ်ဆက်မရပါ
 
 macos.desktop.shared.app.settingsdiagnosticson = ဖွင့်
 
 macos.desktop.shared.app.sourcestitle = ရင်းမြစ်များ
 
-macos.desktop.shared.copy.checkagain = ထပ်စစ်ဆေး
+macos.desktop.shared.copy.checkagain = ပြန်စစ်
 
-macos.desktop.shared.copy.choosedevice = စက်တစ်လုံး ရွေး
+macos.desktop.shared.copy.choosedevice = စက် ရွေး
 
 macos.desktop.shared.copy.decidingtitle = ရွေးချယ်မှုကို သိမ်းနေသည်
 
-macos.desktop.shared.copy.decisionrefusedbody = ဂျာနယ်က ဒီရွေးချယ်မှုကို အသုံးမပြုနိုင်ပါ။ လက်ရှိ ချိတ်ဆက်မှုက အလုပ်လုပ်နေဆဲ ဖြစ်သည်။
+macos.desktop.shared.copy.decisionrefusedbody = သင့်ဂျာနယ်က ဒီရွေးချယ်မှုကို အသုံးမချနိုင်ခဲ့ပါ။ လက်ရှိချိတ်ဆက်မှု ဆက်အလုပ်လုပ်နေသည်။
 
 macos.desktop.shared.copy.decisionrefusedtitle = ရွေးချယ်မှုကို စစ်ဆေးရန်လိုသည်
 
@@ -756,21 +756,21 @@ macos.desktop.shared.copy.deferchoice = အခု မလုပ်သေးပါ
 
 macos.desktop.shared.copy.journalmarkconfirmbutton = ဟုတ်ပါသည်၊ ဒါ ကိုယ့်ဂျာနယ်ပါ
 
-macos.desktop.shared.copy.journalmarkconfirmquestion = ဒါက ဂျာနယ်နှင့် တူပါသလား။
+macos.desktop.shared.copy.journalmarkconfirmquestion = သင့်ဂျာနယ်နဲ့ ကိုက်ညီပါသလား။
 
-macos.desktop.shared.copy.journalmarkmismatchbutton = မတူပါ
+macos.desktop.shared.copy.journalmarkmismatchbutton = မကိုက်ညီပါ။
 
 macos.desktop.shared.copy.journalmarkunverifiedcancelbutton = တွဲချိတ်မှု ရပ်
 
-macos.desktop.shared.copy.journalmarkunverifiedcontinuebutton = မည်သို့ပင်ဖြစ်စေ ဆက်လုပ်
+macos.desktop.shared.copy.journalmarkunverifiedcontinuebutton = ဘာပဲဖြစ်ဖြစ် ဆက်လုပ်
 
 macos.desktop.shared.copy.journalmarkunverifiedtitle = အတည်ပြုမရပါ
 
-macos.desktop.shared.copy.keepboth = နှစ်ခုလုံး သိမ်းထား
+macos.desktop.shared.copy.keepboth = နှစ်ခုလုံး ဆက်ထား
 
-macos.desktop.shared.copy.listunavailablebody = ဂျာနယ်ထဲက စက်များကို ဖွင့်မရပါ။ ဂျာနယ်ကို ချိတ်ဆက်နိုင်ချိန် ထပ်စမ်းပါ။
+macos.desktop.shared.copy.listunavailablebody = ဂျာနယ်ထဲက စက်များကို ဖွင့်မရပါ။ သင့်ဂျာနယ်ကို ချိတ်ဆက်နိုင်သည့်အခါ ထပ်စမ်းပါ။
 
-macos.desktop.shared.copy.listunavailabletitle = စက်များ မရနိုင်ပါ
+macos.desktop.shared.copy.listunavailabletitle = စက်များစာရင်း မရနိုင်ပါ
 
 macos.desktop.shared.copy.menubarbrowsersnoneconnected = ဘရောက်ဇာများ · ယခု မချိတ်ဆက်ပါ
 
@@ -778,9 +778,9 @@ macos.desktop.shared.copy.menubarbrowsersoff = ဘရောက်ဇာမျာ
 
 macos.desktop.shared.copy.offlinebody = ပို့ရန် စောင့်နေသမျှ ဒီစက်မှာပဲ ရှိနေမည်။ ဂျာနယ်ကို ချိတ်ဆက်နိုင်ချိန် ထပ်စမ်းပါ။
 
-macos.desktop.shared.copy.pickerempty = အခြား တွဲချိတ်ထားသည့် စက် မရှိပါ
+macos.desktop.shared.copy.pickerempty = တွဲချိတ်ထားသည့် အခြားစက် မရှိပါ
 
-macos.desktop.shared.copy.replaceconfirmbody = ဒီစက်က ထိုစက်၏ အမည်နှင့် မှတ်တမ်းကို ဆက်သုံးမည်။ ရွေးထားသည့် စက်က ဂျာနယ်သို့ ဝင်ရောက်အသုံးပြုခွင့် ဆုံးရှုံးမည်။
+macos.desktop.shared.copy.replaceconfirmbody = ဒီစက်က ထိုစက်၏ အမည်နှင့် မှတ်တမ်းကို ဆက်သုံးမည်။ ရွေးထားသည့်စက်က သင့်ဂျာနယ်ကို အသုံးပြုခွင့် ဆုံးရှုံးမည်။
 
 macos.desktop.shared.copy.replaceconfirmtitle.argument = "{ $selecteddevicelabel }" ကို အစားထိုးမည်လား။
 
@@ -788,7 +788,7 @@ macos.desktop.shared.copy.replaceconfirmtitlefallback = ရွေးထားသ
 
 macos.desktop.shared.copy.replacedevice = စက် အစားထိုး
 
-macos.desktop.shared.copy.replaceofferbody = နှစ်ခုလုံးကို ဆက်ထားနိုင်သည်။ သို့မဟုတ် ဒီစက်ဖြင့် အစားထိုးမည့် စက်ကို ရွေးနိုင်သည်။
+macos.desktop.shared.copy.replaceofferbody = နှစ်ခုလုံး ဆက်ထားနိုင်သည်။ သို့မဟုတ် ဒီစက်ဖြင့် အစားထိုးမည့် စက်ကို ရွေးနိုင်သည်။
 
 macos.desktop.shared.copy.replaceoffertitle = ဒီစက်က ရှိပြီးသား စက်တစ်လုံးကို အစားထိုးမှာလား။
 
@@ -800,7 +800,7 @@ macos.desktop.shared.copy.settingslogexporttitle = လတ်တလော လု�
 
 macos.desktop.shared.copy.settingstabattentiona11y = စစ်ဆေးရန်လိုသည်
 
-macos.desktop.shared.copy.settingstabupdatesdonea11y = solstone သည် နောက်ဆုံးဗားရှင်း ဖြစ်သည်
+macos.desktop.shared.copy.settingstabupdatesdonea11y = solstone ကို နောက်ဆုံးဗားရှင်းအထိ အပ်ဒိတ်လုပ်ထားသည်
 
 macos.desktop.shared.copy.setupapplabel = solstone အက်ပ်
 
@@ -818,7 +818,7 @@ macos.desktop.shared.copy.setupopenyourjournal = ဂျာနယ်ကို ဖ
 
 macos.desktop.shared.copy.setupscreenframecaption = ခုနက မျက်နှာပြင်
 
-macos.desktop.shared.copy.setupwelcomebody2 = ဂျာနယ်က အမြဲ သီးသန့်ဖြစ်ပြီး ကိုယ်တစ်ဦးတည်း ပိုင်သည်။
+macos.desktop.shared.copy.setupwelcomebody2 = သင့်ဂျာနယ်က အမြဲ သီးသန့်ဖြစ်ပြီး သင်တစ်ဦးတည်းပိုင်ပါတယ်။
 
 macos.desktop.shared.copy.setupwindowtitle = solstone ကို ကနဦး စီစဉ်သတ်မှတ်
 
@@ -834,9 +834,9 @@ macos.desktop.shared.copy.sourcesbrowserheld = ဘရောက်ဇာစာမ
 
 macos.desktop.shared.copy.sourcesbrowserpages = ဘရောက်ဇာစာမျက်နှာများ
 
-macos.desktop.shared.copy.storageunavailablebody = ဒီစက်က သိမ်းထားသည့် ချိတ်ဆက်မှုကို ဖတ်မရပါ။ ပို့ရန် စောင့်နေသမျှကို မဖယ်ရှားရသေးပါ။
+macos.desktop.shared.copy.storageunavailablebody = ဒီစက်က သိမ်းထားသည့် ချိတ်ဆက်မှုကို ဖတ်မရပါ။ ပို့ရန် စောင့်နေသမျှကို ဖယ်ရှားမထားပါ။
 
-macos.desktop.shared.copy.storageunavailabletitle = သိမ်းထားသည့် ချိတ်ဆက်မှု မရပါ
+macos.desktop.shared.copy.storageunavailabletitle = သိမ်းထားသည့် ချိတ်ဆက်မှု မရနိုင်ပါ
 
 macos.desktop.shared.copy.targetmissingbody = ထိုစက်ကို ဂျာနယ်စာရင်းမှာ မတွေ့တော့ပါ။ အခြားစက်ကို ရွေးပါ၊ သို့မဟုတ် နှစ်ခုလုံး ဆက်ထားပါ။
 
@@ -878,15 +878,15 @@ macos.desktop.shared.setup.wizardpausefailure2 = ဆက်လုပ်
 
 macos.desktop.shared.updates.automaticupdates = အလိုအလျောက် အပ်ဒိတ်များ
 
-macos.desktop.shared.updates.checkforupdatesautomatically = အပ်ဒိတ်ရှိမရှိ အလိုအလျောက် စစ်ဆေး
+macos.desktop.shared.updates.checkforupdatesautomatically = အပ်ဒိတ် ရှိမရှိ အလိုအလျောက် စစ်ဆေး
 
-macos.desktop.shared.updates.checknow = အခု စစ်ဆေး
+macos.desktop.shared.updates.checknow = အခု စစ်ဆေးပါ
 
 macos.desktop.shared.updates.dismiss = ပိတ်
 
 macos.desktop.shared.updates.download = ဒေါင်းလုဒ်လုပ်
 
-macos.desktop.shared.updates.downloadupdatesinthebackground = အပ်ဒိတ်များကို နောက်ကွယ်မှာ ဒေါင်းလုဒ်လုပ်
+macos.desktop.shared.updates.downloadupdatesinthebackground = နောက်ခံတွင် အပ်ဒိတ်များ ဒေါင်းလုဒ်လုပ်
 
 macos.desktop.shared.updates.everyday = နေ့တိုင်း
 
@@ -920,7 +920,7 @@ macos.desktopimportpage.allimporthistory = ဂျာနယ်ထဲက ထည့
 
 macos.desktopimportpage.cancelitem = { $name } ကို ပယ်ဖျက်
 
-macos.desktopimportpage.checkingcompletefile = ဖိုင်တစ်ခုလုံး စစ်ဆေးနေသည်
+macos.desktopimportpage.checkingcompletefile = ဖိုင်အပြည့်အစုံကို စစ်ဆေးနေသည်
 
 macos.desktopimportpage.checkingfile = ဖိုင်ကို စစ်ဆေးနေသည်
 
@@ -938,7 +938,7 @@ macos.desktopimportpage.import = ထည့်သွင်း
 
 macos.desktopimportpage.importsneedyou = ထည့်သွင်းမှုများကို စစ်ဆေးရန်လိုသည်
 
-macos.desktopimportpage.importswaitonthisdeviceuntilyouconnectajourna = ဂျာနယ်တစ်ခု မချိတ်မချင်း ထည့်သွင်းမည့်အရာများ ဒီစက်ပေါ်မှာ စောင့်နေသည်။
+macos.desktopimportpage.importswaitonthisdeviceuntilyouconnectajourna = ဂျာနယ် မချိတ်ဆက်မချင်း ထည့်သွင်းမည့်အရာများ ဒီစက်ပေါ်မှာ စောင့်နေသည်။
 
 macos.desktopimportpage.importswaituntilyouconfirmyourjournalsmark = ဂျာနယ်အမှတ်အသားကို အတည်မပြုမချင်း ထည့်သွင်းမည့်အရာများ စောင့်နေသည်။
 
@@ -946,7 +946,7 @@ macos.desktopimportpage.importswaituntilyourjournalisupdated = ဂျာနယ�
 
 macos.desktopimportpage.insufficientspace = ဒီ { $total } ဖိုင်အတွက် ဂျာနယ်ရှိရာ နေရာမှာ နေရာလွတ် မလောက်ပါ။ အဲဒီမှာ နေရာလွတ်လုပ်ပါ၊ သို့မဟုတ် မပြီးသေးသည့် ထည့်သွင်းမှုများကို ပယ်ဖျက်ပြီး ထပ်စမ်းပါ။
 
-macos.desktopimportpage.integritymismatch = ဖိုင် အပြည့်အစုံ မရောက်ပါ။ ထပ်ပို့ကြည့်ပါ။
+macos.desktopimportpage.integritymismatch = ဖိုင် အပြည့်အစုံ မရောက်ခဲ့ပါ။ ပြန်ပို့ကြည့်ပါ။
 
 macos.desktopimportpage.inyourjournal = သင့်ဂျာနယ်ထဲမှာ ရှိသည်။
 
@@ -956,7 +956,7 @@ macos.desktopimportpage.itsalreadygonefromthisdevice = ဒီစက်ပေါ�
 
 macos.desktopimportpage.itsalreadyinyourjournal = သင့်ဂျာနယ်ထဲမှာ ရှိပြီးသားပါ။
 
-macos.desktopimportpage.itslargerthanyourjournaltakes = ဂျာနယ် လက်ခံနိုင်သည့် ပမာဏထက် ပိုကြီးသည်
+macos.desktopimportpage.itslargerthanyourjournaltakes = ဂျာနယ် လက်ခံနိုင်သည့် အရွယ်အစားထက် ကြီးနေသည်
 
 macos.desktopimportpage.itssendingnowsonothingchanged = ယခု ပို့နေသဖြင့် ဘာမှ မပြောင်းလဲပါ။
 
@@ -968,9 +968,9 @@ macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = ယခု 
 
 macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = ဘာမှ မပြောင်းလဲပါ။ နောက်အဆင့် ရောက်သွားနိုင်သည်။ စာရင်းကို စစ်ဆေးပါ။
 
-macos.desktopimportpage.nothingwassavedonthisdevice = ဒီစက်မှာ ဘာမှ မသိမ်းထားပါ။
+macos.desktopimportpage.nothingwassavedonthisdevice = ဒီစက်မှာ ဘာမှ မသိမ်းခဲ့ပါ။
 
-macos.desktopimportpage.nothingyet = ဘာမှမရှိသေးပါ။
+macos.desktopimportpage.nothingyet = မရှိသေးပါ။
 
 macos.desktopimportpage.openimporttoreview = စစ်ဆေးပြီး စတင်ရန် "ထည့်သွင်း" ကို ဖွင့်ပါ။
 
@@ -990,7 +990,7 @@ macos.desktopimportpage.pillready.plural = { $count ->
 
 macos.desktopimportpage.progressbytes = { $total } အနက် { $sent } ({ $percent }%)
 
-macos.desktopimportpage.readytoreview = စစ်ဆေးရန် အဆင်သင့်
+macos.desktopimportpage.readytoreview = ပြန်စစ်လို့ရပြီ
 
 macos.desktopimportpage.recent = လတ်တလော
 
@@ -1004,33 +1004,33 @@ macos.desktopimportpage.remove2 = { $value0 }{ $slot0 }ကို ဖယ်ရှ
 
 macos.desktopimportpage.resumingfrom = { $total } အနက် { $sent } မှ ဆက်လုပ်နေသည်
 
-macos.desktopimportpage.reviewdetail = ဂျာနယ်ထဲမှာ သိမ်းထားသည်။ စတင်ရန် အရင်ကြည့်ပြီး အတည်ပြုပါ။
+macos.desktopimportpage.reviewdetail = ဂျာနယ်ထဲမှာ သိမ်းထားသည်။ စတင်ရန် အစမ်းကြည့်ပြီး အတည်ပြုပါ။
 
 macos.desktopimportpage.reviewdetailhour = ဂျာနယ်ထဲမှာ သိမ်းထားသည်။ စောင့်နေသည့် မိတ္တူကို ဂျာနယ်က မဖယ်ရှားမီ တစ်နာရီအတွင်း စစ်ဆေးပါ။
 
 macos.desktopimportpage.reviewexpired = ဂျာနယ်ထဲက စောင့်နေသည့် မိတ္တူ သက်တမ်းကုန်သွားသည်။ ဒီစက်မှာ ဖိုင် ရှိနေဆဲဖြစ်သည်။
 
-macos.desktopimportpage.reviewinyourjournal = ဂျာနယ်ထဲမှာ စစ်ဆေး
+macos.desktopimportpage.reviewinyourjournal = ဂျာနယ်ထဲမှာ ပြန်စစ်
 
-macos.desktopimportpage.reviewiteminyourjournal = ဂျာနယ်ထဲမှာ { $name } ကို စစ်ဆေး
+macos.desktopimportpage.reviewiteminyourjournal = { $name } ကို ဂျာနယ်ထဲမှာ ပြန်စစ်
 
 macos.desktopimportpage.savedonthisdevice = ဒီစက်မှာ သိမ်းထားသည်:{ $slot0 }{ $value0 }
 
 macos.desktopimportpage.savingonthisdeviceof = ဒီစက်မှာ သိမ်းနေသည်:{ $slot0 }{ $value1 }{ $slot1 }အနက်{ $slot2 }{ $value0 }
 
-macos.desktopimportpage.screenshotscomeinontheirown = မျက်နှာပြင်ပုံများ အလိုအလျောက် ရောက်သည်။
+macos.desktopimportpage.screenshotscomeinontheirown = မျက်နှာပြင်ပုံများ အလိုအလျောက် ဝင်လာသည်။
 
-macos.desktopimportpage.sendagaintoreview = စစ်ဆေးရန် ထပ်ပို့
+macos.desktopimportpage.sendagaintoreview = ပြန်စစ်ရန် ထပ်ပို့
 
 macos.desktopimportpage.sending = ပို့နေသည်
 
-macos.desktopimportpage.sendingtoyourjournal = ဂျာနယ်ထဲ ပို့နေသည်…
+macos.desktopimportpage.sendingtoyourjournal = သင့်ဂျာနယ်ထဲ ပို့နေသည်…
 
-macos.desktopimportpage.senditemagaintoreview = စစ်ဆေးရန် { $name } ကို ထပ်ပို့
+macos.desktopimportpage.senditemagaintoreview = ပြန်စစ်ရန် { $name } ကို ထပ်ပို့
 
 macos.desktopimportpage.setupscreenshots = မျက်နှာပြင်ပုံများ စီစဉ်သတ်မှတ်
 
-macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = ထည့်နေသည့် အရာတစ်ခု သိမ်းမပြီးပါ။ ထပ်ထည့်ပါ။
+macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = ထည့်နေသည့် အရာတစ်ခုကို သိမ်းမပြီးခဲ့ပါ။ ပြန်ထည့်ပါ။
 
 macos.desktopimportpage.stateannouncement = { $name }၊ { $state }
 
@@ -1044,13 +1044,13 @@ macos.desktopimportpage.thecopyonthisdeviceismissing = ဒီစက်ပေါ�
 
 macos.desktopimportpage.thereisntenoughroomonthisdevice = ဒီစက်ပေါ်မှာ နေရာလွတ် မလောက်ပါ
 
-macos.desktopimportpage.thiscouldntbereadadditagain = ဒါကို ဖတ်မရပါ။ ထပ်ထည့်ပါ
+macos.desktopimportpage.thiscouldntbereadadditagain = ဒါကို ဖတ်မရပါ။ ပြန်ထည့်ပါ။
 
 macos.desktopimportpage.thisdevicecantconvertthisphoto = ဒီစက်က ဒီဓာတ်ပုံကို ပုံစံပြောင်းမရပါ
 
-macos.desktopimportpage.thisremovesthecopyonthisdevicesoitwontreachyo = ဒီစက်ပေါ်က မိတ္တူကို ဖယ်ရှားမည်။ ဒါကြောင့် ဂျာနယ်ထဲ ရောက်မည် မဟုတ်ပါ။
+macos.desktopimportpage.thisremovesthecopyonthisdevicesoitwontreachyo = ဒီစက်ပေါ်က မိတ္တူကို ဖယ်ရှားမည်။ ဒါကြောင့် ဂျာနယ်ထဲ မရောက်ပါ။
 
-macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = ဒီစက်ပေါ်က မိတ္တူကို ဖယ်ရှားမည်။ ဂျာနယ်ထဲက စောင့်နေသည့် မိတ္တူကို ဖယ်ပစ်ခြင်း သို့မဟုတ် သက်တမ်းကုန်ခြင်း မဖြစ်မချင်း ထိုနေရာမှာပဲ ရှိမည်။
+macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = ဒီစက်ပေါ်က မိတ္တူကို ဖယ်ရှားမည်။ ဂျာနယ်ထဲမှာ စောင့်နေသည့် မိတ္တူက စွန့်ပစ်သည်အထိ သို့မဟုတ် သက်တမ်းကုန်သည်အထိ အဲဒီမှာပဲ ရှိနေမည်။
 
 macos.desktopimportpage.tilefiles.plural = { $count ->
    *[other] ဖိုင် { $count } ဖိုင်
@@ -1078,7 +1078,7 @@ macos.desktopimportpage.tilewaiting.plural = { $count ->
 
 macos.desktopimportpage.trynow = အခု စမ်းပါ
 
-macos.desktopimportpage.trynowitem = အခု စမ်းပါ၊ { $name }
+macos.desktopimportpage.trynowitem = { $name } ကို အခု စမ်းပါ
 
 macos.desktopimportpage.uploadexpired = မပြီးသေးသည့် ဒီထည့်သွင်းမှု ဂျာနယ်ထဲမှာ မစောင့်တော့ပါ။ အစက ပြန်စရန် ထပ်စမ်းပါ။
 
@@ -1088,7 +1088,7 @@ macos.desktopimportpage.waitingforjournal = ဂျာနယ်ကို စေ�
 
 macos.desktopimportpage.waitingforreconnect = ဂျာနယ် ပြန်ချိတ်ဆက်ရန် စောင့်နေသည်။
 
-macos.desktopimportpage.waitingforyourreview = စစ်ဆေးရန် စောင့်နေသည်
+macos.desktopimportpage.waitingforyourreview = ပြန်စစ်ရန် စောင့်နေသည်
 
 macos.desktopimportpage.waitingtogotoyourjournal = ဂျာနယ်ထဲ ပို့ရန် စောင့်နေသည်
 
@@ -1116,7 +1116,7 @@ macos.desktopshellmodel.audio = အသံ
 
 macos.desktopshellmodel.browserpagesstartonceyoupairthismacwithajourn = ဒီ mac ကို ဂျာနယ်တစ်ခုနှင့် တွဲချိတ်ပြီးမှ ဘရောက်ဇာစာမျက်နှာများကို စတင်လက်ခံမည်။
 
-macos.desktopshellmodel.checkforupdates = အပ်ဒိတ်ရှိမရှိ စစ်ဆေး…
+macos.desktopshellmodel.checkforupdates = အပ်ဒိတ် ရှိမရှိ စစ်ဆေး…
 
 macos.desktopshellmodel.chooseavaulttostart = စတင်ရန် vault တစ်ခု ရွေးပါ။
 
@@ -1124,11 +1124,11 @@ macos.desktopshellmodel.confirmthemarkwaiting = အမှတ်အသား အ�
 
 macos.desktopshellmodel.connected = ချိတ်ဆက်ထားသည်
 
-macos.desktopshellmodel.goodafternoon = ကောင်းသော နေ့လယ်ခင်းပါ
+macos.desktopshellmodel.goodafternoon = နေ့လယ်ခင်း မင်္ဂလာပါ
 
-macos.desktopshellmodel.goodevening = ကောင်းသော ညနေခင်းပါ
+macos.desktopshellmodel.goodevening = ညနေခင်း မင်္ဂလာပါ
 
-macos.desktopshellmodel.goodmorning = ကောင်းသော နံနက်ခင်းပါ
+macos.desktopshellmodel.goodmorning = မနက်ခင်း မင်္ဂလာပါ
 
 macos.desktopshellmodel.hoursago.plural = { $count ->
    *[other] လွန်ခဲ့သော { $count } နာရီ
@@ -1138,11 +1138,11 @@ macos.desktopshellmodel.items.plural = { $count ->
    *[other] { $display } ခု
 }
 
-macos.desktopshellmodel.lessthanaminute = တစ်မိနစ် မပြည့်ပါ
+macos.desktopshellmodel.lessthanaminute = တစ်မိနစ်အောက်
 
 macos.desktopshellmodel.microphoneaccessisoffforthesolstoneapp = solstone အက်ပ်အတွက် မိုက်ခရိုဖုန်း အသုံးပြုခွင့် ပိတ်ထားသည်။
 
-macos.desktopshellmodel.minago = လွန်ခဲ့သော { $value0 }{ $slot0 }မိနစ်
+macos.desktopshellmodel.minago = { $value0 }{ $slot0 }မိနစ်က
 
 macos.desktopshellmodel.minutes.plural = { $count ->
    *[other] { $display } မိနစ်
@@ -1154,7 +1154,7 @@ macos.desktopshellmodel.notes.plural = { $count ->
    *[other] မှတ်စု { $display } ခု
 }
 
-macos.desktopshellmodel.nothingyet = ဘာမှမရှိသေးပါ
+macos.desktopshellmodel.nothingyet = ဘာမှ မရှိသေးပါ
 
 macos.desktopshellmodel.notreachingyourjournalrightnow = ယခု ဂျာနယ်ထဲ မရောက်ပါ
 
@@ -1168,23 +1168,23 @@ macos.desktopshellmodel.pages.plural = { $count ->
    *[other] စာမျက်နှာ { $display } ခု
 }
 
-macos.desktopshellmodel.pairagain = ထပ်တွဲချိတ်
+macos.desktopshellmodel.pairagain = ပြန်တွဲချိတ်
 
 macos.desktopshellmodel.pairagainwaiting = ထပ်တွဲချိတ် ·{ $slot0 }{ $value0 }{ $slot1 }ခု စောင့်နေသည်
 
-macos.desktopshellmodel.pausedlessthanaminuteleft = ခဏရပ်ထားသည်၊ တစ်မိနစ် မပြည့်တော့ပါ
+macos.desktopshellmodel.pausedlessthanaminuteleft = ခဏရပ်ထားသည်၊ တစ်မိနစ်အောက် ကျန်သည်
 
 macos.desktopshellmodel.pausedminleft = ခဏရပ်ထားသည်၊{ $slot0 }{ $value0 }{ $slot1 }မိနစ် ကျန်သည်
 
 macos.desktopshellmodel.pauseduntilyouresume = ပြန်မဆက်မချင်း ခဏရပ်ထားသည်
 
-macos.desktopshellmodel.readytosetup = ကနဦး စီစဉ်သတ်မှတ်ရန် အဆင်သင့်
+macos.desktopshellmodel.readytosetup = စီစဉ်သတ်မှတ်ရန် အဆင်သင့်
 
 macos.desktopshellmodel.screenrecordingisoffforthesolstoneapp = solstone အက်ပ်အတွက် မျက်နှာပြင်မှတ်တမ်း ပိတ်ထားသည်။
 
-macos.desktopshellmodel.settingup = ကနဦး စီစဉ်သတ်မှတ်နေသည်
+macos.desktopshellmodel.settingup = စီစဉ်သတ်မှတ်နေသည်
 
-macos.desktopshellmodel.since = { $value0 }၊{ $slot0 }{ $value1 } ကတည်းက
+macos.desktopshellmodel.since = { $value1 } မှစ၍{ $slot0 }{ $value0 }
 
 macos.desktopshellmodel.syncing = { $value0 }{ $slot0 }ခု ထပ်တူညှိနေသည်
 
@@ -1200,7 +1200,7 @@ macos.desktopshellmodel.tmuxisntinstalled = tmux မထည့်သွင်း�
 
 macos.desktopshellmodel.turnitonanytime = အချိန်မရွေး ဖွင့်နိုင်သည်။
 
-macos.desktopshellmodel.updateready = အပ်ဒိတ် အဆင်သင့် · ပိတ်ပြီး ပြန်ဖွင့်ချိန်မှာ ထည့်သွင်းမည်
+macos.desktopshellmodel.updateready = အပ်ဒိတ် အဆင်သင့် · ပိတ်ပြီး ပြန်ဖွင့်ချိန်တွင် ထည့်သွင်းမည်
 
 macos.desktopshellmodel.waiting = { $value0 }{ $slot0 }ခု စောင့်နေသည်
 
@@ -1226,9 +1226,9 @@ macos.desktopshellviews.home = ‹ ပင်မ
 
 macos.desktopshellviews.home2 = ပင်မ
 
-macos.desktopsource.goesalongwithit = အတူ ပါဝင်သည်
+macos.desktopsource.goesalongwithit = ၎င်းနှင့်အတူ ပါဝင်သည်
 
-macos.desktopsource.lasttakenin = နောက်ဆုံး လက်ခံရရှိမှု
+macos.desktopsource.lasttakenin = နောက်ဆုံး လက်ခံရရှိချိန်
 
 macos.desktopsource.leftout = ချန်ထားသည်
 
@@ -1242,11 +1242,11 @@ macos.desktopsource.thislistappliesto2 = ဒီစာရင်းက မျက�
 
 macos.desktopsource.thislistappliesto3 = ဒီစာရင်းက မျက်နှာပြင်နှင့် မျက်နှာပြင်အသုံးပြုမှုနှင့်လည်း သက်ဆိုင်သည်
 
-macos.desktopstatuspane.allcaughtup = ကျန်သမျှ ပြီးပြီ
+macos.desktopstatuspane.allcaughtup = ပို့ရန် ကျန်တာ မရှိပါ
 
 macos.desktopstatuspane.confirmthemark = အမှတ်အသား အတည်ပြု
 
-macos.desktopstatuspane.connectajournal = ဂျာနယ်တစ်ခု ချိတ်ဆက်
+macos.desktopstatuspane.connectajournal = ဂျာနယ် ချိတ်ဆက်
 
 macos.desktopstatuspane.connecting = ချိတ်ဆက်နေသည်…
 
@@ -1272,17 +1272,17 @@ macos.diagnostics.unavailable = မရနိုင်ပါ
 
 macos.folders.accessoff = solstone အက်ပ်အတွက် { $folder } အသုံးပြုခွင့် ပိတ်ထားသည်။
 
-macos.folders.addfolder = ဖိုင်တွဲတစ်ခု ထည့်
+macos.folders.addfolder = ဖိုင်တွဲ ထည့်
 
-macos.folders.alreadyadded = { $folder } ကို ထည့်ထားပြီးသားပါ။
+macos.folders.alreadyadded = { $folder } ကို ထည့်ပြီးသားပါ။
 
-macos.folders.backfillstatus = မကြာသေးသော ရက်များပြီးမှ ပိုဟောင်းသည့် ရက်များကို စီမံလုပ်ဆောင်သည်။ ဂျာနယ်ထဲက အခြေအနေမှာ ဘယ်လောက်ပြီးပြီလဲ ကြည့်ပါ။
+macos.folders.backfillstatus = ရက်အဟောင်းများကို လတ်တလောရက်များပြီးမှ စီမံလုပ်ဆောင်သည်။ သင့်ဂျာနယ်၏ အခြေအနေစာမျက်နှာမှာ တိုးတက်မှုကို ကြည့်ပါ။
 
 macos.folders.bringin = { $count ->
    *[other] { $count } ခု ရယူ
 }
 
-macos.folders.bringinolder = ပိုဟောင်းသည့် ဖိုင်များ ရယူ
+macos.folders.bringinolder = ဖိုင်အဟောင်းများ ထည့်သွင်း
 
 macos.folders.cantread = { $count ->
    *[other] ဖိုင် { $count } ဖိုင်ကို ဖတ်မရပါ။
@@ -1290,9 +1290,9 @@ macos.folders.cantread = { $count ->
 
 macos.folders.checkingfolder = ဒီဖိုင်တွဲကို စစ်ဆေးနေသည်…
 
-macos.folders.chooseatleastone = ရယူမည့် အမျိုးအစား အနည်းဆုံး တစ်မျိုး ရွေးပါ။
+macos.folders.chooseatleastone = ထည့်သွင်းရန် အနည်းဆုံး အမျိုးအစားတစ်ခု ရွေးပါ။
 
-macos.folders.choosefolder = ဖိုင်တွဲတစ်ခု ရွေး
+macos.folders.choosefolder = ဖိုင်တွဲ ရွေး
 
 macos.folders.cloud.confirmbody.icloud = ဒါကို ဖွင့်လျှင် အကြောင်းအရာ လက်ခံရရှိနိုင်သည့် ဖိုင်များကိုသာ ဒေါင်းလုဒ်လုပ်မည်။ ကိုက်ညီသည့် အကြောင်းအရာ ဂျာနယ်ထဲ ရောက်ပြီး ဒေါင်းလုဒ်လုပ်ထားသည့် မိတ္တူတစ်ခုချင်းစီကို ဒီ mac မှ ဖယ်ရှားမည်။ iCloud ပေါ်က ဖိုင်များ မပြောင်းလဲဘဲ ရှိနေမည်။ ပါဝါချွေတာမှု ဖွင့်ထားစဉ်၊ စက် အိပ်နေစဉ်၊ သို့မဟုတ် ဒေတာသုံးစွဲမှု တိုင်းတာသည့် သို့မဟုတ် ဒေတာသုံးစွဲမှု နည်းစေသည့် ချိတ်ဆက်မှု သုံးနေစဉ် ဒေါင်းလုဒ်များ စောင့်နေမည်။
 
@@ -1372,9 +1372,9 @@ macos.folders.estdays = { $count ->
    *[other] { $count } ရက်
 }
 
-macos.folders.estgloss = 5 မိနစ်အတွင်း ပြောင်းလဲမှုရှိသည့် ဖိုင်များကို အပိုင်းတစ်ခုထဲ စုထားသည်။ အသေးစိတ်အချက်အလက်သာ ပါသည့် ဖိုင်များအတွက် စဉ်းစားချက် မလိုပါ။
+macos.folders.estgloss = 5 မိနစ်အတွင်း ပြောင်းလဲခဲ့သည့် ဖိုင်များက အပိုင်းတစ်ခုထဲမှာ အတူရှိသည်။ အသေးစိတ်သာပါသည့် ဖိုင်များအတွက် စဉ်းစားမှု မလိုပါ။
 
-macos.folders.estheading = ဂျာနယ်ထဲမှာ ခန့်မှန်း လုပ်ဆောင်ရမည့် ပမာဏ
+macos.folders.estheading = ဂျာနယ်ထဲမှာ လုပ်ဆောင်ရမည့် အလုပ်ပမာဏ ခန့်မှန်းချက်
 
 macos.folders.estoffline = ဂျာနယ် အော့ဖ်လိုင်းဖြစ်စဉ် ခန့်မှန်းချက် မရပါ။ အတည်ပြုနိုင်ဆဲ ဖြစ်ပြီး ဖိုင်များ ဒီ mac ပေါ်မှာ စောင့်နေမည်။
 
@@ -1390,7 +1390,7 @@ macos.folders.estunpaired = ခန့်မှန်းချက် ကြည့
 
 macos.folders.estvalues = { $segments } · { $days } · { $thoughts }
 
-macos.folders.facetheading = ကဏ္ဍ (ရွေးချယ်နိုင်သည်)
+macos.folders.facetheading = ကဏ္ဍ (မရွေးလည်းရသည်)
 
 macos.folders.facethelpactive = ဒီဖိုင်တွဲမှ အပိုင်းအသစ်များ { $facet } ထဲ ရောက်မည်။
 
@@ -1402,7 +1402,7 @@ macos.folders.facetjournalupdate = ကဏ္ဍ ရွေးရန် ဂျာ�
 
 macos.folders.facetnone = မရှိပါ
 
-macos.folders.facetoffline = ဂျာနယ် အော့ဖ်လိုင်းဖြစ်စဉ် ကဏ္ဍများ မရပါ။
+macos.folders.facetoffline = ဂျာနယ် အော့ဖ်လိုင်းဖြစ်နေချိန် ကဏ္ဍများ မရနိုင်ပါ။
 
 macos.folders.facetunpaired = ကဏ္ဍ ရွေးရန် ဂျာနယ်တစ်ခု ချိတ်ဆက်ပါ။
 
@@ -1414,7 +1414,7 @@ macos.folders.finishsetup = { $folder } ကို စီစဉ်သတ်မှ
 
 macos.folders.icloudnote = ဖိုင်တွဲအတွက် ကလောက်ဒ် ဒေါင်းလုဒ်များကို မဖွင့်မချင်း သို့မဟုတ် ဖိုင်များကို ဒီ mac မှာ မဖွင့်မချင်း iCloud သို့မဟုတ် အခြား ကလောက်ဒ် သိုလှောင်မှုအက်ပ်ထဲမှာသာ ရှိသည့် ဖိုင်များ အဲဒီမှာပဲ ရှိနေမည်။
 
-macos.folders.intro = ဒါကို ဖွင့်ထားစဉ် solstone အက်ပ်က ရွေးထားသည့် ဖိုင်တွဲများမှ ပြောင်းလဲမှုများကို လက်ခံပြီး ဂျာနယ်ထဲ 5 မိနစ်စီ အပိုင်းများဖြင့် ထည့်ပေးသည်။
+macos.folders.intro = ဒါကို ဖွင့်ထားချိန်တွင် solstone အက်ပ်က ရွေးထားသည့် ဖိုင်တွဲများမှ ပြောင်းလဲမှုများကို လက်ခံပြီး ဂျာနယ်ထဲ 5 မိနစ်စာ အပိုင်းများအဖြစ် ထည့်သည်။
 
 macos.folders.journalupdate = ဂျာနယ် အပ်ဒိတ်ကို စောင့်နေသည်။ ပြောင်းလဲမှုများ ဒီ mac ပေါ်မှာ စောင့်နေသည်။
 
@@ -1424,7 +1424,7 @@ macos.folders.kind.documents.desc = PDF ဖိုင်များနှင့�
 
 macos.folders.kind.notes = မှတ်စုများ
 
-macos.folders.kind.notes.desc = markdown နှင့် ရိုးရိုးစာသား မှတ်စုများ။ တည်းဖြတ်နေစဉ် ပြောင်းလဲမှုများ ရောက်သည်။
+macos.folders.kind.notes.desc = markdown နှင့် စာသား မှတ်စုများ။ တည်းဖြတ်သည့်အတိုင်း ပြောင်းလဲမှုများ ဝင်လာသည်။
 
 macos.folders.kind.other = အခြားဖိုင်များ (အမည်နှင့် အသေးစိတ်အချက်အလက်သာ)
 
@@ -1442,7 +1442,7 @@ macos.folders.kind.transcripts = အသံမှ ကူးထားသည့်�
 
 macos.folders.kind.transcripts.desc = စာတန်းထိုးများနှင့် သိမ်းထားသည့် အသံမှ ကူးထားသည့်စာများ။
 
-macos.folders.kindsgoingforward = အမျိုးအစားများ ပြောင်းခြင်းသည် ယခုမှစ၍ အကျိုးသက်ရောက်သည်။ ဂျာနယ်ထဲမှာ ရှိပြီးသား အရာများ ဆက်ရှိနေမည်။
+macos.folders.kindsgoingforward = ဒီအမျိုးအစားများ၏ အပြောင်းအလဲများက ယခုမှစ၍ သက်ရောက်သည်။ သင့်ဂျာနယ်ထဲ ရောက်ပြီးသမျှ ထိုနေရာမှာ ဆက်ရှိမည်။
 
 macos.folders.label = ဖိုင်တွဲများ
 
@@ -1456,13 +1456,13 @@ macos.folders.needattentionmany = { $count ->
    *[other] ဖိုင်တွဲ { $count } တွဲကို စစ်ဆေးရန်လိုသည်
 }
 
-macos.folders.norepeat = ဂျာနယ်ထဲမှာ ရှိပြီးသား အရာများကို ထပ်မံ လက်ခံမည် မဟုတ်ပါ။
+macos.folders.norepeat = ဂျာနယ်ထဲမှာ ရှိပြီးသားအရာများကို ထပ်မံ ထည့်သွင်းမည် မဟုတ်ပါ။
 
-macos.folders.nothinguntilconfirm = အတည်မပြုမချင်း ဒီဖိုင်တွဲမှ ဘာမှ မရောက်ပါ။
+macos.folders.nothinguntilconfirm = အတည်မပြုမချင်း ဒီဖိုင်တွဲမှ ဘာမှ ဝင်မလာပါ။
 
-macos.folders.off = ဒီဖိုင်တွဲကို ပိတ်ထားသည်။ ဂျာနယ်ထဲမှာ ရှိပြီးသား အရာများ ဆက်ရှိနေမည်။
+macos.folders.off = ဒီဖိုင်တွဲကို ပိတ်ထားသည်။ ဂျာနယ်ထဲ ရှိပြီးသားအရာများ ဆက်ရှိနေမည်။
 
-macos.folders.oneintro = ဒါကို ဖွင့်ထားစဉ် solstone အက်ပ်က { $folder } မှ ပြောင်းလဲမှုများကို လက်ခံပြီး ဂျာနယ်ထဲ 5 မိနစ်စီ အပိုင်းများဖြင့် ထည့်ပေးသည်။
+macos.folders.oneintro = ဒါကို ဖွင့်ထားချိန်တွင် solstone အက်ပ်က { $folder } မှ ပြောင်းလဲမှုများကို လက်ခံပြီး ဂျာနယ်ထဲ 5 မိနစ်စာ အပိုင်းများအဖြစ် ထည့်သည်။
 
 macos.folders.openfolder = { $folder } ဖွင့်
 
@@ -1474,17 +1474,17 @@ macos.folders.overlapbody = နှစ်နေရာစလုံးမှာရ�
 
 macos.folders.overlapchoose = အခြားဖိုင်တွဲ ရွေး
 
-macos.folders.overlapfact = { $other } နှင့် နေရာထပ်နေသည်။
+macos.folders.overlapfact = { $other } နှင့် ထပ်နေသည်။
 
 macos.folders.overlapfolder = { $name } ဖိုင်တွဲ
 
-macos.folders.overlapheading = ဒီဖိုင်တွဲက { $other } နှင့် နေရာထပ်နေသည်။
+macos.folders.overlapheading = ဒီဖိုင်တွဲက { $other } နှင့် ထပ်နေသည်။
 
 macos.folders.overlapobsidian = Obsidian vault ({ $name })
 
-macos.folders.overlapoverride = ဒီဖိုင်တွဲကိုပဲ သုံး
+macos.folders.overlapoverride = ဒီဖိုင်တွဲကိုပဲ ဆက်သုံး
 
-macos.folders.overlapscreenshots = မျက်နှာပြင်ပုံများ ဖိုင်တွဲ ({ $name })
+macos.folders.overlapscreenshots = မျက်နှာပြင်ပုံ ဖိုင်တွဲ ({ $name })
 
 macos.folders.pageprogress = { $total } ခုအနက် { $done } ခု သင့်ဂျာနယ်ထဲမှာ ရှိသည်
 
@@ -1514,25 +1514,25 @@ macos.folders.previewspan = { $count ->
    *[other] { $count } ခု · { $start } မှ { $end } အထိ
 }
 
-macos.folders.previewzero = ရှိပြီးသား အရာ 0 ခု ရွေးထားသည်
+macos.folders.previewzero = ရှိပြီးသား အရာများထဲမှ 0 ခု ရွေးထားသည်
 
-macos.folders.refused = solstone အက်ပ်က ဒီဖိုင်တွဲကို ဖွင့်မရပါ။ အခြားဖိုင်တွဲတစ်ခု ရွေးပါ။
+macos.folders.refused = solstone အက်ပ်က ဒီဖိုင်တွဲကို ဖွင့်မရပါ။ အခြားဖိုင်တွဲ ရွေးပါ။
 
 macos.folders.refusedstorage = ထိုသိုလှောင်မှုအက်ပ်က ဒီဖိုင်တွဲကို solstone အက်ပ်အား ဖွင့်ခွင့်မပေးပါ။ ဒီ mac ပေါ်က ဖိုင်တွဲတစ်ခု ရွေးပါ။
 
 macos.folders.remove = ဖိုင်တွဲ ဖယ်ရှား
 
-macos.folders.removebody = ဒီဖိုင်တွဲမှ နောက်ထပ် ဘာမှ ဂျာနယ်ထဲ မရောက်ပါ။ ဂျာနယ်ထဲမှာ ရှိပြီးသား အရာများ ဆက်ရှိနေမည်။ { $folder } ထဲမှာ ဘာမှ မပြောင်းလဲပါ။
+macos.folders.removebody = ဒီဖိုင်တွဲမှ ဘာမှ ဂျာနယ်ထဲ ထပ်မရောက်တော့ပါ။ ဂျာနယ်ထဲ ရှိပြီးသားအရာများ ဆက်ရှိနေမည်။ { $folder } ထဲမှာ ဘာမှ မပြောင်းလဲပါ။
 
-macos.folders.removeheading = solstone အက်ပ်ထဲမှ { $folder } ကို ဖယ်ရှားမည်လား။
+macos.folders.removeheading = solstone အက်ပ်မှ { $folder } ကို ဖယ်ရှားမည်လား။
 
 macos.folders.scopenote = ဖိုင်တွဲခွဲများလည်း ပါဝင်သည်။ မပြီးသေးသည့် ဒေါင်းလုဒ်များကို ပြီးသည်အထိ စောင့်သည်။ ဝှက်ထားသည့် ဖိုင်များကို ကျော်သည်။
 
 macos.folders.split = { $on } ခု ဖွင့်ထား · { $paused } ခု ခဏရပ်ထား
 
-macos.folders.stays = ဖိုင်တွဲမှ ဖိုင်တစ်ခု ဖျက်လျှင်၊ ခဏရပ်လျှင် သို့မဟုတ် ဒါကို ပိတ်လျှင် ဂျာနယ်ထဲမှာ ရှိပြီးသား အရာများ ဆက်ရှိနေမည်။
+macos.folders.stays = ဖိုင်တွဲမှ ဖိုင်တစ်ခု ဖျက်လျှင်၊ ခဏရပ်လျှင် သို့မဟုတ် ဒါကို ပိတ်လျှင် ဂျာနယ်ထဲ ရှိပြီးသားအရာများ ဆက်ရှိနေမည်။
 
-macos.folders.tileprogress = { $folder } · { $total } အနက် { $done } ခု သင့်ဂျာနယ်ထဲမှာ ရှိသည်
+macos.folders.tileprogress = { $folder } · { $total } ခုအနက် { $done } ခု သင့်ဂျာနယ်ထဲမှာ ရှိသည်
 
 macos.folders.two = { $first }၊ { $second }
 
@@ -1544,7 +1544,7 @@ macos.folders.waiting = { $count } ခု ထပ်တူညှိရန် စ�
 
 macos.folders.waitingfolder = { $folder } · { $count } ခု ထပ်တူညှိရန် စောင့်နေသည်
 
-macos.folders.whatcomesin = ဝင်ရောက်လာမည့်အရာများ
+macos.folders.whatcomesin = ဝင်လာမည့် အရာများ
 
 macos.importlogic.yourjournalcouldntacceptthis = ဒါကို ဂျာနယ်က လက်မခံနိုင်ခဲ့ပါ။
 
@@ -1554,13 +1554,13 @@ macos.info.cfbundlename = solstone
 
 macos.info.nshumanreadablecopyright.mark = © 2026 { $company }။ အခွင့်အရေးအားလုံးကို ရယူထားသည်။
 
-macos.info.nslocalnetworkusagedescription = solstone အက်ပ်က မျှဝေသည့်အရာများကို လက်ခံသည်။ အားလုံး ဂျာနယ်ထဲ ရောက်သည်။
+macos.info.nslocalnetworkusagedescription = solstone အက်ပ်က ၎င်းနှင့် မျှဝေသည့်အရာကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။
 
-macos.info.nsmicrophoneusagedescription = solstone အက်ပ်က မျှဝေသည့်အရာများကို လက်ခံသည်။ အားလုံး ဂျာနယ်ထဲ ရောက်သည်။
+macos.info.nsmicrophoneusagedescription = solstone အက်ပ်က ၎င်းနှင့် မျှဝေသည့်အရာကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။
 
-macos.info.nsscreencaptureusagedescription = solstone အက်ပ်က မျှဝေသည့်အရာများကို လက်ခံသည်။ အားလုံး ဂျာနယ်ထဲ ရောက်သည်။
+macos.info.nsscreencaptureusagedescription = solstone အက်ပ်က ၎င်းနှင့် မျှဝေသည့်အရာကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။
 
-macos.info.nssystemaudiorecordingusagedescription = solstone အက်ပ်က မျှဝေသည့်အရာများကို လက်ခံသည်။ အားလုံး ဂျာနယ်ထဲ ရောက်သည်။
+macos.info.nssystemaudiorecordingusagedescription = solstone အက်ပ်က ၎င်းနှင့် မျှဝေသည့်အရာကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။
 
 macos.journalimporthost.allfiles = ဖိုင်အားလုံး
 
@@ -1582,11 +1582,11 @@ macos.journalmarkgeneric.unavailable = မရနိုင်ပါ
 
 macos.journalmarkgeneric.your = သင့်
 
-macos.journalmarkgeneric.yourjournalmarknotreadyet = ဂျာနယ်၊ အမှတ်အသားကို မဖတ်ရသေးပါ
+macos.journalmarkgeneric.yourjournalmarknotreadyet = သင့်ဂျာနယ်၊ အမှတ်အသား မဖတ်ရသေးပါ
 
-macos.journalmarkgeneric.yourjournalnotsetupyet = ဂျာနယ်၊ ကနဦး မသတ်မှတ်ရသေးပါ
+macos.journalmarkgeneric.yourjournalnotsetupyet = သင့်ဂျာနယ်၊ ကနဦး စီစဉ်မသတ်မှတ်ရသေးပါ
 
-macos.journalmarkgeneric.yourjournalsmarkunavailablerightnow = ဂျာနယ်အမှတ်အသားကို ယခု မရနိုင်ပါ
+macos.journalmarkgeneric.yourjournalsmarkunavailablerightnow = ဂျာနယ်အမှတ်အသား၊ ယခု မရနိုင်ပါ
 
 macos.journalupdatedestinationview.openingjournal = ဂျာနယ်ကို ဖွင့်နေသည်…
 
@@ -1648,7 +1648,7 @@ macos.migration.yourjournalappisready = ဂျာနယ်အက်ပ် အဆ
 
 macos.pairingcoordinator.couldntreachyourjournalatmakesureitsrunningth = { $value0 }{ $slot0 }ရှိ ဂျာနယ်ကို ချိတ်ဆက်မရပါ။ ဂျာနယ် လည်ပတ်နေကြောင်း သေချာစစ်ပြီး ထပ်စမ်းပါ။
 
-macos.pairingcoordinator.couldntreachyourjournalmakesureitsrunningthen = ဂျာနယ်ကို ချိတ်ဆက်မရပါ။ ဂျာနယ် လည်ပတ်နေကြောင်း သေချာစစ်ပြီး ထပ်စမ်းပါ။
+macos.pairingcoordinator.couldntreachyourjournalmakesureitsrunningthen = သင့်ဂျာနယ်ကို ချိတ်ဆက်မရပါ။ ဂျာနယ် လည်ပတ်နေကြောင်း စစ်ဆေးပြီး ထပ်စမ်းပါ။
 
 macos.pairingcoordinator.localnetworkaccessisoff = solstone အက်ပ်အတွက် စက်တွင်းကွန်ရက် အသုံးပြုခွင့် ပိတ်ထားသဖြင့် ဂျာနယ်ကို ချိတ်ဆက်မရပါ။ System Settings › Privacy & Security › Local Network မှာ solstone ကို ဖွင့်ပြီး ထပ်စမ်းပါ။
 
@@ -1724,15 +1724,15 @@ macos.screenshot.allofit = အားလုံး
 
 macos.screenshot.allow = ခွင့်ပြု
 
-macos.screenshot.ascreenshotalreadyin = ဖိုင်တွဲထဲမှ ဖျက်လိုက်လျှင်ပင် ဂျာနယ်ထဲမှာ ရှိပြီးသား မျက်နှာပြင်ပုံက အဲဒီမှာ ဆက်ရှိနေမည်။
+macos.screenshot.ascreenshotalreadyin = ဂျာနယ်ထဲ ရောက်ပြီးသား မျက်နှာပြင်ပုံကို ဖိုင်တွဲမှ ဖျက်လျှင် ဂျာနယ်ထဲမှာ ဆက်ရှိနေမည်။
 
 macos.screenshot.ascreenshotcopiedto = ကလစ်ဘုတ်သို့ ကူးယူထားသည့် မျက်နှာပြင်ပုံကို မသိမ်းထားသဖြင့် လက်ခံရရှိမည် မဟုတ်ပါ။
 
 macos.screenshot.checking = စစ်ဆေးနေသည်…
 
-macos.screenshot.chooseafolder = ဖိုင်တွဲတစ်ခု ရွေး…
+macos.screenshot.chooseafolder = ဖိုင်တွဲ ရွေး…
 
-macos.screenshot.choosehowfarback = အရင်က မည်မျှအထိ ပြန်ယူမည်ကို ရွေးပြီး ရယူပါ။
+macos.screenshot.choosehowfarback = ဘယ်လောက် နောက်ပြန်သွားပြီး စမလဲ ရွေးကာ ထည့်သွင်းပါ။
 
 macos.screenshot.couldntcountyour = မျက်နှာပြင်ပုံများကို ရေတွက်မရပါ။
 
@@ -1752,7 +1752,7 @@ macos.screenshot.ofinyourjournal = { $total } အနက် { $done } ခု သ�
 
 macos.screenshot.ofscreenshotsinyour = မျက်နှာပြင်ပုံ { $total } ပုံအနက် { $done } ပုံ သင့်ဂျာနယ်ထဲမှာ ရှိသည်
 
-macos.screenshot.onlywhatthesolstone = solstone အက်ပ်က မျက်နှာပြင်ပုံဖြစ်ကြောင်း ခွဲသိနိုင်သည့်အရာများသာ ရောက်သည်။
+macos.screenshot.onlywhatthesolstone = solstone အက်ပ်က မျက်နှာပြင်ပုံဟု ခွဲခြားနိုင်သည့် အရာကိုသာ လက်ခံသည်။
 
 macos.screenshot.opensystemsettings = System Settings ဖွင့်
 
@@ -1762,7 +1762,7 @@ macos.screenshot.otherfilesonyour = { $name } ပေါ်က အခြားဖ
 
 macos.screenshot.screenshots2 = မျက်နှာပြင်ပုံများ
 
-macos.screenshot.screenshotsalreadyinyour = ဂျာနယ်ထဲမှာ ရှိပြီးသား မျက်နှာပြင်ပုံများကို ထပ်မံ လက်ခံမည် မဟုတ်ပါ။
+macos.screenshot.screenshotsalreadyinyour = ဂျာနယ်ထဲမှာ ရှိပြီးသား မျက်နှာပြင်ပုံများကို ထပ်မံ ထည့်သွင်းမည် မဟုတ်ပါ။
 
 macos.screenshot.screenshotsnowsaveto = မျက်နှာပြင်ပုံများကို ယခု { $name } ထဲမှာ သိမ်းသည်။ solstone အက်ပ်က ထိုဖိုင်တွဲကို အသုံးပြုခွင့် လိုသည်။
 
@@ -1772,17 +1772,17 @@ macos.screenshot.screenshotsyoutakewhile = ခဏရပ်ထားစဉ် ရ
 
 macos.screenshot.startfromtoday = ဒီနေ့ကနေ စတင်
 
-macos.screenshot.thelast30days = နောက်ဆုံး 30 ရက်
+macos.screenshot.thelast30days = လွန်ခဲ့သည့် 30 ရက်
 
-macos.screenshot.thelast6months = နောက်ဆုံး 6 လ
+macos.screenshot.thelast6months = လွန်ခဲ့သည့် 6 လ
 
-macos.screenshot.thelastyear = ပြီးခဲ့သည့် တစ်နှစ်
+macos.screenshot.thelastyear = လွန်ခဲ့သည့် တစ်နှစ်
 
 macos.screenshot.waitingforajournal = ဂျာနယ် အပ်ဒိတ်ကို စောင့်နေသည်။ မျက်နှာပြင်ပုံများ ဒီ mac ပေါ်မှာ စောင့်နေသည်။
 
 macos.screenshot.waitingtogoto = ဂျာနယ်ထဲ ပို့ရန် စောင့်နေသည်
 
-macos.screenshot.whatsalreadyin = ခဏရပ်လျှင် သို့မဟုတ် ဒါကို ပိတ်လျှင် ဂျာနယ်ထဲမှာ ရှိပြီးသား အရာများ ဆက်ရှိနေမည်။
+macos.screenshot.whatsalreadyin = ခဏရပ်လျှင် သို့မဟုတ် ဒါကို ပိတ်လျှင် ဂျာနယ်ထဲ ရှိပြီးသားအရာများ ဆက်ရှိနေမည်။
 
 macos.screenshot.whilethisison = ဒါကို ဖွင့်ထားစဉ် solstone အက်ပ်က ဒီ mac ပေါ်မှာ ရိုက်သည့် မျက်နှာပြင်ပုံများကို လက်ခံသည်။ ဂျာနယ်မှာ ပုံတစ်ပုံစီကို ရိုက်ခဲ့သည့် မိနစ်အတိုင်း သိမ်းထားသည်။
 
@@ -1846,7 +1846,7 @@ macos.settings.debug = အမှားရှာဖွေမှု
 
 macos.settings.details = အသေးစိတ်
 
-macos.settings.disconnect = ချိတ်ဆက်မှု ဖြုတ်
+macos.settings.disconnect = ချိတ်ဆက်မှု ဖြတ်
 
 macos.settings.disconnected = ချိတ်ဆက်မှု ပြတ်သွားသည်
 
@@ -1970,7 +1970,7 @@ macos.settings.setupthepaidplan = အခပေးအစီအစဉ် သတ်
 
 macos.settings.silencesbackgroundmusicwhennobodystalking = စကားပြောသူ မရှိချိန် နောက်ခံတေးဂီတကို အသံပိတ်သည်
 
-macos.settings.stopleavingout = မချန်ထားတော့ပါ
+macos.settings.stopleavingout = ချန်ထားမှု ဖြုတ်
 
 macos.settings.storagefolder = သိုလှောင်မှု ဖိုင်တွဲ
 
@@ -2224,7 +2224,7 @@ macos.ui.choose = ရွေး
 
 macos.ui.chooseyourobsidianvault = Obsidian vault ရွေး
 
-macos.ui.claimednotverified = ပြောထားသည့် အထောက်အထား၊ အတည်မပြုရသေးပါ
+macos.ui.claimednotverified = ပြောထားချက်သာ၊ အတည်မပြုရသေးပါ
 
 macos.ui.clear = ရှင်း
 
@@ -2236,7 +2236,7 @@ macos.ui.couldntopenyour = ဂျာနယ်ကို ဘရောက်ဇာ�
 
 macos.ui.devicecontrolanddata = Device Control and Data Access
 
-macos.ui.diagnostics = စစ်ဆေးချက်များ
+macos.ui.diagnostics = အခြေအနေစစ်ဆေးချက်များ
 
 macos.ui.discarded = ဖယ်ပစ်ပြီး
 
@@ -2244,7 +2244,7 @@ macos.ui.error = အမှား
 
 macos.ui.finish = အပြီးသတ်
 
-macos.ui.fromanotherdevice = အခြားစက်မှ
+macos.ui.fromanotherdevice = အခြားစက်တစ်လုံးမှ
 
 macos.ui.granted = ခွင့်ပြုထားသည်
 
@@ -2258,7 +2258,7 @@ macos.ui.linked = ချိတ်ထားသည်
 
 macos.ui.macoshasofffor = macOS က solstone အတွက် { $value } ကို ပိတ်ထားသည်။
 
-macos.ui.moveit = ရွှေ့ယူ
+macos.ui.moveit = ရွှေ့
 
 macos.ui.movesolstonefortmux = solstone for tmux ကို ရွှေ့ယူမည်လား။
 
@@ -2266,9 +2266,9 @@ macos.ui.movingsolstonefortmux = solstone for tmux ကို ရွှေ့ယ�
 
 macos.ui.newterminalhistoryfrom = ဒီနေရာကနေ တာမီနယ်မှတ်တမ်းအသစ် စတင်မည်။ ဂျာနယ်ထဲမှာ ရှိပြီးသား အရာများ ဆက်ရှိနေမည် ({ $reason })
 
-macos.ui.noidentitypresented = မည်သူဖြစ်ကြောင်း အထောက်အထား မပြထားပါ
+macos.ui.noidentitypresented = အထောက်အထား မပြထားပါ
 
-macos.ui.notchanged = မပြောင်းလဲပါ
+macos.ui.notchanged = မပြောင်းလဲခဲ့ပါ
 
 macos.ui.nothingthismachas = ဒီ mac မှာ သိမ်းထားသည့် အရာတစ်ခုမျှ ဒီလင့်ခ်မှတစ်ဆင့် ထိုဂျာနယ်ထဲ မရောက်ခဲ့ပါ။ လင့်ခ်မှား ကူးထည့်ထားနိုင်သည်၊ သို့မဟုတ် တစ်ခုခု အဆင်မပြေပါ။ ထပ်စမ်းပါ၊ သို့မဟုတ် အကူအညီရရန် ဆက်သွယ်ပါ။
 
@@ -2316,7 +2316,7 @@ macos.ui.solstoneistheapp = solstone က မီနူးဘားထဲက အ�
 
 macos.ui.somenotescouldnt = မှတ်စုအချို့ ဂျာနယ်ထဲ မရောက်ပါ။ solstone အက်ပ် နောက်တစ်ကြိမ် ပြန်စတင်ချိန် ထပ်စမ်းမည်။
 
-macos.ui.somethingansweredinsteadof = ဂျာနယ်အစား အခြားအရာတစ်ခု တုံ့ပြန်ခဲ့သည်
+macos.ui.somethingansweredinsteadof = သင့်ဂျာနယ်အစား တစ်ခုခုက တုံ့ပြန်ခဲ့သည်
 
 macos.ui.somethingansweredthismac = ဒီ mac ကို ရီလေးမှတစ်ဆင့် တစ်စုံတစ်ရာ တုံ့ပြန်ခဲ့သည်။ အဲဒါ ဒီ mac နှင့် တွဲချိတ်ထားသည့် ဂျာနယ် မဟုတ်ပါ။ ဒီအဖြေက တိုက်ရိုက် ချိတ်ဆက်မှုလောက် မသေချာပါ။
 
@@ -2340,7 +2340,7 @@ macos.ui.terminaltmuxisnt = တာမီနယ်: tmux မထည့်သွင
 
 macos.ui.thatfolderisnt = ထိုဖိုင်တွဲက Obsidian vault မဟုတ်သဖြင့် ဘာမှ မပို့ခဲ့ပါ။
 
-macos.ui.thecheckofyour = ဂျာနယ်အမှတ်အသား စစ်ဆေးမှု မပြီးပါ။ ဒါကြောင့် အမှတ်အသားများ မတူဟု မဆိုနိုင်ပါ။
+macos.ui.thecheckofyour = ဂျာနယ်အမှတ်အသားကို စစ်ဆေး၍ မပြီးသေးပါ။ အမှတ်အသားများ မကိုက်ညီဟု ဆိုလိုခြင်းမဟုတ်ပါ။
 
 macos.ui.thejournalrunningon = ဒီ mac ပေါ်မှာ လည်ပတ်နေသည့် ဂျာနယ်ကို မပိုင်သဖြင့် solstone အက်ပ်က ထိုဂျာနယ်ကို ချိတ်ဆက်ခြင်း၊ ဖွင့်ခြင်း သို့မဟုတ် ၎င်း၏ အမှတ်အသားကို ပြခြင်း မပြုပါ။ မျှသုံးသည့် mac မှာ အများအားဖြင့် အခြားသူ၏ ဂျာနယ် ဖြစ်သည်။
 
@@ -2370,9 +2370,9 @@ macos.ui.turningthisoffremoves = ဒါကို ပိတ်လျှင် ဂ
 
 macos.ui.turnoff = ပိတ်
 
-macos.ui.unknownjournalseenat = { $address } မှာ မသိသည့် ဂျာနယ် တွေ့သည်
+macos.ui.unknownjournalseenat = { $address } မှာ အမည်မသိ ဂျာနယ်ကို တွေ့သည်
 
-macos.ui.unknownjournalseenthrough = ရီလေးမှတစ်ဆင့် မသိသည့် ဂျာနယ် တွေ့သည်
+macos.ui.unknownjournalseenthrough = ရီလေးမှတစ်ဆင့် အမည်မသိ ဂျာနယ်ကို တွေ့သည်
 
 macos.ui.vaultsonthismac = ဒီ mac ပေါ်က vault များ
 
@@ -2384,7 +2384,7 @@ macos.ui.waitingforajournal = ဂျာနယ် အပ်ဒိတ်ကို 
 
 macos.ui.waitingtosync.native = { $value0 }{ $slot0 }ခု ထပ်တူညှိရန် စောင့်နေသည်
 
-macos.ui.whatanswered = တုံ့ပြန်သည့်အရာ
+macos.ui.whatanswered = တုံ့ပြန်ခဲ့သည့်အရာ
 
 macos.ui.yourcurrentpairingstays = လက်ရှိ တွဲချိတ်မှုကို ဆက်သုံးနေသည်။ ဒီ mac မှာ သိမ်းထားသည့် အရာတစ်ခုမျှ ဒီလင့်ခ်မှတစ်ဆင့် ထိုဂျာနယ်ထဲ မရောက်ခဲ့ပါ။
 
@@ -2584,7 +2584,7 @@ macos.updatescopy.later = နောက်မှ
 
 macos.updatescopy.yourjournalwillbeunavailablewhilethejournalap = ဂျာနယ်အက်ပ် ပြန်စတင်စဉ် ဂျာနယ်ကို သုံးမရပါ။
 
-macos.updatestabview.unknown = မသိပါ
+macos.updatestabview.unknown = မသိရသေးပါ
 
 macos.upload.invalidurl = URL မမှန်ပါ
 
@@ -2608,8 +2608,8 @@ macos.uploadclient.nointernetconnection = အင်တာနက် ချိတ�
 
 macos.uploadclient.uploadexceedsjournallimits = အပ်လုဒ်ပမာဏက ဂျာနယ်၏ ကန့်သတ်ချက်များ ကျော်နေသည်
 
-macos.version.journalunknown = ဂျာနယ် မသိပါ
+macos.version.journalunknown = ဂျာနယ်ကို မသိရသေးပါ
 
 macos.version.lastknown = { $version } (နောက်ဆုံး သိထားသည့် ဗားရှင်း)
 
-macos.version.unknown = မသိပါ
+macos.version.unknown = မသိရသေးပါ
