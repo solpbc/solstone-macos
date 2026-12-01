@@ -349,6 +349,7 @@ struct UpdateControllerTests {
         }
         #expect(attempts == 2)
         #expect(spy.startCallCount == 1)
+        #expect(spy.userAgentAtStart == "solstone")
         #expect(updatesNotRunningPresentation(
             liveness: controller.updatesPaneLiveness,
             copy: UpdatesCopy(provider: .solstone)

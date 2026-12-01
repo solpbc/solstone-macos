@@ -47,8 +47,13 @@ struct WaitingUpdateTests {
 
     // MARK: - Sparkle's daily resume of a waiting update
 
-    @Test func aNewerReleaseReplacesTheStagedUpdateThroughSparklesOwnCheck() async throws {
-        let harness = try makeHarness(feed: try capturedFeed())
+    @Test(arguments: [
+        "https://updates.solstone.app/solstone-macos/appcast.xml",
+        "https://updates.solstone.app/journal-macos/appcast.xml"
+    ])
+    func aNewerReleaseReplacesTheStagedUpdateThroughSparklesOwnCheck(feedURL: String) async throws {
+        let harness = try WaitingHarness(feedURL: feedURL, publicKey: publicKey, defaults: isolatedDefaults.defaults,
+                                         feed: capturedFeed(), gate: nil)
         let staged = try appcastItem(version: "2.0.73", build: "125")
         stage(staged, in: harness)
 
@@ -62,10 +67,11 @@ struct WaitingUpdateTests {
         #expect(harness.controller.reconciledStatus.replacedForBuild == "127")
         #expect(!harness.controller.hasLiveUpdateReply)
 
-        // The one request: the feed address with Sparkle's user agent and nothing else.
+        // Check the complete request independently of the updater's current value.
+        #expect(harness.requests.current?.count == 1)
         let request = try #require(harness.requests.current?.first)
         #expect(request.url?.absoluteString == feedURL)
-        #expect(request.allHTTPHeaderFields == ["User-Agent": harness.spy.userAgentString])
+        #expect(request.allHTTPHeaderFields == ["User-Agent": "solstone"])
         #expect(request.httpMethod == "GET")
 
         // Sparkle recorded the cancelled version as skipped, under the key a live run showed it

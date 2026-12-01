@@ -7,6 +7,7 @@ import JournalMarkKit
 import Observation
 import os
 import SolstoneCore
+import UpdateKit
 
 enum AcquirePhase: Equatable, Sendable {
     case fetchingAppcast
@@ -886,6 +887,12 @@ private final class AppcastXMLDelegate: NSObject, XMLParserDelegate {
     }
 }
 
+private func journalAcquisitionRequest(for url: URL) -> URLRequest {
+    var request = URLRequest(url: url)
+    request.setValue(UpdateController.updateUserAgent, forHTTPHeaderField: "User-Agent")
+    return request
+}
+
 struct LiveAppcastClient: AppcastClient {
     private let session: URLSession
 
@@ -894,7 +901,7 @@ struct LiveAppcastClient: AppcastClient {
     }
 
     func fetchAppcast(from url: URL) async throws -> Data {
-        let (data, response) = try await session.data(from: url)
+        let (data, response) = try await session.data(for: journalAcquisitionRequest(for: url))
         guard let http = response as? HTTPURLResponse else {
             throw JournalHandoffFailure.appcastUnavailable("invalid response")
         }
@@ -922,7 +929,7 @@ struct LiveDMGDownloader: DMGDownloader {
             throw JournalHandoffFailure.lengthExceedsCap(length: expectedLength, cap: maxBytes)
         }
 
-        let (temporaryURL, response) = try await session.download(from: url)
+        let (temporaryURL, response) = try await session.download(for: journalAcquisitionRequest(for: url))
         var temporaryURLIsOwned = true
         defer {
             if temporaryURLIsOwned {

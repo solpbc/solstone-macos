@@ -12,7 +12,7 @@ public protocol SparkleUpdating: AnyObject {
     func checkForUpdates()
     func checkForUpdatesInBackground()
     var sessionInProgress: Bool { get }
-    var userAgentString: String { get }
+    var userAgentString: String { get set }
     func start() throws
 }
 
@@ -27,6 +27,8 @@ public enum UpdaterArmState: Equatable, Sendable {
 @MainActor
 @Observable
 public final class UpdateController {
+    public nonisolated static let updateUserAgent = "solstone"
+
     public typealias UpdaterFactory = @MainActor (SparkleUserDriver, any SPUUpdaterDelegate) -> (any SparkleUpdating)?
     public typealias ExclusivityProvider = @MainActor () -> Bool
     public typealias SessionLivenessProvider = @MainActor () -> Bool
@@ -1287,6 +1289,9 @@ public final class UpdateController {
         }
 
         do {
+            // Sparkle's default includes the installed app version. The waiting-update
+            // probe also reads this value when it checks the feed.
+            updater.userAgentString = Self.updateUserAgent
             try updater.start()
             updaterStarted = true
             updaterArmState = .armed

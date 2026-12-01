@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- when this app checks for updates, it no longer sends its installed app version to the update server.
+
 ## [2.0.84] - 2026-12-01
 
 ### Fixed

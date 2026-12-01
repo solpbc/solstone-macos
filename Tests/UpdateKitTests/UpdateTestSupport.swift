@@ -57,6 +57,7 @@ final class SpyUpdater: SparkleUpdating {
     var checkForUpdatesCallCount = 0
     var checkForUpdatesInBackgroundCallCount = 0
     var userAgentString = "solstone/1.3.8 Sparkle/2.9.4"
+    private(set) var userAgentAtStart: String?
     var startCallCount = 0
     var startError: Error?
 
@@ -81,6 +82,7 @@ final class SpyUpdater: SparkleUpdating {
     }
 
     func start() throws {
+        userAgentAtStart = userAgentString
         startCallCount += 1
         if let startError {
             throw startError
