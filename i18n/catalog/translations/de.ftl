@@ -257,7 +257,7 @@ macos.copy.input = Eingang { $number }, { $label }
 
 macos.copy.input2 = Eingang { $number }
 
-macos.copy.journaladdressestriedlabel = versuchte Adressen
+macos.copy.journaladdressestriedlabel = Adressversuche
 
 macos.copy.journalappdownload = Journal-App herunterladen
 
@@ -273,7 +273,7 @@ macos.copy.journalmarkconfirmsubtext = dein Journal zeigt dieselbe mark in seine
 
 macos.copy.journalmarkheld = wartet darauf, dass du die mark deines Journals bestätigst
 
-macos.copy.journalmarkheldcaption = bis du die mark bestätigst, gelangt nichts Wartendes in dein Journal.
+macos.copy.journalmarkheldcaption = ohne Bestätigung geht nichts Wartendes ins Journal.
 
 macos.copy.journalmarkmismatchbody = Mikrofon einschalten
 
@@ -405,7 +405,7 @@ macos.copy.settingsattentionprivatewindows = private Fenster in Safari, Chrome, 
 
 macos.copy.settingsattentionupdateavailable = Aktualisierung verfügbar
 
-macos.copy.settingsattentionupdatecheckfailed = die Suche nach Aktualisierungen ist fehlgeschlagen
+macos.copy.settingsattentionupdatecheckfailed = Updatesuche gescheitert
 
 macos.copy.settingsdiagnosticsappversion = App-Version
 
@@ -623,7 +623,7 @@ macos.copy.shortcutsectiontitle = Tastaturkürzel
 
 macos.copy.shortcutset = Kürzel festlegen
 
-macos.copy.sourcesbrowsercannotstart = die Annahme von Browserseiten startet gerade nicht.
+macos.copy.sourcesbrowsercannotstart = Browserseiten: Start gerade nicht möglich.
 
 macos.copy.sourcesbrowserdeliveryfailed = auf diesem Mac behalten, dein Journal gerade nicht erreichbar
 
@@ -731,7 +731,7 @@ macos.desktop.shared.app.aboutsolstone = über solstone
 
 macos.desktop.shared.app.emptytext = noch nichts
 
-macos.desktop.shared.app.justnow = gerade eben
+macos.desktop.shared.app.justnow = soeben
 
 macos.desktop.shared.app.microphonemodeoff = aus
 
@@ -749,7 +749,7 @@ macos.desktop.shared.copy.choosedevice = Gerät wählen
 
 macos.desktop.shared.copy.decidingtitle = deine Auswahl wird gespeichert
 
-macos.desktop.shared.copy.decisionrefusedbody = dein Journal konnte diese Auswahl nicht anwenden. deine aktuelle Verbindung funktioniert weiter.
+macos.desktop.shared.copy.decisionrefusedbody = dein Journal konnte das nicht übernehmen. die Verbindung bleibt.
 
 macos.desktop.shared.copy.decisionrefusedtitle = Auswahl braucht Aufmerksamkeit
 
@@ -769,7 +769,7 @@ macos.desktop.shared.copy.journalmarkunverifiedcancelbutton = Kopplung abbrechen
 
 macos.desktop.shared.copy.journalmarkunverifiedcontinuebutton = trotzdem fortfahren
 
-macos.desktop.shared.copy.journalmarkunverifiedtitle = konnte nicht überprüfen
+macos.desktop.shared.copy.journalmarkunverifiedtitle = Überprüfung nicht möglich
 
 macos.desktop.shared.copy.keepboth = beide behalten
 
@@ -785,7 +785,7 @@ macos.desktop.shared.copy.offlinebody = was auf das Senden wartet, bleibt auf di
 
 macos.desktop.shared.copy.pickerempty = keine anderen gekoppelten Geräte
 
-macos.desktop.shared.copy.replaceconfirmbody = dieses Gerät führt seinen Namen und seinen Verlauf fort. das gewählte Gerät verliert den Zugriff auf dein Journal.
+macos.desktop.shared.copy.replaceconfirmbody = dieses Gerät übernimmt Namen und Verlauf. das gewählte Gerät verliert Zugriff auf dein Journal.
 
 macos.desktop.shared.copy.replaceconfirmtitle.argument = "{ $selecteddevicelabel }" ersetzen?
 
@@ -793,7 +793,7 @@ macos.desktop.shared.copy.replaceconfirmtitlefallback = das gewählte Gerät ers
 
 macos.desktop.shared.copy.replacedevice = Gerät ersetzen
 
-macos.desktop.shared.copy.replaceofferbody = du kannst beide behalten oder ein Gerät wählen, das von diesem ersetzt wird.
+macos.desktop.shared.copy.replaceofferbody = beide behalten oder das zu ersetzende Gerät wählen
 
 macos.desktop.shared.copy.replaceoffertitle = ersetzt das eines deiner Geräte?
 
@@ -839,7 +839,7 @@ macos.desktop.shared.copy.sourcesbrowserheld = neue Browserseiten werden gerade 
 
 macos.desktop.shared.copy.sourcesbrowserpages = Browserseiten
 
-macos.desktop.shared.copy.storageunavailablebody = die gespeicherte Verbindung dieses Geräts konnte nicht gelesen werden. was noch gesendet werden sollte, wurde nicht entfernt.
+macos.desktop.shared.copy.storageunavailablebody = dieses Gerät konnte seine gespeicherte Verbindung nicht lesen. was auf das Senden wartet, wurde nicht entfernt.
 
 macos.desktop.shared.copy.storageunavailabletitle = gespeicherte Verbindung nicht verfügbar
 
@@ -903,7 +903,7 @@ macos.desktop.shared.updates.howoften = wie oft
 
 macos.desktop.shared.updates.nevercheckedforupdates = noch nie nach Aktualisierungen gesucht
 
-macos.desktop.shared.updates.textcontent = die vollständigen Notizen online lesen
+macos.desktop.shared.updates.textcontent = Versionshinweise lesen
 
 macos.desktop.shared.updates.whatsnew = was ist neu
 
@@ -919,7 +919,7 @@ macos.desktopglance.connected = verbunden ·{ $slot0 }{ $value0 }
 
 macos.desktopglance.connectedallcaughtup = verbunden · auf dem neuesten Stand
 
-macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = fügt jede Datei hinzu, die du hier auswählst oder in dieses Fenster ziehst. dein Journal erkennt, was für eine Datei es ist.
+macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = fügt jede Datei hinzu, die du hier wählst oder ins Fenster ziehst. dein Journal erkennt den Dateityp.
 
 macos.desktopimportpage.allimporthistory = der gesamte Importverlauf in deinem Journal
 
@@ -951,7 +951,7 @@ macos.desktopimportpage.itsalreadygonefromthisdevice = es ist schon von diesem G
 
 macos.desktopimportpage.itsalreadyinyourjournal = es ist schon in deinem Journal.
 
-macos.desktopimportpage.itslargerthanyourjournaltakes = größer als für dein Journal zulässig
+macos.desktopimportpage.itslargerthanyourjournaltakes = zu groß für dein Journal
 
 macos.desktopimportpage.itssendingnowsonothingchanged = es wird gerade gesendet, also hat sich nichts geändert.
 
@@ -959,9 +959,9 @@ macos.desktopimportpage.moreimports = weitere Importe
 
 macos.desktopimportpage.moreimportssubline = Anleitungen, Optionen und der Importverlauf in deinem Journal
 
-macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = sie werden gerade nicht an dein Journal gesendet. der Grund steht beim jeweiligen Import.
+macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = geht gerade nicht ins Journal. der Grund steht dabei.
 
-macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = diese Aktion hat nichts geändert. der Import ist möglicherweise schon in einem anderen Zustand. prüfe die Liste.
+macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = nichts geändert. der Import kann schon weiter sein. prüfe die Liste.
 
 macos.desktopimportpage.nothingwassavedonthisdevice = nichts wurde auf diesem Gerät gespeichert.
 
@@ -1004,7 +1004,7 @@ macos.desktopimportpage.savedonthisdevice = gespeichert auf diesem Gerät:{ $slo
 
 macos.desktopimportpage.savingonthisdeviceof = wird gespeichert auf diesem Gerät:{ $slot0 }{ $value0 }{ $slot1 }von{ $slot2 }{ $value1 }
 
-macos.desktopimportpage.screenshotscomeinontheirown = Bildschirmfotos kommen automatisch hinzu.
+macos.desktopimportpage.screenshotscomeinontheirown = Bildschirmfotos kommen von selbst.
 
 macos.desktopimportpage.sendagaintoreview = erneut zum Prüfen senden
 
@@ -1016,7 +1016,7 @@ macos.desktopimportpage.senditemagaintoreview = { $name } erneut zum Prüfen sen
 
 macos.desktopimportpage.setupscreenshots = Bildschirmfotos einrichten
 
-macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = etwas, das du hinzugefügt hast, wurde nicht fertig gespeichert. füge es noch einmal hinzu.
+macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = etwas wurde nicht ganz gespeichert. füge es erneut hinzu.
 
 macos.desktopimportpage.stateannouncement = { $name }: { $state }
 
@@ -1071,13 +1071,13 @@ macos.desktopimportpage.waitingforjournal = wartet auf dein Journal
 
 macos.desktopimportpage.waitingforreconnect = wartet, bis dein Journal wieder verbunden ist.
 
-macos.desktopimportpage.waitingforyourreview = wartet auf deine Durchsicht
+macos.desktopimportpage.waitingforyourreview = wartet auf deine Prüfung
 
-macos.desktopimportpage.waitingtogotoyourjournal = wartet auf den Versand an dein Journal
+macos.desktopimportpage.waitingtogotoyourjournal = wartet auf dein Journal
 
 macos.desktopimportpage.yourjournalcanttakethiskindoffile = dein Journal kann diese Art von Datei nicht entgegennehmen
 
-macos.desktopimportpage.yourjournalstoppedacceptingthisdeviceimportsw = dein Journal nimmt dieses Gerät nicht mehr an. Importe warten hier, bis du erneut koppelst.
+macos.desktopimportpage.yourjournalstoppedacceptingthisdeviceimportsw = dein Journal akzeptiert das Gerät nicht mehr. Importe warten hier bis zur neuen Kopplung.
 
 macos.desktopshellchrome.closed = geschlossen
 
@@ -1101,7 +1101,7 @@ macos.desktopshellmodel.browserpagesstartonceyoupairthismacwithajourn = Browsers
 
 macos.desktopshellmodel.checkforupdates = nach Aktualisierungen suchen…
 
-macos.desktopshellmodel.chooseavaulttostart = wähle einen Tresor, um zu starten.
+macos.desktopshellmodel.chooseavaulttostart = wähle einen Vault, um zu starten.
 
 macos.desktopshellmodel.confirmthemarkwaiting = mark bestätigen ·{ $slot0 }{ $value0 }{ $slot1 }ausstehend
 
@@ -1143,7 +1143,7 @@ macos.desktopshellmodel.notes.plural = { $count ->
 
 macos.desktopshellmodel.nothingyet = noch nichts
 
-macos.desktopshellmodel.notreachingyourjournalrightnow = gerade keine Verbindung zu deinem Journal
+macos.desktopshellmodel.notreachingyourjournalrightnow = dein Journal gerade nicht erreichbar
 
 macos.desktopshellmodel.offlinewaiting = offline ·{ $slot0 }{ $value0 }{ $slot1 }ausstehend
 
@@ -1360,7 +1360,7 @@ macos.pairingcoordinator.couldntreachyourjournalatmakesureitsrunningth = dein Jo
 
 macos.pairingcoordinator.couldntreachyourjournalmakesureitsrunningthen = dein Journal war nicht erreichbar. stelle sicher, dass es läuft, dann versuch es noch einmal.
 
-macos.pairingcoordinator.losttheconnectiontoyourjournalbeforeitanswere = die Verbindung zu deinem Journal ist verloren gegangen, bevor es geantwortet hat. versuch es noch einmal.
+macos.pairingcoordinator.losttheconnectiontoyourjournalbeforeitanswere = dein Journal hat vor dem Verbindungsabbruch nicht geantwortet. versuch es noch einmal.
 
 macos.pairingcoordinator.pairingcouldntreachyourjournalcheckyourconnec = dein Journal war für die Kopplung nicht erreichbar. prüfe die Verbindung und versuch es noch einmal.
 
@@ -1451,7 +1451,7 @@ macos.screenshot.folder = Ordner
 
 macos.screenshot.from = von { $line }
 
-macos.screenshot.frombeforetoday = von vor dem heutigen Tag
+macos.screenshot.frombeforetoday = vor heute
 
 macos.screenshot.lastchecked = zuletzt geprüft
 
@@ -1473,13 +1473,13 @@ macos.screenshot.otherfilesonyour = andere Dateien auf deinem { $name } bleiben,
 
 macos.screenshot.screenshots2 = Bildschirmfotos
 
-macos.screenshot.screenshotsalreadyinyour = Bildschirmfotos, die schon in deinem Journal sind, werden nicht erneut hereingeholt.
+macos.screenshot.screenshotsalreadyinyour = Bildschirmfotos im Journal werden nicht erneut übernommen.
 
 macos.screenshot.screenshotsnowsaveto = Bildschirmfotos werden jetzt in { $name } gespeichert. die solstone-App braucht Zugriff auf den Ordner.
 
 macos.screenshot.screenshotsonthismac = Bildschirmfotos auf diesem Mac werden in deinem { $name } gespeichert. die solstone-App braucht Zugriff auf den Ordner.
 
-macos.screenshot.screenshotsyoutakewhile = Bildschirmfotos, die du machst, während es pausiert ist, kommen nicht herein.
+macos.screenshot.screenshotsyoutakewhile = Bildschirmfotos aus der Pause kommen nicht ins Journal.
 
 macos.screenshot.startfromtoday = ab heute starten
 
@@ -1491,13 +1491,13 @@ macos.screenshot.thelastyear = das letzte Jahr
 
 macos.screenshot.waitingforajournal = wartet auf eine Aktualisierung des Journals. deine Bildschirmfotos bleiben auf diesem Mac.
 
-macos.screenshot.waitingtogoto = wartet auf den Versand an dein Journal
+macos.screenshot.waitingtogoto = wartet auf dein Journal
 
 macos.screenshot.whatsalreadyin = was schon in deinem Journal ist, bleibt, wenn du pausierst oder das ausschaltest.
 
 macos.screenshot.whilethisison = solange das an ist, nimmt die solstone-App die Bildschirmfotos entgegen, die du auf diesem Mac machst, und dein Journal behält jedes mit dem Zeitpunkt, zu dem du es gemacht hast, auf die Minute genau.
 
-macos.screenshot.youllseehow = du siehst, wie viele Bildschirmfotos es gibt, bevor welche hereinkommen.
+macos.screenshot.youllseehow = du siehst vor dem Übernehmen, wie viele Bildschirmfotos es gibt.
 
 macos.screenshotcopy.screenshots.plural = { $count ->
     [one] 1 Bildschirmfoto
@@ -1948,9 +1948,9 @@ macos.ui.checking = wird geprüft
 
 macos.ui.choose = wählen
 
-macos.ui.chooseyourobsidianvault = wähle deinen Obsidian-Tresor
+macos.ui.chooseyourobsidianvault = wähle deinen Obsidian-Vault
 
-macos.ui.claimednotverified = behauptet, nicht überprüft
+macos.ui.claimednotverified = angegeben, nicht überprüft
 
 macos.ui.clear = leeren
 
@@ -1992,7 +1992,7 @@ macos.ui.movingsolstonefortmux = holt solstone für tmux herein
 
 macos.ui.newterminalhistoryfrom = neuer Terminalverlauf ab hier, und was schon in deinem Journal ist, bleibt ({ $reason })
 
-macos.ui.noidentitypresented = keine Identität vorgelegt
+macos.ui.noidentitypresented = keine Identität angegeben
 
 macos.ui.notchanged = unverändert
 
@@ -2016,7 +2016,7 @@ macos.ui.over4mbnot.native = { $value0 }{ $slot0 }über 4 MB, nicht gesendet
 
 macos.ui.pairthisappwith = kopple diese App mit deinem Journal
 
-macos.ui.partofthisvault = ein Teil dieses Tresors lässt sich nicht lesen. der Rest des Tresors geht weiter in dein Journal.
+macos.ui.partofthisvault = ein Teil dieses Vaults lässt sich nicht lesen. der Rest des Vaults geht weiter in dein Journal.
 
 macos.ui.paused = pausiert
 
@@ -2064,19 +2064,19 @@ macos.ui.terminalstoppedbyan = Terminal: durch einen Fehler gestoppt, startet ne
 
 macos.ui.terminaltmuxisnt = Terminal: tmux ist nicht installiert
 
-macos.ui.thatfolderisnt = dieser Ordner ist kein Obsidian-Tresor, also wurde nichts gesendet.
+macos.ui.thatfolderisnt = dieser Ordner ist kein Obsidian-Vault, also wurde nichts gesendet.
 
-macos.ui.thecheckofyour = die Prüfung für die mark deines Journals ist nicht fertig geworden. das heißt nicht, dass die marks voneinander abweichen.
+macos.ui.thecheckofyour = Prüfung der mark deines Journals unvollständig. das heißt nicht, dass die marks abweichen.
 
 macos.ui.thejournalrunningon = das Journal, das auf diesem Mac läuft, ist nicht deins, also verbindet sich die solstone-App nicht damit, öffnet es nicht und zeigt seine mark nicht. auf einem geteilten Mac ist es meist das Journal einer anderen Person.
 
 macos.ui.therecordofmoving = der Datensatz zum Hereinholen von solstone für tmux lässt sich nicht lesen: { $path }. bitte wende dich an den Support und lösche ihn nicht.
 
-macos.ui.thesolstoneappcan = die solstone-App kann diesen Tresor nicht lesen. prüfe, ob der Ordner noch da ist, und den Zugriff in den Systemeinstellungen unter Datenschutz & Sicherheit.
+macos.ui.thesolstoneappcan = die solstone-App kann diesen Vault nicht lesen. prüfe, ob der Ordner noch da ist, und den Zugriff in den Systemeinstellungen unter Datenschutz & Sicherheit.
 
 macos.ui.thesolstoneappcouldn = die solstone-App konnte diesen Ordner nicht lesen. prüfe den Zugriff in den Systemeinstellungen unter Datenschutz & Sicherheit.
 
-macos.ui.thesolstoneapptakes = die solstone-App nimmt die Notizen in einem Tresor auf diesem Mac entgegen. alle gehen in dein Journal, und danach jede, sobald sie sich ändert. dein Tresor bleibt, wie er ist.
+macos.ui.thesolstoneapptakes = die solstone-App nimmt die Notizen in einem Vault auf diesem Mac entgegen. alle gehen in dein Journal, und danach jede, sobald sie sich ändert. dein Vault bleibt, wie er ist.
 
 macos.ui.thesolstoneextensionshows = die solstone-Erweiterung zeigt dieselben Symbole in der Symbolleiste deines Browsers, für das, was du aus diesem Browser teilst.
 
@@ -2096,11 +2096,11 @@ macos.ui.turningthisoffremoves = Ausschalten entfernt nichts aus deinem Journal.
 
 macos.ui.turnoff = ausschalten
 
-macos.ui.unknownjournalseenat = unbekanntes Journal gesehen bei { $address }
+macos.ui.unknownjournalseenat = unbekanntes Journal unter { $address } erkannt
 
-macos.ui.unknownjournalseenthrough = unbekanntes Journal über das Relay gesehen
+macos.ui.unknownjournalseenthrough = unbekanntes Journal über das Relay erkannt
 
-macos.ui.vaultsonthismac = Tresore auf diesem Mac
+macos.ui.vaultsonthismac = Vaults auf diesem Mac
 
 macos.ui.viewdetails = Details anzeigen
 
@@ -2114,7 +2114,7 @@ macos.ui.whatanswered = was geantwortet hat
 
 macos.ui.yourcurrentpairingstays = deine aktuelle Kopplung bleibt in Benutzung. nichts, was dieser Mac behalten hat, ging durch diesen Link an jenes Journal.
 
-macos.ui.yourjournalalreadyhas = dein Journal hat schon einen Tresor namens { $vault } { $from }{ $when }. wenn du fortfährst, gehen Änderungen von beiden Geräten in dein Journal.
+macos.ui.yourjournalalreadyhas = dein Journal hat schon einen Vault namens { $vault } { $from }{ $when }. wenn du fortfährst, gehen Änderungen von beiden Geräten in dein Journal.
 
 macos.uicopy.allowfirstsosolstonecantellwhichwebsiteawindo = erlaube{ $slot0 }{ $value0 }{ $slot1 }zuerst, damit solstone erkennen kann, welche Website ein Fenster zeigt.
 
@@ -2124,7 +2124,7 @@ macos.uicopy.brave = Brave
 
 macos.uicopy.cantfindthesolstoneapp = die solstone-App ist nicht zu finden
 
-macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = geprüft wird in Safari, Chrome, Edge und Brave sowie ab Version 162 in Firefox und Firefox Beta. ältere Firefox-Versionen, Firefox Developer Edition und Nightly, auf Firefox basierende Browser wie Zen oder LibreWolf, andere Browser, Beta- und Vorschauversionen von Chrome, Edge und Brave sowie aus Safari zum Dock hinzugefügte Web-Apps werden nicht geprüft. um einen davon auszulassen, füge ihn zu den ausgeschlossenen Apps hinzu. wenn du Tabs oder Seiten wechselst, nimmt die solstone-App kurz nichts von deinem Bildschirm entgegen, während sie prüft. bei einer Seite, die du auslässt, dauert die Pause ein paar Sekunden. wenn ein Fenster von Chrome, Edge, Brave oder Firefox zwei Seiten nebeneinander zeigt, kann solstone nicht feststellen, welche Websites zu sehen sind. nach einem kurzen Moment lässt die solstone-App diesen Browser bei der Annahme von Bildschirmdaten aus, bis das Fenster wieder nur eine Seite zeigt. Firefox bleibt dabei auch außen vor, solange sein Hauptmenü, ein Firefox-Panel, eine Tab-Vorschau, die Bibliothek oder die Seitenleiste des KI-Chatbots geöffnet ist. eine Website innerhalb der Seite einer anderen Website wird nicht erkannt. das gilt auch für Websites in einem seitlichen Panel oder einer Seitenleiste von Chrome, Edge oder Brave oder in der Seitenleiste einer Firefox-Erweiterung. der Titel einer ausgelassenen Website kann weiterhin in der Tab-Leiste zu sehen sein. auch das Bild eines minimierten Browserfensters kann im Dock sichtbar bleiben. eine Seite, die sich ohne Änderung des Fenstertitels ändert oder weniger als eine halbe Sekunde geöffnet ist, kann übersehen werden. in Chrome, Edge oder Brave kann ihr Bild noch einige Sekunden auf dem Bildschirm bleiben und in dein Journal gelangen, nachdem du die Seite verlassen hast. auch die solstone-Erweiterung nutzt diese Liste: in Safari ist sie in dieser App enthalten, in anderen Browsern nutzt sie die Liste ab Version 0.5.0. eine Website, die du in der Erweiterung auslässt, erscheint hier. machst du das dort rückgängig, verschwindet sie aus der Liste. Fenster von Safari, Chrome, Edge, Brave und Firefox, die sie zeigen, gelangen dann wieder in dein Journal, über den Bildschirm und die Bildschirmaktivität. mit einer älteren Erweiterung lass die Website auch in der Erweiterung aus. solange eine Website ausgelassen wird, lässt die solstone-App Bild-in-Bild aus Safari und anderen Apps mit dem macOS-eigenen Player bei der Annahme von Bildschirmdaten aus. Bild-in-Bild von Chrome, Edge oder Brave gilt als Fenster des jeweiligen Browsers. zeigt es Inhalte einer Website, die du auslässt, lässt die solstone-App diesen Browser bei der Annahme von Bildschirmdaten aus. solange der Bild-im-Bild-Modus von Firefox geöffnet ist, bleibt Firefox bei der Annahme von Bildschirmdaten außen vor, egal, was angezeigt wird.
+macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = geprüft wird in Safari, Chrome, Edge und Brave sowie ab Version 162 in Firefox und Firefox Beta. ältere Firefox-Versionen, Firefox Developer Edition und Nightly, auf Firefox basierende Browser wie Zen oder LibreWolf, andere Browser, Beta- und Vorschauversionen von Chrome, Edge und Brave sowie aus Safari zum Dock hinzugefügte Web-Apps werden nicht geprüft. um einen davon auszulassen, füge ihn zu den ausgeschlossenen Apps hinzu. wenn du Tabs oder Seiten wechselst, nimmt die solstone-App kurz nichts von deinem Bildschirm entgegen, während sie prüft. bei einer Seite, die du auslässt, dauert die Pause ein paar Sekunden. wenn ein Fenster von Chrome, Edge, Brave oder Firefox zwei Seiten nebeneinander zeigt, kann solstone nicht feststellen, welche Websites zu sehen sind. nach einem kurzen Moment lässt die solstone-App diesen Browser bei der Annahme von Bildschirmdaten aus, bis das Fenster wieder nur eine Seite zeigt. Firefox wird bei der Annahme von Bildschirmdaten auch ausgelassen, solange sein Hauptmenü, ein Firefox-Panel, eine Tab-Vorschau, die Bibliothek oder die Seitenleiste des KI-Chatbots geöffnet ist. eine Website innerhalb der Seite einer anderen Website wird nicht erkannt. das gilt auch für Websites in einem seitlichen Panel oder einer Seitenleiste von Chrome, Edge oder Brave oder in der Seitenleiste einer Firefox-Erweiterung. der Titel einer ausgelassenen Website kann weiterhin in der Tab-Leiste zu sehen sein. auch das Bild eines minimierten Browserfensters kann im Dock sichtbar bleiben. eine Seite, die sich ohne Änderung des Fenstertitels ändert oder weniger als eine halbe Sekunde geöffnet ist, kann übersehen werden. in Chrome, Edge oder Brave kann ihr Bild noch einige Sekunden auf dem Bildschirm bleiben und in dein Journal gelangen, nachdem du die Seite verlassen hast. auch die solstone-Erweiterung nutzt diese Liste: in Safari ist sie in dieser App enthalten, in anderen Browsern nutzt sie die Liste ab Version 0.5.0. eine Website, die du in der Erweiterung auslässt, erscheint hier. machst du das dort rückgängig, verschwindet sie aus der Liste. Fenster von Safari, Chrome, Edge, Brave und Firefox, die sie zeigen, gelangen dann wieder in dein Journal, über den Bildschirm und die Bildschirmaktivität. mit einer älteren Erweiterung lass die Website auch in der Erweiterung aus. solange eine Website ausgelassen wird, lässt die solstone-App Bild-in-Bild aus Safari und anderen Apps mit dem macOS-eigenen Player bei der Annahme von Bildschirmdaten aus. Bild-in-Bild von Chrome, Edge oder Brave gilt als Fenster des jeweiligen Browsers. zeigt es Inhalte einer Website, die du auslässt, lässt die solstone-App diesen Browser bei der Annahme von Bildschirmdaten aus. solange der Bild-im-Bild-Modus von Firefox geöffnet ist, wird Firefox bei der Annahme von Bildschirmdaten ausgelassen, egal, was angezeigt wird.
 
 macos.uicopy.checkingfor = sucht nach{ $slot0 }{ $value0 }…
 
@@ -2156,7 +2156,7 @@ macos.uicopy.screenandaudiostoppedandcouldntstartagainonth = Bildschirm und Audi
 
 macos.uicopy.screenandcomputersoundunavailablemicrophoneis = Bildschirm und Computeraudio nicht verfügbar. das Mikrofon läuft.
 
-macos.uicopy.solstonecantreadpageaddressesinrightnowsostay = solstone kann Seitenadressen in{ $slot0 }{ $value0 }{ $slot1 }gerade nicht lesen, deshalb bleibt{ $slot2 }{ $value1 }{ $slot3 }außen vor bei dem, was es von deinem Bildschirm entgegennimmt, bis es das kann.
+macos.uicopy.solstonecantreadpageaddressesinrightnowsostay = solstone kann Seitenadressen in{ $slot0 }{ $value0 }{ $slot1 }gerade nicht lesen, deshalb wird{ $slot2 }{ $value1 }{ $slot3 }bei der Annahme von Bildschirmdaten ausgelassen, bis es sie wieder lesen kann.
 
 macos.uicopy.thingsneedattention.plural = { $count ->
     [one] 1 Sache braucht Aufmerksamkeit
