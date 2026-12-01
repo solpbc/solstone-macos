@@ -1,0 +1,2615 @@
+macos.about.apublicbenefitcorporationyourdatais = public benefit corporation ข้อตกลงที่มีผลผูกพันตามกฎหมายกำหนดว่าจะไม่มีการขายหรือแชร์ข้อมูลของคุณ
+
+macos.about.bysolpbc.mark = โดย { $company }
+
+macos.about.copied = คัดลอกแล้ว
+
+macos.about.displayaged = { $line } · พบล่าสุดเมื่อ { $age }
+
+macos.about.displayappname = แอป solstone สำหรับ macos
+
+macos.about.displayjournalname = journal
+
+macos.about.displayunknown = ไม่ทราบ { $name }
+
+macos.about.displayversion = { $name } { $version }
+
+macos.about.solstone = solstone
+
+macos.about.solstoneapp = solstone.app
+
+macos.about.sourcecodeongithub = ซอร์สโค้ดบน github
+
+macos.aboutpresentation.journalversionunknown = ไม่ทราบเวอร์ชันของ journal
+
+macos.accessibility.downloadaction = { $action } { $name }
+
+macos.accessibility.downloadrow = { $name }, { $detail }
+
+macos.accessibility.privatewindowskept = หน้าต่างส่วนตัวใน Safari, Chrome, Edge และ Brave จะถูกเว้นจาก journal ของคุณ
+
+macos.accessibility.privatewindowsnotworking = ระบบตรวจสอบ Safari, Chrome, Edge และ Brave ไม่ทำงาน หน้าต่างส่วนตัวของเบราว์เซอร์เหล่านี้จึงเข้าสู่ journal ของคุณ
+
+macos.accessibility.removeitem = นำ { $name } ออก
+
+macos.app.allgoodonsyncedto = ทุกอย่างเรียบร้อย · เปิดอยู่ ซิงก์ไปยัง { $journalslot } แล้ว
+
+macos.app.cantreachyourjournalrightnow = ตอนนี้เข้าถึง journal ของคุณไม่ได้
+
+macos.app.cantsyncovertheinternetyet = ยังซิงก์ผ่านอินเทอร์เน็ตไม่ได้
+
+macos.app.catchingupofsegments = กำลังตามให้ทัน · { $checked } จาก { $total } ช่วง
+
+macos.app.catchingupretryinganupload = กำลังตามให้ทัน · กำลังลองอัปโหลดอีกครั้ง
+
+macos.app.catchingupsendingthelatest = กำลังตามให้ทัน · กำลังส่งข้อมูลล่าสุด
+
+macos.app.connectionunavailable = เชื่อมต่อไม่ได้
+
+macos.app.couldntaddthistoyourjournal = เพิ่มรายการนี้ใน journal ของคุณไม่ได้
+
+macos.app.couldntsetup = { $value }: ตั้งค่าไม่ได้ ({ $reason })
+
+macos.app.couldntunderstandyourjournal = อ่านคำตอบจาก journal ของคุณไม่เข้าใจ
+
+macos.app.dago = { $value } วันที่แล้ว
+
+macos.app.finishsettingupinthejournalapp = ตั้งค่าให้เสร็จในแอป journal เมื่อ journal ของคุณพร้อม จะปรากฏที่นี่
+
+macos.app.firstlastrepeat = { $value } · ครั้งแรก { $value2 } · ล่าสุด { $value3 } · ทำซ้ำ { $value4 }
+
+macos.app.hago = { $value } ชม. ที่แล้ว
+
+macos.app.invalidjournaladdress = ที่อยู่ journal ไม่ถูกต้อง
+
+macos.app.journalappbuildistoooldfor = บิลด์ของแอป journal เก่าเกินกว่าจะค้นหา journal บนดิสก์
+
+macos.app.journalconnectionerror = เชื่อมต่อ journal ไม่สำเร็จ
+
+macos.app.journalhealthyonthismac = journal ทำงานปกติบน mac เครื่องนี้
+
+macos.app.mago = { $value } นาทีที่แล้ว
+
+macos.app.minago.native = { $value0 }{ $slot0 }นาทีที่แล้ว
+
+macos.app.noacquireravailable = ไม่พบตัวจัดหารายการติดตั้ง
+
+macos.app.nothingtoaddyet = ยังไม่มีสิ่งให้เพิ่ม
+
+macos.app.openjournalsettings = เปิดการตั้งค่า journal
+
+macos.app.openyourjournalpaneltoconnectthis = เปิดแผง "journal ของคุณ" เพื่อเชื่อมต่อ mac เครื่องนี้อีกครั้ง
+
+macos.app.pageshuman = พัก solstone ไว้
+
+macos.app.pairedbutthelocalconnectioncouldnt = จับคู่แล้ว แต่เริ่มการเชื่อมต่อในเครื่องไม่ได้
+
+macos.app.pairedbutthismaccouldntread = จับคู่แล้ว แต่ mac เครื่องนี้อ่านข้อมูลการจับคู่ไม่ได้
+
+macos.app.pairinglinkismalformed = รูปแบบลิงก์จับคู่ไม่ถูกต้อง
+
+macos.app.pairingwasrevokedpairagaintoreconnect = การจับคู่ถูกเพิกถอนแล้ว จับคู่อีกครั้งเพื่อเชื่อมต่อ
+
+macos.app.ready = { $value }: พร้อม
+
+macos.app.relinkinjournalsettingstoresume = จับคู่ใหม่ในการตั้งค่า journal เพื่อซิงก์ต่อ
+
+macos.app.repairedatlaunch = { $value }: ซ่อมแซมเมื่อเปิดแอปแล้ว
+
+macos.app.segmentkeptonthismac.native.plural = { $count ->
+   *[other] เก็บไว้บน mac เครื่องนี้ { $count } ช่วง
+}
+
+macos.app.segmentsonthismac = ช่วงบน mac เครื่องนี้
+
+macos.app.settings = การตั้งค่า… · { $value }
+
+macos.app.settingschangedstartingover = การตั้งค่าเปลี่ยนแล้ว กำลังเริ่มใหม่
+
+macos.app.settingslastdeliverynotlinked = journal ของคุณยังไม่ได้เชื่อมโยง
+
+macos.app.setupconnectingtoyourjournal = กำลังเชื่อมต่อกับ journal ของคุณ…
+
+macos.app.setupvalue = { $brandnames } พร้อมแล้ว
+
+macos.app.solstoneispaused = พัก solstone ไว้
+
+macos.app.solstonejournallinkneedsattention = solstone · ต้องตรวจสอบการเชื่อมโยงกับ journal
+
+macos.app.synccheckcomplete = ตรวจสอบการซิงก์เสร็จแล้ว
+
+macos.app.synchasntcheckedyet = ยังไม่ได้ตรวจสอบการซิงก์
+
+macos.app.syncingtoyourjournal = กำลังซิงก์ไปยัง journal ของคุณ
+
+macos.app.syncingtoyourjournal2 = กำลังซิงก์ไปยัง journal ของคุณ…
+
+macos.app.syncpaused = พักการซิงก์ไว้
+
+macos.app.thispairinglinkcontainsanaddressthat = ลิงก์จับคู่นี้มีที่อยู่ที่ใช้จับคู่โดยตรงไม่ได้ รับลิงก์ใหม่จาก journal ของคุณแล้วลองอีกครั้ง
+
+macos.app.waitingforaconnection = กำลังรอการเชื่อมต่อ
+
+macos.app.waitingforadirectnetworkrouteor = กำลังรอเส้นทางเครือข่ายโดยตรงหรือการเชื่อมต่อผ่านรีเลย์
+
+macos.app.waitingtoretry = กำลังรอลองอีกครั้ง
+
+macos.app.yourjournalcouldntread = journal ของคุณอ่าน { $value } ไม่ได้
+
+macos.app.yourjournalisnttakingthisin = journal ของคุณไม่ได้รับรายการนี้
+
+macos.app.yourjournalneedsanewlink = journal ของคุณต้องการลิงก์ใหม่
+
+macos.app.yourjournalrefusedthissync = journal ของคุณปฏิเสธการซิงก์ครั้งนี้
+
+macos.appplacementrepair.installandreopen = ติดตั้งแล้วเปิดอีกครั้ง
+
+macos.appplacementrepair.installsolstoneinapplications = ติดตั้ง solstone ใน "แอปพลิเคชัน"
+
+macos.appplacementrepair.movesolstoneapptoapplicationsinfinderthenopen = ย้าย solstone.app ไปที่ "แอปพลิเคชัน" ใน Finder แล้วเปิดจากที่นั่น
+
+macos.appplacementrepair.openapplications = เปิด "แอปพลิเคชัน"
+
+macos.appplacementrepair.solstonecouldntmoveitself = solstone ย้ายตัวเองไม่ได้
+
+macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstone กำลังทำงานจากตำแหน่งที่อาจหาไม่พบเมื่อเปิดครั้งถัดไป macOS จึงอาจไม่จำสิทธิ์บันทึกหน้าจอ ให้ติดตั้ง solstone ใน "แอปพลิเคชัน" ซึ่งเป็นตำแหน่งที่แอปหาเจอ แล้วแอปจะเปิดอีกครั้ง
+
+macos.audio.recovered = { $count ->
+   *[other] ก่อนหน้านี้เสียงจาก { $names } ขาดหายไป ตอนนี้กลับมาแล้ว ข้อมูลส่วนหนึ่งในช่วงนี้อาจขาดหาย
+}
+
+macos.audio.recovering = { $count ->
+   *[other] ตอนนี้ไม่ได้รับเสียงจาก { $names } แอป solstone กำลังลองอีกครั้งเอง
+}
+
+macos.browser.held = พักการส่งไว้
+
+macos.browser.hoursago = { $count ->
+   *[other] { $count } ชม. ที่แล้ว
+}
+
+macos.browser.leftoutspoken = { $count ->
+   *[other] แอป solstone จะเว้น { $names } จากภาพที่รับจากหน้าจอของคุณ
+}
+
+macos.browser.yesterday = เมื่อวาน
+
+macos.capture.alldisplays = จอภาพทั้งหมดถูกตัดการเชื่อมต่อ
+
+macos.capture.audiooutput = สร้างเอาต์พุตเสียงไม่ได้
+
+macos.capture.directory = สร้างไดเรกทอรีของช่วงไม่ได้: { $error }
+
+macos.capture.filter = ไม่มี SCContentFilter สำหรับจอ { $display }
+
+macos.capture.finishedaudio = ช่วงนี้รับเสียงเสร็จแล้ว
+
+macos.capture.newsegment = เริ่มช่วงใหม่ไม่ได้: { $error }
+
+macos.capture.nodisplays = ไม่มีจอภาพให้รับภาพ
+
+macos.capture.notinitialized = ยังไม่ได้เริ่มต้นตัวจัดการการรับภาพ
+
+macos.capture.resume = ทำงานต่อหลัง { $trigger } ไม่ได้: { $error }
+
+macos.capture.resumepausedeadline = ครบเวลาพัก
+
+macos.capture.resumeprotectedvideocleared = วิดีโอที่มีการป้องกันสิ้นสุดแล้ว
+
+macos.capture.resumerecovery = กู้คืนการทำงาน
+
+macos.capture.resumeunlock = ปลดล็อก
+
+macos.capture.resumeuser = ผู้ใช้สั่ง
+
+macos.capture.resumewake = ตื่นจากโหมดพัก
+
+macos.capture.rotationtimeout = หมดเวลาสลับไปยังช่วงถัดไป
+
+macos.capture.screenshot = สร้างตัวรับภาพหน้าจอสำหรับจอ { $display } ไม่ได้
+
+macos.connection.samemac = เชื่อมต่อกับ journal ของคุณบน mac เครื่องนี้แล้ว
+
+macos.connection.throughjournal = การซิงก์เชื่อมต่อผ่าน journal ของคุณได้
+
+macos.copy.accessibilitycaution = คัดลอกข้อมูลวินิจฉัยไม่ได้
+
+macos.copy.accessibilityexplanation = ไมโครโฟน
+
+macos.copy.addto = เพิ่มไปยัง { $browser }
+
+macos.copy.audiosourcemicrophone = ไมโครโฟน
+
+macos.copy.browsers = เบราว์เซอร์ · { $brands }
+
+macos.copy.connectednowlastpage = เชื่อมต่ออยู่ · หน้าล่าสุด { $relative }
+
+macos.copy.connectedto = เชื่อมต่อกับ { $mark } แล้ว
+
+macos.copy.couldntopenthestorepagein = เปิดหน้าร้านค้าใน { $browser } ไม่ได้
+
+macos.copy.couldntrepair = ซ่อมแซมไม่ได้: { $reason }
+
+macos.copy.createjournalonthismac = สร้าง journal ใหม่บน mac เครื่องนี้
+
+macos.copy.descriptionparagraph1 = คัดลอกข้อมูลวินิจฉัย
+
+macos.copy.diagnosticsbrowsersetuplabel = การตั้งค่าเบราว์เซอร์
+
+macos.copy.diagnosticsbrowsersseenlabel = เบราว์เซอร์ที่พบ
+
+macos.copy.error = ข้อผิดพลาด: { $message } →
+
+macos.copy.errorinvalidaddress = ป้อนที่อยู่เว็บไซต์ เช่น bank.com
+
+macos.copy.errorlimitreached = คุณเว้นเว็บไซต์ได้สูงสุด 200 แห่ง
+
+macos.copy.errorloginitem = mac ของคุณเปลี่ยน "เริ่มเมื่อลงชื่อเข้าใช้" ไม่ได้ ใช้สวิตช์เพื่อลองอีกครั้ง
+
+macos.copy.errorsaveconfig = บันทึกการเปลี่ยนแปลงไม่ได้ ลองอีกครั้ง
+
+macos.copy.input = อินพุต { $number }, { $label }
+
+macos.copy.input2 = อินพุต { $number }
+
+macos.copy.journaladdressestriedlabel = ที่อยู่ที่ลองแล้ว
+
+macos.copy.journalappdownload = ดาวน์โหลดแอป journal
+
+macos.copy.journalconnectedthroughlabel = เชื่อมต่อผ่าน
+
+macos.copy.journalconnectedthroughrelay = รีเลย์
+
+macos.copy.journalmarkconfirmaction = ยืนยันเครื่องหมายของ journal ของคุณ
+
+macos.copy.journalmarkconfirmedline = นี่คือ journal ของคุณ
+
+macos.copy.journalmarkconfirmsubtext = journal ของคุณจะแสดงเครื่องหมายเดียวกันในแอปเครือข่าย เครื่องหมายต้องตรงกันทุกส่วน
+
+macos.copy.journalmarkheld = รอคุณยืนยันเครื่องหมายของ journal ของคุณ
+
+macos.copy.journalmarkheldcaption = รายการที่รอจะยังไม่เข้า journal ของคุณจนกว่าคุณจะยืนยัน
+
+macos.copy.journalmarkmismatchbody = เปิดไมโครโฟน
+
+macos.copy.journalmarkmismatchfreshlink = รับลิงก์ใหม่
+
+macos.copy.journalmarkmismatchsupport = ส่งอีเมลไปที่ support@solstone.app
+
+macos.copy.journalmarkmismatchtitle = ไมโครโฟนจะปิดไว้จนกว่าคุณจะเปิดใช้ สิ่งที่คุณเปิดใช้จะเข้าสู่ journal ของคุณ
+
+macos.copy.journalmarkunverifiedbody = บันทึกความคืบหน้าการตั้งค่าไม่ได้
+
+macos.copy.journalmodeanothermachinelabel = อุปกรณ์อื่น
+
+macos.copy.journalmodethismaclabel = mac เครื่องนี้
+
+macos.copy.journalwindowerror = โหลด journal ของคุณไม่ได้
+
+macos.copy.lastpage = หน้าล่าสุด { $relative }
+
+macos.copy.lastseen = พบล่าสุดเมื่อ { $relative }
+
+macos.copy.limitsdisclosure = คัดลอกข้อมูลวินิจฉัยไปยังคลิปบอร์ดแล้ว
+
+macos.copy.linkingagaintakesapairinglinkget = ต้องใช้ลิงก์จับคู่เพื่อเชื่อมโยงอีกครั้ง รับลิงก์จากแอปเครือข่ายใน journal ของคุณแล้ววางด้านล่าง
+
+macos.copy.menubara11yawaitingmarkconfirmation = solstone · ยืนยันเครื่องหมายของ journal ของคุณ
+
+macos.copy.menubara11yerror = solstone · ข้อผิดพลาด
+
+macos.copy.menubara11yjournalsetupneeded = solstone · ต้องตั้งค่า journal
+
+macos.copy.menubara11yneedsattention = solstone · ต้องตรวจสอบ
+
+macos.copy.menubara11yobservingconnected = solstone · เปิดอยู่ เชื่อมต่อแล้ว
+
+macos.copy.menubara11yobservingsavedlocally = solstone · เปิดอยู่ เก็บไว้ในเครื่องแล้ว
+
+macos.copy.menubara11yobservingsyncpaused = solstone · เปิดอยู่ พักการซิงก์ไว้
+
+macos.copy.menubara11ypaused = solstone · พักไว้
+
+macos.copy.menubara11ypermissionsneeded = solstone · ต้องการสิทธิ์
+
+macos.copy.menubara11ystarting = solstone · กำลังเริ่ม
+
+macos.copy.menubara11ywaitingforjournal = solstone · กำลังรอ journal
+
+macos.copy.menubarawaitingmarkconfirmation = เปิดอยู่ · ยืนยันเครื่องหมายของ journal ของคุณ →
+
+macos.copy.menubarbrowsersnoneyet = เบราว์เซอร์ · ยังไม่มี
+
+macos.copy.menubarbrowserspaused = เบราว์เซอร์ · พัก solstone ไว้
+
+macos.copy.menubarlocalonlysetupjournal = เปิดอยู่ · ตั้งค่า journal ของคุณ →
+
+macos.copy.menubarnosourceopensettings = รอสิทธิ์ · เปิดการตั้งค่าสิทธิ์ →
+
+macos.copy.menubarobservationwedgeopensettings = ต้องตรวจสอบ · เปิดการตั้งค่า →
+
+macos.copy.menubarobservingconnected = เปิดอยู่ เชื่อมต่อแล้ว
+
+macos.copy.menubarobservingofflinesavedlocally = เปิดอยู่ ออฟไลน์ (เก็บไว้ในเครื่อง) →
+
+macos.copy.menubarsourcesoffopensettings = ปิดทุกแหล่งข้อมูล · เปิดแหล่งข้อมูล →
+
+macos.copy.menubarsourcesoffopensettings2 = ปิดทั้งสองแหล่งข้อมูล · เปิดแหล่งข้อมูล →
+
+macos.copy.menubarsyncpaused = เปิดอยู่ พักการซิงก์ไว้
+
+macos.copy.microphonealwayscallmode = เมื่อตั้งเป็น "ตลอดเวลา" ชุดหูฟังนี้จะอยู่ในโหมดโทร เสียงทุกอย่างที่ได้ยินจึงเหมือนเสียงโทรศัพท์
+
+macos.copy.microphoneinputschanged = อินพุตของอินเทอร์เฟซนี้เปลี่ยนแล้ว เลือกอินพุตให้ journal ของคุณ
+
+macos.copy.microphonelayoutunavailable = อ่านอินพุตของอินเทอร์เฟซนี้ไม่ได้
+
+macos.copy.microphonemodehelp = เสียงของชุดหูฟัง bluetooth จะแย่ลงเมื่อเปิดไมโครโฟน ค่าเริ่มต้นจึงส่งเสียงเข้า journal ของคุณเฉพาะเมื่อแอปอื่นใช้งานไมโครโฟนอยู่แล้ว เช่น แอปโทร
+
+macos.copy.microphonemodewheninuse = เมื่อแอปอื่นกำลังใช้
+
+macos.copy.microphoneneedschoice = อินเทอร์เฟซนี้มีอินพุตมากกว่า 2 ช่อง เลือกอินพุตให้ journal ของคุณ
+
+macos.copy.microphonesemptyaccessdescription = ตรวจสอบสิทธิ์ไมโครโฟนใน "สิทธิ์"
+
+macos.copy.microphonesemptyconnectdescription = เชื่อมต่อไมโครโฟน สำหรับ bluetooth ให้ตรวจสอบว่าเชื่อมต่อแล้วในการตั้งค่าระบบ
+
+macos.copy.microphonesemptyopenpermissions = เปิดการตั้งค่าสิทธิ์
+
+macos.copy.microphonesemptyopensound = เปิดการตั้งค่าเสียง
+
+macos.copy.microphonesemptytitle = ไม่มีไมโครโฟนที่ใช้ได้
+
+macos.copy.microphoneslistcaption = เสียงจากไมโครโฟนทุกตัวที่เปิดจะเข้า journal ของคุณ
+
+macos.copy.on = เปิดอยู่ · { $host }
+
+macos.copy.pairingdisconnectconfirm = ตัดการเชื่อมต่อ mac เครื่องนี้จาก journal ของคุณไหม? journal ของคุณจะเก็บทุกอย่างไว้ คุณจับคู่ใหม่ได้ทุกเมื่อ
+
+macos.copy.pairingnotentitledrecovery = จับคู่ journal ของคุณแล้ว แต่ไม่มีแพ็กเกจแบบชำระเงิน จึงซิงก์ผ่านอินเทอร์เน็ตไม่ได้ คุณยังเข้าถึงโดยตรงได้เมื่อ journal ติดต่อได้ แม้ไม่มีแพ็กเกจ
+
+macos.copy.pairingsavefailed = จับคู่สำเร็จ แต่ mac เครื่องนี้บันทึกการจับคู่ไม่ได้ ลองอีกครั้ง
+
+macos.copy.permissionsopenaction = เปิดการตั้งค่าสิทธิ์ →
+
+macos.copy.profiles.native = { $value0 }{ $slot0 }·{ $slot1 }{ $value1 }{ $slot2 }โปรไฟล์
+
+macos.copy.samemachinelinkalreadylinked = เชื่อมโยงกับ journal ของคุณบน mac เครื่องนี้แล้ว
+
+macos.copy.samemachinelinkcredentialsunavailable = mac เครื่องนี้อ่านการเชื่อมต่อที่บันทึกไว้ไม่ได้ จึงยังเชื่อมโยงไม่ได้ ลองอีกครั้งหรือเริ่ม solstone ใหม่
+
+macos.copy.samemachinelinkotherjournal = mac เครื่องนี้จับคู่กับ journal บนอุปกรณ์อื่นอยู่แล้ว
+
+macos.copy.samemachinelinkrefused = journal ของคุณบน mac เครื่องนี้ไม่รับคำขอเชื่อมโยง ลองอีกครั้งหรือวางลิงก์จับคู่จากแอปเครือข่ายใน journal ของคุณด้านล่าง
+
+macos.copy.samemachinelinkunexpected = journal ของคุณบน mac เครื่องนี้ส่งคำตอบที่แอป solstone ใช้ไม่ได้ ลองอีกครั้งหรือวางลิงก์จับคู่จากแอปเครือข่ายใน journal ของคุณด้านล่าง
+
+macos.copy.samemachinelinkunfinished = เชื่อมโยงไม่เสร็จ ลองอีกครั้ง
+
+macos.copy.samemachinelinkunreachable = เข้าถึง journal ของคุณบน mac เครื่องนี้ไม่ได้ ตรวจสอบว่าเปิดแอป journal แล้วลองอีกครั้ง
+
+macos.copy.screenintakecouldnotstart = เริ่มรับภาพจากหน้าจอไม่ได้ เปิดการตั้งค่า
+
+macos.copy.screenintakestopped = ไม่มีภาพจากหน้าจอส่งเข้ามา เปิดการตั้งค่า
+
+macos.copy.settingsattentionjournal = ต้องตั้งค่า journal
+
+macos.copy.settingsattentionpermissions = ต้องการสิทธิ์
+
+macos.copy.settingsattentionprivatewindows = ตรวจสอบหน้าต่างส่วนตัวใน Safari, Chrome, Edge และ Brave ไม่ได้
+
+macos.copy.settingsattentionupdateavailable = มีการอัปเดต
+
+macos.copy.settingsattentionupdatecheckfailed = ตรวจสอบการอัปเดตไม่สำเร็จ
+
+macos.copy.settingsdiagnosticsappversion = เวอร์ชันแอป
+
+macos.copy.settingsdiagnosticscheckedat = ตรวจสอบเมื่อ
+
+macos.copy.settingsdiagnosticshide = ซ่อนข้อมูลวินิจฉัย
+
+macos.copy.settingsdiagnosticsingestreason = การรับข้อมูลของ journal
+
+macos.copy.settingsdiagnosticsingestroute = ที่อยู่รับข้อมูลของ journal
+
+macos.copy.settingsdiagnosticsintro = สรุปสั้น ๆ สำหรับแก้ปัญหา
+
+macos.copy.settingsdiagnosticsjournallink = ลิงก์ journal
+
+macos.copy.settingsdiagnosticslastjournalconnection = เชื่อมต่อ journal ล่าสุด
+
+macos.copy.settingsdiagnosticsnoconnection = ยังไม่ได้เชื่อมต่อ
+
+macos.copy.settingsdiagnosticsnolinkrefusals = ไม่มีรายการที่ถูกปฏิเสธหรือจบก่อนเวลา
+
+macos.copy.settingsdiagnosticsnorecentcodes = ไม่มีรหัสสถานะล่าสุด
+
+macos.copy.settingsdiagnosticsrecentstatecodes = รหัสสถานะล่าสุด
+
+macos.copy.settingsdiagnosticsshow = แสดงข้อมูลวินิจฉัย
+
+macos.copy.settingslastdeliverylabel = เพิ่มใน journal ของคุณล่าสุด
+
+macos.copy.settingslastdeliverynever = ยังไม่ได้เพิ่มอะไร
+
+macos.copy.settingslocaljournalfoundexisting = พบ journal ที่มีอยู่บน mac เครื่องนี้
+
+macos.copy.settingslocaljournalinstallexisting = ติดตั้งแอป journal เพื่อให้กลับมาออนไลน์
+
+macos.copy.settingslocaljournalopenexisting = เปิดแอป journal เพื่อให้กลับมาออนไลน์
+
+macos.copy.settingslogexportaction = แสดงบันทึกล่าสุด
+
+macos.copy.settingslogexportempty = ไม่มีบันทึกใน 24 ชั่วโมงที่ผ่านมา
+
+macos.copy.settingslogexportfailed = อ่านบันทึกล่าสุดไม่ได้
+
+macos.copy.settingslogexportintro = อ่านบันทึกของ solstone บน mac เครื่องนี้ย้อนหลังได้สูงสุด 24 ชั่วโมง บันทึกสำเนาได้หากต้องการ
+
+macos.copy.settingslogexportpartial = อ่านบันทึกบางรายการไม่ได้
+
+macos.copy.settingslogexportpreviewsubset = แสดง %d รายการล่าสุดจากทั้งหมด %d รายการ เมื่อบันทึกจะได้ทุกรายการ
+
+macos.copy.settingslogexportworking = กำลังอ่านบันทึกล่าสุด…
+
+macos.copy.settingslogexportwritefailed = บันทึกสำเนาไม่ได้
+
+macos.copy.settingsnextcheckstatus = ถัดไป: ตรวจสอบสถานะ →
+
+macos.copy.settingsnextconnectjournal = ถัดไป: เชื่อมต่อ journal ของคุณ →
+
+macos.copy.settingsnextgrantpermissions = ถัดไป: ให้สิทธิ์ →
+
+macos.copy.settingsobservationattention = ต้องให้คุณตรวจสอบ
+
+macos.copy.settingsobservationerror = มีบางอย่างทำงานผิดปกติ
+
+macos.copy.settingsobservationnojournal = เปิดอยู่ · ไม่มี journal
+
+macos.copy.settingsobservationnotreaching = เปิดอยู่ · เข้าไม่ถึง journal ของคุณ
+
+macos.copy.settingsobservationobserving = เปิดอยู่ · เข้าถึง journal ของคุณได้
+
+macos.copy.settingsobservationprotectedvideo = พักไว้เนื่องจากวิดีโอมีการป้องกัน
+
+macos.copy.settingsobservationsavedlocally = เปิดอยู่ · เก็บไว้บน mac เครื่องนี้ ตอนนี้ยังไปไม่ถึง journal ของคุณ
+
+macos.copy.settingspermissionscheckstatus = ตรวจสอบสถานะ →
+
+macos.copy.settingspermissionsenablemicrophone = เปิดไมโครโฟน
+
+macos.copy.settingspermissionsenablescreenrecording = เปิดการบันทึกหน้าจอ →
+
+macos.copy.settingspermissionslivenotrunning = ให้สิทธิ์แล้ว ตอนนี้ยังไม่เปิด
+
+macos.copy.settingspermissionsliveoffhint = ปิดไว้ใน "แหล่งข้อมูล"
+
+macos.copy.settingspermissionsliveonhint = คุณพักทุกอย่างได้ทุกเมื่อ
+
+macos.copy.settingspermissionslivepausedactivityhint = เมื่อพักแอปนี้ไว้ เฉพาะกิจกรรมเท่านั้นที่จะเข้าสู่ journal ของคุณ
+
+macos.copy.settingspermissionslivepausedhint = ข้อมูลใหม่จากแอปนี้จะไม่เข้าสู่ journal ของคุณขณะที่พักแอปไว้
+
+macos.copy.settingspermissionsmicdenied = ปิดสิทธิ์ไมโครโฟนอยู่ หากคุณพลาดหรือปฏิเสธข้อความแจ้ง ให้เปิด solstone ในการตั้งค่าระบบ
+
+macos.copy.settingspermissionsmicrestricted = mac เครื่องนี้จำกัดสิทธิ์ไมโครโฟน
+
+macos.copy.settingspermissionsmicrophonebreadcrumb = การตั้งค่าระบบ › ความเป็นส่วนตัวและความปลอดภัย › ไมโครโฟน
+
+macos.copy.settingspermissionsopensystemsettings = เปิดการตั้งค่าระบบ →
+
+macos.copy.settingspermissionsscreenexplainer = ให้สิทธิ์เพื่อให้สิ่งที่คุณแชร์เข้าสู่ journal ของคุณได้
+
+macos.copy.settingspermissionsscreenrecordingbreadcrumb = การตั้งค่าระบบ › ความเป็นส่วนตัวและความปลอดภัย › การบันทึกเสียงหน้าจอและระบบ
+
+macos.copy.settingspermissionsscreenrecordingresethint = หาก solstone อยู่ใน "แอปพลิเคชัน" แล้วแต่ไม่แสดงใน "การบันทึกเสียงหน้าจอและระบบ" ให้นำรายการ solstone เก่าออกแล้วลองเปิดการบันทึกหน้าจออีกครั้ง
+
+macos.copy.settingspermissionsscreenreopen = เปิดแล้วใช่ไหม? เปิด solstone อีกครั้ง
+
+macos.copy.settingspermissionsscreenwaiting = กำลังรอให้คุณเปิด solstone ในการตั้งค่าระบบ…
+
+macos.copy.settingsprereqpermissions = คุณต้องให้สิทธิ์ด้วย →
+
+macos.copy.settingssetupgrouptitle = ตรวจสอบการตั้งค่าของฉัน
+
+macos.copy.settingssetupjournalappaction = เปิดการตั้งค่า journal →
+
+macos.copy.settingssetupjournalapplabel = แอป journal
+
+macos.copy.settingssetupjournalappneedsattention = ยังไม่ได้ติดตั้ง
+
+macos.copy.settingssetupjournallinkaction = เชื่อมต่อ journal ของคุณ →
+
+macos.copy.settingssetupjournallinkneedsattention = ยังไม่ได้เชื่อมโยง
+
+macos.copy.settingssetupscreenrecordingaction = ให้สิทธิ์เข้าถึง →
+
+macos.copy.settingssetupscreenrecordinglabel = การบันทึกหน้าจอ
+
+macos.copy.settingssetupsharedcouldnotcheck = ตรวจสอบไม่ได้
+
+macos.copy.settingssetupsharednotgranted = ยังไม่ได้ให้สิทธิ์
+
+macos.copy.settingssetupsharednotrequired = mac เครื่องนี้ไม่ต้องใช้
+
+macos.copy.settingssetupsolappaction = เปิด "แอปพลิเคชัน" →
+
+macos.copy.settingssetupsolapplabel = แอป solstone
+
+macos.copy.settingssetupsolappneedsattention = ต้องย้ายตำแหน่ง
+
+macos.copy.settingssetupsolappready = อยู่ใน "แอปพลิเคชัน"
+
+macos.copy.settingssetupverdictready = การตั้งค่าของคุณพร้อมแล้ว
+
+macos.copy.settingssetupverdictunavailable = ตรวจสอบการตั้งค่าบางรายการไม่ได้
+
+macos.copy.settingstryagaininflight = กำลังลองอีกครั้ง…
+
+macos.copy.setupacknowledgementfailed = journal ของคุณไม่ได้รับคำตอบ ลองอีกครั้ง
+
+macos.copy.setupconnectedexplanation = แอป solstone บน mac เครื่องนี้เชื่อมต่อกับ journal ของคุณแล้ว สิ่งที่คุณเปิดใช้จะเข้าสู่ journal ของคุณ
+
+macos.copy.setupconnectjournalchoice = เชื่อมต่อกับ journal ที่คุณมีอยู่
+
+macos.copy.setupconnecttoyourjournal = เชื่อมต่อกับ journal ของคุณ
+
+macos.copy.setupcouldntfinish = ตั้งค่าไม่เสร็จ ลองอีกครั้ง
+
+macos.copy.setupcouldntinstalljournalapp = ติดตั้งแอป journal ใน "แอปพลิเคชัน" ไม่ได้ ดาวน์โหลดแล้วลากแอปไปที่ "แอปพลิเคชัน" จากนั้นป้อนชื่อและรหัสผ่านผู้ดูแลระบบเมื่อ mac ถาม แล้วลองอีกครั้ง
+
+macos.copy.setupcouldntreachyourjournal = เข้าถึง journal ของคุณไม่ได้ ลองอีกครั้ง
+
+macos.copy.setupcouldntverifymark = ยืนยันเครื่องหมายของ journal ของคุณไม่ได้ ลองอีกครั้ง
+
+macos.copy.setupcreatejournalchoice = สร้าง journal ของคุณบน mac เครื่องนี้
+
+macos.copy.setupjournalcardbody = ทุกอย่างที่แอป solstone รับจะเข้าสู่ journal ของคุณ journal ของคุณอยู่บนคอมพิวเตอร์ที่คุณเลือก
+
+macos.copy.setupjournalstillbeingsetup = กำลังตั้งค่า journal ของคุณ
+
+macos.copy.setupmicrophonestatusoff = ปิดไมโครโฟนอยู่
+
+macos.copy.setupmicrophonestatuson = เปิดไมโครโฟนอยู่
+
+macos.copy.setupmicrophonestatuspaused = พักไมโครโฟนไว้
+
+macos.copy.setupopeningyourjournal = กำลังเปิด journal ของคุณ…
+
+macos.copy.setupopenthejournalapptocontinue = เปิดแอป journal เพื่อดำเนินการต่อ
+
+macos.copy.setupscreenandcomputersound = หน้าจอและเสียงจากคอมพิวเตอร์
+
+macos.copy.setupscreenexplainer = ภาพหน้าจอและเสียงจากคอมพิวเตอร์จะเข้าสู่ journal ของคุณพร้อมชื่อแอปที่ใช้และชื่อหน้าต่าง ทั้งสองจะปิดไว้จนกว่าคุณจะเปิดใช้
+
+macos.copy.setupscreenheadline = แชร์หน้าจอและเสียงจากคอมพิวเตอร์
+
+macos.copy.setupscreenleftout = จะเว้น 1Password, Bitwarden และแอปจัดการรหัสผ่านอื่นที่ระบุในการตั้งค่า ส่วนตัวจัดการรหัสผ่านในเบราว์เซอร์จะไม่ถูกเว้น
+
+macos.copy.setupscreenshowshere = หน้าจอของคุณจะแสดงที่นี่เมื่อเปิดใช้
+
+macos.copy.setupscreenstatusoff = ปิดหน้าจออยู่
+
+macos.copy.setupscreenstatuson = เปิดหน้าจออยู่
+
+macos.copy.setupscreenstatuspaused = พักหน้าจอไว้
+
+macos.copy.setupscreenstorage = สิ่งที่คุณแชร์จะอยู่บน mac เครื่องนี้จนกว่าจะเข้าสู่ journal บนอุปกรณ์ของคุณเอง journal ของคุณเป็นส่วนตัวและเป็นของคุณคนเดียวเสมอ
+
+macos.copy.setupturnonscreen = เปิดหน้าจอและเสียงจากคอมพิวเตอร์
+
+macos.copy.setupwelcomeheadline = ยินดีต้อนรับสู่ solstone
+
+macos.copy.shortcuterrorcmdorctrl = ใช้ command หรือ control ร่วมกับอีกปุ่ม
+
+macos.copy.shortcuterrorconflict = macos ใช้ปุ่มลัดนี้อยู่ เลือกปุ่มลัดอื่น
+
+macos.copy.shortcuterrorunavailable = ใช้ปุ่มลัดนี้ไม่ได้ เลือกปุ่มลัดอื่น
+
+macos.copy.shortcutmenurecovery = ใช้ปุ่มลัดไม่ได้ เปิดการตั้งค่าเพื่อเลือกปุ่มลัดอื่น
+
+macos.copy.shortcutpermissionnote = ไม่ต้องให้สิทธิ์ macos เพิ่ม
+
+macos.copy.shortcutpress = กดปุ่มลัด
+
+macos.copy.shortcutsectiondescription = พักหรือทำงานต่อจากแอปใดก็ได้
+
+macos.copy.shortcutsectiontitle = ปุ่มลัดแป้นพิมพ์
+
+macos.copy.shortcutset = ตั้งค่าปุ่มลัด
+
+macos.copy.sourcesbrowsercannotstart = ตอนนี้เริ่มรับหน้าเว็บไม่ได้
+
+macos.copy.sourcesbrowserdeliveryfailed = เก็บไว้บน mac เครื่องนี้ ตอนนี้ยังไปไม่ถึง journal ของคุณ
+
+macos.copy.sourcesbrowserdiscardfailed = ทิ้งไม่เสร็จ ส่วนที่เหลือยังอยู่บน mac เครื่องนี้
+
+macos.copy.sourcesbrowserdraining = ปิดหน้าเว็บแล้ว ไม่มีการรับข้อมูลใหม่จากเบราว์เซอร์ ข้อมูลที่เก็บไว้บน mac เครื่องนี้แล้วจะยังส่งต่อได้
+
+macos.copy.sourcesbrowserfull = พื้นที่บน mac เครื่องนี้สำหรับข้อมูลที่คุณแชร์จากเบราว์เซอร์เต็มแล้ว
+
+macos.copy.sourcesbrowserheadlineready = เปิดอยู่ · เฉพาะหน้าเว็บ
+
+macos.copy.sourcesbrowserheadlinewaiting = เปิดอยู่ · รอเบราว์เซอร์เชื่อมต่อ
+
+macos.copy.sourcesbrowserintakeoff = ปิดหน้าเว็บแล้ว ไม่มีการรับข้อมูลใหม่จากเบราว์เซอร์
+
+macos.copy.sourcesbrowserlostandheld = เก็บหน้าเว็บบางหน้าไม่ได้ หน้าที่เก็บไม่ได้จะไม่เข้า journal ของคุณ ตอนนี้ไม่ได้รับหน้าเว็บใหม่
+
+macos.copy.sourcesbrowserneedsappupdate = ต้องอัปเดตแอป solstone
+
+macos.copy.sourcesbrowserneedsextupdate = ต้องอัปเดตส่วนขยาย
+
+macos.copy.sourcesbrowsernewerextension = ส่วนขยาย solstone ในเบราว์เซอร์ต้องใช้แอป solstone รุ่นใหม่กว่า ดูใน "การอัปเดต"
+
+macos.copy.sourcesbrowserpaused = พักพร้อมส่วนอื่นของแอป solstone เว้นแต่ตั้งให้ส่วนขยาย solstone ทำงานต่อ ข้อมูลที่รับไว้แล้วจะยังส่งต่อได้
+
+macos.copy.sourcesbrowserregistrationbroken = เบราว์เซอร์ของคุณหาแอป solstone บน mac เครื่องนี้ไม่พบ
+
+macos.copy.sourcesbrowsersafarioff = ปิดอยู่ใน Safari เลือก solstone ใน "ส่วนขยาย" เพื่อเปิดใช้
+
+macos.copy.sourcesbrowsersafarion = เปิดอยู่ใน Safari
+
+macos.copy.sourcesbrowsersafarisettingsaction = เปิดการตั้งค่า Safari
+
+macos.copy.sourcesbrowsersafarisettingsfailed = เปิดการตั้งค่า Safari ไม่ได้ ใน Safari ให้เปิด "การตั้งค่า" แล้วเลือก "ส่วนขยาย"
+
+macos.copy.sourcesbrowsersafariunavailable = ตรวจสอบส่วนขยาย solstone ใน Safari ไม่ได้
+
+macos.copy.sourcesbrowsersnohistory = ยังไม่มีเบราว์เซอร์เชื่อมต่อ
+
+macos.copy.sourcesbrowserstale = หน้าเว็บบางหน้ารอเข้า journal ของคุณมานานกว่าหนึ่งสัปดาห์ หน้าที่รอยังเก็บไว้บน mac เครื่องนี้
+
+macos.copy.sourcesbrowserunknown = ยังไม่ทราบสถานะเบราว์เซอร์
+
+macos.copy.sourcesgrantorchange = ให้สิทธิ์ด้านล่าง หรือเปิดแหล่งข้อมูลอีกแหล่งแทน
+
+macos.copy.sourceshelp = สิ่งที่คุณเปิดใช้ที่นี่จะเข้าสู่ journal ของคุณ
+
+macos.copy.sourcesnone = ปิดทุกแหล่งข้อมูล
+
+macos.copy.sourcesnone2 = ปิดทั้งสองแหล่งข้อมูล
+
+macos.copy.sourcesnonegranted = ยังไม่ได้ให้สิทธิ์สิ่งที่คุณเปิดใช้
+
+macos.copy.sourcesnonereason = แอปจะไม่รับข้อมูลใหม่จนกว่าจะเปิดแหล่งข้อมูลอย่างน้อยหนึ่งแหล่ง ข้อมูลที่เก็บไว้บน mac เครื่องนี้แล้วจะยังส่งต่อได้
+
+macos.copy.sourcesnonereason2 = จะไม่มีข้อมูลเข้า journal ของคุณจนกว่าจะเปิดแหล่งข้อมูลอย่างน้อยหนึ่งแหล่ง
+
+macos.copy.sourcesopenaction = เปิดแหล่งข้อมูล →
+
+macos.copy.sourcesrestart = เริ่มใหม่ตอนนี้
+
+macos.copy.sourcesrestartready = ให้สิทธิ์แล้ว ต้องเริ่ม solstone ใหม่ก่อนที่ภาพบนหน้าจอจะเข้าสู่ journal ของคุณ
+
+macos.copy.sourcesscreendenied = ยังไม่ได้ให้สิทธิ์หน้าจอ ไมโครโฟนทำงานแยกได้
+
+macos.copy.sourcessegmentsexplainer = หน้าจอและเสียงที่คุณเปิดใช้ที่นี่จะเข้าสู่ journal ของคุณเป็นช่วงละ 5 นาที ข้อมูลรอบน mac เครื่องนี้จนกว่า journal จะยืนยันว่าได้รับแล้ว โดยค่าเริ่มต้น ระบบจะลบสำเนาในเครื่องที่ยืนยันแล้ว
+
+macos.copy.sourcesunavailable = แหล่งข้อมูลที่คุณเปิดใช้ยังไม่เริ่มทำงาน
+
+macos.copy.sourcesunavailablereason = แอปอื่นอาจใช้อุปกรณ์อยู่ หรืออุปกรณ์อาจถูกถอดออก
+
+macos.copy.stepof = ขั้นตอนที่ { $n } จาก { $m }
+
+macos.copy.theappisntavailable = ใช้แอปไม่ได้
+
+macos.copy.theappsconnectioncouldntbe = ตรวจสอบการเชื่อมต่อของแอปไม่ได้
+
+macos.copy.theappsfilescouldntbe = ตรวจสอบไฟล์ของแอปไม่ได้
+
+macos.copy.thebrowsersetupcouldntbechanged = เปลี่ยนการตั้งค่าเบราว์เซอร์ไม่ได้
+
+macos.copy.thesetupcouldntbechecked = ตรวจสอบการตั้งค่าไม่ได้
+
+macos.copy.thismacissetupfora = mac เครื่องนี้ตั้งค่าไว้สำหรับ journal ที่ { $address } จึงต้องใช้ลิงก์จับคู่จาก journal นั้นเพื่อเชื่อมโยงอีกครั้ง รับลิงก์จากแอปเครือข่ายของ journal แล้ววางด้านล่าง
+
+macos.copy.tried = ลอง { $last } แล้ว
+
+macos.copy.triedand = ลอง { $value } และ { $last } แล้ว
+
+macos.copy.yourjournalendedrequestsearlylast.native = journal ของคุณจบคำขอก่อนเวลา{ $slot0 }{ $value0 }{ $slot1 }รายการ · ล่าสุด{ $slot2 }{ $value1 }
+
+macos.copy.yourjournalturnedawayrequestsatits.native = journal ของคุณปฏิเสธคำขอเมื่อถึงขีดจำกัด{ $slot0 }{ $value0 }{ $slot1 }รายการ · ล่าสุด{ $slot2 }{ $value1 }
+
+macos.desktop.shared.about.opensourcelocalfirst = โอเพนซอร์ส ทำงานบนเครื่องเป็นหลัก
+
+macos.desktop.shared.about.pendingsettingstab = journal
+
+macos.desktop.shared.about.setupwelcomebody1 = แอป solstone รับสิ่งที่คุณแชร์ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
+
+macos.desktop.shared.about.textcontent = คัดลอก
+
+macos.desktop.shared.about.textcontent2 = คัดลอกไม่ได้ ให้เลือกข้อความแล้วคัดลอก
+
+macos.desktop.shared.app.aboutsolstone = เกี่ยวกับ solstone
+
+macos.desktop.shared.app.emptytext = ยังไม่มี
+
+macos.desktop.shared.app.justnow = เมื่อสักครู่
+
+macos.desktop.shared.app.microphonemodeoff = ปิด
+
+macos.desktop.shared.app.notpaired = ยังไม่จับคู่
+
+macos.desktop.shared.app.offlinetitle = เข้าถึง journal ของคุณไม่ได้
+
+macos.desktop.shared.app.settingsdiagnosticson = เปิด
+
+macos.desktop.shared.app.sourcestitle = แหล่งข้อมูล
+
+macos.desktop.shared.copy.checkagain = ตรวจสอบอีกครั้ง
+
+macos.desktop.shared.copy.choosedevice = เลือกอุปกรณ์
+
+macos.desktop.shared.copy.decidingtitle = กำลังบันทึกตัวเลือกของคุณ
+
+macos.desktop.shared.copy.decisionrefusedbody = journal ของคุณใช้ตัวเลือกนี้ไม่ได้ การเชื่อมต่อปัจจุบันยังใช้งานได้
+
+macos.desktop.shared.copy.decisionrefusedtitle = ต้องตรวจสอบตัวเลือก
+
+macos.desktop.shared.copy.decisionunknownbody = journal ของคุณยังไม่ยืนยันผล
+
+macos.desktop.shared.copy.decisionunknowntitle = กำลังตรวจสอบตัวเลือกของคุณ
+
+macos.desktop.shared.copy.deferchoice = ไว้ทีหลัง
+
+macos.desktop.shared.copy.journalmarkconfirmbutton = ใช่ นี่คือ journal ของฉัน
+
+macos.desktop.shared.copy.journalmarkconfirmquestion = ตรงกับ journal ของคุณไหม?
+
+macos.desktop.shared.copy.journalmarkmismatchbutton = ไม่ตรงกัน
+
+macos.desktop.shared.copy.journalmarkunverifiedcancelbutton = ยกเลิกการจับคู่
+
+macos.desktop.shared.copy.journalmarkunverifiedcontinuebutton = ดำเนินการต่ออยู่ดี
+
+macos.desktop.shared.copy.journalmarkunverifiedtitle = ยืนยันไม่ได้
+
+macos.desktop.shared.copy.keepboth = เก็บทั้งสองเครื่อง
+
+macos.desktop.shared.copy.listunavailablebody = โหลดอุปกรณ์ใน journal ของคุณไม่ได้ ลองอีกครั้งเมื่อเข้าถึง journal ได้
+
+macos.desktop.shared.copy.listunavailabletitle = ไม่สามารถแสดงอุปกรณ์
+
+macos.desktop.shared.copy.menubarbrowsersnoneconnected = เบราว์เซอร์ · ไม่มีที่เชื่อมต่ออยู่
+
+macos.desktop.shared.copy.menubarbrowsersoff = เบราว์เซอร์ · ปิด
+
+macos.desktop.shared.copy.offlinebody = สิ่งที่รอส่งจะอยู่บนอุปกรณ์นี้ ลองอีกครั้งเมื่อเข้าถึง journal ของคุณได้
+
+macos.desktop.shared.copy.pickerempty = ไม่มีอุปกรณ์อื่นที่จับคู่แล้ว
+
+macos.desktop.shared.copy.replaceconfirmbody = อุปกรณ์นี้จะใช้ชื่อและประวัติเดิมต่อ อุปกรณ์ที่เลือกจะเข้าถึง journal ของคุณไม่ได้อีก
+
+macos.desktop.shared.copy.replaceconfirmtitle.argument = แทนที่ "{ $selecteddevicelabel }" ไหม?
+
+macos.desktop.shared.copy.replaceconfirmtitlefallback = แทนที่อุปกรณ์ที่เลือกไหม?
+
+macos.desktop.shared.copy.replacedevice = แทนที่อุปกรณ์
+
+macos.desktop.shared.copy.replaceofferbody = คุณเก็บไว้ทั้งสองเครื่องได้ หรือเลือกอุปกรณ์ที่จะให้เครื่องนี้แทนที่
+
+macos.desktop.shared.copy.replaceoffertitle = ใช้อุปกรณ์นี้แทนเครื่องเดิมไหม?
+
+macos.desktop.shared.copy.settingsjournalopen = เปิด journal
+
+macos.desktop.shared.copy.settingslogexportsave = บันทึกสำเนา…
+
+macos.desktop.shared.copy.settingslogexporttitle = บันทึกล่าสุด
+
+macos.desktop.shared.copy.settingstabattentiona11y = ต้องตรวจสอบ
+
+macos.desktop.shared.copy.settingstabupdatesdonea11y = solstone เป็นเวอร์ชันล่าสุดแล้ว
+
+macos.desktop.shared.copy.setupapplabel = แอป solstone
+
+macos.desktop.shared.copy.setupback = ย้อนกลับ
+
+macos.desktop.shared.copy.setupconnectedtoyourjournal = เชื่อมต่อกับ journal ของคุณแล้ว
+
+macos.desktop.shared.copy.setupcontinue = ดำเนินการต่อ
+
+macos.desktop.shared.copy.setupjournalcardheading = journal ของคุณ
+
+macos.desktop.shared.copy.setupmicrophoneheadline = แชร์การสนทนาของคุณ
+
+macos.desktop.shared.copy.setupopenyourjournal = เปิด journal ของคุณ
+
+macos.desktop.shared.copy.setupscreenframecaption = หน้าจอของคุณเมื่อสักครู่
+
+macos.desktop.shared.copy.setupwelcomebody2 = journal ของคุณเป็นส่วนตัวและเป็นของคุณคนเดียวเสมอ
+
+macos.desktop.shared.copy.setupwindowtitle = ตั้งค่า solstone
+
+macos.desktop.shared.copy.sourcesbrowserconnectednow = เชื่อมต่ออยู่
+
+macos.desktop.shared.copy.sourcesbrowserdiscard = ทิ้งหน้าเว็บที่รอส่ง
+
+macos.desktop.shared.copy.sourcesbrowserdiscardcommit = ทิ้งหน้าเว็บ
+
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = หน้าเว็บที่ยังรอส่งจะถูกนำออกจากอุปกรณ์นี้
+
+macos.desktop.shared.copy.sourcesbrowserheld = ตอนนี้ไม่ได้รับหน้าเว็บใหม่
+
+macos.desktop.shared.copy.sourcesbrowserpages = หน้าเว็บ
+
+macos.desktop.shared.copy.storageunavailablebody = อุปกรณ์นี้อ่านการเชื่อมต่อที่บันทึกไว้ไม่ได้ สิ่งที่รอส่งยังไม่ถูกนำออก
+
+macos.desktop.shared.copy.storageunavailabletitle = ใช้การเชื่อมต่อที่บันทึกไว้ไม่ได้
+
+macos.desktop.shared.copy.targetmissingbody = อุปกรณ์นั้นไม่อยู่ในรายการของ journal แล้ว เลือกเครื่องอื่นหรือเก็บไว้ทั้งสองเครื่อง
+
+macos.desktop.shared.copy.targetmissingtitle = ใช้อุปกรณ์นี้ไม่ได้แล้ว
+
+macos.desktop.shared.copy.technicaldetails = รายละเอียดทางเทคนิค
+
+macos.desktop.shared.copy.tryagain = ลองอีกครั้ง
+
+macos.desktop.shared.settings.add = เพิ่ม
+
+macos.desktop.shared.settings.alignitems = เริ่ม
+
+macos.desktop.shared.settings.excludedapps = แอปที่เว้นไว้
+
+macos.desktop.shared.settings.gethelp = ขอความช่วยเหลือ
+
+macos.desktop.shared.settings.help = ช่วยเหลือ
+
+macos.desktop.shared.settings.reportaproblem = รายงานปัญหา
+
+macos.desktop.shared.settings.severity = ปกติ
+
+macos.desktop.shared.settings.textcontent = ลองอีกครั้ง
+
+macos.desktop.shared.settings.updates = การอัปเดต
+
+macos.desktop.shared.settings.windowtitles = ชื่อหน้าต่าง
+
+macos.desktop.shared.setup.cancel = ยกเลิก
+
+macos.desktop.shared.setup.pair = จับคู่
+
+macos.desktop.shared.setup.startatlogin = เริ่มเมื่อลงชื่อเข้าใช้
+
+macos.desktop.shared.setup.wizardpausefailure = พัก
+
+macos.desktop.shared.setup.wizardpausefailure2 = ทำงานต่อ
+
+macos.desktop.shared.updates.automaticupdates = การอัปเดตอัตโนมัติ
+
+macos.desktop.shared.updates.checkforupdatesautomatically = ตรวจสอบการอัปเดตโดยอัตโนมัติ
+
+macos.desktop.shared.updates.checknow = ตรวจสอบตอนนี้
+
+macos.desktop.shared.updates.dismiss = ปิด
+
+macos.desktop.shared.updates.download = ดาวน์โหลด
+
+macos.desktop.shared.updates.downloadupdatesinthebackground = ดาวน์โหลดการอัปเดตในเบื้องหลัง
+
+macos.desktop.shared.updates.everyday = ทุกวัน
+
+macos.desktop.shared.updates.everymonth = ทุกเดือน
+
+macos.desktop.shared.updates.everyweek = ทุกสัปดาห์
+
+macos.desktop.shared.updates.howoften = บ่อยแค่ไหน
+
+macos.desktop.shared.updates.nevercheckedforupdates = ยังไม่เคยตรวจสอบการอัปเดต
+
+macos.desktop.shared.updates.textcontent = อ่านบันทึกฉบับเต็มออนไลน์
+
+macos.desktop.shared.updates.whatsnew = มีอะไรใหม่
+
+macos.desktopactivitysource.activitycouldntbesavedcheckfreespaceonthismac = บันทึกกิจกรรมบนหน้าจอไม่ได้ ตรวจสอบพื้นที่ว่างบน mac เครื่องนี้
+
+macos.desktopactivitysource.activityisoff = ปิดกิจกรรมบนหน้าจออยู่
+
+macos.desktopactivitysource.activityison = เปิดกิจกรรมบนหน้าจออยู่
+
+macos.desktopactivitysource.activityispaused = พักกิจกรรมบนหน้าจอไว้
+
+macos.desktopglance.connected = เชื่อมต่อแล้ว ·{ $slot0 }{ $value0 }
+
+macos.desktopglance.connectedallcaughtup = เชื่อมต่อแล้ว · ซิงก์ครบแล้ว
+
+macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = เพิ่มไฟล์ที่คุณเลือกที่นี่หรือลากมาวางในหน้าต่างนี้ journal ของคุณจะระบุว่าเป็นไฟล์อะไร
+
+macos.desktopimportpage.allimporthistory = ประวัติการนำเข้าทั้งหมดใน journal ของคุณ
+
+macos.desktopimportpage.cancelitem = ยกเลิก { $name }
+
+macos.desktopimportpage.checkingcompletefile = กำลังตรวจสอบไฟล์ทั้งหมด
+
+macos.desktopimportpage.checkingfile = กำลังตรวจสอบไฟล์
+
+macos.desktopimportpage.checkingyourjournal = กำลังตรวจสอบ journal ของคุณ
+
+macos.desktopimportpage.choosefiles = เลือกไฟล์…
+
+macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = อ่านรายการนำเข้าบนอุปกรณ์นี้ไม่ได้ ยังไม่มีรายการใดถูกนำออก เริ่มแอป solstone ใหม่เพื่อลองอีกครั้ง
+
+macos.desktopimportpage.expired = หมดอายุแล้ว
+
+macos.desktopimportpage.files = ไฟล์
+
+macos.desktopimportpage.import = นำเข้า
+
+macos.desktopimportpage.importsneedyou = รายการนำเข้าต้องให้คุณตรวจสอบ
+
+macos.desktopimportpage.importswaitonthisdeviceuntilyouconnectajourna = รายการนำเข้าจะรอบนอุปกรณ์นี้จนกว่าจะเชื่อมต่อ journal
+
+macos.desktopimportpage.importswaituntilyouconfirmyourjournalsmark = รายการนำเข้าจะรอจนกว่าคุณจะยืนยันเครื่องหมายของ journal ของคุณ
+
+macos.desktopimportpage.importswaituntilyourjournalisupdated = รายการนำเข้าจะรอจนกว่า journal ของคุณจะได้รับการอัปเดต
+
+macos.desktopimportpage.insufficientspace = ที่เก็บ journal ของคุณมีพื้นที่ไม่พอสำหรับไฟล์ขนาด { $total } นี้ เพิ่มพื้นที่ว่างที่นั่นหรือยกเลิกรายการนำเข้าที่ยังไม่เสร็จ แล้วลองอีกครั้ง
+
+macos.desktopimportpage.integritymismatch = ไฟล์ที่ได้รับไม่สมบูรณ์ ลองส่งอีกครั้ง
+
+macos.desktopimportpage.inyourjournal = อยู่ใน journal ของคุณ
+
+macos.desktopimportpage.inyourjournalrelative = อยู่ใน journal ของคุณ · { $relative }
+
+macos.desktopimportpage.itsalreadygonefromthisdevice = รายการนี้ถูกนำออกจากอุปกรณ์นี้แล้ว
+
+macos.desktopimportpage.itsalreadyinyourjournal = รายการนี้อยู่ใน journal ของคุณแล้ว
+
+macos.desktopimportpage.itslargerthanyourjournaltakes = ไฟล์ใหญ่เกินกว่าที่ journal ของคุณจะรับได้
+
+macos.desktopimportpage.itssendingnowsonothingchanged = กำลังส่งอยู่ จึงไม่มีอะไรเปลี่ยน
+
+macos.desktopimportpage.moreimports = การนำเข้าอื่น ๆ
+
+macos.desktopimportpage.moreimportssubline = คู่มือ ตัวเลือก และประวัติการนำเข้าใน journal ของคุณ
+
+macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = ตอนนี้ยังไม่ส่งเข้า journal ของคุณ ดูเหตุผลได้ในแต่ละรายการ
+
+macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = ไม่มีอะไรเปลี่ยน รายการอาจไปขั้นตอนถัดไปแล้ว ให้ดูในรายการ
+
+macos.desktopimportpage.nothingwassavedonthisdevice = ไม่ได้บันทึกอะไรบนอุปกรณ์นี้
+
+macos.desktopimportpage.nothingyet = ยังไม่มี
+
+macos.desktopimportpage.openimporttoreview = เปิด "นำเข้า" เพื่อตรวจทานและเริ่ม
+
+macos.desktopimportpage.openimporttoseewhy = เปิด "นำเข้า" เพื่อดูเหตุผล
+
+macos.desktopimportpage.openscreenshots = เปิดภาพหน้าจอ
+
+macos.desktopimportpage.paused = พักไว้
+
+macos.desktopimportpage.pauseddetail = พักไว้ที่ { $sent } จาก { $total } จะส่งต่อจากจุดนี้เมื่อทำได้
+
+macos.desktopimportpage.pausedsubline = พักไว้ที่ { $sent } จาก { $total }
+
+macos.desktopimportpage.pillready.plural = { $count ->
+   *[other] มี { $count } รายการพร้อมให้ตรวจทาน
+}
+
+macos.desktopimportpage.progressbytes = { $sent } จาก { $total } ({ $percent }%)
+
+macos.desktopimportpage.readytoreview = พร้อมให้ตรวจทาน
+
+macos.desktopimportpage.recent = ล่าสุด
+
+macos.desktopimportpage.recentrowa11y = { $name } อยู่ใน journal ของคุณ { $relative } เปิดใน journal ของคุณ
+
+macos.desktopimportpage.recentrowplaina11y = { $name } อยู่ใน journal ของคุณ { $relative }
+
+macos.desktopimportpage.remove = นำออก
+
+macos.desktopimportpage.remove2 = นำ{ $slot0 }{ $value0 } ออกไหม?
+
+macos.desktopimportpage.resumingfrom = กำลังส่งต่อจาก { $sent } จาก { $total }
+
+macos.desktopimportpage.reviewdetail = บันทึกไว้ใน journal ของคุณแล้ว ดูตัวอย่างและยืนยันเพื่อเริ่ม
+
+macos.desktopimportpage.reviewdetailhour = บันทึกไว้ใน journal ของคุณแล้ว ตรวจทานภายในหนึ่งชั่วโมงก่อนที่ journal จะนำสำเนาที่รออยู่ออก
+
+macos.desktopimportpage.reviewexpired = สำเนาที่รออยู่ใน journal ของคุณหมดอายุแล้ว อุปกรณ์นี้ยังเก็บไฟล์ไว้
+
+macos.desktopimportpage.reviewinyourjournal = ตรวจทานใน journal ของคุณ
+
+macos.desktopimportpage.reviewiteminyourjournal = ตรวจทาน { $name } ใน journal ของคุณ
+
+macos.desktopimportpage.savedonthisdevice = บันทึกบนอุปกรณ์นี้แล้ว:{ $slot0 }{ $value0 }
+
+macos.desktopimportpage.savingonthisdeviceof = กำลังบันทึกบนอุปกรณ์นี้:{ $slot0 }{ $value0 }{ $slot1 }จาก{ $slot2 }{ $value1 }
+
+macos.desktopimportpage.screenshotscomeinontheirown = ภาพหน้าจอจะถูกเพิ่มโดยอัตโนมัติ
+
+macos.desktopimportpage.sendagaintoreview = ส่งอีกครั้งเพื่อตรวจทาน
+
+macos.desktopimportpage.sending = กำลังส่ง
+
+macos.desktopimportpage.sendingtoyourjournal = กำลังส่งไปยัง journal ของคุณ…
+
+macos.desktopimportpage.senditemagaintoreview = ส่ง { $name } อีกครั้งเพื่อตรวจทาน
+
+macos.desktopimportpage.setupscreenshots = ตั้งค่าภาพหน้าจอ
+
+macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = บันทึกสิ่งที่คุณกำลังเพิ่มบางรายการไม่เสร็จ ให้เพิ่มอีกครั้ง
+
+macos.desktopimportpage.stateannouncement = { $name }, { $state }
+
+macos.desktopimportpage.statusreadyheadline.plural = { $count ->
+   *[other] มีรายการนำเข้า { $count } รายการพร้อมให้ตรวจทาน
+}
+
+macos.desktopimportpage.thecopyisalreadygonesothisonlyclearsitfromher = สำเนาถูกนำออกแล้ว การดำเนินการนี้จะล้างรายการจากที่นี่เท่านั้น
+
+macos.desktopimportpage.thecopyonthisdeviceismissing = ไม่พบสำเนาบนอุปกรณ์นี้
+
+macos.desktopimportpage.thereisntenoughroomonthisdevice = พื้นที่บนอุปกรณ์นี้ไม่พอ
+
+macos.desktopimportpage.thiscouldntbereadadditagain = อ่านรายการนี้ไม่ได้ ให้เพิ่มอีกครั้ง
+
+macos.desktopimportpage.thisdevicecantconvertthisphoto = อุปกรณ์นี้แปลงรูปภาพนี้ไม่ได้
+
+macos.desktopimportpage.thisremovesthecopyonthisdevicesoitwontreachyo = การดำเนินการนี้จะนำสำเนาบนอุปกรณ์นี้ออก สำเนาจึงจะไม่เข้าสู่ journal ของคุณ
+
+macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = การดำเนินการนี้จะนำสำเนาบนอุปกรณ์นี้ออก สำเนาที่รออยู่ใน journal ของคุณจะยังอยู่จนกว่าคุณจะทิ้งหรือจนกว่าจะหมดอายุ
+
+macos.desktopimportpage.tilefiles.plural = { $count ->
+   *[other] ไฟล์ { $count } ไฟล์
+}
+
+macos.desktopimportpage.tileitems.plural = { $count ->
+   *[other] { $count } รายการ
+}
+
+macos.desktopimportpage.tileprogress = { $sent } จาก { $total }
+
+macos.desktopimportpage.tileprogressmore.plural = { $count ->
+   *[other] { $sent } จาก { $total } · มีอีก { $count } รายการรออยู่
+}
+
+macos.desktopimportpage.tileready.plural = { $count ->
+   *[other] มี { $count } รายการพร้อมใน journal ของคุณ
+}
+
+macos.desktopimportpage.tilevalue = { $state }. { $subline }.
+
+macos.desktopimportpage.tilewaiting.plural = { $count ->
+   *[other] มี { $count } รายการรออยู่
+}
+
+macos.desktopimportpage.trynow = ลองตอนนี้
+
+macos.desktopimportpage.trynowitem = ลองตอนนี้สำหรับ { $name }
+
+macos.desktopimportpage.uploadexpired = รายการนำเข้าที่ยังไม่เสร็จนี้ไม่ได้รออยู่ใน journal ของคุณแล้ว ลองอีกครั้งเพื่อเริ่มใหม่
+
+macos.desktopimportpage.waiting = กำลังรอ
+
+macos.desktopimportpage.waitingforjournal = กำลังรอ journal ของคุณ
+
+macos.desktopimportpage.waitingforreconnect = กำลังรอให้ journal ของคุณเชื่อมต่ออีกครั้ง
+
+macos.desktopimportpage.waitingforyourreview = รอคุณตรวจทาน
+
+macos.desktopimportpage.waitingtogotoyourjournal = กำลังรอส่งเข้า journal ของคุณ
+
+macos.desktopimportpage.yourjournalcanttakethiskindoffile = journal ของคุณรับไฟล์ประเภทนี้ไม่ได้
+
+macos.desktopimportpage.yourjournalstoppedacceptingthisdeviceimportsw = journal ของคุณหยุดรับข้อมูลจากอุปกรณ์นี้ รายการนำเข้าจะรอที่นี่จนกว่าจะจับคู่อีกครั้ง
+
+macos.desktopshellchrome.closed = ปิดแล้ว
+
+macos.desktopshellchrome.open = เปิด
+
+macos.desktopshellchrome.sidebar = แถบด้านข้าง
+
+macos.desktopshellmodel.activitycouldntbesavedcheckfreespaceonthismac = บันทึกกิจกรรมบนหน้าจอไม่ได้ ตรวจสอบพื้นที่ว่างบน mac เครื่องนี้
+
+macos.desktopshellmodel.activityisstillon = กิจกรรมบนหน้าจอยังเปิดอยู่
+
+macos.desktopshellmodel.addthesolstoneextensiontoabrowseronthismac = เพิ่มส่วนขยาย solstone ลงในเบราว์เซอร์บน mac เครื่องนี้
+
+macos.desktopshellmodel.ascreencouldntstart = เริ่มรับภาพจากหน้าจอไม่ได้
+
+macos.desktopshellmodel.ascreenisntcomingthrough = ไม่มีภาพจากหน้าจอส่งเข้ามา
+
+macos.desktopshellmodel.audio = เสียง
+
+macos.desktopshellmodel.browserpagesstartonceyoupairthismacwithajourn = การรับหน้าเว็บจะเริ่มเมื่อจับคู่ mac เครื่องนี้กับ journal
+
+macos.desktopshellmodel.checkforupdates = ตรวจสอบการอัปเดต…
+
+macos.desktopshellmodel.chooseavaulttostart = เลือก vault เพื่อเริ่ม
+
+macos.desktopshellmodel.confirmthemarkwaiting = ยืนยันเครื่องหมาย ·{ $slot0 }{ $value0 }{ $slot1 }รายการรออยู่
+
+macos.desktopshellmodel.connected = เชื่อมต่อแล้ว
+
+macos.desktopshellmodel.goodafternoon = สวัสดีตอนบ่าย
+
+macos.desktopshellmodel.goodevening = สวัสดีตอนเย็น
+
+macos.desktopshellmodel.goodmorning = สวัสดีตอนเช้า
+
+macos.desktopshellmodel.hoursago.plural = { $count ->
+   *[other] { $count } ชม. ที่แล้ว
+}
+
+macos.desktopshellmodel.items.plural = { $count ->
+   *[other] { $display } รายการ
+}
+
+macos.desktopshellmodel.lessthanaminute = ไม่ถึงหนึ่งนาที
+
+macos.desktopshellmodel.microphoneaccessisoffforthesolstoneapp = สิทธิ์ไมโครโฟนของแอป solstone ปิดอยู่
+
+macos.desktopshellmodel.minago = { $value0 }{ $slot0 }นาทีที่แล้ว
+
+macos.desktopshellmodel.minutes.plural = { $count ->
+   *[other] { $display } นาที
+}
+
+macos.desktopshellmodel.needsattention = { $value0 }{ $slot0 }ต้องตรวจสอบ
+
+macos.desktopshellmodel.notes.plural = { $count ->
+   *[other] โน้ต { $display } รายการ
+}
+
+macos.desktopshellmodel.nothingyet = ยังไม่มี
+
+macos.desktopshellmodel.notreachingyourjournalrightnow = ตอนนี้ยังไปไม่ถึง journal ของคุณ
+
+macos.desktopshellmodel.offlinewaiting = ออฟไลน์ ·{ $slot0 }{ $value0 }{ $slot1 }รายการรออยู่
+
+macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = บนเว็บไซต์ที่คุณอนุญาต ส่วนขยาย solstone จะรับข้อความและเค้าโครงคร่าว ๆ ของหน้าเว็บ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
+
+macos.desktopshellmodel.opensettings = เปิดการตั้งค่า
+
+macos.desktopshellmodel.pages.plural = { $count ->
+   *[other] หน้าเว็บ { $display } หน้า
+}
+
+macos.desktopshellmodel.pairagain = จับคู่อีกครั้ง
+
+macos.desktopshellmodel.pairagainwaiting = จับคู่อีกครั้ง ·{ $slot0 }{ $value0 }{ $slot1 }รายการรออยู่
+
+macos.desktopshellmodel.pausedlessthanaminuteleft = พักไว้ เหลือไม่ถึงหนึ่งนาที
+
+macos.desktopshellmodel.pausedminleft = พักไว้ เหลือ{ $slot0 }{ $value0 }{ $slot1 }นาที
+
+macos.desktopshellmodel.pauseduntilyouresume = พักไว้จนกว่าคุณจะให้ทำงานต่อ
+
+macos.desktopshellmodel.readytosetup = พร้อมตั้งค่า
+
+macos.desktopshellmodel.screenrecordingisoffforthesolstoneapp = สิทธิ์บันทึกหน้าจอของแอป solstone ปิดอยู่
+
+macos.desktopshellmodel.settingup = กำลังตั้งค่า
+
+macos.desktopshellmodel.since = { $value0 } ตั้งแต่{ $slot0 }{ $value1 }
+
+macos.desktopshellmodel.syncing = { $value0 }{ $slot0 }รายการกำลังซิงก์
+
+macos.desktopshellmodel.syncpausedwaiting = พักการซิงก์ไว้ ·{ $slot0 }{ $value0 }{ $slot1 }รายการรออยู่
+
+macos.desktopshellmodel.thesolstoneappneedsmicrophoneaccess = แอป solstone ต้องใช้สิทธิ์ไมโครโฟน
+
+macos.desktopshellmodel.thesolstoneappneedsscreenrecordingaccess = แอป solstone ต้องใช้สิทธิ์บันทึกหน้าจอ
+
+macos.desktopshellmodel.thesolstoneapptakesinyourtmuxsessionsandallof = แอป solstone รับเซสชัน tmux ของคุณ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ ต้องมี tmux บน mac เครื่องนี้ ใช้ได้ในทุกเซสชันเทอร์มินัล รวมถึงเมื่อเชื่อมต่อ mac เครื่องนี้ผ่าน SSH
+
+macos.desktopshellmodel.tmuxisntinstalled = ยังไม่ได้ติดตั้ง tmux
+
+macos.desktopshellmodel.turnitonanytime = คุณเปิดใช้ได้ทุกเมื่อ
+
+macos.desktopshellmodel.updateready = การอัปเดตพร้อมแล้ว · จะติดตั้งเมื่อออกจากแอปแล้วเปิดใหม่
+
+macos.desktopshellmodel.waiting = { $value0 }{ $slot0 }รายการรออยู่
+
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = เมื่อเปิดไว้ แอป solstone จะรับเสียงจากไมโครโฟนของคุณ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
+
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = เมื่อเปิดไว้ แอป solstone จะรับภาพบนหน้าจอ เสียงที่ mac เล่น และข้อมูลว่าใช้แอปกับหน้าต่างใด แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
+
+macos.desktopshellmodel.withcomputersound = พร้อมเสียงจากคอมพิวเตอร์
+
+macos.desktopshellmodel.withcomputersoundandactivity = พร้อมเสียงจากคอมพิวเตอร์และกิจกรรมบนหน้าจอ
+
+macos.desktopshellmodel.yesterday = เมื่อวาน
+
+macos.desktopshellviews.addmore = เพิ่มอีก
+
+macos.desktopshellviews.addmoresources = เพิ่มอีกในแหล่งข้อมูล
+
+macos.desktopshellviews.alreadyonhome = อยู่ที่หน้าหลักแล้ว
+
+macos.desktopshellviews.close = ปิด
+
+macos.desktopshellviews.home = ‹ หน้าหลัก
+
+macos.desktopshellviews.home2 = หน้าหลัก
+
+macos.desktopsource.goesalongwithit = ส่งไปพร้อมกัน
+
+macos.desktopsource.lasttakenin = รับล่าสุด
+
+macos.desktopsource.leftout = เว้นไว้แล้ว
+
+macos.desktopsource.microphones = ไมโครโฟน
+
+macos.desktopsource.sofar = จนถึงตอนนี้
+
+macos.desktopsource.thislistappliesto = รายการนี้ใช้กับกิจกรรมบนหน้าจอด้วย
+
+macos.desktopsource.thislistappliesto2 = รายการนี้ใช้กับกิจกรรมบนหน้าจอและเบราว์เซอร์ด้วย
+
+macos.desktopsource.thislistappliesto3 = รายการนี้ใช้กับหน้าจอและกิจกรรมบนหน้าจอด้วย
+
+macos.desktopstatuspane.allcaughtup = ซิงก์ครบแล้ว
+
+macos.desktopstatuspane.confirmthemark = ยืนยันเครื่องหมาย
+
+macos.desktopstatuspane.connectajournal = เชื่อมต่อ journal
+
+macos.desktopstatuspane.connecting = กำลังเชื่อมต่อ…
+
+macos.desktopstatuspane.connection = การเชื่อมต่อ
+
+macos.desktopstatuspane.everythingisinyour = ทุกอย่างอยู่ใน journal ของคุณ
+
+macos.desktopstatuspane.nothingwaitingtosync = ไม่มีรายการรอซิงก์
+
+macos.desktopstatuspane.onthisdevice = บนอุปกรณ์นี้
+
+macos.desktopstatuspane.remove = นำ{ $slot0 }{ $value0 } ออกไหม?
+
+macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = การดำเนินการนี้จะนำสำเนาบนอุปกรณ์นี้ออก สิ่งที่ journal ของคุณยังไม่ได้รับจะส่งไปไม่ถึง
+
+macos.desktopstatuspane.waitingtosync = รอซิงก์
+
+macos.desktopstatuspane.yourjournalcouldnttakeallofthis = journal ของคุณรับรายการนี้ได้ไม่ครบ
+
+macos.diagnostics.backlog = pending={ $count } · oldest_pending_folder_age_s={ $age } · preserved_failure_folders={ $preserved } (ไม่ทราบสถานะการส่ง)
+
+macos.diagnostics.unavailable = ใช้งานไม่ได้
+
+macos.folders.accessoff = แอป solstone ไม่มีสิทธิ์เข้าถึง { $folder }
+
+macos.folders.addfolder = เพิ่มโฟลเดอร์
+
+macos.folders.alreadyadded = เพิ่ม { $folder } แล้ว
+
+macos.folders.backfillstatus = ระบบจะประมวลผลวันเก่าหลังวันล่าสุด ดูความคืบหน้าได้ที่ "สถานะ" ใน journal ของคุณ
+
+macos.folders.bringin = { $count ->
+   *[other] นำเข้า { $count } รายการ
+}
+
+macos.folders.bringinolder = นำเข้าไฟล์เก่า
+
+macos.folders.cantread = { $count ->
+   *[other] อ่านไฟล์ { $count } ไฟล์ไม่ได้
+}
+
+macos.folders.checkingfolder = กำลังตรวจสอบโฟลเดอร์นี้…
+
+macos.folders.chooseatleastone = เลือกอย่างน้อยหนึ่งประเภทเพื่อนำเข้า
+
+macos.folders.choosefolder = เลือกโฟลเดอร์
+
+macos.folders.cloud.confirmbody.icloud = เมื่อเปิดใช้ ระบบจะดาวน์โหลดเฉพาะไฟล์ที่อาจนำเนื้อหาเข้าได้ ข้อมูลที่ตรงตามเงื่อนไขจะเข้าสู่ journal ของคุณ จากนั้นระบบจะนำสำเนาที่ดาวน์โหลดแต่ละไฟล์ออกจาก mac เครื่องนี้ ไฟล์ของคุณจะยังอยู่ใน iCloud โดยไม่มีการเปลี่ยนแปลง การดาวน์โหลดจะรอระหว่างโหมดประหยัดพลังงาน โหมดพัก หรือเมื่อใช้การเชื่อมต่อแบบคิดค่าบริการตามปริมาณข้อมูลหรือในโหมดประหยัดข้อมูล
+
+macos.folders.cloud.confirmbody.storage = เมื่อเปิดใช้ ระบบจะดาวน์โหลดเฉพาะไฟล์ที่อาจนำเนื้อหาเข้าได้ ข้อมูลที่ตรงตามเงื่อนไขจะเข้าสู่ journal ของคุณ สำเนาที่ดาวน์โหลดจะอยู่บน mac เครื่องนี้จนกว่าแอปพื้นที่จัดเก็บของคุณจะคืนพื้นที่ ไฟล์ของคุณจะยังอยู่ในพื้นที่จัดเก็บบนคลาวด์โดยไม่มีการเปลี่ยนแปลง การดาวน์โหลดจะรอระหว่างโหมดประหยัดพลังงาน โหมดพัก หรือเมื่อใช้การเชื่อมต่อแบบคิดค่าบริการตามปริมาณข้อมูลหรือในโหมดประหยัดข้อมูล
+
+macos.folders.cloud.confirmsize = ดาวน์โหลดประมาณ { $size }
+
+macos.folders.cloud.confirmtitle.icloud = ดาวน์โหลดจาก iCloud ไหม?
+
+macos.folders.cloud.confirmtitle.storage = ดาวน์โหลดจากพื้นที่จัดเก็บบนคลาวด์ไหม?
+
+macos.folders.cloud.downloading.icloud = { $count ->
+   *[other] มีไฟล์ { $count } ไฟล์ที่จะดาวน์โหลดจาก iCloud
+}
+
+macos.folders.cloud.downloading.storage = { $count ->
+   *[other] มีไฟล์ { $count } ไฟล์ที่จะดาวน์โหลดจากพื้นที่จัดเก็บบนคลาวด์
+}
+
+macos.folders.cloud.heading.icloud = iCloud
+
+macos.folders.cloud.heading.storage = พื้นที่จัดเก็บบนคลาวด์
+
+macos.folders.cloud.hold.lowpower = { $count ->
+   *[other] มีไฟล์ { $count } ไฟล์รอดาวน์โหลด พักไว้ขณะที่เปิดโหมดประหยัดพลังงาน
+}
+
+macos.folders.cloud.hold.metered = { $count ->
+   *[other] มีไฟล์ { $count } ไฟล์รอดาวน์โหลด พักไว้เมื่อใช้การเชื่อมต่อแบบคิดค่าบริการตามปริมาณข้อมูลหรือในโหมดประหยัดข้อมูล
+}
+
+macos.folders.cloud.hold.offline = { $count ->
+   *[other] มีไฟล์ { $count } ไฟล์รอดาวน์โหลด พักไว้ขณะออฟไลน์
+}
+
+macos.folders.cloud.hold.sleeping = { $count ->
+   *[other] มีไฟล์ { $count } ไฟล์รอดาวน์โหลด พักไว้ขณะที่ mac เครื่องนี้อยู่ในโหมดพัก
+}
+
+macos.folders.cloud.offnote.icloud = เนื้อหาไฟล์ที่เก็บไว้ใน iCloud เท่านั้นจะยังนำเข้าไม่ได้จนกว่าคุณจะเปิดตัวเลือกนี้หรือเปิดไฟล์บน mac เครื่องนี้
+
+macos.folders.cloud.offnote.storage = เนื้อหาไฟล์ที่เก็บไว้ในพื้นที่จัดเก็บบนคลาวด์เท่านั้นจะยังนำเข้าไม่ได้จนกว่าคุณจะเปิดตัวเลือกนี้หรือเปิดไฟล์บน mac เครื่องนี้
+
+macos.folders.cloud.onnote.icloud = ระบบจะดาวน์โหลดเฉพาะไฟล์ที่อาจนำเนื้อหาเข้าได้ ข้อมูลที่ตรงตามเงื่อนไขจะเข้าสู่ journal ของคุณ จากนั้นระบบจะนำสำเนาที่ดาวน์โหลดแต่ละไฟล์ออกจาก mac เครื่องนี้
+
+macos.folders.cloud.onnote.storage = ระบบจะดาวน์โหลดเฉพาะไฟล์ที่อาจนำเนื้อหาเข้าได้ ข้อมูลที่ตรงตามเงื่อนไขจะเข้าสู่ journal ของคุณ สำเนาที่ดาวน์โหลดจะอยู่บน mac เครื่องนี้จนกว่าแอปพื้นที่จัดเก็บของคุณจะคืนพื้นที่
+
+macos.folders.cloud.previewoff.icloud = { $count ->
+   *[other] อีก { $count } รายการอยู่ใน iCloud เท่านั้น ({ $size })
+}
+
+macos.folders.cloud.previewoff.storage = { $count ->
+   *[other] อีก { $count } รายการอยู่ในพื้นที่จัดเก็บบนคลาวด์เท่านั้น ({ $size })
+}
+
+macos.folders.cloud.previewon.icloud = { $count ->
+   *[other] ในจำนวนนี้ { $count } รายการจะดาวน์โหลดจาก iCloud ก่อน ({ $size })
+}
+
+macos.folders.cloud.previewon.storage = { $count ->
+   *[other] ในจำนวนนี้ { $count } รายการจะดาวน์โหลดจากพื้นที่จัดเก็บบนคลาวด์ก่อน ({ $size })
+}
+
+macos.folders.cloud.toggle.icloud = ดาวน์โหลดจาก iCloud
+
+macos.folders.cloud.toggle.storage = ดาวน์โหลดจากพื้นที่จัดเก็บบนคลาวด์
+
+macos.folders.cloud.waitingoff.icloud = { $count ->
+   *[other] มีไฟล์ { $count } ไฟล์ที่อยู่ใน iCloud เท่านั้น จึงยังนำเข้าไม่ได้
+}
+
+macos.folders.cloud.waitingoff.storage = { $count ->
+   *[other] มีไฟล์ { $count } ไฟล์ที่อยู่ในพื้นที่จัดเก็บบนคลาวด์เท่านั้น จึงยังนำเข้าไม่ได้
+}
+
+macos.folders.estdays = { $count ->
+   *[other] { $count } วัน
+}
+
+macos.folders.estgloss = ไฟล์ที่มีการเปลี่ยนแปลงภายใน 5 นาทีจะอยู่ในช่วงเดียวกัน ไฟล์ที่รับเฉพาะรายละเอียดไม่ต้องใช้การคิด
+
+macos.folders.estheading = ปริมาณงานโดยประมาณใน journal ของคุณ
+
+macos.folders.estoffline = ไม่สามารถแสดงค่าประมาณขณะที่ journal ของคุณออฟไลน์ คุณยังยืนยันได้ และไฟล์จะรอบน mac เครื่องนี้
+
+macos.folders.estsegments = { $count ->
+   *[other] ประมาณ { $count } ช่วง
+}
+
+macos.folders.estthoughts = { $count ->
+   *[other] คิดประมาณ { $count } ครั้ง
+}
+
+macos.folders.estunpaired = เชื่อมต่อ journal เพื่อดูค่าประมาณ คุณยังยืนยันได้ และไฟล์จะรอบน mac เครื่องนี้
+
+macos.folders.estvalues = { $segments } · { $days } · { $thoughts }
+
+macos.folders.facetheading = facet (ไม่บังคับ)
+
+macos.folders.facethelpactive = ช่วงใหม่จากโฟลเดอร์นี้จะเข้าสู่ { $facet }
+
+macos.folders.facethelpnone = เลือก facet เพื่อเพิ่มช่วงจากโฟลเดอร์นี้ไปยัง facet นั้น
+
+macos.folders.facethelpsetup = ทุกช่วงจากโฟลเดอร์นี้จะเข้าสู่ { $facet }
+
+macos.folders.facetjournalupdate = อัปเดต journal ของคุณเพื่อเลือก facet
+
+macos.folders.facetnone = ไม่มี
+
+macos.folders.facetoffline = ใช้ facet ไม่ได้ขณะที่ journal ของคุณออฟไลน์
+
+macos.folders.facetunpaired = เชื่อมต่อ journal เพื่อเลือก facet
+
+macos.folders.fallback = { $count ->
+   *[other] เพิ่มเนื้อหาจากไฟล์ { $count } ไฟล์ไม่ได้ จึงรับเฉพาะรายละเอียด
+}
+
+macos.folders.finishsetup = ตั้งค่า { $folder } ให้เสร็จ
+
+macos.folders.icloudnote = ไฟล์ที่เก็บไว้เฉพาะใน iCloud หรือแอปพื้นที่จัดเก็บบนคลาวด์อื่นจะยังอยู่ที่นั่นจนกว่าคุณจะเปิดการดาวน์โหลดจากคลาวด์สำหรับโฟลเดอร์นั้น หรือเปิดไฟล์บน mac เครื่องนี้
+
+macos.folders.intro = เมื่อเปิดไว้ แอป solstone จะรับการเปลี่ยนแปลงจากโฟลเดอร์ที่คุณเลือก แล้วเพิ่มใน journal ของคุณเป็นช่วงละ 5 นาที
+
+macos.folders.journalupdate = กำลังรอการอัปเดต journal การเปลี่ยนแปลงจะรอบน mac เครื่องนี้
+
+macos.folders.kind.documents = เอกสาร
+
+macos.folders.kind.documents.desc = PDF และเอกสารข้อความแบบยาว ระบบจะรับฉบับแก้ไขเมื่อไม่มีการบันทึกเพิ่มเป็นเวลาหนึ่งชั่วโมง
+
+macos.folders.kind.notes = โน้ต
+
+macos.folders.kind.notes.desc = โน้ต markdown และข้อความ ระบบจะรับการเปลี่ยนแปลงเมื่อคุณแก้ไข
+
+macos.folders.kind.other = ไฟล์อื่น (เฉพาะชื่อและรายละเอียด)
+
+macos.folders.kind.other.desc = ตัวติดตั้ง เสียง วิดีโอ และไฟล์อื่น ระบบจะรับเฉพาะชื่อ ขนาด และรายละเอียดของไฟล์ โดยไม่รับเนื้อหาไฟล์
+
+macos.folders.kind.photos = รูปภาพ
+
+macos.folders.kind.photos.desc = ภาพถ่ายและภาพอื่น ๆ
+
+macos.folders.kind.screenshots = ภาพหน้าจอ
+
+macos.folders.kind.screenshots.desc = ภาพหน้าจอที่บันทึกไว้ในโฟลเดอร์นี้
+
+macos.folders.kind.transcripts = ข้อความถอดเสียง
+
+macos.folders.kind.transcripts.desc = คำบรรยายและข้อความถอดเสียงที่บันทึกไว้
+
+macos.folders.kindsgoingforward = การเปลี่ยนประเภทมีผลกับข้อมูลที่จะรับต่อจากนี้ สิ่งที่อยู่ใน journal ของคุณแล้วจะยังอยู่
+
+macos.folders.label = โฟลเดอร์
+
+macos.folders.many = { $count ->
+   *[other] { $count } โฟลเดอร์
+}
+
+macos.folders.missing = ไม่พบ { $folder } บน mac เครื่องนี้แล้ว
+
+macos.folders.needattentionmany = { $count ->
+   *[other] มี { $count } โฟลเดอร์ที่ต้องตรวจสอบ
+}
+
+macos.folders.norepeat = รายการที่อยู่ใน journal ของคุณแล้วจะไม่ถูกนำเข้าซ้ำ
+
+macos.folders.nothinguntilconfirm = แอปจะไม่รับข้อมูลจากโฟลเดอร์นี้จนกว่าคุณจะยืนยัน
+
+macos.folders.off = โฟลเดอร์นี้ปิดอยู่ สิ่งที่อยู่ใน journal ของคุณแล้วจะยังอยู่
+
+macos.folders.oneintro = เมื่อเปิดไว้ แอป solstone จะรับการเปลี่ยนแปลงจาก { $folder } แล้วเพิ่มใน journal ของคุณเป็นช่วงละ 5 นาที
+
+macos.folders.openfolder = เปิด { $folder }
+
+macos.folders.otheroff = เฉพาะไฟล์ประเภทที่คุณเลือกจะเข้าสู่ journal ของคุณ หากไฟล์ใดใหญ่เกินไปหรืออ่านไม่ได้ จะส่งเฉพาะชื่อและรายละเอียด
+
+macos.folders.otheron = สำหรับไฟล์นอกประเภทที่คุณเลือก รวมถึงไฟล์ที่ไม่รู้จักประเภท journal ของคุณจะได้รับเฉพาะชื่อและรายละเอียด ไฟล์ประเภทที่เลือกแต่ใหญ่เกินไปหรืออ่านไม่ได้จะเข้ามาเพียงชื่อและรายละเอียดเช่นกัน
+
+macos.folders.overlapbody = ไฟล์ที่อยู่ในทั้งสองที่อาจเข้าสู่ journal ของคุณสองครั้ง คุณเลือกโฟลเดอร์อื่นหรือใช้โฟลเดอร์นี้ต่อได้
+
+macos.folders.overlapchoose = เลือกโฟลเดอร์อื่น
+
+macos.folders.overlapfact = ซ้อนทับกับ { $other }
+
+macos.folders.overlapfolder = โฟลเดอร์ { $name } ของคุณ
+
+macos.folders.overlapheading = โฟลเดอร์นี้ซ้อนทับกับ { $other }
+
+macos.folders.overlapobsidian = vault ของ Obsidian ของคุณ ({ $name })
+
+macos.folders.overlapoverride = ใช้โฟลเดอร์นี้อยู่ดี
+
+macos.folders.overlapscreenshots = โฟลเดอร์ภาพหน้าจอของคุณ ({ $name })
+
+macos.folders.pageprogress = { $done } จาก { $total } รายการอยู่ใน journal ของคุณ
+
+macos.folders.pausedfolder = คุณพักการซิงก์ของโฟลเดอร์นี้ไว้ การเปลี่ยนแปลงจะรอบน mac เครื่องนี้จนกว่าคุณจะให้ซิงก์ต่อ
+
+macos.folders.pausedmac = การเปลี่ยนแปลงจะรอบน mac เครื่องนี้
+
+macos.folders.preview = ดูตัวอย่าง
+
+macos.folders.previewboth = { $content } · { $meta }
+
+macos.folders.previewcontentonly = { $count ->
+   *[other] ไฟล์พร้อมเนื้อหา { $count } ไฟล์ ({ $size })
+}
+
+macos.folders.previewcount = { $count ->
+   *[other] { $count } รายการ
+}
+
+macos.folders.previewfailed = อ่านโฟลเดอร์นี้เพื่อนับรายการข้างในไม่ได้
+
+macos.folders.previewmetaonly = { $count ->
+   *[other] ไฟล์อื่น { $count } ไฟล์ (เฉพาะรายละเอียด)
+}
+
+macos.folders.previewspan = { $count ->
+   *[other] { $count } รายการ · { $start } ถึง { $end }
+}
+
+macos.folders.previewzero = เลือกรายการที่มีอยู่ 0 รายการ
+
+macos.folders.refused = แอป solstone เปิดโฟลเดอร์นี้ไม่ได้ เลือกโฟลเดอร์อื่น
+
+macos.folders.refusedstorage = แอปพื้นที่จัดเก็บนั้นไม่อนุญาตให้แอป solstone เปิดโฟลเดอร์นี้ เลือกโฟลเดอร์บน mac เครื่องนี้
+
+macos.folders.remove = นำโฟลเดอร์ออก
+
+macos.folders.removebody = จะไม่มีข้อมูลเพิ่มจากโฟลเดอร์นี้เข้าสู่ journal ของคุณ สิ่งที่อยู่ใน journal แล้วจะยังอยู่ และไม่มีอะไรใน { $folder } เปลี่ยนแปลง
+
+macos.folders.removeheading = นำ { $folder } ออกจากแอป solstone ไหม?
+
+macos.folders.scopenote = รวมโฟลเดอร์ย่อย ไฟล์ที่ดาวน์โหลดไม่เสร็จจะรอจนกว่าจะเสร็จ ระบบจะข้ามไฟล์ที่ซ่อนอยู่
+
+macos.folders.split = เปิดอยู่ { $on } โฟลเดอร์ · พักไว้ { $paused } โฟลเดอร์
+
+macos.folders.stays = สิ่งที่อยู่ใน journal ของคุณแล้วจะยังอยู่แม้คุณลบไฟล์จากโฟลเดอร์ พัก หรือปิดตัวเลือกนี้
+
+macos.folders.tileprogress = { $folder } · { $done } จาก { $total } รายการอยู่ใน journal ของคุณ
+
+macos.folders.two = { $first }, { $second }
+
+macos.folders.unpaired = การเปลี่ยนแปลงจะรอบน mac เครื่องนี้จนกว่าจะเชื่อมต่อ journal
+
+macos.folders.unreadable = อ่าน { $folder } ไม่ได้
+
+macos.folders.waiting = { $count } รายการรอซิงก์
+
+macos.folders.waitingfolder = { $folder } · { $count } รายการรอซิงก์
+
+macos.folders.whatcomesin = ข้อมูลที่จะรับ
+
+macos.importlogic.yourjournalcouldntacceptthis = journal ของคุณรับรายการนี้ไม่ได้
+
+macos.info.cfbundledisplayname = solstone
+
+macos.info.cfbundlename = solstone
+
+macos.info.nshumanreadablecopyright.mark = © 2026 { $company } สงวนลิขสิทธิ์
+
+macos.info.nslocalnetworkusagedescription = แอป solstone รับสิ่งที่คุณแชร์ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
+
+macos.info.nsmicrophoneusagedescription = แอป solstone รับสิ่งที่คุณแชร์ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
+
+macos.info.nsscreencaptureusagedescription = แอป solstone รับสิ่งที่คุณแชร์ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
+
+macos.info.nssystemaudiorecordingusagedescription = แอป solstone รับสิ่งที่คุณแชร์ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ
+
+macos.journalimporthost.allfiles = ไฟล์ทั้งหมด
+
+macos.journalimporthost.filetypefilter = ประเภทไฟล์
+
+macos.journallocalhttpclient.noanswer = ไม่มีคำตอบ:{ $slot0 }{ $value0 }
+
+macos.journallocalhttpclient.status = สถานะ{ $slot0 }{ $value0 }:{ $slot1 }{ $value1 }
+
+macos.journallocalhttpclient.theanswerheldno = คำตอบไม่มีลิงก์ที่ใช้ได้
+
+macos.journalmarkgeneric.mark = เครื่องหมาย
+
+macos.journalmarkgeneric.not = ไม่ได้
+
+macos.journalmarkgeneric.presented = แสดง
+
+macos.journalmarkgeneric.unavailable = ใช้งานไม่ได้
+
+macos.journalmarkgeneric.your = ของคุณ
+
+macos.journalmarkgeneric.yourjournalmarknotreadyet = journal ของคุณ ยังไม่ได้อ่านเครื่องหมาย
+
+macos.journalmarkgeneric.yourjournalnotsetupyet = journal ของคุณยังไม่ได้ตั้งค่า
+
+macos.journalmarkgeneric.yourjournalsmarkunavailablerightnow = ยังไม่สามารถแสดงเครื่องหมายของ journal ของคุณได้
+
+macos.journalupdatedestinationview.openingjournal = กำลังเปิด journal…
+
+macos.journalupdatedestinationview.openjournalapp = เปิดแอป journal
+
+macos.list.andpair = { $first } และ { $last }
+
+macos.list.orpair = { $first } หรือ { $last }
+
+macos.localaccess.noreason = ไม่ได้ระบุสาเหตุ
+
+macos.logs.previewsubset = แสดง { $shown } รายการล่าสุดจากทั้งหมด { $total } รายการ เมื่อบันทึกจะได้ทุกรายการ
+
+macos.menu.quitsolstone = ออกจาก solstone
+
+macos.menu.yourjournalneedsanewlink = journal ของคุณต้องการลิงก์ใหม่ →
+
+macos.migration.checkingforthejournalapp = กำลังค้นหาแอป journal
+
+macos.migration.checkingthejournalapp = กำลังตรวจสอบแอป journal
+
+macos.migration.checkingthesavedjournalkey = กำลังตรวจสอบคีย์ journal ที่บันทึกไว้
+
+macos.migration.couldntfindapplicationssolstonedidnot = ไม่พบ /Applications solstone ไม่ได้เปลี่ยนลิงก์ journal ของคุณ
+
+macos.migration.gettingjournalready = กำลังเตรียม journal
+
+macos.migration.gettingthejournalapp = กำลังรับแอป journal
+
+macos.migration.installingthejournalapp = กำลังติดตั้งแอป journal
+
+macos.migration.journaldidntfinishsetupintime = journal ตั้งค่าไม่เสร็จภายในเวลาที่กำหนด solstone ไม่ได้เปลี่ยนลิงก์ journal ของคุณ
+
+macos.migration.journalhandoffcouldntfinishsolstonedid = ส่งต่อ journal ไม่เสร็จ solstone ไม่ได้เปลี่ยนลิงก์ journal ของคุณ
+
+macos.migration.journalhandoffstoppedsolstonedidnotchange = หยุดส่งต่อ journal แล้ว solstone ไม่ได้เปลี่ยนลิงก์ journal ของคุณ
+
+macos.migration.journalisstillopenquitjournaland = journal ยังเปิดอยู่ ออกจาก journal แล้วลองอีกครั้ง
+
+macos.migration.linkingsolstonetothejournalapp = กำลังเชื่อมโยง solstone กับแอป journal
+
+macos.migration.openingjournal = กำลังเปิด journal
+
+macos.migration.preparingyourjournal = กำลังเตรียม journal ของคุณ
+
+macos.migration.readytomoveyourjournalintoits = พร้อมย้าย journal ของคุณไปยังแอปของ journal เอง
+
+macos.migration.sendingkeptsegmentstoyourjournal = กำลังส่งช่วงที่เก็บไว้ไปยัง journal ของคุณ
+
+macos.migration.solstonecouldntfindyourjournalfolder = solstone หาโฟลเดอร์ journal ของคุณไม่พบ เปิดการตั้งค่าแล้วเลือก journal ของคุณอีกครั้ง
+
+macos.migration.thejournalappisntavailableyet = แอป journal ยังไม่พร้อมใช้งาน solstone กำลังเก็บทุกอย่างไว้อย่างปลอดภัยบน mac เครื่องนี้
+
+macos.migration.thisjournaldidntacceptsolstones = journal นี้ไม่รับคีย์ที่ solstone บันทึกไว้ solstone ไม่ได้เปลี่ยนลิงก์ของคุณ
+
+macos.migration.waitingforjournaltofinishsetup = กำลังรอให้ journal ตั้งค่าเสร็จ
+
+macos.migration.yourjournalappisready = แอป journal ของคุณพร้อมแล้ว
+
+macos.pairingcoordinator.couldntreachyourjournalatmakesureitsrunningth = เข้าถึง journal ของคุณที่{ $slot0 }{ $value0 } ไม่ได้ ตรวจสอบว่า journal กำลังทำงาน แล้วลองอีกครั้ง
+
+macos.pairingcoordinator.couldntreachyourjournalmakesureitsrunningthen = เข้าถึง journal ของคุณไม่ได้ ตรวจสอบว่า journal กำลังทำงาน แล้วลองอีกครั้ง
+
+macos.pairingcoordinator.localnetworkaccessisoff = แอป solstone ไม่มีสิทธิ์เข้าถึงเครือข่ายในพื้นที่ จึงเข้าถึง journal ของคุณไม่ได้ เปิด solstone ที่ "การตั้งค่าระบบ" › "ความเป็นส่วนตัวและความปลอดภัย" › "เครือข่ายภายใน" แล้วลองอีกครั้ง
+
+macos.pairingcoordinator.losttheconnectiontoyourjournalbeforeitanswere = การเชื่อมต่อกับ journal ของคุณขาดก่อนจะได้รับคำตอบ ลองอีกครั้ง
+
+macos.pairingcoordinator.pairingcouldntreachyourjournalcheckyourconnec = การจับคู่เข้าถึง journal ของคุณไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
+
+macos.pairingcoordinator.pairingcouldntstartonthismactryagain = เริ่มจับคู่บน mac เครื่องนี้ไม่ได้ ลองอีกครั้ง
+
+macos.pairingcoordinator.pairinglinkaddresstypeisunsupported = ไม่รองรับประเภทที่อยู่ในลิงก์จับคู่:{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkcontainsaninvalidcharacter = ลิงก์จับคู่มีอักขระที่ใช้ไม่ได้:{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkcontainsinvalidencodeddata = ลิงก์จับคู่มีข้อมูลที่เข้ารหัสไม่ถูกต้อง
+
+macos.pairingcoordinator.pairinglinkdatalengthisinvalidbytes = ความยาวข้อมูลในลิงก์จับคู่ไม่ถูกต้อง:{ $slot0 }{ $value0 }{ $slot1 }ไบต์
+
+macos.pairingcoordinator.pairinglinkfingerprinttypeisunsupported = ไม่รองรับประเภทลายนิ้วมือในลิงก์จับคู่:{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkismissingitscode = ลิงก์จับคู่ไม่มีรหัส
+
+macos.pairingcoordinator.pairinglinkmustusegosolstoneapp = ลิงก์จับคู่ต้องใช้ go.solstone.app
+
+macos.pairingcoordinator.pairinglinkmustusegosolstoneappgot = ลิงก์จับคู่ต้องใช้ go.solstone.app แต่ได้รับ{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkmustusehttps = ลิงก์จับคู่ต้องใช้ https
+
+macos.pairingcoordinator.pairinglinkmustusehttpsgot = ลิงก์จับคู่ต้องใช้ https แต่ได้รับ{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkpathmustbepgot = พาธของลิงก์จับคู่ต้องเป็น /p แต่ได้รับ{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkrelayoriginisinvalid = ต้นทางรีเลย์ของลิงก์จับคู่ไม่ถูกต้อง
+
+macos.pairingcoordinator.pairinglinkversionisunsupported = ไม่รองรับเวอร์ชันของลิงก์จับคู่:{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = ลิงก์นี้ใช้กับ journal อื่น รับลิงก์ใหม่จาก journal ที่คุณต้องการ
+
+macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = หน้าต่างจับคู่นี้ปิดแล้วหรือหมดอายุ รับลิงก์ใหม่จากแอปเครือข่ายใน journal ของคุณแล้วลองอีกครั้ง
+
+macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = journal ของคุณไม่รับลิงก์จับคู่นี้ รับลิงก์ใหม่จากแอปเครือข่ายของ journal แล้วลองอีกครั้ง
+
+macos.pause.deckhours = { $count ->
+   *[other] พักไว้ เหลือ { $count } ชม.
+}
+
+macos.pause.deckhoursminutes = { $count ->
+   *[other] พักไว้ เหลือ { $count } ชม. { $minutes } นาที
+}
+
+macos.pause.menuhours = พักไว้ เหลือ { $hours } ชม.
+
+macos.pause.menuhoursminutes = พักไว้ เหลือ { $hours } ชม. { $minutes } นาที
+
+macos.pause.menuminutes = พักไว้ เหลือ { $minutes } นาที
+
+macos.pause.menuseconds = พักไว้ เหลือ { $seconds } วิ.
+
+macos.pausemanager.hrs = { $value0 }{ $slot0 }ชม.
+
+macos.pausemanager.hrsmins = { $value0 }{ $slot0 }ชม.{ $slot1 }{ $value1 }{ $slot2 }นาที
+
+macos.pausemanager.mins.plural = { $count ->
+   *[other] { $count } นาที
+}
+
+macos.pausemanager.n1hr = 1 ชม.
+
+macos.pausemanager.secs = { $value0 }{ $slot0 }วิ.
+
+macos.screenshot.accesstoyourfolder = แอป solstone ไม่มีสิทธิ์เข้าถึงโฟลเดอร์ { $name } ของคุณ
+
+macos.screenshot.allofit = ทั้งหมด
+
+macos.screenshot.allow = อนุญาต
+
+macos.screenshot.ascreenshotalreadyin = ภาพหน้าจอที่อยู่ใน journal ของคุณแล้วจะยังอยู่ แม้คุณลบจากโฟลเดอร์
+
+macos.screenshot.ascreenshotcopiedto = ภาพหน้าจอที่คัดลอกไปยังคลิปบอร์ดจะไม่ถูกบันทึก จึงไม่ถูกนำเข้า
+
+macos.screenshot.checking = กำลังตรวจสอบ…
+
+macos.screenshot.chooseafolder = เลือกโฟลเดอร์…
+
+macos.screenshot.choosehowfarback = เลือกว่าจะเริ่มย้อนหลังแค่ไหน แล้วนำเข้า
+
+macos.screenshot.couldntcountyour = นับภาพหน้าจอของคุณไม่ได้
+
+macos.screenshot.folder = โฟลเดอร์
+
+macos.screenshot.from = จาก { $line }
+
+macos.screenshot.frombeforetoday = ก่อนวันนี้
+
+macos.screenshot.lastchecked = ตรวจสอบล่าสุด
+
+macos.screenshot.moreaboutthis = ข้อมูลเพิ่มเติม
+
+macos.screenshot.nothingfrombeforetoday = ไม่มีรายการก่อนวันนี้
+
+macos.screenshot.ofinyourjournal = { $done } จาก { $total } รายการอยู่ใน journal ของคุณ
+
+macos.screenshot.ofscreenshotsinyour = ภาพหน้าจอ { $done } จาก { $total } รูปอยู่ใน journal ของคุณ
+
+macos.screenshot.onlywhatthesolstone = แอป solstone จะรับเฉพาะไฟล์ที่ระบุได้ว่าเป็นภาพหน้าจอ
+
+macos.screenshot.opensystemsettings = เปิดการตั้งค่าระบบ
+
+macos.screenshot.otherfilesinstay = ไฟล์อื่นใน { $name } จะอยู่ที่เดิม
+
+macos.screenshot.otherfilesonyour = ไฟล์อื่นใน { $name } ของคุณจะอยู่ที่เดิม
+
+macos.screenshot.screenshots2 = ภาพหน้าจอ
+
+macos.screenshot.screenshotsalreadyinyour = ภาพหน้าจอที่อยู่ใน journal ของคุณแล้วจะไม่ถูกนำเข้าซ้ำ
+
+macos.screenshot.screenshotsnowsaveto = ตอนนี้บันทึกภาพหน้าจอไว้ที่ { $name } แอป solstone ต้องมีสิทธิ์เข้าถึงโฟลเดอร์นั้น
+
+macos.screenshot.screenshotsonthismac = ภาพหน้าจอบน mac เครื่องนี้จะบันทึกไว้ที่ { $name } ของคุณ แอป solstone ต้องมีสิทธิ์เข้าถึงโฟลเดอร์นั้น
+
+macos.screenshot.screenshotsyoutakewhile = ภาพหน้าจอที่คุณถ่ายขณะพักจะไม่ถูกนำเข้า
+
+macos.screenshot.startfromtoday = เริ่มตั้งแต่วันนี้
+
+macos.screenshot.thelast30days = 30 วันที่ผ่านมา
+
+macos.screenshot.thelast6months = 6 เดือนที่ผ่านมา
+
+macos.screenshot.thelastyear = ปีที่ผ่านมา
+
+macos.screenshot.waitingforajournal = กำลังรอการอัปเดต journal ภาพหน้าจอของคุณจะรอบน mac เครื่องนี้
+
+macos.screenshot.waitingtogoto = กำลังรอส่งเข้า journal ของคุณ
+
+macos.screenshot.whatsalreadyin = สิ่งที่อยู่ใน journal ของคุณแล้วจะยังอยู่เมื่อคุณพักหรือปิดตัวเลือกนี้
+
+macos.screenshot.whilethisison = เมื่อเปิดไว้ แอป solstone จะรับภาพหน้าจอที่คุณถ่ายบน mac เครื่องนี้ และ journal ของคุณจะเก็บแต่ละภาพตามนาทีที่ถ่าย
+
+macos.screenshot.youllseehow = คุณจะเห็นจำนวนภาพหน้าจอก่อนที่ระบบจะนำเข้า
+
+macos.screenshotcopy.screenshots.plural = { $count ->
+   *[other] ภาพหน้าจอ { $display } รูป
+}
+
+macos.screenshots.bringin = { $count ->
+   *[other] นำเข้าภาพหน้าจอ { $count } รูป
+}
+
+macos.screenshots.cannotbring = { $count ->
+   *[other] นำเข้าภาพหน้าจอ { $count } รูปไม่ได้ จึงยังอยู่ในโฟลเดอร์
+}
+
+macos.screenshots.cannotread = { $count ->
+   *[other] อ่านภาพหน้าจอ { $count } รูปไม่ได้
+}
+
+macos.settings.activity = กิจกรรมบนหน้าจอ
+
+macos.settings.activityfollowsyourexclusionsitcontinueswhile = กิจกรรมบนหน้าจอจะเว้นตามที่คุณกำหนด และยังทำงานเมื่อพักหน้าจอกับเสียงไว้เพราะวิดีโอมีการป้องกัน ชื่อที่แสดงไม่ยืนยันว่าคุณดูหรืออ่านเนื้อหานั้น
+
+macos.settings.address = ที่อยู่
+
+macos.settings.addressesincludethesiteandpathwithout = ที่อยู่ประกอบด้วยเว็บไซต์และพาธ โดยไม่มีสตริงคำค้นหรือส่วนอ้างอิง
+
+macos.settings.advanced = ขั้นสูง
+
+macos.settings.agentinstructions = คำแนะนำสำหรับเอเจนต์
+
+macos.settings.alreadyallowedreopensolstone = อนุญาตแล้วใช่ไหม? เปิด solstone อีกครั้ง
+
+macos.settings.alreadypaired = จับคู่แล้ว ✓
+
+macos.settings.alsochecksafarichromeedgeandbrave = ตรวจสอบ Safari, Chrome, Edge และ Brave ด้วย
+
+macos.settings.audioprocessing = การประมวลผลเสียง
+
+macos.settings.bankcom = bank.com
+
+macos.settings.boostmicrophoneinputlevelchangestakeeffect = เพิ่มระดับเสียงเข้าไมโครโฟน การเปลี่ยนแปลงมีผลทันที
+
+macos.settings.browseraddresses = ที่อยู่เว็บ
+
+macos.settings.browseraddressesareunavailable = ไม่สามารถแสดงที่อยู่เว็บ
+
+macos.settings.checkedonfirefox157settoenglish = ทดสอบกับ Firefox 157 ที่ตั้งเป็นภาษาอังกฤษ การอัปเดตเบราว์เซอร์หรือการใช้ภาษาอื่นอาจเปลี่ยนชื่อหน้าต่าง และทำให้หน้าต่างส่วนตัวเข้าสู่ journal ของคุณได้ หน้าเว็บอาจลงท้ายชื่อเหมือนที่ Firefox ใช้ระบุหน้าต่างส่วนตัว ทำให้หน้าต่าง Firefox ปกติที่แสดงหน้านั้นถูกเว้นด้วย Safari, Chrome, Edge และ Brave ไม่แสดงโหมดส่วนตัวในชื่อนั้น ตัวเลือกด้านล่างจะตรวจสอบด้วยวิธีอื่น เบราว์เซอร์อื่นจะไม่ถูกตรวจเทียบ หน้าต่างส่วนตัวจึงเข้าสู่ journal ของคุณ หากต้องการเว้นทุกหน้าต่างของเบราว์เซอร์ ให้เพิ่มเบราว์เซอร์นั้นใน "แอปที่เว้นไว้" ด้านบน
+
+macos.settings.chooseanopenapp = เลือกแอปที่เปิดอยู่…
+
+macos.settings.connect = เชื่อมต่อ
+
+macos.settings.currentlyopenapps = แอปที่เปิดอยู่
+
+macos.settings.currentlyusing = กำลังใช้งาน
+
+macos.settings.debug = ดีบัก
+
+macos.settings.details = รายละเอียด
+
+macos.settings.disconnect = ตัดการเชื่อมต่อ
+
+macos.settings.disconnected = ตัดการเชื่อมต่อแล้ว
+
+macos.settings.disconnectthismacfromyourjournalkeeps = ตัดการเชื่อมต่อ mac เครื่องนี้จาก { $value } ไหม? journal ของคุณจะเก็บทุกอย่างไว้ คุณจับคู่ใหม่ได้ทุกเมื่อ
+
+macos.settings.foundyourjournalonthismac = พบ journal ของคุณบน mac เครื่องนี้
+
+macos.settings.gain = อัตราขยาย
+
+macos.settings.general = ทั่วไป
+
+macos.settings.grantaccesstoseeopenapps = ให้สิทธิ์เพื่อดูแอปที่เปิดอยู่
+
+macos.settings.hidewindowswhosetitlecontainsthesekeywords = ซ่อนหน้าต่างที่มีคำเหล่านี้ในชื่อ
+
+macos.settings.httpslinksolstoneapp = { $url }
+
+macos.settings.iconstates = สถานะไอคอน
+
+macos.settings.ifitconnectsagainitcomesback = หากเชื่อมต่ออีกครั้ง จะกลับมาใช้ค่าเริ่มต้น หากต้องการให้ปิดไว้ ให้ปิดโดยตรง
+
+macos.settings.ifsolstoneisoninsystemsettings = หากเปิด solstone ในการตั้งค่าระบบแล้วแต่เปิดแอปใหม่ไม่ช่วย ให้นำ solstone ออกจากรายการนั้นด้วยปุ่มลบ จากนั้นปิดและเปิดตัวเลือกนี้อีกครั้ง
+
+macos.settings.keepactivityonwhilepaused = เปิดกิจกรรมบนหน้าจอต่อขณะพัก
+
+macos.settings.keepconfirmedsegmentsfordebugging = เก็บช่วงที่ยืนยันแล้วสำหรับการดีบัก
+
+macos.settings.keepprivatewindowsoutofyourjournal = เว้นหน้าต่างส่วนตัวจาก journal ของคุณ: Firefox ที่ตั้งเป็นภาษาอังกฤษ
+
+macos.settings.keepssolstonerunninglocallybutstopssending = ให้ solstone ทำงานบนเครื่องต่อ แต่หยุดส่งไปยัง journal ของคุณ
+
+macos.settings.keptonthismac = เก็บไว้บน mac เครื่องนี้
+
+macos.settings.key = คีย์
+
+macos.settings.leaveout = เว้น
+
+macos.settings.localaddressnameportorhttps = ที่อยู่ในเครือข่าย ชื่อ:พอร์ต หรือ https://...
+
+macos.settings.lookingforyourjournalonthismac = กำลังค้นหา journal ของคุณบน mac เครื่องนี้
+
+macos.settings.macosisblockingtheseyoucanturn = macOS บล็อกรายการเหล่านี้อยู่ คุณเปิดใหม่ได้ทุกเมื่อ
+
+macos.settings.mb = { $used } MB
+
+macos.settings.mb2 = { $storageusedmb } MB
+
+macos.settings.microphonegain = อัตราขยายไมโครโฟน
+
+macos.settings.microphonepriority = ลำดับความสำคัญของไมโครโฟน
+
+macos.settings.mubi = mubi
+
+macos.settings.n1minutesegments = ช่วงละ 1 นาที
+
+macos.settings.needahandreach = ต้องการความช่วยเหลือไหม? ติดต่อเราได้ เรายินดีช่วย
+
+macos.settings.noappsexcluded = ไม่มีแอปที่เว้นไว้
+
+macos.settings.nopatternsadded = ยังไม่ได้เพิ่มรูปแบบ
+
+macos.settings.notconfigured = ยังไม่ได้ตั้งค่า
+
+macos.settings.nothingavailablerightnow = ตอนนี้ไม่มีรายการที่ใช้งานได้
+
+macos.settings.nothingmovedyourjournalwasalwayshere = ไม่มีการย้ายข้อมูล journal ของคุณอยู่ที่นี่ตั้งแต่แรก คุณจำได้จากเครื่องหมาย
+
+macos.settings.notifications = การแจ้งเตือน
+
+macos.settings.notificationsareturnedoffforsolstone = การแจ้งเตือนของ solstone ปิดอยู่
+
+macos.settings.nowebsitesleftout = ไม่มีเว็บไซต์ที่เว้นไว้
+
+macos.settings.onsolstonecanreadthesebrowserswindow = เปิด: solstone อ่านชื่อหน้าต่างของเบราว์เซอร์เหล่านี้ได้ จึงเว้นหน้าต่างส่วนตัวจาก journal ของคุณ
+
+macos.settings.openinfinder = เปิดใน Finder
+
+macos.settings.opennotificationsettings = เปิดการตั้งค่าการแจ้งเตือน
+
+macos.settings.opensystemsettings = เปิดการตั้งค่าระบบ
+
+macos.settings.paired = จับคู่แล้ว ✓
+
+macos.settings.pairing = การจับคู่
+
+macos.settings.pairinglink = ลิงก์จับคู่
+
+macos.settings.pairtoajournalonanotherdevice = จับคู่กับ journal บนอุปกรณ์อื่น
+
+macos.settings.pairtoanotherjournal = จับคู่กับ journal อื่น
+
+macos.settings.pastekeyfromyourjournal = วางคีย์จาก journal ของคุณ
+
+macos.settings.pausesync = พักการซิงก์
+
+macos.settings.preservedsegments = ช่วงที่เก็บรักษาไว้
+
+macos.settings.privatebrowsing = การท่องเว็บแบบส่วนตัว
+
+macos.settings.protectedvideo = วิดีโอที่มีการป้องกัน
+
+macos.settings.readsthewindowtitleandmatchesprivate = อ่านชื่อหน้าต่างและตรวจเทียบหน้าต่างส่วนตัวใน Firefox ที่ตั้งเป็นภาษาอังกฤษ Safari, Chrome, Edge และ Brave ไม่แสดงโหมดส่วนตัวในชื่อนั้น ตัวเลือกด้านล่างจะตรวจสอบด้วยวิธีอื่น เบราว์เซอร์อื่นจะไม่ถูกตรวจเทียบ หน้าต่างส่วนตัวจึงเข้าสู่ journal ของคุณ หากต้องการเว้นทุกหน้าต่างของเบราว์เซอร์ ให้เพิ่มเบราว์เซอร์นั้นใน "แอปที่เว้นไว้"
+
+macos.settings.recheckalldaysincludingpreviouslysynced = ตรวจสอบทุกวันอีกครั้ง รวมถึงวันที่ซิงก์ไปแล้ว
+
+macos.settings.redditfacebooketc = reddit, facebook ฯลฯ
+
+macos.settings.removeapp = นำแอปออก
+
+macos.settings.removepattern = นำรูปแบบออก
+
+macos.settings.resyncall = ซิงก์ใหม่ทั้งหมด
+
+macos.settings.safari = Safari
+
+macos.settings.segmentsarekeptonthismacuntil = ช่วงจะถูกเก็บไว้บน mac เครื่องนี้จนกว่า journal ของคุณจะกลับมา
+
+macos.settings.setupguidesolstoneappinstall = คู่มือการตั้งค่า: solstone.app/install
+
+macos.settings.setupthepaidplan = ตั้งค่าแพ็กเกจแบบชำระเงิน ↗
+
+macos.settings.silencesbackgroundmusicwhennobodystalking = ปิดเสียงเพลงพื้นหลังเมื่อไม่มีคนพูด
+
+macos.settings.stopleavingout = ยกเลิกการเว้น
+
+macos.settings.storagefolder = โฟลเดอร์จัดเก็บ
+
+macos.settings.storagesettings = การตั้งค่าพื้นที่จัดเก็บ →
+
+macos.settings.strongerboostcanpickupmorebackground = การเพิ่มระดับเสียงมากขึ้นอาจรับเสียงรบกวนเพิ่มในห้องเงียบ
+
+macos.settings.supportsolstoneapp = support@solstone.app
+
+macos.settings.switch = สลับ
+
+macos.settings.switched = สลับแล้ว ✓
+
+macos.settings.sync = ซิงก์
+
+macos.settings.systemsettings = การตั้งค่าระบบ
+
+macos.settings.systemsettingsnotificationssolstone = การตั้งค่าระบบ → การแจ้งเตือน → solstone
+
+macos.settings.testconnection = ทดสอบการเชื่อมต่อ
+
+macos.settings.theirprivatewindowsreachyourjournal = หน้าต่างส่วนตัวของเบราว์เซอร์เหล่านั้นจะเข้าสู่ journal ของคุณ
+
+macos.settings.thisissolstoneformacosthesolstone = นี่คือ solstone สำหรับ macos{ $ws }แอป solstone รับสิ่งที่คุณแชร์ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ{ $ws }ตำแหน่งที่ติดตั้ง: { $value }{ $ws }ไฟล์: { $path }{ $ws }บันทึก: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }ที่อยู่ของ journal ของคุณ: { $value3 }{ $ws2 }หากการรับข้อมูลไม่ทำงาน ให้ตรวจสอบ "การตั้งค่า" → "สิทธิ์"{ $ws }หากไม่ซิงก์ ให้ตรวจสอบ "การตั้งค่า" → "journal"{ $ws }ซอร์ส: { $url }
+
+macos.settings.thislinkisforadifferentjournal = ลิงก์นี้ใช้กับ journal อื่น สลับไปยัง journal นั้นไหม?
+
+macos.settings.thisreadsthewindowtitleandkeeps = ตัวเลือกนี้จะอ่านชื่อหน้าต่างและเว้นหน้าต่างส่วนตัวของ Firefox จาก journal ของคุณ หน้าต่าง Firefox ใหม่จะถูกเว้นไว้ชั่วครู่ระหว่างตรวจสอบ
+
+macos.settings.titlepatterns = รูปแบบชื่อ
+
+macos.settings.turnonbanners = เปิดแบนเนอร์
+
+macos.settings.unsyncedsegmentsareneverdeleted = ช่วงที่ยังไม่ซิงก์จะไม่ถูกลบ
+
+macos.settings.use1minutesegmentsinsteadof5 = ใช้ช่วงละ 1 นาทีแทน 5 นาทีเพื่อทดสอบ
+
+macos.settings.viewstatus = ดูสถานะ →
+
+macos.settings.wantsolstonesnotestoshowup = ต้องการให้ข้อความแจ้งของ solstone แสดงพร้อมแบนเนอร์และเสียงไหม?
+
+macos.settings.websitesyouleaveout = เว็บไซต์ที่คุณเว้นไว้
+
+macos.settings.whenonsegmentsyourjournalhasconfirmed = เมื่อเปิดใช้ ช่วงที่ journal ของคุณยืนยันแล้วจะถูกย้ายไปยังโฟลเดอร์แยกบน mac เครื่องนี้แทนการนำออก ช่วงเหล่านี้จะสะสมจนกว่าคุณจะลบเอง
+
+macos.settings.where = ที่ไหน
+
+macos.settings.windowsfromtheseappsarealwaysexcluded = หน้าต่างจากแอปเหล่านี้จะถูกเว้นเสมอ
+
+macos.settings.windowtitlesareunavailable = ไม่สามารถแสดงชื่อหน้าต่าง
+
+macos.settings.workingwithacodingagenthandit = กำลังใช้เอเจนต์เขียนโค้ดอยู่ไหม? ส่งข้อมูลประกอบนี้ให้เอเจนต์
+
+macos.settings.x = { $value }x
+
+macos.settings.youcanrevieworrevoketheseanytime = คุณตรวจสอบหรือเพิกถอนสิทธิ์เหล่านี้ได้ทุกเมื่อใน
+
+macos.settings.yourjournalisgettingitsownapp = journal ของคุณกำลังจะมีแอปของตัวเอง
+
+macos.settings.yourmemoriesaresentonlytoyour = ความทรงจำของคุณจะถูกส่งไปยัง journal ที่คุณตั้งค่าไว้เท่านั้น จะไม่ส่งข้อมูลอื่นหรือส่งไปที่อื่น
+
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = กิจกรรมบนหน้าจอจะทำงานต่อเมื่อคุณพัก และเมื่อปิดหน้าจอกับเสียงจากคอมพิวเตอร์
+
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = เพิ่มชื่อแอป ชื่อหน้าต่าง และเวลาที่ใช้งานหรือไม่ได้ใช้งานใน journal ของคุณ รวมถึงที่อยู่เบราว์เซอร์หากคุณอนุญาต{ $slot0 }{ $value0 } การทำงานจะเริ่มและพักพร้อมหน้าจอกับเสียงจากคอมพิวเตอร์
+
+macos.settingsview.allowforactivity = อนุญาต{ $slot0 }{ $value0 }{ $slot1 }สำหรับกิจกรรมบนหน้าจอ
+
+macos.settingsview.appname = ชื่อแอป
+
+macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = ชื่อที่พิมพ์จะใช้ได้ก็ต่อเมื่อตรงกับชื่อแอปทุกตัวอักษรตามที่แสดงใน "แอปที่เปิดอยู่"
+
+macos.settingsview.calculating = กำลังคำนวณ
+
+macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = ทดสอบกับ Safari 27, Chrome 154, Edge 154 และ Brave 1.96 ที่ตั้งเป็นภาษาอังกฤษ การอัปเดตเบราว์เซอร์หรือการใช้ภาษาอื่นอาจเปลี่ยนชื่อหน้าต่าง และทำให้หน้าต่างส่วนตัวเข้าสู่ journal ของคุณได้ หน้าต่างใหม่ของเบราว์เซอร์เหล่านี้จะถูกเว้นจาก journal ของคุณชั่วครู่ระหว่างตรวจสอบ การปิดตัวเลือกนี้จะหยุดการอ่าน หากต้องการถอนสิทธิ์ด้วย ให้ปิด solstone ใน "การตั้งค่าระบบ" ใต้ "ความเป็นส่วนตัวและความปลอดภัย" ใน{ $slot0 }{ $value0 }
+
+macos.settingsview.disablemicrophone = ปิดไมโครโฟน
+
+macos.settingsview.pausescreenandaudiowhileprotectedvideoisonscr = พักหน้าจอกับเสียงเมื่อมีวิดีโอที่มีการป้องกันบนหน้าจอ
+
+macos.settingsview.pausesscreenandaudiowhilesupportedstreamingvi = พักหน้าจอและเสียงเมื่อแอปหรือเว็บไซต์สตรีมวิดีโอที่รองรับแสดงอยู่ เพื่อไม่ให้วิดีโอกลายเป็นจอดำ journal ของคุณจะได้รับบันทึกสั้น ๆ ที่ระบุบริการและชื่อหน้าต่าง
+
+macos.settingsview.silencemusicincomputersound = ปิดเสียงเพลงในเสียงจากคอมพิวเตอร์
+
+macos.settingsview.silencesportionsofcomputersoundwheremusicisde = ปิดเสียงจากคอมพิวเตอร์ในช่วงที่ตรวจพบเสียงเพลงและไม่มีเสียงพูด
+
+macos.settingsview.thisneedssolstoneusesittoreadthewindowtitlest = ตัวเลือกนี้ต้องใช้{ $slot0 }{ $value0 } solstone ใช้สิทธิ์นี้เพื่ออ่านชื่อหน้าต่างที่เบราว์เซอร์เหล่านี้ส่งให้เครื่องมือช่วยการเข้าถึง และตรวจสอบว่าสิทธิ์ใช้งานได้ การให้สิทธิ์ยังทำให้กิจกรรมบนหน้าจอเพิ่มที่อยู่เบราว์เซอร์ใน journal ของคุณได้ เว้นแต่คุณปิดไว้ใน "กิจกรรมบนหน้าจอ" การเปิดตัวเลือกนี้จะขอสิทธิ์ดังกล่าว
+
+macos.settingsview.turningthisonasksforsolstoneusesittoreadthese = การเปิดตัวเลือกนี้จะขอ{ $slot0 }{ $value0 } solstone ใช้สิทธิ์นี้เพื่ออ่านชื่อหน้าต่างของเบราว์เซอร์เหล่านี้และตรวจสอบว่าสิทธิ์ใช้งานได้ การให้สิทธิ์ยังทำให้กิจกรรมบนหน้าจอเพิ่มที่อยู่เบราว์เซอร์ใน journal ของคุณได้ เว้นแต่คุณปิดไว้ใน "กิจกรรมบนหน้าจอ"
+
+macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks = กำลังรอ{ $slot0 }{ $value0 } อนุญาต solstone ในการตั้งค่าระบบ ระบบจะขอรหัสผ่านของ mac ระหว่างนี้ หน้าต่างส่วนตัวใน Safari, Chrome, Edge และ Brave จะเข้าสู่ journal ของคุณ
+
+macos.setup.downloadfailed = ดาวน์โหลดไม่สำเร็จ
+
+macos.setup.downloadprogressisntavailable = ไม่สามารถแสดงความคืบหน้าการดาวน์โหลด
+
+macos.setup.localthinking = การคิดบนเครื่อง
+
+macos.setup.n15minutes = 15 นาที
+
+macos.setup.n1hour = 1 ชม.
+
+macos.setup.n30minutes = 30 นาที
+
+macos.setup.notstarted = ยังไม่เริ่ม
+
+macos.setup.of = { $done } จาก { $totalstr }
+
+macos.setup.orpairtoajournalonanother = หรือจับคู่กับ journal บนอุปกรณ์อื่น
+
+macos.setup.pairinglinkplaceholder = วางลิงก์จับคู่
+
+macos.setup.speechrecognition = การรู้จำเสียงพูด
+
+macos.setup.thesolstoneappisalreadyconnectedto = แอป solstone เชื่อมต่อกับ journal อยู่แล้ว
+
+macos.setup.thesolstoneappisalreadyfinishinganother = แอป solstone กำลังตั้งค่าอีกรายการให้เสร็จ
+
+macos.setup.untiliresume = จนกว่าฉันจะให้ทำงานต่อ
+
+macos.setupdownloadfooter.cancelled = ยกเลิกแล้ว
+
+macos.setupdownloadfooter.downloading = กำลังดาวน์โหลด…
+
+macos.setupdownloadfooter.ready = พร้อม
+
+macos.setupdownloadpresentation.cancelled = ยกเลิกแล้ว
+
+macos.setupscreenframe.screen = หน้าจอ
+
+macos.shared.sa12 = { $count ->
+   *[other] จากอุปกรณ์อื่น { $count } เครื่อง
+}
+
+macos.shared.sa3 = { $device } · { $state } · { $relative }
+
+macos.shared.sa3state = { $device } · { $state }
+
+macos.shared.sa3time = { $device } · { $relative }
+
+macos.shared.sa4 = { $detail } · { $state } · { $relative }
+
+macos.shared.sa4state = { $detail } · { $state }
+
+macos.shared.sa4statetime = { $state } · { $relative }
+
+macos.shared.sa4time = { $detail } · { $relative }
+
+macos.shared.sa5 = อยู่บนอุปกรณ์เหล่านี้ด้วย
+
+macos.shortcut.key = ปุ่ม { $code }
+
+macos.shortcut.space = แป้นเว้นวรรค
+
+macos.solstonecaptureapp.settings = การตั้งค่า…
+
+macos.solstonelogsubsystem.anotherpartofsolstone = ส่วนอื่นของ solstone
+
+macos.solstonelogsubsystem.thehelperthatkeepsthemrunning = ตัวช่วยที่ทำให้ส่วนเหล่านั้นทำงานต่อ
+
+macos.solstonelogsubsystem.theprivatenetwork = เครือข่ายส่วนตัว
+
+macos.source.hours = { $count ->
+   *[other] { $display } ชม.
+}
+
+macos.sources.statuson = เปิดอยู่ · { $sources }
+
+macos.sources.statuspaused = พักไว้ · { $sources }
+
+macos.status.deliveredempty = เพิ่มใน journal ของคุณล่าสุด { $relative } · ไม่มีรายการรอ
+
+macos.status.deliveredwaiting = เพิ่มใน journal ของคุณล่าสุด { $relative } · มี { $waiting } รายการรออยู่
+
+macos.status.footerattention = { $count ->
+   *[other] ทุกอย่างอยู่บน mac เครื่องนี้ · ต้องตรวจสอบสิทธิ์ · ไมโครโฟน { $count } ตัว
+}
+
+macos.status.footergranted = { $count ->
+   *[other] ทุกอย่างอยู่บน mac เครื่องนี้ · ให้สิทธิ์แล้ว · ไมโครโฟน { $count } ตัว
+}
+
+macos.status.neverempty = ยังไม่ได้เพิ่มอะไร · ไม่มีรายการรอ
+
+macos.status.neverwaiting = ยังไม่ได้เพิ่มอะไร · มี { $waiting } รายการรออยู่
+
+macos.status.relinkwaiting = { $count ->
+   *[other] มี { $count } ช่วงรออยู่บน mac เครื่องนี้ จับคู่ใหม่ในการตั้งค่า journal เพื่อซิงก์ต่อ
+}
+
+macos.statushealthsummary.morewaiting = { $value0 }{ $slot0 }รายการรอเพิ่ม
+
+macos.statushealthsummary.nothingislostsyncresumeswhenitsback = ไม่มีข้อมูลสูญหาย · จะซิงก์ต่อเมื่อกลับมา
+
+macos.statushealthsummary.nothingisreachingyourjournalyet = ยังไม่มีข้อมูลไปถึง journal ของคุณ
+
+macos.statushealthsummary.paused = พักไว้ ·{ $slot0 }{ $value0 }
+
+macos.statushealthsummary.retryingthelastupload = กำลังลองอัปโหลดรายการล่าสุดอีกครั้ง
+
+macos.statushealthsummary.segmentwaiting.plural = { $count ->
+   *[other] มี { $count } ช่วงรออยู่
+}
+
+macos.statushealthsummary.segmentwaitinghere.plural = { $count ->
+   *[other] มี { $count } ช่วงรออยู่ที่นี่
+}
+
+macos.statushealthsummary.segmentwaitingherekeptonthismacuntilyourjourn.plural = { $count ->
+   *[other] มี { $count } ช่วงรออยู่ที่นี่ · เก็บไว้บน mac เครื่องนี้จนกว่า journal ของคุณจะอ่านข้อมูลวันนั้นได้
+}
+
+macos.statushealthsummary.segmentwaitingherenothingislostsyncresumeswhe.plural = { $count ->
+   *[other] มี { $count } ช่วงรออยู่ที่นี่ · ไม่มีข้อมูลสูญหาย จะซิงก์ต่อเมื่อกลับมา
+}
+
+macos.statushealthsummary.syncedto = ซิงก์ไปยัง{ $slot0 }{ $value0 } แล้ว
+
+macos.statushealthsummary.syncresumesonceyourjournalcanreadthatday = จะซิงก์ต่อเมื่อ journal ของคุณอ่านข้อมูลวันนั้นได้
+
+macos.statushealthsummary.syncresumeswhenthejournalconnectionisready = จะซิงก์ต่อเมื่อการเชื่อมต่อกับ journal พร้อม
+
+macos.statushealthsummary.yourjournalisfine = journal ของคุณทำงานปกติ
+
+macos.storage.nextsave = จะบันทึกครั้งถัดไปใน { $minutes }:{ $seconds }
+
+macos.terminal.heldsegments = { $count ->
+   *[other] ช่วงเก่า { $count } ช่วงส่งไม่ได้และยังอยู่บน mac เครื่องนี้
+}
+
+macos.terminalcontinuityplan.status = สถานะ{ $slot0 }{ $value0 }
+
+macos.terminaltakeover.journalunreachable = เข้าถึง journal ไม่ได้
+
+macos.ui.accessibility = การช่วยการเข้าถึง
+
+macos.ui.addresses = ที่อยู่
+
+macos.ui.addthesolstoneextension = เพิ่มส่วนขยาย solstone ลงในเบราว์เซอร์บน mac เครื่องนี้ สิ่งที่คุณแชร์จะเข้าสู่ journal ของคุณ
+
+macos.ui.always = ตลอดเวลา
+
+macos.ui.browsers = เบราว์เซอร์
+
+macos.ui.cantbesent.native.plural = { $count ->
+   *[other] ส่งไม่ได้ { $count } ช่วง
+}
+
+macos.ui.checking = กำลังตรวจสอบ
+
+macos.ui.choose = เลือก
+
+macos.ui.chooseyourobsidianvault = เลือก vault ของ Obsidian ของคุณ
+
+macos.ui.claimednotverified = มีการอ้างสิทธิ์ แต่ยังไม่ได้ยืนยัน
+
+macos.ui.clear = ล้าง
+
+macos.ui.configured = ตั้งค่าแล้ว
+
+macos.ui.connecting = กำลังเชื่อมต่อ
+
+macos.ui.couldntopenyour = เปิด journal ของคุณในเบราว์เซอร์ไม่ได้ ลองอีกครั้ง
+
+macos.ui.devicecontrolanddata = การควบคุมอุปกรณ์และการเข้าถึงข้อมูล
+
+macos.ui.diagnostics = ข้อมูลวินิจฉัย
+
+macos.ui.discarded = ทิ้งแล้ว
+
+macos.ui.error = ข้อผิดพลาด
+
+macos.ui.finish = เสร็จสิ้น
+
+macos.ui.fromanotherdevice = จากอุปกรณ์อื่น
+
+macos.ui.granted = ให้สิทธิ์แล้ว
+
+macos.ui.howthisworks = วิธีการทำงาน
+
+macos.ui.installed = ติดตั้งแล้ว
+
+macos.ui.lastupdated = , อัปเดตล่าสุด { $value }
+
+macos.ui.linked = เชื่อมโยงแล้ว
+
+macos.ui.macoshasofffor = macOS ปิด { $value } สำหรับ solstone
+
+macos.ui.moveit = ย้าย
+
+macos.ui.movesolstonefortmux = ย้าย solstone สำหรับ tmux เข้ามาไหม?
+
+macos.ui.movingsolstonefortmux = กำลังย้าย solstone สำหรับ tmux เข้ามา
+
+macos.ui.newterminalhistoryfrom = ประวัติเทอร์มินัลใหม่จะมาจากที่นี่ และสิ่งที่อยู่ใน journal ของคุณแล้วจะยังอยู่ ({ $reason })
+
+macos.ui.noidentitypresented = ไม่มีการแสดงข้อมูลระบุตัวตน
+
+macos.ui.notchanged = ไม่ได้เปลี่ยน
+
+macos.ui.nothingthismachas = สิ่งที่ mac เครื่องนี้เก็บไว้ไม่ได้ถูกส่งไปยัง journal นั้นผ่านลิงก์นี้ คุณอาจวางลิงก์ผิดหรือมีบางอย่างผิดปกติ ลองอีกครั้งหรือติดต่อเราเพื่อขอความช่วยเหลือ
+
+macos.ui.notonthismac.native = { $value0 }{ $slot0 }รายการยังไม่อยู่บน mac เครื่องนี้
+
+macos.ui.obsidian = Obsidian
+
+macos.ui.obsidianison = เปิด Obsidian อยู่ · { $vaultname }
+
+macos.ui.obsidianison2 = เปิด Obsidian อยู่
+
+macos.ui.obsidianispausedyour = พัก Obsidian ไว้ โน้ตของคุณจะรอบน mac เครื่องนี้
+
+macos.ui.obsidianneedsattention = ต้องตรวจสอบ Obsidian
+
+macos.ui.ofnotesinyour = โน้ต { $sent } จาก { $found } รายการอยู่ใน journal ของคุณ
+
+macos.ui.over4mbnot.native = { $value0 }{ $slot0 }รายการใหญ่กว่า 4 MB ยังไม่ได้ส่ง
+
+macos.ui.pairthisappwith = จับคู่แอปนี้กับ journal ของคุณ
+
+macos.ui.partofthisvault = อ่านข้อมูลบางส่วนของ vault นี้ไม่ได้ ส่วนที่เหลือยังเข้าสู่ journal ของคุณต่อไป
+
+macos.ui.paused = พักไว้
+
+macos.ui.pausedoreverysource = พักไว้ หรือปิดทุกแหล่งข้อมูล
+
+macos.ui.problem = ปัญหา: { $value }
+
+macos.ui.relay = รีเลย์
+
+macos.ui.repair = ซ่อมแซม
+
+macos.ui.repaired = ซ่อมแซมแล้ว
+
+macos.ui.screenpausedforwebsites = พักหน้าจอไว้สำหรับเว็บไซต์ที่คุณเว้น
+
+macos.ui.solstonefortmuxis = ยังติดตั้ง solstone สำหรับ tmux อยู่บน mac เครื่องนี้ เทอร์มินัลจึงยังปิดอยู่
+
+macos.ui.solstonefortmuxis2 = solstone สำหรับ tmux ยังทำงานอยู่
+
+macos.ui.solstoneisalreadyrunning = solstone ทำงานอยู่แล้ว ดูได้ที่แถบเมนู
+
+macos.ui.solstoneistheapp = solstone คือแอปในแถบเมนูและไม่มีคำสั่งให้เรียกใช้ที่นี่{ $ws }เปิดแอปด้วย: open -a solstone{ $ws }หากต้องการใช้คำสั่ง journal ให้เลือก "เปิดเทอร์มินัลผู้ดูแลระบบ" ในเมนูแอป journal
+
+macos.ui.somenotescouldnt = โน้ตบางรายการเข้าสู่ journal ของคุณไม่ได้ แอป solstone จะลองอีกครั้งเมื่อเริ่มใหม่ครั้งถัดไป
+
+macos.ui.somethingansweredinsteadof = มีบางอย่างตอบกลับแทน journal ของคุณ
+
+macos.ui.somethingansweredthismac = มีบางอย่างตอบ mac เครื่องนี้ผ่านรีเลย์ และไม่ใช่ journal ที่ mac เครื่องนี้จับคู่ไว้ ผลนี้แน่นอนน้อยกว่าการเชื่อมต่อโดยตรง
+
+macos.ui.somethingansweredthismac2 = มีบางอย่างตอบ mac เครื่องนี้ที่ { $address } และไม่ใช่ journal ที่ mac เครื่องนี้จับคู่ไว้ อาจเป็นอุปกรณ์อื่นที่ใช้ที่อยู่นั้นอยู่ หรือเป็น journal ของคุณหากมีการรีเซ็ตข้อมูลระบุตัวตน หากเครื่องหมายใต้ "สิ่งที่ตอบกลับ" ตรงกับที่ journal แสดงตอนนี้ ให้จับคู่ mac เครื่องนี้อีกครั้ง
+
+macos.ui.somethingsolstonefortmux = อ่านบางอย่างที่ solstone สำหรับ tmux ทิ้งไว้ไม่ได้
+
+macos.ui.starting = กำลังเริ่ม…
+
+macos.ui.takesinyourtmux = รับเซสชัน tmux ของคุณ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ ต้องมี tmux บน mac เครื่องนี้ ใช้ได้ในทุกเซสชันเทอร์มินัล รวมถึงเมื่อเชื่อมต่อ mac เครื่องนี้ผ่าน SSH
+
+macos.ui.terminal = เทอร์มินัล
+
+macos.ui.terminalpaused = เทอร์มินัล: พักไว้
+
+macos.ui.terminalrunning = เทอร์มินัล: กำลังทำงาน
+
+macos.ui.terminalstoppedbyan = เทอร์มินัล: หยุดเพราะเกิดข้อผิดพลาด กำลังเริ่มใหม่
+
+macos.ui.terminaltmuxisnt = เทอร์มินัล: ยังไม่ได้ติดตั้ง tmux
+
+macos.ui.thatfolderisnt = โฟลเดอร์นั้นไม่ใช่ vault ของ Obsidian จึงไม่มีการส่งข้อมูล
+
+macos.ui.thecheckofyour = ตรวจสอบเครื่องหมายของ journal ของคุณไม่เสร็จ ผลนี้ยังบอกไม่ได้ว่าเครื่องหมายไม่ตรงกัน
+
+macos.ui.thejournalrunningon = journal ที่ทำงานบน mac เครื่องนี้ไม่ใช่ของคุณ แอป solstone จึงจะไม่เชื่อมต่อ ไม่เปิด และไม่แสดงเครื่องหมายของ journal นั้น หากใช้ mac ร่วมกัน ก็มักเป็น journal ของคนอื่น
+
+macos.ui.therecordofmoving = อ่านบันทึกการย้าย solstone สำหรับ tmux ไม่ได้: { $path } โปรดติดต่อฝ่ายสนับสนุนและเก็บบันทึกนั้นไว้
+
+macos.ui.thesolstoneappcan = แอป solstone อ่าน vault นี้ไม่ได้ ตรวจสอบว่าโฟลเดอร์ยังอยู่และตรวจสอบสิทธิ์ใน "การตั้งค่าระบบ" ใต้ "ความเป็นส่วนตัวและความปลอดภัย"
+
+macos.ui.thesolstoneappcouldn = แอป solstone อ่านโฟลเดอร์นั้นไม่ได้ ตรวจสอบสิทธิ์ใน "การตั้งค่าระบบ" ใต้ "ความเป็นส่วนตัวและความปลอดภัย"
+
+macos.ui.thesolstoneapptakes = แอป solstone รับโน้ตจาก vault หนึ่งแห่งบน mac เครื่องนี้ โน้ตทั้งหมดจะเข้าสู่ journal ของคุณ จากนั้นจะส่งแต่ละรายการเมื่อมีการเปลี่ยนแปลง vault ของคุณจะอยู่เหมือนเดิม
+
+macos.ui.thesolstoneextensionshows = ส่วนขยาย solstone แสดงไอคอนเดียวกันในแถบเครื่องมือของเบราว์เซอร์ สำหรับสิ่งที่คุณแชร์จากเบราว์เซอร์นั้น
+
+macos.ui.thesolstoneextensionworks = ส่วนขยาย solstone ใช้ได้ใน Chrome, Edge, Firefox และ Safari
+
+macos.ui.thesolstonefortmux = รายการเริ่มเมื่อลงชื่อเข้าใช้ของ solstone สำหรับ tmux บน mac เครื่องนี้ไม่ได้ติดตั้งโดย solstone จึงไม่มีการเปลี่ยนแปลง
+
+macos.ui.thisappisnt = แอปนี้ยังไม่ได้จับคู่ จึงไม่มีข้อมูลเข้าสู่ journal ของคุณจนกว่าจะจับคู่
+
+macos.ui.thisfoldersname = ใช้ชื่อโฟลเดอร์นี้ไม่ได้ เปลี่ยนชื่อแล้วลองอีกครั้ง
+
+macos.ui.thismovessolstonefor = การดำเนินการนี้จะย้าย solstone สำหรับ tmux เข้ามาในแอปนี้ และ solstone สำหรับ tmux จะหยุดถาวร สิ่งที่ยังรอจะเข้าสู่ journal ของคุณผ่านแอปนี้ ส่วนที่ส่งไม่ได้จะอยู่บน mac เครื่องนี้
+
+macos.ui.thisneedsattentionplease = ต้องตรวจสอบ โปรดติดต่อฝ่ายสนับสนุน
+
+macos.ui.turningthisoffremoves = การปิดตัวเลือกนี้จะไม่นำอะไรออกจาก journal ของคุณ
+
+macos.ui.turnoff = ปิด
+
+macos.ui.unknownjournalseenat = พบ journal ที่ไม่รู้จักที่ { $address }
+
+macos.ui.unknownjournalseenthrough = พบ journal ที่ไม่รู้จักผ่านรีเลย์
+
+macos.ui.vaultsonthismac = vault บน mac เครื่องนี้
+
+macos.ui.viewdetails = ดูรายละเอียด
+
+macos.ui.waiting = กำลังรอ: { $answer }
+
+macos.ui.waitingforajournal = กำลังรอการอัปเดต journal โน้ตของคุณจะรอบน mac เครื่องนี้
+
+macos.ui.waitingtosync.native = { $value0 }{ $slot0 }รายการรอซิงก์
+
+macos.ui.whatanswered = สิ่งที่ตอบกลับ
+
+macos.ui.yourcurrentpairingstays = การจับคู่ปัจจุบันจะยังใช้อยู่ สิ่งที่ mac เครื่องนี้เก็บไว้ไม่ได้ถูกส่งไปยัง journal นั้นผ่านลิงก์นี้
+
+macos.ui.yourjournalalreadyhas = journal ของคุณมี vault ชื่อ { $vault } { $from }{ $when } อยู่แล้ว หากดำเนินการต่อ การเปลี่ยนแปลงจากทั้งสองอุปกรณ์จะเข้าสู่ journal ของคุณ
+
+macos.uicopy.allowfirstsosolstonecantellwhichwebsiteawindo = อนุญาต{ $slot0 }{ $value0 }{ $slot1 }ก่อน เพื่อให้ solstone ระบุได้ว่าหน้าต่างแสดงเว็บไซต์ใด
+
+macos.uicopy.and = { $value0 }{ $slot0 }และ{ $slot1 }{ $value1 }
+
+macos.uicopy.brave = Brave
+
+macos.uicopy.cantfindthesolstoneapp = ไม่พบแอป solstone
+
+macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = ตรวจสอบใน Safari, Chrome, Edge และ Brave รวมถึง Firefox และ Firefox Beta ตั้งแต่เวอร์ชัน 162 ระบบจะไม่ตรวจสอบ Firefox รุ่นเก่า, Firefox Developer Edition และ Nightly, เบราว์เซอร์ที่สร้างจาก Firefox เช่น Zen หรือ LibreWolf, เบราว์เซอร์อื่น ๆ, Chrome, Edge และ Brave รุ่นเบต้าหรือรุ่นตัวอย่าง และเว็บแอปที่เพิ่มจาก Safari ไปยัง Dock หากต้องการเว้นแอปใด ให้เพิ่มลงใน "แอปที่เว้นไว้" เมื่อคุณสลับแท็บหรือหน้า แอป solstone จะหยุดรับภาพจากหน้าจอชั่วครู่เพื่อตรวจสอบ และจะหยุดอีกสองสามวินาทีหากเป็นหน้าที่คุณเว้น เมื่อหน้าต่าง Chrome, Edge, Brave หรือ Firefox แสดงสองหน้าคู่กัน solstone จะระบุเว็บไซต์ไม่ได้ หลังจากผ่านไปครู่หนึ่ง แอป solstone จะเว้นเบราว์เซอร์นั้นจากภาพที่รับจนกว่าหน้าต่างจะแสดงเพียงหน้าเดียว Firefox จะถูกเว้นจากภาพที่แอป solstone รับด้วยขณะเปิดเมนูหลัก แผงของ Firefox ตัวอย่างแท็บ คลัง หรือแถบด้านข้างของแชทบอต AI ระบบจะไม่รู้จักเว็บไซต์ที่แสดงอยู่ภายในหน้าของอีกเว็บไซต์ รวมถึงเว็บไซต์ในแผงด้านข้างหรือแถบด้านข้างของ Chrome, Edge หรือ Brave หรือในแถบด้านข้างของส่วนขยายใน Firefox ชื่อแท็บของเว็บไซต์ที่เว้นไว้อาจยังแสดงบนแถบแท็บ และภาพของหน้าต่างเบราว์เซอร์ที่ย่อไว้อาจยังแสดงใน Dock ระบบอาจพลาดหน้าที่เปลี่ยนโดยไม่เปลี่ยนชื่อหน้าต่างหรือหน้าเว็บที่เปิดไม่ถึงครึ่งวินาที ใน Chrome, Edge หรือ Brave ภาพของหน้านั้นอาจยังอยู่บนหน้าจอและเข้าสู่ journal ของคุณได้อีกสองสามวินาทีหลังออกจากหน้า ส่วนขยาย solstone ใช้รายการนี้ด้วย ทั้งใน Safari ที่มาพร้อมแอปนี้และในเบราว์เซอร์อื่นตั้งแต่เวอร์ชัน 0.5.0 เว็บไซต์ที่คุณเว้นในส่วนขยายจะแสดงที่นี่ หากเลิกเว้นในส่วนขยาย เว็บไซต์นั้นจะหายจากรายการนี้ และหน้าต่าง Safari, Chrome, Edge, Brave และ Firefox ที่แสดงเว็บไซต์นั้นจะเข้าสู่ journal อีกครั้งทั้งในภาพหน้าจอและกิจกรรมบนหน้าจอ หากใช้ส่วนขยายรุ่นเก่า ให้เว้นเว็บไซต์ในส่วนขยายด้วย ขณะที่มีเว็บไซต์ใดถูกเว้น ภาพซ้อนภาพจาก Safari และแอปอื่นที่ใช้ตัวเล่นของ macOS จะถูกเว้นจากภาพที่แอป solstone รับ ภาพซ้อนภาพจาก Chrome, Edge หรือ Brave นับเป็นหน้าต่างของเบราว์เซอร์นั้น หากแสดงสิ่งใดจากเว็บไซต์ที่เว้น เบราว์เซอร์นั้นจะถูกเว้นจากภาพที่แอป solstone รับ ขณะที่ภาพซ้อนภาพของ Firefox เปิดอยู่ Firefox จะถูกเว้นจากภาพที่แอป solstone รับไม่ว่าจะแสดงอะไร
+
+macos.uicopy.checkingfor = กำลังตรวจสอบ{ $slot0 }{ $value0 }…
+
+macos.uicopy.chrome = Chrome
+
+macos.uicopy.computersound = เสียงจากคอมพิวเตอร์
+
+macos.uicopy.copythefulllinkfromyourchatandopenitagain = คัดลอกลิงก์เต็มจากแชทของคุณแล้วเปิดอีกครั้ง
+
+macos.uicopy.edge = Edge
+
+macos.uicopy.firefox = Firefox
+
+macos.uicopy.leftoutofscreen = { $value0 }{ $slot0 }ถูกเว้นจากภาพหน้าจอ →
+
+macos.uicopy.microphonepermissionnotgrantedscreenandcomput = ยังไม่ได้ให้สิทธิ์ไมโครโฟน หน้าจอและเสียงจากคอมพิวเตอร์ทำงานแยกได้
+
+macos.uicopy.microphonescreenandcomputersound = ไมโครโฟน หน้าจอ และเสียงจากคอมพิวเตอร์
+
+macos.uicopy.microphoneunavailablescreenandcomputersoundar = ใช้ไมโครโฟนไม่ได้ หน้าจอและเสียงจากคอมพิวเตอร์กำลังทำงาน
+
+macos.uicopy.notconnectedyet = ยังไม่ได้เชื่อมต่อ
+
+macos.uicopy.safariisleftoutofwhatthesolstoneapptakesinfro = แอป solstone จะเว้น Safari จากภาพที่รับจากหน้าจอของคุณ
+
+macos.uicopy.safarileftoutofscreen = เว้น Safari จากภาพหน้าจอ →
+
+macos.uicopy.screenandaudiocouldntstartcheckpermissionsins = เริ่มหน้าจอและเสียงไม่ได้ ตรวจสอบสิทธิ์ในการตั้งค่าแล้วลองอีกครั้ง
+
+macos.uicopy.screenandaudiostoppedandcouldntstartagainonth = หน้าจอและเสียงหยุดทำงานและเริ่มใหม่เองไม่ได้
+
+macos.uicopy.screenandcomputersoundunavailablemicrophoneis = ใช้หน้าจอและเสียงจากคอมพิวเตอร์ไม่ได้ ไมโครโฟนกำลังทำงาน
+
+macos.uicopy.solstonecantreadpageaddressesinrightnowsostay = solstone ยังอ่านที่อยู่หน้าเว็บใน{ $slot0 }{ $value0 }{ $slot1 }ไม่ได้ จึงเว้น{ $slot2 }{ $value1 }{ $slot3 }จากภาพที่รับจากหน้าจอจนกว่าจะอ่านได้
+
+macos.uicopy.thingsneedattention.plural = { $count ->
+   *[other] มี { $count } รายการที่ต้องตรวจสอบ
+}
+
+macos.uicopy.thisjournallinkisntvalid = ลิงก์ journal นี้ใช้ไม่ได้
+
+macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = ในการตรวจสอบ solstone ใช้{ $slot0 }{ $value0 }เพื่ออ่านที่อยู่หน้าเว็บที่แสดงในแต่ละหน้าต่าง Safari, Chrome, Edge, Brave และ Firefox แล้วเทียบกับรายการนี้บน mac เครื่องนี้ ที่อยู่จะรวมอยู่ในกิจกรรมบนหน้าจอจนกว่าคุณจะปิดที่อยู่เบราว์เซอร์ เมื่ออ่านที่อยู่เหล่านั้นใน Firefox ระบบจะเปิดการช่วยการเข้าถึงของ Firefox เอง ซึ่งใช้หน่วยความจำเพิ่มเล็กน้อยและจะเปิดอยู่จนกว่าคุณจะออกจาก Firefox
+
+macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = หากต้องการเว้นเว็บไซต์ solstone ต้องใช้{ $slot0 }{ $value0 }เพื่ออ่านว่าแต่ละหน้าต่าง Safari, Chrome, Edge, Brave และ Firefox แสดงเว็บไซต์ใด เมื่อให้สิทธิ์แล้ว กิจกรรมบนหน้าจอจะเพิ่มที่อยู่เบราว์เซอร์ใน journal ของคุณด้วย ยกเว้นเว็บไซต์ที่คุณเว้น คุณปิดที่อยู่ได้ใน "กิจกรรมบนหน้าจอ"
+
+macos.uicopy.turnedoffinsafari = ปิดไว้ใน Safari
+
+macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = เว็บไซต์เหล่านี้จะยังไม่ถูกเว้นจาก journal ของคุณจนกว่าจะอนุญาต
+
+macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = ขณะที่เว็บไซต์ที่คุณเว้นแสดงอยู่ในหน้าต่าง Safari, Chrome, Edge, Brave หรือ Firefox บนหน้าจอ (Firefox ตั้งแต่เวอร์ชัน 162) แม้หน้าต่างนั้นอยู่หลังหน้าต่างอื่น แอป solstone จะเว้นเบราว์เซอร์นั้นจากภาพที่รับจากหน้าจอ และจะเว้นชื่อกับที่อยู่เว็บไซต์จากกิจกรรมบนหน้าจอ ภาพส่วนที่เหลือยังเข้าสู่ journal ของคุณ การเว้น bank.com จะเว้น login.bank.com ด้วย
+
+macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = เมื่อมี{ $slot0 }{ $value0 }กิจกรรมบนหน้าจอจะเพิ่มที่อยู่เบราว์เซอร์ใน journal ของคุณได้ รวมถึงชื่อหน้าต่างเมื่อบันทึกหน้าจอไม่ได้ การตรวจสอบเว็บไซต์ที่คุณเว้นใช้สิทธิ์เดียวกันไม่ว่าการตั้งค่านี้จะเปิดหรือปิด
+
+macos.unknownjournalnotice.relink = เชื่อมโยงใหม่
+
+macos.updatecontroller.theupdatercouldntstart = เริ่มตัวอัปเดตไม่ได้
+
+macos.updatecontroller.theupdatesystemcouldntbeprepared = เตรียมระบบอัปเดตไม่ได้
+
+macos.updates.adownloadisalreadyinprogress = กำลังดาวน์โหลดอยู่แล้ว
+
+macos.updates.adownloadisfinishingup = การดาวน์โหลดใกล้เสร็จแล้ว
+
+macos.updates.aninstallhandoffisalreadyinprogress = กำลังส่งต่อการติดตั้งอยู่แล้ว
+
+macos.updates.anupdateneedsachoicefirst = ต้องเลือกก่อนอัปเดต
+
+macos.updates.automaticchecksareoffyoucanstill = ปิดการตรวจสอบอัตโนมัติอยู่ คุณยังตรวจสอบด้วยตนเองได้
+
+macos.updates.checkingforupdates = กำลังตรวจสอบการอัปเดต
+
+macos.updates.chooseupdatesinthejournalapps = เลือก "การอัปเดต" ในแถบด้านข้างของแอป journal
+
+macos.updates.debugreleasenotes130 = ### เพิ่ม{ $ws }- ตอนนี้คุณวิเคราะห์ภาพบนหน้าจอทั้งหมดบน Apple Silicon Mac ของคุณได้ เลือกตัวเลือกบนอุปกรณ์ในการตั้งค่า งานจะทำบนเครื่องโดยไม่ส่งข้อมูลเกี่ยวกับเฟรมเหล่านั้นให้ผู้ให้บริการคลาวด์ คุณต้องเปิดใช้เอง ตอนนี้ใช้กับภาพเท่านั้น และต้องมี Mac ที่มีหน่วยความจำอย่างน้อย 16 GB ระบบจะดาวน์โหลดโมเดลครั้งเดียวเมื่อเปิดใช้ครั้งแรก{ $ws }- ตอนนี้แถบเมนูจะแจ้งเมื่อ journal ของคุณต้องตรวจสอบ และเปิดการตั้งค่าเพื่อเริ่มใหม่หรือตั้งค่า{ $ws }- ตอนนี้คุณใช้ solstone กับบัญชี Anthropic หรือ OpenAI ได้โดยไม่ต้องติดตั้งแยก เปิดผู้ให้บริการในการตั้งค่าแล้ววางคีย์ solstone จะติดตั้งสิ่งที่ต้องใช้เอง{ $ws2 }### เปลี่ยนแปลง{ $ws }- สร้างมุมมองไทม์ไลน์ใหม่ให้พอดีกับหน้าต่างทุกขนาด แสดงที่มาของแต่ละรายการพร้อมลิงก์ไปยังวันนั้น และอัปเดตในที่เดิมเมื่อมีสรุปของวันใหม่{ $ws }- รายการสิ่งที่ต้องทำแบบยาวโหลดเร็วขึ้น solstone แสดงหน้าแรกเฉพาะรายการหลักพร้อมปุ่ม "แสดงเพิ่มเติม" โดยจะทยอยแสดงส่วนที่เหลือ{ $ws }- การจับคู่โทรศัพท์เสถียรขึ้น สถานะพักในเมนูจะแสดง "พักไว้ - เหลือ 8 นาที" เพื่อให้เห็นว่าจะทำงานต่อเมื่อไร{ $ws2 }### แก้ไข{ $ws }- วิดีโอและเสียงใน journal ของคุณที่เคยเล่นไม่ได้จะเล่นได้ และไฟล์ที่ยังเล่นไม่ได้จะแสดงข้อความชัดเจนขึ้น{ $ws }- การถอดเสียงเคยล้มเหลวทั้งหมดเมื่อเจอช่วงที่พูดต่อเนื่อง ตอนนี้จะกู้คืนเอง และจะแสดงช่วงที่ทำไม่สำเร็จ{ $ws }- แก้หน้าเว็บที่ค้างขณะโหลดเมื่อเริ่มแอปใหม่ และคืนรูปดวงอาทิตย์ให้ไอคอนพักและข้อผิดพลาดในแถบเมนูที่หายไปใน 1.2.1 พร้อมปรับความเสถียรภายใน
+
+macos.updates.debugstate = สถานะดีบัก
+
+macos.updates.deferredwillcontinueafterjournalsetup = เลื่อนไว้ จะดำเนินการต่อหลังตั้งค่า journal
+
+macos.updates.deferredwillcontinueafteryourjournalis = เลื่อนไว้ จะดำเนินการต่อเมื่อ journal ของคุณพร้อม
+
+macos.updates.downloadcomplete = ดาวน์โหลดเสร็จแล้ว { $finalizingsuffix }
+
+macos.updates.downloaded = ดาวน์โหลดแล้ว { $received }
+
+macos.updates.downloading = กำลังดาวน์โหลด { $version }
+
+macos.updates.downloadinganupdateinthebackground = กำลังดาวน์โหลดการอัปเดตในเบื้องหลัง…
+
+macos.updates.downloadinginthebackground = กำลังดาวน์โหลด { $version } ในเบื้องหลัง…
+
+macos.updates.enableautomaticchecks = เปิดการตรวจสอบอัตโนมัติ
+
+macos.updates.finalizing = กำลังทำขั้นตอนสุดท้าย
+
+macos.updates.finishingupinthebackground = กำลังทำขั้นตอนสุดท้ายของ { $version } ในเบื้องหลัง…
+
+macos.updates.finishingupinthebackground2 = กำลังทำขั้นตอนสุดท้ายในเบื้องหลัง…
+
+macos.updates.installandrestart = ติดตั้งแล้วเริ่ม { $value } ใหม่
+
+macos.updates.installing = กำลังติดตั้ง { $version }
+
+macos.updates.ishandingofftotheinstaller = { $value } กำลังส่งต่อให้ตัวติดตั้ง
+
+macos.updates.isreadytodownload = { $value } { $version } พร้อมดาวน์โหลด
+
+macos.updates.isreadywhenyouare = { $value } { $version } พร้อมเมื่อคุณต้องการ
+
+macos.updates.itllbeappliedthenexttime = ระบบจะติดตั้งเมื่อคุณออกจาก { $value } แล้วเปิดใหม่ครั้งถัดไป
+
+macos.updates.journalupdatehelp = ความช่วยเหลือในการอัปเดต journal
+
+macos.updates.lastchecked = ตรวจสอบล่าสุดเมื่อ { $relative }
+
+macos.updates.lastcheckedcheckfailed = ตรวจสอบล่าสุดเมื่อ { $relative } · ตรวจสอบไม่สำเร็จ
+
+macos.updates.lastcheckednoupdatefound = ตรวจสอบล่าสุดเมื่อ { $relative } · ไม่พบการอัปเดต
+
+macos.updates.lastcheckedversionfound = ตรวจสอบล่าสุดเมื่อ { $relative } · พบเวอร์ชัน { $version }
+
+macos.updates.lastcheckedversionreadytoinstall = ตรวจสอบล่าสุดเมื่อ { $relative } · เวอร์ชัน { $version } พร้อมติดตั้ง
+
+macos.updates.launcherror = เปิดแอป journal สำหรับ journal นี้ไม่ได้ ทำตามวิธีใน "ความช่วยเหลือในการอัปเดต journal"
+
+macos.updates.launcherror2 = เปิดแอป journal ไม่ได้ ทำตามวิธีใน "ความช่วยเหลือในการอัปเดต journal"
+
+macos.updates.lookingforthelatestversionnow = กำลังค้นหาเวอร์ชันล่าสุด
+
+macos.updates.nousagedataiseversentupdate = ไม่มีการส่งข้อมูลการใช้งาน การตรวจสอบการอัปเดตจะดึงรายการเวอร์ชัน แล้วดาวน์โหลดตัวอัปเดตในเบื้องหลัง
+
+macos.updates.ofdownloaded = ดาวน์โหลดแล้ว { $received } จาก { $total }
+
+macos.updates.pairedjournal = journal ที่จับคู่แล้ว { $value }
+
+macos.updates.preparingthedownloadedupdate = กำลังเตรียมการอัปเดตที่ดาวน์โหลดไว้
+
+macos.updates.readytoinstall = พร้อมติดตั้ง { $version }
+
+macos.updates.readytoinstallv = พร้อมติดตั้ง v{ $version }
+
+macos.updates.restarttoinstall = เริ่ม { $value } ใหม่เพื่อติดตั้ง
+
+macos.updates.retrying = กำลังลองอีกครั้ง…
+
+macos.updates.solstoneandyourjournalupdateseparatelytheir = solstone และ journal ของคุณอัปเดตแยกกัน หมายเลขเวอร์ชันอาจต่างกัน
+
+macos.updates.theupdateisdownloadedandreadywhen = ดาวน์โหลดการอัปเดตแล้ว พร้อมติดตั้งเมื่อคุณต้องการ { $restartexplanation }
+
+macos.updates.theupdateisdownloadedandwillinstall = ดาวน์โหลดการอัปเดตแล้ว จะติดตั้งเมื่อ { $value } เริ่มทำงานใหม่ { $restartexplanation }
+
+macos.updates.thisbuildcantcheckforupdates = บิลด์นี้ตรวจสอบการอัปเดตเองไม่ได้ ดาวน์โหลดเวอร์ชันล่าสุดจาก { $host }
+
+macos.updates.updatechecksarentrunningrightnow = ตอนนี้ไม่มีการตรวจสอบการอัปเดต
+
+macos.updates.updatesareunavailableinthisbuild = บิลด์นี้อัปเดตไม่ได้
+
+macos.updates.updatesunavailable = ไม่สามารถอัปเดตได้
+
+macos.updates.updateyourjournalonthecomputerthat = อัปเดต journal ของคุณบนคอมพิวเตอร์ที่เรียกใช้ journal
+
+macos.updates.versionisavailable = เวอร์ชัน { $version } พร้อมให้ใช้งานแล้ว
+
+macos.updates.waitingfortheupdatertofinish = กำลังรอให้ตัวอัปเดตทำงานเสร็จ
+
+macos.updates.wecouldntcheckrightnow = ตอนนี้ตรวจสอบไม่ได้
+
+macos.updates.wecouldntcheckrightnowversion = ตอนนี้ตรวจสอบไม่ได้ ก่อนหน้านี้พบเวอร์ชัน { $version }
+
+macos.updates.willletyouknowwhentheupdate = { $value } จะแจ้งเมื่อการอัปเดตพร้อมติดตั้ง
+
+macos.updatescopy.anupdatehasbeenreadyforafewdaysrestarttheappn = การอัปเดตพร้อมมาสองสามวันแล้ว เริ่มแอป{ $slot0 }{ $value0 }{ $slot1 }ใหม่ตอนนี้เพื่อติดตั้ง หรือเลือก "ภายหลัง"{ $slot2 }{ $value1 }
+
+macos.updatescopy.deferredupdate = การอัปเดตที่เลื่อนไว้
+
+macos.updatescopy.deferredupdate2 = การอัปเดตที่เลื่อนไว้{ $slot0 }{ $value0 }
+
+macos.updatescopy.intakewillpausewhilethesolstoneapprestarts = การรับข้อมูลจะพักไว้ขณะที่แอป solstone เริ่มใหม่
+
+macos.updatescopy.iswaitingtoinstall = { $value0 }{ $slot0 }{ $value1 }{ $slot1 }กำลังรอติดตั้ง
+
+macos.updatescopy.later = ภายหลัง
+
+macos.updatescopy.yourjournalwillbeunavailablewhilethejournalap = คุณจะใช้ journal ไม่ได้ขณะที่แอป journal เริ่มใหม่
+
+macos.updatestabview.unknown = ไม่ทราบ
+
+macos.upload.invalidurl = URL ไม่ถูกต้อง
+
+macos.upload.notconfigured = ยังไม่ได้ตั้งค่า
+
+macos.uploadclient.cantreachyourjournalatthisaddresscheckthatits = เข้าถึง journal ของคุณที่อยู่นี้ไม่ได้ ตรวจสอบว่า journal กำลังทำงานและเข้าถึงได้
+
+macos.uploadclient.connectiontimedout = หมดเวลาการเชื่อมต่อ
+
+macos.uploadclient.couldntpreparefilesforupload = เตรียมไฟล์สำหรับอัปโหลดไม่ได้
+
+macos.uploadclient.invalidjournalresponse = คำตอบจาก journal ไม่ถูกต้อง
+
+macos.uploadclient.journalerror = ข้อผิดพลาดของ journal ({ $value0 })
+
+macos.uploadclient.journalnotfound = ไม่พบ journal
+
+macos.uploadclient.nofilestoupload = ไม่มีไฟล์ให้ส่ง
+
+macos.uploadclient.nointernetconnection = ไม่มีการเชื่อมต่ออินเทอร์เน็ต
+
+macos.uploadclient.uploadexceedsjournallimits = การอัปโหลดเกินขีดจำกัดของ journal
+
+macos.version.journalunknown = ไม่ทราบ journal
+
+macos.version.lastknown = { $version } (ล่าสุดที่ทราบ)
+
+macos.version.unknown = ไม่ทราบ
