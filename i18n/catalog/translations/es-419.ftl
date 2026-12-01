@@ -628,7 +628,7 @@ macos.copy.shortcutsectiontitle = atajo de teclado
 
 macos.copy.shortcutset = definir atajo
 
-macos.copy.sourcesbrowsercannotstart = no se puede empezar a recibir páginas del navegador ahora.
+macos.copy.sourcesbrowsercannotstart = por ahora no se pueden empezar a recibir páginas del navegador.
 
 macos.copy.sourcesbrowserdeliveryfailed = se conserva en esta mac, no llega a tu diario ahora
 
@@ -790,7 +790,7 @@ macos.desktop.shared.copy.offlinebody = todo lo que espera enviarse se queda en 
 
 macos.desktop.shared.copy.pickerempty = no hay otros dispositivos vinculados
 
-macos.desktop.shared.copy.replaceconfirmbody = este dispositivo conserva su nombre y su historial. el dispositivo seleccionado perderá el acceso a tu diario.
+macos.desktop.shared.copy.replaceconfirmbody = este dispositivo hereda el nombre y el historial del que elegiste, que perderá acceso a tu diario.
 
 macos.desktop.shared.copy.replaceconfirmtitle.argument = ¿reemplazar "{ $selecteddevicelabel }"?
 
@@ -798,7 +798,7 @@ macos.desktop.shared.copy.replaceconfirmtitlefallback = ¿reemplazar el disposit
 
 macos.desktop.shared.copy.replacedevice = reemplazar dispositivo
 
-macos.desktop.shared.copy.replaceofferbody = puedes conservar ambos o elegir un dispositivo para reemplazarlo con este.
+macos.desktop.shared.copy.replaceofferbody = puedes conservar ambos o elegir qué dispositivo reemplazar con este.
 
 macos.desktop.shared.copy.replaceoffertitle = ¿esto reemplaza uno de tus dispositivos?
 
@@ -844,7 +844,7 @@ macos.desktop.shared.copy.sourcesbrowserheld = en este momento no se están reci
 
 macos.desktop.shared.copy.sourcesbrowserpages = páginas del navegador
 
-macos.desktop.shared.copy.storageunavailablebody = el dispositivo no pudo leer la conexión guardada. no se quitó nada pendiente de envío.
+macos.desktop.shared.copy.storageunavailablebody = este dispositivo no pudo leer su conexión guardada. no se quitó nada pendiente de envío.
 
 macos.desktop.shared.copy.storageunavailabletitle = conexión guardada no disponible
 
@@ -908,7 +908,7 @@ macos.desktop.shared.updates.howoften = con qué frecuencia
 
 macos.desktop.shared.updates.nevercheckedforupdates = nunca se buscaron actualizaciones
 
-macos.desktop.shared.updates.textcontent = leer las notas completas en línea
+macos.desktop.shared.updates.textcontent = leer todas las notas de la versión en línea
 
 macos.desktop.shared.updates.whatsnew = novedades
 
@@ -964,9 +964,9 @@ macos.desktopimportpage.moreimports = más importaciones
 
 macos.desktopimportpage.moreimportssubline = guías, opciones y el historial de importación en tu diario
 
-macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = por ahora no van a tu diario. el motivo aparece en cada elemento.
+macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = por ahora no van a tu diario. cada uno dice por qué.
 
-macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = esta acción no cambió nada. puede que la importación ya esté en otro estado. revisa la lista.
+macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = no cambió nada. puede que la importación ya haya avanzado. revisa la lista.
 
 macos.desktopimportpage.nothingwassavedonthisdevice = no se guardó nada en este dispositivo.
 
@@ -1258,7 +1258,7 @@ macos.desktopstatuspane.connection = conexión
 
 macos.desktopstatuspane.everythingisinyour = todo está en tu diario
 
-macos.desktopstatuspane.nothingwaitingtosync = nada pendiente de sincronizar
+macos.desktopstatuspane.nothingwaitingtosync = nada en espera de sincronizar
 
 macos.desktopstatuspane.onthisdevice = en este dispositivo
 
@@ -1266,7 +1266,7 @@ macos.desktopstatuspane.remove = ¿quitar{ $slot0 }{ $value0 }?
 
 macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = esto quita la copia de este dispositivo. lo que tu diario no recibió ya no le llegará.
 
-macos.desktopstatuspane.waitingtosync = pendiente de sincronizar
+macos.desktopstatuspane.waitingtosync = en espera de sincronizar
 
 macos.desktopstatuspane.yourjournalcouldnttakeallofthis = tu diario no pudo recibir todo esto.
 
@@ -1462,7 +1462,7 @@ macos.screenshot.checking = revisando…
 
 macos.screenshot.chooseafolder = elegir una carpeta…
 
-macos.screenshot.choosehowfarback = elige desde cuándo quieres importar las capturas.
+macos.screenshot.choosehowfarback = elige desde cuándo incluir las capturas de pantalla y luego agrégalas.
 
 macos.screenshot.couldntcountyour = no se pudieron contar tus capturas de pantalla.
 
@@ -1482,7 +1482,7 @@ macos.screenshot.ofinyourjournal = { $done } de { $total } en tu diario
 
 macos.screenshot.ofscreenshotsinyour = { $done } de { $total } capturas de pantalla en tu diario
 
-macos.screenshot.onlywhatthesolstone = solo se recibe lo que la app de solstone identifica como captura de pantalla.
+macos.screenshot.onlywhatthesolstone = a tu diario solo va lo que la app de solstone puede reconocer como captura de pantalla.
 
 macos.screenshot.opensystemsettings = abrir Configuración del Sistema
 
@@ -1492,7 +1492,7 @@ macos.screenshot.otherfilesonyour = los demás archivos en tu { $name } permanec
 
 macos.screenshot.screenshots2 = capturas de pantalla
 
-macos.screenshot.screenshotsalreadyinyour = no se vuelven a recibir las capturas de pantalla que ya están en tu diario.
+macos.screenshot.screenshotsalreadyinyour = las capturas de pantalla que ya están en tu diario no se vuelven a importar.
 
 macos.screenshot.screenshotsnowsaveto = las capturas de pantalla ahora se guardan en { $name }. la app de solstone necesita acceso a esa carpeta.
 
@@ -1516,7 +1516,7 @@ macos.screenshot.whatsalreadyin = lo que ya está en tu diario se queda cuando p
 
 macos.screenshot.whilethisison = mientras está activado, la app de solstone recibe las capturas de pantalla que tomas en esta mac y tu diario conserva cada una con el minuto en que la tomaste.
 
-macos.screenshot.youllseehow = verás cuántas capturas de pantalla hay antes de que se reciba alguna.
+macos.screenshot.youllseehow = verás cuántas capturas de pantalla hay antes de que entre alguna.
 
 macos.screenshotcopy.screenshots.plural = { $count ->
     [one] 1 captura de pantalla
@@ -1620,7 +1620,7 @@ macos.settings.keptonthismac = conservado en esta mac
 
 macos.settings.key = clave
 
-macos.settings.leaveout = excluir
+macos.settings.leaveout = dejar fuera
 
 macos.settings.localaddressnameportorhttps = dirección local, nombre:puerto, o https://...
 
@@ -1640,7 +1640,7 @@ macos.settings.mubi = mubi
 
 macos.settings.n1minutesegments = segmentos de 1 minuto
 
-macos.settings.needahandreach = ¿necesitas ayuda? contáctanos. con gusto te ayudamos.
+macos.settings.needahandreach = ¿necesitas una mano? contáctanos. nos alegra ayudar.
 
 macos.settings.noappsexcluded = ninguna app excluida
 
@@ -1662,7 +1662,7 @@ macos.settings.onsolstonecanreadthesebrowserswindow = activado: solstone puede l
 
 macos.settings.openinfinder = abrir en Finder
 
-macos.settings.opennotificationsettings = abrir configuración de notificaciones
+macos.settings.opennotificationsettings = abrir la configuración de notificaciones
 
 macos.settings.opensystemsettings = abrir Configuración del Sistema
 
@@ -2130,9 +2130,9 @@ macos.ui.turningthisoffremoves = desactivar esto no quita nada de tu diario.
 
 macos.ui.turnoff = desactivar
 
-macos.ui.unknownjournalseenat = diario desconocido visto en { $address }
+macos.ui.unknownjournalseenat = se detectó un diario desconocido en { $address }
 
-macos.ui.unknownjournalseenthrough = diario desconocido visto a través del servidor de retransmisión
+macos.ui.unknownjournalseenthrough = diario desconocido detectado a través del servidor de retransmisión
 
 macos.ui.vaultsonthismac = bóvedas en esta mac
 
