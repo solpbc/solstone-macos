@@ -82,13 +82,13 @@ macos.app.openyourjournalpaneltoconnectthis = apri il pannello del tuo diario pe
 
 macos.app.pageshuman = solstone in pausa
 
-macos.app.pairedbutthelocalconnectioncouldnt = accoppiato, ma non è stato possibile avviare la connessione locale
+macos.app.pairedbutthelocalconnectioncouldnt = abbinato, ma non è stato possibile avviare la connessione locale
 
-macos.app.pairedbutthismaccouldntread = accoppiato, ma questo mac non ha potuto leggere l'accoppiamento
+macos.app.pairedbutthismaccouldntread = abbinato, ma questo mac non ha potuto leggere l'abbinamento
 
-macos.app.pairinglinkismalformed = link di accoppiamento malformato
+macos.app.pairinglinkismalformed = link di abbinamento malformato
 
-macos.app.pairingwasrevokedpairagaintoreconnect = l'accoppiamento è stato revocato. accoppia di nuovo per riconnettere.
+macos.app.pairingwasrevokedpairagaintoreconnect = l'abbinamento è stato revocato. abbina di nuovo per riconnettere.
 
 macos.app.ready = { $value }: pronto
 
@@ -128,7 +128,7 @@ macos.app.syncingtoyourjournal2 = sincronizzazione con il tuo diario in corso…
 
 macos.app.syncpaused = sincronizzazione in pausa
 
-macos.app.thispairinglinkcontainsanaddressthat = questo link contiene un indirizzo che non si può usare per l'accoppiamento diretto. prendi un nuovo link di accoppiamento dal tuo diario e riprova.
+macos.app.thispairinglinkcontainsanaddressthat = questo link contiene un indirizzo che non si può usare per l'abbinamento diretto. prendi un nuovo link di abbinamento dal tuo diario e riprova.
 
 macos.app.waitingforaconnection = in attesa di una connessione
 
@@ -250,7 +250,7 @@ macos.copy.diagnosticsbrowsersseenlabel = browser rilevati
 
 macos.copy.error = errore: { $message } →
 
-macos.copy.errorinvalidaddress = inserisci un indirizzo di sito, come bank.com.
+macos.copy.errorinvalidaddress = inserisci l'indirizzo di un sito, come bank.com.
 
 macos.copy.errorlimitreached = puoi escludere fino a 200 siti.
 
@@ -278,7 +278,7 @@ macos.copy.journalmarkconfirmsubtext = il tuo diario mostra la stessa marca nell
 
 macos.copy.journalmarkheld = in attesa che tu confermi la marca del tuo diario
 
-macos.copy.journalmarkheldcaption = fino alla conferma della marca, nulla di ciò che attende entra nel tuo diario.
+macos.copy.journalmarkheldcaption = finché non confermi, niente di ciò che è in attesa va nel tuo diario.
 
 macos.copy.journalmarkmismatchbody = attiva il microfono
 
@@ -302,7 +302,7 @@ macos.copy.lastseen = visto l'ultima volta { $relative }
 
 macos.copy.limitsdisclosure = diagnostica copiata negli appunti
 
-macos.copy.linkingagaintakesapairinglinkget = collegare di nuovo richiede un link di accoppiamento. ottienine uno dall'app di rete del tuo diario e incollalo sotto.
+macos.copy.linkingagaintakesapairinglinkget = collegare di nuovo richiede un link di abbinamento. ottienine uno dall'app di rete del tuo diario e incollalo sotto.
 
 macos.copy.menubara11yawaitingmarkconfirmation = solstone · conferma la marca del tuo diario
 
@@ -374,11 +374,11 @@ macos.copy.microphoneslistcaption = l'audio di ogni microfono attivo va nel tuo 
 
 macos.copy.on = attivo · { $host }
 
-macos.copy.pairingdisconnectconfirm = disconnetti questo mac dal tuo diario? il tuo diario tiene tutto. puoi accoppiare di nuovo in qualsiasi momento.
+macos.copy.pairingdisconnectconfirm = disconnetti questo mac dal tuo diario? il tuo diario tiene tutto. puoi abbinare di nuovo in qualsiasi momento.
 
-macos.copy.pairingnotentitledrecovery = il tuo diario è accoppiato, ma non è nel piano a pagamento, quindi non può sincronizzare via internet. puoi ancora connetterti direttamente, senza il piano, ogni volta che il tuo diario è raggiungibile.
+macos.copy.pairingnotentitledrecovery = il tuo diario è abbinato, ma non è nel piano a pagamento, quindi non può sincronizzare via internet. puoi ancora connetterti direttamente, senza il piano, ogni volta che il tuo diario è raggiungibile.
 
-macos.copy.pairingsavefailed = l'accoppiamento è riuscito, ma non è stato possibile salvarlo su questo mac. riprova.
+macos.copy.pairingsavefailed = l'abbinamento è riuscito, ma non è stato possibile salvarlo su questo mac. riprova.
 
 macos.copy.permissionsopenaction = apri i permessi →
 
@@ -388,11 +388,11 @@ macos.copy.samemachinelinkalreadylinked = già collegato al tuo diario su questo
 
 macos.copy.samemachinelinkcredentialsunavailable = questo mac non ha potuto leggere la sua connessione salvata, quindi non può ancora collegarsi. riprova, oppure riavvia solstone.
 
-macos.copy.samemachinelinkotherjournal = questo mac è già accoppiato con un diario su un altro dispositivo.
+macos.copy.samemachinelinkotherjournal = questo mac è già abbinato con un diario su un altro dispositivo.
 
-macos.copy.samemachinelinkrefused = il diario su questo mac ha rifiutato il collegamento. riprova o incolla qui sotto un link di accoppiamento dalla sua app di rete.
+macos.copy.samemachinelinkrefused = il diario su questo mac ha rifiutato il collegamento. riprova o incolla qui sotto un link di abbinamento dalla sua app di rete.
 
-macos.copy.samemachinelinkunexpected = l'app di solstone non ha potuto usare la risposta del diario su questo mac. riprova o incolla qui sotto un link di accoppiamento dalla sua app di rete.
+macos.copy.samemachinelinkunexpected = l'app di solstone non ha potuto usare la risposta del diario su questo mac. riprova o incolla qui sotto un link di abbinamento dalla sua app di rete.
 
 macos.copy.samemachinelinkunfinished = collegamento non completato. riprova.
 
@@ -418,9 +418,9 @@ macos.copy.settingsdiagnosticscheckedat = controllato alle
 
 macos.copy.settingsdiagnosticshide = nascondi diagnostica
 
-macos.copy.settingsdiagnosticsingestreason = ingresso del diario
+macos.copy.settingsdiagnosticsingestreason = ricezione nel diario
 
-macos.copy.settingsdiagnosticsingestroute = indirizzo di ingresso del diario
+macos.copy.settingsdiagnosticsingestroute = indirizzo di ricezione nel diario
 
 macos.copy.settingsdiagnosticsintro = un breve riepilogo per la risoluzione dei problemi.
 
@@ -712,7 +712,7 @@ macos.copy.thebrowsersetupcouldntbechanged = non è stato possibile modificare l
 
 macos.copy.thesetupcouldntbechecked = non è stato possibile controllare la configurazione iniziale
 
-macos.copy.thismacissetupfora = questo mac è configurato per un diario a { $address }, quindi un nuovo collegamento richiede un link di accoppiamento da quel diario. prendine uno dalla sua app di rete e incollalo qui sotto.
+macos.copy.thismacissetupfora = questo mac è configurato per un diario a { $address }, quindi un nuovo collegamento richiede un link di abbinamento da quel diario. prendine uno dalla sua app di rete e incollalo qui sotto.
 
 macos.copy.tried = provato { $last }
 
@@ -740,7 +740,7 @@ macos.desktop.shared.app.justnow = proprio ora
 
 macos.desktop.shared.app.microphonemodeoff = disattivo
 
-macos.desktop.shared.app.notpaired = non accoppiato
+macos.desktop.shared.app.notpaired = non abbinato
 
 macos.desktop.shared.app.offlinetitle = non è stato possibile connettersi al tuo diario
 
@@ -754,7 +754,7 @@ macos.desktop.shared.copy.choosedevice = scegli un dispositivo
 
 macos.desktop.shared.copy.decidingtitle = salvataggio della tua scelta
 
-macos.desktop.shared.copy.decisionrefusedbody = il tuo diario non ha potuto applicare questa scelta. la connessione attuale funziona ancora.
+macos.desktop.shared.copy.decisionrefusedbody = il tuo diario non ha potuto applicare questa scelta. la tua connessione attuale funziona ancora.
 
 macos.desktop.shared.copy.decisionrefusedtitle = la scelta richiede attenzione
 
@@ -770,7 +770,7 @@ macos.desktop.shared.copy.journalmarkconfirmquestion = corrisponde al tuo diario
 
 macos.desktop.shared.copy.journalmarkmismatchbutton = non corrisponde
 
-macos.desktop.shared.copy.journalmarkunverifiedcancelbutton = annulla l'accoppiamento
+macos.desktop.shared.copy.journalmarkunverifiedcancelbutton = annulla l'abbinamento
 
 macos.desktop.shared.copy.journalmarkunverifiedcontinuebutton = continua comunque
 
@@ -778,7 +778,7 @@ macos.desktop.shared.copy.journalmarkunverifiedtitle = non è stato possibile ve
 
 macos.desktop.shared.copy.keepboth = tieni entrambi
 
-macos.desktop.shared.copy.listunavailablebody = non è stato possibile caricare i dispositivi nel tuo diario. riprova quando il diario sarà raggiungibile.
+macos.desktop.shared.copy.listunavailablebody = non è stato possibile caricare i dispositivi nel tuo diario. riprova quando ci si può connettere al tuo diario.
 
 macos.desktop.shared.copy.listunavailabletitle = dispositivi non disponibili
 
@@ -786,11 +786,11 @@ macos.desktop.shared.copy.menubarbrowsersnoneconnected = browser · nessuno conn
 
 macos.desktop.shared.copy.menubarbrowsersoff = browser · disattivati
 
-macos.desktop.shared.copy.offlinebody = ciò che è in attesa di invio resta su questo dispositivo. riprova quando il tuo diario sarà raggiungibile.
+macos.desktop.shared.copy.offlinebody = ciò che è in attesa di invio resta su questo dispositivo. riprova quando ci si può connettere al tuo diario.
 
-macos.desktop.shared.copy.pickerempty = nessun altro dispositivo accoppiato
+macos.desktop.shared.copy.pickerempty = nessun altro dispositivo abbinato
 
-macos.desktop.shared.copy.replaceconfirmbody = questo dispositivo mantiene il suo nome e la sua cronologia. il dispositivo selezionato perderà l'accesso al tuo diario.
+macos.desktop.shared.copy.replaceconfirmbody = questo dispositivo eredita il nome e la cronologia di quello che sostituisce. il dispositivo selezionato perderà l'accesso al tuo diario.
 
 macos.desktop.shared.copy.replaceconfirmtitle.argument = sostituisci "{ $selecteddevicelabel }"?
 
@@ -840,7 +840,7 @@ macos.desktop.shared.copy.sourcesbrowserdiscardcommit = scarta le pagine
 
 macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = le pagine del browser ancora in attesa di invio saranno rimosse da questo dispositivo.
 
-macos.desktop.shared.copy.sourcesbrowserheld = al momento non vengono prese nuove pagine del browser.
+macos.desktop.shared.copy.sourcesbrowserheld = non si stanno prendendo nuove pagine del browser ora.
 
 macos.desktop.shared.copy.sourcesbrowserpages = pagine del browser
 
@@ -878,7 +878,7 @@ macos.desktop.shared.settings.windowtitles = titoli delle finestre
 
 macos.desktop.shared.setup.cancel = annulla
 
-macos.desktop.shared.setup.pair = accoppia
+macos.desktop.shared.setup.pair = abbina
 
 macos.desktop.shared.setup.startatlogin = avvia al login
 
@@ -928,7 +928,7 @@ macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = aggiunge
 
 macos.desktopimportpage.allimporthistory = tutta la cronologia delle importazioni nel tuo diario
 
-macos.desktopimportpage.checkingyourjournal = controllo del tuo diario.
+macos.desktopimportpage.checkingyourjournal = controllo del tuo diario in corso.
 
 macos.desktopimportpage.choosefiles = scegli i file…
 
@@ -940,7 +940,7 @@ macos.desktopimportpage.files = file
 
 macos.desktopimportpage.import = importazione
 
-macos.desktopimportpage.importsneedyou = importazioni che richiedono la tua attenzione
+macos.desktopimportpage.importsneedyou = le importazioni richiedono la tua attenzione
 
 macos.desktopimportpage.importswaitonthisdeviceuntilyouconnectajourna = le importazioni restano in attesa su questo dispositivo finché non connetti un diario.
 
@@ -974,17 +974,17 @@ macos.desktopimportpage.nothingyet = ancora niente.
 
 macos.desktopimportpage.openimporttoreview = apri l'importazione per rivedere e iniziare.
 
-macos.desktopimportpage.openimporttoseewhy = apri l'importazione per vedere perché.
+macos.desktopimportpage.openimporttoseewhy = apri l'importazione per vedere il motivo.
 
 macos.desktopimportpage.openscreenshots = apri gli screenshot
 
 macos.desktopimportpage.pillready.plural = { $count ->
-    [one] 1 pronta per rivedere
-    [many] { $count } pronte per rivedere
-   *[other] { $count } pronte per rivedere
+    [one] 1 da rivedere
+    [many] { $count } da rivedere
+   *[other] { $count } da rivedere
 }
 
-macos.desktopimportpage.readytoreview = pronta per rivedere
+macos.desktopimportpage.readytoreview = pronta da rivedere
 
 macos.desktopimportpage.recent = recenti
 
@@ -1022,17 +1022,17 @@ macos.desktopimportpage.senditemagaintoreview = invia di nuovo { $name } per riv
 
 macos.desktopimportpage.setupscreenshots = configura gli screenshot
 
-macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = il salvataggio di un elemento che stavi aggiungendo non è terminato. aggiungilo di nuovo.
+macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = qualcosa che stavi aggiungendo non è stato salvato del tutto. aggiungilo di nuovo.
 
 macos.desktopimportpage.stateannouncement = { $name }, { $state }
 
 macos.desktopimportpage.statusreadyheadline.plural = { $count ->
-    [one] 1 importazione pronta per rivedere
-    [many] { $count } di importazioni pronte per rivedere
-   *[other] { $count } importazioni pronte per rivedere
+    [one] 1 importazione pronta da rivedere
+    [many] { $count } di importazioni pronte da rivedere
+   *[other] { $count } importazioni pronte da rivedere
 }
 
-macos.desktopimportpage.thecopyisalreadygonesothisonlyclearsitfromher = la copia non c'è già più. questa azione la rimuove solo da qui.
+macos.desktopimportpage.thecopyisalreadygonesothisonlyclearsitfromher = la copia non c'è più. questa azione la rimuove solo da qui.
 
 macos.desktopimportpage.thecopyonthisdeviceismissing = manca la copia su questo dispositivo
 
@@ -1086,9 +1086,9 @@ macos.desktopimportpage.waitingforyourreview = in attesa della tua revisione
 
 macos.desktopimportpage.waitingtogotoyourjournal = in attesa di invio al tuo diario
 
-macos.desktopimportpage.yourjournalcanttakethiskindoffile = il tuo diario non può prendere questo tipo di file
+macos.desktopimportpage.yourjournalcanttakethiskindoffile = il tuo diario non può accettare questo tipo di file
 
-macos.desktopimportpage.yourjournalstoppedacceptingthisdeviceimportsw = il tuo diario ha smesso di accettare questo dispositivo. le importazioni restano in attesa qui finché non accoppi di nuovo.
+macos.desktopimportpage.yourjournalstoppedacceptingthisdeviceimportsw = il tuo diario ha smesso di accettare questo dispositivo. le importazioni restano in attesa qui finché non lo abbini di nuovo.
 
 macos.desktopshellchrome.closed = chiusa
 
@@ -1172,9 +1172,9 @@ macos.desktopshellmodel.pages.plural = { $count ->
    *[other] { $display } pagine
 }
 
-macos.desktopshellmodel.pairagain = accoppia di nuovo
+macos.desktopshellmodel.pairagain = abbina di nuovo
 
-macos.desktopshellmodel.pairagainwaiting = accoppia di nuovo ·{ $slot0 }{ $value0 }{ $slot1 }in attesa
+macos.desktopshellmodel.pairagainwaiting = abbina di nuovo ·{ $slot0 }{ $value0 }{ $slot1 }in attesa
 
 macos.desktopshellmodel.pausedlessthanaminuteleft = in pausa, meno di un minuto rimasto
 
@@ -1222,7 +1222,7 @@ macos.desktopshellviews.addmore = aggiungi altro
 
 macos.desktopshellviews.addmoresources = aggiungi altro, fonti
 
-macos.desktopshellviews.alreadyonhome = già nella pagina iniziale
+macos.desktopshellviews.alreadyonhome = già nella schermata di inizio
 
 macos.desktopshellviews.close = chiudi
 
@@ -1274,7 +1274,7 @@ macos.diagnostics.backlog = pending={ $count } · oldest_pending_folder_age_s={ 
 
 macos.diagnostics.unavailable = non disponibile
 
-macos.importlogic.yourjournalcouldntacceptthis = non è stato possibile accettare questo nel tuo diario.
+macos.importlogic.yourjournalcouldntacceptthis = il tuo diario non ha potuto accettarlo.
 
 macos.info.cfbundledisplayname = solstone
 
@@ -1378,41 +1378,41 @@ macos.pairingcoordinator.couldntreachyourjournalmakesureitsrunningthen = non è 
 
 macos.pairingcoordinator.losttheconnectiontoyourjournalbeforeitanswere = si è persa la connessione al tuo diario prima che rispondesse. riprova.
 
-macos.pairingcoordinator.pairingcouldntreachyourjournalcheckyourconnec = non è stato possibile connettersi al tuo diario per l'accoppiamento. controlla la tua connessione e riprova.
+macos.pairingcoordinator.pairingcouldntreachyourjournalcheckyourconnec = non è stato possibile connettersi al tuo diario per l'abbinamento. controlla la tua connessione e riprova.
 
-macos.pairingcoordinator.pairingcouldntstartonthismactryagain = non è stato possibile avviare l'accoppiamento su questo mac. riprova.
+macos.pairingcoordinator.pairingcouldntstartonthismactryagain = non è stato possibile avviare l'abbinamento su questo mac. riprova.
 
-macos.pairingcoordinator.pairinglinkaddresstypeisunsupported = il tipo di indirizzo del link di accoppiamento non è supportato:{ $slot0 }{ $value0 }
+macos.pairingcoordinator.pairinglinkaddresstypeisunsupported = il tipo di indirizzo del link di abbinamento non è supportato:{ $slot0 }{ $value0 }
 
-macos.pairingcoordinator.pairinglinkcontainsaninvalidcharacter = il link di accoppiamento contiene un carattere non valido:{ $slot0 }{ $value0 }
+macos.pairingcoordinator.pairinglinkcontainsaninvalidcharacter = il link di abbinamento contiene un carattere non valido:{ $slot0 }{ $value0 }
 
-macos.pairingcoordinator.pairinglinkcontainsinvalidencodeddata = il link di accoppiamento contiene dati codificati non validi
+macos.pairingcoordinator.pairinglinkcontainsinvalidencodeddata = il link di abbinamento contiene dati codificati non validi
 
-macos.pairingcoordinator.pairinglinkdatalengthisinvalidbytes = la lunghezza dei dati del link di accoppiamento non è valida:{ $slot0 }{ $value0 }{ $slot1 }byte
+macos.pairingcoordinator.pairinglinkdatalengthisinvalidbytes = la lunghezza dei dati del link di abbinamento non è valida:{ $slot0 }{ $value0 }{ $slot1 }byte
 
-macos.pairingcoordinator.pairinglinkfingerprinttypeisunsupported = il tipo di impronta del link di accoppiamento non è supportato:{ $slot0 }{ $value0 }
+macos.pairingcoordinator.pairinglinkfingerprinttypeisunsupported = il tipo di impronta del link di abbinamento non è supportato:{ $slot0 }{ $value0 }
 
-macos.pairingcoordinator.pairinglinkismissingitscode = al link di accoppiamento manca il codice
+macos.pairingcoordinator.pairinglinkismissingitscode = al link di abbinamento manca il codice
 
-macos.pairingcoordinator.pairinglinkmustusegosolstoneapp = il link di accoppiamento deve usare go.solstone.app
+macos.pairingcoordinator.pairinglinkmustusegosolstoneapp = il link di abbinamento deve usare go.solstone.app
 
-macos.pairingcoordinator.pairinglinkmustusegosolstoneappgot = il link di accoppiamento deve usare go.solstone.app, trovato{ $slot0 }{ $value0 }
+macos.pairingcoordinator.pairinglinkmustusegosolstoneappgot = il link di abbinamento deve usare go.solstone.app, trovato{ $slot0 }{ $value0 }
 
-macos.pairingcoordinator.pairinglinkmustusehttps = il link di accoppiamento deve usare https
+macos.pairingcoordinator.pairinglinkmustusehttps = il link di abbinamento deve usare https
 
-macos.pairingcoordinator.pairinglinkmustusehttpsgot = il link di accoppiamento deve usare https, trovato{ $slot0 }{ $value0 }
+macos.pairingcoordinator.pairinglinkmustusehttpsgot = il link di abbinamento deve usare https, trovato{ $slot0 }{ $value0 }
 
-macos.pairingcoordinator.pairinglinkpathmustbepgot = il percorso del link di accoppiamento deve essere /p, trovato{ $slot0 }{ $value0 }
+macos.pairingcoordinator.pairinglinkpathmustbepgot = il percorso del link di abbinamento deve essere /p, trovato{ $slot0 }{ $value0 }
 
-macos.pairingcoordinator.pairinglinkrelayoriginisinvalid = l'origine del relay del link di accoppiamento non è valida
+macos.pairingcoordinator.pairinglinkrelayoriginisinvalid = l'origine del relay del link di abbinamento non è valida
 
-macos.pairingcoordinator.pairinglinkversionisunsupported = la versione del link di accoppiamento non è supportata:{ $slot0 }{ $value0 }
+macos.pairingcoordinator.pairinglinkversionisunsupported = la versione del link di abbinamento non è supportata:{ $slot0 }{ $value0 }
 
 macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = questo link è per un altro diario. prendi un nuovo link dal diario che vuoi usare.
 
-macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = questa finestra di accoppiamento si è chiusa o è scaduta. ottieni un nuovo link dall'app di rete del tuo diario e riprova.
+macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = questa finestra di abbinamento si è chiusa o è scaduta. ottieni un nuovo link dall'app di rete del tuo diario e riprova.
 
-macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = il tuo diario non ha accettato questo link di accoppiamento. ottieni un nuovo link dalla sua app di rete e riprova.
+macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = il tuo diario non ha accettato questo link di abbinamento. ottieni un nuovo link dalla sua app di rete e riprova.
 
 macos.pause.deckhours = { $count ->
     [one] in pausa, 1 ora rimasta
@@ -1458,11 +1458,11 @@ macos.screenshot.ascreenshotalreadyin = uno screenshot già nel tuo diario resta
 
 macos.screenshot.ascreenshotcopiedto = uno screenshot copiato negli appunti non viene salvato, quindi non arriva.
 
-macos.screenshot.checking = controllo…
+macos.screenshot.checking = controllo in corso…
 
 macos.screenshot.chooseafolder = scegli una cartella…
 
-macos.screenshot.choosehowfarback = scegli da quando partire, poi importa gli screenshot.
+macos.screenshot.choosehowfarback = scegli da quando iniziare, poi importa gli screenshot.
 
 macos.screenshot.couldntcountyour = non è stato possibile contare i tuoi screenshot.
 
@@ -1556,7 +1556,7 @@ macos.settings.agentinstructions = istruzioni dell'agente
 
 macos.settings.alreadyallowedreopensolstone = già consentito? riapri solstone
 
-macos.settings.alreadypaired = già accoppiato ✓
+macos.settings.alreadypaired = già abbinato ✓
 
 macos.settings.alsochecksafarichromeedgeandbrave = controlla anche Safari, Chrome, Edge e Brave
 
@@ -1588,7 +1588,7 @@ macos.settings.disconnect = disconnetti
 
 macos.settings.disconnected = disconnesso
 
-macos.settings.disconnectthismacfromyourjournalkeeps = disconnetti questo mac da { $value }? il tuo diario tiene tutto. puoi accoppiare di nuovo in qualsiasi momento.
+macos.settings.disconnectthismacfromyourjournalkeeps = disconnetti questo mac da { $value }? il tuo diario tiene tutto. puoi abbinare di nuovo in qualsiasi momento.
 
 macos.settings.foundyourjournalonthismac = trovato il tuo diario su questo mac
 
@@ -1666,15 +1666,15 @@ macos.settings.opennotificationsettings = apri le impostazioni delle notifiche
 
 macos.settings.opensystemsettings = apri Impostazioni di Sistema
 
-macos.settings.paired = accoppiato ✓
+macos.settings.paired = abbinato ✓
 
-macos.settings.pairing = accoppiamento
+macos.settings.pairing = abbinamento
 
-macos.settings.pairinglink = link di accoppiamento
+macos.settings.pairinglink = link di abbinamento
 
-macos.settings.pairtoajournalonanotherdevice = accoppia a un diario su un altro dispositivo
+macos.settings.pairtoajournalonanotherdevice = abbina a un diario su un altro dispositivo
 
-macos.settings.pairtoanotherjournal = accoppia a un altro diario
+macos.settings.pairtoanotherjournal = abbina a un altro diario
 
 macos.settings.pastekeyfromyourjournal = incolla la chiave dal tuo diario
 
@@ -1732,7 +1732,7 @@ macos.settings.testconnection = prova la connessione
 
 macos.settings.theirprivatewindowsreachyourjournal = le loro finestre private arrivano nel tuo diario.
 
-macos.settings.thisissolstoneformacosthesolstone = questo è solstone per macos.{ $ws }l'app di solstone prende ciò che condividi con lei, e tutto va nel tuo diario.{ $ws }installato in: { $value }{ $ws }file: { $path }{ $ws }registri: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }indirizzo del tuo diario: { $value3 }{ $ws2 }se l'ingresso non è attivo, controlla impostazioni → permessi.{ $ws }se la sincronizzazione non funziona, controlla impostazioni → diario.{ $ws }fonte: { $url }
+macos.settings.thisissolstoneformacosthesolstone = questo è solstone per macos.{ $ws }l'app di solstone prende ciò che condividi con lei, e tutto va nel tuo diario.{ $ws }installato in: { $value }{ $ws }file: { $path }{ $ws }registri: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }indirizzo del tuo diario: { $value3 }{ $ws2 }se la ricezione non è attiva, controlla impostazioni → permessi.{ $ws }se la sincronizzazione non funziona, controlla impostazioni → diario.{ $ws }fonte: { $url }
 
 macos.settings.thislinkisforadifferentjournal = questo link rimanda a un altro diario. vuoi passare a quello?
 
@@ -1816,9 +1816,9 @@ macos.setup.notstarted = non avviato
 
 macos.setup.of = { $done } di { $totalstr }
 
-macos.setup.orpairtoajournalonanother = o accoppia a un diario su un altro dispositivo
+macos.setup.orpairtoajournalonanother = o abbina a un diario su un altro dispositivo
 
-macos.setup.pairinglinkplaceholder = incolla il link di accoppiamento
+macos.setup.pairinglinkplaceholder = incolla il link di abbinamento
 
 macos.setup.speechrecognition = riconoscimento vocale
 
@@ -1830,7 +1830,7 @@ macos.setup.untiliresume = finché non riprendo
 
 macos.setupdownloadfooter.cancelled = annullato
 
-macos.setupdownloadfooter.downloading = scaricamento…
+macos.setupdownloadfooter.downloading = download in corso…
 
 macos.setupdownloadfooter.ready = pronto
 
@@ -1841,7 +1841,7 @@ macos.setupscreenframe.screen = schermo
 macos.shared.sa12 = { $count ->
     [one] da un altro dispositivo
     [many] da { $count } di altri dispositivi
-   *[other] da altri { $count } dispositivi
+   *[other] da { $count } altri dispositivi
 }
 
 macos.shared.sa3 = { $device } · { $state } · { $relative }
@@ -1978,7 +1978,7 @@ macos.ui.cantbesent.native.plural = { $count ->
    *[other] { $count } segmenti non possono essere inviati
 }
 
-macos.ui.checking = controllo
+macos.ui.checking = controllo in corso
 
 macos.ui.choose = scegli
 
@@ -2048,7 +2048,7 @@ macos.ui.ofnotesinyour = { $sent } di { $found } note nel tuo diario
 
 macos.ui.over4mbnot.native = { $value0 }{ $slot0 }oltre 4 MB, non inviate
 
-macos.ui.pairthisappwith = accoppia questa app con il tuo diario
+macos.ui.pairthisappwith = abbina questa app con il tuo diario
 
 macos.ui.partofthisvault = non si riesce a leggere una parte di questo vault. il resto continua ad arrivare nel tuo diario.
 
@@ -2078,9 +2078,9 @@ macos.ui.somenotescouldnt = non è stato possibile inviare alcune note al tuo di
 
 macos.ui.somethingansweredinsteadof = qualcosa ha risposto al posto del tuo diario
 
-macos.ui.somethingansweredthismac = qualcosa ha risposto a questo mac tramite il relay, e non è il diario con cui questo mac è accoppiato. questo è meno certo di una connessione diretta.
+macos.ui.somethingansweredthismac = qualcosa ha risposto a questo mac tramite il relay, e non è il diario con cui questo mac è abbinato. questo è meno certo di una connessione diretta.
 
-macos.ui.somethingansweredthismac2 = qualcosa ha risposto a questo mac a { $address }, e non è il diario con cui questo mac è accoppiato. potrebbe essere un altro dispositivo che ora usa quell'indirizzo, o il tuo diario, se la sua identità è stata reimpostata. se la marca sotto "che cosa ha risposto" corrisponde a quella che il tuo diario mostra ora, accoppia di nuovo questo mac.
+macos.ui.somethingansweredthismac2 = qualcosa ha risposto a questo mac a { $address }, e non è il diario con cui questo mac è abbinato. potrebbe essere un altro dispositivo che ora usa quell'indirizzo, o il tuo diario, se la sua identità è stata reimpostata. se la marca sotto "che cosa ha risposto" corrisponde a quella che il tuo diario mostra ora, abbina di nuovo questo mac.
 
 macos.ui.somethingsolstonefortmux = non è stato possibile leggere qualcosa lasciato da solstone per tmux.
 
@@ -2118,7 +2118,7 @@ macos.ui.thesolstoneextensionworks = l'estensione di solstone funziona in Chrome
 
 macos.ui.thesolstonefortmux = l'elemento di login di solstone per tmux su questo mac non è uno installato da solstone, quindi non è stato cambiato niente.
 
-macos.ui.thisappisnt = questa app non è ancora accoppiata, quindi non va niente nel tuo diario finché non la accoppi.
+macos.ui.thisappisnt = questa app non è ancora abbinata, quindi non va niente nel tuo diario finché non la accoppi.
 
 macos.ui.thisfoldersname = non si può usare il nome di questa cartella. rinominala, poi riprova.
 
@@ -2130,9 +2130,9 @@ macos.ui.turningthisoffremoves = disattivare questo non rimuove niente dal tuo d
 
 macos.ui.turnoff = disattiva
 
-macos.ui.unknownjournalseenat = diario sconosciuto visto a { $address }
+macos.ui.unknownjournalseenat = rilevato un diario sconosciuto all'indirizzo { $address }
 
-macos.ui.unknownjournalseenthrough = diario sconosciuto visto tramite il relay
+macos.ui.unknownjournalseenthrough = diario sconosciuto rilevato tramite il relay
 
 macos.ui.vaultsonthismac = vault su questo mac
 
@@ -2146,7 +2146,7 @@ macos.ui.waitingtosync.native = { $value0 }{ $slot0 }in attesa di sincronizzazio
 
 macos.ui.whatanswered = che cosa ha risposto
 
-macos.ui.yourcurrentpairingstays = il tuo accoppiamento attuale resta in uso. nulla di ciò che questo mac ha conservato è stato inviato a quel diario tramite questo link.
+macos.ui.yourcurrentpairingstays = il tuo abbinamento attuale resta in uso. nulla di ciò che questo mac ha conservato è stato inviato a quel diario tramite questo link.
 
 macos.ui.yourjournalalreadyhas = il tuo diario ha già un vault di nome { $vault } { $from }{ $when }. se continui, le modifiche da entrambi i dispositivi vanno nel tuo diario.
 
@@ -2232,7 +2232,7 @@ macos.updates.checkingforupdates = ricerca di aggiornamenti in corso
 
 macos.updates.chooseupdatesinthejournalapps = scegli gli aggiornamenti nella barra laterale dell'app del diario.
 
-macos.updates.debugreleasenotes130 = ### Aggiunte{ $ws }- ora puoi eseguire l'analisi dello schermo interamente sul tuo Mac Apple Silicon. scegli l'opzione sul dispositivo nelle impostazioni, e quel lavoro avviene in locale, senza che nulla di quei fotogrammi vada a un fornitore cloud. è facoltativo, per ora solo visione, e serve un Mac con almeno 16 GB di memoria. un download del modello, una volta sola, avviene la prima volta che l'attivi.{ $ws }- la barra dei menu ora ti dice quando il tuo diario ha bisogno di attenzione e apre le impostazioni per il riavvio o la configurazione iniziale.{ $ws }- ora puoi far funzionare solstone con il tuo account Anthropic o OpenAI senza installare niente separatamente. attiva il fornitore nelle impostazioni e incolla la tua chiave, e solstone installa da solo ciò che gli serve.{ $ws2 }### Modifiche{ $ws }- la vista della cronologia è stata rifatta. si adatta a qualsiasi larghezza di finestra, mostra da dove viene ogni elemento con un link a quel giorno, e si aggiorna sul posto man mano che arrivano nuovi giorni.{ $ws }- le liste lunghe di compiti si caricano più in fretta. solstone ora mostra una prima schermata mirata con un controllo "mostra altro", invece di disegnare subito l'intera lista.{ $ws }- l'accoppiamento di un telefono è più affidabile, e lo stato in pausa nel menu ora dice "in pausa - 8 min rimasti", così il tempo di pausa che resta è evidente quando solstone riprende.{ $ws2 }### Correzioni{ $ws }- i video e l'audio nel tuo diario che non si riproducevano ora si riproducono correttamente, con un messaggio più chiaro per il raro file che ancora non si riproduce.{ $ws }- quando la trascrizione incontrava un tratto denso di parlato poteva fallire del tutto; ora si riprende da sola, e i segmenti che sono falliti vengono mostrati invece di sparire in silenzio.{ $ws }- a volte delle pagine restavano bloccate a caricare in un avvio a freddo, e le icone di pausa e di errore nella barra dei menu avevano perso il loro sole nella 1.2.1. entrambe le cose sono risolte, insieme a miglioramenti interni di stabilità.
+macos.updates.debugreleasenotes130 = ### Aggiunte{ $ws }- ora puoi eseguire l'analisi dello schermo interamente sul tuo Mac Apple Silicon. scegli l'opzione sul dispositivo nelle impostazioni, e quel lavoro avviene in locale, senza che nulla di quei fotogrammi vada a un fornitore cloud. è facoltativo, per ora solo visione, e serve un Mac con almeno 16 GB di memoria. un download del modello, una volta sola, avviene la prima volta che l'attivi.{ $ws }- la barra dei menu ora ti dice quando il tuo diario ha bisogno di attenzione e apre le impostazioni per il riavvio o la configurazione iniziale.{ $ws }- ora puoi far funzionare solstone con il tuo account Anthropic o OpenAI senza installare niente separatamente. attiva il fornitore nelle impostazioni e incolla la tua chiave, e solstone installa da solo ciò che gli serve.{ $ws2 }### Modifiche{ $ws }- la vista della cronologia è stata rifatta. si adatta a qualsiasi larghezza di finestra, mostra da dove viene ogni elemento con un link a quel giorno, e si aggiorna sul posto man mano che arrivano nuovi giorni.{ $ws }- le liste lunghe di compiti si caricano più in fretta. solstone ora mostra una prima schermata mirata con un controllo "mostra altro", invece di disegnare subito l'intera lista.{ $ws }- l'abbinamento di un telefono è più affidabile, e lo stato in pausa nel menu ora dice "in pausa - 8 min rimasti", così il tempo di pausa che resta è evidente quando solstone riprende.{ $ws2 }### Correzioni{ $ws }- i video e l'audio nel tuo diario che non si riproducevano ora si riproducono correttamente, con un messaggio più chiaro per il raro file che ancora non si riproduce.{ $ws }- quando la trascrizione incontrava un tratto denso di parlato poteva fallire del tutto; ora si riprende da sola, e i segmenti che sono falliti vengono mostrati invece di sparire in silenzio.{ $ws }- a volte delle pagine restavano bloccate a caricare in un avvio a freddo, e le icone di pausa e di errore nella barra dei menu avevano perso il loro sole nella 1.2.1. entrambe le cose sono risolte, insieme a miglioramenti interni di stabilità.
 
 macos.updates.debugstate = stato di debug
 
@@ -2292,7 +2292,7 @@ macos.updates.nousagedataiseversentupdate = non vengono mai inviati dati di util
 
 macos.updates.ofdownloaded = { $received } di { $total } scaricati.
 
-macos.updates.pairedjournal = diario accoppiato { $value }
+macos.updates.pairedjournal = diario abbinato { $value }
 
 macos.updates.preparingthedownloadedupdate = preparazione dell'aggiornamento scaricato
 
@@ -2336,7 +2336,7 @@ macos.updatescopy.deferredupdate = aggiornamento rinviato
 
 macos.updatescopy.deferredupdate2 = aggiornamento rinviato{ $slot0 }{ $value0 }
 
-macos.updatescopy.intakewillpausewhilethesolstoneapprestarts = l'ingresso andrà in pausa mentre l'app di solstone si riavvia.
+macos.updatescopy.intakewillpausewhilethesolstoneapprestarts = la ricezione andrà in pausa mentre l'app di solstone si riavvia.
 
 macos.updatescopy.iswaitingtoinstall = { $value0 }{ $slot0 }{ $value1 }{ $slot1 }è in attesa di installazione
 
