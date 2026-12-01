@@ -1108,7 +1108,7 @@ macos.desktopshellmodel.ascreenisntcomingthrough = non arrivano più dati da uno
 
 macos.desktopshellmodel.audio = audio
 
-macos.desktopshellmodel.browserpagesstartonceyoupairthismacwithajourn = le pagine del browser iniziano ad arrivare quando accoppi questo mac con un diario.
+macos.desktopshellmodel.browserpagesstartonceyoupairthismacwithajourn = le pagine del browser iniziano ad arrivare quando abbini questo mac a un diario.
 
 macos.desktopshellmodel.checkforupdates = cerca aggiornamenti…
 
@@ -2118,7 +2118,7 @@ macos.ui.thesolstoneextensionworks = l'estensione di solstone funziona in Chrome
 
 macos.ui.thesolstonefortmux = l'elemento di login di solstone per tmux su questo mac non è uno installato da solstone, quindi non è stato cambiato niente.
 
-macos.ui.thisappisnt = questa app non è ancora abbinata, quindi non va niente nel tuo diario finché non la accoppi.
+macos.ui.thisappisnt = questa app non è ancora abbinata, quindi non va niente nel tuo diario finché non l'abbini.
 
 macos.ui.thisfoldersname = non si può usare il nome di questa cartella. rinominala, poi riprova.
 
