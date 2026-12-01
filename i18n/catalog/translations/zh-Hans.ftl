@@ -1,0 +1,2653 @@
+macos.about.apublicbenefitcorporationyourdatais = public benefit corporation。你的数据从不出售或分享，这是一项有约束力的法律约定。
+
+macos.about.bysolpbc.mark = 由 { $company }
+
+macos.about.copied = 已复制
+
+macos.about.displayaged = { $line } · 上次出现 { $age }
+
+macos.about.displayappname = solstone macos 应用
+
+macos.about.displayjournalname = journal
+
+macos.about.displayunknown = { $name } 未知
+
+macos.about.displayversion = { $name } { $version }
+
+macos.about.solstone = solstone
+
+macos.about.solstoneapp = solstone.app
+
+macos.about.sourcecodeongithub = github 上的源代码
+
+macos.aboutpresentation.journalversionunknown = journal 版本未知
+
+macos.accessibility.downloadaction = { $name } { $action }
+
+macos.accessibility.downloadrow = { $name }，{ $detail }
+
+macos.accessibility.privatewindowskept = Safari、Chrome、Edge 和 Brave 的无痕窗口不会进入你的 journal
+
+macos.accessibility.privatewindowsnotworking = Safari、Chrome、Edge 和 Brave 的检查不起作用，所以它们的无痕窗口会进入你的 journal
+
+macos.accessibility.removeitem = 移除 { $name }
+
+macos.app.allgoodonsyncedto = 一切正常 · 已开启，已同步到 { $journalslot }
+
+macos.app.cantreachyourjournalrightnow = 现在连不上你的 journal
+
+macos.app.cantsyncovertheinternetyet = 还不能通过互联网同步
+
+macos.app.catchingupofsegments = 正在跟上 · { $checked }/{ $total } 段
+
+macos.app.catchingupretryinganupload = 正在跟上 · 正在重试一次上传
+
+macos.app.catchingupsendingthelatest = 正在跟上 · 正在发送最新内容
+
+macos.app.connectionunavailable = 连接不可用
+
+macos.app.couldntaddthistoyourjournal = 无法把这个加进你的 journal
+
+macos.app.couldntsetup = { $value }: 无法设置（{ $reason }）
+
+macos.app.couldntunderstandyourjournal = 无法理解你的 journal
+
+macos.app.dago = { $value } 天前
+
+macos.app.finishsettingupinthejournalapp = 在 journal 应用里完成设置。你的 journal 准备好后会出现在这里。
+
+macos.app.firstlastrepeat = { $value } · 首次 { $value2 } · 末次 { $value3 } · 重复 { $value4 }
+
+macos.app.hago = { $value } 时前
+
+macos.app.invalidjournaladdress = 无效的 journal 地址
+
+macos.app.journalappbuildistoooldfor = journal 应用的构建太旧，无法发现磁盘上的 journal
+
+macos.app.journalconnectionerror = journal 连接错误
+
+macos.app.journalhealthyonthismac = journal 在这台 mac 上运行正常
+
+macos.app.mago = { $value } 分前
+
+macos.app.minago.native = { $value0 }{ $slot0 }分钟前
+
+macos.app.noacquireravailable = 获取程序不可用
+
+macos.app.nothingtoaddyet = 还没有可添加的内容
+
+macos.app.openjournalsettings = 打开 journal 设置
+
+macos.app.openyourjournalpaneltoconnectthis = 打开你的 journal 面板，以重新连接这台 mac
+
+macos.app.pageshuman = solstone 已暂停
+
+macos.app.pairedbutthelocalconnectioncouldnt = 已配对，但本机连接未能启动
+
+macos.app.pairedbutthismaccouldntread = 已配对，但这台 mac 未能读取这次配对
+
+macos.app.pairinglinkismalformed = 配对链接格式错误
+
+macos.app.pairingwasrevokedpairagaintoreconnect = 配对已被撤销。重新配对以重新连接。
+
+macos.app.ready = { $value }: 就绪
+
+macos.app.relinkinjournalsettingstoresume = 在 journal 设置中重新关联，以继续同步。
+
+macos.app.repairedatlaunch = { $value }: 启动时已修复
+
+macos.app.segmentkeptonthismac.native.plural = { $count ->
+   *[other] { $count } 段保存在这台 mac 上
+}
+
+macos.app.segmentsonthismac = 这台 mac 上的段
+
+macos.app.settings = 设置… · { $value }
+
+macos.app.settingschangedstartingover = 设置已更改，重新开始
+
+macos.app.settingslastdeliverynotlinked = 你的 journal 未关联
+
+macos.app.setupconnectingtoyourjournal = 正在连接你的 journal…
+
+macos.app.setupvalue = { $brandnames } 就绪
+
+macos.app.solstoneispaused = solstone 已暂停
+
+macos.app.solstonejournallinkneedsattention = solstone · journal 关联需要处理
+
+macos.app.synccheckcomplete = 同步检查已完成
+
+macos.app.synchasntcheckedyet = 同步尚未检查
+
+macos.app.syncingtoyourjournal = 正在同步到你的 journal
+
+macos.app.syncingtoyourjournal2 = 正在同步到你的 journal…
+
+macos.app.syncpaused = 同步已暂停
+
+macos.app.thispairinglinkcontainsanaddressthat = 这条配对链接包含一个不能用于直接配对的地址。从你的 journal 获取新链接，然后重试。
+
+macos.app.waitingforaconnection = 等待连接
+
+macos.app.waitingforadirectnetworkrouteor = 等待直接网络路由或中继连接
+
+macos.app.waitingtoretry = 等待重试
+
+macos.app.yourjournalcouldntread = 你的 journal 无法读取 { $value }
+
+macos.app.yourjournalisnttakingthisin = 你的 journal 没有收下这个
+
+macos.app.yourjournalneedsanewlink = 你的 journal 需要一条新链接
+
+macos.app.yourjournalrefusedthissync = 你的 journal 拒绝了这次同步。
+
+macos.appplacementrepair.installandreopen = 安装并重新打开
+
+macos.appplacementrepair.installsolstoneinapplications = 安装 solstone 到“应用程序”
+
+macos.appplacementrepair.movesolstoneapptoapplicationsinfinderthenopen = 在访达中把 solstone.app 移到“应用程序”，然后在那里打开它。
+
+macos.appplacementrepair.openapplications = 打开“应用程序”
+
+macos.appplacementrepair.solstonecouldntmoveitself = solstone 无法自行移动
+
+macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstone 正从下次启动时可能再也找不到的位置运行，所以 macOS 可能不会记住它的屏幕录制权限。把 solstone 安装到“应用程序”这个可靠的位置后，它会重新打开。
+
+macos.audio.recovered = { $count ->
+   *[other] { $names } 先前中断过，现已恢复。这一段可能缺了一部分。
+}
+
+macos.audio.recovering = { $count ->
+   *[other] { $names } 现在没有传过来。solstone 应用正在自行重试。
+}
+
+macos.browser.held = 暂留
+
+macos.browser.hoursago = { $count ->
+   *[other] { $count } 小时前
+}
+
+macos.browser.leftoutspoken = { $count ->
+   *[other] { $names } 被排除在 solstone 应用从你的屏幕收下的内容之外
+}
+
+macos.browser.yesterday = 昨天
+
+macos.capture.alldisplays = 所有显示器已断开连接
+
+macos.capture.audiooutput = 创建音频输出失败
+
+macos.capture.directory = 创建段目录失败: { $error }
+
+macos.capture.filter = 缺少显示器 { $display } 的 SCContentFilter
+
+macos.capture.finishedaudio = 这一段已不再接收音频。
+
+macos.capture.newsegment = 启动新段失败: { $error }
+
+macos.capture.nodisplays = 没有可用于截屏的显示器
+
+macos.capture.notinitialized = 截屏管理器尚未初始化
+
+macos.capture.resume = 在 { $trigger } 之后继续失败: { $error }
+
+macos.capture.resumepausedeadline = 暂停截止
+
+macos.capture.resumeprotectedvideocleared = 受保护视频清除
+
+macos.capture.resumerecovery = 恢复
+
+macos.capture.resumeunlock = 解锁
+
+macos.capture.resumeuser = 手动操作
+
+macos.capture.resumewake = 唤醒
+
+macos.capture.rotationtimeout = 段轮换超时
+
+macos.capture.screenshot = 为显示器 { $display } 创建截图截屏器失败
+
+macos.connection.samemac = 已连接到你在这台 mac 上的 journal
+
+macos.connection.throughjournal = 同步可以通过你的 journal 连接
+
+macos.copy.accessibilitycaution = 无法复制诊断信息
+
+macos.copy.accessibilityexplanation = 麦克风
+
+macos.copy.addto = 添加到 { $browser }
+
+macos.copy.audiosourcemicrophone = 麦克风
+
+macos.copy.browsers = 浏览器 · { $brands }
+
+macos.copy.connectednowlastpage = 当前已连接 · 最近页面 { $relative }
+
+macos.copy.connectedto = 已连接到 { $mark }
+
+macos.copy.couldntopenthestorepagein = 无法在 { $browser } 中打开商店页面。
+
+macos.copy.couldntrepair = 无法修复: { $reason }
+
+macos.copy.createjournalonthismac = 在这台 mac 上新建 journal
+
+macos.copy.descriptionparagraph1 = 复制诊断信息
+
+macos.copy.diagnosticsbrowsersetuplabel = 浏览器设置
+
+macos.copy.diagnosticsbrowsersseenlabel = 见过的浏览器
+
+macos.copy.error = 错误: { $message } →
+
+macos.copy.errorinvalidaddress = 输入网站地址，例如 bank.com。
+
+macos.copy.errorlimitreached = 你最多可以排除 200 个网站。
+
+macos.copy.errorloginitem = 你的 mac 没有更改“登录时启动”。使用开关重试。
+
+macos.copy.errorsaveconfig = 无法保存这项更改。重试。
+
+macos.copy.input = 输入 { $number }，{ $label }
+
+macos.copy.input2 = 输入 { $number }
+
+macos.copy.journaladdressestriedlabel = 试过的地址
+
+macos.copy.journalappdownload = 下载 journal 应用
+
+macos.copy.journalconnectedthroughlabel = 连接方式
+
+macos.copy.journalconnectedthroughrelay = 中继
+
+macos.copy.journalmarkconfirmaction = 确认你的 journal 的标记
+
+macos.copy.journalmarkconfirmedline = 这是你的 journal
+
+macos.copy.journalmarkconfirmsubtext = 你的 journal 在它的网络应用里显示同一个标记。应当完全一致。
+
+macos.copy.journalmarkheld = 正在等你确认你的 journal 的标记
+
+macos.copy.journalmarkheldcaption = 在你这样做之前，等待中的内容不会进入你的 journal。
+
+macos.copy.journalmarkmismatchbody = 打开麦克风
+
+macos.copy.journalmarkmismatchfreshlink = 获取新链接
+
+macos.copy.journalmarkmismatchsupport = 发邮件给 support@solstone.app
+
+macos.copy.journalmarkmismatchtitle = 麦克风会保持关闭，直到你打开它。你打开的内容会进入你的 journal。
+
+macos.copy.journalmarkunverifiedbody = 无法保存首次设置进度。
+
+macos.copy.journalmodeanothermachinelabel = 另一台设备
+
+macos.copy.journalmodethismaclabel = 这台 mac
+
+macos.copy.journalwindowerror = 你的 journal 无法加载
+
+macos.copy.lastpage = 最近页面 { $relative }
+
+macos.copy.lastseen = 上次出现 { $relative }
+
+macos.copy.limitsdisclosure = 诊断信息已复制到剪贴板
+
+macos.copy.linkingagaintakesapairinglinkget = 再次关联需要配对链接。从你的 journal 的网络应用获取一条，并粘贴到下方。
+
+macos.copy.menubara11yawaitingmarkconfirmation = solstone · 确认你的 journal 的标记
+
+macos.copy.menubara11yerror = solstone · 错误
+
+macos.copy.menubara11yjournalsetupneeded = solstone · journal 需要首次设置
+
+macos.copy.menubara11yneedsattention = solstone · 需要处理
+
+macos.copy.menubara11yobservingconnected = solstone · 已开启，已连接
+
+macos.copy.menubara11yobservingsavedlocally = solstone · 已开启，已保存在本机
+
+macos.copy.menubara11yobservingsyncpaused = solstone · 已开启，同步已暂停
+
+macos.copy.menubara11ypaused = solstone · 已暂停
+
+macos.copy.menubara11ypermissionsneeded = solstone · 需要权限
+
+macos.copy.menubara11ystarting = solstone · 正在启动
+
+macos.copy.menubara11ywaitingforjournal = solstone · 等待 journal
+
+macos.copy.menubarawaitingmarkconfirmation = 已开启 · 确认你的 journal 的标记 →
+
+macos.copy.menubarbrowsersnoneyet = 浏览器 · 还没有
+
+macos.copy.menubarbrowserspaused = 浏览器 · solstone 已暂停
+
+macos.copy.menubarlocalonlysetupjournal = 已开启 · 设置你的 journal →
+
+macos.copy.menubarnosourceopensettings = 等待权限 · 打开权限 →
+
+macos.copy.menubarobservationwedgeopensettings = 需要处理 · 打开设置 →
+
+macos.copy.menubarobservingconnected = 已开启，已连接
+
+macos.copy.menubarobservingofflinesavedlocally = 已开启，离线（已保存在本机） →
+
+macos.copy.menubarsourcesoffopensettings = 所有来源都已关闭 · 打开来源 →
+
+macos.copy.menubarsourcesoffopensettings2 = 两个来源都已关闭 · 打开来源 →
+
+macos.copy.menubarsyncpaused = 已开启，同步已暂停
+
+macos.copy.microphonealwayscallmode = 设为“始终”后，这副耳机保持通话模式，所以你通过它听到的都像电话。
+
+macos.copy.microphoneinputschanged = 这个接口的输入变了。为你的 journal 选一个输入。
+
+macos.copy.microphonelayoutunavailable = 无法读取这个接口的输入。
+
+macos.copy.microphonemodehelp = 蓝牙耳机在麦克风打开时音质会变差，所以默认只有在另一个应用（例如通话应用）已经在使用它时，才会进入你的 journal。
+
+macos.copy.microphonemodewheninuse = 当另一个应用使用它时
+
+macos.copy.microphoneneedschoice = 这个接口有两个以上的输入。为你的 journal 选一个输入。
+
+macos.copy.microphonesemptyaccessdescription = 在权限中检查麦克风访问。
+
+macos.copy.microphonesemptyconnectdescription = 连接麦克风。如果是蓝牙，到系统设置中确认它已连接。
+
+macos.copy.microphonesemptyopenpermissions = 打开权限
+
+macos.copy.microphonesemptyopensound = 打开声音设置
+
+macos.copy.microphonesemptytitle = 没有可用的麦克风
+
+macos.copy.microphoneslistcaption = 每个已开启的麦克风都会进入你的 journal。
+
+macos.copy.on = 开 · { $host }
+
+macos.copy.pairingdisconnectconfirm = 断开这台 mac 与你的 journal 的连接？你的 journal 会留着全部内容。你可以随时再配对。
+
+macos.copy.pairingnotentitledrecovery = 你的 journal 已配对，但不在付费方案中，所以无法通过互联网同步。只要你的 journal 能连上，你仍可以不使用该方案直接连上它。
+
+macos.copy.pairingsavefailed = 配对成功了，但这台 mac 未能保存这次配对。重试。
+
+macos.copy.permissionsopenaction = 打开权限 →
+
+macos.copy.profiles.native = { $value0 }{ $slot0 }·{ $slot1 }{ $value1 }{ $slot2 }个配置档
+
+macos.copy.samemachinelinkalreadylinked = 已关联到你在这台 mac 上的 journal。
+
+macos.copy.samemachinelinkcredentialsunavailable = 这台 mac 无法读取已保存的连接，所以还不能关联。重试，或重启 solstone。
+
+macos.copy.samemachinelinkotherjournal = 这台 mac 已经和另一台设备上的 journal 配对。
+
+macos.copy.samemachinelinkrefused = 你在这台 mac 上的 journal 没有接受关联请求。重试，或在下方粘贴来自你的 journal 的网络应用的配对链接。
+
+macos.copy.samemachinelinkunexpected = 你在这台 mac 上的 journal 发回了 solstone 应用无法使用的内容。重试，或在下方粘贴来自你的 journal 的网络应用的配对链接。
+
+macos.copy.samemachinelinkunfinished = 关联没有完成。重试。
+
+macos.copy.samemachinelinkunreachable = 连不上你在这台 mac 上的 journal。确认 journal 应用已打开，然后重试。
+
+macos.copy.screenintakecouldnotstart = 一块屏幕未能启动。打开设置。
+
+macos.copy.screenintakestopped = 一块屏幕没有传过来。打开设置。
+
+macos.copy.settingsattentionjournal = journal 需要首次设置
+
+macos.copy.settingsattentionpermissions = 需要权限
+
+macos.copy.settingsattentionprivatewindows = 无法检查 Safari、Chrome、Edge 和 Brave 的无痕窗口
+
+macos.copy.settingsattentionupdateavailable = 有可用更新
+
+macos.copy.settingsattentionupdatecheckfailed = 更新检查失败
+
+macos.copy.settingsdiagnosticsappversion = 应用版本
+
+macos.copy.settingsdiagnosticscheckedat = 检查于
+
+macos.copy.settingsdiagnosticshide = 隐藏诊断信息
+
+macos.copy.settingsdiagnosticsingestreason = journal 接收
+
+macos.copy.settingsdiagnosticsingestroute = journal 接收地址
+
+macos.copy.settingsdiagnosticsintro = 一份用于排查的简短摘要。
+
+macos.copy.settingsdiagnosticsjournallink = journal 关联
+
+macos.copy.settingsdiagnosticslastjournalconnection = 上次 journal 连接
+
+macos.copy.settingsdiagnosticsnoconnection = 还没有连接
+
+macos.copy.settingsdiagnosticsnolinkrefusals = 没有被拒绝或提前结束的内容
+
+macos.copy.settingsdiagnosticsnorecentcodes = 没有最近的状态码
+
+macos.copy.settingsdiagnosticsrecentstatecodes = 最近的状态码
+
+macos.copy.settingsdiagnosticsshow = 显示诊断信息
+
+macos.copy.settingslastdeliverylabel = 上次添加到你的 journal
+
+macos.copy.settingslastdeliverynever = 还没有添加任何内容
+
+macos.copy.settingslocaljournalfoundexisting = 在这台 mac 上发现了一个已有的 journal
+
+macos.copy.settingslocaljournalinstallexisting = 安装 journal 应用，让它恢复在线
+
+macos.copy.settingslocaljournalopenexisting = 打开 journal 应用，让它恢复在线
+
+macos.copy.settingslogexportaction = 显示最近的日志
+
+macos.copy.settingslogexportempty = 过去 24 小时没有日志
+
+macos.copy.settingslogexportfailed = 无法读取最近的日志
+
+macos.copy.settingslogexportintro = 读取这台 mac 上 solstone 过去最多 24 小时的日志。想要的话，保存一份副本。
+
+macos.copy.settingslogexportpartial = 有些日志无法读取
+
+macos.copy.settingslogexportpreviewsubset = 正在显示最新的 %d 条，共 %d 条。保存会写入全部。
+
+macos.copy.settingslogexportworking = 正在读取最近的日志…
+
+macos.copy.settingslogexportwritefailed = 无法保存这份副本
+
+macos.copy.settingsnextcheckstatus = 下一步: 检查状态 →
+
+macos.copy.settingsnextconnectjournal = 下一步: 连接你的 journal →
+
+macos.copy.settingsnextgrantpermissions = 下一步: 授予权限 →
+
+macos.copy.settingsobservationattention = 需要你处理
+
+macos.copy.settingsobservationerror = 有地方坏了
+
+macos.copy.settingsobservationnojournal = 开 · 没有 journal
+
+macos.copy.settingsobservationnotreaching = 已开启 · 连不上你的 journal
+
+macos.copy.settingsobservationobserving = 已开启 · 连得上你的 journal
+
+macos.copy.settingsobservationprotectedvideo = 因受保护的视频已暂停
+
+macos.copy.settingsobservationsavedlocally = 已开启 · 已保存在这台 mac 上，现在连不上你的 journal
+
+macos.copy.settingspermissionscheckstatus = 检查状态 →
+
+macos.copy.settingspermissionsenablemicrophone = 启用麦克风
+
+macos.copy.settingspermissionsenablescreenrecording = 启用屏幕录制 →
+
+macos.copy.settingspermissionslivenotrunning = 已授予，当前未开启
+
+macos.copy.settingspermissionsliveoffhint = 已在来源中关闭。
+
+macos.copy.settingspermissionsliveonhint = 你可以随时暂停一切。
+
+macos.copy.settingspermissionslivepausedactivityhint = 这个应用暂停时，只有屏幕活动会进入你的 journal。
+
+macos.copy.settingspermissionslivepausedhint = 这个应用暂停时，它的新内容不会进入你的 journal。
+
+macos.copy.settingspermissionsmicdenied = 麦克风访问已关闭。如果错过或拒绝了提示，到系统设置中打开 solstone。
+
+macos.copy.settingspermissionsmicrestricted = 这台 mac 限制了麦克风访问。
+
+macos.copy.settingspermissionsmicrophonebreadcrumb = 系统设置 › 隐私与安全 › 麦克风
+
+macos.copy.settingspermissionsopensystemsettings = 打开系统设置 →
+
+macos.copy.settingspermissionsscreenexplainer = 授予该权限后，你分享的内容才能进入你的 journal。
+
+macos.copy.settingspermissionsscreenrecordingbreadcrumb = 系统设置 › 隐私与安全 › 录屏与系统录音
+
+macos.copy.settingspermissionsscreenrecordingresethint = 如果 solstone 已在“应用程序”中，但没有出现在“录屏与系统录音”里，移除所有旧的 solstone 条目，然后再次尝试启用屏幕录制。
+
+macos.copy.settingspermissionsscreenreopen = 已经打开了？重新打开 solstone
+
+macos.copy.settingspermissionsscreenwaiting = 正在等你在系统设置中打开 solstone…
+
+macos.copy.settingsprereqpermissions = 你还需要授予权限 →
+
+macos.copy.settingssetupgrouptitle = 检查我的首次设置
+
+macos.copy.settingssetupjournalappaction = 打开 journal 设置 →
+
+macos.copy.settingssetupjournalapplabel = journal 应用
+
+macos.copy.settingssetupjournalappneedsattention = 未安装
+
+macos.copy.settingssetupjournallinkaction = 连接你的 journal →
+
+macos.copy.settingssetupjournallinkneedsattention = 未连接
+
+macos.copy.settingssetupscreenrecordingaction = 授予访问权限 →
+
+macos.copy.settingssetupscreenrecordinglabel = 屏幕录制
+
+macos.copy.settingssetupsharedcouldnotcheck = 无法检查
+
+macos.copy.settingssetupsharednotgranted = 未授予
+
+macos.copy.settingssetupsharednotrequired = 这台 mac 上不需要
+
+macos.copy.settingssetupsolappaction = 打开应用程序 →
+
+macos.copy.settingssetupsolapplabel = solstone 应用
+
+macos.copy.settingssetupsolappneedsattention = 需要移动
+
+macos.copy.settingssetupsolappready = 在应用程序中
+
+macos.copy.settingssetupverdictready = 你的首次设置已就绪
+
+macos.copy.settingssetupverdictunavailable = 部分首次设置检查不可用
+
+macos.copy.settingstryagaininflight = 正在重试…
+
+macos.copy.setupacknowledgementfailed = 你的 journal 没有收到回复。重试。
+
+macos.copy.setupconnectedexplanation = 这台 mac 上的 solstone 应用和你的 journal 已连接。你打开的会进入你的 journal。
+
+macos.copy.setupconnectjournalchoice = 连接你已有的 journal
+
+macos.copy.setupconnecttoyourjournal = 连接你的 journal
+
+macos.copy.setupcouldntfinish = 无法完成首次设置。重试。
+
+macos.copy.setupcouldntinstalljournalapp = 无法把 journal 应用安装到应用程序。下载它，把它拖进应用程序，并在你的 mac 询问时输入管理员的名字和密码。然后重试。
+
+macos.copy.setupcouldntreachyourjournal = 无法连上你的 journal。重试。
+
+macos.copy.setupcouldntverifymark = 无法验证你的 journal 的标记。重试。
+
+macos.copy.setupcreatejournalchoice = 在这台 mac 上创建你的 journal
+
+macos.copy.setupjournalcardbody = solstone 应用收下的一切都会进入你的 journal。你的 journal 在你选择的电脑上。
+
+macos.copy.setupjournalstillbeingsetup = 你的 journal 仍在设置。
+
+macos.copy.setupmicrophonestatusoff = 麦克风已关闭
+
+macos.copy.setupmicrophonestatuson = 麦克风已开启
+
+macos.copy.setupmicrophonestatuspaused = 麦克风已暂停
+
+macos.copy.setupopeningyourjournal = 正在打开你的 journal…
+
+macos.copy.setupopenthejournalapptocontinue = 打开 journal 应用以继续。
+
+macos.copy.setupscreenandcomputersound = 屏幕和电脑声音
+
+macos.copy.setupscreenexplainer = 你的屏幕及其电脑声音会进入你的 journal，连同你使用的应用和它们的窗口标题。它们会保持关闭，直到你打开它们。
+
+macos.copy.setupscreenheadline = 分享你的屏幕和电脑声音
+
+macos.copy.setupscreenleftout = 设置里列出的 1Password、Bitwarden 和其他密码管理器应用已排除，但你的浏览器里的密码管理器没有被排除。
+
+macos.copy.setupscreenshowshere = 它打开后，你的屏幕会显示在这里。
+
+macos.copy.setupscreenstatusoff = 屏幕已关闭
+
+macos.copy.setupscreenstatuson = 屏幕已开启
+
+macos.copy.setupscreenstatuspaused = 屏幕已暂停
+
+macos.copy.setupscreenstorage = 你分享的内容会留在这台 mac 上，直到进入你自己的设备上的 journal。你的 journal 始终是私密的，而且只属于你。
+
+macos.copy.setupturnonscreen = 打开屏幕和电脑声音
+
+macos.copy.setupwelcomeheadline = 欢迎使用 solstone。
+
+macos.copy.shortcuterrorcmdorctrl = 使用 command 或 control，再加另一个键。
+
+macos.copy.shortcuterrorconflict = 这个快捷键已被 macos 使用。另选一个。
+
+macos.copy.shortcuterrorunavailable = 这个快捷键不可用。另选一个。
+
+macos.copy.shortcutmenurecovery = 快捷键不可用。打开设置以另选一个。
+
+macos.copy.shortcutpermissionnote = 不需要额外的 macos 权限。
+
+macos.copy.shortcutpress = 按下快捷键
+
+macos.copy.shortcutsectiondescription = 从任意应用暂停或继续
+
+macos.copy.shortcutsectiontitle = 快捷键
+
+macos.copy.shortcutset = 设置快捷键
+
+macos.copy.sourcesbrowsercannotstart = 浏览器页面现在无法启动。
+
+macos.copy.sourcesbrowserdeliveryfailed = 留在这台 mac 上，现在送不到你的 journal
+
+macos.copy.sourcesbrowserdiscardfailed = 无法完成丢弃。剩下的仍在这台 mac 上。
+
+macos.copy.sourcesbrowserdraining = 浏览器页面已关闭。不会从你的浏览器收下新内容；关闭它们不会暂留这台 mac 上已经留着的内容。
+
+macos.copy.sourcesbrowserfull = 这台 mac 上留给你从浏览器分享的内容的可用空间已满。
+
+macos.copy.sourcesbrowserheadlineready = 已开启 · 仅浏览器页面
+
+macos.copy.sourcesbrowserheadlinewaiting = 已开启 · 正在等待浏览器连接
+
+macos.copy.sourcesbrowserintakeoff = 浏览器页面已关闭。不会从你的浏览器收下新内容。
+
+macos.copy.sourcesbrowserlostandheld = 有些浏览器页面没能留住，所以它们不会进入你的 journal。现在没有在收下新的浏览器页面。
+
+macos.copy.sourcesbrowserneedsappupdate = 需要更新 solstone 应用
+
+macos.copy.sourcesbrowserneedsextupdate = 需要更新扩展
+
+macos.copy.sourcesbrowsernewerextension = 某个浏览器里的 solstone 扩展需要较新的 solstone 应用。到更新里查看。
+
+macos.copy.sourcesbrowserpaused = 已随 solstone 应用的其余部分一起暂停，除非 solstone 扩展设为继续运行。暂停不会暂留已经收下的内容。
+
+macos.copy.sourcesbrowserregistrationbroken = 你的浏览器在这台 mac 上找不到 solstone 应用。
+
+macos.copy.sourcesbrowsersafarioff = 在 Safari 中已关闭。在扩展里检查 solstone 以打开它。
+
+macos.copy.sourcesbrowsersafarion = Safari 中已开启
+
+macos.copy.sourcesbrowsersafarisettingsaction = 打开 Safari 设置
+
+macos.copy.sourcesbrowsersafarisettingsfailed = 无法打开 Safari 设置。在 Safari 中打开设置，然后打开扩展。
+
+macos.copy.sourcesbrowsersafariunavailable = 无法检查 Safari 中的 solstone 扩展
+
+macos.copy.sourcesbrowsersnohistory = 还没有浏览器连接
+
+macos.copy.sourcesbrowserstale = 有些浏览器页面等待进入你的 journal 已经超过一周。它们仍留在这台 mac 上。
+
+macos.copy.sourcesbrowserunknown = 浏览器状态还未知。
+
+macos.copy.sourcesgrantorchange = 在下方授予访问权限，或改为打开另一个来源。
+
+macos.copy.sourceshelp = 你在这里打开的会进入你的 journal。
+
+macos.copy.sourcesnone = 每个来源都已关闭
+
+macos.copy.sourcesnone2 = 两个来源都已关闭
+
+macos.copy.sourcesnonegranted = 你打开的尚未被授予权限。
+
+macos.copy.sourcesnonereason = 在你重新打开一个来源之前，不会收下新内容。关闭来源不会暂留这台 mac 上已经留着的内容。
+
+macos.copy.sourcesnonereason2 = 在你重新打开一个来源之前，没有内容会进入你的 journal。
+
+macos.copy.sourcesopenaction = 打开来源 →
+
+macos.copy.sourcesrestart = 立即重启
+
+macos.copy.sourcesrestartready = 已授予。solstone 需要先重启，你屏幕上的内容才能进入你的 journal。
+
+macos.copy.sourcesscreendenied = 屏幕权限未授予。麦克风可以单独运行。
+
+macos.copy.sourcessegmentsexplainer = 你在这里打开的屏幕和音频，会以 5 分钟一段进入你的 journal。在你的 journal 确认收到之前，它们在这台 mac 上等待。默认会移除已确认的本机副本。
+
+macos.copy.sourcesunavailable = 你打开的来源没有启动
+
+macos.copy.sourcesunavailablereason = 设备可能正被另一个应用使用，或已拔出。
+
+macos.copy.stepof = 第 { $n } 步，共 { $m }
+
+macos.copy.theappisntavailable = 这个应用不可用
+
+macos.copy.theappsconnectioncouldntbe = 无法检查这个应用的连接
+
+macos.copy.theappsfilescouldntbe = 无法检查这个应用的文件
+
+macos.copy.thebrowsersetupcouldntbechanged = 无法更改浏览器的设置
+
+macos.copy.thesetupcouldntbechecked = 无法检查首次设置
+
+macos.copy.thismacissetupfora = 这台 mac 已为位于 { $address } 的 journal 完成设置，因此再次连接需要那个 journal 的配对链接。从它的网络应用获取一个，并粘贴到下方。
+
+macos.copy.tried = 试过 { $last }
+
+macos.copy.triedand = 试过 { $value } 和 { $last }
+
+macos.copy.yourjournalendedrequestsearlylast.native = 你的 journal 提前结束了{ $slot0 }{ $value0 }{ $slot1 }个请求 · 最近{ $slot2 }{ $value1 }
+
+macos.copy.yourjournalturnedawayrequestsatits.native = 你的 journal 因达到上限而拒绝了{ $slot0 }{ $value0 }{ $slot1 }个请求 · 最近{ $slot2 }{ $value1 }
+
+macos.desktop.shared.about.opensourcelocalfirst = 开源，本地优先。
+
+macos.desktop.shared.about.pendingsettingstab = journal
+
+macos.desktop.shared.about.setupwelcomebody1 = solstone 应用收下你分享给它的内容，全部进入你的 journal。
+
+macos.desktop.shared.about.textcontent = 复制
+
+macos.desktop.shared.about.textcontent2 = 无法复制。选中文本再复制。
+
+macos.desktop.shared.app.aboutsolstone = 关于 solstone
+
+macos.desktop.shared.app.emptytext = 还没有
+
+macos.desktop.shared.app.justnow = 刚刚
+
+macos.desktop.shared.app.microphonemodeoff = 关
+
+macos.desktop.shared.app.notpaired = 未配对
+
+macos.desktop.shared.app.offlinetitle = 连不上你的 journal
+
+macos.desktop.shared.app.settingsdiagnosticson = 开
+
+macos.desktop.shared.app.sourcestitle = 来源
+
+macos.desktop.shared.copy.checkagain = 再次检查
+
+macos.desktop.shared.copy.choosedevice = 选择设备
+
+macos.desktop.shared.copy.decidingtitle = 正在保存你的选择
+
+macos.desktop.shared.copy.decisionrefusedbody = 你的 journal 无法应用这个选择。你当前的连接仍然可用。
+
+macos.desktop.shared.copy.decisionrefusedtitle = 选择需要处理
+
+macos.desktop.shared.copy.decisionunknownbody = 你的 journal 还没有确认结果。
+
+macos.desktop.shared.copy.decisionunknowntitle = 正在检查你的选择
+
+macos.desktop.shared.copy.deferchoice = 暂不
+
+macos.desktop.shared.copy.journalmarkconfirmbutton = 是的，这是我的 journal
+
+macos.desktop.shared.copy.journalmarkconfirmquestion = 这和你的 journal 一致吗？
+
+macos.desktop.shared.copy.journalmarkmismatchbutton = 不一致
+
+macos.desktop.shared.copy.journalmarkunverifiedcancelbutton = 取消配对
+
+macos.desktop.shared.copy.journalmarkunverifiedcontinuebutton = 仍要继续
+
+macos.desktop.shared.copy.journalmarkunverifiedtitle = 无法验证
+
+macos.desktop.shared.copy.keepboth = 都保留
+
+macos.desktop.shared.copy.listunavailablebody = 无法加载你的 journal 里的设备。等你的 journal 能连上后再重试。
+
+macos.desktop.shared.copy.listunavailabletitle = 设备不可用
+
+macos.desktop.shared.copy.menubarbrowsersnoneconnected = 浏览器 · 当前均未连接
+
+macos.desktop.shared.copy.menubarbrowsersoff = 浏览器 · 已关闭
+
+macos.desktop.shared.copy.offlinebody = 等待发送的内容会留在这台设备上。等你的 journal 能连上后再重试。
+
+macos.desktop.shared.copy.pickerempty = 没有其他已配对的设备
+
+macos.desktop.shared.copy.replaceconfirmbody = 这台设备会延续自己的名称和历史。所选设备将失去访问你的 journal 的权限。
+
+macos.desktop.shared.copy.replaceconfirmtitle.argument = 替换 "{ $selecteddevicelabel }"？
+
+macos.desktop.shared.copy.replaceconfirmtitlefallback = 替换所选设备？
+
+macos.desktop.shared.copy.replacedevice = 替换设备
+
+macos.desktop.shared.copy.replaceofferbody = 你可以两台都保留，或选一台让这一台替换。
+
+macos.desktop.shared.copy.replaceoffertitle = 这是要替换你的一台设备吗？
+
+macos.desktop.shared.copy.settingsjournalopen = 打开 journal
+
+macos.desktop.shared.copy.settingslogexportsave = 保存副本…
+
+macos.desktop.shared.copy.settingslogexporttitle = 最近的日志
+
+macos.desktop.shared.copy.settingstabattentiona11y = 需要处理
+
+macos.desktop.shared.copy.settingstabupdatesdonea11y = solstone 已是最新
+
+macos.desktop.shared.copy.setupapplabel = solstone 应用
+
+macos.desktop.shared.copy.setupback = 返回
+
+macos.desktop.shared.copy.setupconnectedtoyourjournal = 已连接到你的 journal
+
+macos.desktop.shared.copy.setupcontinue = 继续
+
+macos.desktop.shared.copy.setupjournalcardheading = 你的 journal
+
+macos.desktop.shared.copy.setupmicrophoneheadline = 分享你的对话
+
+macos.desktop.shared.copy.setupopenyourjournal = 打开你的 journal
+
+macos.desktop.shared.copy.setupscreenframecaption = 你的屏幕，刚才
+
+macos.desktop.shared.copy.setupwelcomebody2 = 你的 journal 始终是私密的，而且只属于你。
+
+macos.desktop.shared.copy.setupwindowtitle = 设置 solstone
+
+macos.desktop.shared.copy.sourcesbrowserconnectednow = 当前已连接
+
+macos.desktop.shared.copy.sourcesbrowserdiscard = 丢弃等待中的浏览器页面
+
+macos.desktop.shared.copy.sourcesbrowserdiscardcommit = 丢弃页面
+
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = 仍在等待发送的浏览器页面会从这台设备上移除。
+
+macos.desktop.shared.copy.sourcesbrowserheld = 现在没有在收下新的浏览器页面。
+
+macos.desktop.shared.copy.sourcesbrowserpages = 浏览器页面
+
+macos.desktop.shared.copy.storageunavailablebody = 这台设备无法读取已保存的连接。等待发送的内容尚未被移除。
+
+macos.desktop.shared.copy.storageunavailabletitle = 已保存的连接不可用
+
+macos.desktop.shared.copy.targetmissingbody = 那台设备已不在你的 journal 的列表里。另选一台设备，或两台都保留。
+
+macos.desktop.shared.copy.targetmissingtitle = 设备不再可用
+
+macos.desktop.shared.copy.technicaldetails = 技术详细信息
+
+macos.desktop.shared.copy.tryagain = 重试
+
+macos.desktop.shared.settings.add = 添加
+
+macos.desktop.shared.settings.alignitems = 开始
+
+macos.desktop.shared.settings.excludedapps = 已排除的应用
+
+macos.desktop.shared.settings.gethelp = 获取帮助
+
+macos.desktop.shared.settings.help = 帮助
+
+macos.desktop.shared.settings.reportaproblem = 报告问题
+
+macos.desktop.shared.settings.severity = 正常
+
+macos.desktop.shared.settings.textcontent = 重试
+
+macos.desktop.shared.settings.updates = 更新
+
+macos.desktop.shared.settings.windowtitles = 窗口标题
+
+macos.desktop.shared.setup.cancel = 取消
+
+macos.desktop.shared.setup.pair = 配对
+
+macos.desktop.shared.setup.startatlogin = 登录时启动
+
+macos.desktop.shared.setup.wizardpausefailure = 暂停
+
+macos.desktop.shared.setup.wizardpausefailure2 = 继续
+
+macos.desktop.shared.updates.automaticupdates = 自动更新
+
+macos.desktop.shared.updates.checkforupdatesautomatically = 自动检查更新
+
+macos.desktop.shared.updates.checknow = 立即检查
+
+macos.desktop.shared.updates.dismiss = 关闭
+
+macos.desktop.shared.updates.download = 下载
+
+macos.desktop.shared.updates.downloadupdatesinthebackground = 在后台下载更新
+
+macos.desktop.shared.updates.everyday = 每天
+
+macos.desktop.shared.updates.everymonth = 每月
+
+macos.desktop.shared.updates.everyweek = 每周
+
+macos.desktop.shared.updates.howoften = 频率
+
+macos.desktop.shared.updates.nevercheckedforupdates = 从未检查过更新
+
+macos.desktop.shared.updates.textcontent = 在线阅读完整更新说明
+
+macos.desktop.shared.updates.whatsnew = 更新内容
+
+macos.desktopactivitysource.activitycouldntbesavedcheckfreespaceonthismac = 无法保存屏幕活动。检查这台 mac 上的可用空间。
+
+macos.desktopactivitysource.activityisoff = 屏幕活动已关闭
+
+macos.desktopactivitysource.activityison = 屏幕活动已开启
+
+macos.desktopactivitysource.activityispaused = 屏幕活动已暂停
+
+macos.desktopglance.connected = 已连接 ·{ $slot0 }{ $value0 }
+
+macos.desktopglance.connectedallcaughtup = 已连接 · 已全部跟上
+
+macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = 会添加你在这里选择或拖到此窗口的任何文件。你的 journal 会判断它是什么。
+
+macos.desktopimportpage.allimporthistory = 你的 journal 里的全部导入历史
+
+macos.desktopimportpage.cancelitem = 取消 { $name }
+
+macos.desktopimportpage.checkingcompletefile = 正在检查整个文件
+
+macos.desktopimportpage.checkingfile = 正在检查文件
+
+macos.desktopimportpage.checkingyourjournal = 正在检查你的 journal。
+
+macos.desktopimportpage.choosefiles = 选择文件…
+
+macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = 无法读取这台设备上的导入。没有任何内容被移除。重启 solstone 应用后再重试。
+
+macos.desktopimportpage.expired = 已过期
+
+macos.desktopimportpage.files = 文件
+
+macos.desktopimportpage.import = 导入
+
+macos.desktopimportpage.importsneedyou = 导入需要你
+
+macos.desktopimportpage.importswaitonthisdeviceuntilyouconnectajourna = 导入会在这台设备上等待，直到你连接一个 journal。
+
+macos.desktopimportpage.importswaituntilyouconfirmyourjournalsmark = 导入会等待，直到你确认你的 journal 的标记。
+
+macos.desktopimportpage.importswaituntilyourjournalisupdated = 导入会等待，直到你的 journal 已更新。
+
+macos.desktopimportpage.insufficientspace = 你的 journal 所在的位置没有足够空间存放这个 { $total } 的文件。在那里腾出空间，或取消未完成的导入，然后重试。
+
+macos.desktopimportpage.integritymismatch = 文件没有完整送达。试着再发送一次。
+
+macos.desktopimportpage.inyourjournal = 在你的 journal 里。
+
+macos.desktopimportpage.inyourjournalrelative = 在你的 journal 里 · { $relative }
+
+macos.desktopimportpage.itsalreadygonefromthisdevice = 它已经不在这台设备上了。
+
+macos.desktopimportpage.itsalreadyinyourjournal = 它已经在你的 journal 里了。
+
+macos.desktopimportpage.itslargerthanyourjournaltakes = 它超过了你的 journal 能接收的大小
+
+macos.desktopimportpage.itssendingnowsonothingchanged = 它正在发送，所以没有变化。
+
+macos.desktopimportpage.moreimports = 更多导入
+
+macos.desktopimportpage.moreimportssubline = 你的 journal 里的指南、选项和导入历史
+
+macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = 现在不会进入你的 journal。每一项都说明了原因。
+
+macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = 没有变化。它可能已经继续往下了；检查列表。
+
+macos.desktopimportpage.nothingwassavedonthisdevice = 这台设备上没有保存任何内容。
+
+macos.desktopimportpage.nothingyet = 还没有。
+
+macos.desktopimportpage.openimporttoreview = 打开导入以检查并开始。
+
+macos.desktopimportpage.openimporttoseewhy = 打开导入以查看原因。
+
+macos.desktopimportpage.openscreenshots = 打开截图
+
+macos.desktopimportpage.paused = 已暂停
+
+macos.desktopimportpage.pauseddetail = 已暂停在 { $sent } / { $total }。能继续时会从这里接着进行。
+
+macos.desktopimportpage.pausedsubline = 已暂停在 { $sent } / { $total }
+
+macos.desktopimportpage.pillready.plural = { $count ->
+   *[other] { $count } 条可以检查了
+}
+
+macos.desktopimportpage.progressbytes = { $sent } / { $total }（{ $percent }%）
+
+macos.desktopimportpage.readytoreview = 可以检查了
+
+macos.desktopimportpage.recent = 最近
+
+macos.desktopimportpage.recentrowa11y = { $name }，在你的 journal 里，{ $relative }。在你的 journal 里打开。
+
+macos.desktopimportpage.recentrowplaina11y = { $name }，在你的 journal 里，{ $relative }。
+
+macos.desktopimportpage.remove = 移除
+
+macos.desktopimportpage.remove2 = 移除{ $slot0 }{ $value0 }？
+
+macos.desktopimportpage.resumingfrom = 正在从 { $sent } / { $total } 继续
+
+macos.desktopimportpage.reviewdetail = 已保存在你的 journal 里。预览并确认以开始。
+
+macos.desktopimportpage.reviewdetailhour = 已保存在你的 journal 里。在一小时内检查，赶在你的 journal 移除等待中的副本之前。
+
+macos.desktopimportpage.reviewexpired = 你的 journal 里等待中的副本已过期。这台设备仍留着这个文件。
+
+macos.desktopimportpage.reviewinyourjournal = 在你的 journal 里检查
+
+macos.desktopimportpage.reviewiteminyourjournal = 在你的 journal 里检查 { $name }
+
+macos.desktopimportpage.savedonthisdevice = 已保存在这台设备上:{ $slot0 }{ $value0 }
+
+macos.desktopimportpage.savingonthisdeviceof = 正在这台设备上保存:{ $slot0 }{ $value0 }{ $slot1 }/{ $slot2 }{ $value1 }
+
+macos.desktopimportpage.screenshotscomeinontheirown = 截图会自行进来。
+
+macos.desktopimportpage.sendagaintoreview = 再次发送以供检查
+
+macos.desktopimportpage.sending = 正在发送
+
+macos.desktopimportpage.sendingtoyourjournal = 正在发送到你的 journal…
+
+macos.desktopimportpage.senditemagaintoreview = 再次发送 { $name } 以供检查
+
+macos.desktopimportpage.setupscreenshots = 设置截图
+
+macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = 你正在添加的内容没有保存完成。再添加一次
+
+macos.desktopimportpage.stateannouncement = { $name }，{ $state }
+
+macos.desktopimportpage.statusreadyheadline.plural = { $count ->
+   *[other] { $count } 条导入可以检查了
+}
+
+macos.desktopimportpage.thecopyisalreadygonesothisonlyclearsitfromher = 副本已经不在了，所以这只会把它从这里清除。
+
+macos.desktopimportpage.thecopyonthisdeviceismissing = 这台设备上的副本缺失
+
+macos.desktopimportpage.thereisntenoughroomonthisdevice = 这台设备上的可用空间不够
+
+macos.desktopimportpage.thiscouldntbereadadditagain = 无法读取这项。再添加一次
+
+macos.desktopimportpage.thisdevicecantconvertthisphoto = 这台设备无法转换这张照片
+
+macos.desktopimportpage.thisremovesthecopyonthisdevicesoitwontreachyo = 这会移除这台设备上的副本，因此它不会送到你的 journal。
+
+macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = 这会移除这台设备上的副本。你的 journal 里等待中的副本会留在那里，直到你丢弃它或它过期。
+
+macos.desktopimportpage.tilefiles.plural = { $count ->
+   *[other] { $count } 个文件
+}
+
+macos.desktopimportpage.tileitems.plural = { $count ->
+   *[other] { $count } 项
+}
+
+macos.desktopimportpage.tileprogress = { $sent } / { $total }
+
+macos.desktopimportpage.tileprogressmore.plural = { $count ->
+   *[other] { $sent } / { $total } · 还有 { $count } 项等待
+}
+
+macos.desktopimportpage.tileready.plural = { $count ->
+   *[other] 你的 journal 里有 { $count } 项可以检查了
+}
+
+macos.desktopimportpage.tilevalue = { $state }。{ $subline }。
+
+macos.desktopimportpage.tilewaiting.plural = { $count ->
+   *[other] { $count } 项等待
+}
+
+macos.desktopimportpage.trynow = 立即重试
+
+macos.desktopimportpage.trynowitem = 立即重试，{ $name }
+
+macos.desktopimportpage.uploadexpired = 这项未完成的导入已不再在你的 journal 里等待。重试以重新开始。
+
+macos.desktopimportpage.waiting = 等待
+
+macos.desktopimportpage.waitingforjournal = 等待你的 journal
+
+macos.desktopimportpage.waitingforreconnect = 等待你的 journal 重新连接。
+
+macos.desktopimportpage.waitingforyourreview = 等待你检查
+
+macos.desktopimportpage.waitingtogotoyourjournal = 等待进入你的 journal
+
+macos.desktopimportpage.yourjournalcanttakethiskindoffile = 你的 journal 无法收下这种文件
+
+macos.desktopimportpage.yourjournalstoppedacceptingthisdeviceimportsw = 你的 journal 已停止接受这台设备。导入会在这里等待，直到你重新配对。
+
+macos.desktopshellchrome.closed = 已关闭
+
+macos.desktopshellchrome.open = 已打开
+
+macos.desktopshellchrome.sidebar = 边栏
+
+macos.desktopshellmodel.activitycouldntbesavedcheckfreespaceonthismac = 无法保存屏幕活动。检查这台 mac 上的可用空间。
+
+macos.desktopshellmodel.activityisstillon = 屏幕活动仍已开启。
+
+macos.desktopshellmodel.addthesolstoneextensiontoabrowseronthismac = 把 solstone 扩展添加到这台 mac 上的某个浏览器。
+
+macos.desktopshellmodel.ascreencouldntstart = 某个屏幕无法启动。
+
+macos.desktopshellmodel.ascreenisntcomingthrough = 某个屏幕没有传过来。
+
+macos.desktopshellmodel.audio = 音频
+
+macos.desktopshellmodel.browserpagesstartonceyoupairthismacwithajourn = 浏览器页面会在你把这台 mac 与 journal 配对后开始。
+
+macos.desktopshellmodel.checkforupdates = 检查更新…
+
+macos.desktopshellmodel.chooseavaulttostart = 选择仓库以开始。
+
+macos.desktopshellmodel.confirmthemarkwaiting = 确认标记 ·{ $slot0 }{ $value0 }{ $slot1 }项等待
+
+macos.desktopshellmodel.connected = 已连接
+
+macos.desktopshellmodel.goodafternoon = 下午好
+
+macos.desktopshellmodel.goodevening = 晚上好
+
+macos.desktopshellmodel.goodmorning = 早上好
+
+macos.desktopshellmodel.hoursago.plural = { $count ->
+   *[other] { $count } 小时前
+}
+
+macos.desktopshellmodel.items.plural = { $count ->
+   *[other] { $display } 项
+}
+
+macos.desktopshellmodel.lessthanaminute = 不到一分钟
+
+macos.desktopshellmodel.microphoneaccessisoffforthesolstoneapp = solstone 应用的麦克风访问权限已关闭。
+
+macos.desktopshellmodel.minago = { $value0 }{ $slot0 }分钟前
+
+macos.desktopshellmodel.minutes.plural = { $count ->
+   *[other] { $display } 分钟
+}
+
+macos.desktopshellmodel.needsattention = { $value0 }{ $slot0 }需要处理
+
+macos.desktopshellmodel.notes.plural = { $count ->
+   *[other] { $display } 条笔记
+}
+
+macos.desktopshellmodel.nothingyet = 还没有
+
+macos.desktopshellmodel.notreachingyourjournalrightnow = 现在连不上你的 journal
+
+macos.desktopshellmodel.offlinewaiting = 离线 ·{ $slot0 }{ $value0 }{ $slot1 }项等待
+
+macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = 在你允许的网站上，solstone 扩展收下页面的文本和大致布局，全部进入你的 journal。
+
+macos.desktopshellmodel.opensettings = 打开设置
+
+macos.desktopshellmodel.pages.plural = { $count ->
+   *[other] { $display } 页
+}
+
+macos.desktopshellmodel.pairagain = 重新配对
+
+macos.desktopshellmodel.pairagainwaiting = 重新配对 ·{ $slot0 }{ $value0 }{ $slot1 }项等待
+
+macos.desktopshellmodel.pausedlessthanaminuteleft = 已暂停，剩余不到一分钟
+
+macos.desktopshellmodel.pausedminleft = 已暂停，剩余{ $slot0 }{ $value0 }{ $slot1 }分钟
+
+macos.desktopshellmodel.pauseduntilyouresume = 已暂停，直到你继续
+
+macos.desktopshellmodel.readytosetup = 可以开始设置了
+
+macos.desktopshellmodel.screenrecordingisoffforthesolstoneapp = solstone 应用的屏幕录制权限已关闭。
+
+macos.desktopshellmodel.settingup = 正在设置
+
+macos.desktopshellmodel.since = { $value0 }，自{ $slot0 }{ $value1 }起
+
+macos.desktopshellmodel.syncing = { $value0 }{ $slot0 }项正在同步
+
+macos.desktopshellmodel.syncpausedwaiting = 同步已暂停 ·{ $slot0 }{ $value0 }{ $slot1 }项等待
+
+macos.desktopshellmodel.thesolstoneappneedsmicrophoneaccess = solstone 应用需要麦克风访问权限。
+
+macos.desktopshellmodel.thesolstoneappneedsscreenrecordingaccess = solstone 应用需要屏幕录制权限。
+
+macos.desktopshellmodel.thesolstoneapptakesinyourtmuxsessionsandallof = solstone 应用收下你的 tmux 会话，全部进入你的 journal。这台 mac 上需要有 tmux，而且在任何终端会话中都可用，包括你 SSH 进入这台 mac 时。
+
+macos.desktopshellmodel.tmuxisntinstalled = tmux 未安装。
+
+macos.desktopshellmodel.turnitonanytime = 你可以随时打开。
+
+macos.desktopshellmodel.updateready = 更新已就绪 · 退出并重新打开时会安装
+
+macos.desktopshellmodel.waiting = { $value0 }{ $slot0 }项等待
+
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = 此项开启时，solstone 应用从你的麦克风收下声音，全部进入你的 journal。
+
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = 此项开启时，solstone 应用收下你屏幕上的内容、你的 mac 播放的声音，以及你正在使用哪些应用和窗口，全部进入你的 journal。
+
+macos.desktopshellmodel.withcomputersound = 含电脑声音
+
+macos.desktopshellmodel.withcomputersoundandactivity = 含电脑声音和屏幕活动
+
+macos.desktopshellmodel.yesterday = 昨天
+
+macos.desktopshellviews.addmore = 添加更多
+
+macos.desktopshellviews.addmoresources = 添加更多，来源
+
+macos.desktopshellviews.alreadyonhome = 已经在主页
+
+macos.desktopshellviews.close = 关闭
+
+macos.desktopshellviews.home = ‹ 主页
+
+macos.desktopshellviews.home2 = 主页
+
+macos.desktopsource.goesalongwithit = 随它一起
+
+macos.desktopsource.lasttakenin = 最近收下
+
+macos.desktopsource.leftout = 已排除
+
+macos.desktopsource.microphones = 麦克风
+
+macos.desktopsource.sofar = 至今
+
+macos.desktopsource.thislistappliesto = 此列表也适用于屏幕活动
+
+macos.desktopsource.thislistappliesto2 = 此列表也适用于屏幕活动和浏览器
+
+macos.desktopsource.thislistappliesto3 = 此列表也适用于屏幕和屏幕活动
+
+macos.desktopstatuspane.allcaughtup = 已全部跟上
+
+macos.desktopstatuspane.confirmthemark = 确认标记
+
+macos.desktopstatuspane.connectajournal = 连接 journal
+
+macos.desktopstatuspane.connecting = 正在连接…
+
+macos.desktopstatuspane.connection = 连接
+
+macos.desktopstatuspane.everythingisinyour = 所有内容都在你的 journal 里
+
+macos.desktopstatuspane.nothingwaitingtosync = 没有等待同步的内容
+
+macos.desktopstatuspane.onthisdevice = 在这台设备上
+
+macos.desktopstatuspane.remove = 移除{ $slot0 }{ $value0 }？
+
+macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = 这会移除这台设备上的副本，所以你的 journal 没有收下的内容就不会送到它。
+
+macos.desktopstatuspane.waitingtosync = 等待同步
+
+macos.desktopstatuspane.yourjournalcouldnttakeallofthis = 你的 journal 无法全部收下。
+
+macos.diagnostics.backlog = pending={ $count } · oldest_pending_folder_age_s={ $age } · preserved_failure_folders={ $preserved } (送达未知)
+
+macos.diagnostics.unavailable = 不可用
+
+macos.folders.accessoff = solstone 应用对 { $folder } 的访问权限已关闭。
+
+macos.folders.addfolder = 添加文件夹
+
+macos.folders.alreadyadded = { $folder } 已添加。
+
+macos.folders.backfillstatus = 较早的日期会在最近的日期之后处理。在你的 journal 的状态中查看进度。
+
+macos.folders.bringin = { $count ->
+   *[other] 迁入 { $count } 项
+}
+
+macos.folders.bringinolder = 迁入更早的文件
+
+macos.folders.cantread = { $count ->
+   *[other] 无法读取 { $count } 个文件。
+}
+
+macos.folders.checkingfolder = 正在检查此文件夹…
+
+macos.folders.chooseatleastone = 至少选择一种要迁入的种类。
+
+macos.folders.choosefolder = 选择文件夹
+
+macos.folders.cloud.confirmbody.icloud = 打开此项后，只会下载内容可能会进来的文件。匹配的内容会进入你的 journal，随后每份下载的副本都会从这台 mac 上移除。你的文件仍留在 iCloud，保持原样。在低电量模式、睡眠，或按流量计费或低数据连接期间，下载会等待。
+
+macos.folders.cloud.confirmbody.storage = 打开此项后，只会下载内容可能会进来的文件。匹配的内容会进入你的 journal，下载的副本会留在这台 mac 上，直到你的存储应用释放它。你的文件仍留在云存储，保持原样。在低电量模式、睡眠，或按流量计费或低数据连接期间，下载会等待。
+
+macos.folders.cloud.confirmsize = 大约 { $size } 待下载。
+
+macos.folders.cloud.confirmtitle.icloud = 从 iCloud 下载？
+
+macos.folders.cloud.confirmtitle.storage = 从云存储下载？
+
+macos.folders.cloud.downloading.icloud = { $count ->
+   *[other] { $count } 个文件要从 iCloud 下载。
+}
+
+macos.folders.cloud.downloading.storage = { $count ->
+   *[other] { $count } 个文件要从云存储下载。
+}
+
+macos.folders.cloud.heading.icloud = iCloud
+
+macos.folders.cloud.heading.storage = 云存储
+
+macos.folders.cloud.hold.lowpower = { $count ->
+   *[other] { $count } 个文件等待下载。低电量模式开启期间已暂停。
+}
+
+macos.folders.cloud.hold.metered = { $count ->
+   *[other] { $count } 个文件等待下载。在按流量计费或低数据连接上已暂停。
+}
+
+macos.folders.cloud.hold.offline = { $count ->
+   *[other] { $count } 个文件等待下载。离线期间已暂停。
+}
+
+macos.folders.cloud.hold.sleeping = { $count ->
+   *[other] { $count } 个文件等待下载。这台 mac 睡眠期间已暂停。
+}
+
+macos.folders.cloud.offnote.icloud = 仅存储在 iCloud 中的文件内容，在你打开此项或在这台 mac 上打开它们之前，无法进来。
+
+macos.folders.cloud.offnote.storage = 仅存储在云存储中的文件内容，在你打开此项或在这台 mac 上打开它们之前，无法进来。
+
+macos.folders.cloud.onnote.icloud = 只会下载内容可能会进来的文件。匹配的内容会进入你的 journal，随后每份下载的副本都会从这台 mac 上移除。
+
+macos.folders.cloud.onnote.storage = 只会下载内容可能会进来的文件。匹配的内容会进入你的 journal，下载的副本会留在这台 mac 上，直到你的存储应用释放它。
+
+macos.folders.cloud.previewoff.icloud = { $count ->
+   *[other] 另有 { $count } 个文件仅在 iCloud（{ $size }）
+}
+
+macos.folders.cloud.previewoff.storage = { $count ->
+   *[other] 另有 { $count } 个文件仅在云存储（{ $size }）
+}
+
+macos.folders.cloud.previewon.icloud = { $count ->
+   *[other] 其中 { $count } 个文件会先从 iCloud 下载（{ $size }）
+}
+
+macos.folders.cloud.previewon.storage = { $count ->
+   *[other] 其中 { $count } 个文件会先从云存储下载（{ $size }）
+}
+
+macos.folders.cloud.toggle.icloud = 从 iCloud 下载
+
+macos.folders.cloud.toggle.storage = 从云存储下载
+
+macos.folders.cloud.waitingoff.icloud = { $count ->
+   *[other] { $count } 个文件仅在 iCloud，因此还无法进来。
+}
+
+macos.folders.cloud.waitingoff.storage = { $count ->
+   *[other] { $count } 个文件仅在云存储，因此还无法进来。
+}
+
+macos.folders.estdays = { $count ->
+   *[other] { $count } 天
+}
+
+macos.folders.estgloss = 5 分钟内有改动的文件共用一段。仅详细信息的文件不消耗思考。
+
+macos.folders.estheading = 你的 journal 里的预估工作量
+
+macos.folders.estoffline = journal 预估在你的 journal 离线时不可用。你仍可以确认，文件会在这台 mac 上等待。
+
+macos.folders.estsegments = { $count ->
+   *[other] 约 { $count } 段
+}
+
+macos.folders.estthoughts = { $count ->
+   *[other] 约 { $count } 个思考
+}
+
+macos.folders.estunpaired = 连接 journal 以查看预估。你仍可以确认，文件会在这台 mac 上等待。
+
+macos.folders.estvalues = { $segments } · { $days } · { $thoughts }
+
+macos.folders.facetheading = 分面（可选）
+
+macos.folders.facethelpactive = 来自此文件夹的新段会进入 { $facet }。
+
+macos.folders.facethelpnone = 选择一个分面，把它加到此文件夹的段中。
+
+macos.folders.facethelpsetup = 此文件夹的每一段都会进入 { $facet }。
+
+macos.folders.facetjournalupdate = 更新你的 journal 以选择分面。
+
+macos.folders.facetnone = 无
+
+macos.folders.facetoffline = 你的 journal 离线时，分面不可用。
+
+macos.folders.facetunpaired = 连接 journal 以选择分面。
+
+macos.folders.fallback = { $count ->
+   *[other] { $count } 个文件的内容无法添加，因此只有它们的详细信息进来了。
+}
+
+macos.folders.finishsetup = 完成 { $folder } 的设置。
+
+macos.folders.icloudnote = 仅存储在 iCloud 或其他云存储应用中的文件会留在原处，除非你为该文件夹打开云端下载，或在这台 mac 上打开它们。
+
+macos.folders.intro = 此项开启时，solstone 应用收下你所选文件夹中的更改，并按 5 分钟一段添加到你的 journal。
+
+macos.folders.journalupdate = 等待 journal 更新。更改在这台 mac 上等待。
+
+macos.folders.kind.documents = 文档
+
+macos.folders.kind.documents.desc = PDF 和较长的文本文档。在 1 小时没有保存之后，修订会进来。
+
+macos.folders.kind.notes = 笔记
+
+macos.folders.kind.notes.desc = Markdown 和文本笔记。更改会在你编辑时进来。
+
+macos.folders.kind.other = 其他文件（仅名称和详细信息）
+
+macos.folders.kind.other.desc = 安装程序、音频、视频和其他文件。进来的只有名称、大小和文件详细信息，绝不包含文件内容。
+
+macos.folders.kind.photos = 照片
+
+macos.folders.kind.photos.desc = 照片和其他图像。
+
+macos.folders.kind.screenshots = 截图
+
+macos.folders.kind.screenshots.desc = 保存在此文件夹中的截图。
+
+macos.folders.kind.transcripts = 转写
+
+macos.folders.kind.transcripts.desc = 字幕和已保存的转写。
+
+macos.folders.kindsgoingforward = 对这些种类的更改此后生效。已经在你的 journal 里的内容会留下。
+
+macos.folders.label = 文件夹
+
+macos.folders.many = { $count ->
+   *[other] { $count } 个文件夹
+}
+
+macos.folders.missing = { $folder } 已不在这台 mac 上。
+
+macos.folders.needattentionmany = { $count ->
+   *[other] { $count } 个文件夹需要处理
+}
+
+macos.folders.norepeat = 已经在你的 journal 里的项不会再次迁入。
+
+macos.folders.nothinguntilconfirm = 在你确认之前，此文件夹不会有任何内容进来。
+
+macos.folders.off = 此文件夹已关闭。已经在你的 journal 里的内容会留下。
+
+macos.folders.oneintro = 此项开启时，solstone 应用收下 { $folder } 中的更改，并按 5 分钟一段添加到你的 journal。
+
+macos.folders.openfolder = 打开 { $folder }
+
+macos.folders.otheroff = 只有你选择的种类会进入你的 journal。如果其中某个文件过大或无法读取，则只有它的名称和详细信息会进来。
+
+macos.folders.otheron = 对于你所选种类之外的文件，包括无法识别的文件类型，只有名称和详细信息会进入你的 journal。你所选种类中过大或无法读取的文件，也会以名称和详细信息的形式进来。
+
+macos.folders.overlapbody = 两处都有的文件可能会两次进入你的 journal。你可以选择另一个文件夹，或仍然使用这个。
+
+macos.folders.overlapchoose = 选择另一个文件夹
+
+macos.folders.overlapfact = 与 { $other } 重叠。
+
+macos.folders.overlapfolder = 你的 { $name } 文件夹
+
+macos.folders.overlapheading = 此文件夹与 { $other } 重叠。
+
+macos.folders.overlapobsidian = 你的 Obsidian 仓库（{ $name }）
+
+macos.folders.overlapoverride = 仍然使用此文件夹
+
+macos.folders.overlapscreenshots = 你的截图文件夹（{ $name }）
+
+macos.folders.pageprogress = 你的 journal 里 { $total } 项中的 { $done } 项
+
+macos.folders.pausedfolder = 你暂停了此文件夹的同步。更改会在这台 mac 上等待，直到你继续。
+
+macos.folders.pausedmac = 更改在这台 mac 上等待。
+
+macos.folders.preview = 预览
+
+macos.folders.previewboth = { $content } · { $meta }
+
+macos.folders.previewcontentonly = { $count ->
+   *[other] { $count } 个含内容的文件（{ $size }）
+}
+
+macos.folders.previewcount = { $count ->
+   *[other] { $count } 项
+}
+
+macos.folders.previewfailed = 无法读取此文件夹来计数其中的内容。
+
+macos.folders.previewmetaonly = { $count ->
+   *[other] { $count } 个其他文件（仅详细信息）
+}
+
+macos.folders.previewspan = { $count ->
+   *[other] { $count } 项 · { $start } 至 { $end }
+}
+
+macos.folders.previewzero = 已选择 0 个现有项
+
+macos.folders.refused = solstone 应用无法打开此文件夹。选择另一个文件夹。
+
+macos.folders.refusedstorage = 该存储应用不允许 solstone 应用打开此文件夹。选择这台 mac 上的文件夹。
+
+macos.folders.remove = 移除文件夹
+
+macos.folders.removebody = 此文件夹不会再有内容进入你的 journal。已经在你的 journal 里的内容会留下，而且 { $folder } 里不会有任何改动。
+
+macos.folders.removeheading = 从 solstone 应用移除 { $folder }？
+
+macos.folders.scopenote = 包括子文件夹。未完成的下载会等待，直到完成；隐藏文件会被跳过。
+
+macos.folders.split = { $on } 个已开启 · { $paused } 个已暂停
+
+macos.folders.stays = 如果你从文件夹中删除文件、暂停或关闭此项，已经在你的 journal 里的内容会留下。
+
+macos.folders.tileprogress = { $folder } · { $done } / { $total } 在你的 journal 里
+
+macos.folders.two = { $first }、{ $second }
+
+macos.folders.unpaired = 更改会在这台 mac 上等待，直到你连接 journal。
+
+macos.folders.unreadable = 无法读取 { $folder }。
+
+macos.folders.waiting = { $count } 项等待同步
+
+macos.folders.waitingfolder = { $folder } · { $count } 项等待同步
+
+macos.folders.whatcomesin = 会进来的内容
+
+macos.importlogic.yourjournalcouldntacceptthis = 你的 journal 无法接受这项。
+
+macos.info.cfbundledisplayname = solstone
+
+macos.info.cfbundlename = solstone
+
+macos.info.nshumanreadablecopyright.mark = © 2026 { $company }。保留所有权利。
+
+macos.info.nslocalnetworkusagedescription = solstone 应用收下你分享给它的内容，全部进入你的 journal。
+
+macos.info.nsmicrophoneusagedescription = solstone 应用收下你分享给它的内容，全部进入你的 journal。
+
+macos.info.nsscreencaptureusagedescription = solstone 应用收下你分享给它的内容，全部进入你的 journal。
+
+macos.info.nssystemaudiorecordingusagedescription = solstone 应用收下你分享给它的内容，全部进入你的 journal。
+
+macos.journalimporthost.allfiles = 所有文件
+
+macos.journalimporthost.filetypefilter = 文件类型
+
+macos.journallocalhttpclient.noanswer = 没有应答:{ $slot0 }{ $value0 }
+
+macos.journallocalhttpclient.status = 状态{ $slot0 }{ $value0 }:{ $slot1 }{ $value1 }
+
+macos.journallocalhttpclient.theanswerheldno = 应答里没有可用的链接
+
+macos.journalmarkgeneric.mark = 标记
+
+macos.journalmarkgeneric.not = 未
+
+macos.journalmarkgeneric.presented = 出示
+
+macos.journalmarkgeneric.unavailable = 不可用
+
+macos.journalmarkgeneric.your = 你的
+
+macos.journalmarkgeneric.yourjournalmarknotreadyet = 你的 journal，标记尚未读取
+
+macos.journalmarkgeneric.yourjournalnotsetupyet = 你的 journal，还没设置好
+
+macos.journalmarkgeneric.yourjournalsmarkunavailablerightnow = 你的 journal 的标记，目前不可用
+
+macos.journalupdatedestinationview.openingjournal = 正在打开 journal…
+
+macos.journalupdatedestinationview.openjournalapp = 打开 journal 应用
+
+macos.list.andpair = { $first } 和 { $last }
+
+macos.list.orpair = { $first } 或 { $last }
+
+macos.localaccess.noreason = 未给出原因
+
+macos.logs.previewsubset = 正在显示 { $total } 条中最新的 { $shown } 条。保存会写入全部。
+
+macos.menu.quitsolstone = 退出 solstone
+
+macos.menu.yourjournalneedsanewlink = 你的 journal 需要新链接 →
+
+macos.migration.checkingforthejournalapp = 正在查找 journal 应用
+
+macos.migration.checkingthejournalapp = 正在检查 journal 应用
+
+macos.migration.checkingthesavedjournalkey = 正在检查已保存的 journal 密钥
+
+macos.migration.couldntfindapplicationssolstonedidnot = 无法找到 /Applications。solstone 没有更改你的 journal 链接。
+
+macos.migration.gettingjournalready = 正在准备 journal
+
+macos.migration.gettingthejournalapp = 正在获取 journal 应用
+
+macos.migration.installingthejournalapp = 正在安装 journal 应用
+
+macos.migration.journaldidntfinishsetupintime = journal 未能及时完成首次设置。solstone 没有更改你的 journal 链接。
+
+macos.migration.journalhandoffcouldntfinishsolstonedid = journal 交接未能完成。solstone 没有更改你的 journal 链接。
+
+macos.migration.journalhandoffstoppedsolstonedidnotchange = journal 交接已停止。solstone 没有更改你的 journal 链接。
+
+macos.migration.journalisstillopenquitjournaland = journal 还开着。退出 journal，然后重试。
+
+macos.migration.linkingsolstonetothejournalapp = 正在把 solstone 连接到 journal 应用
+
+macos.migration.openingjournal = 正在打开 journal
+
+macos.migration.preparingyourjournal = 正在准备你的 journal
+
+macos.migration.readytomoveyourjournalintoits = 可以把你的 journal 迁入它自己的应用了
+
+macos.migration.sendingkeptsegmentstoyourjournal = 正在把留着的段发送到你的 journal
+
+macos.migration.solstonecouldntfindyourjournalfolder = solstone 无法找到你的 journal 文件夹。打开设置，再次选择你的 journal。
+
+macos.migration.thejournalappisntavailableyet = journal 应用还不可用。solstone 正在这台 mac 上妥善留着全部内容。
+
+macos.migration.thisjournaldidntacceptsolstones = 这个 journal 没有接受 solstone 已保存的密钥。solstone 没有更改你的链接。
+
+macos.migration.waitingforjournaltofinishsetup = 正在等待 journal 完成首次设置
+
+macos.migration.yourjournalappisready = 你的 journal 应用已就绪
+
+macos.pairingcoordinator.couldntreachyourjournalatmakesureitsrunningth = 在{ $slot0 }{ $value0 }连不上你的 journal。确认它正在运行，然后重试。
+
+macos.pairingcoordinator.couldntreachyourjournalmakesureitsrunningthen = 连不上你的 journal。确认它正在运行，然后重试。
+
+macos.pairingcoordinator.localnetworkaccessisoff = solstone 应用的本地网络访问已关闭，因此连不上你的 journal。在系统设置 › 隐私与安全性 › 本地网络中打开 solstone，然后重试。
+
+macos.pairingcoordinator.losttheconnectiontoyourjournalbeforeitanswere = 在你的 journal 应答之前，连接就断了。重试。
+
+macos.pairingcoordinator.pairingcouldntreachyourjournalcheckyourconnec = 配对连不上你的 journal。检查你的连接，然后重试。
+
+macos.pairingcoordinator.pairingcouldntstartonthismactryagain = 配对未能在这台 mac 上开始。重试。
+
+macos.pairingcoordinator.pairinglinkaddresstypeisunsupported = 配对链接的地址类型不受支持:{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkcontainsaninvalidcharacter = 配对链接包含无效字符:{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkcontainsinvalidencodeddata = 配对链接包含无效的编码数据
+
+macos.pairingcoordinator.pairinglinkdatalengthisinvalidbytes = 配对链接的数据长度无效:{ $slot0 }{ $value0 }{ $slot1 }字节
+
+macos.pairingcoordinator.pairinglinkfingerprinttypeisunsupported = 配对链接的指纹类型不受支持:{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkismissingitscode = 配对链接缺少配对码
+
+macos.pairingcoordinator.pairinglinkmustusegosolstoneapp = 配对链接必须使用 go.solstone.app
+
+macos.pairingcoordinator.pairinglinkmustusegosolstoneappgot = 配对链接必须使用 go.solstone.app，得到{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkmustusehttps = 配对链接必须使用 https
+
+macos.pairingcoordinator.pairinglinkmustusehttpsgot = 配对链接必须使用 https，得到{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkpathmustbepgot = 配对链接的路径必须是 /p，得到{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkrelayoriginisinvalid = 配对链接的中继来源无效
+
+macos.pairingcoordinator.pairinglinkversionisunsupported = 配对链接的版本不受支持:{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = 此链接属于另一个 journal。从你想要的 journal 获取新链接。
+
+macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = 这个可配对的时间已结束或已过期。从你的 journal 的网络应用获取新链接，然后重试。
+
+macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = 你的 journal 没有接受这个配对链接。从它的网络应用获取新链接，然后重试。
+
+macos.pause.deckhours = { $count ->
+   *[other] 已暂停，还剩 { $count } 小时
+}
+
+macos.pause.deckhoursminutes = { $count ->
+   *[other] 已暂停，还剩 { $count } 小时 { $minutes } 分钟
+}
+
+macos.pause.menuhours = 已暂停，还剩 { $hours } 小时
+
+macos.pause.menuhoursminutes = 已暂停，还剩 { $hours } 小时 { $minutes } 分钟
+
+macos.pause.menuminutes = 已暂停，还剩 { $minutes } 分钟
+
+macos.pause.menuseconds = 已暂停，还剩 { $seconds } 秒
+
+macos.pausemanager.hrs = { $value0 }{ $slot0 }小时
+
+macos.pausemanager.hrsmins = { $value0 }{ $slot0 }小时{ $slot1 }{ $value1 }{ $slot2 }分钟
+
+macos.pausemanager.mins.plural = { $count ->
+   *[other] { $count } 分钟
+}
+
+macos.pausemanager.n1hr = 1 小时
+
+macos.pausemanager.secs = { $value0 }{ $slot0 }秒
+
+macos.screenshot.accesstoyourfolder = solstone 应用对你的 { $name } 文件夹的访问已关闭。
+
+macos.screenshot.allofit = 全部
+
+macos.screenshot.allow = 允许
+
+macos.screenshot.ascreenshotalreadyin = 如果从文件夹中删除它，已在你的 journal 里的截图仍会留下。
+
+macos.screenshot.ascreenshotcopiedto = 复制到剪贴板的截图没有保存，因此不会进来。
+
+macos.screenshot.checking = 正在检查…
+
+macos.screenshot.chooseafolder = 选择文件夹…
+
+macos.screenshot.choosehowfarback = 选择从多久以前开始，然后把它们迁入。
+
+macos.screenshot.couldntcountyour = 无法统计你的截图。
+
+macos.screenshot.folder = 文件夹
+
+macos.screenshot.from = 从 { $line }
+
+macos.screenshot.frombeforetoday = 今天之前
+
+macos.screenshot.lastchecked = 上次检查
+
+macos.screenshot.moreaboutthis = 更多说明
+
+macos.screenshot.nothingfrombeforetoday = 今天之前没有内容
+
+macos.screenshot.ofinyourjournal = 你的 journal 里 { $done }/{ $total }
+
+macos.screenshot.ofscreenshotsinyour = 你的 journal 里有 { $done }/{ $total } 张截图
+
+macos.screenshot.onlywhatthesolstone = 只有 solstone 应用能判断为截图的内容才会进来。
+
+macos.screenshot.opensystemsettings = 打开系统设置
+
+macos.screenshot.otherfilesinstay = { $name } 里的其他文件留在原处。
+
+macos.screenshot.otherfilesonyour = 你的 { $name } 上的其他文件留在原处。
+
+macos.screenshot.screenshots2 = 截图
+
+macos.screenshot.screenshotsalreadyinyour = 已在你的 journal 里的截图不会再次迁入。
+
+macos.screenshot.screenshotsnowsaveto = 截图现在保存到 { $name }。solstone 应用需要访问该文件夹。
+
+macos.screenshot.screenshotsonthismac = 这台 mac 上的截图保存到你的 { $name }。solstone 应用需要访问该文件夹。
+
+macos.screenshot.screenshotsyoutakewhile = 暂停时你截取的截图不会进来。
+
+macos.screenshot.startfromtoday = 从今天开始
+
+macos.screenshot.thelast30days = 过去 30 天
+
+macos.screenshot.thelast6months = 过去 6 个月
+
+macos.screenshot.thelastyear = 过去一年
+
+macos.screenshot.waitingforajournal = 正在等待 journal 更新。你的截图在这台 mac 上等待。
+
+macos.screenshot.waitingtogoto = 等待进入你的 journal
+
+macos.screenshot.whatsalreadyin = 当你暂停或关闭此项时，已在你的 journal 里的内容会留下。
+
+macos.screenshot.whilethisison = 此项开启时，solstone 应用收下你在这台 mac 上截取的截图，你的 journal 按你截取的那一分钟留着每一张。
+
+macos.screenshot.youllseehow = 在任何截图进来之前，你会看到有多少张截图。
+
+macos.screenshotcopy.screenshots.plural = { $count ->
+   *[other] { $display } 张截图
+}
+
+macos.screenshots.bringin = { $count ->
+   *[other] 迁入 { $count } 张截图
+}
+
+macos.screenshots.cannotbring = { $count ->
+   *[other] { $count } 张截图无法进来，因此留在文件夹里。
+}
+
+macos.screenshots.cannotread = { $count ->
+   *[other] 无法读取 { $count } 张截图。
+}
+
+macos.settings.activity = 屏幕活动
+
+macos.settings.activityfollowsyourexclusionsitcontinueswhile = 屏幕活动会按照你的排除项。在屏幕和音频为受保护的视频让路时，它会继续。标题并不表示你看过或读过它。
+
+macos.settings.address = 地址
+
+macos.settings.addressesincludethesiteandpathwithout = 地址包含网站和路径，不含查询字符串或片段。
+
+macos.settings.advanced = 高级
+
+macos.settings.agentinstructions = 智能体指令
+
+macos.settings.alreadyallowedreopensolstone = 已经允许了？重新打开 solstone
+
+macos.settings.alreadypaired = 已经配对 ✓
+
+macos.settings.alsochecksafarichromeedgeandbrave = 也检查 Safari、Chrome、Edge 和 Brave
+
+macos.settings.audioprocessing = 音频处理
+
+macos.settings.bankcom = bank.com
+
+macos.settings.boostmicrophoneinputlevelchangestakeeffect = 提升麦克风输入电平。更改会立即生效。
+
+macos.settings.browseraddresses = 浏览器地址
+
+macos.settings.browseraddressesareunavailable = 浏览器地址不可用
+
+macos.settings.checkedonfirefox157settoenglish = 已在设置为英语的 Firefox 157 上检查过；浏览器更新或另一种语言可能会改变标题，那时那里的隐私窗口可能会送到你的 journal。网页可以按 Firefox 标记隐私窗口的方式结束自己的标题，那时显示它的普通 Firefox 窗口也会被排除。Safari、Chrome、Edge 和 Brave 不会在该标题里显示隐私模式；下面的选项用另一种方式检查它们。其他浏览器不会被匹配，因此它们的隐私窗口会送到你的 journal。要把某个浏览器的每个窗口都排除在你的 journal 之外，把该浏览器加到上面的排除应用里。
+
+macos.settings.chooseanopenapp = 选择已打开的应用…
+
+macos.settings.connect = 连接
+
+macos.settings.currentlyopenapps = 当前打开的应用
+
+macos.settings.currentlyusing = 正在使用
+
+macos.settings.debug = 调试
+
+macos.settings.details = 详细信息
+
+macos.settings.disconnect = 断开连接
+
+macos.settings.disconnected = 已断开连接
+
+macos.settings.disconnectthismacfromyourjournalkeeps = 断开这台 mac 与 { $value } 的连接？你的 journal 会留着全部内容。你可以随时再次配对。
+
+macos.settings.foundyourjournalonthismac = 已在这台 mac 上找到你的 journal
+
+macos.settings.gain = 增益
+
+macos.settings.general = 通用
+
+macos.settings.grantaccesstoseeopenapps = 授予访问权限以查看已打开的应用
+
+macos.settings.hidewindowswhosetitlecontainsthesekeywords = 隐藏标题包含这些关键词的窗口。
+
+macos.settings.httpslinksolstoneapp = { $url }
+
+macos.settings.iconstates = 图标状态
+
+macos.settings.ifitconnectsagainitcomesback = 如果它再次连接，会恢复为默认设置。要让它保持关闭，改为关闭它。
+
+macos.settings.ifsolstoneisoninsystemsettings = 如果 solstone 在系统设置中已开启，而重新打开没有帮助，用减号按钮把 solstone 从该列表移除，然后把此选项关闭再打开。
+
+macos.settings.keepactivityonwhilepaused = 暂停时保持屏幕活动开启
+
+macos.settings.keepconfirmedsegmentsfordebugging = 为调试留着已确认的段
+
+macos.settings.keepprivatewindowsoutofyourjournal = 把隐私窗口排除在你的 journal 之外: 设置为英语的 Firefox
+
+macos.settings.keepssolstonerunninglocallybutstopssending = 让 solstone 在本机继续运行，但停止向你的 journal 发送
+
+macos.settings.keptonthismac = 留在这台 mac 上
+
+macos.settings.key = 密钥
+
+macos.settings.leaveout = 排除
+
+macos.settings.localaddressnameportorhttps = 本机地址、name:port，或 https://...
+
+macos.settings.lookingforyourjournalonthismac = 正在这台 mac 上查找你的 journal
+
+macos.settings.macosisblockingtheseyoucanturn = macOS 正在阻止这些。你可以随时重新打开它们。
+
+macos.settings.mb = { $used } MB
+
+macos.settings.mb2 = { $storageusedmb } MB
+
+macos.settings.microphonegain = 麦克风增益
+
+macos.settings.microphonepriority = 麦克风优先级
+
+macos.settings.mubi = mubi
+
+macos.settings.n1minutesegments = 1 分钟的段
+
+macos.settings.needahandreach = 需要帮忙吗？联系我们。我们很乐意帮忙。
+
+macos.settings.noappsexcluded = 没有排除任何应用
+
+macos.settings.nopatternsadded = 未添加模式
+
+macos.settings.notconfigured = 未配置
+
+macos.settings.nothingavailablerightnow = 现在没有可用的
+
+macos.settings.nothingmovedyourjournalwasalwayshere = 什么都没有移动。你的 journal 一直在这里。你凭它的标记认出它。
+
+macos.settings.notifications = 通知
+
+macos.settings.notificationsareturnedoffforsolstone = solstone 的通知已关闭
+
+macos.settings.nowebsitesleftout = 没有排除任何网站
+
+macos.settings.onsolstonecanreadthesebrowserswindow = 已开启: solstone 可以读取这些浏览器的窗口标题，因此它们的隐私窗口会被排除在你的 journal 之外。
+
+macos.settings.openinfinder = 在 Finder 中打开
+
+macos.settings.opennotificationsettings = 打开通知设置
+
+macos.settings.opensystemsettings = 打开系统设置
+
+macos.settings.paired = 已配对 ✓
+
+macos.settings.pairing = 配对
+
+macos.settings.pairinglink = 配对链接
+
+macos.settings.pairtoajournalonanotherdevice = 配对到另一台设备上的 journal
+
+macos.settings.pairtoanotherjournal = 配对到另一个 journal
+
+macos.settings.pastekeyfromyourjournal = 粘贴来自你的 journal 的密钥
+
+macos.settings.pausesync = 暂停同步
+
+macos.settings.preservedsegments = 已保留的段
+
+macos.settings.privatebrowsing = 隐私浏览
+
+macos.settings.protectedvideo = 受保护的视频
+
+macos.settings.readsthewindowtitleandmatchesprivate = 读取窗口标题，并匹配设置为英语的 Firefox 中的隐私窗口。Safari、Chrome、Edge 和 Brave 不会在该标题里显示隐私模式；下面的选项用另一种方式检查它们。其他浏览器不会被匹配，因此它们的隐私窗口会送到你的 journal。要把某个浏览器的每个窗口都排除在你的 journal 之外，把该浏览器加到排除的应用里。
+
+macos.settings.recheckalldaysincludingpreviouslysynced = 重新检查每一天，包括先前已同步的那些
+
+macos.settings.redditfacebooketc = reddit、facebook 等
+
+macos.settings.removeapp = 移除应用
+
+macos.settings.removepattern = 移除模式
+
+macos.settings.resyncall = 全部重新同步
+
+macos.settings.safari = Safari
+
+macos.settings.segmentsarekeptonthismacuntil = 段会留在这台 mac 上，直到你的 journal 回来
+
+macos.settings.setupguidesolstoneappinstall = 设置指南: solstone.app/install
+
+macos.settings.setupthepaidplan = 设置付费方案 ↗
+
+macos.settings.silencesbackgroundmusicwhennobodystalking = 没有人说话时会静音背景音乐
+
+macos.settings.stopleavingout = 停止排除
+
+macos.settings.storagefolder = 存储文件夹
+
+macos.settings.storagesettings = 存储设置 →
+
+macos.settings.strongerboostcanpickupmorebackground = 更强的提升会在安静的房间里拾取更多背景噪声。
+
+macos.settings.supportsolstoneapp = support@solstone.app
+
+macos.settings.switch = 切换
+
+macos.settings.switched = 已切换 ✓
+
+macos.settings.sync = 同步
+
+macos.settings.systemsettings = 系统设置
+
+macos.settings.systemsettingsnotificationssolstone = 系统设置 → 通知 → solstone
+
+macos.settings.testconnection = 测试连接
+
+macos.settings.theirprivatewindowsreachyourjournal = 它们的隐私窗口会送到你的 journal。
+
+macos.settings.thisissolstoneformacosthesolstone = 这是用于 macos 的 solstone。{ $ws }solstone 应用收下你分享给它的内容，全部进入你的 journal。{ $ws }安装位置: { $value }{ $ws }文件: { $path }{ $ws }日志: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }你的 journal 的地址: { $value3 }{ $ws2 }如果接收没有在运行，检查设置 → 权限。{ $ws }如果没有在同步，检查设置 → journal。{ $ws }来源: { $url }
+
+macos.settings.thislinkisforadifferentjournal = 此链接属于另一个 journal。切换到它？
+
+macos.settings.thisreadsthewindowtitleandkeeps = 这会读取窗口标题，并把 Firefox 的隐私窗口排除在你的 journal 之外。在检查的短时间里，新的 Firefox 窗口会被排除在你的 journal 之外。
+
+macos.settings.titlepatterns = 标题模式
+
+macos.settings.turnonbanners = 打开横幅
+
+macos.settings.unsyncedsegmentsareneverdeleted = 未同步的段从不被删除。
+
+macos.settings.use1minutesegmentsinsteadof5 = 测试时用 1 分钟的段代替 5 分钟的
+
+macos.settings.viewstatus = 查看状态 →
+
+macos.settings.wantsolstonesnotestoshowup = 要让 solstone 的笔记以横幅和声音出现吗？
+
+macos.settings.websitesyouleaveout = 你排除的网站
+
+macos.settings.whenonsegmentsyourjournalhasconfirmed = 开启时，你的 journal 已确认的段会移到这台 mac 上的单独文件夹，而不是被移除。它们会不断累积，直到你自己删除。
+
+macos.settings.where = 哪里
+
+macos.settings.windowsfromtheseappsarealwaysexcluded = 这些应用的窗口始终被排除。
+
+macos.settings.windowtitlesareunavailable = 窗口标题不可用
+
+macos.settings.workingwithacodingagenthandit = 正在和编程智能体协作？把这个上下文交给它。
+
+macos.settings.x = { $value }x
+
+macos.settings.youcanrevieworrevoketheseanytime = 你可以随时检查或撤销这些，在
+
+macos.settings.yourjournalisgettingitsownapp = 你的 journal 正在获得自己的应用
+
+macos.settings.yourmemoriesaresentonlytoyour = 你的记忆只发送到你配置的 journal。没有别的，也不发往别处。
+
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = 你暂停时，以及屏幕和电脑声音关闭时，屏幕活动仍会继续。
+
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = 把应用名称、窗口标题和活跃或空闲时间添加到你的 journal，并在你允许{ $slot0 }{ $value0 }时添加浏览器地址。它随屏幕和电脑声音一起启动和暂停。
+
+macos.settingsview.allowforactivity = 允许{ $slot0 }{ $value0 }{ $slot1 }用于屏幕活动
+
+macos.settingsview.appname = 应用名称
+
+macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = 输入的名称只有与应用名称完全一致时才有效，如同“当前打开的应用”下显示的那样。
+
+macos.settingsview.calculating = 正在计算
+
+macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = 已在设置为英语的 Safari 27、Chrome 154、Edge 154 和 Brave 1.96 上检查过；浏览器更新或另一种语言可能会改变标题，那时那里的隐私窗口可能会送到你的 journal。这些浏览器的新窗口在检查的短时间里会被排除在你的 journal 之外。关闭此项会停止读取；要一并移除访问权限，在系统设置的隐私与安全性下，于{ $slot0 }{ $value0 }中关闭 solstone。
+
+macos.settingsview.disablemicrophone = 停用麦克风
+
+macos.settingsview.pausescreenandaudiowhileprotectedvideoisonscr = 受保护的视频在屏幕上时暂停屏幕和音频
+
+macos.settingsview.pausesscreenandaudiowhilesupportedstreamingvi = 在受支持的流媒体视频应用或网站可见时会暂停屏幕和音频，这样视频不会变黑。一条含有服务和窗口标题的短笔记会进入你的 journal。
+
+macos.settingsview.silencemusicincomputersound = 静音电脑声音中的音乐
+
+macos.settingsview.silencesportionsofcomputersoundwheremusicisde = 会把电脑声音中检测到音乐但没有语音的部分静音。
+
+macos.settingsview.thisneedssolstoneusesittoreadthewindowtitlest = 这需要{ $slot0 }{ $value0 }。solstone 用它读取这些浏览器提供给辅助功能工具的窗口标题，并检查访问是否有效。允许它也会让屏幕活动把浏览器地址添加到你的 journal，除非你在屏幕活动下关闭该项。打开此项会请求它。
+
+macos.settingsview.turningthisonasksforsolstoneusesittoreadthese = 打开此项会请求{ $slot0 }{ $value0 }。solstone 用它读取这些浏览器的窗口标题，并检查访问是否有效。允许它也会让屏幕活动把浏览器地址添加到你的 journal，除非你在屏幕活动下关闭该项。
+
+macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks = 正在等待{ $slot0 }{ $value0 }。在系统设置中允许 solstone；它会索取这台 mac 的密码。在此之前，Safari、Chrome、Edge 和 Brave 中的隐私窗口会送到你的 journal。
+
+macos.setup.downloadfailed = 下载失败。
+
+macos.setup.downloadprogressisntavailable = 下载进度不可用。
+
+macos.setup.localthinking = 本机思考
+
+macos.setup.n15minutes = 15 分钟
+
+macos.setup.n1hour = 1 小时
+
+macos.setup.n30minutes = 30 分钟
+
+macos.setup.notstarted = 未开始
+
+macos.setup.of = { $done }/{ $totalstr }
+
+macos.setup.orpairtoajournalonanother = 或配对到另一台设备上的 journal
+
+macos.setup.pairinglinkplaceholder = 粘贴配对链接
+
+macos.setup.speechrecognition = 语音识别
+
+macos.setup.thesolstoneappisalreadyconnectedto = solstone 应用已经连接到一个 journal。
+
+macos.setup.thesolstoneappisalreadyfinishinganother = solstone 应用正在完成另一个首次设置。
+
+macos.setup.untiliresume = 直到我继续
+
+macos.setupdownloadfooter.cancelled = 已取消
+
+macos.setupdownloadfooter.downloading = 正在下载…
+
+macos.setupdownloadfooter.ready = 就绪
+
+macos.setupdownloadpresentation.cancelled = 已取消
+
+macos.setupscreenframe.screen = 屏幕
+
+macos.shared.sa12 = { $count ->
+   *[other] 来自其他 { $count } 台设备
+}
+
+macos.shared.sa3 = { $device } · { $state } · { $relative }
+
+macos.shared.sa3state = { $device } · { $state }
+
+macos.shared.sa3time = { $device } · { $relative }
+
+macos.shared.sa4 = { $detail } · { $state } · { $relative }
+
+macos.shared.sa4state = { $detail } · { $state }
+
+macos.shared.sa4statetime = { $state } · { $relative }
+
+macos.shared.sa4time = { $detail } · { $relative }
+
+macos.shared.sa5 = 也在
+
+macos.shortcut.key = 键 { $code }
+
+macos.shortcut.space = 空格
+
+macos.solstonecaptureapp.settings = 设置…
+
+macos.solstonelogsubsystem.anotherpartofsolstone = solstone 的另一部分
+
+macos.solstonelogsubsystem.thehelperthatkeepsthemrunning = 让它们保持运行的辅助程序
+
+macos.solstonelogsubsystem.theprivatenetwork = 专用网络
+
+macos.source.hours = { $count ->
+   *[other] { $display } 小时
+}
+
+macos.sources.statuson = 已开启 · { $sources }
+
+macos.sources.statuspaused = 已暂停 · { $sources }
+
+macos.status.deliveredempty = 最近添加到你的 journal { $relative } · 没有等待项
+
+macos.status.deliveredwaiting = 最近添加到你的 journal { $relative } · { $waiting } 项等待中
+
+macos.status.footerattention = { $count ->
+   *[other] 全部留在这台 mac 上 · 权限需要处理 · { $count } 个麦克风
+}
+
+macos.status.footergranted = { $count ->
+   *[other] 全部留在这台 mac 上 · 权限已授予 · { $count } 个麦克风
+}
+
+macos.status.neverempty = 还没有添加 · 没有等待项
+
+macos.status.neverwaiting = 还没有添加 · { $waiting } 项等待中
+
+macos.status.relinkwaiting = { $count ->
+   *[other] { $count } 段在这台 mac 上等待。在 journal 设置中重新关联，以继续同步。
+}
+
+macos.statushealthsummary.morewaiting = 还有{ $slot0 }{ $value0 } 项在等待
+
+macos.statushealthsummary.nothingislostsyncresumeswhenitsback = 没有丢失 · 它回来后会继续同步
+
+macos.statushealthsummary.nothingisreachingyourjournalyet = 还没有内容送到你的 journal
+
+macos.statushealthsummary.paused = 已暂停 ·{ $slot0 }{ $value0 }
+
+macos.statushealthsummary.retryingthelastupload = 正在重试上一次上传
+
+macos.statushealthsummary.segmentwaiting.plural = { $count ->
+   *[other] { $count } 段等待中
+}
+
+macos.statushealthsummary.segmentwaitinghere.plural = { $count ->
+   *[other] { $count } 段在这里等待
+}
+
+macos.statushealthsummary.segmentwaitingherekeptonthismacuntilyourjourn.plural = { $count ->
+   *[other] { $count } 段在这里等待 · 留在这台 mac 上，直到你的 journal 能读取那一天
+}
+
+macos.statushealthsummary.segmentwaitingherenothingislostsyncresumeswhe.plural = { $count ->
+   *[other] { $count } 段在这里等待 · 没有丢失，它回来后会继续同步
+}
+
+macos.statushealthsummary.syncedto = 已同步到{ $slot0 }{ $value0 }
+
+macos.statushealthsummary.syncresumesonceyourjournalcanreadthatday = 一旦你的 journal 能读取那一天，同步就会继续
+
+macos.statushealthsummary.syncresumeswhenthejournalconnectionisready = journal 连接就绪后，同步会继续
+
+macos.statushealthsummary.yourjournalisfine = 你的 journal 一切正常
+
+macos.storage.nextsave = 下次保存在 { $minutes }:{ $seconds } 后
+
+macos.terminal.heldsegments = { $count ->
+   *[other] { $count } 段较早的内容未能送出，仍留在这台 mac 上
+}
+
+macos.terminalcontinuityplan.status = 状态{ $slot0 }{ $value0 }
+
+macos.terminaltakeover.journalunreachable = 连不上 journal
+
+macos.ui.accessibility = 辅助功能
+
+macos.ui.addresses = 地址
+
+macos.ui.addthesolstoneextension = 在这台 mac 的浏览器里添加 solstone 扩展。你分享的内容会进入你的 journal。
+
+macos.ui.always = 始终
+
+macos.ui.browsers = 浏览器
+
+macos.ui.cantbesent.native.plural = { $count ->
+   *[other] { $count } 段无法发送
+}
+
+macos.ui.checking = 正在检查
+
+macos.ui.choose = 选择
+
+macos.ui.chooseyourobsidianvault = 选择你的 Obsidian 仓库
+
+macos.ui.claimednotverified = 已认领，未验证
+
+macos.ui.clear = 清除
+
+macos.ui.configured = 已配置
+
+macos.ui.connecting = 正在连接
+
+macos.ui.couldntopenyour = 无法在浏览器中打开你的 journal。重试。
+
+macos.ui.devicecontrolanddata = 设备控制和数据访问
+
+macos.ui.diagnostics = 诊断
+
+macos.ui.discarded = 已丢弃
+
+macos.ui.error = 错误
+
+macos.ui.finish = 完成
+
+macos.ui.fromanotherdevice = 来自另一台设备
+
+macos.ui.granted = 已授予
+
+macos.ui.howthisworks = 如何运作
+
+macos.ui.installed = 已安装
+
+macos.ui.lastupdated = ，最近更新 { $value }
+
+macos.ui.linked = 已关联
+
+macos.ui.macoshasofffor = macOS 已关闭 solstone 的{ $value }。
+
+macos.ui.moveit = 迁入
+
+macos.ui.movesolstonefortmux = 把 solstone for tmux 迁入？
+
+macos.ui.movingsolstonefortmux = 正在迁入 solstone for tmux
+
+macos.ui.newterminalhistoryfrom = 从这里起是新的终端历史，你的 journal 里已有的内容会留着（{ $reason }）
+
+macos.ui.noidentitypresented = 未出示身份
+
+macos.ui.notchanged = 未更改
+
+macos.ui.nothingthismachas = 这台 mac 留着的内容没有通过这个链接送到那个 journal。你可能粘贴了错误的链接，或者有地方不对。重试，或联系我们，我们会帮忙。
+
+macos.ui.notonthismac.native = { $value0 }{ $slot0 }项还没在这台 mac 上
+
+macos.ui.obsidian = Obsidian
+
+macos.ui.obsidianison = Obsidian 开 · { $vaultname }
+
+macos.ui.obsidianison2 = Obsidian 已开启
+
+macos.ui.obsidianispausedyour = Obsidian 已暂停。你的笔记在这台 mac 上等待。
+
+macos.ui.obsidianneedsattention = Obsidian 需要处理
+
+macos.ui.ofnotesinyour = { $sent }/{ $found } 条笔记已在你的 journal 里
+
+macos.ui.over4mbnot.native = { $value0 }{ $slot0 }项超过 4 MB，未发送
+
+macos.ui.pairthisappwith = 配对此应用和你的 journal
+
+macos.ui.partofthisvault = 这个仓库有一部分无法读取。仓库的其余部分会继续进入你的 journal。
+
+macos.ui.paused = 已暂停
+
+macos.ui.pausedoreverysource = 已暂停，或所有来源都已关闭
+
+macos.ui.problem = 问题: { $value }
+
+macos.ui.relay = 中继
+
+macos.ui.repair = 修复
+
+macos.ui.repaired = 已修复
+
+macos.ui.screenpausedforwebsites = 已为你排除的网站暂停屏幕
+
+macos.ui.solstonefortmuxis = 这台 mac 上仍安装着 solstone for tmux，因此终端暂时保持关闭。
+
+macos.ui.solstonefortmuxis2 = solstone for tmux 仍在运行。
+
+macos.ui.solstoneisalreadyrunning = solstone 已在运行。在菜单栏里找它。
+
+macos.ui.solstoneistheapp = solstone 是菜单栏中的应用，它在这里没有可以运行的命令。{ $ws }要打开它: open -a solstone{ $ws }若要运行 journal 命令，在 journal 应用的菜单中选择“打开管理员终端”。
+
+macos.ui.somenotescouldnt = 有些笔记未能进入你的 journal。solstone 应用会在下次重启时再试这些笔记。
+
+macos.ui.somethingansweredinsteadof = 应答的不是你的 journal
+
+macos.ui.somethingansweredthismac = 有东西通过中继应答了这台 mac，而它不是这台 mac 所配对的 journal。这不如直接连接那么确定。
+
+macos.ui.somethingansweredthismac2 = 有东西在 { $address } 应答了这台 mac，而它不是这台 mac 所配对的 journal。这可能是另一台现在使用该地址的设备，也可能是你的 journal，如果它的身份已被重置。如果“应答方”下面的标记与你的 journal 现在显示的一致，就重新配对这台 mac。
+
+macos.ui.somethingsolstonefortmux = solstone for tmux 留下的内容无法读取。
+
+macos.ui.starting = 正在启动…
+
+macos.ui.takesinyourtmux = 收下你的 tmux 会话，全部进入你的 journal。需要这台 mac 上有 tmux，并且在任何终端会话中都能用，包括你通过 SSH 进入这台 mac 时。
+
+macos.ui.terminal = 终端
+
+macos.ui.terminalpaused = 终端: 已暂停
+
+macos.ui.terminalrunning = 终端: 正在运行
+
+macos.ui.terminalstoppedbyan = 终端: 因错误已停止，正在重新启动
+
+macos.ui.terminaltmuxisnt = 终端: 未安装 tmux
+
+macos.ui.thatfolderisnt = 那个文件夹不是 Obsidian 仓库，所以没有发送任何内容。
+
+macos.ui.thecheckofyour = 你的 journal 的标记没核对完。这不表示两边的标记不一致。
+
+macos.ui.thejournalrunningon = 这台 mac 上正在运行的 journal 不是你的，所以 solstone 应用不会连接它、打开它或显示它的标记。在共享的 mac 上，它通常是别人的 journal。
+
+macos.ui.therecordofmoving = 迁移 solstone for tmux 的记录无法读取: { $path }。请联系支持，不要删除它。
+
+macos.ui.thesolstoneappcan = solstone 应用无法读取这个仓库。检查文件夹是否还在，以及系统设置里“隐私与安全性”下它的访问权限。
+
+macos.ui.thesolstoneappcouldn = solstone 应用无法读取那个文件夹。在系统设置的“隐私与安全性”中检查它的访问权限。
+
+macos.ui.thesolstoneapptakes = solstone 应用收下这台 mac 上一个仓库里的笔记。它们全部进入你的 journal，之后每一条有变化时也会进入。你的仓库保持原样。
+
+macos.ui.thesolstoneextensionshows = solstone 扩展会在浏览器工具栏中显示同样的图标，对应你从该浏览器分享的内容。
+
+macos.ui.thesolstoneextensionworks = solstone 扩展可用于 Chrome、Edge、Firefox 和 Safari。
+
+macos.ui.thesolstonefortmux = 这台 mac 上的 solstone for tmux 登录项不是 solstone 安装的，所以没有做任何更改。
+
+macos.ui.thisappisnt = 此应用尚未配对，所以在你配对之前，不会有内容进入你的 journal。
+
+macos.ui.thisfoldersname = 这个文件夹的名称无法使用。重命名后再试。
+
+macos.ui.thismovessolstonefor = 这会把 solstone for tmux 迁入这个应用，并且 solstone for tmux 会永久停止。它仍在等待的内容会通过这个应用进入你的 journal，送不出的内容会留在这台 mac 上。
+
+macos.ui.thisneedsattentionplease = 这需要处理：请联系支持
+
+macos.ui.turningthisoffremoves = 关闭此项不会从你的 journal 移除任何内容。
+
+macos.ui.turnoff = 关闭
+
+macos.ui.unknownjournalseenat = 在 { $address } 见到未知 journal
+
+macos.ui.unknownjournalseenthrough = 通过中继见到未知 journal
+
+macos.ui.vaultsonthismac = 这台 mac 上的仓库
+
+macos.ui.viewdetails = 查看详细信息
+
+macos.ui.waiting = 等待: { $answer }
+
+macos.ui.waitingforajournal = 正在等待 journal 更新。你的笔记在这台 mac 上等待。
+
+macos.ui.waitingtosync.native = { $value0 }{ $slot0 }项等待同步
+
+macos.ui.whatanswered = 应答方
+
+macos.ui.yourcurrentpairingstays = 你当前的配对仍在使用。这台 mac 留着的内容没有通过这个链接送到那个 journal。
+
+macos.ui.yourjournalalreadyhas = 你的 journal 已有一个名为 { $vault } 的仓库，{ $from }{ $when }。如果继续，两台设备的更改都会进入你的 journal。
+
+macos.uicopy.allowfirstsosolstonecantellwhichwebsiteawindo = 先允许{ $slot0 }{ $value0 }{ $slot1 }，solstone 才能判断窗口显示的是哪个网站。
+
+macos.uicopy.and = { $value0 }{ $slot0 }和{ $slot1 }{ $value1 }
+
+macos.uicopy.brave = Brave
+
+macos.uicopy.cantfindthesolstoneapp = 找不到 solstone 应用
+
+macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = 已在 Safari、Chrome、Edge 和 Brave 中检查，也在版本 162 起的 Firefox 和 Firefox Beta 中检查。更早版本的 Firefox、Firefox Developer Edition 和 Nightly，基于 Firefox 的浏览器（例如 Zen 或 LibreWolf），其他浏览器，Chrome、Edge 和 Brave 的 beta 版和预览版，以及从 Safari 添加到程序坞的 Web 应用，都不会检查；要排除其中一个，把它加入已排除的应用。当你切换标签页或页面时，solstone 应用会在检查期间暂停收下你的屏幕一小会儿；如果该页面是你排除的，则会暂停几秒。当 Chrome、Edge、Brave 或 Firefox 的窗口并排显示两个页面时，solstone 无法判断它显示哪些网站，所以片刻之后，该浏览器会留在 solstone 应用从你的屏幕收下的内容之外，直到该窗口再次只显示一个页面。Firefox 的主菜单、Firefox 面板、标签页预览、资源库，或它的 AI 聊天机器人边栏打开时，Firefox 也会留在 solstone 应用从你的屏幕收下的内容之外。嵌在另一个网站页面里显示的网站无法识别。在 Chrome、Edge 或 Brave 的侧边面板或边栏中打开的网站，或在 Firefox 扩展的边栏中打开的网站，也同样无法识别。已排除网站的标签页标题仍可能显示在浏览器的标签栏中。最小化的浏览器窗口在程序坞中的图像仍可能显示。窗口标题没有变化的页面，或打开不足半秒的页面，可能会被漏掉；在 Chrome、Edge 或 Brave 中，它的画面可能在你离开后的几秒内仍留在屏幕上，并进入你的 journal。solstone 扩展也使用这份列表：在 Safari 中，它随此应用提供；在其他浏览器中，从版本 0.5.0 起。你在扩展中排除的网站会显示在这里，你在那里取消排除的网站会从这份列表去掉，因此显示它的 Safari、Chrome、Edge、Brave 和 Firefox 窗口会再次进入你的 journal，在屏幕上和活动中都会。扩展版本较旧时，也要在扩展里排除该网站。只要有任何网站被排除，来自 Safari 以及使用 macOS 自带播放器的其他应用的画中画，会留在 solstone 应用从你的屏幕收下的内容之外。来自 Chrome、Edge 或 Brave 的画中画算作该浏览器的一个窗口：当它显示你所排除网站的内容时，该浏览器会留在 solstone 应用从你的屏幕收下的内容之外。Firefox 的画中画打开期间，无论它显示什么，Firefox 都会留在 solstone 应用从你的屏幕收下的内容之外。
+
+macos.uicopy.checkingfor = 正在检查{ $slot0 }{ $value0 }…
+
+macos.uicopy.chrome = Chrome
+
+macos.uicopy.computersound = 电脑声音
+
+macos.uicopy.copythefulllinkfromyourchatandopenitagain = 从你的聊天中复制完整链接，然后重新打开。
+
+macos.uicopy.edge = Edge
+
+macos.uicopy.firefox = Firefox
+
+macos.uicopy.leftoutofscreen = { $value0 }{ $slot0 }已从屏幕排除 →
+
+macos.uicopy.microphonepermissionnotgrantedscreenandcomput = 未授予麦克风权限。屏幕和电脑声音可以各自运行。
+
+macos.uicopy.microphonescreenandcomputersound = 麦克风、屏幕和电脑声音
+
+macos.uicopy.microphoneunavailablescreenandcomputersoundar = 麦克风不可用。屏幕和电脑声音正在运行。
+
+macos.uicopy.notconnectedyet = 尚未连接
+
+macos.uicopy.safariisleftoutofwhatthesolstoneapptakesinfro = Safari 被排除在 solstone 应用从你的屏幕收下的内容之外
+
+macos.uicopy.safarileftoutofscreen = Safari 已从屏幕排除 →
+
+macos.uicopy.screenandaudiocouldntstartcheckpermissionsins = 屏幕和音频无法启动。在设置中检查权限，然后重试。
+
+macos.uicopy.screenandaudiostoppedandcouldntstartagainonth = 屏幕和音频已停止，且无法自行再次启动。
+
+macos.uicopy.screenandcomputersoundunavailablemicrophoneis = 屏幕和电脑声音不可用。麦克风正在运行。
+
+macos.uicopy.solstonecantreadpageaddressesinrightnowsostay = solstone 现在无法读取{ $slot0 }{ $value0 }{ $slot1 }中的页面地址，因此{ $slot2 }{ $value1 }{ $slot3 }会留在它从你的屏幕收下的内容之外，直到可以读取。
+
+macos.uicopy.thingsneedattention.plural = { $count ->
+   *[other] { $count } 项需要处理
+}
+
+macos.uicopy.thisjournallinkisntvalid = 这个 journal 链接无效。
+
+macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = 为了检查，solstone 会读取每个 Safari、Chrome、Edge、Brave 和 Firefox 窗口所显示页面的地址，借助{ $slot0 }{ $value0 }，并与这台 mac 上的这份列表比对。除非你关闭浏览器地址，否则该地址会进入活动。在 Firefox 中读取这些地址会开启 Firefox 自己的辅助功能支持，这会多用一点内存，并保持开启直到你退出 Firefox。
+
+macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = 要排除网站，solstone 需要{ $slot0 }{ $value0 }，才能读取每个 Safari、Chrome、Edge、Brave 和 Firefox 窗口显示的是哪个网站。一旦允许，活动也会把浏览器地址加入你的 journal，但你排除的网站除外。你可以在活动下关闭地址。
+
+macos.uicopy.turnedoffinsafari = 已在 Safari 中关闭
+
+macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = 在获得允许之前，这些网站不会被排除在你的 journal 之外。
+
+macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = 当你排除的某个网站显示在屏幕上的任一 Safari、Chrome、Edge、Brave 或 Firefox 窗口中时（Firefox 从版本 162 起），即使该窗口在其他窗口后面，该浏览器也会留在 solstone 应用从你的屏幕收下的内容之外，并且该网站的标题和地址会留在活动之外。你屏幕的其余部分会继续进入你的 journal。排除 bank.com 也会排除 login.bank.com。
+
+macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = 借助{ $slot0 }{ $value0 }，活动可以把浏览器地址加入你的 journal，并在屏幕录制不可用时加入窗口标题。检查你排除的网站时使用同样的访问权限，无论这项设置是开还是关。
+
+macos.unknownjournalnotice.relink = 重新关联
+
+macos.updatecontroller.theupdatercouldntstart = 更新程序无法启动。
+
+macos.updatecontroller.theupdatesystemcouldntbeprepared = 更新系统未能准备好。
+
+macos.updates.adownloadisalreadyinprogress = 已有下载正在进行
+
+macos.updates.adownloadisfinishingup = 下载正在收尾
+
+macos.updates.aninstallhandoffisalreadyinprogress = 安装交接已在进行
+
+macos.updates.anupdateneedsachoicefirst = 更新需要先做选择
+
+macos.updates.automaticchecksareoffyoucanstill = 自动检查已关闭。你仍可以手动检查。
+
+macos.updates.checkingforupdates = 正在检查更新
+
+macos.updates.chooseupdatesinthejournalapps = 在 journal 应用的边栏中选择更新。
+
+macos.updates.debugreleasenotes130 = ### 新增{ $ws }- 你现在可以完全在你自己的 Apple 芯片 Mac 上运行屏幕分析。在设置中选择本机选项，这项工作在本地运行，这些帧的任何内容都不会送到云提供商。它需要主动开启，目前仅限视觉，并且需要至少有 16 GB 内存的 Mac。第一次打开时会下载一次模型。{ $ws }- 菜单栏现在会在你的 journal 需要处理时告诉你，并打开设置以便重新启动或首次设置。{ $ws }- 你现在可以用自己的 Anthropic 或 OpenAI 账户来运行 solstone，无需另外安装任何东西。在设置中启用该提供商并粘贴你的密钥，solstone 会自行安装它需要的内容。{ $ws2 }### 更改{ $ws }- 时间线视图已重新构建。它适应任何窗口宽度，用指向那一天的链接显示每个条目的来源，并在新的一天汇入时就地刷新。{ $ws }- 很长的待办列表加载得更快。solstone 现在会显示一个聚焦的首屏，并带有“显示更多”控件，而不是一开始就渲染整个列表。{ $ws }- 配对手机更可靠了，菜单中的暂停状态现在显示为“已暂停 - 还剩 8 分钟”，这样在 solstone 继续时，剩余的暂停时间很清楚。{ $ws2 }### 修复{ $ws }- 你的 journal 里以前无法播放的视频和音频现在可以正确播放，对仍然无法播放的少数文件会给出更清楚的消息。{ $ws }- 转写遇到一段密集的语音时，以前可能直接失败；现在它会自行恢复，失败的段会被显示出来，而不是悄无声息地消失。{ $ws }- 页面偶尔会在冷启动时一直停在加载中，暂停和错误状态的菜单栏图标在 1.2.1 中丢失了太阳图案。两者都已解决，同时还有内部稳定性改进。
+
+macos.updates.debugstate = 调试状态
+
+macos.updates.deferredwillcontinueafterjournalsetup = 已延后，会在 journal 首次设置后继续。
+
+macos.updates.deferredwillcontinueafteryourjournalis = 已延后，会在你的 journal 就绪后继续。
+
+macos.updates.downloadcomplete = 下载完成，{ $finalizingsuffix }。
+
+macos.updates.downloaded = 已下载 { $received }。
+
+macos.updates.downloading = 正在下载 { $version }
+
+macos.updates.downloadinganupdateinthebackground = 正在后台下载更新…
+
+macos.updates.downloadinginthebackground = 正在后台下载 { $version }…
+
+macos.updates.enableautomaticchecks = 启用自动检查
+
+macos.updates.finalizing = 正在收尾
+
+macos.updates.finishingupinthebackground = 正在后台收尾 { $version }…
+
+macos.updates.finishingupinthebackground2 = 正在后台收尾…
+
+macos.updates.installandrestart = 安装并重新启动 { $value }
+
+macos.updates.installing = 正在安装 { $version }
+
+macos.updates.ishandingofftotheinstaller = { $value } 正在交给安装程序。
+
+macos.updates.isreadytodownload = { $value } { $version } 可以下载了。
+
+macos.updates.isreadywhenyouare = { $value } { $version } 已准备好，就等你了
+
+macos.updates.itllbeappliedthenexttime = 它会在你下次退出并重新打开 { $value } 时被应用。
+
+macos.updates.journalupdatehelp = journal 更新帮助
+
+macos.updates.lastchecked = 上次检查 { $relative }
+
+macos.updates.lastcheckedcheckfailed = 上次检查 { $relative } · 检查失败
+
+macos.updates.lastcheckednoupdatefound = 上次检查 { $relative } · 未发现更新
+
+macos.updates.lastcheckedversionfound = 上次检查 { $relative } · 已找到版本 { $version }
+
+macos.updates.lastcheckedversionreadytoinstall = 上次检查 { $relative } · 版本 { $version } 可以安装
+
+macos.updates.launcherror = 无法打开这个 journal 的 journal 应用。按照 journal 更新帮助。
+
+macos.updates.launcherror2 = 无法打开 journal 应用。按照 journal 更新帮助。
+
+macos.updates.lookingforthelatestversionnow = 正在查找最新版本。
+
+macos.updates.nousagedataiseversentupdate = 从不发送任何使用数据。更新检查会获取版本列表，然后在后台下载更新本身。
+
+macos.updates.ofdownloaded = 已下载 { $received } / { $total }。
+
+macos.updates.pairedjournal = 已配对 journal { $value }
+
+macos.updates.preparingthedownloadedupdate = 正在准备已下载的更新
+
+macos.updates.readytoinstall = 可以安装 { $version }
+
+macos.updates.readytoinstallv = 可以安装 v{ $version }
+
+macos.updates.restarttoinstall = 重新启动 { $value } 以安装
+
+macos.updates.retrying = 正在重试…
+
+macos.updates.solstoneandyourjournalupdateseparatelytheir = solstone 和你的 journal 分开更新。它们的版本号可以不同。
+
+macos.updates.theupdateisdownloadedandreadywhen = 更新已下载，你随时可以安装。{ $restartexplanation }
+
+macos.updates.theupdateisdownloadedandwillinstall = 更新已下载，会在 { $value } 重新启动时安装。{ $restartexplanation }
+
+macos.updates.thisbuildcantcheckforupdates = 此构建无法自行检查更新。从 { $host } 下载最新版本。
+
+macos.updates.updatechecksarentrunningrightnow = 更新检查现在没有运行
+
+macos.updates.updatesareunavailableinthisbuild = 此构建中更新不可用
+
+macos.updates.updatesunavailable = 更新不可用
+
+macos.updates.updateyourjournalonthecomputerthat = 在运行它的电脑上更新你的 journal。
+
+macos.updates.versionisavailable = 版本 { $version } 可用
+
+macos.updates.waitingfortheupdatertofinish = 正在等待更新程序完成
+
+macos.updates.wecouldntcheckrightnow = 现在无法检查。
+
+macos.updates.wecouldntcheckrightnowversion = 现在无法检查。早些时候找到过版本 { $version }。
+
+macos.updates.willletyouknowwhentheupdate = { $value } 会在更新可以安装时告诉你。
+
+macos.updatescopy.anupdatehasbeenreadyforafewdaysrestarttheappn = 有一个更新已就绪好几天。现在重新启动{ $slot0 }{ $value0 }{ $slot1 }应用以安装，或选择稍后。{ $slot2 }{ $value1 }
+
+macos.updatescopy.deferredupdate = 已延后的更新
+
+macos.updatescopy.deferredupdate2 = 已延后的更新{ $slot0 }{ $value0 }
+
+macos.updatescopy.intakewillpausewhilethesolstoneapprestarts = solstone 应用重启期间，接收会暂停。
+
+macos.updatescopy.iswaitingtoinstall = { $value0 }{ $slot0 }{ $value1 }{ $slot1 }等待安装
+
+macos.updatescopy.later = 稍后
+
+macos.updatescopy.yourjournalwillbeunavailablewhilethejournalap = journal 应用重启期间，你的 journal 将不可用。
+
+macos.updatestabview.unknown = 未知
+
+macos.upload.invalidurl = URL 无效
+
+macos.upload.notconfigured = 未配置
+
+macos.uploadclient.cantreachyourjournalatthisaddresscheckthatits = 在这个地址连不上你的 journal。检查它是否在运行，以及能否连上。
+
+macos.uploadclient.connectiontimedout = 连接超时
+
+macos.uploadclient.couldntpreparefilesforupload = 无法准备要上传的文件
+
+macos.uploadclient.invalidjournalresponse = journal 的响应无效
+
+macos.uploadclient.journalerror = journal 错误（{ $value0 }）
+
+macos.uploadclient.journalnotfound = 未找到 journal
+
+macos.uploadclient.nofilestoupload = 没有要上传的文件
+
+macos.uploadclient.nointernetconnection = 没有互联网连接
+
+macos.uploadclient.uploadexceedsjournallimits = 上传超出 journal 的上限
+
+macos.version.journalunknown = journal 未知
+
+macos.version.lastknown = { $version }（上次已知）
+
+macos.version.unknown = 未知
+
+macos.desktopimportpage.applenotes.button = 从备忘录导入
+
+macos.desktopimportpage.applenotes.checkagain = 再次检查全部笔记
+
+macos.desktopimportpage.applenotes.degraded.plural = { $count ->
+   *[other] { $count } 条笔记被读取为纯文本。
+}
+
+macos.desktopimportpage.applenotes.empty = 备忘录里没有找到笔记。
+
+macos.desktopimportpage.applenotes.heading = 备忘录
+
+macos.desktopimportpage.applenotes.lockedskipped.plural = { $count ->
+   *[other] { $count } 条已锁定的笔记已被排除。
+}
+
+macos.desktopimportpage.applenotes.onlylocked = 在备忘录里只找到了已锁定的笔记。
+
+macos.desktopimportpage.applenotes.opensettings = 打开自动化设置
+
+macos.desktopimportpage.applenotes.packaging = 正在为你的 journal 准备笔记…
+
+macos.desktopimportpage.applenotes.permissiondenied = 在系统设置中允许 solstone 应用读取备忘录，然后重试。
+
+macos.desktopimportpage.applenotes.preparefailed = 无法准备你的备忘录导入。重试。
+
+macos.desktopimportpage.applenotes.readfailed = 无法读取备忘录。在这台 mac 上打开备忘录，然后重试。
+
+macos.desktopimportpage.applenotes.reading = 正在读取备忘录…
+
+macos.desktopimportpage.applenotes.readingcount = 正在读取备忘录（{ $done } / { $total }）…
+
+macos.desktopimportpage.applenotes.subtitle = 把这台 mac 上备忘录中的笔记和内嵌图像带入你的 journal。已锁定的笔记、PDF、勾选标记和音频转写不会进入。
+
+macos.desktopimportpage.applenotes.uptodate = 自上次导入后没有更改。
+
+macos.info.nsappleeventsusagedescription = solstone 应用会在你导入时，从这台 mac 上的备忘录读取你的笔记，全部进入你的 journal。
