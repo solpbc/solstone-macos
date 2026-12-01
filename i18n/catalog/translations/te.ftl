@@ -4,16 +4,6 @@ macos.about.bysolpbc.mark = { $company } ద్వారా
 
 macos.about.copied = కాపీ అయింది
 
-macos.about.displayaged = { $line } · చివరిసారి కనిపించింది { $age }
-
-macos.about.displayappname = solstone macos యాప్
-
-macos.about.displayjournalname = journal
-
-macos.about.displayunknown = { $name }: వెర్షన్ తెలియదు
-
-macos.about.displayversion = { $name } { $version }
-
 macos.about.solstone = solstone
 
 macos.about.solstoneapp = solstone.app
@@ -21,16 +11,6 @@ macos.about.solstoneapp = solstone.app
 macos.about.sourcecodeongithub = github‌లో సోర్స్ కోడ్
 
 macos.aboutpresentation.journalversionunknown = జర్నల్ వెర్షన్ తెలియదు
-
-macos.accessibility.downloadaction = { $name } { $action }
-
-macos.accessibility.downloadrow = { $name }, { $detail }
-
-macos.accessibility.privatewindowskept = Safari, Chrome, Edge మరియు Brave లోని ప్రైవేట్ విండోలు మీ జర్నల్‌లోకి రావు
-
-macos.accessibility.privatewindowsnotworking = Safari, Chrome, Edge, Braveలో తనిఖీ పనిచేయడం లేదు. అందువల్ల వాటిలోని ప్రైవేట్ విండోలు మీ జర్నల్‌లోకి చేరుతున్నాయి
-
-macos.accessibility.removeitem = { $name } తీసివేయండి
 
 macos.app.allgoodonsyncedto = అంతా బాగుంది · ఆన్, సింక్ అయింది: { $journalslot }
 
@@ -96,11 +76,6 @@ macos.app.relinkinjournalsettingstoresume = సింక్ కొనసాగ�
 
 macos.app.repairedatlaunch = { $value }: లాంచ్‌లో బాగుచేయబడింది
 
-macos.app.segmentkeptonthismac.native.plural = { $count ->
-    [one] ఈ mac‌లో { $count } సెగ్మెంట్ ఉంచబడింది
-   *[other] ఈ mac‌లో { $count } సెగ్మెంట్‌లు ఉంచబడ్డాయి
-}
-
 macos.app.segmentsonthismac = ఈ mac‌లో సెగ్మెంట్‌లు
 
 macos.app.settings = సెట్టింగ్‌లు… · { $value }
@@ -154,68 +129,6 @@ macos.appplacementrepair.openapplications = Applications తెరవండి
 macos.appplacementrepair.solstonecouldntmoveitself = solstone తనను తాను తరలించలేకపోయింది
 
 macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstone ఇప్పుడు ఉన్న చోటు నుంచి నడుస్తోంది. తర్వాత తెరిచినప్పుడు ఆ చోటు దొరకకపోతే, macOS స్క్రీన్ రికార్డింగ్ అనుమతిని గుర్తుంచుకోకపోవచ్చు. solstone‌ను Applications ఫోల్డర్‌లో ఇన్‌స్టాల్ చేయండి. అది నమ్మకమైన చోటు. యాప్ మళ్ళీ తెరుచుకుంటుంది.
-
-macos.audio.recovered = { $count ->
-    [one] { $names } ముందు తెగిపోయి తిరిగి వచ్చింది. ఈ సెగ్మెంట్‌లో కొంత భాగం లేకపోవచ్చు.
-   *[other] { $names } ముందు తెగిపోయి తిరిగి వచ్చాయి. ఈ సెగ్మెంట్‌లో కొంత భాగం లేకపోవచ్చు.
-}
-
-macos.audio.recovering = { $count ->
-    [one] { $names } ఇప్పుడు రావడం లేదు. solstone యాప్ తనంతట తానే మళ్ళీ ప్రయత్నిస్తోంది.
-   *[other] { $names } ఇప్పుడు రావడం లేదు. solstone యాప్ తనంతట తానే మళ్ళీ ప్రయత్నిస్తోంది.
-}
-
-macos.browser.held = నిలిచి ఉంది
-
-macos.browser.hoursago = { $count ->
-    [one] 1 గంట క్రితం
-   *[other] { $count } గంటల క్రితం
-}
-
-macos.browser.leftoutspoken = { $count ->
-    [one] మీ స్క్రీన్ నుండి solstone యాప్ స్వీకరించేదానిలో { $names } మినహాయించబడింది
-   *[other] మీ స్క్రీన్ నుండి solstone యాప్ స్వీకరించేదానిలో { $names } మినహాయించబడ్డాయి
-}
-
-macos.browser.yesterday = నిన్న
-
-macos.capture.alldisplays = అన్ని స్క్రీన్‌లు డిస్‌కనెక్ట్ అయ్యాయి
-
-macos.capture.audiooutput = ఆడియో అవుట్‌పుట్‌ను సృష్టించలేకపోయింది
-
-macos.capture.directory = సెగ్మెంట్ డైరెక్టరీని సృష్టించలేకపోయింది: { $error }
-
-macos.capture.filter = స్క్రీన్ { $display } కోసం SCContentFilter లేదు
-
-macos.capture.finishedaudio = ఈ సెగ్మెంట్ ఇక ఆడియోను స్వీకరించదు.
-
-macos.capture.newsegment = కొత్త సెగ్మెంట్‌ను ప్రారంభించలేకపోయింది: { $error }
-
-macos.capture.nodisplays = రికార్డింగ్ కోసం స్క్రీన్‌లు అందుబాటులో లేవు
-
-macos.capture.notinitialized = రికార్డింగ్ మేనేజర్ సిద్ధంగా లేదు
-
-macos.capture.resume = { $trigger } తర్వాత కొనసాగించలేకపోయింది: { $error }
-
-macos.capture.resumepausedeadline = పాజ్ గడువు ముగిసిన
-
-macos.capture.resumeprotectedvideocleared = పాజ్‌కు కారణమైన రక్షిత వీడియో ముగిసిన
-
-macos.capture.resumerecovery = రికవరీ
-
-macos.capture.resumeunlock = అన్‌లాక్
-
-macos.capture.resumeuser = మీరు మళ్ళీ ప్రారంభించడానికి ప్రయత్నించిన
-
-macos.capture.resumewake = mac నిద్ర స్థితి నుంచి మేల్కొన్న
-
-macos.capture.rotationtimeout = సెగ్మెంట్ రొటేషన్ గడువు అయింది
-
-macos.capture.screenshot = స్క్రీన్ { $display } కోసం స్క్రీన్‌షాట్ తీసే భాగాన్ని సిద్ధం చేయలేకపోయింది
-
-macos.connection.samemac = ఈ mac‌లో మీ జర్నల్‌కు కనెక్ట్ అయి ఉంది
-
-macos.connection.throughjournal = సింక్ మీ జర్నల్ ద్వారా కనెక్ట్ అవ్వగలదు
 
 macos.copy.accessibilitycaution = డయాగ్నస్టిక్స్ కాపీ చేయలేకపోయింది
 
@@ -787,8 +700,6 @@ macos.desktop.shared.copy.pickerempty = పెయిర్ అయిన ఇత�
 
 macos.desktop.shared.copy.replaceconfirmbody = ఎంచుకున్న పరికరం పేరు, చరిత్ర ఈ పరికరానికి వస్తాయి. ఇక ఆ పరికరానికి మీ జర్నల్ యాక్సెస్ ఉండదు.
 
-macos.desktop.shared.copy.replaceconfirmtitle.argument = "{ $selecteddevicelabel }" భర్తీ చేయాలా?
-
 macos.desktop.shared.copy.replaceconfirmtitlefallback = ఎంచుకున్న పరికరాన్ని భర్తీ చేయాలా?
 
 macos.desktop.shared.copy.replacedevice = పరికరాన్ని భర్తీ చేయండి
@@ -921,15 +832,13 @@ macos.desktopglance.connectedallcaughtup = కనెక్ట్ అయి ఉ�
 
 macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = మీరు ఇక్కడ ఎంచుకునే లేదా ఈ విండోపైకి లాగి వదిలే ఏ ఫైల్‌నైనా చేరుస్తుంది. అది ఏ రకం ఫైలో మీ జర్నల్ గుర్తిస్తుంది.
 
-macos.desktopimportpage.allimporthistory = మీ జర్నల్‌లో ఇంపోర్ట్ చరిత్ర అంతా
-
 macos.desktopimportpage.checkingyourjournal = మీ జర్నల్‌ను సరిచూస్తోంది.
 
 macos.desktopimportpage.choosefiles = ఫైల్‌లు ఎంచుకోండి…
 
-macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = ఈ పరికరంలోని ఇంపోర్ట్‌లను చదవలేకపోయింది. ఏమీ తీసివేయబడలేదు. మళ్ళీ ప్రయత్నించడానికి solstone యాప్‌ను రీస్టార్ట్ చేయండి.
+macos.desktopimportpage.moreimports = మరిన్ని ఇంపోర్ట్‌లు
 
-macos.desktopimportpage.expired = గడువు అయింది
+macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = ఈ పరికరంలోని ఇంపోర్ట్‌లను చదవలేకపోయింది. ఏమీ తీసివేయబడలేదు. మళ్ళీ ప్రయత్నించడానికి solstone యాప్‌ను రీస్టార్ట్ చేయండి.
 
 macos.desktopimportpage.files = ఫైల్‌లు
 
@@ -945,8 +854,6 @@ macos.desktopimportpage.importswaituntilyourjournalisupdated = మీ జర్�
 
 macos.desktopimportpage.inyourjournal = మీ జర్నల్‌లో.
 
-macos.desktopimportpage.inyourjournalrelative = మీ జర్నల్‌లో · { $relative }
-
 macos.desktopimportpage.itsalreadygonefromthisdevice = అది ఈ పరికరం నుండి ఇప్పటికే పోయింది.
 
 macos.desktopimportpage.itsalreadyinyourjournal = అది ఇప్పటికే మీ జర్నల్‌లో ఉంది.
@@ -954,10 +861,6 @@ macos.desktopimportpage.itsalreadyinyourjournal = అది ఇప్పటి�
 macos.desktopimportpage.itslargerthanyourjournaltakes = మీ జర్నల్ స్వీకరించగల పరిమాణం కంటే ఇది పెద్దది
 
 macos.desktopimportpage.itssendingnowsonothingchanged = ఇది ఇప్పుడు పంపబడుతోంది కాబట్టి ఏమీ మారలేదు.
-
-macos.desktopimportpage.moreimports = మరిన్ని ఇంపోర్ట్‌లు
-
-macos.desktopimportpage.moreimportssubline = మీ జర్నల్‌లో గైడ్‌లు, ఆప్షన్‌లు, ఇంపోర్ట్ చరిత్ర
 
 macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = ప్రస్తుతం ఇవి మీ జర్నల్‌కు వెళ్లడం లేదు. ఒక్కో దాని పక్కన కారణం కనిపిస్తుంది.
 
@@ -967,38 +870,15 @@ macos.desktopimportpage.nothingwassavedonthisdevice = ఈ పరికరంల�
 
 macos.desktopimportpage.nothingyet = ఇంకా ఏమీ లేదు.
 
-macos.desktopimportpage.openimporttoreview = సమీక్షించి ప్రారంభించడానికి ఇంపోర్ట్ తెరవండి.
-
 macos.desktopimportpage.openimporttoseewhy = ఎందుకో చూడటానికి ఇంపోర్ట్ తెరవండి.
 
 macos.desktopimportpage.openscreenshots = స్క్రీన్‌షాట్‌లు తెరవండి
 
-macos.desktopimportpage.pillready.plural = { $count ->
-    [one] 1 సమీక్షించడానికి సిద్ధంగా ఉంది
-   *[other] { $count } సమీక్షించడానికి సిద్ధంగా ఉన్నాయి
-}
-
-macos.desktopimportpage.readytoreview = సమీక్షించడానికి సిద్ధంగా ఉంది
-
 macos.desktopimportpage.recent = ఇటీవలి
-
-macos.desktopimportpage.recentrowa11y = { $name }, మీ జర్నల్‌లో, { $relative }. మీ జర్నల్‌లో తెరవండి.
-
-macos.desktopimportpage.recentrowplaina11y = { $name }, మీ జర్నల్‌లో, { $relative }.
 
 macos.desktopimportpage.remove = తీసివేయండి
 
 macos.desktopimportpage.remove2 = { $slot0 }{ $value0 } తీసివేయాలా?
-
-macos.desktopimportpage.reviewdetail = మీ జర్నల్‌లో సేవ్ అయింది. ప్రారంభించడానికి ప్రివ్యూ చూసి నిర్ధారించండి.
-
-macos.desktopimportpage.reviewdetailhour = మీ జర్నల్‌లో సేవ్ అయింది. వేచి ఉన్న కాపీని మీ జర్నల్ తీసివేసే ముందు ఒక గంటలోపు సమీక్షించండి.
-
-macos.desktopimportpage.reviewexpired = మీ జర్నల్‌లో వేచి ఉన్న కాపీ గడువు అయింది. ఈ పరికరం ఫైల్‌ను ఇంకా ఉంచుకుంటోంది.
-
-macos.desktopimportpage.reviewinyourjournal = మీ జర్నల్‌లో సమీక్షించండి
-
-macos.desktopimportpage.reviewiteminyourjournal = మీ జర్నల్‌లో { $name } సమీక్షించండి
 
 macos.desktopimportpage.savedonthisdevice = ఈ పరికరంలో సేవ్ అయింది:{ $slot0 }{ $value0 }
 
@@ -1006,24 +886,13 @@ macos.desktopimportpage.savingonthisdeviceof = ఈ పరికరంలో స�
 
 macos.desktopimportpage.screenshotscomeinontheirown = స్క్రీన్‌షాట్‌లు తమంతట తామే వస్తాయి.
 
-macos.desktopimportpage.sendagaintoreview = సమీక్షకు మళ్ళీ పంపండి
-
 macos.desktopimportpage.sending = పంపిస్తోంది
 
 macos.desktopimportpage.sendingtoyourjournal = మీ జర్నల్‌కు పంపిస్తోంది…
 
-macos.desktopimportpage.senditemagaintoreview = సమీక్షకు { $name } మళ్ళీ పంపండి
-
 macos.desktopimportpage.setupscreenshots = స్క్రీన్‌షాట్‌లు సెటప్ చేయండి
 
 macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = మీరు చేర్చుతున్నది పూర్తిగా సేవ్ కాలేదు. మళ్ళీ చేర్చండి.
-
-macos.desktopimportpage.stateannouncement = { $name }, { $state }
-
-macos.desktopimportpage.statusreadyheadline.plural = { $count ->
-    [one] 1 ఇంపోర్ట్ సమీక్షించడానికి సిద్ధంగా ఉంది
-   *[other] { $count } ఇంపోర్ట్‌లు సమీక్షించడానికి సిద్ధంగా ఉన్నాయి
-}
 
 macos.desktopimportpage.thecopyisalreadygonesothisonlyclearsitfromher = కాపీ ఇప్పటికే పోయింది, కాబట్టి ఇది దాన్ని ఇక్కడి నుండి మాత్రమే తీసివేస్తుంది.
 
@@ -1039,39 +908,9 @@ macos.desktopimportpage.thisremovesthecopyonthisdevicesoitwontreachyo = ఇద�
 
 macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = ఇది ఈ పరికరంలోని కాపీని తీసివేస్తుంది. మీ జర్నల్‌లో వేచి ఉన్న కాపీని మీరు వదిలే వరకు లేదా దాని గడువు అయ్యే వరకు అది అక్కడే ఉంటుంది.
 
-macos.desktopimportpage.tilefiles.plural = { $count ->
-    [one] 1 ఫైల్
-   *[other] { $count } ఫైళ్లు
-}
-
-macos.desktopimportpage.tileitems.plural = { $count ->
-    [one] 1 అంశం
-   *[other] { $count } అంశాలు
-}
-
-macos.desktopimportpage.tileready.plural = { $count ->
-    [one] 1 మీ జర్నల్‌లో సిద్ధంగా ఉంది
-   *[other] { $count } మీ జర్నల్‌లో సిద్ధంగా ఉన్నాయి
-}
-
-macos.desktopimportpage.tilevalue = { $state }. { $subline }.
-
-macos.desktopimportpage.tilewaiting.plural = { $count ->
-    [one] 1 వేచి ఉంది
-   *[other] { $count } వేచి ఉన్నాయి
-}
-
 macos.desktopimportpage.trynow = ఇప్పుడు ప్రయత్నించండి
 
-macos.desktopimportpage.trynowitem = ఇప్పుడు ప్రయత్నించండి, { $name }
-
 macos.desktopimportpage.waiting = వేచి ఉంది
-
-macos.desktopimportpage.waitingforjournal = మీ జర్నల్ కోసం వేచి ఉంది
-
-macos.desktopimportpage.waitingforreconnect = మీ జర్నల్ మళ్ళీ కనెక్ట్ అవ్వడానికి వేచి ఉంది.
-
-macos.desktopimportpage.waitingforyourreview = మీ సమీక్ష కోసం వేచి ఉంది
 
 macos.desktopimportpage.waitingtogotoyourjournal = మీ జర్నల్‌కు వెళ్లేందుకు వేచి ఉంది
 
@@ -1113,33 +952,13 @@ macos.desktopshellmodel.goodevening = శుభ సాయంత్రం
 
 macos.desktopshellmodel.goodmorning = శుభోదయం
 
-macos.desktopshellmodel.hoursago.plural = { $count ->
-    [one] 1 గంట క్రితం
-   *[other] { $count } గంటల క్రితం
-}
-
-macos.desktopshellmodel.items.plural = { $count ->
-    [one] 1 అంశం
-   *[other] { $display } అంశాలు
-}
-
 macos.desktopshellmodel.lessthanaminute = ఒక నిమిషం కంటే తక్కువ
 
 macos.desktopshellmodel.microphoneaccessisoffforthesolstoneapp = solstone యాప్‌కు మైక్రోఫోన్ యాక్సెస్ ఆఫ్‌లో ఉంది.
 
 macos.desktopshellmodel.minago = { $value0 }{ $slot0 }నిమిషాల క్రితం
 
-macos.desktopshellmodel.minutes.plural = { $count ->
-    [one] 1 నిమిషం
-   *[other] { $display } నిమిషాలు
-}
-
 macos.desktopshellmodel.needsattention = { $value0 }{ $slot0 }శ్రద్ధ కావాలి
-
-macos.desktopshellmodel.notes.plural = { $count ->
-    [one] 1 నోట్
-   *[other] { $display } నోట్‌లు
-}
 
 macos.desktopshellmodel.nothingyet = ఇంకా ఏమీ లేదు
 
@@ -1150,11 +969,6 @@ macos.desktopshellmodel.offlinewaiting = ఆఫ్‌లైన్ ·{ $slot0 }{ 
 macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = మీరు అనుమతించిన సైట్‌లలో solstone ఎక్స్‌టెన్షన్ పేజీ వచనాన్ని, సుమారు లేఅవుట్‌ను స్వీకరిస్తుంది, అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.
 
 macos.desktopshellmodel.opensettings = సెట్టింగ్‌లు తెరవండి
-
-macos.desktopshellmodel.pages.plural = { $count ->
-    [one] 1 పేజీ
-   *[other] { $display } పేజీలు
-}
 
 macos.desktopshellmodel.pairagain = మళ్ళీ పెయిరింగ్ చేయండి
 
@@ -1254,17 +1068,11 @@ macos.desktopstatuspane.waitingtosync = సింక్ కోసం వేచ�
 
 macos.desktopstatuspane.yourjournalcouldnttakeallofthis = మీ జర్నల్ దీనంతటినీ స్వీకరించలేకపోయింది.
 
-macos.diagnostics.backlog = pending={ $count } · oldest_pending_folder_age_s={ $age } · preserved_failure_folders={ $preserved } (పంపినది చేరిందో తెలియదు)
-
-macos.diagnostics.unavailable = అందుబాటులో లేదు
-
 macos.importlogic.yourjournalcouldntacceptthis = మీ జర్నల్ దీన్ని అంగీకరించలేకపోయింది.
 
 macos.info.cfbundledisplayname = solstone
 
 macos.info.cfbundlename = solstone
-
-macos.info.nshumanreadablecopyright.mark = © 2026 { $company }. అన్ని హక్కులు రిజర్వ్ చేయబడ్డాయి.
 
 macos.info.nslocalnetworkusagedescription = solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.
 
@@ -1273,10 +1081,6 @@ macos.info.nsmicrophoneusagedescription = solstone యాప్ మీరు ప
 macos.info.nsscreencaptureusagedescription = solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.
 
 macos.info.nssystemaudiorecordingusagedescription = solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.
-
-macos.journalimporthost.allfiles = అన్ని ఫైళ్లు
-
-macos.journalimporthost.filetypefilter = ఫైల్ రకాలు
 
 macos.journallocalhttpclient.noanswer = సమాధానం లేదు:{ $slot0 }{ $value0 }
 
@@ -1303,12 +1107,6 @@ macos.journalmarkgeneric.yourjournalsmarkunavailablerightnow = మీ జర్�
 macos.journalupdatedestinationview.openingjournal = journal తెరుస్తోంది…
 
 macos.journalupdatedestinationview.openjournalapp = జర్నల్ యాప్ తెరవండి
-
-macos.list.andpair = { $first } మరియు { $last }
-
-macos.localaccess.noreason = కారణం ఇవ్వలేదు
-
-macos.logs.previewsubset = మొత్తం { $total } నమోదుల్లో ఇటీవలి { $shown } కనిపిస్తున్నాయి. సేవ్ చేస్తే అన్నీ రాయబడతాయి.
 
 macos.menu.quitsolstone = solstone నుండి నిష్క్రమించండి
 
@@ -1360,6 +1158,8 @@ macos.pairingcoordinator.couldntreachyourjournalatmakesureitsrunningth = { $slot
 
 macos.pairingcoordinator.couldntreachyourjournalmakesureitsrunningthen = మీ జర్నల్‌తో కనెక్ట్ కాలేకపోయింది. అది నడుస్తోందని నిర్ధారించుకుని, మళ్ళీ ప్రయత్నించండి.
 
+macos.pairingcoordinator.localnetworkaccessisoff = solstone యాప్‌కు లోకల్ నెట్‌వర్క్ యాక్సెస్ ఆఫ్‌లో ఉంది. అందువల్ల అది మీ జర్నల్‌తో కనెక్ట్ కాలేదు. System Settings › Privacy & Security › Local Networkలో solstone ఆన్ చేసి, మళ్ళీ ప్రయత్నించండి.
+
 macos.pairingcoordinator.losttheconnectiontoyourjournalbeforeitanswere = అది సమాధానం ఇవ్వకముందే మీ జర్నల్‌తో కనెక్షన్ పోయింది. మళ్ళీ ప్రయత్నించండి.
 
 macos.pairingcoordinator.pairingcouldntreachyourjournalcheckyourconnec = పెయిరింగ్ కోసం మీ జర్నల్‌తో కనెక్ట్ కాలేకపోయింది. మీ కనెక్షన్‌ను సరిచూసి మళ్ళీ ప్రయత్నించండి.
@@ -1398,32 +1198,9 @@ macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = ఈ ప
 
 macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = మీ జర్నల్ ఈ పెయిరింగ్ లింక్‌ను అంగీకరించలేదు. దాని నెట్‌వర్క్ యాప్ నుండి కొత్త లింక్ తెచ్చుకుని మళ్ళీ ప్రయత్నించండి.
 
-macos.pause.deckhours = { $count ->
-    [one] పాజ్ అయి ఉంది, 1 గం మిగిలి ఉంది
-   *[other] పాజ్ అయి ఉంది, { $count } గం మిగిలి ఉంది
-}
-
-macos.pause.deckhoursminutes = { $count ->
-    [one] పాజ్ అయి ఉంది, 1 గం { $minutes } ని మిగిలి ఉంది
-   *[other] పాజ్ అయి ఉంది, { $count } గం { $minutes } ని మిగిలి ఉంది
-}
-
-macos.pause.menuhours = పాజ్ అయి ఉంది, { $hours } గం మిగిలి ఉంది
-
-macos.pause.menuhoursminutes = పాజ్ అయి ఉంది, { $hours } గం { $minutes } ని మిగిలి ఉంది
-
-macos.pause.menuminutes = పాజ్ అయి ఉంది, { $minutes } ని మిగిలి ఉంది
-
-macos.pause.menuseconds = పాజ్ అయి ఉంది, { $seconds } సె మిగిలి ఉంది
-
 macos.pausemanager.hrs = { $value0 }{ $slot0 }గం
 
 macos.pausemanager.hrsmins = { $value0 }{ $slot0 }గం{ $slot1 }{ $value1 }{ $slot2 }ని
-
-macos.pausemanager.mins.plural = { $count ->
-    [one] 1 ని
-   *[other] { $count } ని
-}
 
 macos.pausemanager.n1hr = 1 గం
 
@@ -1498,26 +1275,6 @@ macos.screenshot.whatsalreadyin = మీరు పాజ్ చేసినా, 
 macos.screenshot.whilethisison = ఇది ఆన్‌లో ఉన్నప్పుడు solstone యాప్ ఈ mac‌లో మీరు తీసే స్క్రీన్‌షాట్‌లను స్వీకరిస్తుంది, మీ జర్నల్ ప్రతి స్క్రీన్‌షాట్‌తో పాటు మీరు దాన్ని తీసిన నిమిషాన్ని ఉంచుకుంటుంది.
 
 macos.screenshot.youllseehow = స్క్రీన్‌షాట్‌లు చేరకముందే అవి ఎన్ని ఉన్నాయో మీరు చూస్తారు.
-
-macos.screenshotcopy.screenshots.plural = { $count ->
-    [one] 1 స్క్రీన్‌షాట్
-   *[other] { $display } స్క్రీన్‌షాట్‌లు
-}
-
-macos.screenshots.bringin = { $count ->
-    [one] 1 స్క్రీన్‌షాట్‌ను తీసుకురండి
-   *[other] { $count } స్క్రీన్‌షాట్‌లను తీసుకురండి
-}
-
-macos.screenshots.cannotbring = { $count ->
-    [one] 1 స్క్రీన్‌షాట్‌ను స్వీకరించడం సాధ్యం కాదు, కాబట్టి అది ఫోల్డర్‌లోనే ఉంటుంది.
-   *[other] { $count } స్క్రీన్‌షాట్‌లను స్వీకరించడం సాధ్యం కాదు, కాబట్టి అవి ఫోల్డర్‌లోనే ఉంటాయి.
-}
-
-macos.screenshots.cannotread = { $count ->
-    [one] 1 స్క్రీన్‌షాట్‌ను చదవలేకపోయింది.
-   *[other] { $count } స్క్రీన్‌షాట్‌లను చదవలేకపోయింది.
-}
 
 macos.settings.activity = స్క్రీన్ కార్యకలాపం
 
@@ -1815,31 +1572,6 @@ macos.setupdownloadpresentation.cancelled = రద్దు అయింది
 
 macos.setupscreenframe.screen = స్క్రీన్
 
-macos.shared.sa12 = { $count ->
-    [one] మరో పరికరం నుండి
-   *[other] { $count } ఇతర పరికరాల నుండి
-}
-
-macos.shared.sa3 = { $device } · { $state } · { $relative }
-
-macos.shared.sa3state = { $device } · { $state }
-
-macos.shared.sa3time = { $device } · { $relative }
-
-macos.shared.sa4 = { $detail } · { $state } · { $relative }
-
-macos.shared.sa4state = { $detail } · { $state }
-
-macos.shared.sa4statetime = { $state } · { $relative }
-
-macos.shared.sa4time = { $detail } · { $relative }
-
-macos.shared.sa5 = ఇతర పరికరాల్లో కూడా
-
-macos.shortcut.key = కీ{ $code }
-
-macos.shortcut.space = స్పేస్ కీ
-
 macos.solstonecaptureapp.settings = సెట్టింగ్‌లు…
 
 macos.solstonelogsubsystem.anotherpartofsolstone = solstone యొక్క మరో భాగం
@@ -1847,38 +1579,6 @@ macos.solstonelogsubsystem.anotherpartofsolstone = solstone యొక్క మ�
 macos.solstonelogsubsystem.thehelperthatkeepsthemrunning = వాటిని నడిపించే సహాయక భాగం
 
 macos.solstonelogsubsystem.theprivatenetwork = ప్రైవేట్ నెట్‌వర్క్
-
-macos.source.hours = { $count ->
-    [one] 1 గం
-   *[other] { $display } గం
-}
-
-macos.sources.statuson = ఆన్ · { $sources }
-
-macos.sources.statuspaused = పాజ్ అయి ఉంది · { $sources }
-
-macos.status.deliveredempty = మీ జర్నల్‌కు చివరిసారి చేర్చినది { $relative } · వేచి ఉన్నది ఏమీ లేదు
-
-macos.status.deliveredwaiting = మీ జర్నల్‌కు చివరిసారి చేర్చినది { $relative } · { $waiting } వేచి ఉంది
-
-macos.status.footerattention = { $count ->
-    [one] అంతా ఈ mac‌లోనే ఉంటుంది · అనుమతులకు శ్రద్ధ కావాలి · 1 మైక్రోఫోన్
-   *[other] అంతా ఈ mac‌లోనే ఉంటుంది · అనుమతులకు శ్రద్ధ కావాలి · { $count } మైక్రోఫోన్‌లు
-}
-
-macos.status.footergranted = { $count ->
-    [one] అంతా ఈ mac‌లోనే ఉంటుంది · అనుమతులు ఇవ్వబడ్డాయి · 1 మైక్రోఫోన్
-   *[other] అంతా ఈ mac‌లోనే ఉంటుంది · అనుమతులు ఇవ్వబడ్డాయి · { $count } మైక్రోఫోన్‌లు
-}
-
-macos.status.neverempty = ఇంకా ఏమీ చేర్చలేదు · ఏమీ వేచి లేదు
-
-macos.status.neverwaiting = ఇంకా ఏమీ చేర్చలేదు · { $waiting } వేచి ఉంది
-
-macos.status.relinkwaiting = { $count ->
-    [one] ఈ mac లో { $count } సెగ్మెంట్ వేచి ఉంది. సింక్ కొనసాగించడానికి జర్నల్ సెట్టింగ్‌లలో మళ్ళీ లింక్ చేయండి.
-   *[other] ఈ mac లో { $count } సెగ్మెంట్‌లు వేచి ఉన్నాయి. సింక్ కొనసాగించడానికి జర్నల్ సెట్టింగ్‌లలో మళ్ళీ లింక్ చేయండి.
-}
 
 macos.statushealthsummary.morewaiting = { $value0 }{ $slot0 }మరిన్ని వేచి ఉన్నాయి
 
@@ -1890,26 +1590,6 @@ macos.statushealthsummary.paused = పాజ్ అయి ఉంది ·{ $slot
 
 macos.statushealthsummary.retryingthelastupload = చివరి అప్‌లోడ్‌ను మళ్ళీ ప్రయత్నిస్తోంది
 
-macos.statushealthsummary.segmentwaiting.plural = { $count ->
-    [one] { $count } సెగ్మెంట్ వేచి ఉంది
-   *[other] { $count } సెగ్మెంట్‌లు వేచి ఉన్నాయి
-}
-
-macos.statushealthsummary.segmentwaitinghere.plural = { $count ->
-    [one] { $count } సెగ్మెంట్ ఇక్కడ వేచి ఉంది
-   *[other] { $count } సెగ్మెంట్‌లు ఇక్కడ వేచి ఉన్నాయి
-}
-
-macos.statushealthsummary.segmentwaitingherekeptonthismacuntilyourjourn.plural = { $count ->
-    [one] { $count } సెగ్మెంట్ ఇక్కడ వేచి ఉంది · మీ జర్నల్ ఆ రోజు చదవగలిగే వరకు ఈ mac లో ఉంచబడింది
-   *[other] { $count } సెగ్మెంట్‌లు ఇక్కడ వేచి ఉన్నాయి · మీ జర్నల్ ఆ రోజు చదవగలిగే వరకు ఈ mac లో ఉంచబడ్డాయి
-}
-
-macos.statushealthsummary.segmentwaitingherenothingislostsyncresumeswhe.plural = { $count ->
-    [one] { $count } సెగ్మెంట్ ఇక్కడ వేచి ఉంది · ఏమీ పోలేదు, అది తిరిగి వచ్చాక సింక్ కొనసాగుతుంది
-   *[other] { $count } సెగ్మెంట్‌లు ఇక్కడ వేచి ఉన్నాయి · ఏమీ పోలేదు, అది తిరిగి వచ్చాక సింక్ కొనసాగుతుంది
-}
-
 macos.statushealthsummary.syncedto = సింక్ అయింది{ $slot0 }{ $value0 }
 
 macos.statushealthsummary.syncresumesonceyourjournalcanreadthatday = మీ జర్నల్ ఆ రోజు చదవగలిగాక సింక్ కొనసాగుతుంది
@@ -1917,13 +1597,6 @@ macos.statushealthsummary.syncresumesonceyourjournalcanreadthatday = మీ జ�
 macos.statushealthsummary.syncresumeswhenthejournalconnectionisready = జర్నల్ కనెక్షన్ సిద్ధంగా ఉన్నాక సింక్ కొనసాగుతుంది
 
 macos.statushealthsummary.yourjournalisfine = మీ జర్నల్ బాగానే ఉంది
-
-macos.storage.nextsave = తర్వాతి సేవ్ { $minutes }:{ $seconds } లో
-
-macos.terminal.heldsegments = { $count ->
-    [one] { $count } పాత సెగ్మెంట్‌ను పంపలేకపోయాం. అది ఈ mac‌లోనే ఉంది
-   *[other] { $count } పాత సెగ్మెంట్‌లను పంపలేకపోయాం. అవి ఈ mac‌లోనే ఉన్నాయి
-}
 
 macos.terminalcontinuityplan.status = స్థితి{ $slot0 }{ $value0 }
 
@@ -1938,11 +1611,6 @@ macos.ui.addthesolstoneextension = ఈ mac లోని బ్రౌజర్‌
 macos.ui.always = ఎప్పుడూ
 
 macos.ui.browsers = బ్రౌజర్‌లు
-
-macos.ui.cantbesent.native.plural = { $count ->
-    [one] { $count } సెగ్మెంట్ పంపలేం
-   *[other] { $count } సెగ్మెంట్‌లు పంపలేం
-}
 
 macos.ui.checking = సరిచూస్తోంది
 
@@ -2136,6 +1804,8 @@ macos.uicopy.copythefulllinkfromyourchatandopenitagain = మీ చాట్ న
 
 macos.uicopy.edge = Edge
 
+macos.uicopy.firefox = Firefox
+
 macos.uicopy.leftoutofscreen = { $value0 }{ $slot0 }స్క్రీన్ నుండి మినహాయించబడింది →
 
 macos.uicopy.microphonepermissionnotgrantedscreenandcomput = మైక్రోఫోన్ అనుమతి ఇవ్వలేదు. స్క్రీన్ మరియు కంప్యూటర్ ధ్వని వాటంతట అవే నడవగలవు.
@@ -2157,11 +1827,6 @@ macos.uicopy.screenandaudiostoppedandcouldntstartagainonth = స్క్రీ�
 macos.uicopy.screenandcomputersoundunavailablemicrophoneis = స్క్రీన్ మరియు కంప్యూటర్ ధ్వని అందుబాటులో లేవు. మైక్రోఫోన్ నడుస్తోంది.
 
 macos.uicopy.solstonecantreadpageaddressesinrightnowsostay = ప్రస్తుతం{ $slot0 }{ $value0 }{ $slot1 }లో పేజీ చిరునామాలను solstone చదవలేకపోతోంది. చదవగలిగే వరకు{ $slot2 }{ $value1 }{ $slot3 }నుంచి స్క్రీన్ డేటాను స్వీకరించదు.
-
-macos.uicopy.thingsneedattention.plural = { $count ->
-    [one] 1 విషయానికి శ్రద్ధ కావాలి
-   *[other] { $count } విషయాలకు శ్రద్ధ కావాలి
-}
 
 macos.uicopy.thisjournallinkisntvalid = ఈ జర్నల్ లింక్ చెల్లదు.
 
@@ -2311,10 +1976,6 @@ macos.updatescopy.yourjournalwillbeunavailablewhilethejournalap = జర్న�
 
 macos.updatestabview.unknown = తెలియదు
 
-macos.upload.invalidurl = చెల్లని URL
-
-macos.upload.notconfigured = కాన్ఫిగ్ కాలేదు
-
 macos.uploadclient.cantreachyourjournalatthisaddresscheckthatits = ఈ చిరునామాలో మీ జర్నల్‌తో కనెక్ట్ కాలేదు. అది నడుస్తోందో, అక్కడ కనెక్ట్ అవ్వగలరో సరిచూడండి.
 
 macos.uploadclient.connectiontimedout = కనెక్షన్ టైమ్‌అవుట్ అయింది
@@ -2333,8 +1994,707 @@ macos.uploadclient.nointernetconnection = ఇంటర్నెట్ కనె�
 
 macos.uploadclient.uploadexceedsjournallimits = అప్‌లోడ్ జర్నల్ పరిమితులను దాటింది
 
-macos.version.journalunknown = జర్నల్ తెలియదు
+macos.app.segmentkeptonthismac.native.plural = { $count ->
+    [one] ఈ mac‌లో { $count } సెగ్మెంట్ ఉంచబడింది
+   *[other] ఈ mac‌లో { $count } సెగ్మెంట్‌లు ఉంచబడ్డాయి
+}
+
+macos.statushealthsummary.segmentwaitinghere.plural = { $count ->
+    [one] { $count } సెగ్మెంట్ ఇక్కడ వేచి ఉంది
+   *[other] { $count } సెగ్మెంట్‌లు ఇక్కడ వేచి ఉన్నాయి
+}
+
+macos.statushealthsummary.segmentwaitingherekeptonthismacuntilyourjourn.plural = { $count ->
+    [one] { $count } సెగ్మెంట్ ఇక్కడ వేచి ఉంది · మీ జర్నల్ ఆ రోజు చదవగలిగే వరకు ఈ mac లో ఉంచబడింది
+   *[other] { $count } సెగ్మెంట్‌లు ఇక్కడ వేచి ఉన్నాయి · మీ జర్నల్ ఆ రోజు చదవగలిగే వరకు ఈ mac లో ఉంచబడ్డాయి
+}
+
+macos.statushealthsummary.segmentwaitingherenothingislostsyncresumeswhe.plural = { $count ->
+    [one] { $count } సెగ్మెంట్ ఇక్కడ వేచి ఉంది · ఏమీ పోలేదు, అది తిరిగి వచ్చాక సింక్ కొనసాగుతుంది
+   *[other] { $count } సెగ్మెంట్‌లు ఇక్కడ వేచి ఉన్నాయి · ఏమీ పోలేదు, అది తిరిగి వచ్చాక సింక్ కొనసాగుతుంది
+}
+
+macos.statushealthsummary.segmentwaiting.plural = { $count ->
+    [one] { $count } సెగ్మెంట్ వేచి ఉంది
+   *[other] { $count } సెగ్మెంట్‌లు వేచి ఉన్నాయి
+}
+
+macos.ui.cantbesent.native.plural = { $count ->
+    [one] { $count } సెగ్మెంట్ పంపలేం
+   *[other] { $count } సెగ్మెంట్‌లు పంపలేం
+}
+
+macos.desktopshellmodel.minutes.plural = { $count ->
+    [one] 1 నిమిషం
+   *[other] { $display } నిమిషాలు
+}
+
+macos.desktopshellmodel.pages.plural = { $count ->
+    [one] 1 పేజీ
+   *[other] { $display } పేజీలు
+}
+
+macos.desktopshellmodel.notes.plural = { $count ->
+    [one] 1 నోట్
+   *[other] { $display } నోట్‌లు
+}
+
+macos.desktopshellmodel.hoursago.plural = { $count ->
+    [one] 1 గంట క్రితం
+   *[other] { $count } గంటల క్రితం
+}
+
+macos.pausemanager.mins.plural = { $count ->
+    [one] 1 ని
+   *[other] { $count } ని
+}
+
+macos.screenshotcopy.screenshots.plural = { $count ->
+    [one] 1 స్క్రీన్‌షాట్
+   *[other] { $display } స్క్రీన్‌షాట్‌లు
+}
+
+macos.uicopy.thingsneedattention.plural = { $count ->
+    [one] 1 విషయానికి శ్రద్ధ కావాలి
+   *[other] { $count } విషయాలకు శ్రద్ధ కావాలి
+}
+
+macos.terminal.heldsegments = { $count ->
+    [one] { $count } పాత సెగ్మెంట్‌ను పంపలేకపోయాం. అది ఈ mac‌లోనే ఉంది
+   *[other] { $count } పాత సెగ్మెంట్‌లను పంపలేకపోయాం. అవి ఈ mac‌లోనే ఉన్నాయి
+}
+
+macos.audio.recovering = { $count ->
+    [one] { $names } ఇప్పుడు రావడం లేదు. solstone యాప్ తనంతట తానే మళ్ళీ ప్రయత్నిస్తోంది.
+   *[other] { $names } ఇప్పుడు రావడం లేదు. solstone యాప్ తనంతట తానే మళ్ళీ ప్రయత్నిస్తోంది.
+}
+
+macos.audio.recovered = { $count ->
+    [one] { $names } ముందు తెగిపోయి తిరిగి వచ్చింది. ఈ సెగ్మెంట్‌లో కొంత భాగం లేకపోవచ్చు.
+   *[other] { $names } ముందు తెగిపోయి తిరిగి వచ్చాయి. ఈ సెగ్మెంట్‌లో కొంత భాగం లేకపోవచ్చు.
+}
+
+macos.status.relinkwaiting = { $count ->
+    [one] ఈ mac లో { $count } సెగ్మెంట్ వేచి ఉంది. సింక్ కొనసాగించడానికి జర్నల్ సెట్టింగ్‌లలో మళ్ళీ లింక్ చేయండి.
+   *[other] ఈ mac లో { $count } సెగ్మెంట్‌లు వేచి ఉన్నాయి. సింక్ కొనసాగించడానికి జర్నల్ సెట్టింగ్‌లలో మళ్ళీ లింక్ చేయండి.
+}
+
+macos.browser.leftoutspoken = { $count ->
+    [one] మీ స్క్రీన్ నుండి solstone యాప్ స్వీకరించేదానిలో { $names } మినహాయించబడింది
+   *[other] మీ స్క్రీన్ నుండి solstone యాప్ స్వీకరించేదానిలో { $names } మినహాయించబడ్డాయి
+}
+
+macos.source.hours = { $count ->
+    [one] 1 గం
+   *[other] { $display } గం
+}
+
+macos.pause.menuhours = పాజ్ అయి ఉంది, { $hours } గం మిగిలి ఉంది
+
+macos.pause.menuhoursminutes = పాజ్ అయి ఉంది, { $hours } గం { $minutes } ని మిగిలి ఉంది
+
+macos.pause.menuminutes = పాజ్ అయి ఉంది, { $minutes } ని మిగిలి ఉంది
+
+macos.pause.menuseconds = పాజ్ అయి ఉంది, { $seconds } సె మిగిలి ఉంది
+
+macos.pause.deckhours = { $count ->
+    [one] పాజ్ అయి ఉంది, 1 గం మిగిలి ఉంది
+   *[other] పాజ్ అయి ఉంది, { $count } గం మిగిలి ఉంది
+}
+
+macos.pause.deckhoursminutes = { $count ->
+    [one] పాజ్ అయి ఉంది, 1 గం { $minutes } ని మిగిలి ఉంది
+   *[other] పాజ్ అయి ఉంది, { $count } గం { $minutes } ని మిగిలి ఉంది
+}
+
+macos.status.footergranted = { $count ->
+    [one] అంతా ఈ mac‌లోనే ఉంటుంది · అనుమతులు ఇవ్వబడ్డాయి · 1 మైక్రోఫోన్
+   *[other] అంతా ఈ mac‌లోనే ఉంటుంది · అనుమతులు ఇవ్వబడ్డాయి · { $count } మైక్రోఫోన్‌లు
+}
+
+macos.status.footerattention = { $count ->
+    [one] అంతా ఈ mac‌లోనే ఉంటుంది · అనుమతులకు శ్రద్ధ కావాలి · 1 మైక్రోఫోన్
+   *[other] అంతా ఈ mac‌లోనే ఉంటుంది · అనుమతులకు శ్రద్ధ కావాలి · { $count } మైక్రోఫోన్‌లు
+}
+
+macos.status.deliveredempty = మీ జర్నల్‌కు చివరిసారి చేర్చినది { $relative } · వేచి ఉన్నది ఏమీ లేదు
+
+macos.status.deliveredwaiting = మీ జర్నల్‌కు చివరిసారి చేర్చినది { $relative } · { $waiting } వేచి ఉంది
+
+macos.status.neverempty = ఇంకా ఏమీ చేర్చలేదు · ఏమీ వేచి లేదు
+
+macos.status.neverwaiting = ఇంకా ఏమీ చేర్చలేదు · { $waiting } వేచి ఉంది
+
+macos.about.displayappname = solstone macos యాప్
+
+macos.about.displayjournalname = journal
+
+macos.about.displayunknown = { $name }: వెర్షన్ తెలియదు
+
+macos.about.displayversion = { $name } { $version }
+
+macos.about.displayaged = { $line } · చివరిసారి కనిపించింది { $age }
+
+macos.accessibility.downloadrow = { $name }, { $detail }
+
+macos.accessibility.downloadaction = { $name } { $action }
+
+macos.list.andpair = { $first } మరియు { $last }
+
+macos.list.orpair = { $first } లేదా { $last }
+
+macos.localaccess.noreason = కారణం ఇవ్వలేదు
+
+macos.logs.previewsubset = మొత్తం { $total } నమోదుల్లో ఇటీవలి { $shown } కనిపిస్తున్నాయి. సేవ్ చేస్తే అన్నీ రాయబడతాయి.
+
+macos.storage.nextsave = తర్వాతి సేవ్ { $minutes }:{ $seconds } లో
+
+macos.screenshots.bringin = { $count ->
+    [one] 1 స్క్రీన్‌షాట్‌ను తీసుకురండి
+   *[other] { $count } స్క్రీన్‌షాట్‌లను తీసుకురండి
+}
+
+macos.screenshots.cannotbring = { $count ->
+    [one] 1 స్క్రీన్‌షాట్‌ను స్వీకరించడం సాధ్యం కాదు, కాబట్టి అది ఫోల్డర్‌లోనే ఉంటుంది.
+   *[other] { $count } స్క్రీన్‌షాట్‌లను స్వీకరించడం సాధ్యం కాదు, కాబట్టి అవి ఫోల్డర్‌లోనే ఉంటాయి.
+}
+
+macos.screenshots.cannotread = { $count ->
+    [one] 1 స్క్రీన్‌షాట్‌ను చదవలేకపోయింది.
+   *[other] { $count } స్క్రీన్‌షాట్‌లను చదవలేకపోయింది.
+}
+
+macos.accessibility.privatewindowskept = Safari, Chrome, Edge మరియు Brave లోని ప్రైవేట్ విండోలు మీ జర్నల్‌లోకి రావు
+
+macos.accessibility.privatewindowsnotworking = Safari, Chrome, Edge, Braveలో తనిఖీ పనిచేయడం లేదు. అందువల్ల వాటిలోని ప్రైవేట్ విండోలు మీ జర్నల్‌లోకి చేరుతున్నాయి
+
+macos.connection.samemac = ఈ mac‌లో మీ జర్నల్‌కు కనెక్ట్ అయి ఉంది
+
+macos.connection.throughjournal = సింక్ మీ జర్నల్ ద్వారా కనెక్ట్ అవ్వగలదు
+
+macos.sources.statuspaused = పాజ్ అయి ఉంది · { $sources }
+
+macos.sources.statuson = ఆన్ · { $sources }
+
+macos.browser.hoursago = { $count ->
+    [one] 1 గంట క్రితం
+   *[other] { $count } గంటల క్రితం
+}
+
+macos.browser.yesterday = నిన్న
+
+macos.browser.held = నిలిచి ఉంది
+
+macos.desktop.shared.copy.replaceconfirmtitle.argument = "{ $selecteddevicelabel }" భర్తీ చేయాలా?
+
+macos.version.unknown = తెలియదు
 
 macos.version.lastknown = { $version } (చివరిగా తెలిసింది)
 
-macos.version.unknown = తెలియదు
+macos.version.journalunknown = జర్నల్ తెలియదు
+
+macos.info.nshumanreadablecopyright.mark = © 2026 { $company }. అన్ని హక్కులు రిజర్వ్ చేయబడ్డాయి.
+
+macos.accessibility.removeitem = { $name } తీసివేయండి
+
+macos.upload.notconfigured = కాన్ఫిగ్ కాలేదు
+
+macos.upload.invalidurl = చెల్లని URL
+
+macos.capture.alldisplays = అన్ని స్క్రీన్‌లు డిస్‌కనెక్ట్ అయ్యాయి
+
+macos.capture.directory = సెగ్మెంట్ డైరెక్టరీని సృష్టించలేకపోయింది: { $error }
+
+macos.capture.rotationtimeout = సెగ్మెంట్ రొటేషన్ గడువు అయింది
+
+macos.capture.newsegment = కొత్త సెగ్మెంట్‌ను ప్రారంభించలేకపోయింది: { $error }
+
+macos.capture.resume = { $trigger } తర్వాత కొనసాగించలేకపోయింది: { $error }
+
+macos.capture.nodisplays = రికార్డింగ్ కోసం స్క్రీన్‌లు అందుబాటులో లేవు
+
+macos.capture.notinitialized = రికార్డింగ్ మేనేజర్ సిద్ధంగా లేదు
+
+macos.capture.screenshot = స్క్రీన్ { $display } కోసం స్క్రీన్‌షాట్ తీసే భాగాన్ని సిద్ధం చేయలేకపోయింది
+
+macos.capture.audiooutput = ఆడియో అవుట్‌పుట్‌ను సృష్టించలేకపోయింది
+
+macos.capture.finishedaudio = ఈ సెగ్మెంట్ ఇక ఆడియోను స్వీకరించదు.
+
+macos.capture.filter = స్క్రీన్ { $display } కోసం SCContentFilter లేదు
+
+macos.shortcut.space = స్పేస్ కీ
+
+macos.shortcut.key = కీ{ $code }
+
+macos.diagnostics.backlog = pending={ $count } · oldest_pending_folder_age_s={ $age } · preserved_failure_folders={ $preserved } (పంపినది చేరిందో తెలియదు)
+
+macos.capture.resumewake = mac నిద్ర స్థితి నుంచి మేల్కొన్న
+
+macos.capture.resumeunlock = అన్‌లాక్
+
+macos.capture.resumeuser = మీరు మళ్ళీ ప్రారంభించడానికి ప్రయత్నించిన
+
+macos.capture.resumepausedeadline = పాజ్ గడువు ముగిసిన
+
+macos.capture.resumerecovery = రికవరీ
+
+macos.capture.resumeprotectedvideocleared = పాజ్‌కు కారణమైన రక్షిత వీడియో ముగిసిన
+
+macos.diagnostics.unavailable = అందుబాటులో లేదు
+
+macos.shared.sa12 = { $count ->
+    [one] మరో పరికరం నుండి
+   *[other] { $count } ఇతర పరికరాల నుండి
+}
+
+macos.shared.sa5 = ఇతర పరికరాల్లో కూడా
+
+macos.shared.sa3 = { $device } · { $state } · { $relative }
+
+macos.shared.sa3time = { $device } · { $relative }
+
+macos.shared.sa3state = { $device } · { $state }
+
+macos.shared.sa4 = { $detail } · { $state } · { $relative }
+
+macos.shared.sa4time = { $detail } · { $relative }
+
+macos.shared.sa4state = { $detail } · { $state }
+
+macos.shared.sa4statetime = { $state } · { $relative }
+
+macos.journalimporthost.allfiles = అన్ని ఫైళ్లు
+
+macos.desktopimportpage.moreimportssubline = మీ జర్నల్‌లో గైడ్‌లు, ఆప్షన్‌లు, ఇంపోర్ట్ చరిత్ర
+
+macos.desktopimportpage.waitingforyourreview = మీ సమీక్ష కోసం వేచి ఉంది
+
+macos.desktopimportpage.readytoreview = సమీక్షించడానికి సిద్ధంగా ఉంది
+
+macos.desktopimportpage.expired = గడువు అయింది
+
+macos.desktopimportpage.reviewdetail = మీ జర్నల్‌లో సేవ్ అయింది. ప్రారంభించడానికి ప్రివ్యూ చూసి నిర్ధారించండి.
+
+macos.desktopimportpage.reviewdetailhour = మీ జర్నల్‌లో సేవ్ అయింది. వేచి ఉన్న కాపీని మీ జర్నల్ తీసివేసే ముందు ఒక గంటలోపు సమీక్షించండి.
+
+macos.desktopimportpage.reviewexpired = మీ జర్నల్‌లో వేచి ఉన్న కాపీ గడువు అయింది. ఈ పరికరం ఫైల్‌ను ఇంకా ఉంచుకుంటోంది.
+
+macos.desktopimportpage.reviewinyourjournal = మీ జర్నల్‌లో సమీక్షించండి
+
+macos.desktopimportpage.sendagaintoreview = సమీక్షకు మళ్ళీ పంపండి
+
+macos.desktopimportpage.waitingforreconnect = మీ జర్నల్ మళ్ళీ కనెక్ట్ అవ్వడానికి వేచి ఉంది.
+
+macos.desktopimportpage.waitingforjournal = మీ జర్నల్ కోసం వేచి ఉంది
+
+macos.desktopimportpage.allimporthistory = మీ జర్నల్‌లో ఇంపోర్ట్ చరిత్ర అంతా
+
+macos.desktopimportpage.openimporttoreview = సమీక్షించి ప్రారంభించడానికి ఇంపోర్ట్ తెరవండి.
+
+macos.journalimporthost.filetypefilter = ఫైల్ రకాలు
+
+macos.desktopimportpage.reviewiteminyourjournal = మీ జర్నల్‌లో { $name } సమీక్షించండి
+
+macos.desktopimportpage.senditemagaintoreview = సమీక్షకు { $name } మళ్ళీ పంపండి
+
+macos.desktopimportpage.inyourjournalrelative = మీ జర్నల్‌లో · { $relative }
+
+macos.desktopimportpage.recentrowa11y = { $name }, మీ జర్నల్‌లో, { $relative }. మీ జర్నల్‌లో తెరవండి.
+
+macos.desktopimportpage.recentrowplaina11y = { $name }, మీ జర్నల్‌లో, { $relative }.
+
+macos.desktopimportpage.tilevalue = { $state }. { $subline }.
+
+macos.desktopimportpage.trynowitem = ఇప్పుడు ప్రయత్నించండి, { $name }
+
+macos.desktopimportpage.stateannouncement = { $name }, { $state }
+
+macos.desktopimportpage.tilewaiting.plural = { $count ->
+    [one] 1 వేచి ఉంది
+   *[other] { $count } వేచి ఉన్నాయి
+}
+
+macos.desktopimportpage.tilefiles.plural = { $count ->
+    [one] 1 ఫైల్
+   *[other] { $count } ఫైళ్లు
+}
+
+macos.desktopimportpage.tileready.plural = { $count ->
+    [one] 1 మీ జర్నల్‌లో సిద్ధంగా ఉంది
+   *[other] { $count } మీ జర్నల్‌లో సిద్ధంగా ఉన్నాయి
+}
+
+macos.desktopimportpage.tileitems.plural = { $count ->
+    [one] 1 అంశం
+   *[other] { $count } అంశాలు
+}
+
+macos.desktopimportpage.pillready.plural = { $count ->
+    [one] 1 సమీక్షించడానికి సిద్ధంగా ఉంది
+   *[other] { $count } సమీక్షించడానికి సిద్ధంగా ఉన్నాయి
+}
+
+macos.desktopimportpage.statusreadyheadline.plural = { $count ->
+    [one] 1 ఇంపోర్ట్ సమీక్షించడానికి సిద్ధంగా ఉంది
+   *[other] { $count } ఇంపోర్ట్‌లు సమీక్షించడానికి సిద్ధంగా ఉన్నాయి
+}
+
+macos.desktopshellmodel.items.plural = { $count ->
+    [one] 1 అంశం
+   *[other] { $display } అంశాలు
+}
+
+macos.desktopimportpage.paused = పాజ్ అయి ఉంది
+
+macos.desktopimportpage.checkingfile = ఫైల్‌ను సరిచూస్తోంది
+
+macos.desktopimportpage.tileprogress = మొత్తం { $total }లో { $sent }
+
+macos.desktopimportpage.tileprogressmore.plural =
+    { $count ->
+        [one] మొత్తం { $total }లో { $sent } · ఇంకా 1 అంశం వేచి ఉంది
+       *[other] మొత్తం { $total }లో { $sent } · ఇంకా { $count } అంశాలు వేచి ఉన్నాయి
+    }
+
+macos.desktopimportpage.progressbytes = మొత్తం { $total }లో { $sent } ({ $percent }%)
+
+macos.desktopimportpage.checkingcompletefile = పూర్తి ఫైల్‌ను సరిచూస్తోంది
+
+macos.desktopimportpage.pauseddetail = మొత్తం { $total }లో { $sent } వద్ద పాజ్ అయింది. వీలైనప్పుడు ఇక్కడి నుండే కొనసాగుతుంది.
+
+macos.desktopimportpage.pausedsubline = మొత్తం { $total }లో { $sent } వద్ద పాజ్ అయింది
+
+macos.desktopimportpage.resumingfrom = మొత్తం { $total }లో { $sent } నుండి కొనసాగుతోంది
+
+macos.desktopimportpage.insufficientspace = మీ జర్నల్ ఉన్న చోట ఈ { $total } ఫైల్‌కు సరిపడా చోటు లేదు. అక్కడ చోటు ఖాళీ చేయండి లేదా పూర్తి కాని ఇంపోర్ట్‌లను రద్దు చేసి, మళ్ళీ ప్రయత్నించండి.
+
+macos.desktopimportpage.integritymismatch = ఫైల్ చెక్కుచెదరకుండా చేరలేదు. మళ్ళీ పంపడానికి ప్రయత్నించండి.
+
+macos.desktopimportpage.uploadexpired = ఈ పూర్తి కాని ఇంపోర్ట్ మీ జర్నల్‌లో ఇక వేచి లేదు. మొదటి నుండి ప్రారంభించడానికి మళ్ళీ ప్రయత్నించండి.
+
+macos.desktopimportpage.cancelitem = రద్దు చేయండి: { $name }
+
+macos.folders.label = ఫోల్డర్‌లు
+
+macos.folders.addfolder = ఫోల్డర్‌ను చేర్చండి
+
+macos.folders.choosefolder = ఫోల్డర్‌ను ఎంచుకోండి
+
+macos.folders.intro = ఇది ఆన్‌లో ఉన్నప్పుడు, మీరు ఎంచుకున్న ఫోల్డర్‌లలోని మార్పులను solstone యాప్ స్వీకరించి ఐదు నిమిషాల సెగ్మెంట్‌లుగా మీ జర్నల్‌కు చేర్చుతుంది.
+
+macos.folders.oneintro = ఇది ఆన్‌లో ఉన్నప్పుడు, solstone యాప్ { $folder } నుండి మార్పులను స్వీకరించి ఐదు నిమిషాల సెగ్మెంట్‌లుగా మీ జర్నల్‌కు చేర్చుతుంది.
+
+macos.folders.two = { $first }, { $second }
+
+macos.folders.many =
+    { $count ->
+        [one] 1 ఫోల్డర్
+       *[other] { $count } ఫోల్డర్‌లు
+    }
+
+macos.folders.split = { $on } ఆన్‌లో · { $paused } పాజ్‌లో
+
+macos.folders.tileprogress = { $folder } · మొత్తం { $total }లో { $done } మీ జర్నల్‌లో ఉన్నాయి
+
+macos.folders.pageprogress = మొత్తం { $total }లో { $done } అంశాలు మీ జర్నల్‌లో ఉన్నాయి
+
+macos.folders.waiting = { $count } సింక్ కోసం వేచి ఉన్నాయి
+
+macos.folders.waitingfolder = { $folder } · { $count } సింక్ కోసం వేచి ఉన్నాయి
+
+macos.folders.unpaired = మీరు జర్నల్‌ను కనెక్ట్ చేసే వరకు మార్పులు ఈ macలోనే వేచి ఉంటాయి.
+
+macos.folders.journalupdate = జర్నల్ అప్‌డేట్ కోసం వేచి ఉంది. మార్పులు ఈ macలోనే వేచి ఉంటాయి.
+
+macos.folders.finishsetup = సెటప్ పూర్తి చేయండి: { $folder }.
+
+macos.folders.pausedfolder = ఈ ఫోల్డర్‌కు సింక్‌ను మీరు పాజ్ చేశారు. మీరు కొనసాగించే వరకు మార్పులు ఈ macలోనే వేచి ఉంటాయి.
+
+macos.folders.pausedmac = మార్పులు ఈ macలోనే వేచి ఉంటాయి.
+
+macos.folders.off = ఈ ఫోల్డర్ ఆఫ్‌లో ఉంది. ఇప్పటికే మీ జర్నల్‌లో ఉన్నది అక్కడే ఉంటుంది.
+
+macos.folders.stays = మీరు ఫోల్డర్ నుండి ఫైల్‌ను తొలగించినా, పాజ్ చేసినా లేదా దీన్ని ఆఫ్ చేసినా, ఇప్పటికే మీ జర్నల్‌లో ఉన్నది అక్కడే ఉంటుంది.
+
+macos.folders.otheron = మీరు ఎంచుకోని రకాల ఫైళ్లలో, గుర్తించలేని రకాలతో సహా, పేర్లు, వివరాలు మాత్రమే మీ జర్నల్‌కు చేరతాయి. మీరు ఎంచుకున్న రకాల ఫైళ్లు మరీ పెద్దవైనా లేదా చదవలేకపోయినా వాటి పేర్లు, వివరాలు మాత్రమే చేరతాయి.
+
+macos.folders.otheroff = మీరు ఎంచుకున్న రకాలే మీ జర్నల్‌కు చేరతాయి. ఆ ఫైళ్లలో ఏదైనా మరీ పెద్దదైనా లేదా చదవలేకపోయినా దాని పేరు, వివరాలు మాత్రమే చేరతాయి.
+
+macos.folders.needattentionmany =
+    { $count ->
+        [one] 1 ఫోల్డర్‌ను సరిచూడాలి
+       *[other] { $count } ఫోల్డర్‌లను సరిచూడాలి
+    }
+
+macos.folders.alreadyadded = { $folder } ఇప్పటికే చేర్చబడింది.
+
+macos.folders.openfolder = తెరవండి: { $folder }
+
+macos.folders.remove = ఫోల్డర్‌ను తీసివేయండి
+
+macos.folders.removeheading = solstone యాప్ నుండి ఈ ఫోల్డర్‌ను తీసివేయాలా: { $folder }?
+
+macos.folders.removebody = ఈ ఫోల్డర్ నుండి ఇక ఏదీ మీ జర్నల్‌కు చేరదు. ఇప్పటికే మీ జర్నల్‌లో ఉన్నది అక్కడే ఉంటుంది. { $folder }లో ఏదీ మారదు.
+
+macos.folders.overlapheading = ఈ ఫోల్డర్‌కు { $other }తో ఉమ్మడి భాగం ఉంది.
+
+macos.folders.overlapbody = రెండు చోట్లా ఉన్న ఫైళ్లు మీ జర్నల్‌కు రెండుసార్లు చేరవచ్చు. మీరు మరో ఫోల్డర్‌ను ఎంచుకోవచ్చు లేదా దీన్నే వాడవచ్చు.
+
+macos.folders.overlapchoose = మరో ఫోల్డర్‌ను ఎంచుకోండి
+
+macos.folders.overlapoverride = ఈ ఫోల్డర్‌నే వాడండి
+
+macos.folders.overlapfact = { $other }తో ఉమ్మడి భాగం ఉంది.
+
+macos.folders.overlapobsidian = మీ Obsidian వాల్ట్ ({ $name })
+
+macos.folders.overlapscreenshots = మీ స్క్రీన్‌షాట్‌ల ఫోల్డర్ ({ $name })
+
+macos.folders.overlapfolder = మీ ఫోల్డర్: { $name }
+
+macos.folders.whatcomesin = స్వీకరించేవి
+
+macos.folders.kind.notes = నోట్‌లు
+
+macos.folders.kind.notes.desc = మార్క్‌డౌన్, వచన నోట్‌లు. మీరు ఎడిట్ చేస్తుండగానే మార్పులు చేరతాయి.
+
+macos.folders.kind.documents = డాక్యుమెంట్‌లు
+
+macos.folders.kind.documents.desc = PDFలు, పొడవైన వచన డాక్యుమెంట్‌లు. గంట పాటు సేవ్ చేయకపోతే సవరణలు చేరతాయి.
+
+macos.folders.kind.transcripts = ట్రాన్స్క్రిప్ట్‌లు
+
+macos.folders.kind.transcripts.desc = సబ్‌టైటిల్స్, సేవ్ చేసిన ట్రాన్స్క్రిప్ట్‌లు.
+
+macos.folders.kind.screenshots = స్క్రీన్‌షాట్‌లు
+
+macos.folders.kind.screenshots.desc = ఈ ఫోల్డర్‌లో సేవ్ చేసిన స్క్రీన్‌షాట్‌లు.
+
+macos.folders.kind.photos = ఫోటోలు
+
+macos.folders.kind.photos.desc = ఫోటోలు, ఇతర చిత్రాలు.
+
+macos.folders.kind.other = ఇతర ఫైళ్లు (పేర్లు, వివరాలు మాత్రమే)
+
+macos.folders.kind.other.desc = ఇన్‌స్టాలర్‌లు, ఆడియో, వీడియో, ఇతర ఫైళ్లు. పేర్లు, పరిమాణాలు, ఫైల్ వివరాలు మాత్రమే వస్తాయి. ఫైల్‌లోని కంటెంట్ రాదు.
+
+macos.folders.chooseatleastone = తీసుకురావడానికి కనీసం ఒక రకాన్ని ఎంచుకోండి.
+
+macos.folders.kindsgoingforward = ఈ రకాల మార్పులు ఇకపై వర్తిస్తాయి. ఇప్పటికే మీ జర్నల్‌లో ఉన్నది అక్కడే ఉంటుంది.
+
+macos.folders.facetheading = ఫాసెట్ (ఐచ్ఛికం)
+
+macos.folders.facetnone = ఏదీ లేదు
+
+macos.folders.facethelpnone = ఈ ఫోల్డర్ నుండి వచ్చే సెగ్మెంట్‌లకు జోడించడానికి ఒక ఫాసెట్‌ను ఎంచుకోండి.
+
+macos.folders.facethelpsetup = ఈ ఫోల్డర్ నుండి వచ్చే ప్రతి సెగ్మెంట్ ఈ ఫాసెట్‌లోకి వెళ్తుంది: { $facet }.
+
+macos.folders.facethelpactive = ఈ ఫోల్డర్ నుండి వచ్చే కొత్త సెగ్మెంట్‌లు ఈ ఫాసెట్‌లోకి వెళ్తాయి: { $facet }.
+
+macos.folders.facetunpaired = ఫాసెట్‌ను ఎంచుకోవడానికి జర్నల్‌ను కనెక్ట్ చేయండి.
+
+macos.folders.facetjournalupdate = ఫాసెట్‌ను ఎంచుకోవడానికి మీ జర్నల్‌ను అప్‌డేట్ చేయండి.
+
+macos.folders.facetoffline = మీ జర్నల్ ఆఫ్‌లైన్‌లో ఉన్నప్పుడు ఫాసెట్‌లు అందుబాటులో ఉండవు.
+
+macos.folders.preview = ప్రివ్యూ
+
+macos.folders.checkingfolder = ఈ ఫోల్డర్‌ను సరిచూస్తోంది…
+
+macos.folders.previewspan =
+    { $count ->
+        [one] 1 అంశం · { $start } నుండి { $end } వరకు
+       *[other] { $count } అంశాలు · { $start } నుండి { $end } వరకు
+    }
+
+macos.folders.previewcount =
+    { $count ->
+        [one] 1 అంశం
+       *[other] { $count } అంశాలు
+    }
+
+macos.folders.previewzero = ఇప్పటికే ఉన్న అంశాల్లో 0 ఎంచుకున్నారు
+
+macos.folders.previewboth = { $content } · { $meta }
+
+macos.folders.previewcontentonly =
+    { $count ->
+        [one] కంటెంట్ ఉన్న 1 ఫైల్ ({ $size })
+       *[other] కంటెంట్ ఉన్న { $count } ఫైళ్లు ({ $size })
+    }
+
+macos.folders.previewmetaonly =
+    { $count ->
+        [one] మరో 1 ఫైల్ (వివరాలు మాత్రమే)
+       *[other] మరో { $count } ఫైళ్లు (వివరాలు మాత్రమే)
+    }
+
+macos.folders.estheading = మీ జర్నల్‌లో అంచనా పని
+
+macos.folders.estsegments =
+    { $count ->
+        [one] ~1 సెగ్మెంట్
+       *[other] ~{ $count } సెగ్మెంట్‌లు
+    }
+
+macos.folders.estdays =
+    { $count ->
+        [one] 1 రోజు
+       *[other] { $count } రోజులు
+    }
+
+macos.folders.estthoughts =
+    { $count ->
+        [one] ~1 ఆలోచన
+       *[other] ~{ $count } ఆలోచనలు
+    }
+
+macos.folders.estvalues = { $segments } · { $days } · { $thoughts }
+
+macos.folders.estgloss = 5 నిమిషాల్లో మారిన ఫైళ్లు ఒకే సెగ్మెంట్‌లోకి వస్తాయి. వివరాలు మాత్రమే ఉన్న ఫైళ్లకు ఆలోచనలు అవసరం లేదు.
+
+macos.folders.estunpaired = అంచనా చూడటానికి జర్నల్‌ను కనెక్ట్ చేయండి. ఇప్పుడే నిర్ధారించవచ్చు. ఫైళ్లు ఈ macలో వేచి ఉంటాయి.
+
+macos.folders.estoffline = మీ జర్నల్ ఆఫ్‌లైన్‌లో ఉండగా అంచనా అందుబాటులో ఉండదు. ఇప్పుడే నిర్ధారించవచ్చు. ఫైళ్లు ఈ macలో వేచి ఉంటాయి.
+
+macos.folders.scopenote = ఉపఫోల్డర్‌లు కూడా చేరతాయి. పూర్తి కాని డౌన్‌లోడ్‌లు పూర్తయ్యే వరకు వేచి ఉంటాయి. దాచిన ఫైళ్లు దాటవేయబడతాయి.
+
+macos.folders.nothinguntilconfirm = మీరు నిర్ధారించే వరకు ఈ ఫోల్డర్ నుండి ఏదీ స్వీకరించబడదు.
+
+macos.folders.norepeat = ఇప్పటికే మీ జర్నల్‌లో ఉన్న అంశాలు మళ్ళీ స్వీకరించబడవు.
+
+macos.folders.bringin =
+    { $count ->
+        [one] 1 అంశాన్ని తీసుకురండి
+       *[other] { $count } అంశాలను తీసుకురండి
+    }
+
+macos.folders.previewfailed = లోపల ఏముందో లెక్కించడానికి ఈ ఫోల్డర్‌ను చదవలేకపోయింది.
+
+macos.folders.bringinolder = పాత ఫైళ్లను తీసుకురండి
+
+macos.folders.backfillstatus = ఇటీవలి రోజుల తర్వాత పాత రోజులు ప్రాసెస్ అవుతాయి. మీ జర్నల్‌లోని స్థితి పేజీలో ప్రోగ్రెస్ చూడండి.
+
+macos.folders.missing = { $folder } ఈ macలో ఇక లేదు.
+
+macos.folders.unreadable = చదవలేకపోయింది: { $folder }.
+
+macos.folders.accessoff = ఈ ఫోల్డర్‌కు solstone యాప్ యాక్సెస్ ఆఫ్‌లో ఉంది: { $folder }.
+
+macos.folders.icloudnote = మీరు ఆ ఫోల్డర్‌కు క్లౌడ్ డౌన్‌లోడ్‌లను ఆన్ చేసినా లేదా ఫైళ్లను ఈ macలో తెరిచినా తప్ప, iCloudలో లేదా మరొక క్లౌడ్ నిల్వ యాప్‌లో మాత్రమే ఉంచిన ఫైళ్లు అక్కడే ఉంటాయి.
+
+macos.folders.cloud.heading.icloud = iCloud
+
+macos.folders.cloud.heading.storage = క్లౌడ్ నిల్వ
+
+macos.folders.cloud.toggle.icloud = iCloud నుండి డౌన్‌లోడ్ చేయండి
+
+macos.folders.cloud.toggle.storage = క్లౌడ్ నిల్వ నుండి డౌన్‌లోడ్ చేయండి
+
+macos.folders.cloud.previewoff.icloud =
+    { $count ->
+        [one] మరో 1 ఫైల్ iCloudలో మాత్రమే ఉంది ({ $size })
+       *[other] మరో { $count } ఫైళ్లు iCloudలో మాత్రమే ఉన్నాయి ({ $size })
+    }
+
+macos.folders.cloud.previewoff.storage =
+    { $count ->
+        [one] మరో 1 ఫైల్ క్లౌడ్ నిల్వలో మాత్రమే ఉంది ({ $size })
+       *[other] మరో { $count } ఫైళ్లు క్లౌడ్ నిల్వలో మాత్రమే ఉన్నాయి ({ $size })
+    }
+
+macos.folders.cloud.previewon.icloud =
+    { $count ->
+        [one] వీటిలో 1 ఫైల్ ముందు iCloud నుండి డౌన్‌లోడ్ అవుతుంది ({ $size })
+       *[other] వీటిలో { $count } ఫైళ్లు ముందు iCloud నుండి డౌన్‌లోడ్ అవుతాయి ({ $size })
+    }
+
+macos.folders.cloud.previewon.storage =
+    { $count ->
+        [one] వీటిలో 1 ఫైల్ ముందు క్లౌడ్ నిల్వ నుండి డౌన్‌లోడ్ అవుతుంది ({ $size })
+       *[other] వీటిలో { $count } ఫైళ్లు ముందు క్లౌడ్ నిల్వ నుండి డౌన్‌లోడ్ అవుతాయి ({ $size })
+    }
+
+macos.folders.cloud.waitingoff.icloud =
+    { $count ->
+        [one] 1 ఫైల్ iCloudలో మాత్రమే ఉంది. అందువల్ల అది ఇంకా రాలేదు.
+       *[other] { $count } ఫైళ్లు iCloudలో మాత్రమే ఉన్నాయి. అందువల్ల అవి ఇంకా రాలేదు.
+    }
+
+macos.folders.cloud.waitingoff.storage =
+    { $count ->
+        [one] 1 ఫైల్ క్లౌడ్ నిల్వలో మాత్రమే ఉంది. అందువల్ల అది ఇంకా రాలేదు.
+       *[other] { $count } ఫైళ్లు క్లౌడ్ నిల్వలో మాత్రమే ఉన్నాయి. అందువల్ల అవి ఇంకా రాలేదు.
+    }
+
+macos.folders.cloud.downloading.icloud =
+    { $count ->
+        [one] iCloud నుండి 1 ఫైల్ డౌన్‌లోడ్ కావాలి.
+       *[other] iCloud నుండి { $count } ఫైళ్లు డౌన్‌లోడ్ కావాలి.
+    }
+
+macos.folders.cloud.downloading.storage =
+    { $count ->
+        [one] క్లౌడ్ నిల్వ నుండి 1 ఫైల్ డౌన్‌లోడ్ కావాలి.
+       *[other] క్లౌడ్ నిల్వ నుండి { $count } ఫైళ్లు డౌన్‌లోడ్ కావాలి.
+    }
+
+macos.folders.cloud.hold.lowpower =
+    { $count ->
+        [one] 1 ఫైల్ డౌన్‌లోడ్ కోసం వేచి ఉంది. తక్కువ పవర్ మోడ్ ఆన్‌లో ఉండగా పాజ్ అయింది.
+       *[other] { $count } ఫైళ్లు డౌన్‌లోడ్ కోసం వేచి ఉన్నాయి. తక్కువ పవర్ మోడ్ ఆన్‌లో ఉండగా పాజ్ అయ్యాయి.
+    }
+
+macos.folders.cloud.hold.metered =
+    { $count ->
+        [one] 1 ఫైల్ డౌన్‌లోడ్ కోసం వేచి ఉంది. డేటా వినియోగాన్ని లెక్కించే లేదా తక్కువ డేటా కనెక్షన్‌లో పాజ్ అయింది.
+       *[other] { $count } ఫైళ్లు డౌన్‌లోడ్ కోసం వేచి ఉన్నాయి. డేటా వినియోగాన్ని లెక్కించే లేదా తక్కువ డేటా కనెక్షన్‌లో పాజ్ అయ్యాయి.
+    }
+
+macos.folders.cloud.hold.offline =
+    { $count ->
+        [one] 1 ఫైల్ డౌన్‌లోడ్ కోసం వేచి ఉంది. ఆఫ్‌లైన్‌లో ఉండగా పాజ్ అయింది.
+       *[other] { $count } ఫైళ్లు డౌన్‌లోడ్ కోసం వేచి ఉన్నాయి. ఆఫ్‌లైన్‌లో ఉండగా పాజ్ అయ్యాయి.
+    }
+
+macos.folders.cloud.hold.sleeping =
+    { $count ->
+        [one] 1 ఫైల్ డౌన్‌లోడ్ కోసం వేచి ఉంది. ఈ mac నిద్రలో ఉండగా పాజ్ అయింది.
+       *[other] { $count } ఫైళ్లు డౌన్‌లోడ్ కోసం వేచి ఉన్నాయి. ఈ mac నిద్రలో ఉండగా పాజ్ అయ్యాయి.
+    }
+
+macos.folders.cloud.offnote.icloud = మీరు దీన్ని ఆన్ చేసే వరకు లేదా ఫైళ్లను ఈ macలో తెరిచే వరకు, iCloudలో మాత్రమే ఉన్న ఫైళ్ల కంటెంట్ రాదు.
+
+macos.folders.cloud.offnote.storage = మీరు దీన్ని ఆన్ చేసే వరకు లేదా ఫైళ్లను ఈ macలో తెరిచే వరకు, క్లౌడ్ నిల్వలో మాత్రమే ఉన్న ఫైళ్ల కంటెంట్ రాదు.
+
+macos.folders.cloud.onnote.icloud = కంటెంట్ స్వీకరించే అవకాశం ఉన్న ఫైళ్లు మాత్రమే డౌన్‌లోడ్ అవుతాయి. సరిపోయేవి మీ జర్నల్‌కు చేరతాయి. తర్వాత ఒక్కో డౌన్‌లోడ్ కాపీ ఈ mac నుండి తీసివేయబడుతుంది.
+
+macos.folders.cloud.onnote.storage = కంటెంట్ స్వీకరించే అవకాశం ఉన్న ఫైళ్లు మాత్రమే డౌన్‌లోడ్ అవుతాయి. సరిపోయేవి మీ జర్నల్‌కు చేరతాయి. మీ నిల్వ యాప్ ఖాళీ చేసే వరకు డౌన్‌లోడ్ కాపీ ఈ macలోనే ఉంటుంది.
+
+macos.folders.cloud.confirmtitle.icloud = iCloud నుండి డౌన్‌లోడ్ చేయాలా?
+
+macos.folders.cloud.confirmtitle.storage = క్లౌడ్ నిల్వ నుండి డౌన్‌లోడ్ చేయాలా?
+
+macos.folders.cloud.confirmbody.icloud = దీన్ని ఆన్ చేస్తే కంటెంట్ స్వీకరించే అవకాశం ఉన్న ఫైళ్లు మాత్రమే డౌన్‌లోడ్ అవుతాయి. సరిపోయేవి మీ జర్నల్‌కు చేరతాయి. తర్వాత ఒక్కో డౌన్‌లోడ్ కాపీ ఈ mac నుండి తీసివేయబడుతుంది. మీ ఫైళ్లు మార్పు లేకుండా iCloudలోనే ఉంటాయి. తక్కువ పవర్ మోడ్‌లో, నిద్రలో లేదా డేటా వినియోగాన్ని లెక్కించే లేదా తక్కువ డేటా కనెక్షన్‌లో డౌన్‌లోడ్‌లు వేచి ఉంటాయి.
+
+macos.folders.cloud.confirmbody.storage = దీన్ని ఆన్ చేస్తే కంటెంట్ స్వీకరించే అవకాశం ఉన్న ఫైళ్లు మాత్రమే డౌన్‌లోడ్ అవుతాయి. సరిపోయేవి మీ జర్నల్‌కు చేరతాయి. మీ నిల్వ యాప్ ఖాళీ చేసే వరకు డౌన్‌లోడ్ కాపీ ఈ macలోనే ఉంటుంది. మీ ఫైళ్లు మార్పు లేకుండా క్లౌడ్ నిల్వలోనే ఉంటాయి. తక్కువ పవర్ మోడ్‌లో, నిద్రలో లేదా డేటా వినియోగాన్ని లెక్కించే లేదా తక్కువ డేటా కనెక్షన్‌లో డౌన్‌లోడ్‌లు వేచి ఉంటాయి.
+
+macos.folders.cloud.confirmsize = సుమారు { $size } డౌన్‌లోడ్ అవుతుంది.
+
+macos.folders.cantread =
+    { $count ->
+        [one] 1 ఫైల్‌ను చదవలేకపోయింది.
+       *[other] { $count } ఫైళ్లను చదవలేకపోయింది.
+    }
+
+macos.folders.fallback =
+    { $count ->
+        [one] 1 ఫైల్‌లోని కంటెంట్‌ను చేర్చలేకపోయింది. దాని వివరాలు మాత్రమే వచ్చాయి.
+       *[other] { $count } ఫైళ్లలోని కంటెంట్‌ను చేర్చలేకపోయింది. వాటి వివరాలు మాత్రమే వచ్చాయి.
+    }
+
+macos.folders.refused = solstone యాప్ ఈ ఫోల్డర్‌ను తెరవలేకపోయింది. మరో ఫోల్డర్‌ను ఎంచుకోండి.
+
+macos.folders.refusedstorage = ఆ నిల్వ యాప్ ఈ ఫోల్డర్‌ను తెరవడానికి solstone యాప్‌ను అనుమతించడం లేదు. ఈ macలో ఒక ఫోల్డర్‌ను ఎంచుకోండి.
