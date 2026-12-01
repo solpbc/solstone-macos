@@ -1,0 +1,16 @@
+{
+  "description": "allow the solstone app to read Apple Notes in System Settings, then try again.",
+  "context": "Inline recovery note shown after Automation permission for Apple Notes is denied in Sources/solstone/DesktopImportPage.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 500,
+  "source_revision": "968be94825b96df94604e07a7622c10a812afb73b2b84c3b47d882d5c51f928e",
+  "risk": "routine",
+  "auto_merge": true
+}

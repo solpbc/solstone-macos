@@ -1,0 +1,16 @@
+{
+  "description": "no notes found in Apple Notes.",
+  "context": "Status line when Apple Notes has zero notes in Sources/solstone/DesktopImportPage.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 300,
+  "source_revision": "9b04879d470ac3445951ea1a1df30f415f15b145632820a78c1da7e65b9bf67a",
+  "risk": "routine",
+  "auto_merge": true
+}

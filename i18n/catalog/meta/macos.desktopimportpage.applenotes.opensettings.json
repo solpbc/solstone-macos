@@ -1,0 +1,16 @@
+{
+  "description": "open Automation settings",
+  "context": "Button that opens macOS Privacy & Security Automation settings in Sources/solstone/DesktopImportPage.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 200,
+  "source_revision": "a33f4fab23cff8a0441f2a3e20a8679ba58f969b47283ab2896fe0eb10946c0c",
+  "risk": "routine",
+  "auto_merge": true
+}

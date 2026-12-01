@@ -1,0 +1,16 @@
+{
+  "description": "Apple Notes",
+  "context": "Heading for the Mac-only Apple Notes card in Sources/solstone/DesktopImportPage.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 100,
+  "source_revision": "cd6efb619f9c527993b78f8916f360b88677508d8953d27d7941c3e11f0ccd7f",
+  "risk": "routine",
+  "auto_merge": true
+}

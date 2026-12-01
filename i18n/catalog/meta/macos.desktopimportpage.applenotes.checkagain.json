@@ -1,0 +1,16 @@
+{
+  "description": "check all notes again",
+  "context": "Secondary button to re-check all unlocked Apple Notes ignoring the local cursor in Sources/solstone/DesktopImportPage.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 200,
+  "source_revision": "8fafd59252a8ae0f42c48970e44f79f05bbda0837af3f33c3cf3820d5c122542",
+  "risk": "routine",
+  "auto_merge": true
+}

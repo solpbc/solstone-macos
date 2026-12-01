@@ -34,12 +34,19 @@ private final class ImportObserverBag: @unchecked Sendable {
 @MainActor @Observable
 final class ImportSource {
     private(set) var snapshot = ImportSnapshot()
+    private(set) var appleNotesState = AppleNotesImportState.idle
 
     private let engine: ImportEngine
     private let facts: @MainActor () -> ImportFacts
     private let serverURL: @Sendable () async -> String?
     private let runsLoop: Bool
     private let retrySleep: @Sendable (Duration) async throws -> Void
+    private let appleNotesBackend: any AppleNotesBackend
+    private let appleNotesCursorStore: AppleNotesCursorStore
+    private let appleNotesStagingDirectory: URL
+    private var appleNotesTask: Task<Void, Never>?
+    private var appleNotesCancelFlag: AppleNotesCancelFlag?
+    private var activeAppleNotesRunID: UUID?
     @ObservationIgnored private let workspaceCenter: NotificationCenter
     @ObservationIgnored private let observers = ImportObserverBag()
     private var loop: Task<Void, Never>?
@@ -59,7 +66,9 @@ final class ImportSource {
         serverURL: @escaping @Sendable () async -> String?,
         runsLoop: Bool = true,
         retrySleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
-        workspaceCenter: NotificationCenter = NSWorkspace.shared.notificationCenter
+        workspaceCenter: NotificationCenter = NSWorkspace.shared.notificationCenter,
+        appleNotesBackend: any AppleNotesBackend = LiveAppleNotesBackend(),
+        appleNotesDirectory: URL? = nil
     ) {
         self.engine = engine
         self.facts = facts
@@ -67,6 +76,11 @@ final class ImportSource {
         self.runsLoop = runsLoop
         self.retrySleep = retrySleep
         self.workspaceCenter = workspaceCenter
+        self.appleNotesBackend = appleNotesBackend
+        let baseDir = appleNotesDirectory ?? FileManager.default.temporaryDirectory
+            .appendingPathComponent("solstone-apple-notes-\(UUID().uuidString)", isDirectory: true)
+        self.appleNotesCursorStore = AppleNotesCursorStore(directory: baseDir)
+        self.appleNotesStagingDirectory = baseDir.appendingPathComponent("staging", isDirectory: true)
     }
 
     static func make(
@@ -77,9 +91,10 @@ final class ImportSource {
         reportDelivery: @escaping @Sendable (String) async -> Void = { _ in },
         reportPairingRefused: @escaping @Sendable (String) async -> Void = { _ in }
     ) -> ImportSource {
-        ImportSource(
+        let importDir = appSupportDirectory.appendingPathComponent("Solstone/import", isDirectory: true)
+        return ImportSource(
             engine: ImportEngine(
-                directory: appSupportDirectory.appendingPathComponent("Solstone/import", isDirectory: true),
+                directory: importDir,
                 transport: ImportLiveTransport(),
                 sourceTotals: sourceTotals,
                 onDelivered: reportDelivery,
@@ -89,12 +104,23 @@ final class ImportSource {
             serverURL: {
                 guard case .url(let url) = await resolver.resolve() else { return nil }
                 return url
-            }
+            },
+            appleNotesDirectory: importDir
         )
     }
 
     func start() async {
         isShutDown = false
+        // Sweep orphaned temporary Apple Notes staging archives from any interrupted prior run.
+        if appleNotesTask == nil,
+           let leftovers = try? FileManager.default.contentsOfDirectory(
+               at: appleNotesStagingDirectory,
+               includingPropertiesForKeys: nil
+           ) {
+            for item in leftovers {
+                try? FileManager.default.removeItem(at: item)
+            }
+        }
         installSleepObservers()
         await engine.setProgressHandler { [weak self] in
             Task { @MainActor [weak self] in
@@ -124,6 +150,11 @@ final class ImportSource {
 
     func shutdown() {
         isShutDown = true
+        appleNotesCancelFlag?.cancel()
+        appleNotesCancelFlag = nil
+        activeAppleNotesRunID = nil
+        appleNotesTask?.cancel()
+        appleNotesTask = nil
         loop?.cancel()
         loop = nil
         retryWakeTask?.cancel()
@@ -261,6 +292,124 @@ final class ImportSource {
         await refresh(sending: false)
         nudge()
         return result
+    }
+
+    /// Reads Apple Notes locally on this Mac using macOS Automation (zero Full Disk Access),
+    /// packages new/changed notes into a versioned ZIP, and hands custody to `ImportEngine`.
+    func importAppleNotes(includeAll: Bool = false) async {
+        guard !isShutDown, appleNotesTask == nil else { return }
+        let runID = UUID()
+        let cancelFlag = AppleNotesCancelFlag()
+        let currentInstance = facts().instance
+        let cursor = appleNotesCursorStore.load(forInstance: currentInstance)
+        let backend = self.appleNotesBackend
+        let stagingDir = self.appleNotesStagingDirectory
+        activeAppleNotesRunID = runID
+        appleNotesCancelFlag = cancelFlag
+        appleNotesState = .reading(done: 0, total: 0)
+
+        let reportProgress: @Sendable (Int, Int) -> Void = { [weak self] done, total in
+            Task { @MainActor [weak self] in
+                guard let self, !self.isShutDown, self.activeAppleNotesRunID == runID else { return }
+                self.appleNotesState = .reading(done: done, total: total)
+            }
+        }
+        let reportPackaging: @Sendable () -> Void = { [weak self] in
+            Task { @MainActor [weak self] in
+                guard let self, !self.isShutDown, self.activeAppleNotesRunID == runID else { return }
+                self.appleNotesState = .packaging
+            }
+        }
+
+        let task = Task<Void, Never> { [weak self] in
+            let outcome = await Task.detached(priority: .userInitiated) {
+                AppleNotesExporter.run(
+                    backend: backend,
+                    cursor: cursor,
+                    includeAll: includeAll,
+                    stagingDirectory: stagingDir,
+                    isCancelled: { cancelFlag.isCancelled },
+                    onProgress: reportProgress,
+                    onPackaging: reportPackaging
+                )
+            }.value
+
+            func removeStagedArchive(_ zipURL: URL) {
+                let runDir = zipURL.deletingLastPathComponent()
+                if runDir.deletingLastPathComponent().standardizedFileURL == stagingDir.standardizedFileURL {
+                    try? FileManager.default.removeItem(at: runDir)
+                } else {
+                    try? FileManager.default.removeItem(at: zipURL)
+                }
+            }
+
+            guard let self, !self.isShutDown, self.activeAppleNotesRunID == runID else {
+                if case .packaged(let url, _, _, _, _) = outcome {
+                    removeStagedArchive(url)
+                }
+                return
+            }
+
+            // Re-verify paired journal identity before handing over (Privacy Principle 10a).
+            guard self.facts().instance == currentInstance else {
+                if case .packaged(let url, _, _, _, _) = outcome {
+                    removeStagedArchive(url)
+                }
+                self.appleNotesState = .idle
+                self.appleNotesTask = nil
+                self.appleNotesCancelFlag = nil
+                self.activeAppleNotesRunID = nil
+                return
+            }
+
+            switch outcome {
+            case .packaged(let zipURL, let noteCount, let lockedSkipped, let degradedCount, let updatedCursor):
+                defer { removeStagedArchive(zipURL) }
+                let handoff = ImportHandoff(area: "apple_notes", context: "{}")
+                let result = await self.addHandedOver([zipURL], handoff: handoff)
+                guard !self.isShutDown, self.activeAppleNotesRunID == runID else { return }
+                switch result.outcomes.first?.outcome {
+                case .added:
+                    // Persist cursor only if paired journal identity still matches.
+                    if self.facts().instance == currentInstance {
+                        self.appleNotesCursorStore.save(updatedCursor)
+                    }
+                    self.appleNotesState = .queued(
+                        noteCount: noteCount,
+                        lockedSkipped: lockedSkipped,
+                        degradedCount: degradedCount
+                    )
+                case .refused(let reason):
+                    self.appleNotesState = .refused(reason)
+                case nil:
+                    self.appleNotesState = .prepareFailed
+                }
+            case .upToDate(let totalNotes, let lockedSkipped):
+                self.appleNotesState = .upToDate(totalNotes: totalNotes, lockedSkipped: lockedSkipped)
+            case .empty(let lockedSkipped):
+                self.appleNotesState = .empty(lockedSkipped: lockedSkipped)
+            case .permissionDenied:
+                self.appleNotesState = .permissionDenied
+            case .cancelled:
+                self.appleNotesState = .idle
+            case .readFailed:
+                self.appleNotesState = .readFailed
+            case .prepareFailed:
+                self.appleNotesState = .prepareFailed
+            }
+
+            if self.activeAppleNotesRunID == runID {
+                self.appleNotesTask = nil
+                self.appleNotesCancelFlag = nil
+                self.activeAppleNotesRunID = nil
+            }
+        }
+        appleNotesTask = task
+        await task.value
+    }
+
+    func openAppleNotesAutomationSettings() {
+        NSWorkspace.shared.open(LiveAppleNotesBackend.automationSettingsURL)
     }
 
     func handoffStatus(_ id: String) async -> ImportHandoffStatus {

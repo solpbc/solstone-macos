@@ -1,0 +1,16 @@
+{
+  "description": "only locked notes were found in Apple Notes.",
+  "context": "Status line when every note in Apple Notes is password-locked in Sources/solstone/DesktopImportPage.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 300,
+  "source_revision": "2aa6818acff668317bac74f852bb765e70aeba37dc634a311fcff77959198462",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -71,6 +71,16 @@
           }
         }
       }
+    },
+    "NSAppleEventsUsageDescription": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads your notes from Apple Notes on this mac when you import them, and all of it goes into your journal."
+          }
+        }
+      }
     }
   }
 }

@@ -85,5 +85,7 @@
 	<array>
 		<string>en-US</string>
 	</array>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>the solstone app reads your notes from Apple Notes on this mac when you import them, and all of it goes into your journal.</string>
 </dict>
 </plist>

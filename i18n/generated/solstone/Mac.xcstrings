@@ -4442,6 +4442,210 @@
         }
       }
     },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e627574746f6e": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "import from Apple Notes"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e636865636b616761696e": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "check all notes again"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e64656772616465642e706c7572616c": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 note was read as plain text."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ notes were read as plain text."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e656d707479": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no notes found in Apple Notes."
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e68656164696e67": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Notes"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e6c6f636b6564736b69707065642e706c7572616c": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 locked note was left out."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ locked notes were left out."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e6f6e6c796c6f636b6564": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "only locked notes were found in Apple Notes."
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e6f70656e73657474696e6773": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open Automation settings"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7061636b6167696e67": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "preparing notes for your journal…"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7065726d697373696f6e64656e696564": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "allow the solstone app to read Apple Notes in System Settings, then try again."
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e707265706172656661696c6564": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't prepare your Apple Notes import. try again."
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e726561646661696c6564": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't read Apple Notes. open Apple Notes on this mac and try again."
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e72656164696e67": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reading Apple Notes…"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e72656164696e67636f756e74": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reading Apple Notes (%1$@ of %2$@)…"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7375627469746c65": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "brings your notes and inline images from Apple Notes on this mac into your journal. locked notes, PDFs, checkmarks and audio transcripts stay out."
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7570746f64617465": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no changes since your last import."
+          }
+        }
+      }
+    },
     "m6d61636f732e6465736b746f70696d706f7274706167652e63616e63656c6974656d": {
       "localizations": {
         "en-US": {

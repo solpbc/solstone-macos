@@ -6,6 +6,8 @@
 	<string>solstone</string>
 	<key>CFBundleName</key>
 	<string>solstone</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>the solstone app reads your notes from Apple Notes on this mac when you import them, and all of it goes into your journal.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 sol pbc. all rights reserved.</string>
 	<key>NSLocalNetworkUsageDescription</key>

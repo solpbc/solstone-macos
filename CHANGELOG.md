@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- once your journal is updated too, you can import notes and inline images from Apple Notes on your mac on the solstone app's import page. the first import asks once for Notes access, with no Full Disk Access. running it again brings in only new and changed notes. every import skips Recently Deleted folders and locked notes, and leaves out PDFs, checkmarks and audio transcripts.
+
 ### Fixed
 
 - when this app checks for updates, it no longer sends its installed app version to the update server.

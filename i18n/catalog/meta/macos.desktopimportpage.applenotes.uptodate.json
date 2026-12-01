@@ -1,0 +1,16 @@
+{
+  "description": "no changes since your last import.",
+  "context": "Status line when an incremental Apple Notes check finds no new or edited notes in Sources/solstone/DesktopImportPage.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 300,
+  "source_revision": "4b9b251554af69196103a49adbc4435bb256791ac87ec217429f9a5f7d7bd803",
+  "risk": "routine",
+  "auto_merge": true
+}

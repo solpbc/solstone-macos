@@ -858,6 +858,34 @@
 	<string>adds any file you choose here or drop on this window. your journal works out what it is.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e616c6c696d706f7274686973746f7279</key>
 	<string>all import history in your journal</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e627574746f6e</key>
+	<string>import from Apple Notes</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e636865636b616761696e</key>
+	<string>check all notes again</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e656d707479</key>
+	<string>no notes found in Apple Notes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e68656164696e67</key>
+	<string>Apple Notes</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e6f6e6c796c6f636b6564</key>
+	<string>only locked notes were found in Apple Notes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e6f70656e73657474696e6773</key>
+	<string>open Automation settings</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7061636b6167696e67</key>
+	<string>preparing notes for your journal…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7065726d697373696f6e64656e696564</key>
+	<string>allow the solstone app to read Apple Notes in System Settings, then try again.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e707265706172656661696c6564</key>
+	<string>couldn't prepare your Apple Notes import. try again.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e726561646661696c6564</key>
+	<string>couldn't read Apple Notes. open Apple Notes on this mac and try again.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e72656164696e67</key>
+	<string>reading Apple Notes…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e72656164696e67636f756e74</key>
+	<string>reading Apple Notes (%1$@ of %2$@)…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7375627469746c65</key>
+	<string>brings your notes and inline images from Apple Notes on this mac into your journal. locked notes, PDFs, checkmarks and audio transcripts stay out.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7570746f64617465</key>
+	<string>no changes since your last import.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e63616e63656c6974656d</key>
 	<string>cancel %1$@</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e636865636b696e67636f6d706c65746566696c65</key>

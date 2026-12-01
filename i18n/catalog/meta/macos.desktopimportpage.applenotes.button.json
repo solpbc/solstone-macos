@@ -1,0 +1,16 @@
+{
+  "description": "import from Apple Notes",
+  "context": "Primary action button for the Mac-only Apple Notes card in Sources/solstone/DesktopImportPage.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 200,
+  "source_revision": "3f0ae1ee275d87d7c6a6e0a57b0b7d76cdeeb636579115486f4e455137a05c75",
+  "risk": "routine",
+  "auto_merge": true
+}

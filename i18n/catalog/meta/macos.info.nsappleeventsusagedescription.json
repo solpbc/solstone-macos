@@ -1,0 +1,16 @@
+{
+  "description": "the solstone app reads your notes from Apple Notes on this mac when you import them, and all of it goes into your journal.",
+  "context": "macOS bundle metadata: NSAppleEventsUsageDescription. Permission usage descriptions are consent wording.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "f8b4819abd3c9fa9a2b2fe4a06c36b1c409b4c7fa5861b37d8b332f16622a130",
+  "risk": "consent",
+  "auto_merge": false
+}

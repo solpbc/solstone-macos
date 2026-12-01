@@ -1,0 +1,16 @@
+{
+  "description": "reading Apple Notes…",
+  "context": "Progress line while sweeping Apple Notes metadata in Sources/solstone/DesktopImportPage.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 200,
+  "source_revision": "2d7813cddd11897c6dd47ed01f4274e3f0a2ce786ada646df489732f7cd86b7b",
+  "risk": "routine",
+  "auto_merge": true
+}

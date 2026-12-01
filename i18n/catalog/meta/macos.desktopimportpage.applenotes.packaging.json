@@ -1,0 +1,16 @@
+{
+  "description": "preparing notes for your journal…",
+  "context": "Progress line while packaging Apple Notes archive in Sources/solstone/DesktopImportPage.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 200,
+  "source_revision": "ac97a750fbd17b1fb5d71eb0f129d495fb19a205fbad96d0a68084e16fd8b51e",
+  "risk": "routine",
+  "auto_merge": true
+}

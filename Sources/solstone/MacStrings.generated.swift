@@ -2209,6 +2209,86 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_desktopimportpage_applenotes_button() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e627574746f6e", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_applenotes_checkagain() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e636865636b616761696e", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_applenotes_degraded_plural(_ count: Int) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e64656772616465642e706c7572616c", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_applenotes_empty() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e656d707479", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_applenotes_heading() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e68656164696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_applenotes_lockedskipped_plural(_ count: Int) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e6c6f636b6564736b69707065642e706c7572616c", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_applenotes_onlylocked() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e6f6e6c796c6f636b6564", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_applenotes_opensettings() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e6f70656e73657474696e6773", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_applenotes_packaging() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7061636b6167696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_applenotes_permissiondenied() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7065726d697373696f6e64656e696564", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_applenotes_preparefailed() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e707265706172656661696c6564", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_applenotes_readfailed() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e726561646661696c6564", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_applenotes_reading() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e72656164696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_applenotes_readingcount(_ done: String, _ total: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e72656164696e67636f756e74", [done, total])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_applenotes_subtitle() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7375627469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_applenotes_uptodate() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7570746f64617465", [])
+    }
+
+    @usableFromInline
     static func macos_desktopimportpage_cancelitem(_ name: String) -> String {
         render("m6d61636f732e6465736b746f70696d706f7274706167652e63616e63656c6974656d", [name])
     }

@@ -1,0 +1,16 @@
+{
+  "description": "couldn't prepare your Apple Notes import. try again.",
+  "context": "Error line when packaging or local staging of Apple Notes archive fails in Sources/solstone/DesktopImportPage.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 500,
+  "source_revision": "2180e3746d6ce4829c5f562b9900f79807a4a6c3683a5ce34bef217b197b21d4",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -20022,6 +20022,118 @@
       ]
     },
     {
+      "id": "macos.desktopimportpage.applenotes.button",
+      "source": "3f0ae1ee275d87d7c6a6e0a57b0b7d76cdeeb636579115486f4e455137a05c75",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.desktopimportpage.applenotes.checkagain",
+      "source": "8fafd59252a8ae0f42c48970e44f79f05bbda0837af3f33c3cf3820d5c122542",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.desktopimportpage.applenotes.degraded.plural",
+      "source": "6ac1b99d125aac68393120b7f1b1caf5da0d0219402b2d05c365b8415a39db7c",
+      "contract": "e22d6d7545584e9888c94fe309dd2b067b8abd37839d85dba255137f1d1e2c91",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.desktopimportpage.applenotes.empty",
+      "source": "9b04879d470ac3445951ea1a1df30f415f15b145632820a78c1da7e65b9bf67a",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.desktopimportpage.applenotes.heading",
+      "source": "cd6efb619f9c527993b78f8916f360b88677508d8953d27d7941c3e11f0ccd7f",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.desktopimportpage.applenotes.lockedskipped.plural",
+      "source": "7c378de7a1cbb05522b8a5d4ffd8e60d3e1ad66dd8056673322989bba2a5fb4b",
+      "contract": "e22d6d7545584e9888c94fe309dd2b067b8abd37839d85dba255137f1d1e2c91",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.desktopimportpage.applenotes.onlylocked",
+      "source": "2aa6818acff668317bac74f852bb765e70aeba37dc634a311fcff77959198462",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.desktopimportpage.applenotes.opensettings",
+      "source": "a33f4fab23cff8a0441f2a3e20a8679ba58f969b47283ab2896fe0eb10946c0c",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.desktopimportpage.applenotes.packaging",
+      "source": "ac97a750fbd17b1fb5d71eb0f129d495fb19a205fbad96d0a68084e16fd8b51e",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.desktopimportpage.applenotes.permissiondenied",
+      "source": "968be94825b96df94604e07a7622c10a812afb73b2b84c3b47d882d5c51f928e",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.desktopimportpage.applenotes.preparefailed",
+      "source": "2180e3746d6ce4829c5f562b9900f79807a4a6c3683a5ce34bef217b197b21d4",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.desktopimportpage.applenotes.readfailed",
+      "source": "4e546e9d3dc1fa53eaa08698b6eca5fba0f2368151eb0555a77936a44897d786",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.desktopimportpage.applenotes.reading",
+      "source": "2d7813cddd11897c6dd47ed01f4274e3f0a2ce786ada646df489732f7cd86b7b",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.desktopimportpage.applenotes.readingcount",
+      "source": "54150dc052acff39337486ea2ddb1d04f15bd5d63190e983a6d17893a0ac195c",
+      "contract": "ff2c5f39372e1da459f1490c2e7ea020c40e12a9bfafa4c5e8581d7427516539",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.desktopimportpage.applenotes.subtitle",
+      "source": "e4472c487b77138a6010d2711354392358b701a66b093d76cb25fdd3fd43ddd9",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.desktopimportpage.applenotes.uptodate",
+      "source": "4b9b251554af69196103a49adbc4435bb256791ac87ec217429f9a5f7d7bd803",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.desktopimportpage.cancelitem",
       "source": "cc1c702f5fe7c3dd2a3d600ba0b39c5d173218f4f65f084a3bae07ab30ce9c85",
       "contract": "85053d723b7e1f28ae28297c665d0d09f73ecf55449bd50a1109e25a8c40f725",
@@ -32384,6 +32496,13 @@
           "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
         }
       ]
+    },
+    {
+      "id": "macos.info.nsappleeventsusagedescription",
+      "source": "f8b4819abd3c9fa9a2b2fe4a06c36b1c409b4c7fa5861b37d8b332f16622a130",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
     },
     {
       "id": "macos.info.nshumanreadablecopyright.mark",

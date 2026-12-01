@@ -2672,3 +2672,43 @@ macos.folders.fallback = { $count ->
 macos.folders.refused = the solstone app can't open this folder. choose another folder.
 
 macos.folders.refusedstorage = that storage app won't let the solstone app open this folder. choose a folder on this mac.
+
+macos.info.nsappleeventsusagedescription = the solstone app reads your notes from Apple Notes on this mac when you import them, and all of it goes into your journal.
+
+macos.desktopimportpage.applenotes.heading = Apple Notes
+
+macos.desktopimportpage.applenotes.subtitle = brings your notes and inline images from Apple Notes on this mac into your journal. locked notes, PDFs, checkmarks and audio transcripts stay out.
+
+macos.desktopimportpage.applenotes.button = import from Apple Notes
+
+macos.desktopimportpage.applenotes.reading = reading Apple Notes…
+
+macos.desktopimportpage.applenotes.readingcount = reading Apple Notes ({ $done } of { $total })…
+
+macos.desktopimportpage.applenotes.packaging = preparing notes for your journal…
+
+macos.desktopimportpage.applenotes.permissiondenied = allow the solstone app to read Apple Notes in System Settings, then try again.
+
+macos.desktopimportpage.applenotes.opensettings = open Automation settings
+
+macos.desktopimportpage.applenotes.empty = no notes found in Apple Notes.
+
+macos.desktopimportpage.applenotes.onlylocked = only locked notes were found in Apple Notes.
+
+macos.desktopimportpage.applenotes.uptodate = no changes since your last import.
+
+macos.desktopimportpage.applenotes.checkagain = check all notes again
+
+macos.desktopimportpage.applenotes.lockedskipped.plural = { $count ->
+    [one] 1 locked note was left out.
+   *[other] { $count } locked notes were left out.
+}
+
+macos.desktopimportpage.applenotes.degraded.plural = { $count ->
+    [one] 1 note was read as plain text.
+   *[other] { $count } notes were read as plain text.
+}
+
+macos.desktopimportpage.applenotes.readfailed = couldn't read Apple Notes. open Apple Notes on this mac and try again.
+
+macos.desktopimportpage.applenotes.preparefailed = couldn't prepare your Apple Notes import. try again.

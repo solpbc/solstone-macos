@@ -56,6 +56,29 @@ enum ImportCopy {
     static let storeUnreadable = MacStrings.macos_desktopimportpage_couldntreadimportsonthisdevicenothinghasbeenr()
     static let soFar = MacStrings.macos_desktopsource_sofar()
     static let lastTakenIn = MacStrings.macos_desktopsource_lasttakenin()
+    static let appleNotesHeading = MacStrings.macos_desktopimportpage_applenotes_heading()
+    static let appleNotesSubtitle = MacStrings.macos_desktopimportpage_applenotes_subtitle()
+    static let appleNotesButton = MacStrings.macos_desktopimportpage_applenotes_button()
+    static let appleNotesReading = MacStrings.macos_desktopimportpage_applenotes_reading()
+    static let appleNotesPackaging = MacStrings.macos_desktopimportpage_applenotes_packaging()
+    static let appleNotesPermissionDenied = MacStrings.macos_desktopimportpage_applenotes_permissiondenied()
+    static let appleNotesOpenSettings = MacStrings.macos_desktopimportpage_applenotes_opensettings()
+    static let appleNotesEmpty = MacStrings.macos_desktopimportpage_applenotes_empty()
+    static let appleNotesOnlyLocked = MacStrings.macos_desktopimportpage_applenotes_onlylocked()
+    static let appleNotesUpToDate = MacStrings.macos_desktopimportpage_applenotes_uptodate()
+    static let appleNotesCheckAgain = MacStrings.macos_desktopimportpage_applenotes_checkagain()
+    static let appleNotesReadFailed = MacStrings.macos_desktopimportpage_applenotes_readfailed()
+    static let appleNotesPrepareFailed = MacStrings.macos_desktopimportpage_applenotes_preparefailed()
+
+    static func appleNotesReadingCount(_ done: Int, _ total: Int) -> String {
+        MacStrings.macos_desktopimportpage_applenotes_readingcount(MacStrings.number(done), MacStrings.number(total))
+    }
+    static func appleNotesLockedSkipped(_ count: Int) -> String {
+        MacStrings.macos_desktopimportpage_applenotes_lockedskipped_plural(count)
+    }
+    static func appleNotesDegraded(_ count: Int) -> String {
+        MacStrings.macos_desktopimportpage_applenotes_degraded_plural(count)
+    }
 
     static func removeTitle(_ name: String) -> String { MacStrings.macos_desktopimportpage_remove2("\(name)") }
     static func saving(_ done: Int, _ total: Int) -> String { MacStrings.macos_desktopimportpage_savingonthisdeviceof(MacStrings.number(done + 1), MacStrings.number(total)) }
@@ -441,6 +464,8 @@ struct DesktopImportPage: View {
 
             actionsCard(snapshot: snapshot)
 
+            appleNotesCard(source: source, snapshot: snapshot)
+
             if let intake = snapshot.intake, !snapshot.storeUnreadable {
                 intakeLines(intake)
                     .onDisappear { Task { await source?.intakeSeen() } }
@@ -613,6 +638,163 @@ struct DesktopImportPage: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(SetupChromeColor.card(for: scheme)))
         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(SetupChromeColor.hairline(for: scheme), lineWidth: 1))
+    }
+
+    private func appleNotesCard(source: ImportSource?, snapshot: ImportSnapshot) -> some View {
+        let state = source?.appleNotesState ?? .idle
+        let isBusy: Bool = switch state {
+        case .reading, .packaging: true
+        default: false
+        }
+        let disabled = isBusy || snapshot.storeUnreadable
+
+        return VStack(alignment: .leading, spacing: 10) {
+            Text(ImportCopy.appleNotesHeading)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(SetupChromeColor.ink(for: scheme))
+                .accessibilityAddTraits(.isHeader)
+
+            Text(ImportCopy.appleNotesSubtitle)
+                .font(.callout)
+                .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                .fixedSize(horizontal: false, vertical: true)
+
+            HStack(spacing: 10) {
+                Button {
+                    Task { await source?.importAppleNotes(includeAll: false) }
+                } label: {
+                    Text(ImportCopy.appleNotesButton)
+                        .font(.system(size: 12.5, weight: .semibold))
+                        .foregroundStyle(SetupChromeColor.ink(for: scheme).opacity(disabled ? 0.5 : 1.0))
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(
+                            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                .fill(SetupChromeColor.card(for: scheme))
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                .stroke(SetupChromeColor.hairline2(for: scheme), lineWidth: 1)
+                        )
+                }
+                .buttonStyle(.plain)
+                .disabled(disabled)
+                .accessibilityIdentifier(AXID.Deck.importAppleNotesButton)
+
+                if case .upToDate = state {
+                    Button {
+                        Task { await source?.importAppleNotes(includeAll: true) }
+                    } label: {
+                        Text(ImportCopy.appleNotesCheckAgain)
+                            .font(.system(size: 12.5, weight: .semibold))
+                            .foregroundStyle(SetupChromeColor.orangeText(for: scheme))
+                            .underline()
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(disabled)
+                    .accessibilityIdentifier(AXID.Deck.importAppleNotesAgain)
+                }
+            }
+
+            appleNotesStatusView(state: state, source: source)
+        }
+        .padding(13)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(SetupChromeColor.card(for: scheme)))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(SetupChromeColor.hairline(for: scheme), lineWidth: 1))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier(AXID.Deck.importAppleNotes)
+    }
+
+    @ViewBuilder
+    private func appleNotesStatusView(state: AppleNotesImportState, source: ImportSource?) -> some View {
+        switch state {
+        case .idle:
+            EmptyView()
+        case .reading(let done, let total):
+            HStack(spacing: 8) {
+                ProgressView()
+                    .controlSize(.small)
+                Text(done > 0 && total > 0 ? ImportCopy.appleNotesReadingCount(done, total) : ImportCopy.appleNotesReading)
+                    .font(.caption)
+                    .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+            }
+        case .packaging:
+            HStack(spacing: 8) {
+                ProgressView()
+                    .controlSize(.small)
+                Text(ImportCopy.appleNotesPackaging)
+                    .font(.caption)
+                    .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+            }
+        case .permissionDenied:
+            VStack(alignment: .leading, spacing: 6) {
+                Text(ImportCopy.appleNotesPermissionDenied)
+                    .font(.caption)
+                    .foregroundStyle(DeckStyle.attentionInk)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button {
+                    source?.openAppleNotesAutomationSettings()
+                } label: {
+                    Text(ImportCopy.appleNotesOpenSettings)
+                        .font(.caption.weight(.semibold))
+                        .underline()
+                        .foregroundStyle(SetupChromeColor.orangeText(for: scheme))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier(AXID.Deck.importAppleNotesSettings)
+            }
+        case .empty(let lockedSkipped):
+            Text(lockedSkipped > 0 ? ImportCopy.appleNotesOnlyLocked : ImportCopy.appleNotesEmpty)
+                .font(.caption)
+                .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                .fixedSize(horizontal: false, vertical: true)
+        case .upToDate(_, let lockedSkipped):
+            VStack(alignment: .leading, spacing: 4) {
+                Text(ImportCopy.appleNotesUpToDate)
+                    .font(.caption)
+                    .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                    .fixedSize(horizontal: false, vertical: true)
+                if lockedSkipped > 0 {
+                    Text(ImportCopy.appleNotesLockedSkipped(lockedSkipped))
+                        .font(.caption)
+                        .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        case .queued(_, let lockedSkipped, let degradedCount):
+            if lockedSkipped > 0 || degradedCount > 0 {
+                VStack(alignment: .leading, spacing: 4) {
+                    if lockedSkipped > 0 {
+                        Text(ImportCopy.appleNotesLockedSkipped(lockedSkipped))
+                            .font(.caption)
+                            .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    if degradedCount > 0 {
+                        Text(ImportCopy.appleNotesDegraded(degradedCount))
+                            .font(.caption)
+                            .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
+        case .readFailed:
+            Text(ImportCopy.appleNotesReadFailed)
+                .font(.caption)
+                .foregroundStyle(DeckStyle.attentionInk)
+                .fixedSize(horizontal: false, vertical: true)
+        case .prepareFailed:
+            Text(ImportCopy.appleNotesPrepareFailed)
+                .font(.caption)
+                .foregroundStyle(DeckStyle.attentionInk)
+                .fixedSize(horizontal: false, vertical: true)
+        case .refused(let reason):
+            Text(ImportCopy.refusal(reason))
+                .font(.caption)
+                .foregroundStyle(DeckStyle.attentionInk)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     private func reviewCard(rows: [ImportRow], snapshot: ImportSnapshot) -> some View {

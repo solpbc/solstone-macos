@@ -1,0 +1,25 @@
+{
+  "description": "reading Apple Notes ({done} of {total})…",
+  "context": "Progress line while reading Apple Notes bodies in Sources/solstone/DesktopImportPage.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "done",
+      "type": "string"
+    },
+    {
+      "name": "total",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 200,
+  "source_revision": "54150dc052acff39337486ea2ddb1d04f15bd5d63190e983a6d17893a0ac195c",
+  "risk": "routine",
+  "auto_merge": true
+}

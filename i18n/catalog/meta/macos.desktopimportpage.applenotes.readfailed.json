@@ -1,0 +1,16 @@
+{
+  "description": "couldn't read Apple Notes. open Apple Notes on this mac and try again.",
+  "context": "Error line when Apple Notes scripting fails in Sources/solstone/DesktopImportPage.swift.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 500,
+  "source_revision": "4e546e9d3dc1fa53eaa08698b6eca5fba0f2368151eb0555a77936a44897d786",
+  "risk": "routine",
+  "auto_merge": true
+}
