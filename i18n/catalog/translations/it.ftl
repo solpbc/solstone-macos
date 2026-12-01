@@ -840,7 +840,7 @@ macos.desktop.shared.copy.sourcesbrowserdiscardcommit = scarta le pagine
 
 macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = le pagine del browser ancora in attesa di invio saranno rimosse da questo dispositivo.
 
-macos.desktop.shared.copy.sourcesbrowserheld = non si stanno prendendo nuove pagine del browser ora.
+macos.desktop.shared.copy.sourcesbrowserheld = al momento non vengono prese nuove pagine del browser.
 
 macos.desktop.shared.copy.sourcesbrowserpages = pagine del browser
 
@@ -890,7 +890,7 @@ macos.desktop.shared.updates.automaticupdates = aggiornamenti automatici
 
 macos.desktop.shared.updates.checkforupdatesautomatically = cerca aggiornamenti automaticamente
 
-macos.desktop.shared.updates.checknow = cerca ora
+macos.desktop.shared.updates.checknow = controlla ora
 
 macos.desktop.shared.updates.dismiss = ignora
 
@@ -940,7 +940,7 @@ macos.desktopimportpage.files = file
 
 macos.desktopimportpage.import = importazione
 
-macos.desktopimportpage.importsneedyou = le importazioni hanno bisogno di te
+macos.desktopimportpage.importsneedyou = importazioni che richiedono la tua attenzione
 
 macos.desktopimportpage.importswaitonthisdeviceuntilyouconnectajourna = le importazioni restano in attesa su questo dispositivo finché non connetti un diario.
 
@@ -956,17 +956,17 @@ macos.desktopimportpage.itsalreadygonefromthisdevice = non c'è più su questo d
 
 macos.desktopimportpage.itsalreadyinyourjournal = è già nel tuo diario.
 
-macos.desktopimportpage.itslargerthanyourjournaltakes = è più grande di quanto il tuo diario prende
+macos.desktopimportpage.itslargerthanyourjournaltakes = supera le dimensioni accettate dal tuo diario
 
-macos.desktopimportpage.itssendingnowsonothingchanged = è in invio ora, quindi niente è cambiato.
+macos.desktopimportpage.itssendingnowsonothingchanged = invio in corso, quindi non è cambiato niente.
 
 macos.desktopimportpage.moreimports = altre importazioni
 
 macos.desktopimportpage.moreimportssubline = guide, opzioni e cronologia delle importazioni nel tuo diario
 
-macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = non stanno andando nel tuo diario ora. ognuna dice perché.
+macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = per ora non vengono inviate al tuo diario. ogni importazione indica il motivo.
 
-macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = non è cambiato niente. può essere andata avanti; controlla l'elenco.
+macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = questa azione non ha cambiato niente. l'importazione potrebbe già essere in un altro stato. controlla l'elenco.
 
 macos.desktopimportpage.nothingwassavedonthisdevice = non è stato salvato niente su questo dispositivo.
 
@@ -996,7 +996,7 @@ macos.desktopimportpage.remove = rimuovi
 
 macos.desktopimportpage.remove2 = rimuovi{ $slot0 }{ $value0 }?
 
-macos.desktopimportpage.reviewdetail = salvato nel tuo diario. mostra l'anteprima e conferma per iniziare.
+macos.desktopimportpage.reviewdetail = salvata nel tuo diario. guarda l'anteprima e conferma per iniziare.
 
 macos.desktopimportpage.reviewdetailhour = salvata nel tuo diario. rivedi entro un'ora prima che il tuo diario rimuova la copia in attesa.
 
@@ -1018,11 +1018,11 @@ macos.desktopimportpage.sending = invio in corso
 
 macos.desktopimportpage.sendingtoyourjournal = invio al tuo diario in corso…
 
-macos.desktopimportpage.senditemagaintoreview = invia di nuovo { $name } per rivedere
+macos.desktopimportpage.senditemagaintoreview = invia di nuovo { $name } per rivederlo
 
 macos.desktopimportpage.setupscreenshots = configura gli screenshot
 
-macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = qualcosa che stavi aggiungendo non ha finito di salvarsi. aggiungilo di nuovo.
+macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = il salvataggio di un elemento che stavi aggiungendo non è terminato. aggiungilo di nuovo.
 
 macos.desktopimportpage.stateannouncement = { $name }, { $state }
 
@@ -1032,7 +1032,7 @@ macos.desktopimportpage.statusreadyheadline.plural = { $count ->
    *[other] { $count } importazioni pronte per rivedere
 }
 
-macos.desktopimportpage.thecopyisalreadygonesothisonlyclearsitfromher = la copia è già sparita, quindi questo la cancella solo da qui.
+macos.desktopimportpage.thecopyisalreadygonesothisonlyclearsitfromher = la copia non c'è già più. questa azione la rimuove solo da qui.
 
 macos.desktopimportpage.thecopyonthisdeviceismissing = manca la copia su questo dispositivo
 
@@ -1084,7 +1084,7 @@ macos.desktopimportpage.waitingforreconnect = in attesa che il tuo diario si ric
 
 macos.desktopimportpage.waitingforyourreview = in attesa della tua revisione
 
-macos.desktopimportpage.waitingtogotoyourjournal = in attesa di andare nel tuo diario
+macos.desktopimportpage.waitingtogotoyourjournal = in attesa di invio al tuo diario
 
 macos.desktopimportpage.yourjournalcanttakethiskindoffile = il tuo diario non può prendere questo tipo di file
 
@@ -1102,17 +1102,17 @@ macos.desktopshellmodel.activityisstillon = l'attività è ancora attiva.
 
 macos.desktopshellmodel.addthesolstoneextensiontoabrowseronthismac = aggiungi l'estensione di solstone a un browser su questo mac.
 
-macos.desktopshellmodel.ascreencouldntstart = non è stato possibile avviare uno schermo.
+macos.desktopshellmodel.ascreencouldntstart = non è stato possibile iniziare a ricevere i dati di uno schermo.
 
-macos.desktopshellmodel.ascreenisntcomingthrough = uno schermo non passa.
+macos.desktopshellmodel.ascreenisntcomingthrough = non arrivano più dati da uno schermo.
 
 macos.desktopshellmodel.audio = audio
 
-macos.desktopshellmodel.browserpagesstartonceyoupairthismacwithajourn = le pagine del browser partono quando accoppi questo mac con un diario.
+macos.desktopshellmodel.browserpagesstartonceyoupairthismacwithajourn = le pagine del browser iniziano ad arrivare quando accoppi questo mac con un diario.
 
 macos.desktopshellmodel.checkforupdates = cerca aggiornamenti…
 
-macos.desktopshellmodel.chooseavaulttostart = scegli un vault per avviare.
+macos.desktopshellmodel.chooseavaulttostart = scegli un vault per iniziare.
 
 macos.desktopshellmodel.confirmthemarkwaiting = conferma la marca ·{ $slot0 }{ $value0 }{ $slot1 }in attesa
 
@@ -1222,7 +1222,7 @@ macos.desktopshellviews.addmore = aggiungi altro
 
 macos.desktopshellviews.addmoresources = aggiungi altro, fonti
 
-macos.desktopshellviews.alreadyonhome = già su inizio
+macos.desktopshellviews.alreadyonhome = già nella pagina iniziale
 
 macos.desktopshellviews.close = chiudi
 
@@ -1252,7 +1252,7 @@ macos.desktopstatuspane.confirmthemark = conferma la marca
 
 macos.desktopstatuspane.connectajournal = connetti un diario
 
-macos.desktopstatuspane.connecting = connessione…
+macos.desktopstatuspane.connecting = connessione in corso…
 
 macos.desktopstatuspane.connection = connessione
 
@@ -1264,11 +1264,11 @@ macos.desktopstatuspane.onthisdevice = su questo dispositivo
 
 macos.desktopstatuspane.remove = rimuovi{ $slot0 }{ $value0 }?
 
-macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = questo rimuove la copia su questo dispositivo, quindi ciò che il tuo diario non ha preso non arriverà a esso.
+macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = questa azione rimuove la copia dal dispositivo. ciò che il tuo diario non ha preso non ci arriverà più.
 
 macos.desktopstatuspane.waitingtosync = in attesa di sincronizzazione
 
-macos.desktopstatuspane.yourjournalcouldnttakeallofthis = al tuo diario non è stato possibile prendere tutto questo.
+macos.desktopstatuspane.yourjournalcouldnttakeallofthis = il tuo diario non è riuscito a prendere tutto.
 
 macos.diagnostics.backlog = pending={ $count } · oldest_pending_folder_age_s={ $age } · preserved_failure_folders={ $preserved } (consegna sconosciuta)
 
@@ -1316,15 +1316,15 @@ macos.journalmarkgeneric.yourjournalnotsetupyet = il tuo diario, non ancora conf
 
 macos.journalmarkgeneric.yourjournalsmarkunavailablerightnow = la marca del tuo diario, non disponibile in questo momento
 
-macos.journalupdatedestinationview.openingjournal = apertura del diario…
+macos.journalupdatedestinationview.openingjournal = apertura di journal…
 
 macos.journalupdatedestinationview.openjournalapp = apri l'app del diario
 
 macos.list.andpair = { $first } e { $last }
 
-macos.localaccess.noreason = nessun motivo dato
+macos.localaccess.noreason = motivo non indicato
 
-macos.logs.previewsubset = mostra i { $shown } più recenti di { $total } elementi. il salvataggio li scrive tutti.
+macos.logs.previewsubset = ultime { $shown } voci su { $total }. il salvataggio le include tutte.
 
 macos.menu.quitsolstone = esci da solstone
 
@@ -1338,23 +1338,23 @@ macos.migration.checkingthesavedjournalkey = controllo della chiave salvata del 
 
 macos.migration.couldntfindapplicationssolstonedidnot = non è stato possibile trovare /Applications. solstone non ha cambiato il link del tuo diario.
 
-macos.migration.gettingjournalready = preparazione del diario
+macos.migration.gettingjournalready = preparazione di journal
 
-macos.migration.gettingthejournalapp = acquisizione dell'app del diario
+macos.migration.gettingthejournalapp = download dell'app del diario
 
 macos.migration.installingthejournalapp = installazione dell'app del diario
 
-macos.migration.journaldidntfinishsetupintime = il diario non ha finito la configurazione iniziale in tempo. solstone non ha cambiato il link del tuo diario.
+macos.migration.journaldidntfinishsetupintime = journal non ha completato la configurazione iniziale in tempo. solstone non ha cambiato il link al tuo diario.
 
-macos.migration.journalhandoffcouldntfinishsolstonedid = non è stato possibile finire il passaggio del diario. solstone non ha cambiato il link del tuo diario.
+macos.migration.journalhandoffcouldntfinishsolstonedid = il passaggio del diario non è stato completato. solstone non ha cambiato il link al tuo diario.
 
-macos.migration.journalhandoffstoppedsolstonedidnotchange = il passaggio del diario si è fermato. solstone non ha cambiato il link del tuo diario.
+macos.migration.journalhandoffstoppedsolstonedidnotchange = il passaggio del diario si è interrotto. solstone non ha cambiato il link al tuo diario.
 
-macos.migration.journalisstillopenquitjournaland = il diario è ancora aperto. esci dal diario e riprova.
+macos.migration.journalisstillopenquitjournaland = journal è ancora aperta. esci da journal e riprova.
 
 macos.migration.linkingsolstonetothejournalapp = collegamento di solstone all'app del diario
 
-macos.migration.openingjournal = apertura del diario
+macos.migration.openingjournal = apertura di journal
 
 macos.migration.preparingyourjournal = preparazione del tuo diario
 
@@ -1368,7 +1368,7 @@ macos.migration.thejournalappisntavailableyet = l'app del diario non è ancora d
 
 macos.migration.thisjournaldidntacceptsolstones = questo diario non ha accettato la chiave salvata di solstone. solstone non ha cambiato il tuo link.
 
-macos.migration.waitingforjournaltofinishsetup = in attesa che il diario finisca la configurazione iniziale
+macos.migration.waitingforjournaltofinishsetup = in attesa che journal completi la configurazione iniziale
 
 macos.migration.yourjournalappisready = l'app del tuo diario è pronta
 
@@ -1408,7 +1408,7 @@ macos.pairingcoordinator.pairinglinkrelayoriginisinvalid = l'origine del relay d
 
 macos.pairingcoordinator.pairinglinkversionisunsupported = la versione del link di accoppiamento non è supportata:{ $slot0 }{ $value0 }
 
-macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = questo link è per un diario diverso. ottieni un nuovo link dal diario che vuoi.
+macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = questo link è per un altro diario. prendi un nuovo link dal diario che vuoi usare.
 
 macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = questa finestra di accoppiamento si è chiusa o è scaduta. ottieni un nuovo link dall'app di rete del tuo diario e riprova.
 
@@ -1462,7 +1462,7 @@ macos.screenshot.checking = controllo…
 
 macos.screenshot.chooseafolder = scegli una cartella…
 
-macos.screenshot.choosehowfarback = scegli da quanto indietro iniziare, poi portali.
+macos.screenshot.choosehowfarback = scegli da quando partire, poi importa gli screenshot.
 
 macos.screenshot.couldntcountyour = non è stato possibile contare i tuoi screenshot.
 
@@ -1470,19 +1470,19 @@ macos.screenshot.folder = cartella
 
 macos.screenshot.from = da { $line }
 
-macos.screenshot.frombeforetoday = da prima di oggi
+macos.screenshot.frombeforetoday = precedenti a oggi
 
 macos.screenshot.lastchecked = ultimo controllo
 
 macos.screenshot.moreaboutthis = di più su questo
 
-macos.screenshot.nothingfrombeforetoday = niente da prima di oggi
+macos.screenshot.nothingfrombeforetoday = nessuno screenshot precedente a oggi
 
 macos.screenshot.ofinyourjournal = { $done } di { $total } nel tuo diario
 
 macos.screenshot.ofscreenshotsinyour = { $done } di { $total } screenshot nel tuo diario
 
-macos.screenshot.onlywhatthesolstone = arriva solo ciò che l'app di solstone può capire che è uno screenshot.
+macos.screenshot.onlywhatthesolstone = arriva solo ciò che l'app di solstone riconosce come screenshot.
 
 macos.screenshot.opensystemsettings = apri Impostazioni di Sistema
 
@@ -1496,7 +1496,7 @@ macos.screenshot.screenshotsalreadyinyour = gli screenshot già nel tuo diario n
 
 macos.screenshot.screenshotsnowsaveto = gli screenshot ora si salvano in { $name }. l'app di solstone ha bisogno dell'accesso a quella cartella.
 
-macos.screenshot.screenshotsonthismac = gli screenshot su questo mac si salvano nel tuo { $name }. l'app di solstone ha bisogno dell'accesso a quella cartella.
+macos.screenshot.screenshotsonthismac = su questo mac gli screenshot si salvano nella tua cartella { $name }. l'app di solstone ha bisogno di accedervi.
 
 macos.screenshot.screenshotsyoutakewhile = gli screenshot che fai mentre è in pausa non entrano.
 
@@ -1510,11 +1510,11 @@ macos.screenshot.thelastyear = l'ultimo anno
 
 macos.screenshot.waitingforajournal = in attesa di un aggiornamento del diario. i tuoi screenshot aspettano su questo mac.
 
-macos.screenshot.waitingtogoto = in attesa di andare nel tuo diario
+macos.screenshot.waitingtogoto = in attesa di invio al tuo diario
 
 macos.screenshot.whatsalreadyin = ciò che è già nel tuo diario resta quando metti in pausa o disattivi.
 
-macos.screenshot.whilethisison = mentre questo è attivo, l'app di solstone prende gli screenshot che fai su questo mac, e il tuo diario tiene ciascuno al minuto in cui l'hai fatto.
+macos.screenshot.whilethisison = mentre è attivo, l'app di solstone prende gli screenshot che fai su questo mac e il tuo diario conserva ciascuno con il minuto in cui l'hai fatto.
 
 macos.screenshot.youllseehow = vedrai quanti screenshot ci sono prima che ne arrivi qualcuno.
 
@@ -1525,9 +1525,9 @@ macos.screenshotcopy.screenshots.plural = { $count ->
 }
 
 macos.screenshots.bringin = { $count ->
-    [one] fai arrivare 1 screenshot
-    [many] fai arrivare { $count } di screenshot
-   *[other] fai arrivare { $count } screenshot
+    [one] importa 1 screenshot
+    [many] importa { $count } di screenshot
+   *[other] importa { $count } screenshot
 }
 
 macos.screenshots.cannotbring = { $count ->
@@ -1544,7 +1544,7 @@ macos.screenshots.cannotread = { $count ->
 
 macos.settings.activity = attività
 
-macos.settings.activityfollowsyourexclusionsitcontinueswhile = l'attività segue le tue esclusioni. continua mentre lo schermo e l'audio si fanno da parte per il video protetto. un titolo non significa che l'hai guardato o letto.
+macos.settings.activityfollowsyourexclusionsitcontinueswhile = l'attività rispetta le tue esclusioni. continua quando schermo e audio si fermano per un video protetto. un titolo non significa che tu l'abbia guardato o letto.
 
 macos.settings.address = indirizzo
 
@@ -1570,13 +1570,13 @@ macos.settings.browseraddresses = indirizzi del browser
 
 macos.settings.browseraddressesareunavailable = gli indirizzi del browser non sono disponibili
 
-macos.settings.checkedonfirefox157settoenglish = controllato su Firefox 157 impostato in inglese; un aggiornamento del browser o un'altra lingua può cambiare un titolo, e poi una finestra privata lì può connettersi al tuo diario. una pagina web può terminare il proprio titolo come Firefox segna una finestra privata, e poi anche una finestra ordinaria di Firefox che la mostra viene tenuta fuori. Safari, Chrome, Edge e Brave non mostrano la modalità privata in quel titolo; l'opzione sotto li controlla in un altro modo. per gli altri browser non c'è corrispondenza, quindi le loro finestre private si connettono al tuo diario. per tenere ogni finestra di un browser fuori dal tuo diario, aggiungi quel browser alle app escluse sopra.
+macos.settings.checkedonfirefox157settoenglish = controllato su Firefox 157 impostato in inglese. un aggiornamento del browser o un'altra lingua può cambiare il titolo. in quel caso una finestra privata potrebbe arrivare nel tuo diario. se il titolo di una pagina finisce con la stessa dicitura che Firefox usa per le finestre private, resta fuori anche la finestra normale di Firefox che la mostra. Safari, Chrome, Edge e Brave non indicano la modalità privata in quel titolo. l'opzione qui sotto li controlla in un altro modo. gli altri browser non vengono controllati, quindi le loro finestre private arrivano nel tuo diario. per tenere fuori tutte le finestre di un browser, aggiungilo alle app escluse qui sopra.
 
 macos.settings.chooseanopenapp = scegli un'app aperta…
 
 macos.settings.connect = connetti
 
-macos.settings.currentlyopenapps = app aperte in questo momento
+macos.settings.currentlyopenapps = app aperte ora
 
 macos.settings.currentlyusing = attualmente in uso
 
@@ -1604,7 +1604,7 @@ macos.settings.httpslinksolstoneapp = { $url }
 
 macos.settings.iconstates = stati dell'icona
 
-macos.settings.ifitconnectsagainitcomesback = se si connette di nuovo, torna all'impostazione predefinita. per tenerlo disattivo, disattivalo invece.
+macos.settings.ifitconnectsagainitcomesback = se il microfono si riconnette, torna all'impostazione predefinita. per lasciarlo disattivo, disattivalo invece di rimuoverlo.
 
 macos.settings.ifsolstoneisoninsystemsettings = se solstone è attivo nelle Impostazioni di Sistema e riaprirlo non aiuta, rimuovi solstone da quell'elenco con il pulsante meno, poi disattiva questa opzione e riattivala.
 
@@ -1612,7 +1612,7 @@ macos.settings.keepactivityonwhilepaused = tieni l'attività attiva durante la p
 
 macos.settings.keepconfirmedsegmentsfordebugging = conserva i segmenti confermati per il debug
 
-macos.settings.keepprivatewindowsoutofyourjournal = tieni le finestre private fuori dal tuo diario: Firefox impostato su inglese
+macos.settings.keepprivatewindowsoutofyourjournal = tieni le finestre private fuori dal tuo diario: Firefox impostato in inglese
 
 macos.settings.keepssolstonerunninglocallybutstopssending = mantiene solstone in esecuzione in locale ma smette di inviare al tuo diario
 
@@ -1626,7 +1626,7 @@ macos.settings.localaddressnameportorhttps = indirizzo locale, nome:porta o http
 
 macos.settings.lookingforyourjournalonthismac = in cerca del tuo diario su questo mac
 
-macos.settings.macosisblockingtheseyoucanturn = macOS sta bloccando questi. puoi riattivarli in qualsiasi momento.
+macos.settings.macosisblockingtheseyoucanturn = macOS blocca le notifiche. puoi riattivarle quando vuoi.
 
 macos.settings.mb = { $used } MB
 
@@ -1650,7 +1650,7 @@ macos.settings.notconfigured = non configurato
 
 macos.settings.nothingavailablerightnow = niente disponibile ora
 
-macos.settings.nothingmovedyourjournalwasalwayshere = non si è spostato niente. il tuo diario è sempre stato qui. lo riconosci dalla sua marca.
+macos.settings.nothingmovedyourjournalwasalwayshere = non è stato spostato niente. il tuo diario è sempre stato qui. lo riconosci dalla sua marca.
 
 macos.settings.notifications = notifiche
 
@@ -1678,7 +1678,7 @@ macos.settings.pairtoanotherjournal = accoppia a un altro diario
 
 macos.settings.pastekeyfromyourjournal = incolla la chiave dal tuo diario
 
-macos.settings.pausesync = pausa sincronizzazione
+macos.settings.pausesync = metti in pausa la sincronizzazione
 
 macos.settings.preservedsegments = segmenti preservati
 
@@ -1686,7 +1686,7 @@ macos.settings.privatebrowsing = navigazione privata
 
 macos.settings.protectedvideo = video protetto
 
-macos.settings.readsthewindowtitleandmatchesprivate = legge il titolo della finestra e fa corrispondere le finestre private in Firefox impostato su inglese. Safari, Chrome, Edge e Brave non mostrano la modalità privata in quel titolo; l'opzione sotto li controlla in un altro modo. gli altri browser non hanno corrispondenza, quindi le loro finestre private si connettono al tuo diario. per tenere ogni finestra di un browser fuori dal tuo diario, aggiungi quel browser alle app escluse.
+macos.settings.readsthewindowtitleandmatchesprivate = legge il titolo della finestra per riconoscere le finestre private in Firefox impostato in inglese. Safari, Chrome, Edge e Brave non indicano la modalità privata in quel titolo. l'opzione qui sotto li controlla in un altro modo. gli altri browser non vengono controllati, quindi le loro finestre private arrivano nel tuo diario. per tenere fuori tutte le finestre di un browser, aggiungilo alle app escluse.
 
 macos.settings.recheckalldaysincludingpreviouslysynced = controlla di nuovo tutti i giorni, compresi quelli sincronizzati in precedenza
 
