@@ -923,6 +923,12 @@ macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = fügt je
 
 macos.desktopimportpage.allimporthistory = der gesamte Importverlauf in deinem Journal
 
+macos.desktopimportpage.cancelitem = { $name } abbrechen
+
+macos.desktopimportpage.checkingcompletefile = die vollständige Datei wird geprüft
+
+macos.desktopimportpage.checkingfile = Datei wird geprüft
+
 macos.desktopimportpage.checkingyourjournal = dein Journal wird geprüft.
 
 macos.desktopimportpage.choosefiles = Dateien wählen…
@@ -942,6 +948,10 @@ macos.desktopimportpage.importswaitonthisdeviceuntilyouconnectajourna = Importe 
 macos.desktopimportpage.importswaituntilyouconfirmyourjournalsmark = Importe warten, bis du die mark deines Journals bestätigst.
 
 macos.desktopimportpage.importswaituntilyourjournalisupdated = Importe warten, bis dein Journal aktualisiert ist.
+
+macos.desktopimportpage.insufficientspace = am Speicherort deines Journals reicht der Platz für diese Datei mit { $total } nicht aus. Gib dort Speicherplatz frei oder brich unvollständige Importe ab. Versuchs dann erneut.
+
+macos.desktopimportpage.integritymismatch = die Datei ist nicht unversehrt angekommen. Versuche, sie erneut zu senden.
 
 macos.desktopimportpage.inyourjournal = in deinem Journal.
 
@@ -973,10 +983,18 @@ macos.desktopimportpage.openimporttoseewhy = öffne den Import, um zu sehen, war
 
 macos.desktopimportpage.openscreenshots = Bildschirmfotos öffnen
 
+macos.desktopimportpage.paused = pausiert
+
+macos.desktopimportpage.pauseddetail = bei { $sent } von { $total } pausiert. Sobald es möglich ist, geht es hier weiter.
+
+macos.desktopimportpage.pausedsubline = bei { $sent } von { $total } pausiert
+
 macos.desktopimportpage.pillready.plural = { $count ->
     [one] 1 bereit zum Prüfen
    *[other] { $count } bereit zum Prüfen
 }
+
+macos.desktopimportpage.progressbytes = { $sent } von { $total } ({ $percent } %)
 
 macos.desktopimportpage.readytoreview = bereit zum Prüfen
 
@@ -989,6 +1007,8 @@ macos.desktopimportpage.recentrowplaina11y = { $name }, in deinem Journal, { $re
 macos.desktopimportpage.remove = entfernen
 
 macos.desktopimportpage.remove2 = entfernen{ $slot0 }{ $value0 }?
+
+macos.desktopimportpage.resumingfrom = weiter ab { $sent } von { $total }
 
 macos.desktopimportpage.reviewdetail = in deinem Journal gespeichert. sieh dir die Vorschau an und bestätige, um zu starten.
 
@@ -1049,6 +1069,14 @@ macos.desktopimportpage.tileitems.plural = { $count ->
    *[other] { $count } Elemente
 }
 
+macos.desktopimportpage.tileprogress = { $sent } von { $total }
+
+macos.desktopimportpage.tileprogressmore.plural =
+    { $count ->
+        [one] { $sent } von { $total } · 1 weiterer Import wartet
+       *[other] { $sent } von { $total } · { $count } weitere Importe warten
+    }
+
 macos.desktopimportpage.tileready.plural = { $count ->
     [one] 1 bereit in deinem Journal
    *[other] { $count } bereit in deinem Journal
@@ -1064,6 +1092,8 @@ macos.desktopimportpage.tilewaiting.plural = { $count ->
 macos.desktopimportpage.trynow = jetzt versuchen
 
 macos.desktopimportpage.trynowitem = jetzt versuchen, { $name }
+
+macos.desktopimportpage.uploadexpired = dieser unvollständige Import wartet nicht mehr in deinem Journal. Versuchs erneut, um von vorn zu beginnen.
 
 macos.desktopimportpage.waiting = wartet
 
@@ -1258,6 +1288,330 @@ macos.diagnostics.backlog = pending={ $count } · oldest_pending_folder_age_s={ 
 
 macos.diagnostics.unavailable = nicht verfügbar
 
+macos.folders.accessoff = der Zugriff auf { $folder } ist für die solstone-App ausgeschaltet.
+
+macos.folders.addfolder = Ordner hinzufügen
+
+macos.folders.alreadyadded = { $folder } wurde bereits hinzugefügt.
+
+macos.folders.backfillstatus = ältere Tage werden nach den neueren verarbeitet. Den Fortschritt siehst du unter Status in deinem Journal.
+
+macos.folders.bringin =
+    { $count ->
+        [one] 1 Element übernehmen
+       *[other] { $count } Elemente übernehmen
+    }
+
+macos.folders.bringinolder = ältere Dateien übernehmen
+
+macos.folders.cantread =
+    { $count ->
+        [one] 1 Datei konnte nicht gelesen werden.
+       *[other] { $count } Dateien konnten nicht gelesen werden.
+    }
+
+macos.folders.checkingfolder = dieser Ordner wird geprüft …
+
+macos.folders.chooseatleastone = wähle mindestens einen Typ zur Übernahme aus.
+
+macos.folders.choosefolder = Ordner wählen
+
+macos.folders.cloud.confirmbody.icloud = wenn du das einschaltest, werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. Was passt, gelangt in dein Journal. Danach wird jede heruntergeladene Kopie von diesem Mac entfernt. Deine Dateien bleiben unverändert in iCloud. Downloads warten im Stromsparmodus, im Ruhezustand oder bei einer getakteten Verbindung oder aktiviertem Datensparmodus.
+
+macos.folders.cloud.confirmbody.storage = wenn du das einschaltest, werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. Was passt, gelangt in dein Journal. Die heruntergeladene Kopie bleibt auf diesem Mac, bis deine Speicher-App sie entfernt. Deine Dateien bleiben unverändert im Cloudspeicher. Downloads warten im Stromsparmodus, im Ruhezustand oder bei einer getakteten Verbindung oder aktiviertem Datensparmodus.
+
+macos.folders.cloud.confirmsize = Download von etwa { $size }.
+
+macos.folders.cloud.confirmtitle.icloud = aus iCloud herunterladen?
+
+macos.folders.cloud.confirmtitle.storage = aus dem Cloudspeicher herunterladen?
+
+macos.folders.cloud.downloading.icloud =
+    { $count ->
+        [one] 1 Datei steht zum Download aus iCloud bereit.
+       *[other] { $count } Dateien stehen zum Download aus iCloud bereit.
+    }
+
+macos.folders.cloud.downloading.storage =
+    { $count ->
+        [one] 1 Datei steht zum Download aus dem Cloudspeicher bereit.
+       *[other] { $count } Dateien stehen zum Download aus dem Cloudspeicher bereit.
+    }
+
+macos.folders.cloud.heading.icloud = iCloud
+
+macos.folders.cloud.heading.storage = Cloudspeicher
+
+macos.folders.cloud.hold.lowpower =
+    { $count ->
+        [one] 1 Datei wartet auf den Download. Pausiert, solange der Stromsparmodus eingeschaltet ist.
+       *[other] { $count } Dateien warten auf den Download. Pausiert, solange der Stromsparmodus eingeschaltet ist.
+    }
+
+macos.folders.cloud.hold.metered =
+    { $count ->
+        [one] 1 Datei wartet auf den Download. Pausiert bei einer getakteten Verbindung oder aktiviertem Datensparmodus.
+       *[other] { $count } Dateien warten auf den Download. Pausiert bei einer getakteten Verbindung oder aktiviertem Datensparmodus.
+    }
+
+macos.folders.cloud.hold.offline =
+    { $count ->
+        [one] 1 Datei wartet auf den Download. Pausiert, solange dieser Mac offline ist.
+       *[other] { $count } Dateien warten auf den Download. Pausiert, solange dieser Mac offline ist.
+    }
+
+macos.folders.cloud.hold.sleeping =
+    { $count ->
+        [one] 1 Datei wartet auf den Download. Pausiert, solange dieser Mac im Ruhezustand ist.
+       *[other] { $count } Dateien warten auf den Download. Pausiert, solange dieser Mac im Ruhezustand ist.
+    }
+
+macos.folders.cloud.offnote.icloud = die Inhalte von Dateien, die nur in iCloud gespeichert sind, werden erst übernommen, wenn du diese Option einschaltest oder sie auf diesem Mac öffnest.
+
+macos.folders.cloud.offnote.storage = die Inhalte von Dateien, die nur im Cloudspeicher gespeichert sind, werden erst übernommen, wenn du diese Option einschaltest oder sie auf diesem Mac öffnest.
+
+macos.folders.cloud.onnote.icloud = es werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. Was passt, gelangt in dein Journal. Danach wird jede heruntergeladene Kopie von diesem Mac entfernt.
+
+macos.folders.cloud.onnote.storage = es werden nur Dateien heruntergeladen, deren Inhalte übernommen werden könnten. Was passt, gelangt in dein Journal. Die heruntergeladene Kopie bleibt auf diesem Mac, bis deine Speicher-App sie entfernt.
+
+macos.folders.cloud.previewoff.icloud =
+    { $count ->
+        [one] 1 weitere Datei ist nur in iCloud ({ $size })
+       *[other] { $count } weitere Dateien sind nur in iCloud ({ $size })
+    }
+
+macos.folders.cloud.previewoff.storage =
+    { $count ->
+        [one] 1 weitere Datei ist nur im Cloudspeicher ({ $size })
+       *[other] { $count } weitere Dateien sind nur im Cloudspeicher ({ $size })
+    }
+
+macos.folders.cloud.previewon.icloud =
+    { $count ->
+        [one] 1 davon wird zuerst aus iCloud geladen ({ $size })
+       *[other] { $count } davon werden zuerst aus iCloud geladen ({ $size })
+    }
+
+macos.folders.cloud.previewon.storage =
+    { $count ->
+        [one] 1 davon wird zuerst aus dem Cloudspeicher geladen ({ $size })
+       *[other] { $count } davon werden zuerst aus dem Cloudspeicher geladen ({ $size })
+    }
+
+macos.folders.cloud.toggle.icloud = aus iCloud herunterladen
+
+macos.folders.cloud.toggle.storage = aus dem Cloudspeicher herunterladen
+
+macos.folders.cloud.waitingoff.icloud =
+    { $count ->
+        [one] 1 Datei ist nur in iCloud und kann deshalb noch nicht übernommen werden.
+       *[other] { $count } Dateien sind nur in iCloud und können deshalb noch nicht übernommen werden.
+    }
+
+macos.folders.cloud.waitingoff.storage =
+    { $count ->
+        [one] 1 Datei ist nur im Cloudspeicher und kann deshalb noch nicht übernommen werden.
+       *[other] { $count } Dateien sind nur im Cloudspeicher und können deshalb noch nicht übernommen werden.
+    }
+
+macos.folders.estdays =
+    { $count ->
+        [one] 1 Tag
+       *[other] { $count } Tage
+    }
+
+macos.folders.estgloss = Dateien, die innerhalb von 5 Minuten bearbeitet wurden, teilen sich ein Segment. Dateien, von denen nur Details übernommen werden, brauchen keine Gedanken.
+
+macos.folders.estheading = geschätzter Aufwand in deinem Journal
+
+macos.folders.estoffline = Schätzung nicht verfügbar, solange dein Journal offline ist. Du kannst trotzdem bestätigen. Die Dateien warten dann auf diesem Mac.
+
+macos.folders.estsegments =
+    { $count ->
+        [one] ~1 Segment
+       *[other] ~{ $count } Segmente
+    }
+
+macos.folders.estthoughts =
+    { $count ->
+        [one] ~1 Gedanke
+       *[other] ~{ $count } Gedanken
+    }
+
+macos.folders.estunpaired = verbinde ein Journal, um eine Schätzung zu sehen. Du kannst trotzdem bestätigen. Die Dateien warten dann auf diesem Mac.
+
+macos.folders.estvalues = { $segments } · { $days } · { $thoughts }
+
+macos.folders.facetheading = Facette (optional)
+
+macos.folders.facethelpactive = neue Segmente aus diesem Ordner werden { $facet } zugeordnet.
+
+macos.folders.facethelpnone = wähle eine Facette für Segmente aus diesem Ordner.
+
+macos.folders.facethelpsetup = jedes Segment aus diesem Ordner wird { $facet } zugeordnet.
+
+macos.folders.facetjournalupdate = aktualisiere dein Journal, um eine Facette zu wählen.
+
+macos.folders.facetnone = keine
+
+macos.folders.facetoffline = Facetten sind nicht verfügbar, solange dein Journal offline ist.
+
+macos.folders.facetunpaired = verbinde ein Journal, um eine Facette zu wählen.
+
+macos.folders.fallback =
+    { $count ->
+        [one] der Inhalt von 1 Datei konnte nicht hinzugefügt werden. Deshalb wurden nur ihre Details übernommen.
+       *[other] die Inhalte von { $count } Dateien konnten nicht hinzugefügt werden. Deshalb wurden nur ihre Details übernommen.
+    }
+
+macos.folders.finishsetup = schließe die Einrichtung von { $folder } ab.
+
+macos.folders.icloudnote = Dateien, die nur in iCloud oder einer anderen Cloudspeicher-App gespeichert sind, bleiben dort, bis du Cloud-Downloads für diesen Ordner einschaltest oder die Dateien auf diesem Mac öffnest.
+
+macos.folders.intro = wenn die Quelle eingeschaltet ist, nimmt die solstone-App Änderungen aus den gewählten Ordnern entgegen und fügt sie deinem Journal in Fünf-Minuten-Segmenten hinzu.
+
+macos.folders.journalupdate = wartet auf eine Aktualisierung des Journals. Änderungen warten auf diesem Mac.
+
+macos.folders.kind.documents = Dokumente
+
+macos.folders.kind.documents.desc = PDFs und längere Textdokumente. Änderungen werden übernommen, wenn eine Stunde lang nicht gespeichert wurde.
+
+macos.folders.kind.notes = Notizen
+
+macos.folders.kind.notes.desc = Markdown- und Textnotizen. Änderungen werden übernommen, während du sie bearbeitest.
+
+macos.folders.kind.other = andere Dateien (nur Namen und Details)
+
+macos.folders.kind.other.desc = Installationsprogramme, Audio- und Videodateien und andere Dateien. Übernommen werden nur Namen, Größen und Dateidetails. Die Dateiinhalte bleiben außen vor.
+
+macos.folders.kind.photos = Fotos
+
+macos.folders.kind.photos.desc = Fotos und andere Bilder.
+
+macos.folders.kind.screenshots = Bildschirmfotos
+
+macos.folders.kind.screenshots.desc = Bildschirmfotos in diesem Ordner.
+
+macos.folders.kind.transcripts = Transkripte
+
+macos.folders.kind.transcripts.desc = Untertitel und gespeicherte Transkripte.
+
+macos.folders.kindsgoingforward = Änderungen an dieser Auswahl gelten ab jetzt. Was schon in deinem Journal ist, bleibt dort.
+
+macos.folders.label = Ordner
+
+macos.folders.many =
+    { $count ->
+        [one] 1 Ordner
+       *[other] { $count } Ordner
+    }
+
+macos.folders.missing = { $folder } ist nicht mehr auf diesem Mac.
+
+macos.folders.needattentionmany =
+    { $count ->
+        [one] 1 Ordner braucht Aufmerksamkeit
+       *[other] { $count } Ordner brauchen Aufmerksamkeit
+    }
+
+macos.folders.norepeat = Elemente, die schon in deinem Journal sind, werden nicht erneut übernommen.
+
+macos.folders.nothinguntilconfirm = aus diesem Ordner wird erst etwas übernommen, wenn du bestätigst.
+
+macos.folders.off = dieser Ordner ist ausgeschaltet. Was schon in deinem Journal ist, bleibt dort.
+
+macos.folders.oneintro = wenn die Quelle eingeschaltet ist, nimmt die solstone-App Änderungen aus { $folder } entgegen und fügt sie deinem Journal in Fünf-Minuten-Segmenten hinzu.
+
+macos.folders.openfolder = { $folder } öffnen
+
+macos.folders.otheroff = nur Dateien der gewählten Typen gelangen in dein Journal. Ist eine davon zu groß oder kann sie nicht gelesen werden, gelangen nur ihr Name und ihre Details hinein.
+
+macos.folders.otheron = bei Dateien anderer oder unbekannter Typen gelangen nur Namen und Details in dein Journal. Das gilt auch für Dateien der gewählten Typen, die zu groß sind oder nicht gelesen werden können.
+
+macos.folders.overlapbody = Dateien, die sich an beiden Orten befinden, können doppelt in dein Journal gelangen. Du kannst einen anderen Ordner wählen oder diesen trotzdem verwenden.
+
+macos.folders.overlapchoose = anderen Ordner wählen
+
+macos.folders.overlapfact = überschneidet sich mit { $other }.
+
+macos.folders.overlapfolder = deinem Ordner { $name }
+
+macos.folders.overlapheading = dieser Ordner überschneidet sich mit { $other }.
+
+macos.folders.overlapobsidian = deinem Obsidian-Vault ({ $name })
+
+macos.folders.overlapoverride = diesen Ordner trotzdem verwenden
+
+macos.folders.overlapscreenshots = deinem Ordner für Bildschirmfotos ({ $name })
+
+macos.folders.pageprogress = { $done } von { $total } Elementen in deinem Journal
+
+macos.folders.pausedfolder = du hast den Abgleich für diesen Ordner pausiert. Änderungen warten auf diesem Mac, bis du den Abgleich fortsetzt.
+
+macos.folders.pausedmac = Änderungen warten auf diesem Mac.
+
+macos.folders.preview = Vorschau
+
+macos.folders.previewboth = { $content } · { $meta }
+
+macos.folders.previewcontentonly =
+    { $count ->
+        [one] 1 Datei mit Inhalt ({ $size })
+       *[other] { $count } Dateien mit Inhalt ({ $size })
+    }
+
+macos.folders.previewcount =
+    { $count ->
+        [one] 1 Element
+       *[other] { $count } Elemente
+    }
+
+macos.folders.previewfailed = dieser Ordner konnte nicht gelesen werden, um seinen Inhalt zu zählen.
+
+macos.folders.previewmetaonly =
+    { $count ->
+        [one] 1 andere Datei (nur Details)
+       *[other] { $count } andere Dateien (nur Details)
+    }
+
+macos.folders.previewspan =
+    { $count ->
+        [one] 1 Element · { $start } bis { $end }
+       *[other] { $count } Elemente · { $start } bis { $end }
+    }
+
+macos.folders.previewzero = 0 vorhandene Elemente ausgewählt
+
+macos.folders.refused = die solstone-App kann diesen Ordner nicht öffnen. Wähle einen anderen Ordner.
+
+macos.folders.refusedstorage = diese Speicher-App erlaubt der solstone-App nicht, den Ordner zu öffnen. Wähle einen Ordner auf diesem Mac.
+
+macos.folders.remove = Ordner entfernen
+
+macos.folders.removebody = aus diesem Ordner gelangt nichts mehr in dein Journal. Was schon in deinem Journal ist, bleibt dort, und in { $folder } ändert sich nichts.
+
+macos.folders.removeheading = { $folder } aus der solstone-App entfernen?
+
+macos.folders.scopenote = Unterordner sind inbegriffen. Downloads werden erst nach Abschluss berücksichtigt. Versteckte Dateien werden übersprungen.
+
+macos.folders.split = { $on } an · { $paused } pausiert
+
+macos.folders.stays = was schon in deinem Journal ist, bleibt dort, wenn du eine Datei aus dem Ordner löschst, pausierst oder die Quelle ausschaltest.
+
+macos.folders.tileprogress = { $folder } · { $done } von { $total } in deinem Journal
+
+macos.folders.two = { $first }, { $second }
+
+macos.folders.unpaired = Änderungen warten auf diesem Mac, bis du ein Journal verbindest.
+
+macos.folders.unreadable = { $folder } kann nicht gelesen werden.
+
+macos.folders.waiting = { $count } auf den Abgleich wartend
+
+macos.folders.waitingfolder = { $folder } · { $count } auf den Abgleich wartend
+
+macos.folders.whatcomesin = was übernommen wird
+
 macos.importlogic.yourjournalcouldntacceptthis = dein Journal konnte das nicht annehmen.
 
 macos.info.cfbundledisplayname = solstone
@@ -1305,6 +1659,8 @@ macos.journalupdatedestinationview.openingjournal = journal wird geöffnet…
 macos.journalupdatedestinationview.openjournalapp = Journal-App öffnen
 
 macos.list.andpair = { $first } und { $last }
+
+macos.list.orpair = { $first } oder { $last }
 
 macos.localaccess.noreason = kein Grund angegeben
 
@@ -1359,6 +1715,8 @@ macos.migration.yourjournalappisready = deine Journal-App ist bereit
 macos.pairingcoordinator.couldntreachyourjournalatmakesureitsrunningth = dein Journal war unter{ $slot0 }{ $value0 } nicht erreichbar. stelle sicher, dass es läuft, dann versuch es noch einmal.
 
 macos.pairingcoordinator.couldntreachyourjournalmakesureitsrunningthen = dein Journal war nicht erreichbar. stelle sicher, dass es läuft, dann versuch es noch einmal.
+
+macos.pairingcoordinator.localnetworkaccessisoff = der Zugriff auf das lokale Netzwerk ist für die solstone-App ausgeschaltet. Deshalb konnte sie dein Journal nicht erreichen. Schalte solstone unter Systemeinstellungen › Datenschutz & Sicherheit › Lokales Netzwerk ein und versuch es erneut.
 
 macos.pairingcoordinator.losttheconnectiontoyourjournalbeforeitanswere = dein Journal hat vor dem Verbindungsabbruch nicht geantwortet. versuch es noch einmal.
 
@@ -2135,6 +2493,8 @@ macos.uicopy.computersound = Computerton
 macos.uicopy.copythefulllinkfromyourchatandopenitagain = kopiere den vollständigen Link aus deinem Chat und öffne ihn erneut.
 
 macos.uicopy.edge = Edge
+
+macos.uicopy.firefox = Firefox
 
 macos.uicopy.leftoutofscreen = { $value0 }{ $slot0 }vom Bildschirm ausgelassen →
 
