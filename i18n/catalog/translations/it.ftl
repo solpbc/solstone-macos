@@ -10,7 +10,7 @@ macos.about.displayappname = app macos di solstone
 
 macos.about.displayjournalname = journal
 
-macos.about.displayunknown = { $name } sconosciuto
+macos.about.displayunknown = { $name }: versione sconosciuta
 
 macos.about.displayversion = { $name } { $version }
 
@@ -20,15 +20,15 @@ macos.about.solstoneapp = solstone.app
 
 macos.about.sourcecodeongithub = codice sorgente su github
 
-macos.aboutpresentation.journalversionunknown = versione di journal sconosciuta
+macos.aboutpresentation.journalversionunknown = versione del diario sconosciuta
 
 macos.accessibility.downloadaction = { $name }: { $action }
 
 macos.accessibility.downloadrow = { $name } · { $detail }
 
-macos.accessibility.privatewindowskept = le finestre private in Safari, Chrome, Edge e Brave sono tenute fuori dal tuo diario
+macos.accessibility.privatewindowskept = le finestre private di Safari, Chrome, Edge e Brave restano fuori dal tuo diario
 
-macos.accessibility.privatewindowsnotworking = il controllo di Safari, Chrome, Edge e Brave non funziona, quindi le loro finestre private si connettono al tuo diario
+macos.accessibility.privatewindowsnotworking = il controllo in Safari, Chrome, Edge e Brave non funziona, quindi le loro finestre private finiscono nel tuo diario
 
 macos.accessibility.removeitem = rimuovi { $name }
 
@@ -56,23 +56,23 @@ macos.app.dago = { $value }g fa
 
 macos.app.finishsettingupinthejournalapp = termina la configurazione iniziale nell'app del diario. il tuo diario apparirà qui quando è pronto
 
-macos.app.firstlastrepeat = { $value } · primo { $value2 } · ultimo { $value3 } · ripetizioni { $value4 }
+macos.app.firstlastrepeat = { $value } · prima volta: { $value2 } · ultima volta: { $value3 } · ripetizioni: { $value4 }
 
 macos.app.hago = { $value }h fa
 
 macos.app.invalidjournaladdress = indirizzo del diario non valido
 
-macos.app.journalappbuildistoooldfor = la versione dell'app del diario è troppo vecchia per scoprire il diario su disco
+macos.app.journalappbuildistoooldfor = la versione dell'app del diario è troppo vecchia per trovare il diario su disco
 
 macos.app.journalconnectionerror = errore di connessione del diario
 
 macos.app.journalhealthyonthismac = diario in buono stato su questo mac
 
-macos.app.mago = { $value }m fa
+macos.app.mago = { $value } min fa
 
 macos.app.minago.native = { $value0 }{ $slot0 }min fa
 
-macos.app.noacquireravailable = nessun acquirente disponibile
+macos.app.noacquireravailable = impossibile ottenere l'app del diario
 
 macos.app.nothingtoaddyet = ancora niente da aggiungere
 
@@ -110,7 +110,7 @@ macos.app.settingschangedstartingover = impostazioni cambiate, si ricomincia da 
 
 macos.app.settingslastdeliverynotlinked = il tuo diario non è collegato
 
-macos.app.setupconnectingtoyourjournal = connessione al tuo diario…
+macos.app.setupconnectingtoyourjournal = connessione al tuo diario in corso…
 
 macos.app.setupvalue = { $brandnames } pronto
 
@@ -120,15 +120,15 @@ macos.app.solstonejournallinkneedsattention = solstone · il link del diario ric
 
 macos.app.synccheckcomplete = controllo della sincronizzazione completato
 
-macos.app.synchasntcheckedyet = la sincronizzazione non ha ancora controllato
+macos.app.synchasntcheckedyet = sincronizzazione non ancora controllata
 
-macos.app.syncingtoyourjournal = sincronizzazione al tuo diario
+macos.app.syncingtoyourjournal = sincronizzazione con il tuo diario in corso
 
-macos.app.syncingtoyourjournal2 = sincronizzazione al tuo diario…
+macos.app.syncingtoyourjournal2 = sincronizzazione con il tuo diario in corso…
 
 macos.app.syncpaused = sincronizzazione in pausa
 
-macos.app.thispairinglinkcontainsanaddressthat = questo link di accoppiamento contiene un indirizzo che non si può usare per l'accoppiamento diretto. ottieni un link nuovo dal tuo diario e riprova.
+macos.app.thispairinglinkcontainsanaddressthat = questo link contiene un indirizzo che non si può usare per l'accoppiamento diretto. prendi un nuovo link di accoppiamento dal tuo diario e riprova.
 
 macos.app.waitingforaconnection = in attesa di una connessione
 
@@ -168,7 +168,7 @@ macos.audio.recovering = { $count ->
    *[other] { $names } non arrivano in questo momento. l'app di solstone sta riprovando da sola.
 }
 
-macos.browser.held = trattenuto
+macos.browser.held = trattenute
 
 macos.browser.hoursago = { $count ->
     [one] 1 ora fa
@@ -192,27 +192,27 @@ macos.capture.directory = Non è stato possibile creare la directory del segment
 
 macos.capture.filter = Manca SCContentFilter per lo schermo { $display }
 
-macos.capture.finishedaudio = questo segmento ha finito di accettare l'audio.
+macos.capture.finishedaudio = questo segmento non riceve più audio.
 
 macos.capture.newsegment = Non è stato possibile avviare un nuovo segmento: { $error }
 
-macos.capture.nodisplays = Nessuno schermo disponibile per la presa
+macos.capture.nodisplays = Nessuno schermo disponibile per la registrazione
 
-macos.capture.notinitialized = Gestore della presa non inizializzato
+macos.capture.notinitialized = Gestore della registrazione non inizializzato
 
 macos.capture.resume = Non è stato possibile riprendere dopo { $trigger }: { $error }
 
-macos.capture.resumepausedeadline = scadenza della pausa
+macos.capture.resumepausedeadline = la fine della pausa
 
-macos.capture.resumeprotectedvideocleared = video protetto terminato
+macos.capture.resumeprotectedvideocleared = la fine del blocco per video protetto
 
 macos.capture.resumerecovery = ripristino
 
 macos.capture.resumeunlock = sblocco
 
-macos.capture.resumeuser = manuale
+macos.capture.resumeuser = un tentativo manuale
 
-macos.capture.resumewake = risveglio
+macos.capture.resumewake = la riattivazione del mac
 
 macos.capture.rotationtimeout = Rotazione del segmento scaduta
 
@@ -246,7 +246,7 @@ macos.copy.descriptionparagraph1 = copia diagnostica
 
 macos.copy.diagnosticsbrowsersetuplabel = configurazione iniziale del browser
 
-macos.copy.diagnosticsbrowsersseenlabel = browser visti
+macos.copy.diagnosticsbrowsersseenlabel = browser rilevati
 
 macos.copy.error = errore: { $message } →
 
@@ -254,7 +254,7 @@ macos.copy.errorinvalidaddress = inserisci un indirizzo di sito, come bank.com.
 
 macos.copy.errorlimitreached = puoi escludere fino a 200 siti.
 
-macos.copy.errorloginitem = il tuo mac non ha voluto cambiare "avvia al login". usa l'interruttore per riprovare.
+macos.copy.errorloginitem = il tuo mac non ha potuto cambiare "avvia al login". usa l'interruttore per riprovare.
 
 macos.copy.errorsaveconfig = non è stato possibile salvare quella modifica. riprova.
 
@@ -274,21 +274,21 @@ macos.copy.journalmarkconfirmaction = conferma la marca del tuo diario
 
 macos.copy.journalmarkconfirmedline = questo è il tuo diario
 
-macos.copy.journalmarkconfirmsubtext = il tuo diario mostra questa stessa marca nella sua app di rete. deve coincidere, esattamente.
+macos.copy.journalmarkconfirmsubtext = il tuo diario mostra la stessa marca nell'app di rete. deve corrispondere esattamente.
 
 macos.copy.journalmarkheld = in attesa che tu confermi la marca del tuo diario
 
-macos.copy.journalmarkheldcaption = niente in attesa va nel tuo diario finché non lo fai.
+macos.copy.journalmarkheldcaption = fino alla conferma della marca, nulla di ciò che attende entra nel tuo diario.
 
 macos.copy.journalmarkmismatchbody = attiva il microfono
 
-macos.copy.journalmarkmismatchfreshlink = ottieni un link nuovo
+macos.copy.journalmarkmismatchfreshlink = ottieni un nuovo link
 
 macos.copy.journalmarkmismatchsupport = scrivi a support@solstone.app
 
 macos.copy.journalmarkmismatchtitle = il microfono resta disattivo finché non lo attivi. ciò che attivi va nel tuo diario.
 
-macos.copy.journalmarkunverifiedbody = non è stato possibile salvare l'avanzamento della configurazione iniziale.
+macos.copy.journalmarkunverifiedbody = non è stato possibile salvare i progressi della configurazione iniziale.
 
 macos.copy.journalmodeanothermachinelabel = un altro dispositivo
 
@@ -322,7 +322,7 @@ macos.copy.menubara11ypaused = solstone · in pausa
 
 macos.copy.menubara11ypermissionsneeded = solstone · permessi necessari
 
-macos.copy.menubara11ystarting = solstone · avvio
+macos.copy.menubara11ystarting = solstone · avvio in corso
 
 macos.copy.menubara11ywaitingforjournal = solstone · in attesa del diario
 
@@ -348,13 +348,13 @@ macos.copy.menubarsourcesoffopensettings2 = entrambe le fonti sono disattive · 
 
 macos.copy.menubarsyncpaused = attivo, sincronizzazione in pausa
 
-macos.copy.microphonealwayscallmode = impostata su sempre, questa cuffia resta in modalità chiamata, quindi tutto ciò che senti attraverso di essa sembra una telefonata.
+macos.copy.microphonealwayscallmode = se scegli "sempre", la cuffia resta in modalità chiamata. tutto quello che senti in cuffia sembra l'audio di una telefonata.
 
 macos.copy.microphoneinputschanged = gli ingressi di questa interfaccia sono cambiati. scegli un ingresso per il tuo diario.
 
 macos.copy.microphonelayoutunavailable = gli ingressi di questa interfaccia non si possono leggere.
 
-macos.copy.microphonemodehelp = una cuffia bluetooth suona peggio mentre il suo microfono è aperto, quindi per impostazione predefinita va nel tuo diario solo mentre un'altra app, come un'app di chiamate, la sta già usando.
+macos.copy.microphonemodehelp = una cuffia bluetooth suona peggio con il microfono attivo. per impostazione predefinita, il suo audio va nel tuo diario solo se la usa già un'altra app, per esempio per le chiamate.
 
 macos.copy.microphonemodewheninuse = quando un'altra app la usa
 
@@ -370,7 +370,7 @@ macos.copy.microphonesemptyopensound = apri le impostazioni audio
 
 macos.copy.microphonesemptytitle = nessun microfono disponibile
 
-macos.copy.microphoneslistcaption = ogni microfono attivo va nel tuo diario.
+macos.copy.microphoneslistcaption = l'audio di ogni microfono attivo va nel tuo diario.
 
 macos.copy.on = attivo · { $host }
 
@@ -390,17 +390,17 @@ macos.copy.samemachinelinkcredentialsunavailable = questo mac non ha potuto legg
 
 macos.copy.samemachinelinkotherjournal = questo mac è già accoppiato con un diario su un altro dispositivo.
 
-macos.copy.samemachinelinkrefused = il tuo diario su questo mac non ha accettato la richiesta di collegamento. riprova, oppure incolla un link di accoppiamento dall'app di rete del tuo diario sotto.
+macos.copy.samemachinelinkrefused = il diario su questo mac ha rifiutato il collegamento. riprova o incolla qui sotto un link di accoppiamento dalla sua app di rete.
 
-macos.copy.samemachinelinkunexpected = il tuo diario su questo mac ha restituito qualcosa che l'app di solstone non ha potuto usare. riprova, oppure incolla un link di accoppiamento dall'app di rete del tuo diario sotto.
+macos.copy.samemachinelinkunexpected = l'app di solstone non ha potuto usare la risposta del diario su questo mac. riprova o incolla qui sotto un link di accoppiamento dalla sua app di rete.
 
-macos.copy.samemachinelinkunfinished = il collegamento non è finito. riprova.
+macos.copy.samemachinelinkunfinished = collegamento non completato. riprova.
 
 macos.copy.samemachinelinkunreachable = non è stato possibile connettersi al tuo diario su questo mac. assicurati che l'app del diario sia aperta, poi riprova.
 
-macos.copy.screenintakecouldnotstart = non è stato possibile avviare uno schermo. apri le impostazioni.
+macos.copy.screenintakecouldnotstart = non è stato possibile iniziare a ricevere i dati di uno schermo. apri le impostazioni.
 
-macos.copy.screenintakestopped = uno schermo non arriva. apri le impostazioni.
+macos.copy.screenintakestopped = non arrivano più dati da uno schermo. apri le impostazioni.
 
 macos.copy.settingsattentionjournal = configurazione iniziale del diario necessaria
 
@@ -440,7 +440,7 @@ macos.copy.settingsdiagnosticsshow = mostra diagnostica
 
 macos.copy.settingslastdeliverylabel = ultima aggiunta al tuo diario
 
-macos.copy.settingslastdeliverynever = ancora niente aggiunto
+macos.copy.settingslastdeliverynever = ancora nessuna aggiunta
 
 macos.copy.settingslocaljournalfoundexisting = trovato un diario esistente su questo mac
 
@@ -454,11 +454,11 @@ macos.copy.settingslogexportempty = nessun registro nelle ultime 24 ore
 
 macos.copy.settingslogexportfailed = non è stato possibile leggere i registri recenti
 
-macos.copy.settingslogexportintro = leggi fino alle ultime 24 ore di registri di solstone su questo mac. salva una copia se ne vuoi una.
+macos.copy.settingslogexportintro = leggi i registri di solstone su questo mac fino a 24 ore fa. se vuoi, salva una copia.
 
 macos.copy.settingslogexportpartial = non è stato possibile leggere alcuni registri
 
-macos.copy.settingslogexportpreviewsubset = si mostrano i %d elementi più recenti di %d. il salvataggio li scrive tutti.
+macos.copy.settingslogexportpreviewsubset = vedi le %d voci più recenti su %d. quando salvi, vengono incluse tutte.
 
 macos.copy.settingslogexportworking = lettura dei registri recenti…
 
@@ -482,7 +482,7 @@ macos.copy.settingsobservationobserving = attivo · connesso al tuo diario
 
 macos.copy.settingsobservationprotectedvideo = in pausa per un video protetto
 
-macos.copy.settingsobservationsavedlocally = attivo · salvato su questo mac, non connesso al tuo diario ora
+macos.copy.settingsobservationsavedlocally = attivo · dati su questo mac, per ora non arrivano al tuo diario
 
 macos.copy.settingspermissionscheckstatus = controlla lo stato →
 
@@ -502,17 +502,17 @@ macos.copy.settingspermissionslivepausedhint = niente di nuovo da questa app va 
 
 macos.copy.settingspermissionsmicdenied = l'accesso al microfono è disattivo. se hai perso la richiesta o l'hai rifiutata, attiva solstone in Impostazioni di Sistema.
 
-macos.copy.settingspermissionsmicrestricted = l'accesso al microfono è ristretto da questo mac.
+macos.copy.settingspermissionsmicrestricted = questo mac limita l'accesso al microfono.
 
-macos.copy.settingspermissionsmicrophonebreadcrumb = Impostazioni di Sistema › Privacy e sicurezza › Microfono
+macos.copy.settingspermissionsmicrophonebreadcrumb = Impostazioni di Sistema › Privacy e Sicurezza › Microfono
 
 macos.copy.settingspermissionsopensystemsettings = apri Impostazioni di Sistema →
 
 macos.copy.settingspermissionsscreenexplainer = concedilo così ciò che condividi può andare nel tuo diario.
 
-macos.copy.settingspermissionsscreenrecordingbreadcrumb = Impostazioni di Sistema › Privacy e sicurezza › Registrazione schermo e audio di sistema
+macos.copy.settingspermissionsscreenrecordingbreadcrumb = Impostazioni di Sistema › Privacy e Sicurezza › Registrazione schermo e audio di sistema
 
-macos.copy.settingspermissionsscreenrecordingresethint = se solstone è già in Applicazioni ma non compare in Registrazione schermo e audio di sistema, rimuovi ogni vecchio elemento di solstone e prova ad attivare di nuovo la registrazione dello schermo.
+macos.copy.settingspermissionsscreenrecordingresethint = se solstone è già in Applicazioni ma non compare in "Registrazione schermo e audio di sistema", rimuovi le vecchie voci di solstone e riprova ad attivare la registrazione dello schermo.
 
 macos.copy.settingspermissionsscreenreopen = l'hai già attivato? riapri solstone
 
@@ -584,13 +584,13 @@ macos.copy.setupmicrophonestatuson = microfono attivo
 
 macos.copy.setupmicrophonestatuspaused = microfono in pausa
 
-macos.copy.setupopeningyourjournal = apertura del tuo diario…
+macos.copy.setupopeningyourjournal = apertura del tuo diario in corso…
 
 macos.copy.setupopenthejournalapptocontinue = apri l'app del diario per continuare.
 
 macos.copy.setupscreenandcomputersound = schermo e audio del computer
 
-macos.copy.setupscreenexplainer = il tuo schermo e l'audio del suo computer vanno nel tuo diario, con le app che usi e i titoli delle loro finestre. restano disattivati finché non li attivi.
+macos.copy.setupscreenexplainer = nel tuo diario vanno il tuo schermo e l'audio del computer, insieme alle app che usi e ai titoli delle loro finestre. restano disattivati finché non li attivi.
 
 macos.copy.setupscreenheadline = condividi il tuo schermo e l'audio del computer
 
@@ -610,7 +610,7 @@ macos.copy.setupturnonscreen = attiva lo schermo e l'audio del computer
 
 macos.copy.setupwelcomeheadline = ti diamo il benvenuto in solstone.
 
-macos.copy.shortcuterrorcmdorctrl = usa comando o controllo con un altro tasto.
+macos.copy.shortcuterrorcmdorctrl = usa Comando o Control con un altro tasto.
 
 macos.copy.shortcuterrorconflict = questa scorciatoia è usata da macos. scegli un'altra.
 
@@ -620,21 +620,21 @@ macos.copy.shortcutmenurecovery = scorciatoia non disponibile. apri le impostazi
 
 macos.copy.shortcutpermissionnote = non serve nessun permesso macos in più.
 
-macos.copy.shortcutpress = premi una scorciatoia
+macos.copy.shortcutpress = premi i tasti dell'abbreviazione
 
 macos.copy.shortcutsectiondescription = metti in pausa o riprendi da qualsiasi app
 
 macos.copy.shortcutsectiontitle = abbreviazione da tastiera
 
-macos.copy.shortcutset = imposta la scorciatoia
+macos.copy.shortcutset = imposta abbreviazione
 
-macos.copy.sourcesbrowsercannotstart = le pagine del browser non possono avviarsi ora.
+macos.copy.sourcesbrowsercannotstart = per ora non parte la ricezione delle pagine del browser.
 
-macos.copy.sourcesbrowserdeliveryfailed = tenuto su questo mac, non connesso al tuo diario ora
+macos.copy.sourcesbrowserdeliveryfailed = dati su questo mac, per ora non arrivano al tuo diario
 
 macos.copy.sourcesbrowserdiscardfailed = non è stato possibile finire di scartare. ciò che resta è ancora su questo mac.
 
-macos.copy.sourcesbrowserdraining = le pagine del browser sono disattivate. non si prende niente di nuovo dai tuoi browser; disattivarle non blocca ciò che è già tenuto su questo mac.
+macos.copy.sourcesbrowserdraining = le pagine del browser sono disattivate. l'app non prende niente di nuovo dai tuoi browser. ciò che è già conservato su questo mac può ancora essere inviato.
 
 macos.copy.sourcesbrowserfull = lo spazio su questo mac per ciò che condividi dai tuoi browser è pieno.
 
@@ -644,7 +644,7 @@ macos.copy.sourcesbrowserheadlinewaiting = attivo · in attesa che un browser si
 
 macos.copy.sourcesbrowserintakeoff = le pagine del browser sono disattivate. non si prende niente di nuovo dai tuoi browser.
 
-macos.copy.sourcesbrowserlostandheld = non è stato possibile tenere alcune pagine del browser, quindi non andranno nel tuo diario. non si stanno prendendo nuove pagine del browser ora.
+macos.copy.sourcesbrowserlostandheld = non è stato possibile conservare alcune pagine del browser, quindi non andranno nel tuo diario. per ora non vengono prese nuove pagine.
 
 macos.copy.sourcesbrowserneedsappupdate = serve un aggiornamento dell'app di solstone
 
@@ -662,13 +662,13 @@ macos.copy.sourcesbrowsersafarion = attivo in Safari
 
 macos.copy.sourcesbrowsersafarisettingsaction = apri le impostazioni di Safari
 
-macos.copy.sourcesbrowsersafarisettingsfailed = non è stato possibile aprire le impostazioni di Safari. in Safari, apri impostazioni, poi estensioni.
+macos.copy.sourcesbrowsersafarisettingsfailed = non è stato possibile aprire le impostazioni di Safari. in Safari, apri Impostazioni, poi Estensioni.
 
 macos.copy.sourcesbrowsersafariunavailable = non è possibile controllare l'estensione di solstone in Safari
 
 macos.copy.sourcesbrowsersnohistory = ancora nessun browser connesso
 
-macos.copy.sourcesbrowserstale = alcune pagine del browser aspettano da più di una settimana di andare nel tuo diario. sono ancora tenute su questo mac.
+macos.copy.sourcesbrowserstale = alcune pagine del browser aspettano da più di una settimana di arrivare al diario. restano su questo mac.
 
 macos.copy.sourcesbrowserunknown = lo stato del browser non è ancora noto.
 
@@ -680,9 +680,9 @@ macos.copy.sourcesnone = ogni fonte è disattivata
 
 macos.copy.sourcesnone2 = entrambe le fonti sono disattivate
 
-macos.copy.sourcesnonegranted = ciò che hai attivato non è ancora concesso
+macos.copy.sourcesnonegranted = manca ancora il permesso per ciò che hai attivato
 
-macos.copy.sourcesnonereason = non si prende niente di nuovo finché non riattivi una fonte. disattivare le fonti non blocca ciò che è già tenuto su questo mac.
+macos.copy.sourcesnonereason = non si prende niente di nuovo finché non riattivi una fonte. ciò che è già conservato su questo mac può ancora essere inviato.
 
 macos.copy.sourcesnonereason2 = non va niente nel tuo diario finché non riattivi una fonte.
 
@@ -694,7 +694,7 @@ macos.copy.sourcesrestartready = concesso. solstone deve riavviarsi prima che ci
 
 macos.copy.sourcesscreendenied = permesso dello schermo non concesso. il microfono può funzionare da solo.
 
-macos.copy.sourcessegmentsexplainer = gli schermi e l'audio che attivi qui vanno nel tuo diario in segmenti di cinque minuti. finché il tuo diario non conferma la ricezione, restano in attesa su questo mac. per impostazione predefinita, la copia locale confermata viene rimossa.
+macos.copy.sourcessegmentsexplainer = i dati dello schermo e l'audio che attivi qui vanno nel tuo diario in segmenti di cinque minuti. restano su questo mac finché il tuo diario non conferma la ricezione. per impostazione predefinita viene rimossa la copia locale confermata.
 
 macos.copy.sourcesunavailable = la fonte che hai attivato non si è avviata
 
@@ -718,13 +718,13 @@ macos.copy.tried = provato { $last }
 
 macos.copy.triedand = provato { $value } e { $last }
 
-macos.copy.yourjournalendedrequestsearlylast.native = il tuo diario ha terminato{ $slot0 }{ $value0 }{ $slot1 }richieste in anticipo · ultimo{ $slot2 }{ $value1 }
+macos.copy.yourjournalendedrequestsearlylast.native = il tuo diario ha chiuso{ $slot0 }{ $value0 }{ $slot1 }richieste prima del previsto · ultima volta:{ $slot2 }{ $value1 }
 
-macos.copy.yourjournalturnedawayrequestsatits.native = il tuo diario ha respinto{ $slot0 }{ $value0 }{ $slot1 }richieste al suo limite · ultimo{ $slot2 }{ $value1 }
+macos.copy.yourjournalturnedawayrequestsatits.native = il tuo diario ha respinto{ $slot0 }{ $value0 }{ $slot1 }richieste perché aveva raggiunto il limite · ultima volta:{ $slot2 }{ $value1 }
 
 macos.desktop.shared.about.opensourcelocalfirst = open source, local-first.
 
-macos.desktop.shared.about.pendingsettingstab = journal
+macos.desktop.shared.about.pendingsettingstab = diario
 
 macos.desktop.shared.about.setupwelcomebody1 = l'app di solstone prende ciò che condividi con lei, e tutto va nel tuo diario.
 
@@ -754,7 +754,7 @@ macos.desktop.shared.copy.choosedevice = scegli un dispositivo
 
 macos.desktop.shared.copy.decidingtitle = salvataggio della tua scelta
 
-macos.desktop.shared.copy.decisionrefusedbody = non è stato possibile applicare questa scelta al tuo diario. la tua connessione attuale funziona ancora.
+macos.desktop.shared.copy.decisionrefusedbody = il tuo diario non ha potuto applicare questa scelta. la connessione attuale funziona ancora.
 
 macos.desktop.shared.copy.decisionrefusedtitle = la scelta richiede attenzione
 
@@ -778,7 +778,7 @@ macos.desktop.shared.copy.journalmarkunverifiedtitle = non è stato possibile ve
 
 macos.desktop.shared.copy.keepboth = tieni entrambi
 
-macos.desktop.shared.copy.listunavailablebody = non è stato possibile caricare i dispositivi nel tuo diario. riprova quando ci si può connettere al tuo diario.
+macos.desktop.shared.copy.listunavailablebody = non è stato possibile caricare i dispositivi nel tuo diario. riprova quando il diario sarà raggiungibile.
 
 macos.desktop.shared.copy.listunavailabletitle = dispositivi non disponibili
 
@@ -786,11 +786,11 @@ macos.desktop.shared.copy.menubarbrowsersnoneconnected = browser · nessuno conn
 
 macos.desktop.shared.copy.menubarbrowsersoff = browser · disattivati
 
-macos.desktop.shared.copy.offlinebody = ciò che è in attesa di invio resta su questo dispositivo. riprova quando ci si può connettere al tuo diario.
+macos.desktop.shared.copy.offlinebody = ciò che è in attesa di invio resta su questo dispositivo. riprova quando il tuo diario sarà raggiungibile.
 
 macos.desktop.shared.copy.pickerempty = nessun altro dispositivo accoppiato
 
-macos.desktop.shared.copy.replaceconfirmbody = questo dispositivo continua con il suo nome e la sua cronologia. il dispositivo selezionato perderà l'accesso al tuo diario.
+macos.desktop.shared.copy.replaceconfirmbody = questo dispositivo mantiene il suo nome e la sua cronologia. il dispositivo selezionato perderà l'accesso al tuo diario.
 
 macos.desktop.shared.copy.replaceconfirmtitle.argument = sostituisci "{ $selecteddevicelabel }"?
 
@@ -798,7 +798,7 @@ macos.desktop.shared.copy.replaceconfirmtitlefallback = sostituisci il dispositi
 
 macos.desktop.shared.copy.replacedevice = sostituisci il dispositivo
 
-macos.desktop.shared.copy.replaceofferbody = puoi tenere entrambi, oppure scegliere un dispositivo che questo sostituisce.
+macos.desktop.shared.copy.replaceofferbody = puoi tenere entrambi o scegliere quale dispositivo sostituire con questo.
 
 macos.desktop.shared.copy.replaceoffertitle = questo sostituisce uno dei tuoi dispositivi?
 
@@ -2158,7 +2158,7 @@ macos.uicopy.brave = Brave
 
 macos.uicopy.cantfindthesolstoneapp = non si trova l'app di solstone
 
-macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = controllato in Safari, Chrome, Edge e Brave. Firefox, gli altri browser, le versioni beta e in anteprima di questi, e le app web aggiunte al Dock da Safari non si controllano; per tenerne fuori uno, aggiungilo alle app escluse. quando cambi scheda o pagina, l'app di solstone smette di prendere il tuo schermo per un momento mentre controlla, e per qualche secondo quando la pagina è una che lasci fuori. mentre una finestra di Chrome, Edge o Brave mostra due pagine affiancate, solstone non può capire quali siti mostra, così dopo un momento quel browser resta fuori da ciò che l'app di solstone prende dal tuo schermo finché la finestra non mostra di nuovo una sola pagina. un sito mostrato dentro la pagina di un altro sito non viene riconosciuto. nemmeno un sito aperto in un pannello laterale o in una barra laterale di Chrome, Edge o Brave. il titolo della scheda di un sito lasciato fuori può ancora comparire nella barra delle schede di un browser. l'immagine nel Dock di una finestra di browser minimizzata può ancora comparire. una pagina che cambia senza cambiare il titolo della sua finestra, o una pagina aperta per meno di mezzo secondo, può sfuggire, e in Chrome, Edge o Brave la sua immagine può restare sullo schermo, e andare nel tuo diario, per qualche secondo dopo che la lasci. l'estensione di solstone usa anch'essa questa lista: in Safari, dove arriva con questa app, e dalla versione 0.5.0 negli altri browser. un sito che lasci fuori nell'estensione compare qui, e uno che smetti di lasciare fuori lì esce da questa lista, così le finestre di Safari, Chrome, Edge e Brave che lo mostrano tornano nel tuo diario, sul tuo schermo e nell'attività. con un'estensione più vecchia, lascia fuori il sito anche nell'estensione. mentre un qualsiasi sito è lasciato fuori, Immagine nell'immagine da Safari, e da altre app che usano il lettore proprio di macOS, resta fuori da ciò che l'app di solstone prende dal tuo schermo. Immagine nell'immagine da Chrome, Edge o Brave conta come una finestra di quel browser: mentre mostra qualcosa di un sito che lasci fuori, quel browser resta fuori da ciò che l'app di solstone prende dal tuo schermo.
+macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = il controllo funziona in Safari, Chrome, Edge e Brave, e dalla versione 162 in Firefox e Firefox Beta. il controllo non riguarda le versioni precedenti di Firefox, Firefox Developer Edition e Nightly, i browser basati su Firefox come Zen o LibreWolf, gli altri browser, le versioni beta e in anteprima di Chrome, Edge e Brave, né le app web aggiunte al Dock da Safari. per lasciarne fuori uno, aggiungilo alle app escluse. quando cambi scheda o pagina, l'app di solstone smette di prendere dati dal tuo schermo per un momento mentre controlla, o per qualche secondo se la pagina è tra quelle che lasci fuori. se una finestra di Chrome, Edge, Brave o Firefox mostra due pagine affiancate, solstone non riesce a distinguere i siti. dopo un momento il browser resta fuori da ciò che l'app prende dal tuo schermo, finché la finestra non torna a mostrare una sola pagina. lo stesso vale per Firefox mentre è aperto il menu principale, un pannello di Firefox, l'anteprima di una scheda, la Libreria o la barra laterale del chatbot IA. l'app non riconosce un sito mostrato dentro la pagina di un altro sito, né un sito aperto in un pannello o in una barra laterale di Chrome, Edge o Brave, oppure nella barra laterale di un'estensione di Firefox. il titolo della scheda di un sito che lasci fuori può comunque comparire nella barra delle schede. nel Dock può restare visibile l'immagine di una finestra del browser ridotta a icona. una pagina che cambia senza cambiare il titolo della finestra, o che resta aperta per meno di mezzo secondo, può sfuggire al controllo. in Chrome, Edge o Brave, la sua immagine può rimanere sullo schermo e finire nel tuo diario per qualche secondo dopo che lasci la pagina. anche l'estensione di solstone usa questo elenco: in Safari è inclusa in quest'app, mentre negli altri browser lo usa dalla versione 0.5.0. un sito che lasci fuori nell'estensione compare qui. se smetti di escluderlo nell'estensione, il sito esce dall'elenco e le finestre di Safari, Chrome, Edge, Brave e Firefox che lo mostrano tornano a finire nel tuo diario, tramite lo schermo e l'attività. se usi un'estensione meno recente, lascia fuori il sito anche nell'estensione. finché ci sono siti esclusi, la modalità Immagine nell'immagine di Safari e delle altre app che usano il lettore di macOS resta fuori da ciò che l'app di solstone prende dal tuo schermo. la modalità Immagine nell'immagine di Chrome, Edge o Brave conta come una finestra di quel browser. se mostra contenuti di un sito che lasci fuori, quel browser resta fuori da ciò che l'app di solstone prende dal tuo schermo. mentre la modalità Picture-in-picture di Firefox è aperta, Firefox resta fuori da ciò che l'app di solstone prende dal tuo schermo, qualunque cosa venga mostrata.
 
 macos.uicopy.checkingfor = in cerca di{ $slot0 }{ $value0 }…
 
@@ -2200,15 +2200,15 @@ macos.uicopy.thingsneedattention.plural = { $count ->
 
 macos.uicopy.thisjournallinkisntvalid = questo link del diario non è valido.
 
-macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = per controllare, solstone legge l'indirizzo della pagina che mostra ogni finestra di Safari, Chrome, Edge e Brave, con{ $slot0 }{ $value0 }, e lo confronta con questa lista su questo mac. l'indirizzo va nell'attività a meno che non disattivi gli indirizzi del browser.
+macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = per il controllo, solstone usa{ $slot0 }{ $value0 } per leggere l'indirizzo della pagina mostrata da ogni finestra di Safari, Chrome, Edge, Brave e Firefox e lo confronta con questo elenco su questo mac. l'indirizzo entra nell'attività, a meno che non disattivi gli indirizzi del browser. la lettura di quegli indirizzi in Firefox attiva il supporto per l'accessibilità di Firefox, che usa un po' più di memoria e resta attivo finché non esci da Firefox.
 
-macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = per lasciare fuori dei siti, a solstone serve{ $slot0 }{ $value0 }, così può leggere quale sito mostra ogni finestra di Safari, Chrome, Edge e Brave. una volta consentito, l'attività aggiunge anche gli indirizzi del browser al tuo diario, tranne i siti che lasci fuori. puoi disattivare gli indirizzi sotto attività.
+macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = per lasciare fuori i siti, a solstone serve{ $slot0 }{ $value0 }. così può leggere quale sito mostra ogni finestra di Safari, Chrome, Edge, Brave e Firefox. una volta concesso il permesso, l'attività aggiunge al tuo diario anche gli indirizzi del browser, tranne quelli dei siti che lasci fuori. puoi disattivare gli indirizzi in attività.
 
 macos.uicopy.turnedoffinsafari = disattivata in Safari
 
 macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = finché non è consentito, questi siti non restano fuori dal tuo diario.
 
-macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = mentre un sito che lasci fuori compare in una qualsiasi finestra di Safari, Chrome, Edge o Brave sul tuo schermo, anche una dietro ad altre finestre, quel browser resta fuori da ciò che l'app di solstone prende dal tuo schermo, e il titolo e l'indirizzo del sito restano fuori dall'attività. il resto del tuo schermo continua ad andare nel tuo diario. lasciare fuori bank.com lascia fuori anche login.bank.com.
+macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = finché un sito che lasci fuori è visibile in una finestra di Safari, Chrome, Edge, Brave o Firefox (dalla versione 162 di Firefox), quel browser resta fuori da ciò che l'app di solstone prende dal tuo schermo, anche se la finestra è dietro altre finestre. il titolo e l'indirizzo del sito restano fuori dall'attività. il resto del tuo schermo continua ad andare nel tuo diario. se lasci fuori bank.com, lasci fuori anche login.bank.com.
 
 macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = con{ $slot0 }{ $value0 }, l'attività può aggiungere gli indirizzi del browser al tuo diario, e i titoli delle finestre quando la registrazione dello schermo non è disponibile. il controllo dei browser per i siti che lasci fuori usa lo stesso accesso, che questa impostazione sia attiva o disattiva.
 
