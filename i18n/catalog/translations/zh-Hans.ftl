@@ -4,7 +4,7 @@ macos.about.bysolpbc.mark = 由 { $company }
 
 macos.about.copied = 已复制
 
-macos.about.displayaged = { $line } · 上次见到 { $age }
+macos.about.displayaged = { $line } · 上次出现 { $age }
 
 macos.about.displayappname = solstone macos 应用
 
@@ -26,9 +26,9 @@ macos.accessibility.downloadaction = { $name } { $action }
 
 macos.accessibility.downloadrow = { $name }，{ $detail }
 
-macos.accessibility.privatewindowskept = Safari、Chrome、Edge 和 Brave 的无痕窗口不会进入你的 journal
+macos.accessibility.privatewindowskept = Safari、Chrome、Edge 和 Brave 的隐私窗口不会进入你的 journal
 
-macos.accessibility.privatewindowsnotworking = Safari、Chrome、Edge 和 Brave 的检查不起作用，所以它们的无痕窗口会进入你的 journal
+macos.accessibility.privatewindowsnotworking = Safari、Chrome、Edge 和 Brave 的检查不起作用，所以它们的隐私窗口会进入你的 journal
 
 macos.accessibility.removeitem = 移除 { $name }
 
@@ -260,15 +260,15 @@ macos.copy.journalconnectedthroughlabel = 已通过以下方式连接
 
 macos.copy.journalconnectedthroughrelay = 中继
 
-macos.copy.journalmarkconfirmaction = 确认你的 journal 的标记
+macos.copy.journalmarkconfirmaction = 确认你的 journal 标记
 
 macos.copy.journalmarkconfirmedline = 这是你的 journal
 
-macos.copy.journalmarkconfirmsubtext = 你的 journal 在它的网络应用里显示同一个标记。应当完全一致。
+macos.copy.journalmarkconfirmsubtext = 你的 journal 会在网络应用里显示同一个标记。两边的标记应完全一致。
 
-macos.copy.journalmarkheld = 正在等你确认你的 journal 的标记
+macos.copy.journalmarkheld = 正在等你确认你的 journal 标记
 
-macos.copy.journalmarkheldcaption = 确认标记后，等待发送的内容才会进入你的 journal。
+macos.copy.journalmarkheldcaption = 确认标记前，待发送的内容不会进入你的 journal。
 
 macos.copy.journalmarkmismatchbody = 打开麦克风
 
@@ -288,7 +288,7 @@ macos.copy.journalwindowerror = 你的 journal 无法加载
 
 macos.copy.lastpage = 上次收到页面：{ $relative }
 
-macos.copy.lastseen = 上次见到 { $relative }
+macos.copy.lastseen = 上次出现 { $relative }
 
 macos.copy.limitsdisclosure = 诊断信息已复制到剪贴板
 
@@ -356,7 +356,7 @@ macos.copy.microphonesemptyconnectdescription = 连接麦克风。如果是蓝�
 
 macos.copy.microphonesemptyopenpermissions = 打开权限
 
-macos.copy.microphonesemptyopensound = 打开声音设置
+macos.copy.microphonesemptyopensound = 打开“声音”设置
 
 macos.copy.microphonesemptytitle = 没有可用的麦克风
 
@@ -396,7 +396,7 @@ macos.copy.settingsattentionjournal = journal 需要首次设置
 
 macos.copy.settingsattentionpermissions = 需要权限
 
-macos.copy.settingsattentionprivatewindows = 无法检查 Safari、Chrome、Edge 和 Brave 的无痕窗口
+macos.copy.settingsattentionprivatewindows = 无法检查 Safari、Chrome、Edge 和 Brave 的隐私窗口
 
 macos.copy.settingsattentionupdateavailable = 有可用更新
 
@@ -618,7 +618,7 @@ macos.copy.shortcutsectiontitle = 快捷键
 
 macos.copy.shortcutset = 设置快捷键
 
-macos.copy.sourcesbrowsercannotstart = 目前无法开始收下浏览器页面。
+macos.copy.sourcesbrowsercannotstart = 暂时无法开始收下浏览器页面。
 
 macos.copy.sourcesbrowserdeliveryfailed = 留在这台 mac 上，现在送不到你的 journal
 
@@ -938,11 +938,11 @@ macos.desktopimportpage.import = 导入
 
 macos.desktopimportpage.importsneedyou = 导入需要处理
 
-macos.desktopimportpage.importswaitonthisdeviceuntilyouconnectajourna = 导入会在这台设备上等待，直到你连接 journal。
+macos.desktopimportpage.importswaitonthisdeviceuntilyouconnectajourna = 连接 journal 之前，待导入内容会留在这台设备上。
 
-macos.desktopimportpage.importswaituntilyouconfirmyourjournalsmark = 导入会等待，直到你确认你的 journal 的标记。
+macos.desktopimportpage.importswaituntilyouconfirmyourjournalsmark = 确认你的 journal 标记后，待导入内容才会发送。
 
-macos.desktopimportpage.importswaituntilyourjournalisupdated = 导入会等待，直到你的 journal 已更新。
+macos.desktopimportpage.importswaituntilyourjournalisupdated = 更新你的 journal 后，待导入内容才会发送。
 
 macos.desktopimportpage.insufficientspace = 你的 journal 所在的位置没有足够空间存放这个 { $total } 的文件。在那里腾出空间，或取消未完成的导入，然后重试。
 
@@ -956,7 +956,7 @@ macos.desktopimportpage.itsalreadygonefromthisdevice = 它已经不在这台设�
 
 macos.desktopimportpage.itsalreadyinyourjournal = 它已经在你的 journal 里了。
 
-macos.desktopimportpage.itslargerthanyourjournaltakes = 文件大小超出你的 journal 能收下的上限
+macos.desktopimportpage.itslargerthanyourjournaltakes = 文件大小超出你的 journal 可接收的上限
 
 macos.desktopimportpage.itssendingnowsonothingchanged = 它正在发送，所以什么都没变。
 
@@ -964,15 +964,15 @@ macos.desktopimportpage.moreimports = 更多导入
 
 macos.desktopimportpage.moreimportssubline = 你的 journal 里的指南、选项和导入历史
 
-macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = 现在不会进入你的 journal。每一项都说明了原因。
+macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = 这些项目暂时不会送到你的 journal，每项都说明了原因。
 
-macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = 未作更改。该项状态可能已变化，查看列表。
+macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = 未作更改。该项状态可能已变化，请查看列表。
 
 macos.desktopimportpage.nothingwassavedonthisdevice = 这台设备上没有保存任何内容。
 
 macos.desktopimportpage.nothingyet = 还没有。
 
-macos.desktopimportpage.openimporttoreview = 打开导入以检查并开始。
+macos.desktopimportpage.openimporttoreview = 打开“导入”，检查后即可开始。
 
 macos.desktopimportpage.openimporttoseewhy = 打开导入以查看原因。
 
@@ -1004,11 +1004,11 @@ macos.desktopimportpage.remove2 = 移除{ $slot0 }{ $value0 }？
 
 macos.desktopimportpage.resumingfrom = 正在从 { $sent } / { $total } 继续
 
-macos.desktopimportpage.reviewdetail = 已保存在你的 journal 里。预览并确认以开始。
+macos.desktopimportpage.reviewdetail = 已保存在你的 journal 里。预览并确认后即可开始。
 
-macos.desktopimportpage.reviewdetailhour = 已保存在你的 journal 里。在 journal 移除待检查的副本前，你有 1 小时可以检查。
+macos.desktopimportpage.reviewdetailhour = 已保存在你的 journal 里。请在 1 小时内检查，超时后 journal 会移除等待处理的副本。
 
-macos.desktopimportpage.reviewexpired = 你的 journal 里等待中的副本已过期。这台设备仍留着这个文件。
+macos.desktopimportpage.reviewexpired = 你的 journal 里等待处理的副本已过期。这台设备仍留着这个文件。
 
 macos.desktopimportpage.reviewinyourjournal = 在你的 journal 里检查
 
@@ -1038,19 +1038,19 @@ macos.desktopimportpage.statusreadyheadline.plural = { $count ->
    *[other] { $count } 条导入可以检查了
 }
 
-macos.desktopimportpage.thecopyisalreadygonesothisonlyclearsitfromher = 副本已不在此设备上，因此这里只会清除列表中的这一项。
+macos.desktopimportpage.thecopyisalreadygonesothisonlyclearsitfromher = 副本已不在此设备上，因此只会从列表中清除这一项。
 
 macos.desktopimportpage.thecopyonthisdeviceismissing = 这台设备上的副本缺失
 
 macos.desktopimportpage.thereisntenoughroomonthisdevice = 这台设备上的可用空间不足
 
-macos.desktopimportpage.thiscouldntbereadadditagain = 无法读取这个。再次添加
+macos.desktopimportpage.thiscouldntbereadadditagain = 无法读取，重新添加
 
 macos.desktopimportpage.thisdevicecantconvertthisphoto = 这台设备无法转换这张照片
 
 macos.desktopimportpage.thisremovesthecopyonthisdevicesoitwontreachyo = 这会移除这台设备上的副本，因此它不会送到你的 journal。
 
-macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = 此操作会移除这台设备上的副本。你的 journal 里等待处理的副本会保留，直到你丢弃它或它过期。
+macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = 这会移除这台设备上的副本。你的 journal 里等待处理的副本会保留，直到你丢弃它或它过期。
 
 macos.desktopimportpage.tilefiles.plural = { $count ->
    *[other] { $count } 个文件
@@ -1090,11 +1090,11 @@ macos.desktopimportpage.waitingforreconnect = 正在等待你的 journal 重新�
 
 macos.desktopimportpage.waitingforyourreview = 等待你检查
 
-macos.desktopimportpage.waitingtogotoyourjournal = 等待进入你的 journal
+macos.desktopimportpage.waitingtogotoyourjournal = 等待发送到你的 journal
 
 macos.desktopimportpage.yourjournalcanttakethiskindoffile = 你的 journal 无法收下这种文件
 
-macos.desktopimportpage.yourjournalstoppedacceptingthisdeviceimportsw = 你的 journal 已停止接受这台设备。导入会在这里等待，直到你再次配对。
+macos.desktopimportpage.yourjournalstoppedacceptingthisdeviceimportsw = 你的 journal 已停止接收这台设备。重新配对前，待导入内容会留在这里。
 
 macos.desktopshellchrome.closed = 已关闭
 
@@ -1276,13 +1276,13 @@ macos.folders.addfolder = 添加文件夹
 
 macos.folders.alreadyadded = { $folder } 已添加。
 
-macos.folders.backfillstatus = 较早的日期会排在最近的日期之后处理。在你的 journal 的状态里查看进度。
+macos.folders.backfillstatus = 较早的日期会排在最近的日期之后处理。在你的 journal 的“状态”中查看进度。
 
 macos.folders.bringin = { $count ->
    *[other] 迁入 { $count } 项
 }
 
-macos.folders.bringinolder = 迁入较早的文件
+macos.folders.bringinolder = 导入较早的文件
 
 macos.folders.cantread = { $count ->
    *[other] 无法读取 { $count } 个文件。
@@ -1290,7 +1290,7 @@ macos.folders.cantread = { $count ->
 
 macos.folders.checkingfolder = 正在检查这个文件夹…
 
-macos.folders.chooseatleastone = 至少选择一种要迁入的文件。
+macos.folders.chooseatleastone = 至少选择一种要导入的文件类型。
 
 macos.folders.choosefolder = 选择文件夹
 
@@ -1373,7 +1373,7 @@ macos.folders.estdays = { $count ->
    *[other] { $count } 天
 }
 
-macos.folders.estgloss = 在 5 分钟内有改动的文件会归为一段。只收下详细信息的文件无需思考。
+macos.folders.estgloss = 5 分钟内有改动的文件共用一段。仅导入详细信息的文件无需思考。
 
 macos.folders.estheading = 你的 journal 里的预估工作量
 
@@ -1394,11 +1394,11 @@ macos.folders.estvalues = { $segments } · { $days } · { $thoughts }
 
 macos.folders.facetheading = 分面（可选）
 
-macos.folders.facethelpactive = 这个文件夹的新段会进入 { $facet }。
+macos.folders.facethelpactive = 这个文件夹的新段都会归入 { $facet }。
 
 macos.folders.facethelpnone = 为来自此文件夹的段选择要加入的分面。
 
-macos.folders.facethelpsetup = 这个文件夹的每一段都会进入 { $facet }。
+macos.folders.facethelpsetup = 这个文件夹的每一段都会归入 { $facet }。
 
 macos.folders.facetjournalupdate = 更新你的 journal 以选择分面。
 
@@ -1430,7 +1430,7 @@ macos.folders.kind.notes.desc = Markdown 和文本笔记。你编辑时，更改
 
 macos.folders.kind.other = 其他文件（仅名称和详细信息）
 
-macos.folders.kind.other.desc = 安装程序、音频、视频和其他文件。只收下文件的名称、大小和详细信息，从不收下文件内容。
+macos.folders.kind.other.desc = 安装程序、音频、视频和其他文件。只导入名称、大小和文件详细信息，绝不导入文件内容。
 
 macos.folders.kind.photos = 照片
 
@@ -1458,7 +1458,7 @@ macos.folders.needattentionmany = { $count ->
    *[other] { $count } 个文件夹需要处理
 }
 
-macos.folders.norepeat = 已经在你的 journal 里的项不会再次迁入。
+macos.folders.norepeat = 已在你的 journal 里的项目不会重复导入。
 
 macos.folders.nothinguntilconfirm = 在你确认之前，这个文件夹不会有内容进来。
 
@@ -1470,7 +1470,7 @@ macos.folders.openfolder = 打开 { $folder }
 
 macos.folders.otheroff = 只有你选择的种类会进入你的 journal。如果其中一个文件太大或无法读取，就只有它的名称和详细信息会进入。
 
-macos.folders.otheron = 对于不属于所选种类的文件（包括无法识别的类型），只有名称和详细信息会进入你的 journal。所选种类中太大或无法读取的文件，也只会把名称和详细信息送到 journal。
+macos.folders.otheron = 未选中的文件类型（包括无法识别的类型）只会把名称和详细信息送到你的 journal。即使属于选中的类型，文件太大或无法读取时也只会送去名称和详细信息。
 
 macos.folders.overlapbody = 两处都有的文件可能会进入你的 journal 两次。你可以另选一个文件夹，或仍然使用这个。
 
@@ -1488,7 +1488,7 @@ macos.folders.overlapoverride = 仍然使用这个文件夹
 
 macos.folders.overlapscreenshots = 你的截图文件夹（{ $name }）
 
-macos.folders.pageprogress = { $done } / { $total } 项在你的 journal 里
+macos.folders.pageprogress = 你的 journal 里已有 { $done } / { $total } 项
 
 macos.folders.pausedfolder = 你暂停了此文件夹的同步。更改会在这台 mac 上等待，直到你继续。
 
@@ -1524,17 +1524,17 @@ macos.folders.refusedstorage = 该存储应用不允许 solstone 应用打开此
 
 macos.folders.remove = 移除文件夹
 
-macos.folders.removebody = 此文件夹不会再向你的 journal 送入新内容。已进入 journal 的内容会留着，{ $folder } 中的内容也不受影响。
+macos.folders.removebody = 此文件夹不会再有内容进入你的 journal。已经在你的 journal 里的会留着，{ $folder } 里的内容也不会改变。
 
 macos.folders.removeheading = 从 solstone 应用移除 { $folder }？
 
-macos.folders.scopenote = 包括子文件夹。下载中的文件会等下载完成后再收下，隐藏文件会跳过。
+macos.folders.scopenote = 包括子文件夹。未完成的下载会等到完成后再导入，隐藏文件会跳过。
 
-macos.folders.split = { $on } 开 · { $paused } 已暂停
+macos.folders.split = { $on } 个已开启 · { $paused } 个已暂停
 
 macos.folders.stays = 如果你从文件夹删除文件、暂停或关闭此项，已经在你的 journal 里的内容会留着。
 
-macos.folders.tileprogress = { $folder } · { $done } / { $total } 在你的 journal 里
+macos.folders.tileprogress = { $folder } · 你的 journal 里已有 { $done } / { $total }
 
 macos.folders.two = { $first }、{ $second }
 
@@ -1548,7 +1548,7 @@ macos.folders.waitingfolder = { $folder } · { $count } 项等待同步
 
 macos.folders.whatcomesin = 会进来的内容
 
-macos.importlogic.yourjournalcouldntacceptthis = 你的 journal 无法接受这个。
+macos.importlogic.yourjournalcouldntacceptthis = 你的 journal 无法接收这项内容。
 
 macos.info.cfbundledisplayname = solstone
 
@@ -1588,7 +1588,7 @@ macos.journalmarkgeneric.yourjournalmarknotreadyet = 你的 journal，标记尚�
 
 macos.journalmarkgeneric.yourjournalnotsetupyet = 你的 journal，还没设置好
 
-macos.journalmarkgeneric.yourjournalsmarkunavailablerightnow = 你的 journal 的标记，目前不可用
+macos.journalmarkgeneric.yourjournalsmarkunavailablerightnow = 你的 journal 标记目前不可用
 
 macos.journalupdatedestinationview.openingjournal = 正在打开 journal…
 
@@ -1734,7 +1734,7 @@ macos.screenshot.checking = 正在检查…
 
 macos.screenshot.chooseafolder = 选择文件夹…
 
-macos.screenshot.choosehowfarback = 选择从多久以前开始，然后把它们迁入。
+macos.screenshot.choosehowfarback = 选择要导入多早的截图，然后开始导入。
 
 macos.screenshot.couldntcountyour = 无法统计你的截图。
 
@@ -1750,9 +1750,9 @@ macos.screenshot.moreaboutthis = 更多说明
 
 macos.screenshot.nothingfrombeforetoday = 没有今天之前的内容
 
-macos.screenshot.ofinyourjournal = { $done } / { $total } 在你的 journal 里
+macos.screenshot.ofinyourjournal = 你的 journal 里已有 { $done } / { $total }
 
-macos.screenshot.ofscreenshotsinyour = { $done } / { $total } 张截图在你的 journal 里
+macos.screenshot.ofscreenshotsinyour = 你的 journal 里已有 { $done } / { $total } 张截图
 
 macos.screenshot.onlywhatthesolstone = 只有 solstone 应用能判断为截图的才会进来。
 
@@ -1764,7 +1764,7 @@ macos.screenshot.otherfilesonyour = 你的 { $name } 上的其他文件留在原
 
 macos.screenshot.screenshots2 = 截图
 
-macos.screenshot.screenshotsalreadyinyour = 已在你的 journal 里的截图不会再次迁入。
+macos.screenshot.screenshotsalreadyinyour = 已在你的 journal 里的截图不会重复导入。
 
 macos.screenshot.screenshotsnowsaveto = 截图现在保存到 { $name }。solstone 应用需要访问该文件夹。
 
@@ -1782,13 +1782,13 @@ macos.screenshot.thelastyear = 过去一年
 
 macos.screenshot.waitingforajournal = 正在等待 journal 更新。你的截图在这台 mac 上等待。
 
-macos.screenshot.waitingtogoto = 等待进入你的 journal
+macos.screenshot.waitingtogoto = 等待发送到你的 journal
 
 macos.screenshot.whatsalreadyin = 暂停或关闭此项时，已经在你的 journal 里的内容会留着。
 
 macos.screenshot.whilethisison = 开启后，solstone 应用会收下你在这台 mac 上截取的截图，你的 journal 会按每张截图的截取时间（精确到分钟）保存。
 
-macos.screenshot.youllseehow = 在任何截图进来之前，你会看到有多少张截图。
+macos.screenshot.youllseehow = 导入前，你会先看到有多少张截图。
 
 macos.screenshotcopy.screenshots.plural = { $count ->
    *[other] { $display } 张截图
@@ -2120,7 +2120,7 @@ macos.shared.sa4statetime = { $state } · { $relative }
 
 macos.shared.sa4time = { $detail } · { $relative }
 
-macos.shared.sa5 = 也在这些设备上
+macos.shared.sa5 = 也在以下设备上
 
 macos.shortcut.key = 键 { $code }
 
@@ -2226,7 +2226,7 @@ macos.ui.choose = 选择
 
 macos.ui.chooseyourobsidianvault = 选择你的 Obsidian 仓库
 
-macos.ui.claimednotverified = 对方声称的身份，尚未验证
+macos.ui.claimednotverified = 对方自报，尚未验证
 
 macos.ui.clear = 清除
 
@@ -2286,7 +2286,7 @@ macos.ui.obsidianispausedyour = Obsidian 已暂停。你的笔记在这台 mac �
 
 macos.ui.obsidianneedsattention = Obsidian 需要处理
 
-macos.ui.ofnotesinyour = { $sent } / { $found } 条笔记在你的 journal 里
+macos.ui.ofnotesinyour = 你的 journal 里已有 { $sent } / { $found } 条笔记
 
 macos.ui.over4mbnot.native = { $value0 }{ $slot0 }项超过 4 MB，未发送
 
