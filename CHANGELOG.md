@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- once your journal is updated too, you can import an Apple Journal export folder or `.zip` through the solstone app on your mac. the app converts embedded HEIC photos (including HEIC photos Apple exports with a `.jpeg` filename) to JPEG while keeping their date and orientation, leaves out Apple's placeholder icons, and includes your entries and untouched voice recordings before the export goes into your journal.
 - once your journal is updated too, you can import notes and inline images from Apple Notes on your mac on the solstone app's import page. the first import asks once for Notes access, with no Full Disk Access. running it again brings in only new and changed notes. every import skips Recently Deleted folders and locked notes, and leaves out PDFs, checkmarks and audio transcripts.
 
 ### Fixed

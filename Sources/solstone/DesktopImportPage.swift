@@ -1252,7 +1252,7 @@ struct DesktopImportPage: View {
     private func chooseFiles() {
         let panel = NSOpenPanel()
         panel.allowsMultipleSelection = true
-        panel.canChooseDirectories = false
+        panel.canChooseDirectories = true
         panel.canChooseFiles = true
         guard panel.runModal() == .OK, !panel.urls.isEmpty else { return }
         let urls = panel.urls

@@ -537,7 +537,7 @@ enum JournalImportPicker {
     static func present(_ request: JournalImportPickerRequest, over window: NSWindow?) async -> [URL]? {
         let panel = NSOpenPanel()
         panel.allowsMultipleSelection = request.multiple
-        panel.canChooseDirectories = false
+        panel.canChooseDirectories = request.types.isEmpty || request.types.contains(.zip)
         panel.canChooseFiles = true
         panel.resolvesAliases = true
         let chooser = JournalImportFilterChooser(panel: panel, types: request.types)

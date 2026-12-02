@@ -685,7 +685,32 @@ func importIntake(
     func takeOne(_ url: URL) -> ImportAddOutcome {
         guard !store.unreadable else { return .refused(.noSpace) }
         let values = try? url.resourceValues(forKeys: [.isDirectoryKey, .contentTypeKey, .fileSizeKey])
-        if values?.isDirectory == true { return .refused(.unsupportedType) }
+        if values?.isDirectory == true {
+            guard AppleJournalImportPackager.looksLikeAppleJournalDirectory(url) else {
+                return .refused(.unsupportedType)
+            }
+            if freeSpace() < importMinFreeBytes { return .refused(.noSpace) }
+            guard let id = store.begin() else { return .refused(.noSpace) }
+            let payload = store.stagingPayloadURL(id)
+            func abandon(_ reason: ImportIntakeRefusal) -> ImportAddOutcome {
+                store.abandon(id)
+                return .refused(reason)
+            }
+            do {
+                _ = try AppleJournalImportPackager.packageDirectory(url, to: payload, maxBytes: maxBytes, freeSpace: freeSpace)
+            } catch AppleJournalImportPackager.PackageError.tooLarge {
+                return abandon(.tooLarge)
+            } catch AppleJournalImportPackager.PackageError.noSpace {
+                return abandon(.noSpace)
+            } catch AppleJournalImportPackager.PackageError.notAppleJournal {
+                return abandon(.unsupportedType)
+            } catch {
+                return abandon(.unreadable)
+            }
+            let base = url.lastPathComponent.isEmpty ? "AppleJournalEntries" : url.lastPathComponent
+            let name = base.lowercased().hasSuffix(".zip") ? base : "\(base).zip"
+            return publish(id, name: name, mime: "application/zip", payload: payload, abandon: abandon)
+        }
         let type = values?.contentType ?? UTType(filenameExtension: url.pathExtension)
         let decision = importIntakeDecision(type)
         if case .refuse(let reason) = decision { return .refused(reason) }
@@ -702,6 +727,19 @@ func importIntake(
         }
         switch decision {
         case .accept(let mime):
+            if (type == .zip || url.pathExtension.lowercased() == "zip"),
+               AppleJournalImportPackager.looksLikeAppleJournalArchive(url) {
+                do {
+                    _ = try AppleJournalImportPackager.packageArchive(url, to: payload, maxBytes: maxBytes, freeSpace: freeSpace)
+                } catch AppleJournalImportPackager.PackageError.tooLarge {
+                    return abandon(.tooLarge)
+                } catch AppleJournalImportPackager.PackageError.noSpace {
+                    return abandon(.noSpace)
+                } catch {
+                    return abandon(.unreadable)
+                }
+                return publish(id, name: importIntakeName(url.lastPathComponent, mime: "application/zip"), mime: "application/zip", payload: payload, abandon: abandon)
+            }
             if let refusal = copy(url, to: payload) { return abandon(refusal) }
             return publish(id, name: importIntakeName(url.lastPathComponent, mime: mime), mime: mime, payload: payload, abandon: abandon)
         case .convertToJPEG:
