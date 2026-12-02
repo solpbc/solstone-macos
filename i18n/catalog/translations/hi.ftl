@@ -97,7 +97,7 @@ macos.app.relinkinjournalsettingstoresume = सिंक फिर शुरू 
 macos.app.repairedatlaunch = { $value }: शुरू होते समय ठीक किया गया
 
 macos.app.segmentkeptonthismac.native.plural = { $count ->
-    [one] इस Mac पर { $count } खंड सहेजे गए
+    [one] इस Mac पर { $count } खंड सहेजा गया
     *[other] इस Mac पर { $count } खंड सहेजे गए
     }
 
@@ -165,7 +165,7 @@ macos.audio.recovering = { $count ->
     *[other] अभी { $names } से ऑडियो नहीं आ रहा है। solstone ऐप अपने आप फिर कोशिश कर रहा है।
     }
 
-macos.browser.held = रुका हुआ
+macos.browser.held = रोका गया
 
 macos.browser.hoursago = { $count ->
     [one] { $count } घंटा पहले
@@ -475,7 +475,7 @@ macos.copy.settingsobservationnotreaching = चालू · आपके जर�
 
 macos.copy.settingsobservationobserving = चालू · आपके जर्नल तक पहुँच रहा है
 
-macos.copy.settingsobservationprotectedvideo = सुरक्षित वीडियो के लिए रुका हुआ
+macos.copy.settingsobservationprotectedvideo = सुरक्षित वीडियो के लिए रुका है
 
 macos.copy.settingsobservationsavedlocally = चालू · इस Mac पर सहेजा गया, अभी आपके जर्नल तक नहीं पहुँच रहा
 
@@ -1010,7 +1010,7 @@ macos.desktopimportpage.remove2 = { $value0 }{ $slot0 }हटाएँ?
 
 macos.desktopimportpage.resumingfrom = { $total } में से { $sent } पर फिर शुरू हो रहा है
 
-macos.desktopimportpage.reviewdetail = आपके जर्नल में सहेजा गया है। शुरू करने के लिए पूर्वावलोकन देखें और पुष्टि करें।
+macos.desktopimportpage.reviewdetail = आपके जर्नल में सहेजा गया है। शुरू करने के लिए प्रीव्यू देखें और पुष्टि करें।
 
 macos.desktopimportpage.reviewdetailhour = आपके जर्नल में सहेजा गया। एक घंटे के भीतर समीक्षा करें, उसके बाद आपका जर्नल प्रतीक्षा में रखी कॉपी हटा देगा।
 
@@ -1313,9 +1313,9 @@ macos.folders.chooseatleastone = शामिल करने के लिए �
 
 macos.folders.choosefolder = फ़ोल्डर चुनें
 
-macos.folders.cloud.confirmbody.icloud = इसे चालू करने पर सिर्फ़ वे फ़ाइलें डाउनलोड होती हैं जिनकी सामग्री ली जा सकती है। जो मेल खाती है, वह आपके जर्नल में जाती है। बाद में हर डाउनलोड की गई कॉपी इस Mac से हट जाती है। आपकी फ़ाइलें iCloud में बिना बदलाव के रहती हैं। कम पावर वाले मोड या स्लीप के दौरान, और डेटा इस्तेमाल मापने वाले या कम डेटा वाले कनेक्शन पर डाउनलोड रुकते हैं।
+macos.folders.cloud.confirmbody.icloud = इसे चालू करने पर सिर्फ़ वे फ़ाइलें डाउनलोड होती हैं जिनकी सामग्री ली जा सकती है। जो मेल खाती है, वह आपके जर्नल में जाती है। बाद में हर डाउनलोड की गई कॉपी इस Mac से हट जाती है। आपकी फ़ाइलें iCloud में बिना बदलाव के रहती हैं। लो पावर मोड या स्लीप के दौरान, और डेटा इस्तेमाल मापने वाले या कम डेटा वाले कनेक्शन पर डाउनलोड रुकते हैं।
 
-macos.folders.cloud.confirmbody.storage = इसे चालू करने पर सिर्फ़ वे फ़ाइलें डाउनलोड होती हैं जिनकी सामग्री ली जा सकती है। जो मेल खाती है, वह आपके जर्नल में जाती है। डाउनलोड की गई कॉपी इस Mac पर तब तक रहती है जब तक आपका स्टोरेज ऐप उसकी जगह खाली नहीं करता। आपकी फ़ाइलें क्लाउड स्टोरेज में बिना बदलाव के रहती हैं। कम पावर वाले मोड या स्लीप के दौरान, और डेटा इस्तेमाल मापने वाले या कम डेटा वाले कनेक्शन पर डाउनलोड रुकते हैं।
+macos.folders.cloud.confirmbody.storage = इसे चालू करने पर सिर्फ़ वे फ़ाइलें डाउनलोड होती हैं जिनकी सामग्री ली जा सकती है। जो मेल खाती है, वह आपके जर्नल में जाती है। डाउनलोड की गई कॉपी इस Mac पर तब तक रहती है जब तक आपका स्टोरेज ऐप उसकी जगह खाली नहीं करता। आपकी फ़ाइलें क्लाउड स्टोरेज में बिना बदलाव के रहती हैं। लो पावर मोड या स्लीप के दौरान, और डेटा इस्तेमाल मापने वाले या कम डेटा वाले कनेक्शन पर डाउनलोड रुकते हैं।
 
 macos.folders.cloud.confirmsize = लगभग { $size } डाउनलोड होगा।
 
@@ -1338,8 +1338,8 @@ macos.folders.cloud.heading.icloud = iCloud
 macos.folders.cloud.heading.storage = क्लाउड स्टोरेज
 
 macos.folders.cloud.hold.lowpower = { $count ->
-    [one] डाउनलोड की प्रतीक्षा में { $count } फ़ाइल। कम पावर वाला मोड चालू रहने तक डाउनलोड रुका है।
-    *[other] डाउनलोड की प्रतीक्षा में { $count } फ़ाइलें। कम पावर वाला मोड चालू रहने तक डाउनलोड रुका है।
+    [one] डाउनलोड की प्रतीक्षा में { $count } फ़ाइल। लो पावर मोड चालू रहने तक डाउनलोड रुका है।
+    *[other] डाउनलोड की प्रतीक्षा में { $count } फ़ाइलें। लो पावर मोड चालू रहने तक डाउनलोड रुका है।
     }
 
 macos.folders.cloud.hold.metered = { $count ->
@@ -1390,12 +1390,12 @@ macos.folders.cloud.toggle.icloud = iCloud से डाउनलोड कर�
 macos.folders.cloud.toggle.storage = क्लाउड स्टोरेज से डाउनलोड करें
 
 macos.folders.cloud.waitingoff.icloud = { $count ->
-    [one] फ़िलहाल नहीं ली जा सकीं: सिर्फ़ iCloud में मौजूद { $count } फ़ाइल।
+    [one] फ़िलहाल नहीं ली जा सकी: सिर्फ़ iCloud में मौजूद { $count } फ़ाइल।
     *[other] फ़िलहाल नहीं ली जा सकीं: सिर्फ़ iCloud में मौजूद { $count } फ़ाइलें।
     }
 
 macos.folders.cloud.waitingoff.storage = { $count ->
-    [one] फ़िलहाल नहीं ली जा सकीं: सिर्फ़ क्लाउड स्टोरेज में मौजूद { $count } फ़ाइल।
+    [one] फ़िलहाल नहीं ली जा सकी: सिर्फ़ क्लाउड स्टोरेज में मौजूद { $count } फ़ाइल।
     *[other] फ़िलहाल नहीं ली जा सकीं: सिर्फ़ क्लाउड स्टोरेज में मौजूद { $count } फ़ाइलें।
     }
 
@@ -1411,13 +1411,13 @@ macos.folders.estheading = आपके जर्नल में काम क�
 macos.folders.estoffline = जर्नल के ऑफ़लाइन होने पर उसका अनुमान उपलब्ध नहीं है। आप फिर भी पुष्टि कर सकते हैं। फ़ाइलें इस Mac पर प्रतीक्षा में रहेंगी।
 
 macos.folders.estsegments = { $count ->
-    [one] करीब { $count } खंड
-    *[other] करीब { $count } खंड
+    [one] ~{ $count } खंड
+    *[other] ~{ $count } खंड
     }
 
 macos.folders.estthoughts = { $count ->
-    [one] करीब { $count } बार विश्लेषण
-    *[other] करीब { $count } बार विश्लेषण
+    [one] ~{ $count } विश्लेषण चरण
+    *[other] ~{ $count } विश्लेषण चरण
     }
 
 macos.folders.estunpaired = अनुमान देखने के लिए जर्नल से कनेक्ट करें। आप फिर भी पुष्टि कर सकते हैं। फ़ाइलें इस Mac पर प्रतीक्षा में रहेंगी।
@@ -1455,7 +1455,7 @@ macos.folders.journalupdate = जर्नल के अपडेट की प�
 
 macos.folders.kind.documents = दस्तावेज़
 
-macos.folders.kind.documents.desc = PDF और लंबे टेक्स्ट दस्तावेज़। एक घंटे तक कोई बदलाव न सहेजे जाने पर नया संस्करण आता है।
+macos.folders.kind.documents.desc = PDF और लंबे टेक्स्ट दस्तावेज़। एक घंटे तक कोई बदलाव न सहेजे जाने पर नया वर्शन आता है।
 
 macos.folders.kind.notes = नोट
 
@@ -1705,7 +1705,7 @@ macos.pairingcoordinator.pairinglinkcontainsaninvalidcharacter = जोड़ी
 
 macos.pairingcoordinator.pairinglinkcontainsinvalidencodeddata = जोड़ी बनाने के लिंक में अमान्य एन्कोड किया हुआ डेटा है
 
-macos.pairingcoordinator.pairinglinkdatalengthisinvalidbytes = जोड़ी बनाने के लिंक में डेटा की लंबाई अमान्य है:{ $slot0 }{ $value0 }{ $slot1 }bytes
+macos.pairingcoordinator.pairinglinkdatalengthisinvalidbytes = जोड़ी बनाने के लिंक में डेटा की लंबाई अमान्य है:{ $slot0 }{ $value0 }{ $slot1 }बाइट
 
 macos.pairingcoordinator.pairinglinkfingerprinttypeisunsupported = जोड़ी बनाने के लिंक में फ़िंगरप्रिंट का प्रकार समर्थित नहीं है:{ $slot0 }{ $value0 }
 
@@ -1848,7 +1848,7 @@ macos.screenshots.cannotbring = { $count ->
     }
 
 macos.screenshots.cannotread = { $count ->
-    [one] नहीं पढ़े जा सके: { $count } स्क्रीनशॉट।
+    [one] नहीं पढ़ा जा सका: { $count } स्क्रीनशॉट।
     *[other] नहीं पढ़े जा सके: { $count } स्क्रीनशॉट।
     }
 
@@ -2092,7 +2092,7 @@ macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = टाइप 
 
 macos.settingsview.calculating = गणना जारी है
 
-macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = अंग्रेज़ी में सेट Safari 27, Chrome 154, Edge 154 और Brave 1.96 पर जाँच की गई। ब्राउज़र अपडेट या दूसरी भाषा से शीर्षक बदल सकता है और तब निजी विंडो आपके जर्नल तक पहुँच सकती है। इन ब्राउज़र की नई विंडो जाँच के दौरान थोड़ी देर आपके जर्नल में शामिल नहीं होती। इसे बंद करने से शीर्षक पढ़ना रुकता है। अनुमति भी हटाने के लिए सिस्टम सेटिंग्ज़ में गोपनीयता और सुरक्षा के तहत{ $slot0 }{ $value0 }में solstone बंद करें।
+macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = अंग्रेज़ी में सेट Safari 27, Chrome 154, Edge 154 और Brave 1.96 पर जाँच की गई। ब्राउज़र अपडेट या दूसरी भाषा से शीर्षक बदल सकता है और तब निजी विंडो आपके जर्नल तक पहुँच सकती है। इन ब्राउज़र की नई विंडो जाँच के दौरान थोड़ी देर आपके जर्नल में शामिल नहीं होती। इसे बंद करने से शीर्षक पढ़ना रुकता है। अनुमति भी हटाने के लिए सिस्टम सेटिंग्ज़ में गोपनीयता और सुरक्षा के तहत{ $slot0 }{ $value0 } में solstone बंद करें।
 
 macos.settingsview.disablemicrophone = माइक्रोफ़ोन बंद करें
 
@@ -2104,9 +2104,9 @@ macos.settingsview.silencemusicincomputersound = कंप्यूटर की
 
 macos.settingsview.silencesportionsofcomputersoundwheremusicisde = कंप्यूटर की आवाज़ के उन हिस्सों को म्यूट करता है जहाँ संगीत पहचाना जाता है और कोई बोल नहीं रहा होता।
 
-macos.settingsview.thisneedssolstoneusesittoreadthewindowtitlest = इसके लिए{ $slot0 }{ $value0 }की ज़रूरत है। solstone इससे वे विंडो शीर्षक पढ़ता है जो ये ब्राउज़र सुलभता टूल को देते हैं। वह यह भी जाँचता है कि अनुमति काम करती है। इससे स्क्रीन गतिविधि आपके जर्नल में ब्राउज़र के पते भी जोड़ सकती है, जब तक उसे स्क्रीन गतिविधि में बंद न करें। इसे चालू करने पर अनुमति माँगी जाती है।
+macos.settingsview.thisneedssolstoneusesittoreadthewindowtitlest = इसके लिए{ $slot0 }{ $value0 } की ज़रूरत है। solstone इससे वे विंडो शीर्षक पढ़ता है जो ये ब्राउज़र सुलभता टूल को देते हैं। वह यह भी जाँचता है कि अनुमति काम करती है। इससे स्क्रीन गतिविधि आपके जर्नल में ब्राउज़र के पते भी जोड़ सकती है, जब तक उसे स्क्रीन गतिविधि में बंद न करें। इसे चालू करने पर अनुमति माँगी जाती है।
 
-macos.settingsview.turningthisonasksforsolstoneusesittoreadthese = इसे चालू करने पर{ $slot0 }{ $value0 }माँगी जाती है। solstone इससे इन ब्राउज़र की विंडो के शीर्षक पढ़ता है और जाँचता है कि अनुमति काम करती है। इससे स्क्रीन गतिविधि आपके जर्नल में ब्राउज़र के पते भी जोड़ सकती है, जब तक उसे स्क्रीन गतिविधि में बंद न करें।
+macos.settingsview.turningthisonasksforsolstoneusesittoreadthese = इसे चालू करने पर{ $slot0 }{ $value0 } माँगी जाती है। solstone इससे इन ब्राउज़र की विंडो के शीर्षक पढ़ता है और जाँचता है कि अनुमति काम करती है। इससे स्क्रीन गतिविधि आपके जर्नल में ब्राउज़र के पते भी जोड़ सकती है, जब तक उसे स्क्रीन गतिविधि में बंद न करें।
 
 macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks = { $value0 }{ $slot0 }की प्रतीक्षा है। सिस्टम सेटिंग्ज़ में solstone को अनुमति दें। वहाँ आपके Mac का पासवर्ड पूछा जाता है। तब तक Safari, Chrome, Edge और Brave की निजी विंडो आपके जर्नल तक पहुँचती हैं।
 
@@ -2149,7 +2149,7 @@ macos.setupdownloadpresentation.cancelled = रद्द हुआ
 macos.setupscreenframe.screen = स्क्रीन
 
 macos.shared.sa12 = { $count ->
-    [one] { $count } दूसरे डिवाइस से
+    [one] किसी दूसरे डिवाइस से
     *[other] { $count } दूसरे डिवाइसों से
     }
 
@@ -2169,7 +2169,7 @@ macos.shared.sa4time = { $detail } · { $relative }
 
 macos.shared.sa5 = इन पर भी
 
-macos.shortcut.key = कुंजी{ $code }
+macos.shortcut.key = कुंजी { $code }
 
 macos.shortcut.space = Space
 
@@ -2234,7 +2234,7 @@ macos.statushealthsummary.segmentwaitinghere.plural = { $count ->
     }
 
 macos.statushealthsummary.segmentwaitingherekeptonthismacuntilyourjourn.plural = { $count ->
-    [one] { $count } खंड यहाँ प्रतीक्षा में · इस Mac पर तब तक सहेजकर रखे जाएँगे जब तक आपका जर्नल उस दिन को पढ़ न सके
+    [one] { $count } खंड यहाँ प्रतीक्षा में · इस Mac पर तब तक सहेजकर रखा जाएगा जब तक आपका जर्नल उस दिन को पढ़ न सके
     *[other] { $count } खंड यहाँ प्रतीक्षा में · इस Mac पर तब तक सहेजकर रखे जाएँगे जब तक आपका जर्नल उस दिन को पढ़ न सके
     }
 
@@ -2254,7 +2254,7 @@ macos.statushealthsummary.yourjournalisfine = आपका जर्नल ठ�
 macos.storage.nextsave = अगली बार { $minutes }:{ $seconds } में सहेजा जाएगा
 
 macos.terminal.heldsegments = { $count ->
-    [one] इस Mac पर रह गए पुराने खंड जो भेजे नहीं जा सके: { $count }
+    [one] इस Mac पर रह गया पुराना खंड जो भेजा नहीं जा सका: { $count }
     *[other] इस Mac पर रह गए पुराने खंड जो भेजे नहीं जा सके: { $count }
     }
 
@@ -2262,7 +2262,7 @@ macos.terminalcontinuityplan.status = स्थिति{ $slot0 }{ $value0 }
 
 macos.terminaltakeover.journalunreachable = जर्नल तक पहुँच नहीं
 
-macos.ui.accessibility = सुलभता
+macos.ui.accessibility = ऐक्सेसिबिलिटी
 
 macos.ui.addresses = पते
 
@@ -2379,7 +2379,7 @@ macos.ui.somethingansweredinsteadof = आपके जर्नल की जग
 
 macos.ui.somethingansweredthismac = इस Mac को रिले से जवाब मिला, लेकिन वह इस Mac से जोड़ा गया जर्नल नहीं है। सीधे कनेक्शन के मुकाबले इसमें कम निश्चितता है।
 
-macos.ui.somethingansweredthismac2 = इस Mac को { $address } पर जवाब मिला, लेकिन वह इस Mac से जोड़ा गया जर्नल नहीं है। हो सकता है कोई दूसरा डिवाइस अब उस पते का इस्तेमाल कर रहा हो या आपके जर्नल की पहचान रीसेट हुई हो। अगर "जिसने जवाब दिया" के नीचे का निशान आपके जर्नल के अभी दिख रहे निशान से मेल खाता है, तो इस Mac की फिर जोड़ी बनाएँ।
+macos.ui.somethingansweredthismac2 = इस Mac को { $address } पर जवाब मिला, लेकिन वह इस Mac से जोड़ा गया जर्नल नहीं है। हो सकता है कोई दूसरा डिवाइस अब उस पते का इस्तेमाल कर रहा हो या आपके जर्नल की पहचान रीसेट हुई हो। अगर "किससे जवाब मिला" के नीचे का निशान आपके जर्नल के अभी दिख रहे निशान से मेल खाता है, तो इस Mac की फिर जोड़ी बनाएँ।
 
 macos.ui.somethingsolstonefortmux = solstone for tmux की छोड़ी हुई कोई चीज़ पढ़ी नहीं जा सकी।
 
@@ -2447,9 +2447,9 @@ macos.ui.whatanswered = किससे जवाब मिला
 
 macos.ui.yourcurrentpairingstays = आपकी मौजूदा जोड़ी इस्तेमाल में रहती है। इस Mac ने जो कुछ सहेजा है, उसमें से कुछ भी इस लिंक से उस जर्नल में नहीं गया।
 
-macos.ui.yourjournalalreadyhas = आपके जर्नल में { $vault } नाम का वॉल्ट पहले से है { $from }{ $when }। आगे बढ़ने पर दोनों डिवाइसों से बदलाव आपके जर्नल में जाएँगे।
+macos.ui.yourjournalalreadyhas = आपके जर्नल में { $vault } नाम का वॉल्ट ({ $from }{ $when }) पहले से है। आगे बढ़ने पर दोनों डिवाइसों से बदलाव आपके जर्नल में जाएँगे।
 
-macos.uicopy.allowfirstsosolstonecantellwhichwebsiteawindo = पहले{ $slot0 }{ $value0 }की{ $slot1 }अनुमति दें, ताकि solstone पहचान सके कि विंडो में कौन सी वेबसाइट दिख रही है।
+macos.uicopy.allowfirstsosolstonecantellwhichwebsiteawindo = पहले{ $slot0 }{ $value0 }{ $slot1 }की अनुमति दें, ताकि solstone पहचान सके कि विंडो में कौन सी वेबसाइट दिख रही है।
 
 macos.uicopy.and = { $value0 }{ $slot0 }और{ $slot1 }{ $value1 }
 
@@ -2457,7 +2457,7 @@ macos.uicopy.brave = Brave
 
 macos.uicopy.cantfindthesolstoneapp = solstone ऐप नहीं मिल रहा
 
-macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = Safari, Chrome, Edge और Brave पर, और वर्शन 162 से Firefox और Firefox Beta पर जाँच की गई है। Firefox के पुराने वर्शन, Firefox Developer Edition और Nightly, Firefox पर बने Zen या LibreWolf जैसे ब्राउज़र, दूसरे ब्राउज़र, Chrome, Edge और Brave के बीटा और प्रीव्यू वर्शन, और Safari से Dock में जोड़े गए वेब ऐप की जाँच नहीं होती। किसी को बाहर रखने के लिए उसे शामिल न किए गए ऐप में जोड़ें। टैब या पेज बदलने पर solstone ऐप जाँच के लिए थोड़ी देर आपकी स्क्रीन का डेटा लेना रोकता है। अगर पेज ऐसी वेबसाइट का है जिसे आपने शामिल नहीं किया है, तो यह कुछ सेकंड तक रुकता है। Chrome, Edge, Brave या Firefox की विंडो में दो पेज साथ दिखें तो solstone पहचान नहीं सकता कि वहाँ कौन सी वेबसाइटें हैं। इसलिए थोड़ी देर बाद उस ब्राउज़र से स्क्रीन का डेटा लेना रुक जाता है, जब तक विंडो में फिर सिर्फ़ एक पेज दिखे। Firefox का मुख्य मेनू, कोई Firefox पैनल, टैब प्रीव्यू, Library या उसका AI चैटबॉट साइडबार खुला हो, तो भी Firefox से स्क्रीन का डेटा नहीं लिया जाता। किसी दूसरी वेबसाइट के पेज के अंदर दिखाई गई वेबसाइट पहचानी नहीं जाती। यही बात Chrome, Edge या Brave के साइड पैनल या साइडबार, और Firefox एक्सटेंशन के साइडबार में खुली वेबसाइट पर लागू होती है। शामिल न की गई वेबसाइट का टैब शीर्षक ब्राउज़र के टैब बार में फिर भी दिख सकता है। छोटी की गई ब्राउज़र विंडो की तस्वीर Dock में फिर भी दिख सकती है। विंडो का शीर्षक बदले बिना बदलने वाला पेज या आधे सेकंड से कम खुला पेज छूट सकता है। Chrome, Edge या Brave में उसकी तस्वीर पेज छोड़ने के बाद कुछ सेकंड तक स्क्रीन पर रह सकती है और आपके जर्नल में जा सकती है। solstone एक्सटेंशन भी यह सूची इस्तेमाल करता है। Safari में वह इस ऐप के साथ आता है। दूसरे ब्राउज़र में यह वर्शन 0.5.0 से लागू है। एक्सटेंशन में जिस वेबसाइट को शामिल नहीं करते, वह यहाँ दिखती है। वहाँ उसे फिर शामिल करने पर वह इस सूची से हट जाती है, इसलिए उसे दिखाने वाली Safari, Chrome, Edge, Brave और Firefox की विंडो फिर आपकी स्क्रीन और गतिविधि से आपके जर्नल में जाती हैं। पुराने एक्सटेंशन में साइट को एक्सटेंशन में भी शामिल न करें। जब कोई भी वेबसाइट शामिल न की गई हो, तो Safari और macOS का अपना प्लेयर इस्तेमाल करने वाले अन्य ऐप का Picture in Picture, solstone ऐप के स्क्रीन से लिए जाने वाले डेटा में शामिल नहीं होता। Chrome, Edge या Brave का Picture in Picture उस ब्राउज़र की विंडो माना जाता है। उसमें शामिल न की गई वेबसाइट दिखने तक उस ब्राउज़र से स्क्रीन का डेटा नहीं लिया जाता। Firefox का Picture in Picture खुला रहने तक Firefox से स्क्रीन का डेटा नहीं लिया जाता, चाहे उसमें कुछ भी दिखे।
+macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = Safari, Chrome, Edge और Brave पर, और वर्शन 162 से Firefox और Firefox Beta पर जाँच की गई है। Firefox के पुराने वर्शन, Firefox Developer Edition और Nightly, Firefox पर बने Zen या LibreWolf जैसे ब्राउज़र, दूसरे ब्राउज़र, Chrome, Edge और Brave के बीटा और प्रीव्यू वर्शन, और Safari से Dock में जोड़े गए वेब ऐप की जाँच नहीं होती। किसी को बाहर रखने के लिए उसे शामिल न किए गए ऐप में जोड़ें। टैब या पेज बदलने पर solstone ऐप जाँच के लिए थोड़ी देर आपकी स्क्रीन का डेटा लेना रोकता है। अगर पेज ऐसी वेबसाइट का है जिसे आपने शामिल नहीं किया है, तो यह कुछ सेकंड तक रुकता है। Chrome, Edge, Brave या Firefox की विंडो में दो पेज साथ दिखें तो solstone पहचान नहीं सकता कि वहाँ कौन सी वेबसाइटें हैं। इसलिए थोड़ी देर बाद उस ब्राउज़र से स्क्रीन का डेटा लेना रुक जाता है, जब तक विंडो में फिर सिर्फ़ एक पेज दिखे। Firefox का मुख्य मेनू, कोई Firefox पैनल, टैब प्रीव्यू, Library या उसका AI चैटबॉट साइडबार खुला हो, तो भी Firefox से स्क्रीन का डेटा नहीं लिया जाता। किसी दूसरी वेबसाइट के पेज के अंदर दिखाई गई वेबसाइट पहचानी नहीं जाती। यही बात Chrome, Edge या Brave के साइड पैनल या साइडबार, और Firefox एक्सटेंशन के साइडबार में खुली वेबसाइट पर लागू होती है। शामिल न की गई वेबसाइट का टैब शीर्षक ब्राउज़र के टैब बार में फिर भी दिख सकता है। छोटी की गई ब्राउज़र विंडो की तस्वीर Dock में फिर भी दिख सकती है। विंडो का शीर्षक बदले बिना बदलने वाला पेज या आधे सेकंड से कम खुला पेज छूट सकता है। Chrome, Edge या Brave में उसकी तस्वीर पेज छोड़ने के बाद कुछ सेकंड तक स्क्रीन पर रह सकती है और आपके जर्नल में जा सकती है। solstone एक्सटेंशन भी यह सूची इस्तेमाल करता है। Safari में वह इस ऐप के साथ आता है। दूसरे ब्राउज़र में यह वर्शन 0.5.0 से लागू है। एक्सटेंशन में जिस वेबसाइट को शामिल नहीं करते, वह यहाँ दिखती है। वहाँ उसे फिर शामिल करने पर वह इस सूची से हट जाती है, इसलिए उसे दिखाने वाली Safari, Chrome, Edge, Brave और Firefox की विंडो फिर आपकी स्क्रीन और गतिविधि से आपके जर्नल में जाती हैं। पुराने एक्सटेंशन में साइट को एक्सटेंशन में भी शामिल न करें। जब कोई भी वेबसाइट बाहर रखी गई हो, तो Safari और macOS का अपना प्लेयर इस्तेमाल करने वाले अन्य ऐप का Picture in Picture, solstone ऐप के स्क्रीन से लिए जाने वाले डेटा में शामिल नहीं होता। Chrome, Edge या Brave का Picture in Picture उस ब्राउज़र की विंडो माना जाता है। उसमें शामिल न की गई वेबसाइट दिखने तक उस ब्राउज़र से स्क्रीन का डेटा नहीं लिया जाता। Firefox का Picture in Picture खुला रहने तक Firefox से स्क्रीन का डेटा नहीं लिया जाता, चाहे उसमें कुछ भी दिखे।
 
 macos.uicopy.checkingfor = { $value0 }{ $slot0 }की जाँच जारी है…
 
@@ -2500,9 +2500,9 @@ macos.uicopy.thingsneedattention.plural = { $count ->
 
 macos.uicopy.thisjournallinkisntvalid = जर्नल का यह लिंक मान्य नहीं है।
 
-macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = जाँच के लिए solstone{ $slot0 }{ $value0 }से Safari, Chrome, Edge, Brave और Firefox की हर विंडो में दिख रहे पेज का पता पढ़ता है और इस Mac पर इसी सूची से मिलाता है। ब्राउज़र के पते बंद न किए हों तो पता स्क्रीन गतिविधि में जाता है। Firefox में ये पते पढ़ने से Firefox की अपनी सुलभता सुविधा चालू होती है। वह थोड़ी ज़्यादा मेमोरी इस्तेमाल करती है और Firefox बंद करने तक चालू रहती है।
+macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = जाँच के लिए solstone{ $slot0 }{ $value0 } से Safari, Chrome, Edge, Brave और Firefox की हर विंडो में दिख रहे पेज का पता पढ़ता है और इस Mac पर इसी सूची से मिलाता है। ब्राउज़र के पते बंद न किए हों तो पता स्क्रीन गतिविधि में जाता है। Firefox में ये पते पढ़ने से Firefox की अपनी सुलभता सुविधा चालू होती है। वह थोड़ी ज़्यादा मेमोरी इस्तेमाल करती है और Firefox बंद करने तक चालू रहती है।
 
-macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = वेबसाइटें बाहर रखने के लिए solstone को{ $slot0 }{ $value0 }की ज़रूरत है, ताकि वह पढ़ सके कि Safari, Chrome, Edge, Brave और Firefox की हर विंडो में कौन सी वेबसाइट दिख रही है। अनुमति के बाद स्क्रीन गतिविधि आपके जर्नल में ब्राउज़र के पते भी जोड़ती है, सिवाय उन वेबसाइटों के जिन्हें आपने बाहर रखा है। आप स्क्रीन गतिविधि में पते बंद कर सकते हैं।
+macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = वेबसाइटें बाहर रखने के लिए solstone को{ $slot0 }{ $value0 } की ज़रूरत है, ताकि वह पढ़ सके कि Safari, Chrome, Edge, Brave और Firefox की हर विंडो में कौन सी वेबसाइट दिख रही है। अनुमति के बाद स्क्रीन गतिविधि आपके जर्नल में ब्राउज़र के पते भी जोड़ती है, सिवाय उन वेबसाइटों के जिन्हें आपने बाहर रखा है। आप स्क्रीन गतिविधि में पते बंद कर सकते हैं।
 
 macos.uicopy.turnedoffinsafari = Safari में बंद किया गया
 
