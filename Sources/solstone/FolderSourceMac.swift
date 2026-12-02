@@ -87,7 +87,7 @@ protocol FolderSystemReading: Sendable {
     func probeFile(path: String, rootPath: String, bookmark: Data?) -> FolderFileProbe?
     func readMetadata(path: String, canonicalRoot: String, isImage: Bool) -> (isScreenshot: Bool, platform: FolderPlatformMetadata?)
     func readAndHash(path: String, canonicalRoot: String, expectedDevice: UInt64?, expectedInode: UInt64?, maxInlineBytes: Int?) -> FolderFileReadResult?
-    func stageFile(sourcePath: String, canonicalRoot: String, destinationURL: URL, expectedSHA256: String?, convertToPNG: Bool, maxImagePixels: Int64, maxBytes: Int64) -> FolderStagedFileResult
+    func stageFile(sourcePath: String, canonicalRoot: String, destinationURL: URL, expectedSHA256: String?, imageConversion: FolderImageConversion, maxImagePixels: Int64, maxBytes: Int64) -> FolderStagedFileResult
     /// Download one cloud-only file so its bytes are local. Blocks until local, failed, or `timeout` elapses.
     func fetchFromCloud(path: String, rootPath: String, bookmark: Data?, timeout: TimeInterval) -> FolderCloudFetchResult
     /// Remove the local copy of an iCloud file this app downloaded, only if unchanged since it was read.
@@ -680,7 +680,7 @@ struct FolderSourceMacReader: FolderSystemReading {
         canonicalRoot: String,
         destinationURL: URL,
         expectedSHA256: String?,
-        convertToPNG: Bool,
+        imageConversion: FolderImageConversion,
         maxImagePixels: Int64,
         maxBytes: Int64
     ) -> FolderStagedFileResult {
@@ -702,19 +702,20 @@ struct FolderSourceMacReader: FolderSystemReading {
             let input = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
             defer { try? input.close() }
 
-            let maxRawBytes: Int64 = convertToPNG ? max(maxBytes * 2, 100 * 1024 * 1024) : maxBytes
+            let needsConversion = imageConversion != .none
+            let maxRawBytes: Int64 = needsConversion ? max(maxBytes * 2, 100 * 1024 * 1024) : maxBytes
             if Int64(initialStat.st_size) > maxRawBytes {
                 return .invalidContent
             }
 
             let rawDest: URL
-            if convertToPNG {
+            if needsConversion {
                 rawDest = destinationURL.deletingLastPathComponent().appendingPathComponent("raw-\(UUID().uuidString)")
             } else {
                 rawDest = destinationURL
             }
             defer {
-                if convertToPNG {
+                if needsConversion {
                     try? FileManager.default.removeItem(at: rawDest)
                 }
             }
@@ -760,28 +761,53 @@ struct FolderSourceMacReader: FolderSystemReading {
                 return .unreadable
             }
 
-            if !convertToPNG {
+            guard needsConversion else {
                 let ext = (sourcePath as NSString).pathExtension.lowercased()
                 return .ready(sha256: rawHex, sizeBytes: copied, finalExtension: ext.isEmpty ? "bin" : ext)
             }
 
-            // Convert convertible image formats (HEIC, TIFF, GIF, BMP) to PNG via ImageIO.
-            let prepared = ScreenshotPrepare.prepare(source: rawDest, destination: destinationURL, pdfScale: 2)
+            // Convert convertible image formats (HEIC, TIFF, GIF, BMP) via ImageIO:
+            // screenshots -> lossless PNG, photos -> JPEG (preserving EXIF & orientation).
+            let prepared: ScreenshotPrepareResult
+            let fallbackExt: String
+            switch imageConversion {
+            case .png:
+                prepared = ScreenshotPrepare.prepare(source: rawDest, destination: destinationURL, pdfScale: 2)
+                fallbackExt = "png"
+            case .jpeg:
+                prepared = ScreenshotPrepare.prepareJPEG(
+                    source: rawDest,
+                    destination: destinationURL,
+                    maxBytes: maxBytes,
+                    maxPixels: maxImagePixels
+                )
+                fallbackExt = "jpg"
+            case .none:
+                let ext = (sourcePath as NSString).pathExtension.lowercased()
+                return .ready(sha256: rawHex, sizeBytes: copied, finalExtension: ext.isEmpty ? "bin" : ext)
+            }
             switch prepared {
             case .ready:
-                guard let pngData = try? Data(contentsOf: destinationURL, options: [.mappedIfSafe]) else {
+                guard let convertedData = try? Data(contentsOf: destinationURL, options: [.mappedIfSafe]) else {
                     return .unreadable
                 }
-                if Int64(pngData.count) > maxBytes {
+                if Int64(convertedData.count) > maxBytes {
                     try? FileManager.default.removeItem(at: destinationURL)
                     return .invalidContent
                 }
-                if let pixels = ScreenshotBytes.pixelCount(data: pngData), pixels > maxImagePixels {
+                if let pixels = ScreenshotBytes.pixelCount(data: convertedData), pixels > maxImagePixels {
                     try? FileManager.default.removeItem(at: destinationURL)
                     return .invalidContent
                 }
-                let pngHex = SHA256.hash(data: pngData).map { String(format: "%02x", $0) }.joined()
-                return .ready(sha256: pngHex, sizeBytes: Int64(pngData.count), finalExtension: "png")
+                let actualExt: String
+                switch ScreenshotBytes.kind(header: convertedData) {
+                case .png: actualExt = "png"
+                case .jpeg: actualExt = "jpg"
+                case .webp: actualExt = "webp"
+                default: actualExt = fallbackExt
+                }
+                let convertedHex = SHA256.hash(data: convertedData).map { String(format: "%02x", $0) }.joined()
+                return .ready(sha256: convertedHex, sizeBytes: Int64(convertedData.count), finalExtension: actualExt)
             case .undecodable, .overLimit:
                 return .invalidContent
             case .retry:

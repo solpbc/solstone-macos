@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+import CoreGraphics
 import CryptoKit
 import Darwin
 import Foundation
+import ImageIO
 import Testing
+import UniformTypeIdentifiers
 @testable import solstone
 
 @Suite("Folder source")
@@ -806,8 +809,8 @@ struct FolderSourceTests {
             func readAndHash(path: String, canonicalRoot: String, expectedDevice: UInt64?, expectedInode: UInt64?, maxInlineBytes: Int?) -> FolderFileReadResult? {
                 base.readAndHash(path: path, canonicalRoot: canonicalRoot, expectedDevice: expectedDevice, expectedInode: expectedInode, maxInlineBytes: maxInlineBytes)
             }
-            func stageFile(sourcePath: String, canonicalRoot: String, destinationURL: URL, expectedSHA256: String?, convertToPNG: Bool, maxImagePixels: Int64, maxBytes: Int64) -> FolderStagedFileResult {
-                base.stageFile(sourcePath: sourcePath, canonicalRoot: canonicalRoot, destinationURL: destinationURL, expectedSHA256: expectedSHA256, convertToPNG: convertToPNG, maxImagePixels: maxImagePixels, maxBytes: maxBytes)
+            func stageFile(sourcePath: String, canonicalRoot: String, destinationURL: URL, expectedSHA256: String?, imageConversion: FolderImageConversion, maxImagePixels: Int64, maxBytes: Int64) -> FolderStagedFileResult {
+                base.stageFile(sourcePath: sourcePath, canonicalRoot: canonicalRoot, destinationURL: destinationURL, expectedSHA256: expectedSHA256, imageConversion: imageConversion, maxImagePixels: maxImagePixels, maxBytes: maxBytes)
             }
         }
 
@@ -902,7 +905,7 @@ struct FolderSourceTests {
         let reader = FolderSourceMacReader()
         #expect(reader.readAndHash(path: escapedPath, canonicalRoot: canonicalRoot, expectedDevice: nil, expectedInode: nil, maxInlineBytes: 1024) == nil)
         let dest = dir.appendingPathComponent("staged.txt")
-        let staged = reader.stageFile(sourcePath: escapedPath, canonicalRoot: canonicalRoot, destinationURL: dest, expectedSHA256: nil, convertToPNG: false, maxImagePixels: 67_108_864, maxBytes: 1024)
+        let staged = reader.stageFile(sourcePath: escapedPath, canonicalRoot: canonicalRoot, destinationURL: dest, expectedSHA256: nil, imageConversion: .none, maxImagePixels: 67_108_864, maxBytes: 1024)
         #expect(staged == .unreadable)
     }
 
@@ -975,12 +978,12 @@ struct FolderSourceTests {
             return base.readAndHash(path: path, canonicalRoot: canonicalRoot, expectedDevice: expectedDevice, expectedInode: expectedInode, maxInlineBytes: maxInlineBytes)
         }
 
-        func stageFile(sourcePath: String, canonicalRoot: String, destinationURL: URL, expectedSHA256: String?, convertToPNG: Bool, maxImagePixels: Int64, maxBytes: Int64) -> FolderStagedFileResult {
+        func stageFile(sourcePath: String, canonicalRoot: String, destinationURL: URL, expectedSHA256: String?, imageConversion: FolderImageConversion, maxImagePixels: Int64, maxBytes: Int64) -> FolderStagedFileResult {
             if let rel = relPath(for: sourcePath), lock.withLock({ placeholderPaths.contains(rel) }) {
                 lock.withLock { readAttemptsOnPlaceholder.append("stage:\(rel)") }
                 return .dataless
             }
-            return base.stageFile(sourcePath: sourcePath, canonicalRoot: canonicalRoot, destinationURL: destinationURL, expectedSHA256: expectedSHA256, convertToPNG: convertToPNG, maxImagePixels: maxImagePixels, maxBytes: maxBytes)
+            return base.stageFile(sourcePath: sourcePath, canonicalRoot: canonicalRoot, destinationURL: destinationURL, expectedSHA256: expectedSHA256, imageConversion: imageConversion, maxImagePixels: maxImagePixels, maxBytes: maxBytes)
         }
 
         func fetchFromCloud(path: String, rootPath: String, bookmark: Data?, timeout: TimeInterval) -> FolderCloudFetchResult {
@@ -1846,5 +1849,137 @@ struct FolderSourceTests {
         #expect(!accepted)
         await engine3.waitForCloudReleases()
         #expect(reader3.releasedCalls.map(\.path) == ["late.md"])
+    }
+
+    @Test func folderSyncConvertsHEICPhotosToJPEGAndHEICScreenshotsToPNG() async throws {
+        let base = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let folder = base.appendingPathComponent("MixedImages", isDirectory: true)
+        let state = base.appendingPathComponent("state", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+
+        // Generate a real HEIC image with EXIF capture date and orientation = 6.
+        let cs = CGColorSpaceCreateDeviceRGB()
+        let ctx = try #require(CGContext(
+            data: nil,
+            width: 32,
+            height: 24,
+            bitsPerComponent: 8,
+            bytesPerRow: 0,
+            space: cs,
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ))
+        ctx.setFillColor(CGColor(red: 0.15, green: 0.55, blue: 0.85, alpha: 1))
+        ctx.fill(CGRect(x: 0, y: 0, width: 32, height: 24))
+        let cgImage = try #require(ctx.makeImage())
+        let heicOut = NSMutableData()
+        let dst = try #require(CGImageDestinationCreateWithData(heicOut as CFMutableData, UTType.heic.identifier as CFString, 1, nil))
+        let exifProps: [CFString: Any] = [
+            kCGImagePropertyOrientation: 6,
+            kCGImagePropertyExifDictionary: [kCGImagePropertyExifDateTimeOriginal: "2026:12:01 09:45:00"],
+        ]
+        CGImageDestinationAddImage(dst, cgImage, exifProps as CFDictionary)
+        #expect(CGImageDestinationFinalize(dst))
+        let heicBytes = heicOut as Data
+        #expect(ScreenshotBytes.kind(header: heicBytes) == .heic)
+
+        let tFile = Date(timeIntervalSince1970: 1_795_800_000)
+        let tNow = tFile.addingTimeInterval(600)
+
+        let photoURL = folder.appendingPathComponent("vacation.heic")
+        try heicBytes.write(to: photoURL)
+        try FileManager.default.setAttributes([.modificationDate: tFile], ofItemAtPath: photoURL.path)
+
+        let shotURL = folder.appendingPathComponent("capture.heic")
+        try heicBytes.write(to: shotURL)
+        let plistTrue = try PropertyListSerialization.data(fromPropertyList: true, format: .binary, options: 0)
+        let rc = plistTrue.withUnsafeBytes { buf in
+            setxattr(shotURL.path, ScreenshotMac.screenCaptureAttribute, buf.baseAddress, buf.count, 0, 0)
+        }
+        #expect(rc == 0)
+        try FileManager.default.setAttributes([.modificationDate: tFile], ofItemAtPath: shotURL.path)
+
+        let reader = FolderSourceMacReader()
+        let engine = FolderSourceEngine(directory: state, reader: reader, timeZone: { TimeZone(secondsFromGMT: 0)! })
+        guard case .added(let id) = await engine.checkAndAddFolder(rawPath: folder.path, overlapContext: .init()) else {
+            Issue.record("expected folder to be added")
+            return
+        }
+        _ = await engine.selectSpan(id: id, span: .allOfIt)
+        #expect(await engine.confirmFolder(id: id, now: tNow))
+
+        let upload = try #require(await engine.nextDelivery(now: tNow, ownerPaused: false))
+        let photoItem = try #require(upload.items.first { $0.path == "vacation.heic" })
+        let shotItem = try #require(upload.items.first { $0.path == "capture.heic" })
+        #expect(photoItem.kindHint == "photos")
+        #expect(photoItem.imageConversion == .jpeg)
+        #expect(shotItem.kindHint == "screenshots")
+        #expect(shotItem.imageConversion == .png)
+
+        let canonicalRoot = FolderSourceClassify.canonicalPath(folder.path)
+        let stagedPhotoURL = base.appendingPathComponent("staged_photo.jpg")
+        let stagedPhoto = reader.stageFile(
+            sourcePath: try #require(photoItem.sourcePath),
+            canonicalRoot: canonicalRoot,
+            destinationURL: stagedPhotoURL,
+            expectedSHA256: photoItem.expectedSHA256,
+            imageConversion: photoItem.imageConversion,
+            maxImagePixels: FolderSourceWireConstants.maxImagePixels,
+            maxBytes: FolderSourceWireConstants.maxContentBytes
+        )
+        if case .ready(_, _, let ext) = stagedPhoto {
+            #expect(ext == "jpg")
+            let jpgData = try Data(contentsOf: stagedPhotoURL)
+            #expect(ScreenshotBytes.kind(header: jpgData) == .jpeg)
+            let src = try #require(CGImageSourceCreateWithData(jpgData as CFData, nil))
+            let props = try #require(CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any])
+            let exif = try #require(props[kCGImagePropertyExifDictionary] as? [CFString: Any])
+            #expect(exif[kCGImagePropertyExifDateTimeOriginal] as? String == "2026:12:01 09:45:00")
+            #expect((props[kCGImagePropertyOrientation] as? NSNumber)?.intValue == 6)
+        } else {
+            Issue.record("expected HEIC photo to stage as JPEG, got \(stagedPhoto)")
+        }
+
+        let stagedShotURL = base.appendingPathComponent("staged_shot.png")
+        let stagedShot = reader.stageFile(
+            sourcePath: try #require(shotItem.sourcePath),
+            canonicalRoot: canonicalRoot,
+            destinationURL: stagedShotURL,
+            expectedSHA256: shotItem.expectedSHA256,
+            imageConversion: shotItem.imageConversion,
+            maxImagePixels: FolderSourceWireConstants.maxImagePixels,
+            maxBytes: FolderSourceWireConstants.maxContentBytes
+        )
+        if case .ready(_, _, let ext) = stagedShot {
+            #expect(ext == "png")
+            let pngData = try Data(contentsOf: stagedShotURL)
+            #expect(ScreenshotBytes.kind(header: pngData) == .png)
+        } else {
+            Issue.record("expected HEIC screenshot to stage as PNG, got \(stagedShot)")
+        }
+
+        // Verify prepareJPEG rejects oversized pixel counts and PDFs masquerading as photos.
+        let overLimitDest = base.appendingPathComponent("overlimit.jpg")
+        #expect(ScreenshotPrepare.prepareJPEG(source: photoURL, destination: overLimitDest, maxBytes: 1_000_000, maxPixels: 100) == .overLimit)
+        #expect(!FileManager.default.fileExists(atPath: overLimitDest.path))
+
+        let fakePDFURL = base.appendingPathComponent("fake.heic")
+        try Data("%PDF-1.7\n%fake\n".utf8).write(to: fakePDFURL)
+        let pdfDest = base.appendingPathComponent("fake.jpg")
+        #expect(ScreenshotPrepare.prepareJPEG(source: fakePDFURL, destination: pdfDest) == .undecodable)
+        #expect(!FileManager.default.fileExists(atPath: pdfDest.path))
+
+        // Verify extension/kind routing table directly.
+        let defaults = FolderSupportedList.defaults
+        for ext in ["heic", "heif", "tif", "tiff", "gif", "bmp"] {
+            #expect(defaults.imageConversion(for: .photos, extension: ext) == .jpeg)
+            #expect(defaults.imageConversion(for: .screenshots, extension: ext) == .png)
+            #expect(defaults.imageConversion(for: .documents, extension: ext) == .none)
+            #expect(defaults.imageConversion(for: .other, extension: ext) == .none)
+        }
+        for ext in ["jpg", "jpeg", "png", "webp"] {
+            #expect(defaults.imageConversion(for: .photos, extension: ext) == .none)
+            #expect(defaults.imageConversion(for: .screenshots, extension: ext) == .none)
+        }
     }
 }

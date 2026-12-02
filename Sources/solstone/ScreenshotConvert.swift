@@ -67,6 +67,110 @@ enum ScreenshotPrepare {
         }
     }
 
+    /// Converts a non-accepted photo image (HEIC/HEIF/TIFF/GIF/BMP) to JPEG via ImageIO,
+    /// preserving EXIF capture date, orientation, XMP and color profile. Already-accepted
+    /// formats (PNG, JPEG, WebP) are copied unchanged. Rejects oversized pixel dimensions
+    /// before decoding.
+    static func prepareJPEG(
+        source: URL,
+        destination: URL,
+        maxBytes: Int64 = Int64(ScreenshotBytes.maxBytes),
+        maxPixels: Int64 = ScreenshotBytes.maxPixels,
+        quality: CGFloat = 0.90
+    ) -> ScreenshotPrepareResult {
+        let header: Data
+        do {
+            let file = try FileHandle(forReadingFrom: source)
+            defer { try? file.close() }
+            header = try file.read(upToCount: 64) ?? Data()
+        } catch {
+            return .retry
+        }
+        let kind = ScreenshotBytes.kind(header: header)
+        if kind == .pdf {
+            return .undecodable
+        }
+        if kind.accepted {
+            guard let existingData = try? Data(contentsOf: source, options: [.mappedIfSafe]) else {
+                return .retry
+            }
+            if Int64(existingData.count) > maxBytes { return .overLimit }
+            if let pixels = ScreenshotBytes.pixelCount(data: existingData), pixels > maxPixels { return .overLimit }
+            do {
+                if FileManager.default.fileExists(atPath: destination.path) {
+                    try FileManager.default.removeItem(at: destination)
+                }
+                try FileManager.default.copyItem(at: source, to: destination)
+                return .ready
+            } catch {
+                return .retry
+            }
+        }
+        let data: Data
+        do {
+            data = try Data(contentsOf: source, options: [.mappedIfSafe])
+        } catch {
+            return .retry
+        }
+        switch imageIOToJPEG(data, maxPixels: maxPixels, quality: quality) {
+        case .ok(let jpeg):
+            if Int64(jpeg.count) > maxBytes { return .overLimit }
+            if let pixels = ScreenshotBytes.pixelCount(data: jpeg), pixels > maxPixels { return .overLimit }
+            do {
+                try jpeg.write(to: destination, options: .atomic)
+                return .ready
+            } catch {
+                return .retry
+            }
+        case .overLimit:
+            return .overLimit
+        case .undecodable:
+            return .undecodable
+        }
+    }
+
+    private enum JPEGConversionOutcome {
+        case ok(Data)
+        case overLimit
+        case undecodable
+    }
+
+    private static func imageIOToJPEG(_ data: Data, maxPixels: Int64, quality: CGFloat) -> JPEGConversionOutcome {
+        guard let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary) else {
+            return .undecodable
+        }
+        switch CGImageSourceGetStatus(source) {
+        case .statusInvalidData, .statusUnknownType, .statusUnexpectedEOF:
+            return .undecodable
+        case .statusComplete, .statusIncomplete, .statusReadingHeader:
+            break
+        @unknown default:
+            break
+        }
+        guard CGImageSourceGetCount(source) > 0 else { return .undecodable }
+        let primary = CGImageSourceGetPrimaryImageIndex(source)
+        guard let props = CGImageSourceCopyPropertiesAtIndex(source, primary, nil) as? [CFString: Any] else {
+            return .undecodable
+        }
+        let width = (props[kCGImagePropertyPixelWidth] as? NSNumber)?.int64Value ?? 0
+        let height = (props[kCGImagePropertyPixelHeight] as? NSNumber)?.int64Value ?? 0
+        if width <= 0 || height <= 0 { return .undecodable }
+        let (pixels, overflow) = width.multipliedReportingOverflow(by: height)
+        if overflow || pixels > maxPixels { return .overLimit }
+        let out = NSMutableData()
+        guard let destination = CGImageDestinationCreateWithData(out, UTType.jpeg.identifier as CFString, 1, nil) else {
+            return .undecodable
+        }
+        let options = [kCGImageDestinationLossyCompressionQuality: quality] as CFDictionary
+        CGImageDestinationAddImageFromSource(destination, source, primary, options)
+        guard CGImageDestinationFinalize(destination) else { return .undecodable }
+        let jpeg = out as Data
+        guard jpeg.count >= 3, ScreenshotBytes.kind(header: jpeg) == .jpeg else {
+            return .undecodable
+        }
+        return .ok(jpeg)
+    }
+
     /// A converted PNG the journal will not keep: over 64 MiB, or over 100 megapixels.
     static func exceedsContract(_ png: Data) -> Bool {
         if png.count > ScreenshotBytes.maxBytes { return true }

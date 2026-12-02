@@ -81,7 +81,7 @@ struct FolderSegmentUpload: Equatable, Sendable {
         var canonicalRoot: String?
         var expectedSHA256: String?
         var inlineNoteData: Data? = nil
-        var convertToPNG: Bool = false
+        var imageConversion: FolderImageConversion = .none
 
         /// Content deliveries need the file's bytes on this Mac; details-only events only need the file to exist.
         var requiresLocalBytes: Bool {
@@ -441,7 +441,7 @@ struct FolderLiveTransport: FolderSourceTransport {
             } else if item.verb != .removed, let sourcePath = item.sourcePath, let canonicalRoot = item.canonicalRoot {
                 partNumber += 1
                 let ext = (item.fileType ?? (sourcePath as NSString).pathExtension).lowercased()
-                let targetExt = item.convertToPNG ? "png" : (ext.isEmpty ? "bin" : ext)
+                let targetExt = item.imageConversion.targetExtension ?? (ext.isEmpty ? "bin" : ext)
                 let candidateName = String(format: "c_%02d.%@", partNumber, targetExt)
                 let destURL = staging.appendingPathComponent(candidateName)
 
@@ -450,7 +450,7 @@ struct FolderLiveTransport: FolderSourceTransport {
                     canonicalRoot: canonicalRoot,
                     destinationURL: destURL,
                     expectedSHA256: item.expectedSHA256,
-                    convertToPNG: item.convertToPNG,
+                    imageConversion: item.imageConversion,
                     maxImagePixels: supported.maxImagePixels,
                     maxBytes: supported.maxContentBytes
                 )

@@ -2071,7 +2071,7 @@ actor FolderSourceEngine {
                         continue
                     }
                     let ext = (ev.fileExtension ?? "").lowercased()
-                    let convert = (ev.kind == .screenshots || ev.kind == .photos) && supported.needsPNGConversion(ext)
+                    let imageConversion = supported.imageConversion(for: ev.kind, extension: ext)
                     partCount += 1
                     chunkBytes += estimatedSize
                     items.append(FolderSegmentUpload.Item(
@@ -2091,7 +2091,7 @@ actor FolderSourceEngine {
                         canonicalRoot: canonicalRoot,
                         expectedSHA256: ev.contentHash,
                         inlineNoteData: ev.inlineNoteText.map { Data($0.utf8) },
-                        convertToPNG: convert
+                        imageConversion: imageConversion
                     ))
                 } else {
                     items.append(FolderSegmentUpload.Item(
@@ -2110,7 +2110,7 @@ actor FolderSourceEngine {
                         sourcePath: nil,
                         canonicalRoot: nil,
                         expectedSHA256: nil,
-                        convertToPNG: false
+                        imageConversion: .none
                     ))
                 }
             }

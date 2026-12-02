@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - once your journal is updated too, you can import an Apple Journal export folder or `.zip` through the solstone app on your mac. the app converts embedded HEIC photos (including HEIC photos Apple exports with a `.jpeg` filename) to JPEG while keeping their date and orientation, leaves out Apple's placeholder icons, and includes your entries and untouched voice recordings before the export goes into your journal.
 
+### Changed
+
+- in synced folders, HEIC, HEIF, TIFF, GIF and BMP photos now convert to JPEG (keeping their date and orientation) before going into your journal, while screenshots in those formats still convert to PNG.
+
 ## [2.0.85] - 2026-12-02
 
 ### Added

@@ -287,8 +287,30 @@ struct FolderSupportedList: Codable, Equatable, Sendable {
         acceptedImageExtensions.contains(ext) || convertibleImageExtensions.contains(ext)
     }
 
-    func needsPNGConversion(_ ext: String) -> Bool {
-        convertibleImageExtensions.contains(ext)
+    /// On-device conversion target for a folder-synced image based on its classified kind:
+    /// screenshots become lossless PNG; photos become compact JPEG (preserving EXIF/orientation).
+    func imageConversion(for kind: FolderFileKind, extension ext: String) -> FolderImageConversion {
+        guard convertibleImageExtensions.contains(ext) else { return .none }
+        switch kind {
+        case .screenshots: return .png
+        case .photos: return .jpeg
+        default: return .none
+        }
+    }
+}
+
+/// Target on-device image conversion format for folder-synced convertible images.
+enum FolderImageConversion: Equatable, Sendable {
+    case none
+    case png
+    case jpeg
+
+    var targetExtension: String? {
+        switch self {
+        case .none: return nil
+        case .png: return "png"
+        case .jpeg: return "jpg"
+        }
     }
 }
 
