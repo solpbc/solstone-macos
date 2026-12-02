@@ -1,0 +1,2735 @@
+macos.about.apublicbenefitcorporationyourdatais = une public benefit corporation. tes données ne sont jamais vendues ni partagées, en vertu d’un engagement juridique contraignant.
+
+macos.about.bysolpbc.mark = par { $company }
+
+macos.about.copied = copié
+
+macos.about.displayaged = { $line } · dernière activité { $age }
+
+macos.about.displayappname = app solstone pour macos
+
+macos.about.displayjournalname = journal
+
+macos.about.displayunknown = { $name } : inconnu
+
+macos.about.displayversion = { $name } { $version }
+
+macos.about.solstone = solstone
+
+macos.about.solstoneapp = solstone.app
+
+macos.about.sourcecodeongithub = code source sur github
+
+macos.aboutpresentation.journalversionunknown = version du journal inconnue
+
+macos.accessibility.downloadaction = { $name } { $action }
+
+macos.accessibility.downloadrow = { $name }, { $detail }
+
+macos.accessibility.privatewindowskept = les fenêtres privées de Safari, Chrome, Edge et Brave sont exclues de ton journal
+
+macos.accessibility.privatewindowsnotworking = la vérification dans Safari, Chrome, Edge et Brave ne fonctionne pas. leurs fenêtres privées parviennent donc à ton journal
+
+macos.accessibility.removeitem = retirer { $name }
+
+macos.app.allgoodonsyncedto = tout va bien · actif, synchronisé avec { $journalslot }
+
+macos.app.cantreachyourjournalrightnow = impossible d’accéder à ton journal pour l’instant
+
+macos.app.cantsyncovertheinternetyet = synchronisation par internet encore impossible
+
+macos.app.catchingupofsegments = rattrapage · { $checked } segments sur { $total }
+
+macos.app.catchingupretryinganupload = rattrapage · nouvel essai d’envoi
+
+macos.app.catchingupsendingthelatest = rattrapage · envoi des derniers éléments
+
+macos.app.connectionunavailable = connexion indisponible
+
+macos.app.couldntaddthistoyourjournal = impossible d’ajouter ceci à ton journal
+
+macos.app.couldntsetup = { $value } : configuration impossible ({ $reason })
+
+macos.app.couldntunderstandyourjournal = impossible de comprendre la réponse de ton journal
+
+macos.app.dago = il y a { $value } j
+
+macos.app.finishsettingupinthejournalapp = termine la configuration dans l’app journal. ton journal apparaîtra ici quand il sera prêt
+
+macos.app.firstlastrepeat = { $value } · début { $value2 } · fin { $value3 } · répétition { $value4 }
+
+macos.app.hago = il y a { $value } h
+
+macos.app.invalidjournaladdress = adresse du journal invalide
+
+macos.app.journalappbuildistoooldfor = l’app journal est trop ancienne pour trouver un journal sur le disque
+
+macos.app.journalconnectionerror = erreur de connexion au journal
+
+macos.app.journalhealthyonthismac = le journal fonctionne sur ce mac
+
+macos.app.mago = il y a { $value } min
+
+macos.app.minago.native = il y a { $value0 }{ $slot0 }min
+
+macos.app.noacquireravailable = aucun module de récupération de l’app journal disponible
+
+macos.app.nothingtoaddyet = rien à ajouter pour l’instant
+
+macos.app.openjournalsettings = ouvrir les paramètres du journal
+
+macos.app.openyourjournalpaneltoconnectthis = ouvre le panneau de ton journal pour reconnecter ce mac
+
+macos.app.pageshuman = solstone en pause
+
+macos.app.pairedbutthelocalconnectioncouldnt = association réussie, mais la connexion locale n’a pas pu démarrer
+
+macos.app.pairedbutthismaccouldntread = association réussie, mais ce mac n’a pas pu la lire
+
+macos.app.pairinglinkismalformed = lien d’association mal formé
+
+macos.app.pairingwasrevokedpairagaintoreconnect = l’association a été révoquée. associe à nouveau pour te reconnecter.
+
+macos.app.ready = { $value } : prêt
+
+macos.app.relinkinjournalsettingstoresume = refais l’association dans les paramètres du journal pour reprendre la synchronisation.
+
+macos.app.repairedatlaunch = { $value } : réparé au lancement
+
+macos.app.segmentkeptonthismac.native.plural = { $count ->
+    [one] { $count } segment conservé sur ce mac
+    [many] { $count } de segments conservés sur ce mac
+   *[other] { $count } segments conservés sur ce mac
+}
+
+macos.app.segmentsonthismac = segments sur ce mac
+
+macos.app.settings = paramètres… · { $value }
+
+macos.app.settingschangedstartingover = paramètres modifiés, reprise depuis le début
+
+macos.app.settingslastdeliverynotlinked = ton journal n’est pas associé
+
+macos.app.setupconnectingtoyourjournal = connexion à ton journal en cours…
+
+macos.app.setupvalue = { $brandnames } : tout est prêt
+
+macos.app.solstoneispaused = solstone est en pause
+
+macos.app.solstonejournallinkneedsattention = solstone · lien au journal à vérifier
+
+macos.app.synccheckcomplete = synchronisation vérifiée
+
+macos.app.synchasntcheckedyet = synchronisation jamais vérifiée
+
+macos.app.syncingtoyourjournal = synchronisation avec ton journal en cours
+
+macos.app.syncingtoyourjournal2 = synchronisation avec ton journal en cours…
+
+macos.app.syncpaused = synchronisation en pause
+
+macos.app.thispairinglinkcontainsanaddressthat = ce lien d’association contient une adresse inutilisable pour une association directe. récupère un nouveau lien dans ton journal et réessaie.
+
+macos.app.waitingforaconnection = en attente de connexion
+
+macos.app.waitingforadirectnetworkrouteor = en attente d’une connexion réseau directe ou par relais
+
+macos.app.waitingtoretry = en attente d’un nouvel essai
+
+macos.app.yourjournalcouldntread = ton journal n’a pas pu lire { $value }
+
+macos.app.yourjournalisnttakingthisin = ton journal ne reçoit pas cet élément
+
+macos.app.yourjournalneedsanewlink = ton journal a besoin d’un nouveau lien
+
+macos.app.yourjournalrefusedthissync = ton journal a refusé cette synchronisation.
+
+macos.appplacementrepair.installandreopen = installer et rouvrir
+
+macos.appplacementrepair.installsolstoneinapplications = installer solstone dans Applications
+
+macos.appplacementrepair.movesolstoneapptoapplicationsinfinderthenopen = dans le Finder, déplace solstone.app dans Applications, puis ouvre-la depuis ce dossier.
+
+macos.appplacementrepair.openapplications = ouvrir Applications
+
+macos.appplacementrepair.solstonecouldntmoveitself = solstone n’a pas pu se déplacer
+
+macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstone s’exécute depuis un emplacement qu’elle pourrait ne pas retrouver au prochain lancement. macOS risque alors d’oublier l’autorisation d’enregistrer l’écran. installe solstone dans Applications, un emplacement fiable, et elle se rouvrira.
+
+macos.audio.recovered = { $count ->
+    [one] le son de cette source s’était interrompu, puis a repris : { $names }. il peut manquer une partie de ce segment.
+    [many] le son de ces sources s’était interrompu, puis a repris : { $names }. il peut manquer une partie de ce segment.
+   *[other] le son de ces sources s’était interrompu, puis a repris : { $names }. il peut manquer une partie de ce segment.
+}
+
+macos.audio.recovering = { $count ->
+    [one] le son ne parvient pas de cette source pour l’instant : { $names }. l’app solstone réessaie toute seule.
+    [many] le son ne parvient pas de ces sources pour l’instant : { $names }. l’app solstone réessaie toute seule.
+   *[other] le son ne parvient pas de ces sources pour l’instant : { $names }. l’app solstone réessaie toute seule.
+}
+
+macos.browser.held = retenu
+
+macos.browser.hoursago = { $count ->
+    [one] il y a { $count } heure
+    [many] il y a { $count } d’heures
+   *[other] il y a { $count } heures
+}
+
+macos.browser.leftoutspoken = { $count ->
+    [one] navigateur exclu des images de ton écran que reçoit l’app solstone : { $names }
+    [many] navigateurs exclus des images de ton écran que reçoit l’app solstone : { $names }
+   *[other] navigateurs exclus des images de ton écran que reçoit l’app solstone : { $names }
+}
+
+macos.browser.yesterday = hier
+
+macos.capture.alldisplays = tous les écrans sont déconnectés
+
+macos.capture.audiooutput = Impossible de créer la sortie audio
+
+macos.capture.directory = Échec de la création du dossier du segment : { $error }
+
+macos.capture.filter = SCContentFilter manquant pour l’écran { $display }
+
+macos.capture.finishedaudio = ce segment ne reçoit plus de son.
+
+macos.capture.newsegment = Impossible de démarrer un nouveau segment : { $error }
+
+macos.capture.nodisplays = Aucun écran disponible pour la réception
+
+macos.capture.notinitialized = Le gestionnaire de réception n’est pas initialisé
+
+macos.capture.resume = Impossible de reprendre après { $trigger } : { $error }
+
+macos.capture.resumepausedeadline = fin de la pause
+
+macos.capture.resumeprotectedvideocleared = fin de la vidéo protégée
+
+macos.capture.resumerecovery = récupération
+
+macos.capture.resumeunlock = déverrouillage
+
+macos.capture.resumeuser = action manuelle
+
+macos.capture.resumewake = sortie de veille
+
+macos.capture.rotationtimeout = Le délai de rotation du segment a expiré
+
+macos.capture.screenshot = Impossible de créer le module de capture d’écran pour l’écran { $display }
+
+macos.connection.samemac = connexion à ton journal sur ce mac
+
+macos.connection.throughjournal = la synchronisation peut se connecter via ton journal
+
+macos.copy.accessibilitycaution = impossible de copier les diagnostics
+
+macos.copy.accessibilityexplanation = microphone
+
+macos.copy.addto = ajouter à { $browser }
+
+macos.copy.audiosourcemicrophone = un microphone
+
+macos.copy.browsers = navigateurs · { $brands }
+
+macos.copy.connectednowlastpage = connexion active · dernière page { $relative }
+
+macos.copy.connectedto = connexion à { $mark }
+
+macos.copy.couldntopenthestorepagein = impossible d’ouvrir la page de la boutique dans { $browser }.
+
+macos.copy.couldntrepair = réparation impossible : { $reason }
+
+macos.copy.createjournalonthismac = créer un nouveau journal sur ce mac
+
+macos.copy.descriptionparagraph1 = copier les diagnostics
+
+macos.copy.diagnosticsbrowsersetuplabel = configuration du navigateur
+
+macos.copy.diagnosticsbrowsersseenlabel = navigateurs détectés
+
+macos.copy.error = erreur : { $message } →
+
+macos.copy.errorinvalidaddress = saisis une adresse de site web, comme bank.com.
+
+macos.copy.errorlimitreached = tu peux exclure jusqu’à 200 sites web.
+
+macos.copy.errorloginitem = ton mac n’a pas modifié l’option "démarrer à l’ouverture de session". utilise l’interrupteur pour réessayer.
+
+macos.copy.errorsaveconfig = impossible d’enregistrer ce changement. réessaie.
+
+macos.copy.input = entrée { $number }, { $label }
+
+macos.copy.input2 = entrée { $number }
+
+macos.copy.journaladdressestriedlabel = adresses essayées
+
+macos.copy.journalappdownload = télécharger l’app journal
+
+macos.copy.journalconnectedthroughlabel = connexion via
+
+macos.copy.journalconnectedthroughrelay = le relais
+
+macos.copy.journalmarkconfirmaction = confirmer la marque de ton journal
+
+macos.copy.journalmarkconfirmedline = c’est ton journal
+
+macos.copy.journalmarkconfirmsubtext = ton journal affiche cette même marque dans son app réseau. elle doit correspondre exactement.
+
+macos.copy.journalmarkheld = en attente de ta confirmation de la marque du journal
+
+macos.copy.journalmarkheldcaption = rien de ce qui est en attente n’entre dans ton journal avant ta confirmation.
+
+macos.copy.journalmarkmismatchbody = activer le microphone
+
+macos.copy.journalmarkmismatchfreshlink = obtenir un nouveau lien
+
+macos.copy.journalmarkmismatchsupport = écrire à support@solstone.app
+
+macos.copy.journalmarkmismatchtitle = le microphone reste désactivé jusqu’à ce que tu l’actives. ce que tu actives va dans ton journal.
+
+macos.copy.journalmarkunverifiedbody = impossible d’enregistrer l’avancement de la configuration.
+
+macos.copy.journalmodeanothermachinelabel = un autre appareil
+
+macos.copy.journalmodethismaclabel = ce mac
+
+macos.copy.journalwindowerror = impossible de charger ton journal
+
+macos.copy.lastpage = dernière page { $relative }
+
+macos.copy.lastseen = dernière activité { $relative }
+
+macos.copy.limitsdisclosure = diagnostics copiés dans le presse-papiers
+
+macos.copy.linkingagaintakesapairinglinkget = il faut un lien d’association pour refaire l’association. récupère-le dans l’app réseau de ton journal et colle-le ci-dessous.
+
+macos.copy.menubara11yawaitingmarkconfirmation = solstone · confirmer la marque de ton journal
+
+macos.copy.menubara11yerror = solstone · erreur
+
+macos.copy.menubara11yjournalsetupneeded = solstone · journal à configurer
+
+macos.copy.menubara11yneedsattention = solstone · à vérifier
+
+macos.copy.menubara11yobservingconnected = solstone · activé, connexion établie
+
+macos.copy.menubara11yobservingsavedlocally = solstone · activé, enregistré en local
+
+macos.copy.menubara11yobservingsyncpaused = solstone · activé, synchronisation en pause
+
+macos.copy.menubara11ypaused = solstone · en pause
+
+macos.copy.menubara11ypermissionsneeded = solstone · autorisations requises
+
+macos.copy.menubara11ystarting = solstone · démarrage en cours
+
+macos.copy.menubara11ywaitingforjournal = solstone · en attente du journal
+
+macos.copy.menubarawaitingmarkconfirmation = activé · confirmer la marque de ton journal →
+
+macos.copy.menubarbrowsersnoneyet = navigateurs · aucun pour l’instant
+
+macos.copy.menubarbrowserspaused = navigateurs · solstone en pause
+
+macos.copy.menubarlocalonlysetupjournal = activé · configurer ton journal →
+
+macos.copy.menubarnosourceopensettings = en attente d’une autorisation · ouvrir les autorisations →
+
+macos.copy.menubarobservationwedgeopensettings = à vérifier · ouvrir les paramètres →
+
+macos.copy.menubarobservingconnected = activé, connexion établie
+
+macos.copy.menubarobservingofflinesavedlocally = activé, hors ligne (enregistré en local) →
+
+macos.copy.menubarsourcesoffopensettings = toutes les sources sont désactivées · ouvrir les sources →
+
+macos.copy.menubarsourcesoffopensettings2 = les deux sources sont désactivées · ouvrir les sources →
+
+macos.copy.menubarsyncpaused = activé, synchronisation en pause
+
+macos.copy.microphonealwayscallmode = avec le réglage "toujours", ce casque reste en mode appel et tout ce que tu entends a le son d’un appel.
+
+macos.copy.microphoneinputschanged = les entrées de cette interface ont changé. choisis une entrée pour ton journal.
+
+macos.copy.microphonelayoutunavailable = impossible de lire les entrées de cette interface.
+
+macos.copy.microphonemodehelp = le son d’un casque bluetooth baisse en qualité quand son micro est ouvert. par défaut, il ne va dans ton journal que si une autre app, comme une app d’appel, l’utilise déjà.
+
+macos.copy.microphonemodewheninuse = quand une autre app l’utilise
+
+macos.copy.microphoneneedschoice = cette interface a plus de deux entrées. choisis-en une pour ton journal.
+
+macos.copy.microphonesemptyaccessdescription = vérifie l’accès au micro dans les autorisations.
+
+macos.copy.microphonesemptyconnectdescription = branche un micro. pour le bluetooth, vérifie la connexion dans Réglages Système.
+
+macos.copy.microphonesemptyopenpermissions = ouvrir les autorisations
+
+macos.copy.microphonesemptyopensound = ouvrir les réglages du son
+
+macos.copy.microphonesemptytitle = aucun micro disponible
+
+macos.copy.microphoneslistcaption = le son de chaque micro activé va dans ton journal.
+
+macos.copy.on = activé · { $host }
+
+macos.copy.pairingdisconnectconfirm = déconnecter ce mac de ton journal ? ton journal garde tout. tu peux refaire l’association à tout moment.
+
+macos.copy.pairingnotentitledrecovery = ton journal est associé. sans abonnement payant, il ne peut pas se synchroniser par internet. tu peux toujours y accéder directement, sans abonnement, quand il est joignable.
+
+macos.copy.pairingsavefailed = l’association a réussi, mais ce mac n’a pas pu l’enregistrer. réessaie.
+
+macos.copy.permissionsopenaction = ouvrir les autorisations →
+
+macos.copy.profiles.native = { $value0 }{ $slot0 }·{ $slot1 }{ $value1 }{ $slot2 }profils
+
+macos.copy.samemachinelinkalreadylinked = déjà associé à ton journal sur ce mac.
+
+macos.copy.samemachinelinkcredentialsunavailable = ce mac n’a pas pu lire la connexion enregistrée. l’association est donc encore impossible. réessaie ou redémarre solstone.
+
+macos.copy.samemachinelinkotherjournal = ce mac est déjà associé à un journal sur un autre appareil.
+
+macos.copy.samemachinelinkrefused = ton journal sur ce mac a refusé la demande d’association. réessaie ou colle ci-dessous un lien d’association de l’app réseau de ton journal.
+
+macos.copy.samemachinelinkunexpected = ton journal sur ce mac a renvoyé une réponse que l’app solstone n’a pas pu utiliser. réessaie ou colle ci-dessous un lien d’association de l’app réseau de ton journal.
+
+macos.copy.samemachinelinkunfinished = l’association ne s’est pas terminée. réessaie.
+
+macos.copy.samemachinelinkunreachable = impossible d’accéder à ton journal sur ce mac. vérifie que l’app journal est ouverte, puis réessaie.
+
+macos.copy.screenintakecouldnotstart = la réception d’un écran n’a pas démarré. ouvre les paramètres.
+
+macos.copy.screenintakestopped = un écran ne transmet plus d’images. ouvre les paramètres.
+
+macos.copy.settingsattentionjournal = journal à configurer
+
+macos.copy.settingsattentionpermissions = autorisations requises
+
+macos.copy.settingsattentionprivatewindows = impossible de vérifier les fenêtres privées dans Safari, Chrome, Edge et Brave
+
+macos.copy.settingsattentionupdateavailable = mise à jour disponible
+
+macos.copy.settingsattentionupdatecheckfailed = échec de la vérification des mises à jour
+
+macos.copy.settingsdiagnosticsappversion = version de l’app
+
+macos.copy.settingsdiagnosticscheckedat = vérifié à
+
+macos.copy.settingsdiagnosticshide = masquer les diagnostics
+
+macos.copy.settingsdiagnosticsingestreason = réception du journal
+
+macos.copy.settingsdiagnosticsingestroute = adresse de réception du journal
+
+macos.copy.settingsdiagnosticsintro = un bref aperçu pour le dépannage.
+
+macos.copy.settingsdiagnosticsjournallink = lien au journal
+
+macos.copy.settingsdiagnosticslastjournalconnection = dernière connexion au journal
+
+macos.copy.settingsdiagnosticsnoconnection = aucune connexion pour l’instant
+
+macos.copy.settingsdiagnosticsnolinkrefusals = aucun refus ni arrêt prématuré
+
+macos.copy.settingsdiagnosticsnorecentcodes = aucun code d’état récent
+
+macos.copy.settingsdiagnosticsrecentstatecodes = codes d’état récents
+
+macos.copy.settingsdiagnosticsshow = afficher les diagnostics
+
+macos.copy.settingslastdeliverylabel = dernier ajout à ton journal
+
+macos.copy.settingslastdeliverynever = aucun ajout pour l’instant
+
+macos.copy.settingslocaljournalfoundexisting = un journal existe déjà sur ce mac
+
+macos.copy.settingslocaljournalinstallexisting = installe l’app journal pour le remettre en ligne
+
+macos.copy.settingslocaljournalopenexisting = ouvre l’app journal pour le remettre en ligne
+
+macos.copy.settingslogexportaction = afficher les logs récents
+
+macos.copy.settingslogexportempty = aucun log dans les dernières 24 heures
+
+macos.copy.settingslogexportfailed = impossible de lire les logs récents
+
+macos.copy.settingslogexportintro = lis jusqu’aux 24 dernières heures de logs de solstone sur ce mac. enregistre une copie si tu en veux une.
+
+macos.copy.settingslogexportpartial = certains logs n’ont pas pu être lus
+
+macos.copy.settingslogexportpreviewsubset = affichage des %d entrées les plus récentes sur %d. l’enregistrement les conserve toutes.
+
+macos.copy.settingslogexportworking = lecture des logs récents en cours…
+
+macos.copy.settingslogexportwritefailed = impossible d’enregistrer la copie
+
+macos.copy.settingsnextcheckstatus = étape suivante : vérifier l’état →
+
+macos.copy.settingsnextconnectjournal = étape suivante : connecter ton journal →
+
+macos.copy.settingsnextgrantpermissions = étape suivante : accorder les autorisations →
+
+macos.copy.settingsobservationattention = à vérifier
+
+macos.copy.settingsobservationerror = quelque chose ne fonctionne pas
+
+macos.copy.settingsobservationnojournal = activé · aucun journal
+
+macos.copy.settingsobservationnotreaching = activé · n’atteint pas ton journal
+
+macos.copy.settingsobservationobserving = activé · parvient à ton journal
+
+macos.copy.settingsobservationprotectedvideo = en pause pour une vidéo protégée
+
+macos.copy.settingsobservationsavedlocally = activé · enregistré sur ce mac, sans parvenir à ton journal pour l’instant
+
+macos.copy.settingspermissionscheckstatus = vérifier l’état →
+
+macos.copy.settingspermissionsenablemicrophone = activer le microphone
+
+macos.copy.settingspermissionsenablescreenrecording = activer l’enregistrement de l’écran →
+
+macos.copy.settingspermissionslivenotrunning = autorisation accordée, désactivé pour l’instant
+
+macos.copy.settingspermissionsliveoffhint = désactivé dans les sources.
+
+macos.copy.settingspermissionsliveonhint = tu peux tout mettre en pause à tout moment.
+
+macos.copy.settingspermissionslivepausedactivityhint = quand cette app est en pause, seule l’activité entre dans ton journal.
+
+macos.copy.settingspermissionslivepausedhint = rien de nouveau ne passe de cette app à ton journal pendant la pause.
+
+macos.copy.settingspermissionsmicdenied = l’accès au microphone est désactivé. si tu as manqué ou refusé la demande, active solstone dans Réglages Système.
+
+macos.copy.settingspermissionsmicrestricted = ce mac limite l’accès au microphone.
+
+macos.copy.settingspermissionsmicrophonebreadcrumb = Réglages Système › Confidentialité et sécurité › Microphone
+
+macos.copy.settingspermissionsopensystemsettings = ouvrir Réglages Système →
+
+macos.copy.settingspermissionsscreenexplainer = accorde cette autorisation pour que ce que tu partages puisse aller dans ton journal.
+
+macos.copy.settingspermissionsscreenrecordingbreadcrumb = Réglages Système › Confidentialité et sécurité › Enregistrement de l’écran et de l’audio du système
+
+macos.copy.settingspermissionsscreenrecordingresethint = si solstone est déjà dans Applications mais n’apparaît pas dans Enregistrement de l’écran et de l’audio du système, retire toute ancienne entrée solstone et réessaie d’activer l’enregistrement de l’écran.
+
+macos.copy.settingspermissionsscreenreopen = tu l’as déjà activé ? rouvre solstone
+
+macos.copy.settingspermissionsscreenwaiting = en attente de l’activation de solstone dans Réglages Système…
+
+macos.copy.settingsprereqpermissions = tu devras aussi accorder les autorisations →
+
+macos.copy.settingssetupgrouptitle = vérifier ma configuration
+
+macos.copy.settingssetupjournalappaction = ouvrir les paramètres du journal →
+
+macos.copy.settingssetupjournalapplabel = app journal
+
+macos.copy.settingssetupjournalappneedsattention = non installée
+
+macos.copy.settingssetupjournallinkaction = connecter ton journal →
+
+macos.copy.settingssetupjournallinkneedsattention = non associé
+
+macos.copy.settingssetupscreenrecordingaction = autoriser l’accès →
+
+macos.copy.settingssetupscreenrecordinglabel = enregistrement de l’écran
+
+macos.copy.settingssetupsharedcouldnotcheck = vérification impossible
+
+macos.copy.settingssetupsharednotgranted = non accordée
+
+macos.copy.settingssetupsharednotrequired = non requis sur ce mac
+
+macos.copy.settingssetupsolappaction = ouvrir Applications →
+
+macos.copy.settingssetupsolapplabel = app solstone
+
+macos.copy.settingssetupsolappneedsattention = à déplacer
+
+macos.copy.settingssetupsolappready = dans Applications
+
+macos.copy.settingssetupverdictready = ta configuration est prête
+
+macos.copy.settingssetupverdictunavailable = certaines vérifications de la configuration sont indisponibles
+
+macos.copy.settingstryagaininflight = nouvel essai en cours…
+
+macos.copy.setupacknowledgementfailed = ton journal n’a pas reçu la réponse. réessaie.
+
+macos.copy.setupconnectedexplanation = l’app solstone sur ce mac est connectée à ton journal. ce que tu actives va dans ton journal.
+
+macos.copy.setupconnectjournalchoice = connecter un journal que tu as déjà
+
+macos.copy.setupconnecttoyourjournal = se connecter à ton journal
+
+macos.copy.setupcouldntfinish = impossible de terminer la configuration. réessaie.
+
+macos.copy.setupcouldntinstalljournalapp = impossible d’installer l’app journal dans Applications. télécharge-la, glisse-la dans Applications et saisis le nom et le mot de passe d’un administrateur quand ton mac te le demande. puis réessaie.
+
+macos.copy.setupcouldntreachyourjournal = impossible d’accéder à ton journal. réessaie.
+
+macos.copy.setupcouldntverifymark = impossible de vérifier la marque de ton journal. réessaie.
+
+macos.copy.setupcreatejournalchoice = créer ton journal sur ce mac
+
+macos.copy.setupjournalcardbody = tout ce que reçoit l’app solstone va dans ton journal. ton journal réside sur l’ordinateur de ton choix.
+
+macos.copy.setupjournalstillbeingsetup = la configuration de ton journal est encore en cours.
+
+macos.copy.setupmicrophonestatusoff = microphone désactivé
+
+macos.copy.setupmicrophonestatuson = microphone activé
+
+macos.copy.setupmicrophonestatuspaused = microphone en pause
+
+macos.copy.setupopeningyourjournal = ouverture de ton journal en cours…
+
+macos.copy.setupopenthejournalapptocontinue = ouvre l’app journal pour continuer.
+
+macos.copy.setupscreenandcomputersound = écran et son de l’ordinateur
+
+macos.copy.setupscreenexplainer = ton écran et le son de ton ordinateur vont dans ton journal, avec les apps que tu utilises et les titres de leurs fenêtres. ces sources restent désactivées jusqu’à ce que tu les actives.
+
+macos.copy.setupscreenheadline = partage ton écran et le son de ton ordinateur
+
+macos.copy.setupscreenleftout = 1Password, Bitwarden et les autres gestionnaires de mots de passe listés dans les paramètres sont exclus. un gestionnaire intégré à ton navigateur ne l’est pas.
+
+macos.copy.setupscreenshowshere = ton écran s’affiche ici quand il est activé.
+
+macos.copy.setupscreenstatusoff = écran désactivé
+
+macos.copy.setupscreenstatuson = écran activé
+
+macos.copy.setupscreenstatuspaused = écran en pause
+
+macos.copy.setupscreenstorage = ce que tu partages reste sur ce mac jusqu’à son arrivée dans ton journal sur tes propres appareils. ton journal est toujours privé et n’appartient qu’à toi.
+
+macos.copy.setupturnonscreen = activer l’écran et le son de l’ordinateur
+
+macos.copy.setupwelcomeheadline = bienvenue dans solstone.
+
+macos.copy.shortcuterrorcmdorctrl = utilise Commande ou Contrôle avec une autre touche.
+
+macos.copy.shortcuterrorconflict = macos utilise ce raccourci. choisis-en un autre.
+
+macos.copy.shortcuterrorunavailable = ce raccourci est indisponible. choisis-en un autre.
+
+macos.copy.shortcutmenurecovery = raccourci indisponible. ouvre les paramètres pour en choisir un autre.
+
+macos.copy.shortcutpermissionnote = aucune autre autorisation macos n’est requise.
+
+macos.copy.shortcutpress = appuie sur un raccourci
+
+macos.copy.shortcutsectiondescription = mettre en pause ou reprendre depuis n’importe quelle app
+
+macos.copy.shortcutsectiontitle = raccourci clavier
+
+macos.copy.shortcutset = définir le raccourci
+
+macos.copy.sourcesbrowsercannotstart = la réception des pages web ne peut pas démarrer pour l’instant.
+
+macos.copy.sourcesbrowserdeliveryfailed = conservé sur ce mac, sans parvenir à ton journal pour l’instant
+
+macos.copy.sourcesbrowserdiscardfailed = impossible de finir la suppression. ce qui reste est toujours sur ce mac.
+
+macos.copy.sourcesbrowserdraining = la réception des pages web est désactivée. l’app ne reçoit rien de nouveau de tes navigateurs, mais ce qui est déjà sur ce mac peut encore partir.
+
+macos.copy.sourcesbrowserfull = l’espace de ce mac pour ce que tu partages depuis tes navigateurs est plein.
+
+macos.copy.sourcesbrowserheadlineready = activé · pages web uniquement
+
+macos.copy.sourcesbrowserheadlinewaiting = activé · en attente d’un navigateur
+
+macos.copy.sourcesbrowserintakeoff = la réception des pages web est désactivée. l’app ne reçoit rien de nouveau de tes navigateurs.
+
+macos.copy.sourcesbrowserlostandheld = certaines pages web n’ont pas pu être conservées et n’iront pas dans ton journal. l’app n’en reçoit pas de nouvelles pour l’instant.
+
+macos.copy.sourcesbrowserneedsappupdate = mise à jour de l’app solstone requise
+
+macos.copy.sourcesbrowserneedsextupdate = mise à jour de l’extension requise
+
+macos.copy.sourcesbrowsernewerextension = l’extension solstone d’un navigateur requiert une app solstone plus récente. regarde dans les mises à jour.
+
+macos.copy.sourcesbrowserpaused = en pause avec le reste de l’app solstone, sauf si l’extension solstone est réglée pour continuer. la pause ne retient pas ce qui a déjà été reçu.
+
+macos.copy.sourcesbrowserregistrationbroken = tes navigateurs ne trouvent pas l’app solstone sur ce mac.
+
+macos.copy.sourcesbrowsersafarioff = désactivée dans Safari. active solstone dans les extensions.
+
+macos.copy.sourcesbrowsersafarion = activée dans Safari
+
+macos.copy.sourcesbrowsersafarisettingsaction = ouvrir les réglages de Safari
+
+macos.copy.sourcesbrowsersafarisettingsfailed = impossible d’ouvrir les réglages de Safari. dans Safari, ouvre les réglages, puis les extensions.
+
+macos.copy.sourcesbrowsersafariunavailable = impossible de vérifier l’extension solstone dans Safari
+
+macos.copy.sourcesbrowsersnohistory = aucun navigateur connecté pour l’instant
+
+macos.copy.sourcesbrowserstale = certaines pages web attendent depuis plus d’une semaine d’entrer dans ton journal. elles sont toujours sur ce mac.
+
+macos.copy.sourcesbrowserunknown = l’état du navigateur est encore inconnu.
+
+macos.copy.sourcesgrantorchange = accorde l’autorisation ci-dessous ou active l’autre source.
+
+macos.copy.sourceshelp = ce que tu actives ici va dans ton journal.
+
+macos.copy.sourcesnone = toutes les sources sont désactivées
+
+macos.copy.sourcesnone2 = les deux sources sont désactivées
+
+macos.copy.sourcesnonegranted = l’autorisation manque pour ce que tu as activé
+
+macos.copy.sourcesnonereason = l’app ne reçoit rien de nouveau tant que tu ne réactives pas une source. ce qui est déjà sur ce mac peut encore partir.
+
+macos.copy.sourcesnonereason2 = rien n’entre dans ton journal tant que tu ne réactives pas une source.
+
+macos.copy.sourcesopenaction = ouvrir les sources →
+
+macos.copy.sourcesrestart = redémarrer maintenant
+
+macos.copy.sourcesrestartready = autorisation accordée. solstone doit redémarrer pour que le contenu de ton écran puisse aller dans ton journal.
+
+macos.copy.sourcesscreendenied = autorisation d’écran refusée. le microphone peut fonctionner seul.
+
+macos.copy.sourcessegmentsexplainer = les écrans et le son que tu actives ici vont dans ton journal par segments de cinq minutes. ils attendent sur ce mac que ton journal confirme leur réception. par défaut, la copie locale confirmée est supprimée.
+
+macos.copy.sourcesunavailable = la source que tu as activée n’a pas démarré
+
+macos.copy.sourcesunavailablereason = l’appareil est peut-être utilisé par une autre app ou débranché.
+
+macos.copy.stepof = étape { $n } sur { $m }
+
+macos.copy.theappisntavailable = l’app est indisponible
+
+macos.copy.theappsconnectioncouldntbe = impossible de vérifier la connexion de l’app
+
+macos.copy.theappsfilescouldntbe = impossible de vérifier les fichiers de l’app
+
+macos.copy.thebrowsersetupcouldntbechanged = impossible de modifier la configuration du navigateur
+
+macos.copy.thesetupcouldntbechecked = impossible de vérifier la configuration
+
+macos.copy.thismacissetupfora = ce mac est configuré pour un journal à l’adresse { $address }. pour refaire l’association, récupère un lien dans l’app réseau de ce journal et colle-le ci-dessous.
+
+macos.copy.tried = essai : { $last }
+
+macos.copy.triedand = essais : { $value } et { $last }
+
+macos.copy.yourjournalendedrequestsearlylast.native = ton journal a mis fin prématurément à des requêtes{ $slot0 }({ $value0 }){ $slot1 }· dernière{ $slot2 }{ $value1 }
+
+macos.copy.yourjournalturnedawayrequestsatits.native = ton journal a refusé des requêtes{ $slot0 }({ $value0 }){ $slot1 }parce qu’il avait atteint sa limite · dernière{ $slot2 }{ $value1 }
+
+macos.desktop.shared.about.opensourcelocalfirst = open source, en local d’abord.
+
+macos.desktop.shared.about.pendingsettingstab = journal
+
+macos.desktop.shared.about.setupwelcomebody1 = l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal.
+
+macos.desktop.shared.about.textcontent = copier
+
+macos.desktop.shared.about.textcontent2 = impossible de copier. sélectionne le texte et copie-le.
+
+macos.desktop.shared.app.aboutsolstone = à propos de solstone
+
+macos.desktop.shared.app.emptytext = rien pour l’instant
+
+macos.desktop.shared.app.justnow = à l’instant
+
+macos.desktop.shared.app.microphonemodeoff = désactivé
+
+macos.desktop.shared.app.notpaired = non associé
+
+macos.desktop.shared.app.offlinetitle = impossible d’accéder à ton journal
+
+macos.desktop.shared.app.settingsdiagnosticson = activé
+
+macos.desktop.shared.app.sourcestitle = sources
+
+macos.desktop.shared.copy.checkagain = vérifier à nouveau
+
+macos.desktop.shared.copy.choosedevice = choisir un appareil
+
+macos.desktop.shared.copy.decidingtitle = enregistrement de ton choix en cours
+
+macos.desktop.shared.copy.decisionrefusedbody = ton journal n’a pas pu appliquer ce choix. ta connexion actuelle fonctionne toujours.
+
+macos.desktop.shared.copy.decisionrefusedtitle = choix à vérifier
+
+macos.desktop.shared.copy.decisionunknownbody = ton journal n’a pas encore confirmé le résultat.
+
+macos.desktop.shared.copy.decisionunknowntitle = vérification de ton choix en cours
+
+macos.desktop.shared.copy.deferchoice = pas maintenant
+
+macos.desktop.shared.copy.journalmarkconfirmbutton = oui, c’est mon journal
+
+macos.desktop.shared.copy.journalmarkconfirmquestion = est-ce que ça correspond à ton journal ?
+
+macos.desktop.shared.copy.journalmarkmismatchbutton = ça ne correspond pas
+
+macos.desktop.shared.copy.journalmarkunverifiedcancelbutton = annuler l’association
+
+macos.desktop.shared.copy.journalmarkunverifiedcontinuebutton = continuer quand même
+
+macos.desktop.shared.copy.journalmarkunverifiedtitle = vérification impossible
+
+macos.desktop.shared.copy.keepboth = garder les deux
+
+macos.desktop.shared.copy.listunavailablebody = impossible de charger les appareils de ton journal. réessaie quand ton journal sera joignable.
+
+macos.desktop.shared.copy.listunavailabletitle = appareils indisponibles
+
+macos.desktop.shared.copy.menubarbrowsersnoneconnected = navigateurs · aucun connecté
+
+macos.desktop.shared.copy.menubarbrowsersoff = navigateurs · désactivés
+
+macos.desktop.shared.copy.offlinebody = tout ce qui attend d’être envoyé reste sur cet appareil. réessaie quand ton journal sera joignable.
+
+macos.desktop.shared.copy.pickerempty = aucun autre appareil associé
+
+macos.desktop.shared.copy.replaceconfirmbody = cet appareil reprend son nom et son historique. l’appareil sélectionné perdra l’accès à ton journal.
+
+macos.desktop.shared.copy.replaceconfirmtitle.argument = remplacer "{ $selecteddevicelabel }" ?
+
+macos.desktop.shared.copy.replaceconfirmtitlefallback = remplacer l’appareil sélectionné ?
+
+macos.desktop.shared.copy.replacedevice = remplacer l’appareil
+
+macos.desktop.shared.copy.replaceofferbody = tu peux garder les deux ou choisir un appareil à remplacer par celui-ci.
+
+macos.desktop.shared.copy.replaceoffertitle = cet appareil remplace-t-il l’un des tiens ?
+
+macos.desktop.shared.copy.settingsjournalopen = ouvrir le journal
+
+macos.desktop.shared.copy.settingslogexportsave = enregistrer une copie…
+
+macos.desktop.shared.copy.settingslogexporttitle = logs récents
+
+macos.desktop.shared.copy.settingstabattentiona11y = à vérifier
+
+macos.desktop.shared.copy.settingstabupdatesdonea11y = solstone est à jour
+
+macos.desktop.shared.copy.setupapplabel = l’app solstone
+
+macos.desktop.shared.copy.setupback = retour
+
+macos.desktop.shared.copy.setupconnectedtoyourjournal = connexion à ton journal
+
+macos.desktop.shared.copy.setupcontinue = continuer
+
+macos.desktop.shared.copy.setupjournalcardheading = ton journal
+
+macos.desktop.shared.copy.setupmicrophoneheadline = partage tes conversations
+
+macos.desktop.shared.copy.setupopenyourjournal = ouvrir ton journal
+
+macos.desktop.shared.copy.setupscreenframecaption = ton écran, il y a un instant
+
+macos.desktop.shared.copy.setupwelcomebody2 = ton journal est toujours privé et n’appartient qu’à toi.
+
+macos.desktop.shared.copy.setupwindowtitle = configurer solstone
+
+macos.desktop.shared.copy.sourcesbrowserconnectednow = connexion active
+
+macos.desktop.shared.copy.sourcesbrowserdiscard = supprimer les pages web en attente
+
+macos.desktop.shared.copy.sourcesbrowserdiscardcommit = supprimer les pages
+
+macos.desktop.shared.copy.sourcesbrowserdiscardconfirm = les pages web encore en attente d’envoi seront supprimées de cet appareil.
+
+macos.desktop.shared.copy.sourcesbrowserheld = l’app ne reçoit pas de nouvelles pages web pour l’instant.
+
+macos.desktop.shared.copy.sourcesbrowserpages = pages web
+
+macos.desktop.shared.copy.storageunavailablebody = cet appareil n’a pas pu lire sa connexion enregistrée. rien de ce qui attend d’être envoyé n’a été supprimé.
+
+macos.desktop.shared.copy.storageunavailabletitle = connexion enregistrée indisponible
+
+macos.desktop.shared.copy.targetmissingbody = cet appareil ne figure plus dans ton journal. choisis-en un autre ou garde les deux.
+
+macos.desktop.shared.copy.targetmissingtitle = appareil indisponible
+
+macos.desktop.shared.copy.technicaldetails = détails techniques
+
+macos.desktop.shared.copy.tryagain = réessayer
+
+macos.desktop.shared.settings.add = ajouter
+
+macos.desktop.shared.settings.alignitems = démarrer
+
+macos.desktop.shared.settings.excludedapps = apps exclues
+
+macos.desktop.shared.settings.gethelp = obtenir de l’aide
+
+macos.desktop.shared.settings.help = aide
+
+macos.desktop.shared.settings.reportaproblem = signaler un problème
+
+macos.desktop.shared.settings.severity = ok
+
+macos.desktop.shared.settings.textcontent = réessayer
+
+macos.desktop.shared.settings.updates = mises à jour
+
+macos.desktop.shared.settings.windowtitles = titres des fenêtres
+
+macos.desktop.shared.setup.cancel = annuler
+
+macos.desktop.shared.setup.pair = associer
+
+macos.desktop.shared.setup.startatlogin = démarrer à l’ouverture de session
+
+macos.desktop.shared.setup.wizardpausefailure = mettre en pause
+
+macos.desktop.shared.setup.wizardpausefailure2 = reprendre
+
+macos.desktop.shared.updates.automaticupdates = mises à jour automatiques
+
+macos.desktop.shared.updates.checkforupdatesautomatically = vérifier les mises à jour automatiquement
+
+macos.desktop.shared.updates.checknow = vérifier maintenant
+
+macos.desktop.shared.updates.dismiss = fermer
+
+macos.desktop.shared.updates.download = télécharger
+
+macos.desktop.shared.updates.downloadupdatesinthebackground = télécharger les mises à jour en arrière-plan
+
+macos.desktop.shared.updates.everyday = tous les jours
+
+macos.desktop.shared.updates.everymonth = chaque mois
+
+macos.desktop.shared.updates.everyweek = toutes les semaines
+
+macos.desktop.shared.updates.howoften = fréquence
+
+macos.desktop.shared.updates.nevercheckedforupdates = jamais de vérification des mises à jour
+
+macos.desktop.shared.updates.textcontent = lire les notes complètes en ligne
+
+macos.desktop.shared.updates.whatsnew = nouveautés
+
+macos.desktopactivitysource.activitycouldntbesavedcheckfreespaceonthismac = impossible d’enregistrer l’activité. vérifie l’espace libre sur ce mac.
+
+macos.desktopactivitysource.activityisoff = activité désactivée
+
+macos.desktopactivitysource.activityison = activité activée
+
+macos.desktopactivitysource.activityispaused = activité en pause
+
+macos.desktopglance.connected = connecté ·{ $slot0 }{ $value0 }
+
+macos.desktopglance.connectedallcaughtup = connecté · tout est à jour
+
+macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = ajoute tout fichier que tu choisis ici ou déposes dans cette fenêtre. ton journal détermine de quel type de fichier il s’agit.
+
+macos.desktopimportpage.allimporthistory = historique complet des importations dans ton journal
+
+macos.desktopimportpage.cancelitem = annuler { $name }
+
+macos.desktopimportpage.checkingcompletefile = vérification du fichier complet en cours
+
+macos.desktopimportpage.checkingfile = vérification du fichier en cours
+
+macos.desktopimportpage.checkingyourjournal = vérification de ton journal en cours.
+
+macos.desktopimportpage.choosefiles = choisir des fichiers…
+
+macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = impossible de lire les importations sur cet appareil. rien n’a été supprimé. redémarre l’app solstone pour réessayer.
+
+macos.desktopimportpage.expired = expiré
+
+macos.desktopimportpage.files = fichiers
+
+macos.desktopimportpage.import = importer
+
+macos.desktopimportpage.importsneedyou = importations à vérifier
+
+macos.desktopimportpage.importswaitonthisdeviceuntilyouconnectajourna = les importations restent en attente sur cet appareil jusqu’à ce que tu connectes un journal.
+
+macos.desktopimportpage.importswaituntilyouconfirmyourjournalsmark = les importations restent en attente jusqu’à ce que tu confirmes la marque de ton journal.
+
+macos.desktopimportpage.importswaituntilyourjournalisupdated = les importations restent en attente jusqu’à la mise à jour de ton journal.
+
+macos.desktopimportpage.insufficientspace = il n’y a pas assez de place pour ce fichier de { $total } à l’emplacement de ton journal. libère de l’espace à cet endroit ou annule des importations inachevées, puis réessaie.
+
+macos.desktopimportpage.integritymismatch = le fichier n’est pas arrivé intact. essaie de l’envoyer à nouveau.
+
+macos.desktopimportpage.inyourjournal = dans ton journal.
+
+macos.desktopimportpage.inyourjournalrelative = dans ton journal · { $relative }
+
+macos.desktopimportpage.itsalreadygonefromthisdevice = cet élément a déjà disparu de cet appareil.
+
+macos.desktopimportpage.itsalreadyinyourjournal = cet élément est déjà dans ton journal.
+
+macos.desktopimportpage.itslargerthanyourjournaltakes = ce fichier dépasse la taille acceptée par ton journal
+
+macos.desktopimportpage.itssendingnowsonothingchanged = l’envoi est en cours. rien n’a changé.
+
+macos.desktopimportpage.moreimports = autres importations
+
+macos.desktopimportpage.moreimportssubline = guides, options et historique des importations dans ton journal
+
+macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = ces éléments ne vont pas dans ton journal pour l’instant. chacun indique pourquoi.
+
+macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = rien n’a changé. cet élément a peut-être avancé dans le traitement ; vérifie la liste.
+
+macos.desktopimportpage.nothingwassavedonthisdevice = rien n’a été enregistré sur cet appareil.
+
+macos.desktopimportpage.nothingyet = rien pour l’instant.
+
+macos.desktopimportpage.openimporttoreview = ouvre les importations pour vérifier et commencer.
+
+macos.desktopimportpage.openimporttoseewhy = ouvre les importations pour voir pourquoi.
+
+macos.desktopimportpage.openscreenshots = ouvrir les captures d’écran
+
+macos.desktopimportpage.paused = en pause
+
+macos.desktopimportpage.pauseddetail = en pause à { $sent } sur { $total }. l’envoi reprendra à cet endroit dès que possible.
+
+macos.desktopimportpage.pausedsubline = en pause à { $sent } sur { $total }
+
+macos.desktopimportpage.pillready.plural = { $count ->
+    [one] { $count } prêt pour vérification
+    [many] { $count } prêts pour vérification
+   *[other] { $count } prêts pour vérification
+}
+
+macos.desktopimportpage.progressbytes = { $sent } sur { $total } ({ $percent } %)
+
+macos.desktopimportpage.readytoreview = prêt pour vérification
+
+macos.desktopimportpage.recent = récent
+
+macos.desktopimportpage.recentrowa11y = { $name }, dans ton journal, { $relative }. ouvrir dans ton journal.
+
+macos.desktopimportpage.recentrowplaina11y = { $name }, dans ton journal, { $relative }.
+
+macos.desktopimportpage.remove = retirer
+
+macos.desktopimportpage.remove2 = retirer{ $slot0 }{ $value0 } ?
+
+macos.desktopimportpage.resumingfrom = reprise à { $sent } sur { $total }
+
+macos.desktopimportpage.reviewdetail = enregistré dans ton journal. affiche l’aperçu et confirme pour commencer.
+
+macos.desktopimportpage.reviewdetailhour = enregistré dans ton journal. vérifie dans l’heure qui suit, avant que ton journal ne supprime la copie en attente.
+
+macos.desktopimportpage.reviewexpired = la copie en attente dans ton journal a expiré. cet appareil conserve encore le fichier.
+
+macos.desktopimportpage.reviewinyourjournal = vérifier dans ton journal
+
+macos.desktopimportpage.reviewiteminyourjournal = vérifier { $name } dans ton journal
+
+macos.desktopimportpage.savedonthisdevice = enregistré sur cet appareil :{ $slot0 }{ $value0 }
+
+macos.desktopimportpage.savingonthisdeviceof = enregistrement sur cet appareil :{ $slot0 }{ $value0 }{ $slot1 }sur{ $slot2 }{ $value1 }
+
+macos.desktopimportpage.screenshotscomeinontheirown = les captures d’écran arrivent automatiquement.
+
+macos.desktopimportpage.sendagaintoreview = renvoyer pour vérification
+
+macos.desktopimportpage.sending = envoi en cours
+
+macos.desktopimportpage.sendingtoyourjournal = envoi vers ton journal en cours…
+
+macos.desktopimportpage.senditemagaintoreview = renvoyer { $name } pour vérification
+
+macos.desktopimportpage.setupscreenshots = configurer les captures d’écran
+
+macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = l’enregistrement d’un élément que tu ajoutais ne s’est pas terminé. ajoute-le à nouveau.
+
+macos.desktopimportpage.stateannouncement = { $name }, { $state }
+
+macos.desktopimportpage.statusreadyheadline.plural = { $count ->
+    [one] { $count } importation prête pour vérification
+    [many] { $count } d’importations prêtes pour vérification
+   *[other] { $count } importations prêtes pour vérification
+}
+
+macos.desktopimportpage.thecopyisalreadygonesothisonlyclearsitfromher = la copie a déjà disparu. cela retire seulement l’élément de cette liste.
+
+macos.desktopimportpage.thecopyonthisdeviceismissing = la copie sur cet appareil manque
+
+macos.desktopimportpage.thereisntenoughroomonthisdevice = il n’y a pas assez de place sur cet appareil
+
+macos.desktopimportpage.thiscouldntbereadadditagain = impossible de lire cet élément. ajoute-le à nouveau
+
+macos.desktopimportpage.thisdevicecantconvertthisphoto = cet appareil ne peut pas convertir cette photo
+
+macos.desktopimportpage.thisremovesthecopyonthisdevicesoitwontreachyo = cela supprime la copie sur cet appareil. elle n’ira donc pas dans ton journal.
+
+macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = cela supprime la copie sur cet appareil. la copie en attente dans ton journal y reste jusqu’à ce que tu la supprimes ou qu’elle expire.
+
+macos.desktopimportpage.tilefiles.plural = { $count ->
+    [one] { $count } fichier
+    [many] { $count } de fichiers
+   *[other] { $count } fichiers
+}
+
+macos.desktopimportpage.tileitems.plural = { $count ->
+    [one] { $count } élément
+    [many] { $count } d’éléments
+   *[other] { $count } éléments
+}
+
+macos.desktopimportpage.tileprogress = { $sent } sur { $total }
+
+macos.desktopimportpage.tileprogressmore.plural = { $count ->
+    [one] { $sent } sur { $total } · { $count } de plus en attente
+    [many] { $sent } sur { $total } · { $count } de plus en attente
+   *[other] { $sent } sur { $total } · { $count } de plus en attente
+}
+
+macos.desktopimportpage.tileready.plural = { $count ->
+    [one] { $count } à vérifier dans ton journal
+    [many] { $count } à vérifier dans ton journal
+   *[other] { $count } à vérifier dans ton journal
+}
+
+macos.desktopimportpage.tilevalue = { $state }. { $subline }.
+
+macos.desktopimportpage.tilewaiting.plural = { $count ->
+    [one] { $count } en attente
+    [many] { $count } en attente
+   *[other] { $count } en attente
+}
+
+macos.desktopimportpage.trynow = essayer maintenant
+
+macos.desktopimportpage.trynowitem = essayer maintenant, { $name }
+
+macos.desktopimportpage.uploadexpired = cette importation inachevée n’est plus en attente dans ton journal. réessaie pour recommencer.
+
+macos.desktopimportpage.waiting = en attente
+
+macos.desktopimportpage.waitingforjournal = en attente de ton journal
+
+macos.desktopimportpage.waitingforreconnect = en attente de la reconnexion de ton journal.
+
+macos.desktopimportpage.waitingforyourreview = en attente de ta vérification
+
+macos.desktopimportpage.waitingtogotoyourjournal = en attente d’envoi vers ton journal
+
+macos.desktopimportpage.yourjournalcanttakethiskindoffile = ton journal ne peut pas recevoir ce type de fichier
+
+macos.desktopimportpage.yourjournalstoppedacceptingthisdeviceimportsw = ton journal a cessé d’accepter cet appareil. les importations restent en attente ici jusqu’à ce que tu refasses l’association.
+
+macos.desktopshellchrome.closed = fermé
+
+macos.desktopshellchrome.open = ouvert
+
+macos.desktopshellchrome.sidebar = barre latérale
+
+macos.desktopshellmodel.activitycouldntbesavedcheckfreespaceonthismac = impossible d’enregistrer l’activité. vérifie l’espace libre sur ce mac.
+
+macos.desktopshellmodel.activityisstillon = l’activité est toujours activée.
+
+macos.desktopshellmodel.addthesolstoneextensiontoabrowseronthismac = ajoute l’extension solstone à un navigateur sur ce mac.
+
+macos.desktopshellmodel.ascreencouldntstart = la réception d’un écran n’a pas démarré.
+
+macos.desktopshellmodel.ascreenisntcomingthrough = un écran ne transmet plus d’images.
+
+macos.desktopshellmodel.audio = audio
+
+macos.desktopshellmodel.browserpagesstartonceyoupairthismacwithajourn = la réception des pages web commence quand tu associes ce mac à un journal.
+
+macos.desktopshellmodel.checkforupdates = rechercher des mises à jour…
+
+macos.desktopshellmodel.chooseavaulttostart = choisis un coffre pour commencer.
+
+macos.desktopshellmodel.confirmthemarkwaiting = confirmer la marque ·{ $slot0 }{ $value0 }{ $slot1 }en attente
+
+macos.desktopshellmodel.connected = connecté
+
+macos.desktopshellmodel.goodafternoon = bonjour
+
+macos.desktopshellmodel.goodevening = bonsoir
+
+macos.desktopshellmodel.goodmorning = bonjour
+
+macos.desktopshellmodel.hoursago.plural = { $count ->
+    [one] il y a { $count } heure
+    [many] il y a { $count } d’heures
+   *[other] il y a { $count } heures
+}
+
+macos.desktopshellmodel.items.plural = { $count ->
+    [one] { $display } élément
+    [many] { $display } d’éléments
+   *[other] { $display } éléments
+}
+
+macos.desktopshellmodel.lessthanaminute = moins d’une minute
+
+macos.desktopshellmodel.microphoneaccessisoffforthesolstoneapp = l’accès au microphone est désactivé pour l’app solstone.
+
+macos.desktopshellmodel.minago = il y a { $value0 }{ $slot0 }min
+
+macos.desktopshellmodel.minutes.plural = { $count ->
+    [one] { $display } minute
+    [many] { $display } de minutes
+   *[other] { $display } minutes
+}
+
+macos.desktopshellmodel.needsattention = { $value0 }{ $slot0 }à vérifier
+
+macos.desktopshellmodel.notes.plural = { $count ->
+    [one] { $display } note
+    [many] { $display } de notes
+   *[other] { $display } notes
+}
+
+macos.desktopshellmodel.nothingyet = rien pour l’instant
+
+macos.desktopshellmodel.notreachingyourjournalrightnow = n’atteint pas ton journal pour l’instant
+
+macos.desktopshellmodel.offlinewaiting = hors ligne ·{ $slot0 }{ $value0 }{ $slot1 }en attente
+
+macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = sur les sites que tu autorises, l’extension solstone reçoit le texte et la disposition générale de la page. tout va dans ton journal.
+
+macos.desktopshellmodel.opensettings = ouvrir les paramètres
+
+macos.desktopshellmodel.pages.plural = { $count ->
+    [one] { $display } page
+    [many] { $display } de pages
+   *[other] { $display } pages
+}
+
+macos.desktopshellmodel.pairagain = refaire l’association
+
+macos.desktopshellmodel.pairagainwaiting = refaire l’association ·{ $slot0 }{ $value0 }{ $slot1 }en attente
+
+macos.desktopshellmodel.pausedlessthanaminuteleft = en pause, moins d’une minute restante
+
+macos.desktopshellmodel.pausedminleft = en pause,{ $slot0 }encore { $value0 }{ $slot1 }min
+
+macos.desktopshellmodel.pauseduntilyouresume = en pause jusqu’à ce que tu reprennes
+
+macos.desktopshellmodel.readytosetup = prêt pour la configuration
+
+macos.desktopshellmodel.screenrecordingisoffforthesolstoneapp = l’enregistrement de l’écran est désactivé pour l’app solstone.
+
+macos.desktopshellmodel.settingup = configuration en cours
+
+macos.desktopshellmodel.since = { $value0 }, depuis{ $slot0 }{ $value1 }
+
+macos.desktopshellmodel.syncing = { $value0 }{ $slot0 }en cours de synchronisation
+
+macos.desktopshellmodel.syncpausedwaiting = synchronisation en pause ·{ $slot0 }{ $value0 }{ $slot1 }en attente
+
+macos.desktopshellmodel.thesolstoneappneedsmicrophoneaccess = l’app solstone a besoin d’accéder au microphone.
+
+macos.desktopshellmodel.thesolstoneappneedsscreenrecordingaccess = l’app solstone a besoin de l’autorisation d’enregistrer l’écran.
+
+macos.desktopshellmodel.thesolstoneapptakesinyourtmuxsessionsandallof = l’app solstone reçoit tes sessions tmux, et tout va dans ton journal. tmux doit être installé sur ce mac. cela fonctionne dans toute session de terminal, y compris quand tu te connectes à ce mac par SSH.
+
+macos.desktopshellmodel.tmuxisntinstalled = tmux n’est pas installé.
+
+macos.desktopshellmodel.turnitonanytime = tu peux l’activer à tout moment.
+
+macos.desktopshellmodel.updateready = mise à jour prête · s’installe quand tu quittes et rouvres l’app
+
+macos.desktopshellmodel.waiting = { $value0 }{ $slot0 }en attente
+
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinsoundfromyo = quand cette source est activée, l’app solstone reçoit le son de tes microphones, et tout va dans ton journal.
+
+macos.desktopshellmodel.whilethisisonthesolstoneapptakesinwhatsonyour = quand cette source est activée, l’app solstone reçoit le contenu de ton écran, le son que joue ton mac et la liste des apps et fenêtres que tu utilises. tout va dans ton journal.
+
+macos.desktopshellmodel.withcomputersound = avec le son de l’ordinateur
+
+macos.desktopshellmodel.withcomputersoundandactivity = avec le son de l’ordinateur et l’activité
+
+macos.desktopshellmodel.yesterday = hier
+
+macos.desktopshellviews.addmore = ajouter plus
+
+macos.desktopshellviews.addmoresources = ajouter des sources
+
+macos.desktopshellviews.alreadyonhome = déjà sur l’accueil
+
+macos.desktopshellviews.close = fermer
+
+macos.desktopshellviews.home = ‹ accueil
+
+macos.desktopshellviews.home2 = accueil
+
+macos.desktopsource.goesalongwithit = l’accompagne
+
+macos.desktopsource.lasttakenin = dernière réception
+
+macos.desktopsource.leftout = exclu
+
+macos.desktopsource.microphones = microphones
+
+macos.desktopsource.sofar = jusqu’ici
+
+macos.desktopsource.thislistappliesto = cette liste s’applique aussi à l’activité
+
+macos.desktopsource.thislistappliesto2 = cette liste s’applique aussi à l’activité et aux navigateurs
+
+macos.desktopsource.thislistappliesto3 = cette liste s’applique aussi à l’écran et à l’activité
+
+macos.desktopstatuspane.allcaughtup = tout est à jour
+
+macos.desktopstatuspane.confirmthemark = confirmer la marque
+
+macos.desktopstatuspane.connectajournal = connecter un journal
+
+macos.desktopstatuspane.connecting = connexion en cours…
+
+macos.desktopstatuspane.connection = connexion
+
+macos.desktopstatuspane.everythingisinyour = tout est dans ton journal
+
+macos.desktopstatuspane.nothingwaitingtosync = rien en attente de synchronisation
+
+macos.desktopstatuspane.onthisdevice = sur cet appareil
+
+macos.desktopstatuspane.remove = retirer{ $slot0 }{ $value0 } ?
+
+macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn = cela supprime la copie sur cet appareil. ce que ton journal n’a pas reçu n’y arrivera pas.
+
+macos.desktopstatuspane.waitingtosync = en attente de synchronisation
+
+macos.desktopstatuspane.yourjournalcouldnttakeallofthis = ton journal n’a pas pu tout recevoir.
+
+macos.diagnostics.backlog = pending={ $count } · oldest_pending_folder_age_s={ $age } · preserved_failure_folders={ $preserved } (réception inconnue)
+
+macos.diagnostics.unavailable = indisponible
+
+macos.folders.accessoff = l’app solstone n’a pas accès à { $folder }.
+
+macos.folders.addfolder = ajouter un dossier
+
+macos.folders.alreadyadded = le dossier { $folder } a déjà été ajouté.
+
+macos.folders.backfillstatus = les journées anciennes passent après les plus récentes. suis la progression dans état, dans ton journal.
+
+macos.folders.bringin = { $count ->
+    [one] importer { $count } élément
+    [many] importer { $count } d’éléments
+   *[other] importer { $count } éléments
+}
+
+macos.folders.bringinolder = importer des fichiers plus anciens
+
+macos.folders.cantread = { $count ->
+    [one] impossible de lire { $count } fichier.
+    [many] impossible de lire { $count } de fichiers.
+   *[other] impossible de lire { $count } fichiers.
+}
+
+macos.folders.checkingfolder = vérification de ce dossier en cours…
+
+macos.folders.chooseatleastone = choisis au moins un type de fichier à importer.
+
+macos.folders.choosefolder = choisir un dossier
+
+macos.folders.cloud.confirmbody.icloud = activer cette option télécharge seulement les fichiers dont le contenu pourrait être reçu. ce qui correspond va dans ton journal, puis chaque copie téléchargée est supprimée de ce mac. tes fichiers restent dans iCloud, sans modification. les téléchargements attendent en mode économie d’énergie, en veille ou sur une connexion limitée ou en mode Faibles données.
+
+macos.folders.cloud.confirmbody.storage = activer cette option télécharge seulement les fichiers dont le contenu pourrait être reçu. ce qui correspond va dans ton journal. la copie téléchargée reste sur ce mac jusqu’à ce que ton app de stockage libère l’espace qu’elle occupe. tes fichiers restent dans le stockage cloud, sans modification. les téléchargements attendent en mode économie d’énergie, en veille ou sur une connexion limitée ou en mode Faibles données.
+
+macos.folders.cloud.confirmsize = environ { $size } à télécharger.
+
+macos.folders.cloud.confirmtitle.icloud = télécharger depuis iCloud ?
+
+macos.folders.cloud.confirmtitle.storage = télécharger depuis le stockage cloud ?
+
+macos.folders.cloud.downloading.icloud = { $count ->
+    [one] { $count } fichier à télécharger depuis iCloud.
+    [many] { $count } de fichiers à télécharger depuis iCloud.
+   *[other] { $count } fichiers à télécharger depuis iCloud.
+}
+
+macos.folders.cloud.downloading.storage = { $count ->
+    [one] { $count } fichier à télécharger depuis le stockage cloud.
+    [many] { $count } de fichiers à télécharger depuis le stockage cloud.
+   *[other] { $count } fichiers à télécharger depuis le stockage cloud.
+}
+
+macos.folders.cloud.heading.icloud = iCloud
+
+macos.folders.cloud.heading.storage = stockage cloud
+
+macos.folders.cloud.hold.lowpower = { $count ->
+    [one] { $count } fichier en attente de téléchargement. en pause tant que le mode économie d’énergie est actif.
+    [many] { $count } de fichiers en attente de téléchargement. en pause tant que le mode économie d’énergie est actif.
+   *[other] { $count } fichiers en attente de téléchargement. en pause tant que le mode économie d’énergie est actif.
+}
+
+macos.folders.cloud.hold.metered = { $count ->
+    [one] { $count } fichier en attente de téléchargement. en pause sur une connexion limitée ou en mode Faibles données.
+    [many] { $count } de fichiers en attente de téléchargement. en pause sur une connexion limitée ou en mode Faibles données.
+   *[other] { $count } fichiers en attente de téléchargement. en pause sur une connexion limitée ou en mode Faibles données.
+}
+
+macos.folders.cloud.hold.offline = { $count ->
+    [one] { $count } fichier en attente de téléchargement. en pause hors ligne.
+    [many] { $count } de fichiers en attente de téléchargement. en pause hors ligne.
+   *[other] { $count } fichiers en attente de téléchargement. en pause hors ligne.
+}
+
+macos.folders.cloud.hold.sleeping = { $count ->
+    [one] { $count } fichier en attente de téléchargement. en pause tant que ce mac est en veille.
+    [many] { $count } de fichiers en attente de téléchargement. en pause tant que ce mac est en veille.
+   *[other] { $count } fichiers en attente de téléchargement. en pause tant que ce mac est en veille.
+}
+
+macos.folders.cloud.offnote.icloud = le contenu des fichiers stockés uniquement dans iCloud ne peut pas être reçu avant que tu actives cette option ou que tu ouvres ces fichiers sur ce mac.
+
+macos.folders.cloud.offnote.storage = le contenu des fichiers stockés uniquement dans le stockage cloud ne peut pas être reçu avant que tu actives cette option ou que tu ouvres ces fichiers sur ce mac.
+
+macos.folders.cloud.onnote.icloud = seuls les fichiers dont le contenu pourrait être reçu sont téléchargés. ce qui correspond va dans ton journal, puis chaque copie téléchargée est supprimée de ce mac.
+
+macos.folders.cloud.onnote.storage = seuls les fichiers dont le contenu pourrait être reçu sont téléchargés. ce qui correspond va dans ton journal. la copie téléchargée reste sur ce mac jusqu’à ce que ton app de stockage libère l’espace qu’elle occupe.
+
+macos.folders.cloud.previewoff.icloud = { $count ->
+    [one] { $count } fichier de plus est uniquement dans iCloud ({ $size })
+    [many] { $count } de fichiers supplémentaires sont uniquement dans iCloud ({ $size })
+   *[other] { $count } fichiers de plus sont uniquement dans iCloud ({ $size })
+}
+
+macos.folders.cloud.previewoff.storage = { $count ->
+    [one] { $count } fichier de plus est uniquement dans le stockage cloud ({ $size })
+    [many] { $count } de fichiers supplémentaires sont uniquement dans le stockage cloud ({ $size })
+   *[other] { $count } fichiers de plus sont uniquement dans le stockage cloud ({ $size })
+}
+
+macos.folders.cloud.previewon.icloud = { $count ->
+    [one] { $count } de ces fichiers sera d’abord téléchargé depuis iCloud ({ $size })
+    [many] { $count } de ces fichiers seront d’abord téléchargés depuis iCloud ({ $size })
+   *[other] { $count } de ces fichiers seront d’abord téléchargés depuis iCloud ({ $size })
+}
+
+macos.folders.cloud.previewon.storage = { $count ->
+    [one] { $count } de ces fichiers sera d’abord téléchargé depuis le stockage cloud ({ $size })
+    [many] { $count } de ces fichiers seront d’abord téléchargés depuis le stockage cloud ({ $size })
+   *[other] { $count } de ces fichiers seront d’abord téléchargés depuis le stockage cloud ({ $size })
+}
+
+macos.folders.cloud.toggle.icloud = télécharger depuis iCloud
+
+macos.folders.cloud.toggle.storage = télécharger depuis le stockage cloud
+
+macos.folders.cloud.waitingoff.icloud = { $count ->
+    [one] { $count } fichier est uniquement dans iCloud. il ne peut pas encore être importé.
+    [many] { $count } de fichiers sont uniquement dans iCloud. ils ne peuvent pas encore être importés.
+   *[other] { $count } fichiers sont uniquement dans iCloud. ils ne peuvent pas encore être importés.
+}
+
+macos.folders.cloud.waitingoff.storage = { $count ->
+    [one] { $count } fichier est uniquement dans le stockage cloud. il ne peut pas encore être importé.
+    [many] { $count } de fichiers sont uniquement dans le stockage cloud. ils ne peuvent pas encore être importés.
+   *[other] { $count } fichiers sont uniquement dans le stockage cloud. ils ne peuvent pas encore être importés.
+}
+
+macos.folders.estdays = { $count ->
+    [one] { $count } jour
+    [many] { $count } de jours
+   *[other] { $count } jours
+}
+
+macos.folders.estgloss = les fichiers modifiés dans une même période de 5 minutes partagent un segment. importer uniquement les détails d’un fichier ne prend aucune unité de réflexion.
+
+macos.folders.estheading = travail estimé dans ton journal
+
+macos.folders.estoffline = l’estimation est indisponible tant que ton journal est hors ligne. tu peux quand même confirmer. les fichiers resteront en attente sur ce mac.
+
+macos.folders.estsegments = { $count ->
+    [one] ~{ $count } segment
+    [many] ~{ $count } de segments
+   *[other] ~{ $count } segments
+}
+
+macos.folders.estthoughts = { $count ->
+    [one] ~{ $count } unité de réflexion
+    [many] ~{ $count } d’unités de réflexion
+   *[other] ~{ $count } unités de réflexion
+}
+
+macos.folders.estunpaired = connecte un journal pour voir une estimation. tu peux quand même confirmer. les fichiers resteront en attente sur ce mac.
+
+macos.folders.estvalues = { $segments } · { $days } · { $thoughts }
+
+macos.folders.facetheading = facette (facultative)
+
+macos.folders.facethelpactive = les nouveaux segments de ce dossier vont dans { $facet }.
+
+macos.folders.facethelpnone = choisis une facette à ajouter aux segments de ce dossier.
+
+macos.folders.facethelpsetup = chaque segment de ce dossier va dans { $facet }.
+
+macos.folders.facetjournalupdate = mets à jour ton journal pour choisir une facette.
+
+macos.folders.facetnone = aucune
+
+macos.folders.facetoffline = les facettes sont indisponibles tant que ton journal est hors ligne.
+
+macos.folders.facetunpaired = connecte un journal pour choisir une facette.
+
+macos.folders.fallback = { $count ->
+    [one] impossible d’ajouter le contenu de { $count } fichier. seuls ses détails ont été reçus.
+    [many] impossible d’ajouter le contenu de { $count } de fichiers. seuls leurs détails ont été reçus.
+   *[other] impossible d’ajouter le contenu de { $count } fichiers. seuls leurs détails ont été reçus.
+}
+
+macos.folders.finishsetup = termine la configuration de { $folder }.
+
+macos.folders.icloudnote = les fichiers stockés uniquement dans iCloud ou une autre app de stockage cloud y restent, sauf si tu actives les téléchargements depuis le cloud pour ce dossier ou si tu les ouvres sur ce mac.
+
+macos.folders.intro = quand cette source est activée, l’app solstone reçoit les changements dans les dossiers que tu choisis et les ajoute à ton journal par segments de cinq minutes.
+
+macos.folders.journalupdate = en attente d’une mise à jour du journal. les changements restent en attente sur ce mac.
+
+macos.folders.kind.documents = documents
+
+macos.folders.kind.documents.desc = PDF et documents texte plus longs. les révisions sont reçues après une heure sans enregistrement.
+
+macos.folders.kind.notes = notes
+
+macos.folders.kind.notes.desc = notes en markdown et en texte. les changements sont reçus à mesure que tu les modifies.
+
+macos.folders.kind.other = autres fichiers (noms et détails uniquement)
+
+macos.folders.kind.other.desc = installeurs, fichiers audio, vidéos et autres fichiers. seuls leurs noms, leurs tailles et leurs détails sont reçus. leur contenu n’est jamais reçu.
+
+macos.folders.kind.photos = photos
+
+macos.folders.kind.photos.desc = photos et autres images.
+
+macos.folders.kind.screenshots = captures d’écran
+
+macos.folders.kind.screenshots.desc = captures d’écran enregistrées dans ce dossier.
+
+macos.folders.kind.transcripts = transcriptions
+
+macos.folders.kind.transcripts.desc = sous-titres et transcriptions enregistrées.
+
+macos.folders.kindsgoingforward = les changements de types de fichiers s’appliquent aux prochains ajouts. ce qui est déjà dans ton journal y reste.
+
+macos.folders.label = dossiers
+
+macos.folders.many = { $count ->
+    [one] { $count } dossier
+    [many] { $count } de dossiers
+   *[other] { $count } dossiers
+}
+
+macos.folders.missing = le dossier { $folder } n’est plus sur ce mac.
+
+macos.folders.needattentionmany = { $count ->
+    [one] { $count } dossier à vérifier
+    [many] { $count } de dossiers à vérifier
+   *[other] { $count } dossiers à vérifier
+}
+
+macos.folders.norepeat = les éléments déjà dans ton journal ne sont pas importés de nouveau.
+
+macos.folders.nothinguntilconfirm = rien de ce dossier n’est reçu avant ta confirmation.
+
+macos.folders.off = ce dossier est désactivé. ce qui est déjà dans ton journal y reste.
+
+macos.folders.oneintro = quand cette source est activée, l’app solstone reçoit les changements du dossier { $folder } et les ajoute à ton journal par segments de cinq minutes.
+
+macos.folders.openfolder = ouvrir { $folder }
+
+macos.folders.otheroff = seuls les fichiers des types que tu choisis vont dans ton journal. si l’un de ces fichiers est trop volumineux ou illisible, seuls son nom et ses détails y vont.
+
+macos.folders.otheron = pour les fichiers hors des types que tu choisis, y compris les types non reconnus, seuls les noms et les détails vont dans ton journal. pour les types choisis, il en va de même si un fichier est trop volumineux ou illisible.
+
+macos.folders.overlapbody = les fichiers présents aux deux emplacements peuvent arriver deux fois dans ton journal. tu peux choisir un autre dossier ou utiliser celui-ci quand même.
+
+macos.folders.overlapchoose = choisir un autre dossier
+
+macos.folders.overlapfact = chevauche { $other }.
+
+macos.folders.overlapfolder = ton dossier { $name }
+
+macos.folders.overlapheading = ce dossier chevauche { $other }.
+
+macos.folders.overlapobsidian = ton coffre Obsidian ({ $name })
+
+macos.folders.overlapoverride = utiliser ce dossier quand même
+
+macos.folders.overlapscreenshots = ton dossier de captures d’écran ({ $name })
+
+macos.folders.pageprogress = { $done } éléments sur { $total } dans ton journal
+
+macos.folders.pausedfolder = tu as mis en pause la synchronisation de ce dossier. les changements restent sur ce mac jusqu’à ce que tu reprennes.
+
+macos.folders.pausedmac = les changements restent en attente sur ce mac.
+
+macos.folders.preview = aperçu
+
+macos.folders.previewboth = { $content } · { $meta }
+
+macos.folders.previewcontentonly = { $count ->
+    [one] { $count } fichier avec son contenu ({ $size })
+    [many] { $count } de fichiers avec leur contenu ({ $size })
+   *[other] { $count } fichiers avec leur contenu ({ $size })
+}
+
+macos.folders.previewcount = { $count ->
+    [one] { $count } élément
+    [many] { $count } d’éléments
+   *[other] { $count } éléments
+}
+
+macos.folders.previewfailed = impossible de lire ce dossier pour compter son contenu.
+
+macos.folders.previewmetaonly = { $count ->
+    [one] { $count } autre fichier (détails uniquement)
+    [many] { $count } d’autres fichiers (détails uniquement)
+   *[other] { $count } autres fichiers (détails uniquement)
+}
+
+macos.folders.previewspan = { $count ->
+    [one] { $count } élément · du { $start } au { $end }
+    [many] { $count } d’éléments · du { $start } au { $end }
+   *[other] { $count } éléments · du { $start } au { $end }
+}
+
+macos.folders.previewzero = 0 élément existant sélectionné
+
+macos.folders.refused = l’app solstone ne peut pas ouvrir ce dossier. choisis-en un autre.
+
+macos.folders.refusedstorage = cette app de stockage ne laisse pas l’app solstone ouvrir ce dossier. choisis un dossier sur ce mac.
+
+macos.folders.remove = retirer le dossier
+
+macos.folders.removebody = rien de nouveau dans ce dossier n’ira dans ton journal. ce qui est déjà dans ton journal y reste et rien ne change dans { $folder }.
+
+macos.folders.removeheading = retirer { $folder } de l’app solstone ?
+
+macos.folders.scopenote = inclut les sous-dossiers. les téléchargements inachevés restent en attente jusqu’à la fin. les fichiers masqués sont ignorés.
+
+macos.folders.split = { $on } activés · { $paused } en pause
+
+macos.folders.stays = ce qui est déjà dans ton journal y reste si tu supprimes un fichier du dossier, si tu mets cette source en pause ou si tu la désactives.
+
+macos.folders.tileprogress = { $folder } · { $done } sur { $total } dans ton journal
+
+macos.folders.two = { $first }, { $second }
+
+macos.folders.unpaired = les changements restent en attente sur ce mac jusqu’à ce que tu connectes un journal.
+
+macos.folders.unreadable = impossible de lire { $folder }.
+
+macos.folders.waiting = { $count } en attente de synchronisation
+
+macos.folders.waitingfolder = { $folder } · { $count } en attente de synchronisation
+
+macos.folders.whatcomesin = ce qui entre dans ton journal
+
+macos.importlogic.yourjournalcouldntacceptthis = ton journal n’a pas pu accepter cet élément.
+
+macos.info.cfbundledisplayname = solstone
+
+macos.info.cfbundlename = solstone
+
+macos.info.nshumanreadablecopyright.mark = © 2026 { $company }. tous droits réservés.
+
+macos.info.nslocalnetworkusagedescription = l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal.
+
+macos.info.nsmicrophoneusagedescription = l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal.
+
+macos.info.nsscreencaptureusagedescription = l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal.
+
+macos.info.nssystemaudiorecordingusagedescription = l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal.
+
+macos.journalimporthost.allfiles = tous les fichiers
+
+macos.journalimporthost.filetypefilter = types de fichiers
+
+macos.journallocalhttpclient.noanswer = pas de réponse :{ $slot0 }{ $value0 }
+
+macos.journallocalhttpclient.status = état{ $slot0 }{ $value0 } :{ $slot1 }{ $value1 }
+
+macos.journallocalhttpclient.theanswerheldno = la réponse ne contenait aucun lien utilisable
+
+macos.journalmarkgeneric.mark = marque
+
+macos.journalmarkgeneric.not = non
+
+macos.journalmarkgeneric.presented = présentée
+
+macos.journalmarkgeneric.unavailable = indisponible
+
+macos.journalmarkgeneric.your = ton
+
+macos.journalmarkgeneric.yourjournalmarknotreadyet = ton journal, marque pas encore lue
+
+macos.journalmarkgeneric.yourjournalnotsetupyet = ton journal, pas encore configuré
+
+macos.journalmarkgeneric.yourjournalsmarkunavailablerightnow = la marque de ton journal, indisponible pour l’instant
+
+macos.journalupdatedestinationview.openingjournal = ouverture du journal en cours…
+
+macos.journalupdatedestinationview.openjournalapp = ouvrir l’app journal
+
+macos.list.andpair = { $first } et { $last }
+
+macos.list.orpair = { $first } ou { $last }
+
+macos.localaccess.noreason = aucune raison indiquée
+
+macos.logs.previewsubset = affichage des { $shown } entrées les plus récentes sur { $total }. l’enregistrement les conserve toutes.
+
+macos.menu.quitsolstone = quitter solstone
+
+macos.menu.yourjournalneedsanewlink = ton journal a besoin d’un nouveau lien →
+
+macos.migration.checkingforthejournalapp = recherche de l’app journal en cours
+
+macos.migration.checkingthejournalapp = vérification de l’app journal en cours
+
+macos.migration.checkingthesavedjournalkey = vérification de la clé de journal enregistrée en cours
+
+macos.migration.couldntfindapplicationssolstonedidnot = impossible de trouver /Applications. solstone n’a pas modifié le lien avec ton journal.
+
+macos.migration.gettingjournalready = préparation du journal en cours
+
+macos.migration.gettingthejournalapp = récupération de l’app journal en cours
+
+macos.migration.installingthejournalapp = installation de l’app journal en cours
+
+macos.migration.journaldidntfinishsetupintime = journal n’a pas terminé la configuration à temps. solstone n’a pas modifié le lien avec ton journal.
+
+macos.migration.journalhandoffcouldntfinishsolstonedid = le transfert du journal n’a pas pu se terminer. solstone n’a pas modifié le lien avec ton journal.
+
+macos.migration.journalhandoffstoppedsolstonedidnotchange = le transfert du journal s’est arrêté. solstone n’a pas modifié le lien avec ton journal.
+
+macos.migration.journalisstillopenquitjournaland = journal est encore ouvert. quitte journal et réessaie.
+
+macos.migration.linkingsolstonetothejournalapp = association de solstone à l’app journal en cours
+
+macos.migration.openingjournal = ouverture du journal en cours
+
+macos.migration.preparingyourjournal = préparation de ton journal en cours
+
+macos.migration.readytomoveyourjournalintoits = prêt à déplacer ton journal dans sa propre app
+
+macos.migration.sendingkeptsegmentstoyourjournal = envoi des segments conservés vers ton journal
+
+macos.migration.solstonecouldntfindyourjournalfolder = solstone n’a pas trouvé le dossier de ton journal. ouvre les paramètres et choisis de nouveau ton journal.
+
+macos.migration.thejournalappisntavailableyet = l’app journal n’est pas encore disponible. solstone garde tout en sécurité sur ce mac
+
+macos.migration.thisjournaldidntacceptsolstones = ce journal n’a pas accepté la clé enregistrée de solstone. solstone n’a pas modifié ton association.
+
+macos.migration.waitingforjournaltofinishsetup = en attente de la fin de la configuration de journal
+
+macos.migration.yourjournalappisready = ton app journal est prête
+
+macos.pairingcoordinator.couldntreachyourjournalatmakesureitsrunningth = impossible d’accéder à ton journal à l’adresse{ $slot0 }{ $value0 }. vérifie que ton journal est en cours d’exécution, puis réessaie.
+
+macos.pairingcoordinator.couldntreachyourjournalmakesureitsrunningthen = impossible d’accéder à ton journal. vérifie qu’il est en cours d’exécution, puis réessaie.
+
+macos.pairingcoordinator.localnetworkaccessisoff = l’accès au réseau local est désactivé pour l’app solstone. elle n’a donc pas pu accéder à ton journal. active solstone dans Réglages Système › Confidentialité et sécurité › Réseau local, puis réessaie.
+
+macos.pairingcoordinator.losttheconnectiontoyourjournalbeforeitanswere = la connexion à ton journal a été perdue avant sa réponse. réessaie.
+
+macos.pairingcoordinator.pairingcouldntreachyourjournalcheckyourconnec = impossible d’accéder à ton journal pour l’associer. vérifie ta connexion et réessaie.
+
+macos.pairingcoordinator.pairingcouldntstartonthismactryagain = l’association n’a pas pu démarrer sur ce mac. réessaie.
+
+macos.pairingcoordinator.pairinglinkaddresstypeisunsupported = type d’adresse du lien d’association non pris en charge :{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkcontainsaninvalidcharacter = le lien d’association contient un caractère invalide :{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkcontainsinvalidencodeddata = le lien d’association contient des données encodées invalides
+
+macos.pairingcoordinator.pairinglinkdatalengthisinvalidbytes = longueur des données du lien d’association invalide :{ $slot0 }{ $value0 }{ $slot1 }o
+
+macos.pairingcoordinator.pairinglinkfingerprinttypeisunsupported = type d’empreinte du lien d’association non pris en charge :{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkismissingitscode = le code du lien d’association manque
+
+macos.pairingcoordinator.pairinglinkmustusegosolstoneapp = le lien d’association doit utiliser go.solstone.app
+
+macos.pairingcoordinator.pairinglinkmustusegosolstoneappgot = le lien d’association doit utiliser go.solstone.app. valeur reçue :{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkmustusehttps = le lien d’association doit utiliser https
+
+macos.pairingcoordinator.pairinglinkmustusehttpsgot = le lien d’association doit utiliser https. valeur reçue :{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkpathmustbepgot = le chemin du lien d’association doit être /p. chemin reçu :{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.pairinglinkrelayoriginisinvalid = l’origine du relais du lien d’association est invalide
+
+macos.pairingcoordinator.pairinglinkversionisunsupported = version du lien d’association non prise en charge :{ $slot0 }{ $value0 }
+
+macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = ce lien correspond à un autre journal. récupère un nouveau lien dans le journal voulu.
+
+macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = cette fenêtre d’association s’est fermée ou a expiré. récupère un nouveau lien dans l’app réseau de ton journal et réessaie.
+
+macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = ton journal n’a pas accepté ce lien d’association. récupère un nouveau lien dans son app réseau et réessaie.
+
+macos.pause.deckhours = { $count ->
+    [one] en pause, encore { $count } heure
+    [many] en pause, encore { $count } d’heures
+   *[other] en pause, encore { $count } heures
+}
+
+macos.pause.deckhoursminutes = { $count ->
+    [one] en pause, encore { $count } heure { $minutes } min
+    [many] en pause, encore { $count } d’heures et { $minutes } min
+   *[other] en pause, encore { $count } heures { $minutes } min
+}
+
+macos.pause.menuhours = en pause, encore { $hours } h
+
+macos.pause.menuhoursminutes = en pause, encore { $hours } h { $minutes } min
+
+macos.pause.menuminutes = en pause, encore { $minutes } min
+
+macos.pause.menuseconds = en pause, encore { $seconds } s
+
+macos.pausemanager.hrs = { $value0 }{ $slot0 }h
+
+macos.pausemanager.hrsmins = { $value0 }{ $slot0 }h{ $slot1 }{ $value1 }{ $slot2 }min
+
+macos.pausemanager.mins.plural = { $count ->
+    [one] { $count } min
+    [many] { $count } min
+   *[other] { $count } min
+}
+
+macos.pausemanager.n1hr = 1 h
+
+macos.pausemanager.secs = { $value0 }{ $slot0 }s
+
+macos.screenshot.accesstoyourfolder = l’app solstone n’a pas accès à ton dossier { $name }.
+
+macos.screenshot.allofit = tout
+
+macos.screenshot.allow = autoriser
+
+macos.screenshot.ascreenshotalreadyin = une capture d’écran déjà dans ton journal y reste si tu la supprimes du dossier.
+
+macos.screenshot.ascreenshotcopiedto = une capture d’écran copiée dans le presse-papiers n’est pas enregistrée et n’est donc pas reçue.
+
+macos.screenshot.checking = vérification en cours…
+
+macos.screenshot.chooseafolder = choisir un dossier…
+
+macos.screenshot.choosehowfarback = choisis jusqu’où remonter, puis importe les captures.
+
+macos.screenshot.couldntcountyour = impossible de compter tes captures d’écran.
+
+macos.screenshot.folder = dossier
+
+macos.screenshot.from = depuis { $line }
+
+macos.screenshot.frombeforetoday = d’avant aujourd’hui
+
+macos.screenshot.lastchecked = dernière vérification
+
+macos.screenshot.moreaboutthis = en savoir plus
+
+macos.screenshot.nothingfrombeforetoday = rien d’avant aujourd’hui
+
+macos.screenshot.ofinyourjournal = { $done } sur { $total } dans ton journal
+
+macos.screenshot.ofscreenshotsinyour = { $done } captures d’écran sur { $total } dans ton journal
+
+macos.screenshot.onlywhatthesolstone = l’app solstone reçoit uniquement les fichiers qu’elle reconnaît comme des captures d’écran.
+
+macos.screenshot.opensystemsettings = ouvrir Réglages Système
+
+macos.screenshot.otherfilesinstay = les autres fichiers dans { $name } restent où ils sont.
+
+macos.screenshot.otherfilesonyour = les autres fichiers sur { $name } restent où ils sont.
+
+macos.screenshot.screenshots2 = captures d’écran
+
+macos.screenshot.screenshotsalreadyinyour = les captures d’écran déjà dans ton journal ne sont pas importées de nouveau.
+
+macos.screenshot.screenshotsnowsaveto = les captures d’écran sont désormais enregistrées dans { $name }. l’app solstone doit avoir accès à ce dossier.
+
+macos.screenshot.screenshotsonthismac = sur ce mac, les captures d’écran sont enregistrées dans ton dossier { $name }. l’app solstone doit avoir accès à ce dossier.
+
+macos.screenshot.screenshotsyoutakewhile = l’app ne reçoit pas les captures d’écran que tu prends pendant la pause.
+
+macos.screenshot.startfromtoday = commencer à partir d’aujourd’hui
+
+macos.screenshot.thelast30days = les 30 derniers jours
+
+macos.screenshot.thelast6months = les 6 derniers mois
+
+macos.screenshot.thelastyear = les 12 derniers mois
+
+macos.screenshot.waitingforajournal = en attente d’une mise à jour du journal. tes captures d’écran restent sur ce mac.
+
+macos.screenshot.waitingtogoto = en attente d’envoi vers ton journal
+
+macos.screenshot.whatsalreadyin = ce qui est déjà dans ton journal y reste si tu mets cette source en pause ou la désactives.
+
+macos.screenshot.whilethisison = quand cette source est activée, l’app solstone reçoit les captures d’écran que tu prends sur ce mac. ton journal garde chacune à la minute où tu l’as prise.
+
+macos.screenshot.youllseehow = tu verras le nombre de captures d’écran avant que l’app n’en reçoive.
+
+macos.screenshotcopy.screenshots.plural = { $count ->
+    [one] { $display } capture d’écran
+    [many] { $display } de captures d’écran
+   *[other] { $display } captures d’écran
+}
+
+macos.screenshots.bringin = { $count ->
+    [one] importer { $count } capture d’écran
+    [many] importer { $count } de captures d’écran
+   *[other] importer { $count } captures d’écran
+}
+
+macos.screenshots.cannotbring = { $count ->
+    [one] { $count } capture d’écran ne peut pas être importée et reste dans le dossier.
+    [many] { $count } de captures d’écran ne peuvent pas être importées et restent dans le dossier.
+   *[other] { $count } captures d’écran ne peuvent pas être importées et restent dans le dossier.
+}
+
+macos.screenshots.cannotread = { $count ->
+    [one] impossible de lire { $count } capture d’écran.
+    [many] impossible de lire { $count } de captures d’écran.
+   *[other] impossible de lire { $count } captures d’écran.
+}
+
+macos.settings.activity = activité
+
+macos.settings.activityfollowsyourexclusionsitcontinueswhile = l’activité respecte tes exclusions. elle continue alors que l’écran et le son s’interrompent pour les vidéos protégées. un titre n’indique pas que tu as regardé ou lu le contenu.
+
+macos.settings.address = adresse
+
+macos.settings.addressesincludethesiteandpathwithout = les adresses comprennent le site et le chemin, sans paramètres de requête ni fragments.
+
+macos.settings.advanced = avancé
+
+macos.settings.agentinstructions = instructions pour les agents
+
+macos.settings.alreadyallowedreopensolstone = déjà autorisé ? rouvre solstone
+
+macos.settings.alreadypaired = déjà associé ✓
+
+macos.settings.alsochecksafarichromeedgeandbrave = vérifier aussi Safari, Chrome, Edge et Brave
+
+macos.settings.audioprocessing = traitement audio
+
+macos.settings.bankcom = bank.com
+
+macos.settings.boostmicrophoneinputlevelchangestakeeffect = augmente le niveau d’entrée du microphone. les changements prennent effet immédiatement.
+
+macos.settings.browseraddresses = adresses du navigateur
+
+macos.settings.browseraddressesareunavailable = adresses du navigateur indisponibles
+
+macos.settings.checkedonfirefox157settoenglish = vérifié sur Firefox 157 réglé en anglais. une mise à jour du navigateur ou une autre langue peut modifier un titre. une fenêtre privée peut alors parvenir à ton journal. une page web peut terminer son titre comme Firefox le fait pour une fenêtre privée. la fenêtre Firefox ordinaire qui affiche cette page est alors exclue elle aussi. Safari, Chrome, Edge et Brave n’indiquent pas le mode privé dans ce titre. l’option ci-dessous les vérifie autrement. les autres navigateurs ne sont pas vérifiés et leurs fenêtres privées parviennent à ton journal. pour exclure toutes les fenêtres d’un navigateur, ajoute-le aux apps exclues ci-dessus.
+
+macos.settings.chooseanopenapp = choisir une app ouverte…
+
+macos.settings.connect = connecter
+
+macos.settings.currentlyopenapps = apps ouvertes
+
+macos.settings.currentlyusing = utilisé actuellement
+
+macos.settings.debug = débogage
+
+macos.settings.details = détails
+
+macos.settings.disconnect = déconnecter
+
+macos.settings.disconnected = déconnecté
+
+macos.settings.disconnectthismacfromyourjournalkeeps = déconnecter ce mac de { $value } ? ton journal garde tout. tu peux refaire l’association à tout moment.
+
+macos.settings.foundyourjournalonthismac = ton journal a été trouvé sur ce mac
+
+macos.settings.gain = gain
+
+macos.settings.general = général
+
+macos.settings.grantaccesstoseeopenapps = autoriser l’accès aux apps ouvertes
+
+macos.settings.hidewindowswhosetitlecontainsthesekeywords = masquer les fenêtres dont le titre contient ces mots-clés.
+
+macos.settings.httpslinksolstoneapp = { $url }
+
+macos.settings.iconstates = états de l’icône
+
+macos.settings.ifitconnectsagainitcomesback = s’il se reconnecte, il retrouve son réglage par défaut. pour qu’il reste désactivé, désactive-le au lieu de le retirer.
+
+macos.settings.ifsolstoneisoninsystemsettings = si solstone est activée dans Réglages Système et que la rouvrir ne suffit pas, retire-la de la liste avec le bouton moins, puis désactive et réactive cette option.
+
+macos.settings.keepactivityonwhilepaused = garder l’activité activée pendant la pause
+
+macos.settings.keepconfirmedsegmentsfordebugging = conserver les segments confirmés pour le débogage
+
+macos.settings.keepprivatewindowsoutofyourjournal = exclure les fenêtres privées de ton journal : Firefox réglé en anglais
+
+macos.settings.keepssolstonerunninglocallybutstopssending = garde solstone en fonctionnement local, mais interrompt les envois à ton journal
+
+macos.settings.keptonthismac = conservé sur ce mac
+
+macos.settings.key = clé
+
+macos.settings.leaveout = exclure
+
+macos.settings.localaddressnameportorhttps = adresse locale, name:port ou https://...
+
+macos.settings.lookingforyourjournalonthismac = recherche de ton journal sur ce mac en cours
+
+macos.settings.macosisblockingtheseyoucanturn = macOS bloque ces éléments. tu peux les réactiver à tout moment.
+
+macos.settings.mb = { $used } Mo
+
+macos.settings.mb2 = { $storageusedmb } Mo
+
+macos.settings.microphonegain = gain du microphone
+
+macos.settings.microphonepriority = priorité du microphone
+
+macos.settings.mubi = mubi
+
+macos.settings.n1minutesegments = segments d’une minute
+
+macos.settings.needahandreach = besoin d’aide ? contacte-nous. on est là pour t’aider.
+
+macos.settings.noappsexcluded = aucune app exclue
+
+macos.settings.nopatternsadded = aucun motif ajouté
+
+macos.settings.notconfigured = non configuré
+
+macos.settings.nothingavailablerightnow = rien de disponible pour l’instant
+
+macos.settings.nothingmovedyourjournalwasalwayshere = rien n’a bougé. ton journal a toujours été ici. tu le reconnais à sa marque.
+
+macos.settings.notifications = notifications
+
+macos.settings.notificationsareturnedoffforsolstone = les notifications sont désactivées pour solstone
+
+macos.settings.nowebsitesleftout = aucun site web exclu
+
+macos.settings.onsolstonecanreadthesebrowserswindow = activé : solstone peut lire le titre des fenêtres de ces navigateurs. leurs fenêtres privées sont donc exclues de ton journal.
+
+macos.settings.openinfinder = ouvrir dans le Finder
+
+macos.settings.opennotificationsettings = ouvrir les réglages des notifications
+
+macos.settings.opensystemsettings = ouvrir Réglages Système
+
+macos.settings.paired = associé ✓
+
+macos.settings.pairing = association
+
+macos.settings.pairinglink = lien d’association
+
+macos.settings.pairtoajournalonanotherdevice = associer à un journal sur un autre appareil
+
+macos.settings.pairtoanotherjournal = associer à un autre journal
+
+macos.settings.pastekeyfromyourjournal = colle la clé de ton journal
+
+macos.settings.pausesync = mettre la synchronisation en pause
+
+macos.settings.preservedsegments = segments conservés
+
+macos.settings.privatebrowsing = navigation privée
+
+macos.settings.protectedvideo = vidéo protégée
+
+macos.settings.readsthewindowtitleandmatchesprivate = lit le titre des fenêtres et repère les fenêtres privées de Firefox réglé en anglais. Safari, Chrome, Edge et Brave n’indiquent pas le mode privé dans ce titre. l’option ci-dessous les vérifie autrement. les autres navigateurs ne sont pas vérifiés et leurs fenêtres privées parviennent à ton journal. pour exclure toutes les fenêtres d’un navigateur, ajoute-le aux apps exclues.
+
+macos.settings.recheckalldaysincludingpreviouslysynced = revérifier tous les jours, même ceux déjà synchronisés
+
+macos.settings.redditfacebooketc = reddit, facebook, etc.
+
+macos.settings.removeapp = retirer l’app
+
+macos.settings.removepattern = retirer le motif
+
+macos.settings.resyncall = tout resynchroniser
+
+macos.settings.safari = Safari
+
+macos.settings.segmentsarekeptonthismacuntil = les segments restent sur ce mac jusqu’à ce que ton journal soit de nouveau joignable
+
+macos.settings.setupguidesolstoneappinstall = guide de configuration : solstone.app/install
+
+macos.settings.setupthepaidplan = configurer l’abonnement payant ↗
+
+macos.settings.silencesbackgroundmusicwhennobodystalking = coupe la musique de fond quand personne ne parle
+
+macos.settings.stopleavingout = ne plus exclure
+
+macos.settings.storagefolder = dossier de stockage
+
+macos.settings.storagesettings = paramètres de stockage →
+
+macos.settings.strongerboostcanpickupmorebackground = un gain plus élevé peut amplifier le bruit de fond dans une pièce calme.
+
+macos.settings.supportsolstoneapp = support@solstone.app
+
+macos.settings.switch = basculer
+
+macos.settings.switched = basculement effectué ✓
+
+macos.settings.sync = synchronisation
+
+macos.settings.systemsettings = Réglages Système
+
+macos.settings.systemsettingsnotificationssolstone = Réglages Système → Notifications → solstone
+
+macos.settings.testconnection = tester la connexion
+
+macos.settings.theirprivatewindowsreachyourjournal = leurs fenêtres privées parviennent à ton journal.
+
+macos.settings.thisissolstoneformacosthesolstone = voici solstone pour macos.{ $ws }l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal.{ $ws }installation : { $value }{ $ws }fichiers : { $path }{ $ws }logs : { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }adresse de ton journal : { $value3 }{ $ws2 }si la réception est arrêtée, vérifie paramètres → autorisations.{ $ws }si la synchronisation est arrêtée, vérifie paramètres → journal.{ $ws }source : { $url }
+
+macos.settings.thislinkisforadifferentjournal = ce lien correspond à un autre journal. basculer vers ce journal ?
+
+macos.settings.thisreadsthewindowtitleandkeeps = lit le titre des fenêtres et exclut les fenêtres privées de Firefox de ton journal. toute nouvelle fenêtre Firefox est exclue de ton journal le temps de la vérification.
+
+macos.settings.titlepatterns = motifs de titre
+
+macos.settings.turnonbanners = activer les bannières
+
+macos.settings.unsyncedsegmentsareneverdeleted = les segments non synchronisés ne sont jamais supprimés.
+
+macos.settings.use1minutesegmentsinsteadof5 = utiliser des segments d’une minute au lieu de cinq pour les tests
+
+macos.settings.viewstatus = voir l’état →
+
+macos.settings.wantsolstonesnotestoshowup = tu veux recevoir les notifications de solstone avec une bannière et un son ?
+
+macos.settings.websitesyouleaveout = sites web que tu exclus
+
+macos.settings.whenonsegmentsyourjournalhasconfirmed = quand cette option est activée, les segments confirmés par ton journal sont déplacés dans un dossier séparé sur ce mac au lieu d’être supprimés. ils s’accumulent jusqu’à ce que tu les supprimes toi-même.
+
+macos.settings.where = où
+
+macos.settings.windowsfromtheseappsarealwaysexcluded = les fenêtres de ces apps sont toujours exclues.
+
+macos.settings.windowtitlesareunavailable = titres des fenêtres indisponibles
+
+macos.settings.workingwithacodingagenthandit = tu travailles avec un agent de code ? donne-lui ce contexte.
+
+macos.settings.x = { $value }×
+
+macos.settings.youcanrevieworrevoketheseanytime = tu peux les vérifier ou les révoquer à tout moment dans
+
+macos.settings.yourjournalisgettingitsownapp = ton journal va avoir sa propre app
+
+macos.settings.yourmemoriesaresentonlytoyour = tes souvenirs sont envoyés uniquement au journal que tu as configuré. rien d’autre ne part, et rien ne va ailleurs.
+
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = l’activité continue pendant la pause et quand l’écran et le son de l’ordinateur sont désactivés.
+
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = ajoute à ton journal les noms des apps, les titres des fenêtres et les durées d’activité ou d’inactivité, ainsi que les adresses du navigateur si tu autorises{ $slot0 }{ $value0 }. cette source démarre et s’interrompt avec l’écran et le son de l’ordinateur.
+
+macos.settingsview.allowforactivity = autoriser{ $slot0 }{ $value0 }{ $slot1 }pour l’activité
+
+macos.settingsview.appname = nom de l’app
+
+macos.settingsview.atypednameworksonlywhenitmatchestheappsnameex = le nom saisi doit correspondre exactement au nom de l’app affiché dans les apps ouvertes.
+
+macos.settingsview.calculating = calcul en cours
+
+macos.settingsview.checkedonsafari27chrome154edge154andbrave196s = vérifié sur Safari 27, Chrome 154, Edge 154 et Brave 1.96 réglés en anglais. une mise à jour ou une autre langue peut modifier un titre. une fenêtre privée peut alors parvenir à ton journal. une nouvelle fenêtre de ces navigateurs est exclue de ton journal le temps de la vérification. désactiver cette option arrête la lecture des titres. pour retirer aussi l’accès, désactive solstone dans Réglages Système, sous Confidentialité et sécurité, dans{ $slot0 }{ $value0 }.
+
+macos.settingsview.disablemicrophone = désactiver le microphone
+
+macos.settingsview.pausescreenandaudiowhileprotectedvideoisonscr = mettre l’écran et le son en pause quand une vidéo protégée est affichée
+
+macos.settingsview.pausesscreenandaudiowhilesupportedstreamingvi = met l’écran et le son en pause quand des apps ou sites de streaming vidéo pris en charge sont visibles, pour éviter que la vidéo ne devienne noire. une brève note indiquant le service et le titre de la fenêtre va dans ton journal.
+
+macos.settingsview.silencemusicincomputersound = couper la musique dans le son de l’ordinateur
+
+macos.settingsview.silencesportionsofcomputersoundwheremusicisde = coupe les passages du son de l’ordinateur où de la musique est détectée sans parole.
+
+macos.settingsview.thisneedssolstoneusesittoreadthewindowtitlest = cette option requiert{ $slot0 }{ $value0 }. solstone s’en sert pour lire les titres de fenêtres que ces navigateurs fournissent aux outils d’accessibilité et vérifier que l’accès fonctionne. l’autoriser permet aussi à l’activité d’ajouter les adresses du navigateur à ton journal, sauf si tu désactives cette possibilité dans activité. activer cette option déclenche la demande d’autorisation.
+
+macos.settingsview.turningthisonasksforsolstoneusesittoreadthese = activer cette option demande{ $slot0 }{ $value0 }. solstone s’en sert pour lire les titres des fenêtres de ces navigateurs et vérifier que l’accès fonctionne. l’autoriser permet aussi à l’activité d’ajouter les adresses du navigateur à ton journal, sauf si tu désactives cette possibilité dans activité.
+
+macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks = en attente de l’autorisation suivante :{ $slot0 }{ $value0 }. autorise solstone dans Réglages Système. le mot de passe de ton mac est demandé. jusque-là, les fenêtres privées de Safari, Chrome, Edge et Brave parviennent à ton journal.
+
+macos.setup.downloadfailed = échec du téléchargement.
+
+macos.setup.downloadprogressisntavailable = l’avancement du téléchargement est indisponible.
+
+macos.setup.localthinking = réflexion locale
+
+macos.setup.n15minutes = 15 minutes
+
+macos.setup.n1hour = 1 h
+
+macos.setup.n30minutes = 30 minutes
+
+macos.setup.notstarted = non démarré
+
+macos.setup.of = { $done } sur { $totalstr }
+
+macos.setup.orpairtoajournalonanother = ou associe l’app à un journal sur un autre appareil
+
+macos.setup.pairinglinkplaceholder = colle le lien d’association
+
+macos.setup.speechrecognition = reconnaissance vocale
+
+macos.setup.thesolstoneappisalreadyconnectedto = l’app solstone est déjà connectée à un journal.
+
+macos.setup.thesolstoneappisalreadyfinishinganother = l’app solstone termine déjà une autre configuration.
+
+macos.setup.untiliresume = jusqu’à ce que je reprenne
+
+macos.setupdownloadfooter.cancelled = annulé
+
+macos.setupdownloadfooter.downloading = téléchargement en cours…
+
+macos.setupdownloadfooter.ready = prêt
+
+macos.setupdownloadpresentation.cancelled = annulé
+
+macos.setupscreenframe.screen = écran
+
+macos.shared.sa12 = { $count ->
+    [one] depuis { $count } autre appareil
+    [many] depuis { $count } d’autres appareils
+   *[other] depuis { $count } autres appareils
+}
+
+macos.shared.sa3 = { $device } · { $state } · { $relative }
+
+macos.shared.sa3state = { $device } · { $state }
+
+macos.shared.sa3time = { $device } · { $relative }
+
+macos.shared.sa4 = { $detail } · { $state } · { $relative }
+
+macos.shared.sa4state = { $detail } · { $state }
+
+macos.shared.sa4statetime = { $state } · { $relative }
+
+macos.shared.sa4time = { $detail } · { $relative }
+
+macos.shared.sa5 = aussi sur
+
+macos.shortcut.key = Touche { $code }
+
+macos.shortcut.space = Espace
+
+macos.solstonecaptureapp.settings = paramètres…
+
+macos.solstonelogsubsystem.anotherpartofsolstone = une autre partie de solstone
+
+macos.solstonelogsubsystem.thehelperthatkeepsthemrunning = l’assistant qui les maintient en fonctionnement
+
+macos.solstonelogsubsystem.theprivatenetwork = le réseau privé
+
+macos.source.hours = { $count ->
+    [one] { $display } heure
+    [many] { $display } d’heures
+   *[other] { $display } heures
+}
+
+macos.sources.statuson = activé · { $sources }
+
+macos.sources.statuspaused = en pause · { $sources }
+
+macos.status.deliveredempty = dernier ajout à ton journal { $relative } · rien en attente
+
+macos.status.deliveredwaiting = dernier ajout à ton journal { $relative } · { $waiting } en attente
+
+macos.status.footerattention = { $count ->
+    [one] tout reste sur ce mac · autorisations à vérifier · { $count } microphone
+    [many] tout reste sur ce mac · autorisations à vérifier · { $count } de microphones
+   *[other] tout reste sur ce mac · autorisations à vérifier · { $count } microphones
+}
+
+macos.status.footergranted = { $count ->
+    [one] tout reste sur ce mac · autorisations accordées · { $count } microphone
+    [many] tout reste sur ce mac · autorisations accordées · { $count } de microphones
+   *[other] tout reste sur ce mac · autorisations accordées · { $count } microphones
+}
+
+macos.status.neverempty = aucun ajout pour l’instant · rien en attente
+
+macos.status.neverwaiting = aucun ajout pour l’instant · { $waiting } en attente
+
+macos.status.relinkwaiting = { $count ->
+    [one] { $count } segment en attente sur ce mac. refais l’association dans les paramètres du journal pour reprendre la synchronisation.
+    [many] { $count } de segments en attente sur ce mac. refais l’association dans les paramètres du journal pour reprendre la synchronisation.
+   *[other] { $count } segments en attente sur ce mac. refais l’association dans les paramètres du journal pour reprendre la synchronisation.
+}
+
+macos.statushealthsummary.morewaiting = { $value0 }{ $slot0 }de plus en attente
+
+macos.statushealthsummary.nothingislostsyncresumeswhenitsback = rien n’est perdu · la synchronisation reprendra quand le journal sera de nouveau joignable
+
+macos.statushealthsummary.nothingisreachingyourjournalyet = rien ne parvient encore à ton journal
+
+macos.statushealthsummary.paused = en pause ·{ $slot0 }{ $value0 }
+
+macos.statushealthsummary.retryingthelastupload = nouvel essai du dernier envoi
+
+macos.statushealthsummary.segmentwaiting.plural = { $count ->
+    [one] { $count } segment en attente
+    [many] { $count } de segments en attente
+   *[other] { $count } segments en attente
+}
+
+macos.statushealthsummary.segmentwaitinghere.plural = { $count ->
+    [one] { $count } segment en attente ici
+    [many] { $count } de segments en attente ici
+   *[other] { $count } segments en attente ici
+}
+
+macos.statushealthsummary.segmentwaitingherekeptonthismacuntilyourjourn.plural = { $count ->
+    [one] { $count } segment en attente ici · conservé sur ce mac jusqu’à ce que ton journal puisse lire cette journée
+    [many] { $count } de segments en attente ici · conservés sur ce mac jusqu’à ce que ton journal puisse lire cette journée
+   *[other] { $count } segments en attente ici · conservés sur ce mac jusqu’à ce que ton journal puisse lire cette journée
+}
+
+macos.statushealthsummary.segmentwaitingherenothingislostsyncresumeswhe.plural = { $count ->
+    [one] { $count } segment en attente ici · rien n’est perdu, la synchronisation reprend quand ton journal est de nouveau joignable
+    [many] { $count } de segments en attente ici · rien n’est perdu, la synchronisation reprend quand ton journal est de nouveau joignable
+   *[other] { $count } segments en attente ici · rien n’est perdu, la synchronisation reprend quand ton journal est de nouveau joignable
+}
+
+macos.statushealthsummary.syncedto = synchronisé avec{ $slot0 }{ $value0 }
+
+macos.statushealthsummary.syncresumesonceyourjournalcanreadthatday = la synchronisation reprend quand ton journal peut lire cette journée
+
+macos.statushealthsummary.syncresumeswhenthejournalconnectionisready = la synchronisation reprend dès que la connexion au journal est prête
+
+macos.statushealthsummary.yourjournalisfine = ton journal fonctionne
+
+macos.storage.nextsave = prochain enregistrement dans { $minutes }:{ $seconds }
+
+macos.terminal.heldsegments = { $count ->
+    [one] { $count } ancien segment n’a pas pu partir et est resté sur ce mac
+    [many] { $count } d’anciens segments n’ont pas pu partir et sont restés sur ce mac
+   *[other] { $count } anciens segments n’ont pas pu partir et sont restés sur ce mac
+}
+
+macos.terminalcontinuityplan.status = état{ $slot0 }{ $value0 }
+
+macos.terminaltakeover.journalunreachable = journal injoignable
+
+macos.ui.accessibility = Accessibilité
+
+macos.ui.addresses = adresses
+
+macos.ui.addthesolstoneextension = ajoute l’extension solstone à un navigateur sur ce mac. ce que tu partages va dans ton journal.
+
+macos.ui.always = toujours
+
+macos.ui.browsers = navigateurs
+
+macos.ui.cantbesent.native.plural = { $count ->
+    [one] impossible d’envoyer { $count } segment
+    [many] impossible d’envoyer { $count } de segments
+   *[other] impossible d’envoyer { $count } segments
+}
+
+macos.ui.checking = vérification en cours
+
+macos.ui.choose = choisir
+
+macos.ui.chooseyourobsidianvault = choisis ton coffre Obsidian
+
+macos.ui.claimednotverified = déclaré, non vérifié
+
+macos.ui.clear = effacer
+
+macos.ui.configured = configuré
+
+macos.ui.connecting = connexion en cours
+
+macos.ui.couldntopenyour = impossible d’ouvrir ton journal dans ton navigateur. réessaie.
+
+macos.ui.devicecontrolanddata = Contrôle de l’appareil et accès aux données
+
+macos.ui.diagnostics = diagnostics
+
+macos.ui.discarded = supprimé
+
+macos.ui.error = erreur
+
+macos.ui.finish = terminer
+
+macos.ui.fromanotherdevice = depuis un autre appareil
+
+macos.ui.granted = accordée
+
+macos.ui.howthisworks = comment ça marche
+
+macos.ui.installed = installé
+
+macos.ui.lastupdated = , dernière mise à jour { $value }
+
+macos.ui.linked = associé
+
+macos.ui.macoshasofffor = macOS a désactivé { $value } pour solstone.
+
+macos.ui.moveit = déplacer
+
+macos.ui.movesolstonefortmux = transférer solstone pour tmux dans cette app ?
+
+macos.ui.movingsolstonefortmux = transfert de solstone pour tmux en cours
+
+macos.ui.newterminalhistoryfrom = nouvel historique du terminal à partir d’ici. ce qui est déjà dans ton journal y reste ({ $reason })
+
+macos.ui.noidentitypresented = aucune identité présentée
+
+macos.ui.notchanged = sans changement
+
+macos.ui.nothingthismachas = rien de ce que ce mac a gardé n’a été transmis à ce journal par ce lien. tu as peut-être collé le mauvais lien, ou un problème est survenu. réessaie ou contacte-nous pour de l’aide.
+
+macos.ui.notonthismac.native = { $value0 }{ $slot0 }pas encore sur ce mac
+
+macos.ui.obsidian = Obsidian
+
+macos.ui.obsidianison = Obsidian est activé · { $vaultname }
+
+macos.ui.obsidianison2 = Obsidian est activé
+
+macos.ui.obsidianispausedyour = Obsidian est en pause. tes notes attendent sur ce mac.
+
+macos.ui.obsidianneedsattention = Obsidian est à vérifier
+
+macos.ui.ofnotesinyour = { $sent } notes sur { $found } dans ton journal
+
+macos.ui.over4mbnot.native = { $value0 }{ $slot0 }de plus de 4 Mo, sans envoi
+
+macos.ui.pairthisappwith = associer cette app à ton journal
+
+macos.ui.partofthisvault = impossible de lire une partie de ce coffre. le reste continue d’aller dans ton journal.
+
+macos.ui.paused = en pause
+
+macos.ui.pausedoreverysource = en pause ou toutes les sources désactivées
+
+macos.ui.problem = problème : { $value }
+
+macos.ui.relay = relais
+
+macos.ui.repair = réparer
+
+macos.ui.repaired = réparé
+
+macos.ui.screenpausedforwebsites = écran en pause à cause des sites web que tu exclus
+
+macos.ui.solstonefortmuxis = solstone pour tmux est encore installé sur ce mac. le terminal reste donc désactivé pour l’instant.
+
+macos.ui.solstonefortmuxis2 = solstone pour tmux est encore en cours d’exécution.
+
+macos.ui.solstoneisalreadyrunning = solstone est déjà en cours d’exécution. retrouve-la dans ta barre des menus.
+
+macos.ui.solstoneistheapp = solstone est l’app dans ta barre des menus. elle n’a pas de commande à exécuter ici.{ $ws }pour l’ouvrir : open -a solstone{ $ws }pour les commandes du journal, choisis "ouvrir le terminal d’administration" dans le menu de l’app journal.
+
+macos.ui.somenotescouldnt = certaines notes n’ont pas pu aller dans ton journal. l’app solstone réessaiera au prochain démarrage.
+
+macos.ui.somethingansweredinsteadof = autre chose a répondu à la place de ton journal
+
+macos.ui.somethingansweredthismac = quelque chose a répondu à ce mac par le relais, et ce n’est pas le journal associé à ce mac. le constat est moins certain qu’avec une connexion directe.
+
+macos.ui.somethingansweredthismac2 = quelque chose a répondu à ce mac à l’adresse { $address }, et ce n’est pas le journal associé à ce mac. un autre appareil utilise peut-être cette adresse, ou c’est ton journal si son identité a été réinitialisée. si la marque sous "ce qui a répondu" correspond à celle qu’affiche ton journal, associe de nouveau ce mac.
+
+macos.ui.somethingsolstonefortmux = impossible de lire un élément laissé par solstone pour tmux.
+
+macos.ui.starting = démarrage en cours…
+
+macos.ui.takesinyourtmux = reçoit tes sessions tmux, et tout va dans ton journal. tmux doit être installé sur ce mac. cela fonctionne dans toute session de terminal, y compris quand tu te connectes à ce mac par SSH.
+
+macos.ui.terminal = terminal
+
+macos.ui.terminalpaused = terminal : en pause
+
+macos.ui.terminalrunning = terminal : en cours d’exécution
+
+macos.ui.terminalstoppedbyan = terminal : arrêté sur erreur, redémarrage en cours
+
+macos.ui.terminaltmuxisnt = terminal : tmux n’est pas installé
+
+macos.ui.thatfolderisnt = ce dossier n’est pas un coffre Obsidian. rien n’a donc été envoyé.
+
+macos.ui.thecheckofyour = la vérification de la marque de ton journal ne s’est pas terminée. cela ne veut pas dire que les marques diffèrent.
+
+macos.ui.thejournalrunningon = le journal en cours d’exécution sur ce mac n’est pas le tien. l’app solstone ne s’y connectera pas, ne l’ouvrira pas et n’affichera pas sa marque. sur un mac partagé, c’est généralement le journal de quelqu’un d’autre.
+
+macos.ui.therecordofmoving = impossible de lire le relevé du transfert de solstone pour tmux : { $path }. contacte l’assistance et garde ce fichier.
+
+macos.ui.thesolstoneappcan = l’app solstone ne peut pas lire ce coffre. vérifie que le dossier est toujours là et vérifie son autorisation dans Réglages Système, sous Confidentialité et sécurité.
+
+macos.ui.thesolstoneappcouldn = l’app solstone n’a pas pu lire ce dossier. vérifie son autorisation dans Réglages Système, sous Confidentialité et sécurité.
+
+macos.ui.thesolstoneapptakes = l’app solstone reçoit les notes d’un coffre de ce mac. elles vont toutes dans ton journal, puis chacune y retourne quand elle change. ton coffre reste tel quel.
+
+macos.ui.thesolstoneextensionshows = l’extension solstone affiche les mêmes icônes dans la barre d’outils de ton navigateur pour ce que tu partages depuis ce navigateur.
+
+macos.ui.thesolstoneextensionworks = l’extension solstone fonctionne dans Chrome, Edge, Firefox et Safari.
+
+macos.ui.thesolstonefortmux = l’élément de démarrage de solstone pour tmux sur ce mac n’a pas été installé par solstone. rien n’a donc changé.
+
+macos.ui.thisappisnt = cette app n’est pas encore associée. rien n’ira donc dans ton journal avant que tu l’associes.
+
+macos.ui.thisfoldersname = le nom de ce dossier est inutilisable. renomme-le, puis réessaie.
+
+macos.ui.thismovessolstonefor = cela transfère solstone pour tmux dans cette app et l’arrête définitivement. ce qui est encore en attente va dans ton journal via cette app. ce qui ne peut pas être envoyé reste sur ce mac.
+
+macos.ui.thisneedsattentionplease = à vérifier : contacte l’assistance
+
+macos.ui.turningthisoffremoves = désactiver cette option ne retire rien de ton journal.
+
+macos.ui.turnoff = désactiver
+
+macos.ui.unknownjournalseenat = journal inconnu vu à l’adresse { $address }
+
+macos.ui.unknownjournalseenthrough = journal inconnu vu via le relais
+
+macos.ui.vaultsonthismac = coffres sur ce mac
+
+macos.ui.viewdetails = voir les détails
+
+macos.ui.waiting = en attente : { $answer }
+
+macos.ui.waitingforajournal = en attente d’une mise à jour du journal. tes notes restent sur ce mac.
+
+macos.ui.waitingtosync.native = { $value0 }{ $slot0 }en attente de synchronisation
+
+macos.ui.whatanswered = ce qui a répondu
+
+macos.ui.yourcurrentpairingstays = ton association actuelle reste active. rien de ce que ce mac a gardé n’a été transmis à ce journal par ce lien.
+
+macos.ui.yourjournalalreadyhas = ton journal a déjà un coffre nommé { $vault } { $from }{ $when }. si tu continues, les changements des deux appareils iront dans ton journal.
+
+macos.uicopy.allowfirstsosolstonecantellwhichwebsiteawindo = autorise{ $slot0 }{ $value0 }{ $slot1 }d’abord pour que solstone sache quel site une fenêtre affiche.
+
+macos.uicopy.and = { $value0 }{ $slot0 }et{ $slot1 }{ $value1 }
+
+macos.uicopy.brave = Brave
+
+macos.uicopy.cantfindthesolstoneapp = impossible de trouver l’app solstone
+
+macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = vérifié dans Safari, Chrome, Edge et Brave, ainsi que dans Firefox et Firefox Beta à partir de la version 162. la vérification ne couvre pas les anciennes versions de Firefox, Firefox Developer Edition et Nightly, les navigateurs basés sur Firefox comme Zen ou LibreWolf, les autres navigateurs, les versions bêta et de préversion de Chrome, Edge et Brave, ni les apps web ajoutées au Dock depuis Safari. pour en exclure un, ajoute-le aux apps exclues. quand tu changes d’onglet ou de page, l’app solstone cesse un instant de recevoir les images de ton écran pendant la vérification, et quelques secondes si tu exclus la page. quand une fenêtre Chrome, Edge, Brave ou Firefox affiche deux pages côte à côte, solstone ne sait pas quels sites elle affiche. après un instant, ce navigateur est donc exclu de ce que l’app solstone reçoit de ton écran, jusqu’à ce que la fenêtre n’affiche de nouveau qu’une page. Firefox est aussi exclu de ce que l’app solstone reçoit de ton écran tant que son menu principal, un panneau Firefox, un aperçu d’onglet, la Bibliothèque ou le panneau latéral de son chatbot IA est ouvert. un site affiché dans la page d’un autre site n’est pas reconnu. il en va de même pour un site ouvert dans un panneau ou une barre latérale de Chrome, Edge ou Brave, ou dans le panneau latéral d’une extension Firefox. le titre d’un onglet d’un site exclu peut rester visible dans la barre d’onglets. l’image d’une fenêtre réduite peut rester visible dans le Dock. une page qui change sans modifier le titre de sa fenêtre, ou qui s’ouvre moins d’une demi-seconde, peut passer inaperçue. dans Chrome, Edge ou Brave, son image peut rester à l’écran et aller dans ton journal pendant quelques secondes après que tu as quitté la page. l’extension solstone utilise aussi cette liste dans Safari, où elle est fournie avec cette app, et depuis la version 0.5.0 dans les autres navigateurs. un site exclu dans l’extension apparaît ici. si tu cesses de l’exclure dans l’extension, il disparaît de cette liste. les fenêtres Safari, Chrome, Edge, Brave et Firefox qui l’affichent vont alors de nouveau dans ton journal, à l’écran et dans l’activité. avec une extension plus ancienne, exclus le site dans l’extension aussi. tant qu’un site est exclu, l’image dans l’image de Safari et des autres apps qui utilisent le lecteur de macOS est exclue de ce que l’app solstone reçoit de ton écran. l’image dans l’image de Chrome, Edge ou Brave compte comme une fenêtre de ce navigateur. si elle affiche le contenu d’un site exclu, ce navigateur est exclu de ce que l’app solstone reçoit de ton écran. tant que l’image dans l’image de Firefox est ouverte, Firefox est exclu de ce que l’app solstone reçoit de ton écran, quel que soit son contenu.
+
+macos.uicopy.checkingfor = vérification de l’accès :{ $slot0 }{ $value0 }…
+
+macos.uicopy.chrome = Chrome
+
+macos.uicopy.computersound = son de l’ordinateur
+
+macos.uicopy.copythefulllinkfromyourchatandopenitagain = copie le lien complet depuis ta conversation et rouvre-le.
+
+macos.uicopy.edge = Edge
+
+macos.uicopy.firefox = Firefox
+
+macos.uicopy.leftoutofscreen = { $value0 }{ $slot0 }hors de la réception de l’écran →
+
+macos.uicopy.microphonepermissionnotgrantedscreenandcomput = autorisation du microphone non accordée. l’écran et le son de l’ordinateur peuvent fonctionner seuls.
+
+macos.uicopy.microphonescreenandcomputersound = microphone, écran et son de l’ordinateur
+
+macos.uicopy.microphoneunavailablescreenandcomputersoundar = microphone indisponible. l’écran et le son de l’ordinateur sont actifs.
+
+macos.uicopy.notconnectedyet = pas encore connecté
+
+macos.uicopy.safariisleftoutofwhatthesolstoneapptakesinfro = Safari est exclu des images de ton écran que reçoit l’app solstone
+
+macos.uicopy.safarileftoutofscreen = Safari exclu des images de l’écran →
+
+macos.uicopy.screenandaudiocouldntstartcheckpermissionsins = l’écran et le son n’ont pas pu démarrer. vérifie les autorisations dans les paramètres, puis réessaie.
+
+macos.uicopy.screenandaudiostoppedandcouldntstartagainonth = l’écran et le son se sont arrêtés et n’ont pas pu redémarrer tout seuls.
+
+macos.uicopy.screenandcomputersoundunavailablemicrophoneis = écran et son de l’ordinateur indisponibles. le microphone est actif.
+
+macos.uicopy.solstonecantreadpageaddressesinrightnowsostay = solstone ne peut pas lire les adresses des pages dans{ $slot0 }{ $value0 }{ $slot1 }pour l’instant.{ $slot2 }{ $value1 }{ $slot3 }reste donc exclu des images de ton écran qu’elle reçoit jusqu’à ce que la lecture soit possible.
+
+macos.uicopy.thingsneedattention.plural = { $count ->
+    [one] { $count } élément à vérifier
+    [many] { $count } d’éléments à vérifier
+   *[other] { $count } éléments à vérifier
+}
+
+macos.uicopy.thisjournallinkisntvalid = ce lien de journal n’est pas valide.
+
+macos.uicopy.tochecksolstonereadstheaddressofthepageeachsa = pour vérifier, solstone lit l’adresse de la page affichée dans chaque fenêtre de Safari, Chrome, Edge, Brave et Firefox avec{ $slot0 }{ $value0 }, puis la compare à cette liste sur ce mac. l’adresse est ajoutée à l’activité, sauf si tu désactives les adresses du navigateur. dans Firefox, lire ces adresses active la prise en charge de l’accessibilité de Firefox. elle utilise un peu plus de mémoire et reste active jusqu’à ce que tu quittes Firefox.
+
+macos.uicopy.toleavewebsitesoutsolstoneneedssoitcanreadwhi = pour exclure des sites web, solstone a besoin de l’autorisation suivante :{ $slot0 }{ $value0 }. elle peut ainsi lire quel site est affiché dans chaque fenêtre de Safari, Chrome, Edge, Brave et Firefox. une fois cette autorisation accordée, l’activité ajoute aussi les adresses du navigateur à ton journal, sauf pour les sites que tu exclus. tu peux désactiver les adresses dans activité.
+
+macos.uicopy.turnedoffinsafari = désactivée dans Safari
+
+macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = tant que l’autorisation n’est pas accordée, ces sites web ne sont pas exclus de ton journal.
+
+macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = tant qu’un site que tu exclus s’affiche dans une fenêtre de Safari, Chrome, Edge, Brave ou Firefox sur ton écran (Firefox à partir de la version 162), même derrière d’autres fenêtres, l’app solstone ne reçoit aucune image de ce navigateur, et le titre et l’adresse du site n’entrent pas dans l’activité. le reste de ton écran continue d’aller dans ton journal. exclure bank.com exclut aussi login.bank.com.
+
+macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = avec{ $slot0 }{ $value0 }, l’activité peut ajouter les adresses du navigateur à ton journal, ainsi que les titres des fenêtres quand l’enregistrement de l’écran est indisponible. la vérification des sites que tu exclus s’appuie sur le même accès, que ce réglage soit activé ou non.
+
+macos.unknownjournalnotice.relink = refaire l’association
+
+macos.updatecontroller.theupdatercouldntstart = l’outil de mise à jour n’a pas pu démarrer.
+
+macos.updatecontroller.theupdatesystemcouldntbeprepared = impossible de préparer le système de mise à jour.
+
+macos.updates.adownloadisalreadyinprogress = un téléchargement est déjà en cours
+
+macos.updates.adownloadisfinishingup = un téléchargement se termine
+
+macos.updates.aninstallhandoffisalreadyinprogress = un transfert vers l’installeur est déjà en cours
+
+macos.updates.anupdateneedsachoicefirst = un choix est requis avant la mise à jour
+
+macos.updates.automaticchecksareoffyoucanstill = les vérifications automatiques sont désactivées. tu peux toujours vérifier manuellement.
+
+macos.updates.checkingforupdates = recherche de mises à jour en cours
+
+macos.updates.chooseupdatesinthejournalapps = choisis "mises à jour" dans la barre latérale de l’app journal.
+
+macos.updates.debugreleasenotes130 = ### Ajouts{ $ws }- tu peux maintenant analyser ton écran entièrement sur ton propre Mac avec puce Apple. choisis l’option sur l’appareil dans les paramètres. cette analyse se fait en local, et rien de ces images n’est transmis à un fournisseur cloud. cette option est à activer, se limite pour l’instant aux images et nécessite un Mac avec au moins 16 Go de mémoire vive. le modèle se télécharge une seule fois, à la première activation.{ $ws }- la barre des menus indique maintenant quand ton journal est à vérifier et ouvre les paramètres pour le redémarrer ou le configurer.{ $ws }- tu peux maintenant utiliser ton compte Anthropic ou OpenAI avec solstone sans installation séparée. active le fournisseur dans les paramètres et colle ta clé. solstone installe automatiquement ce dont elle a besoin.{ $ws2 }### Changements{ $ws }- la chronologie a été refaite. elle s’adapte à toutes les largeurs de fenêtre, indique d’où vient chaque entrée avec un lien vers la journée et s’actualise sur place à mesure que de nouvelles journées sont ajoutées.{ $ws }- les longues listes de tâches se chargent plus vite. solstone affiche d’abord une sélection avec un bouton "afficher plus", sans afficher toute la liste d’un coup.{ $ws }- l’association d’un téléphone est plus fiable. le menu affiche maintenant "en pause - encore 8 min" pour indiquer clairement le temps restant avant que solstone reprenne.{ $ws2 }### Corrections{ $ws }- les vidéos et sons de ton journal qui ne se lisaient pas fonctionnent maintenant. un message plus clair s’affiche dans les rares cas où un fichier ne se lit toujours pas.{ $ws }- la transcription pouvait échouer sur un passage dense en paroles. elle reprend désormais toute seule et signale les segments qui n’ont pas pu être traités.{ $ws }- le chargement des pages se bloquait parfois au premier lancement, et le soleil avait disparu des icônes de pause et d’erreur dans la barre des menus en 1.2.1. ces deux problèmes sont corrigés et la stabilité interne a été améliorée.
+
+macos.updates.debugstate = état de débogage
+
+macos.updates.deferredwillcontinueafterjournalsetup = en attente jusqu’à la fin de la configuration du journal.
+
+macos.updates.deferredwillcontinueafteryourjournalis = en attente jusqu’à ce que ton journal soit prêt.
+
+macos.updates.downloadcomplete = téléchargement terminé, { $finalizingsuffix }.
+
+macos.updates.downloaded = { $received } téléchargés.
+
+macos.updates.downloading = téléchargement de { $version } en cours
+
+macos.updates.downloadinganupdateinthebackground = téléchargement d’une mise à jour en arrière-plan…
+
+macos.updates.downloadinginthebackground = téléchargement de { $version } en arrière-plan…
+
+macos.updates.enableautomaticchecks = activer les vérifications automatiques
+
+macos.updates.finalizing = finalisation en cours
+
+macos.updates.finishingupinthebackground = finalisation de { $version } en arrière-plan…
+
+macos.updates.finishingupinthebackground2 = finalisation en arrière-plan…
+
+macos.updates.installandrestart = installer et redémarrer { $value }
+
+macos.updates.installing = installation de { $version } en cours
+
+macos.updates.ishandingofftotheinstaller = { $value } passe la main à l’installeur.
+
+macos.updates.isreadytodownload = { $value } { $version } est disponible au téléchargement.
+
+macos.updates.isreadywhenyouare = { $value } { $version } est disponible quand tu veux
+
+macos.updates.itllbeappliedthenexttime = la mise à jour s’appliquera quand tu quitteras et rouvriras { $value }.
+
+macos.updates.journalupdatehelp = aide à la mise à jour du journal
+
+macos.updates.lastchecked = dernière vérification { $relative }
+
+macos.updates.lastcheckedcheckfailed = dernière vérification { $relative } · échec
+
+macos.updates.lastcheckednoupdatefound = dernière vérification { $relative } · aucune mise à jour trouvée
+
+macos.updates.lastcheckedversionfound = dernière vérification { $relative } · version { $version } trouvée
+
+macos.updates.lastcheckedversionreadytoinstall = dernière vérification { $relative } · version { $version } prête à installer
+
+macos.updates.launcherror = impossible d’ouvrir l’app journal pour ce journal. suis l’aide à la mise à jour du journal.
+
+macos.updates.launcherror2 = impossible d’ouvrir l’app journal. suis l’aide à la mise à jour du journal.
+
+macos.updates.lookingforthelatestversionnow = recherche de la dernière version en cours.
+
+macos.updates.nousagedataiseversentupdate = aucune donnée d’utilisation n’est envoyée. la vérification récupère la liste des versions, puis télécharge la mise à jour en arrière-plan.
+
+macos.updates.ofdownloaded = { $received } téléchargés sur { $total }.
+
+macos.updates.pairedjournal = journal associé { $value }
+
+macos.updates.preparingthedownloadedupdate = préparation de la mise à jour téléchargée
+
+macos.updates.readytoinstall = { $version } prête à installer
+
+macos.updates.readytoinstallv = v{ $version } prête à installer
+
+macos.updates.restarttoinstall = redémarrer { $value } pour installer
+
+macos.updates.retrying = nouvel essai en cours…
+
+macos.updates.solstoneandyourjournalupdateseparatelytheir = solstone et ton journal se mettent à jour séparément. leurs numéros de version peuvent différer.
+
+macos.updates.theupdateisdownloadedandreadywhen = la mise à jour est téléchargée. tu peux l’installer quand tu veux. { $restartexplanation }
+
+macos.updates.theupdateisdownloadedandwillinstall = la mise à jour est téléchargée et s’installera au redémarrage de { $value }. { $restartexplanation }
+
+macos.updates.thisbuildcantcheckforupdates = cette version ne peut pas rechercher de mises à jour toute seule. télécharge la dernière depuis { $host }.
+
+macos.updates.updatechecksarentrunningrightnow = la vérification des mises à jour ne se fait pas pour l’instant
+
+macos.updates.updatesareunavailableinthisbuild = les mises à jour sont indisponibles dans cette version
+
+macos.updates.updatesunavailable = mises à jour indisponibles
+
+macos.updates.updateyourjournalonthecomputerthat = mets à jour ton journal sur l’ordinateur où il tourne.
+
+macos.updates.versionisavailable = la version { $version } est disponible
+
+macos.updates.waitingfortheupdatertofinish = en attente de la fin de la mise à jour
+
+macos.updates.wecouldntcheckrightnow = on n’a pas pu vérifier pour l’instant.
+
+macos.updates.wecouldntcheckrightnowversion = on n’a pas pu vérifier pour l’instant. la version { $version } avait été trouvée plus tôt.
+
+macos.updates.willletyouknowwhentheupdate = { $value } te préviendra quand la mise à jour sera prête à installer.
+
+macos.updatescopy.anupdatehasbeenreadyforafewdaysrestarttheappn = une mise à jour est prête depuis quelques jours. pour l’installer maintenant, redémarre l’app{ $slot0 }{ $value0 }{ $slot1 }ou choisis "plus tard".{ $slot2 }{ $value1 }
+
+macos.updatescopy.deferredupdate = mise à jour reportée
+
+macos.updatescopy.deferredupdate2 = mise à jour reportée{ $slot0 }{ $value0 }
+
+macos.updatescopy.intakewillpausewhilethesolstoneapprestarts = la réception se mettra en pause pendant le redémarrage de l’app solstone.
+
+macos.updatescopy.iswaitingtoinstall = { $value0 }{ $slot0 }{ $value1 }{ $slot1 }en attente d’installation
+
+macos.updatescopy.later = plus tard
+
+macos.updatescopy.yourjournalwillbeunavailablewhilethejournalap = ton journal sera indisponible pendant le redémarrage de l’app journal.
+
+macos.updatestabview.unknown = inconnu
+
+macos.upload.invalidurl = URL invalide
+
+macos.upload.notconfigured = Non configuré
+
+macos.uploadclient.cantreachyourjournalatthisaddresscheckthatits = impossible d’accéder à ton journal à cette adresse. vérifie qu’il tourne et qu’il est joignable.
+
+macos.uploadclient.connectiontimedout = Le délai de connexion a expiré
+
+macos.uploadclient.couldntpreparefilesforupload = impossible de préparer les fichiers à envoyer
+
+macos.uploadclient.invalidjournalresponse = réponse du journal invalide
+
+macos.uploadclient.journalerror = erreur du journal ({ $value0 })
+
+macos.uploadclient.journalnotfound = journal introuvable
+
+macos.uploadclient.nofilestoupload = Aucun fichier à envoyer
+
+macos.uploadclient.nointernetconnection = Pas de connexion internet
+
+macos.uploadclient.uploadexceedsjournallimits = l’envoi dépasse les limites du journal
+
+macos.version.journalunknown = journal inconnu
+
+macos.version.lastknown = { $version } (dernière version connue)
+
+macos.version.unknown = inconnu
