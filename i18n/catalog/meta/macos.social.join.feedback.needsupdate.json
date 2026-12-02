@@ -1,0 +1,16 @@
+{
+  "description": "Status line after re-checking when the journal still needs an update",
+  "context": "Quiet status line and polite accessibility announcement on the held social invite card in Sources/solstone/JournalWindow.swift after retrying.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 200,
+  "source_revision": "4a5a68cc65e8af946baa148b96c4ffd85796943f5422b99a50828ef2684f1675",
+  "risk": "routine",
+  "auto_merge": true
+}

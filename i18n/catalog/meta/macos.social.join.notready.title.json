@@ -1,0 +1,16 @@
+{
+  "description": "your journal isn't ready yet",
+  "context": "Heading for the held social invite card in Sources/solstone/JournalWindow.swift when the journal is still being set up or restored.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "19dea560907e3cf5dd4f30c383f5cf352911a95723dda39eb4aca8882c58d19b",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -11014,6 +11014,86 @@
         }
       }
     },
+    "m6d61636f732e736f6369616c2e6a6f696e2e64697363617264": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "discard invite"
+          }
+        }
+      }
+    },
+    "m6d61636f732e736f6369616c2e6a6f696e2e666565646261636b2e6e65656473757064617465": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "checked just now. your journal still can't open this invite."
+          }
+        }
+      }
+    },
+    "m6d61636f732e736f6369616c2e6a6f696e2e666565646261636b2e6e6f747265616479": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "checked just now. your journal is still being set up or restored."
+          }
+        }
+      }
+    },
+    "m6d61636f732e736f6369616c2e6a6f696e2e666565646261636b2e756e726561636861626c65": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check your journal right now. the invite is still saved on this device. try again in a moment."
+          }
+        }
+      }
+    },
+    "m6d61636f732e736f6369616c2e6a6f696e2e6e656564737570646174652e626f6479": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this invite needs a newer version of your journal that supports sharing. the invite stays saved on this device, so you won't need it re-sent. once your journal is updated, try again."
+          }
+        }
+      }
+    },
+    "m6d61636f732e736f6369616c2e6a6f696e2e6e656564737570646174652e7469746c65": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal can't open this invite yet"
+          }
+        }
+      }
+    },
+    "m6d61636f732e736f6369616c2e6a6f696e2e6e6f7472656164792e626f6479": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal is still being set up or restored. the invite stays saved on this device, so you won't need it re-sent. finish in your journal, then try again."
+          }
+        }
+      }
+    },
+    "m6d61636f732e736f6369616c2e6a6f696e2e6e6f7472656164792e7469746c65": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't ready yet"
+          }
+        }
+      }
+    },
     "m6d61636f732e736f6c73746f6e65636170747572656170702e73657474696e6773": {
       "localizations": {
         "en-US": {

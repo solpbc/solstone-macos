@@ -76,9 +76,25 @@ public struct JournalWindowDestination: Sendable, Equatable {
     }
 }
 
+internal struct SameMacHeldSocialJoinIntent: Sendable, Equatable {
+    let spaceRef: String
+    let reason: SocialJoinHeldReason
+}
+
 internal struct JournalOpenIntent: Sendable, Equatable, Identifiable {
     let id: UInt64
     let destination: JournalWindowDestination
+    let sameMacHeldSocialJoin: SameMacHeldSocialJoinIntent?
+
+    init(
+        id: UInt64,
+        destination: JournalWindowDestination,
+        sameMacHeldSocialJoin: SameMacHeldSocialJoinIntent? = nil
+    ) {
+        self.id = id
+        self.destination = destination
+        self.sameMacHeldSocialJoin = sameMacHeldSocialJoin
+    }
 }
 
 internal enum JournalWindowAXState: CaseIterable, Sendable, Equatable {
@@ -87,6 +103,7 @@ internal enum JournalWindowAXState: CaseIterable, Sendable, Equatable {
     case loaded
     case error
     case linkDown
+    case socialJoinHeld
 }
 
 internal enum JournalWindowVerdictClass: Sendable, Equatable {
@@ -187,8 +204,9 @@ internal struct JournalWindowComposition: Sendable, Equatable {
     private(set) var hasDisplayedContent = false
     private(set) var committedBaseURL: URL?
     private(set) var committedDestination: JournalWindowDestination?
+    private(set) var socialJoinHeldCard: SocialJoinHeldCardState?
 
-    var showsWebView: Bool { state != .held }
+    var showsWebView: Bool { state != .held && state != .socialJoinHeld }
 
     mutating func open(
         destination newDestination: JournalWindowDestination,
@@ -196,6 +214,7 @@ internal struct JournalWindowComposition: Sendable, Equatable {
         verdictClass: JournalWindowVerdictClass = .transient
     ) -> JournalWindowLoadCommand? {
         destination = newDestination
+        socialJoinHeldCard = nil
         return beginLoad(resolvedBase: resolvedBase, verdictClass: verdictClass, forceLoad: true)
     }
 
@@ -203,6 +222,9 @@ internal struct JournalWindowComposition: Sendable, Equatable {
         resolvedBase: ResolvedHomeBase,
         verdictClass: JournalWindowVerdictClass = .transient
     ) -> JournalWindowLoadCommand? {
+        if state == .socialJoinHeld {
+            return nil
+        }
         if case .url(let base) = resolvedBase,
            let candidate = Self.composeLoadCommand(
                base: base,
@@ -222,9 +244,52 @@ internal struct JournalWindowComposition: Sendable, Equatable {
         state = .held
         currentBaseURL = nil
         loadCommand = nil
+        socialJoinHeldCard = nil
         hasDisplayedContent = false
         committedBaseURL = nil
         committedDestination = nil
+    }
+
+    mutating func beginSocialProbe(destination newDestination: JournalWindowDestination) -> UInt64 {
+        destination = newDestination
+        generation &+= 1
+        state = .loading
+        loadCommand = nil
+        socialJoinHeldCard = nil
+        return generation
+    }
+
+    mutating func showSocialJoinHeld(
+        _ card: SocialJoinHeldCardState,
+        destination newDestination: JournalWindowDestination
+    ) {
+        destination = newDestination
+        generation &+= 1
+        state = .socialJoinHeld
+        socialJoinHeldCard = card
+        currentBaseURL = nil
+        loadCommand = nil
+        clearDisplayedContentLatch()
+    }
+
+    mutating func beginSocialJoinHeldRetry(_ card: SocialJoinHeldCardState) -> UInt64 {
+        generation &+= 1
+        state = .socialJoinHeld
+        socialJoinHeldCard = card
+        return generation
+    }
+
+    mutating func updateSocialJoinHeld(_ card: SocialJoinHeldCardState) {
+        state = .socialJoinHeld
+        socialJoinHeldCard = card
+    }
+
+    mutating func failBeforeLoad(destination newDestination: JournalWindowDestination) {
+        destination = newDestination
+        generation &+= 1
+        state = .error
+        loadCommand = nil
+        socialJoinHeldCard = nil
     }
 
     mutating func beginDirectLoad(url: URL, baseURL: URL) -> JournalWindowLoadCommand {
@@ -234,6 +299,7 @@ internal struct JournalWindowComposition: Sendable, Equatable {
         generation += 1
         state = .loading
         currentBaseURL = baseURL
+        socialJoinHeldCard = nil
         let command = JournalWindowLoadCommand(url: url, baseURL: baseURL, generation: generation)
         loadCommand = command
         return command
@@ -275,6 +341,7 @@ internal struct JournalWindowComposition: Sendable, Equatable {
 
     mutating func handle(_ event: JournalWindowNavigationEvent) {
         guard event.generation == generation else { return }
+        if state == .socialJoinHeld { return }
 
         if state == .linkDown {
             switch event {
@@ -362,6 +429,7 @@ internal struct JournalWindowComposition: Sendable, Equatable {
         state = .held
         currentBaseURL = nil
         loadCommand = nil
+        socialJoinHeldCard = nil
         clearDisplayedContentLatch()
     }
 
@@ -462,6 +530,11 @@ internal final class JournalWindowSession {
     typealias RouteAuthorityProvider = @MainActor () -> Bool
     typealias MarkHeldProvider = @MainActor () -> Bool
     typealias MarkConfirmRouter = @MainActor () -> Void
+    typealias SocialStatusProbeProvider = @Sendable (String) async -> SocialStatusProbeResult
+    typealias SameMacSocialStatusProbeProvider = @Sendable () async -> SameMacSocialStatusProbeOutcome
+    typealias SameMacBrowserOpenHandler = @MainActor @Sendable (String) async -> Bool
+    typealias SocialFeedbackAnnouncer = @MainActor (String) -> Void
+    typealias WindowDismissHandler = @MainActor () -> Void
 
     private let resolveHomeBase: ResolveHomeBase
     private let connectionVerdict: ConnectionVerdictProvider
@@ -471,7 +544,15 @@ internal final class JournalWindowSession {
     private let routeAuthority: RouteAuthorityProvider
     private let markHeld: MarkHeldProvider
     private let confirmMark: MarkConfirmRouter
+    private let heldSocialJoinStore: any HeldSocialJoinStoring
+    private let probeSocialStatus: SocialStatusProbeProvider
+    private let probeSameMacSocialStatus: SameMacSocialStatusProbeProvider
+    private let openSameMacBrowserTarget: SameMacBrowserOpenHandler
+    private let announceSocialJoinFeedback: SocialFeedbackAnnouncer
+    private let dismissWindow: WindowDismissHandler
     private var composition = JournalWindowComposition()
+    private var actionSequence: UInt64 = 0
+    private var activeSocialProbeSequence: UInt64?
 
     var state: JournalWindowAXState { composition.state }
     var destination: JournalWindowDestination { composition.destination }
@@ -482,6 +563,7 @@ internal final class JournalWindowSession {
     var committedBaseURL: URL? { composition.committedBaseURL }
     var committedDestination: JournalWindowDestination? { composition.committedDestination }
     var showsWebView: Bool { composition.showsWebView }
+    var socialJoinHeldCard: SocialJoinHeldCardState? { composition.socialJoinHeldCard }
 
     var isMarkHeld: Bool { markHeld() }
     var headline: String { isMarkHeld ? MacStrings.macos_copy_journalmarkheld() : liveVerdict.message }
@@ -517,7 +599,17 @@ internal final class JournalWindowSession {
         openSettings: @escaping SettingsRouter = {},
         routeAuthority: @escaping RouteAuthorityProvider = { true },
         markHeld: @escaping MarkHeldProvider = { false },
-        confirmMark: @escaping MarkConfirmRouter = {}
+        confirmMark: @escaping MarkConfirmRouter = {},
+        heldSocialJoinStore: any HeldSocialJoinStoring = InMemoryHeldSocialJoinStore(),
+        probeSocialStatus: @escaping SocialStatusProbeProvider = { base in
+            await SocialStatusProbe.probeLoopback(baseURL: base)
+        },
+        probeSameMacSocialStatus: @escaping SameMacSocialStatusProbeProvider = {
+            await SocialStatusProbe.probeSameMac(anchor: .ownJournal)
+        },
+        openSameMacBrowserTarget: @escaping SameMacBrowserOpenHandler = { _ in false },
+        announceSocialJoinFeedback: @escaping SocialFeedbackAnnouncer = { _ in },
+        dismissWindow: @escaping WindowDismissHandler = {}
     ) {
         self.resolveHomeBase = resolveHomeBase
         self.connectionVerdict = connectionVerdict
@@ -527,15 +619,295 @@ internal final class JournalWindowSession {
         self.routeAuthority = routeAuthority
         self.markHeld = markHeld
         self.confirmMark = confirmMark
+        self.heldSocialJoinStore = heldSocialJoinStore
+        self.probeSocialStatus = probeSocialStatus
+        self.probeSameMacSocialStatus = probeSameMacSocialStatus
+        self.openSameMacBrowserTarget = openSameMacBrowserTarget
+        self.announceSocialJoinFeedback = announceSocialJoinFeedback
+        self.dismissWindow = dismissWindow
+    }
+
+    @discardableResult
+    func open(intent: JournalOpenIntent) async -> JournalWindowLoadCommand? {
+        if let sameMacHeld = intent.sameMacHeldSocialJoin {
+            presentSameMacHeldSocialJoin(sameMacHeld, destination: intent.destination)
+            return nil
+        }
+        return await open(destination: intent.destination)
+    }
+
+    func presentSameMacHeldSocialJoin(
+        _ held: SameMacHeldSocialJoinIntent,
+        destination: JournalWindowDestination
+    ) {
+        actionSequence &+= 1
+        composition.showSocialJoinHeld(
+            SocialJoinHeldCardState(
+                spaceRef: held.spaceRef,
+                reason: held.reason,
+                feedback: .none,
+                deliveryMode: .sameMacBrowser
+            ),
+            destination: destination
+        )
     }
 
     @discardableResult
     func open(destination: JournalWindowDestination) async -> JournalWindowLoadCommand? {
+        if let spaceRef = SocialJoinLink.spaceRef(from: destination) {
+            heldSocialJoinStore.save(spaceRef)
+            return await openExplicitSocialJoin(spaceRef: spaceRef, destination: destination)
+        }
+        if destination == .root, let heldSpaceRef = heldSocialJoinStore.load() {
+            return await openRootWithHeldSocialJoin(spaceRef: heldSpaceRef)
+        }
+        return await openDirectDestination(destination)
+    }
+
+    @discardableResult
+    func reloadRetainedDestination() async -> JournalWindowLoadCommand? {
+        if composition.state == .socialJoinHeld || activeSocialProbeSequence != nil {
+            return nil
+        }
+        if let spaceRef = SocialJoinLink.spaceRef(from: composition.destination),
+           !composition.hasDisplayedContent,
+           heldSocialJoinStore.load() == spaceRef {
+            return await openExplicitSocialJoin(spaceRef: spaceRef, destination: composition.destination)
+        }
+        guard routeAuthority() else {
+            composition.revokeRoute()
+            return nil
+        }
+        let sequence = nextActionSequence()
+        let resolved = await resolveHomeBase()
+        guard !Task.isCancelled, actionSequence == sequence else { return nil }
+        guard routeAuthority() else {
+            composition.revokeRoute()
+            return nil
+        }
+        logBaseOutcome(resolved)
+        let command = composition.reload(resolvedBase: resolved, verdictClass: currentVerdictClass())
+        logLoadCommand(command)
+        return command
+    }
+
+    func routeAuthorityDidChange() {
+        guard !routeAuthority() else { return }
+        if composition.socialJoinHeldCard?.opensInSameMacBrowser == true {
+            return
+        }
+        actionSequence &+= 1
+        activeSocialProbeSequence = nil
+        composition.revokeRoute()
+    }
+
+    @discardableResult
+    func retry() async -> JournalWindowLoadCommand? {
+        if composition.state == .socialJoinHeld {
+            return await retrySocialJoin()
+        }
+        if let spaceRef = SocialJoinLink.spaceRef(from: composition.destination),
+           !composition.hasDisplayedContent {
+            return await openExplicitSocialJoin(spaceRef: spaceRef, destination: composition.destination)
+        }
+        if composition.destination == .root,
+           !composition.hasDisplayedContent,
+           let heldSpaceRef = heldSocialJoinStore.load() {
+            return await openRootWithHeldSocialJoin(spaceRef: heldSpaceRef)
+        }
+        return await reloadRetainedDestination()
+    }
+
+    @discardableResult
+    func retrySocialJoin() async -> JournalWindowLoadCommand? {
+        guard let card = composition.socialJoinHeldCard, !card.isProbing else { return nil }
+        let sequence = nextActionSequence()
+        let checking = SocialJoinHeldCardState(
+            spaceRef: card.spaceRef,
+            reason: card.reason,
+            feedback: .checking,
+            deliveryMode: card.deliveryMode
+        )
+        let probeGeneration = composition.beginSocialJoinHeldRetry(checking)
+
+        if card.opensInSameMacBrowser {
+            let outcome = await probeSameMacSocialStatus()
+            guard !Task.isCancelled, actionSequence == sequence, composition.generation == probeGeneration else {
+                return nil
+            }
+            switch outcome.probeResult {
+            case .supported:
+                if let target = SocialJoinLink.browserTarget(forSpaceRef: card.spaceRef),
+                   await openSameMacBrowserTarget(target) {
+                    guard !Task.isCancelled, actionSequence == sequence else { return nil }
+                    heldSocialJoinStore.clearIfMatching(card.spaceRef)
+                    composition.revokeRoute()
+                    dismissWindow()
+                    return nil
+                }
+                guard !Task.isCancelled, actionSequence == sequence else { return nil }
+                applySocialJoinRetryFeedback(
+                    spaceRef: card.spaceRef,
+                    reason: card.reason,
+                    feedback: .unreachable,
+                    deliveryMode: .sameMacBrowser
+                )
+                return nil
+            case .needsUpdate:
+                applySocialJoinRetryFeedback(
+                    spaceRef: card.spaceRef,
+                    reason: .needsUpdate,
+                    feedback: .stillNeedsUpdate,
+                    deliveryMode: .sameMacBrowser
+                )
+                return nil
+            case .notReady:
+                applySocialJoinRetryFeedback(
+                    spaceRef: card.spaceRef,
+                    reason: .notReady,
+                    feedback: .stillNotReady,
+                    deliveryMode: .sameMacBrowser
+                )
+                return nil
+            case .unreachable:
+                applySocialJoinRetryFeedback(
+                    spaceRef: card.spaceRef,
+                    reason: card.reason,
+                    feedback: .unreachable,
+                    deliveryMode: .sameMacBrowser
+                )
+                return nil
+            }
+        }
+
         guard routeAuthority() else {
             composition.revokeRoute()
             return nil
         }
         let resolved = await resolveHomeBase()
+        guard !Task.isCancelled, actionSequence == sequence, composition.generation == probeGeneration else {
+            return nil
+        }
+        guard routeAuthority() else {
+            composition.revokeRoute()
+            return nil
+        }
+        logBaseOutcome(resolved)
+        guard case .url(let base) = resolved else {
+            applySocialJoinRetryFeedback(
+                spaceRef: card.spaceRef,
+                reason: card.reason,
+                feedback: .unreachable,
+                deliveryMode: .journalWindow
+            )
+            return nil
+        }
+
+        let result = await probeSocialStatus(base)
+        guard !Task.isCancelled, actionSequence == sequence, composition.generation == probeGeneration else {
+            return nil
+        }
+        guard routeAuthority() else {
+            composition.revokeRoute()
+            return nil
+        }
+
+        switch result {
+        case .supported:
+            guard let joinDestination = SocialJoinLink.destination(forSpaceRef: card.spaceRef) else {
+                return nil
+            }
+            let command = composition.open(
+                destination: joinDestination,
+                resolvedBase: resolved,
+                verdictClass: currentVerdictClass()
+            )
+            if command != nil {
+                heldSocialJoinStore.clearIfMatching(card.spaceRef)
+            }
+            logLoadCommand(command)
+            return command
+        case .needsUpdate:
+            applySocialJoinRetryFeedback(
+                spaceRef: card.spaceRef,
+                reason: .needsUpdate,
+                feedback: .stillNeedsUpdate,
+                deliveryMode: .journalWindow
+            )
+            return nil
+        case .notReady:
+            applySocialJoinRetryFeedback(
+                spaceRef: card.spaceRef,
+                reason: .notReady,
+                feedback: .stillNotReady,
+                deliveryMode: .journalWindow
+            )
+            return nil
+        case .unreachable:
+            applySocialJoinRetryFeedback(
+                spaceRef: card.spaceRef,
+                reason: card.reason,
+                feedback: .unreachable,
+                deliveryMode: .journalWindow
+            )
+            return nil
+        }
+    }
+
+    @discardableResult
+    func openJournalKeepingHeldInvite() async -> JournalWindowLoadCommand? {
+        if let card = composition.socialJoinHeldCard, card.opensInSameMacBrowser {
+            let sequence = nextActionSequence()
+            if card.isProbing {
+                composition.updateSocialJoinHeld(SocialJoinHeldCardState(
+                    spaceRef: card.spaceRef,
+                    reason: card.reason,
+                    feedback: .none,
+                    deliveryMode: .sameMacBrowser
+                ))
+            }
+            let opened = await openSameMacBrowserTarget("/")
+            guard !Task.isCancelled, actionSequence == sequence else { return nil }
+            if !opened {
+                applySocialJoinRetryFeedback(
+                    spaceRef: card.spaceRef,
+                    reason: card.reason,
+                    feedback: .unreachable,
+                    deliveryMode: .sameMacBrowser
+                )
+            }
+            return nil
+        }
+        return await openDirectDestination(.root)
+    }
+
+    @discardableResult
+    func discardHeldSocialJoin() async -> JournalWindowLoadCommand? {
+        let card = composition.socialJoinHeldCard
+        if let spaceRef = card?.spaceRef {
+            heldSocialJoinStore.clearIfMatching(spaceRef)
+        } else {
+            heldSocialJoinStore.clear()
+        }
+        if card?.opensInSameMacBrowser == true {
+            let sequence = nextActionSequence()
+            _ = await openSameMacBrowserTarget("/")
+            guard !Task.isCancelled, actionSequence == sequence else { return nil }
+            composition.revokeRoute()
+            dismissWindow()
+            return nil
+        }
+        return await openDirectDestination(.root)
+    }
+
+    private func openDirectDestination(_ destination: JournalWindowDestination) async -> JournalWindowLoadCommand? {
+        let sequence = nextActionSequence()
+        guard routeAuthority() else {
+            composition.revokeRoute()
+            return nil
+        }
+        let resolved = await resolveHomeBase()
+        guard !Task.isCancelled, actionSequence == sequence else { return nil }
         guard routeAuthority() else {
             composition.revokeRoute()
             return nil
@@ -550,31 +922,187 @@ internal final class JournalWindowSession {
         return command
     }
 
-    @discardableResult
-    func reloadRetainedDestination() async -> JournalWindowLoadCommand? {
+    private func openExplicitSocialJoin(
+        spaceRef: String,
+        destination: JournalWindowDestination
+    ) async -> JournalWindowLoadCommand? {
+        let sequence = nextActionSequence()
         guard routeAuthority() else {
             composition.revokeRoute()
             return nil
         }
         let resolved = await resolveHomeBase()
+        guard !Task.isCancelled, actionSequence == sequence else { return nil }
         guard routeAuthority() else {
             composition.revokeRoute()
             return nil
         }
         logBaseOutcome(resolved)
-        let command = composition.reload(resolvedBase: resolved, verdictClass: currentVerdictClass())
-        logLoadCommand(command)
-        return command
+        guard case .url(let base) = resolved else {
+            let command = composition.open(
+                destination: destination,
+                resolvedBase: .held,
+                verdictClass: currentVerdictClass()
+            )
+            logLoadCommand(command)
+            return command
+        }
+
+        let probeGeneration = composition.beginSocialProbe(destination: destination)
+        activeSocialProbeSequence = sequence
+        defer {
+            if activeSocialProbeSequence == sequence {
+                activeSocialProbeSequence = nil
+            }
+        }
+        let result = await probeSocialStatus(base)
+        guard !Task.isCancelled, actionSequence == sequence, composition.generation == probeGeneration else {
+            return nil
+        }
+        guard routeAuthority() else {
+            composition.revokeRoute()
+            return nil
+        }
+
+        switch result {
+        case .supported:
+            let command = composition.open(
+                destination: destination,
+                resolvedBase: resolved,
+                verdictClass: currentVerdictClass()
+            )
+            if command != nil {
+                heldSocialJoinStore.clearIfMatching(spaceRef)
+            }
+            logLoadCommand(command)
+            return command
+        case .needsUpdate:
+            composition.showSocialJoinHeld(
+                SocialJoinHeldCardState(spaceRef: spaceRef, reason: .needsUpdate),
+                destination: destination
+            )
+            return nil
+        case .notReady:
+            composition.showSocialJoinHeld(
+                SocialJoinHeldCardState(spaceRef: spaceRef, reason: .notReady),
+                destination: destination
+            )
+            return nil
+        case .unreachable:
+            applySocialProbeUnreachable(destination: destination)
+            return nil
+        }
     }
 
-    func routeAuthorityDidChange() {
-        guard !routeAuthority() else { return }
-        composition.revokeRoute()
+    private func openRootWithHeldSocialJoin(spaceRef: String) async -> JournalWindowLoadCommand? {
+        let sequence = nextActionSequence()
+        guard routeAuthority() else {
+            composition.revokeRoute()
+            return nil
+        }
+        let resolved = await resolveHomeBase()
+        guard !Task.isCancelled, actionSequence == sequence else { return nil }
+        guard routeAuthority() else {
+            composition.revokeRoute()
+            return nil
+        }
+        logBaseOutcome(resolved)
+        guard case .url(let base) = resolved else {
+            let command = composition.open(
+                destination: .root,
+                resolvedBase: .held,
+                verdictClass: currentVerdictClass()
+            )
+            logLoadCommand(command)
+            return command
+        }
+
+        let probeGeneration = composition.beginSocialProbe(destination: .root)
+        activeSocialProbeSequence = sequence
+        defer {
+            if activeSocialProbeSequence == sequence {
+                activeSocialProbeSequence = nil
+            }
+        }
+        let result = await probeSocialStatus(base)
+        guard !Task.isCancelled, actionSequence == sequence, composition.generation == probeGeneration else {
+            return nil
+        }
+        guard routeAuthority() else {
+            composition.revokeRoute()
+            return nil
+        }
+
+        switch result {
+        case .supported:
+            if heldSocialJoinStore.load() == spaceRef,
+               let joinDestination = SocialJoinLink.destination(forSpaceRef: spaceRef) {
+                let command = composition.open(
+                    destination: joinDestination,
+                    resolvedBase: resolved,
+                    verdictClass: currentVerdictClass()
+                )
+                if command != nil {
+                    heldSocialJoinStore.clearIfMatching(spaceRef)
+                }
+                logLoadCommand(command)
+                return command
+            }
+            let command = composition.open(
+                destination: .root,
+                resolvedBase: resolved,
+                verdictClass: currentVerdictClass()
+            )
+            logLoadCommand(command)
+            return command
+        case .needsUpdate, .notReady:
+            let command = composition.open(
+                destination: .root,
+                resolvedBase: resolved,
+                verdictClass: currentVerdictClass()
+            )
+            logLoadCommand(command)
+            return command
+        case .unreachable:
+            applySocialProbeUnreachable(destination: .root)
+            return nil
+        }
     }
 
-    @discardableResult
-    func retry() async -> JournalWindowLoadCommand? {
-        await reloadRetainedDestination()
+    private func applySocialProbeUnreachable(destination: JournalWindowDestination) {
+        if liveVerdict.failureCause != nil {
+            _ = composition.open(
+                destination: destination,
+                resolvedBase: .held,
+                verdictClass: currentVerdictClass()
+            )
+        } else {
+            composition.failBeforeLoad(destination: destination)
+        }
+    }
+
+    private func applySocialJoinRetryFeedback(
+        spaceRef: String,
+        reason: SocialJoinHeldReason,
+        feedback: SocialJoinHeldFeedback,
+        deliveryMode: SocialJoinHeldDeliveryMode
+    ) {
+        let updated = SocialJoinHeldCardState(
+            spaceRef: spaceRef,
+            reason: reason,
+            feedback: feedback,
+            deliveryMode: deliveryMode
+        )
+        composition.updateSocialJoinHeld(updated)
+        if let announcement = updated.announcementText {
+            announceSocialJoinFeedback(announcement)
+        }
+    }
+
+    private func nextActionSequence() -> UInt64 {
+        actionSequence &+= 1
+        activeSocialProbeSequence = nil
+        return actionSequence
     }
 
     func performHonestyRetry() async {

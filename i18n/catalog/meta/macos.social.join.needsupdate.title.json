@@ -1,0 +1,16 @@
+{
+  "description": "your journal can't open this invite yet",
+  "context": "Heading for the held social invite card in Sources/solstone/JournalWindow.swift when the journal does not yet support sharing.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "4f8a658d76129621ef71dc50c45532b6631a422f97fc73387f653d4a30de434d",
+  "risk": "routine",
+  "auto_merge": true
+}

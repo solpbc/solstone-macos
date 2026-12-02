@@ -4989,6 +4989,46 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_social_join_discard() -> String {
+        render("m6d61636f732e736f6369616c2e6a6f696e2e64697363617264", [])
+    }
+
+    @usableFromInline
+    static func macos_social_join_feedback_needsupdate() -> String {
+        render("m6d61636f732e736f6369616c2e6a6f696e2e666565646261636b2e6e65656473757064617465", [])
+    }
+
+    @usableFromInline
+    static func macos_social_join_feedback_notready() -> String {
+        render("m6d61636f732e736f6369616c2e6a6f696e2e666565646261636b2e6e6f747265616479", [])
+    }
+
+    @usableFromInline
+    static func macos_social_join_feedback_unreachable() -> String {
+        render("m6d61636f732e736f6369616c2e6a6f696e2e666565646261636b2e756e726561636861626c65", [])
+    }
+
+    @usableFromInline
+    static func macos_social_join_needsupdate_body() -> String {
+        render("m6d61636f732e736f6369616c2e6a6f696e2e6e656564737570646174652e626f6479", [])
+    }
+
+    @usableFromInline
+    static func macos_social_join_needsupdate_title() -> String {
+        render("m6d61636f732e736f6369616c2e6a6f696e2e6e656564737570646174652e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_social_join_notready_body() -> String {
+        render("m6d61636f732e736f6369616c2e6a6f696e2e6e6f7472656164792e626f6479", [])
+    }
+
+    @usableFromInline
+    static func macos_social_join_notready_title() -> String {
+        render("m6d61636f732e736f6369616c2e6a6f696e2e6e6f7472656164792e7469746c65", [])
+    }
+
+    @usableFromInline
     static func macos_solstonecaptureapp_settings() -> String {
         render("m6d61636f732e736f6c73746f6e65636170747572656170702e73657474696e6773", [])
     }

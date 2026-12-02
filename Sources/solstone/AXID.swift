@@ -92,6 +92,11 @@ enum AXID {
             static let openSettings = "journal.browser.openSettings"
             static let connectJournal = "journal.browser.connectJournal"
             static let confirmMark = "journal.browser.confirmMark"
+            static let socialJoinHeld = "journal.browser.socialJoinHeld"
+            static let socialJoinTryAgain = "journal.browser.socialJoin.tryAgain"
+            static let socialJoinOpenJournal = "journal.browser.socialJoin.openJournal"
+            static let socialJoinDiscard = "journal.browser.socialJoin.discard"
+            static let socialJoinStatus = "journal.browser.socialJoin.status"
         }
     }
 

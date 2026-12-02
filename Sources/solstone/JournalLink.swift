@@ -93,10 +93,39 @@ internal enum SocialJoinLink {
         let value = rest.dropFirst(prefix.count)
         guard !value.contains(0x26), !value.contains(0x23),
               let ref = String(bytes: value, encoding: .utf8)?.removingPercentEncoding,
-              isValidSpaceRef(ref),
-              let destination = JournalWindowDestination(path: journalPath, query: "join=" + encodeURIComponent(ref))
+              let destination = destination(forSpaceRef: ref)
         else { return .invalid }
         return .destination(destination)
+    }
+
+    /// Builds the journal window destination for a validated shared space ref.
+    static func destination(forSpaceRef ref: String) -> JournalWindowDestination? {
+        guard isValidSpaceRef(ref) else { return nil }
+        return JournalWindowDestination(path: journalPath, query: "join=" + encodeURIComponent(ref))
+    }
+
+    /// Builds the browser one-time link target for a validated shared space ref.
+    static func browserTarget(forSpaceRef ref: String) -> String? {
+        guard isValidSpaceRef(ref) else { return nil }
+        return journalPath + "?join=" + encodeURIComponent(ref)
+    }
+
+    /// Extracts and re-validates the shared space ref when `destination` is a social join link.
+    static func spaceRef(from destination: JournalWindowDestination) -> String? {
+        guard destination.path == journalPath,
+              destination.fragment == nil,
+              let query = destination.query
+        else { return nil }
+        let prefix = "join="
+        guard query.hasPrefix(prefix) else { return nil }
+        let encoded = query.dropFirst(prefix.count)
+        guard !encoded.isEmpty,
+              !encoded.contains("&"),
+              !encoded.contains("#"),
+              let ref = String(encoded).removingPercentEncoding,
+              isValidSpaceRef(ref)
+        else { return nil }
+        return ref
     }
 
     /// `at:space/<did>/app.solstone.memory.shared/<record key>`, at most 2048 bytes.

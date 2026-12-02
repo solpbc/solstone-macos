@@ -531,6 +531,8 @@ extension JournalWindowAXState {
             return "error"
         case .linkDown:
             return "link_down"
+        case .socialJoinHeld:
+            return "social_join_held"
         }
     }
 }

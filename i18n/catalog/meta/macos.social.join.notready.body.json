@@ -1,0 +1,16 @@
+{
+  "description": "Explanation when a held social invite waits for journal setup or restore",
+  "context": "Body text for the held social invite card in Sources/solstone/JournalWindow.swift when the journal is still being set up or restored.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 400,
+  "source_revision": "d7700ca6681e48b1ab60a0b2e56ff9da5a2e5f7e9789a68e80272baeff321e8d",
+  "risk": "routine",
+  "auto_merge": true
+}

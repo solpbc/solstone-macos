@@ -2712,3 +2712,19 @@ macos.desktopimportpage.applenotes.degraded.plural = { $count ->
 macos.desktopimportpage.applenotes.readfailed = couldn't read Apple Notes. open Apple Notes on this mac and try again.
 
 macos.desktopimportpage.applenotes.preparefailed = couldn't prepare your Apple Notes import. try again.
+
+macos.social.join.needsupdate.title = your journal can't open this invite yet
+
+macos.social.join.needsupdate.body = this invite needs a newer version of your journal that supports sharing. the invite stays saved on this device, so you won't need it re-sent. once your journal is updated, try again.
+
+macos.social.join.notready.title = your journal isn't ready yet
+
+macos.social.join.notready.body = your journal is still being set up or restored. the invite stays saved on this device, so you won't need it re-sent. finish in your journal, then try again.
+
+macos.social.join.discard = discard invite
+
+macos.social.join.feedback.needsupdate = checked just now. your journal still can't open this invite.
+
+macos.social.join.feedback.notready = checked just now. your journal is still being set up or restored.
+
+macos.social.join.feedback.unreachable = couldn't check your journal right now. the invite is still saved on this device. try again in a moment.

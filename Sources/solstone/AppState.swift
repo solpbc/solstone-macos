@@ -165,6 +165,7 @@ public final class AppState {
     private let loginItemRegistrationReconciler: LoginItemRegistrationReconciler
     private let lastContactStore: any LastSuccessfulJournalContactStoring
     private let journalMarkConfirmationStore: any JournalMarkConfirmationStoring
+    internal let heldSocialJoinStore: any HeldSocialJoinStoring
     private let recorder: DiagnosticEvidenceRecorder
     private let logAdapter: DiagnosticEvidenceLoggingAdapter
     private let isSnapshot: Bool
@@ -294,6 +295,16 @@ public final class AppState {
     internal func handleJournalLinkURLString(_ raw: String) -> Bool {
         switch JournalLink(raw) {
         case .destination(let destination):
+            if let spaceRef = SocialJoinLink.spaceRef(from: destination) {
+                heldSocialJoinStore.save(spaceRef)
+                if tunnelLifecycleOwner.sameMachineStoredPairingState == .noneHeld,
+                   BundledJournalEndpoint.isBundledServiceURL(config.serverURL) {
+                    openSameMacSocialJoin(spaceRef: spaceRef, destination: destination)
+                } else {
+                    openJournalWindowDirectly(destination)
+                }
+                return true
+            }
             // A paired journal uses the app's window, including one on this Mac.
             // The older saved-address setup has no tunnel and keeps its browser door.
             if tunnelLifecycleOwner.sameMachineStoredPairingState == .noneHeld,
@@ -2473,6 +2484,7 @@ public final class AppState {
         let lastContactStore = UserDefaultsLastSuccessfulJournalContactStore()
         let journalMarkConfirmationStore = UserDefaultsJournalMarkConfirmationStore()
         self.journalMarkConfirmationStore = journalMarkConfirmationStore
+        self.heldSocialJoinStore = FileHeldSocialJoinStore()
         let lastDeliveryStore = UserDefaultsLastJournalDeliveryStore()
         let setupModel = SetupModel(
             enabled: nativeSetupEnabled,
@@ -2830,6 +2842,7 @@ public final class AppState {
         lastContactStore: (any LastSuccessfulJournalContactStoring)? = nil,
         lastDeliveryStore: (any LastJournalDeliveryStoring)? = nil,
         journalMarkConfirmationStore: (any JournalMarkConfirmationStoring)? = nil,
+        heldSocialJoinStore: (any HeldSocialJoinStoring)? = nil,
         pairingStoring: (any PairingStoring)? = nil,
         pairingOperation: PairingCoordinator.PairOperation? = nil,
         pairingLoad: PairingCoordinator.LoadPairing? = nil,
@@ -2863,6 +2876,7 @@ public final class AppState {
             lastContactStore: lastContactStore,
             lastDeliveryStore: lastDeliveryStore,
             journalMarkConfirmationStore: journalMarkConfirmationStore,
+            heldSocialJoinStore: heldSocialJoinStore,
             pairingOperation: pairingOperation,
             pairingLoad: pairingLoad,
             pairingSave: pairingSave,
@@ -2978,6 +2992,7 @@ public final class AppState {
         lastContactStore providedLastContactStore: (any LastSuccessfulJournalContactStoring)? = nil,
         lastDeliveryStore providedLastDeliveryStore: (any LastJournalDeliveryStoring)? = nil,
         journalMarkConfirmationStore providedJournalMarkConfirmationStore: (any JournalMarkConfirmationStoring)? = nil,
+        heldSocialJoinStore providedHeldSocialJoinStore: (any HeldSocialJoinStoring)? = nil,
         pairingOperation: PairingCoordinator.PairOperation? = nil,
         pairingRetire: @escaping PairingCoordinator.RetireOwnCredential = { _, _ in true },
         pairingLoad: PairingCoordinator.LoadPairing? = nil,
@@ -3050,6 +3065,7 @@ public final class AppState {
         let journalMarkConfirmationStore = providedJournalMarkConfirmationStore
             ?? InMemoryJournalMarkConfirmationStore(settled: false)
         self.journalMarkConfirmationStore = journalMarkConfirmationStore
+        self.heldSocialJoinStore = providedHeldSocialJoinStore ?? InMemoryHeldSocialJoinStore()
         self.recorder = recorder
         self.logAdapter = logAdapter
         let lastDeliveryStore = providedLastDeliveryStore ?? InMemoryLastJournalDeliveryStore()
@@ -3799,6 +3815,64 @@ public final class AppState {
         NotificationCenter.default.post(name: .openJournalWindow, object: nil)
     }
 
+    private func openJournalWindowForSameMacHeldSocialJoin(
+        spaceRef: String,
+        reason: SocialJoinHeldReason,
+        destination: JournalWindowDestination
+    ) {
+        nextJournalOpenIntentID += 1
+        journalOpenIntent = JournalOpenIntent(
+            id: nextJournalOpenIntentID,
+            destination: destination,
+            sameMacHeldSocialJoin: SameMacHeldSocialJoinIntent(
+                spaceRef: spaceRef,
+                reason: reason
+            )
+        )
+        pendingJournalWindowOpen = true
+        NotificationCenter.default.post(name: .openJournalWindow, object: nil)
+    }
+
+    @ObservationIgnored
+    private var sameMacSocialOpenGeneration: UInt64 = 0
+
+    private func openSameMacSocialJoin(spaceRef: String, destination: JournalWindowDestination) {
+        let anchor: JournalLocalAnchor = .ownJournal
+        sameMacSocialOpenGeneration &+= 1
+        let generation = sameMacSocialOpenGeneration
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            let outcome = await self.sameMacSocialStatusProbe(anchor)
+            guard self.sameMacSocialOpenGeneration == generation else { return }
+            switch outcome {
+            case .supported:
+                guard let target = SocialJoinLink.browserTarget(forSpaceRef: spaceRef) else {
+                    Logger.setup.error("same-Mac journal destination could not be composed")
+                    return
+                }
+                if await self.openSameMacBrowserTarget(target, anchor: anchor) {
+                    self.heldSocialJoinStore.clearIfMatching(spaceRef)
+                }
+            case .needsUpdate:
+                self.openJournalWindowForSameMacHeldSocialJoin(
+                    spaceRef: spaceRef,
+                    reason: .needsUpdate,
+                    destination: destination
+                )
+            case .notReady:
+                self.openJournalWindowForSameMacHeldSocialJoin(
+                    spaceRef: spaceRef,
+                    reason: .notReady,
+                    destination: destination
+                )
+            case .notOwnJournal:
+                self.sameMacJournalOpenRefused(Self.sameMacOpenRefusal(for: JournalLocalHTTPError.notOwnJournal))
+            case .unreachable:
+                self.sameMacJournalOpenRefused(Self.sameMacOpenRefusal(for: JournalLocalHTTPError.unavailable))
+            }
+        }
+    }
+
     private func openSameMacJournalInBrowser(_ destination: JournalWindowDestination) {
         let anchor: JournalLocalAnchor
         if tunnelLifecycleOwner.sameMachineStoredPairingState == .pairedHome,
@@ -3807,22 +3881,73 @@ public final class AppState {
         } else {
             anchor = .ownJournal
         }
+        if destination == .root, let heldSpaceRef = heldSocialJoinStore.load() {
+            sameMacSocialOpenGeneration &+= 1
+            let generation = sameMacSocialOpenGeneration
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                let outcome = await self.sameMacSocialStatusProbe(anchor)
+                guard self.sameMacSocialOpenGeneration == generation else { return }
+                switch outcome {
+                case .supported:
+                    if self.heldSocialJoinStore.load() == heldSpaceRef,
+                       let joinTarget = SocialJoinLink.browserTarget(forSpaceRef: heldSpaceRef) {
+                        if await self.openSameMacBrowserTarget(joinTarget, anchor: anchor) {
+                            self.heldSocialJoinStore.clearIfMatching(heldSpaceRef)
+                        }
+                        return
+                    }
+                    _ = await self.openSameMacBrowserTarget("/", anchor: anchor)
+                case .needsUpdate, .notReady:
+                    _ = await self.openSameMacBrowserTarget("/", anchor: anchor)
+                case .notOwnJournal:
+                    self.sameMacJournalOpenRefused(Self.sameMacOpenRefusal(for: JournalLocalHTTPError.notOwnJournal))
+                case .unreachable:
+                    self.sameMacJournalOpenRefused(Self.sameMacOpenRefusal(for: JournalLocalHTTPError.unavailable))
+                }
+            }
+            return
+        }
         guard let target = Self.browserLinkTarget(for: destination) else {
             Logger.setup.error("same-Mac journal destination could not be composed")
             return
         }
         Task { @MainActor [weak self] in
             guard let self else { return }
-            do {
-                let link = try await self.sameMacBrowserLink(target, anchor)
-                if !self.journalURLOpener(link) {
-                    Logger.setup.error("open journal in browser failed")
-                }
-            } catch {
-                Logger.setup.notice("open journal refused: \(String(describing: error), privacy: .public)")
+            _ = await self.openSameMacBrowserTarget(target, anchor: anchor)
+        }
+    }
+
+    internal func probeSameMacSocialStatusForHeldCard() async -> SameMacSocialStatusProbeOutcome {
+        await sameMacSocialStatusProbe(.ownJournal)
+    }
+
+    @discardableResult
+    internal func openSameMacBrowserTarget(
+        _ target: String,
+        anchor: JournalLocalAnchor,
+        notifyRefusal: Bool = true
+    ) async -> Bool {
+        do {
+            let link = try await self.sameMacBrowserLink(target, anchor)
+            if !self.journalURLOpener(link) {
+                Logger.setup.error("open journal in browser failed")
+                return false
+            }
+            return true
+        } catch {
+            Logger.setup.notice("open journal refused: \(String(describing: error), privacy: .public)")
+            if notifyRefusal {
                 self.sameMacJournalOpenRefused(Self.sameMacOpenRefusal(for: error))
             }
+            return false
         }
+    }
+
+    /// Replaced in tests. Probes `GET /app/experiences/api/social/status` over the local journal client.
+    @ObservationIgnored
+    internal var sameMacSocialStatusProbe: @MainActor @Sendable (JournalLocalAnchor) async -> SameMacSocialStatusProbeOutcome = { anchor in
+        await SocialStatusProbe.probeSameMac(anchor: anchor)
     }
 
     /// The destination's path, query and fragment, as the link request carries them. The journal puts

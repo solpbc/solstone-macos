@@ -1,0 +1,16 @@
+{
+  "description": "Explanation when a held social invite requires a newer journal version",
+  "context": "Body text for the held social invite card in Sources/solstone/JournalWindow.swift when the journal does not yet support sharing.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 400,
+  "source_revision": "9b906b6bc7e5a594bc58531cb6b9279b384d77289dff349425151ce8d1ae0bc6",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1887,6 +1887,22 @@ source: https://github.com/solpbc/solstone-macos</string>
 	<string>Key%1$@</string>
 	<key>m6d61636f732e73686f72746375742e7370616365</key>
 	<string>Space</string>
+	<key>m6d61636f732e736f6369616c2e6a6f696e2e64697363617264</key>
+	<string>discard invite</string>
+	<key>m6d61636f732e736f6369616c2e6a6f696e2e666565646261636b2e6e65656473757064617465</key>
+	<string>checked just now. your journal still can't open this invite.</string>
+	<key>m6d61636f732e736f6369616c2e6a6f696e2e666565646261636b2e6e6f747265616479</key>
+	<string>checked just now. your journal is still being set up or restored.</string>
+	<key>m6d61636f732e736f6369616c2e6a6f696e2e666565646261636b2e756e726561636861626c65</key>
+	<string>couldn't check your journal right now. the invite is still saved on this device. try again in a moment.</string>
+	<key>m6d61636f732e736f6369616c2e6a6f696e2e6e656564737570646174652e626f6479</key>
+	<string>this invite needs a newer version of your journal that supports sharing. the invite stays saved on this device, so you won't need it re-sent. once your journal is updated, try again.</string>
+	<key>m6d61636f732e736f6369616c2e6a6f696e2e6e656564737570646174652e7469746c65</key>
+	<string>your journal can't open this invite yet</string>
+	<key>m6d61636f732e736f6369616c2e6a6f696e2e6e6f7472656164792e626f6479</key>
+	<string>your journal is still being set up or restored. the invite stays saved on this device, so you won't need it re-sent. finish in your journal, then try again.</string>
+	<key>m6d61636f732e736f6369616c2e6a6f696e2e6e6f7472656164792e7469746c65</key>
+	<string>your journal isn't ready yet</string>
 	<key>m6d61636f732e736f6c73746f6e65636170747572656170702e73657474696e6773</key>
 	<string>settings…</string>
 	<key>m6d61636f732e736f75726365732e7374617475736f6e</key>

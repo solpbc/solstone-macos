@@ -98,6 +98,11 @@
       "journal.browser.navigation.state",
       "journal.browser.openSettings",
       "journal.browser.retry",
+      "journal.browser.socialJoin.discard",
+      "journal.browser.socialJoin.openJournal",
+      "journal.browser.socialJoin.status",
+      "journal.browser.socialJoin.tryAgain",
+      "journal.browser.socialJoinHeld",
       "journal.browser.webView",
       "menubar.app.quit",
       "menubar.audio.health",
@@ -849,7 +854,8 @@
       "loading",
       "loaded",
       "error",
-      "link_down"
+      "link_down",
+      "social_join_held"
     ],
     "LastJournalContactAXState" : [
       "connected",

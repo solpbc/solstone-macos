@@ -67,7 +67,10 @@ struct JournalWindowSceneRoot: View {
     private let openExternalURL: JournalWindowExternalURLOpener
     private let websiteDataStore: JournalWindowWebsiteDataStoreProvider
     private let importIntake: @MainActor () -> (any JournalImportIntake)?
+    private let probeSocialStatus: JournalWindowSession.SocialStatusProbeProvider
+    private let announceSocialJoinFeedback: JournalWindowSession.SocialFeedbackAnnouncer
     @Environment(\.openWindow) private var openWindow
+    @Environment(\.dismissWindow) private var dismissWindow
 
     init(
         appState: AppState,
@@ -82,7 +85,9 @@ struct JournalWindowSceneRoot: View {
         websiteDataStore: @escaping JournalWindowWebsiteDataStoreProvider = {
             JournalWindowWebsiteDataStore.sharedNonPersistent
         },
-        importIntake: (@MainActor () -> (any JournalImportIntake)?)? = nil
+        importIntake: (@MainActor () -> (any JournalImportIntake)?)? = nil,
+        probeSocialStatus: JournalWindowSession.SocialStatusProbeProvider? = nil,
+        announceSocialJoinFeedback: JournalWindowSession.SocialFeedbackAnnouncer? = nil
     ) {
         self.appState = appState
         self.importIntake = importIntake ?? { [appState] in appState.importSource }
@@ -111,6 +116,19 @@ struct JournalWindowSceneRoot: View {
         self.settingsRouter = settingsRouter
         self.openExternalURL = openExternalURL
         self.websiteDataStore = websiteDataStore
+        self.probeSocialStatus = probeSocialStatus ?? { base in
+            await SocialStatusProbe.probeLoopback(baseURL: base)
+        }
+        self.announceSocialJoinFeedback = announceSocialJoinFeedback ?? { message in
+            NSAccessibility.post(
+                element: NSApp as Any,
+                notification: .announcementRequested,
+                userInfo: [
+                    .announcement: message,
+                    .priority: NSAccessibilityPriorityLevel.low.rawValue
+                ]
+            )
+        }
     }
 
     private var windowTitle: String {
@@ -153,6 +171,18 @@ struct JournalWindowSceneRoot: View {
                             openWindow: { openWindow(id: $0) },
                             activate: { NSApp.activate(ignoringOtherApps: true) }
                         )
+                    },
+                    heldSocialJoinStore: appState.heldSocialJoinStore,
+                    probeSocialStatus: probeSocialStatus,
+                    probeSameMacSocialStatus: { [appState] in
+                        await appState.probeSameMacSocialStatusForHeldCard()
+                    },
+                    openSameMacBrowserTarget: { [appState] target in
+                        await appState.openSameMacBrowserTarget(target, anchor: .ownJournal, notifyRefusal: false)
+                    },
+                    announceSocialJoinFeedback: announceSocialJoinFeedback,
+                    dismissWindow: {
+                        dismissWindow(id: SolstoneSceneID.journal.rawValue)
                     },
                     openExternalURL: openExternalURL,
                     websiteDataStore: websiteDataStore,
@@ -230,6 +260,12 @@ private struct JournalWindowView: View {
         routeAuthority: @escaping JournalWindowSession.RouteAuthorityProvider,
         markHeld: @escaping JournalWindowSession.MarkHeldProvider,
         confirmMark: @escaping JournalWindowSession.MarkConfirmRouter,
+        heldSocialJoinStore: any HeldSocialJoinStoring,
+        probeSocialStatus: @escaping JournalWindowSession.SocialStatusProbeProvider,
+        probeSameMacSocialStatus: @escaping JournalWindowSession.SameMacSocialStatusProbeProvider,
+        openSameMacBrowserTarget: @escaping JournalWindowSession.SameMacBrowserOpenHandler,
+        announceSocialJoinFeedback: @escaping JournalWindowSession.SocialFeedbackAnnouncer,
+        dismissWindow: @escaping JournalWindowSession.WindowDismissHandler,
         openExternalURL: @escaping JournalWindowExternalURLOpener,
         websiteDataStore: @escaping JournalWindowWebsiteDataStoreProvider,
         importIntake: @escaping @MainActor () -> (any JournalImportIntake)?,
@@ -253,7 +289,13 @@ private struct JournalWindowView: View {
                 openSettings: openSettings,
                 routeAuthority: routeAuthority,
                 markHeld: markHeld,
-                confirmMark: confirmMark
+                confirmMark: confirmMark,
+                heldSocialJoinStore: heldSocialJoinStore,
+                probeSocialStatus: probeSocialStatus,
+                probeSameMacSocialStatus: probeSameMacSocialStatus,
+                openSameMacBrowserTarget: openSameMacBrowserTarget,
+                announceSocialJoinFeedback: announceSocialJoinFeedback,
+                dismissWindow: dismissWindow
             )
         )
     }
@@ -272,7 +314,10 @@ private struct JournalWindowView: View {
                 )
             }
 
-            if routeRevoked {
+            if let card = session.socialJoinHeldCard,
+               !routeRevoked || card.opensInSameMacBrowser {
+                socialJoinHeldCardView(card)
+            } else if routeRevoked {
                 honestyOverlay
             } else {
                 switch session.state {
@@ -297,6 +342,8 @@ private struct JournalWindowView: View {
                     .padding(24)
                     .background(.regularMaterial)
                     .clipShape(RoundedRectangle(cornerRadius: 8))
+                case .socialJoinHeld:
+                    EmptyView()
                 }
             }
 
@@ -309,7 +356,7 @@ private struct JournalWindowView: View {
         .frame(minWidth: 820, minHeight: 580)
         .task(id: intent?.id) {
             guard let intent else { return }
-            await session.open(destination: intent.destination)
+            await session.open(intent: intent)
         }
         .onChange(of: homeBaseChangeToken) { _, _ in
             Task {
@@ -319,6 +366,103 @@ private struct JournalWindowView: View {
         .onChange(of: routeRevoked) { _, _ in
             session.routeAuthorityDidChange()
         }
+    }
+
+    @ViewBuilder
+    private func socialJoinHeldCardView(_ card: SocialJoinHeldCardState) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(card.title)
+                .font(.headline)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Text(card.body)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            if let feedbackText = card.feedbackText {
+                Text(feedbackText)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier(AXID.Journal.Browser.socialJoinStatus)
+            }
+
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) {
+                    socialJoinPrimaryButtons(card)
+                    Spacer(minLength: 8)
+                    socialJoinDiscardButton(card)
+                }
+
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(spacing: 10) {
+                        socialJoinPrimaryButtons(card)
+                    }
+                    socialJoinDiscardButton(card)
+                }
+            }
+            .padding(.top, 2)
+        }
+        .frame(maxWidth: 420, alignment: .leading)
+        .padding(24)
+        .background(.regularMaterial)
+        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier(AXID.Journal.Browser.socialJoinHeld)
+    }
+
+    @ViewBuilder
+    private func socialJoinPrimaryButtons(_ card: SocialJoinHeldCardState) -> some View {
+        switch card.reason {
+        case .needsUpdate:
+            Button(card.tryAgainTitle) {
+                Task {
+                    await session.retrySocialJoin()
+                }
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(card.isProbing)
+            .accessibilityIdentifier(AXID.Journal.Browser.socialJoinTryAgain)
+
+            Button(card.openJournalTitle) {
+                Task {
+                    await session.openJournalKeepingHeldInvite()
+                }
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier(AXID.Journal.Browser.socialJoinOpenJournal)
+
+        case .notReady:
+            Button(card.openJournalTitle) {
+                Task {
+                    await session.openJournalKeepingHeldInvite()
+                }
+            }
+            .buttonStyle(.borderedProminent)
+            .accessibilityIdentifier(AXID.Journal.Browser.socialJoinOpenJournal)
+
+            Button(card.tryAgainTitle) {
+                Task {
+                    await session.retrySocialJoin()
+                }
+            }
+            .buttonStyle(.bordered)
+            .disabled(card.isProbing)
+            .accessibilityIdentifier(AXID.Journal.Browser.socialJoinTryAgain)
+        }
+    }
+
+    @ViewBuilder
+    private func socialJoinDiscardButton(_ card: SocialJoinHeldCardState) -> some View {
+        Button(card.discardTitle) {
+            Task {
+                await session.discardHeldSocialJoin()
+            }
+        }
+        .buttonStyle(.borderless)
+        .foregroundStyle(.secondary)
+        .accessibilityIdentifier(AXID.Journal.Browser.socialJoinDiscard)
     }
 
     @ViewBuilder

@@ -1,0 +1,16 @@
+{
+  "description": "Status line after re-checking when the journal could not be reached",
+  "context": "Quiet status line and polite accessibility announcement on the held social invite card in Sources/solstone/JournalWindow.swift when checking fails.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 240,
+  "source_revision": "23b7fb38da4ba974b5f7b8d8cadad8aba09de571d85cc27d9e969e43815164a1",
+  "risk": "routine",
+  "auto_merge": true
+}
