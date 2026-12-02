@@ -34,7 +34,7 @@ macos.accessibility.removeitem = นำ { $name } ออก
 
 macos.app.allgoodonsyncedto = ทุกอย่างเรียบร้อย · เปิดอยู่ ซิงก์ไปยัง { $journalslot } แล้ว
 
-macos.app.cantreachyourjournalrightnow = ตอนนี้เข้าถึง journal ของคุณไม่ได้
+macos.app.cantreachyourjournalrightnow = ตอนนี้เชื่อมต่อกับ journal ของคุณไม่ได้
 
 macos.app.cantsyncovertheinternetyet = ยังซิงก์ผ่านอินเทอร์เน็ตไม่ได้
 
@@ -152,7 +152,7 @@ macos.appplacementrepair.openapplications = เปิด "แอปพลิเ�
 
 macos.appplacementrepair.solstonecouldntmoveitself = solstone ย้ายตัวเองไม่ได้
 
-macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstone กำลังทำงานจากตำแหน่งที่อาจหาไม่พบเมื่อเปิดครั้งถัดไป macOS จึงอาจไม่จำสิทธิ์บันทึกหน้าจอ ให้ติดตั้ง solstone ใน "แอปพลิเคชัน" ซึ่งเป็นตำแหน่งที่แอปหาเจอ แล้วแอปจะเปิดอีกครั้ง
+macos.appplacementrepair.solstoneisrunningfromalocationitmightnotfinda = solstone กำลังทำงานจากตำแหน่งที่อาจหาไม่พบเมื่อเปิดครั้งถัดไป macOS จึงอาจไม่จำสิทธิ์บันทึกหน้าจอ ให้ติดตั้ง solstone ใน "แอปพลิเคชัน" ซึ่งเป็นตำแหน่งที่เชื่อถือได้ แล้วแอปจะเปิดอีกครั้ง
 
 macos.audio.recovered = { $count ->
    *[other] ก่อนหน้านี้เสียงจาก { $names } ขาดหายไป ตอนนี้กลับมาแล้ว ข้อมูลส่วนหนึ่งในช่วงนี้อาจขาดหาย
@@ -174,7 +174,7 @@ macos.browser.leftoutspoken = { $count ->
 
 macos.browser.yesterday = เมื่อวาน
 
-macos.capture.alldisplays = จอภาพทั้งหมดถูกตัดการเชื่อมต่อ
+macos.capture.alldisplays = จอภาพทั้งหมดตัดการเชื่อมต่อแล้ว
 
 macos.capture.audiooutput = สร้างเอาต์พุตเสียงไม่ได้
 
@@ -200,7 +200,7 @@ macos.capture.resumerecovery = กู้คืนการทำงาน
 
 macos.capture.resumeunlock = ปลดล็อก
 
-macos.capture.resumeuser = ผู้ใช้สั่ง
+macos.capture.resumeuser = คำสั่งของคุณ
 
 macos.capture.resumewake = ตื่นจากโหมดพัก
 
@@ -366,7 +366,7 @@ macos.copy.on = เปิดอยู่ · { $host }
 
 macos.copy.pairingdisconnectconfirm = ตัดการเชื่อมต่อ mac เครื่องนี้จาก journal ของคุณไหม? journal ของคุณจะเก็บทุกอย่างไว้ คุณจับคู่ใหม่ได้ทุกเมื่อ
 
-macos.copy.pairingnotentitledrecovery = จับคู่ journal ของคุณแล้ว แต่ไม่มีแพ็กเกจแบบชำระเงิน จึงซิงก์ผ่านอินเทอร์เน็ตไม่ได้ คุณยังเข้าถึงโดยตรงได้เมื่อ journal ติดต่อได้ แม้ไม่มีแพ็กเกจ
+macos.copy.pairingnotentitledrecovery = จับคู่ journal ของคุณแล้ว แต่ไม่มีแพ็กเกจแบบชำระเงิน จึงซิงก์ผ่านอินเทอร์เน็ตไม่ได้ คุณยังเชื่อมต่อโดยตรงได้แม้ไม่มีแพ็กเกจ เมื่อเชื่อมต่อกับ journal ของคุณได้
 
 macos.copy.pairingsavefailed = จับคู่สำเร็จ แต่ mac เครื่องนี้บันทึกการจับคู่ไม่ได้ ลองอีกครั้ง
 
@@ -386,7 +386,7 @@ macos.copy.samemachinelinkunexpected = journal ของคุณบน mac เ�
 
 macos.copy.samemachinelinkunfinished = เชื่อมโยงไม่เสร็จ ลองอีกครั้ง
 
-macos.copy.samemachinelinkunreachable = เข้าถึง journal ของคุณบน mac เครื่องนี้ไม่ได้ ตรวจสอบว่าเปิดแอป journal แล้วลองอีกครั้ง
+macos.copy.samemachinelinkunreachable = เชื่อมต่อกับ journal ของคุณบน mac เครื่องนี้ไม่ได้ ตรวจว่าเปิดแอป journal แล้วลองอีกครั้ง
 
 macos.copy.screenintakecouldnotstart = เริ่มรับภาพจากหน้าจอไม่ได้ เปิดการตั้งค่า
 
@@ -466,9 +466,9 @@ macos.copy.settingsobservationerror = มีบางอย่างทำงา
 
 macos.copy.settingsobservationnojournal = เปิดอยู่ · ไม่มี journal
 
-macos.copy.settingsobservationnotreaching = เปิดอยู่ · เข้าไม่ถึง journal ของคุณ
+macos.copy.settingsobservationnotreaching = เปิดอยู่ · ส่งไม่ถึง journal ของคุณ
 
-macos.copy.settingsobservationobserving = เปิดอยู่ · เข้าถึง journal ของคุณได้
+macos.copy.settingsobservationobserving = เปิดอยู่ · ส่งถึง journal ของคุณ
 
 macos.copy.settingsobservationprotectedvideo = พักไว้เนื่องจากวิดีโอมีการป้องกัน
 
@@ -500,9 +500,9 @@ macos.copy.settingspermissionsopensystemsettings = เปิดการตั�
 
 macos.copy.settingspermissionsscreenexplainer = ให้สิทธิ์เพื่อให้สิ่งที่คุณแชร์เข้าสู่ journal ของคุณได้
 
-macos.copy.settingspermissionsscreenrecordingbreadcrumb = การตั้งค่าระบบ › ความเป็นส่วนตัวและความปลอดภัย › การบันทึกเสียงหน้าจอและระบบ
+macos.copy.settingspermissionsscreenrecordingbreadcrumb = การตั้งค่าระบบ › ความเป็นส่วนตัวและความปลอดภัย › การบันทึกหน้าจอและเสียงระบบ
 
-macos.copy.settingspermissionsscreenrecordingresethint = หาก solstone อยู่ใน "แอปพลิเคชัน" แล้วแต่ไม่แสดงใน "การบันทึกเสียงหน้าจอและระบบ" ให้นำรายการ solstone เก่าออกแล้วลองเปิดการบันทึกหน้าจออีกครั้ง
+macos.copy.settingspermissionsscreenrecordingresethint = หาก solstone อยู่ใน "แอปพลิเคชัน" แล้วแต่ไม่แสดงใน "การบันทึกหน้าจอและเสียงระบบ" ให้นำรายการ solstone เก่าออกแล้วลองเปิดการบันทึกหน้าจออีกครั้ง
 
 macos.copy.settingspermissionsscreenreopen = เปิดแล้วใช่ไหม? เปิด solstone อีกครั้ง
 
@@ -558,7 +558,7 @@ macos.copy.setupcouldntfinish = ตั้งค่าไม่เสร็จ �
 
 macos.copy.setupcouldntinstalljournalapp = ติดตั้งแอป journal ใน "แอปพลิเคชัน" ไม่ได้ ดาวน์โหลดแล้วลากแอปไปที่ "แอปพลิเคชัน" จากนั้นป้อนชื่อและรหัสผ่านผู้ดูแลระบบเมื่อ mac ถาม แล้วลองอีกครั้ง
 
-macos.copy.setupcouldntreachyourjournal = เข้าถึง journal ของคุณไม่ได้ ลองอีกครั้ง
+macos.copy.setupcouldntreachyourjournal = เชื่อมต่อกับ journal ของคุณไม่ได้ ลองอีกครั้ง
 
 macos.copy.setupcouldntverifymark = ยืนยันเครื่องหมายของ journal ของคุณไม่ได้ ลองอีกครั้ง
 
@@ -1372,18 +1372,18 @@ macos.folders.estdays = { $count ->
    *[other] { $count } วัน
 }
 
-macos.folders.estgloss = ไฟล์ที่มีการเปลี่ยนแปลงภายใน 5 นาทีจะอยู่ในช่วงเดียวกัน ไฟล์ที่รับเฉพาะรายละเอียดไม่ต้องใช้การคิด
+macos.folders.estgloss = ไฟล์ที่มีการเปลี่ยนแปลงภายใน 5 นาทีจะอยู่ในช่วงเดียวกัน ไฟล์ที่รับเฉพาะรายละเอียดไม่ใช้งานคิด
 
 macos.folders.estheading = ปริมาณงานโดยประมาณใน journal ของคุณ
 
-macos.folders.estoffline = ไม่สามารถแสดงค่าประมาณขณะที่ journal ของคุณออฟไลน์ คุณยังยืนยันได้ และไฟล์จะรอบน mac เครื่องนี้
+macos.folders.estoffline = ดูค่าประมาณไม่ได้ขณะที่ journal ของคุณออฟไลน์ คุณยังยืนยันได้ และไฟล์จะรอบน mac เครื่องนี้
 
 macos.folders.estsegments = { $count ->
    *[other] ประมาณ { $count } ช่วง
 }
 
 macos.folders.estthoughts = { $count ->
-   *[other] คิดประมาณ { $count } ครั้ง
+   *[other] งานคิดประมาณ { $count } งาน
 }
 
 macos.folders.estunpaired = เชื่อมต่อ journal เพื่อดูค่าประมาณ คุณยังยืนยันได้ และไฟล์จะรอบน mac เครื่องนี้
@@ -1646,15 +1646,15 @@ macos.migration.waitingforjournaltofinishsetup = กำลังรอให้ 
 
 macos.migration.yourjournalappisready = แอป journal ของคุณพร้อมแล้ว
 
-macos.pairingcoordinator.couldntreachyourjournalatmakesureitsrunningth = เข้าถึง journal ของคุณที่{ $slot0 }{ $value0 } ไม่ได้ ตรวจสอบว่า journal กำลังทำงาน แล้วลองอีกครั้ง
+macos.pairingcoordinator.couldntreachyourjournalatmakesureitsrunningth = เชื่อมต่อกับ journal ของคุณที่{ $slot0 }{ $value0 } ไม่ได้ ตรวจสอบว่า journal กำลังทำงาน แล้วลองอีกครั้ง
 
 macos.pairingcoordinator.couldntreachyourjournalmakesureitsrunningthen = เชื่อมต่อกับ journal ของคุณไม่ได้ ตรวจสอบว่า journal ทำงานอยู่ แล้วลองอีกครั้ง
 
-macos.pairingcoordinator.localnetworkaccessisoff = แอป solstone ไม่มีสิทธิ์เข้าถึงเครือข่ายในพื้นที่ จึงเข้าถึง journal ของคุณไม่ได้ เปิด solstone ที่ "การตั้งค่าระบบ" › "ความเป็นส่วนตัวและความปลอดภัย" › "เครือข่ายภายใน" แล้วลองอีกครั้ง
+macos.pairingcoordinator.localnetworkaccessisoff = แอป solstone ไม่มีสิทธิ์เข้าถึงเครือข่ายในพื้นที่ จึงเชื่อมต่อกับ journal ของคุณไม่ได้ เปิด solstone ที่ "การตั้งค่าระบบ" › "ความเป็นส่วนตัวและความปลอดภัย" › "เครือข่ายในพื้นที่" แล้วลองอีกครั้ง
 
 macos.pairingcoordinator.losttheconnectiontoyourjournalbeforeitanswere = การเชื่อมต่อกับ journal ของคุณขาดก่อนที่ journal จะตอบ ลองอีกครั้ง
 
-macos.pairingcoordinator.pairingcouldntreachyourjournalcheckyourconnec = การจับคู่เข้าถึง journal ของคุณไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
+macos.pairingcoordinator.pairingcouldntreachyourjournalcheckyourconnec = การจับคู่เชื่อมต่อกับ journal ของคุณไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
 
 macos.pairingcoordinator.pairingcouldntstartonthismactryagain = เริ่มจับคู่บน mac เครื่องนี้ไม่ได้ ลองอีกครั้ง
 
@@ -1704,7 +1704,7 @@ macos.pause.menuhoursminutes = พักไว้ เหลือ { $hours } ช
 
 macos.pause.menuminutes = พักอยู่ เหลือ { $minutes } นาที
 
-macos.pause.menuseconds = พักไว้ เหลือ { $seconds } วิ.
+macos.pause.menuseconds = พักไว้ เหลือ { $seconds } วินาที
 
 macos.pausemanager.hrs = { $value0 }{ $slot0 }ชม.
 
@@ -1716,7 +1716,7 @@ macos.pausemanager.mins.plural = { $count ->
 
 macos.pausemanager.n1hr = 1 ชม.
 
-macos.pausemanager.secs = { $value0 }{ $slot0 }วิ.
+macos.pausemanager.secs = { $value0 }{ $slot0 }วินาที
 
 macos.screenshot.accesstoyourfolder = แอป solstone ไม่มีสิทธิ์เข้าถึงโฟลเดอร์ { $name } ของคุณ
 
@@ -1830,7 +1830,7 @@ macos.settings.boostmicrophoneinputlevelchangestakeeffect = เพิ่มร�
 
 macos.settings.browseraddresses = ที่อยู่เว็บ
 
-macos.settings.browseraddressesareunavailable = ไม่สามารถแสดงที่อยู่เว็บ
+macos.settings.browseraddressesareunavailable = อ่านที่อยู่เบราว์เซอร์ไม่ได้
 
 macos.settings.checkedonfirefox157settoenglish = ทดสอบกับ Firefox 157 ที่ตั้งเป็นภาษาอังกฤษ การอัปเดตเบราว์เซอร์หรือการใช้ภาษาอื่นอาจเปลี่ยนชื่อหน้าต่าง และทำให้หน้าต่างส่วนตัวเข้าสู่ journal ของคุณได้ หน้าเว็บอาจลงท้ายชื่อเหมือนที่ Firefox ใช้ระบุหน้าต่างส่วนตัว ทำให้หน้าต่าง Firefox ปกติที่แสดงหน้านั้นถูกเว้นด้วย Safari, Chrome, Edge และ Brave ไม่แสดงโหมดส่วนตัวในชื่อนั้น ตัวเลือกด้านล่างจะตรวจสอบด้วยวิธีอื่น เบราว์เซอร์อื่นจะไม่ถูกตรวจเทียบ หน้าต่างส่วนตัวจึงเข้าสู่ journal ของคุณ หากต้องการเว้นทุกหน้าต่างของเบราว์เซอร์ ให้เพิ่มเบราว์เซอร์นั้นใน "แอปที่เว้นไว้" ด้านบน
 
@@ -1962,7 +1962,7 @@ macos.settings.resyncall = ซิงก์ใหม่ทั้งหมด
 
 macos.settings.safari = Safari
 
-macos.settings.segmentsarekeptonthismacuntil = ช่วงจะถูกเก็บไว้บน mac เครื่องนี้จนกว่า journal ของคุณจะกลับมา
+macos.settings.segmentsarekeptonthismacuntil = ช่วงจะเก็บไว้บน mac เครื่องนี้จนกว่า journal ของคุณจะกลับมา
 
 macos.settings.setupguidesolstoneappinstall = คู่มือการตั้งค่า: solstone.app/install
 
@@ -2020,7 +2020,7 @@ macos.settings.where = ที่ไหน
 
 macos.settings.windowsfromtheseappsarealwaysexcluded = หน้าต่างจากแอปเหล่านี้จะถูกเว้นเสมอ
 
-macos.settings.windowtitlesareunavailable = ไม่สามารถแสดงชื่อหน้าต่าง
+macos.settings.windowtitlesareunavailable = อ่านชื่อหน้าต่างไม่ได้
 
 macos.settings.workingwithacodingagenthandit = กำลังใช้เอเจนต์เขียนโค้ดอยู่ไหม? ส่งข้อมูลประกอบนี้ให้เอเจนต์
 
@@ -2064,7 +2064,7 @@ macos.settingsview.waitingforallowsolstoneinsystemsettingsitasks = กำลั�
 
 macos.setup.downloadfailed = ดาวน์โหลดไม่สำเร็จ
 
-macos.setup.downloadprogressisntavailable = ไม่สามารถแสดงความคืบหน้าการดาวน์โหลด
+macos.setup.downloadprogressisntavailable = ดูความคืบหน้าการดาวน์โหลดไม่ได้
 
 macos.setup.localthinking = การคิดบนเครื่อง
 
@@ -2202,7 +2202,7 @@ macos.terminal.heldsegments = { $count ->
 
 macos.terminalcontinuityplan.status = สถานะ{ $slot0 }{ $value0 }
 
-macos.terminaltakeover.journalunreachable = เข้าถึง journal ไม่ได้
+macos.terminaltakeover.journalunreachable = เชื่อมต่อกับ journal ไม่ได้
 
 macos.ui.accessibility = การช่วยการเข้าถึง
 
@@ -2252,7 +2252,7 @@ macos.ui.howthisworks = วิธีการทำงาน
 
 macos.ui.installed = ติดตั้งแล้ว
 
-macos.ui.lastupdated = , อัปเดตล่าสุด { $value }
+macos.ui.lastupdated = (อัปเดตล่าสุด { $value })
 
 macos.ui.linked = เชื่อมโยงแล้ว
 
@@ -2344,7 +2344,7 @@ macos.ui.thecheckofyour = ตรวจสอบเครื่องหมาย
 
 macos.ui.thejournalrunningon = journal ที่ทำงานบน mac เครื่องนี้ไม่ใช่ของคุณ แอป solstone จึงจะไม่เชื่อมต่อ ไม่เปิด และไม่แสดงเครื่องหมายของ journal นั้น หากใช้ mac ร่วมกัน ก็มักเป็น journal ของคนอื่น
 
-macos.ui.therecordofmoving = อ่านบันทึกการย้าย solstone สำหรับ tmux ไม่ได้: { $path } โปรดติดต่อฝ่ายสนับสนุนและเก็บบันทึกนั้นไว้
+macos.ui.therecordofmoving = อ่านบันทึกการย้าย solstone สำหรับ tmux ไม่ได้: { $path } ติดต่อฝ่ายช่วยเหลือและเก็บบันทึกนั้นไว้
 
 macos.ui.thesolstoneappcan = แอป solstone อ่าน vault นี้ไม่ได้ ตรวจสอบว่าโฟลเดอร์ยังอยู่และตรวจสอบสิทธิ์ใน "การตั้งค่าระบบ" ใต้ "ความเป็นส่วนตัวและความปลอดภัย"
 
@@ -2364,7 +2364,7 @@ macos.ui.thisfoldersname = ใช้ชื่อโฟลเดอร์นี�
 
 macos.ui.thismovessolstonefor = การดำเนินการนี้จะย้าย solstone สำหรับ tmux เข้ามาในแอปนี้ และ solstone สำหรับ tmux จะหยุดถาวร สิ่งที่ยังรอจะเข้าสู่ journal ของคุณผ่านแอปนี้ ส่วนที่ส่งไม่ได้จะอยู่บน mac เครื่องนี้
 
-macos.ui.thisneedsattentionplease = ต้องตรวจสอบ โปรดติดต่อฝ่ายสนับสนุน
+macos.ui.thisneedsattentionplease = ต้องตรวจสอบ ติดต่อฝ่ายช่วยเหลือ
 
 macos.ui.turningthisoffremoves = การปิดตัวเลือกนี้จะไม่นำอะไรออกจาก journal ของคุณ
 
@@ -2398,7 +2398,7 @@ macos.uicopy.brave = Brave
 
 macos.uicopy.cantfindthesolstoneapp = ไม่พบแอป solstone
 
-macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = ตรวจสอบใน Safari, Chrome, Edge และ Brave รวมถึง Firefox และ Firefox Beta ตั้งแต่เวอร์ชัน 162 ระบบจะไม่ตรวจสอบ Firefox รุ่นเก่า, Firefox Developer Edition และ Nightly, เบราว์เซอร์ที่สร้างจาก Firefox เช่น Zen หรือ LibreWolf, เบราว์เซอร์อื่น ๆ, Chrome, Edge และ Brave รุ่นเบต้าหรือรุ่นตัวอย่าง และเว็บแอปที่เพิ่มจาก Safari ไปยัง Dock หากต้องการเว้นแอปใด ให้เพิ่มลงใน "แอปที่เว้นไว้" เมื่อคุณสลับแท็บหรือหน้า แอป solstone จะหยุดรับภาพจากหน้าจอชั่วครู่เพื่อตรวจสอบ และจะหยุดอีกสองสามวินาทีหากเป็นหน้าที่คุณเว้น เมื่อหน้าต่าง Chrome, Edge, Brave หรือ Firefox แสดงสองหน้าคู่กัน solstone จะระบุเว็บไซต์ไม่ได้ หลังจากผ่านไปครู่หนึ่ง แอป solstone จะเว้นเบราว์เซอร์นั้นจากภาพที่รับจนกว่าหน้าต่างจะแสดงเพียงหน้าเดียว Firefox จะถูกเว้นจากภาพที่แอป solstone รับด้วยขณะเปิดเมนูหลัก แผงของ Firefox ตัวอย่างแท็บ คลัง หรือแถบด้านข้างของแชทบอต AI ระบบจะไม่รู้จักเว็บไซต์ที่แสดงอยู่ภายในหน้าของอีกเว็บไซต์ รวมถึงเว็บไซต์ในแผงด้านข้างหรือแถบด้านข้างของ Chrome, Edge หรือ Brave หรือในแถบด้านข้างของส่วนขยายใน Firefox ชื่อแท็บของเว็บไซต์ที่เว้นไว้อาจยังแสดงบนแถบแท็บ และภาพของหน้าต่างเบราว์เซอร์ที่ย่อไว้อาจยังแสดงใน Dock ระบบอาจพลาดหน้าที่เปลี่ยนโดยไม่เปลี่ยนชื่อหน้าต่างหรือหน้าเว็บที่เปิดไม่ถึงครึ่งวินาที ใน Chrome, Edge หรือ Brave ภาพของหน้านั้นอาจยังอยู่บนหน้าจอและเข้าสู่ journal ของคุณได้อีกสองสามวินาทีหลังออกจากหน้า ส่วนขยาย solstone ใช้รายการนี้ด้วย ทั้งใน Safari ที่มาพร้อมแอปนี้และในเบราว์เซอร์อื่นตั้งแต่เวอร์ชัน 0.5.0 เว็บไซต์ที่คุณเว้นในส่วนขยายจะแสดงที่นี่ หากเลิกเว้นในส่วนขยาย เว็บไซต์นั้นจะหายจากรายการนี้ และหน้าต่าง Safari, Chrome, Edge, Brave และ Firefox ที่แสดงเว็บไซต์นั้นจะเข้าสู่ journal อีกครั้งทั้งในภาพหน้าจอและกิจกรรมบนหน้าจอ หากใช้ส่วนขยายรุ่นเก่า ให้เว้นเว็บไซต์ในส่วนขยายด้วย ขณะที่มีเว็บไซต์ใดถูกเว้น ภาพซ้อนภาพจาก Safari และแอปอื่นที่ใช้ตัวเล่นของ macOS จะถูกเว้นจากภาพที่แอป solstone รับ ภาพซ้อนภาพจาก Chrome, Edge หรือ Brave นับเป็นหน้าต่างของเบราว์เซอร์นั้น หากแสดงสิ่งใดจากเว็บไซต์ที่เว้น เบราว์เซอร์นั้นจะถูกเว้นจากภาพที่แอป solstone รับ ขณะที่ภาพซ้อนภาพของ Firefox เปิดอยู่ Firefox จะถูกเว้นจากภาพที่แอป solstone รับไม่ว่าจะแสดงอะไร
+macos.uicopy.checkedinsafarichromeedgeandbravefirefoxother = ตรวจสอบใน Safari, Chrome, Edge และ Brave รวมถึง Firefox และ Firefox Beta ตั้งแต่เวอร์ชัน 162 ระบบจะไม่ตรวจสอบ Firefox รุ่นเก่า, Firefox Developer Edition และ Nightly, เบราว์เซอร์ที่สร้างจาก Firefox เช่น Zen หรือ LibreWolf, เบราว์เซอร์อื่น ๆ, Chrome, Edge และ Brave รุ่นเบต้าหรือรุ่นตัวอย่าง และเว็บแอปที่เพิ่มจาก Safari ไปยัง Dock หากต้องการเว้นแอปใด ให้เพิ่มลงใน "แอปที่เว้นไว้" เมื่อคุณสลับแท็บหรือหน้า แอป solstone จะหยุดรับภาพจากหน้าจอชั่วครู่เพื่อตรวจสอบ และจะหยุดอีกสองสามวินาทีหากเป็นหน้าที่คุณเว้น เมื่อหน้าต่าง Chrome, Edge, Brave หรือ Firefox แสดงสองหน้าคู่กัน solstone จะระบุเว็บไซต์ไม่ได้ หลังจากผ่านไปครู่หนึ่ง แอป solstone จะเว้นเบราว์เซอร์นั้นจากภาพที่รับจนกว่าหน้าต่างจะแสดงเพียงหน้าเดียว Firefox จะถูกเว้นจากภาพที่แอป solstone รับด้วยขณะเปิดเมนูหลัก แผงของ Firefox ตัวอย่างแท็บ คลัง หรือแถบด้านข้างของแชตบอต AI ระบบจะไม่รู้จักเว็บไซต์ที่แสดงอยู่ภายในหน้าของอีกเว็บไซต์ รวมถึงเว็บไซต์ในแผงด้านข้างหรือแถบด้านข้างของ Chrome, Edge หรือ Brave หรือในแถบด้านข้างของส่วนขยายใน Firefox ชื่อแท็บของเว็บไซต์ที่เว้นไว้อาจยังแสดงบนแถบแท็บ และภาพของหน้าต่างเบราว์เซอร์ที่ย่อไว้อาจยังแสดงใน Dock ระบบอาจพลาดหน้าที่เปลี่ยนโดยไม่เปลี่ยนชื่อหน้าต่างหรือหน้าเว็บที่เปิดไม่ถึงครึ่งวินาที ใน Chrome, Edge หรือ Brave ภาพของหน้านั้นอาจยังอยู่บนหน้าจอและเข้าสู่ journal ของคุณได้อีกสองสามวินาทีหลังออกจากหน้า ส่วนขยาย solstone ใช้รายการนี้ด้วย ทั้งใน Safari ที่มาพร้อมแอปนี้และในเบราว์เซอร์อื่นตั้งแต่เวอร์ชัน 0.5.0 เว็บไซต์ที่คุณเว้นในส่วนขยายจะแสดงที่นี่ หากเลิกเว้นในส่วนขยาย เว็บไซต์นั้นจะหายจากรายการนี้ และหน้าต่าง Safari, Chrome, Edge, Brave และ Firefox ที่แสดงเว็บไซต์นั้นจะเข้าสู่ journal อีกครั้งทั้งในภาพหน้าจอและกิจกรรมบนหน้าจอ หากใช้ส่วนขยายรุ่นเก่า ให้เว้นเว็บไซต์ในส่วนขยายด้วย ขณะที่มีเว็บไซต์ใดถูกเว้น ภาพซ้อนภาพจาก Safari และแอปอื่นที่ใช้ตัวเล่นของ macOS จะถูกเว้นจากภาพที่แอป solstone รับ ภาพซ้อนภาพจาก Chrome, Edge หรือ Brave นับเป็นหน้าต่างของเบราว์เซอร์นั้น หากแสดงสิ่งใดจากเว็บไซต์ที่เว้น เบราว์เซอร์นั้นจะถูกเว้นจากภาพที่แอป solstone รับ ขณะที่ภาพซ้อนภาพของ Firefox เปิดอยู่ Firefox จะถูกเว้นจากภาพที่แอป solstone รับไม่ว่าจะแสดงอะไร
 
 macos.uicopy.checkingfor = กำลังตรวจสอบ{ $slot0 }{ $value0 }…
 
@@ -2556,7 +2556,7 @@ macos.updates.updatechecksarentrunningrightnow = ตอนนี้ไม่ม�
 
 macos.updates.updatesareunavailableinthisbuild = บิลด์นี้อัปเดตไม่ได้
 
-macos.updates.updatesunavailable = ไม่สามารถอัปเดตได้
+macos.updates.updatesunavailable = ใช้การอัปเดตไม่ได้
 
 macos.updates.updateyourjournalonthecomputerthat = อัปเดต journal ของคุณบนคอมพิวเตอร์ที่เรียกใช้ journal
 
@@ -2590,7 +2590,7 @@ macos.upload.invalidurl = URL ไม่ถูกต้อง
 
 macos.upload.notconfigured = ยังไม่ได้ตั้งค่า
 
-macos.uploadclient.cantreachyourjournalatthisaddresscheckthatits = เข้าถึง journal ของคุณที่อยู่นี้ไม่ได้ ตรวจสอบว่า journal กำลังทำงานและเข้าถึงได้
+macos.uploadclient.cantreachyourjournalatthisaddresscheckthatits = เชื่อมต่อกับ journal ของคุณตามที่อยู่นี้ไม่ได้ ตรวจสอบว่า journal กำลังทำงานและเชื่อมต่อได้
 
 macos.uploadclient.connectiontimedout = หมดเวลาการเชื่อมต่อ
 
