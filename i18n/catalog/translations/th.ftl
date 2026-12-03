@@ -1276,7 +1276,7 @@ macos.folders.addfolder = เพิ่มโฟลเดอร์
 
 macos.folders.alreadyadded = เพิ่ม { $folder } แล้ว
 
-macos.folders.backfillstatus = ระบบจะประมวลผลวันเก่าหลังจากวันล่าสุด ดูความคืบหน้าได้ใน "สถานะระบบ" ใน journal ของคุณ
+macos.folders.backfillstatus = ระบบจะประมวลผลวันเก่าหลังจากวันล่าสุด ดูความคืบหน้าได้ใน "สถานะ" ใน journal ของคุณ
 
 macos.folders.bringin = { $count ->
    *[other] นำเข้า { $count } รายการ
