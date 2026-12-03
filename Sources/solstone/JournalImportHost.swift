@@ -502,16 +502,21 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
             "screen": pendingScreenLock]
         webView.callAsyncJavaScript("""
             if (location.origin !== origin || window.top !== window || window.solstoneDashboardDocument !== doc ||
-                !window.solDashboardLock || (window.solstoneDashboardSerial || 0) >= serial) return false;
+                !window.solDashboardLock || (window.solstoneDashboardSerial || 0) >= serial) return {accepted: false};
             window.solstoneDashboardSerial = serial;
             if (screen) window.solDashboardLock.deviceScreenLocked();
             window.solDashboardLock.deviceState(state);
-            return true;
+            return {accepted: true, covered: window.solDashboardLock.covered};
             """, arguments: args, in: nil, in: .page) { [weak self] result in
             guard let self, self.dashboardDocument == document, self.stateSerial == serial,
-                  case .success(let accepted) = result, accepted as? Bool == true else { return }
+                  case .success(let value) = result else { return }
+            let reply = value as? [String: Any]
+            // `accepted` alone acknowledges a screen lock or PIN handoff. Only a page that
+            // says it is uncovered ends the reveal hold.
+            guard reply?["accepted"] as? Bool == true else { return }
             self.pendingScreenLock = false
             lock.acknowledgedPinGate(pinEnabled: self.pinEnabled)
+            if reply?["covered"] as? Bool == false { lock.pageRevealed() }
         }
     }
 
@@ -684,7 +689,7 @@ final class JournalDropWebView: WKWebView {
     weak var importHost: JournalImportHost?
 
     private var isCovered: Bool {
-        importHost?.dashboardLock?.covered == true
+        importHost?.dashboardLock?.overlayShown == true
     }
 
     private func droppedFileURLs(_ info: any NSDraggingInfo) -> [URL] {

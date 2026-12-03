@@ -6,6 +6,7 @@ import JournalLocalAccess
 import MacTestSupport
 import SolstoneCore
 import SPLTunnel
+import SwiftUI
 import Testing
 import WebKit
 @testable import solstone
@@ -1087,6 +1088,56 @@ struct JournalWindowWebKitTests {
         field.stringValue = "laptop"
         panels.answer(accepted: true)
         #expect(try await renamed.value == "laptop")
+    }
+
+    @Test func theSheetShieldStaysThroughTheRevealHoldAndComesOffWhenItEnds() async throws {
+        let page = try await PanelPage.open()
+        defer { page.close() }
+        let confirmed = Task { try await page.webView.evaluateJavaScript("confirm('unpair this device?')") as? Bool }
+        let sheet = try await page.waitForOpenSheet()
+        let lock = DashboardDeviceLock(enabled: true, save: { _ in }, capability: { (true, false) },
+                                       verify: { _, _ in true }, schedule: { _, _ in })
+        let shield = DashboardSheetCover()
+        lock.policy(pinEnabled: false, seconds: 300)
+        lock.setActive(true)
+        shield.update(window: page.window, lock: lock)
+        #expect(sheet.window.contentView?.isHidden == true)
+        func shieldView() -> NSView? {
+            sheet.window.contentView?.superview?.subviews.first { $0 is NSHostingView<DashboardLockCover> }
+        }
+        let firstShield = try #require(shieldView())
+        await lock.perform(.unlock)
+        shield.update(window: page.window, lock: lock)
+        #expect(!lock.covered && lock.revealPending)
+        #expect(sheet.window.contentView?.isHidden == true)
+        // The same shield stays through the uncover, so the sheet's responder is restored once.
+        #expect(shieldView() === firstShield)
+        lock.pageRevealed()
+        shield.update(window: page.window, lock: lock)
+        #expect(sheet.window.contentView?.isHidden == false && shieldView() == nil)
+        page.coordinator.panels.answer(accepted: true)
+        #expect(try await confirmed.value == true)
+    }
+
+    @Test func aSheetAttachedDuringTheRevealHoldIsShieldedUntilTheHoldEnds() async throws {
+        let page = try await PanelPage.open()
+        defer { page.close() }
+        let lock = DashboardDeviceLock(enabled: true, save: { _ in }, capability: { (true, false) },
+                                       verify: { _, _ in true }, schedule: { _, _ in })
+        let shield = DashboardSheetCover()
+        lock.policy(pinEnabled: false, seconds: 300)
+        lock.setActive(true)
+        await lock.perform(.unlock)
+        #expect(!lock.covered && lock.revealPending)
+        let confirmed = Task { try await page.webView.evaluateJavaScript("confirm('unpair this device?')") as? Bool }
+        let sheet = try await page.waitForOpenSheet()
+        shield.update(window: page.window, lock: lock)
+        #expect(sheet.window.contentView?.isHidden == true)
+        lock.pageRevealed()
+        shield.update(window: page.window, lock: lock)
+        #expect(sheet.window.contentView?.isHidden == false)
+        page.coordinator.panels.answer(accepted: true)
+        #expect(try await confirmed.value == true)
     }
 
     @Test func aSheetOpenWhenTheWindowGoesAwayAnswersCancel() async throws {

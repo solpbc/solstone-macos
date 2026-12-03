@@ -362,4 +362,306 @@ struct DashboardDeviceLockTests {
         let revealed = JournalWebView.applyCoverState(false, to: web)
         #expect(revealed && !web.isHidden)
     }
+
+    // MARK: - reveal hold
+
+    @Test func uncoveringAPolicyDocumentHoldsTheOverlayUntilThePageRevealsOrSomethingCovers() async {
+        let timers = ManualTimers()
+        let lock = DashboardDeviceLock(enabled: true, save: { _ in }, capability: { (true, false) },
+                                       verify: { _, _ in true }, schedule: timers.schedule)
+        // An older journal never sends policy, so it never gets the hold.
+        lock.setActive(true)
+        await lock.perform(.unlock)
+        #expect(!lock.covered && !lock.revealPending && !lock.overlayShown && timers.pending.isEmpty)
+        lock.setActive(false)
+
+        // A v1 document: the uncover and the hold are one mutation.
+        lock.policy(pinEnabled: false, seconds: 300)
+        lock.setActive(true)
+        #expect(!lock.covered && lock.revealPending && lock.overlayShown)
+        #expect(!lock.canRequestUnlock)
+        #expect(!JournalWebView.webViewHidden(isCovered: lock.covered, lock: lock))
+        #expect(timers.pending.map { $0.delay } == [DashboardDeviceLock.revealFallback])
+        lock.pageRevealed()
+        #expect(!lock.revealPending && !lock.overlayShown && lock.canRequestUnlock)
+
+        // A revoke ends the hold.
+        lock.setActive(false)
+        lock.setActive(true)
+        #expect(lock.revealPending)
+        lock.lock()
+        #expect(lock.covered && !lock.revealPending)
+
+        // A Touch ID admission holds too, and a re-cover ends it.
+        await lock.perform(.unlock)
+        #expect(!lock.covered && lock.revealPending)
+        lock.setActive(false)
+        #expect(lock.covered && !lock.revealPending)
+
+        // A new document ends the hold, and holds nothing until it sends policy.
+        lock.setActive(true)
+        #expect(lock.revealPending)
+        lock.resetDocument()
+        #expect(!lock.revealPending && !lock.overlayShown)
+        lock.setActive(false)
+        lock.setActive(true)
+        #expect(!lock.covered && !lock.revealPending)
+    }
+
+    @Test func anEarlierFallbackTimerNeverEndsALaterHold() async {
+        let timers = ManualTimers()
+        let lock = DashboardDeviceLock(enabled: true, save: { _ in }, capability: { (true, false) },
+                                       verify: { _, _ in true }, schedule: timers.schedule)
+        lock.policy(pinEnabled: false, seconds: 300)
+        lock.setActive(true)
+        await lock.perform(.unlock)
+        #expect(lock.revealPending && timers.pending.count == 1)
+        lock.setActive(false)
+        lock.setActive(true)
+        #expect(lock.revealPending && timers.pending.count == 2)
+        timers.fire(0)
+        #expect(lock.revealPending)
+        timers.fire(1)
+        #expect(!lock.revealPending && !lock.overlayShown)
+    }
+
+    @Test func theRevealHoldEndsOnlyOnAnAcceptedUncoveredReplyForTheLatestDelivery() async throws {
+        let timers = ManualTimers()
+        let lock = DashboardDeviceLock(enabled: true, save: { _ in }, capability: { (true, false) },
+                                       verify: { _, _ in true }, schedule: timers.schedule)
+        let page = try await MountedFakePage.open(lock: lock)
+        defer { page.close() }
+        try await page.sendPolicy(pinEnabled: false)
+        lock.setActive(true)
+        await lock.perform(.unlock)
+        #expect(lock.revealPending)
+
+        // accepted, still covered: the hold stays.
+        try await page.settle(expectingStates: 2)
+        #expect(lock.revealPending)
+
+        // An early return (here a newer serial already seen) is not accepted: the hold stays.
+        _ = try await page.web.evaluateJavaScript("window.fakeCovered = false; window.solstoneDashboardSerial = 1e9; 0")
+        try await page.publishAndSettle(expectingStates: 2)
+        #expect(lock.revealPending)
+
+        // accepted and uncovered: the hold ends.
+        _ = try await page.web.evaluateJavaScript("window.solstoneDashboardSerial = 0; 0")
+        try await page.publishAndSettle(expectingStates: 3)
+        #expect(!lock.revealPending)
+
+        // A stale reply that says uncovered never ends a newer hold.
+        _ = try await page.web.evaluateJavaScript("window.fakeCovered = true; window.uncoveredReplies = 1; 0")
+        lock.setActive(false)
+        lock.setActive(true)
+        page.host.publishDashboardState()
+        lock.setActive(false)
+        lock.setActive(true)
+        page.host.publishDashboardState()
+        #expect(lock.revealPending)
+        try await page.settle(expectingStates: 5)
+        #expect(lock.revealPending)
+    }
+
+    @Test func aScreenLockThatLeavesTheJournalOpenIsAcknowledgedOnce() async throws {
+        let lock = DashboardDeviceLock(enabled: false, save: { _ in }, capability: { (true, false) },
+                                       verify: { _, _ in true }, schedule: ManualTimers().schedule)
+        let page = try await MountedFakePage.open(lock: lock, covered: false)
+        defer { page.close() }
+        try await page.sendPolicy(pinEnabled: false)
+        lock.screenLocked()
+        try await page.settle(expectingStates: 2)
+        page.host.publishDashboardState()
+        try await page.settle(expectingStates: 3)
+        #expect(try await page.web.evaluateJavaScript("window.screenLocks") as? Int == 1)
+    }
+
+    /// The real page script on an on-screen web view: hidden while covered, admitted, then shown.
+    /// The policy the page re-sends on return gets a reply that reports it uncovered.
+    /// Needs a window WebKit treats as visible. A test runner launched on a build host does not
+    /// get one, so it runs on demand from a logged-in desktop: SOLSTONE_ONSCREEN_WEBKIT=1.
+    @Test(.enabled(if: ProcessInfo.processInfo.environment["SOLSTONE_ONSCREEN_WEBKIT"] == "1"))
+    func theRealPageScriptReportsItsRevealToEndTheHold() async throws {
+        let fixture = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("Fixtures/dashboard-lock.js")
+        let html = """
+            <!doctype html><html><head><title>journal</title></head><body>
+            <dialog id="dashboard-lock-screen"><h1 id="dashboard-lock-heading" tabindex="-1">locked</h1>
+            <div id="dashboard-lock-words"></div><div id="dashboard-lock-mark"></div>
+            <form id="dashboard-lock-form"><input id="dashboard-lock-pin"><button type="button" id="dashboard-lock-delete">x</button></form>
+            <p id="dashboard-lock-error" data-wrong="wrong" data-wait="wait"></p><span id="dashboard-lock-seconds"></span>
+            <div id="dashboard-lock-offline" hidden><button type="button" id="dashboard-lock-retry">retry</button></div>
+            <div id="dashboard-lock-import" hidden></div><details id="dashboard-lock-forgot"></details>
+            </dialog><p>open</p>
+            <script src="/dashboard-lock.js"></script></body></html>
+            """
+        let server = try LocalDownloadServer(requireCapabilityCookie: false, routes: [
+            "/dashboard": ("text/html; charset=utf-8", Data(html.utf8)),
+            "/dashboard-lock.js": ("text/javascript", try Data(contentsOf: fixture)),
+            "/api/dashboard-lock": ("application/json",
+                                    Data(#"{"enabled":false,"revision":"r1","journal_id":"j1","timeout_seconds":300}"#.utf8)),
+        ])
+        defer { server.stop() }
+        let timers = ManualTimers()
+        let lock = DashboardDeviceLock(enabled: true, save: { _ in }, capability: { (true, false) },
+                                       verify: { _, _ in true }, schedule: timers.schedule)
+        let host = JournalImportHost(contract: try #require(JournalImportContract.packaged()),
+                                     intake: { nil }, liveBaseURL: { server.baseURL })
+        host.dashboardLock = lock
+        let config = JournalWebView.makeConfiguration(dataStore: .nonPersistent(), importHost: host)
+        host.install(on: config.userContentController, for: server.baseURL)
+        let web = JournalDropWebView(frame: NSRect(x: 0, y: 0, width: 480, height: 360), configuration: config)
+        web.importHost = host
+        host.webView = web
+        lock.publish = { [weak host] in host?.publishDashboardState() }
+        lock.notifyScreenLock = { [weak host] in host?.screenLocked() }
+        let window = NSWindow(contentRect: web.frame, styleMask: [.titled], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.contentView = web
+        // A test process runs no AppKit event loop; pump events below, so
+        // the window server's visibility reaches the window and WebKit.
+        _ = NSApplication.shared.setActivationPolicy(.accessory)
+        window.orderFrontRegardless()
+        defer {
+            web.configuration.userContentController.removeAllScriptMessageHandlers()
+            window.close()
+        }
+        try await waitUntil("the window on screen") { pumpEvents(); return window.occlusionState.contains(.visible) }
+        // What the journal window does on each render.
+        func render() {
+            if JournalWebView.applyCoverState(JournalWebView.webViewHidden(isCovered: false, lock: lock), to: web) {
+                lock.publish?()
+            }
+        }
+
+        lock.setActive(true)
+        render()
+        #expect(web.isHidden)
+        web.load(URLRequest(url: server.baseURL.appendingPathComponent("dashboard")))
+        // Hidden, the page discovers its policy and draws its own device card.
+        try await waitUntil("policy behind the cover") { lock.documentSentPolicy }
+        try await waitUntil("the page's own card") {
+            try await web.evaluateJavaScript("document.documentElement.hasAttribute('data-dashboard-covered')") as? Bool == true
+        }
+
+        await lock.perform(.unlock)
+        #expect(lock.revealPending && lock.overlayShown)
+        let shown = ContinuousClock.now
+        render()
+        #expect(!web.isHidden)
+        let probe = "JSON.stringify({v: document.visibilityState, c: document.documentElement.hasAttribute('data-dashboard-covered'), d: !!document.documentElement.hasAttribute('data-dashboard-device'), s: window.solstoneDashboardSerial || 0})"
+        let revealDeadline = ContinuousClock.now.advanced(by: .seconds(4))
+        while lock.revealPending && ContinuousClock.now < revealDeadline {
+            pumpEvents()
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        if lock.revealPending {
+            let state = try await web.evaluateJavaScript(probe) as? String
+            Issue.record("hold still up: page \(state ?? "?"), window visible \(window.isVisible), occlusion \(window.occlusionState.contains(.visible)), requests \(server.requestCount())")
+            return
+        }
+        let elapsed = ContinuousClock.now - shown
+        #expect(timers.pending.count == 1)  // the fallback never ran
+        #expect(elapsed < .seconds(DashboardDeviceLock.revealFallback))
+        #expect(try await web.evaluateJavaScript("document.documentElement.hasAttribute('data-dashboard-covered')") as? Bool == false)
+        print("real page reveal ended the hold \(elapsed) after the web view was shown")
+    }
+}
+
+@MainActor
+private func pumpEvents() {
+    RunLoop.main.run(mode: .default, before: Date().addingTimeInterval(0.01))
+}
+
+/// Fallback timers the test fires by hand.
+@MainActor
+final class ManualTimers {
+    private(set) var pending: [(delay: TimeInterval, action: @MainActor () -> Void)] = []
+
+    var schedule: @MainActor (TimeInterval, @escaping @MainActor () -> Void) -> Void {
+        { [self] delay, action in pending.append((delay, action)) }
+    }
+
+    func fire(_ index: Int) { pending[index].action() }
+}
+
+@MainActor
+private func waitUntil(_ label: String, seconds: Int = 8, _ condition: () async throws -> Bool) async throws {
+    let deadline = ContinuousClock.now.advanced(by: .seconds(seconds))
+    while try await !condition() {
+        guard ContinuousClock.now < deadline else {
+            Issue.record("timed out waiting for \(label)")
+            throw CancellationError()
+        }
+        try await Task.sleep(for: .milliseconds(20))
+    }
+}
+
+/// A journal document on the live origin whose lock script is a fake the test controls:
+/// it counts deliveries and screen locks and reports `fakeCovered`, or uncovered for the
+/// first `uncoveredReplies` deliveries after that is set.
+@MainActor
+private struct MountedFakePage {
+    let server: LocalDownloadServer
+    let host: JournalImportHost
+    let web: WKWebView
+    let window: NSWindow
+
+    static func open(lock: DashboardDeviceLock, covered: Bool = true) async throws -> MountedFakePage {
+        let server = try LocalDownloadServer(requireCapabilityCookie: false)
+        let host = JournalImportHost(contract: try #require(JournalImportContract.packaged()),
+                                     intake: { nil }, liveBaseURL: { server.baseURL })
+        host.dashboardLock = lock
+        let config = JournalWebView.makeConfiguration(dataStore: .nonPersistent(), importHost: host)
+        host.install(on: config.userContentController, for: server.baseURL)
+        let web = WKWebView(frame: NSRect(x: 0, y: 0, width: 320, height: 240), configuration: config)
+        host.webView = web
+        lock.publish = { [weak host] in host?.publishDashboardState() }
+        lock.notifyScreenLock = { [weak host] in host?.screenLocked() }
+        let window = NSWindow(contentRect: web.frame, styleMask: [.titled], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.contentView = web
+        let page = MountedFakePage(server: server, host: host, web: web, window: window)
+        web.load(URLRequest(url: server.baseURL))
+        try await waitUntil("the host adapter") { try await web.evaluateJavaScript("!!window.solstoneJournalHost") as? Bool == true }
+        _ = try await web.evaluateJavaScript("""
+            window.states = 0; window.screenLocks = 0; window.fakeCovered = \(covered); window.uncoveredReplies = 0;
+            window.solDashboardLock = {
+              deviceScreenLocked() { window.screenLocks += 1; },
+              deviceState(state) { window.states += 1; },
+              get covered() {
+                if (window.uncoveredReplies > 0) { window.uncoveredReplies -= 1; return false; }
+                return window.fakeCovered;
+              }
+            };
+            0
+            """)
+        return page
+    }
+
+    func sendPolicy(pinEnabled: Bool) async throws {
+        _ = try await web.callAsyncJavaScript(
+            "await window.solstoneJournalHost.send({type: 'dashboardLock.policy', version: 1, id: 'p', pinEnabled, timeoutSeconds: 300}); return 0",
+            arguments: ["pinEnabled": pinEnabled], in: nil, contentWorld: .page)
+        try await settle(expectingStates: 1)
+    }
+
+    /// Waits for the page to have taken `count` deliveries, then for one more round trip so
+    /// every earlier reply has reached the host.
+    func settle(expectingStates count: Int) async throws {
+        try await waitUntil("\(count) deliveries") { try await web.evaluateJavaScript("window.states") as? Int == count }
+        _ = try await web.evaluateJavaScript("0")
+        await Task.yield()
+    }
+
+    func publishAndSettle(expectingStates count: Int) async throws {
+        host.publishDashboardState()
+        try await settle(expectingStates: count)
+    }
+
+    func close() {
+        web.configuration.userContentController.removeAllScriptMessageHandlers()
+        window.close()
+        server.stop()
+    }
 }

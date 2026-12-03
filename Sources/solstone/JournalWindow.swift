@@ -197,23 +197,24 @@ struct JournalWindowSceneRoot: View {
                     isCovered: appState.dashboardLock.covered
                 )
                 .environment(appState.dashboardLock)
-                .accessibilityHidden(appState.dashboardLock.covered)
-                .disabled(appState.dashboardLock.covered)
-                .allowsHitTesting(!appState.dashboardLock.covered)
+                .accessibilityHidden(appState.dashboardLock.overlayShown)
+                .disabled(appState.dashboardLock.overlayShown)
+                .allowsHitTesting(!appState.dashboardLock.overlayShown)
                 .overlay {
-                    if appState.dashboardLock.covered {
+                    if appState.dashboardLock.overlayShown {
                         DashboardLockCover(lock: appState.dashboardLock,
                                            mark: appState.isJournalMarkCompared ? appState.confirmedMark : nil)
                     }
                 }
                 .modifier(DashboardLockLifecycle(lock: appState.dashboardLock))
+                .onAppear { appState.dashboardLock.refresh() }
                 .onChange(of: appState.journalHomeBaseChangeToken) { _, _ in appState.dashboardLock.changeJournal() }
                 .onChange(of: routeRevoked) { _, revoked in if revoked { appState.dashboardLock.lock() } }
             } else {
                 Color.clear
             }
         }
-        .background(JournalWindowTitleInstaller(title: appState.dashboardLock.covered ? UICopy.JOURNAL_WINDOW_TITLE : windowTitle))
+        .background(JournalWindowTitleInstaller(title: appState.dashboardLock.overlayShown ? UICopy.JOURNAL_WINDOW_TITLE : windowTitle))
         .background(SceneWindowPresenceTracker(sceneID: .journal, appState: appState))
     }
 }
@@ -555,6 +556,12 @@ struct JournalWebView: NSViewRepresentable {
         )
     }
 
+    /// The web view hides only while `covered`. During a reveal hold it is visible under the
+    /// native overlay, so the page can reveal before the overlay drops.
+    static func webViewHidden(isCovered: Bool, lock: DashboardDeviceLock?) -> Bool {
+        isCovered || lock?.covered == true
+    }
+
     static func applyCoverState(_ covered: Bool, to webView: WKWebView) -> Bool {
         let wasHidden = webView.isHidden
         webView.isHidden = covered
@@ -595,13 +602,12 @@ struct JournalWebView: NSViewRepresentable {
         // Keep Web Inspector unavailable in release builds.
         webView.isInspectable = false
         #endif
-        _ = Self.applyCoverState(isCovered || (dashboardLock?.covered == true), to: webView)
+        _ = Self.applyCoverState(Self.webViewHidden(isCovered: isCovered, lock: dashboardLock), to: webView)
         return webView
     }
 
     func updateNSView(_ webView: WKWebView, context: Context) {
-        let covered = isCovered || (dashboardLock?.covered == true)
-        if Self.applyCoverState(covered, to: webView) {
+        if Self.applyCoverState(Self.webViewHidden(isCovered: isCovered, lock: dashboardLock), to: webView) {
             dashboardLock?.publish?()
         }
         context.coordinator.seam.update(session: session, openExternalURL: openExternalURL)

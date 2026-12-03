@@ -568,6 +568,8 @@ private struct DownloadTestTimeoutError: Error, CustomStringConvertible {
 final class LocalDownloadServer: @unchecked Sendable {
     private let requireCapabilityCookie: Bool
     private let foreignOrigin: String
+    /// Extra fixed responses by path: content type and body.
+    private let routes: [String: (String, Data)]
     private let lock = NSLock()
     private var listenFD: Int32 = -1
     private var stopped = false
@@ -575,9 +577,11 @@ final class LocalDownloadServer: @unchecked Sendable {
     private var pathsWithCookie: Set<String> = []
     let port: UInt16
 
-    init(requireCapabilityCookie: Bool, foreignOrigin: String = "http://127.0.0.1:1") throws {
+    init(requireCapabilityCookie: Bool, foreignOrigin: String = "http://127.0.0.1:1",
+         routes: [String: (String, Data)] = [:]) throws {
         self.requireCapabilityCookie = requireCapabilityCookie
         self.foreignOrigin = foreignOrigin
+        self.routes = routes
 
         let fd = Darwin.socket(AF_INET, SOCK_STREAM, 0)
         guard fd >= 0 else { throw POSIXError(.EIO) }
@@ -691,6 +695,11 @@ final class LocalDownloadServer: @unchecked Sendable {
 
         if requireCapabilityCookie && !hasCap {
             send(client: client, status: "403 Forbidden", headers: ["Content-Type": "text/plain"], body: Data("missing capability".utf8))
+            return
+        }
+
+        if let (type, body) = routes[path] {
+            send(client: client, status: "200 OK", headers: ["Content-Type": type, "Cache-Control": "no-store"], body: body)
             return
         }
 

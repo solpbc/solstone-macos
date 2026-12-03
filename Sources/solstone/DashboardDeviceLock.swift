@@ -23,6 +23,12 @@ final class DashboardDeviceLock {
     private(set) var pinEnabled = false
     private(set) var pinHandoffPending = false
     private(set) var interval: TimeInterval = 300
+    /// The native cover stays up after admission until the page reports it has revealed.
+    private(set) var revealPending = false
+    /// The current document sent a version 1 policy, so it will report when it reveals.
+    private(set) var documentSentPolicy = false
+    private var revealTicket = 0
+    static let revealFallback: TimeInterval = 2
     private var lastUse: Date?
     private var settingsOpenedFromJournal = false
     private var awaitingFocusReturnUntil: Date?
@@ -35,6 +41,7 @@ final class DashboardDeviceLock {
     private let now: () -> Date
     private let capability: () -> (Bool, Bool)
     private let verify: @MainActor (LAContext, String) async -> Bool
+    private let schedule: @MainActor (TimeInterval, @escaping @MainActor () -> Void) -> Void
 
     // Current-host defaults keep the switch with the Mac, outside journal configuration.
     static let preference = "dashboardDeviceUnlock"
@@ -60,16 +67,30 @@ final class DashboardDeviceLock {
     }
 
     init(enabled: Bool, save: @escaping (Bool) -> Void, now: @escaping () -> Date = Date.init,
-         capability: @escaping () -> (Bool, Bool), verify: @escaping @MainActor (LAContext, String) async -> Bool) {
+         capability: @escaping () -> (Bool, Bool), verify: @escaping @MainActor (LAContext, String) async -> Bool,
+         schedule: @escaping @MainActor (TimeInterval, @escaping @MainActor () -> Void) -> Void = DashboardDeviceLock.after) {
         self.enabled = enabled
         self.save = save
         self.now = now
         self.capability = capability
         self.verify = verify
+        self.schedule = schedule
         refresh()
     }
 
+    static func after(_ delay: TimeInterval, _ action: @escaping @MainActor () -> Void) {
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(delay))
+            action()
+        }
+    }
+
     var covered: Bool { enabled && (supported ? (!active || !admitted) : pinHandoffPending) }
+    /// What the native overlay and everything that must be unreachable under it follow.
+    /// The web view itself follows `covered`, so the page can reveal under the overlay.
+    var overlayShown: Bool { covered || revealPending }
+    /// The cover's unlock button. An admitted owner waiting for the page gets no second prompt.
+    var canRequestUnlock: Bool { !checking && !revealPending }
     var label: String { hasTouchID ? MacStrings.macos_dashboardlock_touch() : MacStrings.macos_dashboardlock_password() }
 
     func refresh() {
@@ -129,6 +150,7 @@ final class DashboardDeviceLock {
         let ok = await verify(context, reason)
         context.invalidate()
         guard generation == ticket else { return }
+        let wasCovered = covered
         checking = false
         attempt = nil
         guard ok else { refresh(); failed = true; return }
@@ -149,11 +171,40 @@ final class DashboardDeviceLock {
             lastUse = nil
             awaitingFocusReturnUntil = nil
         }
+        settleReveal(wasCovered: wasCovered)
         publish?()
+    }
+
+    /// Called in the same mutation that changes `covered`. When the view uncovers for a
+    /// document that will report its reveal, hold the overlay until it does, or until the
+    /// fallback. Any cover, revoke or loss of device unlock ends the hold.
+    private func settleReveal(wasCovered: Bool) {
+        if covered || !enabled || !supported {
+            endRevealHold()
+        } else if wasCovered && documentSentPolicy {
+            revealTicket += 1
+            let ticket = revealTicket
+            revealPending = true
+            schedule(Self.revealFallback) { [weak self] in
+                guard let self, self.revealTicket == ticket else { return }
+                self.endRevealHold()
+            }
+        }
+    }
+
+    private func endRevealHold() {
+        revealTicket += 1
+        if revealPending { revealPending = false }
+    }
+
+    /// The current document accepted a state delivery and reported its view uncovered.
+    func pageRevealed() {
+        endRevealHold()
     }
 
     private func clearAdmission(pinHandoff: Bool = false) {
         generation += 1
+        endRevealHold()
         attempt?.invalidate()
         attempt = nil
         checking = false
@@ -190,6 +241,8 @@ final class DashboardDeviceLock {
     }
 
     func setActive(_ value: Bool) {
+        let wasCovered = covered
+        defer { settleReveal(wasCovered: wasCovered) }
         if value {
             if !checking { settingsOpenedFromJournal = false }
             if let deadline = awaitingFocusReturnUntil {
@@ -222,6 +275,7 @@ final class DashboardDeviceLock {
     }
 
     func policy(pinEnabled: Bool, seconds: Int) {
+        documentSentPolicy = true
         self.pinEnabled = pinEnabled
         interval = pinEnabled ? Double(seconds) : 300
         expire()
@@ -246,6 +300,8 @@ final class DashboardDeviceLock {
         // Retain the last known interval and PIN presence across same-journal loads
         // until a new policy arrives. A freshly loaded PIN page starts covered on its own.
         pinHandoffPending = false
+        documentSentPolicy = false
+        endRevealHold()
     }
 }
 
@@ -303,7 +359,7 @@ struct DashboardLockCover: View {
             Text(MacStrings.macos_dashboardlock_locked()).font(.headline)
             if lock.supported {
                 Button(lock.label) { Task { await lock.perform(.unlock) } }
-                    .disabled(lock.checking)
+                    .disabled(!lock.canRequestUnlock)
                 if lock.failed { Text(MacStrings.macos_dashboardlock_retry()) }
             } else {
                 Text(MacStrings.macos_dashboardlock_paused())
@@ -425,7 +481,7 @@ struct DashboardLockLifecycle: ViewModifier {
                 sheets.remove()
                 lock.journalWindowClosed()
             }
-            .onChange(of: lock.covered) { _, _ in updateSheet() }
+            .onChange(of: lock.overlayShown) { _, _ in updateSheet() }
             .onReceive(NotificationCenter.default.publisher(for: NSWindow.willBeginSheetNotification)) { event in
                 guard isJournalWindow(event.object as? NSWindow) else { return }
                 focusCoordinator.willBeginSheet(schedule: scheduleDeferred) {
@@ -483,8 +539,8 @@ final class DashboardSheetCover {
 
     func update(window: NSWindow?, lock: DashboardDeviceLock) {
         let sheet = window?.attachedSheet
-        if !lock.covered || sheet?.contentView !== original { remove() }
-        guard lock.covered, shield == nil, let sheet, let original = sheet.contentView,
+        if !lock.overlayShown || sheet?.contentView !== original { remove() }
+        guard lock.overlayShown, shield == nil, let sheet, let original = sheet.contentView,
               let parent = original.superview else { return }
         self.original = original
         previousResponder = sheet.firstResponder
