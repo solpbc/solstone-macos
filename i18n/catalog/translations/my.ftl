@@ -430,7 +430,7 @@ macos.copy.settingsdiagnosticsshow = စစ်ဆေးချက်များ 
 
 macos.copy.settingslastdeliverylabel = ဂျာနယ်ထဲ နောက်ဆုံး ထည့်သွင်းမှု
 
-macos.copy.settingslastdeliverynever = ဘာမှ မထည့်ရသေးပါ
+macos.copy.settingslastdeliverynever = မည်သည့်အရာမျှ မထည့်ရသေးပါ
 
 macos.copy.settingslocaljournalfoundexisting = ဤ mac ပေါ်တွင် ရှိပြီးသား ဂျာနယ် တွေ့သည်
 
@@ -928,9 +928,9 @@ macos.desktopimportpage.checkingyourjournal = ဂျာနယ်ကို စစ
 
 macos.desktopimportpage.choosefiles = ဖိုင်များ ရွေး…
 
-macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = ဤစက်ပေါ်ရှိ ထည့်သွင်းမှုများကို ဖတ်မရပါ။ ဘာကိုမျှ မဖယ်ရှားထားပါ။ ထပ်စမ်းရန် solstone အက်ပ်ကို ပြန်စတင်ပါ။
+macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = ဤစက်ပေါ်ရှိ ထည့်သွင်းမှုများကို ဖတ်မရပါ။ မည်သည်ကိုမျှ မဖယ်ရှားထားပါ။ ထပ်စမ်းရန် solstone အက်ပ်ကို ပြန်စတင်ပါ။
 
-macos.desktopimportpage.expired = သက်တမ်းကုန်သွားသည်
+macos.desktopimportpage.expired = သက်တမ်းကုန်ပြီ
 
 macos.desktopimportpage.files = ဖိုင်များ
 
@@ -1428,7 +1428,7 @@ macos.folders.kind.notes.desc = markdown နှင့် စာသား မှ�
 
 macos.folders.kind.other = အခြားဖိုင်များ (အမည်နှင့် အသေးစိတ်အချက်အလက်သာ)
 
-macos.folders.kind.other.desc = ထည့်သွင်းရေးပရိုဂရမ်များ၊ အသံ၊ ဗီဒီယိုနှင့် အခြားဖိုင်များ။ အမည်၊ အရွယ်အစားနှင့် ဖိုင်အသေးစိတ်အချက်အလက်များသာ ရောက်သည်။ ဖိုင်အကြောင်းအရာ ဘယ်တော့မှ မရောက်ပါ။
+macos.folders.kind.other.desc = ထည့်သွင်းရေးပရိုဂရမ်များ၊ အသံ၊ ဗီဒီယိုနှင့် အခြားဖိုင်များ။ အမည်၊ အရွယ်အစားနှင့် ဖိုင်အသေးစိတ်အချက်အလက်များသာ ရောက်သည်။ ဖိုင်အကြောင်းအရာ မည်သည့်အခါမျှ မရောက်ပါ။
 
 macos.folders.kind.photos = ဓာတ်ပုံများ
 
@@ -1468,9 +1468,9 @@ macos.folders.openfolder = { $folder } ဖွင့်
 
 macos.folders.otheroff = ရွေးထားသည့် အမျိုးအစားများသာ ဂျာနယ်ထဲ ရောက်သည်။ ထိုဖိုင်များထဲမှ တစ်ခုခု ကြီးလွန်းလျှင် သို့မဟုတ် ဖတ်မရလျှင် အမည်နှင့် အသေးစိတ်အချက်အလက်သာ ရောက်သည်။
 
-macos.folders.otheron = ရွေးထားသည့် အမျိုးအစားများထဲ မပါသော ဖိုင်များအတွက် အမျိုးအစား မသိသည့် ဖိုင်များ အပါအဝင် အမည်နှင့် အသေးစိတ်အချက်အလက်သာ ဂျာနယ်ထဲ ရောက်သည်။ ရွေးထားသည့် အမျိုးအစားများထဲမှ ကြီးလွန်းသည့် သို့မဟုတ် ဖတ်မရသည့် ဖိုင်များလည်း အမည်နှင့် အသေးစိတ်အချက်အလက်အဖြစ်သာ ရောက်သည်။
+macos.folders.otheron = ရွေးထားသည့် အမျိုးအစားများထဲ မပါသော ဖိုင်များအတွက် အမျိုးအစား မသိသည့် ဖိုင်များ အပါအဝင် အမည်နှင့် အသေးစိတ်အချက်အလက်သာ ဂျာနယ်ထဲ ရောက်သည်။ ရွေးထားသည့် အမျိုးအစားများထဲရှိ ကြီးလွန်းသည့် သို့မဟုတ် ဖတ်မရသည့် ဖိုင်များလည်း အမည်နှင့် အသေးစိတ်အချက်အလက်အဖြစ်သာ ရောက်သည်။
 
-macos.folders.overlapbody = နှစ်နေရာစလုံးတွင် ရှိသည့် ဖိုင်များ ဂျာနယ်ထဲ နှစ်ကြိမ် ရောက်နိုင်သည်။ အခြားဖိုင်တွဲတစ်ခု ရွေးနိုင်သလို ဤဖိုင်တွဲကိုပင် သုံးနိုင်သည်။
+macos.folders.overlapbody = နှစ်နေရာစလုံးတွင်ရှိသည့် ဖိုင်များ ဂျာနယ်ထဲ နှစ်ကြိမ် ရောက်နိုင်သည်။ အခြားဖိုင်တွဲတစ်ခု ရွေးနိုင်သလို ဤဖိုင်တွဲကိုသာ သုံးနိုင်သည်။
 
 macos.folders.overlapchoose = အခြားဖိုင်တွဲ ရွေး
 
@@ -2090,13 +2090,13 @@ macos.setup.thesolstoneappisalreadyfinishinganother = solstone အက်ပ်�
 
 macos.setup.untiliresume = ပြန်မဆက်မချင်း
 
-macos.setupdownloadfooter.cancelled = ပယ်ဖျက်ထားသည်
+macos.setupdownloadfooter.cancelled = ပယ်ဖျက်ပြီး
 
 macos.setupdownloadfooter.downloading = ဒေါင်းလုဒ်လုပ်နေသည်…
 
 macos.setupdownloadfooter.ready = အဆင်သင့်
 
-macos.setupdownloadpresentation.cancelled = ပယ်ဖျက်ထားသည်
+macos.setupdownloadpresentation.cancelled = ပယ်ဖျက်ပြီး
 
 macos.setupscreenframe.screen = မျက်နှာပြင်
 
