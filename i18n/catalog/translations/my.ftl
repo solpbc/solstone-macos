@@ -780,7 +780,7 @@ macos.desktop.shared.copy.offlinebody = ပို့ရန် စောင့်
 
 macos.desktop.shared.copy.pickerempty = တွဲချိတ်ထားသည့် အခြားစက် မရှိပါ
 
-macos.desktop.shared.copy.replaceconfirmbody = ဤစက်သည် ထိုစက်၏ အမည်နှင့် မှတ်တမ်းကို ဆက်သုံးမည်။ ရွေးထားသည့်စက်သည် သင့်ဂျာနယ်ကို အသုံးပြုခွင့် ဆုံးရှုံးမည်။
+macos.desktop.shared.copy.replaceconfirmbody = ဤစက်က ထိုစက်၏ အမည်နှင့် မှတ်တမ်းကို ဆက်သုံးမည်။ ရွေးထားသည့်စက်က သင့်ဂျာနယ်ကို အသုံးပြုခွင့် ဆုံးရှုံးမည်။
 
 macos.desktop.shared.copy.replaceconfirmtitle.argument = "{ $selecteddevicelabel }" ကို အစားထိုးမည်လား။
 
@@ -972,9 +972,9 @@ macos.desktopimportpage.nothingwassavedonthisdevice = ဤစက်တွင် �
 
 macos.desktopimportpage.nothingyet = မရှိသေးပါ။
 
-macos.desktopimportpage.openimporttoreview = စစ်ဆေးပြီး စတင်ရန် "ထည့်သွင်း" ကို ဖွင့်ပါ။
+macos.desktopimportpage.openimporttoreview = ပြန်စစ်ပြီး စတင်ရန် ထည့်သွင်းမှုကို ဖွင့်ပါ။
 
-macos.desktopimportpage.openimporttoseewhy = အကြောင်းရင်း ကြည့်ရန် "ထည့်သွင်း" ကို ဖွင့်ပါ။
+macos.desktopimportpage.openimporttoseewhy = အကြောင်းရင်းကို ကြည့်ရန် ထည့်သွင်းမှုကို ဖွင့်ပါ။
 
 macos.desktopimportpage.openscreenshots = မျက်နှာပြင်ပုံများ ဖွင့်
 
@@ -1050,7 +1050,7 @@ macos.desktopimportpage.thisdevicecantconvertthisphoto = ဤစက်က ဤဓ�
 
 macos.desktopimportpage.thisremovesthecopyonthisdevicesoitwontreachyo = ဤစက်ပေါ်ရှိ မိတ္တူကို ဖယ်ရှားမည်။ ထို့ကြောင့် ဂျာနယ်ထဲ မရောက်ပါ။
 
-macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = ဤစက်ပေါ်ရှိ မိတ္တူကို ဖယ်ရှားမည်။ ဂျာနယ်ထဲတွင် စောင့်နေသည့် မိတ္တူက စွန့်ပစ်သည်အထိ သို့မဟုတ် သက်တမ်းကုန်သည်အထိ ထိုနေရာတွင်ပင် ရှိနေမည်။
+macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = ဤစက်ပေါ်ရှိ မိတ္တူကို ဖယ်ရှားမည်။ ဂျာနယ်ထဲတွင် စောင့်နေသည့် မိတ္တူက စွန့်ပစ်သည်အထိ သို့မဟုတ် သက်တမ်းကုန်သည်အထိ ထိုနေရာတွင်သာ ရှိနေမည်။
 
 macos.desktopimportpage.tilefiles.plural = { $count ->
    *[other] ဖိုင် { $count } ဖိုင်
@@ -1094,7 +1094,7 @@ macos.desktopimportpage.waitingtogotoyourjournal = ဂျာနယ်ထဲ ပ�
 
 macos.desktopimportpage.yourjournalcanttakethiskindoffile = ဤဖိုင်အမျိုးအစားကို ဂျာနယ်က လက်မခံနိုင်ပါ
 
-macos.desktopimportpage.yourjournalstoppedacceptingthisdeviceimportsw = ဂျာနယ်က ဤစက်ကို လက်မခံတော့ပါ။ ထပ်တွဲချိတ်မချင်း ထည့်သွင်းမည့်အရာများ ဤနေရာတွင်ပင် စောင့်နေမည်။
+macos.desktopimportpage.yourjournalstoppedacceptingthisdeviceimportsw = ဂျာနယ်က ဤစက်ကို လက်မခံတော့ပါ။ ထပ်တွဲချိတ်မချင်း ထည့်သွင်းမည့်အရာများ ဤနေရာတွင်သာ စောင့်နေမည်။
 
 macos.desktopshellchrome.closed = ပိတ်ထားသည်
 
@@ -1154,7 +1154,7 @@ macos.desktopshellmodel.notes.plural = { $count ->
    *[other] မှတ်စု { $display } ခု
 }
 
-macos.desktopshellmodel.nothingyet = ဘာမှ မရှိသေးပါ
+macos.desktopshellmodel.nothingyet = မည်သည့်အရာမျှ မရှိသေးပါ
 
 macos.desktopshellmodel.notreachingyourjournalrightnow = ယခု ဂျာနယ်ထဲ မရောက်ပါ
 
@@ -1482,7 +1482,7 @@ macos.folders.overlapheading = ဤဖိုင်တွဲက { $other } နှ�
 
 macos.folders.overlapobsidian = Obsidian vault ({ $name })
 
-macos.folders.overlapoverride = ဤဖိုင်တွဲကိုပင် ဆက်သုံး
+macos.folders.overlapoverride = ဤဖိုင်တွဲကိုသာ ဆက်သုံး
 
 macos.folders.overlapscreenshots = မျက်နှာပြင်ပုံ ဖိုင်တွဲ ({ $name })
 
@@ -1746,7 +1746,7 @@ macos.screenshot.lastchecked = နောက်ဆုံး စစ်ဆေးခ
 
 macos.screenshot.moreaboutthis = ဤအကြောင်း ပိုသိရန်
 
-macos.screenshot.nothingfrombeforetoday = ယနေ့ မတိုင်မီက ဘာမှမရှိပါ
+macos.screenshot.nothingfrombeforetoday = ယနေ့ မတိုင်မီက မည်သည့်အရာမျှ မရှိပါ
 
 macos.screenshot.ofinyourjournal = { $total } အနက် { $done } ခု သင့်ဂျာနယ်ထဲတွင် ရှိသည်
 
