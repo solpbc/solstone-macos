@@ -7,15 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.86] - 2026-12-03
+
 ### Added
 
-- you can unlock the journal window on this mac with Touch ID, your apple watch, or your mac password. pages you open in a browser still use your journal PIN if you set one.
+- you can now turn on dashboard lock in the solstone app's settings, and the journal window on this mac then asks for Touch ID, your apple watch, or your mac password. pages you open in a browser still use your journal PIN if you set one.
 
-- once your journal is updated too, you can import an Apple Journal export folder or `.zip` through the solstone app on your mac. the app converts embedded HEIC photos (including HEIC photos Apple exports with a `.jpeg` filename) to JPEG while keeping their date and orientation, leaves out Apple's placeholder icons, and includes your entries and untouched voice recordings before the export goes into your journal.
+- once your journal is updated too, you can import an Apple Journal export folder or `.zip` through the solstone app on your mac. the app converts embedded HEIC photos to JPEG while keeping their date and orientation, leaves out videos and Apple's placeholder icons, and includes your entries and voice recordings before the export goes into your journal.
 
 ### Changed
 
-- in synced folders, HEIC, HEIF, TIFF, GIF and BMP photos now convert to JPEG (keeping their date and orientation) before going into your journal, while screenshots in those formats still convert to PNG.
+- in folders you've added to the solstone app, HEIC, HEIF, TIFF, GIF and BMP photos now convert to JPEG (keeping their date and orientation) before going into your journal, while screenshots in those formats still convert to PNG.
 
 ## [2.0.85] - 2026-12-02
 
