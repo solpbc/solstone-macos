@@ -1944,7 +1944,7 @@ macos.settings.pausesync = ထပ်တူညှိမှု ခဏရပ်
 
 macos.settings.preservedsegments = ဆက်သိမ်းထားသည့် အပိုင်းများ
 
-macos.settings.privatebrowsing = သီးသန့် ဘရောက်ဇာသုံးခြင်း
+macos.settings.privatebrowsing = သီးသန့်ကြည့်ရှုမှု
 
 macos.settings.protectedvideo = ကာကွယ်ထားသည့် ဗီဒီယို
 
