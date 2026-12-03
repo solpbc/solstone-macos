@@ -124,7 +124,7 @@ macos.app.synchasntcheckedyet = pas encore vérifiée
 
 macos.app.syncingtoyourjournal = synchronisation avec ton journal en cours
 
-macos.app.syncingtoyourjournal2 = synchronisation avec ton journal en cours…
+macos.app.syncingtoyourjournal2 = synchronisation vers ton journal en cours…
 
 macos.app.syncpaused = synchronisation en pause
 
@@ -848,7 +848,7 @@ macos.desktop.shared.copy.storageunavailablebody = cet appareil n’a pas pu lir
 
 macos.desktop.shared.copy.storageunavailabletitle = connexion enregistrée indisponible
 
-macos.desktop.shared.copy.targetmissingbody = cet appareil ne figure plus dans ton journal. choisis-en un autre ou garde les deux.
+macos.desktop.shared.copy.targetmissingbody = l’appareil choisi ne figure plus dans ton journal. choisis-en un autre ou garde les deux.
 
 macos.desktop.shared.copy.targetmissingtitle = appareil désormais indisponible
 
@@ -1016,7 +1016,7 @@ macos.desktopimportpage.moreimportssubline = guides, options et historique des i
 
 macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = ces éléments ne vont pas dans ton journal pour l’instant. chacun indique pourquoi.
 
-macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = rien n’a changé. il a peut-être changé d’état ; vérifie la liste.
+macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = rien n’a changé. cet élément a peut-être changé d’état ; vérifie la liste.
 
 macos.desktopimportpage.nothingwassavedonthisdevice = rien n’a été enregistré sur cet appareil.
 
@@ -1046,7 +1046,7 @@ macos.desktopimportpage.readytoreview = à examiner
 
 macos.desktopimportpage.recent = récent
 
-macos.desktopimportpage.recentrowa11y = { $name }, dans ton journal, { $relative }. ouvre dans ton journal.
+macos.desktopimportpage.recentrowa11y = { $name }, dans ton journal, { $relative }. ouvrir dans ton journal.
 
 macos.desktopimportpage.recentrowplaina11y = { $name }, dans ton journal, { $relative }.
 
@@ -1102,9 +1102,9 @@ macos.desktopimportpage.thiscouldntbereadadditagain = impossible de lire cet él
 
 macos.desktopimportpage.thisdevicecantconvertthisphoto = cet appareil ne peut pas convertir cette photo
 
-macos.desktopimportpage.thisremovesthecopyonthisdevicesoitwontreachyo = cette action supprime la copie sur cet appareil. elle n’arrivera donc pas dans ton journal.
+macos.desktopimportpage.thisremovesthecopyonthisdevicesoitwontreachyo = cette action retire la copie de cet appareil. elle n’arrivera donc pas dans ton journal.
 
-macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = cette action supprime la copie sur cet appareil. la copie en attente dans ton journal y reste jusqu’à ce que tu la supprimes ou qu’elle expire.
+macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = cette action retire la copie de cet appareil. la copie en attente dans ton journal y reste jusqu’à ce que tu l’abandonnes ou qu’elle expire.
 
 macos.desktopimportpage.tilefiles.plural = { $count ->
     [one] { $count } fichier
@@ -1142,7 +1142,7 @@ macos.desktopimportpage.tilewaiting.plural = { $count ->
 
 macos.desktopimportpage.trynow = essayer maintenant
 
-macos.desktopimportpage.trynowitem = réessayer maintenant pour { $name }
+macos.desktopimportpage.trynowitem = essayer maintenant, { $name }
 
 macos.desktopimportpage.uploadexpired = cette importation inachevée n’est plus en attente dans ton journal. réessaie pour recommencer.
 
@@ -1228,11 +1228,11 @@ macos.desktopshellmodel.notes.plural = { $count ->
 
 macos.desktopshellmodel.nothingyet = rien pour l’instant
 
-macos.desktopshellmodel.notreachingyourjournalrightnow = n’arrive pas dans ton journal pour l’instant
+macos.desktopshellmodel.notreachingyourjournalrightnow = ne joint pas ton journal pour l’instant
 
 macos.desktopshellmodel.offlinewaiting = hors ligne ·{ $slot0 }{ $value0 }{ $slot1 }en attente
 
-macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = sur les sites que tu autorises, l’extension solstone reçoit le texte de la page et sa disposition générale. tout va dans ton journal.
+macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = sur les sites que tu autorises, l’extension solstone reçoit le texte de la page et sa mise en page approximative. tout va dans ton journal.
 
 macos.desktopshellmodel.opensettings = ouvrir les paramètres
 
@@ -1350,7 +1350,7 @@ macos.folders.addfolder = ajouter un dossier
 
 macos.folders.alreadyadded = le dossier { $folder } a déjà été ajouté.
 
-macos.folders.backfillstatus = les jours anciens sont traités après les jours récents. suis la progression dans "état" dans ton journal.
+macos.folders.backfillstatus = les jours plus anciens sont traités après les jours récents. suis la progression dans "état" de ton journal.
 
 macos.folders.bringin = { $count ->
     [one] importer { $count } élément
@@ -2532,7 +2532,7 @@ macos.ui.turnoff = désactiver
 
 macos.ui.unknownjournalseenat = journal inconnu détecté à l’adresse { $address }
 
-macos.ui.unknownjournalseenthrough = journal inconnu détecté via le relais
+macos.ui.unknownjournalseenthrough = journal inconnu vu via le relais
 
 macos.ui.vaultsonthismac = coffres sur ce mac
 
