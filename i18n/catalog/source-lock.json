@@ -21826,6 +21826,97 @@
       ]
     },
     {
+      "id": "macos.dashboardlock.browser",
+      "source": "a0a52d9795b22f5c7de12b4f1e19bb07919f953b7907c39879876a90aefa6629",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.dashboardlock.disable",
+      "source": "c5f8aa5967d066931d537ddf9369f2e4c6b2971556a08bcbd0aab24cb9bf4470",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.dashboardlock.enable",
+      "source": "3a5e3a05b562c9d1a0b5d973cf09f0f88c1b8b5ef362fbaf5d282f561bb50e6a",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.dashboardlock.heading",
+      "source": "e3be8565e40b2b9f326fba7730f7283a1ef651cd106d7cdd6eb9f5c3dfe9cf9d",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.dashboardlock.locked",
+      "source": "a1a7fde339b2f74dbed9ac2c0cef4769c6a42a13351fe32b44ddae0271db8b0a",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.dashboardlock.note",
+      "source": "5ce4fb077188816444e993817cfa8751146510a4e7adb45a44087e0c660025fd",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.dashboardlock.password",
+      "source": "3b66c39e5f6784fa1d89bb543046837cc3ac8623af59acb492d4ab52d5a197d8",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.dashboardlock.retry",
+      "source": "67857f3b5877bd97b8e7a573035f356fc9c5d77108c0f7384e36dfe10c283dde",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.dashboardlock.settings",
+      "source": "4b49dccc3530e1bc332bb3157abd74860dbae9948845ecf3af653b590ba828ac",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.dashboardlock.setup",
+      "source": "edd9c4ebfc2a08214885d5057ebd744cd12899b9ffa7237dd612a11a4d60d023",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.dashboardlock.touch",
+      "source": "f251ca6ccd827bdaedaf5e92e883baf7eb00b2b28e5525e78caeae4a9cda8c36",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.dashboardlock.unavailable",
+      "source": "d64ca12404f5d68aa67e2a3f9d288fcffbdc37b4a07e8e5ffb676a6d6b7f688e",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.dashboardlock.unlock",
+      "source": "832ce751499244386ad59a3946d81d577a1f13db32d52728e89ebc6154152be6",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.desktop.shared.about.opensourcelocalfirst",
       "source": "c6dd9a4ea9f7ee0cc0622978e3c65dc1bc4de0c163bfa1d0eaa6ba76c6f321ff",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",

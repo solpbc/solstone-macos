@@ -1764,6 +1764,71 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_dashboardlock_browser() -> String {
+        render("m6d61636f732e64617368626f6172646c6f636b2e62726f77736572", [])
+    }
+
+    @usableFromInline
+    static func macos_dashboardlock_disable() -> String {
+        render("m6d61636f732e64617368626f6172646c6f636b2e64697361626c65", [])
+    }
+
+    @usableFromInline
+    static func macos_dashboardlock_enable() -> String {
+        render("m6d61636f732e64617368626f6172646c6f636b2e656e61626c65", [])
+    }
+
+    @usableFromInline
+    static func macos_dashboardlock_heading() -> String {
+        render("m6d61636f732e64617368626f6172646c6f636b2e68656164696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_dashboardlock_locked() -> String {
+        render("m6d61636f732e64617368626f6172646c6f636b2e6c6f636b6564", [])
+    }
+
+    @usableFromInline
+    static func macos_dashboardlock_note() -> String {
+        render("m6d61636f732e64617368626f6172646c6f636b2e6e6f7465", [])
+    }
+
+    @usableFromInline
+    static func macos_dashboardlock_password() -> String {
+        render("m6d61636f732e64617368626f6172646c6f636b2e70617373776f7264", [])
+    }
+
+    @usableFromInline
+    static func macos_dashboardlock_retry() -> String {
+        render("m6d61636f732e64617368626f6172646c6f636b2e7265747279", [])
+    }
+
+    @usableFromInline
+    static func macos_dashboardlock_settings() -> String {
+        render("m6d61636f732e64617368626f6172646c6f636b2e73657474696e6773", [])
+    }
+
+    @usableFromInline
+    static func macos_dashboardlock_setup() -> String {
+        render("m6d61636f732e64617368626f6172646c6f636b2e7365747570", [])
+    }
+
+    @usableFromInline
+    static func macos_dashboardlock_touch() -> String {
+        render("m6d61636f732e64617368626f6172646c6f636b2e746f756368", [])
+    }
+
+    @usableFromInline
+    static func macos_dashboardlock_unavailable() -> String {
+        render("m6d61636f732e64617368626f6172646c6f636b2e756e617661696c61626c65", [])
+    }
+
+    @usableFromInline
+    static func macos_dashboardlock_unlock() -> String {
+        render("m6d61636f732e64617368626f6172646c6f636b2e756e6c6f636b", [])
+    }
+
+    @usableFromInline
     static func macos_desktop_shared_about_opensourcelocalfirst() -> String {
         render("m6d61636f732e6465736b746f702e7368617265642e61626f75742e6f70656e736f757263656c6f63616c6669727374", [])
     }

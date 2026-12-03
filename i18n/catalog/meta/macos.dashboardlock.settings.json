@@ -1,0 +1,16 @@
+{
+  "description": "open device settings",
+  "context": "Dashboard lock in the Mac app settings, journal window or local authentication prompt.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 20,
+  "source_revision": "4b49dccc3530e1bc332bb3157abd74860dbae9948845ecf3af653b590ba828ac",
+  "risk": "routine",
+  "auto_merge": true
+}

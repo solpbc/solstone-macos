@@ -1,0 +1,16 @@
+{
+  "description": "pages opened in your browser only lock if you also set a journal PIN.",
+  "context": "Dashboard lock in the Mac app settings, journal window or local authentication prompt.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 69,
+  "source_revision": "a0a52d9795b22f5c7de12b4f1e19bb07919f953b7907c39879876a90aefa6629",
+  "risk": "routine",
+  "auto_merge": true
+}

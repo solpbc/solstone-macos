@@ -1,0 +1,16 @@
+{
+  "description": "unlock didn't finish. try again.",
+  "context": "Dashboard lock in the Mac app settings, journal window or local authentication prompt.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 32,
+  "source_revision": "67857f3b5877bd97b8e7a573035f356fc9c5d77108c0f7384e36dfe10c283dde",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -2728,3 +2728,16 @@ macos.social.join.feedback.needsupdate = checked just now. your journal still ca
 macos.social.join.feedback.notready = checked just now. your journal is still being set up or restored.
 
 macos.social.join.feedback.unreachable = couldn't check your journal right now. the invite is still saved on this device. try again in a moment.
+macos.dashboardlock.heading = dashboard lock
+macos.dashboardlock.locked = your journal dashboard is locked
+macos.dashboardlock.touch = unlock with Touch ID or mac password
+macos.dashboardlock.password = unlock with mac password
+macos.dashboardlock.note = on for the journal window in the solstone app on this mac. uses Touch ID, apple watch, or your mac password. pages opened in your browser only lock if you also set a journal PIN.
+macos.dashboardlock.setup = set up a mac password in System Settings to use device unlock here. you can still use a journal PIN.
+macos.dashboardlock.settings = open device settings
+macos.dashboardlock.enable = turn on dashboard lock on this mac
+macos.dashboardlock.disable = turn off dashboard lock on this mac
+macos.dashboardlock.unlock = unlock your journal dashboard
+macos.dashboardlock.retry = unlock didn't finish. try again.
+macos.dashboardlock.unavailable = device unlock is unavailable. try again or open System Settings.
+macos.dashboardlock.browser = pages opened in your browser only lock if you also set a journal PIN.

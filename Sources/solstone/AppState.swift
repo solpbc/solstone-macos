@@ -64,6 +64,7 @@ public final class AppState {
     var screenshotSource: ScreenshotSource?
     var folderSource: FolderSource?
     var importSource: ImportSource?
+    let dashboardLock = DashboardDeviceLock()
     @ObservationIgnored let exportTransferManager = JournalExportTransferManager()
     var terminalSource: TerminalSource?
     /// The owner turned terminal on and solstone for tmux is still here: ask first.

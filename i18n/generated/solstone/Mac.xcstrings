@@ -3552,6 +3552,136 @@
         }
       }
     },
+    "m6d61636f732e64617368626f6172646c6f636b2e62726f77736572": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pages opened in your browser only lock if you also set a journal PIN."
+          }
+        }
+      }
+    },
+    "m6d61636f732e64617368626f6172646c6f636b2e64697361626c65": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off dashboard lock on this mac"
+          }
+        }
+      }
+    },
+    "m6d61636f732e64617368626f6172646c6f636b2e656e61626c65": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on dashboard lock on this mac"
+          }
+        }
+      }
+    },
+    "m6d61636f732e64617368626f6172646c6f636b2e68656164696e67": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dashboard lock"
+          }
+        }
+      }
+    },
+    "m6d61636f732e64617368626f6172646c6f636b2e6c6f636b6564": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal dashboard is locked"
+          }
+        }
+      }
+    },
+    "m6d61636f732e64617368626f6172646c6f636b2e6e6f7465": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "on for the journal window in the solstone app on this mac. uses Touch ID, apple watch, or your mac password. pages opened in your browser only lock if you also set a journal PIN."
+          }
+        }
+      }
+    },
+    "m6d61636f732e64617368626f6172646c6f636b2e70617373776f7264": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unlock with mac password"
+          }
+        }
+      }
+    },
+    "m6d61636f732e64617368626f6172646c6f636b2e7265747279": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unlock didn't finish. try again."
+          }
+        }
+      }
+    },
+    "m6d61636f732e64617368626f6172646c6f636b2e73657474696e6773": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open device settings"
+          }
+        }
+      }
+    },
+    "m6d61636f732e64617368626f6172646c6f636b2e7365747570": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "set up a mac password in System Settings to use device unlock here. you can still use a journal PIN."
+          }
+        }
+      }
+    },
+    "m6d61636f732e64617368626f6172646c6f636b2e746f756368": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unlock with Touch ID or mac password"
+          }
+        }
+      }
+    },
+    "m6d61636f732e64617368626f6172646c6f636b2e756e617661696c61626c65": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "device unlock is unavailable. try again or open System Settings."
+          }
+        }
+      }
+    },
+    "m6d61636f732e64617368626f6172646c6f636b2e756e6c6f636b": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unlock your journal dashboard"
+          }
+        }
+      }
+    },
     "m6d61636f732e6465736b746f702e7368617265642e61626f75742e6f70656e736f757263656c6f63616c6669727374": {
       "localizations": {
         "en-US": {

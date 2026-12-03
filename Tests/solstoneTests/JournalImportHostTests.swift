@@ -138,6 +138,15 @@ struct JournalImportHostTests {
         ]
         let pending = Task { await host.handle(body: json(pick), from: top) }
         while !picker.isOpen { await Task.yield() }
+        let lock = DashboardDeviceLock(enabled: true, save: { _ in }, capability: { (true, false) }, verify: { _, _ in true })
+        host.dashboardLock = lock
+        lock.notifyScreenLock = { [weak host] in host?.screenLocked() }
+        lock.screenLocked()
+        #expect(lock.covered)
+        lock.setActive(true)
+        await lock.perform(.unlock)
+        #expect(!lock.covered)
+
         let overlap = try decode(await host.handle(body: json(pick.merging(["id": "overlap-1"]) { $1 }), from: top))
         #expect(overlap["outcome"] as? String == "busy")
         #expect(picker.requests.count == 1)

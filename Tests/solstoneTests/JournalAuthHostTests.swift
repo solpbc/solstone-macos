@@ -170,6 +170,15 @@ struct JournalAuthHostTests {
         }
 
         while openedURLs.isEmpty { await Task.yield() }
+        let lock = DashboardDeviceLock(enabled: true, save: { _ in }, capability: { (true, false) }, verify: { _, _ in true })
+        host.dashboardLock = lock
+        lock.notifyScreenLock = { [weak host] in host?.screenLocked() }
+        lock.screenLocked()
+        #expect(lock.covered)
+        lock.setActive(true)
+        await lock.perform(.unlock)
+        #expect(!lock.covered)
+
         #expect(openedURLs == [URL(string: "https://provider.example/oauth/authorize?client_id=test")!])
 
         // Wrong Host, wrong path, non-GET, duplicate query keys, and wrong state must all be

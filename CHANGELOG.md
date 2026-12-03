@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- you can unlock the journal window on this mac with Touch ID, your apple watch, or your mac password. pages you open in a browser still use your journal PIN if you set one.
+
 - once your journal is updated too, you can import an Apple Journal export folder or `.zip` through the solstone app on your mac. the app converts embedded HEIC photos (including HEIC photos Apple exports with a `.jpeg` filename) to JPEG while keeping their date and orientation, leaves out Apple's placeholder icons, and includes your entries and untouched voice recordings before the export goes into your journal.
 
 ### Changed

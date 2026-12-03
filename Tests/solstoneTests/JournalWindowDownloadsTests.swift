@@ -565,7 +565,7 @@ private struct DownloadTestTimeoutError: Error, CustomStringConvertible {
 }
 
 /// Minimal loopback HTTP/1.1 fixture serving journal download shapes for real WKWebView tests.
-private final class LocalDownloadServer: @unchecked Sendable {
+final class LocalDownloadServer: @unchecked Sendable {
     private let requireCapabilityCookie: Bool
     private let foreignOrigin: String
     private let lock = NSLock()

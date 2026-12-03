@@ -231,6 +231,7 @@ struct SettingsView: View {
     @State var pairingLink = ""
     @State var inFlightTestID: UUID?
     @State var disconnectConfirmPending = false
+    @State var focusDashboardLock = false
     @State var journalMarkDriver = JournalMarkConfirmationDriver()
     @State var journalHandoffOrchestrator: JournalHandoffOrchestrator
     @State var freshFlow: FreshJournalFlow
@@ -568,7 +569,10 @@ struct SettingsView: View {
             showPairingFlow = true
         }
         if let pending = appState.pendingSettingsTab {
-            if pending == "import" {
+            if pending == "dashboardLock" {
+                navigate(.service)
+                focusDashboardLock = true
+            } else if pending == "import" {
                 shelf = .home
                 homePane = .importPage
                 phonePushed = true
@@ -1567,6 +1571,9 @@ struct SettingsView: View {
             if !appState.tunnelLifecycleOwner.hasPersistedPairing {
                 healthSummaryCard(showsAction: false)
             }
+
+            DashboardLockSettings(lock: appState.dashboardLock)
+                .id("dashboardLock")
 
             if appState.config.serviceMode == .bundled {
                 journalMigrationBanner

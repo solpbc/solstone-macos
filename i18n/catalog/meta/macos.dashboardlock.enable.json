@@ -1,0 +1,16 @@
+{
+  "description": "turn on dashboard lock on this mac",
+  "context": "Dashboard lock in the Mac app settings, journal window or local authentication prompt.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 34,
+  "source_revision": "3a5e3a05b562c9d1a0b5d973cf09f0f88c1b8b5ef362fbaf5d282f561bb50e6a",
+  "risk": "routine",
+  "auto_merge": true
+}

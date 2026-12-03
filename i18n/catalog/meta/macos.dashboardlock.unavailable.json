@@ -1,0 +1,16 @@
+{
+  "description": "device unlock is unavailable. try again or open System Settings.",
+  "context": "Dashboard lock in the Mac app settings, journal window or local authentication prompt.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 64,
+  "source_revision": "d64ca12404f5d68aa67e2a3f9d288fcffbdc37b4a07e8e5ffb676a6d6b7f688e",
+  "risk": "routine",
+  "auto_merge": true
+}

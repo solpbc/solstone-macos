@@ -1,0 +1,16 @@
+{
+  "description": "unlock with Touch ID or mac password",
+  "context": "Dashboard lock in the Mac app settings, journal window or local authentication prompt.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 36,
+  "source_revision": "f251ca6ccd827bdaedaf5e92e883baf7eb00b2b28e5525e78caeae4a9cda8c36",
+  "risk": "routine",
+  "auto_merge": true
+}

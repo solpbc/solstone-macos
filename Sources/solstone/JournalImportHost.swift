@@ -96,6 +96,14 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
             attachExportEmitter()
         }
     }
+    weak var dashboardLock: DashboardDeviceLock?
+    var openDashboardSettings: (() -> Void)?
+    private var dashboardDocument: String?
+    private var documentGeneration = 0
+    private var policySequence = 0
+    private var pinEnabled = false
+    private var stateSerial = 0
+    private var pendingScreenLock = false
     private var picking = false
     private var drops: [String: (urls: [URL], expires: Date)] = [:]
     /// The current top document said its page takes the handoff, so drops are this host's.
@@ -159,8 +167,9 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
         else { return nil }
         let authLiteral = authHost?.contract.json ?? "null"
         let exportLiteral = exportHost?.contract.json ?? "null"
+        let dashboard = dashboardLock != nil ? "true" : "false"
         // Array literals keep each value a valid JS expression; the script takes element 0.
-        let source = "(\(Self.scriptBody))(\(contract.json), \(originLiteral)[0], \(handlerLiteral)[0], \(authLiteral), \(exportLiteral));"
+        let source = "(\(Self.scriptBody))(\(contract.json), \(originLiteral)[0], \(handlerLiteral)[0], \(authLiteral), \(exportLiteral), \(dashboard));"
         return WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: .page)
     }
 
@@ -173,12 +182,21 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
 
     /// A new top document: whatever the last one said about drops or auth sessions no longer holds.
     /// Export transfers live in the app-scoped transfer manager and survive page navigation.
+    func dashboardNavigationStarted() {
+        documentGeneration += 1
+        dashboardDocument = nil
+        pinEnabled = false
+        dashboardLock?.resetDocument()
+    }
+
     func mainFrameCommitted() {
+        dashboardNavigationStarted()
         pageAcceptsHandoff = false
         authHost?.tearDown()
     }
 
     func tearDown() {
+        dashboardNavigationStarted()
         drops.removeAll()
         pageAcceptsHandoff = false
         authHost?.tearDown()
@@ -253,6 +271,36 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
               let type = message["type"] as? String
         else { return nil }
         switch type {
+        case "dashboardLock.policy", "dashboardLock.lock", "dashboardLock.openSettings":
+            guard let lock = dashboardLock,
+                  message["version"] as? Int == 1,
+                  let id = message["id"] as? String, !id.isEmpty,
+                  let document = message["document"] as? String, document.utf8.count == 32
+            else { return nil }
+            if type == "dashboardLock.policy" {
+                guard let pin = message["pinEnabled"] as? Bool, let seconds = message["timeoutSeconds"] as? Int,
+                      [0, 60, 300, 900].contains(seconds), pin || seconds == 300 else { return nil }
+                // A same-origin page can navigate while its message is queued. Check the
+                // document identity inside WebKit before changing native policy.
+                guard let webView else { return nil }
+                let generation = documentGeneration
+                policySequence += 1
+                let sequence = policySequence
+                let matches = try? await webView.callAsyncJavaScript(
+                    "return window.solstoneDashboardDocument === doc && location.origin === origin",
+                    arguments: ["doc": document, "origin": Self.documentOrigin(of: base) ?? ""], in: nil, contentWorld: .page
+                )
+                guard matches as? Bool == true, generation == documentGeneration, sequence == policySequence else { return nil }
+                dashboardDocument = document
+                pinEnabled = pin
+                lock.policy(pinEnabled: pin, seconds: seconds)
+                publishDashboardState()
+            } else {
+                guard document == dashboardDocument else { return nil }
+                if type == "dashboardLock.lock" { lock.lock() }
+                else { openDashboardSettings?() }
+            }
+            return Self.encode([:])
         case "host.ready":
             pageAcceptsHandoff = true
             return Self.encode([:])
@@ -436,12 +484,42 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
         return text
     }
 
+    func screenLocked() {
+        pendingScreenLock = true
+        publishDashboardState()
+    }
+
+    /// Each update belongs to a single top document. Also order replies to asynchronous
+    /// WebKit calls so a PIN fallback acknowledgement cannot outlive its policy or lock.
+    func publishDashboardState() {
+        guard let lock = dashboardLock, let webView, let document = dashboardDocument,
+              let base = liveBaseURL(), let origin = Self.documentOrigin(of: base) else { return }
+        stateSerial += 1
+        let serial = stateSerial
+        let args: [String: Any] = ["origin": origin, "doc": document, "serial": serial,
+            "state": ["version": 1, "supported": lock.supported, "enabled": lock.enabled, "unlocked": lock.admitted],
+            "screen": pendingScreenLock || (lock.enabled && !lock.supported && !lock.pinFallback)]
+        webView.callAsyncJavaScript("""
+            if (location.origin !== origin || window.top !== window || window.solstoneDashboardDocument !== doc ||
+                !window.solDashboardLock || (window.solstoneDashboardSerial || 0) >= serial) return false;
+            window.solstoneDashboardSerial = serial;
+            if (screen) window.solDashboardLock.deviceScreenLocked();
+            window.solDashboardLock.deviceState(state);
+            return true;
+            """, arguments: args, in: nil, in: .page) { [weak self] result in
+            guard let self, self.dashboardDocument == document, self.stateSerial == serial,
+                  case .success(let accepted) = result, accepted as? Bool == true else { return }
+            self.pendingScreenLock = false
+            lock.acknowledgedPinGate(pinEnabled: self.pinEnabled)
+        }
+    }
+
     /// The page half. Mirrors the reference host: one capability object on the top document,
     /// replies parsed from the native handler, item status read until it settles (continuing calm
     /// ~2s polling on `attention` while `review_required === true` until `delivered` or `gone`),
     /// and a drop no card claimed sent as a quick import.
     static let scriptBody = #"""
-    (contract, origin, handler, auth, exportContract) => {
+    (contract, origin, handler, auth, exportContract, dashboard) => {
       if (window !== window.top || location.origin !== origin) return;
       const native = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[handler];
       if (!native) return;
@@ -451,7 +529,11 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
         ? [exportContract.start, exportContract.status, exportContract.pause, exportContract.resume,
            exportContract.cancel, exportContract.reveal, exportContract.deviceSpace].filter(Boolean)
         : [];
-      const types = Object.freeze([contract.pick, ...authTypes, ...exportTypes]);
+      const dashboardTypes = dashboard ? ['dashboardLock.policy', 'dashboardLock.lock', 'dashboardLock.openSettings'] : [];
+      const documentID = dashboard ? Array.from(crypto.getRandomValues(new Uint8Array(16)),
+        b => b.toString(16).padStart(2, '0')).join('') : null;
+      if (dashboard) Object.defineProperty(window, 'solstoneDashboardDocument', {value: documentID});
+      const types = Object.freeze([contract.pick, ...authTypes, ...exportTypes, ...dashboardTypes]);
       const items = new Map();
       let timer;
       async function update() {
@@ -489,6 +571,7 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
         version: contract.version, types,
         async send(message) {
           if (!message || typeof message.id !== 'string' || typeof message.type !== 'string') throw new TypeError();
+          if (dashboardTypes.includes(message.type)) return await post({...message, document: documentID});
           if (authTypes.includes(message.type)) return await post(message);
           if (exportTypes.includes(message.type)) return await post(message);
           if (message.type !== contract.pick) return {type: contract.unsupported, id: message.id};

@@ -104,6 +104,12 @@ extension SettingsView {
                     .frame(maxWidth: .infinity, alignment: .topLeading)
                 }
                 .modifier(SettingsPaneScrollEdgeModifier())
+                .task(id: focusDashboardLock) {
+                    if focusDashboardLock, shelf == .service {
+                        proxy.scrollTo("dashboardLock", anchor: .top)
+                        focusDashboardLock = false
+                    }
+                }
                 body
                     .background { DeckPaneGround().clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous)) }
                     .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(.quaternary, lineWidth: 1))

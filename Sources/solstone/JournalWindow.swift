@@ -195,11 +195,24 @@ struct JournalWindowSceneRoot: View {
                         return nil
                     }
                 )
+                .environment(appState.dashboardLock)
+                .accessibilityHidden(appState.dashboardLock.covered)
+                .disabled(appState.dashboardLock.covered)
+                .allowsHitTesting(!appState.dashboardLock.covered)
+                .overlay {
+                    if appState.dashboardLock.covered {
+                        DashboardLockCover(lock: appState.dashboardLock,
+                                           mark: appState.isJournalMarkCompared ? appState.confirmedMark : nil)
+                    }
+                }
+                .modifier(DashboardLockLifecycle(lock: appState.dashboardLock))
+                .onChange(of: appState.journalHomeBaseChangeToken) { _, _ in appState.dashboardLock.changeJournal() }
+                .onChange(of: routeRevoked) { _, revoked in if revoked { appState.dashboardLock.lock() } }
             } else {
                 Color.clear
             }
         }
-        .background(JournalWindowTitleInstaller(title: windowTitle))
+        .background(JournalWindowTitleInstaller(title: appState.dashboardLock.covered ? UICopy.JOURNAL_WINDOW_TITLE : windowTitle))
         .background(SceneWindowPresenceTracker(sceneID: .journal, appState: appState))
     }
 }
@@ -517,6 +530,7 @@ private struct JournalWindowView: View {
 }
 
 struct JournalWebView: NSViewRepresentable {
+    @Environment(DashboardDeviceLock.self) private var dashboardLock: DashboardDeviceLock?
     let session: JournalWindowSession
     let loadCommand: JournalWindowLoadCommand?
     let openExternalURL: JournalWindowExternalURLOpener
@@ -536,6 +550,17 @@ struct JournalWebView: NSViewRepresentable {
     }
 
     func makeNSView(context: Context) -> WKWebView {
+        if let host = context.coordinator.importHost, let dashboardLock {
+            host.dashboardLock = dashboardLock
+            host.openDashboardSettings = {
+                guard let appState = AppState.shared else { return }
+                appState.pendingSettingsTab = "dashboardLock"
+                NotificationCenter.default.post(name: .openSettingsWindow, object: nil)
+                orderSolstoneSettingsWindowFront()
+            }
+            dashboardLock.publish = { [weak host] in host?.publishDashboardState() }
+            dashboardLock.notifyScreenLock = { [weak host] in host?.screenLocked() }
+        }
         let configuration = Self.makeConfiguration(dataStore: websiteDataStore(), importHost: context.coordinator.importHost)
         let webView = JournalDropWebView(frame: .zero, configuration: configuration)
         webView.importHost = context.coordinator.importHost
@@ -556,6 +581,10 @@ struct JournalWebView: NSViewRepresentable {
     }
 
     func updateNSView(_ webView: WKWebView, context: Context) {
+        if dashboardLock?.covered == true, let window = webView.window,
+           let responder = window.firstResponder as? NSView, responder.isDescendant(of: webView) {
+            window.makeFirstResponder(nil)
+        }
         context.coordinator.seam.update(session: session, openExternalURL: openExternalURL)
         guard let loadCommand = context.coordinator.seam.prepareLoadCommandForUpdate(loadCommand) else { return }
 
@@ -743,6 +772,7 @@ struct JournalWebView: NSViewRepresentable {
         }
 
         func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+            importHost?.dashboardNavigationStarted()
             seam.didStartProvisionalNavigation(navigation)
         }
 
