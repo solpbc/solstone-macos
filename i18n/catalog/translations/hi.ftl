@@ -4,7 +4,7 @@ macos.about.bysolpbc.mark = { $company } की ओर से
 
 macos.about.copied = कॉपी हो गया
 
-macos.about.displayaged = { $line } · आख़िरी बार { $age } दिखा
+macos.about.displayaged = { $line } · आखिरी बार { $age } दिखा
 
 macos.about.displayappname = macOS के लिए solstone ऐप
 
@@ -56,7 +56,7 @@ macos.app.dago = { $value } दिन पहले
 
 macos.app.finishsettingupinthejournalapp = जर्नल ऐप में सेटअप पूरा करें। आपका जर्नल तैयार होने पर यहाँ दिखेगा।
 
-macos.app.firstlastrepeat = { $value } · पहली बार { $value2 } · आख़िरी बार { $value3 } · दोहराव { $value4 }
+macos.app.firstlastrepeat = { $value } · पहली बार { $value2 } · आखिरी बार { $value3 } · दोहराव { $value4 }
 
 macos.app.hago = { $value } घंटे पहले
 
@@ -64,7 +64,7 @@ macos.app.invalidjournaladdress = जर्नल का पता अमान�
 
 macos.app.journalappbuildistoooldfor = डिस्क पर जर्नल ढूँढने के लिए जर्नल ऐप का बिल्ड बहुत पुराना है
 
-macos.app.journalconnectionerror = जर्नल से कनेक्शन में गड़बड़ी
+macos.app.journalconnectionerror = जर्नल से कनेक्शन में त्रुटि
 
 macos.app.journalhealthyonthismac = इस Mac पर जर्नल ठीक चल रहा है
 
@@ -227,7 +227,7 @@ macos.copy.audiosourcemicrophone = एक माइक्रोफ़ोन
 
 macos.copy.browsers = ब्राउज़र · { $brands }
 
-macos.copy.connectednowlastpage = अभी कनेक्ट है · आख़िरी पेज { $relative }
+macos.copy.connectednowlastpage = अभी कनेक्ट है · आखिरी पेज { $relative }
 
 macos.copy.connectedto = { $mark } से कनेक्ट है
 
@@ -243,7 +243,7 @@ macos.copy.diagnosticsbrowsersetuplabel = ब्राउज़र सेटअ�
 
 macos.copy.diagnosticsbrowsersseenlabel = पहचाने गए ब्राउज़र
 
-macos.copy.error = गड़बड़ी: { $message } →
+macos.copy.error = त्रुटि: { $message } →
 
 macos.copy.errorinvalidaddress = वेबसाइट का पता डालें, जैसे bank.com।
 
@@ -291,9 +291,9 @@ macos.copy.journalmodethismaclabel = यह Mac
 
 macos.copy.journalwindowerror = आपका जर्नल लोड नहीं हो सका
 
-macos.copy.lastpage = आख़िरी पेज { $relative }
+macos.copy.lastpage = आखिरी पेज { $relative }
 
-macos.copy.lastseen = आख़िरी बार { $relative } दिखा
+macos.copy.lastseen = आखिरी बार { $relative } दिखा
 
 macos.copy.limitsdisclosure = निदान की जानकारी क्लिपबोर्ड पर कॉपी हो गई
 
@@ -301,7 +301,7 @@ macos.copy.linkingagaintakesapairinglinkget = फिर से जोड़न�
 
 macos.copy.menubara11yawaitingmarkconfirmation = solstone · अपने जर्नल के निशान की पुष्टि करें
 
-macos.copy.menubara11yerror = solstone · गड़बड़ी
+macos.copy.menubara11yerror = solstone · त्रुटि
 
 macos.copy.menubara11yjournalsetupneeded = solstone · जर्नल का सेटअप ज़रूरी है
 
@@ -421,7 +421,7 @@ macos.copy.settingsdiagnosticsintro = समस्या ढूँढने क�
 
 macos.copy.settingsdiagnosticsjournallink = जर्नल का लिंक
 
-macos.copy.settingsdiagnosticslastjournalconnection = जर्नल से आख़िरी कनेक्शन
+macos.copy.settingsdiagnosticslastjournalconnection = जर्नल से आखिरी कनेक्शन
 
 macos.copy.settingsdiagnosticsnoconnection = अभी तक कनेक्शन नहीं
 
@@ -433,7 +433,7 @@ macos.copy.settingsdiagnosticsrecentstatecodes = हाल की स्थि�
 
 macos.copy.settingsdiagnosticsshow = निदान की जानकारी दिखाएँ
 
-macos.copy.settingslastdeliverylabel = जर्नल में आख़िरी बार जोड़ा गया
+macos.copy.settingslastdeliverylabel = जर्नल में आखिरी बार जोड़ा गया
 
 macos.copy.settingslastdeliverynever = अभी तक कुछ नहीं जोड़ा गया
 
@@ -713,9 +713,9 @@ macos.copy.tried = { $last } आज़माया
 
 macos.copy.triedand = { $value } और { $last } आज़माए
 
-macos.copy.yourjournalendedrequestsearlylast.native = आपके जर्नल ने{ $slot0 }{ $value0 }{ $slot1 }अनुरोध समय से पहले बंद किए · आख़िरी{ $slot2 }{ $value1 }
+macos.copy.yourjournalendedrequestsearlylast.native = आपके जर्नल ने{ $slot0 }{ $value0 }{ $slot1 }अनुरोध समय से पहले बंद किए · आखिरी{ $slot2 }{ $value1 }
 
-macos.copy.yourjournalturnedawayrequestsatits.native = आपके जर्नल ने सीमा पर{ $slot0 }{ $value0 }{ $slot1 }अनुरोध ठुकराए · आख़िरी{ $slot2 }{ $value1 }
+macos.copy.yourjournalturnedawayrequestsatits.native = आपके जर्नल ने सीमा पर{ $slot0 }{ $value0 }{ $slot1 }अनुरोध ठुकराए · आखिरी{ $slot2 }{ $value1 }
 
 macos.desktop.shared.about.opensourcelocalfirst = ओपन सोर्स, मुख्य रूप से डिवाइस पर काम करने वाला।
 
@@ -1245,7 +1245,7 @@ macos.desktopshellviews.home2 = होम
 
 macos.desktopsource.goesalongwithit = इसके साथ जाता है
 
-macos.desktopsource.lasttakenin = आख़िरी बार लिया गया
+macos.desktopsource.lasttakenin = आखिरी बार लिया गया
 
 macos.desktopsource.leftout = शामिल नहीं है
 
@@ -1786,7 +1786,7 @@ macos.screenshot.from = { $line } से
 
 macos.screenshot.frombeforetoday = आज से पहले के
 
-macos.screenshot.lastchecked = आख़िरी जाँच
+macos.screenshot.lastchecked = आखिरी जाँच
 
 macos.screenshot.moreaboutthis = इसके बारे में और जानें
 
@@ -2190,9 +2190,9 @@ macos.sources.statuson = चालू · { $sources }
 
 macos.sources.statuspaused = रुका है · { $sources }
 
-macos.status.deliveredempty = आपके जर्नल में आख़िरी बार { $relative } जोड़ा गया · कुछ भी प्रतीक्षा में नहीं
+macos.status.deliveredempty = आपके जर्नल में आखिरी बार { $relative } जोड़ा गया · कुछ भी प्रतीक्षा में नहीं
 
-macos.status.deliveredwaiting = आपके जर्नल में आख़िरी बार { $relative } जोड़ा गया · { $waiting } प्रतीक्षा में
+macos.status.deliveredwaiting = आपके जर्नल में आखिरी बार { $relative } जोड़ा गया · { $waiting } प्रतीक्षा में
 
 macos.status.footerattention = { $count ->
     [one] सब कुछ इस Mac पर रहता है · अनुमतियों पर ध्यान दें · { $count } माइक्रोफ़ोन
@@ -2221,7 +2221,7 @@ macos.statushealthsummary.nothingisreachingyourjournalyet = अभी आपक�
 
 macos.statushealthsummary.paused = रुका है ·{ $slot0 }{ $value0 }
 
-macos.statushealthsummary.retryingthelastupload = आख़िरी अपलोड की फिर कोशिश हो रही है
+macos.statushealthsummary.retryingthelastupload = आखिरी अपलोड की फिर कोशिश हो रही है
 
 macos.statushealthsummary.segmentwaiting.plural = { $count ->
     [one] { $count } खंड प्रतीक्षा में
@@ -2311,7 +2311,7 @@ macos.ui.howthisworks = यह कैसे काम करता है
 
 macos.ui.installed = इंस्टॉल है
 
-macos.ui.lastupdated = , आख़िरी अपडेट { $value }
+macos.ui.lastupdated = , आखिरी अपडेट { $value }
 
 macos.ui.linked = जुड़ा है
 
@@ -2393,7 +2393,7 @@ macos.ui.terminalpaused = टर्मिनल: रुका है
 
 macos.ui.terminalrunning = टर्मिनल: चल रहा है
 
-macos.ui.terminalstoppedbyan = टर्मिनल: गड़बड़ी से रुका, फिर शुरू हो रहा है
+macos.ui.terminalstoppedbyan = टर्मिनल: त्रुटि से रुका, फिर शुरू हो रहा है
 
 macos.ui.terminaltmuxisnt = टर्मिनल: tmux इंस्टॉल नहीं है
 
@@ -2532,7 +2532,7 @@ macos.updates.checkingforupdates = अपडेट की जाँच जार
 
 macos.updates.chooseupdatesinthejournalapps = जर्नल ऐप के साइडबार में "अपडेट" चुनें।
 
-macos.updates.debugreleasenotes130 = ### जोड़ा गया{ $ws }- अब स्क्रीन का विश्लेषण पूरी तरह अपने Apple Silicon Mac पर चला सकते हैं। सेटिंग में डिवाइस पर चलाने का विकल्प चुनें। काम यहीं होता है और उन फ़्रेम की कोई जानकारी क्लाउड प्रदाता को नहीं जाती। इसे अपनी मर्ज़ी से चालू करें। अभी यह सिर्फ़ दृश्य विश्लेषण के लिए है और Mac में कम से कम 16 GB मेमोरी चाहिए। पहली बार चालू करने पर मॉडल एक बार डाउनलोड होता है।{ $ws }- अब मेनू बार बताता है कि आपके जर्नल पर कब ध्यान देने की ज़रूरत है और फिर शुरू करने या सेटअप के लिए सेटिंग खोलता है।{ $ws }- अब कुछ अलग से इंस्टॉल किए बिना अपने Anthropic या OpenAI खाते से solstone चला सकते हैं। सेटिंग में प्रदाता चालू करें और अपनी कुंजी पेस्ट करें। solstone ज़रूरी चीज़ें अपने आप इंस्टॉल करता है।{ $ws2 }### बदलाव{ $ws }- टाइमलाइन का दृश्य फिर बनाया गया है। यह किसी भी विंडो की चौड़ाई में फ़िट होता है। हर प्रविष्टि कहाँ से आई, यह उस दिन के लिंक के साथ दिखता है। नए दिनों का सार बनते ही दृश्य वहीं अपडेट हो जाता है।{ $ws }- लंबी काम की सूचियाँ जल्दी लोड होती हैं। solstone अब पूरी सूची एक साथ दिखाने की जगह पहले हिस्से के साथ "और दिखाएँ" का विकल्प देता है।{ $ws }- फ़ोन की जोड़ी बनाना ज़्यादा भरोसेमंद है और अब मेनू में "रुका है - 8 मिनट बाकी" दिखता है, ताकि solstone के फिर शुरू होने तक बचा समय साफ़ पता चले।{ $ws2 }### सुधार{ $ws }- आपके जर्नल के जो वीडियो और ऑडियो पहले नहीं चलते थे, अब सही चलते हैं। जो इक्का-दुक्का फ़ाइल अब भी नहीं चलती, उसके लिए साफ़ संदेश दिखता है।{ $ws }- तेज़ी से लगातार बोली जाने पर बातचीत को टेक्स्ट में बदलना पहले पूरी तरह विफल हो सकता था। अब यह अपने आप फिर चलने लगता है और जिन खंडों में यह विफल हुआ, वे चुपचाप गायब होने के बजाय दिखते हैं।{ $ws }- नए सिरे से शुरू करने पर कभी-कभी पेज लोड होते हुए अटक जाते थे और 1.2.1 में रुकी और गड़बड़ी वाली स्थितियों के मेनू बार आइकन से सूरज गायब था। दोनों ठीक किए गए हैं और अंदरूनी स्थिरता भी सुधारी गई है।
+macos.updates.debugreleasenotes130 = ### जोड़ा गया{ $ws }- अब स्क्रीन का विश्लेषण पूरी तरह अपने Apple Silicon Mac पर चला सकते हैं। सेटिंग में डिवाइस पर चलाने का विकल्प चुनें। काम यहीं होता है और उन फ़्रेम की कोई जानकारी क्लाउड प्रदाता को नहीं जाती। इसे अपनी मर्ज़ी से चालू करें। अभी यह सिर्फ़ दृश्य विश्लेषण के लिए है और Mac में कम से कम 16 GB मेमोरी चाहिए। पहली बार चालू करने पर मॉडल एक बार डाउनलोड होता है।{ $ws }- अब मेनू बार बताता है कि आपके जर्नल पर कब ध्यान देने की ज़रूरत है और फिर शुरू करने या सेटअप के लिए सेटिंग खोलता है।{ $ws }- अब कुछ अलग से इंस्टॉल किए बिना अपने Anthropic या OpenAI खाते से solstone चला सकते हैं। सेटिंग में प्रदाता चालू करें और अपनी कुंजी पेस्ट करें। solstone ज़रूरी चीज़ें अपने आप इंस्टॉल करता है।{ $ws2 }### बदलाव{ $ws }- टाइमलाइन का दृश्य फिर बनाया गया है। यह किसी भी विंडो की चौड़ाई में फ़िट होता है। हर प्रविष्टि कहाँ से आई, यह उस दिन के लिंक के साथ दिखता है। नए दिनों का सार बनते ही दृश्य वहीं अपडेट हो जाता है।{ $ws }- लंबी काम की सूचियाँ जल्दी लोड होती हैं। solstone अब पूरी सूची एक साथ दिखाने की जगह पहले हिस्से के साथ "और दिखाएँ" का विकल्प देता है।{ $ws }- फ़ोन की जोड़ी बनाना ज़्यादा भरोसेमंद है और अब मेनू में "रुका है - 8 मिनट बाकी" दिखता है, ताकि solstone के फिर शुरू होने तक बचा समय साफ़ पता चले।{ $ws2 }### सुधार{ $ws }- आपके जर्नल के जो वीडियो और ऑडियो पहले नहीं चलते थे, अब सही चलते हैं। जो इक्का-दुक्का फ़ाइल अब भी नहीं चलती, उसके लिए साफ़ संदेश दिखता है।{ $ws }- तेज़ी से लगातार बोली जाने पर बातचीत को टेक्स्ट में बदलना पहले पूरी तरह विफल हो सकता था। अब यह अपने आप फिर चलने लगता है और जिन खंडों में यह विफल हुआ, वे चुपचाप गायब होने के बजाय दिखते हैं।{ $ws }- नए सिरे से शुरू करने पर कभी-कभी पेज लोड होते हुए अटक जाते थे और 1.2.1 में रुकी और त्रुटि वाली स्थितियों के मेनू बार आइकन से सूरज गायब था। दोनों ठीक किए गए हैं और अंदरूनी स्थिरता भी सुधारी गई है।
 
 macos.updates.debugstate = डीबग की स्थिति
 
@@ -2552,11 +2552,11 @@ macos.updates.downloadinginthebackground = { $version } बैकग्राउ
 
 macos.updates.enableautomaticchecks = अपने आप जाँच चालू करें
 
-macos.updates.finalizing = आख़िरी चरण जारी है
+macos.updates.finalizing = आखिरी चरण जारी है
 
-macos.updates.finishingupinthebackground = { $version } का आख़िरी चरण बैकग्राउंड में है…
+macos.updates.finishingupinthebackground = { $version } का आखिरी चरण बैकग्राउंड में है…
 
-macos.updates.finishingupinthebackground2 = बैकग्राउंड में आख़िरी चरण जारी है…
+macos.updates.finishingupinthebackground2 = बैकग्राउंड में आखिरी चरण जारी है…
 
 macos.updates.installandrestart = इंस्टॉल करें और { $value } फिर शुरू करें
 
@@ -2572,15 +2572,15 @@ macos.updates.itllbeappliedthenexttime = अगली बार { $value } ब�
 
 macos.updates.journalupdatehelp = जर्नल के अपडेट में मदद
 
-macos.updates.lastchecked = आख़िरी जाँच { $relative }
+macos.updates.lastchecked = आखिरी जाँच { $relative }
 
-macos.updates.lastcheckedcheckfailed = आख़िरी जाँच { $relative } · जाँच विफल
+macos.updates.lastcheckedcheckfailed = आखिरी जाँच { $relative } · जाँच विफल
 
-macos.updates.lastcheckednoupdatefound = आख़िरी जाँच { $relative } · कोई अपडेट नहीं मिला
+macos.updates.lastcheckednoupdatefound = आखिरी जाँच { $relative } · कोई अपडेट नहीं मिला
 
-macos.updates.lastcheckedversionfound = आख़िरी जाँच { $relative } · वर्शन { $version } मिला
+macos.updates.lastcheckedversionfound = आखिरी जाँच { $relative } · वर्शन { $version } मिला
 
-macos.updates.lastcheckedversionreadytoinstall = आख़िरी जाँच { $relative } · वर्शन { $version } इंस्टॉल करने के लिए तैयार
+macos.updates.lastcheckedversionreadytoinstall = आखिरी जाँच { $relative } · वर्शन { $version } इंस्टॉल करने के लिए तैयार
 
 macos.updates.launcherror = इस जर्नल के लिए जर्नल ऐप नहीं खुल सका। जर्नल के अपडेट की मदद देखें।
 
@@ -2658,7 +2658,7 @@ macos.uploadclient.couldntpreparefilesforupload = अपलोड के लि�
 
 macos.uploadclient.invalidjournalresponse = जर्नल का जवाब अमान्य है
 
-macos.uploadclient.journalerror = जर्नल में गड़बड़ी ({ $value0 })
+macos.uploadclient.journalerror = जर्नल में त्रुटि ({ $value0 })
 
 macos.uploadclient.journalnotfound = जर्नल नहीं मिला
 
@@ -2670,6 +2670,6 @@ macos.uploadclient.uploadexceedsjournallimits = अपलोड जर्नल 
 
 macos.version.journalunknown = जर्नल की जानकारी नहीं है
 
-macos.version.lastknown = { $version } (आख़िरी ज्ञात)
+macos.version.lastknown = { $version } (आखिरी ज्ञात)
 
 macos.version.unknown = मालूम नहीं
