@@ -1035,14 +1035,14 @@ macos.desktopimportpage.pauseddetail = en pause à { $sent } sur { $total }. l�
 macos.desktopimportpage.pausedsubline = en pause à { $sent } sur { $total }
 
 macos.desktopimportpage.pillready.plural = { $count ->
-    [one] { $count } à vérifier
-    [many] { $count } à vérifier
-   *[other] { $count } à vérifier
+    [one] { $count } à examiner
+    [many] { $count } à examiner
+   *[other] { $count } à examiner
 }
 
 macos.desktopimportpage.progressbytes = { $sent } sur { $total } ({ $percent } %)
 
-macos.desktopimportpage.readytoreview = à vérifier
+macos.desktopimportpage.readytoreview = à examiner
 
 macos.desktopimportpage.recent = récent
 
@@ -1087,9 +1087,9 @@ macos.desktopimportpage.somethingyouwereaddingdidntfinishsavingaddita = l’enre
 macos.desktopimportpage.stateannouncement = { $name }, { $state }
 
 macos.desktopimportpage.statusreadyheadline.plural = { $count ->
-    [one] { $count } importation prête pour vérification
-    [many] { $count } d’importations prêtes pour vérification
-   *[other] { $count } importations prêtes pour vérification
+    [one] { $count } importation prête à examiner
+    [many] { $count } d’importations prêtes à examiner
+   *[other] { $count } importations prêtes à examiner
 }
 
 macos.desktopimportpage.thecopyisalreadygonesothisonlyclearsitfromher = la copie a déjà disparu. cela retire seulement l’élément de cette liste.
@@ -1476,7 +1476,7 @@ macos.folders.estdays = { $count ->
    *[other] { $count } jours
 }
 
-macos.folders.estgloss = les fichiers modifiés dans un même intervalle de 5 minutes partagent un segment. les fichiers dont seuls les détails sont reçus ne demandent aucune unité de réflexion.
+macos.folders.estgloss = les fichiers modifiés dans un même intervalle de 5 minutes partagent un segment. les fichiers dont seuls les détails sont reçus ne demandent aucune réflexion.
 
 macos.folders.estheading = travail estimé dans ton journal
 
@@ -1489,9 +1489,9 @@ macos.folders.estsegments = { $count ->
 }
 
 macos.folders.estthoughts = { $count ->
-    [one] ~{ $count } unité de réflexion
-    [many] ~{ $count } d’unités de réflexion
-   *[other] ~{ $count } unités de réflexion
+    [one] ~{ $count } réflexion
+    [many] ~{ $count } de réflexions
+   *[other] ~{ $count } réflexions
 }
 
 macos.folders.estunpaired = connecte un journal pour voir une estimation. tu peux quand même confirmer. les fichiers resteront en attente sur ce mac.
