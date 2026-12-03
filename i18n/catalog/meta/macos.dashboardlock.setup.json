@@ -1,5 +1,5 @@
 {
-  "description": "set up a mac password in System Settings to use device unlock here. you can still use a journal PIN.",
+  "description": "set up a mac password in System Settings to use device unlock here. you can also set a journal PIN in your journal's settings.",
   "context": "Dashboard lock in the Mac app settings, journal window or local authentication prompt.",
   "surfaces": [
     "settings"
@@ -9,8 +9,8 @@
   ],
   "arguments": [],
   "format_intent": "text",
-  "max_length": 100,
-  "source_revision": "edd9c4ebfc2a08214885d5057ebd744cd12899b9ffa7237dd612a11a4d60d023",
+  "max_length": 220,
+  "source_revision": "fff5aeab751d4986a3de34bebdd7794cf212d8804efd3b3372565a6013edcd14",
   "risk": "routine",
   "auto_merge": true
 }

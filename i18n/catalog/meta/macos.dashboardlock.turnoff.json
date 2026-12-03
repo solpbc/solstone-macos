@@ -1,0 +1,16 @@
+{
+  "description": "turn off dashboard lock",
+  "context": "Button in Mac app Dashboard Lock settings to turn off dashboard lock when the Mac has no login password.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 80,
+  "source_revision": "6c263eeee0c7f42ed79c226b8e487931e9da1baf75b6ca8d0267b570bb75df07",
+  "risk": "routine",
+  "auto_merge": true
+}

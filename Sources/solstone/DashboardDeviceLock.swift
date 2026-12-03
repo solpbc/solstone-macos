@@ -20,11 +20,15 @@ final class DashboardDeviceLock {
     private(set) var active = false
     private(set) var checking = false
     private(set) var failed = false
-    private(set) var pinFallback = false
+    private(set) var pinEnabled = false
+    private(set) var pinHandoffPending = false
     private(set) var interval: TimeInterval = 300
     private var lastUse: Date?
+    private var settingsOpenedFromJournal = false
+    private var awaitingFocusReturnUntil: Date?
     private var generation = 0
     private var attempt: LAContext?
+    static let focusReturnGrace: TimeInterval = 30
     @ObservationIgnored var publish: (() -> Void)?
     @ObservationIgnored var notifyScreenLock: (() -> Void)?
     private let save: (Bool) -> Void
@@ -65,14 +69,40 @@ final class DashboardDeviceLock {
         refresh()
     }
 
-    var covered: Bool { enabled && (!active || (!admitted && !pinFallback)) }
+    var covered: Bool { enabled && (supported ? (!active || !admitted) : pinHandoffPending) }
     var label: String { hasTouchID ? MacStrings.macos_dashboardlock_touch() : MacStrings.macos_dashboardlock_password() }
 
     func refresh() {
         let (available, touch) = capability()
         hasTouchID = touch
         guard available != supported else { return }
+        let wasSupported = supported
         supported = available
+        if enabled && wasSupported && !available {
+            // Lost Mac password while switch is on: pause on no-PIN/older journals,
+            // and keep covered only until an open PIN journal acknowledges handoff.
+            let needsPinHandoff = pinEnabled
+            clearAdmission(pinHandoff: needsPinHandoff)
+            if needsPinHandoff {
+                notifyScreenLock?()
+            } else {
+                publish?()
+            }
+        } else {
+            lock()
+        }
+    }
+
+    func noteSettingsOpenedFromJournal() {
+        settingsOpenedFromJournal = true
+    }
+
+    func disableWhenUnavailable() {
+        refresh()
+        guard enabled, !supported, !checking else { return }
+        enabled = false
+        save(false)
+        settingsOpenedFromJournal = false
         lock()
     }
 
@@ -102,37 +132,77 @@ final class DashboardDeviceLock {
         checking = false
         attempt = nil
         guard ok else { refresh(); failed = true; return }
+        let admitFromJournal = action == .enable && settingsOpenedFromJournal
+        settingsOpenedFromJournal = false
         if action != .unlock {
             enabled = action == .enable
             save(enabled)
         }
-        // Changing a setting does not open a journal window.
-        admitted = action == .unlock
-        pinFallback = false
-        lastUse = admitted ? now() : nil
+        // Enabling from Settings alone does not admit a journal window; enabling
+        // after arriving from the journal window's own Settings button does.
+        admitted = action == .unlock || admitFromJournal
+        pinHandoffPending = false
+        if admitted {
+            lastUse = now()
+            awaitingFocusReturnUntil = active ? nil : now().addingTimeInterval(Self.focusReturnGrace)
+        } else {
+            lastUse = nil
+            awaitingFocusReturnUntil = nil
+        }
         publish?()
     }
 
-    func lock() {
+    private func clearAdmission(pinHandoff: Bool = false) {
         generation += 1
         attempt?.invalidate()
         attempt = nil
         checking = false
         admitted = false
-        pinFallback = false
+        pinHandoffPending = pinHandoff
+        awaitingFocusReturnUntil = nil
         lastUse = nil
         failed = false
+    }
+
+    func lock() {
+        clearAdmission()
         publish?()
     }
 
     func screenLocked() {
         active = false
-        lock()
+        settingsOpenedFromJournal = false
+        clearAdmission()
         notifyScreenLock?()
     }
 
+    func journalWindowClosed() {
+        active = false
+        settingsOpenedFromJournal = false
+        lock()
+    }
+
+    func appResignedActive() {
+        if !checking && awaitingFocusReturnUntil != nil {
+            lock()
+        }
+        setActive(false)
+    }
+
     func setActive(_ value: Bool) {
-        if value { expire() }
+        if value {
+            if !checking { settingsOpenedFromJournal = false }
+            if let deadline = awaitingFocusReturnUntil {
+                awaitingFocusReturnUntil = nil
+                if now() >= deadline {
+                    lock()
+                } else {
+                    lastUse = now()
+                }
+            } else {
+                expire()
+            }
+        }
         guard active != value else { return }
         active = value
         if !value, interval == 0, admitted { lock() }
@@ -144,29 +214,38 @@ final class DashboardDeviceLock {
     }
 
     func expire() {
+        if let deadline = awaitingFocusReturnUntil, now() >= deadline {
+            lock()
+            return
+        }
         if admitted, interval > 0, let lastUse, now().timeIntervalSince(lastUse) >= interval { lock() }
     }
 
     func policy(pinEnabled: Bool, seconds: Int) {
+        self.pinEnabled = pinEnabled
         interval = pinEnabled ? Double(seconds) : 300
         expire()
-        if interval == 0 && !active && admitted { lock() }
-        if !pinEnabled { pinFallback = false }
+        if interval == 0 && !active && admitted && awaitingFocusReturnUntil == nil { lock() }
+        if !pinEnabled { pinHandoffPending = false }
     }
 
     func acknowledgedPinGate(pinEnabled: Bool) {
-        pinFallback = pinEnabled && enabled && !supported
+        if pinEnabled && enabled && !supported {
+            pinHandoffPending = false
+        }
     }
 
     func changeJournal() {
         interval = 300
+        pinEnabled = false
+        settingsOpenedFromJournal = false
         lock()
     }
 
     func resetDocument() {
-        // Retain the last known interval across same-journal loads until a new
-        // policy arrives. A page in flight must not extend the owner's grace.
-        pinFallback = false
+        // Retain the last known interval and PIN presence across same-journal loads
+        // until a new policy arrives. A freshly loaded PIN page starts covered on its own.
+        pinHandoffPending = false
     }
 }
 
@@ -175,17 +254,25 @@ struct DashboardLockSettings: View {
     var body: some View {
         GroupBox(MacStrings.macos_dashboardlock_heading()) {
             VStack(alignment: .leading, spacing: 8) {
-                Toggle(lock.label, isOn: Binding(get: { lock.enabled }, set: { value in
-                    Task { await lock.perform(value ? .enable : .disable) }
-                }))
-                .disabled(!lock.supported || lock.checking)
-                Text(lock.enabled ? MacStrings.macos_dashboardlock_note() : MacStrings.macos_dashboardlock_browser())
-                    .foregroundStyle(.secondary)
-                if !lock.supported {
+                if lock.supported {
+                    Toggle(lock.label, isOn: Binding(get: { lock.enabled }, set: { value in
+                        Task { await lock.perform(value ? .enable : .disable) }
+                    }))
+                    .disabled(lock.checking)
+                    Text(lock.enabled ? MacStrings.macos_dashboardlock_note() : MacStrings.macos_dashboardlock_browser())
+                        .foregroundStyle(.secondary)
+                    if lock.failed {
+                        Text(MacStrings.macos_dashboardlock_retry())
+                    }
+                } else if lock.enabled {
+                    Text(MacStrings.macos_dashboardlock_paused())
+                    HStack(spacing: 8) {
+                        DashboardSystemSettingsButton()
+                        Button(MacStrings.macos_dashboardlock_turnoff()) { lock.disableWhenUnavailable() }
+                    }
+                } else {
                     Text(MacStrings.macos_dashboardlock_setup())
                     DashboardSystemSettingsButton()
-                } else if lock.failed {
-                    Text(MacStrings.macos_dashboardlock_retry())
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -219,8 +306,11 @@ struct DashboardLockCover: View {
                     .disabled(lock.checking)
                 if lock.failed { Text(MacStrings.macos_dashboardlock_retry()) }
             } else {
-                Text(MacStrings.macos_dashboardlock_unavailable())
-                DashboardSystemSettingsButton()
+                Text(MacStrings.macos_dashboardlock_paused())
+                HStack(spacing: 8) {
+                    DashboardSystemSettingsButton()
+                    Button(MacStrings.macos_dashboardlock_turnoff()) { lock.disableWhenUnavailable() }
+                }
             }
         }
         .padding(20)
@@ -230,12 +320,70 @@ struct DashboardLockCover: View {
     }
 }
 
+// Pure coordinator for journal window focus transitions across attached sheets.
+@MainActor
+final class DashboardWindowFocusCoordinator {
+    private(set) var openingSheet = false
+    private var pendingDeferrals = 0
+
+    func willBeginSheet(schedule: (@MainActor @escaping () -> Void) -> Void, onDefer: @MainActor @escaping () -> Void) {
+        openingSheet = true
+        pendingDeferrals += 1
+        let ticket = pendingDeferrals
+        schedule { [weak self] in
+            guard let self, self.pendingDeferrals == ticket else { return }
+            self.openingSheet = false
+            onDefer()
+        }
+    }
+
+    func didResignKey(
+        hasAttachedSheet: Bool,
+        immediateDeactivate: () -> Void,
+        schedule: (@MainActor @escaping () -> Void) -> Void,
+        onDefer: @MainActor @escaping () -> Void
+    ) {
+        if openingSheet || hasAttachedSheet {
+            pendingDeferrals += 1
+            let ticket = pendingDeferrals
+            schedule { [weak self] in
+                guard let self, self.pendingDeferrals == ticket else { return }
+                self.openingSheet = false
+                onDefer()
+            }
+        } else {
+            immediateDeactivate()
+        }
+    }
+
+    func didEndSheet(schedule: (@MainActor @escaping () -> Void) -> Void, onDefer: @MainActor @escaping () -> Void) {
+        openingSheet = false
+        pendingDeferrals += 1
+        let ticket = pendingDeferrals
+        schedule { [weak self] in
+            guard let self, self.pendingDeferrals == ticket else { return }
+            onDefer()
+        }
+    }
+
+    func reset() {
+        openingSheet = false
+        pendingDeferrals += 1
+    }
+}
+
 // Observe only interaction in this journal window. Other app activity cannot extend admission.
 struct DashboardLockLifecycle: ViewModifier {
     let lock: DashboardDeviceLock
     @State private var inputMonitor: Any?
     @State private var sheets = DashboardSheetCover()
+    @State private var focusCoordinator = DashboardWindowFocusCoordinator()
     private let ticks = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+
+    private func isJournalWindow(_ window: NSWindow?) -> Bool {
+        guard let window else { return false }
+        return SolstoneSceneID.journal.matches(windowIdentifier: window.identifier?.rawValue)
+    }
 
     private func foreground() -> Bool {
         guard NSApp.isActive, let window = findJournalWindow(in: NSApp.windows),
@@ -252,12 +400,19 @@ struct DashboardLockLifecycle: ViewModifier {
         updateSheet()
     }
 
+    private func scheduleDeferred(_ action: @MainActor @escaping () -> Void) {
+        Task { @MainActor in
+            await Task.yield()
+            action()
+        }
+    }
+
     func body(content: Content) -> some View {
         content
             .onAppear {
                 updateForeground()
                 inputMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .leftMouseDown, .rightMouseDown, .scrollWheel]) { event in
-                    if let window = event.window, SolstoneSceneID.journal.matches(windowIdentifier: window.identifier?.rawValue) {
+                    if isJournalWindow(event.window) || isJournalWindow(event.window?.sheetParent) {
                         lock.activity()
                     }
                     return event
@@ -266,29 +421,46 @@ struct DashboardLockLifecycle: ViewModifier {
             .onDisappear {
                 if let inputMonitor { NSEvent.removeMonitor(inputMonitor) }
                 inputMonitor = nil
+                focusCoordinator.reset()
                 sheets.remove()
-                lock.setActive(false)
-                lock.lock()
+                lock.journalWindowClosed()
             }
             .onChange(of: lock.covered) { _, _ in updateSheet() }
-            .onReceive(NotificationCenter.default.publisher(for: NSWindow.willBeginSheetNotification)) { _ in
+            .onReceive(NotificationCenter.default.publisher(for: NSWindow.willBeginSheetNotification)) { event in
+                guard isJournalWindow(event.object as? NSWindow) else { return }
+                focusCoordinator.willBeginSheet(schedule: scheduleDeferred) {
+                    updateForeground()
+                }
                 Task { @MainActor in updateSheet() }
             }
-            .onReceive(NotificationCenter.default.publisher(for: NSWindow.didEndSheetNotification)) { _ in updateForeground() }
+            .onReceive(NotificationCenter.default.publisher(for: NSWindow.didEndSheetNotification)) { event in
+                guard isJournalWindow(event.object as? NSWindow) else { return }
+                focusCoordinator.didEndSheet(schedule: scheduleDeferred) {
+                    updateForeground()
+                }
+            }
             .onReceive(ticks) { _ in lock.expire() }
-            .onReceive(NotificationCenter.default.publisher(for: NSApplication.willResignActiveNotification)) { _ in lock.setActive(false) }
+            .onReceive(NotificationCenter.default.publisher(for: NSApplication.willResignActiveNotification)) { _ in
+                focusCoordinator.reset()
+                lock.appResignedActive()
+            }
             .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
                 lock.refresh()
                 updateForeground()
             }
             .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in updateForeground() }
             .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { event in
-                if let window = event.object as? NSWindow, SolstoneSceneID.journal.matches(windowIdentifier: window.identifier?.rawValue) {
-                    lock.setActive(false)
-                }
+                guard let window = event.object as? NSWindow, isJournalWindow(window) else { return }
+                focusCoordinator.didResignKey(
+                    hasAttachedSheet: window.attachedSheet != nil,
+                    immediateDeactivate: { lock.setActive(false) },
+                    schedule: scheduleDeferred,
+                    onDefer: { updateForeground() }
+                )
             }
             .onReceive(NotificationCenter.default.publisher(for: NSWindow.willMiniaturizeNotification)) { event in
-                if let window = event.object as? NSWindow, SolstoneSceneID.journal.matches(windowIdentifier: window.identifier?.rawValue) {
+                if isJournalWindow(event.object as? NSWindow) {
+                    focusCoordinator.reset()
                     lock.setActive(false)
                 }
             }

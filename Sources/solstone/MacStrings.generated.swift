@@ -1799,6 +1799,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_dashboardlock_paused() -> String {
+        render("m6d61636f732e64617368626f6172646c6f636b2e706175736564", [])
+    }
+
+    @usableFromInline
     static func macos_dashboardlock_retry() -> String {
         render("m6d61636f732e64617368626f6172646c6f636b2e7265747279", [])
     }
@@ -1816,6 +1821,11 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_dashboardlock_touch() -> String {
         render("m6d61636f732e64617368626f6172646c6f636b2e746f756368", [])
+    }
+
+    @usableFromInline
+    static func macos_dashboardlock_turnoff() -> String {
+        render("m6d61636f732e64617368626f6172646c6f636b2e7475726e6f6666", [])
     }
 
     @usableFromInline

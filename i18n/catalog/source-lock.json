@@ -21875,6 +21875,13 @@
       "locales": []
     },
     {
+      "id": "macos.dashboardlock.paused",
+      "source": "49776be9d4838e11c738f61d6e63e20fb88e49fc971a0e34ceff71b2ce031a60",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.dashboardlock.retry",
       "source": "67857f3b5877bd97b8e7a573035f356fc9c5d77108c0f7384e36dfe10c283dde",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -21890,7 +21897,7 @@
     },
     {
       "id": "macos.dashboardlock.setup",
-      "source": "edd9c4ebfc2a08214885d5057ebd744cd12899b9ffa7237dd612a11a4d60d023",
+      "source": "fff5aeab751d4986a3de34bebdd7794cf212d8804efd3b3372565a6013edcd14",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": []
@@ -21898,6 +21905,13 @@
     {
       "id": "macos.dashboardlock.touch",
       "source": "f251ca6ccd827bdaedaf5e92e883baf7eb00b2b28e5525e78caeae4a9cda8c36",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.dashboardlock.turnoff",
+      "source": "6c263eeee0c7f42ed79c226b8e487931e9da1baf75b6ca8d0267b570bb75df07",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": []

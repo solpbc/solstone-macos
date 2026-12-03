@@ -6171,6 +6171,18 @@
       "selector": null
     },
     {
+      "id": "macos.dashboardlock.paused",
+      "resource": "m6d61636f732e64617368626f6172646c6f636b2e706175736564",
+      "namespace": "macos.dashboardlock",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.dashboardlock.retry",
       "resource": "m6d61636f732e64617368626f6172646c6f636b2e7265747279",
       "namespace": "macos.dashboardlock",
@@ -6209,6 +6221,18 @@
     {
       "id": "macos.dashboardlock.touch",
       "resource": "m6d61636f732e64617368626f6172646c6f636b2e746f756368",
+      "namespace": "macos.dashboardlock",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.dashboardlock.turnoff",
+      "resource": "m6d61636f732e64617368626f6172646c6f636b2e7475726e6f6666",
       "namespace": "macos.dashboardlock",
       "owner": "macos",
       "tombstone": false,

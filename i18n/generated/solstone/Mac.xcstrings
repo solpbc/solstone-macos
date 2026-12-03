@@ -3622,6 +3622,16 @@
         }
       }
     },
+    "m6d61636f732e64617368626f6172646c6f636b2e706175736564": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dashboard lock is on, but this mac has no login password right now, so it isn't locking your dashboard. set up a password in System Settings, or turn off dashboard lock here."
+          }
+        }
+      }
+    },
     "m6d61636f732e64617368626f6172646c6f636b2e7265747279": {
       "localizations": {
         "en-US": {
@@ -3647,7 +3657,7 @@
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "set up a mac password in System Settings to use device unlock here. you can still use a journal PIN."
+            "value": "set up a mac password in System Settings to use device unlock here. you can also set a journal PIN in your journal's settings."
           }
         }
       }
@@ -3658,6 +3668,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "unlock with Touch ID or mac password"
+          }
+        }
+      }
+    },
+    "m6d61636f732e64617368626f6172646c6f636b2e7475726e6f6666": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off dashboard lock"
           }
         }
       }

@@ -1,0 +1,16 @@
+{
+  "description": "dashboard lock is on, but this mac has no login password right now, so it isn't locking your dashboard. set up a password in System Settings, or turn off dashboard lock here.",
+  "context": "Dashboard lock in the Mac app settings when dashboard lock is turned on but the Mac has no login password.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 240,
+  "source_revision": "49776be9d4838e11c738f61d6e63e20fb88e49fc971a0e34ceff71b2ce031a60",
+  "risk": "routine",
+  "auto_merge": true
+}

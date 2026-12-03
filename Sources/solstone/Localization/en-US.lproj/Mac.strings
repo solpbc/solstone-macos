@@ -694,14 +694,18 @@
 	<string>on for the journal window in the solstone app on this mac. uses Touch ID, apple watch, or your mac password. pages opened in your browser only lock if you also set a journal PIN.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e70617373776f7264</key>
 	<string>unlock with mac password</string>
+	<key>m6d61636f732e64617368626f6172646c6f636b2e706175736564</key>
+	<string>dashboard lock is on, but this mac has no login password right now, so it isn't locking your dashboard. set up a password in System Settings, or turn off dashboard lock here.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e7265747279</key>
 	<string>unlock didn't finish. try again.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e73657474696e6773</key>
 	<string>open device settings</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e7365747570</key>
-	<string>set up a mac password in System Settings to use device unlock here. you can still use a journal PIN.</string>
+	<string>set up a mac password in System Settings to use device unlock here. you can also set a journal PIN in your journal's settings.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e746f756368</key>
 	<string>unlock with Touch ID or mac password</string>
+	<key>m6d61636f732e64617368626f6172646c6f636b2e7475726e6f6666</key>
+	<string>turn off dashboard lock</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e756e617661696c61626c65</key>
 	<string>device unlock is unavailable. try again or open System Settings.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e756e6c6f636b</key>

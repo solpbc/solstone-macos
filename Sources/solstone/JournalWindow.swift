@@ -193,7 +193,8 @@ struct JournalWindowSceneRoot: View {
                             return route == .relay ? "relay" : "local"
                         }
                         return nil
-                    }
+                    },
+                    isCovered: appState.dashboardLock.covered
                 )
                 .environment(appState.dashboardLock)
                 .accessibilityHidden(appState.dashboardLock.covered)
@@ -259,6 +260,7 @@ private struct JournalWindowView: View {
     let importIntake: @MainActor () -> (any JournalImportIntake)?
     let exportTransferManager: JournalExportTransferManager
     let transportKind: @MainActor () -> String?
+    let isCovered: Bool
     @State private var session: JournalWindowSession
 
     init(
@@ -283,7 +285,8 @@ private struct JournalWindowView: View {
         websiteDataStore: @escaping JournalWindowWebsiteDataStoreProvider,
         importIntake: @escaping @MainActor () -> (any JournalImportIntake)?,
         exportTransferManager: JournalExportTransferManager,
-        transportKind: @escaping @MainActor () -> String?
+        transportKind: @escaping @MainActor () -> String?,
+        isCovered: Bool = false
     ) {
         self.intent = intent
         self.homeBaseChangeToken = homeBaseChangeToken
@@ -293,6 +296,7 @@ private struct JournalWindowView: View {
         self.importIntake = importIntake
         self.exportTransferManager = exportTransferManager
         self.transportKind = transportKind
+        self.isCovered = isCovered
         _session = State(
             initialValue: JournalWindowSession(
                 resolveHomeBase: resolveHomeBase,
@@ -323,7 +327,8 @@ private struct JournalWindowView: View {
                     websiteDataStore: websiteDataStore,
                     importIntake: importIntake,
                     exportTransferManager: exportTransferManager,
-                    transportKind: transportKind
+                    transportKind: transportKind,
+                    isCovered: isCovered
                 )
             }
 
@@ -538,6 +543,7 @@ struct JournalWebView: NSViewRepresentable {
     var importIntake: @MainActor () -> (any JournalImportIntake)? = { nil }
     var exportTransferManager: JournalExportTransferManager? = nil
     var transportKind: @MainActor () -> String? = { nil }
+    var isCovered: Bool = false
 
     func makeCoordinator() -> Coordinator {
         Coordinator(
@@ -549,10 +555,22 @@ struct JournalWebView: NSViewRepresentable {
         )
     }
 
+    static func applyCoverState(_ covered: Bool, to webView: WKWebView) -> Bool {
+        let wasHidden = webView.isHidden
+        webView.isHidden = covered
+        if covered, let window = webView.window,
+           let responder = window.firstResponder as? NSView,
+           responder === webView || responder.isDescendant(of: webView) {
+            window.makeFirstResponder(nil)
+        }
+        return wasHidden && !covered
+    }
+
     func makeNSView(context: Context) -> WKWebView {
         if let host = context.coordinator.importHost, let dashboardLock {
             host.dashboardLock = dashboardLock
-            host.openDashboardSettings = {
+            host.openDashboardSettings = { [weak dashboardLock] in
+                dashboardLock?.noteSettingsOpenedFromJournal()
                 guard let appState = AppState.shared else { return }
                 appState.pendingSettingsTab = "dashboardLock"
                 NotificationCenter.default.post(name: .openSettingsWindow, object: nil)
@@ -577,13 +595,14 @@ struct JournalWebView: NSViewRepresentable {
         // Keep Web Inspector unavailable in release builds.
         webView.isInspectable = false
         #endif
+        _ = Self.applyCoverState(isCovered || (dashboardLock?.covered == true), to: webView)
         return webView
     }
 
     func updateNSView(_ webView: WKWebView, context: Context) {
-        if dashboardLock?.covered == true, let window = webView.window,
-           let responder = window.firstResponder as? NSView, responder.isDescendant(of: webView) {
-            window.makeFirstResponder(nil)
+        let covered = isCovered || (dashboardLock?.covered == true)
+        if Self.applyCoverState(covered, to: webView) {
+            dashboardLock?.publish?()
         }
         context.coordinator.seam.update(session: session, openExternalURL: openExternalURL)
         guard let loadCommand = context.coordinator.seam.prepareLoadCommandForUpdate(loadCommand) else { return }

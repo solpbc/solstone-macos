@@ -496,9 +496,10 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
               let base = liveBaseURL(), let origin = Self.documentOrigin(of: base) else { return }
         stateSerial += 1
         let serial = stateSerial
+        let activeEnabled = lock.enabled && lock.supported
         let args: [String: Any] = ["origin": origin, "doc": document, "serial": serial,
-            "state": ["version": 1, "supported": lock.supported, "enabled": lock.enabled, "unlocked": lock.admitted],
-            "screen": pendingScreenLock || (lock.enabled && !lock.supported && !lock.pinFallback)]
+            "state": ["version": 1, "supported": true, "enabled": activeEnabled, "unlocked": activeEnabled && lock.admitted],
+            "screen": pendingScreenLock]
         webView.callAsyncJavaScript("""
             if (location.origin !== origin || window.top !== window || window.solstoneDashboardDocument !== doc ||
                 !window.solDashboardLock || (window.solstoneDashboardSerial || 0) >= serial) return false;
@@ -682,28 +683,36 @@ internal final class JournalImportFilterChooser: NSObject {
 final class JournalDropWebView: WKWebView {
     weak var importHost: JournalImportHost?
 
+    private var isCovered: Bool {
+        importHost?.dashboardLock?.covered == true
+    }
+
     private func droppedFileURLs(_ info: any NSDraggingInfo) -> [URL] {
         let urls = info.draggingPasteboard.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL]
         return urls ?? []
     }
 
     private func handlesDrop(_ info: any NSDraggingInfo) -> Bool {
-        (importHost?.pageAcceptsHandoff ?? false) && !droppedFileURLs(info).isEmpty
+        !isCovered && (importHost?.pageAcceptsHandoff ?? false) && !droppedFileURLs(info).isEmpty
     }
 
     override func draggingEntered(_ sender: any NSDraggingInfo) -> NSDragOperation {
-        handlesDrop(sender) ? .copy : super.draggingEntered(sender)
+        if isCovered { return [] }
+        return handlesDrop(sender) ? .copy : super.draggingEntered(sender)
     }
 
     override func draggingUpdated(_ sender: any NSDraggingInfo) -> NSDragOperation {
-        handlesDrop(sender) ? .copy : super.draggingUpdated(sender)
+        if isCovered { return [] }
+        return handlesDrop(sender) ? .copy : super.draggingUpdated(sender)
     }
 
     override func prepareForDragOperation(_ sender: any NSDraggingInfo) -> Bool {
-        handlesDrop(sender) ? true : super.prepareForDragOperation(sender)
+        if isCovered { return false }
+        return handlesDrop(sender) ? true : super.prepareForDragOperation(sender)
     }
 
     override func performDragOperation(_ sender: any NSDraggingInfo) -> Bool {
+        if isCovered { return false }
         guard handlesDrop(sender) else { return super.performDragOperation(sender) }
         guard let host = importHost, let token = host.holdDrop(droppedFileURLs(sender)) else { return false }
         host.announceDrop(token: token, in: self)
