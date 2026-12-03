@@ -361,7 +361,7 @@ macos.copy.microphonesemptyconnectdescription = माइक्रोफ़ो�
 
 macos.copy.microphonesemptyopenpermissions = अनुमतियाँ खोलें
 
-macos.copy.microphonesemptyopensound = आवाज़ की सेटिंग खोलें
+macos.copy.microphonesemptyopensound = ध्वनि सेटिंग्स खोलें
 
 macos.copy.microphonesemptytitle = कोई माइक्रोफ़ोन उपलब्ध नहीं
 
@@ -1147,8 +1147,9 @@ macos.desktopshellmodel.hoursago.plural = { $count ->
     *[other] { $count } घंटे पहले
     }
 
-macos.desktopshellmodel.items.plural = { $count ->
-    [one] { $count } आइटम
+macos.desktopshellmodel.items.plural =
+    { $count ->
+    [one] { $display } आइटम
     *[other] { $display } आइटम
     }
 
