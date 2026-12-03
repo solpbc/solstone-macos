@@ -695,7 +695,7 @@
 	<key>m6d61636f732e64617368626f6172646c6f636b2e70617373776f7264</key>
 	<string>unlock with mac password</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e706175736564</key>
-	<string>dashboard lock is on, but this mac has no login password right now, so it isn't locking your dashboard. set up a password in System Settings, or turn off dashboard lock here.</string>
+	<string>dashboard lock is on, but this mac has no login password right now, so this app can't lock your dashboard. your journal PIN still does, if you set one. set up a password in System Settings, or turn off dashboard lock here.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e7265747279</key>
 	<string>unlock didn't finish. try again.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e73657474696e6773</key>

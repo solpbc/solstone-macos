@@ -3627,7 +3627,7 @@
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "dashboard lock is on, but this mac has no login password right now, so it isn't locking your dashboard. set up a password in System Settings, or turn off dashboard lock here."
+            "value": "dashboard lock is on, but this mac has no login password right now, so this app can't lock your dashboard. your journal PIN still does, if you set one. set up a password in System Settings, or turn off dashboard lock here."
           }
         }
       }
