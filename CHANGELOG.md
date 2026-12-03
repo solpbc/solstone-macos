@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- with dashboard lock on, coming back to the journal window no longer flashes your journal's own lock screen before the dashboard appears.
+- if this mac has no login password, the note in dashboard lock settings now says your journal PIN still locks the dashboard, if you set one.
+
 ## [2.0.86] - 2026-12-03
 
 ### Added
