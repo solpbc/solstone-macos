@@ -2228,13 +2228,13 @@ macos.setup.thesolstoneappisalreadyfinishinganother = l’app solstone termine d
 
 macos.setup.untiliresume = jusqu’à ce que je reprenne
 
-macos.setupdownloadfooter.cancelled = annulation effectuée
+macos.setupdownloadfooter.cancelled = annulé
 
 macos.setupdownloadfooter.downloading = téléchargement en cours…
 
 macos.setupdownloadfooter.ready = prêt
 
-macos.setupdownloadpresentation.cancelled = annulation effectuée
+macos.setupdownloadpresentation.cancelled = annulé
 
 macos.setupscreenframe.screen = écran
 
@@ -2410,7 +2410,7 @@ macos.ui.granted = accordée
 
 macos.ui.howthisworks = comment ça marche
 
-macos.ui.installed = installation terminée
+macos.ui.installed = installée
 
 macos.ui.lastupdated = , dernière mise à jour { $value }
 
