@@ -579,7 +579,11 @@ struct AboutSnapshotTests {
             #expect(await MainActor.run { probe.journal.versionObservedAt == observation })
             #expect(await MainActor.run { probe.journal.hostFactsAcceptedAt == factsObservation })
             await fixture.listener.refreshSnapshot()
-            let emitted = try await physicalMessage("state", from: fd)
+            // The facts publication runs on its own task, so an earlier state frame can still be
+            // queued ahead of this one when the writer drained between them. Read past it.
+            let emitted = try await physicalMessage("state", from: fd) {
+                ($0["about"] as? [String: Any])?["journal_line"] as? String == "journal 2.0.0 · ubuntu 24.04 · x86_64"
+            }
             let emittedAbout = try #require(emitted["about"] as? [String: Any])
             #expect(emittedAbout["journal_line"] as? String == "journal 2.0.0 · ubuntu 24.04 · x86_64")
             #expect(emittedAbout["journal_seen_at_epoch_secs"] as? Int == 1_700_000_000)
@@ -593,7 +597,11 @@ struct AboutSnapshotTests {
             _ = await publicationIterator.next()
             #expect(await MainActor.run { probe.journal.versionObservedAt == refreshedObservation })
             #expect(await MainActor.run { probe.journal.hostFactsAcceptedAt == factsObservation })
-            let updatedState = try await physicalMessage("state", from: fd)
+            // Same here: the facts round's own publication and the refresh above can both reach the
+            // socket with the old observation. The refreshed one must still arrive.
+            let updatedState = try await physicalMessage("state", from: fd) {
+                ($0["about"] as? [String: Any])?["journal_seen_at_epoch_secs"] as? Int == 1_700_000_100
+            }
             let updatedAbout = try #require(updatedState["about"] as? [String: Any])
             #expect(updatedAbout["journal_seen_at_epoch_secs"] as? Int == 1_700_000_100)
         }
