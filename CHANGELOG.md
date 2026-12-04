@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.87] - 2026-12-04
+
 ### Fixed
 
 - with dashboard lock on, coming back to the journal window no longer flashes your journal's own lock screen before the dashboard appears.
