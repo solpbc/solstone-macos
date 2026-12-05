@@ -53,6 +53,11 @@ struct ObsidianSourceState: Codable, Equatable, Sendable {
     var firstSyncDelivered = 0
     /// When the last completed scan ran. Kept so a scan after the app was off still has it.
     var lastScanMs: Int64?
+    /// Whether this vault's opening note list has been recorded into the lifetime counter store.
+    /// Nil in older state files; treated as matching `firstScanDone`.
+    var baselineSeeded: Bool?
+    /// Folders that could not be listed when this vault was turned on, still awaiting baseline.
+    var baselinePendingDirs: [String]?
     /// What each other vault this device has used remembers, by its folder's path.
     var knownVaults: [String: ObsidianVaultMemo]?
 }
@@ -64,6 +69,8 @@ struct ObsidianVaultMemo: Codable, Equatable, Sendable {
     var firstSyncTotal: Int?
     var firstSyncDelivered: Int
     var lastScanMs: Int64?
+    var baselineSeeded: Bool?
+    var baselinePendingDirs: [String]?
 }
 
 struct ObsidianEngineSnapshot: Equatable, Sendable {
@@ -204,7 +211,9 @@ actor ObsidianEngine {
                 known[current] = ObsidianVaultMemo(
                     firstSendCleared: state.firstSendCleared, firstScanDone: state.firstScanDone,
                     firstSyncTotal: state.firstSyncTotal, firstSyncDelivered: state.firstSyncDelivered,
-                    lastScanMs: state.lastScanMs
+                    lastScanMs: state.lastScanMs,
+                    baselineSeeded: state.baselineSeeded,
+                    baselinePendingDirs: state.baselinePendingDirs
                 )
             }
             let memo = known.removeValue(forKey: root.path)
@@ -215,6 +224,8 @@ actor ObsidianEngine {
             state.firstSyncTotal = memo?.firstSyncTotal
             state.firstSyncDelivered = memo?.firstSyncDelivered ?? 0
             state.lastScanMs = memo?.lastScanMs
+            state.baselineSeeded = memo?.baselineSeeded
+            state.baselinePendingDirs = memo?.baselinePendingDirs
             table = loadTable(forVaultAt: root.path)
             partUnreadable = false
             notOnDevice = 0
@@ -681,21 +692,53 @@ actor ObsidianEngine {
         tooLarge = largeCount
         partUnreadable = scanReadFailed || !walk.failedDirectories.isEmpty || deletesHeld
         if dirty { saveTable() }
+        let needsVaultBaseline = !(state.baselineSeeded ?? state.firstScanDone)
         if !state.firstScanDone {
             state.firstScanDone = true
             state.firstSyncTotal = emitted > 0 ? emitted : nil
             state.firstSyncDelivered = 0
         }
         state.lastScanMs = nowMs
-        saveState()
         if let sourceTotals {
-            let hashes = walk.notes.compactMap { path, entry -> String? in
-                guard !entry.isPlaceholder else { return nil }
-                return ObsidianWire.sha256Hex(Data(path.utf8))
+            let allKnownPaths = Set(walk.notes.keys).union(walk.placeholderOnly)
+            if needsVaultBaseline {
+                let hashes = allKnownPaths.map { ObsidianWire.sha256Hex(Data($0.utf8)) }
+                let outcome = sourceTotals.recordObsidianBaseline(hashes: hashes)
+                if outcome == .applied || outcome == .unchanged {
+                    state.baselineSeeded = true
+                    state.baselinePendingDirs = walk.unreachableDirectories.isEmpty ? nil : walk.unreachableDirectories.sorted()
+                } else {
+                    state.baselineSeeded = false
+                    state.baselinePendingDirs = nil
+                }
+            } else if let pendingDirs = state.baselinePendingDirs, !pendingDirs.isEmpty {
+                let pathsUnderPending = allKnownPaths.filter { Self.isPath($0, underAnyOf: pendingDirs) }
+                let hashes = pathsUnderPending.map { ObsidianWire.sha256Hex(Data($0.utf8)) }
+                let outcome: SourceTotalsOutcome = hashes.isEmpty
+                    ? .unchanged
+                    : sourceTotals.recordObsidianBaseline(hashes: hashes)
+                if outcome == .applied || outcome == .unchanged {
+                    let stillPending = walk.unreachableDirectories
+                        .filter { Self.isDirectory($0, withinAnyOf: pendingDirs) }
+                        .sorted()
+                    state.baselinePendingDirs = stillPending.isEmpty ? nil : stillPending
+                }
+            } else {
+                // Existing installs whose first scan finished before a counter baseline persisted.
+                let hashes = allKnownPaths.map { ObsidianWire.sha256Hex(Data($0.utf8)) }
+                _ = sourceTotals.applyBaseline(hashes: hashes)
             }
-            _ = sourceTotals.applyBaseline(hashes: hashes)
         }
+        saveState()
         return snapshot()
+    }
+
+    private static func isPath(_ path: String, underAnyOf directories: [String]) -> Bool {
+        directories.contains { path.hasPrefix($0 + "/") }
+    }
+
+    private static func isDirectory(_ directory: String, withinAnyOf directories: [String]) -> Bool {
+        directories.contains { directory == $0 || directory.hasPrefix($0 + "/") }
     }
 
     private static func bytewise(_ lhs: String, _ rhs: String) -> Bool {
@@ -852,11 +895,11 @@ actor ObsidianEngine {
         guard let urls = try? fileManager.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil) else { return nil }
         // Decode for the sort, then read each entry once more while writing, so a window's
         // text is never all in memory at once.
-        var ordered: [(key: ObsidianLineSortKey, url: URL, path: String, change: ObsidianChange, previousPath: String?)] = []
+        var ordered: [(key: ObsidianLineSortKey, url: URL, vault: String, path: String, change: ObsidianChange, previousPath: String?)] = []
         for url in urls where url.pathExtension == "json" {
             switch readEntry(url) {
             case .entry(let entry):
-                ordered.append((entry.line.sortKey, url, entry.path, entry.change, entry.previousPath))
+                ordered.append((entry.line.sortKey, url, entry.vault, entry.path, entry.change, entry.previousPath))
             case .corrupt:
                 Logger.upload.error("Obsidian pending entry can't be decoded; dropped")
                 removeEntry(url)
@@ -880,10 +923,17 @@ actor ObsidianEngine {
             return nil
         }
         if let sourceTotals {
-            let events: [SourceTotals.ObsidianEvent] = ordered.map { item in
+            let currentVaultUnseeded = state.baselineSeeded == false
+            let pendingDirs = state.baselinePendingDirs ?? []
+            let events: [SourceTotals.ObsidianEvent] = ordered.compactMap { item in
+                let isCurrentVault = item.vault == state.vaultName
+                if isCurrentVault && currentVaultUnseeded { return nil }
                 let hash = ObsidianWire.sha256Hex(Data(item.path.utf8))
                 switch item.change {
                 case .changed:
+                    if isCurrentVault && !pendingDirs.isEmpty && Self.isPath(item.path, underAnyOf: pendingDirs) {
+                        return nil
+                    }
                     return .added(hash)
                 case .renamed:
                     let from = item.previousPath.map { ObsidianWire.sha256Hex(Data($0.utf8)) }
@@ -892,7 +942,7 @@ actor ObsidianEngine {
                     return .removed(hash)
                 }
             }
-            if sourceTotals.applyObsidianQueue(events) == .saveFailed {
+            if !events.isEmpty && sourceTotals.applyObsidianQueue(events) == .saveFailed {
                 return abandon()
             }
         }

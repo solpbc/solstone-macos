@@ -724,6 +724,179 @@ struct ObsidianCounterTests {
         await engine.scan(now: moment("2026-11-08T08:30:00-07:00"))
         #expect(store.view()?.obsidianBaseline == false)
     }
+
+    @Test func switchingVaultsAndCancellingFirstVaultBaselineWithoutCounting() async throws {
+        let base = try makeTempDirectory("obsidian-multi-vault")
+        let storeDir = base.appendingPathComponent("store", isDirectory: true)
+        let first = base.appendingPathComponent("First", isDirectory: true)
+        let second = base.appendingPathComponent("Second", isDirectory: true)
+        let third = base.appendingPathComponent("Third", isDirectory: true)
+        for vault in [first, second, third] {
+            try FileManager.default.createDirectory(at: vault.appendingPathComponent(".obsidian"), withIntermediateDirectories: true)
+        }
+        let mtime = moment("2026-11-08T08:00:00-07:00")
+        func writeNote(_ vault: URL, _ path: String, _ text: String, at date: Date = mtime) throws {
+            let url = vault.appendingPathComponent(path)
+            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try Data(text.utf8).write(to: url)
+            var times = [timeval](repeating: timeval(tv_sec: Int(date.timeIntervalSince1970), tv_usec: 0), count: 2)
+            guard utimes(url.path, &times) == 0 else { throw CocoaError(.fileWriteUnknown) }
+        }
+        try writeNote(first, "first-old.md", "one")
+        try writeNote(second, "second-old.md", "two")
+        try writeNote(third, "third-old.md", "three")
+
+        let store = try totals()
+        let engine = ObsidianEngine(directory: storeDir, timeZone: { denver }, sourceTotals: store)
+
+        // Scan first vault before clearing first send, then cancel (duplicate-vault flow).
+        await engine.adoptVault(root: first, name: "First")
+        await engine.scan(now: moment("2026-11-08T08:10:00-07:00"))
+        await engine.discardUnsentVault()
+        #expect(store.view()?.obsidianTotal == 0)
+
+        // Pick second vault: its turn-on notes stay uncounted; a note added afterward counts.
+        await engine.adoptVault(root: second, name: "Second")
+        await engine.setFirstSendCleared()
+        await engine.scan(now: moment("2026-11-08T08:20:00-07:00"))
+        await engine.closeDueWindows(now: moment("2026-11-08T09:00:00-07:00"))
+        #expect(store.view()?.obsidianTotal == 0)
+        #expect(store.view()?.obsidianLast == nil)
+
+        try writeNote(second, "second-new.md", "fresh", at: moment("2026-11-08T09:10:00-07:00"))
+        await engine.scan(now: moment("2026-11-08T09:15:00-07:00"))
+        await engine.closeDueWindows(now: moment("2026-11-08T10:00:00-07:00"))
+        #expect(store.view()?.obsidianTotal == 1)
+
+        // Switch to third vault while the totals replace fails: turn-on notes must not count,
+        // and the next scan retries and records the baseline cleanly.
+        store.setReplaceFails(true)
+        await engine.adoptVault(root: third, name: "Third")
+        await engine.setFirstSendCleared()
+        await engine.scan(now: moment("2026-11-08T10:10:00-07:00"))
+        await engine.closeDueWindows(now: moment("2026-11-08T11:00:00-07:00"))
+        #expect(store.view()?.obsidianTotal == 1)
+
+        store.setReplaceFails(false)
+        await engine.scan(now: moment("2026-11-08T11:10:00-07:00"))
+        #expect(store.view()?.obsidianTotal == 1)
+        try writeNote(third, "third-new.md", "fresh", at: moment("2026-11-08T11:20:00-07:00"))
+        await engine.scan(now: moment("2026-11-08T11:25:00-07:00"))
+        await engine.closeDueWindows(now: moment("2026-11-08T12:00:00-07:00"))
+        #expect(store.view()?.obsidianTotal == 2)
+
+        // Switching back to the already-baselined second vault still counts a note added there.
+        try writeNote(second, "second-later.md", "later", at: moment("2026-11-08T12:10:00-07:00"))
+        await engine.adoptVault(root: second, name: "Second")
+        await engine.scan(now: moment("2026-11-08T12:15:00-07:00"))
+        await engine.closeDueWindows(now: moment("2026-11-08T13:00:00-07:00"))
+        #expect(store.view()?.obsidianTotal == 3)
+    }
+
+    @Test func turnOnPlaceholdersAndUnreachableFoldersDoNotCountWhenAvailable() async throws {
+        let fixture = try NoteFixture()
+        try fixture.write("local.md", "local")
+        try fixture.write("dataless.md", "cloud-dataless")
+        try fixture.write("stub.md", "cloud-stub")
+        try fixture.write("archive/old.md", "archived")
+        try fixture.write("archive/deep/ancient.md", "ancient")
+
+        final class WalkBox: @unchecked Sendable {
+            private let lock = NSLock()
+            private var value = ObsidianVaultWalk()
+            func set(_ walk: ObsidianVaultWalk) {
+                lock.lock()
+                value = walk
+                lock.unlock()
+            }
+            func get() -> ObsidianVaultWalk {
+                lock.lock()
+                defer { lock.unlock() }
+                return value
+            }
+        }
+        let walkBox = WalkBox()
+        func entry(size: Int, mtime: Date = moment("2026-11-08T08:00:00-07:00"), placeholder: Bool = false) -> ObsidianVaultEntry {
+            ObsidianVaultEntry(
+                mtimeMs: Int64((mtime.timeIntervalSince1970 * 1000).rounded(.down)),
+                size: Int64(size),
+                fileID: 0,
+                isPlaceholder: placeholder
+            )
+        }
+
+        // Scan 1: local note, dataless placeholder, .icloud stub, and an unreachable subfolder.
+        var walk1 = ObsidianVaultWalk()
+        walk1.notes["local.md"] = entry(size: 5)
+        walk1.notes["dataless.md"] = entry(size: 14, placeholder: true)
+        walk1.placeholderOnly.insert("stub.md")
+        walk1.unreachableDirectories.insert("archive")
+        walkBox.set(walk1)
+
+        let store = try totals()
+        let engine = ObsidianEngine(
+            directory: fixture.store,
+            timeZone: { denver },
+            walker: { _ in .scanned(walkBox.get()) },
+            sourceTotals: store
+        )
+        await engine.adoptVault(root: fixture.root, name: "Notes")
+        await engine.setFirstSendCleared()
+        await engine.scan(now: moment("2026-11-08T08:10:00-07:00"))
+        await engine.closeDueWindows(now: moment("2026-11-08T09:00:00-07:00"))
+        #expect(store.view()?.obsidianTotal == 0)
+        #expect(store.view()?.obsidianLast == nil)
+
+        // Scan 2: dataless and stub materialize, plus a new note appears in a sibling prefix folder.
+        try fixture.write("archive2/fresh.md", "fresh", at: moment("2026-11-08T09:10:00-07:00"))
+        var walk2 = ObsidianVaultWalk()
+        walk2.notes["local.md"] = entry(size: 5)
+        walk2.notes["dataless.md"] = entry(size: 14, placeholder: false)
+        walk2.notes["stub.md"] = entry(size: 10, placeholder: false)
+        walk2.notes["archive2/fresh.md"] = entry(size: 5, mtime: moment("2026-11-08T09:10:00-07:00"))
+        walk2.unreachableDirectories.insert("archive")
+        walkBox.set(walk2)
+
+        await engine.scan(now: moment("2026-11-08T09:15:00-07:00"))
+        await engine.closeDueWindows(now: moment("2026-11-08T10:00:00-07:00"))
+        #expect(store.view()?.obsidianTotal == 1)
+
+        // Scan 3: `archive` opens with `old.md` while nested `archive/deep` is still unreachable.
+        // Fail the totals save once first to verify retry keeps `old.md` uncounted.
+        var walk3 = walk2
+        walk3.notes["archive/old.md"] = entry(size: 8)
+        walk3.unreachableDirectories = ["archive/deep"]
+        walkBox.set(walk3)
+
+        store.setReplaceFails(true)
+        await engine.scan(now: moment("2026-11-08T10:15:00-07:00"))
+        await engine.closeDueWindows(now: moment("2026-11-08T11:00:00-07:00"))
+        #expect(store.view()?.obsidianTotal == 1)
+
+        store.setReplaceFails(false)
+        await engine.scan(now: moment("2026-11-08T11:15:00-07:00"))
+        #expect(store.view()?.obsidianTotal == 1)
+
+        // Scan 4: `archive/deep` opens with `ancient.md`; still uncounted.
+        var walk4 = walk3
+        walk4.notes["archive/deep/ancient.md"] = entry(size: 7)
+        walk4.unreachableDirectories = []
+        walkBox.set(walk4)
+
+        await engine.scan(now: moment("2026-11-08T12:15:00-07:00"))
+        await engine.closeDueWindows(now: moment("2026-11-08T13:00:00-07:00"))
+        #expect(store.view()?.obsidianTotal == 1)
+
+        // Scan 5: a new note added inside `archive` after it finished baselining counts.
+        try fixture.write("archive/added.md", "added", at: moment("2026-11-08T13:10:00-07:00"))
+        var walk5 = walk4
+        walk5.notes["archive/added.md"] = entry(size: 5, mtime: moment("2026-11-08T13:10:00-07:00"))
+        walkBox.set(walk5)
+
+        await engine.scan(now: moment("2026-11-08T13:15:00-07:00"))
+        await engine.closeDueWindows(now: moment("2026-11-08T14:00:00-07:00"))
+        #expect(store.view()?.obsidianTotal == 2)
+    }
 }
 
 private func finishedSegment(root: URL, day: String = "20260101", name: String, zoneOffset: Int? = 0, files: Int = 1) throws -> URL {

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- the solstone app on your mac no longer adds existing notes to Obsidian's "so far" count when you switch vaults or pick one after cancelling a duplicate-vault warning. when you turn a vault on, existing notes not on this mac yet or in an unreadable folder also stay uncounted.
+
 ## [2.0.88] - 2026-12-05
 
 ### Added

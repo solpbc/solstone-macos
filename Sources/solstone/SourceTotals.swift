@@ -236,6 +236,19 @@ final class SourceTotals: @unchecked Sendable {
         }
     }
 
+    /// Records hashes of notes already present when a vault (or a folder that was
+    /// unreachable at turn-on) is first listed. The total and last timestamp never move.
+    func recordObsidianBaseline(hashes: [String]) -> SourceTotalsOutcome {
+        mutate { model in
+            var changed = !model.obsidian.baseline
+            model.obsidian.baseline = true
+            for hash in hashes {
+                if model.obsidian.notes.insert(hash).inserted { changed = true }
+            }
+            return changed
+        }
+    }
+
     /// Queue-time note identity. Before a baseline save, nothing is recorded.
     func applyObsidianQueue(_ events: [ObsidianEvent]) -> SourceTotalsOutcome {
         mutate { model in
