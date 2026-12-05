@@ -92,7 +92,7 @@ enum JournalAuthValidation {
     static let minTimeoutSeconds: TimeInterval = 1
     static let maxTimeoutSeconds: TimeInterval = 600
     static let defaultTimeoutSeconds: TimeInterval = 600
-    static let successBody = "signed in. you can close this tab and go back to your journal"
+    static let successBody = "you can close this tab and return to your journal to see the result."
 
     static func validID(_ raw: Any?) -> String? {
         guard let id = raw as? String, !id.isEmpty, id.utf8.count <= maxIDLength else { return nil }
