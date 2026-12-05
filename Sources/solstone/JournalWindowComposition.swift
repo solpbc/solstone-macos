@@ -74,6 +74,96 @@ public struct JournalWindowDestination: Sendable, Equatable {
         guard !value.contains("#") else { return nil }
         return value.isEmpty ? nil : value
     }
+
+    /// Parses and allowlists a relative journal `href` emitted by `/app/sources/api/catalog`.
+    /// Splits `path`, `query`, and `fragment` before validation so `?`/`#` never enter `path`,
+    /// and rejects off-origin URLs, traversal segments, and arbitrary paths.
+    public init?(catalogHref raw: String) {
+        guard !raw.isEmpty,
+              raw.hasPrefix("/"),
+              !raw.hasPrefix("//"),
+              !raw.contains("://"),
+              !raw.contains("\\"),
+              !raw.unicodeScalars.contains(where: { CharacterSet.whitespacesAndNewlines.contains($0) || CharacterSet.controlCharacters.contains($0) })
+        else {
+            return nil
+        }
+        let lowered = raw.lowercased()
+        guard !lowered.contains(".."),
+              !lowered.contains("%2e"),
+              !lowered.contains("%2f"),
+              !lowered.contains("%5c")
+        else {
+            return nil
+        }
+
+        let beforeFragment: String
+        let fragment: String?
+        if let hashIndex = raw.firstIndex(of: "#") {
+            let afterHash = raw[raw.index(after: hashIndex)...]
+            guard !afterHash.contains("#"), !afterHash.isEmpty else { return nil }
+            beforeFragment = String(raw[..<hashIndex])
+            fragment = String(afterHash)
+        } else {
+            beforeFragment = raw
+            fragment = nil
+        }
+
+        let path: String
+        let query: String?
+        if let queryIndex = beforeFragment.firstIndex(of: "?") {
+            let afterQuery = beforeFragment[beforeFragment.index(after: queryIndex)...]
+            guard !afterQuery.isEmpty, !afterQuery.contains("?") else { return nil }
+            path = String(beforeFragment[..<queryIndex])
+            query = String(afterQuery)
+        } else {
+            path = beforeFragment
+            query = nil
+        }
+
+        let allowed: Bool = {
+            if path == "/app/sources/" {
+                if query == nil && (fragment == nil || fragment == "add") { return true }
+                if (fragment == nil || fragment == "add"), let query, query.hasPrefix("add=") {
+                    return Self.isValidCatalogSlug(String(query.dropFirst(4)))
+                }
+                return false
+            }
+            if path.hasPrefix("/app/sources/") {
+                let slug = String(path.dropFirst("/app/sources/".count))
+                return query == nil && fragment == nil && Self.isValidCatalogSlug(slug)
+            }
+            if path == "/app/import/" {
+                if query == nil && fragment == nil { return true }
+                if query == "action=drop" && fragment == nil { return true }
+                if fragment == nil, let query, query.hasPrefix("source=") {
+                    return Self.isValidCatalogSlug(String(query.dropFirst(7)))
+                }
+                if query == nil, let fragment, fragment.hasPrefix("guide/") {
+                    return Self.isValidCatalogSlug(String(fragment.dropFirst(6)))
+                }
+                return false
+            }
+            if path.hasPrefix("/app/import/") {
+                let id = String(path.dropFirst("/app/import/".count))
+                return query == nil && fragment == nil && isValidImportID(id)
+            }
+            return false
+        }()
+
+        guard allowed else { return nil }
+        self.init(path: path, query: query, fragment: fragment)
+    }
+
+    private static func isValidCatalogSlug(_ slug: String) -> Bool {
+        guard (1...64).contains(slug.utf8.count) else { return false }
+        return slug.utf8.allSatisfy { byte in
+            (byte >= 0x61 && byte <= 0x7A) // a-z
+                || (byte >= 0x30 && byte <= 0x39) // 0-9
+                || byte == 0x2D // -
+                || byte == 0x5F // _
+        }
+    }
 }
 
 internal struct SameMacHeldSocialJoinIntent: Sendable, Equatable {
@@ -316,11 +406,33 @@ internal struct JournalWindowComposition: Sendable, Equatable {
         applyNavigationContinuation(url: url, baseURL: baseURL)
     }
 
-    mutating func applySameDocumentNavigation(url: URL, baseURL: URL) {
-        if let derived = Self.destination(for: url, relativeTo: baseURL) {
+    @discardableResult
+    mutating func applySameDocumentNavigation(url: URL, baseURL: URL) -> Bool {
+        let derived = Self.destination(for: url, relativeTo: baseURL)
+        if state == .loading {
+            guard hasDisplayedContent, let derived else { return false }
+            let pendingDestination: JournalWindowDestination? = {
+                if let loadCommand {
+                    return Self.destination(for: loadCommand.url, relativeTo: loadCommand.baseURL)
+                }
+                return destination
+            }()
+            guard let pendingDestination,
+                  Self.destinationsMatchIgnoringFragment(derived, pendingDestination)
+            else {
+                // An unrelated same-document anchor fired while a cross-document load is in flight.
+                return false
+            }
+            destination = derived
+            currentBaseURL = baseURL
+            state = .loaded
+            return true
+        }
+        if let derived {
             destination = derived
         }
         currentBaseURL = baseURL
+        return false
     }
 
     mutating func noteMainFrameCommit(committedURL: URL?) {
@@ -1135,7 +1247,8 @@ internal final class JournalWindowSession {
         composition.continueCurrentNavigation(url: url, baseURL: baseURL)
     }
 
-    func applySameDocumentNavigation(url: URL, baseURL: URL) {
+    @discardableResult
+    func applySameDocumentNavigation(url: URL, baseURL: URL) -> Bool {
         composition.applySameDocumentNavigation(url: url, baseURL: baseURL)
     }
 
@@ -1276,6 +1389,7 @@ internal final class JournalWindowWebViewSeam {
     private var bindings = JournalWindowNavigationBindings()
     private var lastCommittedDocumentURL: URL?
     private var lastLoadedGeneration: UInt64?
+    private var settledSameDocumentGeneration: UInt64?
 
     var bindingCount: Int { bindings.count }
     var currentBaseURL: URL? { session.currentBaseURL }
@@ -1305,9 +1419,28 @@ internal final class JournalWindowWebViewSeam {
         return command
     }
 
-    func registerAppInitiatedLoad(navigation: AnyObject?, generation: UInt64) {
-        bindings.register(navigation, generation: generation)
+    func registerAppInitiatedLoad(
+        navigation: AnyObject?,
+        generation: UInt64,
+        command: JournalWindowLoadCommand? = nil
+    ) {
         lastLoadedGeneration = generation
+        if settledSameDocumentGeneration == generation {
+            // `decidePolicyFor` already settled this same-document fragment load synchronously.
+            return
+        }
+        if navigation == nil,
+           let command,
+           session.state == .loading,
+           session.hasDisplayedContent,
+           JournalWindowPolicy.isSameDocumentNavigation(from: lastCommittedDocumentURL, to: command.url),
+           session.applySameDocumentNavigation(url: command.url, baseURL: command.baseURL) {
+            lastCommittedDocumentURL = command.url
+            settledSameDocumentGeneration = generation
+            bindings.removeAll()
+            return
+        }
+        bindings.register(navigation, generation: generation)
     }
 
     func decideNavigationAction(
@@ -1448,6 +1581,7 @@ internal final class JournalWindowWebViewSeam {
 
     func tearDown() {
         bindings.removeAll()
+        settledSameDocumentGeneration = nil
     }
 
     private func beginAllowedNavigationIfNeeded(
@@ -1462,7 +1596,14 @@ internal final class JournalWindowWebViewSeam {
         guard let baseURL = session.currentBaseURL else { return }
         if JournalWindowPolicy.isSameDocumentNavigation(from: lastCommittedDocumentURL, to: url) {
             // WebKit sends no terminal callback for same-document fragment changes.
-            session.applySameDocumentNavigation(url: url, baseURL: baseURL)
+            let settledLoading = session.applySameDocumentNavigation(url: url, baseURL: baseURL)
+            if settledLoading {
+                lastCommittedDocumentURL = url
+                settledSameDocumentGeneration = session.generation
+                bindings.removeAll()
+            } else if session.state != .loading {
+                lastCommittedDocumentURL = url
+            }
             return
         }
         if isUserInitiated {

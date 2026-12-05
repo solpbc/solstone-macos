@@ -728,7 +728,7 @@ struct JournalWebView: NSViewRepresentable {
                 logJournalWindowLoad(command.url)
                 self.importHost?.install(on: webView.configuration.userContentController, for: command.baseURL)
                 let navigation = webView.load(URLRequest(url: command.url))
-                self.seam.registerAppInitiatedLoad(navigation: navigation, generation: command.generation)
+                self.seam.registerAppInitiatedLoad(navigation: navigation, generation: command.generation, command: command)
             }
         }
 

@@ -1,0 +1,16 @@
+{
+  "description": "pages you visit on sites you allow",
+  "context": "Short description for the browsers source row in the + add more pane.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "e13dcac5e2b714d6fb7652e23ce06486175da2e6e1a08bad18c8cf7da9e95185",
+  "risk": "routine",
+  "auto_merge": true
+}

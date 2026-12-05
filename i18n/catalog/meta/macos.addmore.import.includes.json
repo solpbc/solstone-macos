@@ -1,0 +1,21 @@
+{
+  "description": "includes { $name }",
+  "context": "Compact family hint shown on a matched importer row during search (for example includes WordPress on old blogs).",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "980dc9e660d1e950cb3f06f0982c60a2b2aedab32fd3c14bab801225a2d69649",
+  "risk": "routine",
+  "auto_merge": true
+}

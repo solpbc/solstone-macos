@@ -58,10 +58,12 @@ extension SettingsView {
     }
 
     private var deckColumn: some View {
-        let tiles = appState.deckTiles
+        let layout = deriveHomeDeckLayout(tiles: appState.deckTiles)
+        let tiles = layout.visibleTiles
         let columns = Array(repeating: GridItem(.flexible(), spacing: 12), count: shellLayout.deckColumns)
         let pane = homePane ?? .status
         let paused = appState.pauseManager.isPaused
+        let journalOnlyReviews = appState.journalOnlyStagedReviews
         return VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .top, spacing: 10) {
                 VStack(alignment: .leading, spacing: 2) {
@@ -77,58 +79,98 @@ extension SettingsView {
                 }
             }
             ScrollView {
-                LazyVGrid(columns: columns, alignment: .leading, spacing: 12) {
-                    ForEach(tiles, id: \.source) { tile in
-                        DeckTileView(
-                            tile: tile,
-                            peers: peersForTile(tile),
-                            selected: shellLayout != .phone && pane == .source(tile.source),
+                VStack(alignment: .leading, spacing: 14) {
+                    LazyVGrid(columns: columns, alignment: .leading, spacing: 12) {
+                        ForEach(tiles, id: \.source) { tile in
+                            DeckTileView(
+                                tile: tile,
+                                peers: peersForTile(tile),
+                                selected: shellLayout != .phone && pane == .source(tile.source),
+                                compact: shellLayout == .narrow,
+                                keyboardFocused: tileFocusFromKeyboard && focusedTile == .source(tile.source),
+                                onOpen: { openPane(.source(tile.source)) },
+                                onSwitch: { on in switchSource(tile.source, on: on) }
+                            )
+                            .focusable()
+                            .focusEffectDisabled()
+                            .focused($focusedTile, equals: .source(tile.source))
+                            .onKeyPress(.space) {
+                                if let on = tile.switchOn { switchSource(tile.source, on: !on) }
+                                return .handled
+                            }
+                            .onKeyPress(.return) {
+                                openPane(.source(tile.source))
+                                return .handled
+                            }
+                        }
+                        ImportTile(
+                            snapshot: appState.importSource?.snapshot ?? ImportSnapshot(),
+                            journalOnlyReviews: journalOnlyReviews,
+                            selected: shellLayout != .phone && pane == .importPage,
                             compact: shellLayout == .narrow,
-                            keyboardFocused: tileFocusFromKeyboard && focusedTile == .source(tile.source),
-                            onOpen: { openPane(.source(tile.source)) },
-                            onSwitch: { on in switchSource(tile.source, on: on) }
-                        )
+                            keyboardFocused: tileFocusFromKeyboard && focusedTile == .importTile
+                        ) {
+                            openPane(.importPage)
+                        }
                         .focusable()
                         .focusEffectDisabled()
-                        .focused($focusedTile, equals: .source(tile.source))
-                        .onKeyPress(.space) {
-                            if let on = tile.switchOn { switchSource(tile.source, on: !on) }
-                            return .handled
-                        }
+                        .focused($focusedTile, equals: .importTile)
                         .onKeyPress(.return) {
-                            openPane(.source(tile.source))
+                            openPane(.importPage)
+                            return .handled
+                        }
+                        .onKeyPress(.space) {
+                            openPane(.importPage)
+                            return .handled
+                        }
+                        AddMoreTile(
+                            selected: shellLayout != .phone && pane == .addMore,
+                            compact: shellLayout == .narrow,
+                            keyboardFocused: tileFocusFromKeyboard && focusedTile == .addMore
+                        ) {
+                            openPane(.addMore)
+                        }
+                        .focusable()
+                        .focusEffectDisabled()
+                        .focused($focusedTile, equals: .addMore)
+                        .onKeyPress(.return) {
+                            openPane(.addMore)
+                            return .handled
+                        }
+                        .onKeyPress(.space) {
+                            openPane(.addMore)
                             return .handled
                         }
                     }
-                    ImportTile(
-                        snapshot: appState.importSource?.snapshot ?? ImportSnapshot(),
-                        selected: shellLayout != .phone && pane == .importPage,
-                        compact: shellLayout == .narrow,
-                        keyboardFocused: tileFocusFromKeyboard && focusedTile == .importTile
-                    ) {
-                        openPane(.importPage)
+                    .padding(4)
+                    .onMoveCommand { direction in
+                        tileFocusFromKeyboard = true
+                        moveTileFocus(direction, tiles: tiles)
                     }
-                    .focusable()
-                    .focusEffectDisabled()
-                    .focused($focusedTile, equals: .importTile)
-                    .onKeyPress(.return) {
-                        openPane(.importPage)
-                        return .handled
+                    // A click focuses a tile too; only focus that arrived by key draws the ring.
+                    .onChange(of: focusedTile) { _, _ in
+                        tileFocusFromKeyboard = NSApp.currentEvent?.type == .keyDown
                     }
-                    .onKeyPress(.space) {
-                        openPane(.importPage)
-                        return .handled
+
+                    if !layout.quietTiles.isEmpty {
+                        QuietSourcesFoldView(
+                            tiles: layout.quietTiles,
+                            expanded: $quietFoldExpanded,
+                            selectedSource: shellLayout != .phone ? selectedSource(for: pane) : nil,
+                            appState: appState,
+                            onSelect: { openPane(.source($0)) }
+                        )
+                        .padding(.horizontal, 4)
                     }
-                    AddMoreTile(selected: shellLayout != .phone && pane == .addMore, compact: shellLayout == .narrow) { openPane(.addMore) }
-                }
-                .padding(4)
-                .onMoveCommand { direction in
-                    tileFocusFromKeyboard = true
-                    moveTileFocus(direction, tiles: tiles)
-                }
-                // A click focuses a tile too; only focus that arrived by key draws the ring.
-                .onChange(of: focusedTile) { _, _ in
-                    tileFocusFromKeyboard = NSApp.currentEvent?.type == .keyDown
+
+                    if appState.shouldShowHomeObsidianDiscovery {
+                        LocalObsidianDiscoveryCard(
+                            vaults: appState.homeObsidianFoundVaults,
+                            onTurnOn: { openPane(.source(.obsidian)) },
+                            onDismiss: { appState.dismissObsidianLocalDiscovery() }
+                        )
+                        .padding(.horizontal, 4)
+                    }
                 }
             }
             .scrollContentBackground(.hidden)
@@ -141,6 +183,11 @@ extension SettingsView {
         .padding(.horizontal, 20)
         .padding(.bottom, 20)
         .padding(.top, shellLayout == .full ? 20 : 30)
+    }
+
+    private func selectedSource(for pane: HomePane) -> DeckSource? {
+        if case .source(let source) = pane { return source }
+        return nil
     }
 
     /// The tile switch. Turning Obsidian on needs a folder, so that opens its page instead.
@@ -158,7 +205,7 @@ extension SettingsView {
     }
 
     private func moveTileFocus(_ direction: MoveCommandDirection, tiles: [DeckTile]) {
-        let order: [DeckTileFocus] = tiles.map { .source($0.source) } + [.importTile]
+        let order: [DeckTileFocus] = tiles.map { .source($0.source) } + [.importTile, .addMore]
         let mapped: DeckFocusDirection
         switch direction {
         case .left: mapped = .left
@@ -188,7 +235,15 @@ extension SettingsView {
                 openScreenshots: { openPane(.source(.screenshots)) }
             )
         case .addMore:
-            addMorePane
+            DesktopAddMorePane(
+                appState: appState,
+                header: AnyView(paneHeader(MacStrings.macos_desktopshellviews_addmore())),
+                searchQuery: $addMoreSearchQuery,
+                onOpenSource: { openPane(.source($0)) },
+                onSwitchSource: { source, on in switchSource(source, on: on) },
+                onOpenImportPage: { openPane(.importPage) },
+                onOpenJournalSettings: { navigate(.service) }
+            )
         case .source(let source):
             sourcePage(source, scrollProxy: scrollProxy)
                 .id(source)
@@ -239,35 +294,207 @@ extension SettingsView {
     private func peersForTile(_ tile: DeckTile) -> [SharedSourceDevice] {
         tile.source == .obsidian && tile.state == .off ? appState.otherObsidianDevices : []
     }
+}
 
-    private var addMorePane: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            paneHeader(MacStrings.macos_desktopshellviews_addmore())
-            Text(MacStrings.macos_desktopshellviews_alreadyonhome())
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(.secondary)
-            ForEach(appState.deckTiles, id: \.source) { tile in
-                Button {
-                    openPane(.source(tile.source))
-                } label: {
-                    HStack(spacing: 10) {
-                        Image(systemName: tile.source.systemImage).frame(width: 18).accessibilityHidden(true)
-                        Text(tile.source.label).font(DeckStyle.name(14))
-                        Spacer()
-                        if peersForTile(tile).isEmpty {
-                            DeckStateLine(state: tile.state)
-                        } else {
-                            SharedSourceHeading(count: peersForTile(tile).count)
+/// Collapsible `running quietly (N)` fold below the visible Home grid for healthy steady background
+/// feeders once active sources grow. Faulted sources never appear here.
+struct QuietSourcesFoldView: View {
+    let tiles: [DeckTile]
+    @Binding var expanded: Bool
+    let selectedSource: DeckSource?
+    let appState: AppState
+    let onSelect: (DeckSource) -> Void
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        let state: QuietFoldState = expanded ? .expanded : .collapsed
+        let allRunning = tiles.allSatisfy { $0.state == .on }
+        let heading = allRunning
+            ? MacStrings.macos_deck_quiet_heading(tiles.count)
+            : MacStrings.macos_deck_quiet_heading_background(tiles.count)
+        let expandHint = allRunning
+            ? MacStrings.macos_deck_quiet_a11y_expand()
+            : MacStrings.macos_deck_quiet_a11y_expand_background()
+        let collapseHint = allRunning
+            ? MacStrings.macos_deck_quiet_a11y_collapse()
+            : MacStrings.macos_deck_quiet_a11y_collapse_background()
+        VStack(alignment: .leading, spacing: 0) {
+            Button {
+                expanded.toggle()
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: expanded ? "chevron.down" : "chevron.right")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                        .frame(width: 12)
+                        .accessibilityHidden(true)
+                    Text(heading)
+                        .font(.system(size: 12.5, weight: .semibold))
+                        .foregroundStyle(SetupChromeColor.ink(for: scheme))
+                    if !expanded {
+                        Text(tiles.map(\.source.label).joined(separator: " · "))
+                            .font(.system(size: 11.5))
+                            .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                            .lineLimit(1)
+                            .truncationMode(.tail)
+                    }
+                    Spacer(minLength: 6)
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 9)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(heading)
+            .accessibilityHint(expanded ? collapseHint : expandHint)
+            .accessibilityIdentifier(AXID.Deck.quietFoldToggle)
+            .overlay(alignment: .topLeading) {
+                AXStateCompanion(id: AXID.Deck.quietFoldState, value: state.axToken)
+            }
+
+            if expanded {
+                TimelineView(.periodic(from: .now, by: 30)) { context in
+                    let totals = appState.sourceTotalsView
+                    VStack(alignment: .leading, spacing: 0) {
+                        ForEach(tiles, id: \.source) { tile in
+                            Divider()
+                                .overlay(SetupChromeColor.hairline(for: scheme))
+                            quietRow(tile, totals: totals, now: context.date)
                         }
                     }
-                    .padding(.vertical, 6)
-                    .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(tile.source.label)
-                .accessibilityValue(peersForTile(tile).isEmpty ? tile.state.word : MacStrings.macos_shared_sa12(peersForTile(tile).count))
             }
         }
+        .background(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .fill(SetupChromeColor.card(for: scheme))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .stroke(SetupChromeColor.hairline(for: scheme), lineWidth: 1)
+        )
+    }
+
+    private func quietRow(_ tile: DeckTile, totals: SourceTotals.View?, now: Date) -> some View {
+        let isSelected = selectedSource == tile.source
+        let freshness = sourceTotalFacts(totals, source: tile.source, now: now)?.lastTakenIn ?? tile.subline
+        return Button {
+            onSelect(tile.source)
+        } label: {
+            HStack(spacing: 10) {
+                Image(systemName: tile.source.systemImage)
+                    .font(.system(size: 13))
+                    .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                    .frame(width: 18)
+                    .accessibilityHidden(true)
+                Text(tile.source.label)
+                    .font(DeckStyle.name(13.5))
+                    .foregroundStyle(SetupChromeColor.ink(for: scheme))
+                    .lineLimit(1)
+                Spacer(minLength: 8)
+                if let freshness, !freshness.isEmpty {
+                    Text(freshness)
+                        .font(.system(size: 11))
+                        .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                }
+                DeckStateLine(state: tile.state)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 10, weight: .semibold))
+                    .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                    .accessibilityHidden(true)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(isSelected ? SetupChromeColor.orangeWash(for: scheme) : Color.clear)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(tile.source.label)
+        .accessibilityValue(tile.accessibilityValue)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .accessibilityIdentifier(AXID.Deck.quietRow(tile.source))
+    }
+}
+
+/// Calm dismissible local discovery card shown on Home when an Obsidian vault is detected on this
+/// Mac and Obsidian is not yet configured here or on another paired device.
+struct LocalObsidianDiscoveryCard: View {
+    let vaults: [ObsidianFoundVault]
+    let onTurnOn: () -> Void
+    let onDismiss: () -> Void
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 12) {
+            Image(systemName: DeckSource.obsidian.systemImage)
+                .font(.system(size: 16))
+                .foregroundStyle(SetupChromeColor.orangeText(for: scheme))
+                .frame(width: 22)
+                .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(MacStrings.macos_deck_discovery_eyebrow())
+                    .font(.system(size: 10.5, weight: .semibold))
+                    .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                Text(DeckSource.obsidian.label)
+                    .font(DeckStyle.name(15))
+                    .foregroundStyle(SetupChromeColor.ink(for: scheme))
+                Text(subtitle)
+                    .font(.system(size: 11.5))
+                    .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            Spacer(minLength: 8)
+
+            HStack(spacing: 8) {
+                Button(action: onTurnOn) {
+                    Text(MacStrings.macos_deck_discovery_turnon())
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(SetupChromeColor.primaryLabel)
+                        .padding(.horizontal, 11)
+                        .padding(.vertical, 5)
+                        .background(
+                            RoundedRectangle(cornerRadius: 7, style: .continuous)
+                                .fill(SetupChromeColor.solOrange)
+                        )
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier(AXID.Deck.obsidianDiscoveryTurnOn)
+
+                Button(action: onDismiss) {
+                    Text(MacStrings.macos_desktop_shared_copy_deferchoice())
+                        .font(.system(size: 12))
+                        .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 5)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier(AXID.Deck.obsidianDiscoveryDismiss)
+            }
+        }
+        .padding(.horizontal, 13)
+        .padding(.vertical, 11)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .fill(SetupChromeColor.card(for: scheme))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .stroke(SetupChromeColor.hairline(for: scheme), lineWidth: 1)
+        )
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier(AXID.Deck.obsidianDiscoveryCard)
+    }
+
+    private var subtitle: String {
+        if vaults.count == 1, let first = vaults.first {
+            return MacStrings.macos_deck_discovery_obsidian_one(first.name)
+        }
+        return MacStrings.macos_deck_discovery_obsidian_many_plural(vaults.count)
     }
 }
 
@@ -275,6 +502,7 @@ extension SettingsView {
 struct AddMoreTile: View {
     var selected = false
     var compact = false
+    var keyboardFocused = false
     let action: () -> Void
     @Environment(\.colorScheme) private var scheme
 
@@ -294,10 +522,18 @@ struct AddMoreTile: View {
                 }
                 Text(MacStrings.macos_desktop_shared_app_sourcestitle())
                     .font(.system(size: 11))
-                    .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                    .foregroundStyle(SetupChromeColor.softInk(for: scheme))
             }
             .frame(maxWidth: .infinity, minHeight: compact ? 66 : 104, alignment: .topLeading)
             .padding(compact ? 11 : 13)
+            .background(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .fill(
+                        SetupChromeColor.card(for: scheme).opacity(
+                            scheme == .dark ? (selected ? 0.34 : 0.14) : (selected ? 0.82 : 0.62)
+                        )
+                    )
+            )
             .contentShape(RoundedRectangle(cornerRadius: 12))
         }
         .buttonStyle(.plain)
@@ -306,6 +542,14 @@ struct AddMoreTile: View {
                 .stroke(selected ? SetupChromeColor.solOrange : SetupChromeColor.hairline2(for: scheme),
                         style: StrokeStyle(lineWidth: selected ? 2 : 1, dash: selected ? [] : [4, 3]))
         )
+        .overlay {
+            if keyboardFocused {
+                RoundedRectangle(cornerRadius: 15, style: .continuous)
+                    .stroke(Color(nsColor: .keyboardFocusIndicatorColor), lineWidth: 3)
+                    .padding(-3)
+                    .accessibilityHidden(true)
+            }
+        }
         .accessibilityLabel(MacStrings.macos_desktopshellviews_addmoresources())
         .accessibilityIdentifier(AXID.Deck.addMore)
     }

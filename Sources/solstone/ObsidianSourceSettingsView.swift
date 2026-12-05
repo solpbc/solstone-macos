@@ -35,7 +35,7 @@ struct ObsidianSourceSettingsView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.vertical, 4)
-        .task { source.refreshFoundVaults() }
+        .task { await source.refreshFoundVaultsAsync() }
     }
 
     private var offSection: some View {

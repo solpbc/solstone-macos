@@ -191,6 +191,8 @@ struct SettingsView: View {
     @State var shelfOpen = false
     @State var tileFocusFromKeyboard = false
     @State var homePane: HomePane?
+    @State var quietFoldExpanded = false
+    @State var addMoreSearchQuery = ""
     @FocusState var focusedTile: DeckTileFocus?
     @Environment(\.dismiss) private var dismiss
 
@@ -278,6 +280,8 @@ struct SettingsView: View {
         selectedTab: Tab = .home,
         initialHomePane: HomePane? = nil,
         initialPhonePushed: Bool = false,
+        initialQuietFoldExpanded: Bool = false,
+        initialAddMoreSearchQuery: String = "",
         initialStorageUsedMB: Int? = nil,
         initialLocalJournalMark: JournalMark? = nil,
         initialLocalOnDiskDiscoveryPath: String? = nil,
@@ -340,6 +344,8 @@ struct SettingsView: View {
         self._shelf = State(initialValue: route.shelf)
         self._homePane = State(initialValue: initialHomePane ?? route.pane)
         self._phonePushed = State(initialValue: initialPhonePushed)
+        self._quietFoldExpanded = State(initialValue: initialQuietFoldExpanded)
+        self._addMoreSearchQuery = State(initialValue: initialAddMoreSearchQuery)
         self._storageUsedMB = State(initialValue: initialStorageUsedMB)
         self._setupProbeSnapshot = State(initialValue: initialSetupProbeSnapshot)
         self._diagnosticsExpanded = State(initialValue: initialDiagnosticsExpanded)
@@ -410,10 +416,14 @@ struct SettingsView: View {
             if let window = notification.object as? NSWindow,
                SolstoneSceneID.settings.matches(windowIdentifier: window.identifier?.rawValue) {
                 appState.sharedSources?.opened(detail: false)
+                appState.refreshDiscoveryCatalog(force: false)
+                Task { await appState.obsidianSource?.refreshFoundVaultsAsync() }
             }
         }
         .onAppear {
             appState.sharedSources?.opened(detail: false)
+            appState.refreshDiscoveryCatalog(force: false)
+            Task { await appState.obsidianSource?.refreshFoundVaultsAsync() }
             appState.syncMicrophonePriorityList()
             applyPendingSettingsTab()
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW

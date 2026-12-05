@@ -1,0 +1,16 @@
+{
+  "description": "opens in your journal",
+  "context": "Accessibility hint on rows in + add more that deep-link into the journal window.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "6494b54f05fc4b4fd85e0b3624986e00e3b7a428523c81dfaadf93292e8db1c7",
+  "risk": "routine",
+  "auto_merge": true
+}

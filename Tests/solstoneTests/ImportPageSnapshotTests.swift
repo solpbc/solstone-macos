@@ -326,4 +326,72 @@ struct ImportPageSnapshotTests {
             try render(view, size: size, to: scene.rawValue, dark: dark)
         }
     }
+
+    @Test func mergedLocalAndJournalOnlyStagedReviews() throws {
+        let state = AppState.forSnapshot()
+        state.initialPermissionCheckComplete = true
+        state.capture.publishScreenRecordingPermission(.granted)
+        state.microphoneAuthorizationCause = .authorized
+        state.isRecording = true
+
+        var deck = DeckInputs()
+        deck.terminalOn = true
+        deck.terminalState = .running
+        deck.obsidianState = .on
+        deck.obsidianVaultName = "field notes"
+        state.snapshotDeckInputs = deck
+        state.snapshotSourceTotals = Self.sampleTotals()
+
+        let catalog = try sampleDiscoveryCatalog()
+        state.snapshotDiscoveryCatalogState = .loaded(catalog)
+
+        // Local review row matches catalog[0] ("20261204_120000") so catalog[0] deduplicates
+        // and catalog[1] ("20261204_121500", Apple Health, null days/thoughts) shows as journal-only.
+        var importSnap = ImportSnapshot()
+        importSnap.canOpenJournalImport = true
+        importSnap.waiting = .waiting
+        importSnap.rows = [
+            ImportRow(
+                id: "local-dayone",
+                name: "DayOne-Export.zip",
+                kind: .readyToReview,
+                retryable: false,
+                savedAtJournal: true,
+                importID: "20261204_120000",
+                reasonCode: "import_preview_required",
+                reviewKind: "confirmation_required",
+                reviewExpired: false
+            ),
+        ]
+        importSnap.recentReceipts = Self.sampleReceipts()
+
+        let source = ImportSource(
+            engine: ImportEngine(
+                directory: FileManager.default.temporaryDirectory.appendingPathComponent("import-merged-snap-\(UUID().uuidString)"),
+                transport: ImportLiveTransport()
+            ),
+            facts: { ImportFacts() }, serverURL: { nil }, runsLoop: false
+        )
+        source.showForSnapshot(importSnap)
+        state.importSource = source
+
+        var pill = JournalPillInputs()
+        pill.readyToReview = 2
+        state.snapshotJournalPillInputs = pill
+        state.snapshotJournalFacts = [
+            ["connection", statusConnectionValue(deriveJournalPill(pill), connectionLine: "connected to your journal on this mac")],
+            [UICopy.SETTINGS_LAST_DELIVERY_LABEL, "just now"],
+        ]
+
+        for dark in [false, true] {
+            let view = SettingsView(
+                appState: state,
+                updateController: updateController(),
+                selectedTab: .home,
+                initialHomePane: .importPage,
+                initialStorageUsedMB: 42
+            )
+            try render(view, size: CGSize(width: 1160, height: 880), to: "home-merged-reviews", dark: dark)
+        }
+    }
 }

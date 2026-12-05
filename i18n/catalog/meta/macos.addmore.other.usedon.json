@@ -1,0 +1,21 @@
+{
+  "description": "used on { $devices }",
+  "context": "Attribution line in Section 4 of + add more naming other paired devices running a source.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "devices",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "f7b8ddc91f36a689d903bdc363d7f2132db34248978c16ba7bc17e28b93766c4",
+  "risk": "routine",
+  "auto_merge": true
+}

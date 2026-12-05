@@ -1,0 +1,16 @@
+{
+  "description": "hide sources running quietly",
+  "context": "Accessibility hint on the expanded running quietly disclosure on Home.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "c1f801549a64b72a5f50bb782a9f180ece12a2115d50b6013795bcd818dcdaff",
+  "risk": "routine",
+  "auto_merge": true
+}

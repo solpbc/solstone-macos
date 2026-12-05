@@ -1,0 +1,16 @@
+{
+  "description": "your tmux sessions",
+  "context": "Short description for the terminal source row in the + add more pane.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "954d9bf5527722044e6668736fb5a5985e04d2e5605c84648b52f4d0e9d3841f",
+  "risk": "routine",
+  "auto_merge": true
+}

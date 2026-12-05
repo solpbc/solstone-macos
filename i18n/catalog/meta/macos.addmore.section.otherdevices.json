@@ -1,0 +1,16 @@
+{
+  "description": "available on your other devices",
+  "context": "Section 4 heading in the + add more pane for read-only sources on other paired devices.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "2081f38c4d30a77913def9d589abae6ea74cc5435851839126946660ccd9d7b1",
+  "risk": "routine",
+  "auto_merge": true
+}

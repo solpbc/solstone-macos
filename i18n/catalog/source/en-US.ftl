@@ -2743,3 +2743,106 @@ macos.dashboardlock.unlock = unlock your journal dashboard
 macos.dashboardlock.retry = unlock didn't finish. try again.
 macos.dashboardlock.unavailable = device unlock is unavailable. try again or open System Settings.
 macos.dashboardlock.browser = pages opened in your browser only lock if you also set a journal PIN.
+
+macos.deck.quiet.heading = { $count ->
+    [one] running quietly (1)
+   *[other] running quietly ({ $count })
+}
+
+macos.deck.quiet.a11y.expand = show sources running quietly
+
+macos.deck.quiet.a11y.collapse = hide sources running quietly
+
+macos.deck.discovery.eyebrow = found on this mac
+
+macos.deck.discovery.obsidian.one = { $vault } is ready to add to your journal.
+
+macos.deck.discovery.obsidian.many.plural = { $count ->
+    [one] 1 vault is ready to add to your journal.
+   *[other] { $count } vaults are ready to add to your journal.
+}
+
+macos.deck.discovery.turnon = turn on
+
+macos.desktopimportpage.journalreview.detail = waiting in your journal for your review.
+
+macos.desktopimportpage.journalreview.days.plural = { $count ->
+    [one] 1 day
+   *[other] { $count } days
+}
+
+macos.desktopimportpage.journalreview.thoughts.plural = { $count ->
+    [one] 1 thought
+   *[other] { $count } thoughts
+}
+
+macos.desktopimportpage.journalreview.summary = { $days } · { $thoughts }
+
+macos.addmore.search.placeholder = search sources, apps, or formats
+
+macos.addmore.search.a11y = search sources, apps, or formats
+
+macos.addmore.search.empty = no matching sources
+
+macos.addmore.search.emptydetail = try another app name or format.
+
+macos.addmore.search.clear = clear search
+
+macos.addmore.section.thismac = on this mac
+
+macos.addmore.section.journal = connect to your journal
+
+macos.addmore.section.import = import from another app
+
+macos.addmore.section.otherdevices = available on your other devices
+
+macos.addmore.setup = set up
+
+macos.addmore.opensinjournal = opens in your journal
+
+macos.addmore.local.audio = sound from your microphone
+
+macos.addmore.local.screen = what's on your screen, computer sound, and activity
+
+macos.addmore.local.terminal = your tmux sessions
+
+macos.addmore.local.browsers = pages you visit on sites you allow
+
+macos.addmore.local.obsidian = markdown notes from a vault on this mac
+
+macos.addmore.local.screenshots = screenshots saved on this mac
+
+macos.addmore.local.folders = documents, notes, transcripts, and images in chosen folders
+
+macos.addmore.journal.loading = loading journal sources…
+
+macos.addmore.journal.unpaired = connect a journal to add email and other journal syncs.
+
+macos.addmore.journal.notready = finish connecting this mac under your journal to add journal syncs.
+
+macos.addmore.journal.fallback = manage email and other syncs directly in your journal.
+
+macos.addmore.journal.opensources = open sources in your journal
+
+macos.addmore.import.file.title = import a file from this mac
+
+macos.addmore.import.file.sub = PDFs, audio, images, notes, or app exports
+
+macos.addmore.import.browseall = browse all importers in your journal
+
+macos.addmore.import.browseall.sub = journals, notes, AI chats, blogs, workouts & body, calendar, and audio
+
+macos.addmore.import.fallback = open your journal to browse guided importers for other apps.
+
+macos.addmore.import.includes = includes { $name }
+
+macos.addmore.other.usedon = used on { $devices }
+
+macos.deck.quiet.heading.background = { $count ->
+    [one] in the background (1)
+   *[other] in the background ({ $count })
+}
+
+macos.deck.quiet.a11y.expand.background = show background sources
+
+macos.deck.quiet.a11y.collapse.background = hide background sources

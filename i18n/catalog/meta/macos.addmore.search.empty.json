@@ -1,0 +1,16 @@
+{
+  "description": "no matching sources",
+  "context": "Empty-state heading in the + add more pane when a search matches no rows.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "6926d76b8ac9a9abf9de10693909257101961763ef93d3d4b241e676d67c6bba",
+  "risk": "routine",
+  "auto_merge": true
+}

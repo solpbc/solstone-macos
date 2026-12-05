@@ -1,0 +1,16 @@
+{
+  "description": "connect to your journal",
+  "context": "Section 2 heading in the + add more pane for live journal syncs.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "b8f17d93f9adfe05f28601304eb836590125cb95d4942b0d289e90b39b4c06a2",
+  "risk": "routine",
+  "auto_merge": true
+}

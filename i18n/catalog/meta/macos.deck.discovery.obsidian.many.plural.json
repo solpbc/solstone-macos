@@ -1,0 +1,27 @@
+{
+  "description": "N vaults are ready to add to your journal.",
+  "context": "Subtitle on the local Obsidian discovery card when multiple local vaults are found on this mac.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped",
+      "min": 0
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 1000,
+  "source_revision": "0b0b486b211fb4fa9f6074efef61f22e68730970c6626fed8462440148ec3b40",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

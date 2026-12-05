@@ -148,6 +148,11 @@ final class ObsidianVaultSource {
 
     var isOn: Bool { active }
     var vaultConfirmed: Bool { active && alreadySynced == nil && snapshot.state.firstSendCleared }
+    /// True once the owner has configured a vault on this Mac, even after turning Obsidian off.
+    var hasEverBeenConfigured: Bool { snapshot.state.vaultPath != nil }
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+    private var snapshotFoundVaultsLocked = false
+#endif
 
     private let engine: ObsidianEngine
     private let transport: any ObsidianJournalTransport
@@ -207,8 +212,33 @@ final class ObsidianVaultSource {
     }
 
     func refreshFoundVaults() {
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        if snapshotFoundVaultsLocked { return }
+#endif
         foundVaults = ObsidianVaultLocator.foundVaults(configURL: configURL)
     }
+
+    /// Scans Obsidian's local config off `@MainActor` so Home and Settings stay responsive.
+    func refreshFoundVaultsAsync() async {
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        if snapshotFoundVaultsLocked { return }
+#endif
+        let url = configURL
+        let vaults = await Task.detached(priority: .utility) {
+            ObsidianVaultLocator.foundVaults(configURL: url)
+        }.value
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        if snapshotFoundVaultsLocked { return }
+#endif
+        foundVaults = vaults
+    }
+
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+    func showFoundVaultsForSnapshot(_ vaults: [ObsidianFoundVault]) {
+        snapshotFoundVaultsLocked = true
+        foundVaults = vaults
+    }
+#endif
 
     func turnOn(_ url: URL) async {
         // Off the main thread: the first read of a protected folder can wait on a macOS prompt.

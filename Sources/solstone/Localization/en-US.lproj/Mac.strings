@@ -22,6 +22,66 @@
 	<string>checking Safari, Chrome, Edge and Brave is not working, so their private windows reach your journal</string>
 	<key>m6d61636f732e6163636573736962696c6974792e72656d6f76656974656d</key>
 	<string>remove %1$@</string>
+	<key>m6d61636f732e6164646d6f72652e696d706f72742e62726f777365616c6c</key>
+	<string>browse all importers in your journal</string>
+	<key>m6d61636f732e6164646d6f72652e696d706f72742e62726f777365616c6c2e737562</key>
+	<string>journals, notes, AI chats, blogs, workouts &amp; body, calendar, and audio</string>
+	<key>m6d61636f732e6164646d6f72652e696d706f72742e66616c6c6261636b</key>
+	<string>open your journal to browse guided importers for other apps.</string>
+	<key>m6d61636f732e6164646d6f72652e696d706f72742e66696c652e737562</key>
+	<string>PDFs, audio, images, notes, or app exports</string>
+	<key>m6d61636f732e6164646d6f72652e696d706f72742e66696c652e7469746c65</key>
+	<string>import a file from this mac</string>
+	<key>m6d61636f732e6164646d6f72652e696d706f72742e696e636c75646573</key>
+	<string>includes %1$@</string>
+	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e66616c6c6261636b</key>
+	<string>manage email and other syncs directly in your journal.</string>
+	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e6c6f6164696e67</key>
+	<string>loading journal sources…</string>
+	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e6e6f747265616479</key>
+	<string>finish connecting this mac under your journal to add journal syncs.</string>
+	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e6f70656e736f7572636573</key>
+	<string>open sources in your journal</string>
+	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e756e706169726564</key>
+	<string>connect a journal to add email and other journal syncs.</string>
+	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e617564696f</key>
+	<string>sound from your microphone</string>
+	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e62726f7773657273</key>
+	<string>pages you visit on sites you allow</string>
+	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e666f6c64657273</key>
+	<string>documents, notes, transcripts, and images in chosen folders</string>
+	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e6f6273696469616e</key>
+	<string>markdown notes from a vault on this mac</string>
+	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e</key>
+	<string>what's on your screen, computer sound, and activity</string>
+	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e73686f7473</key>
+	<string>screenshots saved on this mac</string>
+	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e7465726d696e616c</key>
+	<string>your tmux sessions</string>
+	<key>m6d61636f732e6164646d6f72652e6f70656e73696e6a6f75726e616c</key>
+	<string>opens in your journal</string>
+	<key>m6d61636f732e6164646d6f72652e6f746865722e757365646f6e</key>
+	<string>used on %1$@</string>
+	<key>m6d61636f732e6164646d6f72652e7365617263682e61313179</key>
+	<string>search sources, apps, or formats</string>
+	<key>m6d61636f732e6164646d6f72652e7365617263682e636c656172</key>
+	<string>clear search</string>
+	<key>m6d61636f732e6164646d6f72652e7365617263682e656d707479</key>
+	<string>no matching sources</string>
+	<key>m6d61636f732e6164646d6f72652e7365617263682e656d70747964657461696c</key>
+	<string>try another app name or format.</string>
+	<key>m6d61636f732e6164646d6f72652e7365617263682e706c616365686f6c646572</key>
+	<string>search sources, apps, or formats</string>
+	<key>m6d61636f732e6164646d6f72652e73656374696f6e2e696d706f7274</key>
+	<string>import from another app</string>
+	<key>m6d61636f732e6164646d6f72652e73656374696f6e2e6a6f75726e616c</key>
+	<string>connect to your journal</string>
+	<key>m6d61636f732e6164646d6f72652e73656374696f6e2e6f7468657264657669636573</key>
+	<string>available on your other devices</string>
+	<key>m6d61636f732e6164646d6f72652e73656374696f6e2e746869736d6163</key>
+	<string>on this mac</string>
+	<key>m6d61636f732e6164646d6f72652e7365747570</key>
+	<string>set up</string>
 	<key>m6d61636f732e6170702e616c6c676f6f646f6e73796e636564746f</key>
 	<string>all good · on, synced to %1$@</string>
 	<key>m6d61636f732e6170702e63616e747265616368796f75726a6f75726e616c72696768746e6f77</key>
@@ -710,6 +770,20 @@
 	<string>device unlock is unavailable. try again or open System Settings.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e756e6c6f636b</key>
 	<string>unlock your journal dashboard</string>
+	<key>m6d61636f732e6465636b2e646973636f766572792e65796562726f77</key>
+	<string>found on this mac</string>
+	<key>m6d61636f732e6465636b2e646973636f766572792e6f6273696469616e2e6f6e65</key>
+	<string>%1$@ is ready to add to your journal.</string>
+	<key>m6d61636f732e6465636b2e646973636f766572792e7475726e6f6e</key>
+	<string>turn on</string>
+	<key>m6d61636f732e6465636b2e71756965742e613131792e636f6c6c61707365</key>
+	<string>hide sources running quietly</string>
+	<key>m6d61636f732e6465636b2e71756965742e613131792e636f6c6c617073652e6261636b67726f756e64</key>
+	<string>hide background sources</string>
+	<key>m6d61636f732e6465636b2e71756965742e613131792e657870616e64</key>
+	<string>show sources running quietly</string>
+	<key>m6d61636f732e6465636b2e71756965742e613131792e657870616e642e6261636b67726f756e64</key>
+	<string>show background sources</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e61626f75742e6f70656e736f757263656c6f63616c6669727374</key>
 	<string>open source, local-first.</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e61626f75742e70656e64696e6773657474696e6773746162</key>
@@ -958,6 +1032,10 @@
 	<string>it's larger than your journal takes</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e69747373656e64696e676e6f77736f6e6f7468696e676368616e676564</key>
 	<string>it's sending now, so nothing changed.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e64657461696c</key>
+	<string>waiting in your journal for your review.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e73756d6d617279</key>
+	<string>%1$@ · %2$@</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6d6f7265696d706f727473</key>
 	<string>more imports</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6d6f7265696d706f7274737375626c696e65</key>

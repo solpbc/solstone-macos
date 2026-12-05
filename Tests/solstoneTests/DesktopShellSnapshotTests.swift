@@ -321,4 +321,117 @@ struct DesktopShellSnapshotTests {
         }
         return facts
     }
+
+    // MARK: Active-only home, quiet fold, local Obsidian discovery & universal + add more
+
+    private static func fixtureCatalog() throws -> JournalDiscoveryCatalog {
+        try sampleDiscoveryCatalog()
+    }
+
+    @Test func homeQuietFoldAndFaultPromotion() throws {
+        // 5+ active sources on BOTH default builds and browser-preview builds (screenshots as 5th non-browser source)
+        let app = state(.good)
+        var deck = Self.inputs(.good).0
+        deck.screenshot = .running(folderLine: "Desktop")
+        app.snapshotDeckInputs = deck
+
+        for dark in [false, true] {
+            let collapsed = SettingsView(
+                appState: app, updateController: updateController(), selectedTab: .home,
+                initialQuietFoldExpanded: false, initialStorageUsedMB: 42
+            )
+            try render(collapsed, size: windowSize, to: "home-quiet-collapsed", dark: dark)
+
+            let expanded = SettingsView(
+                appState: app, updateController: updateController(), selectedTab: .home,
+                initialQuietFoldExpanded: true, initialStorageUsedMB: 42
+            )
+            try render(expanded, size: windowSize, to: "home-quiet-expanded", dark: dark)
+        }
+
+        // Fault on Obsidian auto-promotes out of running quietly onto visible grid
+        let faultApp = state(.good)
+        var faultDeck = deck
+        faultDeck.obsidianState = .needsAttention
+        faultApp.snapshotDeckInputs = faultDeck
+        for dark in [false, true] {
+            let view = SettingsView(
+                appState: faultApp, updateController: updateController(), selectedTab: .home,
+                initialQuietFoldExpanded: false, initialStorageUsedMB: 42
+            )
+            try render(view, size: windowSize, to: "home-quiet-fault-promoted", dark: dark)
+        }
+    }
+
+    @Test func homeLocalObsidianDiscoveryCard() throws {
+        let app = state(.good)
+        var deck = Self.inputs(.good).0
+        deck.obsidianState = .off
+        deck.terminalOn = false
+        deck.browsersOn = false
+        app.snapshotDeckInputs = deck
+        app.snapshotObsidianFoundVaults = [
+            ObsidianFoundVault(name: "field notes", url: URL(fileURLWithPath: "/Users/owner/Documents/field-notes")),
+        ]
+        for dark in [false, true] {
+            let view = SettingsView(
+                appState: app, updateController: updateController(), selectedTab: .home,
+                initialStorageUsedMB: 42
+            )
+            try render(view, size: windowSize, to: "home-obsidian-discovery", dark: dark)
+        }
+    }
+
+    @Test func universalAddMoreWidthsSearchAndOfflineFallback() throws {
+        let catalog = try Self.fixtureCatalog()
+        let app = state(.good)
+        var deck = Self.inputs(.good).0
+        deck.terminalOn = false
+        deck.obsidianState = .off
+        app.snapshotDeckInputs = deck
+        app.snapshotObsidianPeers = [
+            .init(id: "desk", name: "work laptop", type: "laptop", rows: [
+                .init(detail: "field notes", state: "on", time: .now.addingTimeInterval(-180)),
+            ]),
+        ]
+        app.snapshotDiscoveryCatalogState = .loaded(catalog)
+        app.snapshotSelfClientID = "sha256:self-mac"
+
+        // Full (1160), Narrow (900), and Phone (420) populated 4-section + add more
+        let widths: [(String, CGSize, Bool)] = [
+            ("add-more-full", CGSize(width: 1160, height: 1560), false),
+            ("add-more-narrow", CGSize(width: 900, height: 1080), false),
+            ("add-more-phone", CGSize(width: 420, height: 1080), true),
+        ]
+        for (name, size, pushed) in widths {
+            for dark in [false, true] {
+                let view = SettingsView(
+                    appState: app, updateController: updateController(), selectedTab: .home,
+                    initialHomePane: .addMore, initialPhonePushed: pushed, initialStorageUsedMB: 42
+                )
+                try render(view, size: size, to: name, dark: dark)
+            }
+        }
+
+        // Search matching family[] ("wordpress" -> old blogs)
+        for dark in [false, true] {
+            let view = SettingsView(
+                appState: app, updateController: updateController(), selectedTab: .home,
+                initialHomePane: .addMore, initialAddMoreSearchQuery: "wordpress", initialStorageUsedMB: 42
+            )
+            try render(view, size: CGSize(width: 1160, height: 820), to: "add-more-search-wordpress", dark: dark)
+        }
+
+        // Offline / 404 fallback (paired journal without catalog route)
+        let fallbackApp = state(.good)
+        fallbackApp.snapshotDeckInputs = deck
+        fallbackApp.snapshotDiscoveryCatalogState = .unsupported
+        for dark in [false, true] {
+            let view = SettingsView(
+                appState: fallbackApp, updateController: updateController(), selectedTab: .home,
+                initialHomePane: .addMore, initialStorageUsedMB: 42
+            )
+            try render(view, size: CGSize(width: 1160, height: 900), to: "add-more-offline-fallback", dark: dark)
+        }
+    }
 }

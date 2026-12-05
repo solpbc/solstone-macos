@@ -28,13 +28,15 @@ extension SettingsView {
 
             StatusSourceRows(appState: appState)
 
-            if let imports = appState.importSource?.snapshot, imports.hasActiveOrHeldItems {
+            let imports = appState.importSource?.snapshot ?? ImportSnapshot()
+            let extraReviews = appState.journalOnlyStagedReviews.count
+            if imports.hasActiveOrHeldItems || extraReviews > 0 {
                 // Active, awaiting-review, or faulted imports get one row opening the import pane.
                 Button { openPane(.importPage) } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(ImportCopy.title)
-                            Text(ImportCopy.statusRowSubline(imports)).font(.caption).foregroundStyle(.secondary)
+                            Text(ImportCopy.statusRowSubline(imports, extraReviewCount: extraReviews)).font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()
                         Image(systemName: "chevron.right").font(.system(size: 11)).foregroundStyle(.secondary)

@@ -837,4 +837,249 @@ struct DesktopShellModelTests {
         }
     }
 #endif
+
+    // MARK: active-only home, quiet fold, local Obsidian discovery, merged staged reviews, + add more
+
+    @Test func homeDeckKeepsHighTouchVisibleHidesOffBackgroundAndFoldsHealthyBackgroundWhenActiveGrows() {
+        // Fresh / 0-active: audio & screen stay visible; off/readyToSetUp background feeders stay in + add more
+        var fresh = DeckInputs()
+        fresh.paired = false
+        fresh.microphoneAccess = .notAsked
+        fresh.screenAccess = .notAsked
+        fresh.terminalOn = false
+        fresh.browsersOn = false
+        fresh.obsidianState = .off
+        fresh.screenshot = .notSetUp
+        fresh.folders = .empty
+        let freshLayout = deriveHomeDeckLayout(tiles: deriveDeck(fresh, sources: DeckSource.allCases))
+        #expect(freshLayout.visibleTiles.map(\.source) == [.audio, .screen])
+        #expect(freshLayout.quietTiles.isEmpty)
+
+        // Small active deck (<= 4 active, <= 2 healthy background): no quiet fold
+        var small = DeckInputs()
+        small.terminalOn = true
+        small.terminalState = .running
+        small.browsersOn = false
+        small.obsidianState = .on
+        small.obsidianVaultName = "notes"
+        let smallLayout = deriveHomeDeckLayout(tiles: deriveDeck(small, sources: DeckSource.allCases))
+        #expect(smallLayout.visibleTiles.map(\.source) == [.audio, .screen, .terminal, .obsidian])
+        #expect(smallLayout.quietTiles.isEmpty)
+
+        // 5 active sources (3 healthy background feeders): healthy background folds into quietTiles
+        var large = small
+        large.screenshot = .running(folderLine: "Desktop")
+        let largeLayout = deriveHomeDeckLayout(tiles: deriveDeck(large, sources: DeckSource.allCases))
+        #expect(largeLayout.visibleTiles.map(\.source) == [.audio, .screen])
+        #expect(largeLayout.quietTiles.map(\.source) == [.terminal, .obsidian, .screenshots])
+
+        // Fault auto-promotes out of quietTiles onto visibleTiles
+        var faulted = large
+        faulted.obsidianState = .needsAttention
+        let faultLayout = deriveHomeDeckLayout(tiles: deriveDeck(faulted, sources: DeckSource.allCases))
+        #expect(faultLayout.visibleTiles.map(\.source) == [.audio, .screen, .obsidian])
+        #expect(faultLayout.quietTiles.map(\.source) == [.terminal, .screenshots])
+    }
+
+    @Test func obsidianLocalDiscoveryHonorsAllGuardsAndAsyncRefreshRespectsSnapshotLock() async throws {
+        // Happy path
+        #expect(shouldShowObsidianLocalDiscovery(
+            obsidianState: .off, hasConfiguredVault: false, foundVaultsCount: 1,
+            dismissed: false, otherObsidianCount: 0, peerCheckSettled: true
+        ))
+        // Guard failures
+        #expect(!shouldShowObsidianLocalDiscovery(
+            obsidianState: .on, hasConfiguredVault: false, foundVaultsCount: 1,
+            dismissed: false, otherObsidianCount: 0, peerCheckSettled: true
+        ))
+        #expect(!shouldShowObsidianLocalDiscovery(
+            obsidianState: .off, hasConfiguredVault: true, foundVaultsCount: 1,
+            dismissed: false, otherObsidianCount: 0, peerCheckSettled: true
+        ))
+        #expect(!shouldShowObsidianLocalDiscovery(
+            obsidianState: .off, hasConfiguredVault: false, foundVaultsCount: 0,
+            dismissed: false, otherObsidianCount: 0, peerCheckSettled: true
+        ))
+        #expect(!shouldShowObsidianLocalDiscovery(
+            obsidianState: .off, hasConfiguredVault: false, foundVaultsCount: 1,
+            dismissed: true, otherObsidianCount: 0, peerCheckSettled: true
+        ))
+        #expect(!shouldShowObsidianLocalDiscovery(
+            obsidianState: .off, hasConfiguredVault: false, foundVaultsCount: 1,
+            dismissed: false, otherObsidianCount: 1, peerCheckSettled: true
+        ))
+        #expect(!shouldShowObsidianLocalDiscovery(
+            obsidianState: .off, hasConfiguredVault: false, foundVaultsCount: 1,
+            dismissed: false, otherObsidianCount: 0, peerCheckSettled: false
+        ))
+
+        // Catalog other-device Obsidian check is fail-closed when selfClientID is nil or devicesUnavailable
+        let catalog = try sampleDiscoveryCatalog()
+        #expect(!catalogOtherDeviceUsesObsidian(catalog: catalog, selfClientID: "sha256:self-mac"))
+        #expect(catalogOtherDeviceUsesObsidian(catalog: catalog, selfClientID: "sha256:other-iphone"))
+        #expect(!catalogOtherDeviceUsesObsidian(catalog: catalog, selfClientID: nil))
+
+        // Off-main-actor refreshFoundVaultsAsync populates from fixture obsidian.json and respects snapshot lock
+        let tempDir = FileManager.default.temporaryDirectory.appendingPathComponent("obsidian-discovery-test-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: tempDir) }
+        let vaultDir = tempDir.appendingPathComponent("field-notes", isDirectory: true)
+        try FileManager.default.createDirectory(at: vaultDir.appendingPathComponent(".obsidian"), withIntermediateDirectories: true)
+        let configURL = tempDir.appendingPathComponent("obsidian.json")
+        let configBody = try JSONSerialization.data(withJSONObject: ["vaults": ["v1": ["path": vaultDir.path]]])
+        try configBody.write(to: configURL)
+
+        let source = await MainActor.run {
+            ObsidianVaultSource(
+                engine: ObsidianEngine(
+                    directory: tempDir.appendingPathComponent("engine", isDirectory: true)
+                ),
+                transport: UploadClient(),
+                resolver: HomeBaseURLResolver { .held },
+                isHeld: { false },
+                configURL: configURL,
+                runsLoop: false
+            )
+        }
+        await source.refreshFoundVaultsAsync()
+        let discovered = await MainActor.run { source.foundVaults }
+        #expect(discovered.count == 1)
+        #expect(discovered.first?.name == "field-notes")
+
+        let pinned = ObsidianFoundVault(name: "pinned-vault", url: tempDir.appendingPathComponent("pinned"))
+        await MainActor.run { source.showFoundVaultsForSnapshot([pinned]) }
+        await source.refreshFoundVaultsAsync()
+        let afterRefresh = await MainActor.run { source.foundVaults }
+        #expect(afterRefresh == [pinned])
+    }
+
+    @Test @MainActor func mergedStagedReviewsDeduplicateAndMatchAcrossTilePillAndStatusRow() throws {
+        let catalog = try sampleDiscoveryCatalog()
+        // Overlap on 20261204_120000; 20261204_121500 is journal-only
+        var snapshot = ImportSnapshot()
+        snapshot.canOpenJournalImport = true
+        snapshot.rows = [
+            ImportRow(
+                id: "local-1",
+                name: "DayOne-Export.zip",
+                kind: .readyToReview,
+                retryable: false,
+                savedAtJournal: true,
+                importID: "20261204_120000"
+            ),
+        ]
+        let merged = mergeStagedReviews(localRows: snapshot.reviewRows, catalogReviews: catalog.waiting.stagedReviews)
+        #expect(merged.localRows.map(\.id) == ["local-1"])
+        #expect(merged.journalOnly.map(\.id) == ["20261204_121500"])
+        #expect(merged.totalCount == 2)
+
+        // Import tile reflects deduplicated count (2), not 3
+        let tile = deriveImportTile(snapshot, journalOnlyReviews: merged.journalOnly)
+        #expect(tile.state == .readyToReview)
+        #expect(tile.subline == MacStrings.macos_desktopimportpage_tileready_plural(2))
+
+        // Journal-only single review shows its filename when no local rows exist
+        let remoteOnlyTile = deriveImportTile(ImportSnapshot(), journalOnlyReviews: [catalog.waiting.stagedReviews[1]])
+        #expect(remoteOnlyTile.state == .readyToReview)
+        #expect(remoteOnlyTile.subline == "export.zip")
+
+        // Status row subline includes extra journal-only reviews when local snapshot is empty
+        #expect(ImportCopy.statusRowSubline(ImportSnapshot(), extraReviewCount: 1) == ImportCopy.pillReady(1))
+
+        // AppState.journalPillInputs agrees with merged count and stays non-fault
+        let app = AppState.forSnapshot(
+            initialTunnelPairing: pairing(),
+            journalMarkConfirmationStore: InMemoryJournalMarkConfirmationStore(settled: true)
+        )
+        app.recordJournalMarkConfirmed()
+        app.snapshotDiscoveryCatalogState = .loaded(catalog)
+        let importSrc = ImportSource(
+            engine: ImportEngine(
+                directory: FileManager.default.temporaryDirectory.appendingPathComponent("merge-test-\(UUID().uuidString)"),
+                transport: ImportLiveTransport()
+            ),
+            facts: { ImportFacts() },
+            serverURL: { nil },
+            runsLoop: false
+        )
+        importSrc.showForSnapshot(snapshot)
+        app.importSource = importSrc
+
+        #expect(app.journalOnlyStagedReviews.map(\.id) == ["20261204_121500"])
+        #expect(app.journalPillInputs.readyToReview == 2)
+        #expect(!deckHasFault(deriveDeck(DeckInputs()), importHasFault: snapshot.hasFault))
+
+        // canOpenJournalForImport respects journal mark confirmation gate
+        app.clearJournalMarkConfirmation()
+        #expect(!app.canOpenJournalForImport)
+    }
+
+    @Test func addMoreFilterSortsActionablyMatchesFamilyAndSynonymsAndFailsClosedOnSelfClientID() throws {
+        let catalog = try sampleDiscoveryCatalog()
+
+        var inputs = DeckInputs()
+        inputs.microphoneAccess = .notAsked // audio -> readyToSetUp (switchOn == true)
+        inputs.terminalOn = false // terminal -> off
+        inputs.obsidianState = .on
+        inputs.obsidianVaultName = "notes"
+        let tiles = deriveDeck(inputs, sources: DeckSource.allCases)
+
+        // Idle browse: off/readyToSetUp first, .readyToSetUp hides direct ON switch, popular importers only
+        let idle = filterAddMoreCatalog(
+            query: "",
+            tiles: tiles,
+            obsidianPeers: [],
+            catalog: catalog,
+            selfClientID: "sha256:self-mac",
+            localMacSlugs: Set(DeckSource.allCases.map(\.rawValue))
+        )
+        let firstActiveIndex = idle.local.firstIndex { !$0.isActionableFirst } ?? idle.local.count
+        #expect(idle.local.prefix(firstActiveIndex).allSatisfy { $0.isActionableFirst })
+        #expect(idle.local.first { $0.tile.source == .audio }?.showsDirectSwitch == false)
+        #expect(idle.local.first { $0.tile.source == .terminal }?.showsDirectSwitch == true)
+        #expect(idle.importers.map(\.id) == ["day_one", "chatgpt"])
+
+        // Section 4 excludes selfClientID ("studio mac") and never duplicates Mac sources ("audio", "obsidian")
+        #expect(!idle.otherDevices.contains { $0.id == "audio" || $0.id == "obsidian" })
+        let locationRow = try #require(idle.otherDevices.first { $0.id == "location" })
+        #expect(locationRow.otherDeviceNames == ["pocket iphone"])
+        #expect(idle.otherDevices.first { $0.id == "watch" }?.otherDeviceNames == [])
+
+        // Fail-closed: selfClientID == nil OR devicesUnavailable == true emits empty otherDeviceNames
+        let nilSelf = deriveOtherDeviceSources(catalog: catalog, selfClientID: nil)
+        #expect(nilSelf.allSatisfy { $0.otherDeviceNames.isEmpty })
+        let unavailableCatalog = JournalDiscoveryCatalog(
+            version: catalog.version,
+            waiting: catalog.waiting,
+            syncs: catalog.syncs,
+            categories: catalog.categories,
+            importers: catalog.importers,
+            devices: catalog.devices,
+            devicesUnavailable: true,
+            deviceSources: catalog.deviceSources
+        )
+        let unavailableRows = deriveOtherDeviceSources(catalog: unavailableCatalog, selfClientID: "sha256:self-mac")
+        #expect(unavailableRows.allSatisfy { $0.otherDeviceNames.isEmpty })
+
+        // Search across family[] finds non-popular `old_blogs` via "wordpress" with family hint
+        let wpSearch = filterAddMoreCatalog(
+            query: "wordpress",
+            tiles: tiles,
+            obsidianPeers: [],
+            catalog: catalog,
+            selfClientID: "sha256:self-mac"
+        )
+        #expect(wpSearch.importers.map(\.id) == ["old_blogs"])
+        #expect(wpSearch.importers.first?.matchedFamilyHint == "WordPress")
+
+        // Search across synonyms[] finds `day_one` via "diary"
+        let diarySearch = filterAddMoreCatalog(
+            query: "diary",
+            tiles: tiles,
+            obsidianPeers: [],
+            catalog: catalog,
+            selfClientID: "sha256:self-mac"
+        )
+        #expect(diarySearch.importers.map(\.id) == ["day_one"])
+    }
 }

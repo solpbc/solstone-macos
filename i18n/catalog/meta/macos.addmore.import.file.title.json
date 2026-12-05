@@ -1,0 +1,16 @@
+{
+  "description": "import a file from this mac",
+  "context": "Top row title in Section 3 of + add more triggering the native file picker.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "350c3bb9bee6d46366a20a971706bd3dc5f6c01cd02b34335ce547546da77a27",
+  "risk": "routine",
+  "auto_merge": true
+}

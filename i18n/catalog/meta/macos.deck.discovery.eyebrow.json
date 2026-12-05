@@ -1,0 +1,16 @@
+{
+  "description": "found on this mac",
+  "context": "Small eyebrow label on the dismissible local Obsidian discovery card on Home.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "f1f6bd581b232bf345ae4bb846788623f94d79500ef7574c8840ceb53964167a",
+  "risk": "routine",
+  "auto_merge": true
+}

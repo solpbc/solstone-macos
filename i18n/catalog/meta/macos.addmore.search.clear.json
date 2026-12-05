@@ -1,0 +1,16 @@
+{
+  "description": "clear search",
+  "context": "Button label in the + add more empty-search card to reset the search filter.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "752c1dfe660b67769be747c61a0a5efddf6ba7a73feaa564a59187d491b65d12",
+  "risk": "routine",
+  "auto_merge": true
+}

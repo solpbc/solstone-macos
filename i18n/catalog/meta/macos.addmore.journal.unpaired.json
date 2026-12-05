@@ -1,0 +1,16 @@
+{
+  "description": "connect a journal to add email and other journal syncs.",
+  "context": "Fallback note in Section 2 of + add more when this mac is not yet paired with a journal.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "dcf85a4988f7b45f025f5f93cea81583eac4172b708a6287548fea9efc83761f",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "open your journal to browse guided importers for other apps.",
+  "context": "Fallback note in Section 3 of + add more when the live catalog is offline or unsupported.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "ffd188bf95ed4d51957d1dcdf1f925d3cf2ad5d3aed6e52794bd6deda781dc7e",
+  "risk": "routine",
+  "auto_merge": true
+}

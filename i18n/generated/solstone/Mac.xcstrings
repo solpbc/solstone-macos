@@ -102,6 +102,306 @@
         }
       }
     },
+    "m6d61636f732e6164646d6f72652e696d706f72742e62726f777365616c6c": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "browse all importers in your journal"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e696d706f72742e62726f777365616c6c2e737562": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "journals, notes, AI chats, blogs, workouts & body, calendar, and audio"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e696d706f72742e66616c6c6261636b": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open your journal to browse guided importers for other apps."
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e696d706f72742e66696c652e737562": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDFs, audio, images, notes, or app exports"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e696d706f72742e66696c652e7469746c65": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "import a file from this mac"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e696d706f72742e696e636c75646573": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "includes %1$@"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e6a6f75726e616c2e66616c6c6261636b": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "manage email and other syncs directly in your journal."
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e6a6f75726e616c2e6c6f6164696e67": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "loading journal sources…"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e6a6f75726e616c2e6e6f747265616479": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "finish connecting this mac under your journal to add journal syncs."
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e6a6f75726e616c2e6f70656e736f7572636573": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open sources in your journal"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e6a6f75726e616c2e756e706169726564": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal to add email and other journal syncs."
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e6c6f63616c2e617564696f": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sound from your microphone"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e6c6f63616c2e62726f7773657273": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pages you visit on sites you allow"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e6c6f63616c2e666f6c64657273": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "documents, notes, transcripts, and images in chosen folders"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e6c6f63616c2e6f6273696469616e": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "markdown notes from a vault on this mac"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's on your screen, computer sound, and activity"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e73686f7473": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "screenshots saved on this mac"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e6c6f63616c2e7465726d696e616c": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your tmux sessions"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e6f70656e73696e6a6f75726e616c": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "opens in your journal"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e6f746865722e757365646f6e": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "used on %1$@"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e7365617263682e61313179": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "search sources, apps, or formats"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e7365617263682e636c656172": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "clear search"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e7365617263682e656d707479": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no matching sources"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e7365617263682e656d70747964657461696c": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "try another app name or format."
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e7365617263682e706c616365686f6c646572": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "search sources, apps, or formats"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e73656374696f6e2e696d706f7274": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "import from another app"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e73656374696f6e2e6a6f75726e616c": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect to your journal"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e73656374696f6e2e6f7468657264657669636573": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "available on your other devices"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e73656374696f6e2e746869736d6163": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "on this mac"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e7365747570": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "set up"
+          }
+        }
+      }
+    },
     "m6d61636f732e6170702e616c6c676f6f646f6e73796e636564746f": {
       "localizations": {
         "en-US": {
@@ -3702,6 +4002,172 @@
         }
       }
     },
+    "m6d61636f732e6465636b2e646973636f766572792e65796562726f77": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "found on this mac"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465636b2e646973636f766572792e6f6273696469616e2e6d616e792e706c7572616c": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 vault is ready to add to your journal."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ vaults are ready to add to your journal."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465636b2e646973636f766572792e6f6273696469616e2e6f6e65": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is ready to add to your journal."
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465636b2e646973636f766572792e7475726e6f6e": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465636b2e71756965742e613131792e636f6c6c61707365": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hide sources running quietly"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465636b2e71756965742e613131792e636f6c6c617073652e6261636b67726f756e64": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hide background sources"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465636b2e71756965742e613131792e657870616e64": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show sources running quietly"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465636b2e71756965742e613131792e657870616e642e6261636b67726f756e64": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show background sources"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465636b2e71756965742e68656164696e67": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "running quietly (1)"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "running quietly (%2$@)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465636b2e71756965742e68656164696e672e6261636b67726f756e64": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "in the background (1)"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "in the background (%2$@)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "m6d61636f732e6465736b746f702e7368617265642e61626f75742e6f70656e736f757263656c6f63616c6669727374": {
       "localizations": {
         "en-US": {
@@ -5002,6 +5468,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "it's sending now, so nothing changed."
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e646179732e706c7572616c": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 day"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ days"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e64657461696c": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting in your journal for your review."
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e73756d6d617279": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e74686f75676874732e706c7572616c": {
+      "localizations": {
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 thought"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ thoughts"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }

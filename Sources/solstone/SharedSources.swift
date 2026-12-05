@@ -69,6 +69,17 @@ final class SharedSources {
         return cache.snapshot.otherObsidianDevices
     }
 
+    /// True once this store has a settled answer for `identity` (cached snapshot, known unsupported
+    /// journal without `shared_sources`, or revoked pairing). Used to prevent premature discovery
+    /// nudges before a second Mac learns what other devices already feed the journal.
+    func hasResolved(for identity: String?) -> Bool {
+        guard let identity else { return false }
+        if identity == revoked { return true }
+        if cache?.identity == identity { return true }
+        if route?.identity == identity, capability == false { return true }
+        return false
+    }
+
     func wipe() {
         dropCache()
         revoked = nil

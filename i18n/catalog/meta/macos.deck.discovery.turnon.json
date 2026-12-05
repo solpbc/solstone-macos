@@ -1,0 +1,16 @@
+{
+  "description": "turn on",
+  "context": "Primary button label on the local Obsidian discovery card on Home.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "c52115c5d7764c52ba66572c39942c7918db3daa03dc8d8b6ca3afd5bb2884b2",
+  "risk": "routine",
+  "auto_merge": true
+}

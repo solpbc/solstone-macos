@@ -1,0 +1,16 @@
+{
+  "description": "waiting in your journal for your review.",
+  "context": "Detail sentence on a journal-only staged review row inside DesktopImportPage.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "d1b590b54e9c8e5d16e276c3d7a588aef96d46ea863cc518f7fc45846cf4be87",
+  "risk": "routine",
+  "auto_merge": true
+}

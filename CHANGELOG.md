@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- "add more" now opens a searchable pane for turning on sources on this mac and picking files to import. once your journal is updated too, it also lists live journal syncs, guided importers, and sources available on your other devices; choosing a journal sync or guided importer opens that page directly in your journal.
+- when an Obsidian vault is already on this mac and Obsidian isn't set up yet here or on another paired device, home shows a dismissible card to turn it on.
+
+### Changed
+
+- home now keeps audio, screen, import, and "add more" in view alongside active sources. background sources that are off live inside "add more" until turned on, and once active background sources grow, those that don't need attention tuck into a collapsible "running quietly" (or "in the background" when any aren't running) section while any source needing attention stays visible on home.
+- once your journal is updated too, imports waiting for your review in your journal from another device or a browser now appear in import alongside items from this mac, without counting any item twice.
+
 ## [2.0.87] - 2026-12-04
 
 ### Fixed

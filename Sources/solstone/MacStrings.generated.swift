@@ -94,6 +94,156 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_addmore_import_browseall() -> String {
+        render("m6d61636f732e6164646d6f72652e696d706f72742e62726f777365616c6c", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_import_browseall_sub() -> String {
+        render("m6d61636f732e6164646d6f72652e696d706f72742e62726f777365616c6c2e737562", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_import_fallback() -> String {
+        render("m6d61636f732e6164646d6f72652e696d706f72742e66616c6c6261636b", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_import_file_sub() -> String {
+        render("m6d61636f732e6164646d6f72652e696d706f72742e66696c652e737562", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_import_file_title() -> String {
+        render("m6d61636f732e6164646d6f72652e696d706f72742e66696c652e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_import_includes(_ name: String) -> String {
+        render("m6d61636f732e6164646d6f72652e696d706f72742e696e636c75646573", [name])
+    }
+
+    @usableFromInline
+    static func macos_addmore_journal_fallback() -> String {
+        render("m6d61636f732e6164646d6f72652e6a6f75726e616c2e66616c6c6261636b", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_journal_loading() -> String {
+        render("m6d61636f732e6164646d6f72652e6a6f75726e616c2e6c6f6164696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_journal_notready() -> String {
+        render("m6d61636f732e6164646d6f72652e6a6f75726e616c2e6e6f747265616479", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_journal_opensources() -> String {
+        render("m6d61636f732e6164646d6f72652e6a6f75726e616c2e6f70656e736f7572636573", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_journal_unpaired() -> String {
+        render("m6d61636f732e6164646d6f72652e6a6f75726e616c2e756e706169726564", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_local_audio() -> String {
+        render("m6d61636f732e6164646d6f72652e6c6f63616c2e617564696f", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_local_browsers() -> String {
+        render("m6d61636f732e6164646d6f72652e6c6f63616c2e62726f7773657273", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_local_folders() -> String {
+        render("m6d61636f732e6164646d6f72652e6c6f63616c2e666f6c64657273", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_local_obsidian() -> String {
+        render("m6d61636f732e6164646d6f72652e6c6f63616c2e6f6273696469616e", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_local_screen() -> String {
+        render("m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_local_screenshots() -> String {
+        render("m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e73686f7473", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_local_terminal() -> String {
+        render("m6d61636f732e6164646d6f72652e6c6f63616c2e7465726d696e616c", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_opensinjournal() -> String {
+        render("m6d61636f732e6164646d6f72652e6f70656e73696e6a6f75726e616c", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_other_usedon(_ devices: String) -> String {
+        render("m6d61636f732e6164646d6f72652e6f746865722e757365646f6e", [devices])
+    }
+
+    @usableFromInline
+    static func macos_addmore_search_a11y() -> String {
+        render("m6d61636f732e6164646d6f72652e7365617263682e61313179", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_search_clear() -> String {
+        render("m6d61636f732e6164646d6f72652e7365617263682e636c656172", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_search_empty() -> String {
+        render("m6d61636f732e6164646d6f72652e7365617263682e656d707479", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_search_emptydetail() -> String {
+        render("m6d61636f732e6164646d6f72652e7365617263682e656d70747964657461696c", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_search_placeholder() -> String {
+        render("m6d61636f732e6164646d6f72652e7365617263682e706c616365686f6c646572", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_section_import() -> String {
+        render("m6d61636f732e6164646d6f72652e73656374696f6e2e696d706f7274", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_section_journal() -> String {
+        render("m6d61636f732e6164646d6f72652e73656374696f6e2e6a6f75726e616c", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_section_otherdevices() -> String {
+        render("m6d61636f732e6164646d6f72652e73656374696f6e2e6f7468657264657669636573", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_section_thismac() -> String {
+        render("m6d61636f732e6164646d6f72652e73656374696f6e2e746869736d6163", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_setup() -> String {
+        render("m6d61636f732e6164646d6f72652e7365747570", [])
+    }
+
+    @usableFromInline
     static func macos_app_allgoodonsyncedto(_ journalslot: String) -> String {
         render("m6d61636f732e6170702e616c6c676f6f646f6e73796e636564746f", [journalslot])
     }
@@ -1839,6 +1989,56 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_deck_discovery_eyebrow() -> String {
+        render("m6d61636f732e6465636b2e646973636f766572792e65796562726f77", [])
+    }
+
+    @usableFromInline
+    static func macos_deck_discovery_obsidian_many_plural(_ count: Int) -> String {
+        render("m6d61636f732e6465636b2e646973636f766572792e6f6273696469616e2e6d616e792e706c7572616c", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
+    static func macos_deck_discovery_obsidian_one(_ vault: String) -> String {
+        render("m6d61636f732e6465636b2e646973636f766572792e6f6273696469616e2e6f6e65", [vault])
+    }
+
+    @usableFromInline
+    static func macos_deck_discovery_turnon() -> String {
+        render("m6d61636f732e6465636b2e646973636f766572792e7475726e6f6e", [])
+    }
+
+    @usableFromInline
+    static func macos_deck_quiet_a11y_collapse() -> String {
+        render("m6d61636f732e6465636b2e71756965742e613131792e636f6c6c61707365", [])
+    }
+
+    @usableFromInline
+    static func macos_deck_quiet_a11y_collapse_background() -> String {
+        render("m6d61636f732e6465636b2e71756965742e613131792e636f6c6c617073652e6261636b67726f756e64", [])
+    }
+
+    @usableFromInline
+    static func macos_deck_quiet_a11y_expand() -> String {
+        render("m6d61636f732e6465636b2e71756965742e613131792e657870616e64", [])
+    }
+
+    @usableFromInline
+    static func macos_deck_quiet_a11y_expand_background() -> String {
+        render("m6d61636f732e6465636b2e71756965742e613131792e657870616e642e6261636b67726f756e64", [])
+    }
+
+    @usableFromInline
+    static func macos_deck_quiet_heading(_ count: Int) -> String {
+        render("m6d61636f732e6465636b2e71756965742e68656164696e67", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
+    static func macos_deck_quiet_heading_background(_ count: Int) -> String {
+        render("m6d61636f732e6465636b2e71756965742e68656164696e672e6261636b67726f756e64", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
     static func macos_desktop_shared_about_opensourcelocalfirst() -> String {
         render("m6d61636f732e6465736b746f702e7368617265642e61626f75742e6f70656e736f757263656c6f63616c6669727374", [])
     }
@@ -2466,6 +2666,26 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_desktopimportpage_itssendingnowsonothingchanged() -> String {
         render("m6d61636f732e6465736b746f70696d706f7274706167652e69747373656e64696e676e6f77736f6e6f7468696e676368616e676564", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_journalreview_days_plural(_ count: Int) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e646179732e706c7572616c", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_journalreview_detail() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e64657461696c", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_journalreview_summary(_ days: String, _ thoughts: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e73756d6d617279", [days, thoughts])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_journalreview_thoughts_plural(_ count: Int) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e74686f75676874732e706c7572616c", [Int64(count), String(count)])
     }
 
     @usableFromInline

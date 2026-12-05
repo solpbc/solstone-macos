@@ -29,6 +29,7 @@ enum ImportCopy {
     static let reviewExpired = MacStrings.macos_desktopimportpage_reviewexpired()
     static let reviewInYourJournal = MacStrings.macos_desktopimportpage_reviewinyourjournal()
     static let sendAgainToReview = MacStrings.macos_desktopimportpage_sendagaintoreview()
+    static let journalReviewDetail = MacStrings.macos_desktopimportpage_journalreview_detail()
     static let recent = MacStrings.macos_desktopimportpage_recent()
     static let nothingYet = MacStrings.macos_desktopimportpage_nothingyet()
     static let allImportHistory = MacStrings.macos_desktopimportpage_allimporthistory()
@@ -167,9 +168,25 @@ enum ImportCopy {
         }
     }
 
-    static func statusRowSubline(_ snapshot: ImportSnapshot) -> String {
+    static func journalReviewMeta(for review: JournalDiscoveryCatalog.StagedReview) -> String? {
+        let daysText = review.days.map { MacStrings.macos_desktopimportpage_journalreview_days_plural($0) }
+        let thoughtsText = review.thoughts.map { MacStrings.macos_desktopimportpage_journalreview_thoughts_plural($0) }
+        switch (daysText, thoughtsText) {
+        case (.some(let d), .some(let t)):
+            return MacStrings.macos_desktopimportpage_journalreview_summary(d, t)
+        case (.some(let d), .none):
+            return d
+        case (.none, .some(let t)):
+            return t
+        case (.none, .none):
+            return nil
+        }
+    }
+
+    static func statusRowSubline(_ snapshot: ImportSnapshot, extraReviewCount: Int = 0) -> String {
         if snapshot.hasFault { return importsNeedYou }
-        if snapshot.readyToReviewCount > 0 { return pillReady(snapshot.readyToReviewCount) }
+        let totalReviews = snapshot.readyToReviewCount + max(0, extraReviewCount)
+        if totalReviews > 0 { return pillReady(totalReviews) }
         if let active = snapshot.rows.first(where: { $0.kind == .sending }) {
             if let progress = active.progress {
                 if progress.phase == .checking { return checkingCompleteFile }
@@ -319,6 +336,7 @@ private struct ImportProgressBar: View {
 /// while active or awaiting the owner.
 struct ImportTile: View {
     var snapshot = ImportSnapshot()
+    var journalOnlyReviews: [JournalDiscoveryCatalog.StagedReview] = []
     var selected = false
     var compact = false
     var keyboardFocused = false
@@ -326,7 +344,7 @@ struct ImportTile: View {
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
-        let presentation = deriveImportTile(snapshot)
+        let presentation = deriveImportTile(snapshot, journalOnlyReviews: journalOnlyReviews)
         Button(action: action) {
             VStack(alignment: .leading, spacing: 5) {
                 HStack(spacing: 7) {
@@ -456,8 +474,11 @@ struct DesktopImportPage: View {
     var body: some View {
         let source = appState.importSource
         let snapshot = source?.snapshot ?? ImportSnapshot()
-        let reviewRows = snapshot.reviewRows
+        let localReviewRows = snapshot.storeUnreadable ? [] : snapshot.reviewRows
+        let journalOnlyReviews = appState.journalOnlyStagedReviews
         let onDeviceRows = snapshot.onDeviceRows
+        let canOpenJournal = snapshot.canOpenJournalImport
+            || ((source == nil || snapshot.storeUnreadable) && appState.canOpenJournalForImport)
 
         VStack(alignment: .leading, spacing: 14) {
             header
@@ -485,8 +506,8 @@ struct DesktopImportPage: View {
                     .foregroundStyle(SetupChromeColor.softInk(for: scheme))
             }
 
-            if !snapshot.storeUnreadable && !reviewRows.isEmpty {
-                reviewCard(rows: reviewRows, snapshot: snapshot)
+            if !localReviewRows.isEmpty || !journalOnlyReviews.isEmpty {
+                reviewCard(localRows: localReviewRows, journalOnly: journalOnlyReviews, canOpenJournal: canOpenJournal)
             }
 
             if !snapshot.storeUnreadable && !onDeviceRows.isEmpty {
@@ -504,6 +525,7 @@ struct DesktopImportPage: View {
         .onAppear {
             previousRowKinds = Dictionary(uniqueKeysWithValues: snapshot.rows.map { ($0.id, $0.kind) })
             appState.importSource?.reconcile()
+            appState.refreshDiscoveryCatalog(force: true)
         }
         .onChange(of: snapshot.intake) { _, newValue in
             guard case .finished(let accepted, _) = newValue else { return }
@@ -797,18 +819,29 @@ struct DesktopImportPage: View {
         }
     }
 
-    private func reviewCard(rows: [ImportRow], snapshot: ImportSnapshot) -> some View {
+    private func reviewCard(
+        localRows: [ImportRow],
+        journalOnly: [JournalDiscoveryCatalog.StagedReview],
+        canOpenJournal: Bool
+    ) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(ImportCopy.waitingForYourReview)
                 .font(.system(size: 11.5, weight: .semibold))
                 .foregroundStyle(SetupChromeColor.orangeText(for: scheme))
                 .accessibilityAddTraits(.isHeader)
 
-            ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
+            ForEach(Array(localRows.enumerated()), id: \.element.id) { index, row in
                 if index > 0 {
                     Divider().overlay(SetupChromeColor.hairline(for: scheme))
                 }
-                reviewRow(row, canOpenJournal: snapshot.canOpenJournalImport)
+                reviewRow(row, canOpenJournal: canOpenJournal)
+            }
+
+            ForEach(Array(journalOnly.enumerated()), id: \.element.id) { index, review in
+                if !localRows.isEmpty || index > 0 {
+                    Divider().overlay(SetupChromeColor.hairline(for: scheme))
+                }
+                journalReviewRow(review, canOpenJournal: canOpenJournal)
             }
         }
         .padding(13)
@@ -820,6 +853,72 @@ struct DesktopImportPage: View {
         )
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(AXID.Deck.importReviewSection)
+    }
+
+    private func journalReviewRow(
+        _ review: JournalDiscoveryCatalog.StagedReview,
+        canOpenJournal: Bool
+    ) -> some View {
+        let trimmedFile = review.fileName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let title = trimmedFile.isEmpty ? review.displayName : trimmedFile
+        let showSourceLine = !trimmedFile.isEmpty && !review.displayName.isEmpty
+            && review.displayName.lowercased() != trimmedFile.lowercased()
+        let countsMeta = ImportCopy.journalReviewMeta(for: review)
+
+        return VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(title)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(SetupChromeColor.ink(for: scheme))
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                Spacer(minLength: 6)
+                statusChip(
+                    marker: .readyToReview,
+                    label: ImportCopy.readyToReview,
+                    ink: SetupChromeColor.ink(for: scheme),
+                    fill: SetupChromeColor.orangeWash(for: scheme),
+                    border: nil
+                )
+            }
+
+            if showSourceLine || countsMeta != nil {
+                let parts = [showSourceLine ? review.displayName : nil, countsMeta].compactMap { $0 }
+                Text(parts.joined(separator: " · "))
+                    .font(.caption)
+                    .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            Text(ImportCopy.journalReviewDetail)
+                .font(.caption)
+                .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                .fixedSize(horizontal: false, vertical: true)
+
+            HStack(spacing: 8) {
+                Button {
+                    appState.openJournalCatalogHref(
+                        review.href,
+                        fallback: JournalWindowDestination(path: "/app/import/")
+                    )
+                } label: {
+                    Text(ImportCopy.reviewInYourJournal)
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(SetupChromeColor.primaryLabel)
+                        .padding(.horizontal, 11)
+                        .padding(.vertical, 5)
+                        .background(
+                            RoundedRectangle(cornerRadius: 7, style: .continuous)
+                                .fill(SetupChromeColor.solOrange.opacity(canOpenJournal ? 1.0 : 0.45))
+                        )
+                }
+                .buttonStyle(.plain)
+                .disabled(!canOpenJournal)
+                .accessibilityLabel(ImportCopy.reviewItemA11y(title))
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier(AXID.Deck.importJournalReview(review.id))
     }
 
     private func reviewRow(_ row: ImportRow, canOpenJournal: Bool) -> some View {

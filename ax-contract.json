@@ -135,6 +135,15 @@
       "menubar.websites.screenHeld",
       "settings.configSave.error",
       "settings.deck.addMore",
+      "settings.deck.addMore.browseAll",
+      "settings.deck.addMore.importFile",
+      "settings.deck.addMore.openJournalSources",
+      "settings.deck.addMore.pane",
+      "settings.deck.addMore.search",
+      "settings.deck.addMore.search.clear",
+      "settings.deck.discovery.obsidian",
+      "settings.deck.discovery.obsidian.dismiss",
+      "settings.deck.discovery.obsidian.turnOn",
       "settings.deck.import",
       "settings.deck.import.allHistory",
       "settings.deck.import.appleNotes",
@@ -154,6 +163,8 @@
       "settings.deck.pause",
       "settings.deck.paused",
       "settings.deck.pill.state",
+      "settings.deck.quietFold",
+      "settings.deck.quietFold.state",
       "settings.deck.resume",
       "settings.deck.shelf",
       "settings.deck.shelf.state",
@@ -513,6 +524,10 @@
     "settings.deck.pill.state" : {
       "kind" : "enum",
       "vocabulary" : "JournalPill"
+    },
+    "settings.deck.quietFold.state" : {
+      "kind" : "enum",
+      "vocabulary" : "QuietFoldState"
     },
     "settings.deck.shelf.state" : {
       "kind" : "enum",
@@ -967,6 +982,10 @@
       "waiting",
       "working",
       "not_working"
+    ],
+    "QuietFoldState" : [
+      "collapsed",
+      "expanded"
     ],
     "SettingsObservationAXState" : [
       "off",

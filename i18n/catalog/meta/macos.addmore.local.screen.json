@@ -1,0 +1,16 @@
+{
+  "description": "what's on your screen, computer sound, and activity",
+  "context": "Short description for the screen source row in the + add more pane.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "cb184da24e0e7736700a602805799ab8d0e382b0f80235d95fc41e6a263daeab",
+  "risk": "routine",
+  "auto_merge": true
+}

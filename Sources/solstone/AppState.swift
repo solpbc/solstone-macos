@@ -59,6 +59,10 @@ public final class AppState {
     public let storageManager: StorageManager
     var activitySource: DesktopActivitySource?
     var sharedSources: SharedSources?
+    var discoveryCatalog: JournalDiscoveryCatalogStore?
+    private static let obsidianLocalDiscoveryDismissedKey = "solstone.discovery.obsidianDismissed"
+    @ObservationIgnored private var discoveryDefaults: UserDefaults?
+    var obsidianLocalDiscoveryDismissed = false
     private var folderSourceClient = UploadClient()
     var obsidianSource: ObsidianVaultSource?
     var screenshotSource: ScreenshotSource?
@@ -79,6 +83,9 @@ public final class AppState {
     /// Snapshot renders set the deck's facts directly, so every state can be drawn without a session.
     var snapshotDeckInputs: DeckInputs?
     var snapshotObsidianPeers: [SharedSourceDevice]?
+    var snapshotObsidianFoundVaults: [ObsidianFoundVault]?
+    var snapshotDiscoveryCatalogState: JournalDiscoveryCatalogState?
+    var snapshotSelfClientID: String?
     var snapshotJournalPillInputs: JournalPillInputs?
     var snapshotSourceTotals: SourceTotals.View?
     /// The status pane's journal facts as label and value, for renders with no journal behind them.
@@ -2372,6 +2379,7 @@ public final class AppState {
     internal func restartSourcesFirstSetup() async {
         guard !isAdoptingSameMachineHomeAutomatically else { return }
         sharedSources?.wipe()
+        discoveryCatalog?.wipe()
         await obsidianSource?.restartFirstSetup()
         await screenshotSource?.restartFirstSetup()
         await folderSource?.restartFirstSetup()
@@ -2379,6 +2387,7 @@ public final class AppState {
 
     internal func clearJournalMarkConfirmation() {
         sharedSources?.wipe()
+        discoveryCatalog?.wipe()
         // A cleared answer also ends any mark attempt for the old credential, so a
         // later pairing never compares its answer against a stale revision.
         pendingMarkCredentialRevision = nil
@@ -2764,11 +2773,15 @@ public final class AppState {
             let config = URLSessionConfiguration.ephemeral
             config.urlCache = nil
             config.timeoutIntervalForRequest = 12
-            let shared = SharedSources(transport: UploadClient(sessionConfiguration: config))
+            let client = UploadClient(sessionConfiguration: config)
+            let shared = SharedSources(transport: client)
             shared.currentRoute = { [weak self] in self?.sharedSourceRoute }
             sharedSources = shared
+            discoveryCatalog = JournalDiscoveryCatalogStore(transport: client)
             folderSourceClient = UploadClient { url in try await shared.folderCapabilities(serverURL: url) }
         }
+        self.discoveryDefaults = .standard
+        self.obsidianLocalDiscoveryDismissed = UserDefaults.standard.bool(forKey: Self.obsidianLocalDiscoveryDismissedKey)
         configureObsidianSource()
         configureScreenshotSource()
         configureFolderSource()
@@ -3258,9 +3271,134 @@ public final class AppState {
         } onChange: { [weak self] in
             Task { @MainActor in self?.observeSharedSourceInputs() }
         }
-        if input.wipe { sharedSources.wipe() }
-        if input.revoked, let identity = input.revision { sharedSources.revoke(identity: identity) }
+        if input.wipe {
+            sharedSources.wipe()
+            discoveryCatalog?.wipe()
+        }
+        if input.revoked, let identity = input.revision {
+            sharedSources.revoke(identity: identity)
+            discoveryCatalog?.revoke(identity: identity)
+        }
         sharedSources.update(identity: input.revision, route: input.route, sources: input.sources)
+        if let discoveryCatalog {
+            let hasJournal = deckHasJournal
+            let admitted = admittedSharedSourceIdentity
+            if input.route != nil, discoveryCatalog.state.catalog == nil, discoveryCatalog.state != .unsupported {
+                discoveryCatalog.refresh(hasJournal: hasJournal, identity: admitted, route: input.route, force: false)
+            } else {
+                discoveryCatalog.syncPairing(hasJournal: hasJournal, identity: admitted, route: input.route)
+            }
+        }
+    }
+
+    static func selfClientID(from pairing: StoredPairing?) -> String? {
+        guard let pairing,
+              let cert = (try? CertChain.certificates(fromPEM: pairing.clientCertPEM))?.first
+        else {
+            return nil
+        }
+        return "sha256:" + CertChain.sha256Fingerprint(of: cert)
+    }
+
+    var selfClientID: String? {
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        if let snapshotSelfClientID { return snapshotSelfClientID }
+#endif
+        return Self.selfClientID(from: currentDurablePairing)
+    }
+
+    var discoveryCatalogState: JournalDiscoveryCatalogState {
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        if let snapshotDiscoveryCatalogState { return snapshotDiscoveryCatalogState }
+#endif
+        return discoveryCatalog?.state ?? (deckHasJournal ? .pairedPending : .unpaired)
+    }
+
+    func refreshDiscoveryCatalog(force: Bool = false) {
+        discoveryCatalog?.refresh(
+            hasJournal: deckHasJournal,
+            identity: admittedSharedSourceIdentity,
+            route: sharedSourceRoute,
+            force: force
+        )
+    }
+
+    var isPairingRefusedForImport: Bool {
+        switch tunnelLifecycleOwner.connectionVerdict.failureCause {
+        case .revoked, .mismatch, .notEntitled: return true
+        default: return false
+        }
+    }
+
+    /// Paired, mark-confirmed (for tunnel-managed pairings), and not refused/revoked.
+    var canOpenJournalForImport: Bool {
+        guard deckHasJournal, !needsJournalMarkConfirmation, !isPairingRefusedForImport else {
+            return false
+        }
+        if tunnelLifecycleOwner.isTunnelManaged {
+            return isJournalMarkConfirmed && !tunnelLifecycleOwner.ordinaryRouteRevoked
+        }
+        return true
+    }
+
+    /// Journal-side staged reviews that do not already have a local Mac row in `importSource`.
+    var journalOnlyStagedReviews: [JournalDiscoveryCatalog.StagedReview] {
+        let localRows = importSource?.snapshot.reviewRows ?? []
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        if let snapshotDiscoveryCatalogState {
+            return mergeStagedReviews(
+                localRows: localRows,
+                catalogReviews: snapshotDiscoveryCatalogState.catalog?.waiting.stagedReviews ?? []
+            ).journalOnly
+        }
+#endif
+        guard canOpenJournalForImport else { return [] }
+        return mergeStagedReviews(
+            localRows: localRows,
+            catalogReviews: discoveryCatalogState.catalog?.waiting.stagedReviews ?? []
+        ).journalOnly
+    }
+
+    var homeObsidianFoundVaults: [ObsidianFoundVault] {
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        if let snapshotObsidianFoundVaults { return snapshotObsidianFoundVaults }
+#endif
+        return obsidianSource?.foundVaults ?? []
+    }
+
+    var shouldShowHomeObsidianDiscovery: Bool {
+        let foundVaults = homeObsidianFoundVaults
+        let catalogOtherObsidian = catalogOtherDeviceUsesObsidian(
+            catalog: discoveryCatalogState.catalog,
+            selfClientID: selfClientID
+        )
+        let otherCount = otherObsidianDevices.count + (catalogOtherObsidian ? 1 : 0)
+        let peerCheckSettled: Bool = {
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+            if snapshotObsidianFoundVaults != nil { return true }
+#endif
+            if !deckHasJournal { return true }
+            if sharedSources?.hasResolved(for: admittedSharedSourceIdentity) == true { return true }
+            return discoveryCatalogState.isSettledForPeerCheck
+        }()
+        return shouldShowObsidianLocalDiscovery(
+            obsidianState: deckInputs.obsidianState,
+            hasConfiguredVault: obsidianSource?.hasEverBeenConfigured == true,
+            foundVaultsCount: foundVaults.count,
+            dismissed: obsidianLocalDiscoveryDismissed,
+            otherObsidianCount: otherCount,
+            peerCheckSettled: peerCheckSettled
+        )
+    }
+
+    func dismissObsidianLocalDiscovery() {
+        obsidianLocalDiscoveryDismissed = true
+        discoveryDefaults?.set(true, forKey: Self.obsidianLocalDiscoveryDismissedKey)
+    }
+
+    func bindDiscoveryDefaultsForTesting(_ defaults: UserDefaults) {
+        discoveryDefaults = defaults
+        obsidianLocalDiscoveryDismissed = defaults.bool(forKey: Self.obsidianLocalDiscoveryDismissedKey)
     }
 
     internal func startTunnelLifecycleOwner() {
@@ -3322,10 +3460,12 @@ public final class AppState {
         let becameConnected = isConnected(newState) && !isConnected(previousState)
         if isConnected(newState) && isConnected(previousState) && newState != previousState {
             importSource?.tunnelReconnected()
+            refreshDiscoveryCatalog(force: true)
         }
         guard becameConnected else { return }
         setupModel.handleTunnelConnected()
         importSource?.tunnelReconnected()
+        refreshDiscoveryCatalog(force: true)
         folderSource?.nudge()
         _ = pairingCoordinator.refreshPendingActions(markConfirmed: isJournalMarkConfirmed)
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
@@ -3760,16 +3900,22 @@ public final class AppState {
         NotificationCenter.default.post(name: .openJournalWindow, object: nil)
     }
 
-    /// `more imports`: the journal's own import page, in the app's journal window, the same Mac's
-    /// journal included. Only the older saved-address setup, which has no tunnel, uses the browser.
-    public func openJournalImportPage() {
-        guard let destination = JournalWindowDestination(path: "/app/import/") else { return }
+    /// Routes a journal destination into the app's journal window (same-Mac paired journals included),
+    /// falling back to the browser only for the legacy saved-address bundled setup with no tunnel.
+    private func openJournalDestinationDirectly(_ destination: JournalWindowDestination) {
         if tunnelLifecycleOwner.sameMachineStoredPairingState == .noneHeld,
            BundledJournalEndpoint.isBundledServiceURL(config.serverURL) {
             openSameMacJournalInBrowser(destination)
         } else {
             openJournalWindowDirectly(destination)
         }
+    }
+
+    /// `more imports`: the journal's own import page, in the app's journal window, the same Mac's
+    /// journal included. Only the older saved-address setup, which has no tunnel, uses the browser.
+    public func openJournalImportPage() {
+        guard let destination = JournalWindowDestination(path: "/app/import/") else { return }
+        openJournalDestinationDirectly(destination)
     }
 
     /// Deep-links straight to `/app/import/<id>` in the app's journal window (including same-Mac
@@ -3780,12 +3926,26 @@ public final class AppState {
               let destination = JournalWindowDestination(path: "/app/import/\(id)") else {
             return false
         }
-        if tunnelLifecycleOwner.sameMachineStoredPairingState == .noneHeld,
-           BundledJournalEndpoint.isBundledServiceURL(config.serverURL) {
-            openSameMacJournalInBrowser(destination)
-        } else {
-            openJournalWindowDirectly(destination)
+        discoveryCatalog?.noteReviewLinkOpened()
+        openJournalDestinationDirectly(destination)
+        return true
+    }
+
+    /// Validates and opens a 1-hop catalog `href` (such as `/app/sources/<slug>`, `/app/sources/#add`,
+    /// `/app/import/#guide/<slug>`, or `/app/import/<id>`) in the app's journal window, degrading
+    /// cleanly to `fallback` if provided when `href` is rejected.
+    @discardableResult
+    public func openJournalCatalogHref(
+        _ href: String,
+        fallback: JournalWindowDestination? = nil
+    ) -> Bool {
+        guard let destination = JournalWindowDestination(catalogHref: href) ?? fallback else {
+            return false
         }
+        if destination.path.hasPrefix("/app/import/") {
+            discoveryCatalog?.noteReviewLinkOpened()
+        }
+        openJournalDestinationDirectly(destination)
         return true
     }
 

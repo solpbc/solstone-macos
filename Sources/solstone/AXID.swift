@@ -17,6 +17,17 @@ enum AXID {
         static let pausedLine = "settings.deck.paused"
         static let journalPill = "settings.deck.journal"
         static let addMore = "settings.deck.addMore"
+        static let addMorePane = "settings.deck.addMore.pane"
+        static let addMoreSearch = "settings.deck.addMore.search"
+        static let addMoreSearchClear = "settings.deck.addMore.search.clear"
+        static let addMoreImportFile = "settings.deck.addMore.importFile"
+        static let addMoreBrowseAll = "settings.deck.addMore.browseAll"
+        static let addMoreOpenJournalSources = "settings.deck.addMore.openJournalSources"
+        static let quietFoldToggle = "settings.deck.quietFold"
+        static let quietFoldState = "settings.deck.quietFold.state"
+        static let obsidianDiscoveryCard = "settings.deck.discovery.obsidian"
+        static let obsidianDiscoveryTurnOn = "settings.deck.discovery.obsidian.turnOn"
+        static let obsidianDiscoveryDismiss = "settings.deck.discovery.obsidian.dismiss"
         static let paneClose = "settings.deck.pane.close"
         static let paneBack = "settings.deck.pane.back"
         static let shelfButton = "settings.deck.shelf"
@@ -40,6 +51,39 @@ enum AXID {
         static let importStatusRow = "settings.deck.status.import"
         /// One held import. Its id is a lowercase UUID, so the part starts with a letter.
         static func importItem(_ id: String) -> String { "settings.deck.import.item.i\(id)" }
+        static func importJournalReview(_ id: String) -> String {
+            "settings.deck.import.journalReview.\(sanitizedSegment(id, prefix: "r"))"
+        }
+        static func quietRow(_ source: DeckSource) -> String { "settings.deck.quietFold.\(source.rawValue)" }
+        static func addMoreLocal(_ source: DeckSource) -> String { "settings.deck.addMore.local.\(source.rawValue)" }
+        static func addMoreLocalSwitch(_ source: DeckSource) -> String { "settings.deck.addMore.local.\(source.rawValue).switch" }
+        static func addMoreSync(_ slug: String) -> String {
+            "settings.deck.addMore.sync.\(sanitizedSegment(slug, prefix: "s"))"
+        }
+        static func addMoreImporter(_ slug: String) -> String {
+            "settings.deck.addMore.importer.\(sanitizedSegment(slug, prefix: "s"))"
+        }
+        static func addMoreOtherDevice(_ slug: String) -> String {
+            "settings.deck.addMore.other.\(sanitizedSegment(slug, prefix: "s"))"
+        }
+        /// Normalizes a runtime slug/ID to match `AXContract.idPattern` (`[a-z][a-zA-Z0-9-]*`).
+        private static func sanitizedSegment(_ raw: String, prefix: String) -> String {
+            var scalars = String.UnicodeScalarView()
+            for scalar in raw.unicodeScalars {
+                let v = scalar.value
+                let isAlphaNum = (v >= 0x61 && v <= 0x7A)
+                    || (v >= 0x41 && v <= 0x5A)
+                    || (v >= 0x30 && v <= 0x39)
+                    || v == 0x2D
+                if isAlphaNum {
+                    scalars.append(scalar)
+                } else {
+                    scalars.append("-")
+                }
+            }
+            let cleaned = String(scalars).trimmingCharacters(in: CharacterSet(charactersIn: "-"))
+            return cleaned.isEmpty ? prefix : "\(prefix)\(cleaned)"
+        }
         /// One declined segment's row. Each part starts with a letter and holds no `_`, per the id grammar.
         static func unwrittenRow(_ day: String, _ segment: String) -> String {
             "settings.deck.status.unwritten.d\(day).s\(segment.replacingOccurrences(of: "_", with: "-"))"

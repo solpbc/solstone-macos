@@ -60,7 +60,7 @@ public enum UploadError: Error, LocalizedError, Equatable {
 
 /// Stateless networking client for uploads
 /// All methods are thread-safe and can be called from any actor
-public struct UploadClient: Sendable, SharedSourceTransport {
+public struct UploadClient: Sendable, SharedSourceTransport, JournalDiscoveryCatalogTransport {
     private let capabilityRead: (@Sendable (String) async throws -> [String])?
     private let session: URLSession
 
@@ -210,7 +210,12 @@ public struct UploadClient: Sendable, SharedSourceTransport {
         }
     }
 
-    private func get<Response: Decodable>(serverURL: String, path: String, as _: Response.Type) async throws -> Response {
+    private func get<Response: Decodable>(
+        serverURL: String,
+        path: String,
+        extraHeaders: [String: String] = [:],
+        as _: Response.Type
+    ) async throws -> Response {
         guard let url = URL(string: "\(serverURL)\(path)") else {
             throw UploadError.invalidURL
         }
@@ -218,6 +223,9 @@ public struct UploadClient: Sendable, SharedSourceTransport {
         request.httpMethod = "GET"
         request.setValue(IngestProtocolV3.headerValue, forHTTPHeaderField: IngestProtocolV3.headerName)
         request.setValue("application/json", forHTTPHeaderField: "Accept")
+        for (field, value) in extraHeaders {
+            request.setValue(value, forHTTPHeaderField: field)
+        }
         request.attachLoopbackCapability()
 
         let (data, response) = try await session.data(for: request)
@@ -252,6 +260,17 @@ public struct UploadClient: Sendable, SharedSourceTransport {
 
     func knownSources(serverURL: String) async throws -> SharedSourceSnapshot {
         try await get(serverURL: serverURL, path: "/app/network/api/sources", as: SharedSourceSnapshot.self)
+    }
+
+    func sourcesCatalog(serverURL: String, locale: String) async throws -> JournalDiscoveryCatalog {
+        let trimmedLocale = locale.trimmingCharacters(in: .whitespacesAndNewlines)
+        let extraHeaders = trimmedLocale.isEmpty ? [:] : ["X-Solstone-Locale": trimmedLocale]
+        return try await get(
+            serverURL: serverURL,
+            path: "/app/sources/api/catalog",
+            extraHeaders: extraHeaders,
+            as: JournalDiscoveryCatalog.self
+        )
     }
 
     func declareSources(_ sources: [SourceDeclaration], serverURL: String) async throws {

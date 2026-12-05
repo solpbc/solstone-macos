@@ -1,0 +1,16 @@
+{
+  "description": "show background sources",
+  "context": "Accessibility hint on the collapsed background sources disclosure on Home when any folded source is paused or setting up.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "2788f3903e222f2572b7760281b65100bf60a737d284ca9be9b43c099311f672",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "PDFs, audio, images, notes, or app exports",
+  "context": "Top row subtitle in Section 3 of + add more describing accepted local files.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "01654c0d1098c3f68b7d7485b37c27bcb818caea3e49bbfa3fb45b7c2e392eb4",
+  "risk": "routine",
+  "auto_merge": true
+}

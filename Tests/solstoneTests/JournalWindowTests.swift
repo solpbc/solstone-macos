@@ -847,6 +847,187 @@ struct JournalWindowCompositionTests {
             NSError(domain: "WebKitErrorDomain", code: 101)
         ))
     }
+
+    @Test func catalogHrefAllowlistParsesCanonicalRoutesAndRejectsUnsafeOrUnknownPaths() {
+        #expect(JournalWindowDestination(catalogHref: "/app/sources/") == JournalWindowDestination(path: "/app/sources/"))
+        #expect(JournalWindowDestination(catalogHref: "/app/sources/#add") == JournalWindowDestination(path: "/app/sources/", fragment: "add"))
+        #expect(JournalWindowDestination(catalogHref: "/app/sources/?add=granola") == JournalWindowDestination(path: "/app/sources/", query: "add=granola"))
+        #expect(JournalWindowDestination(catalogHref: "/app/sources/?add=calendar#add") == JournalWindowDestination(path: "/app/sources/", query: "add=calendar", fragment: "add"))
+        #expect(JournalWindowDestination(catalogHref: "/app/sources/email") == JournalWindowDestination(path: "/app/sources/email"))
+        #expect(JournalWindowDestination(catalogHref: "/app/import/") == JournalWindowDestination(path: "/app/import/"))
+        #expect(JournalWindowDestination(catalogHref: "/app/import/?action=drop") == JournalWindowDestination(path: "/app/import/", query: "action=drop"))
+        #expect(JournalWindowDestination(catalogHref: "/app/import/?source=day_one") == JournalWindowDestination(path: "/app/import/", query: "source=day_one"))
+        #expect(JournalWindowDestination(catalogHref: "/app/import/#guide/day_one") == JournalWindowDestination(path: "/app/import/", fragment: "guide/day_one"))
+        #expect(JournalWindowDestination(catalogHref: "/app/import/20261204_120000") == JournalWindowDestination(path: "/app/import/20261204_120000"))
+
+        let rejected = [
+            "",
+            "https://evil.example/app/sources/",
+            "//evil.example/app/sources/",
+            "/app/sources/../settings",
+            "/app/sources/%2e%2e/settings",
+            "/app/settings/",
+            "/app/sources/email?x=1",
+            "/app/sources/email#frag",
+            "/app/sources/BAD!",
+            "/app/import/#guide/bad/nested",
+            "/app/import/#other",
+            "/app/import/?action=delete",
+            "/app/import/not-an-id",
+            "/app/import/20261204_120000#x",
+            "/app/sources/#add#extra",
+        ]
+        for href in rejected {
+            #expect(JournalWindowDestination(catalogHref: href) == nil, "should reject \(href)")
+        }
+    }
+
+    @Test func warmSameDocumentFragmentLoadsSettleToLoadedAcrossAsyncSyncAndNilNavigation() async {
+        let session = JournalWindowSession(resolveHomeBase: { .url("http://127.0.0.1:5015") })
+        let seam = makeJournalWindowSeam(session: session)
+
+        // Initial load of /app/import/
+        let initial = await session.open(destination: JournalWindowDestination(path: "/app/import/")!)!
+        completeJournalWindowLoad(initial, seam: seam)
+        #expect(session.state == .loaded)
+
+        // Case 1: async decideNavigationAction after registerAppInitiatedLoad
+        let guide1 = await session.open(destination: JournalWindowDestination(catalogHref: "/app/import/#guide/day_one")!)!
+        #expect(session.state == .loading)
+        seam.registerAppInitiatedLoad(navigation: NSObject(), generation: guide1.generation, command: guide1)
+        let action1 = seam.decideNavigationAction(
+            requestURL: guide1.url,
+            targetFrameIsMainFrame: true,
+            targetFrameIsNil: false,
+            shouldPerformDownload: false,
+            isUserInitiated: false
+        )
+        #expect(action1 == .allow)
+        #expect(session.state == .loaded)
+        #expect(session.destination == JournalWindowDestination(path: "/app/import/", fragment: "guide/day_one")!)
+        #expect(seam.bindingCount == 0)
+
+        // Case 2: synchronous decideNavigationAction BEFORE registerAppInitiatedLoad
+        let guide2 = await session.open(destination: JournalWindowDestination(catalogHref: "/app/import/#guide/chatgpt")!)!
+        #expect(session.state == .loading)
+        let action2 = seam.decideNavigationAction(
+            requestURL: guide2.url,
+            targetFrameIsMainFrame: true,
+            targetFrameIsNil: false,
+            shouldPerformDownload: false,
+            isUserInitiated: false
+        )
+        seam.registerAppInitiatedLoad(navigation: NSObject(), generation: guide2.generation, command: guide2)
+        #expect(action2 == .allow)
+        #expect(session.state == .loaded)
+        #expect(session.destination == JournalWindowDestination(path: "/app/import/", fragment: "guide/chatgpt")!)
+        #expect(seam.bindingCount == 0)
+
+        // Case 3: WKWebView returns nil navigation on identical #fragment no-op
+        let repeatGuide = await session.open(destination: JournalWindowDestination(catalogHref: "/app/import/#guide/chatgpt")!)!
+        #expect(session.state == .loading)
+        seam.registerAppInitiatedLoad(navigation: nil, generation: repeatGuide.generation, command: repeatGuide)
+        #expect(session.state == .loaded)
+        #expect(seam.bindingCount == 0)
+
+        // Case 4: fragment removal still performs a full cross-document load until didFinish
+        let plainImport = await session.open(destination: JournalWindowDestination(path: "/app/import/")!)!
+        let plainNav = NSObject()
+        seam.registerAppInitiatedLoad(navigation: plainNav, generation: plainImport.generation, command: plainImport)
+        let plainAction = seam.decideNavigationAction(
+            requestURL: plainImport.url,
+            targetFrameIsMainFrame: true,
+            targetFrameIsNil: false,
+            shouldPerformDownload: false,
+            isUserInitiated: false
+        )
+        #expect(plainAction == .allow)
+        #expect(session.state == .loading)
+        seam.didCommit(navigation: plainNav, committedDocumentURL: plainImport.url)
+        seam.didFinish(navigation: plainNav)
+        #expect(session.state == .loaded)
+    }
+
+    @Test func unrelatedSameDocumentAnchorDoesNotFalselySettleInFlightCrossDocumentOpen() async {
+        let session = JournalWindowSession(resolveHomeBase: { .url("http://127.0.0.1:5015") })
+        let seam = makeJournalWindowSeam(session: session)
+
+        let sources = await session.open(destination: JournalWindowDestination(path: "/app/sources/")!)!
+        completeJournalWindowLoad(sources, seam: seam)
+        #expect(session.state == .loaded)
+
+        // Cross-document open to /app/import/ begins loading
+        let crossDoc = await session.open(destination: JournalWindowDestination(path: "/app/import/")!)!
+        let crossNav = NSObject()
+        seam.registerAppInitiatedLoad(navigation: crossNav, generation: crossDoc.generation, command: crossDoc)
+        #expect(session.state == .loading)
+        #expect(seam.bindingCount == 1)
+
+        // An unrelated same-document anchor on /app/sources/#add arrives before /app/import/ commits
+        let anchorAction = seam.decideNavigationAction(
+            requestURL: URL(string: "http://127.0.0.1:5015/app/sources/#add")!,
+            targetFrameIsMainFrame: true,
+            targetFrameIsNil: false,
+            shouldPerformDownload: false,
+            isUserInitiated: true
+        )
+        #expect(anchorAction == .allow)
+        #expect(session.state == .loading)
+        #expect(session.destination == JournalWindowDestination(path: "/app/import/")!)
+        #expect(seam.bindingCount == 1)
+
+        // Cross-document navigation still settles cleanly on didFinish
+        seam.didCommit(navigation: crossNav, committedDocumentURL: crossDoc.url)
+        seam.didFinish(navigation: crossNav)
+        #expect(session.state == .loaded)
+        #expect(seam.bindingCount == 0)
+    }
+
+    @Test func openJournalCatalogHrefRoutesDirectlyInWindowAndHonorsFallback() async {
+        let probe = JournalURLOpenProbe()
+        let sameMacState = AppState.forSnapshot(
+            initialTunnelPairing: pairing(),
+            journalURLOpener: { url in
+                probe.opened.append(url)
+                return true
+            }
+        )
+        let observer = observeOpenJournalWindow(probe)
+        defer { NotificationCenter.default.removeObserver(observer) }
+
+        // Paired same-Mac journal still routes 1-hop through the app's journal window
+        #expect(sameMacState.openJournalCatalogHref("/app/sources/granola"))
+        #expect(probe.posted)
+        #expect(probe.opened.isEmpty)
+        #expect(sameMacState.journalOpenIntent?.destination == JournalWindowDestination(path: "/app/sources/granola")!)
+
+        // Invalid href with no fallback returns false and does not bump intent
+        let prevID = sameMacState.journalOpenIntent?.id
+        #expect(!sameMacState.openJournalCatalogHref("https://evil.example/app/sources/"))
+        #expect(sameMacState.journalOpenIntent?.id == prevID)
+
+        // Invalid href with explicit fallback degrades cleanly to fallback destination
+        let fallback = JournalWindowDestination(path: "/app/sources/")!
+        #expect(sameMacState.openJournalCatalogHref("https://evil.example/app/sources/", fallback: fallback))
+        #expect(sameMacState.journalOpenIntent?.destination == fallback)
+
+        // Legacy `.noneHeld` + bundled serverURL falls back to browser
+        let browserProbe = JournalURLOpenProbe()
+        let legacyState = AppState.forSnapshot(
+            config: AppConfig(serverURL: "http://localhost:\(JournalLocalEndpoint.defaultTCPPort)", serverKey: "k"),
+            journalURLOpener: { url in
+                browserProbe.opened.append(url)
+                return true
+            }
+        )
+        legacyState.sameMacBrowserLink = { target, _ in
+            URL(string: "http://localhost:15915\(target)")!
+        }
+        #expect(legacyState.openJournalCatalogHref("/app/import/#guide/day_one"))
+        await opened(browserProbe, count: 1)
+        #expect(browserProbe.opened.map(\.absoluteString) == ["http://localhost:15915/app/import/#guide/day_one"])
+        #expect(legacyState.journalOpenIntent == nil)
+    }
 }
 
 @Suite("JournalWindow Containment")

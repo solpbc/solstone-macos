@@ -1,0 +1,16 @@
+{
+  "description": "set up",
+  "context": "Compact cue on a local mac source row in + add more that requires setup before running.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "96eaf8a9ba2fb038de9774a74247a667d0f842942896a51314767c662d8046f5",
+  "risk": "routine",
+  "auto_merge": true
+}

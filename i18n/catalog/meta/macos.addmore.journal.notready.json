@@ -1,0 +1,16 @@
+{
+  "description": "finish connecting this mac under your journal to add journal syncs.",
+  "context": "Fallback note in Section 2 of + add more when paired but awaiting mark confirmation or re-pairing.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "6829c2a35830d08e3c00097efbd2262cee6ec9f8df574f5c30126a26f9cf4ed7",
+  "risk": "routine",
+  "auto_merge": true
+}

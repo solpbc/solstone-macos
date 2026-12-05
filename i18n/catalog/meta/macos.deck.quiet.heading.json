@@ -1,0 +1,27 @@
+{
+  "description": "running quietly (N)",
+  "context": "Collapsible disclosure heading on Home grouping healthy active steady background sources.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped",
+      "min": 0
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 1000,
+  "source_revision": "dba6cef6eeeb1222f8fa90252bd602cf749b6714cf1ba362337253488b857e21",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

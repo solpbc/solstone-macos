@@ -1,0 +1,16 @@
+{
+  "description": "markdown notes from a vault on this mac",
+  "context": "Short description for the Obsidian source row in the + add more pane.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "a13eb8f5a3298bb0864bfc1da1421a6302eec596993ef3cc9d29478d025e0a0e",
+  "risk": "routine",
+  "auto_merge": true
+}

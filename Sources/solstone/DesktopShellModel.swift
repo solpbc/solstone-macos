@@ -54,6 +54,12 @@ enum DeckSource: String, CaseIterable, Hashable, Sendable {
         return allCases.filter { $0 != .browsers }
 #endif
     }
+
+    /// High-touch interactive sources that stay visible on Home even when off or ready to set up.
+    /// Steady background feeders live inside `+ add more` until turned on or needing attention.
+    var isHighTouch: Bool {
+        self == .audio || self == .screen
+    }
 }
 
 /// The seven state words, shared with every other solstone app.
@@ -460,11 +466,97 @@ func deckHasFault(_ tiles: [DeckTile], importHasFault: Bool = false) -> Bool {
     importHasFault || tiles.contains { $0.state == .needsAttention }
 }
 
+// MARK: - active-only home deck & quiet fold
+
+enum QuietFoldState: String, CaseIterable, Equatable, Sendable {
+    case collapsed
+    case expanded
+
+    var axToken: String { rawValue }
+}
+
+struct HomeDeckLayout: Equatable, Sendable {
+    /// Tiles rendered directly in the Home grid (high-touch sources, promoted faults,
+    /// plus active background feeders when the active deck is small).
+    var visibleTiles: [DeckTile]
+    /// Healthy active steady background feeders tucked into the collapsible `running quietly` fold.
+    var quietTiles: [DeckTile]
+}
+
+/// Partitions local Mac tiles for the Home deck:
+/// - High-touch sources (`audio`, `screen`) always stay on Home, even when `off` or `ready to set up`.
+/// - Steady background feeders (`terminal`, `browsers`, `obsidian`, `screenshots`, `folders`) stay in
+///   `+ add more` while `off` or `ready to set up`.
+/// - When active sources on this Mac are small (`<= 4` active and `<= 2` healthy background feeders),
+///   all active sources render directly on the grid without folding.
+/// - Once healthy background feeders exceed 2 or total active sources reach 5+, healthy steady
+///   background feeders tuck into `quietTiles`, while any background feeder in `needsAttention`
+///   auto-promotes onto `visibleTiles`.
+func deriveHomeDeckLayout(tiles: [DeckTile]) -> HomeDeckLayout {
+    func isActive(_ tile: DeckTile) -> Bool {
+        tile.state != .off && tile.state != .readyToSetUp
+    }
+
+    let homeEligible = tiles.filter { $0.source.isHighTouch || isActive($0) }
+    let activeCount = tiles.filter(isActive).count
+    let healthyBackground = homeEligible.filter { !$0.source.isHighTouch && $0.state != .needsAttention }
+
+    if healthyBackground.count > 2 || (activeCount >= 5 && !healthyBackground.isEmpty) {
+        let visible = homeEligible.filter { $0.source.isHighTouch || $0.state == .needsAttention }
+        return HomeDeckLayout(visibleTiles: visible, quietTiles: healthyBackground)
+    }
+
+    return HomeDeckLayout(visibleTiles: homeEligible, quietTiles: [])
+}
+
+/// Eligibility for the gentle `"found on this mac: Obsidian"` local discovery card on Home.
+func shouldShowObsidianLocalDiscovery(
+    obsidianState: DeckObsidianState,
+    hasConfiguredVault: Bool,
+    foundVaultsCount: Int,
+    dismissed: Bool,
+    otherObsidianCount: Int,
+    peerCheckSettled: Bool
+) -> Bool {
+    guard obsidianState == .off || obsidianState == .unknown else { return false }
+    guard !hasConfiguredVault else { return false }
+    guard foundVaultsCount > 0 else { return false }
+    guard !dismissed else { return false }
+    guard otherObsidianCount == 0 else { return false }
+    return peerCheckSettled
+}
+
+// MARK: - deduplicated staged reviews
+
+struct MergedStagedReviews: Equatable, Sendable {
+    var localRows: [ImportRow]
+    var journalOnly: [JournalDiscoveryCatalog.StagedReview]
+
+    var totalCount: Int { localRows.count + journalOnly.count }
+}
+
+/// Deduplicates journal catalog `staged_reviews` against local Mac `ImportRow`s by `importID`.
+/// Mac-origin rows keep their local actions (`remove`, `send again to review`); reviews staged on
+/// another device or browser drop appear in `journalOnly`.
+func mergeStagedReviews(
+    localRows: [ImportRow],
+    catalogReviews: [JournalDiscoveryCatalog.StagedReview]
+) -> MergedStagedReviews {
+    let localIDs = Set(localRows.compactMap(\.importID))
+    var seenJournalIDs = Set<String>()
+    let journalOnly = catalogReviews.filter { review in
+        guard !localIDs.contains(review.id) else { return false }
+        return seenJournalIDs.insert(review.id).inserted
+    }
+    return MergedStagedReviews(localRows: localRows, journalOnly: journalOnly)
+}
+
 // MARK: - deck keyboard focus
 
 enum DeckTileFocus: Hashable, Sendable {
     case source(DeckSource)
     case importTile
+    case addMore
 }
 
 enum DeckFocusDirection: Equatable, Sendable {
@@ -540,7 +632,10 @@ struct ImportTilePresentation: Equatable, Sendable {
 
 /// Worst-signal-wins derivation for the home `import` tile:
 /// `needs attention` > `ready to review` > `sending` > `paused` > `waiting` > calm idle (`files`).
-func deriveImportTile(_ snapshot: ImportSnapshot) -> ImportTilePresentation {
+func deriveImportTile(
+    _ snapshot: ImportSnapshot,
+    journalOnlyReviews: [JournalDiscoveryCatalog.StagedReview] = []
+) -> ImportTilePresentation {
     if snapshot.storeUnreadable {
         return ImportTilePresentation(state: .needsAttention, subline: ImportCopy.tileSubline)
     }
@@ -562,11 +657,21 @@ func deriveImportTile(_ snapshot: ImportSnapshot) -> ImportTilePresentation {
             : MacStrings.macos_desktopimportpage_tileitems_plural(snapshot.rows.count)
         return ImportTilePresentation(state: .needsAttention, subline: subline)
     }
-    let reviewRows = snapshot.reviewRows
-    if !reviewRows.isEmpty {
-        let subline = reviewRows.count == 1
-            ? reviewRows[0].name
-            : MacStrings.macos_desktopimportpage_tileready_plural(reviewRows.count)
+    let mergedReviews = mergeStagedReviews(localRows: snapshot.reviewRows, catalogReviews: journalOnlyReviews)
+    if mergedReviews.totalCount > 0 {
+        let subline: String
+        if mergedReviews.totalCount == 1 {
+            if let local = mergedReviews.localRows.first {
+                subline = local.name
+            } else if let remote = mergedReviews.journalOnly.first {
+                let file = remote.fileName.trimmingCharacters(in: .whitespacesAndNewlines)
+                subline = file.isEmpty ? remote.displayName : file
+            } else {
+                subline = MacStrings.macos_desktopimportpage_tileready_plural(1)
+            }
+        } else {
+            subline = MacStrings.macos_desktopimportpage_tileready_plural(mergedReviews.totalCount)
+        }
         return ImportTilePresentation(state: .readyToReview, subline: subline)
     }
     let sendingRows = snapshot.rows.filter { $0.kind == .sending }
