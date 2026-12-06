@@ -104,12 +104,30 @@ APP_TO_PRODUCT = {
 }
 PRIVATE_GATE_SCHEMA = "solstone-macos-private-gate/1"
 PRESIGN_IDENTITY_SCHEMA = "solstone-macos-presign-identity/1"
+COMMIT40_RE = re.compile(r"^[0-9a-f]{40}$")
+GATE_PROFILE_REQUIREMENTS: dict[str, dict[str, tuple[str, ...]]] = {
+    "sol": {
+        "lanes": ("fresh-use", "v2-upgrade-sol"),
+        "steps": ("preflight", "sync", "fresh-use", "v2-upgrade-sol", "spl-link", "verify"),
+    },
+    "journal": {
+        "lanes": ("fresh-use", "v2-upgrade-journal"),
+        "steps": ("preflight", "sync", "fresh-use", "v2-upgrade-journal", "spl-link", "verify"),
+    },
+    "paired": {
+        "lanes": ("fresh-use", "v2-upgrade-sol", "v2-upgrade-journal"),
+        "steps": ("preflight", "sync", "fresh-use", "v2-upgrade-sol", "v2-upgrade-journal", "spl-link", "verify"),
+    },
+}
 MAC_PRODUCT_SPEC: dict[str, dict[str, Any]] = {
     "solstone-macos": {
         "app": "sol",
         "bundle_id": "app.solstone.observer",
         "surface": "solstone-macos",
         "gate_dmg_key": "sol_dmg",
+        "gate_offer_key": "sol_offer",
+        "gate_commit_key": "sol_commit",
+        "allowed_gate_profiles": ("sol", "paired"),
         "target_arch": "any",
         "required_grant_arches": ("aarch64", "x86_64"),
         "bundle_name": "solstone.app",
@@ -119,6 +137,9 @@ MAC_PRODUCT_SPEC: dict[str, dict[str, Any]] = {
         "bundle_id": "app.solstone.journal",
         "surface": "Journal.app",
         "gate_dmg_key": "journal_dmg",
+        "gate_offer_key": "journal_offer",
+        "gate_commit_key": "journal_commit",
+        "allowed_gate_profiles": ("journal", "paired"),
         "target_arch": "aarch64",
         "required_grant_arches": ("aarch64",),
         "bundle_name": "journal.app",
@@ -1850,17 +1871,30 @@ def verify_private_gate_receipt(
     expected_dmg_sha256: str,
     expected_dmg_bytes: int,
     expected_offer_sha256: str,
-    identity_record_path: Optional[str] = None,
-    gate_report_path: Optional[str] = None,
+    identity_record_path: str,
+    gate_report_path: str,
 ) -> dict[str, Any]:
-    """Verify a PASS private exact-binary gate receipt before the first public write.
+    """Verify a PASS private exact-binary gate receipt and both underlying source records
+    before the first public write.
 
     Required directly inside publish-appcast.py for every new bridge-capable candidate
     publish (so direct script and Makefile invocations cannot bypass the private gate).
+    Both ``identity_record_path`` and ``gate_report_path`` are mandatory; the gate report
+    must itself record the exact rig-observed offer digest (``observations.rig_offer_sha256``),
+    exact DMG digest, source commit, allowed release profile, and every required passing lane,
+    step, and remote-delivery verdict.
+
     Unchanged companion activation (--activate-served) and quiet renewal (--renew)
-    use the served-byte and published-receipt path instead.
+    use the required --published-receipt and verified served-byte path instead.
     """
     spec = MAC_PRODUCT_SPEC[expected_product]
+    if not str(receipt_path_str or "").strip():
+        die("private-gate receipt path is required for new candidate publish")
+    if not str(identity_record_path or "").strip():
+        die("--pq-identity-record is required for new candidate publish")
+    if not str(gate_report_path or "").strip():
+        die("--pq-gate-report is required for new candidate publish")
+
     path = pathlib.Path(receipt_path_str)
     if not path.is_file() or path.is_symlink():
         die(f"private-gate receipt missing or not a regular file: {path}")
@@ -1884,6 +1918,12 @@ def verify_private_gate_receipt(
         die(f"private-gate receipt {path}: bundle_id is {doc.get('bundle_id')!r}, expected {spec['bundle_id']!r}")
     if doc.get("coordinate") != expected_coordinate:
         die(f"private-gate receipt {path}: coordinate is {doc.get('coordinate')!r}, expected {expected_coordinate!r}")
+    profile = doc.get("profile")
+    if not isinstance(profile, str) or profile not in spec["allowed_gate_profiles"]:
+        die(
+            f"private-gate receipt {path}: profile {profile!r} not allowed for {expected_product} "
+            f"(expected one of {spec['allowed_gate_profiles']})"
+        )
     if str(doc.get("dmg_sha256", "")).strip().lower() != expected_dmg_sha256:
         die(
             f"private-gate receipt {path}: dmg_sha256 {doc.get('dmg_sha256')!r} "
@@ -1897,6 +1937,11 @@ def verify_private_gate_receipt(
     if str(doc.get("offer_sha256", "")).strip().lower() != expected_offer_sha256:
         die(
             f"private-gate receipt {path}: offer_sha256 {doc.get('offer_sha256')!r} "
+            f"!= candidate offer {expected_offer_sha256!r}"
+        )
+    if str(doc.get("observed_offer_sha256", "")).strip().lower() != expected_offer_sha256:
+        die(
+            f"private-gate receipt {path}: observed_offer_sha256 {doc.get('observed_offer_sha256')!r} "
             f"!= candidate offer {expected_offer_sha256!r}"
         )
     if doc.get("origin") != BASE_URL:
@@ -1914,67 +1959,172 @@ def verify_private_gate_receipt(
         die(f"private-gate receipt {path}: missing or malformed gate_report_sha256")
     if doc.get("gate_result") != "PASS":
         die(f"private-gate receipt {path}: gate_result must be 'PASS', got {doc.get('gate_result')!r}")
+    rec_commit = str(doc.get("source_commit", "")).strip().lower()
+    if not COMMIT40_RE.fullmatch(rec_commit):
+        die(f"private-gate receipt {path}: missing or malformed source_commit")
+
+    req_lanes = set(GATE_PROFILE_REQUIREMENTS[profile]["lanes"])
+    req_steps = set(GATE_PROFILE_REQUIREMENTS[profile]["steps"])
+
     checked_lanes = doc.get("checked_lanes")
     if not (isinstance(checked_lanes, list) and len(checked_lanes) >= 1):
         die(f"private-gate receipt {path}: checked_lanes must be a non-empty list")
+    receipt_lane_names: list[str] = []
     for idx, row in enumerate(checked_lanes, start=1):
-        if not isinstance(row, dict) or not str(row.get("name", "")).strip() or row.get("result") != "PASS":
+        if not isinstance(row, dict) or row.get("result") != "PASS":
             die(f"private-gate receipt {path}: checked_lanes[{idx}] is not a passing lane entry")
+        lname = str(row.get("name", "")).strip()
+        if not lname or lname in receipt_lane_names:
+            die(f"private-gate receipt {path}: checked_lanes[{idx}] has missing or duplicate lane name {lname!r}")
+        receipt_lane_names.append(lname)
+    if not req_lanes.issubset(set(receipt_lane_names)):
+        missing = sorted(req_lanes - set(receipt_lane_names))
+        die(f"private-gate receipt {path}: checked_lanes missing required lane(s) for profile {profile!r}: {missing}")
 
-    if identity_record_path:
-        ip = pathlib.Path(identity_record_path)
-        if not ip.is_file() or ip.is_symlink():
-            die(f"--pq-identity-record missing or not a regular file: {ip}")
-        iraw = ip.read_bytes()
-        if sha256_bytes(iraw) != id_sha:
-            die(f"--pq-identity-record {ip}: sha256 {sha256_bytes(iraw)} != receipt identity_record_sha256 {id_sha}")
-        try:
-            idoc = json.loads(iraw.decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            die(f"--pq-identity-record {ip}: invalid JSON: {exc}")
-        if (
-            not isinstance(idoc, dict)
-            or idoc.get("schema") != PRESIGN_IDENTITY_SCHEMA
-            or idoc.get("product") != expected_product
-            or idoc.get("bundle_id") != spec["bundle_id"]
-            or idoc.get("coordinate") != expected_coordinate
-            or str(idoc.get("dmg_sha256", "")).strip().lower() != expected_dmg_sha256
-            or idoc.get("bytes") != expected_dmg_bytes
-        ):
-            die(f"--pq-identity-record {ip}: fields do not match candidate identity/DMG")
+    # Mandatory underlying pre-sign build identity record check
+    ip = pathlib.Path(identity_record_path)
+    if not ip.is_file() or ip.is_symlink():
+        die(f"--pq-identity-record missing or not a regular file: {ip}")
+    iraw = ip.read_bytes()
+    if sha256_bytes(iraw) != id_sha:
+        die(f"--pq-identity-record {ip}: sha256 {sha256_bytes(iraw)} != receipt identity_record_sha256 {id_sha}")
+    try:
+        idoc = json.loads(iraw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        die(f"--pq-identity-record {ip}: invalid JSON: {exc}")
+    id_commit = str(idoc.get("source_commit", "")).strip().lower() if isinstance(idoc, dict) else ""
+    if (
+        not isinstance(idoc, dict)
+        or idoc.get("schema") != PRESIGN_IDENTITY_SCHEMA
+        or idoc.get("product") != expected_product
+        or idoc.get("bundle_id") != spec["bundle_id"]
+        or idoc.get("coordinate") != expected_coordinate
+        or str(idoc.get("dmg_sha256", "")).strip().lower() != expected_dmg_sha256
+        or idoc.get("bytes") != expected_dmg_bytes
+        or isinstance(idoc.get("bytes"), bool)
+        or not COMMIT40_RE.fullmatch(id_commit)
+        or id_commit != rec_commit
+    ):
+        die(f"--pq-identity-record {ip}: fields do not match candidate identity/DMG/source_commit")
 
-    if gate_report_path:
-        gp = pathlib.Path(gate_report_path)
-        if not gp.is_file() or gp.is_symlink():
-            die(f"--pq-gate-report missing or not a regular file: {gp}")
-        graw = gp.read_bytes()
-        if sha256_bytes(graw) != gate_sha:
-            die(f"--pq-gate-report {gp}: sha256 {sha256_bytes(graw)} != receipt gate_report_sha256 {gate_sha}")
-        try:
-            gdoc = json.loads(graw.decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            die(f"--pq-gate-report {gp}: invalid JSON: {exc}")
-        if not isinstance(gdoc, dict) or gdoc.get("result") != "PASS":
-            die(f"--pq-gate-report {gp}: gate report result is not 'PASS'")
-        obs_dmgs = (gdoc.get("observations") or {}).get("rig_dmg_sha256")
-        if not isinstance(obs_dmgs, dict):
-            die(f"--pq-gate-report {gp}: missing observations.rig_dmg_sha256")
-        got_dmg_sha = str(obs_dmgs.get(spec["gate_dmg_key"], "")).strip().lower()
-        if got_dmg_sha != expected_dmg_sha256:
-            die(
-                f"--pq-gate-report {gp}: observations.rig_dmg_sha256.{spec['gate_dmg_key']} "
-                f"{got_dmg_sha!r} != candidate DMG {expected_dmg_sha256!r}"
-            )
-        glanes = gdoc.get("lanes")
-        if not (isinstance(glanes, list) and len(glanes) >= 1 and all(isinstance(x, dict) and x.get("result") == "PASS" for x in glanes)):
-            die(f"--pq-gate-report {gp}: lanes must be non-empty and all PASS")
+    # Mandatory underlying rig gate report check (bound to rig-observed offer digest + profile/lanes/steps)
+    gp = pathlib.Path(gate_report_path)
+    if not gp.is_file() or gp.is_symlink():
+        die(f"--pq-gate-report missing or not a regular file: {gp}")
+    graw = gp.read_bytes()
+    if sha256_bytes(graw) != gate_sha:
+        die(f"--pq-gate-report {gp}: sha256 {sha256_bytes(graw)} != receipt gate_report_sha256 {gate_sha}")
+    try:
+        gdoc = json.loads(graw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        die(f"--pq-gate-report {gp}: invalid JSON: {exc}")
+    if not isinstance(gdoc, dict) or gdoc.get("result") != "PASS":
+        die(f"--pq-gate-report {gp}: gate report result is not 'PASS'")
+    if gdoc.get("failure") is not None:
+        die(f"--pq-gate-report {gp}: gate report records non-null failure: {gdoc.get('failure')!r}")
+    gprofile = gdoc.get("profile")
+    if gprofile != profile:
+        die(f"--pq-gate-report {gp}: profile {gprofile!r} != receipt profile {profile!r}")
+
+    obs = gdoc.get("observations")
+    if not isinstance(obs, dict):
+        die(f"--pq-gate-report {gp}: missing observations object")
+    commit_key = spec["gate_commit_key"]
+    obs_commit_raw = obs.get(commit_key)
+    if obs_commit_raw is None and profile != "paired":
+        obs_commit_raw = obs.get("product_commit")
+    obs_commit = str(obs_commit_raw or "").strip().lower()
+    if obs_commit != id_commit:
+        die(
+            f"--pq-gate-report {gp}: observations.{commit_key} {obs_commit!r} "
+            f"!= identity record source_commit {id_commit!r}"
+        )
+
+    obs_dmgs = obs.get("rig_dmg_sha256")
+    if not isinstance(obs_dmgs, dict):
+        die(f"--pq-gate-report {gp}: missing observations.rig_dmg_sha256")
+    got_dmg_sha = str(obs_dmgs.get(spec["gate_dmg_key"], "")).strip().lower()
+    if got_dmg_sha != expected_dmg_sha256:
+        die(
+            f"--pq-gate-report {gp}: observations.rig_dmg_sha256.{spec['gate_dmg_key']} "
+            f"{got_dmg_sha!r} != candidate DMG {expected_dmg_sha256!r}"
+        )
+
+    obs_offers = obs.get("rig_offer_sha256")
+    if not isinstance(obs_offers, dict):
+        die(f"--pq-gate-report {gp}: missing observations.rig_offer_sha256 (rig-observed offer digest required)")
+    got_offer_sha = str(obs_offers.get(spec["gate_offer_key"], "")).strip().lower()
+    if not SHA256_RE.fullmatch(got_offer_sha):
+        die(
+            f"--pq-gate-report {gp}: missing or malformed observations.rig_offer_sha256.{spec['gate_offer_key']}"
+        )
+    if got_offer_sha != expected_offer_sha256:
+        die(
+            f"--pq-gate-report {gp}: observations.rig_offer_sha256.{spec['gate_offer_key']} "
+            f"{got_offer_sha!r} != candidate offer {expected_offer_sha256!r} "
+            f"(gate ran against a different offer)"
+        )
+
+    glanes = gdoc.get("lanes")
+    if not (isinstance(glanes, list) and len(glanes) >= 1):
+        die(f"--pq-gate-report {gp}: lanes must be a non-empty list")
+    gate_lane_names: list[str] = []
+    for idx, row in enumerate(glanes, start=1):
+        if not isinstance(row, dict):
+            die(f"--pq-gate-report {gp}: lanes[{idx}] must be an object")
+        lname = str(row.get("lane") or "").strip()
+        if not lname or lname in gate_lane_names:
+            die(f"--pq-gate-report {gp}: lanes[{idx}] missing or duplicate 'lane' name {lname!r}")
+        ec = row.get("exit_code")
+        if row.get("result") != "PASS" or ec != 0 or isinstance(ec, bool):
+            die(f"--pq-gate-report {gp}: lane {lname!r} did not pass (result={row.get('result')!r}, exit_code={ec!r})")
+        gate_lane_names.append(lname)
+    if not req_lanes.issubset(set(gate_lane_names)):
+        missing = sorted(req_lanes - set(gate_lane_names))
+        die(f"--pq-gate-report {gp}: missing required lane(s) for profile {profile!r}: {missing}")
+    if receipt_lane_names != gate_lane_names:
+        die(
+            f"--pq-gate-report {gp}: lane list {gate_lane_names!r} "
+            f"!= receipt checked_lanes {receipt_lane_names!r}"
+        )
+
+    gsteps = gdoc.get("steps")
+    if not (isinstance(gsteps, list) and len(gsteps) >= 1):
+        die(f"--pq-gate-report {gp}: steps must be a non-empty list")
+    step_names: list[str] = []
+    for idx, row in enumerate(gsteps, start=1):
+        if not isinstance(row, dict):
+            die(f"--pq-gate-report {gp}: steps[{idx}] must be an object")
+        sname = str(row.get("step") or "").strip()
+        ec = row.get("exit_code")
+        if not sname or sname in step_names:
+            die(f"--pq-gate-report {gp}: steps[{idx}] missing or duplicate 'step' name {sname!r}")
+        if ec != 0 or isinstance(ec, bool):
+            die(f"--pq-gate-report {gp}: step {sname!r} failed (exit_code={ec!r})")
+        step_names.append(sname)
+    if not req_steps.issubset(set(step_names)):
+        missing = sorted(req_steps - set(step_names))
+        die(f"--pq-gate-report {gp}: missing required step(s) for profile {profile!r}: {missing}")
+
+    delivery = gdoc.get("remote_delivery")
+    if (
+        not isinstance(delivery, dict)
+        or delivery.get("result") != "PASS"
+        or delivery.get("exit_code") != 0
+        or isinstance(delivery.get("exit_code"), bool)
+    ):
+        die(f"--pq-gate-report {gp}: remote_delivery must have result='PASS' and exit_code=0")
 
     return {
         "path": str(path),
         "sha256": receipt_sha,
+        "profile": profile,
+        "source_commit": id_commit,
+        "observed_offer_sha256": got_offer_sha,
         "identity_record_sha256": id_sha,
         "gate_report_sha256": gate_sha,
-        "checked_lanes": [str(r["name"]) for r in checked_lanes],
+        "checked_lanes": gate_lane_names,
+        "checked_steps": step_names,
     }
 
 
@@ -2031,12 +2181,28 @@ def _run_pq_publish(
         die("PQ publish requires --pq-offer, --pq-trust-bundle, and --pq-signer")
 
     pointer_only = bool(args.renew or args.activate_served)
-    if not pointer_only and not args.pq_private_gate_receipt:
-        die(
-            "new ML-DSA-65 candidate publish requires --pq-private-gate-receipt "
-            "(PASS receipt binding exact product, coordinate, DMG, offer, identity record, and gate report); "
-            "use --activate-served or --renew only for unchanged already-served releases"
-        )
+    if pointer_only:
+        if not args.published_receipt:
+            die(
+                "--activate-served and --renew require --published-receipt "
+                "(prior publication receipt matching the unchanged already-served DMG)"
+            )
+    else:
+        missing_flags = [
+            flag
+            for flag, val in (
+                ("--pq-private-gate-receipt", args.pq_private_gate_receipt),
+                ("--pq-identity-record", args.pq_identity_record),
+                ("--pq-gate-report", args.pq_gate_report),
+            )
+            if not val
+        ]
+        if missing_flags:
+            die(
+                f"new ML-DSA-65 candidate publish requires {', '.join(missing_flags)} "
+                "(PASS private-gate receipt plus both underlying identity record and rig gate report); "
+                "use --activate-served or --renew only for unchanged already-served releases"
+            )
     config = APP_CONFIG[args.app]
     product = APP_TO_PRODUCT[args.app]
     spec = MAC_PRODUCT_SPEC[product]
@@ -2192,18 +2358,16 @@ def _run_pq_publish(
                 expected_length=length,
                 expected_sha256=dmg_sha256,
             )
-            published_receipt_info: Optional[dict[str, Any]] = None
             private_gate_info: Optional[dict[str, Any]] = None
-            if args.published_receipt:
-                published_receipt_info = verify_published_release_receipt(
-                    args.published_receipt,
-                    expected_product=product,
-                    expected_version=args.version,
-                    expected_build=bundle_version,
-                    expected_dmg_name=identity.dmg_name,
-                    expected_dmg_sha256=dmg_sha256,
-                    expected_dmg_bytes=length,
-                )
+            published_receipt_info: Optional[dict[str, Any]] = verify_published_release_receipt(
+                args.published_receipt,
+                expected_product=product,
+                expected_version=args.version,
+                expected_build=bundle_version,
+                expected_dmg_name=identity.dmg_name,
+                expected_dmg_sha256=dmg_sha256,
+                expected_dmg_bytes=length,
+            )
         else:
             published_receipt_info = None
             key_path = os.environ.get("SOLSTONE_SPARKLE_KEY_PATH", DEFAULT_KEY_PATH)

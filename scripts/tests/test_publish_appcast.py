@@ -1045,8 +1045,65 @@ class PostQuantumModeAndGuardTest(unittest.TestCase):
         self.assertEqual(ctx.exception.code, 1)
         pre_r2.assert_not_called()
 
+        # Missing --pq-identity-record or --pq-gate-report on new candidate -> refuses before preflight_r2!
+        for extra_args in (
+            ["--pq-private-gate-receipt", "pg.json"],
+            ["--pq-private-gate-receipt", "pg.json", "--pq-identity-record", "id.json"],
+            ["--pq-private-gate-receipt", "pg.json", "--pq-gate-report", "rg.json"],
+        ):
+            with self.subTest(extra_args=extra_args):
+                with mock.patch.object(
+                    sys,
+                    "argv",
+                    [
+                        "publish-appcast.py",
+                        "2.0.90",
+                        "--app",
+                        "sol",
+                        "--pq-offer",
+                        "offer.cose",
+                        "--pq-trust-bundle",
+                        "trust.cbor",
+                        "--pq-signer",
+                        "/bin/true",
+                        *extra_args,
+                    ],
+                ), mock.patch.object(module, "preflight_r2") as pre_r2:
+                    with self.assertRaises(SystemExit) as ctx:
+                        module.main()
+                self.assertEqual(ctx.exception.code, 1)
+                pre_r2.assert_not_called()
+
+        # Pointer-only (--activate-served / --renew) missing --published-receipt -> refuses before preflight_r2!
+        for mode_flag in ("--activate-served", "--renew"):
+            with self.subTest(mode_flag=mode_flag):
+                with mock.patch.object(
+                    sys,
+                    "argv",
+                    [
+                        "publish-appcast.py",
+                        "2.0.89",
+                        "--app",
+                        "sol",
+                        "--build",
+                        "170",
+                        mode_flag,
+                        "--pq-offer",
+                        "offer.cose",
+                        "--pq-trust-bundle",
+                        "trust.cbor",
+                        "--pq-signer",
+                        "/bin/true",
+                    ],
+                ), mock.patch.object(module, "preflight_r2") as pre_r2:
+                    with self.assertRaises(SystemExit) as ctx:
+                        module.main()
+                self.assertEqual(ctx.exception.code, 1)
+                pre_r2.assert_not_called()
+
         with tempfile.TemporaryDirectory() as td:
             root = pathlib.Path(td)
+            src_commit = "1" * 40
             id_doc = {
                 "schema": module.PRESIGN_IDENTITY_SCHEMA,
                 "product": "solstone-macos",
@@ -1056,13 +1113,33 @@ class PostQuantumModeAndGuardTest(unittest.TestCase):
                 "coordinate": "2.0.90-r171",
                 "dmg_sha256": "a" * 64,
                 "bytes": 1234,
+                "source_commit": src_commit,
             }
             id_path = root / "id.json"
             id_path.write_text(module.json.dumps(id_doc), encoding="utf-8")
             gate_doc = {
                 "result": "PASS",
-                "observations": {"rig_dmg_sha256": {"sol_dmg": "a" * 64}},
-                "lanes": [{"name": "v2-upgrade-sol", "result": "PASS"}],
+                "failure": None,
+                "profile": "sol",
+                "observations": {
+                    "product_commit": src_commit,
+                    "sol_commit": src_commit,
+                    "rig_dmg_sha256": {"sol_dmg": "a" * 64},
+                    "rig_offer_sha256": {"sol_offer": "b" * 64},
+                },
+                "lanes": [
+                    {"lane": "fresh-use", "result": "PASS", "exit_code": 0},
+                    {"lane": "v2-upgrade-sol", "result": "PASS", "exit_code": 0},
+                ],
+                "steps": [
+                    {"step": "preflight", "exit_code": 0},
+                    {"step": "sync", "exit_code": 0},
+                    {"step": "fresh-use", "exit_code": 0},
+                    {"step": "v2-upgrade-sol", "exit_code": 0},
+                    {"step": "spl-link", "exit_code": 0},
+                    {"step": "verify", "exit_code": 0},
+                ],
+                "remote_delivery": {"result": "PASS", "exit_code": 0},
             }
             gate_path = root / "release-gate.json"
             gate_path.write_text(module.json.dumps(gate_doc), encoding="utf-8")
@@ -1070,16 +1147,22 @@ class PostQuantumModeAndGuardTest(unittest.TestCase):
                 "schema": module.PRIVATE_GATE_SCHEMA,
                 "result": "PASS",
                 "gate_result": "PASS",
+                "profile": "sol",
                 "product": "solstone-macos",
                 "lane": "release",
                 "bundle_id": "app.solstone.observer",
                 "coordinate": "2.0.90-r171",
+                "source_commit": src_commit,
                 "dmg_sha256": "a" * 64,
                 "dmg_bytes": 1234,
                 "offer_sha256": "b" * 64,
+                "observed_offer_sha256": "b" * 64,
                 "identity_record_sha256": module.sha256_bytes(id_path.read_bytes()),
                 "gate_report_sha256": module.sha256_bytes(gate_path.read_bytes()),
-                "checked_lanes": [{"name": "v2-upgrade-sol", "result": "PASS"}],
+                "checked_lanes": [
+                    {"name": "fresh-use", "result": "PASS"},
+                    {"name": "v2-upgrade-sol", "result": "PASS"},
+                ],
                 "origin": module.BASE_URL,
                 "ordinary_owner_tls": True,
                 "hosts_restored": True,
@@ -1097,17 +1180,40 @@ class PostQuantumModeAndGuardTest(unittest.TestCase):
                 identity_record_path=str(id_path),
                 gate_report_path=str(gate_path),
             )
-            self.assertEqual(info["checked_lanes"], ["v2-upgrade-sol"])
+            self.assertEqual(info["profile"], "sol")
+            self.assertEqual(info["observed_offer_sha256"], "b" * 64)
+            self.assertEqual(info["checked_lanes"], ["fresh-use", "v2-upgrade-sol"])
+
+            # Direct Python call omitting identity_record_path or gate_report_path must fail!
+            for empty_kwargs in (
+                {"identity_record_path": "", "gate_report_path": str(gate_path)},
+                {"identity_record_path": str(id_path), "gate_report_path": ""},
+            ):
+                with self.assertRaises(SystemExit):
+                    module.verify_private_gate_receipt(
+                        str(rpath),
+                        expected_product="solstone-macos",
+                        expected_coordinate="2.0.90-r171",
+                        expected_dmg_sha256="a" * 64,
+                        expected_dmg_bytes=1234,
+                        expected_offer_sha256="b" * 64,
+                        **empty_kwargs,
+                    )
 
             for field, bad_val in (
                 ("result", "FAIL"),
+                ("profile", "journal"),
+                ("profile", "unknown"),
+                ("source_commit", "2" * 40),
                 ("dmg_sha256", "c" * 64),
                 ("dmg_bytes", 9999),
                 ("offer_sha256", "d" * 64),
+                ("observed_offer_sha256", "d" * 64),
                 ("identity_record_sha256", "e" * 64),
                 ("gate_report_sha256", "f" * 64),
                 ("checked_lanes", []),
-                ("checked_lanes", [{"name": "v2-upgrade-sol", "result": "FAIL"}]),
+                ("checked_lanes", [{"name": "fresh-use", "result": "PASS"}]),
+                ("checked_lanes", [{"name": "fresh-use", "result": "PASS"}, {"name": "v2-upgrade-sol", "result": "FAIL"}]),
                 ("hosts_restored", False),
                 ("ca_removed", False),
                 ("ordinary_owner_tls", False),
@@ -1127,6 +1233,64 @@ class PostQuantumModeAndGuardTest(unittest.TestCase):
                             identity_record_path=str(id_path),
                             gate_report_path=str(gate_path),
                         )
+
+            # Gate report mutations (re-hashing receipt gate_report_sha256 so we isolate gate checks):
+            # 1) Different rig-observed offer digest over IDENTICAL DMG bytes!
+            # 2) Missing rig_offer_sha256
+            # 3) Wrong profile (journal profile used for solstone-macos)
+            # 4) Missing required lane (paired missing v2-upgrade-journal)
+            # 5) Missing required step (verify)
+            # 6) Non-PASS remote_delivery
+            # 7) Non-null failure
+            # 8) Mismatched source commit
+            def _check_bad_gate(gmut: dict, rmut_extra: dict | None = None) -> None:
+                gp = root / "bad-gate.json"
+                gp.write_text(module.json.dumps(gmut), encoding="utf-8")
+                rm = dict(base_receipt)
+                rm["gate_report_sha256"] = module.sha256_bytes(gp.read_bytes())
+                if rmut_extra:
+                    rm.update(rmut_extra)
+                rp = root / "bad-rec.json"
+                rp.write_text(module.json.dumps(rm), encoding="utf-8")
+                with self.assertRaises(SystemExit):
+                    module.verify_private_gate_receipt(
+                        str(rp),
+                        expected_product="solstone-macos",
+                        expected_coordinate="2.0.90-r171",
+                        expected_dmg_sha256="a" * 64,
+                        expected_dmg_bytes=1234,
+                        expected_offer_sha256="b" * 64,
+                        identity_record_path=str(id_path),
+                        gate_report_path=str(gp),
+                    )
+
+            g_diff_offer = module.json.loads(module.json.dumps(gate_doc))
+            g_diff_offer["observations"]["rig_offer_sha256"]["sol_offer"] = "9" * 64
+            _check_bad_gate(g_diff_offer)
+
+            g_no_offer = module.json.loads(module.json.dumps(gate_doc))
+            del g_no_offer["observations"]["rig_offer_sha256"]
+            _check_bad_gate(g_no_offer)
+
+            g_paired_incomplete = module.json.loads(module.json.dumps(gate_doc))
+            g_paired_incomplete["profile"] = "paired"
+            _check_bad_gate(g_paired_incomplete, {"profile": "paired"})
+
+            g_no_verify_step = module.json.loads(module.json.dumps(gate_doc))
+            g_no_verify_step["steps"] = [s for s in g_no_verify_step["steps"] if s["step"] != "verify"]
+            _check_bad_gate(g_no_verify_step)
+
+            g_bad_delivery = module.json.loads(module.json.dumps(gate_doc))
+            g_bad_delivery["remote_delivery"] = {"result": "FAIL", "exit_code": 1}
+            _check_bad_gate(g_bad_delivery)
+
+            g_nonnull_fail = module.json.loads(module.json.dumps(gate_doc))
+            g_nonnull_fail["failure"] = {"class": "gate"}
+            _check_bad_gate(g_nonnull_fail)
+
+            g_bad_commit = module.json.loads(module.json.dumps(gate_doc))
+            g_bad_commit["observations"]["sol_commit"] = "2" * 40
+            _check_bad_gate(g_bad_commit)
 
 
 if __name__ == "__main__":
