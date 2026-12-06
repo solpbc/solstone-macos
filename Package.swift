@@ -181,6 +181,27 @@ let package = Package(
                 .swiftLanguageMode(.v6)
             ]
         ),
+        .target(
+            name: "TileHostKit",
+            path: "Sources/TileHostKit",
+            swiftSettings: [
+                .swiftLanguageMode(.v6)
+            ],
+            linkerSettings: [
+                .linkedFramework("WebKit"),
+                .linkedFramework("Network")
+            ]
+        ),
+        .testTarget(
+            name: "TileHostKitTests",
+            dependencies: [
+                .target(name: "TileHostKit")
+            ],
+            path: "Tests/TileHostKitTests",
+            swiftSettings: [
+                .swiftLanguageMode(.v6)
+            ]
+        ),
         .testTarget(
             name: "JournalLocalAccessTests",
             dependencies: [
