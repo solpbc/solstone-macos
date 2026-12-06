@@ -146,7 +146,7 @@ pub extern "C" fn solpbc_update_auth_resolve_user_state_dir(
 ) -> i32 {
     clear_err(err_buf, err_cap);
     let res = (|| -> R<()> {
-        let user = req_str(user_name, "user_name")?;
+        let user = opt_str(user_name, "user_name")?;
         let (dir, uid, gid) = resolve_user_state_dir(user, expected_uid)?;
         if !write_cstr(out_buf, out_cap, &dir) {
             return refuse(STATUS_INVALID_ARG, "buffer-small", "out_buf too small");

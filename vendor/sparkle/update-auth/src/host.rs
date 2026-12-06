@@ -101,32 +101,70 @@ pub fn native_host_arch() -> R<&'static str> {
 /// Resolve the unified per-user update-auth state directory (`<pw_dir>/Library/Application Support/Solstone/update-auth`)
 /// strictly via `getpwnam_r`, verifying `pw_uid == expected_uid` when `expected_uid >= 0`.
 pub fn resolve_user_state_dir(
-    user_name: &str,
+    user_name: Option<&str>,
     expected_uid: i64,
 ) -> R<(String, u32, u32)> {
-    if user_name.is_empty() || user_name.bytes().any(|b| b == 0 || b == b'/') {
-        return refuse(
-            STATUS_INVALID_ARG,
-            "invalid-user",
-            "user name is empty or contains invalid characters",
-        );
-    }
-    let c_name = CString::new(user_name).map_err(|_| crate::profile::Refusal {
-        status: STATUS_INVALID_ARG,
-        code: "invalid-user",
-        detail: "user name contains NUL byte".into(),
-    })?;
     let mut pwd: libc::passwd = unsafe { std::mem::zeroed() };
     let mut result: *mut libc::passwd = std::ptr::null_mut();
     let mut buf = vec![0u8; 16_384];
-    let rc = unsafe {
-        libc::getpwnam_r(
-            c_name.as_ptr(),
-            &mut pwd,
-            buf.as_mut_ptr().cast(),
-            buf.len(),
-            &mut result,
-        )
+    let rc = match user_name {
+        Some(name) if !name.is_empty() => {
+            if name.bytes().any(|b| b == 0 || b == b'/') {
+                return refuse(
+                    STATUS_INVALID_ARG,
+                    "invalid-user",
+                    "user name contains invalid characters",
+                );
+            }
+            let c_name = CString::new(name).map_err(|_| crate::profile::Refusal {
+                status: STATUS_INVALID_ARG,
+                code: "invalid-user",
+                detail: "user name contains NUL byte".into(),
+            })?;
+            unsafe {
+                libc::getpwnam_r(
+                    c_name.as_ptr(),
+                    &mut pwd,
+                    buf.as_mut_ptr().cast(),
+                    buf.len(),
+                    &mut result,
+                )
+            }
+        }
+        Some(_) => {
+            return refuse(
+                STATUS_INVALID_ARG,
+                "invalid-user",
+                "user name is empty",
+            );
+        }
+        None => {
+            let euid = unsafe { libc::geteuid() };
+            let target_uid = if expected_uid >= 0 {
+                u32::try_from(expected_uid).map_err(|_| crate::profile::Refusal {
+                    status: STATUS_PRIVILEGE,
+                    code: "uid-invalid",
+                    detail: format!("expected_uid {expected_uid} out of range"),
+                })?
+            } else if euid == 0 {
+                return refuse(
+                    STATUS_PRIVILEGE,
+                    "user-required",
+                    "elevated caller must specify explicit user name or expected UID",
+                );
+            } else {
+                euid
+            };
+            unsafe {
+                libc::getpwuid_r(
+                    target_uid,
+                    &mut pwd,
+                    buf.as_mut_ptr().cast(),
+                    buf.len(),
+                    &mut result,
+                )
+            }
+        }
     };
     if rc != 0 || result.is_null() {
         return refuse(

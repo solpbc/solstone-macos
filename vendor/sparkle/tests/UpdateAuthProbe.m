@@ -252,6 +252,26 @@ int main(void)
             checked++;
         }
 
+        // Default non-root user_name == nil resolution returns unified Solstone/update-auth path.
+        {
+            uint32_t selfUID = 0, selfGID = 0;
+            NSError *uErr = nil;
+            NSString *selfDir = [SPUUpdateAuth resolveUserStateDirectoryForUserName:nil expectedUID:-1 outUID:&selfUID outGID:&selfGID error:&uErr];
+            if (!checkTrue(selfDir != nil && [selfDir hasSuffix:@"/Library/Application Support/Solstone/update-auth"] && selfUID == (uint32_t)geteuid(),
+                           "resolveUserStateDirectoryForUserName:nil resolves current non-root user")) {
+                [fm removeItemAtPath:tmpRoot error:NULL];
+                return 36;
+            }
+            checked++;
+            NSError *mismatchErr = nil;
+            NSString *badDir = [SPUUpdateAuth resolveUserStateDirectoryForUserName:nil expectedUID:((int64_t)selfUID) + 99999 outUID:NULL outGID:NULL error:&mismatchErr];
+            if (!checkTrue(badDir == nil && mismatchErr != nil, "resolveUserStateDirectoryForUserName:nil rejects bogus expectedUID")) {
+                [fm removeItemAtPath:tmpRoot error:NULL];
+                return 37;
+            }
+            checked++;
+        }
+
         [fm removeItemAtPath:tmpRoot error:NULL];
         printf("{\"update_auth_probe_cases\":%lu,\"empty_pass_dmg_tested\":%s,\"root_kid\":\"%s\",\"pass\":true}\n",
                (unsigned long)checked,

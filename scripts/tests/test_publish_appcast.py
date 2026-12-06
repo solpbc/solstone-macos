@@ -1021,5 +1021,113 @@ class PostQuantumModeAndGuardTest(unittest.TestCase):
                 )
 
 
+    def test_direct_private_gate_receipt_verification_and_missing_refusal(self):
+        module = load_publish_appcast()
+        # Missing --pq-private-gate-receipt on a new candidate fails before preflight_r2 / any write.
+        with mock.patch.object(
+            sys,
+            "argv",
+            [
+                "publish-appcast.py",
+                "2.0.90",
+                "--app",
+                "sol",
+                "--pq-offer",
+                "offer.cose",
+                "--pq-trust-bundle",
+                "trust.cbor",
+                "--pq-signer",
+                "/bin/true",
+            ],
+        ), mock.patch.object(module, "preflight_r2") as pre_r2:
+            with self.assertRaises(SystemExit) as ctx:
+                module.main()
+        self.assertEqual(ctx.exception.code, 1)
+        pre_r2.assert_not_called()
+
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            id_doc = {
+                "schema": module.PRESIGN_IDENTITY_SCHEMA,
+                "product": "solstone-macos",
+                "bundle_id": "app.solstone.observer",
+                "version": "2.0.90",
+                "build": 171,
+                "coordinate": "2.0.90-r171",
+                "dmg_sha256": "a" * 64,
+                "bytes": 1234,
+            }
+            id_path = root / "id.json"
+            id_path.write_text(module.json.dumps(id_doc), encoding="utf-8")
+            gate_doc = {
+                "result": "PASS",
+                "observations": {"rig_dmg_sha256": {"sol_dmg": "a" * 64}},
+                "lanes": [{"name": "v2-upgrade-sol", "result": "PASS"}],
+            }
+            gate_path = root / "release-gate.json"
+            gate_path.write_text(module.json.dumps(gate_doc), encoding="utf-8")
+            base_receipt = {
+                "schema": module.PRIVATE_GATE_SCHEMA,
+                "result": "PASS",
+                "gate_result": "PASS",
+                "product": "solstone-macos",
+                "lane": "release",
+                "bundle_id": "app.solstone.observer",
+                "coordinate": "2.0.90-r171",
+                "dmg_sha256": "a" * 64,
+                "dmg_bytes": 1234,
+                "offer_sha256": "b" * 64,
+                "identity_record_sha256": module.sha256_bytes(id_path.read_bytes()),
+                "gate_report_sha256": module.sha256_bytes(gate_path.read_bytes()),
+                "checked_lanes": [{"name": "v2-upgrade-sol", "result": "PASS"}],
+                "origin": module.BASE_URL,
+                "ordinary_owner_tls": True,
+                "hosts_restored": True,
+                "ca_removed": True,
+            }
+            rpath = root / "private-gate.json"
+            rpath.write_text(module.json.dumps(base_receipt), encoding="utf-8")
+            info = module.verify_private_gate_receipt(
+                str(rpath),
+                expected_product="solstone-macos",
+                expected_coordinate="2.0.90-r171",
+                expected_dmg_sha256="a" * 64,
+                expected_dmg_bytes=1234,
+                expected_offer_sha256="b" * 64,
+                identity_record_path=str(id_path),
+                gate_report_path=str(gate_path),
+            )
+            self.assertEqual(info["checked_lanes"], ["v2-upgrade-sol"])
+
+            for field, bad_val in (
+                ("result", "FAIL"),
+                ("dmg_sha256", "c" * 64),
+                ("dmg_bytes", 9999),
+                ("offer_sha256", "d" * 64),
+                ("identity_record_sha256", "e" * 64),
+                ("gate_report_sha256", "f" * 64),
+                ("checked_lanes", []),
+                ("checked_lanes", [{"name": "v2-upgrade-sol", "result": "FAIL"}]),
+                ("hosts_restored", False),
+                ("ca_removed", False),
+                ("ordinary_owner_tls", False),
+            ):
+                mut = dict(base_receipt)
+                mut[field] = bad_val
+                rpath.write_text(module.json.dumps(mut), encoding="utf-8")
+                with self.subTest(field=field, bad_val=bad_val):
+                    with self.assertRaises(SystemExit):
+                        module.verify_private_gate_receipt(
+                            str(rpath),
+                            expected_product="solstone-macos",
+                            expected_coordinate="2.0.90-r171",
+                            expected_dmg_sha256="a" * 64,
+                            expected_dmg_bytes=1234,
+                            expected_offer_sha256="b" * 64,
+                            identity_record_path=str(id_path),
+                            gate_report_path=str(gate_path),
+                        )
+
+
 if __name__ == "__main__":
     unittest.main()

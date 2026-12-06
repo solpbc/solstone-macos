@@ -102,15 +102,23 @@ APP_TO_PRODUCT = {
     "sol": "solstone-macos",
     "journal": "solstone-journal-macos",
 }
+PRIVATE_GATE_SCHEMA = "solstone-macos-private-gate/1"
+PRESIGN_IDENTITY_SCHEMA = "solstone-macos-presign-identity/1"
 MAC_PRODUCT_SPEC: dict[str, dict[str, Any]] = {
     "solstone-macos": {
         "app": "sol",
+        "bundle_id": "app.solstone.observer",
+        "surface": "solstone-macos",
+        "gate_dmg_key": "sol_dmg",
         "target_arch": "any",
         "required_grant_arches": ("aarch64", "x86_64"),
         "bundle_name": "solstone.app",
     },
     "solstone-journal-macos": {
         "app": "journal",
+        "bundle_id": "app.solstone.journal",
+        "surface": "Journal.app",
+        "gate_dmg_key": "journal_dmg",
         "target_arch": "aarch64",
         "required_grant_arches": ("aarch64",),
         "bundle_name": "journal.app",
@@ -1834,6 +1842,178 @@ def _resolve_checkout_dir(args: argparse.Namespace) -> Optional[pathlib.Path]:
     return pathlib.Path(raw) if raw else None
 
 
+def verify_private_gate_receipt(
+    receipt_path_str: str,
+    *,
+    expected_product: str,
+    expected_coordinate: str,
+    expected_dmg_sha256: str,
+    expected_dmg_bytes: int,
+    expected_offer_sha256: str,
+    identity_record_path: Optional[str] = None,
+    gate_report_path: Optional[str] = None,
+) -> dict[str, Any]:
+    """Verify a PASS private exact-binary gate receipt before the first public write.
+
+    Required directly inside publish-appcast.py for every new bridge-capable candidate
+    publish (so direct script and Makefile invocations cannot bypass the private gate).
+    Unchanged companion activation (--activate-served) and quiet renewal (--renew)
+    use the served-byte and published-receipt path instead.
+    """
+    spec = MAC_PRODUCT_SPEC[expected_product]
+    path = pathlib.Path(receipt_path_str)
+    if not path.is_file() or path.is_symlink():
+        die(f"private-gate receipt missing or not a regular file: {path}")
+    raw = path.read_bytes()
+    receipt_sha = sha256_bytes(raw)
+    try:
+        doc = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        die(f"private-gate receipt {path}: invalid JSON: {exc}")
+    if not isinstance(doc, dict):
+        die(f"private-gate receipt {path}: root must be a JSON object")
+    if doc.get("schema") != PRIVATE_GATE_SCHEMA:
+        die(f"private-gate receipt {path}: schema is {doc.get('schema')!r}, expected {PRIVATE_GATE_SCHEMA!r}")
+    if doc.get("result") != "PASS":
+        die(f"private-gate receipt {path}: result is {doc.get('result')!r}, expected 'PASS'")
+    if doc.get("product") != expected_product:
+        die(f"private-gate receipt {path}: product is {doc.get('product')!r}, expected {expected_product!r}")
+    if doc.get("lane") != LANE_RELEASE:
+        die(f"private-gate receipt {path}: lane is {doc.get('lane')!r}, expected {LANE_RELEASE!r}")
+    if doc.get("bundle_id") != spec["bundle_id"]:
+        die(f"private-gate receipt {path}: bundle_id is {doc.get('bundle_id')!r}, expected {spec['bundle_id']!r}")
+    if doc.get("coordinate") != expected_coordinate:
+        die(f"private-gate receipt {path}: coordinate is {doc.get('coordinate')!r}, expected {expected_coordinate!r}")
+    if str(doc.get("dmg_sha256", "")).strip().lower() != expected_dmg_sha256:
+        die(
+            f"private-gate receipt {path}: dmg_sha256 {doc.get('dmg_sha256')!r} "
+            f"!= candidate DMG {expected_dmg_sha256!r}"
+        )
+    if doc.get("dmg_bytes") != expected_dmg_bytes or isinstance(doc.get("dmg_bytes"), bool):
+        die(
+            f"private-gate receipt {path}: dmg_bytes {doc.get('dmg_bytes')!r} "
+            f"!= candidate DMG length {expected_dmg_bytes}"
+        )
+    if str(doc.get("offer_sha256", "")).strip().lower() != expected_offer_sha256:
+        die(
+            f"private-gate receipt {path}: offer_sha256 {doc.get('offer_sha256')!r} "
+            f"!= candidate offer {expected_offer_sha256!r}"
+        )
+    if doc.get("origin") != BASE_URL:
+        die(f"private-gate receipt {path}: origin must be {BASE_URL!r}, got {doc.get('origin')!r}")
+    if doc.get("ordinary_owner_tls") is not True:
+        die(f"private-gate receipt {path}: ordinary_owner_tls must be true")
+    if doc.get("hosts_restored") is not True or doc.get("ca_removed") is not True:
+        die(f"private-gate receipt {path}: teardown incomplete (hosts_restored and ca_removed must be true)")
+
+    id_sha = str(doc.get("identity_record_sha256", "")).strip().lower()
+    if not SHA256_RE.fullmatch(id_sha):
+        die(f"private-gate receipt {path}: missing or malformed identity_record_sha256")
+    gate_sha = str(doc.get("gate_report_sha256", "")).strip().lower()
+    if not SHA256_RE.fullmatch(gate_sha):
+        die(f"private-gate receipt {path}: missing or malformed gate_report_sha256")
+    if doc.get("gate_result") != "PASS":
+        die(f"private-gate receipt {path}: gate_result must be 'PASS', got {doc.get('gate_result')!r}")
+    checked_lanes = doc.get("checked_lanes")
+    if not (isinstance(checked_lanes, list) and len(checked_lanes) >= 1):
+        die(f"private-gate receipt {path}: checked_lanes must be a non-empty list")
+    for idx, row in enumerate(checked_lanes, start=1):
+        if not isinstance(row, dict) or not str(row.get("name", "")).strip() or row.get("result") != "PASS":
+            die(f"private-gate receipt {path}: checked_lanes[{idx}] is not a passing lane entry")
+
+    if identity_record_path:
+        ip = pathlib.Path(identity_record_path)
+        if not ip.is_file() or ip.is_symlink():
+            die(f"--pq-identity-record missing or not a regular file: {ip}")
+        iraw = ip.read_bytes()
+        if sha256_bytes(iraw) != id_sha:
+            die(f"--pq-identity-record {ip}: sha256 {sha256_bytes(iraw)} != receipt identity_record_sha256 {id_sha}")
+        try:
+            idoc = json.loads(iraw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            die(f"--pq-identity-record {ip}: invalid JSON: {exc}")
+        if (
+            not isinstance(idoc, dict)
+            or idoc.get("schema") != PRESIGN_IDENTITY_SCHEMA
+            or idoc.get("product") != expected_product
+            or idoc.get("bundle_id") != spec["bundle_id"]
+            or idoc.get("coordinate") != expected_coordinate
+            or str(idoc.get("dmg_sha256", "")).strip().lower() != expected_dmg_sha256
+            or idoc.get("bytes") != expected_dmg_bytes
+        ):
+            die(f"--pq-identity-record {ip}: fields do not match candidate identity/DMG")
+
+    if gate_report_path:
+        gp = pathlib.Path(gate_report_path)
+        if not gp.is_file() or gp.is_symlink():
+            die(f"--pq-gate-report missing or not a regular file: {gp}")
+        graw = gp.read_bytes()
+        if sha256_bytes(graw) != gate_sha:
+            die(f"--pq-gate-report {gp}: sha256 {sha256_bytes(graw)} != receipt gate_report_sha256 {gate_sha}")
+        try:
+            gdoc = json.loads(graw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            die(f"--pq-gate-report {gp}: invalid JSON: {exc}")
+        if not isinstance(gdoc, dict) or gdoc.get("result") != "PASS":
+            die(f"--pq-gate-report {gp}: gate report result is not 'PASS'")
+        obs_dmgs = (gdoc.get("observations") or {}).get("rig_dmg_sha256")
+        if not isinstance(obs_dmgs, dict):
+            die(f"--pq-gate-report {gp}: missing observations.rig_dmg_sha256")
+        got_dmg_sha = str(obs_dmgs.get(spec["gate_dmg_key"], "")).strip().lower()
+        if got_dmg_sha != expected_dmg_sha256:
+            die(
+                f"--pq-gate-report {gp}: observations.rig_dmg_sha256.{spec['gate_dmg_key']} "
+                f"{got_dmg_sha!r} != candidate DMG {expected_dmg_sha256!r}"
+            )
+        glanes = gdoc.get("lanes")
+        if not (isinstance(glanes, list) and len(glanes) >= 1 and all(isinstance(x, dict) and x.get("result") == "PASS" for x in glanes)):
+            die(f"--pq-gate-report {gp}: lanes must be non-empty and all PASS")
+
+    return {
+        "path": str(path),
+        "sha256": receipt_sha,
+        "identity_record_sha256": id_sha,
+        "gate_report_sha256": gate_sha,
+        "checked_lanes": [str(r["name"]) for r in checked_lanes],
+    }
+
+
+def verify_published_release_receipt(
+    receipt_path_str: str,
+    *,
+    expected_product: str,
+    expected_version: str,
+    expected_build: int,
+    expected_dmg_name: str,
+    expected_dmg_sha256: str,
+    expected_dmg_bytes: int,
+) -> dict[str, Any]:
+    """Verify a prior published release receipt for --activate-served or --renew."""
+    spec = MAC_PRODUCT_SPEC[expected_product]
+    path = pathlib.Path(receipt_path_str)
+    if not path.is_file() or path.is_symlink():
+        die(f"--published-receipt missing or not a regular file: {path}")
+    raw = path.read_bytes()
+    try:
+        doc = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        die(f"--published-receipt {path}: invalid JSON: {exc}")
+    if (
+        not isinstance(doc, dict)
+        or doc.get("surface") != spec["surface"]
+        or str(doc.get("version", "")).strip() != expected_version
+        or parse_positive_build(doc.get("build"), f"{path} build") != expected_build
+    ):
+        die(f"--published-receipt {path}: does not match {expected_product} {expected_version}-r{expected_build}")
+    artifacts = doc.get("artifacts")
+    art = artifacts.get(expected_dmg_name) if isinstance(artifacts, dict) else None
+    if not isinstance(art, dict):
+        die(f"--published-receipt {path}: missing artifacts[{expected_dmg_name!r}]")
+    if str(art.get("sha256", "")).strip().lower() != expected_dmg_sha256 or art.get("bytes") != expected_dmg_bytes:
+        die(f"--published-receipt {path}: artifact digest/bytes differ from served DMG")
+    return {"path": str(path), "sha256": sha256_bytes(raw)}
+
+
 def _run_pq_publish(
     args: argparse.Namespace,
     *,
@@ -1851,6 +2031,12 @@ def _run_pq_publish(
         die("PQ publish requires --pq-offer, --pq-trust-bundle, and --pq-signer")
 
     pointer_only = bool(args.renew or args.activate_served)
+    if not pointer_only and not args.pq_private_gate_receipt:
+        die(
+            "new ML-DSA-65 candidate publish requires --pq-private-gate-receipt "
+            "(PASS receipt binding exact product, coordinate, DMG, offer, identity record, and gate report); "
+            "use --activate-served or --renew only for unchanged already-served releases"
+        )
     config = APP_CONFIG[args.app]
     product = APP_TO_PRODUCT[args.app]
     spec = MAC_PRODUCT_SPEC[product]
@@ -2006,13 +2192,36 @@ def _run_pq_publish(
                 expected_length=length,
                 expected_sha256=dmg_sha256,
             )
+            published_receipt_info: Optional[dict[str, Any]] = None
+            private_gate_info: Optional[dict[str, Any]] = None
+            if args.published_receipt:
+                published_receipt_info = verify_published_release_receipt(
+                    args.published_receipt,
+                    expected_product=product,
+                    expected_version=args.version,
+                    expected_build=bundle_version,
+                    expected_dmg_name=identity.dmg_name,
+                    expected_dmg_sha256=dmg_sha256,
+                    expected_dmg_bytes=length,
+                )
         else:
+            published_receipt_info = None
             key_path = os.environ.get("SOLSTONE_SPARKLE_KEY_PATH", DEFAULT_KEY_PATH)
             key = load_private_key(key_path)
             signature, length = sign_dmg(key, dmg_path)
             dmg_sha256 = hash_file_sha256(dmg_path)
             if expected_dmg_sha is not None and dmg_sha256 != expected_dmg_sha:
                 die(f"{dmg_path}: sha256 {dmg_sha256} != --expected-dmg-sha256 {expected_dmg_sha}")
+            private_gate_info = verify_private_gate_receipt(
+                args.pq_private_gate_receipt,
+                expected_product=product,
+                expected_coordinate=coordinate,
+                expected_dmg_sha256=dmg_sha256,
+                expected_dmg_bytes=length,
+                expected_offer_sha256=sha256_bytes(cand_offer_bytes),
+                identity_record_path=args.pq_identity_record,
+                gate_report_path=args.pq_gate_report,
+            )
             verify_dmg_ed25519(dmg_path, signature, sparkle_pub_b64)
             notes = extract_release_notes(identity.changelog_key, config["changelog_path"])
 
@@ -2522,6 +2731,8 @@ def _run_pq_publish(
                 "action": appcast_action,
             },
             "companion": companion_info,
+            "private_gate": private_gate_info,
+            "published_receipt": published_receipt_info,
             "signature": signature,
         }
         _write_receipt(args.receipt_out, receipt)
@@ -2572,6 +2783,22 @@ def main() -> None:
     parser.add_argument("--pq-root-pub", help="Raw 1,952-byte ML-DSA-65 root public key (pinned in production mode)")
     parser.add_argument("--pq-signer", help="Path to solpbc-update-sign binary")
     parser.add_argument("--pq-signer-sha256", help="Expected SHA-256 of --pq-signer (required in production mode)")
+    parser.add_argument(
+        "--pq-private-gate-receipt",
+        help="PASS private exact-binary gate receipt (required for new ML-DSA-65 candidate publishes)",
+    )
+    parser.add_argument(
+        "--pq-identity-record",
+        help="Optional pre-sign build identity record JSON verified against the private-gate receipt digest",
+    )
+    parser.add_argument(
+        "--pq-gate-report",
+        help="Optional underlying gate report JSON verified against the private-gate receipt digest",
+    )
+    parser.add_argument(
+        "--published-receipt",
+        help="Optional prior published release receipt verified on --activate-served or --renew",
+    )
     parser.add_argument("--expected-dmg-sha256", help="Expected SHA-256 of the DMG being published")
     parser.add_argument(
         "--allow-revoked-peer",
