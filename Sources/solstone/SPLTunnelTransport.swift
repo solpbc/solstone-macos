@@ -2,6 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 import Foundation
+import os
 import SPLTunnel
 
 /// Which durable observation a peer stream reset earns.
@@ -39,6 +40,16 @@ protocol TunnelTransporting: AnyObject, Sendable {
         candidates: [TransportEndpoint],
         onLocalProxyStart: (@MainActor (Bool) -> Void)?
     ) async throws -> TunnelTransportConnection
+    func connect(
+        pairing: StoredPairing,
+        candidates: [TransportEndpoint],
+        preferredPort: UInt16?,
+        beforeLocalProxyStart: (@MainActor () async -> Bool)?,
+        onLocalProxyStart: (@MainActor (Bool) -> Void)?
+    ) async throws -> TunnelTransportConnection
+    /// Releases the local loopback listener early during a live replacement so
+    /// the replacement transport can rebind the pairing's remembered port.
+    func stopLocalProxy() async
     func disconnect() async
     func requestReconnect() async
     /// Try the pairing's better paths without disturbing the working carrier.
@@ -62,6 +73,18 @@ extension TunnelTransporting {
     ) async throws -> TunnelTransportConnection {
         try await connect(pairing: pairing, candidates: candidates, onLocalProxyStart: nil)
     }
+
+    func connect(
+        pairing: StoredPairing,
+        candidates: [TransportEndpoint],
+        preferredPort: UInt16?,
+        beforeLocalProxyStart: (@MainActor () async -> Bool)? = nil,
+        onLocalProxyStart: (@MainActor (Bool) -> Void)? = nil
+    ) async throws -> TunnelTransportConnection {
+        try await connect(pairing: pairing, candidates: candidates, onLocalProxyStart: onLocalProxyStart)
+    }
+
+    func stopLocalProxy() async {}
 }
 
 protocol TunnelReconnecting: TunnelSessioning, MuxStreamOpening {
@@ -161,10 +184,14 @@ final class SPLTunnelTransport: TunnelTransporting {
     private static let transferQuiet: Duration = .seconds(5)
     private static let transferPendingLimit: Duration = .seconds(30)
 
+    typealias ProxyStarter = @Sendable (LoopbackProxy, UInt16?) async throws -> LoopbackBinding
+
     private let clientInfo: SPLClientInfo
     private let policy: SessionPolicy
     private let onPeerStreamReset: PeerStreamResetObserver?
     private let makeSession: @Sendable (StoredPairing, SPLClientInfo, SessionPolicy) -> any TunnelReconnecting
+    private let startProxy: ProxyStarter
+    private let onFallbackNotice: @Sendable (String) -> Void
 
     private var generation: UInt64 = 0
     private var session: (any TunnelReconnecting)?
@@ -181,17 +208,50 @@ final class SPLTunnelTransport: TunnelTransporting {
         onPeerStreamReset: PeerStreamResetObserver? = nil,
         makeSession: @escaping @Sendable (StoredPairing, SPLClientInfo, SessionPolicy) -> any TunnelReconnecting = {
             TunnelSupervisor(pairing: $0, clientInfo: $1, policy: $2, refusalStore: SPLPairingKeychain.refusalStore)
+        },
+        startProxy: @escaping ProxyStarter = { proxy, preferredPort in
+            try await proxy.start(preferredPort: preferredPort)
+        },
+        onFallbackNotice: @escaping @Sendable (String) -> Void = { reason in
+            Logger.journal.notice("loopback: preferred port fallback reason=\(reason, privacy: .public)")
         }
     ) {
         self.clientInfo = clientInfo
         self.policy = policy
         self.onPeerStreamReset = onPeerStreamReset
         self.makeSession = makeSession
+        self.startProxy = startProxy
+        self.onFallbackNotice = onFallbackNotice
+    }
+
+    static func fallbackReason(for fallback: LoopbackBinding.Fallback) -> String {
+        switch fallback {
+        case .preferredPortInUse:
+            return "port-in-use"
+        case .preferredPortFailed:
+            return "bind-failed"
+        }
     }
 
     func connect(
         pairing: StoredPairing,
         candidates: [TransportEndpoint],
+        onLocalProxyStart: (@MainActor (Bool) -> Void)? = nil
+    ) async throws -> TunnelTransportConnection {
+        try await connect(
+            pairing: pairing,
+            candidates: candidates,
+            preferredPort: nil,
+            beforeLocalProxyStart: nil,
+            onLocalProxyStart: onLocalProxyStart
+        )
+    }
+
+    func connect(
+        pairing: StoredPairing,
+        candidates: [TransportEndpoint],
+        preferredPort: UInt16?,
+        beforeLocalProxyStart: (@MainActor () async -> Bool)? = nil,
         onLocalProxyStart: (@MainActor (Bool) -> Void)? = nil
     ) async throws -> TunnelTransportConnection {
         let capturedGeneration = generation
@@ -208,6 +268,13 @@ final class SPLTunnelTransport: TunnelTransporting {
             throw CancellationError()
         }
         connectionMode = mode
+        if let beforeLocalProxyStart {
+            let shouldProceed = await beforeLocalProxyStart()
+            guard shouldProceed, generation == capturedGeneration, !Task.isCancelled else {
+                await session.disconnect()
+                throw CancellationError()
+            }
+        }
         // A refused stream leaves the carrier up and reaches URLSession as a
         // bare -1005, so the observer is the only thing that can tell an owner
         // afterwards which of the two happened. The proxy is rebuilt on every
@@ -217,14 +284,18 @@ final class SPLTunnelTransport: TunnelTransporting {
         onLocalProxyStart?(true)
         defer { onLocalProxyStart?(false) }
         do {
-            let port = try await proxy.start()
+            let normalizedPreferred = preferredPort.flatMap { $0 == 0 ? nil : $0 }
+            let binding = try await startProxy(proxy, normalizedPreferred)
             guard generation == capturedGeneration, !Task.isCancelled else {
                 await proxy.stop()
                 await session.disconnect()
                 throw CancellationError()
             }
+            if let fallback = binding.fallback {
+                onFallbackNotice(Self.fallbackReason(for: fallback))
+            }
             return TunnelTransportConnection(
-                localPort: Int(port),
+                localPort: Int(binding.port),
                 via: Self.route(for: connectionMode)
             )
         } catch {
@@ -234,6 +305,12 @@ final class SPLTunnelTransport: TunnelTransporting {
             }
             throw error
         }
+    }
+
+    func stopLocalProxy() async {
+        let oldProxy = proxy
+        proxy = nil
+        await oldProxy?.stop()
     }
 
     func disconnect() async {

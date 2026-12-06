@@ -9,10 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- the journal window now keeps dismissed notices and active journal PIN unlocks (until they time out) when you close it, reconnect, or restart the app, unless the window has to use a new local address. they clear when you disconnect this mac, switch journals, or pair again.
 - when your paired journal is on this mac, opening it from the solstone app, including at the end of setup, now opens it inside the app's journal window instead of your browser. older setups that use a saved address on this mac without pairing still open in your browser.
 
 ### Fixed
 
+- opening the journal window directly now shows your journal's confirmed mark in the title without opening settings first.
 - after you sign in to a service or cancel, the browser tab now directs you back to your journal to see the result. it used to say you had signed in even when you cancelled.
 
 - the solstone app on your mac no longer adds existing notes to Obsidian's "so far" count when you switch vaults or pick one after cancelling a duplicate-vault warning. when you turn a vault on, existing notes not on this mac yet or in an unreadable folder also stay uncounted.

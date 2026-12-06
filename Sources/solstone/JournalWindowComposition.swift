@@ -819,6 +819,18 @@ internal final class JournalWindowSession {
         composition.revokeRoute()
     }
 
+    /// Drops any prior pairing's load command when the active persistent WebView
+    /// data store changes within a single render pass so the new WebView cannot
+    /// load a command composed for the retired pairing.
+    func websiteDataStoreDidChange() {
+        if composition.socialJoinHeldCard?.opensInSameMacBrowser == true {
+            return
+        }
+        actionSequence &+= 1
+        activeSocialProbeSequence = nil
+        composition.revokeRoute()
+    }
+
     @discardableResult
     func retry() async -> JournalWindowLoadCommand? {
         if composition.state == .socialJoinHeld {

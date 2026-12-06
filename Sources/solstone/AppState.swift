@@ -6,6 +6,7 @@ import Observation
 import SwiftUI
 import ServiceManagement
 import UserNotifications
+import WebKit
 import os
 import JournalLocalAccess
 import JournalMarkKit
@@ -99,6 +100,7 @@ public final class AppState {
     internal let tunnelLifecycleOwner: TunnelLifecycleOwner
     internal let pairingCoordinator: PairingCoordinator
     internal let credentialStore: PairingCredentialStore?
+    internal let journalWebDataStore: JournalWebDataStoreController?
     internal let setupModel: SetupModel
     #if SOLSTONE_BROWSER_INTAKE_PREVIEW
     @ObservationIgnored private var browserIntakeOwner: BrowserIntakeOwner?
@@ -1918,8 +1920,9 @@ public final class AppState {
         }
     }
 
-    /// A switch that hasn't landed leaves the stored pairing in use, so its mark stays on screen.
-    private func restoreKeptJournalMark() async {
+    /// A pairing left in use after a cold launch, direct re-pair, or non-replacing attempt keeps
+    /// its confirmed mark on screen once re-derived from the stored CA.
+    internal func restoreKeptJournalMark() async {
         guard confirmedMark == nil, isJournalMarkConfirmed else { return }
         await deriveConfirmedMark()
     }
@@ -2023,7 +2026,16 @@ public final class AppState {
             beginOwnerPairingAttempt()
             await pairingCoordinator.submitPairingLink(canonical)
             let resultState = pairingCoordinator.state
-            if resultState == .switchConfirmPending {
+            let keptConfirmedPairing: Bool
+            switch resultState {
+            case .switchConfirmPending, .alreadyConnected:
+                keptConfirmedPairing = true
+            case .failed, .saveFailed:
+                keptConfirmedPairing = !pairingCoordinator.hasOpenInvalidation
+            default:
+                keptConfirmedPairing = false
+            }
+            if keptConfirmedPairing {
                 await restoreKeptJournalMark()
             }
             if setupModel.phase != nil,
@@ -2406,6 +2418,25 @@ public final class AppState {
         currentDurablePairingRevision != nil
     }
 
+    internal func activeJournalWebsiteDataStoreID() -> UUID? {
+        guard !tunnelLifecycleOwner.ordinaryRouteRevoked,
+              let journalWebDataStore,
+              let credentialStore,
+              let pairing = tunnelLifecycleOwner.currentStoredPairing() ?? (try? credentialStore.load()),
+              let identity = tunnelLifecycleOwner.cachedPairingIdentity,
+              identity.instanceID == pairing.instanceID,
+              identity.fingerprint == pairing.fingerprint
+        else { return nil }
+        return journalWebDataStore.storeID(for: pairing, admittedBy: credentialStore)
+    }
+
+    internal func journalWebsiteDataStore(for storeID: UUID?) -> WKWebsiteDataStore {
+        guard let storeID, let journalWebDataStore else {
+            return JournalWindowWebsiteDataStore.sharedNonPersistent
+        }
+        return journalWebDataStore.dataStore(for: storeID)
+    }
+
     internal func resolveHomeBase() async -> ResolvedHomeBase {
         await homeBaseURLResolver.resolve()
     }
@@ -2535,7 +2566,17 @@ public final class AppState {
         self.recoveryCoordinator = recoveryCoordinator
         let splClientInfo = SPLRuntime.clientInfo
         let splKeychainStore = SPLPairingKeychain.store()
-        let splCredentialStore = PairingCredentialStore(store: splKeychainStore)
+        let webOriginStore = JournalWebOriginStore.shared
+        let webDataStoreController = JournalWebDataStoreController(origins: webOriginStore)
+        let splCredentialStore = PairingCredentialStore(
+            store: splKeychainStore,
+            webOriginStore: webOriginStore,
+            onOriginPendingDrain: {
+                Task { @MainActor in
+                    webDataStoreController.scheduleDrainPending()
+                }
+            }
+        )
         let tunnelLifecycleOwner = TunnelLifecycleOwner(
             credentialStore: splCredentialStore,
             clientInfo: splClientInfo,
@@ -2551,6 +2592,7 @@ public final class AppState {
         )
         self.tunnelLifecycleOwner = tunnelLifecycleOwner
         self.credentialStore = splCredentialStore
+        self.journalWebDataStore = webDataStoreController
         self.pairingCoordinator = PairingCoordinator(
             clientInfo: splClientInfo,
             credentialStore: splCredentialStore,
@@ -2864,7 +2906,8 @@ public final class AppState {
         screenFailure: ScreenFailureKind? = nil,
         emptyMicrophoneState: MicrophoneEmptyState? = nil,
         snapshotSafariCaution: Bool = false,
-        snapshotAccessibilityCaution: Bool = false
+        snapshotAccessibilityCaution: Bool = false,
+        journalWebDataStore: JournalWebDataStoreController? = nil
     ) -> AppState {
         snapshotAudioMonitorMode = true
         defer { snapshotAudioMonitorMode = false }
@@ -2892,7 +2935,8 @@ public final class AppState {
             screenPermissionProvider: screenPermissionProvider,
             permissionPollScheduler: permissionPollScheduler,
             logAdapter: logAdapter,
-            captureStartOperation: captureStartOperation
+            captureStartOperation: captureStartOperation,
+            journalWebDataStore: journalWebDataStore
         )
         state.shortcutController.seedSnapshotState(shortcutState)
         if let screenFailure {
@@ -3009,7 +3053,8 @@ public final class AppState {
         screenPermissionProvider: ScreenRecordingPermissionProvider = .live,
         permissionPollScheduler: PermissionPollScheduler = .live(),
         logAdapter: DiagnosticEvidenceLoggingAdapter = .live,
-        captureStartOperation: CaptureCoordinator.StartOperation? = nil
+        captureStartOperation: CaptureCoordinator.StartOperation? = nil,
+        journalWebDataStore providedJournalWebDataStore: JournalWebDataStoreController? = nil
     ) {
         let pauseManager = PauseManager()
         let captureTarget = AppStateBridgeTarget()
@@ -3139,15 +3184,32 @@ public final class AppState {
         // memory-backed store seeded from the pairing this composition holds.
         let snapshotPairingStore: any PairingStoring = pairingStoring
             ?? InMemoryPairingStore(pairing: initialTunnelPairing)
+        let sharedCredentialStore: PairingCredentialStore?
+        if let providedJournalWebDataStore {
+            sharedCredentialStore = providedTunnelLifecycleOwner?.credentialStore ?? PairingCredentialStore(
+                store: snapshotPairingStore,
+                webOriginStore: providedJournalWebDataStore.origins,
+                onOriginPendingDrain: {
+                    Task { @MainActor in
+                        providedJournalWebDataStore.scheduleDrainPending()
+                    }
+                }
+            )
+        } else {
+            sharedCredentialStore = nil
+        }
         let tunnelLifecycleOwner = providedTunnelLifecycleOwner ?? TunnelLifecycleOwner.dormantForSnapshot(
             keychainStore: snapshotPairingStore,
+            credentialStore: sharedCredentialStore,
             loadPairing: tunnelPairingLoad
         )
         self.tunnelLifecycleOwner = tunnelLifecycleOwner
-        self.credentialStore = nil
+        self.credentialStore = sharedCredentialStore
+        self.journalWebDataStore = providedJournalWebDataStore
         self.pairingCoordinator = PairingCoordinator(
             pair: pairingOperation,
             keychainStore: snapshotPairingStore,
+            credentialStore: sharedCredentialStore,
             loadPairing: pairingLoad ?? { nil },
             savePairing: pairingSave ?? { _ in },
             reactivate: { [fingerprintTarget] in
@@ -3402,6 +3464,7 @@ public final class AppState {
             self?.importSource?.networkPathChanged()
         }
         tunnelLifecycleOwner.start()
+        journalWebDataStore?.scheduleDrainPending()
         Task { await pairingCoordinator.recoverDurableInvalidation() }
         startTunnelLifecycleObservation()
     }

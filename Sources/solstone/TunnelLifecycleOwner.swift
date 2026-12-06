@@ -501,11 +501,13 @@ final class TunnelLifecycleOwner {
     /// credential state lives in memory, seeded from the supplied pairing.
     static func dormantForSnapshot(
         keychainStore: (any PairingStoring)? = nil,
+        credentialStore: PairingCredentialStore? = nil,
         loadPairing: @escaping @Sendable () throws -> StoredPairing? = { nil }
     ) -> TunnelLifecycleOwner {
         let store = keychainStore ?? InMemoryPairingStore(pairing: (try? loadPairing()) ?? nil)
         return TunnelLifecycleOwner(
             keychainStore: store,
+            credentialStore: credentialStore,
             loadPairing: loadPairing,
             pathMonitoringSource: NoopPathMonitoringSource()
         )
@@ -711,7 +713,13 @@ final class TunnelLifecycleOwner {
         }
         defer { budgetTimer.cancel() }
         do {
-            let connection = try await controlTransport.connect(pairing: pairing, candidates: endpoints, onLocalProxyStart: nil)
+            let connection = try await controlTransport.connect(
+                pairing: pairing,
+                candidates: endpoints,
+                preferredPort: nil,
+                beforeLocalProxyStart: nil,
+                onLocalProxyStart: nil
+            )
             let outcome = await JournalSelfRetirement().retire(pairing: pairing, localPort: connection.localPort)
             await controlTransport.disconnect()
             return outcome == .retired
@@ -1036,9 +1044,11 @@ final class TunnelLifecycleOwner {
         transportAttemptID &+= 1
         let attempt = transportAttemptID
         let (pGen, aGen) = credentialStore.currentGenerations()
+        let preferredPort = credentialStore.preferredWebOriginPort(for: pairing, expectedGeneration: pGen)
         let candidate = makeTransport()
         observeUnknownJournalSightings(of: candidate)
         let wait = CandidateConnectionWait()
+        let releasedBox = ReleasedTransportBox()
         let connection: TunnelTransportConnection
         // A speculative replacement does not own the installed transport's
         // observer. Keep that observer alive if the candidate fails.
@@ -1054,12 +1064,37 @@ final class TunnelLifecycleOwner {
             await self.handleUnexpectedAttemptStreamCompletion(forIncarnation: nil, forAttempt: attempt)
         }
         defer { candidateAttemptObservation.cancel() }
+        // Only release the installed transport's loopback listener once the
+        // candidate carrier has connected, so a failed dial leaves the current
+        // route untouched while a successful swap rebinds the same loopback port.
+        let beforeLocalProxyStart: (@MainActor () async -> Bool)?
+        if preferredPort != nil {
+            beforeLocalProxyStart = { @MainActor @Sendable [weak self, releasedBox] in
+                guard let self,
+                      self.operationIsCurrent(pairing: pGen, access: aGen, attempt: attempt),
+                      !self.rejectedAttemptIDs.contains(attempt),
+                      ContinuousClock.now < deadline else {
+                    return false
+                }
+                if let installed = self.transport {
+                    releasedBox.transport = installed
+                    await installed.stopLocalProxy()
+                }
+                return self.operationIsCurrent(pairing: pGen, access: aGen, attempt: attempt)
+                    && !self.rejectedAttemptIDs.contains(attempt)
+                    && ContinuousClock.now < deadline
+            }
+        } else {
+            beforeLocalProxyStart = nil
+        }
         do {
             connection = try await wait.connect(
                 candidate,
                 pairing: pairing,
                 candidates: candidates,
+                preferredPort: preferredPort,
                 deadline: deadline,
+                beforeLocalProxyStart: beforeLocalProxyStart,
                 onLocalProxyStart: { [weak self] starting in
                     if starting {
                         self?.beginProxyStart(attempt: attempt)
@@ -1072,6 +1107,14 @@ final class TunnelLifecycleOwner {
             candidateAttemptObservation.cancel()
             // Teardown can itself stall; it must not extend the dial deadline.
             Task { await candidate.disconnect() }
+            if let released = releasedBox.transport {
+                recoverReleasedInstalledProxy(
+                    released,
+                    expectedAttempt: attempt,
+                    pairingGeneration: pGen,
+                    accessGeneration: aGen
+                )
+            }
             splOwnerLog.error("replacement connect failed: \(String(describing: type(of: error)), privacy: .public)")
             return
         }
@@ -1080,10 +1123,61 @@ final class TunnelLifecycleOwner {
               ContinuousClock.now < deadline else {
             candidateAttemptObservation.cancel()
             await candidate.disconnect()
+            if let released = releasedBox.transport {
+                recoverReleasedInstalledProxy(
+                    released,
+                    expectedAttempt: attempt,
+                    pairingGeneration: pGen,
+                    accessGeneration: aGen
+                )
+            }
             return
         }
         candidateAttemptObservation.cancel()
         install(candidate, connection: connection, pairing: pairing, pairingGeneration: pGen, attemptID: attempt, burstID: burstID)
+    }
+
+    private func recoverReleasedInstalledProxy(
+        _ released: any TunnelTransporting,
+        expectedAttempt: UInt64,
+        pairingGeneration: UInt64,
+        accessGeneration: UInt64
+    ) {
+        guard self.transport === released else { return }
+        Task { @MainActor [weak self] in
+            guard let self, self.transport === released else { return }
+            if self.operationIsCurrent(pairing: pairingGeneration, access: accessGeneration, attempt: expectedAttempt) {
+                await self.disconnectCurrentTransport()
+                guard self.running, !Task.isCancelled,
+                      self.operationIsCurrent(pairing: pairingGeneration, access: accessGeneration, attempt: expectedAttempt) else {
+                    return
+                }
+                self.state = .disconnected
+                await self.reevaluatePairing()
+            } else {
+                // Another attempt owns `transportAttemptID`; retire only the
+                // proxy-less transport without cancelling the newer attempt.
+#if SOLSTONE_BROWSER_INTAKE_PREVIEW
+                self.browserIntakeRouteState.update(nil)
+                self.browserInstalledIdentity = nil
+#endif
+                self.journalVersion.disconnected()
+                self.transport = nil
+                self.establishedLoopbackPort = nil
+                self.installedPairing = nil
+                self.installedRelayEligible = false
+                self.stateObservationTask?.cancel()
+                self.stateObservationTask = nil
+                self.modeObservationTask?.cancel()
+                self.modeObservationTask = nil
+                self.stopProbe()
+                if case .connected = self.state {
+                    self.state = .disconnected
+                }
+                self.updateConnectionVerdict()
+                await released.disconnect()
+            }
+        }
     }
 
     private func install(
@@ -1104,6 +1198,9 @@ final class TunnelLifecycleOwner {
                 Task { await candidate.disconnect() }
                 return
             }
+        }
+        if let boundPort = UInt16(exactly: connection.localPort), boundPort != 0 {
+            _ = credentialStore.recordWebOriginPort(boundPort, for: pairing, expectedGeneration: pairingGeneration)
         }
         let oldTransport = transport
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
@@ -1324,10 +1421,15 @@ final class TunnelLifecycleOwner {
         var loopbackAttempt = 0
         while operationIsCurrent(pairing: pGen, access: aGen, attempt: attemptID), !rejectedAttemptIDs.contains(attemptID) {
             do {
+                let preferredPort = loopbackAttempt == 0
+                    ? credentialStore.preferredWebOriginPort(for: pairing, expectedGeneration: pGen)
+                    : nil
                 let connectTask = Task<TunnelTransportConnection, any Error> { @MainActor in
                     try await candidate.connect(
                         pairing: pairing,
                         candidates: candidates,
+                        preferredPort: preferredPort,
+                        beforeLocalProxyStart: nil,
                         onLocalProxyStart: { [weak self] starting in
                             if starting {
                                 self?.beginProxyStart(attempt: attemptID)
@@ -2509,10 +2611,15 @@ private extension Duration {
     }
 }
 
+@MainActor
+private final class ReleasedTransportBox {
+    var transport: (any TunnelTransporting)?
+}
+
 // A cancelled network operation may finish after its caller's deadline. The
 // continuation has one winner; the late candidate is always disconnected.
 @MainActor
-private final class CandidateConnectionWait {
+internal final class CandidateConnectionWait {
     private var continuation: CheckedContinuation<TunnelTransportConnection, any Error>?
     private var completed = false
     private var timer: Task<Void, Never>?
@@ -2522,7 +2629,9 @@ private final class CandidateConnectionWait {
         _ candidate: any TunnelTransporting,
         pairing: StoredPairing,
         candidates: [TransportEndpoint],
+        preferredPort: UInt16? = nil,
         deadline: ContinuousClock.Instant,
+        beforeLocalProxyStart: (@MainActor () async -> Bool)? = nil,
         onLocalProxyStart: (@MainActor (Bool) -> Void)? = nil
     ) async throws -> TunnelTransportConnection {
         try await withTaskCancellationHandler {
@@ -2538,6 +2647,8 @@ private final class CandidateConnectionWait {
                         let connection = try await candidate.connect(
                             pairing: pairing,
                             candidates: candidates,
+                            preferredPort: preferredPort,
+                            beforeLocalProxyStart: beforeLocalProxyStart,
                             onLocalProxyStart: onLocalProxyStart
                         )
                         guard !self.completed, ContinuousClock.now < deadline else {

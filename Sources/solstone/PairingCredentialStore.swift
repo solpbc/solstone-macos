@@ -53,6 +53,8 @@ final class InMemoryPairingStore: PairingStoring, @unchecked Sendable {
 public final class PairingCredentialStore: @unchecked Sendable {
     private let lock = NSRecursiveLock()
     private let store: any PairingStoring
+    private let webOriginStore: JournalWebOriginStore?
+    private let onOriginPendingDrain: (@Sendable () -> Void)?
     private var storedPairingGeneration: UInt64 = 1
     private var storedAccessGeneration: UInt64 = 1
     private var cachedPairing: StoredPairing?
@@ -98,6 +100,30 @@ public final class PairingCredentialStore: @unchecked Sendable {
 
     public init(store: any PairingStoring) {
         self.store = store
+        self.webOriginStore = nil
+        self.onOriginPendingDrain = nil
+    }
+
+    internal init(
+        store: any PairingStoring,
+        webOriginStore: JournalWebOriginStore?,
+        onOriginPendingDrain: (@Sendable () -> Void)? = nil
+    ) {
+        self.store = store
+        self.webOriginStore = webOriginStore
+        self.onOriginPendingDrain = onOriginPendingDrain
+    }
+
+    /// Defers any pending WebView-origin drain notification until the outermost
+    /// entry point has released `lock`, `browserMutationLock`, and `browserIdentityLock`.
+    private func withPendingOriginDrain<T>(_ body: (inout Bool) throws -> T) rethrows -> T {
+        var shouldDrain = false
+        defer {
+            if shouldDrain {
+                onOriginPendingDrain?()
+            }
+        }
+        return try body(&shouldDrain)
     }
 
     public var pairingGeneration: UInt64 { lock.withLock { storedPairingGeneration } }
@@ -158,21 +184,24 @@ public final class PairingCredentialStore: @unchecked Sendable {
         expected: CarriedPairingRecord,
         whilePairing expectedPairing: PairingCredentialRevision
     ) throws {
-        #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        browserIdentityLock.lock()
-        defer { browserIdentityLock.unlock() }
-        #endif
-        lock.lock()
-        defer { lock.unlock() }
-        guard let pairing = try load(), PairingCredentialRevision(from: pairing) == expectedPairing else {
-            throw PairingCredentialStoreError.staleGeneration
+        try withPendingOriginDrain { shouldDrain in
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserIdentityLock.lock()
+            defer { browserIdentityLock.unlock() }
+            #endif
+            lock.lock()
+            defer { lock.unlock() }
+            guard let pairing = try loadLocked(shouldDrain: &shouldDrain),
+                  PairingCredentialRevision(from: pairing) == expectedPairing else {
+                throw PairingCredentialStoreError.staleGeneration
+            }
+            let durableRecord = try store.loadCarriedPairingRecord()
+            let projectedDurable = project(durableRecord, pairing: pairing)
+            migrationRecordCache = projectedDurable
+            guard projectedDurable == expected else { throw PairingCredentialStoreError.staleGeneration }
+            try store.saveCarriedPairingRecord(record)
+            migrationRecordCache = project(record, pairing: pairing)
         }
-        let durableRecord = try store.loadCarriedPairingRecord()
-        let projectedDurable = project(durableRecord, pairing: pairing)
-        migrationRecordCache = projectedDurable
-        guard projectedDurable == expected else { throw PairingCredentialStoreError.staleGeneration }
-        try store.saveCarriedPairingRecord(record)
-        migrationRecordCache = project(record, pairing: pairing)
     }
 
     /// Ordinary traffic is admitted only for a stored credential with no durable
@@ -185,46 +214,123 @@ public final class PairingCredentialStore: @unchecked Sendable {
     }
 
     func ordinarySyncRevision(for identity: TunnelPairingIdentity?) -> String? {
-        #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        browserIdentityLock.lock()
-        defer { browserIdentityLock.unlock() }
-        #endif
-        lock.lock()
-        defer { lock.unlock() }
-        guard let identity, let pairing = try? load(),
-              pairing.instanceID == identity.instanceID,
-              pairing.fingerprint == identity.fingerprint,
-              admission(for: pairing) == .ready else { return nil }
-        return PairingCredentialRevision(from: pairing).revision
+        withPendingOriginDrain { shouldDrain in
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserIdentityLock.lock()
+            defer { browserIdentityLock.unlock() }
+            #endif
+            lock.lock()
+            defer { lock.unlock() }
+            guard let identity, let pairing = try? loadLocked(shouldDrain: &shouldDrain),
+                  pairing.instanceID == identity.instanceID,
+                  pairing.fingerprint == identity.fingerprint,
+                  admission(for: pairing) == .ready else { return nil }
+            return PairingCredentialRevision(from: pairing).revision
+        }
     }
 
     func ordinarySyncIsCurrent(_ context: JournalUploadContext) -> Bool {
-        #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        browserIdentityLock.lock()
-        defer { browserIdentityLock.unlock() }
-        #endif
-        lock.lock()
-        defer { lock.unlock() }
-        guard let expectedRevision = context.credentialRevision,
-              let pairing = try? load(),
-              pairing.instanceID == context.pairing.instanceID,
-              pairing.fingerprint == context.pairing.fingerprint,
-              PairingCredentialRevision(from: pairing).revision == expectedRevision,
-              admission(for: pairing) == .ready else { return false }
-        return true
+        withPendingOriginDrain { shouldDrain in
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserIdentityLock.lock()
+            defer { browserIdentityLock.unlock() }
+            #endif
+            lock.lock()
+            defer { lock.unlock() }
+            guard let expectedRevision = context.credentialRevision,
+                  let pairing = try? loadLocked(shouldDrain: &shouldDrain),
+                  pairing.instanceID == context.pairing.instanceID,
+                  pairing.fingerprint == context.pairing.fingerprint,
+                  PairingCredentialRevision(from: pairing).revision == expectedRevision,
+                  admission(for: pairing) == .ready else { return false }
+            return true
+        }
     }
 
     func markAnswerIsCurrent(_ expectedRevision: PairingCredentialRevision) -> Bool {
-        #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        browserIdentityLock.lock()
-        defer { browserIdentityLock.unlock() }
-        #endif
-        lock.lock()
-        defer { lock.unlock() }
-        guard let pairing = try? load(),
-              PairingCredentialRevision(from: pairing) == expectedRevision,
-              admission(for: pairing) == .ready else { return false }
-        return true
+        withPendingOriginDrain { shouldDrain in
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserIdentityLock.lock()
+            defer { browserIdentityLock.unlock() }
+            #endif
+            lock.lock()
+            defer { lock.unlock() }
+            guard let pairing = try? loadLocked(shouldDrain: &shouldDrain),
+                  PairingCredentialRevision(from: pairing) == expectedRevision,
+                  admission(for: pairing) == .ready else { return false }
+            return true
+        }
+    }
+
+    /// Reads the remembered loopback port for `pairing` only while it remains
+    /// the stored, ready credential at `expectedGeneration`.
+    func preferredWebOriginPort(for pairing: StoredPairing, expectedGeneration: UInt64) -> UInt16? {
+        guard let webOriginStore else { return nil }
+        return withPendingOriginDrain { shouldDrain in
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserIdentityLock.lock()
+            defer { browserIdentityLock.unlock() }
+            #endif
+            lock.lock()
+            defer { lock.unlock() }
+            guard let current = try? loadLocked(shouldDrain: &shouldDrain),
+                  storedPairingGeneration == expectedGeneration,
+                  PairingCredentialRevision(from: current) == PairingCredentialRevision(from: pairing),
+                  admission(for: current) == .ready else {
+                return nil
+            }
+            return webOriginStore.preferredPort(for: current)
+        }
+    }
+
+    /// Atomically persists a bound non-zero loopback port under the credential
+    /// lock so a late connect racing unpair, switch, or invalidation cannot
+    /// resurrect a retired origin record.
+    @discardableResult
+    func recordWebOriginPort(_ port: UInt16, for pairing: StoredPairing, expectedGeneration: UInt64) -> Bool {
+        guard port != 0, let webOriginStore else { return false }
+        return withPendingOriginDrain { shouldDrain in
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserIdentityLock.lock()
+            defer { browserIdentityLock.unlock() }
+            #endif
+            lock.lock()
+            defer { lock.unlock() }
+            guard let current = try? loadLocked(shouldDrain: &shouldDrain),
+                  storedPairingGeneration == expectedGeneration,
+                  PairingCredentialRevision(from: current) == PairingCredentialRevision(from: pairing),
+                  admission(for: current) == .ready else {
+                return false
+            }
+            if webOriginStore.recordPort(port, for: current) != nil {
+                shouldDrain = true
+            }
+            return true
+        }
+    }
+
+    /// Atomically returns or allocates the persistent WebView data-store UUID
+    /// for `pairing` only while it remains the stored, ready credential.
+    func webOriginDataStoreID(for pairing: StoredPairing) -> UUID? {
+        guard let webOriginStore else { return nil }
+        return withPendingOriginDrain { shouldDrain in
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserIdentityLock.lock()
+            defer { browserIdentityLock.unlock() }
+            #endif
+            lock.lock()
+            defer { lock.unlock() }
+            guard let current = try? loadLocked(shouldDrain: &shouldDrain),
+                  PairingCredentialRevision(from: current) == PairingCredentialRevision(from: pairing),
+                  admission(for: current) == .ready else {
+                return nil
+            }
+            let allocation = webOriginStore.dataStoreID(for: current)
+            if allocation.replaced != nil {
+                shouldDrain = true
+            }
+            return allocation.id
+        }
     }
 
     /// Linearizes a synchronous custody write/removal against durable invalidation.
@@ -233,19 +339,21 @@ public final class PairingCredentialStore: @unchecked Sendable {
         _ context: JournalUploadContext,
         operation: () throws -> T
     ) throws -> T? {
-        #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        browserIdentityLock.lock()
-        defer { browserIdentityLock.unlock() }
-        #endif
-        lock.lock()
-        defer { lock.unlock() }
-        guard let expectedRevision = context.credentialRevision,
-              let pairing = try? load(),
-              pairing.instanceID == context.pairing.instanceID,
-              pairing.fingerprint == context.pairing.fingerprint,
-              PairingCredentialRevision(from: pairing).revision == expectedRevision,
-              admission(for: pairing) == .ready else { return nil }
-        return try operation()
+        try withPendingOriginDrain { shouldDrain in
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserIdentityLock.lock()
+            defer { browserIdentityLock.unlock() }
+            #endif
+            lock.lock()
+            defer { lock.unlock() }
+            guard let expectedRevision = context.credentialRevision,
+                  let pairing = try? loadLocked(shouldDrain: &shouldDrain),
+                  pairing.instanceID == context.pairing.instanceID,
+                  pairing.fingerprint == context.pairing.fingerprint,
+                  PairingCredentialRevision(from: pairing).revision == expectedRevision,
+                  admission(for: pairing) == .ready else { return nil }
+            return try operation()
+        }
     }
 
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
@@ -270,53 +378,65 @@ public final class PairingCredentialStore: @unchecked Sendable {
 #endif
 
     func owns(_ fingerprint: PairingCredentialRevision, operationID: String) -> Bool {
-        #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        browserIdentityLock.lock()
-        defer { browserIdentityLock.unlock() }
-        #endif
-        lock.lock()
-        defer { lock.unlock() }
-        guard let pairing = try? load(), let record = try? carriedPairingRecord() else { return false }
-        let current = PairingCredentialRevision(from: pairing)
-        guard current == fingerprint else { return false }
-        guard let invalidation = record.invalidation else { return false }
-        return invalidation.operationID == operationID
-            && invalidation.fingerprint == fingerprint.fingerprint
-            && invalidation.revision == fingerprint.revision
+        withPendingOriginDrain { shouldDrain in
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserIdentityLock.lock()
+            defer { browserIdentityLock.unlock() }
+            #endif
+            lock.lock()
+            defer { lock.unlock() }
+            guard let pairing = try? loadLocked(shouldDrain: &shouldDrain),
+                  let record = try? carriedPairingRecord() else { return false }
+            let current = PairingCredentialRevision(from: pairing)
+            guard current == fingerprint else { return false }
+            guard let invalidation = record.invalidation else { return false }
+            return invalidation.operationID == operationID
+                && invalidation.fingerprint == fingerprint.fingerprint
+                && invalidation.revision == fingerprint.revision
+        }
     }
 
     func beginInvalidation(for pairing: StoredPairing, operationID: String = UUID().uuidString) throws -> CarriedPairingInvalidation {
-        #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        browserIdentityLock.lock()
-        defer { browserIdentityLock.unlock() }
-        #endif
-        lock.lock()
-        defer { lock.unlock() }
-        let identity = PairingCredentialRevision(from: pairing)
-        guard let current = try load(), PairingCredentialRevision(from: current) == identity else {
-            throw PairingCredentialStoreError.staleGeneration
-        }
-        var record = try carriedPairingRecord()
-        if let existing = record.invalidation {
-            guard existing.fingerprint == identity.fingerprint,
-                  existing.revision == identity.revision,
-                  existing.journalIdentity == journalMarkConfirmationIdentity(for: pairing) else {
+        try withPendingOriginDrain { shouldDrain in
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserIdentityLock.lock()
+            defer { browserIdentityLock.unlock() }
+            #endif
+            lock.lock()
+            defer { lock.unlock() }
+            let identity = PairingCredentialRevision(from: pairing)
+            guard let current = try loadLocked(shouldDrain: &shouldDrain),
+                  PairingCredentialRevision(from: current) == identity else {
                 throw PairingCredentialStoreError.staleGeneration
             }
-            return existing
+            var record = try carriedPairingRecord()
+            if let existing = record.invalidation {
+                guard existing.fingerprint == identity.fingerprint,
+                      existing.revision == identity.revision,
+                      existing.journalIdentity == journalMarkConfirmationIdentity(for: pairing) else {
+                    throw PairingCredentialStoreError.staleGeneration
+                }
+                if webOriginStore?.forget() != nil {
+                    shouldDrain = true
+                }
+                return existing
+            }
+            let invalidation = CarriedPairingInvalidation(
+                operationID: operationID,
+                fingerprint: identity.fingerprint,
+                journalIdentity: journalMarkConfirmationIdentity(for: pairing),
+                revision: identity.revision,
+                remoteRetirementAttempted: false,
+                remoteRetirementConfirmed: false,
+                credentialCleanupPending: true
+            )
+            record.invalidation = invalidation
+            try saveCarriedPairingRecord(record)
+            if webOriginStore?.forget() != nil {
+                shouldDrain = true
+            }
+            return invalidation
         }
-        let invalidation = CarriedPairingInvalidation(
-            operationID: operationID,
-            fingerprint: identity.fingerprint,
-            journalIdentity: journalMarkConfirmationIdentity(for: pairing),
-            revision: identity.revision,
-            remoteRetirementAttempted: false,
-            remoteRetirementConfirmed: false,
-            credentialCleanupPending: true
-        )
-        record.invalidation = invalidation
-        try saveCarriedPairingRecord(record)
-        return invalidation
     }
 
     func updateInvalidation(_ invalidation: CarriedPairingInvalidation) throws {
@@ -337,25 +457,27 @@ public final class PairingCredentialStore: @unchecked Sendable {
         _ invalidation: CarriedPairingInvalidation,
         whilePairing pairing: StoredPairing
     ) throws {
-        #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        browserIdentityLock.lock()
-        defer { browserIdentityLock.unlock() }
-        #endif
-        lock.lock()
-        defer { lock.unlock() }
-        guard let current = try load(),
-              PairingCredentialRevision(from: current) == PairingCredentialRevision(from: pairing) else {
-            throw PairingCredentialStoreError.staleGeneration
+        try withPendingOriginDrain { shouldDrain in
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserIdentityLock.lock()
+            defer { browserIdentityLock.unlock() }
+            #endif
+            lock.lock()
+            defer { lock.unlock() }
+            guard let current = try loadLocked(shouldDrain: &shouldDrain),
+                  PairingCredentialRevision(from: current) == PairingCredentialRevision(from: pairing) else {
+                throw PairingCredentialStoreError.staleGeneration
+            }
+            var record = try carriedPairingRecord()
+            guard record.invalidation?.operationID == invalidation.operationID,
+                  record.invalidation?.fingerprint == invalidation.fingerprint,
+                  record.invalidation?.revision == invalidation.revision,
+                  record.invalidation?.journalIdentity == invalidation.journalIdentity else {
+                throw PairingCredentialStoreError.staleGeneration
+            }
+            record.invalidation = invalidation
+            try saveCarriedPairingRecord(record)
         }
-        var record = try carriedPairingRecord()
-        guard record.invalidation?.operationID == invalidation.operationID,
-              record.invalidation?.fingerprint == invalidation.fingerprint,
-              record.invalidation?.revision == invalidation.revision,
-              record.invalidation?.journalIdentity == invalidation.journalIdentity else {
-            throw PairingCredentialStoreError.staleGeneration
-        }
-        record.invalidation = invalidation
-        try saveCarriedPairingRecord(record)
     }
 
     func clearInvalidation(
@@ -364,36 +486,44 @@ public final class PairingCredentialStore: @unchecked Sendable {
         revision: String,
         expectedCurrentPairing: PairingCredentialRevision?
     ) throws {
-        #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        browserIdentityLock.lock()
-        defer { browserIdentityLock.unlock() }
-        #endif
-        lock.lock()
-        defer { lock.unlock() }
-        let current = try load()
-        let currentRevision = current.map { PairingCredentialRevision(from: $0) }
-        guard currentRevision == expectedCurrentPairing else {
-            throw PairingCredentialStoreError.staleGeneration
+        try withPendingOriginDrain { shouldDrain in
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserIdentityLock.lock()
+            defer { browserIdentityLock.unlock() }
+            #endif
+            lock.lock()
+            defer { lock.unlock() }
+            let current = try loadLocked(shouldDrain: &shouldDrain)
+            let currentRevision = current.map { PairingCredentialRevision(from: $0) }
+            guard currentRevision == expectedCurrentPairing else {
+                throw PairingCredentialStoreError.staleGeneration
+            }
+            var record = try carriedPairingRecord()
+            guard record.invalidation?.operationID == operationID,
+                  record.invalidation?.fingerprint == fingerprint,
+                  record.invalidation?.revision == revision else {
+                throw PairingCredentialStoreError.staleGeneration
+            }
+            record.invalidation = nil
+            if record.decision?.credentialFingerprint == fingerprint,
+               record.decision?.credentialRevision == revision {
+                record.decision = nil
+            }
+            try saveCarriedPairingRecord(record)
         }
-        var record = try carriedPairingRecord()
-        guard record.invalidation?.operationID == operationID,
-              record.invalidation?.fingerprint == fingerprint,
-              record.invalidation?.revision == revision else {
-            throw PairingCredentialStoreError.staleGeneration
-        }
-        record.invalidation = nil
-        if record.decision?.credentialFingerprint == fingerprint,
-           record.decision?.credentialRevision == revision {
-            record.decision = nil
-        }
-        try saveCarriedPairingRecord(record)
     }
 
     public func load() throws -> StoredPairing? {
-        #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        browserIdentityLock.lock()
-        defer { browserIdentityLock.unlock() }
-        #endif
+        try withPendingOriginDrain { shouldDrain in
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserIdentityLock.lock()
+            defer { browserIdentityLock.unlock() }
+            #endif
+            return try loadLocked(shouldDrain: &shouldDrain)
+        }
+    }
+
+    private func loadLocked(shouldDrain: inout Bool) throws -> StoredPairing? {
         lock.lock()
         let loaded: StoredPairing?
         let durableMigrationRecord: CarriedPairingRecord
@@ -416,7 +546,8 @@ public final class PairingCredentialStore: @unchecked Sendable {
         cachedPairing = loaded
         // Refresh the device record with the credential so callers never
         // evaluate admission for the returned pairing against a stale cache.
-        migrationRecordCache = project(durableMigrationRecord, pairing: loaded)
+        let projected = project(durableMigrationRecord, pairing: loaded)
+        migrationRecordCache = projected
         let identity = loaded.map { Self.identityToken(for: $0) }
         if identity.map({ Data($0.utf8) }) != lastIdentityToken.map({ Data($0.utf8) }) {
             lastIdentityToken = identity
@@ -424,6 +555,15 @@ public final class PairingCredentialStore: @unchecked Sendable {
             storedAccessGeneration &+= 1
         } else if loaded != previous {
             storedAccessGeneration &+= 1
+        }
+        if let webOriginStore {
+            if let loaded, projected.invalidation == nil {
+                if webOriginStore.reconcile(activePairingKey: JournalWebOriginStore.pairingKey(for: loaded)) != nil {
+                    shouldDrain = true
+                }
+            } else if webOriginStore.forget() != nil {
+                shouldDrain = true
+            }
         }
         #if SOLSTONE_BROWSER_INTAKE_PREVIEW
         browserCredentialReadable = true
@@ -437,9 +577,21 @@ public final class PairingCredentialStore: @unchecked Sendable {
     }
 
     public func save(_ pairing: StoredPairing, expectedGeneration: UInt64? = nil) throws {
+        try withPendingOriginDrain { shouldDrain in
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserIdentityLock.lock()
+            defer { browserIdentityLock.unlock() }
+            #endif
+            try saveLocked(pairing, expectedGeneration: expectedGeneration, shouldDrain: &shouldDrain)
+        }
+    }
+
+    private func saveLocked(
+        _ pairing: StoredPairing,
+        expectedGeneration: UInt64? = nil,
+        shouldDrain: inout Bool
+    ) throws {
         #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        browserIdentityLock.lock()
-        defer { browserIdentityLock.unlock() }
         browserMutationLock?.lock()
         defer { browserMutationLock?.unlock() }
         #endif
@@ -493,6 +645,9 @@ public final class PairingCredentialStore: @unchecked Sendable {
         lastIdentityToken = token
         storedPairingGeneration &+= 1
         storedAccessGeneration &+= 1
+        if webOriginStore?.forget() != nil {
+            shouldDrain = true
+        }
         #if SOLSTONE_BROWSER_INTAKE_PREVIEW
         browserCredentialReadable = true
         let afterHook = afterIdentityMutation
@@ -513,105 +668,130 @@ public final class PairingCredentialStore: @unchecked Sendable {
     }
 
     private func saveFreshPair(_ pairing: StoredPairing, expectingAbsentGeneration: UInt64?) throws {
-        #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        browserIdentityLock.lock()
-        defer { browserIdentityLock.unlock() }
-        #endif
-        lock.lock()
-        defer { lock.unlock() }
-        if let expected = expectingAbsentGeneration {
-            guard try load() == nil, storedPairingGeneration == expected,
-                  try carriedPairingRecord().invalidation == nil else {
-                throw PairingCredentialStoreError.staleGeneration
+        try withPendingOriginDrain { shouldDrain in
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserIdentityLock.lock()
+            defer { browserIdentityLock.unlock() }
+            #endif
+            lock.lock()
+            defer { lock.unlock() }
+            if let expected = expectingAbsentGeneration {
+                guard try loadLocked(shouldDrain: &shouldDrain) == nil,
+                      storedPairingGeneration == expected,
+                      try carriedPairingRecord().invalidation == nil else {
+                    throw PairingCredentialStoreError.staleGeneration
+                }
             }
-        }
-        var rawRecord = try store.loadCarriedPairingRecord()
-        rawRecord.freshPairIntent = PairingCredentialRevision(from: pairing)
-        try store.saveCarriedPairingRecord(rawRecord)
-        do {
-            try save(pairing, expectedGeneration: expectingAbsentGeneration)
-        } catch {
-            migrationRecordCache = nil
-            throw error
+            var rawRecord = try store.loadCarriedPairingRecord()
+            rawRecord.freshPairIntent = PairingCredentialRevision(from: pairing)
+            try store.saveCarriedPairingRecord(rawRecord)
+            do {
+                try saveLocked(pairing, expectedGeneration: expectingAbsentGeneration, shouldDrain: &shouldDrain)
+            } catch {
+                migrationRecordCache = nil
+                throw error
+            }
         }
     }
 
     func saveFreshPair(_ pairing: StoredPairing, after invalidation: CarriedPairingInvalidation) throws {
-        #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        browserIdentityLock.lock()
-        defer { browserIdentityLock.unlock() }
-        #endif
-        lock.lock()
-        defer { lock.unlock() }
-        guard let current = try load(),
-              PairingCredentialRevision(from: current).fingerprint == invalidation.fingerprint,
-              PairingCredentialRevision(from: current).revision == invalidation.revision,
-              let record = try? carriedPairingRecord(),
-              record.invalidation?.operationID == invalidation.operationID,
-              record.invalidation?.fingerprint == invalidation.fingerprint,
-              record.invalidation?.revision == invalidation.revision,
-              record.invalidation?.journalIdentity == invalidation.journalIdentity,
-              record.invalidation?.remoteRetirementAttempted == true else {
-            throw PairingCredentialStoreError.staleGeneration
-        }
-        var rawRecord = try store.loadCarriedPairingRecord()
-        rawRecord.freshPairIntent = PairingCredentialRevision(from: pairing)
-        try store.saveCarriedPairingRecord(rawRecord)
-        do {
-            try save(pairing)
-        } catch {
-            migrationRecordCache = nil
-            throw error
+        try withPendingOriginDrain { shouldDrain in
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserIdentityLock.lock()
+            defer { browserIdentityLock.unlock() }
+            #endif
+            lock.lock()
+            defer { lock.unlock() }
+            guard let current = try loadLocked(shouldDrain: &shouldDrain),
+                  PairingCredentialRevision(from: current).fingerprint == invalidation.fingerprint,
+                  PairingCredentialRevision(from: current).revision == invalidation.revision,
+                  let record = try? carriedPairingRecord(),
+                  record.invalidation?.operationID == invalidation.operationID,
+                  record.invalidation?.fingerprint == invalidation.fingerprint,
+                  record.invalidation?.revision == invalidation.revision,
+                  record.invalidation?.journalIdentity == invalidation.journalIdentity,
+                  record.invalidation?.remoteRetirementAttempted == true else {
+                throw PairingCredentialStoreError.staleGeneration
+            }
+            var rawRecord = try store.loadCarriedPairingRecord()
+            rawRecord.freshPairIntent = PairingCredentialRevision(from: pairing)
+            try store.saveCarriedPairingRecord(rawRecord)
+            do {
+                try saveLocked(pairing, shouldDrain: &shouldDrain)
+            } catch {
+                migrationRecordCache = nil
+                throw error
+            }
         }
     }
 
     func save(_ pairing: StoredPairing, after invalidation: CarriedPairingInvalidation) throws {
-        #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        browserIdentityLock.lock()
-        defer { browserIdentityLock.unlock() }
-        #endif
-        lock.lock()
-        defer { lock.unlock() }
-        guard let current = try load(),
-              PairingCredentialRevision(from: current).fingerprint == invalidation.fingerprint,
-              PairingCredentialRevision(from: current).revision == invalidation.revision,
-              let record = try? carriedPairingRecord(),
-              record.invalidation?.operationID == invalidation.operationID,
-              record.invalidation?.fingerprint == invalidation.fingerprint,
-              record.invalidation?.revision == invalidation.revision,
-              record.invalidation?.journalIdentity == invalidation.journalIdentity,
-              record.invalidation?.remoteRetirementAttempted == true else {
-            throw PairingCredentialStoreError.staleGeneration
+        try withPendingOriginDrain { shouldDrain in
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserIdentityLock.lock()
+            defer { browserIdentityLock.unlock() }
+            #endif
+            lock.lock()
+            defer { lock.unlock() }
+            guard let current = try loadLocked(shouldDrain: &shouldDrain),
+                  PairingCredentialRevision(from: current).fingerprint == invalidation.fingerprint,
+                  PairingCredentialRevision(from: current).revision == invalidation.revision,
+                  let record = try? carriedPairingRecord(),
+                  record.invalidation?.operationID == invalidation.operationID,
+                  record.invalidation?.fingerprint == invalidation.fingerprint,
+                  record.invalidation?.revision == invalidation.revision,
+                  record.invalidation?.journalIdentity == invalidation.journalIdentity,
+                  record.invalidation?.remoteRetirementAttempted == true else {
+                throw PairingCredentialStoreError.staleGeneration
+            }
+            try saveLocked(pairing, shouldDrain: &shouldDrain)
         }
-        try save(pairing)
     }
 
     func delete(after invalidation: CarriedPairingInvalidation) throws {
-        #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        browserIdentityLock.lock()
-        defer { browserIdentityLock.unlock() }
-        #endif
-        lock.lock()
-        defer { lock.unlock() }
-        guard let current = try load(),
-              PairingCredentialRevision(from: current).fingerprint == invalidation.fingerprint,
-              PairingCredentialRevision(from: current).revision == invalidation.revision,
-              let record = try? carriedPairingRecord(),
-              record.invalidation?.operationID == invalidation.operationID,
-              record.invalidation?.fingerprint == invalidation.fingerprint,
-              record.invalidation?.revision == invalidation.revision,
-              record.invalidation?.journalIdentity == invalidation.journalIdentity,
-              record.invalidation?.remoteRetirementAttempted == true else {
-            throw PairingCredentialStoreError.staleGeneration
+        try withPendingOriginDrain { shouldDrain in
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserIdentityLock.lock()
+            defer { browserIdentityLock.unlock() }
+            #endif
+            lock.lock()
+            defer { lock.unlock() }
+            guard let current = try loadLocked(shouldDrain: &shouldDrain),
+                  PairingCredentialRevision(from: current).fingerprint == invalidation.fingerprint,
+                  PairingCredentialRevision(from: current).revision == invalidation.revision,
+                  let record = try? carriedPairingRecord(),
+                  record.invalidation?.operationID == invalidation.operationID,
+                  record.invalidation?.fingerprint == invalidation.fingerprint,
+                  record.invalidation?.revision == invalidation.revision,
+                  record.invalidation?.journalIdentity == invalidation.journalIdentity,
+                  record.invalidation?.remoteRetirementAttempted == true else {
+                throw PairingCredentialStoreError.staleGeneration
+            }
+            try deleteLocked(expectedGeneration: storedPairingGeneration, shouldDrain: &shouldDrain)
+            guard try store.load() == nil else { throw PairingCredentialStoreError.staleGeneration }
         }
-        try delete(expectedGeneration: storedPairingGeneration)
-        guard try store.load() == nil else { throw PairingCredentialStoreError.staleGeneration }
     }
 
     public func delete(expectedGeneration: UInt64? = nil, expectedAccessGeneration: UInt64? = nil) throws {
+        try withPendingOriginDrain { shouldDrain in
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserIdentityLock.lock()
+            defer { browserIdentityLock.unlock() }
+            #endif
+            try deleteLocked(
+                expectedGeneration: expectedGeneration,
+                expectedAccessGeneration: expectedAccessGeneration,
+                shouldDrain: &shouldDrain
+            )
+        }
+    }
+
+    private func deleteLocked(
+        expectedGeneration: UInt64? = nil,
+        expectedAccessGeneration: UInt64? = nil,
+        shouldDrain: inout Bool
+    ) throws {
         #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        browserIdentityLock.lock()
-        defer { browserIdentityLock.unlock() }
         browserMutationLock?.lock()
         defer { browserMutationLock?.unlock() }
         #endif
@@ -673,6 +853,9 @@ public final class PairingCredentialStore: @unchecked Sendable {
         lastIdentityToken = nil
         storedPairingGeneration &+= 1
         storedAccessGeneration &+= 1
+        if webOriginStore?.forget() != nil {
+            shouldDrain = true
+        }
         #if SOLSTONE_BROWSER_INTAKE_PREVIEW
         browserCredentialReadable = true
         let afterHook = afterIdentityMutation
@@ -791,40 +974,52 @@ public final class PairingCredentialStore: @unchecked Sendable {
     }
 
     public func noteExternalPairingChange(_ pairing: StoredPairing?) throws {
-        #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        browserIdentityLock.lock()
-        defer { browserIdentityLock.unlock() }
-        browserMutationLock?.lock()
-        defer { browserMutationLock?.unlock() }
-        #endif
-        let token = pairing.map { Self.identityToken(for: $0) }
-        lock.lock()
-        #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        let wasBrowserCredentialReadable = browserCredentialReadable
-        browserCredentialReadable = false
-        let hook = beforeIdentityMutation
-        if let hook {
-            lock.unlock()
-            do { try hook(token) }
-            catch {
-                lock.withLock { browserCredentialReadable = wasBrowserCredentialReadable }
-                throw error
-            }
+        try withPendingOriginDrain { shouldDrain in
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserIdentityLock.lock()
+            defer { browserIdentityLock.unlock() }
+            browserMutationLock?.lock()
+            defer { browserMutationLock?.unlock() }
+            #endif
+            let token = pairing.map { Self.identityToken(for: $0) }
             lock.lock()
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            let wasBrowserCredentialReadable = browserCredentialReadable
+            browserCredentialReadable = false
+            let hook = beforeIdentityMutation
+            if let hook {
+                lock.unlock()
+                do { try hook(token) }
+                catch {
+                    lock.withLock { browserCredentialReadable = wasBrowserCredentialReadable }
+                    throw error
+                }
+                lock.lock()
+            }
+            #endif
+            cachedPairing = pairing
+            migrationRecordCache = nil
+            lastIdentityToken = token
+            storedPairingGeneration &+= 1
+            storedAccessGeneration &+= 1
+            if let webOriginStore {
+                if let pairing {
+                    if webOriginStore.reconcile(activePairingKey: JournalWebOriginStore.pairingKey(for: pairing)) != nil {
+                        shouldDrain = true
+                    }
+                } else if webOriginStore.forget() != nil {
+                    shouldDrain = true
+                }
+            }
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            browserCredentialReadable = true
+            let afterHook = afterIdentityMutation
+            #endif
+            lock.unlock()
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            afterHook?(token)
+            #endif
         }
-        #endif
-        cachedPairing = pairing
-        lastIdentityToken = token
-        storedPairingGeneration &+= 1
-        storedAccessGeneration &+= 1
-        #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        browserCredentialReadable = true
-        let afterHook = afterIdentityMutation
-        #endif
-        lock.unlock()
-        #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        afterHook?(token)
-        #endif
     }
 
     static func identityToken(for pairing: StoredPairing) -> String {

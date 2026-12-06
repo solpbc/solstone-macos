@@ -409,11 +409,19 @@ func runSettingsSameComputerLink(
     }
     appState.recordDiagnosticEvidence(.pairingSameMachineStarted)
 
-    func finish(_ result: SameMachineHomePairingResult) -> SameMachineLinkOutcome {
+    func finish(_ result: SameMachineHomePairingResult) async -> SameMachineLinkOutcome {
         let outcome = sameMachineLinkOutcome(for: result, failedAddress: appState.pairingCoordinator.failedAddress)
         appState.recordDiagnosticEvidence(outcome.evidence)
-        if case .failed(let failure) = result {
+        switch result {
+        case .notEligible:
+            await appState.restoreKeptJournalMark()
+        case .failed(let failure):
             Logger.setup.notice("same-computer link did not complete: \(String(describing: failure), privacy: .public)")
+            if !appState.pairingCoordinator.hasOpenInvalidation {
+                await appState.restoreKeptJournalMark()
+            }
+        case .pairingStarted:
+            break
         }
         return outcome
     }
@@ -428,18 +436,18 @@ func runSettingsSameComputerLink(
             break
         case .pairedHome:
             journalMarkDriver.startIfUnconfirmed(appState: appState)
-            return finish(.notEligible)
+            return await finish(.notEligible)
         case .differentHomeHeld:
-            return finish(.failed(.differentHomeAlreadyPaired))
+            return await finish(.failed(.differentHomeAlreadyPaired))
         case .unavailable:
-            return finish(.failed(.pairingUnavailable))
+            return await finish(.failed(.pairingUnavailable))
         }
         let identity = await localIdentity(ServiceMode.bundledServiceURL)
         if case .failed(.instanceMismatch) = identity {
-            return finish(.failed(.pairStart(.notOwnJournal)))
+            return await finish(.failed(.pairStart(.notOwnJournal)))
         }
         guard case .mark(_, let instanceID) = identity else {
-            return finish(.failed(.pairStart(.transport)))
+            return await finish(.failed(.pairStart(.transport)))
         }
         let deviceLabel = await SPLPairingDefaults.deviceLabelOffMainThread()
         switch await startPairing(ServiceMode.bundledServiceURL, deviceLabel) {
@@ -447,7 +455,7 @@ func runSettingsSameComputerLink(
             pairStart = response
             expected = PendingSameComputerLink(instanceID: instanceID, caFingerprint: response.caFingerprint.lowercased())
         case .failure(let failure):
-            return finish(.failed(.pairStart(failure.kind)))
+            return await finish(.failed(.pairStart(failure.kind)))
         }
     }
 
@@ -466,7 +474,7 @@ func runSettingsSameComputerLink(
     if !sameComputerLinkShouldKeepTrying(outcome) {
         appState.pendingSameComputerLink = nil
     }
-    return finish(sameComputerLinkResult(for: outcome))
+    return await finish(sameComputerLinkResult(for: outcome))
 }
 
 /// The owner's re-link or confirm for the journal on this Mac, end to end except for what the
@@ -498,11 +506,17 @@ func runOwnerSameMachineLink(
     appState.recordDiagnosticEvidence(outcome.evidence)
     switch result {
     case .pairingStarted:
-        break
+        if appState.pairingCoordinator.state == .alreadyConnected {
+            await appState.restoreKeptJournalMark()
+        }
     case .notEligible:
         journalMarkDriver.startIfUnconfirmed(appState: appState)
+        await appState.restoreKeptJournalMark()
     case .failed(let failure):
         Logger.setup.notice("same-machine link did not complete: \(String(describing: failure), privacy: .public)")
+        if !appState.pairingCoordinator.hasOpenInvalidation {
+            await appState.restoreKeptJournalMark()
+        }
     }
     return outcome
 }

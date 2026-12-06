@@ -2,6 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 import AppKit
+import JournalMarkKit
 import os
 import SolstoneCore
 import SwiftUI
@@ -65,12 +66,74 @@ struct JournalWindowSceneRoot: View {
     private let recover: JournalWindowSession.RecoveryDispatch
     private let settingsRouter: JournalWindowSession.SettingsRouter?
     private let openExternalURL: JournalWindowExternalURLOpener
-    private let websiteDataStore: JournalWindowWebsiteDataStoreProvider
+    private let websiteDataStoreOverride: JournalWindowWebsiteDataStoreProvider?
     private let importIntake: @MainActor () -> (any JournalImportIntake)?
     private let probeSocialStatus: JournalWindowSession.SocialStatusProbeProvider
     private let announceSocialJoinFeedback: JournalWindowSession.SocialFeedbackAnnouncer
+    @State private var attemptedMarkRestoreToken: String?
     @Environment(\.openWindow) private var openWindow
     @Environment(\.dismissWindow) private var dismissWindow
+
+    internal struct JournalMarkRestoreKey: Equatable {
+        let isConfirmed: Bool
+        let needsMark: Bool
+        let isTunnelManaged: Bool
+        let setupInactive: Bool
+        let pairingRevision: String?
+
+        var isEligible: Bool {
+            isConfirmed && needsMark && isTunnelManaged && setupInactive
+        }
+
+        var attemptToken: String {
+            pairingRevision ?? "<no-revision>"
+        }
+    }
+
+    internal static func shouldRunMarkRestore(
+        for key: JournalMarkRestoreKey,
+        lastAttemptedToken: inout String?
+    ) -> Bool {
+        if !key.needsMark || !key.isConfirmed || !key.isTunnelManaged {
+            lastAttemptedToken = nil
+            return false
+        }
+        guard key.isEligible else { return false }
+        let token = key.attemptToken
+        guard lastAttemptedToken != token else { return false }
+        lastAttemptedToken = token
+        return true
+    }
+
+    internal static func resolvedWindowTitle(
+        overlayShown: Bool,
+        isConfirmed: Bool,
+        mark: JournalMark?
+    ) -> String {
+        if overlayShown {
+            return UICopy.JOURNAL_WINDOW_TITLE
+        }
+        return resolvedJournalDisplayName(isConfirmed: isConfirmed, mark: mark)
+    }
+
+    @MainActor
+    internal func currentWebsiteDataStoreResolution(
+        routeRevoked: Bool? = nil
+    ) -> (id: UUID?, store: WKWebsiteDataStore, effectiveRouteRevoked: Bool) {
+        let baseRevoked = routeRevoked ?? (
+            !appState.currentDurablePairingAdmissionIsReady ||
+            appState.tunnelLifecycleOwner.ordinaryRouteRevoked
+        )
+        if let websiteDataStoreOverride {
+            return (nil, websiteDataStoreOverride(), baseRevoked)
+        }
+        guard !baseRevoked else {
+            return (nil, JournalWindowWebsiteDataStore.sharedNonPersistent, true)
+        }
+        let storeID = appState.activeJournalWebsiteDataStoreID()
+        let effectiveRevoked = appState.journalWebDataStore != nil && storeID == nil
+        return (storeID, appState.journalWebsiteDataStore(for: storeID), effectiveRevoked)
+    }
 
     init(
         appState: AppState,
@@ -82,9 +145,7 @@ struct JournalWindowSceneRoot: View {
         openExternalURL: @escaping JournalWindowExternalURLOpener = { url in
             NSWorkspace.shared.open(url)
         },
-        websiteDataStore: @escaping JournalWindowWebsiteDataStoreProvider = {
-            JournalWindowWebsiteDataStore.sharedNonPersistent
-        },
+        websiteDataStore: JournalWindowWebsiteDataStoreProvider? = nil,
         importIntake: (@MainActor () -> (any JournalImportIntake)?)? = nil,
         probeSocialStatus: JournalWindowSession.SocialStatusProbeProvider? = nil,
         announceSocialJoinFeedback: JournalWindowSession.SocialFeedbackAnnouncer? = nil
@@ -115,7 +176,7 @@ struct JournalWindowSceneRoot: View {
         }
         self.settingsRouter = settingsRouter
         self.openExternalURL = openExternalURL
-        self.websiteDataStore = websiteDataStore
+        self.websiteDataStoreOverride = websiteDataStore
         self.probeSocialStatus = probeSocialStatus ?? { base in
             await SocialStatusProbe.probeLoopback(baseURL: base)
         }
@@ -132,21 +193,40 @@ struct JournalWindowSceneRoot: View {
     }
 
     private var windowTitle: String {
-        resolvedJournalDisplayName(
+        Self.resolvedWindowTitle(
+            overlayShown: appState.dashboardLock.overlayShown,
             isConfirmed: appState.isJournalMarkConfirmed,
             mark: appState.confirmedMark
         )
     }
 
+    private var markRestoreKey: JournalMarkRestoreKey {
+        JournalMarkRestoreKey(
+            isConfirmed: appState.isJournalMarkConfirmed,
+            needsMark: appState.confirmedMark == nil,
+            isTunnelManaged: appState.tunnelLifecycleOwner.isTunnelManaged,
+            setupInactive: appState.setupModel.phase == nil,
+            pairingRevision: appState.tunnelLifecycleOwner.sourcePairingRevision
+        )
+    }
+
     var body: some View {
-        let routeRevoked = !appState.currentDurablePairingAdmissionIsReady ||
-            appState.tunnelLifecycleOwner.ordinaryRouteRevoked
         Group {
             if shouldRenderJournalContent(journalWindowOpen: appState.openSceneIds.contains(.journal)) {
+                let baseRevoked = !appState.currentDurablePairingAdmissionIsReady ||
+                    appState.tunnelLifecycleOwner.ordinaryRouteRevoked
+                let storeID: UUID? = (websiteDataStoreOverride == nil && !baseRevoked)
+                    ? appState.activeJournalWebsiteDataStoreID()
+                    : nil
+                let routeRevoked = baseRevoked || (websiteDataStoreOverride == nil && appState.journalWebDataStore != nil && storeID == nil)
+                let storeProvider: JournalWindowWebsiteDataStoreProvider = websiteDataStoreOverride ?? { [appState, storeID] in
+                    appState.journalWebsiteDataStore(for: storeID)
+                }
                 JournalWindowView(
                     intent: appState.journalOpenIntent,
                     homeBaseChangeToken: appState.journalHomeBaseChangeToken,
                     routeRevoked: routeRevoked,
+                    websiteDataStoreID: storeID,
                     resolveHomeBase: resolveHomeBase,
                     connectionVerdict: connectionVerdict,
                     pairingBusy: pairingBusy,
@@ -185,7 +265,13 @@ struct JournalWindowSceneRoot: View {
                         dismissWindow(id: SolstoneSceneID.journal.rawValue)
                     },
                     openExternalURL: openExternalURL,
-                    websiteDataStore: websiteDataStore,
+                    websiteDataStore: storeProvider,
+                    onMountWebView: { [appState] id in
+                        appState.journalWebDataStore?.didMountWebView(storeID: id)
+                    },
+                    onDismantleWebView: { [appState] id in
+                        appState.journalWebDataStore?.didDismantleWebView(storeID: id)
+                    },
                     importIntake: importIntake,
                     exportTransferManager: appState.exportTransferManager,
                     transportKind: { [appState] in
@@ -210,11 +296,17 @@ struct JournalWindowSceneRoot: View {
                 .onAppear { appState.dashboardLock.refresh() }
                 .onChange(of: appState.journalHomeBaseChangeToken) { _, _ in appState.dashboardLock.changeJournal() }
                 .onChange(of: routeRevoked) { _, revoked in if revoked { appState.dashboardLock.lock() } }
+                .task(id: markRestoreKey) {
+                    guard Self.shouldRunMarkRestore(for: markRestoreKey, lastAttemptedToken: &attemptedMarkRestoreToken) else {
+                        return
+                    }
+                    await appState.restoreKeptJournalMark()
+                }
             } else {
                 Color.clear
             }
         }
-        .background(JournalWindowTitleInstaller(title: appState.dashboardLock.overlayShown ? UICopy.JOURNAL_WINDOW_TITLE : windowTitle))
+        .background(JournalWindowTitleInstaller(title: windowTitle))
         .background(SceneWindowPresenceTracker(sceneID: .journal, appState: appState))
     }
 }
@@ -256,18 +348,23 @@ private struct JournalWindowView: View {
     let intent: JournalOpenIntent?
     let homeBaseChangeToken: UInt64
     let routeRevoked: Bool
+    let websiteDataStoreID: UUID?
     let openExternalURL: JournalWindowExternalURLOpener
     let websiteDataStore: JournalWindowWebsiteDataStoreProvider
+    let onMountWebView: (@MainActor @Sendable (UUID) -> Void)?
+    let onDismantleWebView: (@MainActor @Sendable (UUID) -> Void)?
     let importIntake: @MainActor () -> (any JournalImportIntake)?
     let exportTransferManager: JournalExportTransferManager
     let transportKind: @MainActor () -> String?
     let isCovered: Bool
+    @State private var committedWebsiteDataStoreID: UUID?
     @State private var session: JournalWindowSession
 
     init(
         intent: JournalOpenIntent?,
         homeBaseChangeToken: UInt64,
         routeRevoked: Bool,
+        websiteDataStoreID: UUID?,
         resolveHomeBase: @escaping JournalWindowSession.ResolveHomeBase,
         connectionVerdict: @escaping JournalWindowSession.ConnectionVerdictProvider,
         pairingBusy: @escaping JournalWindowSession.PairingBusyProvider,
@@ -284,6 +381,8 @@ private struct JournalWindowView: View {
         dismissWindow: @escaping JournalWindowSession.WindowDismissHandler,
         openExternalURL: @escaping JournalWindowExternalURLOpener,
         websiteDataStore: @escaping JournalWindowWebsiteDataStoreProvider,
+        onMountWebView: (@MainActor @Sendable (UUID) -> Void)? = nil,
+        onDismantleWebView: (@MainActor @Sendable (UUID) -> Void)? = nil,
         importIntake: @escaping @MainActor () -> (any JournalImportIntake)?,
         exportTransferManager: JournalExportTransferManager,
         transportKind: @escaping @MainActor () -> String?,
@@ -292,12 +391,16 @@ private struct JournalWindowView: View {
         self.intent = intent
         self.homeBaseChangeToken = homeBaseChangeToken
         self.routeRevoked = routeRevoked
+        self.websiteDataStoreID = websiteDataStoreID
         self.openExternalURL = openExternalURL
         self.websiteDataStore = websiteDataStore
+        self.onMountWebView = onMountWebView
+        self.onDismantleWebView = onDismantleWebView
         self.importIntake = importIntake
         self.exportTransferManager = exportTransferManager
         self.transportKind = transportKind
         self.isCovered = isCovered
+        _committedWebsiteDataStoreID = State(initialValue: websiteDataStoreID)
         _session = State(
             initialValue: JournalWindowSession(
                 resolveHomeBase: resolveHomeBase,
@@ -323,14 +426,18 @@ private struct JournalWindowView: View {
             if session.showsWebView && !routeRevoked {
                 JournalWebView(
                     session: session,
-                    loadCommand: session.loadCommand,
+                    loadCommand: websiteDataStoreID == committedWebsiteDataStoreID ? session.loadCommand : nil,
                     openExternalURL: openExternalURL,
                     websiteDataStore: websiteDataStore,
+                    websiteDataStoreID: websiteDataStoreID,
+                    onMountWebView: onMountWebView,
+                    onDismantleWebView: onDismantleWebView,
                     importIntake: importIntake,
                     exportTransferManager: exportTransferManager,
                     transportKind: transportKind,
                     isCovered: isCovered
                 )
+                .id(websiteDataStoreID)
             }
 
             if let card = session.socialJoinHeldCard,
@@ -384,6 +491,15 @@ private struct JournalWindowView: View {
         }
         .onChange(of: routeRevoked) { _, _ in
             session.routeAuthorityDidChange()
+        }
+        .onChange(of: websiteDataStoreID) { _, newStoreID in
+            session.websiteDataStoreDidChange()
+            committedWebsiteDataStoreID = newStoreID
+            if newStoreID != nil && !routeRevoked {
+                Task {
+                    await session.reloadRetainedDestination()
+                }
+            }
         }
     }
 
@@ -541,6 +657,9 @@ struct JournalWebView: NSViewRepresentable {
     let loadCommand: JournalWindowLoadCommand?
     let openExternalURL: JournalWindowExternalURLOpener
     let websiteDataStore: JournalWindowWebsiteDataStoreProvider
+    var websiteDataStoreID: UUID? = nil
+    var onMountWebView: (@MainActor @Sendable (UUID) -> Void)? = nil
+    var onDismantleWebView: (@MainActor @Sendable (UUID) -> Void)? = nil
     var importIntake: @MainActor () -> (any JournalImportIntake)? = { nil }
     var exportTransferManager: JournalExportTransferManager? = nil
     var transportKind: @MainActor () -> String? = { nil }
@@ -588,6 +707,10 @@ struct JournalWebView: NSViewRepresentable {
         }
         let configuration = Self.makeConfiguration(dataStore: websiteDataStore(), importHost: context.coordinator.importHost)
         let webView = JournalDropWebView(frame: .zero, configuration: configuration)
+        if let storeID = websiteDataStoreID {
+            context.coordinator.recordMountedDataStore(id: storeID, onDismantle: onDismantleWebView)
+            onMountWebView?(storeID)
+        }
         webView.importHost = context.coordinator.importHost
         context.coordinator.importHost?.webView = webView
         webView.setAccessibilityIdentifier(AXID.Journal.Browser.webView)
@@ -622,6 +745,7 @@ struct JournalWebView: NSViewRepresentable {
         webView.uiDelegate = nil
         webView.configuration.userContentController.removeAllScriptMessageHandlers()
         coordinator.tearDown()
+        coordinator.releaseMountedDataStore()
     }
 
     static func makeConfiguration(
@@ -656,6 +780,9 @@ struct JournalWebView: NSViewRepresentable {
         let downloads: JournalWindowDownloads
         let importHost: JournalImportHost?
         private var pendingLoadGeneration: UInt64?
+        private var pendingCookieTask: Task<Void, Never>?
+        private var mountedDataStoreID: UUID?
+        private var onDismantleDataStore: (@MainActor @Sendable (UUID) -> Void)?
         private var isTornDown = false
 
         init(
@@ -704,8 +831,23 @@ struct JournalWebView: NSViewRepresentable {
             }
         }
 
+        func recordMountedDataStore(id: UUID, onDismantle: (@MainActor @Sendable (UUID) -> Void)?) {
+            mountedDataStoreID = id
+            onDismantleDataStore = onDismantle
+        }
+
+        func releaseMountedDataStore() {
+            guard let id = mountedDataStoreID else { return }
+            let callback = onDismantleDataStore
+            mountedDataStoreID = nil
+            onDismantleDataStore = nil
+            callback?(id)
+        }
+
         func tearDown() {
             isTornDown = true
+            pendingCookieTask?.cancel()
+            pendingCookieTask = nil
             panels.tearDown()
             downloads.tearDown()
             seam.tearDown()
@@ -719,10 +861,11 @@ struct JournalWebView: NSViewRepresentable {
         func loadAfterCapabilityCookie(_ command: JournalWindowLoadCommand, webView: WKWebView) {
             guard pendingLoadGeneration != command.generation else { return }
             pendingLoadGeneration = command.generation
+            pendingCookieTask?.cancel()
             let cookieStore = webView.configuration.websiteDataStore.httpCookieStore
-            Task { @MainActor [weak self, weak webView] in
+            pendingCookieTask = Task { @MainActor [weak self, weak webView] in
                 await setLoopbackCapabilityCookie(for: command.url, in: cookieStore)
-                guard let self, let webView, !self.isTornDown,
+                guard let self, let webView, !self.isTornDown, !Task.isCancelled,
                       self.pendingLoadGeneration == command.generation
                 else { return }
                 logJournalWindowLoad(command.url)
