@@ -99,16 +99,14 @@ struct JournalHandoffTests {
         #expect(item.length == 12)
     }
 
-    @Test func appcastDuplicateVersionsDoNotRequireSortedInput() throws {
-        let item = try JournalAppcastParser.latestItem(from: appcast([
-            appcastItem(version: 42, length: "42", url: "https://example.test/journal-42-a.dmg"),
-            appcastItem(version: 42, length: "420", url: "https://example.test/journal-42-b.dmg"),
-            appcastItem(version: 41, length: "41", url: "https://example.test/journal-41.dmg")
-        ]))
-
-        #expect(item.version == 42)
-        #expect(item.length == 420)
-        #expect(item.url == URL(string: "https://example.test/journal-42-b.dmg"))
+    @Test func appcastRejectsDuplicateSparkleVersions() throws {
+        #expect(throws: JournalHandoffFailure.invalidAppcast("duplicate sparkle:version 42")) {
+            _ = try JournalAppcastParser.latestItem(from: appcast([
+                appcastItem(version: 42, length: "42", url: "https://example.test/journal-42-a.dmg"),
+                appcastItem(version: 42, length: "420", url: "https://example.test/journal-42-b.dmg"),
+                appcastItem(version: 41, length: "41", url: "https://example.test/journal-41.dmg")
+            ]))
+        }
     }
 
     @Test func handoffFeedOverrideUnsetUsesProduction() throws {
@@ -440,11 +438,15 @@ struct JournalHandoffTests {
         #expect(world.runningJournal.launches == 0)
         #expect(world.runningJournal.activatingLaunches == 1)
         #expect(FileManager.default.fileExists(atPath: world.installedJournalURL.path))
-        #expect(world.trustVerifier.calls.count == 1)
-        let trustCall = try #require(world.trustVerifier.calls.first)
-        #expect(trustCall.variant == .downloaded)
-        #expect(trustCall.url.lastPathComponent == "journal.app")
-        #expect(trustCall.url != world.installedJournalURL)
+        #expect(world.trustVerifier.calls.count == 2)
+        let mountedTrustCall = try #require(world.trustVerifier.calls.first)
+        let stagedTrustCall = try #require(world.trustVerifier.calls.last)
+        #expect(mountedTrustCall.variant == .downloaded)
+        #expect(mountedTrustCall.url.lastPathComponent == "journal.app")
+        #expect(mountedTrustCall.url != world.installedJournalURL)
+        #expect(stagedTrustCall.variant == .downloaded)
+        #expect(stagedTrustCall.url != world.installedJournalURL)
+        #expect(stagedTrustCall.url != mountedTrustCall.url)
     }
 
     @Test func freshFlowAbsentAppLeavesNoStagingLitter() async throws {
@@ -1219,6 +1221,9 @@ private final class TestWorld {
     let journalRoot: URL
     let installedJournalURL: URL
     let appcast: FakeAppcastClient
+    let updateAuthClient = FakeJournalUpdateAuthClient()
+    let updateAuthVerifier = FakeJournalUpdateAuthVerifier()
+    var hostArch: String? = "arm64"
     let downloader = FakeDMGDownloader()
     let mounter = FakeDiskImageMounter()
     let trustVerifier = FakeTrustVerifier()
@@ -1267,6 +1272,9 @@ private final class TestWorld {
         dependencies = JournalHandoffDependencies(
             appcastClient: appcast,
             appcastFeedResolver: { feedResolver.resolve() },
+            updateAuthClient: updateAuthClient,
+            updateAuthVerifier: updateAuthVerifier,
+            hostArchProvider: { "arm64" },
             downloader: downloader,
             mounter: mounter,
             trustVerifier: trustVerifier,
@@ -1340,6 +1348,104 @@ private final class FakeAppcastClient: AppcastClient {
             throw failure
         }
         return data
+    }
+}
+
+@MainActor
+private final class FakeJournalUpdateAuthClient: JournalUpdateAuthClient {
+    var trustBytes = Data("test-trust".utf8)
+    var offerBytes = Data("test-offer".utf8)
+    var requestedURLs: [URL] = []
+
+    func fetchTrustBundle(from url: URL, maxBytes: Int) async throws -> Data {
+        requestedURLs.append(url)
+        return trustBytes
+    }
+
+    func fetchOffer(from url: URL, maxBytes: Int) async throws -> Data {
+        requestedURLs.append(url)
+        return offerBytes
+    }
+}
+
+@MainActor
+private final class FakeJournalUpdateAuthVerifier: JournalUpdateAuthVerifier {
+    var lastEvaluatedItem: AppcastItem?
+    var commitTrustCalls = 0
+    var evaluateOfferCalls = 0
+    var revalidateCalls = 0
+
+    func commitTrust(_ trustData: Data, now: Date) throws {
+        commitTrustCalls += 1
+    }
+
+    func evaluateOffer(
+        _ offerData: Data,
+        item: AppcastItem,
+        relativePath: String,
+        installedShortVersion: String?,
+        installedBuild: UInt64,
+        now: Date
+    ) throws -> String {
+        evaluateOfferCalls += 1
+        lastEvaluatedItem = item
+        return String(repeating: "a", count: 64)
+    }
+
+    func isolateAndVerifyDMG(
+        sourceURL: URL,
+        isolatedURL: URL,
+        trustData: Data,
+        offerData: Data,
+        item: AppcastItem,
+        relativePath: String,
+        publicEDKeyBase64: String,
+        installedShortVersion: String?,
+        installedBuild: UInt64,
+        now: Date
+    ) throws -> IsolatedVerifiedDMG {
+        guard let sig = Data(base64Encoded: item.edSignature), sig.count == 64,
+              let pub = Data(base64Encoded: publicEDKeyBase64), pub.count == 32
+        else {
+            throw JournalHandoffFailure.invalidSignature
+        }
+        let raw = try Data(contentsOf: sourceURL)
+        let key = try Curve25519.Signing.PublicKey(rawRepresentation: pub)
+        guard key.isValidSignature(sig, for: raw) else {
+            throw JournalHandoffFailure.signatureVerificationFailed
+        }
+        try FileManager.default.copyItem(at: sourceURL, to: isolatedURL)
+        return IsolatedVerifiedDMG(
+            heldFD: -1,
+            targetSHA256Hex: String(repeating: "b", count: 64),
+            offerSHA256Hex: String(repeating: "a", count: 64)
+        )
+    }
+
+    func revalidateStagedOffer(
+        _ offerData: Data,
+        item: AppcastItem,
+        relativePath: String,
+        targetSHA256Hex: String,
+        now: Date
+    ) throws {
+        revalidateCalls += 1
+    }
+
+    func bundleTreeDigest(at bundleURL: URL) throws -> String {
+        String(repeating: "c", count: 64)
+    }
+
+    func fileMatchesFD(at fileURL: URL, fd: Int32) throws {}
+
+    func readRawInfoPlist(at bundleURL: URL) throws -> [String: Any] {
+        let ver = lastEvaluatedItem?.version ?? 9
+        let short = lastEvaluatedItem?.shortVersionString ?? "1.0.\(ver)"
+        return [
+            "CFBundleIdentifier": JournalHandoffConstants.journalBundleIdentifier,
+            "CFBundleShortVersionString": short,
+            "CFBundleVersion": "\(ver)",
+        ]
     }
 }
 
@@ -1603,16 +1709,17 @@ private func appcast(_ items: [String]) -> Data {
 private func appcastItem(
     version: Int,
     length: String?,
-    url: String = "https://example.test/journal.dmg",
+    url: String? = nil,
     signature: String = Data(repeating: 1, count: 64).base64EncodedString()
 ) -> String {
+    let resolvedURL = url ?? "https://updates.solstone.app/journal-macos/releases/v1.0.\(version)/build-\(version)/journal-1.0.\(version)-build-\(version).dmg"
     let lengthAttribute = length.map { #" length="\#($0)""# } ?? ""
     return """
     <item>
       <title>journal \(version)</title>
       <sparkle:version>\(version)</sparkle:version>
       <sparkle:shortVersionString>1.0.\(version)</sparkle:shortVersionString>
-      <enclosure url="\(url)"\(lengthAttribute) type="application/x-apple-diskimage" sparkle:edSignature="\(signature)" />
+      <enclosure url="\(resolvedURL)"\(lengthAttribute) type="application/x-apple-diskimage" sparkle:edSignature="\(signature)" />
     </item>
     """
 }

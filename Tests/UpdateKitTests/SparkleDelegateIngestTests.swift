@@ -18,10 +18,13 @@ struct SparkleDelegateIngestTests {
         let policy = "X-Solstone-Update-Origin"
         harness.sparkleUpdater.httpHeaders = ["Keep-Header": "kept"]
 
-        for feed in ["https://staging.updates.solstone.app/feed.xml", "https://updates.solstone.app/alternate.xml"] {
+        for (feed, expectedOrigin) in [
+            ("https://staging.updates.solstone.app/feed.xml", "https://staging.updates.solstone.app"),
+            ("https://updates.solstone.app/alternate.xml", "https://updates.solstone.app"),
+        ] {
             isolatedDefaults.defaults.set(feed, forKey: "solstone.updates.feedURLOverride")
             #expect(harness.delegate.feedURLString?(for: harness.sparkleUpdater) == feed)
-            #expect(harness.sparkleUpdater.httpHeaders?[policy] == feed)
+            #expect(harness.sparkleUpdater.httpHeaders?[policy] == expectedOrigin)
             #expect(harness.sparkleUpdater.httpHeaders?["Keep-Header"] == "kept")
         }
         isolatedDefaults.defaults.removeObject(forKey: "solstone.updates.feedURLOverride")

@@ -106,6 +106,9 @@ public final class UpdateController {
     private var restartPromptShowing = false
     private var chosenInstallVersion: String?
     private var suppressNextInstallChoiceRecord = false
+    private var activeCycleIsBackground = false
+    private let authProduct: String?
+    private let waitingAuthStateDirectory: String?
 
     internal var onExclusivityReevaluated: ((Bool) -> Void)?
     #if DEBUG || SOLSTONE_TEST_SUPPORT
@@ -218,7 +221,8 @@ public final class UpdateController {
         guard
             !trimmed.isEmpty,
             let url = URL(string: trimmed),
-            url.scheme == "https"
+            let origin = SPUUpdateAuth.canonicalOriginURL(from: url),
+            SPUUpdateAuth.isApprovedBare(url, origin: origin)
         else {
             return nil
         }
@@ -241,6 +245,8 @@ public final class UpdateController {
         announce: (@MainActor (String) -> Void)? = nil,
         defaults: UserDefaults = .standard,
         feedLoader: UpdateFeedProbe.Loader? = nil,
+        authProduct: String? = Bundle.main.bundleIdentifier.flatMap(SPUUpdateAuth.product(forBundleIdentifier:)),
+        waitingAuthStateDirectory: String? = nil,
         now: @escaping @MainActor () -> Date = { Date() },
         scheduleAfter: DelayScheduler? = nil,
         updaterFactory: @escaping UpdaterFactory
@@ -257,6 +263,8 @@ public final class UpdateController {
         self.installFailureRecovery = installFailureRecovery
         self.restartPrompt = restartPrompt
         self.feedLoader = feedLoader
+        self.authProduct = authProduct
+        self.waitingAuthStateDirectory = waitingAuthStateDirectory
         self.now = now
         self.scheduleAfter = scheduleAfter ?? Self.defaultScheduleAfter
         self.feedURL = resolvedFeedURL
@@ -347,6 +355,7 @@ public final class UpdateController {
             return
         }
 
+        activeCycleIsBackground = false
         updater.checkForUpdates()
     }
 
@@ -436,6 +445,14 @@ public final class UpdateController {
     }
 
     func shouldAllowSparkleUpdateCheck(_ updateCheck: SPUUpdateCheck) -> Bool {
+        switch updateCheck {
+        case .updates:
+            activeCycleIsBackground = false
+        case .updatesInBackground, .updateInformation:
+            activeCycleIsBackground = true
+        @unknown default:
+            activeCycleIsBackground = true
+        }
         guard exclusiveOperationInProgress else { return true }
 
         switch updateCheck {
@@ -811,7 +828,11 @@ public final class UpdateController {
         evaluateRestartPrompt()
     }
 
-    func ingestCycleFinished(error: (any Error)?) {
+    func ingestCycleFinished(error: (any Error)?, isBackground: Bool? = nil, endOfCycle: Bool = true) {
+        let cycleWasBackground = isBackground ?? activeCycleIsBackground
+        if endOfCycle {
+            activeCycleIsBackground = false
+        }
         backgroundDownload = nil
 
         if replacementCheckStarted {
@@ -835,6 +856,12 @@ public final class UpdateController {
         case Int(SUError.installationCanceledError.rawValue),
              Int(SUError.installationAuthorizeLaterError.rawValue):
             return
+        case Int(SUError.updateAuthFeedLagError.rawValue):
+            if cycleWasBackground {
+                log.notice("Background update check saw feed lag behind signed offer; keeping previous durable status")
+                return
+            }
+            recordFailedCheck()
         default:
             recordFailedCheck()
         }
@@ -997,6 +1024,7 @@ public final class UpdateController {
         }
 
         pendingDownloadIntent = true
+        activeCycleIsBackground = false
         updater.checkForUpdates()
     }
 
@@ -1040,6 +1068,47 @@ public final class UpdateController {
         waitingRecheck = token
         Task { @MainActor [weak self] in
             guard let self else { return }
+            if let authProduct = self.authProduct {
+                let decision = await self.evaluateWaitingUpdateWithAuth(
+                    product: authProduct,
+                    waitingVersion: self.availableUpdate?.version ?? "",
+                    waitingBuildString: buildVersion
+                )
+                guard self.waitingRecheck == token else { return }
+                switch decision {
+                case .replaceWith(let newest):
+                    if !buildVersion.isEmpty,
+                       UpdateFeedProbe.isNewer(newest, than: buildVersion),
+                       self.reconciledStatus.replacedForBuild.map({ UpdateFeedProbe.isNewer(newest, than: $0) }) ?? true {
+                        self.log.notice("Replacing waiting update \(buildVersion, privacy: .public) with authorized feed build \(newest, privacy: .public)")
+                        self.reconciledStatus.replacedForBuild = newest
+                        self.persistStatus()
+                        self.replacingBuild = buildVersion
+                        self.answerPendingReply(.skip)
+                        self.continueReplacement(attempt: 1)
+                    } else {
+                        self.answerPendingReply(.dismiss)
+                    }
+                case .cancelStaged:
+                    self.log.error("Cancelling waiting update \(buildVersion, privacy: .public): post-quantum offer revoked or expired")
+                    self.availableUpdate = nil
+                    self.reconciledStatus.availableVersion = nil
+                    self.reconciledStatus.clearWaiting()
+                    self.persistStatus()
+                    self.replacingBuild = buildVersion
+                    self.answerPendingReply(.skip)
+                    self.continueReplacement(attempt: 1)
+                case .keepWaiting:
+                    self.log.notice("Waiting update \(buildVersion, privacy: .public) remains authorized and current")
+                    self.recordWaitingRecheck()
+                    self.answerPendingReply(.dismiss)
+                case .transientError:
+                    self.answerPendingReply(.dismiss)
+                }
+                self.evaluateRestartPrompt()
+                return
+            }
+
             let newest = await self.newestFeedBuild()
             // The owner pressed install, or another session replaced this one.
             guard self.waitingRecheck == token else { return }
@@ -1062,6 +1131,73 @@ public final class UpdateController {
             }
             self.evaluateRestartPrompt()
         }
+    }
+
+    private func evaluateWaitingUpdateWithAuth(
+        product: String,
+        waitingVersion: String,
+        waitingBuildString: String
+    ) async -> UpdateFeedProbe.WaitingAuthDecision {
+        guard let feedURL, let url = URL(string: feedURL), let updater else { return .transientError }
+        let override = Self.feedURLOverride(from: defaults)
+        let origin = UpdateFeedProbe.approvedOrigin(feedOverride: override)
+        let target = override.flatMap(URL.init(string:)) ?? url
+        guard UpdateFeedProbe.isApproved(target, origin: origin) else {
+            log.error("Waiting-update feed read refused: feed address is outside the update origin")
+            return .transientError
+        }
+        var uid: UInt32 = getuid()
+        var gid: UInt32 = getgid()
+        let userDir: String
+        if let customDir = waitingAuthStateDirectory {
+            userDir = customDir
+        } else if let resolved = try? SPUUpdateAuth.resolveUserStateDirectory(
+            forUserName: nil,
+            expectedUID: -1,
+            outUID: &uid,
+            outGID: &gid
+        ) {
+            userDir = resolved
+        } else {
+            return .transientError
+        }
+        let sysDir: String? = waitingAuthStateDirectory == nil ? SPUUpdateAuth.defaultSystemStateDirectory() : nil
+
+        let rawInfo = (try? SPUUpdateAuth.readRawInfoPlistForBundle(atPath: Bundle.main.bundlePath)) ?? [:]
+        let installedShort = (rawInfo["CFBundleShortVersionString"] as? String) ?? "0.0.0"
+        var installedBuild: UInt64 = 1
+        if let rawBuild = rawInfo["CFBundleVersion"] as? String {
+            _ = SPUUpdateAuth.parseStrictBuildNumber(rawBuild, outBuild: &installedBuild)
+        }
+
+        var waitingOfferSHA: String?
+        if waitingAuthStateDirectory == nil, let bundleID = Bundle.main.bundleIdentifier {
+            waitingOfferSHA = await withCheckedContinuation { continuation in
+                SPUUpdateAuth.probeWaitingInstallerOfferSHA256(forBundleIdentifier: bundleID) { running, pqAuthorized, sha, _ in
+                    continuation.resume(returning: (running && pqAuthorized) ? sha : nil)
+                }
+            }
+        }
+
+        let loader = feedLoader ?? UpdateFeedProbe.confinedLoader(origin: origin)
+        return await UpdateFeedProbe.refreshWaitingUpdate(
+            product: product,
+            feedURL: target,
+            origin: origin,
+            userAgent: updater.userAgentString,
+            loader: loader,
+            waitingVersion: waitingVersion,
+            waitingBuildString: waitingBuildString,
+            waitingOfferSHA256: waitingOfferSHA,
+            installedShortVersion: installedShort,
+            installedBuild: installedBuild,
+            userStateDirectory: userDir,
+            systemStateDirectory: sysDir,
+            targetUID: uid,
+            targetGID: gid,
+            nowUnix: UInt64(max(0, now().timeIntervalSince1970)),
+            systemVersion: UpdateFeedProbe.systemVersion
+        )
     }
 
     private func newestFeedBuild() async -> String? {
@@ -1292,6 +1428,9 @@ public final class UpdateController {
             // Sparkle's default includes the installed app version. The waiting-update
             // probe also reads this value when it checks the feed.
             updater.userAgentString = Self.updateUserAgent
+            if updater is SPUUpdater, let bundleID = Bundle.main.bundleIdentifier, let product = authProduct {
+                prepareStartupUpdateAuth(bundleIdentifier: bundleID, product: product)
+            }
             try updater.start()
             updaterStarted = true
             updaterArmState = .armed
@@ -1309,6 +1448,40 @@ public final class UpdateController {
             updaterArmState = .failedToArm(reason: Self.updaterStartFailedReason)
             log.error("Sparkle updater start failed: \(String(describing: error), privacy: .public)")
             return false
+        }
+    }
+
+    private func prepareStartupUpdateAuth(bundleIdentifier: String, product: String) {
+        var uid: UInt32 = 0
+        var gid: UInt32 = 0
+        if let userDir = try? SPUUpdateAuth.resolveUserStateDirectory(
+            forUserName: nil,
+            expectedUID: -1,
+            outUID: &uid,
+            outGID: &gid
+        ),
+           let rawInfo = try? SPUUpdateAuth.readRawInfoPlistForBundle(atPath: Bundle.main.bundlePath),
+           let shortVer = rawInfo["CFBundleShortVersionString"] as? String,
+           let buildStr = rawInfo["CFBundleVersion"] as? String {
+            var buildNum: UInt64 = 0
+            if SPUUpdateAuth.parseStrictBuildNumber(buildStr, outBuild: &buildNum) {
+                try? SPUUpdateAuth.seedInstalled(
+                    forProduct: product,
+                    shortVersion: shortVer,
+                    build: buildNum,
+                    userStateDirectory: userDir,
+                    systemStateDirectory: SPUUpdateAuth.defaultSystemStateDirectory(),
+                    targetUID: uid,
+                    targetGID: gid
+                )
+            }
+        }
+        SPUUpdateAuth.cancelPreBridgeInstallerAndSweepCaches(forBundleIdentifier: bundleIdentifier) { [weak self] canceled, _ in
+            if canceled {
+                Task { @MainActor [weak self] in
+                    self?.log.notice("Cancelled a pre-bridge background installer session at startup")
+                }
+            }
         }
     }
 
@@ -1429,9 +1602,15 @@ private final class SparkleUpdaterDelegateAdapter: NSObject, SPUUpdaterDelegate 
     func feedURLString(for updater: SPUUpdater) -> String? {
         let explicitFeed = controller?.sparkleFeedURLOverride()
         // The patched downloader consumes and strips this local policy before contact.
-        // Refresh it with the feed for each cycle; appcast contents cannot select it.
+        // Refresh it with the canonical origin for each cycle; appcast contents cannot select it.
         var headers = updater.httpHeaders ?? [:]
-        headers["X-Solstone-Update-Origin"] = explicitFeed
+        if let explicitFeed,
+           let url = URL(string: explicitFeed),
+           let canonical = SPUUpdateAuth.canonicalOriginURL(from: url) {
+            headers["X-Solstone-Update-Origin"] = canonical.absoluteString
+        } else {
+            headers["X-Solstone-Update-Origin"] = nil
+        }
         updater.httpHeaders = headers
         return explicitFeed
     }
@@ -1449,7 +1628,7 @@ private final class SparkleUpdaterDelegateAdapter: NSObject, SPUUpdaterDelegate 
         didFinishUpdateCycleFor updateCheck: SPUUpdateCheck,
         error: (any Error)?
     ) {
-        controller?.ingestCycleFinished(error: error)
+        controller?.ingestCycleFinished(error: error, isBackground: updateCheck != .updates, endOfCycle: true)
     }
 
     func updater(_ updater: SPUUpdater, didDownloadUpdate item: SUAppcastItem) {
@@ -1479,7 +1658,7 @@ private final class SparkleUpdaterDelegateAdapter: NSObject, SPUUpdaterDelegate 
     }
 
     func updater(_ updater: SPUUpdater, didAbortWithError error: any Error) {
-        controller?.ingestCycleFinished(error: error)
+        controller?.ingestCycleFinished(error: error, isBackground: nil, endOfCycle: false)
     }
 
     private func backgroundVersion(from item: SUAppcastItem) -> String? {

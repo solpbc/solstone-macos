@@ -1,14 +1,39 @@
 {
   "upstream_repository": "https://github.com/sparkle-project/Sparkle.git",
   "upstream_revision": "b6496a74a087257ef5e6da1c5b29a447a60f5bd7",
-  "patch_sha256": "c4144ec6632df6959ff6f760f114debc9390cd8ab4299856a70d5b4a1ce51fd9",
-  "xcode": "Xcode 26.6\nBuild version 17F113",
-  "macos_sdk": "26.5",
+  "patch_sha256": "ab2b5fb71b18a1d1d08a1ef5853ed960fe917c9a607e96df8d8081ee55957d7d",
+  "macos_deployment_target": "15.0",
+  "rust_toolchain": "1.97.1",
+  "production_root_kid_sha256": "fb5e780adab5e79a9afabc56b3cb83410f97ae0f4adf431170b382e935cc22bd",
+  "xcode": "Xcode 27.2\nBuild version 27B52",
+  "macos_sdk": "27.2",
   "resume_policy_probe": {
     "resume_policy_cases": 12,
     "pass": true
   },
   "resume_policy_probe_sha256": "e76c4fbdb73a9225e49f5cad4690634ac7c2581de7c990c615629b5db0a0fe2f",
+  "update_auth_probe": {
+    "update_auth_probe_cases": 40,
+    "empty_pass_dmg_tested": true,
+    "root_kid": "fb5e780adab5e79a9afabc56b3cb83410f97ae0f4adf431170b382e935cc22bd",
+    "pass": true
+  },
+  "update_auth_probe_sha256": "999a16e66bb1d35bba3c65499b4e2934d2a8ebbf65c71daa921638779a90d7da",
+  "update_auth_sources": {
+    "Cargo.lock": "1acaf351d99ef901e367338c880c48b41119c4922719a9e4dfb49d942f55d121",
+    "Cargo.toml": "71f7f7c4e5fe8aaca6b8fdde5a47e95877de6f37351b56b2da13d2c99ed417a5",
+    "build.rs": "f0bff8bba424d882ebfd2ce40573ae8c3a847516c42266e1a9395e652ea284fa",
+    "include/solpbc_update_auth.h": "f7027f9b3b56aa8fb6d03f38f6ca5fa665f6b5903c04fcfa35f0092c4629242b",
+    "pins/update-pq-root.pub": "fb5e780adab5e79a9afabc56b3cb83410f97ae0f4adf431170b382e935cc22bd",
+    "src/cbor.rs": "5deb2a8910d32bfa2db4349bf7d994cf95f719417e6b28f4576e11175d94870a",
+    "src/ffi.rs": "27d17d13e80e3eacc9befe281ef659cc617453c74b85c22ca6b395d91aa9d399",
+    "src/fs_verify.rs": "58b29e900accfe43b4a4e65781654c3ff34eca79fadf794687e467a7a10b0b66",
+    "src/host.rs": "cda3f327262ddb48cfb7b66769630905641fd6c658ab217520e0354d4c029453",
+    "src/lib.rs": "819f1d45c28464b7b3d8370e9f23b943610c2cf5eb37abfb93f6579b7a10b202",
+    "src/profile.rs": "03f50ff88405c0f7967986001cf52ec409aae33cb876dc6b4562346314c835f1",
+    "src/state.rs": "07e634f656bb3e3277b0128540ff08592063b3ad09d32fbabc8cd080fe92b9d2",
+    "src/tests.rs": "eaafa6a747fd6bf2cb5a88dec92eaf6d1027ac72eb676ac2abd2e0d45fbfa6e1"
+  },
   "members": {
     "Info.plist": {
       "sha256": "0a9b1ac427991949d8bf5762a8567bf6f16f118e306642f2fbe36acdf6ac92d4",
@@ -36,7 +61,7 @@
       "symlink": "Versions/Current/Updater.app"
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Autoupdate": {
-      "sha256": "686fd5d370e8a8a77a5ebcd2b421b0567c56b0e825134ee6d9efb5ae260fc1b2",
+      "sha256": "d01e3ef714c6cfd3c83769b08c180a58e1ac4f2a43cb70c9a8b16492412d6663",
       "executable": true
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Headers/SPUAppcastSigningValidationStatus.h": {
@@ -57,6 +82,10 @@
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Headers/SPUStandardUserDriverDelegate.h": {
       "sha256": "d906e549f7b108979727fa56f13c029906fe48c5602538513a4b480bb45a8c2d",
+      "executable": false
+    },
+    "macos-arm64_x86_64/Sparkle.framework/Versions/B/Headers/SPUUpdateAuth.h": {
+      "sha256": "151e6f847eb7fba1164d6f4b969b1ac99963ea7bc661c88447acb320d49dbc4e",
       "executable": false
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Headers/SPUUpdateCheck.h": {
@@ -96,7 +125,7 @@
       "executable": false
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Headers/SUErrors.h": {
-      "sha256": "e7e84fa6ef85b549810682ec883593f560d79b776ebec5fb11d9558a6f1f78e5",
+      "sha256": "d26ec7fa056dedfce643e40daaf67131a0559bf942e4c0c0f62cfda484a165b0",
       "executable": false
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Headers/SUExport.h": {
@@ -128,7 +157,7 @@
       "executable": false
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Headers/Sparkle.h": {
-      "sha256": "3a442a32eb22a77bb5a08e61ac678daffdf6c697d33020b82a683baf40228e0c",
+      "sha256": "92459ba42f02c602d1f04834a8c2f3f980222db920f98a9a427dea527f9e31a1",
       "executable": false
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Modules/module.modulemap": {
@@ -160,7 +189,7 @@
       "executable": false
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/PrivateHeaders/SUAppcastItem+Private.h": {
-      "sha256": "642ecbeecb323f7201a732b5953d60fefefa13cf894af28936dd0d7d001a101a",
+      "sha256": "e0f16f2ec398665fe3002b9eb3926267daa49cfeb97ba23a9cee6f23a649f4b1",
       "executable": false
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/PrivateHeaders/SUInstallerLauncher+Private.h": {
@@ -172,7 +201,7 @@
       "executable": false
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Resources/Info.plist": {
-      "sha256": "91bf08dfc8438cfb4155d6af7db380af178c954db60ab7eeeff0e5b84d9ea9f2",
+      "sha256": "8bb42e5b3cc1720bd13f966e2f1f03831d3f0729d509a8fe4e8a955ee10870a2",
       "executable": false
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Resources/ReleaseNotesColorStyle.css": {
@@ -180,19 +209,15 @@
       "executable": false
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Resources/SUStatus.nib": {
-      "sha256": "bba15dd37a26af87476214b68b06d6455118ce507fd77863f4947d654a6045af",
+      "sha256": "527822affabc15cd2cbace8aa131cc1e5c2442b6edeab67a3b4643bc650f41f0",
       "executable": false
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Resources/SUUpdateAlert.nib": {
-      "sha256": "3987a333da7c2728ef2cb9656e5eeaf0832884873cabf78353fcb9099c5d8fbe",
+      "sha256": "c5856d7a4f048f9e915490067feda77f2eb5c071e618777bdf57113817724f2f",
       "executable": false
     },
-    "macos-arm64_x86_64/Sparkle.framework/Versions/B/Resources/SUUpdatePermissionPrompt.nib/keyedobjects-101300.nib": {
-      "sha256": "ce6097171a1c2aeb13336b32f52b4051ace3c9700706b8eff95193b2a52283d4",
-      "executable": false
-    },
-    "macos-arm64_x86_64/Sparkle.framework/Versions/B/Resources/SUUpdatePermissionPrompt.nib/keyedobjects-110000.nib": {
-      "sha256": "2e62b9d5a736d53b1eaf217432c4d0ad05217e897787cf1bdf1071ff22308d46",
+    "macos-arm64_x86_64/Sparkle.framework/Versions/B/Resources/SUUpdatePermissionPrompt.nib": {
+      "sha256": "e6641b531501378dc3c448e1b40a6067a5f5f0aa09f5c6064b1601ee3ed226a1",
       "executable": false
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Resources/ar.lproj/Sparkle.strings": {
@@ -336,15 +361,15 @@
       "executable": false
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Sparkle": {
-      "sha256": "c73348d89b1d78c121459301487cd7520c7a8923be41dda3c02b0765b50cdc03",
+      "sha256": "aa60118ab913e53fd74c77701afeac8838d98b8a18fffc64cd48ac0cca2f0241",
       "executable": true
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Updater.app/Contents/Info.plist": {
-      "sha256": "13590fc4aa2f809c7c414267023b4e99a245bd563f10ff92c0b3b61a78d08d08",
+      "sha256": "2d18dbbf28c7449b571dd19bb6b5ec303bd8e1011837eb20e2c536aa1fbfb5bc",
       "executable": false
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Updater.app/Contents/MacOS/Updater": {
-      "sha256": "892600c60ca0866e58516dd624923b4defc11880454612347a764c73611d1f00",
+      "sha256": "3864e45c1818fa4e7ef24fe31b1d35cda1b9f29297333b9d9ec784a7406cbf23",
       "executable": true
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Updater.app/Contents/PkgInfo": {
@@ -352,23 +377,23 @@
       "executable": false
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Updater.app/Contents/Resources/SUStatus.nib": {
-      "sha256": "bba15dd37a26af87476214b68b06d6455118ce507fd77863f4947d654a6045af",
+      "sha256": "527822affabc15cd2cbace8aa131cc1e5c2442b6edeab67a3b4643bc650f41f0",
       "executable": false
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc/Contents/Info.plist": {
-      "sha256": "c0d101592c7fb8519fdfe8beb796071de85ad1fd18ee479e7557bc29dbc91927",
+      "sha256": "a7a6f37c43eaa8bb986c7d5fe76ac67f6e0023fc7d047ea8928d08ffc441ab0c",
       "executable": false
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc/Contents/MacOS/Downloader": {
-      "sha256": "67a049162bef6a4d06ddb16257b20a5d93a3157555baf97b2986c8f311110b77",
+      "sha256": "77d8b65b0d8cc77d5bc51ae2cdeaa710b47947ab055dcdb85e04cb24308a1b22",
       "executable": true
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/XPCServices/Installer.xpc/Contents/Info.plist": {
-      "sha256": "54beb7be0f8bcfa856b75e82dc8dfbf96c89743ed28651cbf35e04efabe33549",
+      "sha256": "280e370f40e588f8cdef21fa41832a74bee62b11ae5ff5a3016cc25bb266ca8a",
       "executable": false
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/XPCServices/Installer.xpc/Contents/MacOS/Installer": {
-      "sha256": "be0ed9b3bfdf381f5a6f4ffa0ed8910cee8eb7a00dc05966034c805ca5d01425",
+      "sha256": "65c2ef90cc36280d5acbbc133fdab74273e2c9973228b3cda72e0e1bf705b43b",
       "executable": true
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/Current": {

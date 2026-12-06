@@ -1598,6 +1598,9 @@ struct SetupModelTests {
         let acquirer = JournalAppAcquirer(
             appcastFeedResolver: { JournalHandoffFeedSelection(url: JournalHandoffConstants.appcastURL, feed: .production) },
             appcastClient: appcastClient,
+            updateAuthClient: StubSetupUpdateAuthClient(),
+            updateAuthVerifier: StubSetupUpdateAuthVerifier(),
+            hostArchProvider: { "arm64" },
             downloader: AssertingDownloader(),
             mounter: AssertingMounter(),
             trustVerifier: AssertingTrustVerifier(),
@@ -1607,7 +1610,8 @@ struct SetupModelTests {
             fileManager: .default,
             runningJournal: controller,
             runningTerminationTimeout: .seconds(1),
-            runningTerminationPollInterval: .milliseconds(10)
+            runningTerminationPollInterval: .milliseconds(10),
+            now: Date.init
         )
         let flow = FreshJournalFlow(dependencies: FreshJournalFlowDependencies(
             acquirer: acquirer,
@@ -1643,6 +1647,9 @@ struct SetupModelTests {
         let acquirer = JournalAppAcquirer(
             appcastFeedResolver: { JournalHandoffFeedSelection(url: JournalHandoffConstants.appcastURL, feed: .production) },
             appcastClient: appcastClient,
+            updateAuthClient: StubSetupUpdateAuthClient(),
+            updateAuthVerifier: StubSetupUpdateAuthVerifier(),
+            hostArchProvider: { "arm64" },
             downloader: AssertingDownloader(),
             mounter: AssertingMounter(),
             trustVerifier: AssertingTrustVerifier(),
@@ -1652,7 +1659,8 @@ struct SetupModelTests {
             fileManager: UnwritableFileManager(),
             runningJournal: controller,
             runningTerminationTimeout: .seconds(1),
-            runningTerminationPollInterval: .milliseconds(10)
+            runningTerminationPollInterval: .milliseconds(10),
+            now: Date.init
         )
 
         await #expect(throws: JournalHandoffFailure.applicationsDirectoryUnwritable) {
@@ -1669,6 +1677,9 @@ struct SetupModelTests {
         let acquirer = JournalAppAcquirer(
             appcastFeedResolver: { JournalHandoffFeedSelection(url: JournalHandoffConstants.appcastURL, feed: .production) },
             appcastClient: appcastClient,
+            updateAuthClient: StubSetupUpdateAuthClient(),
+            updateAuthVerifier: StubSetupUpdateAuthVerifier(),
+            hostArchProvider: { "arm64" },
             downloader: AssertingDownloader(),
             mounter: AssertingMounter(),
             trustVerifier: AssertingTrustVerifier(),
@@ -1678,7 +1689,8 @@ struct SetupModelTests {
             fileManager: .default,
             runningJournal: controller,
             runningTerminationTimeout: .seconds(1),
-            runningTerminationPollInterval: .milliseconds(10)
+            runningTerminationPollInterval: .milliseconds(10),
+            now: Date.init
         )
         let flow = FreshJournalFlow(dependencies: FreshJournalFlowDependencies(
             acquirer: acquirer,
@@ -1713,6 +1725,9 @@ struct SetupModelTests {
         let acquirer = JournalAppAcquirer(
             appcastFeedResolver: { JournalHandoffFeedSelection(url: JournalHandoffConstants.appcastURL, feed: .production) },
             appcastClient: appcastClient,
+            updateAuthClient: StubSetupUpdateAuthClient(),
+            updateAuthVerifier: StubSetupUpdateAuthVerifier(),
+            hostArchProvider: { "arm64" },
             downloader: AssertingDownloader(),
             mounter: AssertingMounter(),
             trustVerifier: AssertingTrustVerifier(),
@@ -1722,7 +1737,8 @@ struct SetupModelTests {
             fileManager: .default,
             runningJournal: controller,
             runningTerminationTimeout: .seconds(1),
-            runningTerminationPollInterval: .milliseconds(10)
+            runningTerminationPollInterval: .milliseconds(10),
+            now: Date.init
         )
         let flow = FreshJournalFlow(dependencies: FreshJournalFlowDependencies(
             acquirer: acquirer,
@@ -1766,6 +1782,9 @@ struct SetupModelTests {
         let acquirer = JournalAppAcquirer(
             appcastFeedResolver: { JournalHandoffFeedSelection(url: JournalHandoffConstants.appcastURL, feed: .production) },
             appcastClient: appcastClient,
+            updateAuthClient: StubSetupUpdateAuthClient(),
+            updateAuthVerifier: StubSetupUpdateAuthVerifier(),
+            hostArchProvider: { "arm64" },
             downloader: AssertingDownloader(),
             mounter: AssertingMounter(),
             trustVerifier: AssertingTrustVerifier(),
@@ -1775,7 +1794,8 @@ struct SetupModelTests {
             fileManager: .default,
             runningJournal: controller,
             runningTerminationTimeout: .seconds(1),
-            runningTerminationPollInterval: .milliseconds(10)
+            runningTerminationPollInterval: .milliseconds(10),
+            now: Date.init
         )
         let flow = FreshJournalFlow(dependencies: FreshJournalFlowDependencies(
             acquirer: acquirer,
@@ -1806,6 +1826,9 @@ struct SetupModelTests {
         let acquirer = JournalAppAcquirer(
             appcastFeedResolver: { JournalHandoffFeedSelection(url: JournalHandoffConstants.appcastURL, feed: .production) },
             appcastClient: appcastClient,
+            updateAuthClient: StubSetupUpdateAuthClient(),
+            updateAuthVerifier: StubSetupUpdateAuthVerifier(),
+            hostArchProvider: { "arm64" },
             downloader: AssertingDownloader(),
             mounter: AssertingMounter(),
             trustVerifier: AssertingTrustVerifier(),
@@ -1815,7 +1838,8 @@ struct SetupModelTests {
             fileManager: .default,
             runningJournal: controller,
             runningTerminationTimeout: .seconds(1),
-            runningTerminationPollInterval: .milliseconds(10)
+            runningTerminationPollInterval: .milliseconds(10),
+            now: Date.init
         )
         let flow = FreshJournalFlow(dependencies: FreshJournalFlowDependencies(
             acquirer: acquirer,
@@ -1868,6 +1892,9 @@ struct SetupModelTests {
         let acquirer = JournalAppAcquirer(
             appcastFeedResolver: { JournalHandoffFeedSelection(url: JournalHandoffConstants.appcastURL, feed: .production) },
             appcastClient: appcastClient,
+            updateAuthClient: StubSetupUpdateAuthClient(),
+            updateAuthVerifier: StubSetupUpdateAuthVerifier(),
+            hostArchProvider: { "arm64" },
             downloader: AssertingDownloader(),
             mounter: AssertingMounter(),
             trustVerifier: AssertingTrustVerifier(),
@@ -1877,7 +1904,8 @@ struct SetupModelTests {
             fileManager: .default,
             runningJournal: controller,
             runningTerminationTimeout: .seconds(1),
-            runningTerminationPollInterval: .milliseconds(10)
+            runningTerminationPollInterval: .milliseconds(10),
+            now: Date.init
         )
         let flow = FreshJournalFlow(dependencies: FreshJournalFlowDependencies(
             acquirer: acquirer,
@@ -1907,6 +1935,9 @@ struct SetupModelTests {
         let acquirer = JournalAppAcquirer(
             appcastFeedResolver: { JournalHandoffFeedSelection(url: JournalHandoffConstants.appcastURL, feed: .production) },
             appcastClient: appcastClient,
+            updateAuthClient: StubSetupUpdateAuthClient(),
+            updateAuthVerifier: StubSetupUpdateAuthVerifier(),
+            hostArchProvider: { "arm64" },
             downloader: AssertingDownloader(),
             mounter: AssertingMounter(),
             trustVerifier: AssertingTrustVerifier(),
@@ -1916,7 +1947,8 @@ struct SetupModelTests {
             fileManager: .default,
             runningJournal: controller,
             runningTerminationTimeout: .seconds(1),
-            runningTerminationPollInterval: .milliseconds(10)
+            runningTerminationPollInterval: .milliseconds(10),
+            now: Date.init
         )
         let flow = FreshJournalFlow(dependencies: FreshJournalFlowDependencies(
             acquirer: acquirer,
@@ -2362,4 +2394,25 @@ struct SetupModelTests {
         state.handleTunnelLifecycleState(TunnelLifecycleState.connected(localPort: 1, via: TunnelConnectionRoute.lan))
         #expect(counter.count == 1)
     }
+}
+
+@MainActor
+private final class StubSetupUpdateAuthClient: JournalUpdateAuthClient {
+    func fetchTrustBundle(from url: URL, maxBytes: Int) async throws -> Data { Data("stub-trust".utf8) }
+    func fetchOffer(from url: URL, maxBytes: Int) async throws -> Data { Data("stub-offer".utf8) }
+}
+
+@MainActor
+private final class StubSetupUpdateAuthVerifier: JournalUpdateAuthVerifier {
+    func commitTrust(_ trustData: Data, now: Date) throws {}
+    func evaluateOffer(_ offerData: Data, item: AppcastItem, relativePath: String, installedShortVersion: String?, installedBuild: UInt64, now: Date) throws -> String {
+        String(repeating: "a", count: 64)
+    }
+    func isolateAndVerifyDMG(sourceURL: URL, isolatedURL: URL, trustData: Data, offerData: Data, item: AppcastItem, relativePath: String, publicEDKeyBase64: String, installedShortVersion: String?, installedBuild: UInt64, now: Date) throws -> IsolatedVerifiedDMG {
+        throw JournalHandoffFailure.cancelled
+    }
+    func revalidateStagedOffer(_ offerData: Data, item: AppcastItem, relativePath: String, targetSHA256Hex: String, now: Date) throws {}
+    func bundleTreeDigest(at bundleURL: URL) throws -> String { String(repeating: "c", count: 64) }
+    func fileMatchesFD(at fileURL: URL, fd: Int32) throws {}
+    func readRawInfoPlist(at bundleURL: URL) throws -> [String: Any] { [:] }
 }

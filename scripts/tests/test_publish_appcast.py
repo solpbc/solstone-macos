@@ -1,4 +1,5 @@
 import importlib.util
+import io
 import os
 import pathlib
 import sys
@@ -465,14 +466,18 @@ class JournalDmgCreateOnlyTest(unittest.TestCase):
     def test_identical_existing_journal_dmg_skips_upload(self):
         module = load_publish_appcast()
         identity = self.identity(module)
-        path, _ = self.temp_dmg()
+        path, payload = self.temp_dmg()
         sha = module.hash_file_sha256(path)
         calls = []
 
         class FakeClient:
             def head_object(self, **kwargs):
                 calls.append(("head", kwargs))
-                return {"ContentLength": 17, "Metadata": {"sha256": sha}}
+                return {"ContentLength": len(payload), "Metadata": {"sha256": sha}}
+
+            def get_object(self, **kwargs):
+                calls.append(("get", kwargs))
+                return {"Body": io.BytesIO(payload), "ETag": '"etag-1"'}
 
             def create_multipart_upload(self, **kwargs):
                 calls.append(("create", kwargs))
@@ -483,22 +488,30 @@ class JournalDmgCreateOnlyTest(unittest.TestCase):
                 path,
                 identity,
                 "application/x-apple-diskimage",
-                17,
+                len(payload),
                 sha,
             )
 
-        self.assertEqual([name for name, _ in calls], ["head"])
+        self.assertEqual([name for name, _ in calls], ["head", "get"])
 
-    def test_nonidentical_existing_journal_dmg_fails_before_writes(self):
+    def test_spoofed_metadata_sha_with_different_remote_bytes_is_rejected(self):
         module = load_publish_appcast()
         identity = self.identity(module)
-        path, _ = self.temp_dmg()
+        path, payload = self.temp_dmg(b"journal dmg bytes")
+        sha = module.hash_file_sha256(path)
+        tampered = b"journal dmg byteZ"
+        self.assertEqual(len(tampered), len(payload))
         calls = []
 
         class FakeClient:
             def head_object(self, **kwargs):
                 calls.append(("head", kwargs))
-                return {"ContentLength": 17, "Metadata": {"sha256": "0" * 64}}
+                # Metadata falsely claims the expected sha256!
+                return {"ContentLength": len(payload), "Metadata": {"sha256": sha}}
+
+            def get_object(self, **kwargs):
+                calls.append(("get", kwargs))
+                return {"Body": io.BytesIO(tampered), "ETag": '"etag-tampered"'}
 
             def create_multipart_upload(self, **kwargs):
                 calls.append(("create", kwargs))
@@ -510,26 +523,75 @@ class JournalDmgCreateOnlyTest(unittest.TestCase):
                     path,
                     identity,
                     "application/x-apple-diskimage",
-                    17,
+                    len(payload),
+                    sha,
+                )
+
+        self.assertEqual([name for name, _ in calls], ["head", "get"])
+
+    def test_nonidentical_existing_journal_dmg_fails_before_writes(self):
+        module = load_publish_appcast()
+        identity = self.identity(module)
+        path, payload = self.temp_dmg()
+        calls = []
+
+        class FakeClient:
+            def head_object(self, **kwargs):
+                calls.append(("head", kwargs))
+                return {"ContentLength": len(payload), "Metadata": {"sha256": "0" * 64}}
+
+            def get_object(self, **kwargs):
+                calls.append(("get", kwargs))
+                return {"Body": io.BytesIO(b"X" * len(payload)), "ETag": '"etag-diff"'}
+
+            def create_multipart_upload(self, **kwargs):
+                calls.append(("create", kwargs))
+                return {"UploadId": "upload-1"}
+
+        with mock.patch.object(module, "create_r2_client", return_value=FakeClient()):
+            with self.assertRaises(SystemExit):
+                module.upload_journal_dmg_create_or_reuse(
+                    path,
+                    identity,
+                    "application/x-apple-diskimage",
+                    len(payload),
                     module.hash_file_sha256(path),
                 )
 
-        self.assertEqual([name for name, _ in calls], ["head"])
+        self.assertEqual([name for name, _ in calls], ["head", "get"])
 
-    def test_missing_sha_or_length_mismatch_fails_closed(self):
+    def test_missing_sha_or_length_mismatch_or_metadata_only_dict_fails_closed(self):
         module = load_publish_appcast()
-        for head in (
-            {"ContentLength": 18, "Metadata": {"sha256": "a" * 64}},
-            {"ContentLength": 17, "Metadata": {}},
-            {"ContentLength": 17, "Metadata": {"sha256": "not-sha"}},
+        # Passing a raw HEAD metadata dict without an S3 client must fail closed.
+        with self.assertRaises(SystemExit):
+            module.prove_existing_journal_dmg(
+                {"ContentLength": 17, "Metadata": {"sha256": "a" * 64}},
+                r2_key="key",
+                expected_length=17,
+                expected_sha256="a" * 64,
+            )
+
+        for body_bytes, head in (
+            (b"a" * 17, {"ContentLength": 18}),
+            (b"a" * 16, {"ContentLength": 17}),
+            (b"a" * 18, {"ContentLength": 17}),
+            (b"b" * 17, {"ContentLength": 17}),
         ):
-            with self.subTest(head=head):
+            class FakeClient:
+                def __init__(self, b):
+                    self._b = b
+
+                def get_object(self, **kwargs):
+                    return {"Body": io.BytesIO(self._b), "ETag": '"e"'}
+
+            with self.subTest(body_len=len(body_bytes), head=head):
                 with self.assertRaises(SystemExit):
                     module.prove_existing_journal_dmg(
-                        head,
+                        FakeClient(body_bytes),
                         r2_key="key",
                         expected_length=17,
-                        expected_sha256="a" * 64,
+                        expected_sha256=module.sha256_bytes(b"a" * 17),
+                        head=head,
                     )
 
     def test_preflight_to_complete_race_aborts_without_success(self):
@@ -570,9 +632,12 @@ class JournalDmgCreateOnlyTest(unittest.TestCase):
                     "journal",
                     "--build",
                     "14",
+                    "--support-checkout",
+                    tmp,
                 ]), \
                      mock.patch.object(module, "preflight_wrangler"), \
                      mock.patch.object(module, "preflight_r2"), \
+                     mock.patch.object(module, "enforce_first_bridge_guard"), \
                      mock.patch.object(module, "load_private_key", return_value=object()), \
                      mock.patch.object(module, "sign_dmg", return_value=("signature", module.WRANGLER_MAX_UPLOAD_BYTES + 1)), \
                      mock.patch.object(module, "read_info_plist", return_value=14), \
@@ -620,9 +685,11 @@ class Appcast404Test(unittest.TestCase):
         def fake_run(cmd, **kwargs):
             return types.SimpleNamespace(returncode=0, stdout="404", stderr="")
 
-        with mock.patch.object(sys, "argv", ["publish-appcast.py", "1.3.31", "--app", "sol"]), \
+        with mock.patch.object(sys, "argv", ["publish-appcast.py", "1.3.31", "--app", "sol", "--source-checkout", "."]), \
              mock.patch.object(module, "preflight_wrangler"), \
              mock.patch.object(module, "preflight_r2"), \
+             mock.patch.object(module, "create_r2_client", return_value=object()), \
+             mock.patch.object(module, "enforce_first_bridge_guard"), \
              mock.patch.object(module, "load_private_key", return_value=object()), \
              mock.patch.object(module, "sign_dmg", return_value=("signature", 123)), \
              mock.patch.object(module, "read_info_plist", return_value=31), \
@@ -643,9 +710,11 @@ class Appcast404Test(unittest.TestCase):
         def fake_run(cmd, **kwargs):
             return types.SimpleNamespace(returncode=0, stdout="404", stderr="")
 
-        with mock.patch.object(sys, "argv", ["publish-appcast.py", "1.3.31", "--app", "sol", "--first-publish"]), \
+        with mock.patch.object(sys, "argv", ["publish-appcast.py", "1.3.31", "--app", "sol", "--source-checkout", ".", "--first-publish"]), \
              mock.patch.object(module, "preflight_wrangler"), \
              mock.patch.object(module, "preflight_r2"), \
+             mock.patch.object(module, "create_r2_client", return_value=object()), \
+             mock.patch.object(module, "enforce_first_bridge_guard"), \
              mock.patch.object(module, "load_private_key", return_value=object()), \
              mock.patch.object(module, "sign_dmg", return_value=("signature", 123)), \
              mock.patch.object(module, "read_info_plist", return_value=31), \
@@ -741,10 +810,14 @@ class Appcast404Test(unittest.TestCase):
             "journal",
             "--build",
             "14",
+            "--support-checkout",
+            ".",
             "--first-publish",
         ]), \
              mock.patch.object(module, "preflight_wrangler"), \
              mock.patch.object(module, "preflight_r2"), \
+             mock.patch.object(module, "create_r2_client", return_value=object()), \
+             mock.patch.object(module, "enforce_first_bridge_guard"), \
              mock.patch.object(module, "load_private_key", return_value=object()), \
              mock.patch.object(module, "sign_dmg", return_value=("signature", 123)), \
              mock.patch.object(module, "hash_file_sha256", return_value="a" * 64), \
@@ -757,6 +830,195 @@ class Appcast404Test(unittest.TestCase):
                 module.main()
 
         upload.assert_not_called()
+
+
+class PostQuantumModeAndGuardTest(unittest.TestCase):
+    def test_production_mode_rejects_endpoint_and_now_overrides(self):
+        module = load_publish_appcast()
+        for extra in (
+            ["--s3-endpoint", "http://127.0.0.1:9000"],
+            ["--public-base-url", "http://127.0.0.1:9000"],
+            ["--now", "1700000000"],
+            ["--sparkle-pub-key-b64", module.SPARKLE_PUBLIC_ED_KEY_B64],
+        ):
+            with self.subTest(extra=extra):
+                with mock.patch.object(sys, "argv", ["publish-appcast.py", "2.0.90", "--app", "sol", *extra]):
+                    with self.assertRaises(SystemExit) as ctx:
+                        module.main()
+                self.assertEqual(ctx.exception.code, 1)
+
+    def test_fixture_mode_rejects_non_loopback_and_missing_pair(self):
+        module = load_publish_appcast()
+        for extra in (
+            ["--fixture-mode"],
+            ["--fixture-mode", "--s3-endpoint", "http://127.0.0.1:9000"],
+            ["--fixture-mode", "--s3-endpoint", "https://updates.example.com", "--public-base-url", "http://127.0.0.1:9000"],
+            ["--fixture-mode", "--s3-endpoint", "http://127.0.0.1:9000", "--public-base-url", "https://updates.solstone.app"],
+            ["--fixture-mode", "--s3-endpoint", "http://10.0.0.1:9000", "--public-base-url", "http://127.0.0.1:9000"],
+        ):
+            with self.subTest(extra=extra):
+                with mock.patch.object(sys, "argv", ["publish-appcast.py", "2.0.90", "--app", "sol", *extra]):
+                    with self.assertRaises(SystemExit) as ctx:
+                        module.main()
+                self.assertEqual(ctx.exception.code, 1)
+
+    def test_non_production_root_rejected_outside_fixture_mode(self):
+        module = load_publish_appcast()
+        with tempfile.NamedTemporaryFile(delete=False) as tf:
+            tf.write(b"\x42" * module.ROOT_PUB_LEN)
+            root_path = tf.name
+        self.addCleanup(lambda: pathlib.Path(root_path).unlink(missing_ok=True))
+
+        with self.assertRaises(SystemExit):
+            module.load_root_pin(root_path, fixture_mode=False)
+
+        loaded_path, loaded_bytes, kid = module.load_root_pin(root_path, fixture_mode=True)
+        self.assertEqual(loaded_path, pathlib.Path(root_path))
+        self.assertEqual(len(loaded_bytes), module.ROOT_PUB_LEN)
+        self.assertEqual(kid, module.sha256_bytes(b"\x42" * module.ROOT_PUB_LEN))
+
+    def test_staging_with_pq_flags_refused(self):
+        module = load_publish_appcast()
+        with mock.patch.object(
+            sys,
+            "argv",
+            [
+                "publish-appcast.py",
+                "2.0.90",
+                "--app",
+                "sol",
+                "--staging",
+                "--pq-offer",
+                "offer.cose",
+                "--pq-trust-bundle",
+                "trust.cbor",
+                "--pq-signer",
+                "/bin/true",
+            ],
+        ):
+            with self.assertRaises(SystemExit) as ctx:
+                module.main()
+        self.assertEqual(ctx.exception.code, 1)
+
+    def test_native_prod_requires_explicit_checkout_flag(self):
+        module = load_publish_appcast()
+        with mock.patch.object(sys, "argv", ["publish-appcast.py", "2.0.90", "--app", "sol"]), \
+             mock.patch.object(module, "read_info_plist", return_value=171):
+            with self.assertRaises(SystemExit):
+                module.main()
+
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("MACOS_SUPPORT_ROOT", None)
+            with mock.patch.object(sys, "argv", ["publish-appcast.py", "2.0.103", "--app", "journal", "--build", "155"]), \
+                 mock.patch.object(module, "read_info_plist", return_value=155):
+                with self.assertRaises(SystemExit):
+                    module.main()
+
+    def test_s3_get_object_distinguishes_404_from_errors(self):
+        module = load_publish_appcast()
+
+        class NotFoundClient:
+            def get_object(self, **kwargs):
+                raise FakeClientError("NoSuchKey", 404)
+
+        self.assertIsNone(module.s3_get_object(NotFoundClient(), "k"))
+
+        for code, status in (("AccessDenied", 403), ("InternalError", 500), ("ServiceUnavailable", 503)):
+            class ErrClient:
+                def __init__(self, c, s):
+                    self.c, self.s = c, s
+
+                def get_object(self, **kwargs):
+                    raise FakeClientError(self.c, self.s)
+
+            with self.subTest(code=code, status=status):
+                with self.assertRaises(SystemExit):
+                    module.s3_get_object(ErrClient(code, status), "k")
+
+        class NoEtagClient:
+            def get_object(self, **kwargs):
+                return {"Body": io.BytesIO(b"hello")}
+
+        with self.assertRaises(SystemExit):
+            module.s3_get_object(NoEtagClient(), "k")
+
+    def test_deterministic_cbor_rejects_malformed_inputs(self):
+        module = load_publish_appcast()
+        for bad_name, raw in (
+            ("non_canonical_uint", bytes([0x18, 0x05])),
+            ("indefinite_array", bytes([0x9F, 0xFF])),
+            ("float_simple", bytes([0xF5])),
+            ("bad_tag", bytes([0xC1, 0x00])),
+            ("trailing_bytes", bytes([0x01, 0x02])),
+            ("unsorted_map", bytes([0xA2, 0x61, ord("b"), 0x01, 0x61, ord("a"), 0x02])),
+            ("duplicate_map_key", bytes([0xA2, 0x61, ord("a"), 0x01, 0x61, ord("a"), 0x02])),
+        ):
+            with self.subTest(bad_name=bad_name):
+                with self.assertRaises(ValueError):
+                    module.decode_deterministic_cbor(raw)
+
+    def test_first_bridge_guard_checkout_and_pointer_checks(self):
+        module = load_publish_appcast()
+        needle = b"\xAB" * module.ROOT_PUB_LEN
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            root_pub = root / "test-root.pub"
+            root_pub.write_bytes(needle)
+
+            pre = root / "pre-checkout"
+            bdir = pre / "vendor/sparkle/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework/Versions/B"
+            bdir.mkdir(parents=True)
+            (bdir / "Autoupdate").write_bytes(b"pre-bridge-autoupdate")
+            (bdir / "Sparkle").write_bytes(b"pre-bridge-sparkle")
+            # Clean pre-bridge checkout passes.
+            module.inspect_checkout_for_pq_pin(pre, [needle])
+
+            # Active pointer (HTTP 200) refuses native-only.
+            class ActiveClient:
+                def get_object(self, **kwargs):
+                    return {"Body": io.BytesIO(b"offer"), "ETag": '"e1"'}
+
+            with self.assertRaises(SystemExit):
+                module.enforce_first_bridge_guard(
+                    ActiveClient(),
+                    app="sol",
+                    dmg_path=str(root / "missing.dmg"),
+                    checkout_dir=pre,
+                    fixture_mode=True,
+                    root_pub_arg=str(root_pub),
+                )
+
+            # Bridge pin embedded in checkout binary refuses.
+            (bdir / "Autoupdate").write_bytes(b"hdr" + needle + b"trl")
+            with self.assertRaises(SystemExit):
+                module.inspect_checkout_for_pq_pin(pre, [needle])
+
+            # Pin file present in checkout refuses.
+            (bdir / "Autoupdate").write_bytes(b"clean")
+            pin_file = pre / module.DEFAULT_ROOT_PUB_REL
+            pin_file.parent.mkdir(parents=True, exist_ok=True)
+            pin_file.write_bytes(needle)
+            with self.assertRaises(SystemExit):
+                module.inspect_checkout_for_pq_pin(pre, [needle])
+
+            # 404 pointer + clean checkout + uninspectable DMG fails closed.
+            pin_file.unlink()
+            bad_dmg = root / "corrupt.dmg"
+            bad_dmg.write_bytes(b"not a valid disk image")
+
+            class AbsentClient:
+                def get_object(self, **kwargs):
+                    raise FakeClientError("NoSuchKey", 404)
+
+            with self.assertRaises(SystemExit):
+                module.enforce_first_bridge_guard(
+                    AbsentClient(),
+                    app="sol",
+                    dmg_path=str(bad_dmg),
+                    checkout_dir=pre,
+                    fixture_mode=True,
+                    root_pub_arg=str(root_pub),
+                )
 
 
 if __name__ == "__main__":

@@ -43,6 +43,11 @@ NS_ASSUME_NONNULL_BEGIN
  */
 @property (readonly, nonatomic) uint64_t releaseNotesContentLength;
 
+/**
+ The raw sparkle:shortVersionString attribute/element without fallback to versionString.
+ */
+@property (readonly, nonatomic, copy, nullable) NSString *rawShortVersionString;
+
 @end
 
 NS_ASSUME_NONNULL_END

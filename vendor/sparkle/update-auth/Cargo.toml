@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (c) 2026 sol pbc
+
+[package]
+name = "solpbc-update-auth"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.97.1"
+license = "AGPL-3.0-only"
+publish = false
+description = "Forward-only ML-DSA-65 (solpbc-update-auth/1) and Ed25519 update verifier static library for macOS"
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+path = "src/lib.rs"
+
+[features]
+default = []
+# Qualification builds only: embeds a build-time root public key from
+# SOLPBC_QUAL_ROOT_PUB_PATH instead of pins/update-pq-root.pub. Rejected by
+# vendor/sparkle verification so committed frameworks never enable it.
+qualification-test-authority = []
+
+[dependencies]
+aws-lc-rs = "=1.19.0"
+libc = "0.2"
+serde_json = "1"
+
+[profile.release]
+overflow-checks = true
+opt-level = "z"
+lto = "thin"
+panic = "abort"

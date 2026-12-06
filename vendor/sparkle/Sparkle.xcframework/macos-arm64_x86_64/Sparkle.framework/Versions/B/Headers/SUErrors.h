@@ -54,6 +54,8 @@ typedef NS_ENUM(OSStatus, SUError) {
     SUUnarchivingError = 3000,
     SUSignatureError = 3001,
     SUValidationError = 3002,
+    SUUpdateAuthError = 3003,
+    SUUpdateAuthFeedLagError = 3004,
     
     // Installation phase errors.
     SUFileCopyFailure = 4000,

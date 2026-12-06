@@ -26,6 +26,7 @@
 #import <Sparkle/SUUpdatePermissionResponse.h>
 #import <Sparkle/SPUUserDriver.h>
 #import <Sparkle/SPUDownloadData.h>
+#import <Sparkle/SPUUpdateAuth.h>
 
 // UI bits
 #import <Sparkle/SPUStandardUpdaterController.h>

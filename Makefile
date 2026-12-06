@@ -740,6 +740,9 @@ supply-chain-check: check-sparkle
 	@echo "── supply chain checklist ──"
 	@test -f THIRD_PARTY_NOTICES.md || { echo "error: THIRD_PARTY_NOTICES.md missing"; exit 1; }
 	@grep -qiE '^##[[:space:]]+Sparkle' THIRD_PARTY_NOTICES.md || { echo "error: THIRD_PARTY_NOTICES.md missing Sparkle entry"; exit 1; }
+	@grep -qiE '^##[[:space:]]+aws-lc' THIRD_PARTY_NOTICES.md || { echo "error: THIRD_PARTY_NOTICES.md missing aws-lc entry"; exit 1; }
+	@grep -q 'aws-lc-rs' RUST_DEPENDENCY_NOTICES.txt || { echo "error: RUST_DEPENDENCY_NOTICES.txt missing aws-lc-rs entry"; exit 1; }
+	@grep -q 'aws-lc-sys' RUST_DEPENDENCY_NOTICES.txt || { echo "error: RUST_DEPENDENCY_NOTICES.txt missing aws-lc-sys entry"; exit 1; }
 	@grep -qiE '^##[[:space:]]+swift-crypto' THIRD_PARTY_NOTICES.md || { echo "error: THIRD_PARTY_NOTICES.md missing swift-crypto entry"; exit 1; }
 	@grep -qiE '^##[[:space:]]+Inter' THIRD_PARTY_NOTICES.md || { echo "error: THIRD_PARTY_NOTICES.md missing Inter entry"; exit 1; }
 	@if grep -qiE '^##[[:space:]]+(uv|python-build-standalone)$$' THIRD_PARTY_NOTICES.md; then \
@@ -1090,8 +1093,10 @@ verify-ja1r-gate-paired: ja1r-gate-clean-tree
 
 # Production publishes are gated. Staging is NOT — it must stay runnable before
 # the rig has produced any evidence at all.
+PQ_PUBLISH_ARGS ?=
+
 publish-appcast: publish-preflight verify-ja1r-gate-sol
-	$(PUBLISH_PY) scripts/publish-appcast.py $(DIST_VERSION) --app sol
+	$(PUBLISH_PY) scripts/publish-appcast.py $(DIST_VERSION) --app sol --source-checkout . $(PQ_PUBLISH_ARGS)
 
 publish-appcast-staging: publish-preflight
 	$(PUBLISH_PY) scripts/publish-appcast.py $(DIST_VERSION) --app sol --staging
