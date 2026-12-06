@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- after you sign in to a service or cancel, the browser tab now directs you back to your journal to see the result. it used to say you had signed in even when you cancelled.
+
 - the solstone app on your mac no longer adds existing notes to Obsidian's "so far" count when you switch vaults or pick one after cancelling a duplicate-vault warning. when you turn a vault on, existing notes not on this mac yet or in an unreadable folder also stay uncounted.
 
 ## [2.0.88] - 2026-12-05
