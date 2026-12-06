@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- settings no longer labels a paired journal on another device as "this mac" when an older saved local address is still on disk.
 - opening the journal window directly now shows your journal's confirmed mark in the title without opening settings first.
 - after you sign in to a service or cancel, the browser tab now directs you back to your journal to see the result. it used to say you had signed in even when you cancelled.
 

@@ -493,24 +493,52 @@ struct SameMachineHomeMigrationTests {
     }
 
     @Test func journalLocationLabelReflectsPairedHomeAndBundledBase() {
-        #expect(journalLocationLabel(
-            isSameMacJournalDoor: isSameMacJournalDoor(
-                sameMachineStoredPairingState: .pairedHome,
-                serverURL: "http://127.0.0.1:49152"
-            )
-        ) == UICopy.JOURNAL_MODE_THIS_MAC_LABEL)
-        #expect(journalLocationLabel(
-            isSameMacJournalDoor: isSameMacJournalDoor(
-                sameMachineStoredPairingState: .noneHeld,
-                serverURL: ServiceMode.bundledServiceURL
-            )
-        ) == UICopy.JOURNAL_MODE_THIS_MAC_LABEL)
-        #expect(journalLocationLabel(
-            isSameMacJournalDoor: isSameMacJournalDoor(
-                sameMachineStoredPairingState: .noneHeld,
-                serverURL: "https://journal.example"
-            )
-        ) == UICopy.JOURNAL_MODE_ANOTHER_MACHINE_LABEL)
+        let bundledVariants = [ServiceMode.bundledServiceURL, "http://127.0.0.1:5015"]
+        let remoteURL = "https://journal.example"
+
+        // .pairedHome is always "this mac", regardless of retained serverURL.
+        for url in [bundledVariants[0], bundledVariants[1], "http://127.0.0.1:49152", remoteURL, nil] as [String?] {
+            #expect(isSameMacJournalDoor(sameMachineStoredPairingState: .pairedHome, serverURL: url))
+            #expect(journalLocationLabel(
+                isSameMacJournalDoor: isSameMacJournalDoor(
+                    sameMachineStoredPairingState: .pairedHome,
+                    serverURL: url
+                )
+            ) == UICopy.JOURNAL_MODE_THIS_MAC_LABEL)
+        }
+
+        // Legacy unpaired .noneHeld falls back to bundled serverURL only.
+        for bundled in bundledVariants {
+            #expect(isSameMacJournalDoor(sameMachineStoredPairingState: .noneHeld, serverURL: bundled))
+            #expect(journalLocationLabel(
+                isSameMacJournalDoor: isSameMacJournalDoor(
+                    sameMachineStoredPairingState: .noneHeld,
+                    serverURL: bundled
+                )
+            ) == UICopy.JOURNAL_MODE_THIS_MAC_LABEL)
+        }
+        for url in [remoteURL, nil] as [String?] {
+            #expect(!isSameMacJournalDoor(sameMachineStoredPairingState: .noneHeld, serverURL: url))
+            #expect(journalLocationLabel(
+                isSameMacJournalDoor: isSameMacJournalDoor(
+                    sameMachineStoredPairingState: .noneHeld,
+                    serverURL: url
+                )
+            ) == UICopy.JOURNAL_MODE_ANOTHER_MACHINE_LABEL)
+        }
+
+        // .differentHomeHeld and .unavailable never treat a retained bundled serverURL as this Mac.
+        for state in [SameMachineStoredPairingState.differentHomeHeld, .unavailable] {
+            for url in [bundledVariants[0], bundledVariants[1], remoteURL, nil] as [String?] {
+                #expect(!isSameMacJournalDoor(sameMachineStoredPairingState: state, serverURL: url))
+                #expect(journalLocationLabel(
+                    isSameMacJournalDoor: isSameMacJournalDoor(
+                        sameMachineStoredPairingState: state,
+                        serverURL: url
+                    )
+                ) == UICopy.JOURNAL_MODE_ANOTHER_MACHINE_LABEL)
+            }
+        }
     }
 
     @Test func sameMacDoorBooleanMatchesLocationLabelForDisconnectedLoopback() {

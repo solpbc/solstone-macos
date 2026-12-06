@@ -62,8 +62,14 @@ func isSameMacJournalDoor(
     sameMachineStoredPairingState: SameMachineStoredPairingState,
     serverURL: String?
 ) -> Bool {
-    sameMachineStoredPairingState == .pairedHome
-        || BundledJournalEndpoint.isBundledServiceURL(serverURL)
+    switch sameMachineStoredPairingState {
+    case .pairedHome:
+        return true
+    case .noneHeld:
+        return BundledJournalEndpoint.isBundledServiceURL(serverURL)
+    case .differentHomeHeld, .unavailable:
+        return false
+    }
 }
 
 /// The journal line of the agent instructions: the paired address first, the
