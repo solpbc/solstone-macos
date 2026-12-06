@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- when your paired journal is on this mac, opening it from the solstone app, including at the end of setup, now opens it inside the app's journal window instead of your browser. older setups that use a saved address on this mac without pairing still open in your browser.
+
 ### Fixed
 
 - after you sign in to a service or cancel, the browser tab now directs you back to your journal to see the result. it used to say you had signed in even when you cancelled.

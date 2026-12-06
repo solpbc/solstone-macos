@@ -786,6 +786,12 @@ internal final class JournalWindowSession {
            heldSocialJoinStore.load() == spaceRef {
             return await openExplicitSocialJoin(spaceRef: spaceRef, destination: composition.destination)
         }
+        if composition.destination == .root,
+           !composition.hasDisplayedContent,
+           composition.state == .held || composition.state == .error,
+           let heldSpaceRef = heldSocialJoinStore.load() {
+            return await openRootWithHeldSocialJoin(spaceRef: heldSpaceRef)
+        }
         guard routeAuthority() else {
             composition.revokeRoute()
             return nil

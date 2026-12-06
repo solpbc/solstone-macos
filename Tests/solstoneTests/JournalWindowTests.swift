@@ -61,35 +61,162 @@ struct JournalWindowCompositionTests {
         #expect(command == nil)
     }
 
-    @Test func sameMacDisconnectedOpenJournalUsesBrowserNotWindow() async {
-        let probe = JournalURLOpenProbe()
-        let state = AppState.forSnapshot(
-            initialTunnelPairing: pairing(),
-            journalURLOpener: { url in
-                probe.opened.append(url)
-                return true
-            }
+    @Test func pairedSameMacOpenJournalUsesWindowNotBrowser() async {
+        let nonRoot = JournalWindowDestination(
+            path: "/app/chat/2026-05-09",
+            query: "pane=owner",
+            fragment: "event-99"
+        )!
+        let bundledConfig = AppConfig(
+            serverURL: ServiceMode.bundledServiceURL,
+            serverKey: ""
         )
-        state.sameMacBrowserLink = { _, _ in URL(string: "http://localhost:15915/?auth=one-time")! }
-        let observer = observeOpenJournalWindow(probe)
+        let remotePairing = pairing(
+            localEndpoints: [LocalEndpoint(host: "192.168.1.10", port: 7657, scope: "lan")]
+        )
+        let cases: [(SameMachineStoredPairingState, (JournalURLOpenProbe) -> AppState)] = [
+            (
+                .pairedHome,
+                { probe in
+                    AppState.forSnapshot(
+                        initialTunnelPairing: pairing(),
+                        journalURLOpener: { url in
+                            probe.opened.append(url)
+                            return true
+                        }
+                    )
+                }
+            ),
+            (
+                .pairedHome,
+                { probe in
+                    AppState.forSnapshot(
+                        config: bundledConfig,
+                        initialTunnelPairing: pairing(),
+                        journalURLOpener: { url in
+                            probe.opened.append(url)
+                            return true
+                        }
+                    )
+                }
+            ),
+            (
+                .differentHomeHeld,
+                { probe in
+                    AppState.forSnapshot(
+                        config: bundledConfig,
+                        initialTunnelPairing: remotePairing,
+                        journalURLOpener: { url in
+                            probe.opened.append(url)
+                            return true
+                        }
+                    )
+                }
+            ),
+            (
+                .unavailable,
+                { probe in
+                    AppState.forSnapshot(
+                        config: bundledConfig,
+                        journalURLOpener: { url in
+                            probe.opened.append(url)
+                            return true
+                        },
+                        pairingLoad: { throw CocoaError(.fileReadUnknown) }
+                    )
+                }
+            ),
+        ]
+
+        for (expectedState, makeState) in cases {
+            let probe = JournalURLOpenProbe()
+            let state = makeState(probe)
+            #expect(state.tunnelLifecycleOwner.sameMachineStoredPairingState == expectedState)
+            state.sameMacBrowserLink = { _, _ in
+                Issue.record("unexpected same-Mac browser link for \(expectedState)")
+                return URL(string: "http://localhost:15915/?auth=one-time")!
+            }
+            let observer = observeOpenJournalWindow(probe)
+            defer { NotificationCenter.default.removeObserver(observer) }
+
+            #expect(state.journalOpenIntent == nil)
+            state.requestOpenJournal(.root)
+            #expect(state.journalOpenIntent?.destination == .root)
+            #expect(probe.posted)
+
+            probe.posted = false
+            let firstID = state.journalOpenIntent?.id
+            state.requestOpenJournal(.root)
+            #expect(state.journalOpenIntent?.destination == .root)
+            #expect(state.journalOpenIntent?.id != firstID)
+            #expect(probe.posted)
+
+            probe.posted = false
+            let secondID = state.journalOpenIntent?.id
+            state.requestOpenJournal(nonRoot)
+            #expect(state.journalOpenIntent?.destination == nonRoot)
+            #expect(state.journalOpenIntent?.id != secondID)
+            #expect(probe.posted)
+
+            await Task.yield()
+            #expect(probe.opened.isEmpty)
+        }
+
+        #expect(journalLocationLabel(
+            isSameMacJournalDoor: isSameMacJournalDoor(
+                sameMachineStoredPairingState: .pairedHome,
+                serverURL: ServiceMode.bundledServiceURL
+            )
+        ) == UICopy.JOURNAL_MODE_THIS_MAC_LABEL)
+    }
+
+    @Test func openJournalWindowAndVerifyRoutedReportsRoutingAndRollsBackUnroutedIntent() {
+        let state = AppState.forSnapshot(initialTunnelPairing: pairing())
+        var openedIDs: [String] = []
+
+        // Direct openWindow closure routes synchronously and clears pendingJournalWindowOpen.
+        let directRouted = state.openJournalWindowAndVerifyRouted(
+            .root,
+            openWindow: { openedIDs.append($0) },
+            activate: {}
+        )
+        #expect(directRouted)
+        #expect(openedIDs == [SolstoneSceneID.journal.rawValue])
+        #expect(!state.pendingJournalWindowOpen)
+        #expect(state.openSceneIds.contains(.journal))
+        let priorIntent = state.journalOpenIntent
+        #expect(priorIntent?.destination == .root)
+
+        // With openWindow == nil and no observer, returns false even when .journal is already open,
+        // and restores prior intent and pending flag.
+        let unroutedDestination = JournalWindowDestination(path: "/app/chat")!
+        let unrouted = state.openJournalWindowAndVerifyRouted(unroutedDestination, openWindow: nil, activate: {})
+        #expect(!unrouted)
+        #expect(state.journalOpenIntent == priorIntent)
+        #expect(!state.pendingJournalWindowOpen)
+
+        // With openWindow == nil and a synchronous observer calling routeOpenJournalWindow, succeeds.
+        let observer = NotificationCenter.default.addObserver(
+            forName: .openJournalWindow,
+            object: nil,
+            queue: nil
+        ) { _ in
+            MainActor.assumeIsolated {
+                routeOpenJournalWindow(
+                    appState: state,
+                    openWindow: { openedIDs.append($0) },
+                    activate: {}
+                )
+            }
+        }
         defer { NotificationCenter.default.removeObserver(observer) }
 
-        #expect(state.journalOpenIntent == nil)
-        state.requestOpenJournal(.root)
-        await opened(probe, count: 1)
-        #expect(probe.opened.map(\.absoluteString) == ["http://localhost:15915/?auth=one-time"])
-        #expect(state.journalOpenIntent == nil)
-        #expect(!probe.posted)
-
-        // Door does not read ingest-ready / tunnel connectedness.
-        state.requestOpenJournal(.root)
-        await opened(probe, count: 2)
-        #expect(probe.opened.map(\.absoluteString) == [
-            "http://localhost:15915/?auth=one-time",
-            "http://localhost:15915/?auth=one-time"
-        ])
-        #expect(state.journalOpenIntent == nil)
-        #expect(!probe.posted)
+        let observerRouted = state.openJournalWindowAndVerifyRouted(unroutedDestination, openWindow: nil, activate: {})
+        #expect(observerRouted)
+        #expect(openedIDs == [SolstoneSceneID.journal.rawValue, SolstoneSceneID.journal.rawValue])
+        #expect(!state.pendingJournalWindowOpen)
+        #expect(state.journalOpenIntent?.destination == unroutedDestination)
+        #expect(state.journalOpenIntent?.id != priorIntent?.id)
     }
 
     @Test(arguments: [
@@ -101,7 +228,7 @@ struct JournalWindowCompositionTests {
     func aSameMacOpenThatFailsItsCheckOpensNothingAndSaysWhy(error: any Error, message: String) async {
         let probe = JournalURLOpenProbe()
         let state = AppState.forSnapshot(
-            initialTunnelPairing: pairing(),
+            config: AppConfig(serverURL: "http://localhost:\(JournalLocalEndpoint.defaultTCPPort)", serverKey: ""),
             journalURLOpener: { url in
                 probe.opened.append(url)
                 return true
@@ -122,11 +249,10 @@ struct JournalWindowCompositionTests {
         #expect(state.journalOpenIntent == nil)
     }
 
-    @Test func aPairedSameMacOpenChecksThePairedJournal() async {
+    @Test func legacyUnpairedSameMacOpenChecksOwnJournal() async {
         let probe = JournalURLOpenProbe()
-        let paired = pairing()
         let state = AppState.forSnapshot(
-            initialTunnelPairing: paired,
+            config: AppConfig(serverURL: "http://localhost:\(JournalLocalEndpoint.defaultTCPPort)", serverKey: ""),
             journalURLOpener: { url in
                 probe.opened.append(url)
                 return true
@@ -141,7 +267,7 @@ struct JournalWindowCompositionTests {
         state.requestOpenJournal(.root)
         await opened(probe, count: 1)
 
-        #expect(anchors.anchors == [.instance(paired.instanceID)])
+        #expect(anchors.anchors == [.ownJournal])
     }
 
     @Test func elsewhereOpenJournalUsesWindowNotOpener() {
@@ -175,7 +301,7 @@ struct JournalWindowCompositionTests {
     @Test func sameMacNonRootOpenPutsTheDestinationInTheLinkRequestAndOpensTheLinkUnchanged() async {
         let probe = JournalURLOpenProbe()
         let state = AppState.forSnapshot(
-            initialTunnelPairing: pairing(),
+            config: AppConfig(serverURL: "http://localhost:\(JournalLocalEndpoint.defaultTCPPort)", serverKey: ""),
             journalURLOpener: { url in
                 probe.opened.append(url)
                 return true
@@ -206,7 +332,7 @@ struct JournalWindowCompositionTests {
     @Test func sameMacOpenerFalseDoesNotFallThroughToWindow() async {
         let probe = JournalURLOpenProbe()
         let state = AppState.forSnapshot(
-            initialTunnelPairing: pairing(),
+            config: AppConfig(serverURL: "http://localhost:\(JournalLocalEndpoint.defaultTCPPort)", serverKey: ""),
             journalURLOpener: { url in
                 probe.opened.append(url)
                 return false

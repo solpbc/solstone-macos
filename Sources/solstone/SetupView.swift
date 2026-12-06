@@ -9,6 +9,7 @@ import SwiftUI
 
 struct SetupView: View {
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.openWindow) private var openWindow
     @Bindable var model: SetupModel
     let appState: AppState
     let journalMarkDriver: JournalMarkConfirmationDriver
@@ -578,7 +579,7 @@ struct SetupView: View {
                         HStack(spacing: 8) {
                             SetupErrorText(error)
                             Button(UICopy.SETUP_TRY_AGAIN) {
-                                model.performSetupFinalOpen()
+                                model.performSetupFinalOpen(openWindow: { openWindow(id: $0) })
                             }
                             .buttonStyle(SetupTextButtonStyle())
                         }
@@ -593,7 +594,7 @@ struct SetupView: View {
         } footer: {
             stepFooter(phase: .connection) {
                 Button(UICopy.SETUP_OPEN_YOUR_JOURNAL) {
-                    model.performSetupFinalOpen()
+                    model.performSetupFinalOpen(openWindow: { openWindow(id: $0) })
                 }
                 .buttonStyle(SetupPrimaryButtonStyle())
                 .accessibilityIdentifier(AXID.Settings.Setup.Connection.openJournal)

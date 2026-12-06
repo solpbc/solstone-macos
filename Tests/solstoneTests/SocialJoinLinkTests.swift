@@ -777,25 +777,187 @@ struct SocialJoinLinkTests {
         #expect(store.load() == Self.plcRef)
     }
 
-    @Test func pairedSameMacNormalOpenJournalProbesAndReplaysOrPreservesHeldInvite() async throws {
+    @Test func pairedSameMacNormalOpenJournalRoutesThroughWindowForHeldInviteReplay() async throws {
+        let configs = [
+            AppConfig(),
+            AppConfig(serverURL: ServiceMode.bundledServiceURL, serverKey: ""),
+        ]
+        for config in configs {
+            let store = InMemoryHeldSocialJoinStore(initialSpaceRef: Self.plcRef)
+            let probe = JoinBrowserProbe()
+            let posted = OSAllocatedUnfairLock(initialState: false)
+            let observer = NotificationCenter.default.addObserver(
+                forName: .openJournalWindow,
+                object: nil,
+                queue: nil
+            ) { _ in
+                posted.withLock { $0 = true }
+            }
+            defer { NotificationCenter.default.removeObserver(observer) }
+
+            let state = AppState.forSnapshot(
+                config: config,
+                initialTunnelPairing: pairing(),
+                journalURLOpener: { url in
+                    probe.url = url
+                    Issue.record("unexpected browser open for paired same-Mac journal")
+                    return true
+                },
+                heldSocialJoinStore: store
+            )
+            state.sameMacSocialStatusProbe = { _ in
+                Issue.record("unexpected same-Mac local HTTP social probe for paired journal")
+                return .supported
+            }
+            state.sameMacBrowserLink = { target, _ in
+                probe.target = target
+                Issue.record("unexpected same-Mac browser link for paired journal")
+                return URL(string: "http://localhost:15915/?auth=one-time")!
+            }
+            state.showInvalidJournalLinkNotice = { Issue.record("unexpected invalid link notice") }
+            state.sameMacJournalOpenRefused = { message in Issue.record("unexpected refusal: \(message)") }
+
+            state.requestOpenJournal(.root)
+            let intent = try #require(state.journalOpenIntent)
+            #expect(intent.destination == .root)
+            #expect(intent.sameMacHeldSocialJoin == nil)
+            #expect(posted.withLock { $0 })
+
+            await Task.yield()
+            #expect(probe.url == nil)
+            #expect(probe.target == nil)
+            #expect(store.load() == Self.plcRef)
+
+            let probeGate = SocialProbeScript()
+            let session = JournalWindowSession(
+                resolveHomeBase: { .url("http://127.0.0.1:45678") },
+                heldSocialJoinStore: store,
+                probeSocialStatus: { _ in await probeGate.next() }
+            )
+
+            // 404: loads `/` and keeps held invite on disk.
+            await probeGate.enqueue(.needsUpdate)
+            let needsUpdateCommand = try #require(await session.open(intent: intent))
+            #expect(needsUpdateCommand.url.absoluteString == "http://127.0.0.1:45678/")
+            #expect(session.state == .loading)
+            #expect(store.load() == Self.plcRef)
+
+            // 302: loads `/` and keeps held invite on disk.
+            await probeGate.enqueue(.notReady)
+            let notReadyCommand = try #require(await session.open(intent: intent))
+            #expect(notReadyCommand.url.absoluteString == "http://127.0.0.1:45678/")
+            #expect(session.state == .loading)
+            #expect(store.load() == Self.plcRef)
+
+            // Unreachable (default liveVerdict.failureCause == nil): enters `.error` and keeps invite.
+            await probeGate.enqueue(.unreachable)
+            #expect(await session.open(intent: intent) == nil)
+            #expect(session.state == .error)
+            #expect(store.load() == Self.plcRef)
+
+            // 200: loads `/app/experiences/?join=...` and clears held invite on disk.
+            await probeGate.enqueue(.supported)
+            let supportedCommand = try #require(await session.open(intent: intent))
+            #expect(supportedCommand.url.absoluteString == "http://127.0.0.1:45678/app/experiences/?join=" + Self.plcEncoded)
+            #expect(session.state == .loading)
+            #expect(store.load() == nil)
+        }
+    }
+
+    @Test func reloadRetainedRootDestinationReplaysHeldInviteOnlyFromHeldOrErrorBeforeContent() async throws {
+        // 1. `.held` -> `.unreachable` enters `.error` keeping invite -> `.error` -> `.supported` replays and clears.
+        let store1 = InMemoryHeldSocialJoinStore(initialSpaceRef: Self.plcRef)
+        let base1 = OSAllocatedUnfairLock<ResolvedHomeBase>(initialState: .held)
+        let probeGate1 = SocialProbeScript()
+        let session1 = JournalWindowSession(
+            resolveHomeBase: { base1.withLock { $0 } },
+            heldSocialJoinStore: store1,
+            probeSocialStatus: { _ in await probeGate1.next() }
+        )
+
+        #expect(await session1.open(destination: .root) == nil)
+        #expect(session1.state == .held)
+        #expect(store1.load() == Self.plcRef)
+
+        base1.withLock { $0 = .url("http://127.0.0.1:45678") }
+        await probeGate1.enqueue(.unreachable)
+        #expect(await session1.reloadRetainedDestination() == nil)
+        #expect(session1.state == .error)
+        #expect(store1.load() == Self.plcRef)
+
+        await probeGate1.enqueue(.supported)
+        let replayed = try #require(await session1.reloadRetainedDestination())
+        #expect(replayed.url.absoluteString == "http://127.0.0.1:45678/app/experiences/?join=" + Self.plcEncoded)
+        #expect(store1.load() == nil)
+
+        // 2. `.held` -> `.needsUpdate` / `.notReady` loads `/` keeping invite;
+        //    subsequent same-base reload while `.loading` does NOT interrupt or re-probe;
+        //    after content loads (`hasDisplayedContent == true`), base change reloads `/` without probing.
+        for nonReadyOutcome in [SocialStatusProbeResult.needsUpdate, .notReady] {
+            let store = InMemoryHeldSocialJoinStore(initialSpaceRef: Self.plcRef)
+            let base = OSAllocatedUnfairLock<ResolvedHomeBase>(initialState: .held)
+            let probeCount = OSAllocatedUnfairLock(initialState: 0)
+            let session = JournalWindowSession(
+                resolveHomeBase: { base.withLock { $0 } },
+                heldSocialJoinStore: store,
+                probeSocialStatus: { _ in
+                    probeCount.withLock { $0 += 1 }
+                    return nonReadyOutcome
+                }
+            )
+
+            #expect(await session.open(destination: .root) == nil)
+            #expect(session.state == .held)
+
+            base.withLock { $0 = .url("http://127.0.0.1:45678") }
+            let rootLoad = try #require(await session.reloadRetainedDestination())
+            #expect(rootLoad.url.absoluteString == "http://127.0.0.1:45678/")
+            #expect(session.state == .loading)
+            #expect(store.load() == Self.plcRef)
+            #expect(probeCount.withLock { $0 } == 1)
+
+            // Negative twin 1: `.loading` on the same base ignores reload and does not re-probe.
+            let priorCommand = session.loadCommand
+            let priorGeneration = session.generation
+            #expect(await session.reloadRetainedDestination() == nil)
+            #expect(session.loadCommand == priorCommand)
+            #expect(session.generation == priorGeneration)
+            #expect(probeCount.withLock { $0 } == 1)
+
+            // Negative twin 2: once content is displayed on `/`, base rotation reloads `/` without probing.
+            session.noteMainFrameCommit(committedURL: rootLoad.url)
+            session.handle(.committed(generation: rootLoad.generation))
+            session.handle(.finished(generation: rootLoad.generation))
+            #expect(session.state == .loaded)
+
+            base.withLock { $0 = .url("http://127.0.0.1:56789") }
+            let rotated = try #require(await session.reloadRetainedDestination())
+            #expect(rotated.url.absoluteString == "http://127.0.0.1:56789/")
+            #expect(probeCount.withLock { $0 } == 1)
+            #expect(store.load() == Self.plcRef)
+        }
+    }
+
+    @Test func legacyUnpairedSameMacNormalOpenJournalProbesOwnJournalAndHandlesOutcomes() async throws {
         let store = InMemoryHeldSocialJoinStore(initialSpaceRef: Self.plcRef)
         let probe = JoinBrowserProbe()
-        let paired = pairing()
         let state = AppState.forSnapshot(
-            initialTunnelPairing: paired,
+            config: AppConfig(serverURL: ServiceMode.bundledServiceURL, serverKey: ""),
             journalURLOpener: { url in probe.url = url; return true },
             heldSocialJoinStore: store
         )
         let oneTime = URL(string: "http://localhost:15915/?auth=one-time")!
         let probedAnchors = OSAllocatedUnfairLock<[JournalLocalAnchor]>(initialState: [])
+        let linkAnchors = OSAllocatedUnfairLock<[JournalLocalAnchor]>(initialState: [])
         let outcome = OSAllocatedUnfairLock<SameMacSocialStatusProbeOutcome>(initialState: .needsUpdate)
         let refusals = OSAllocatedUnfairLock<[String]>(initialState: [])
         state.sameMacSocialStatusProbe = { anchor in
             probedAnchors.withLock { $0.append(anchor) }
             return outcome.withLock { $0 }
         }
-        state.sameMacBrowserLink = { target, _ in
+        state.sameMacBrowserLink = { target, anchor in
             probe.target = target
+            linkAnchors.withLock { $0.append(anchor) }
             return oneTime
         }
         state.showInvalidJournalLinkNotice = { Issue.record("unexpected invalid link notice") }
@@ -804,7 +966,8 @@ struct SocialJoinLinkTests {
         // 404: opens `/` normally and keeps held invite on disk.
         state.requestOpenJournal(.root)
         for _ in 0..<200 where probe.url == nil { try? await Task.sleep(for: .milliseconds(5)) }
-        #expect(probedAnchors.withLock { $0 } == [.instance(paired.instanceID)])
+        #expect(probedAnchors.withLock { $0 } == [.ownJournal])
+        #expect(linkAnchors.withLock { $0 } == [.ownJournal])
         #expect(probe.target == "/")
         #expect(store.load() == Self.plcRef)
 
@@ -817,23 +980,40 @@ struct SocialJoinLinkTests {
         #expect(probe.target == "/")
         #expect(store.load() == Self.plcRef)
 
-        // Unreachable: keeps held invite on disk and reports offline refusal.
+        // Not own journal: keeps held invite on disk, does not fetch link or open browser, reports refusal.
         probe.url = nil
         probe.target = nil
+        let linksBeforeNotOwn = linkAnchors.withLock { $0.count }
+        outcome.withLock { $0 = .notOwnJournal }
+        state.requestOpenJournal(.root)
+        for _ in 0..<200 where refusals.withLock({ $0.isEmpty }) { try? await Task.sleep(for: .milliseconds(5)) }
+        #expect(refusals.withLock { $0 } == [UICopy.LOCAL_JOURNAL_NOT_YOURS])
+        #expect(probe.url == nil)
+        #expect(probe.target == nil)
+        #expect(linkAnchors.withLock { $0.count } == linksBeforeNotOwn)
+        #expect(store.load() == Self.plcRef)
+
+        // Unreachable: keeps held invite on disk, does not fetch link or open browser, reports offline refusal.
+        probe.url = nil
+        probe.target = nil
+        refusals.withLock { $0.removeAll() }
         outcome.withLock { $0 = .unreachable }
         state.requestOpenJournal(.root)
         for _ in 0..<200 where refusals.withLock({ $0.isEmpty }) { try? await Task.sleep(for: .milliseconds(5)) }
         #expect(refusals.withLock { $0 } == [UICopy.SAME_MACHINE_LINK_UNREACHABLE])
         #expect(probe.url == nil)
+        #expect(probe.target == nil)
+        #expect(linkAnchors.withLock { $0.count } == linksBeforeNotOwn)
         #expect(store.load() == Self.plcRef)
 
-        // 200: opens `/app/experiences/?join=...` and clears held invite on disk.
+        // 200: opens `/app/experiences/?join=...` with `.ownJournal` anchor and clears held invite on disk.
         probe.url = nil
         probe.target = nil
         outcome.withLock { $0 = .supported }
         state.requestOpenJournal(.root)
         for _ in 0..<200 where probe.url == nil { try? await Task.sleep(for: .milliseconds(5)) }
         #expect(probe.target == "/app/experiences/?join=" + Self.plcEncoded)
+        #expect(linkAnchors.withLock { $0.last } == .ownJournal)
         #expect(store.load() == nil)
     }
 

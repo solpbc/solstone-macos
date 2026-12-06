@@ -305,8 +305,7 @@ public final class AppState {
         case .destination(let destination):
             if let spaceRef = SocialJoinLink.spaceRef(from: destination) {
                 heldSocialJoinStore.save(spaceRef)
-                if tunnelLifecycleOwner.sameMachineStoredPairingState == .noneHeld,
-                   BundledJournalEndpoint.isBundledServiceURL(config.serverURL) {
+                if usesLegacySameMacBrowserDoor {
                     openSameMacSocialJoin(spaceRef: spaceRef, destination: destination)
                 } else {
                     openJournalWindowDirectly(destination)
@@ -315,12 +314,7 @@ public final class AppState {
             }
             // A paired journal uses the app's window, including one on this Mac.
             // The older saved-address setup has no tunnel and keeps its browser door.
-            if tunnelLifecycleOwner.sameMachineStoredPairingState == .noneHeld,
-               BundledJournalEndpoint.isBundledServiceURL(config.serverURL) {
-                openSameMacJournalInBrowser(destination)
-            } else {
-                openJournalWindowDirectly(destination)
-            }
+            openJournalDestinationDirectly(destination)
             return true
         case .invalid:
             showInvalidJournalLinkNotice()
@@ -3883,28 +3877,21 @@ public final class AppState {
         didOpenWindow(id)
     }
 
+    /// Whether this installation is an unpaired saved-address setup targeting the bundled local
+    /// journal endpoint, which has no mTLS pairing and continues opening in the system browser.
+    private var usesLegacySameMacBrowserDoor: Bool {
+        tunnelLifecycleOwner.sameMachineStoredPairingState == .noneHeld
+            && BundledJournalEndpoint.isBundledServiceURL(config.serverURL)
+    }
+
     public func requestOpenJournal(_ destination: JournalWindowDestination) {
-        if isSameMacJournalDoor(
-            sameMachineStoredPairingState: tunnelLifecycleOwner.sameMachineStoredPairingState,
-            serverURL: config.serverURL
-        ) {
-            openSameMacJournalInBrowser(destination)
-            return
-        }
-        nextJournalOpenIntentID += 1
-        journalOpenIntent = JournalOpenIntent(
-            id: nextJournalOpenIntentID,
-            destination: destination
-        )
-        pendingJournalWindowOpen = true
-        NotificationCenter.default.post(name: .openJournalWindow, object: nil)
+        openJournalDestinationDirectly(destination)
     }
 
     /// Routes a journal destination into the app's journal window (same-Mac paired journals included),
     /// falling back to the browser only for the legacy saved-address bundled setup with no tunnel.
     private func openJournalDestinationDirectly(_ destination: JournalWindowDestination) {
-        if tunnelLifecycleOwner.sameMachineStoredPairingState == .noneHeld,
-           BundledJournalEndpoint.isBundledServiceURL(config.serverURL) {
+        if usesLegacySameMacBrowserDoor {
             openSameMacJournalInBrowser(destination)
         } else {
             openJournalWindowDirectly(destination)
@@ -3966,14 +3953,43 @@ public final class AppState {
         NotificationCenter.default.post(name: .reaskJournalMark, object: nil)
     }
 
-    public func openJournalWindowDirectly(_ destination: JournalWindowDestination = .root) {
+    public func openJournalWindowDirectly(
+        _ destination: JournalWindowDestination = .root,
+        openWindow: ((String) -> Void)? = nil,
+        activate: () -> Void = { NSApp?.activate(ignoringOtherApps: true) }
+    ) {
         nextJournalOpenIntentID += 1
         journalOpenIntent = JournalOpenIntent(
             id: nextJournalOpenIntentID,
             destination: destination
         )
         pendingJournalWindowOpen = true
-        NotificationCenter.default.post(name: .openJournalWindow, object: nil)
+        if let openWindow {
+            routeOpenJournalWindow(appState: self, openWindow: openWindow, activate: activate)
+        } else {
+            NotificationCenter.default.post(name: .openJournalWindow, object: nil)
+        }
+    }
+
+    /// Opens the journal window and reports whether the scene router handled the dispatch.
+    /// SwiftUI's `OpenWindowAction` is fire-and-forget; when `openWindow` is `nil` and no
+    /// synchronous observer routes `.openJournalWindow`, restores the prior intent so no
+    /// unconfirmed open stays armed.
+    @discardableResult
+    internal func openJournalWindowAndVerifyRouted(
+        _ destination: JournalWindowDestination = .root,
+        openWindow: ((String) -> Void)? = nil,
+        activate: () -> Void = { NSApp?.activate(ignoringOtherApps: true) }
+    ) -> Bool {
+        let previousIntent = journalOpenIntent
+        let previousPending = pendingJournalWindowOpen
+        openJournalWindowDirectly(destination, openWindow: openWindow, activate: activate)
+        let routed = !pendingJournalWindowOpen && openSceneIds.contains(.journal)
+        if !routed {
+            journalOpenIntent = previousIntent
+            pendingJournalWindowOpen = previousPending
+        }
+        return routed
     }
 
     private func openJournalWindowForSameMacHeldSocialJoin(
@@ -4035,13 +4051,7 @@ public final class AppState {
     }
 
     private func openSameMacJournalInBrowser(_ destination: JournalWindowDestination) {
-        let anchor: JournalLocalAnchor
-        if tunnelLifecycleOwner.sameMachineStoredPairingState == .pairedHome,
-           let instanceID = currentDurablePairing?.instanceID {
-            anchor = .instance(instanceID)
-        } else {
-            anchor = .ownJournal
-        }
+        let anchor: JournalLocalAnchor = .ownJournal
         if destination == .root, let heldSpaceRef = heldSocialJoinStore.load() {
             sameMacSocialOpenGeneration &+= 1
             let generation = sameMacSocialOpenGeneration
@@ -4149,11 +4159,6 @@ public final class AppState {
         default:
             return UICopy.SAME_MACHINE_LINK_UNREACHABLE
         }
-    }
-
-    @MainActor
-    internal func openBrowserURLDirectly(_ url: URL) -> Bool {
-        journalURLOpener(url)
     }
 
     @ObservationIgnored

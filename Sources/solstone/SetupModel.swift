@@ -972,12 +972,10 @@ final class SetupModel {
         expectedMark: JournalMark? = nil,
         isOlderPeer: Bool = false,
         isRemotePeer: Bool = false,
-        openPairedJournal: () -> Bool = { false },
+        openPairedJournal: () -> Bool,
         checkAdmission: () -> Bool,
         fetchTunnelIdentity: () async -> JournalIdentityResolution,
         fetchDirectIdentity: () async -> JournalIdentityResolution,
-        resolveBrowserURL: () async -> URL?,
-        openURL: (URL) -> Bool,
         persistFinish: () -> Bool
     ) async -> Bool {
         if journalOpenedPendingCompletion {
@@ -1005,13 +1003,7 @@ final class SetupModel {
             fetchDirectIdentity: fetchDirectIdentity
         ) else { return false }
 
-        if isRemotePeer {
-            guard checkAdmission(), openPairedJournal() else { return false }
-        } else {
-            guard let targetURL = await resolveBrowserURL(),
-                  checkAdmission(),
-                  openURL(targetURL) else { return false }
-        }
+        guard checkAdmission(), openPairedJournal() else { return false }
 
         journalOpenedPendingCompletion = true
         if persistFinish() {
@@ -1028,12 +1020,10 @@ final class SetupModel {
         expectedMark: JournalMark? = nil,
         isOlderPeer: Bool = false,
         isRemotePeer: Bool = false,
-        openPairedJournal: () -> Bool = { false },
+        openPairedJournal: () -> Bool,
         checkAdmission: () -> Bool,
         fetchTunnelIdentity: () async -> JournalIdentityResolution,
         fetchDirectIdentity: () async -> JournalIdentityResolution,
-        resolveBrowserURL: () async -> URL? = { URL(string: "http://127.0.0.1:\(JournalLocalEndpoint.defaultTCPPort)/") },
-        openURL: (URL) -> Bool,
         persistFinish: () -> Bool
     ) async -> Bool {
         if finalOpenInFlight { return false }
@@ -1049,13 +1039,17 @@ final class SetupModel {
             checkAdmission: checkAdmission,
             fetchTunnelIdentity: fetchTunnelIdentity,
             fetchDirectIdentity: fetchDirectIdentity,
-            resolveBrowserURL: resolveBrowserURL,
-            openURL: openURL,
             persistFinish: persistFinish
         )
     }
 
-    public func performSetupFinalOpen() {
+    internal static func finalOpenErrorMessage(directIsNotYours: Bool) -> String {
+        directIsNotYours ? UICopy.LOCAL_JOURNAL_NOT_YOURS : UICopy.SETUP_COULDNT_FINISH
+    }
+
+    public func performSetupFinalOpen(
+        openWindow: (@MainActor (String) -> Void)? = nil
+    ) {
         guard enabled else { return }
         guard let appState else { return }
         guard !finalOpenInFlight else { return }
@@ -1114,7 +1108,6 @@ final class SetupModel {
 
             let isOlderPeer = !self.isPeerSupportingSetup
             var directIsNotYours = false
-            var linkFailed = false
 
             let success = await self.executeSetupFinalOpenCore(
                 expectedInstanceID: expectedInstanceID,
@@ -1123,8 +1116,7 @@ final class SetupModel {
                 isRemotePeer: self.continuation?.mode == .ownerComparison,
                 openPairedJournal: { [weak appState] in
                     guard let appState else { return false }
-                    appState.openJournalWindowDirectly()
-                    return appState.openSceneIds.contains(.journal)
+                    return appState.openJournalWindowAndVerifyRouted(.root, openWindow: openWindow)
                 },
                 checkAdmission: { [weak self, weak appState] in
                     guard let self, let appState else { return false }
@@ -1153,19 +1145,6 @@ final class SetupModel {
                     if case .failed(.instanceMismatch) = resolution { directIsNotYours = true }
                     return resolution
                 },
-                resolveBrowserURL: {
-                    do {
-                        return try await OwnJournalAccess.client.browserLink(path: "/", anchor: .instance(expectedInstanceID))
-                    } catch {
-                        Logger.setup.notice("setup final open refused: \(String(describing: error), privacy: .public)")
-                        if case JournalLocalHTTPError.linkFailed = error { linkFailed = true }
-                        return nil
-                    }
-                },
-                openURL: { [weak appState] url in
-                    guard let appState else { return false }
-                    return appState.openBrowserURLDirectly(url)
-                },
                 persistFinish: { [weak self] in
                     guard let self else { return false }
                     return self.setPhase(nil)
@@ -1173,8 +1152,7 @@ final class SetupModel {
             )
 
             if !success {
-                self.finalOpenError = directIsNotYours ? UICopy.LOCAL_JOURNAL_NOT_YOURS
-                    : linkFailed ? UICopy.JOURNAL_LINK_FAILED : UICopy.SETUP_COULDNT_FINISH
+                self.finalOpenError = Self.finalOpenErrorMessage(directIsNotYours: directIsNotYours)
             } else {
                 self.finalOpenError = nil
             }

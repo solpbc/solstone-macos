@@ -788,10 +788,14 @@ struct SetupModelTests {
         var openerCalled = false
         let unverifiedResult = await model.executeSetupFinalOpen(
             expectedInstanceID: "inst-1",
+            openPairedJournal: {
+                openerCalled = true
+                Issue.record("unexpected journal window open")
+                return true
+            },
             checkAdmission: { false },
             fetchTunnelIdentity: { .absent },
             fetchDirectIdentity: { .absent },
-            openURL: { _ in openerCalled = true; return true },
             persistFinish: { model.setPhase(nil) }
         )
         #expect(!unverifiedResult)
@@ -802,10 +806,10 @@ struct SetupModelTests {
         let mark = JournalMark.uiTestSample
         let verifiedResult = await model.executeSetupFinalOpen(
             expectedInstanceID: "inst-1",
+            openPairedJournal: { openerCalled = true; return true },
             checkAdmission: { true },
             fetchTunnelIdentity: { .mark(mark, instanceID: "inst-1") },
             fetchDirectIdentity: { .mark(mark, instanceID: "inst-1") },
-            openURL: { _ in openerCalled = true; return true },
             persistFinish: { model.setPhase(nil) }
         )
         #expect(verifiedResult)
@@ -1294,7 +1298,6 @@ struct SetupModelTests {
                 checkAdmission: { true },
                 fetchTunnelIdentity: { identityFetches += 1; return .mark(.uiTestSample, instanceID: "remote") },
                 fetchDirectIdentity: { Issue.record("remote setup must not require a local Journal endpoint"); return .absent },
-                openURL: { _ in Issue.record("remote setup must not export its authenticated tunnel to a browser"); return false },
                 persistFinish: { allowSave }
             )
         }
@@ -1322,6 +1325,7 @@ struct SetupModelTests {
         let task1 = Task { @MainActor in
             await model.executeSetupFinalOpen(
                 expectedInstanceID: "inst-1",
+                openPairedJournal: { true },
                 checkAdmission: { true },
                 fetchTunnelIdentity: {
                     barrier.withLock { $0 = true }
@@ -1331,7 +1335,6 @@ struct SetupModelTests {
                 fetchDirectIdentity: {
                     .mark(JournalMark.uiTestSample, instanceID: "inst-1")
                 },
-                openURL: { _ in true },
                 persistFinish: { model.setPhase(nil) }
             )
         }
@@ -1342,10 +1345,10 @@ struct SetupModelTests {
 
         let call2 = await model.executeSetupFinalOpen(
             expectedInstanceID: "inst-1",
+            openPairedJournal: { fatalError("Should not be called") },
             checkAdmission: { true },
             fetchTunnelIdentity: { fatalError("Should not be called") },
             fetchDirectIdentity: { fatalError("Should not be called") },
-            openURL: { _ in fatalError("Should not be called") },
             persistFinish: { false }
         )
 
@@ -1364,13 +1367,13 @@ struct SetupModelTests {
 
         let result = await model.executeSetupFinalOpen(
             expectedInstanceID: "inst-1",
+            openPairedJournal: { Issue.record("unexpected open"); return true },
             checkAdmission: {
                 checkCount += 1
                 return checkCount <= 1
             },
             fetchTunnelIdentity: { .mark(JournalMark.uiTestSample, instanceID: "inst-1") },
             fetchDirectIdentity: { directCalled = true; return .mark(JournalMark.uiTestSample, instanceID: "inst-1") },
-            openURL: { _ in true },
             persistFinish: { model.setPhase(nil) }
         )
 
@@ -1390,13 +1393,13 @@ struct SetupModelTests {
 
         let result = await model.executeSetupFinalOpen(
             expectedInstanceID: "inst-1",
+            openPairedJournal: { openerCalled = true; return true },
             checkAdmission: {
                 checkCount += 1
                 return checkCount <= 2
             },
             fetchTunnelIdentity: { .mark(JournalMark.uiTestSample, instanceID: "inst-1") },
             fetchDirectIdentity: { .mark(JournalMark.uiTestSample, instanceID: "inst-1") },
-            openURL: { _ in openerCalled = true; return true },
             persistFinish: { model.setPhase(nil) }
         )
 
@@ -1417,10 +1420,10 @@ struct SetupModelTests {
         // 1. Uncommitted
         var result = await model.executeSetupFinalOpen(
             expectedInstanceID: "inst-1",
+            openPairedJournal: { Issue.record("unexpected open"); return true },
             checkAdmission: { true },
             fetchTunnelIdentity: { .mark(mark1, instanceID: "inst-1") },
             fetchDirectIdentity: { .uncommitted(instanceID: "inst-1") },
-            openURL: { _ in true },
             persistFinish: { model.setPhase(nil) }
         )
         #expect(!result)
@@ -1429,10 +1432,10 @@ struct SetupModelTests {
         // 2. Different mark
         result = await model.executeSetupFinalOpen(
             expectedInstanceID: "inst-1",
+            openPairedJournal: { Issue.record("unexpected open"); return true },
             checkAdmission: { true },
             fetchTunnelIdentity: { .mark(mark1, instanceID: "inst-1") },
             fetchDirectIdentity: { .mark(mark2, instanceID: "inst-1") },
-            openURL: { _ in true },
             persistFinish: { model.setPhase(nil) }
         )
         #expect(!result)
@@ -1441,14 +1444,40 @@ struct SetupModelTests {
         // 3. Absent
         result = await model.executeSetupFinalOpen(
             expectedInstanceID: "inst-1",
+            openPairedJournal: { Issue.record("unexpected open"); return true },
             checkAdmission: { true },
             fetchTunnelIdentity: { .mark(mark1, instanceID: "inst-1") },
             fetchDirectIdentity: { .absent },
-            openURL: { _ in true },
             persistFinish: { model.setPhase(nil) }
         )
         #expect(!result)
         #expect(model.phase == .connection)
+
+        // 4. Direct wrong instanceID
+        result = await model.executeSetupFinalOpen(
+            expectedInstanceID: "inst-1",
+            openPairedJournal: { Issue.record("unexpected open"); return true },
+            checkAdmission: { true },
+            fetchTunnelIdentity: { .mark(mark1, instanceID: "inst-1") },
+            fetchDirectIdentity: { .mark(mark1, instanceID: "other") },
+            persistFinish: { model.setPhase(nil) }
+        )
+        #expect(!result)
+        #expect(model.phase == .connection)
+
+        // 5. Direct instanceMismatch failure + error mapping
+        result = await model.executeSetupFinalOpen(
+            expectedInstanceID: "inst-1",
+            openPairedJournal: { Issue.record("unexpected open"); return true },
+            checkAdmission: { true },
+            fetchTunnelIdentity: { .mark(mark1, instanceID: "inst-1") },
+            fetchDirectIdentity: { .failed(.instanceMismatch) },
+            persistFinish: { model.setPhase(nil) }
+        )
+        #expect(!result)
+        #expect(model.phase == .connection)
+        #expect(SetupModel.finalOpenErrorMessage(directIsNotYours: true) == UICopy.LOCAL_JOURNAL_NOT_YOURS)
+        #expect(SetupModel.finalOpenErrorMessage(directIsNotYours: false) == UICopy.SETUP_COULDNT_FINISH)
     }
 
     @Test func finalOpenOpenerReturnsFalseLeavesPhaseAndFlagFalse() async throws {
@@ -1460,14 +1489,15 @@ struct SetupModelTests {
         let mark = JournalMark.uiTestSample
         let result = await model.executeSetupFinalOpen(
             expectedInstanceID: "inst-1",
+            openPairedJournal: { false },
             checkAdmission: { true },
             fetchTunnelIdentity: { .mark(mark, instanceID: "inst-1") },
             fetchDirectIdentity: { .mark(mark, instanceID: "inst-1") },
-            openURL: { _ in false },
             persistFinish: { model.setPhase(nil) }
         )
         #expect(!result)
         #expect(model.phase == .connection)
+        #expect(!model.journalOpenedPendingCompletion)
     }
 
     @Test func finalOpenSaveFailureLeavesFlagTrueAndRetriesSaveOnly() async throws {
@@ -1483,28 +1513,30 @@ struct SetupModelTests {
 
         let result1 = await model.executeSetupFinalOpen(
             expectedInstanceID: "inst-1",
+            openPairedJournal: { openCount += 1; return true },
             checkAdmission: { true },
             fetchTunnelIdentity: { fetchCount += 1; return .mark(mark, instanceID: "inst-1") },
             fetchDirectIdentity: { fetchCount += 1; return .mark(mark, instanceID: "inst-1") },
-            openURL: { _ in openCount += 1; return true },
             persistFinish: { saveAllowed }
         )
         #expect(!result1)
         #expect(model.phase == .connection)
+        #expect(model.journalOpenedPendingCompletion)
         #expect(fetchCount == 2)
         #expect(openCount == 1)
 
         saveAllowed = true
         let result2 = await model.executeSetupFinalOpen(
             expectedInstanceID: "inst-1",
+            openPairedJournal: { fatalError("Should not open") },
             checkAdmission: { true },
             fetchTunnelIdentity: { fatalError("Should not fetch") },
             fetchDirectIdentity: { fatalError("Should not fetch") },
-            openURL: { _ in fatalError("Should not open") },
             persistFinish: { model.setPhase(nil) }
         )
         #expect(result2)
         #expect(model.phase == nil)
+        #expect(!model.journalOpenedPendingCompletion)
         #expect(fetchCount == 2)
         #expect(openCount == 1)
     }
@@ -1523,10 +1555,10 @@ struct SetupModelTests {
             expectedInstanceID: "inst-1",
             expectedMark: nil,
             isOlderPeer: true,
+            openPairedJournal: { Issue.record("unexpected open"); return true },
             checkAdmission: { true },
             fetchTunnelIdentity: { .mark(mark, instanceID: "inst-1") },
             fetchDirectIdentity: { .mark(mark, instanceID: "inst-1") },
-            openURL: { _ in true },
             persistFinish: { model.setPhase(nil) }
         )
         #expect(!result)
@@ -1536,10 +1568,10 @@ struct SetupModelTests {
             expectedInstanceID: "inst-1",
             expectedMark: mark,
             isOlderPeer: true,
+            openPairedJournal: { Issue.record("unexpected open"); return true },
             checkAdmission: { true },
             fetchTunnelIdentity: { .mark(otherMark, instanceID: "inst-1") },
             fetchDirectIdentity: { .mark(otherMark, instanceID: "inst-1") },
-            openURL: { _ in true },
             persistFinish: { model.setPhase(nil) }
         )
         #expect(!result)
