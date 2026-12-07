@@ -397,6 +397,27 @@ struct WebTileOpenFlowTests {
         #expect(await flow.open(tileId: tileA, title: "", entry: .card) == .opened)
     }
 
+    @Test func withTheJournalLockOnAnIdleTileTimesOutAsTheDashboardWould() {
+        var clock = Date(timeIntervalSince1970: 1_000_000)
+        let watch = WebTileIdleWatch(now: { clock })
+        // No policy seen yet, or a zero timeout: 60 seconds, as `timeout_seconds || 60`.
+        clock += 59
+        #expect(!watch.expired(lockRevision: "rev-1", policySeconds: nil))
+        clock += 1
+        #expect(watch.expired(lockRevision: "rev-1", policySeconds: nil))
+        #expect(watch.expired(lockRevision: "rev-1", policySeconds: 0))
+        #expect(watch.expired(lockRevision: nil, policySeconds: nil), "a locked journal with no revision counts as on")
+        // Input in the tile starts the timeout again.
+        watch.input()
+        clock += 299
+        #expect(!watch.expired(lockRevision: "rev-1", policySeconds: 300))
+        clock += 1
+        #expect(watch.expired(lockRevision: "rev-1", policySeconds: 300))
+        // Positive control: with the journal lock off, idle never closes the tile.
+        clock += 10_000
+        #expect(!watch.expired(lockRevision: "off", policySeconds: 60))
+    }
+
     @Test func aLockCancelsTheRequestsOfAnOpenInProgress() async {
         let environment = FakeEnvironment()
         let flow = flow(environment)

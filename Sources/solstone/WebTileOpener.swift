@@ -231,6 +231,8 @@ final class WebTileWindowController: NSObject, NSWindowDelegate, NSToolbarDelega
     private var observers: [(NotificationCenter, NSObjectProtocol)] = []
     private var idleTimer: Timer?
     private var lastActivity = Date()
+    /// Owner input in this window only, for the journal lock's own timeout.
+    let idle = WebTileIdleWatch()
 
     var onOwnerClose: (() -> Void)?
     var onLock: (() -> Void)?
@@ -320,6 +322,7 @@ final class WebTileWindowController: NSObject, NSWindowDelegate, NSToolbarDelega
     private func present() {
         window.makeKeyAndOrderFront(nil)
         lastActivity = Date()
+        idle.input()
     }
 
     private func clearContent() {
@@ -392,15 +395,23 @@ final class WebTileWindowController: NSObject, NSWindowDelegate, NSToolbarDelega
             guard let self else { return event }
             if event.window === self.window || findJournalWindow(in: [event.window].compactMap { $0 }) != nil {
                 self.lastActivity = Date()
+                if event.window === self.window { self.idle.input() }
                 if event.window === self.window, let lock = self.lock, !lock.journalWindowOpen { lock.activity() }
             }
             return event
         }
         idleTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated {
-                guard let self, let lock = self.lock else { return }
+                guard let self else { return }
+                // The journal's dashboard lock, kept here: idle past its timeout, the tile goes.
+                if let session = self.session,
+                   self.idle.expired(lockRevision: session.lockRevision, policySeconds: self.lock?.journalTimeoutSeconds) {
+                    self.onLock?()
+                    return
+                }
+                guard let lock = self.lock else { return }
                 if !lock.journalWindowOpen { lock.expire() }
-                guard Self.timed(lock), lock.interval > 0,
+                guard lock.enabled, lock.supported, lock.interval > 0,
                       Date().timeIntervalSince(self.lastActivity) >= lock.interval
                 else { return }
                 self.onLock?()
@@ -408,8 +419,8 @@ final class WebTileWindowController: NSObject, NSWindowDelegate, NSToolbarDelega
         }
     }
 
-    /// The tile times out under this Mac's unlock, or, with only the journal's PIN on, under the
-    /// PIN's own timeout: the page that guards it can't time out while it's hidden.
+    /// Leaving the app closes the tile when this Mac's unlock or the journal's PIN times out at
+    /// once.
     static func timed(_ lock: DashboardDeviceLock) -> Bool {
         (lock.enabled && lock.supported) || lock.pinEnabled
     }

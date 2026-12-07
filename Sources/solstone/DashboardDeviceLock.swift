@@ -27,6 +27,9 @@ final class DashboardDeviceLock {
     private(set) var revealPending = false
     /// The current document sent a version 1 policy, so it will report when it reveals.
     private(set) var documentSentPolicy = false
+    /// The journal lock's timeout from the last policy any journal page sent, for an open tile
+    /// to time out by. Kept across page loads, dropped with the journal.
+    private(set) var journalTimeoutSeconds: Int?
     private var revealTicket = 0
     static let revealFallback: TimeInterval = 2
     private var lastUse: Date?
@@ -291,6 +294,7 @@ final class DashboardDeviceLock {
 
     func policy(pinEnabled: Bool, seconds: Int) {
         documentSentPolicy = true
+        journalTimeoutSeconds = seconds
         self.pinEnabled = pinEnabled
         interval = pinEnabled ? Double(seconds) : 300
         expire()
@@ -305,6 +309,7 @@ final class DashboardDeviceLock {
     }
 
     func changeJournal() {
+        journalTimeoutSeconds = nil
         interval = 300
         pinEnabled = false
         settingsOpenedFromJournal = false
