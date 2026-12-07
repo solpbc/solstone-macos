@@ -2802,3 +2802,15 @@ macos.deck.quiet.heading.background =
 macos.deck.quiet.a11y.expand.background = 显示后台来源
 
 macos.deck.quiet.a11y.collapse.background = 隐藏后台来源
+
+macos.deck.tile.a11y.hint = 打开这张卡片
+macos.deck.tile.a11y.kind = 卡片
+macos.deck.tile.a11y.moved = 已移到第 { $position } 个，共 { $count } 个
+macos.deck.tile.menu.earlier = 往前移
+macos.deck.tile.menu.later = 往后移
+macos.deck.tile.menu.unpin = 从主页移除
+macos.deck.tile.offline = 连接后打开
+macos.deck.tile.origin.agent = 由 { $agent } 制作
+macos.deck.tile.origin.file = 从文件添加
+macos.deck.tile.origin.record = 来自 @{ $handle }
+macos.deck.tile.origin.record.nohandle = 一张公开卡片
