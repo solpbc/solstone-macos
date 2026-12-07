@@ -34,7 +34,7 @@ macos.accessibility.removeitem = { $name } entfernen
 
 macos.addmore.import.browseall = alle Importer in deinem Journal durchsuchen
 
-macos.addmore.import.browseall.sub = Journale, Notizen, KI-Chats, Blogs, Workouts & Körperdaten, Kalender und Audio
+macos.addmore.import.browseall.sub = Journale, Notizen, KI-Chats, Blogs, Trainings & Körper, Kalender und Audio
 
 macos.addmore.import.fallback = öffne dein Journal, um geführte Importer für andere Apps zu durchsuchen.
 
@@ -62,7 +62,7 @@ macos.addmore.local.folders = Dokumente, Notizen, Transkripte und Bilder in ausg
 
 macos.addmore.local.obsidian = Markdown-Notizen aus einem Vault auf diesem Mac
 
-macos.addmore.local.screen = was auf deinem Bildschirm ist, Computerton und Aktivität
+macos.addmore.local.screen = was auf deinem Bildschirm ist, Computerton und Bildschirmaktivität
 
 macos.addmore.local.screenshots = auf diesem Mac gespeicherte Bildschirmfotos
 
@@ -791,7 +791,7 @@ macos.dashboardlock.note = für das Journal-Fenster in der solstone-App auf dies
 
 macos.dashboardlock.password = Mac-Passwort zum Entsperren
 
-macos.dashboardlock.paused = Dashboard-Sperre ist an, aber dieser Mac hat gerade kein Anmeldepasswort, sodass diese App dein Dashboard nicht sperren kann. deine Journal-PIN gilt weiter, falls du eine festgelegt hast. richte in den Systemeinstellungen ein Passwort ein, oder schalte die Dashboard-Sperre hier aus.
+macos.dashboardlock.paused = Dashboard-Sperre ist an, aber dieser Mac hat gerade kein Anmeldepasswort, sodass diese App dein Dashboard nicht sperren kann. deine Journal-PIN sperrt dein Dashboard immer noch, falls du eine festgelegt hast. richte in den Systemeinstellungen ein Passwort ein, oder schalte die Dashboard-Sperre hier aus.
 
 macos.dashboardlock.retry = Entsperrung nicht abgeschlossen. versuch es noch einmal.
 
@@ -810,11 +810,11 @@ macos.dashboardlock.unlock = Journal-Dashboard entsperren
 macos.deck.discovery.eyebrow = auf diesem Mac gefunden
 
 macos.deck.discovery.obsidian.many.plural = { $count ->
-    [one] 1 Vault ist bereit für dein Journal.
-   *[other] { $count } Vaults sind bereit für dein Journal.
+    [one] 1 Vault ist bereit zum Hinzufügen zu deinem Journal.
+   *[other] { $count } Vaults sind bereit zum Hinzufügen zu deinem Journal.
 }
 
-macos.deck.discovery.obsidian.one = { $vault } ist bereit für dein Journal.
+macos.deck.discovery.obsidian.one = { $vault } ist bereit zum Hinzufügen zu deinem Journal.
 
 macos.deck.discovery.turnon = einschalten
 
@@ -1070,11 +1070,11 @@ macos.desktopimportpage.applenotes.permissiondenied = erlaube der solstone-App i
 
 macos.desktopimportpage.applenotes.preparefailed = dein Import aus Apple Notizen konnte nicht vorbereitet werden. versuch es noch einmal.
 
-macos.desktopimportpage.applenotes.readfailed = Apple Notizen konnte nicht gelesen werden. öffne Apple Notizen auf diesem Mac und versuch es noch einmal.
+macos.desktopimportpage.applenotes.readfailed = Apple Notizen konnten nicht gelesen werden. öffne Apple Notizen auf diesem Mac und versuch es noch einmal.
 
-macos.desktopimportpage.applenotes.reading = Apple Notizen wird gelesen…
+macos.desktopimportpage.applenotes.reading = Apple Notizen werden gelesen…
 
-macos.desktopimportpage.applenotes.readingcount = Apple Notizen wird gelesen ({ $done } von { $total })…
+macos.desktopimportpage.applenotes.readingcount = Apple Notizen werden gelesen ({ $done } von { $total })…
 
 macos.desktopimportpage.applenotes.subtitle = bringt deine Notizen und eingebetteten Bilder aus Apple Notizen auf diesem Mac in dein Journal. gesperrte Notizen, PDFs, Häkchen und Audiotranskripte bleiben draußen.
 
