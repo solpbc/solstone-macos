@@ -1,0 +1,16 @@
+{
+  "description": "tile",
+  "context": "Spoken only, never drawn. Read after a pinned tile's title so a screen reader hears: who i talked with this month, tile, made by Claude.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "b1607b20ede9e90595ed160ea9444a8f75251965369018e3946544e0540f5968",
+  "risk": "routine",
+  "auto_merge": true
+}

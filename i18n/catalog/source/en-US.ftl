@@ -2846,3 +2846,25 @@ macos.deck.quiet.heading.background = { $count ->
 macos.deck.quiet.a11y.expand.background = show background sources
 
 macos.deck.quiet.a11y.collapse.background = hide background sources
+
+macos.deck.tile.origin.agent = made by { $agent }
+
+macos.deck.tile.origin.file = added from a file
+
+macos.deck.tile.origin.record = from @{ $handle }
+
+macos.deck.tile.origin.record.nohandle = a public tile
+
+macos.deck.tile.offline = opens when connected
+
+macos.deck.tile.menu.earlier = move earlier
+
+macos.deck.tile.menu.later = move later
+
+macos.deck.tile.menu.unpin = remove from home
+
+macos.deck.tile.a11y.kind = tile
+
+macos.deck.tile.a11y.hint = opens this tile
+
+macos.deck.tile.a11y.moved = moved to { $position } of { $count }

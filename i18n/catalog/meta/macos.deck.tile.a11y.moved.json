@@ -1,0 +1,25 @@
+{
+  "description": "moved to { $position } of { $count }",
+  "context": "Spoken only, never drawn. Announced after a Home card moves. $position is its new place and $count is how many cards can be arranged.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "position",
+      "type": "string"
+    },
+    {
+      "name": "count",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "7781a418af835c0ee9084747e8634c48c8d07d3a4be94bdd0eaa18c3b4b8dab5",
+  "risk": "routine",
+  "auto_merge": true
+}

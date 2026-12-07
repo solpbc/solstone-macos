@@ -1,0 +1,16 @@
+{
+  "description": "opens this tile",
+  "context": "Spoken only, never drawn. The screen-reader hint on a pinned tile card on Home.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "7f15a5937f52661a9c44288c3225c5744ea53ffe5911ba2347a64de8e5ed89f4",
+  "risk": "routine",
+  "auto_merge": true
+}

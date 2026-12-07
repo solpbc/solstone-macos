@@ -1,0 +1,16 @@
+{
+  "description": "opens when connected",
+  "context": "Replaces a pinned tile card's sub-line on Home while the journal can't be reached. The card stays on Home and looks quieter.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "706d42d0b9f7fecee2b62c6afa6210280f5ec2fd0c589cd531044941e5a32a90",
+  "risk": "routine",
+  "auto_merge": true
+}

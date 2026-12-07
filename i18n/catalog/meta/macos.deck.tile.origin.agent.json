@@ -1,0 +1,21 @@
+{
+  "description": "made by { $agent }",
+  "context": "The sub-line on a pinned tile card on Home when an agent saved the tile. $agent is the agent's own label from the journal, for example Claude. A long label ends in an ellipsis on the card.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "agent",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "b88d35f7852f33c0e701f3cf7fe2df0a186f132ffec27e34e9902bb989e31ad8",
+  "risk": "routine",
+  "auto_merge": true
+}

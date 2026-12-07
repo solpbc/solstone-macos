@@ -1,0 +1,16 @@
+{
+  "description": "remove from home",
+  "context": "Context-menu item and accessibility action on a pinned tile card: takes the tile off Home. The tile stays in the journal.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "bf0d4dfa18f8591e775c0344eb5e9595ebf32fb3a8b0eed62766129a22bd3135",
+  "risk": "routine",
+  "auto_merge": true
+}

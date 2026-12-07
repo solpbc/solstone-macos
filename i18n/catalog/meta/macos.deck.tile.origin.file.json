@@ -1,0 +1,16 @@
+{
+  "description": "added from a file",
+  "context": "The sub-line on a pinned tile card on Home when the owner added the tile from a .tile file.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "ea92f9268ab90c2dca840d22c398be8dced65ce61fa8f734260537d0b633b1f5",
+  "risk": "routine",
+  "auto_merge": true
+}

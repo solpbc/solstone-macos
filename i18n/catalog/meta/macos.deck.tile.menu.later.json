@@ -1,0 +1,16 @@
+{
+  "description": "move later",
+  "context": "Context-menu item and accessibility action on a Home card: moves the card one place later in the grid.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "b89b09d7e1f5e35ab5fecd3c82b06bbf44689809fcf87ff89a6ab5feb0f5c2d1",
+  "risk": "routine",
+  "auto_merge": true
+}

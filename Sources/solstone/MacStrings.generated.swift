@@ -2039,6 +2039,61 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_deck_tile_a11y_hint() -> String {
+        render("m6d61636f732e6465636b2e74696c652e613131792e68696e74", [])
+    }
+
+    @usableFromInline
+    static func macos_deck_tile_a11y_kind() -> String {
+        render("m6d61636f732e6465636b2e74696c652e613131792e6b696e64", [])
+    }
+
+    @usableFromInline
+    static func macos_deck_tile_a11y_moved(_ position: String, _ count: String) -> String {
+        render("m6d61636f732e6465636b2e74696c652e613131792e6d6f766564", [position, count])
+    }
+
+    @usableFromInline
+    static func macos_deck_tile_menu_earlier() -> String {
+        render("m6d61636f732e6465636b2e74696c652e6d656e752e6561726c696572", [])
+    }
+
+    @usableFromInline
+    static func macos_deck_tile_menu_later() -> String {
+        render("m6d61636f732e6465636b2e74696c652e6d656e752e6c61746572", [])
+    }
+
+    @usableFromInline
+    static func macos_deck_tile_menu_unpin() -> String {
+        render("m6d61636f732e6465636b2e74696c652e6d656e752e756e70696e", [])
+    }
+
+    @usableFromInline
+    static func macos_deck_tile_offline() -> String {
+        render("m6d61636f732e6465636b2e74696c652e6f66666c696e65", [])
+    }
+
+    @usableFromInline
+    static func macos_deck_tile_origin_agent(_ agent: String) -> String {
+        render("m6d61636f732e6465636b2e74696c652e6f726967696e2e6167656e74", [agent])
+    }
+
+    @usableFromInline
+    static func macos_deck_tile_origin_file() -> String {
+        render("m6d61636f732e6465636b2e74696c652e6f726967696e2e66696c65", [])
+    }
+
+    @usableFromInline
+    static func macos_deck_tile_origin_record(_ handle: String) -> String {
+        render("m6d61636f732e6465636b2e74696c652e6f726967696e2e7265636f7264", [handle])
+    }
+
+    @usableFromInline
+    static func macos_deck_tile_origin_record_nohandle() -> String {
+        render("m6d61636f732e6465636b2e74696c652e6f726967696e2e7265636f72642e6e6f68616e646c65", [])
+    }
+
+    @usableFromInline
     static func macos_desktop_shared_about_opensourcelocalfirst() -> String {
         render("m6d61636f732e6465736b746f702e7368617265642e61626f75742e6f70656e736f757263656c6f63616c6669727374", [])
     }

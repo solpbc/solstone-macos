@@ -784,6 +784,28 @@
 	<string>show sources running quietly</string>
 	<key>m6d61636f732e6465636b2e71756965742e613131792e657870616e642e6261636b67726f756e64</key>
 	<string>show background sources</string>
+	<key>m6d61636f732e6465636b2e74696c652e613131792e68696e74</key>
+	<string>opens this tile</string>
+	<key>m6d61636f732e6465636b2e74696c652e613131792e6b696e64</key>
+	<string>tile</string>
+	<key>m6d61636f732e6465636b2e74696c652e613131792e6d6f766564</key>
+	<string>moved to %1$@ of %2$@</string>
+	<key>m6d61636f732e6465636b2e74696c652e6d656e752e6561726c696572</key>
+	<string>move earlier</string>
+	<key>m6d61636f732e6465636b2e74696c652e6d656e752e6c61746572</key>
+	<string>move later</string>
+	<key>m6d61636f732e6465636b2e74696c652e6d656e752e756e70696e</key>
+	<string>remove from home</string>
+	<key>m6d61636f732e6465636b2e74696c652e6f66666c696e65</key>
+	<string>opens when connected</string>
+	<key>m6d61636f732e6465636b2e74696c652e6f726967696e2e6167656e74</key>
+	<string>made by %1$@</string>
+	<key>m6d61636f732e6465636b2e74696c652e6f726967696e2e66696c65</key>
+	<string>added from a file</string>
+	<key>m6d61636f732e6465636b2e74696c652e6f726967696e2e7265636f7264</key>
+	<string>from @%1$@</string>
+	<key>m6d61636f732e6465636b2e74696c652e6f726967696e2e7265636f72642e6e6f68616e646c65</key>
+	<string>a public tile</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e61626f75742e6f70656e736f757263656c6f63616c6669727374</key>
 	<string>open source, local-first.</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e61626f75742e70656e64696e6773657474696e6773746162</key>

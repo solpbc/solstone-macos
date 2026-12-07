@@ -1,0 +1,16 @@
+{
+  "description": "a public tile",
+  "context": "The sub-line on a pinned tile card on Home for a public tile with no known publisher handle.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "45f277dea2bd7f30ed24e2b7fdf59acdcdb26a330e425d4fb099a559f687dd45",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -6810,6 +6810,169 @@
       }
     },
     {
+      "id": "macos.deck.tile.a11y.hint",
+      "resource": "m6d61636f732e6465636b2e74696c652e613131792e68696e74",
+      "namespace": "macos.deck.tile.a11y",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.deck.tile.a11y.kind",
+      "resource": "m6d61636f732e6465636b2e74696c652e613131792e6b696e64",
+      "namespace": "macos.deck.tile.a11y",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.deck.tile.a11y.moved",
+      "resource": "m6d61636f732e6465636b2e74696c652e613131792e6d6f766564",
+      "namespace": "macos.deck.tile.a11y",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "position",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "count",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.deck.tile.menu.earlier",
+      "resource": "m6d61636f732e6465636b2e74696c652e6d656e752e6561726c696572",
+      "namespace": "macos.deck.tile.menu",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.deck.tile.menu.later",
+      "resource": "m6d61636f732e6465636b2e74696c652e6d656e752e6c61746572",
+      "namespace": "macos.deck.tile.menu",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.deck.tile.menu.unpin",
+      "resource": "m6d61636f732e6465636b2e74696c652e6d656e752e756e70696e",
+      "namespace": "macos.deck.tile.menu",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.deck.tile.offline",
+      "resource": "m6d61636f732e6465636b2e74696c652e6f66666c696e65",
+      "namespace": "macos.deck.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.deck.tile.origin.agent",
+      "resource": "m6d61636f732e6465636b2e74696c652e6f726967696e2e6167656e74",
+      "namespace": "macos.deck.tile.origin",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "agent",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.deck.tile.origin.file",
+      "resource": "m6d61636f732e6465636b2e74696c652e6f726967696e2e66696c65",
+      "namespace": "macos.deck.tile.origin",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.deck.tile.origin.record",
+      "resource": "m6d61636f732e6465636b2e74696c652e6f726967696e2e7265636f7264",
+      "namespace": "macos.deck.tile.origin",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "handle",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.deck.tile.origin.record.nohandle",
+      "resource": "m6d61636f732e6465636b2e74696c652e6f726967696e2e7265636f72642e6e6f68616e646c65",
+      "namespace": "macos.deck.tile.origin.record",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.desktop.shared.about.journalunknown",
       "resource": "m6d61636f732e6465736b746f702e7368617265642e61626f75742e6a6f75726e616c756e6b6e6f776e",
       "namespace": "macos.desktop.shared.about",
