@@ -397,25 +397,27 @@ struct WebTileOpenFlowTests {
         #expect(await flow.open(tileId: tileA, title: "", entry: .card) == .opened)
     }
 
-    @Test func withTheJournalLockOnAnIdleTileTimesOutAsTheDashboardWould() {
+    @Test func withEitherLockOnAnIdleTileTimesOutAsTheDashboardWould() {
         var clock = Date(timeIntervalSince1970: 1_000_000)
         let watch = WebTileIdleWatch(now: { clock })
         // No policy seen yet, or a zero timeout: 60 seconds, as `timeout_seconds || 60`.
         clock += 59
-        #expect(!watch.expired(lockRevision: "rev-1", policySeconds: nil))
+        #expect(!watch.expired(lockRevision: "rev-1", deviceLockOn: false, policySeconds: nil))
         clock += 1
-        #expect(watch.expired(lockRevision: "rev-1", policySeconds: nil))
-        #expect(watch.expired(lockRevision: "rev-1", policySeconds: 0))
-        #expect(watch.expired(lockRevision: nil, policySeconds: nil), "a locked journal with no revision counts as on")
+        #expect(watch.expired(lockRevision: "rev-1", deviceLockOn: false, policySeconds: nil))
+        #expect(watch.expired(lockRevision: "rev-1", deviceLockOn: false, policySeconds: 0))
+        #expect(watch.expired(lockRevision: nil, deviceLockOn: false, policySeconds: nil), "a locked journal with no revision counts as on")
+        // The device's own unlock alone arms it too.
+        #expect(watch.expired(lockRevision: "off", deviceLockOn: true, policySeconds: nil))
         // Input in the tile starts the timeout again.
         watch.input()
         clock += 299
-        #expect(!watch.expired(lockRevision: "rev-1", policySeconds: 300))
+        #expect(!watch.expired(lockRevision: "rev-1", deviceLockOn: true, policySeconds: 300))
         clock += 1
-        #expect(watch.expired(lockRevision: "rev-1", policySeconds: 300))
-        // Positive control: with the journal lock off, idle never closes the tile.
+        #expect(watch.expired(lockRevision: "rev-1", deviceLockOn: true, policySeconds: 300))
+        // Positive control: with neither lock on, idle never closes the tile.
         clock += 10_000
-        #expect(!watch.expired(lockRevision: "off", policySeconds: 60))
+        #expect(!watch.expired(lockRevision: "off", deviceLockOn: false, policySeconds: 60))
     }
 
     @Test func aLockCancelsTheRequestsOfAnOpenInProgress() async {

@@ -721,10 +721,11 @@ nonisolated enum WebTilesState: Equatable, Sendable {
     static func journalLockOn(_ revision: String?) -> Bool { revision != "off" }
 }
 
-/// The journal's dashboard lock, kept by the tile view itself: with the lock on, an open tile
-/// closes after the lock's timeout with no owner input in the tile, as the dashboard page
-/// would (`dashboard-lock.js`: `timeout_seconds || 60`). The timeout is the last policy the
-/// app saw, else 60 seconds.
+/// The dashboard lock, kept by the tile view itself: with either lock on (the journal's, or
+/// this device's unlock: the same pair an open unlocks first for), an open tile closes after
+/// the lock's timeout with no owner input in the tile, as the dashboard page would
+/// (`dashboard-lock.js`: `timeout_seconds || 60`). The timeout is the last policy the app saw,
+/// else 60 seconds.
 @MainActor
 final class WebTileIdleWatch {
     static let fallbackSeconds = 60
@@ -745,8 +746,8 @@ final class WebTileIdleWatch {
     func input() { lastInput = now() }
 
     /// Whether the tile opened under `lockRevision` has now gone idle past the lock's timeout.
-    func expired(lockRevision: String?, policySeconds: Int?) -> Bool {
-        guard WebTilesState.journalLockOn(lockRevision) else { return false }
+    func expired(lockRevision: String?, deviceLockOn: Bool, policySeconds: Int?) -> Bool {
+        guard WebTilesState.journalLockOn(lockRevision) || deviceLockOn else { return false }
         return now().timeIntervalSince(lastInput) >= Self.timeout(policySeconds: policySeconds)
     }
 }

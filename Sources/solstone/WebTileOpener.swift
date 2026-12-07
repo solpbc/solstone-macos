@@ -403,9 +403,13 @@ final class WebTileWindowController: NSObject, NSWindowDelegate, NSToolbarDelega
         idleTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated {
                 guard let self else { return }
-                // The journal's dashboard lock, kept here: idle past its timeout, the tile goes.
+                // The dashboard lock, kept here: either lock on and idle past its timeout, the tile goes.
                 if let session = self.session,
-                   self.idle.expired(lockRevision: session.lockRevision, policySeconds: self.lock?.journalTimeoutSeconds) {
+                   self.idle.expired(
+                       lockRevision: session.lockRevision,
+                       deviceLockOn: self.lock.map { $0.enabled && $0.supported } ?? false,
+                       policySeconds: self.lock?.journalTimeoutSeconds
+                   ) {
                     self.onLock?()
                     return
                 }
