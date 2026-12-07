@@ -2750,7 +2750,7 @@ macos.addmore.journal.fallback = gestisci email e altre sincronizzazioni diretta
 
 macos.addmore.journal.loading = caricamento delle fonti del diario in corso…
 
-macos.addmore.journal.notready = termina di connettere questo mac nel tuo diario per aggiungere sincronizzazioni del diario.
+macos.addmore.journal.notready = termina di connettere questo mac al tuo diario per aggiungere sincronizzazioni del diario.
 
 macos.addmore.journal.opensources = apri fonti nel tuo diario
 
@@ -2794,7 +2794,7 @@ macos.addmore.section.thismac = su questo mac
 
 macos.addmore.setup = configura
 
-macos.dashboardlock.browser = le pagine aperte nel browser si bloccano solo se imposti anche un PIN del diario.
+macos.dashboardlock.browser = pagine del browser bloccate solo se imposti anche un PIN del diario.
 
 macos.dashboardlock.disable = disattiva il blocco del pannello su questo mac
 
@@ -2802,13 +2802,13 @@ macos.dashboardlock.enable = attiva il blocco del pannello su questo mac
 
 macos.dashboardlock.heading = blocco del pannello
 
-macos.dashboardlock.locked = il pannello del tuo diario è bloccato
+macos.dashboardlock.locked = il pannello è bloccato
 
-macos.dashboardlock.note = attivo per la finestra del diario nell'app di solstone su questo mac. usa Touch ID, apple watch o la password del mac. le pagine aperte nel browser si bloccano solo se imposti anche un PIN del diario.
+macos.dashboardlock.note = attivo per finestra del diario nell'app di solstone su questo mac. Touch ID, apple watch o password del mac. pagine del browser bloccate solo se imposti anche un PIN del diario.
 
-macos.dashboardlock.password = sblocca con la password del mac
+macos.dashboardlock.password = con la password del mac
 
-macos.dashboardlock.paused = il blocco del pannello è attivo, ma questo mac non ha una password di login ora, quindi questa app non può bloccarlo. il PIN del diario lo fa, se l'hai impostato. imposta una password in Impostazioni di Sistema o disattiva il blocco qui.
+macos.dashboardlock.paused = il blocco del pannello è attivo, ma questo mac non ha ora una password di login, quindi questa app non può bloccare il pannello. il PIN del diario sì, se impostato. imposta una password in Impostazioni di Sistema o disattiva il blocco qui.
 
 macos.dashboardlock.retry = sblocco non completato. riprova.
 
@@ -2816,13 +2816,13 @@ macos.dashboardlock.settings = apri le impostazioni del dispositivo
 
 macos.dashboardlock.setup = imposta una password del mac in Impostazioni di Sistema per usare lo sblocco del dispositivo qui. puoi anche impostare un PIN del diario nelle impostazioni del tuo diario.
 
-macos.dashboardlock.touch = sblocca con Touch ID o la password del mac
+macos.dashboardlock.touch = Touch ID o la password del mac
 
 macos.dashboardlock.turnoff = disattiva il blocco del pannello
 
 macos.dashboardlock.unavailable = lo sblocco del dispositivo non è disponibile. riprova o apri Impostazioni di Sistema.
 
-macos.dashboardlock.unlock = sblocca il pannello del tuo diario
+macos.dashboardlock.unlock = sblocca il pannello
 
 macos.deck.discovery.eyebrow = trovato su questo mac
 
