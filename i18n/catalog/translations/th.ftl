@@ -32,6 +32,66 @@ macos.accessibility.privatewindowsnotworking = ระบบตรวจสอบ
 
 macos.accessibility.removeitem = นำ { $name } ออก
 
+macos.addmore.import.browseall = เลือกดูตัวนำเข้าทั้งหมดใน journal ของคุณ
+
+macos.addmore.import.browseall.sub = บันทึกประจำวัน โน้ต แชต AI บล็อก การออกกำลังกายและร่างกาย ปฏิทิน และเสียง
+
+macos.addmore.import.fallback = เปิด journal ของคุณเพื่อเลือกดูตัวนำเข้าแบบมีขั้นตอนแนะนำสำหรับแอปอื่น
+
+macos.addmore.import.file.sub = PDF เสียง รูปภาพ โน้ต หรือข้อมูลส่งออกจากแอป
+
+macos.addmore.import.file.title = นำเข้าไฟล์จาก mac เครื่องนี้
+
+macos.addmore.import.includes = รวมถึง { $name }
+
+macos.addmore.journal.fallback = จัดการอีเมลและการซิงก์อื่นใน journal ของคุณโดยตรง
+
+macos.addmore.journal.loading = กำลังโหลดแหล่งข้อมูลใน journal…
+
+macos.addmore.journal.notready = เชื่อมต่อ mac เครื่องนี้ให้เสร็จใต้เมนู journal ของคุณเพื่อเพิ่มการซิงก์ของ journal
+
+macos.addmore.journal.opensources = เปิดแหล่งข้อมูลใน journal ของคุณ
+
+macos.addmore.journal.unpaired = เชื่อมต่อ journal เพื่อเพิ่มอีเมลและการซิงก์อื่นของ journal
+
+macos.addmore.local.audio = เสียงจากไมโครโฟนของคุณ
+
+macos.addmore.local.browsers = หน้าที่คุณเปิดดูในเว็บไซต์ที่คุณอนุญาต
+
+macos.addmore.local.folders = เอกสาร โน้ต ข้อความถอดเสียง และรูปภาพในโฟลเดอร์ที่เลือก
+
+macos.addmore.local.obsidian = โน้ต Markdown จาก vault บน mac เครื่องนี้
+
+macos.addmore.local.screen = สิ่งที่อยู่บนหน้าจอ เสียงจากคอมพิวเตอร์ และกิจกรรม
+
+macos.addmore.local.screenshots = ภาพหน้าจอที่บันทึกไว้บน mac เครื่องนี้
+
+macos.addmore.local.terminal = เซสชัน tmux ของคุณ
+
+macos.addmore.opensinjournal = เปิดใน journal ของคุณ
+
+macos.addmore.other.usedon = ใช้งานบน { $devices }
+
+macos.addmore.search.a11y = ค้นหาแหล่งข้อมูล แอป หรือรูปแบบไฟล์
+
+macos.addmore.search.clear = ล้างการค้นหา
+
+macos.addmore.search.empty = ไม่พบแหล่งข้อมูลที่ตรงกัน
+
+macos.addmore.search.emptydetail = ลองค้นหาชื่อแอปหรือรูปแบบไฟล์อื่น
+
+macos.addmore.search.placeholder = ค้นหาแหล่งข้อมูล แอป หรือรูปแบบไฟล์
+
+macos.addmore.section.import = นำเข้าจากแอปอื่น
+
+macos.addmore.section.journal = เชื่อมต่อกับ journal ของคุณ
+
+macos.addmore.section.otherdevices = ใช้ได้บนอุปกรณ์อื่นของคุณ
+
+macos.addmore.section.thismac = บน mac เครื่องนี้
+
+macos.addmore.setup = ตั้งค่า
+
 macos.app.allgoodonsyncedto = ทุกอย่างเรียบร้อย · เปิดอยู่ ซิงก์ไปยัง { $journalslot } แล้ว
 
 macos.app.cantreachyourjournalrightnow = ตอนนี้เชื่อมต่อกับ journal ของคุณไม่ได้
@@ -712,6 +772,65 @@ macos.copy.yourjournalendedrequestsearlylast.native = journal ของคุณ
 
 macos.copy.yourjournalturnedawayrequestsatits.native = journal ของคุณปฏิเสธคำขอเมื่อถึงขีดจำกัด{ $slot0 }{ $value0 }{ $slot1 }รายการ · ล่าสุด{ $slot2 }{ $value1 }
 
+macos.dashboardlock.browser = หน้าที่เปิดในเบราว์เซอร์จะล็อกก็ต่อเมื่อคุณตั้ง PIN ของ journal ไว้ด้วย
+
+macos.dashboardlock.disable = ปิดการล็อกแดชบอร์ดบน mac เครื่องนี้
+
+macos.dashboardlock.enable = เปิดการล็อกแดชบอร์ดบน mac เครื่องนี้
+
+macos.dashboardlock.heading = การล็อกแดชบอร์ด
+
+macos.dashboardlock.locked = แดชบอร์ด journal ของคุณล็อกอยู่
+
+macos.dashboardlock.note = เปิดใช้สำหรับหน้าต่าง journal ในแอป solstone บน mac เครื่องนี้ ใช้ Touch ID apple watch หรือรหัสผ่าน mac ของคุณ หน้าที่เปิดในเบราว์เซอร์จะล็อกก็ต่อเมื่อคุณตั้ง PIN ของ journal ไว้ด้วย
+
+macos.dashboardlock.password = ปลดล็อกด้วยรหัสผ่าน mac
+
+macos.dashboardlock.paused = การล็อกแดชบอร์ดเปิดอยู่ แต่ตอนนี้ mac เครื่องนี้ยังไม่ได้ตั้งรหัสผ่านเข้าสู่ระบบ แอปนี้จึงล็อกแดชบอร์ดไม่ได้ ส่วน PIN ของ journal ยังล็อกอยู่ หากคุณตั้งไว้ ตั้งรหัสผ่านในการตั้งค่าระบบ หรือปิดการล็อกแดชบอร์ดที่นี่
+
+macos.dashboardlock.retry = การปลดล็อกยังไม่เสร็จ ลองอีกครั้ง
+
+macos.dashboardlock.settings = เปิดการตั้งค่าอุปกรณ์
+
+macos.dashboardlock.setup = ตั้งรหัสผ่าน mac ในการตั้งค่าระบบเพื่อใช้การปลดล็อกอุปกรณ์ที่นี่ คุณยังตั้ง PIN ของ journal ในการตั้งค่าของ journal ได้ด้วย
+
+macos.dashboardlock.touch = ปลดล็อกด้วย Touch ID หรือรหัสผ่าน mac
+
+macos.dashboardlock.turnoff = ปิดการล็อกแดชบอร์ด
+
+macos.dashboardlock.unavailable = การปลดล็อกอุปกรณ์ไม่พร้อมใช้งาน ลองอีกครั้งหรือเปิดการตั้งค่าระบบ
+
+macos.dashboardlock.unlock = ปลดล็อกแดชบอร์ด journal ของคุณ
+
+macos.deck.discovery.eyebrow = พบบน mac เครื่องนี้
+
+macos.deck.discovery.obsidian.many.plural = {
+    $count ->
+   *[other] พบ vault จำนวน { $count } แห่งที่พร้อมเพิ่มเข้า journal ของคุณ
+}
+
+macos.deck.discovery.obsidian.one = { $vault } พร้อมเพิ่มเข้า journal ของคุณแล้ว
+
+macos.deck.discovery.turnon = เปิดใช้
+
+macos.deck.quiet.a11y.collapse.background = ซ่อนแหล่งข้อมูลในเบื้องหลัง
+
+macos.deck.quiet.a11y.collapse = ซ่อนแหล่งข้อมูลที่ทำงานเงียบ ๆ
+
+macos.deck.quiet.a11y.expand.background = แสดงแหล่งข้อมูลในเบื้องหลัง
+
+macos.deck.quiet.a11y.expand = แสดงแหล่งข้อมูลที่ทำงานเงียบ ๆ
+
+macos.deck.quiet.heading.background = {
+    $count ->
+   *[other] ในเบื้องหลัง ({ $count })
+}
+
+macos.deck.quiet.heading = {
+    $count ->
+   *[other] ทำงานเงียบ ๆ ({ $count })
+}
+
 macos.desktop.shared.about.opensourcelocalfirst = โอเพนซอร์ส ทำงานบนเครื่องเป็นหลัก
 
 macos.desktop.shared.about.pendingsettingstab = journal
@@ -918,6 +1037,44 @@ macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = เพ�
 
 macos.desktopimportpage.allimporthistory = ประวัติการนำเข้าทั้งหมดใน journal ของคุณ
 
+macos.desktopimportpage.applenotes.button = นำเข้าจาก Apple Notes
+
+macos.desktopimportpage.applenotes.checkagain = ตรวจสอบโน้ตทั้งหมดอีกครั้ง
+
+macos.desktopimportpage.applenotes.degraded.plural = {
+    $count ->
+   *[other] อ่านโน้ต { $count } รายการเป็นข้อความธรรมดา
+}
+
+macos.desktopimportpage.applenotes.empty = ไม่พบโน้ตใน Apple Notes
+
+macos.desktopimportpage.applenotes.heading = Apple Notes
+
+macos.desktopimportpage.applenotes.lockedskipped.plural = {
+    $count ->
+   *[other] ข้ามโน้ตที่ล็อกอยู่ { $count } รายการ
+}
+
+macos.desktopimportpage.applenotes.onlylocked = พบเฉพาะโน้ตที่ล็อกอยู่ใน Apple Notes
+
+macos.desktopimportpage.applenotes.opensettings = เปิดการตั้งค่าการทำงานอัตโนมัติ
+
+macos.desktopimportpage.applenotes.packaging = กำลังเตรียมโน้ตสำหรับ journal ของคุณ…
+
+macos.desktopimportpage.applenotes.permissiondenied = อนุญาตให้แอป solstone อ่าน Apple Notes ในการตั้งค่าระบบ › ความเป็นส่วนตัวและความปลอดภัย › การทำงานอัตโนมัติ แล้วลองอีกครั้ง
+
+macos.desktopimportpage.applenotes.preparefailed = เตรียมการนำเข้าจาก Apple Notes ไม่สำเร็จ ลองอีกครั้ง
+
+macos.desktopimportpage.applenotes.readfailed = อ่าน Apple Notes ไม่ได้ เปิด Apple Notes บน mac เครื่องนี้แล้วลองอีกครั้ง
+
+macos.desktopimportpage.applenotes.reading = กำลังอ่าน Apple Notes…
+
+macos.desktopimportpage.applenotes.readingcount = กำลังอ่าน Apple Notes ({ $done } จาก { $total })…
+
+macos.desktopimportpage.applenotes.subtitle = นำโน้ตและรูปภาพแทรกในเนื้อหาจาก Apple Notes บน mac เครื่องนี้เข้า journal ของคุณ โดยไม่รวมโน้ตที่ล็อกอยู่ PDF เครื่องหมายถูก และข้อความถอดเสียง
+
+macos.desktopimportpage.applenotes.uptodate = ไม่มีการเปลี่ยนแปลงตั้งแต่การนำเข้าครั้งล่าสุด
+
 macos.desktopimportpage.cancelitem = ยกเลิก { $name }
 
 macos.desktopimportpage.checkingcompletefile = กำลังตรวจสอบไฟล์ที่ส่งครบแล้ว
@@ -959,6 +1116,20 @@ macos.desktopimportpage.itsalreadyinyourjournal = รายการนี้อ
 macos.desktopimportpage.itslargerthanyourjournaltakes = ไฟล์ใหญ่เกินกว่าที่ journal ของคุณจะรับได้
 
 macos.desktopimportpage.itssendingnowsonothingchanged = กำลังส่งอยู่ จึงไม่มีอะไรเปลี่ยนแปลง
+
+macos.desktopimportpage.journalreview.days.plural = {
+    $count ->
+   *[other] { $count } วัน
+}
+
+macos.desktopimportpage.journalreview.detail = รอให้คุณตรวจทานใน journal ของคุณ
+
+macos.desktopimportpage.journalreview.summary = { $days } · { $thoughts }
+
+macos.desktopimportpage.journalreview.thoughts.plural = {
+    $count ->
+   *[other] { $count } งานคิด
+}
 
 macos.desktopimportpage.moreimports = นำเข้าเพิ่มเติม
 
@@ -1418,29 +1589,29 @@ macos.folders.intro = เมื่อเปิดใช้ แอป solstone �
 
 macos.folders.journalupdate = กำลังรอการอัปเดต journal การเปลี่ยนแปลงจะรอบน mac เครื่องนี้
 
-macos.folders.kind.documents = เอกสาร
-
 macos.folders.kind.documents.desc = PDF และเอกสารข้อความแบบยาว ระบบจะรับฉบับแก้ไขเมื่อไม่มีการบันทึกเพิ่มเป็นเวลาหนึ่งชั่วโมง
 
-macos.folders.kind.notes = โน้ต
+macos.folders.kind.documents = เอกสาร
 
 macos.folders.kind.notes.desc = โน้ต markdown และโน้ตข้อความ ระบบจะรับการเปลี่ยนแปลงเมื่อคุณแก้ไข
 
-macos.folders.kind.other = ไฟล์อื่น (เฉพาะชื่อและรายละเอียด)
+macos.folders.kind.notes = โน้ต
 
 macos.folders.kind.other.desc = ตัวติดตั้ง ไฟล์เสียง วิดีโอ และไฟล์อื่น ๆ ระบบจะรับเฉพาะชื่อ ขนาด และรายละเอียดไฟล์ โดยไม่รับเนื้อหาไฟล์
 
-macos.folders.kind.photos = รูปภาพ
+macos.folders.kind.other = ไฟล์อื่น (เฉพาะชื่อและรายละเอียด)
 
 macos.folders.kind.photos.desc = ภาพถ่ายและรูปภาพอื่น ๆ
 
-macos.folders.kind.screenshots = ภาพหน้าจอ
+macos.folders.kind.photos = รูปภาพ
 
 macos.folders.kind.screenshots.desc = ภาพหน้าจอที่บันทึกไว้ในโฟลเดอร์นี้
 
-macos.folders.kind.transcripts = ข้อความถอดเสียง
+macos.folders.kind.screenshots = ภาพหน้าจอ
 
 macos.folders.kind.transcripts.desc = คำบรรยายและข้อความถอดเสียงที่บันทึกไว้
+
+macos.folders.kind.transcripts = ข้อความถอดเสียง
 
 macos.folders.kindsgoingforward = การเปลี่ยนประเภทไฟล์จะมีผลต่อจากนี้ สิ่งที่อยู่ใน journal ของคุณแล้วจะยังอยู่
 
@@ -1551,6 +1722,8 @@ macos.importlogic.yourjournalcouldntacceptthis = journal ของคุณร�
 macos.info.cfbundledisplayname = solstone
 
 macos.info.cfbundlename = solstone
+
+macos.info.nsappleeventsusagedescription = แอป solstone อ่านโน้ตของคุณจาก Apple Notes บน mac เครื่องนี้เมื่อคุณนำเข้า และทั้งหมดจะเข้า journal ของคุณ
 
 macos.info.nshumanreadablecopyright.mark = © 2026 { $company } สงวนลิขสิทธิ์
 
@@ -2123,6 +2296,22 @@ macos.shared.sa5 = มีบนอุปกรณ์อื่นด้วย
 macos.shortcut.key = ปุ่ม { $code }
 
 macos.shortcut.space = แป้นเว้นวรรค
+
+macos.social.join.discard = ละทิ้งคำเชิญ
+
+macos.social.join.feedback.needsupdate = ตรวจสอบเมื่อสักครู่ journal ของคุณยังเปิดคำเชิญนี้ไม่ได้
+
+macos.social.join.feedback.notready = ตรวจสอบเมื่อสักครู่ journal ของคุณยังอยู่ระหว่างการตั้งค่าหรือกู้คืน
+
+macos.social.join.feedback.unreachable = ตรวจสอบ journal ของคุณไม่ได้ในตอนนี้ คำเชิญยังบันทึกอยู่บนอุปกรณ์นี้ ลองอีกครั้งในอีกสักครู่
+
+macos.social.join.needsupdate.body = คำเชิญนี้ต้องใช้ journal เวอร์ชันใหม่กว่าที่รองรับการแชร์ คำเชิญจะยังบันทึกอยู่บนอุปกรณ์นี้ จึงไม่ต้องให้ส่งใหม่ เมื่ออัปเดต journal ของคุณแล้ว ลองอีกครั้ง
+
+macos.social.join.needsupdate.title = journal ของคุณยังเปิดคำเชิญนี้ไม่ได้
+
+macos.social.join.notready.body = journal ของคุณยังอยู่ระหว่างการตั้งค่าหรือกู้คืน คำเชิญจะยังบันทึกอยู่บนอุปกรณ์นี้ จึงไม่ต้องให้ส่งใหม่ ดำเนินการให้เสร็จใน journal แล้วลองอีกครั้ง
+
+macos.social.join.notready.title = journal ของคุณยังไม่พร้อม
 
 macos.solstonecaptureapp.settings = การตั้งค่า…
 
