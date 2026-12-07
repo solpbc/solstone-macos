@@ -1,0 +1,567 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (c) 2026 sol pbc
+
+import CoreGraphics
+import Foundation
+import ImageIO
+import MacTestSupport
+import Testing
+import UniformTypeIdentifiers
+@testable import solstone
+
+// Every fixture here is made up: invented tile ids, names and handles, no journal content.
+
+private let tileA = "tl_0123456789abcdef01234567"
+private let tileB = "tl_89abcdef0123456789abcdef"
+private let tileC = "tl_fedcba9876543210fedcba98"
+private let iconCID = "bafkreie2grvv6epokcwlxyj3dexqf2hkhuwxop2pg4p7koagzmg3frn4xi"
+
+private func item(
+    _ id: String, name: String, at: Int64, origin: TilePinOrigin = .ownerFile,
+    icons: [TileIconRef] = [], theme: String? = nil, background: String? = nil
+) -> TilePinItem {
+    TilePinItem(
+        tile_id: id, manifest_cid: "bafyreib\(id.dropFirst(3))", name: name,
+        theme_color: theme, background_color: background, icons: icons, origin: origin, pinned_at_ms: at
+    )
+}
+
+private func status(_ json: String) throws -> JournalSystemStatus {
+    try JSONDecoder().decode(JournalSystemStatus.self, from: Data(json.utf8))
+}
+
+private func vendoredVectors() throws -> [String: Any] {
+    let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    let data = try Data(contentsOf: root.appendingPathComponent("vendor/contracts/tiles/app-api.v1.vectors.json"))
+    let top = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+    return try #require(top["vectors"] as? [String: Any])
+}
+
+/// A small real PNG, drawn and encoded by the platform.
+private func pngBytes(side: Int) throws -> Data {
+    let context = try #require(CGContext(
+        data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: 0,
+        space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+    ))
+    context.setFillColor(CGColor(srgbRed: 0.9, green: 0.57, blue: 0.23, alpha: 1))
+    context.fill(CGRect(x: 0, y: 0, width: side, height: side))
+    let image = try #require(context.makeImage())
+    let out = NSMutableData()
+    let destination = try #require(CGImageDestinationCreateWithData(out, UTType.png.identifier as CFString, 1, nil))
+    CGImageDestinationAddImage(destination, image, nil)
+    #expect(CGImageDestinationFinalize(destination))
+    return out as Data
+}
+
+@MainActor
+private final class TilesJournalFixture: TilePinsTransport {
+    var status = JournalSystemStatus(capabilities: ["tiles"], sources_rev: nil, tilesPinsRev: .value("rev-1"))
+    var statusError: Error?
+    var statusReads = 0
+    var snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [])
+    var pinsError: Error?
+    var pinsETags: [String?] = []
+    var blobs: [String: Data] = [:]
+    var blobReads: [String] = []
+    var pinWrites: [String] = []
+    var pinError: Error?
+
+    func read(_ route: SharedSourceRoute) async throws -> JournalSystemStatus {
+        statusReads += 1
+        if let statusError { throw statusError }
+        return status
+    }
+
+    func tilePins(serverURL: String, ifNoneMatch revision: String?) async throws -> TilePinsFetch {
+        pinsETags.append(revision)
+        if let pinsError { throw pinsError }
+        if let revision, revision == snapshot.pins_rev { return .notModified }
+        return .snapshot(snapshot)
+    }
+
+    func tileBlob(serverURL: String, cid: String, maxBytes: Int) async throws -> Data {
+        blobReads.append(cid)
+        guard let data = blobs[cid] else { throw UploadError.serverError(.init(statusCode: 404)) }
+        return data
+    }
+
+    func setTilePinned(serverURL: String, tileID: String, pinned: Bool) async throws {
+        pinWrites.append(tileID)
+        if let pinError { throw pinError }
+        snapshot = TilePinsSnapshot(pins_rev: snapshot.pins_rev + "+", items: snapshot.items.filter { $0.tile_id != tileID })
+        status = JournalSystemStatus(capabilities: ["tiles"], sources_rev: nil, tilesPinsRev: .value(snapshot.pins_rev))
+    }
+}
+
+@MainActor
+private final class TilesRig {
+    let journal = TilesJournalFixture()
+    let directory = FileManager.default.temporaryDirectory.appendingPathComponent("tiles-home-test-\(UUID().uuidString)", isDirectory: true)
+    var route: SharedSourceRoute? = .init(identity: "first credential", port: 7654, incarnation: 1)
+    lazy var store = makeStore()
+
+    func makeStore(sleep: @escaping @Sendable (Duration) async throws -> Void = { _ in try await Task.sleep(for: .seconds(3600)) }) -> TilePins {
+        let journal = self.journal
+        return TilePins(transport: journal, statusRead: { try await journal.read($0) }, directory: directory, sleep: sleep)
+    }
+
+    func connect(_ store: TilePins? = nil) async {
+        let store = store ?? self.store
+        store.update(identity: route?.identity, route: route)
+        await store.waitForPendingWork()
+    }
+
+    var pinsFile: URL { directory.appendingPathComponent("pins.json") }
+    func clean() { try? FileManager.default.removeItem(at: directory) }
+}
+
+@MainActor
+@Suite("Pinned tiles client")
+struct TilePinsTests {
+    // MARK: status decode
+
+    @Test func statusDecodeKeepsAbsentNullAndValueApart() throws {
+        #expect(decodeTilesAvailability(try status(#"{"capabilities":["shared_sources"],"sources_rev":"a"}"#)) == .off)
+        #expect(decodeTilesAvailability(try status(#"{"capabilities":["shared_sources"],"tiles_pins_rev":"r"}"#)) == .off)
+        #expect(decodeTilesAvailability(try status(#"{"capabilities":["tiles"]}"#)) == .off)
+        #expect(decodeTilesAvailability(try status(#"{"capabilities":["tiles"],"tiles_pins_rev":null}"#)) == .unreadable)
+        #expect(decodeTilesAvailability(try status(#"{"capabilities":["tiles"],"tiles_pins_rev":"4f53"}"#)) == .on("4f53"))
+        #expect(try status(#"{"capabilities":["tiles"]}"#).tilesPinsRev == .absent)
+        #expect(try status(#"{"capabilities":["tiles"],"tiles_pins_rev":null}"#).tilesPinsRev == .null)
+        // Existing fields still read as before.
+        #expect(try status(#"{"capabilities":null,"sources_rev":null}"#).capabilities == nil)
+    }
+
+    @Test func corruptRegistryVectorReadsAsUnreadable() throws {
+        let vector = try #require(try vendoredVectors()["status_corrupt_registry_200"] as? [String: Any])
+        let excerpt = try #require(vector["body_excerpt"] as? [String: Any])
+        let capability = try #require(excerpt["capabilities_includes"] as? String)
+        #expect(excerpt.keys.contains("tiles_pins_rev") && excerpt["tiles_pins_rev"] is NSNull)
+        let body: [String: Any] = ["capabilities": [capability], "tiles_pins_rev": NSNull(), "ok": true]
+        let decoded = try JSONDecoder().decode(JournalSystemStatus.self, from: JSONSerialization.data(withJSONObject: body))
+        #expect(decodeTilesAvailability(decoded) == .unreadable)
+    }
+
+    @Test func dashboardLockRevisionPassesThroughWhenPresent() throws {
+        #expect(try status(#"{"capabilities":["tiles"],"tiles_pins_rev":"r","dashboard_lock_revision":"7"}"#).dashboardLockRevision == "7")
+        #expect(try status(#"{"capabilities":["tiles"],"tiles_pins_rev":"r"}"#).dashboardLockRevision == nil)
+        #expect(try status(#"{"capabilities":["tiles"],"dashboard_lock_revision":3}"#).dashboardLockRevision == nil)
+    }
+
+    @Test func pinsVectorAndEveryOriginDecode() throws {
+        let vector = try #require(try vendoredVectors()["pins_200"] as? [String: Any])
+        let body = try JSONSerialization.data(withJSONObject: try #require(vector["body"]))
+        let snapshot = try JSONDecoder().decode(TilePinsSnapshot.self, from: body)
+        #expect(snapshot.items.isEmpty)
+        #expect(snapshot.pins_rev == "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945")
+
+        let json = """
+        {"pins_rev":"r2","items":[
+         {"tile_id":"\(tileA)","manifest_cid":"bafyreia","name":"who i talked with this month","short_name":"talks",
+          "theme_color":"#F2C14E","background_color":"#1F3A5F",
+          "icons":[{"src":"icon.png","cid":"\(iconCID)","content_type":"image/png","sizes":"96x96"}],
+          "origin":{"kind":"agent","label":"Claude"},"pinned_at_ms":1,"has_pending_update":false,"has_wasm_asset":false},
+         {"tile_id":"\(tileB)","manifest_cid":"bafyreib","name":"gib the cat","origin":{"kind":"owner_file"},
+          "pinned_at_ms":2,"has_pending_update":true,"has_wasm_asset":true},
+         {"tile_id":"\(tileC)","manifest_cid":"bafyreic","name":"minesweeper",
+          "origin":{"kind":"atproto_record","uri":"at://did:plc:abc/ing.dasl.masl/3k","handle_hint":"alice.example.com"},
+          "pinned_at_ms":3,"has_pending_update":false,"has_wasm_asset":false},
+         {"tile_id":"tl_000000000000000000000000","manifest_cid":"bafyreid","name":"future","origin":{"kind":"later_kind"},
+          "pinned_at_ms":4,"has_pending_update":false,"has_wasm_asset":false}
+        ]}
+        """
+        let items = try JSONDecoder().decode(TilePinsSnapshot.self, from: Data(json.utf8)).items
+        #expect(items.map(\.origin) == [.agent(label: "Claude"), .ownerFile, .record(handle: "alice.example.com"), .other])
+        #expect(items[0].title == "talks")
+        #expect(items[1].title == "gib the cat")
+        #expect(items[0].icons.first?.cid == iconCID)
+    }
+
+    // MARK: AC G: dark
+
+    @Test func noCardsWhenStatusLacksTiles() async throws {
+        let rig = TilesRig()
+        defer { rig.clean() }
+        rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [item(tileA, name: "talks", at: 1)])
+        await rig.connect()
+        #expect(rig.store.pins.count == 1)
+        #expect(FileManager.default.fileExists(atPath: rig.pinsFile.path))
+
+        // The journal turns tiles off: the first such status clears what this Mac kept.
+        rig.journal.status = JournalSystemStatus(capabilities: ["shared_sources"], sources_rev: "s")
+        rig.store.refresh()
+        await rig.store.waitForPendingWork()
+        #expect(rig.store.availability == .off)
+        #expect(rig.store.pins.isEmpty)
+        #expect(!rig.store.tilesLit)
+        #expect(!FileManager.default.fileExists(atPath: rig.directory.path))
+
+        // And a relaunch draws nothing, even offline.
+        let relaunched = rig.makeStore()
+        relaunched.update(identity: rig.route?.identity, route: nil)
+        #expect(relaunched.pins.isEmpty)
+        #expect(!relaunched.tilesLit)
+
+        // With tiles dark the grid is exactly today's: sources only, in their own order.
+        let sources = deriveDeck(DeckInputs())
+        let cards = deriveHomeCards(sources: sources, tiles: [], savedOrder: ["tile:\(tileA)", "source:screen"], tilesLit: false)
+        #expect(cards.map(\.key) == sources.map { .source($0.source) })
+    }
+
+    @Test func aJournalWithoutTilesNeverFetchesPins() async {
+        let rig = TilesRig()
+        defer { rig.clean() }
+        rig.journal.status = JournalSystemStatus(capabilities: ["shared_sources"], sources_rev: "s")
+        await rig.connect()
+        #expect(rig.journal.pinsETags.isEmpty)
+        #expect(rig.store.availability == .off)
+        #expect(rig.store.pins.isEmpty)
+    }
+
+    // MARK: E1: sync
+
+    @Test func pinsSyncAndAnUnchangedRevisionReadsNothing() async throws {
+        let rig = TilesRig()
+        defer { rig.clean() }
+        rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [item(tileA, name: "a", at: 1), item(tileB, name: "b", at: 2)])
+        await rig.connect()
+        #expect(rig.store.pins.map(\.tile_id) == [tileA, tileB])
+        #expect(rig.journal.pinsETags == [nil])
+
+        // Same revision on status: no pins request at all.
+        rig.store.refresh()
+        await rig.store.waitForPendingWork()
+        #expect(rig.journal.pinsETags == [nil])
+
+        // A new revision asks with the old one, and a 304 leaves the list alone.
+        rig.journal.status = JournalSystemStatus(capabilities: ["tiles"], sources_rev: nil, tilesPinsRev: .value("rev-2"))
+        rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [])
+        rig.store.refresh()
+        await rig.store.waitForPendingWork()
+        #expect(rig.journal.pinsETags == [nil, "rev-1"])
+        #expect(rig.store.pins.map(\.tile_id) == [tileA, tileB])
+
+        // A real change replaces the list.
+        rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-2", items: [item(tileB, name: "b", at: 2), item(tileC, name: "c", at: 3)])
+        rig.store.refresh()
+        await rig.store.waitForPendingWork()
+        #expect(rig.store.pins.map(\.tile_id) == [tileB, tileC])
+        #expect(rig.store.availability == .on("rev-2"))
+    }
+
+    @Test func aStatusFromAnotherReaderIsUsedToo() async {
+        let rig = TilesRig()
+        defer { rig.clean() }
+        let route = rig.route!
+        rig.store.update(identity: route.identity, route: route)
+        await rig.store.waitForPendingWork()
+        let before = rig.journal.statusReads
+        rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-9", items: [item(tileC, name: "c", at: 3)])
+        rig.store.ingest(JournalSystemStatus(capabilities: ["tiles"], sources_rev: nil, tilesPinsRev: .value("rev-9")), route: route)
+        await rig.store.waitForPendingWork()
+        #expect(rig.journal.statusReads == before)
+        #expect(rig.store.pins.map(\.tile_id) == [tileC])
+        // A reply for a retired route changes nothing.
+        rig.store.ingest(JournalSystemStatus(capabilities: [], sources_rev: nil), route: .init(identity: "x", port: 1, incarnation: 9))
+        #expect(rig.store.availability == .on("rev-9"))
+    }
+
+    @Test func pollsEveryThirtySecondsOnlyWhileHomeOrATileIsOpen() async {
+        let rig = TilesRig()
+        defer { rig.clean() }
+        let sleeps = SleepLog()
+        let store = rig.makeStore(sleep: { duration in
+            let first = sleeps.record(duration)
+            if !first { try await Task.sleep(for: .seconds(3600)) }
+        })
+        await rig.connect(store)
+        let connectReads = rig.journal.statusReads
+        #expect(connectReads == 1)
+        #expect(sleeps.durations.isEmpty)
+
+        store.setHomeVisible(true)
+        for _ in 0..<50 where sleeps.durations.count < 2 { await Task.yield(); try? await Task.sleep(for: .milliseconds(10)) }
+        await store.waitForPendingWork()
+        #expect(sleeps.durations.first == .seconds(30))
+        // Opening home reads once, and the first 30 s tick reads again.
+        #expect(rig.journal.statusReads == connectReads + 2)
+
+        store.setHomeVisible(false)
+        store.setTileOpen(true)
+        #expect(sleeps.durations.count >= 2)
+        store.setTileOpen(false)
+        store.update(identity: rig.route?.identity, route: nil)
+        #expect(store.availability == .unknown)
+    }
+
+    // MARK: the error answers
+
+    @Test func aRefusedTilesRequestNeverUnpairs() async throws {
+        let rig = TilesRig()
+        defer { rig.clean() }
+        rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [item(tileA, name: "a", at: 1)])
+        await rig.connect()
+
+        rig.journal.status = JournalSystemStatus(capabilities: ["tiles"], sources_rev: nil, tilesPinsRev: .value("rev-2"))
+        rig.journal.pinsError = UploadError.serverError(.init(statusCode: 403, reasonCode: "pairing_peer"))
+        rig.store.refresh()
+        await rig.store.waitForPendingWork()
+        #expect(rig.store.availability == .unavailable)
+        #expect(rig.store.pins.map(\.tile_id) == [tileA])
+        #expect(rig.store.route == rig.route)
+        #expect(FileManager.default.fileExists(atPath: rig.pinsFile.path))
+
+        rig.journal.pinError = UploadError.serverError(.init(statusCode: 403))
+        #expect(await rig.store.unpin(tileId: tileA) == .unavailable)
+        #expect(rig.store.pins.map(\.tile_id) == [tileA])
+        #expect(rig.store.route == rig.route)
+    }
+
+    @Test func aRefusedStatusReadDoesNotRevokeSharedSources() async throws {
+        let defaults = try #require(UserDefaults(suiteName: "tiles-shared-\(UUID())"))
+        let journal = StatusOnlyJournal()
+        let shared = SharedSources(defaults: defaults, transport: journal)
+        let route = SharedSourceRoute(identity: "cred", port: 7654, incarnation: 1)
+        shared.currentRoute = { route }
+        var seen: [JournalSystemStatus] = []
+        shared.onStatus = { _, status in seen.append(status) }
+        shared.update(identity: route.identity, route: route, sources: [])
+        await shared.waitForPendingWork()
+        #expect(seen.count == 1)
+        let read = try await shared.readStatus(for: route)
+        #expect(read.tilesPinsRev == .value("r"))
+        #expect(seen.count == 2)
+        #expect(shared.hasResolved(for: "cred"))
+    }
+
+    @Test func corruptRegistryKeepsTheList() async {
+        let rig = TilesRig()
+        defer { rig.clean() }
+        rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [item(tileA, name: "a", at: 1)])
+        await rig.connect()
+
+        // `tiles_pins_rev: null` on status keeps the list.
+        rig.journal.status = JournalSystemStatus(capabilities: ["tiles"], sources_rev: nil, tilesPinsRev: .null)
+        rig.store.refresh()
+        await rig.store.waitForPendingWork()
+        #expect(rig.store.availability == .unreadable)
+        #expect(rig.store.pins.map(\.tile_id) == [tileA])
+        #expect(rig.store.tilesLit)
+
+        // `503 registry_corrupt` on /pins keeps it too.
+        rig.journal.status = JournalSystemStatus(capabilities: ["tiles"], sources_rev: nil, tilesPinsRev: .value("rev-3"))
+        rig.journal.pinsError = UploadError.serverError(.init(statusCode: 503, reasonCode: "registry_corrupt"))
+        rig.store.refresh()
+        await rig.store.waitForPendingWork()
+        #expect(rig.store.availability == .unreadable)
+        #expect(rig.store.pins.map(\.tile_id) == [tileA])
+    }
+
+    @Test func aMissingTilesRouteMeansOff() async {
+        let rig = TilesRig()
+        defer { rig.clean() }
+        rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [item(tileA, name: "a", at: 1)])
+        await rig.connect()
+        rig.journal.status = JournalSystemStatus(capabilities: ["tiles"], sources_rev: nil, tilesPinsRev: .value("rev-2"))
+        rig.journal.pinsError = UploadError.serverError(.init(statusCode: 404))
+        rig.store.refresh()
+        await rig.store.waitForPendingWork()
+        #expect(rig.store.availability == .off)
+        #expect(rig.store.pins.isEmpty)
+    }
+
+    // MARK: E4: offline
+
+    @Test func unreachableJournalKeepsTheCardsQuieter() async {
+        let rig = TilesRig()
+        defer { rig.clean() }
+        rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [item(tileA, name: "a", at: 1)])
+        await rig.connect()
+        rig.journal.statusError = URLError(.timedOut)
+        rig.store.refresh()
+        await rig.store.waitForPendingWork()
+        #expect(rig.store.availability == .unknown)
+        #expect(rig.store.isOffline)
+        #expect(rig.store.pins.map(\.tile_id) == [tileA])
+        #expect(rig.store.tilesLit)
+
+        // Losing the route entirely reads the same.
+        rig.journal.statusError = nil
+        rig.store.update(identity: rig.route?.identity, route: nil)
+        #expect(rig.store.isOffline)
+        #expect(rig.store.pins.map(\.tile_id) == [tileA])
+    }
+
+    @Test func offlineRelaunchKeepsTheCardsAndTheirIcons() async throws {
+        let rig = TilesRig()
+        defer { rig.clean() }
+        let png = try pngBytes(side: 96)
+        rig.journal.blobs[iconCID] = png
+        let icon = TileIconRef(cid: iconCID, content_type: "image/png", sizes: "96x96", purpose: nil)
+        rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [
+            item(tileA, name: "talks", at: 1, origin: .agent(label: "Claude"), icons: [icon]),
+            item(tileB, name: "sleep", at: 2, theme: "#F2C14E", background: "#1F3A5F"),
+        ])
+        await rig.connect()
+        #expect(rig.journal.blobReads == [iconCID])
+        #expect(rig.store.iconData(for: rig.store.pins[0]) == png)
+
+        // The app relaunches while the journal can't be reached.
+        let relaunched = rig.makeStore()
+        relaunched.update(identity: rig.route?.identity, route: nil)
+        #expect(relaunched.pins.map(\.tile_id) == [tileA, tileB])
+        #expect(relaunched.isOffline)
+        #expect(relaunched.tilesLit)
+        #expect(relaunched.iconData(for: relaunched.pins[0]) == png)
+
+        // The stored folder is private and left out of backups.
+        let values = try rig.directory.resourceValues(forKeys: [.isExcludedFromBackupKey])
+        #expect(values.isExcludedFromBackup == true)
+        let mode = try FileManager.default.attributesOfItem(atPath: rig.directory.path)[.posixPermissions] as? Int
+        #expect(mode == 0o700)
+    }
+
+    @Test func unpairAndRepairClearTheStoredList() async {
+        let rig = TilesRig()
+        defer { rig.clean() }
+        rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [item(tileA, name: "a", at: 1)])
+        await rig.connect()
+        #expect(FileManager.default.fileExists(atPath: rig.pinsFile.path))
+
+        // Re-pair: a different pairing's list never shows, and it leaves the disk.
+        rig.store.update(identity: "second credential", route: nil)
+        #expect(rig.store.pins.isEmpty)
+        #expect(!FileManager.default.fileExists(atPath: rig.pinsFile.path))
+
+        // So does a relaunch under the new pairing.
+        await rig.connect()
+        let relaunched = rig.makeStore()
+        relaunched.update(identity: "third credential", route: nil)
+        #expect(relaunched.pins.isEmpty)
+        #expect(!FileManager.default.fileExists(atPath: rig.pinsFile.path))
+
+        await rig.connect(relaunched)
+        #expect(FileManager.default.fileExists(atPath: rig.pinsFile.path))
+        relaunched.wipe()
+        #expect(relaunched.pins.isEmpty)
+        #expect(!FileManager.default.fileExists(atPath: rig.directory.path))
+    }
+
+    // MARK: unpin
+
+    @Test func unpinRemovesTheCardAndReadsAgain() async {
+        let rig = TilesRig()
+        defer { rig.clean() }
+        rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [item(tileA, name: "a", at: 1), item(tileB, name: "b", at: 2)])
+        await rig.connect()
+        #expect(await rig.store.unpin(tileId: tileA) == .removed)
+        await rig.store.waitForPendingWork()
+        #expect(rig.journal.pinWrites == [tileA])
+        #expect(rig.store.pins.map(\.tile_id) == [tileB])
+        #expect(rig.store.availability == .on("rev-1+"))
+        #expect(await rig.store.unpin(tileId: "../etc") == .failed)
+    }
+
+    // MARK: the wire
+
+    @Test func tilesRequestsMatchTheJournal() async throws {
+        let store = ObserverURLProtocolStore()
+        store.registerRoute(matching: { $0.url?.path == "/app/tiles/api/pins" && $0.value(forHTTPHeaderField: "If-None-Match") == nil },
+                            body: #"{"pins_rev":"r1","items":[]}"#)
+        store.registerRoute(matching: { $0.url?.path == "/app/tiles/api/pins" && $0.value(forHTTPHeaderField: "If-None-Match") == "\"r1\"" },
+                            statusCode: 304)
+        store.registerRoute(path: "/app/tiles/api/blobs/\(iconCID)", method: "GET", body: "abc")
+        store.registerRoute(path: "/app/tiles/api/tiles/\(tileA)/pin", method: "PUT", body: #"{"tile_id":"x","pinned":false}"#)
+        store.registerRoute(path: "/app/tiles/api/tiles/\(tileB)/pin", method: "PUT", statusCode: 403,
+                            body: #"{"error":"forbidden","reason_code":"pairing_peer","detail":"no"}"#)
+        let client = UploadClient(sessionConfiguration: observerURLProtocolConfiguration(store: store))
+        let base = "http://127.0.0.1:7654"
+        #expect(try await client.tilePins(serverURL: base, ifNoneMatch: nil) == .snapshot(.init(pins_rev: "r1", items: [])))
+        #expect(try await client.tilePins(serverURL: base, ifNoneMatch: "r1") == .notModified)
+        #expect(try await client.tileBlob(serverURL: base, cid: iconCID, maxBytes: 16) == Data("abc".utf8))
+        await #expect(throws: UploadError.invalidResponse) {
+            try await client.tileBlob(serverURL: base, cid: iconCID, maxBytes: 2)
+        }
+        try await client.setTilePinned(serverURL: base, tileID: tileA, pinned: false)
+        await #expect(throws: UploadError.serverError(.init(statusCode: 403, reasonCode: "pairing_peer"))) {
+            try await client.setTilePinned(serverURL: base, tileID: tileB, pinned: false)
+        }
+        let sent = try store.requestBodyData.compactMap { $0 }.map { try JSONSerialization.jsonObject(with: $0) as? [String: Bool] }
+        #expect(sent.first == ["pinned": false])
+    }
+
+    // MARK: the card
+
+    @Test func iconRuleTakesRasterOnlyWithinTheCaps() throws {
+        let svg = TileIconRef(cid: "bafkreisvg", content_type: "image/svg+xml", sizes: "any", purpose: nil)
+        let small = TileIconRef(cid: "bafkreismall", content_type: "image/png", sizes: "32x32", purpose: nil)
+        let mid = TileIconRef(cid: "bafkreimid", content_type: "image/webp", sizes: "96x96", purpose: "any maskable")
+        let big = TileIconRef(cid: "bafkreibig", content_type: "image/jpeg", sizes: "512x512", purpose: nil)
+        let mask = TileIconRef(cid: "bafkreimask", content_type: "image/png", sizes: "72x72", purpose: "maskable")
+        #expect(chooseTileIcon([svg, small, big, mid, mask])?.cid == "bafkreimid")
+        #expect(chooseTileIcon([svg, small])?.cid == "bafkreismall")
+        #expect(chooseTileIcon([svg, mask]) == nil)
+
+        #expect(tileIconIsDrawable(try pngBytes(side: 96)))
+        #expect(!tileIconIsDrawable(try pngBytes(side: 1100)))
+        #expect(!tileIconIsDrawable(Data(#"<svg xmlns="http://www.w3.org/2000/svg"/>"#.utf8)))
+        #expect(!tileIconIsDrawable(Data(count: TileIconRules.maxBytes + 1)))
+    }
+
+    @Test func letterChipUsesThePackageColoursOnlyAtFourPointFiveToOne() {
+        let readable = item(tileA, name: "sleep and walking rhythm", at: 1, theme: "#F2C14E", background: "#1F3A5F")
+        guard case .letter(let letter, _, _) = tileGlyph(for: readable, iconData: nil) else {
+            Issue.record("expected the package's colours")
+            return
+        }
+        #expect(letter == "s")
+        let faint = item(tileA, name: "week", at: 1, theme: "#CCCCCC", background: "#FFFFFF")
+        #expect(tileGlyph(for: faint, iconData: nil) == .neutralLetter("w"))
+        let missing = item(tileA, name: "week", at: 1, theme: "#123", background: nil)
+        #expect(tileGlyph(for: missing, iconData: nil) == .neutralLetter("w"))
+        #expect(TileColor(hex: "#fff") == TileColor(hex: "#FFFFFF"))
+        #expect(TileColor(hex: "red") == nil)
+        #expect(tileGlyph(for: faint, iconData: Data([1])) == .image(Data([1])))
+    }
+
+    @Test func cardShowsTitleOriginAndGlyphOnly() {
+        let card = deriveHomeTileCard(item(tileA, name: "who i talked with this month", at: 1, origin: .agent(label: "Claude")), iconData: nil)
+        #expect(card.title == "who i talked with this month")
+        #expect(card.origin == MacStrings.macos_deck_tile_origin_agent("Claude"))
+        #expect(tileOriginLine(.ownerFile) == MacStrings.macos_deck_tile_origin_file())
+        #expect(tileOriginLine(.record(handle: "alice.example.com")) == MacStrings.macos_deck_tile_origin_record("alice.example.com"))
+        #expect(tileOriginLine(.record(handle: "@alice.example.com")) == MacStrings.macos_deck_tile_origin_record("alice.example.com"))
+        #expect(tileOriginLine(.record(handle: nil)) == MacStrings.macos_deck_tile_origin_record_nohandle())
+        #expect(tileOriginLine(.other) == nil)
+        let spoken = tileCardAccessibilityLabel(card, offline: false)
+        #expect(spoken.hasPrefix(card.title) && spoken.contains(MacStrings.macos_deck_tile_a11y_kind()) && spoken.hasSuffix(card.origin!))
+        #expect(tileCardAccessibilityLabel(card, offline: true).hasSuffix(MacStrings.macos_deck_tile_offline()))
+        #expect(AXID.Deck.homeTile(tileA).hasPrefix("settings.deck.pinned."))
+        #expect(!AXID.Deck.homeTile(tileA).hasPrefix("settings.deck.tile."))
+        #expect(AXID.Deck.homeTile(tileA).range(of: AXContract.idPattern, options: .regularExpression) != nil)
+    }
+}
+
+/// Records poll sleeps; the first returns at once so one tick runs.
+private final class SleepLog: @unchecked Sendable {
+    private let lock = NSLock()
+    private var recorded: [Duration] = []
+    var durations: [Duration] { lock.withLock { recorded } }
+    func record(_ duration: Duration) -> Bool {
+        lock.withLock {
+            recorded.append(duration)
+            return recorded.count == 1
+        }
+    }
+}
+
+@MainActor
+private final class StatusOnlyJournal: SharedSourceTransport {
+    func systemStatus(serverURL: String) async throws -> JournalSystemStatus {
+        JournalSystemStatus(capabilities: ["tiles"], sources_rev: nil, tilesPinsRev: .value("r"))
+    }
+    func declareSources(_ sources: [SourceDeclaration], serverURL: String) async throws {}
+    func knownSources(serverURL: String) async throws -> SharedSourceSnapshot {
+        throw UploadError.serverError(.init(statusCode: 500))
+    }
+}

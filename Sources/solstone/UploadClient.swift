@@ -60,7 +60,7 @@ public enum UploadError: Error, LocalizedError, Equatable {
 
 /// Stateless networking client for uploads
 /// All methods are thread-safe and can be called from any actor
-public struct UploadClient: Sendable, SharedSourceTransport, JournalDiscoveryCatalogTransport {
+public struct UploadClient: Sendable, SharedSourceTransport, JournalDiscoveryCatalogTransport, TilePinsTransport {
     private let capabilityRead: (@Sendable (String) async throws -> [String])?
     private let session: URLSession
 
@@ -271,6 +271,72 @@ public struct UploadClient: Sendable, SharedSourceTransport, JournalDiscoveryCat
             extraHeaders: extraHeaders,
             as: JournalDiscoveryCatalog.self
         )
+    }
+
+    // MARK: tiles on home
+
+    /// The pinned tiles. With the last revision, an unchanged list answers 304 and nothing moves.
+    /// A refusal is thrown as the journal's status; the caller never reads it as a revoked pairing.
+    func tilePins(serverURL: String, ifNoneMatch revision: String?) async throws -> TilePinsFetch {
+        guard let url = URL(string: "\(serverURL)/app/tiles/api/pins") else { throw UploadError.invalidURL }
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        if let revision { request.setValue("\"\(revision)\"", forHTTPHeaderField: "If-None-Match") }
+        request.attachLoopbackCapability()
+        let (data, response) = try await session.data(for: request)
+        guard let http = response as? HTTPURLResponse else { throw UploadError.invalidResponse }
+        if http.statusCode == 304 { return .notModified }
+        guard (200...299).contains(http.statusCode) else {
+            let (status, reason) = parseIngestErrorBody(data)
+            throw UploadError.serverError(IngestServerError(statusCode: http.statusCode, reasonCode: reason, bodyStatus: status))
+        }
+        do {
+            return .snapshot(try JSONDecoder().decode(TilePinsSnapshot.self, from: data))
+        } catch {
+            throw UploadError.invalidResponse
+        }
+    }
+
+    /// One package blob by its content address, read no further than `maxBytes`.
+    func tileBlob(serverURL: String, cid: String, maxBytes: Int) async throws -> Data {
+        guard cidIsSafe(cid), let url = URL(string: "\(serverURL)/app/tiles/api/blobs/\(cid)") else {
+            throw UploadError.invalidURL
+        }
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.attachLoopbackCapability()
+        let (bytes, response) = try await session.bytes(for: request)
+        guard let http = response as? HTTPURLResponse else { throw UploadError.invalidResponse }
+        guard (200...299).contains(http.statusCode) else {
+            throw UploadError.serverError(IngestServerError(statusCode: http.statusCode))
+        }
+        if http.expectedContentLength > Int64(maxBytes) { throw UploadError.invalidResponse }
+        var data = Data()
+        for try await byte in bytes {
+            data.append(byte)
+            if data.count > maxBytes { throw UploadError.invalidResponse }
+        }
+        return data
+    }
+
+    func setTilePinned(serverURL: String, tileID: String, pinned: Bool) async throws {
+        guard tileIDIsSafe(tileID), let url = URL(string: "\(serverURL)/app/tiles/api/tiles/\(tileID)/pin") else {
+            throw UploadError.invalidURL
+        }
+        var request = URLRequest(url: url)
+        request.httpMethod = "PUT"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.httpBody = try JSONSerialization.data(withJSONObject: ["pinned": pinned])
+        request.attachLoopbackCapability()
+        let (data, response) = try await session.data(for: request)
+        guard let http = response as? HTTPURLResponse else { throw UploadError.invalidResponse }
+        guard (200...299).contains(http.statusCode) else {
+            let (status, reason) = parseIngestErrorBody(data)
+            throw UploadError.serverError(IngestServerError(statusCode: http.statusCode, reasonCode: reason, bodyStatus: status))
+        }
     }
 
     func declareSources(_ sources: [SourceDeclaration], serverURL: String) async throws {

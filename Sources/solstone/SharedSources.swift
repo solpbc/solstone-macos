@@ -12,9 +12,54 @@ struct SharedSourceRoute: Equatable, Sendable {
     var base: String { "http://127.0.0.1:\(port)" }
 }
 
+/// The pins revision as the journal's status sends it. Absent and `null` mean different things:
+/// absent is a journal without tiles, `null` is a tiles registry the journal couldn't read.
+enum TilesPinsRevField: Equatable, Sendable {
+    case absent
+    case null
+    case value(String)
+}
+
 struct JournalSystemStatus: Decodable, Sendable {
     let capabilities: [String]?
     let sources_rev: String?
+    let tilesPinsRev: TilesPinsRevField
+    /// Passed through exactly as sent, for the tile view. Nothing on `home` reads it.
+    let dashboardLockRevision: String?
+
+    init(
+        capabilities: [String]?,
+        sources_rev: String?,
+        tilesPinsRev: TilesPinsRevField = .absent,
+        dashboardLockRevision: String? = nil
+    ) {
+        self.capabilities = capabilities
+        self.sources_rev = sources_rev
+        self.tilesPinsRev = tilesPinsRev
+        self.dashboardLockRevision = dashboardLockRevision
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case capabilities, sources_rev, tiles_pins_rev, dashboard_lock_revision
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        capabilities = try container.decodeIfPresent([String].self, forKey: .capabilities)
+        sources_rev = try container.decodeIfPresent(String.self, forKey: .sources_rev)
+        if !container.contains(.tiles_pins_rev) {
+            tilesPinsRev = .absent
+        } else if try container.decodeNil(forKey: .tiles_pins_rev) {
+            tilesPinsRev = .null
+        } else if let revision = try? container.decode(String.self, forKey: .tiles_pins_rev) {
+            tilesPinsRev = .value(revision)
+        } else {
+            // A revision we can't read is treated like `null`: keep what we have.
+            tilesPinsRev = .null
+        }
+        // Not every journal sends it yet, and the tile view owns its meaning.
+        dashboardLockRevision = try? container.decodeIfPresent(String.self, forKey: .dashboard_lock_revision)
+    }
 }
 
 protocol SharedSourceTransport: Sendable {
@@ -40,6 +85,8 @@ final class SharedSources {
     private var cache: Cache?
     private var revoked: String?
     @ObservationIgnored var currentRoute: () -> SharedSourceRoute? = { nil }
+    /// Every status reply this store reads, for the tiles client, which shares this one request.
+    @ObservationIgnored var onStatus: ((SharedSourceRoute, JournalSystemStatus) -> Void)?
     private var route: SharedSourceRoute?
     private var desired: [SourceDeclaration] = []
     private var accepted: [SourceDeclaration]?
@@ -195,7 +242,7 @@ final class SharedSources {
         do {
             let response = try await status(target)
             guard valid(target) else { throw CancellationError() }
-            record(response)
+            record(response, target: target)
             if capability == true && (revision != cache?.snapshot.sources_rev || accepted != effectiveDesired) { wake() }
             return response.capabilities ?? []
         } catch {
@@ -204,12 +251,24 @@ final class SharedSources {
         }
     }
 
+    /// The tiles client's periodic read. It shares the in-flight status request, and a reply also
+    /// brings shared sources up to date. A failure here is the caller's to read: it never revokes.
+    func readStatus(for target: SharedSourceRoute) async throws -> JournalSystemStatus {
+        guard valid(target) else { throw CancellationError() }
+        let response = try await status(target)
+        guard valid(target) else { throw CancellationError() }
+        record(response, target: target)
+        if capability == true && (revision != cache?.snapshot.sources_rev || accepted != effectiveDesired) { wake() }
+        return response
+    }
+
     private var effectiveDesired: [SourceDeclaration] {
         guard folderCapability == false else { return desired }
         return desired.filter { $0.source != FolderSourceWireConstants.source }
     }
 
-    private func record(_ response: JournalSystemStatus) {
+    private func record(_ response: JournalSystemStatus, target: SharedSourceRoute) {
+        onStatus?(target, response)
         capability = response.capabilities?.contains("shared_sources") == true
         folderCapability = response.capabilities?.contains(FolderSourceWireConstants.capability) == true
         revision = response.sources_rev
@@ -229,7 +288,7 @@ final class SharedSources {
             if readStatus {
                 let response = try await status(target)
                 guard valid(target) else { return }
-                record(response)
+                record(response, target: target)
             }
             guard valid(target), capability == true else { return }
             let sending = effectiveDesired
