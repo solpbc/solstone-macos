@@ -2678,7 +2678,7 @@ macos.info.nsappleeventsusagedescription = solstone အက်ပ်က ထည့
 
 macos.desktopimportpage.applenotes.heading = Apple Notes
 
-macos.desktopimportpage.applenotes.subtitle = ဤ mac ပေါ်ရှိ Apple Notes မှ မှတ်စုများနှင့် စာထဲပါ ပုံများကို ဂျာနယ်ထဲ ထည့်ပေးသည်။ လော့ခ်ချထားသည့် မှတ်စုများ၊ PDF များ၊ အမှန်ခြစ်စာရင်းများနှင့် အသံမှ ကူးရေးစာများ ချန်ထားမည်။
+macos.desktopimportpage.applenotes.subtitle = ဤ mac ပေါ်ရှိ Apple Notes မှ မှတ်စုများနှင့် စာထဲပါ ပုံများကို ဂျာနယ်ထဲ ထည့်ပေးသည်။ လော့ခ်ချထားသည့် မှတ်စုများ၊ PDF များ၊ အမှန်ခြစ်စာရင်းများနှင့် အသံမှ ကူးထားသည့်စာများ ချန်ထားမည်။
 
 macos.desktopimportpage.applenotes.button = Apple Notes မှ ထည့်သွင်း
 
@@ -2720,13 +2720,13 @@ macos.social.join.needsupdate.body = ဤဖိတ်ကြားချက်အ�
 
 macos.social.join.notready.title = ဂျာနယ် အဆင်သင့် မဖြစ်သေးပါ
 
-macos.social.join.notready.body = ဂျာနယ်ကို ကနဦး စီစဉ်သတ်မှတ်နေဆဲ သို့မဟုတ် ပြန်လည်ရယူနေဆဲ ဖြစ်သည်။ ဖိတ်ကြားချက်ကို ဤစက်တွင် သိမ်းထားသဖြင့် ပြန်ပို့ခိုင်းရန် မလိုပါ။ ဂျာနယ်ထဲတွင် အပြီးသတ်ပြီးနောက် ထပ်စမ်းပါ။
+macos.social.join.notready.body = ဂျာနယ်ကို ကနဦး စီစဉ်သတ်မှတ်နေဆဲ သို့မဟုတ် ပြန်ယူနေဆဲ ဖြစ်သည်။ ဖိတ်ကြားချက်ကို ဤစက်တွင် သိမ်းထားသဖြင့် ပြန်ပို့ခိုင်းရန် မလိုပါ။ ဂျာနယ်ထဲတွင် အပြီးသတ်ပြီးနောက် ထပ်စမ်းပါ။
 
-macos.social.join.discard = ဖိတ်ကြားချက် ဖယ်ရှား
+macos.social.join.discard = ဖိတ်ကြားချက် ဖယ်ပစ်
 
 macos.social.join.feedback.needsupdate = ယခုလေးတင် စစ်ဆေးပြီး။ ဂျာနယ်က ဤဖိတ်ကြားချက်ကို ဖွင့်၍မရသေးပါ။
 
-macos.social.join.feedback.notready = ယခုလေးတင် စစ်ဆေးပြီး။ ဂျာနယ်ကို ကနဦး စီစဉ်သတ်မှတ်နေဆဲ သို့မဟုတ် ပြန်လည်ရယူနေဆဲ ဖြစ်သည်။
+macos.social.join.feedback.notready = ယခုလေးတင် စစ်ဆေးပြီး။ ဂျာနယ်ကို ကနဦး စီစဉ်သတ်မှတ်နေဆဲ သို့မဟုတ် ပြန်ယူနေဆဲ ဖြစ်သည်။
 
 macos.social.join.feedback.unreachable = ဂျာနယ်ကို ယခု စစ်ဆေးမရခဲ့ပါ။ ဖိတ်ကြားချက်ကို ဤစက်တွင် သိမ်းထားဆဲ ဖြစ်သည်။ ခဏကြာလျှင် ထပ်စမ်းပါ။
 
@@ -2826,9 +2826,9 @@ macos.addmore.local.browsers = ခွင့်ပြုထားသည့် ဝ
 
 macos.addmore.local.obsidian = ဤ mac ပေါ်ရှိ vault မှ markdown မှတ်စုများ
 
-macos.addmore.local.screenshots = ဤ mac တွင် သိမ်းထားသည့် မျက်နှာပြင် ဓာတ်ပုံများ
+macos.addmore.local.screenshots = ဤ mac တွင် သိမ်းထားသည့် မျက်နှာပြင်ပုံများ
 
-macos.addmore.local.folders = ရွေးထားသည့် ဖိုင်တွဲများမှ စာရွက်စာတမ်းများ၊ မှတ်စုများ၊ အသံမှ ကူးရေးစာများနှင့် ပုံများ
+macos.addmore.local.folders = ရွေးထားသည့် ဖိုင်တွဲများမှ စာရွက်စာတမ်းများ၊ မှတ်စုများ၊ အသံမှ ကူးထားသည့်စာများနှင့် ပုံများ
 
 macos.addmore.journal.loading = ဂျာနယ် ရင်းမြစ်များ ဖွင့်နေသည်…
 
