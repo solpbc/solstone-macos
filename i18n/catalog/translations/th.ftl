@@ -2802,3 +2802,15 @@ macos.version.journalunknown = ไม่ทราบว่าเป็น journa
 macos.version.lastknown = { $version } (ล่าสุดที่ทราบ)
 
 macos.version.unknown = ไม่ทราบ
+
+macos.deck.tile.a11y.hint = เปิดไทล์นี้
+macos.deck.tile.a11y.kind = ไทล์
+macos.deck.tile.a11y.moved = ย้ายไปลำดับที่ { $position } จาก { $count }
+macos.deck.tile.menu.earlier = เลื่อนไปก่อนหน้า
+macos.deck.tile.menu.later = เลื่อนไปถัดไป
+macos.deck.tile.menu.unpin = นำออกจากหน้าหลัก
+macos.deck.tile.offline = เปิดเมื่อเชื่อมต่อแล้ว
+macos.deck.tile.origin.agent = สร้างโดย { $agent }
+macos.deck.tile.origin.file = เพิ่มจากไฟล์
+macos.deck.tile.origin.record = จาก @{ $handle }
+macos.deck.tile.origin.record.nohandle = ไทล์สาธารณะ
