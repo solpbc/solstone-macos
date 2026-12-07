@@ -505,15 +505,20 @@ public struct SetupMailboxStore: Sendable {
     }
 
     @discardableResult
-    private func withLock(on lockURL: URL, action: () throws -> Void) throws -> Bool {
+    package func withLock(
+        on lockURL: URL,
+        onOpen: ((Int32) -> Void)? = nil,
+        action: () throws -> Void
+    ) throws -> Bool {
         try FileManager.default.createDirectory(at: lockURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-        let fd = open(lockURL.path, O_RDWR | O_CREAT, 0o600)
+        let fd = open(lockURL.path, O_RDWR | O_CREAT | O_NOFOLLOW | O_CLOEXEC, 0o600)
         guard fd >= 0 else {
             return false
         }
         defer {
             close(fd)
         }
+        onOpen?(fd)
 
         let deadline = Date().addingTimeInterval(2.0)
         var acquired = false
@@ -557,7 +562,7 @@ package func setupAtomicReplace(
     let tempURL = parentDir.appendingPathComponent(".\(destination.lastPathComponent).tmp.\(UUID().uuidString)")
     try data.write(to: tempURL)
 
-    let fd = open(tempURL.path, O_RDONLY)
+    let fd = open(tempURL.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
     guard fd >= 0 else {
         let err = errno
         try? FileManager.default.removeItem(at: tempURL)

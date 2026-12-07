@@ -179,5 +179,50 @@ struct SafariExtensionBridgeTests {
         bridge(hostSocket: URL(fileURLWithPath: "/nonexistent/host.sock"), log: log).serve(bridgeEnd)
         #expect(log.all.isEmpty)
     }
+
+    @Test func stagedBindSetsOwnerOnlyModeHonorsCustomBasenameAndLeavesNoTempFiles() throws {
+        let root = try bridgeDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let customURL = root.appendingPathComponent("custom-safari.sock")
+        let priorMask = umask(0o000)
+        defer { umask(priorMask) }
+
+        let subject = bridge(hostSocket: noHost, log: DispatchLog())
+        subject.start(socketURL: customURL)
+        defer { subject.stop() }
+
+        var info = stat()
+        #expect(lstat(customURL.path, &info) == 0)
+        #expect((info.st_mode & S_IFMT) == S_IFSOCK)
+        #expect((info.st_mode & 0o777) == 0o600)
+        let entries = try FileManager.default.contentsOfDirectory(atPath: root.path)
+        let strayTemps = entries.filter { $0.hasPrefix(".") }
+        #expect(strayTemps.isEmpty)
+    }
+
+    @Test func occupiedRegularFileOrSymlinkIsPreservedWithoutStrayTempFiles() throws {
+        let root = try bridgeDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let fileURL = root.appendingPathComponent(SafariExtensionBridge.socketName)
+        let payload = Data("keep-me".utf8)
+        try payload.write(to: fileURL)
+
+        let first = bridge(hostSocket: noHost, log: DispatchLog())
+        first.start(socketURL: fileURL)
+        first.stop()
+        #expect(try Data(contentsOf: fileURL) == payload)
+        #expect(try FileManager.default.contentsOfDirectory(atPath: root.path).filter { $0.hasPrefix(".") }.isEmpty)
+
+        try FileManager.default.removeItem(at: fileURL)
+        let targetURL = root.appendingPathComponent("missing-target")
+        try FileManager.default.createSymbolicLink(atPath: fileURL.path, withDestinationPath: targetURL.path)
+        let second = bridge(hostSocket: noHost, log: DispatchLog())
+        second.start(socketURL: fileURL)
+        second.stop()
+        var info = stat()
+        #expect(lstat(fileURL.path, &info) == 0 && (info.st_mode & S_IFMT) == S_IFLNK)
+        #expect(!FileManager.default.fileExists(atPath: targetURL.path))
+        #expect(try FileManager.default.contentsOfDirectory(atPath: root.path).filter { $0.hasPrefix(".") }.isEmpty)
+    }
 }
 #endif

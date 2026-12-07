@@ -513,6 +513,41 @@ struct SetupHandoffStoreTests {
         #expect(!FileManager.default.fileExists(atPath: receiptFile.path))
     }
 
+    @Test func withLockRefusesDanglingSymlinkImmediatelyAndSetsCloexec() throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let store = SetupMailboxStore(directory: dir)
+
+        let target = dir.appendingPathComponent("must-not-be-created")
+        let linkLock = dir.appendingPathComponent("handoff.lock")
+        try FileManager.default.createSymbolicLink(atPath: linkLock.path, withDestinationPath: target.path)
+
+        let start = Date()
+        let acquired = try store.withLock(on: linkLock) {
+            Issue.record("action must not run on symlink lock")
+        }
+        let elapsed = Date().timeIntervalSince(start)
+        #expect(!acquired)
+        #expect(elapsed < 1.0)
+        #expect(!FileManager.default.fileExists(atPath: target.path))
+
+        let realLock = dir.appendingPathComponent("real.lock")
+        var lockFlags: Int32 = 0
+        let realAcquired = try store.withLock(on: realLock, onOpen: { fd in
+            lockFlags = fcntl(fd, F_GETFD)
+        }) {}
+        #expect(realAcquired)
+        #expect(lockFlags >= 0 && (lockFlags & FD_CLOEXEC) != 0)
+
+        let dest = dir.appendingPathComponent("payload.json")
+        var syncFlags: Int32 = 0
+        try setupAtomicReplace(data: Data("{}".utf8), to: dest, sync: { fd in
+            syncFlags = fcntl(fd, F_GETFD)
+            return fsync(fd)
+        })
+        #expect(syncFlags >= 0 && (syncFlags & FD_CLOEXEC) != 0)
+    }
+
     @Test func heldPairingRejectsNewAcceptance() throws {
         let dir = try makeTempDir()
         defer { try? FileManager.default.removeItem(at: dir) }

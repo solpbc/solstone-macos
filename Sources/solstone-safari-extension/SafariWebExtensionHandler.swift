@@ -122,6 +122,13 @@ final class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
             close(fd)
             return nil
         }
+        var uid: uid_t = 0
+        var gid: gid_t = 0
+        guard getpeereid(fd, &uid, &gid) == 0, uid == geteuid() else {
+            logger.error("peer uid verification failed")
+            close(fd)
+            return nil
+        }
         return fd
     }
 

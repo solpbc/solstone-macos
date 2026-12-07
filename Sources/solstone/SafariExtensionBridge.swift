@@ -60,65 +60,124 @@ public final class SafariExtensionBridge: @unchecked Sendable {
             return
         }
         let path = socketURL.path
-        guard NativeHostSocketPath.fits(path), var address = NativeHostEndpoint.address(path) else {
+        guard NativeHostSocketPath.fits(path), let address = NativeHostEndpoint.address(path) else {
             Self.logger.error("Safari bridge left off: socket path too long")
             return
         }
-        try? FileManager.default.createDirectory(at: socketURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        let parentURL = socketURL.deletingLastPathComponent()
+        let targetName = socketURL.lastPathComponent
+        guard !targetName.isEmpty, targetName != ".", targetName != ".." else {
+            Self.logger.error("Safari bridge left off: invalid socket name")
+            return
+        }
+        try? FileManager.default.createDirectory(at: parentURL, withIntermediateDirectories: true)
         // One app owns the socket at a time. The kernel drops the lock however the app ends,
         // so whoever holds it may treat a socket nothing answers on as left by a crash.
-        let lockPath = socketURL.deletingLastPathComponent().appendingPathComponent(Self.lockName).path
+        let lockPath = parentURL.appendingPathComponent(Self.lockName).path
         let held = open(lockPath, O_RDWR | O_CREAT | O_NOFOLLOW | O_CLOEXEC, 0o600)
         guard held >= 0 else {
             Self.logger.error("Safari bridge left off: lock unavailable (\(errno, privacy: .public))")
             return
         }
+        var keepHeld = false
+        defer { if !keepHeld { Darwin.close(held) } }
         guard flock(held, LOCK_EX | LOCK_NB) == 0 else {
             Self.logger.error("Safari bridge left off: another solstone app holds safari.sock")
-            Darwin.close(held)
             return
         }
         var existing = stat()
         if lstat(path, &existing) == 0 {
             guard (existing.st_mode & S_IFMT) == S_IFSOCK, existing.st_uid == geteuid() else {
                 Self.logger.error("Safari bridge left off: endpoint is not ours")
-                Darwin.close(held)
                 return
             }
             switch Self.probe(address) {
             case .live:
                 Self.logger.error("Safari bridge left off: a listener already answers on safari.sock")
-                Darwin.close(held)
                 return
             case .unknown(let failure):
                 Self.logger.error("Safari bridge left off: safari.sock could not be checked (\(failure, privacy: .public))")
-                Darwin.close(held)
                 return
             case .stale:
                 unlink(path)
                 Self.logger.notice("Safari bridge reclaimed a stale safari.sock")
             }
         }
+        let parentFD = open(parentURL.path, O_RDONLY | O_DIRECTORY | O_CLOEXEC)
+        guard parentFD >= 0 else {
+            Self.logger.error("Safari bridge left off: parent directory open failed (\(errno, privacy: .public))")
+            return
+        }
+        defer { Darwin.close(parentFD) }
+        // 9-byte temporary name is strictly shorter than "safari.sock" (11 bytes) so it fits in sun_path.
+        let temporaryName = "." + UUID().uuidString.replacingOccurrences(of: "-", with: "").prefix(8)
+        let temporaryPath = parentURL.appendingPathComponent(temporaryName).path
+        guard NativeHostSocketPath.fits(temporaryPath),
+              var temporaryAddress = NativeHostEndpoint.address(temporaryPath) else {
+            Self.logger.error("Safari bridge left off: staging socket path too long")
+            return
+        }
         let fd = socket(AF_UNIX, SOCK_STREAM, 0)
         guard fd >= 0 else {
             Self.logger.error("Safari bridge left off: socket failed (\(errno, privacy: .public))")
-            Darwin.close(held)
             return
         }
-        let previousMask = umask(0o077)
-        let bound = withUnsafePointer(to: &address) {
-            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) { bind(fd, $0, socklen_t(MemoryLayout<sockaddr_un>.size)) }
+        var keepFD = false
+        defer { if !keepFD { Darwin.close(fd) } }
+        var tempBound = false
+        defer { if tempBound { unlinkat(parentFD, temporaryName, 0) } }
+        let bound = withUnsafePointer(to: &temporaryAddress) {
+            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                bind(fd, $0, socklen_t(MemoryLayout<sockaddr_un>.size))
+            }
         }
-        umask(previousMask)
-        var created = stat()
-        guard bound == 0, chmod(path, 0o600) == 0, listen(fd, 16) == 0, lstat(path, &created) == 0 else {
+        guard bound == 0 else {
             Self.logger.error("Safari bridge left off: bind failed (\(errno, privacy: .public))")
-            Darwin.close(fd)
-            Darwin.close(held)
             return
         }
+        tempBound = true
+        let euid = geteuid()
+        var before = stat()
+        guard fstatat(parentFD, temporaryName, &before, AT_SYMLINK_NOFOLLOW) == 0,
+              (before.st_mode & S_IFMT) == S_IFSOCK,
+              before.st_uid == euid else {
+            Self.logger.error("Safari bridge left off: staging socket verification failed")
+            return
+        }
+        var secured = stat()
+        guard fchmodat(parentFD, temporaryName, 0o600, AT_SYMLINK_NOFOLLOW) == 0,
+              fstatat(parentFD, temporaryName, &secured, AT_SYMLINK_NOFOLLOW) == 0,
+              secured.st_dev == before.st_dev,
+              secured.st_ino == before.st_ino,
+              (secured.st_mode & S_IFMT) == S_IFSOCK,
+              secured.st_uid == euid,
+              (secured.st_mode & 0o777) == 0o600,
+              listen(fd, 16) == 0,
+              renameatx_np(parentFD, temporaryName, parentFD, targetName, UInt32(RENAME_EXCL)) == 0 else {
+            Self.logger.error("Safari bridge left off: staged publish failed (\(errno, privacy: .public))")
+            return
+        }
+        tempBound = false
+        var publishedStat = stat()
+        guard fstatat(parentFD, targetName, &publishedStat, AT_SYMLINK_NOFOLLOW) == 0,
+              publishedStat.st_dev == secured.st_dev,
+              publishedStat.st_ino == secured.st_ino,
+              (publishedStat.st_mode & S_IFMT) == S_IFSOCK,
+              publishedStat.st_uid == euid,
+              (publishedStat.st_mode & 0o777) == 0o600 else {
+            var current = stat()
+            if fstatat(parentFD, targetName, &current, AT_SYMLINK_NOFOLLOW) == 0,
+               current.st_dev == secured.st_dev,
+               current.st_ino == secured.st_ino {
+                unlinkat(parentFD, targetName, 0)
+            }
+            Self.logger.error("Safari bridge left off: published socket verification failed")
+            return
+        }
+        keepFD = true
+        keepHeld = true
         listenerFD = fd
-        published = (path, created.st_dev, created.st_ino)
+        published = (path, publishedStat.st_dev, publishedStat.st_ino)
         Self.logger.notice("Safari bridge listening")
         let thread = Thread { [weak self] in self?.acceptLoop(fd) }
         thread.name = "safari-bridge-accept"
