@@ -2936,3 +2936,25 @@ macos.social.join.needsupdate.title = il tuo diario non può ancora aprire quest
 macos.social.join.notready.body = il tuo diario è ancora in fase di configurazione iniziale o ripristino. l'invito resta salvato su questo dispositivo, così non dovrai fartelo inviare di nuovo. termina nel tuo diario, poi riprova.
 
 macos.social.join.notready.title = il tuo diario non è ancora pronto
+
+macos.deck.tile.a11y.hint = apre questo riquadro
+
+macos.deck.tile.a11y.kind = riquadro
+
+macos.deck.tile.a11y.moved = spostato al posto { $position } di { $count }
+
+macos.deck.tile.menu.earlier = sposta prima
+
+macos.deck.tile.menu.later = sposta dopo
+
+macos.deck.tile.menu.unpin = rimuovi da inizio
+
+macos.deck.tile.offline = si apre quando sei connesso
+
+macos.deck.tile.origin.agent = creato da { $agent }
+
+macos.deck.tile.origin.file = aggiunto da un file
+
+macos.deck.tile.origin.record = da @{ $handle }
+
+macos.deck.tile.origin.record.nohandle = un riquadro pubblico
