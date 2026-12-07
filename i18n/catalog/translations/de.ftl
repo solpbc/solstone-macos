@@ -2887,3 +2887,15 @@ macos.version.journalunknown = Journal unbekannt
 macos.version.lastknown = { $version } (zuletzt bekannt)
 
 macos.version.unknown = unbekannt
+
+macos.deck.tile.a11y.hint = öffnet diese Kachel
+macos.deck.tile.a11y.kind = Kachel
+macos.deck.tile.a11y.moved = auf { $position } von { $count } verschoben
+macos.deck.tile.menu.earlier = nach vorn verschieben
+macos.deck.tile.menu.later = nach hinten verschieben
+macos.deck.tile.menu.unpin = von Start entfernen
+macos.deck.tile.offline = öffnet sich bei Verbindung
+macos.deck.tile.origin.agent = von { $agent }
+macos.deck.tile.origin.file = aus einer Datei hinzugefügt
+macos.deck.tile.origin.record = von @{ $handle }
+macos.deck.tile.origin.record.nohandle = eine öffentliche Kachel
