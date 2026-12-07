@@ -2784,7 +2784,7 @@ macos.social.join.notready.title = ton journal n’est pas encore prêt
 
 macos.social.join.notready.body = ton journal est encore en cours de configuration ou de restauration. l’invitation reste enregistrée sur cet appareil ; inutile de te la renvoyer. termine dans ton journal, puis réessaie.
 
-macos.social.join.discard = retirer l’invitation
+macos.social.join.discard = abandonner l’invitation
 
 macos.social.join.feedback.needsupdate = vérifié à l’instant. ton journal ne peut toujours pas ouvrir cette invitation.
 
@@ -2814,7 +2814,7 @@ macos.dashboardlock.enable = activer le verrouillage ici
 
 macos.dashboardlock.disable = désactiver le verrouillage ici
 
-macos.dashboardlock.unlock = ouvrir ton tableau de bord
+macos.dashboardlock.unlock = déverrouiller le tableau
 
 macos.dashboardlock.retry = non déverrouillé. réessaie.
 
