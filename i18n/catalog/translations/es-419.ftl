@@ -2848,7 +2848,7 @@ macos.deck.discovery.obsidian.many.plural =
 
 macos.deck.discovery.turnon = activar
 
-macos.desktopimportpage.journalreview.detail = en espera en tu diario para tu revisión.
+macos.desktopimportpage.journalreview.detail = en espera de tu revisión en tu diario.
 
 macos.desktopimportpage.journalreview.days.plural =
     { $count ->
@@ -2890,7 +2890,7 @@ macos.addmore.opensinjournal = se abre en tu diario
 
 macos.addmore.local.audio = sonido de tu micrófono
 
-macos.addmore.local.screen = lo que hay en tu pantalla, el sonido de la computadora y tu actividad
+macos.addmore.local.screen = lo que hay en tu pantalla, el sonido de la computadora y la actividad
 
 macos.addmore.local.terminal = tus sesiones de tmux
 
