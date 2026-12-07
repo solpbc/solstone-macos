@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Build or verify the pinned downstream Sparkle framework and ML-DSA-65 verifier."""
+from __future__ import annotations
+
 import argparse
 import hashlib
 import json
