@@ -32,6 +32,66 @@ macos.accessibility.privatewindowsnotworking = die Prüfung in Safari, Chrome, E
 
 macos.accessibility.removeitem = { $name } entfernen
 
+macos.addmore.import.browseall = alle Importer in deinem Journal durchsuchen
+
+macos.addmore.import.browseall.sub = Journale, Notizen, KI-Chats, Blogs, Workouts & Körperdaten, Kalender und Audio
+
+macos.addmore.import.fallback = öffne dein Journal, um geführte Importer für andere Apps zu durchsuchen.
+
+macos.addmore.import.file.sub = PDFs, Audio, Bilder, Notizen oder App-Exporte
+
+macos.addmore.import.file.title = Datei von diesem Mac importieren
+
+macos.addmore.import.includes = umfasst { $name }
+
+macos.addmore.journal.fallback = verwalte E-Mail und andere Abgleiche direkt in deinem Journal.
+
+macos.addmore.journal.loading = Journal-Quellen werden geladen…
+
+macos.addmore.journal.notready = schließ die Verbindung dieses Macs unter deinem Journal ab, um Journal-Abgleiche hinzuzufügen.
+
+macos.addmore.journal.opensources = Quellen in deinem Journal öffnen
+
+macos.addmore.journal.unpaired = verbinde ein Journal, um E-Mail und andere Journal-Abgleiche hinzuzufügen.
+
+macos.addmore.local.audio = Ton von deinem Mikrofon
+
+macos.addmore.local.browsers = Seiten, die du auf erlaubten Websites besuchst
+
+macos.addmore.local.folders = Dokumente, Notizen, Transkripte und Bilder in ausgewählten Ordnern
+
+macos.addmore.local.obsidian = Markdown-Notizen aus einem Vault auf diesem Mac
+
+macos.addmore.local.screen = was auf deinem Bildschirm ist, Computerton und Aktivität
+
+macos.addmore.local.screenshots = auf diesem Mac gespeicherte Bildschirmfotos
+
+macos.addmore.local.terminal = deine tmux-Sitzungen
+
+macos.addmore.opensinjournal = öffnet in deinem Journal
+
+macos.addmore.other.usedon = genutzt auf { $devices }
+
+macos.addmore.search.a11y = Quellen, Apps oder Formate suchen
+
+macos.addmore.search.clear = Suche leeren
+
+macos.addmore.search.empty = keine passenden Quellen
+
+macos.addmore.search.emptydetail = versuch es mit einem anderen App-Namen oder Format.
+
+macos.addmore.search.placeholder = Quellen, Apps oder Formate suchen
+
+macos.addmore.section.import = aus einer anderen App importieren
+
+macos.addmore.section.journal = mit deinem Journal verbinden
+
+macos.addmore.section.otherdevices = auf deinen anderen Geräten verfügbar
+
+macos.addmore.section.thismac = auf diesem Mac
+
+macos.addmore.setup = einrichten
+
 macos.app.allgoodonsyncedto = alles gut · an, abgeglichen mit { $journalslot }
 
 macos.app.cantreachyourjournalrightnow = dein Journal ist gerade nicht erreichbar
@@ -717,6 +777,65 @@ macos.copy.yourjournalendedrequestsearlylast.native = dein Journal hat{ $slot0 }
 
 macos.copy.yourjournalturnedawayrequestsatits.native = dein Journal hat{ $slot0 }{ $value0 }{ $slot1 }Anfragen abgewiesen, weil sein Limit erreicht war · zuletzt{ $slot2 }{ $value1 }
 
+macos.dashboardlock.browser = im Browser geöffnete Seiten sind nur gesperrt, wenn du auch eine Journal-PIN festlegst.
+
+macos.dashboardlock.disable = Dashboard-Sperre hier ausschalten
+
+macos.dashboardlock.enable = Dashboard-Sperre hier einschalten
+
+macos.dashboardlock.heading = Dashboard-Sperre
+
+macos.dashboardlock.locked = dein Journal-Dashboard ist gesperrt
+
+macos.dashboardlock.note = für das Journal-Fenster in der solstone-App auf diesem Mac an. nutzt Touch ID, Apple Watch oder dein Mac-Passwort. im Browser geöffnete Seiten sind nur gesperrt, wenn du auch eine Journal-PIN festlegst.
+
+macos.dashboardlock.password = Mac-Passwort zum Entsperren
+
+macos.dashboardlock.paused = Dashboard-Sperre ist an, aber dieser Mac hat gerade kein Anmeldepasswort, sodass diese App dein Dashboard nicht sperren kann. deine Journal-PIN gilt weiter, falls du eine festgelegt hast. richte in den Systemeinstellungen ein Passwort ein, oder schalte die Dashboard-Sperre hier aus.
+
+macos.dashboardlock.retry = Entsperrung nicht abgeschlossen. versuch es noch einmal.
+
+macos.dashboardlock.settings = Geräteeinstellungen
+
+macos.dashboardlock.setup = richte in den Systemeinstellungen ein Mac-Passwort ein, um hier die Geräteentsperrung zu nutzen. du kannst auch eine Journal-PIN in den Einstellungen deines Journals festlegen.
+
+macos.dashboardlock.touch = mit Touch ID oder Mac-Passwort entsperren
+
+macos.dashboardlock.turnoff = Dashboard-Sperre ausschalten
+
+macos.dashboardlock.unavailable = Geräteentsperrung nicht verfügbar. erneut versuchen oder Systemeinstellungen öffnen.
+
+macos.dashboardlock.unlock = Journal-Dashboard entsperren
+
+macos.deck.discovery.eyebrow = auf diesem Mac gefunden
+
+macos.deck.discovery.obsidian.many.plural = { $count ->
+    [one] 1 Vault ist bereit für dein Journal.
+   *[other] { $count } Vaults sind bereit für dein Journal.
+}
+
+macos.deck.discovery.obsidian.one = { $vault } ist bereit für dein Journal.
+
+macos.deck.discovery.turnon = einschalten
+
+macos.deck.quiet.a11y.collapse = ruhig laufende Quellen ausblenden
+
+macos.deck.quiet.a11y.collapse.background = Hintergrundquellen ausblenden
+
+macos.deck.quiet.a11y.expand = ruhig laufende Quellen einblenden
+
+macos.deck.quiet.a11y.expand.background = Hintergrundquellen einblenden
+
+macos.deck.quiet.heading = { $count ->
+    [one] läuft ruhig (1)
+   *[other] laufen ruhig ({ $count })
+}
+
+macos.deck.quiet.heading.background = { $count ->
+    [one] im Hintergrund (1)
+   *[other] im Hintergrund ({ $count })
+}
+
 macos.desktop.shared.about.opensourcelocalfirst = quelloffen, lokal zuerst.
 
 macos.desktop.shared.about.pendingsettingstab = Journal
@@ -923,6 +1042,44 @@ macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = fügt je
 
 macos.desktopimportpage.allimporthistory = der gesamte Importverlauf in deinem Journal
 
+macos.desktopimportpage.applenotes.button = aus Apple Notizen importieren
+
+macos.desktopimportpage.applenotes.checkagain = alle Notizen erneut prüfen
+
+macos.desktopimportpage.applenotes.degraded.plural = { $count ->
+    [one] 1 Notiz wurde als reiner Text gelesen.
+   *[other] { $count } Notizen wurden als reiner Text gelesen.
+}
+
+macos.desktopimportpage.applenotes.empty = keine Notizen in Apple Notizen gefunden.
+
+macos.desktopimportpage.applenotes.heading = Apple Notizen
+
+macos.desktopimportpage.applenotes.lockedskipped.plural = { $count ->
+    [one] 1 gesperrte Notiz wurde ausgelassen.
+   *[other] { $count } gesperrte Notizen wurden ausgelassen.
+}
+
+macos.desktopimportpage.applenotes.onlylocked = in Apple Notizen wurden nur gesperrte Notizen gefunden.
+
+macos.desktopimportpage.applenotes.opensettings = Automation-Einstellungen öffnen
+
+macos.desktopimportpage.applenotes.packaging = Notizen werden für dein Journal vorbereitet…
+
+macos.desktopimportpage.applenotes.permissiondenied = erlaube der solstone-App in den Systemeinstellungen das Lesen von Apple Notizen und versuch es dann noch einmal.
+
+macos.desktopimportpage.applenotes.preparefailed = dein Import aus Apple Notizen konnte nicht vorbereitet werden. versuch es noch einmal.
+
+macos.desktopimportpage.applenotes.readfailed = Apple Notizen konnte nicht gelesen werden. öffne Apple Notizen auf diesem Mac und versuch es noch einmal.
+
+macos.desktopimportpage.applenotes.reading = Apple Notizen wird gelesen…
+
+macos.desktopimportpage.applenotes.readingcount = Apple Notizen wird gelesen ({ $done } von { $total })…
+
+macos.desktopimportpage.applenotes.subtitle = bringt deine Notizen und eingebetteten Bilder aus Apple Notizen auf diesem Mac in dein Journal. gesperrte Notizen, PDFs, Häkchen und Audiotranskripte bleiben draußen.
+
+macos.desktopimportpage.applenotes.uptodate = keine Änderungen seit deinem letzten Import.
+
 macos.desktopimportpage.cancelitem = { $name } abbrechen
 
 macos.desktopimportpage.checkingcompletefile = die vollständige Datei wird geprüft
@@ -964,6 +1121,20 @@ macos.desktopimportpage.itsalreadyinyourjournal = es ist schon in deinem Journal
 macos.desktopimportpage.itslargerthanyourjournaltakes = zu groß für dein Journal
 
 macos.desktopimportpage.itssendingnowsonothingchanged = es wird gerade gesendet, also hat sich nichts geändert.
+
+macos.desktopimportpage.journalreview.days.plural = { $count ->
+    [one] 1 Tag
+   *[other] { $count } Tage
+}
+
+macos.desktopimportpage.journalreview.detail = wartet in deinem Journal auf deine Prüfung.
+
+macos.desktopimportpage.journalreview.summary = { $days } · { $thoughts }
+
+macos.desktopimportpage.journalreview.thoughts.plural = { $count ->
+    [one] 1 Gedanke
+   *[other] { $count } Gedanken
+}
 
 macos.desktopimportpage.moreimports = weitere Importe
 
@@ -1618,6 +1789,8 @@ macos.info.cfbundledisplayname = solstone
 
 macos.info.cfbundlename = solstone
 
+macos.info.nsappleeventsusagedescription = die solstone-App liest deine Notizen aus Apple Notizen auf diesem Mac, wenn du sie importierst, und alles davon geht in dein Journal.
+
 macos.info.nshumanreadablecopyright.mark = © 2026 { $company }. alle Rechte vorbehalten.
 
 macos.info.nslocalnetworkusagedescription = die solstone-App nimmt entgegen, was du mit ihr teilst, und all das geht in dein Journal.
@@ -2197,6 +2370,22 @@ macos.shared.sa5 = auch auf
 macos.shortcut.key = Taste{ $code }
 
 macos.shortcut.space = Leertaste
+
+macos.social.join.discard = Einladung verwerfen
+
+macos.social.join.feedback.needsupdate = gerade eben geprüft. dein Journal kann diese Einladung immer noch nicht öffnen.
+
+macos.social.join.feedback.notready = gerade eben geprüft. dein Journal wird immer noch eingerichtet oder wiederhergestellt.
+
+macos.social.join.feedback.unreachable = dein Journal konnte gerade nicht geprüft werden. die Einladung bleibt auf diesem Gerät gespeichert. versuch es in einem Moment noch einmal.
+
+macos.social.join.needsupdate.body = diese Einladung braucht eine neuere Version deines Journals, die Teilen unterstützt. die Einladung bleibt auf diesem Gerät gespeichert, damit sie nicht erneut gesendet werden muss. sobald dein Journal aktualisiert ist, versuch es noch einmal.
+
+macos.social.join.needsupdate.title = dein Journal kann diese Einladung noch nicht öffnen
+
+macos.social.join.notready.body = dein Journal wird gerade noch eingerichtet oder wiederhergestellt. die Einladung bleibt auf diesem Gerät gespeichert, damit sie nicht erneut gesendet werden muss. schließ das in deinem Journal ab und versuch es dann noch einmal.
+
+macos.social.join.notready.title = dein Journal ist noch nicht bereit
 
 macos.solstonecaptureapp.settings = Einstellungen…
 
