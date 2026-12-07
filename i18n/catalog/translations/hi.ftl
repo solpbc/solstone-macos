@@ -2870,3 +2870,15 @@ macos.deck.quiet.heading.background =
 macos.deck.quiet.a11y.expand.background = बैकग्राउंड डेटा स्रोत दिखाएँ
 
 macos.deck.quiet.a11y.collapse.background = बैकग्राउंड डेटा स्रोत छिपाएँ
+
+macos.deck.tile.origin.agent = { $agent } ने बनाई
+macos.deck.tile.origin.file = एक फ़ाइल से जोड़ी गई
+macos.deck.tile.origin.record = @{ $handle } से
+macos.deck.tile.origin.record.nohandle = एक सार्वजनिक टाइल
+macos.deck.tile.offline = कनेक्ट होने पर खुलती है
+macos.deck.tile.menu.earlier = पहले ले जाएँ
+macos.deck.tile.menu.later = बाद में ले जाएँ
+macos.deck.tile.menu.unpin = होम से हटाएँ
+macos.deck.tile.a11y.kind = टाइल
+macos.deck.tile.a11y.hint = इस टाइल को खोलती है
+macos.deck.tile.a11y.moved = { $count } में से { $position } पर
