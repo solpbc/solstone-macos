@@ -2703,7 +2703,7 @@ macos.addmore.import.browseall = మీ జర్నల్‌లో అన్న
 
 macos.addmore.import.browseall.sub = జర్నల్‌లు, నోట్‌లు, AI చాట్‌లు, బ్లాగ్‌లు, వ్యాయామాలు, శరీరం, క్యాలెండర్, ఆడియో
 
-macos.addmore.import.fallback = గైడెడ్ ఇంపోర్టర్‌లను చూడటానికి మీ జర్నల్‌ను తెరవండి.
+macos.addmore.import.fallback = ఇతర యాప్‌ల కోసం గైడెడ్ ఇంపోర్టర్‌లను చూడటానికి మీ జర్నల్‌ను తెరవండి.
 
 macos.addmore.import.file.sub = PDFలు, ఆడియో, చిత్రాలు, నోట్‌లు లేదా యాప్ ఎక్స్‌పోర్ట్‌లు
 
@@ -2723,9 +2723,9 @@ macos.addmore.journal.unpaired = ఈమెయిల్, ఇతర జర్న�
 
 macos.addmore.local.audio = మీ మైక్రోఫోన్ నుండి ధ్వని
 
-macos.addmore.local.browsers = మీరు అనుమతించిన సైట్‌లలో చూసే పేజీలు
+macos.addmore.local.browsers = మీరు అనుమతించిన సైట్‌లలో మీరు వెళ్ళే పేజీలు
 
-macos.addmore.local.folders = ఎంచుకున్న ఫోల్డర్‌లలోని డాక్యుమెంట్‌లు, నోట్‌లు, ట్రాన్స్‌క్రిప్ట్‌లు, చిత్రాలు
+macos.addmore.local.folders = ఎంచుకున్న ఫోల్డర్‌లలోని డాక్యుమెంట్‌లు, నోట్‌లు, ట్రాన్స్క్రిప్ట్‌లు, చిత్రాలు
 
 macos.addmore.local.obsidian = ఈ mac లో ఉన్న వాల్ట్ నుండి మార్క్‌డౌన్ నోట్‌లు
 
@@ -2827,7 +2827,7 @@ macos.desktopimportpage.applenotes.checkagain = అన్ని నోట్‌�
 
 macos.desktopimportpage.applenotes.degraded.plural = {
     $count ->
-        [one] 1 నోట్ సాదా వచనంగా చదివింది.
+        [one] 1 నోట్‌ను సాదా వచనంగా చదివింది.
        *[other] { $count } నోట్‌లను సాదా వచనంగా చదివింది.
 }
 
@@ -2837,8 +2837,8 @@ macos.desktopimportpage.applenotes.heading = Apple Notes
 
 macos.desktopimportpage.applenotes.lockedskipped.plural = {
     $count ->
-        [one] లాక్ చేసిన 1 నోట్‌ను వదిలేసింది.
-       *[other] లాక్ చేసిన { $count } నోట్‌లను వదిలేసింది.
+        [one] లాక్ చేసిన 1 నోట్‌ను చేర్చలేదు.
+       *[other] లాక్ చేసిన { $count } నోట్‌లను చేర్చలేదు.
 }
 
 macos.desktopimportpage.applenotes.onlylocked = Apple Notes లో లాక్ చేసిన నోట్‌లు మాత్రమే దొరికాయి.
@@ -2857,7 +2857,7 @@ macos.desktopimportpage.applenotes.reading = Apple Notes చదువుతో�
 
 macos.desktopimportpage.applenotes.readingcount = Apple Notes చదువుతోంది ({ $total } లో { $done })…
 
-macos.desktopimportpage.applenotes.subtitle = ఈ mac లోని Apple Notes నుండి మీ నోట్‌లను, వాటిలోని చిత్రాలను మీ జర్నల్‌లోకి తీసుకొస్తుంది. లాక్ చేసిన నోట్‌లు, PDFలు, చెక్‌మార్క్‌లు, ఆడియో ట్రాన్స్‌క్రిప్ట్‌లు బయటే ఉంటాయి.
+macos.desktopimportpage.applenotes.subtitle = ఈ mac లోని Apple Notes నుండి మీ నోట్‌లను, వాటిలోని చిత్రాలను మీ జర్నల్‌లోకి తీసుకొస్తుంది. లాక్ చేసిన నోట్‌లు, PDFలు, చెక్‌మార్క్‌లు, ఆడియో ట్రాన్స్క్రిప్ట్‌లు బయటే ఉంటాయి.
 
 macos.desktopimportpage.applenotes.uptodate = మీ చివరి ఇంపోర్ట్ తర్వాత మార్పులు ఏవీ లేవు.
 
