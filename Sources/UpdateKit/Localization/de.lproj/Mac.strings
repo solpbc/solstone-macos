@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>m6d61636f732e61626f75742e736f6c73746f6e65</key>
+	<string>solstone</string>
+	<key>m6d61636f732e61626f75742e736f6c73746f6e65617070</key>
+	<string>solstone.app</string>
+	<key>m6d61636f732e636f70792e73657474696e6773617474656e74696f6e757064617465636865636b6661696c6564</key>
+	<string>Updatesuche gescheitert</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e61626f75742e70656e64696e6773657474696e6773746162</key>
+	<string>Journal</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e6170702e6a7573746e6f77</key>
+	<string>soeben</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e636865636b616761696e</key>
+	<string>erneut prüfen</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e73657474696e67732e74657874636f6e74656e74</key>
+	<string>erneut versuchen</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e73657474696e67732e75706461746573</key>
+	<string>Aktualisierungen</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e73657475702e63616e63656c</key>
+	<string>abbrechen</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e6175746f6d6174696375706461746573</key>
+	<string>automatische Aktualisierungen</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e636865636b666f72757064617465736175746f6d61746963616c6c79</key>
+	<string>automatisch nach Aktualisierungen suchen</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e636865636b6e6f77</key>
+	<string>jetzt prüfen</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e6469736d697373</key>
+	<string>verwerfen</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e646f776e6c6f6164</key>
+	<string>herunterladen</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e646f776e6c6f616475706461746573696e7468656261636b67726f756e64</key>
+	<string>Aktualisierungen im Hintergrund herunterladen</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e6576657279646179</key>
+	<string>jeden Tag</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e65766572796d6f6e7468</key>
+	<string>jeden Monat</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e65766572797765656b</key>
+	<string>jede Woche</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e686f776f6674656e</key>
+	<string>wie oft</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e6e65766572636865636b6564666f7275706461746573</key>
+	<string>noch nie nach Aktualisierungen gesucht</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e74657874636f6e74656e74</key>
+	<string>Versionshinweise lesen</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e757064617465732e77686174736e6577</key>
+	<string>was ist neu</string>
+	<key>m6d61636f732e73637265656e73686f742e636865636b696e67</key>
+	<string>wird geprüft…</string>
+	<key>m6d61636f732e757064617465636f6e74726f6c6c65722e74686575706461746572636f756c646e747374617274</key>
+	<string>das Aktualisierungsprogramm konnte nicht starten.</string>
+	<key>m6d61636f732e757064617465636f6e74726f6c6c65722e74686575706461746573797374656d636f756c646e7462657072657061726564</key>
+	<string>das Aktualisierungssystem konnte nicht vorbereitet werden.</string>
+	<key>m6d61636f732e757064617465732e61646f776e6c6f61646973616c7265616479696e70726f6772657373</key>
+	<string>ein Download läuft schon</string>
+	<key>m6d61636f732e757064617465732e61646f776e6c6f6164697366696e697368696e677570</key>
+	<string>ein Download wird abgeschlossen</string>
+	<key>m6d61636f732e757064617465732e616e696e7374616c6c68616e646f66666973616c7265616479696e70726f6772657373</key>
+	<string>eine Installationsübergabe läuft schon</string>
+	<key>m6d61636f732e757064617465732e616e7570646174656e656564736163686f6963656669727374</key>
+	<string>entscheide zuerst über die Aktualisierung</string>
+	<key>m6d61636f732e757064617465732e6175746f6d61746963636865636b736172656f6666796f7563616e7374696c6c</key>
+	<string>automatische Prüfungen sind aus. du kannst trotzdem von Hand prüfen.</string>
+	<key>m6d61636f732e757064617465732e636865636b696e67666f7275706461746573</key>
+	<string>wird nach Aktualisierungen gesucht</string>
+	<key>m6d61636f732e757064617465732e646562756772656c656173656e6f746573313330</key>
+	<string>### Hinzugefügt
+- du kannst die Bildschirmanalyse jetzt ganz auf deinem eigenen Mac mit Apple Silicon laufen lassen. wähle in den Einstellungen die Option auf dem Gerät, und diese Arbeit läuft lokal, wobei nichts über diese Bildschirmbilder an einen Cloud-Anbieter geht. du schaltest die Funktion selbst ein. sie analysiert vorerst nur Bilder und braucht einen Mac mit mindestens 16 GB Arbeitsspeicher. das Modell wird einmal heruntergeladen, wenn du die Option das erste Mal einschaltest.
+- die Menüleiste sagt dir jetzt, wenn dein Journal Aufmerksamkeit braucht, und öffnet die Einstellungen für einen Neustart oder die Einrichtung.
+- du kannst solstone jetzt mit deinem Konto bei Anthropic oder OpenAI laufen lassen, ohne etwas getrennt zu installieren. aktiviere den Anbieter in den Einstellungen und füge deinen Schlüssel ein, dann installiert solstone von selbst, was es braucht.
+
+### Geändert
+- die Zeitachsenansicht ist neu aufgebaut. sie passt in jede Fensterbreite, zeigt, woher jeder Eintrag kommt, mit einem Link zu diesem Tag, und aktualisiert sich an Ort und Stelle, wenn neue Tage dazukommen.
+- lange Aufgabenlisten laden schneller. solstone zeigt jetzt einen fokussierten ersten Bildschirm mit einer Steuerung "mehr anzeigen", statt die ganze Liste vorab darzustellen.
+- das Koppeln eines Telefons ist verlässlicher, und der pausierte Zustand im Menü lautet jetzt "pausiert - noch 8 min", damit die restliche Pausenzeit klar ist, wenn solstone weitermacht.
+
+### Behoben
+- Videos und Audio in deinem Journal, die sich nicht abspielen ließen, werden jetzt richtig abgespielt, mit einer klareren Meldung bei der seltenen Datei, die es immer noch nicht kann.
+- wenn die Transkription auf einen dichten Abschnitt von Gesprochenem traf, konnte sie ganz scheitern; sie kommt jetzt von selbst wieder, und Segmente, die gescheitert sind, werden angezeigt, statt lautlos zu verschwinden.
+- Seiten blieben bei einem Kaltstart manchmal beim Laden hängen, und die Menüleistensymbole für pausiert und Fehler hatten in 1.2.1 ihre Sonne verloren. beides ist behoben, zusammen mit internen Stabilitätsverbesserungen.</string>
+	<key>m6d61636f732e757064617465732e64656275677374617465</key>
+	<string>Debugstatus</string>
+	<key>m6d61636f732e757064617465732e646566657272656477696c6c636f6e74696e756561667465726a6f75726e616c7365747570</key>
+	<string>zurückgestellt, es geht nach der Ersteinrichtung des Journals weiter.</string>
+	<key>m6d61636f732e757064617465732e646566657272656477696c6c636f6e74696e75656166746572796f75726a6f75726e616c6973</key>
+	<string>zurückgestellt, es geht weiter, sobald dein Journal bereit ist.</string>
+	<key>m6d61636f732e757064617465732e646f776e6c6f6164636f6d706c657465</key>
+	<string>Download fertig, ⁨%1$@⁩.</string>
+	<key>m6d61636f732e757064617465732e646f776e6c6f61646564</key>
+	<string>⁨%1$@⁩ heruntergeladen.</string>
+	<key>m6d61636f732e757064617465732e646f776e6c6f6164696e67</key>
+	<string>lädt ⁨%1$@⁩ herunter</string>
+	<key>m6d61636f732e757064617465732e646f776e6c6f6164696e67616e757064617465696e7468656261636b67726f756e64</key>
+	<string>lädt eine Aktualisierung im Hintergrund herunter…</string>
+	<key>m6d61636f732e757064617465732e646f776e6c6f6164696e67696e7468656261636b67726f756e64</key>
+	<string>lädt ⁨%1$@⁩ im Hintergrund herunter…</string>
+	<key>m6d61636f732e757064617465732e656e61626c656175746f6d61746963636865636b73</key>
+	<string>automatische Prüfungen aktivieren</string>
+	<key>m6d61636f732e757064617465732e66696e616c697a696e67</key>
+	<string>wird fertig</string>
+	<key>m6d61636f732e757064617465732e66696e697368696e677570696e7468656261636b67726f756e64</key>
+	<string>macht ⁨%1$@⁩ im Hintergrund fertig…</string>
+	<key>m6d61636f732e757064617465732e66696e697368696e677570696e7468656261636b67726f756e6432</key>
+	<string>wird im Hintergrund fertig…</string>
+	<key>m6d61636f732e757064617465732e696e7374616c6c616e6472657374617274</key>
+	<string>installieren und ⁨%1$@⁩ neu starten</string>
+	<key>m6d61636f732e757064617465732e696e7374616c6c696e67</key>
+	<string>⁨%1$@⁩ wird installiert</string>
+	<key>m6d61636f732e757064617465732e697368616e64696e676f6666746f746865696e7374616c6c6572</key>
+	<string>⁨%1$@⁩ übergibt an das Installationsprogramm.</string>
+	<key>m6d61636f732e757064617465732e69737265616479746f646f776e6c6f6164</key>
+	<string>⁨%1$@⁩ ⁨%2$@⁩ ist bereit zum Herunterladen.</string>
+	<key>m6d61636f732e757064617465732e697372656164797768656e796f75617265</key>
+	<string>⁨%1$@⁩ ⁨%2$@⁩ ist bereit, wenn du bereit bist</string>
+	<key>m6d61636f732e757064617465732e69746c6c62656170706c6965647468656e65787474696d65</key>
+	<string>es wird angewendet, wenn du ⁨%1$@⁩ das nächste Mal beendest und wieder öffnest.</string>
+	<key>m6d61636f732e757064617465732e6c617374636865636b6564</key>
+	<string>zuletzt geprüft ⁨%1$@⁩</string>
+	<key>m6d61636f732e757064617465732e6c617374636865636b6564636865636b6661696c6564</key>
+	<string>zuletzt geprüft ⁨%1$@⁩ · Prüfung fehlgeschlagen</string>
+	<key>m6d61636f732e757064617465732e6c617374636865636b65646e6f757064617465666f756e64</key>
+	<string>zuletzt geprüft ⁨%1$@⁩ · keine Aktualisierung gefunden</string>
+	<key>m6d61636f732e757064617465732e6c617374636865636b656476657273696f6e666f756e64</key>
+	<string>zuletzt geprüft ⁨%1$@⁩ · Version ⁨%2$@⁩ gefunden</string>
+	<key>m6d61636f732e757064617465732e6c617374636865636b656476657273696f6e7265616479746f696e7374616c6c</key>
+	<string>zuletzt geprüft ⁨%1$@⁩ · Version ⁨%2$@⁩ bereit zum Installieren</string>
+	<key>m6d61636f732e757064617465732e6c6f6f6b696e67666f727468656c617465737476657273696f6e6e6f77</key>
+	<string>sucht gerade nach der neuesten Version.</string>
+	<key>m6d61636f732e757064617465732e6e6f75736167656461746169736576657273656e74757064617465</key>
+	<string>es werden nie Nutzungsdaten gesendet. Prüfungen auf Aktualisierungen holen die Versionsliste, dann laden sie die Aktualisierung selbst im Hintergrund herunter.</string>
+	<key>m6d61636f732e757064617465732e6f66646f776e6c6f61646564</key>
+	<string>⁨%1$@⁩ von ⁨%2$@⁩ heruntergeladen.</string>
+	<key>m6d61636f732e757064617465732e707265706172696e67746865646f776e6c6f61646564757064617465</key>
+	<string>die heruntergeladene Aktualisierung wird vorbereitet</string>
+	<key>m6d61636f732e757064617465732e7265616479746f696e7374616c6c</key>
+	<string>bereit zum Installieren ⁨%1$@⁩</string>
+	<key>m6d61636f732e757064617465732e7265616479746f696e7374616c6c76</key>
+	<string>bereit zum Installieren v⁨%1$@⁩</string>
+	<key>m6d61636f732e757064617465732e72657374617274746f696e7374616c6c</key>
+	<string>⁨%1$@⁩ neu starten zum Installieren</string>
+	<key>m6d61636f732e757064617465732e7265747279696e67</key>
+	<string>wird erneut versucht…</string>
+	<key>m6d61636f732e757064617465732e7468657570646174656973646f776e6c6f61646564616e6472656164797768656e</key>
+	<string>die Aktualisierung ist heruntergeladen und bereit, wenn du bereit bist. ⁨%1$@⁩</string>
+	<key>m6d61636f732e757064617465732e7468657570646174656973646f776e6c6f61646564616e6477696c6c696e7374616c6c</key>
+	<string>die Aktualisierung ist heruntergeladen und wird installiert, wenn ⁨%1$@⁩ neu startet. ⁨%2$@⁩</string>
+	<key>m6d61636f732e757064617465732e746869736275696c6463616e74636865636b666f7275706461746573</key>
+	<string>dieser Build kann nicht von selbst nach Aktualisierungen suchen. lade die neueste von ⁨%1$@⁩ herunter.</string>
+	<key>m6d61636f732e757064617465732e757064617465636865636b736172656e7472756e6e696e6772696768746e6f77</key>
+	<string>Prüfungen auf Aktualisierungen laufen gerade nicht</string>
+	<key>m6d61636f732e757064617465732e75706461746573617265756e617661696c61626c65696e746869736275696c64</key>
+	<string>Aktualisierungen sind in diesem Build nicht verfügbar</string>
+	<key>m6d61636f732e757064617465732e75706461746573756e617661696c61626c65</key>
+	<string>Aktualisierungen nicht verfügbar</string>
+	<key>m6d61636f732e757064617465732e76657273696f6e6973617661696c61626c65</key>
+	<string>Version ⁨%1$@⁩ ist verfügbar</string>
+	<key>m6d61636f732e757064617465732e77616974696e67666f7274686575706461746572746f66696e697368</key>
+	<string>wartet, bis das Aktualisierungsprogramm fertig ist</string>
+	<key>m6d61636f732e757064617465732e7765636f756c646e74636865636b72696768746e6f77</key>
+	<string>wir konnten gerade nicht prüfen.</string>
+	<key>m6d61636f732e757064617465732e7765636f756c646e74636865636b72696768746e6f7776657273696f6e</key>
+	<string>wir konnten gerade nicht prüfen. Version ⁨%1$@⁩ wurde früher gefunden.</string>
+	<key>m6d61636f732e757064617465732e77696c6c6c6574796f756b6e6f777768656e746865757064617465</key>
+	<string>⁨%1$@⁩ sagt dir Bescheid, wenn die Aktualisierung bereit zum Installieren ist.</string>
+	<key>m6d61636f732e75706461746573636f70792e616e7570646174656861736265656e7265616479666f726166657764617973726573746172747468656170706e</key>
+	<string>eine Aktualisierung ist seit ein paar Tagen bereit. starte die ⁨%1$@⁩ App jetzt neu, um sie zu installieren, oder wähle später. ⁨%2$@⁩</string>
+	<key>m6d61636f732e75706461746573636f70792e6465666572726564757064617465</key>
+	<string>zurückgestellte Aktualisierung</string>
+	<key>m6d61636f732e75706461746573636f70792e646566657272656475706461746532</key>
+	<string>zurückgestellte Aktualisierung ⁨%1$@⁩</string>
+	<key>m6d61636f732e75706461746573636f70792e696e74616b6577696c6c70617573657768696c65746865736f6c73746f6e656170707265737461727473</key>
+	<string>die Annahme pausiert, während die solstone-App neu startet.</string>
+	<key>m6d61636f732e75706461746573636f70792e697377616974696e67746f696e7374616c6c</key>
+	<string>⁨%1$@⁩ ⁨%2$@⁩ wartet auf die Installation</string>
+	<key>m6d61636f732e75706461746573636f70792e6c61746572</key>
+	<string>später</string>
+	<key>m6d61636f732e75706461746573636f70792e796f75726a6f75726e616c77696c6c6265756e617661696c61626c657768696c657468656a6f75726e616c6170</key>
+	<string>dein Journal wird nicht verfügbar sein, während die Journal-App neu startet.</string>
+	<key>m6d61636f732e75706461746573746162766965772e756e6b6e6f776e</key>
+	<string>unbekannt</string>
+</dict>
+</plist>

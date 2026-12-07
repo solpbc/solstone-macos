@@ -1,0 +1,1078 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>m6d61636f732e6170702e7365676d656e746b6570746f6e746869736d61632e6e61746976652e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ఈ mac‌లో ⁨%2$@⁩ సెగ్మెంట్ ఉంచబడింది</string>
+			<key>other</key>
+			<string>ఈ mac‌లో ⁨%2$@⁩ సెగ్మెంట్‌లు ఉంచబడ్డాయి</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e617564696f2e7265636f7665726564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ ముందు తెగిపోయి తిరిగి వచ్చింది. ఈ సెగ్మెంట్‌లో కొంత భాగం లేకపోవచ్చు.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ ముందు తెగిపోయి తిరిగి వచ్చాయి. ఈ సెగ్మెంట్‌లో కొంత భాగం లేకపోవచ్చు.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e617564696f2e7265636f766572696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ ఇప్పుడు రావడం లేదు. solstone యాప్ తనంతట తానే మళ్ళీ ప్రయత్నిస్తోంది.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ ఇప్పుడు రావడం లేదు. solstone యాప్ తనంతట తానే మళ్ళీ ప్రయత్నిస్తోంది.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e62726f777365722e686f75727361676f</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 గంట క్రితం</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ గంటల క్రితం</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e62726f777365722e6c6566746f757473706f6b656e</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>మీ స్క్రీన్ నుండి solstone యాప్ స్వీకరించేదానిలో ⁨%2$@⁩ మినహాయించబడింది</string>
+			<key>other</key>
+			<string>మీ స్క్రీన్ నుండి solstone యాప్ స్వీకరించేదానిలో ⁨%2$@⁩ మినహాయించబడ్డాయి</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465636b2e646973636f766572792e6f6273696469616e2e6d616e792e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>మీ జర్నల్‌కు చేర్చడానికి 1 వాల్ట్ సిద్ధంగా ఉంది.</string>
+			<key>other</key>
+			<string>మీ జర్నల్‌కు చేర్చడానికి ⁨%2$@⁩ వాల్ట్‌లు సిద్ధంగా ఉన్నాయి.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465636b2e71756965742e68656164696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>నిశ్శబ్దంగా నడుస్తోంది (1)</string>
+			<key>other</key>
+			<string>నిశ్శబ్దంగా నడుస్తున్నాయి (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465636b2e71756965742e68656164696e672e6261636b67726f756e64</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>బ్యాక్‌గ్రౌండ్‌లో (1)</string>
+			<key>other</key>
+			<string>బ్యాక్‌గ్రౌండ్‌లో (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e64656772616465642e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 నోట్‌ను సాదా వచనంగా చదివింది.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ నోట్‌లను సాదా వచనంగా చదివింది.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e6c6f636b6564736b69707065642e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>లాక్ చేసిన 1 నోట్‌ను చేర్చలేదు.</string>
+			<key>other</key>
+			<string>లాక్ చేసిన ⁨%2$@⁩ నోట్‌లను చేర్చలేదు.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e646179732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 రోజు</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ రోజులు</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e74686f75676874732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 ఆలోచన</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ ఆలోచనలు</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e70696c6c72656164792e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 సమీక్షించడానికి సిద్ధంగా ఉంది</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ సమీక్షించడానికి సిద్ధంగా ఉన్నాయి</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e7374617475737265616479686561646c696e652e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 ఇంపోర్ట్ సమీక్షించడానికి సిద్ధంగా ఉంది</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ ఇంపోర్ట్‌లు సమీక్షించడానికి సిద్ధంగా ఉన్నాయి</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c6566696c65732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 ఫైల్</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ ఫైళ్లు</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c656974656d732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 అంశం</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ అంశాలు</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c6570726f67726573736d6f72652e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>మొత్తం ⁨%3$@⁩లో ⁨%2$@⁩ · ఇంకా 1 అంశం వేచి ఉంది</string>
+			<key>other</key>
+			<string>మొత్తం ⁨%3$@⁩లో ⁨%2$@⁩ · ఇంకా ⁨%4$@⁩ అంశాలు వేచి ఉన్నాయి</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c6572656164792e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 మీ జర్నల్‌లో సిద్ధంగా ఉంది</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ మీ జర్నల్‌లో సిద్ధంగా ఉన్నాయి</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c6577616974696e672e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 వేచి ఉంది</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ వేచి ఉన్నాయి</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e686f75727361676f2e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 గంట క్రితం</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ గంటల క్రితం</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6974656d732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 అంశం</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ అంశాలు</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6d696e757465732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 నిమిషం</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ నిమిషాలు</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6e6f7465732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 నోట్</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ నోట్‌లు</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70616765732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 పేజీ</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ పేజీలు</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e6272696e67696e</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 అంశాన్ని తీసుకురండి</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ అంశాలను తీసుకురండి</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e63616e7472656164</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 ఫైల్‌ను చదవలేకపోయింది.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ ఫైళ్లను చదవలేకపోయింది.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e646f776e6c6f6164696e672e69636c6f7564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>iCloud నుండి 1 ఫైల్ డౌన్‌లోడ్ కావాలి.</string>
+			<key>other</key>
+			<string>iCloud నుండి ⁨%2$@⁩ ఫైళ్లు డౌన్‌లోడ్ కావాలి.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e646f776e6c6f6164696e672e73746f72616765</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>క్లౌడ్ నిల్వ నుండి 1 ఫైల్ డౌన్‌లోడ్ కావాలి.</string>
+			<key>other</key>
+			<string>క్లౌడ్ నిల్వ నుండి ⁨%2$@⁩ ఫైళ్లు డౌన్‌లోడ్ కావాలి.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e686f6c642e6c6f77706f776572</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 ఫైల్ డౌన్‌లోడ్ కోసం వేచి ఉంది. తక్కువ పవర్ మోడ్ ఆన్‌లో ఉండగా పాజ్ అయింది.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ ఫైళ్లు డౌన్‌లోడ్ కోసం వేచి ఉన్నాయి. తక్కువ పవర్ మోడ్ ఆన్‌లో ఉండగా పాజ్ అయ్యాయి.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e686f6c642e6d657465726564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 ఫైల్ డౌన్‌లోడ్ కోసం వేచి ఉంది. డేటా వినియోగాన్ని లెక్కించే లేదా తక్కువ డేటా కనెక్షన్‌లో పాజ్ అయింది.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ ఫైళ్లు డౌన్‌లోడ్ కోసం వేచి ఉన్నాయి. డేటా వినియోగాన్ని లెక్కించే లేదా తక్కువ డేటా కనెక్షన్‌లో పాజ్ అయ్యాయి.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e686f6c642e6f66666c696e65</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 ఫైల్ డౌన్‌లోడ్ కోసం వేచి ఉంది. ఆఫ్‌లైన్‌లో ఉండగా పాజ్ అయింది.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ ఫైళ్లు డౌన్‌లోడ్ కోసం వేచి ఉన్నాయి. ఆఫ్‌లైన్‌లో ఉండగా పాజ్ అయ్యాయి.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e686f6c642e736c656570696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 ఫైల్ డౌన్‌లోడ్ కోసం వేచి ఉంది. ఈ mac నిద్రలో ఉండగా పాజ్ అయింది.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ ఫైళ్లు డౌన్‌లోడ్ కోసం వేచి ఉన్నాయి. ఈ mac నిద్రలో ఉండగా పాజ్ అయ్యాయి.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e707265766965776f66662e69636c6f7564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>మరో 1 ఫైల్ iCloudలో మాత్రమే ఉంది (⁨%2$@⁩)</string>
+			<key>other</key>
+			<string>మరో ⁨%3$@⁩ ఫైళ్లు iCloudలో మాత్రమే ఉన్నాయి (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e707265766965776f66662e73746f72616765</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>మరో 1 ఫైల్ క్లౌడ్ నిల్వలో మాత్రమే ఉంది (⁨%2$@⁩)</string>
+			<key>other</key>
+			<string>మరో ⁨%3$@⁩ ఫైళ్లు క్లౌడ్ నిల్వలో మాత్రమే ఉన్నాయి (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e707265766965776f6e2e69636c6f7564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>వీటిలో 1 ఫైల్ ముందు iCloud నుండి డౌన్‌లోడ్ అవుతుంది (⁨%2$@⁩)</string>
+			<key>other</key>
+			<string>వీటిలో ⁨%3$@⁩ ఫైళ్లు ముందు iCloud నుండి డౌన్‌లోడ్ అవుతాయి (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e707265766965776f6e2e73746f72616765</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>వీటిలో 1 ఫైల్ ముందు క్లౌడ్ నిల్వ నుండి డౌన్‌లోడ్ అవుతుంది (⁨%2$@⁩)</string>
+			<key>other</key>
+			<string>వీటిలో ⁨%3$@⁩ ఫైళ్లు ముందు క్లౌడ్ నిల్వ నుండి డౌన్‌లోడ్ అవుతాయి (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e77616974696e676f66662e69636c6f7564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 ఫైల్ iCloudలో మాత్రమే ఉంది. అందువల్ల అది ఇంకా రాలేదు.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ ఫైళ్లు iCloudలో మాత్రమే ఉన్నాయి. అందువల్ల అవి ఇంకా రాలేదు.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e77616974696e676f66662e73746f72616765</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 ఫైల్ క్లౌడ్ నిల్వలో మాత్రమే ఉంది. అందువల్ల అది ఇంకా రాలేదు.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ ఫైళ్లు క్లౌడ్ నిల్వలో మాత్రమే ఉన్నాయి. అందువల్ల అవి ఇంకా రాలేదు.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e65737464617973</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 రోజు</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ రోజులు</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e6573747365676d656e7473</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>~1 సెగ్మెంట్</string>
+			<key>other</key>
+			<string>~⁨%2$@⁩ సెగ్మెంట్‌లు</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e65737474686f7567687473</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>~1 ఆలోచన</string>
+			<key>other</key>
+			<string>~⁨%2$@⁩ ఆలోచనలు</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e66616c6c6261636b</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 ఫైల్‌లోని కంటెంట్‌ను చేర్చలేకపోయింది. దాని వివరాలు మాత్రమే వచ్చాయి.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ ఫైళ్లలోని కంటెంట్‌ను చేర్చలేకపోయింది. వాటి వివరాలు మాత్రమే వచ్చాయి.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e6d616e79</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 ఫోల్డర్</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ ఫోల్డర్‌లు</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e6e656564617474656e74696f6e6d616e79</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 ఫోల్డర్‌ను సరిచూడాలి</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ ఫోల్డర్‌లను సరిచూడాలి</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e70726576696577636f6e74656e746f6e6c79</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>కంటెంట్ ఉన్న 1 ఫైల్ (⁨%2$@⁩)</string>
+			<key>other</key>
+			<string>కంటెంట్ ఉన్న ⁨%3$@⁩ ఫైళ్లు (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e70726576696577636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 అంశం</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ అంశాలు</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e707265766965776d6574616f6e6c79</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>మరో 1 ఫైల్ (వివరాలు మాత్రమే)</string>
+			<key>other</key>
+			<string>మరో ⁨%2$@⁩ ఫైళ్లు (వివరాలు మాత్రమే)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e707265766965777370616e</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 అంశం · ⁨%2$@⁩ నుండి ⁨%3$@⁩ వరకు</string>
+			<key>other</key>
+			<string>⁨%4$@⁩ అంశాలు · ⁨%2$@⁩ నుండి ⁨%3$@⁩ వరకు</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e70617573652e6465636b686f757273</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>పాజ్ అయి ఉంది, 1 గం మిగిలి ఉంది</string>
+			<key>other</key>
+			<string>పాజ్ అయి ఉంది, ⁨%2$@⁩ గం మిగిలి ఉంది</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e70617573652e6465636b686f7572736d696e75746573</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>పాజ్ అయి ఉంది, 1 గం ⁨%2$@⁩ ని మిగిలి ఉంది</string>
+			<key>other</key>
+			<string>పాజ్ అయి ఉంది, ⁨%3$@⁩ గం ⁨%2$@⁩ ని మిగిలి ఉంది</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e70617573656d616e616765722e6d696e732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 ని</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ ని</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e73637265656e73686f74636f70792e73637265656e73686f74732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 స్క్రీన్‌షాట్</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ స్క్రీన్‌షాట్‌లు</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e73637265656e73686f74732e6272696e67696e</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 స్క్రీన్‌షాట్‌ను తీసుకురండి</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ స్క్రీన్‌షాట్‌లను తీసుకురండి</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e73637265656e73686f74732e63616e6e6f746272696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 స్క్రీన్‌షాట్‌ను స్వీకరించడం సాధ్యం కాదు, కాబట్టి అది ఫోల్డర్‌లోనే ఉంటుంది.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ స్క్రీన్‌షాట్‌లను స్వీకరించడం సాధ్యం కాదు, కాబట్టి అవి ఫోల్డర్‌లోనే ఉంటాయి.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e73637265656e73686f74732e63616e6e6f7472656164</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 స్క్రీన్‌షాట్‌ను చదవలేకపోయింది.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ స్క్రీన్‌షాట్‌లను చదవలేకపోయింది.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7368617265642e73613132</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>మరో పరికరం నుండి</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ ఇతర పరికరాల నుండి</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e736f757263652e686f757273</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 గం</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ గం</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475732e666f6f746572617474656e74696f6e</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>అంతా ఈ mac‌లోనే ఉంటుంది · అనుమతులకు శ్రద్ధ కావాలి · 1 మైక్రోఫోన్</string>
+			<key>other</key>
+			<string>అంతా ఈ mac‌లోనే ఉంటుంది · అనుమతులకు శ్రద్ధ కావాలి · ⁨%2$@⁩ మైక్రోఫోన్‌లు</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475732e666f6f7465726772616e746564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>అంతా ఈ mac‌లోనే ఉంటుంది · అనుమతులు ఇవ్వబడ్డాయి · 1 మైక్రోఫోన్</string>
+			<key>other</key>
+			<string>అంతా ఈ mac‌లోనే ఉంటుంది · అనుమతులు ఇవ్వబడ్డాయి · ⁨%2$@⁩ మైక్రోఫోన్‌లు</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475732e72656c696e6b77616974696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ఈ mac లో ⁨%2$@⁩ సెగ్మెంట్ వేచి ఉంది. సింక్ కొనసాగించడానికి జర్నల్ సెట్టింగ్‌లలో మళ్ళీ లింక్ చేయండి.</string>
+			<key>other</key>
+			<string>ఈ mac లో ⁨%2$@⁩ సెగ్మెంట్‌లు వేచి ఉన్నాయి. సింక్ కొనసాగించడానికి జర్నల్ సెట్టింగ్‌లలో మళ్ళీ లింక్ చేయండి.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e7365676d656e7477616974696e672e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ సెగ్మెంట్ వేచి ఉంది</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ సెగ్మెంట్‌లు వేచి ఉన్నాయి</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e7365676d656e7477616974696e67686572652e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ సెగ్మెంట్ ఇక్కడ వేచి ఉంది</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ సెగ్మెంట్‌లు ఇక్కడ వేచి ఉన్నాయి</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e7365676d656e7477616974696e67686572656b6570746f6e746869736d6163756e74696c796f75726a6f75726e2e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ సెగ్మెంట్ ఇక్కడ వేచి ఉంది · మీ జర్నల్ ఆ రోజు చదవగలిగే వరకు ఈ mac లో ఉంచబడింది</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ సెగ్మెంట్‌లు ఇక్కడ వేచి ఉన్నాయి · మీ జర్నల్ ఆ రోజు చదవగలిగే వరకు ఈ mac లో ఉంచబడ్డాయి</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e7365676d656e7477616974696e67686572656e6f7468696e6769736c6f737473796e63726573756d65737768652e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ సెగ్మెంట్ ఇక్కడ వేచి ఉంది · ఏమీ పోలేదు, అది తిరిగి వచ్చాక సింక్ కొనసాగుతుంది</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ సెగ్మెంట్‌లు ఇక్కడ వేచి ఉన్నాయి · ఏమీ పోలేదు, అది తిరిగి వచ్చాక సింక్ కొనసాగుతుంది</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7465726d696e616c2e68656c647365676d656e7473</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ పాత సెగ్మెంట్‌ను పంపలేకపోయాం. అది ఈ mac‌లోనే ఉంది</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ పాత సెగ్మెంట్‌లను పంపలేకపోయాం. అవి ఈ mac‌లోనే ఉన్నాయి</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e75692e63616e74626573656e742e6e61746976652e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ సెగ్మెంట్ పంపలేం</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ సెగ్మెంట్‌లు పంపలేం</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7569636f70792e7468696e67736e656564617474656e74696f6e2e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 విషయానికి శ్రద్ధ కావాలి</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ విషయాలకు శ్రద్ధ కావాలి</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

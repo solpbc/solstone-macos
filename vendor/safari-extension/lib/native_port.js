@@ -98,6 +98,7 @@
       this.requestSnapshots = options.requestSnapshots || null;
 
       this.retryDelayMs = options.retryDelayMs || 5000;
+      this.retryMaxMs = options.retryMaxMs || 300000;
       this.inflightAckMs = options.inflightAckMs || 5000;
 
       this.captureEpoch = 0;
@@ -134,6 +135,7 @@
       this.inflightBatch = null;
       this.retryAfterState = false;
       this.retryNotBefore = 0;
+      this.retryBackoff = null;
 
       this.everConnected = false;
       // The helper answered a hello this session, even if only to say the app
@@ -181,6 +183,9 @@
       this.excludedGen = 0;
       this.leftOutTail = Promise.resolve();
       this.syncSiteRegistrations = options.syncSiteRegistrations || null;
+      // Called on each renewal that keeps the grant, so the browser's own
+      // site access is still looked at on the app's cadence.
+      this.onRenewal = options.onRenewal || null;
       this.ruleId = 0;
       this.outstandingRule = null;
       this.migrationQueue = [];
@@ -191,6 +196,8 @@
       this.persistCfg = options.persistCfg || null;
       this.onLapseReservation = options.onLapseReservation || null;
       this.lastCaptureMessage = null;
+      this.heldState = null;
+      this.promotedGeneration = null;
       this.capturePermitted = false;
       this.brand = resolveBrand();
       this.platform = options.platform || "";
@@ -206,7 +213,8 @@
         this.pressure?.active,
         this.capturePermitted,
         this.hostCapture,
-        this.lease,
+        // A renewal moves the lease's clock, not its authority.
+        this.lease ? [this.lease.token, this.lease.generation, this.lease.freshnessMs, this.lease.standing === true] : null,
         this.sitePolicyPending,
         this.livePatterns ? [...this.livePatterns].sort() : [],
         this.fence ? {
@@ -551,6 +559,7 @@
       this.opEpoch++;
       this.stateRevision++;
       this.hostStateDeadline = null;
+      this.promotedGeneration = null;
       this.connectionGeneration++;
       const currentEpoch = this.opEpoch;
       const currentGen = this.connectionGeneration;
@@ -751,6 +760,7 @@
 
           try {
             if (val.result === "accepted" || val.result === "duplicate") {
+              this.retryBackoff = null;
               await Outbox.removeBatch(batchId);
               if (this.opEpoch !== fence.epoch || this.livePort !== fence.port) return;
               await this.refreshStorageStatus();
@@ -775,8 +785,9 @@
                 this.lossNotice = await DB.get("meta", "lossNotice");
               }
               if (val.class === "retryable" || val.reason === "expired_unaccepted") {
-                this.retryNotBefore = this.now() + this.retryDelayMs;
-                this.schedule(() => this.drain(), this.retryDelayMs);
+                const wait = this.retryWait(batchId);
+                this.retryNotBefore = this.now() + wait;
+                this.schedule(() => this.drain(), wait);
               } else if (val.reason === "stale_generation") {
                 if (this.stateRevision === fence.stateRevision) this.retryAfterState = true;
               } else {
@@ -789,10 +800,11 @@
             if (this.inflightBatch !== operation) return;
             this.inflightBatch = null;
             this.drainOwner = false;
-            this.retryNotBefore = this.now() + this.retryDelayMs;
+            const wait = this.retryWait(batchId);
+            this.retryNotBefore = this.now() + wait;
             this.schedule(() => {
               if (this.opEpoch === fence.epoch && this.livePort === fence.port) this.drain();
-            }, this.retryDelayMs);
+            }, wait);
             this.notify();
           }
 
@@ -939,6 +951,27 @@
         this.migrationBlocked = true;
       }
 
+      // The app repeats its state every few seconds. A repeat of the state in
+      // force, on the same connection and before that state lapses, only moves
+      // its deadline. Any other state, or the first one after a withdrawal,
+      // withdraws authority first.
+      const renewalKey = JSON.stringify([{ ...val, type: null }, this.readsThroughAppPause(val)]);
+      const held = this.heldState;
+      this.heldState = null;
+      if (val.type === "state" && held && held.key === renewalKey && held.epoch === epoch && held.gen === gen && held.token === token &&
+          held.revision === this.stateRevision && this.settlingRevision == null && this.handshake === "ready" &&
+          this.opEpoch === epoch && this.connectionGeneration === gen && this.connectionToken === token &&
+          this.hostCapture != null && (this.capturePermitted ? this.lease != null : this.lease == null) &&
+          (this.hostStateDeadline == null || nowMs < this.hostStateDeadline)) {
+        this.heldState = held;
+        held.extend(nowMs);
+        if (typeof this.onRenewal === "function") {
+          try { this.onRenewal(); } catch (_e) {}
+        }
+        await this.afterState(val);
+        return;
+      }
+
       // Clear the old destination before the first status or any await,
       // including a new destination with absent or malformed optional facts.
       if (val.type === "hello_ack" || this.aboutDestination !== (val.destination_generation || null)) {
@@ -981,10 +1014,16 @@
         this.inflightBatch = null;
       }
       this.notify();
+      if (!(typeof val.destination_generation === "string" && val.destination_generation.length > 0)) this.promotedGeneration = null;
       try {
-        if (typeof val.destination_generation === "string" && val.destination_generation.length > 0) {
+        // Held pages wait for a destination. Once a connection has promoted
+        // them for this one, a state that keeps it has nothing more to promote.
+        if (typeof val.destination_generation === "string" && val.destination_generation.length > 0 &&
+            val.destination_generation !== this.promotedGeneration) {
+          this.promotedGeneration = null;
           const promoted = await Outbox.promoteHeldForGeneration(val.destination_generation, current);
           if (!current()) return;
+          this.promotedGeneration = val.destination_generation;
           if (promoted?.count) {
             await this.refreshStorageStatus();
             if (!current()) return;
@@ -1023,8 +1062,9 @@
         this.about = about;
         this.aboutDeadline = this.hostStateDeadline;
       }
-      const expire = () => {
-        if (!current()) return;
+      const expire = (deadline) => {
+        if (!current() || this.hostStateDeadline !== deadline) return;
+        this.heldState = null;
         this.lease = null;
         this.capturePermitted = false;
         this.hostCapture = null;
@@ -1033,16 +1073,53 @@
         this.custody = null;
         this.notify();
       };
+      const scheduleExpiry = () => {
+        const deadline = this.hostStateDeadline;
+        if (deadline != null) this.schedule(() => expire(deadline), deadline - this.now());
+      };
       if (this.hostStateDeadline != null && this.now() >= this.hostStateDeadline) {
-        expire();
+        expire(this.hostStateDeadline);
       } else {
         if (this.capturePermitted) {
           this.lease = { token, generation: val.destination_generation, receivedAt: nowMs, freshnessMs: val.freshness_ms,
             ...(this.standingAuthority ? { standing: true } : {}) };
         }
-        if (this.hostStateDeadline != null) this.schedule(expire, this.hostStateDeadline - this.now());
+        scheduleExpiry();
+        // A new state may be what the app needed to take a refused batch: the
+        // wait starts over, and an earlier long wait is cut short.
+        if (this.retryBackoff) {
+          this.retryBackoff = null;
+          const soon = this.now() + this.retryDelayMs;
+          if (this.retryNotBefore > soon) {
+            this.retryNotBefore = soon;
+            this.schedule(() => this.drain(), this.retryDelayMs);
+          }
+        }
+        this.heldState = {
+          key: renewalKey, epoch, gen, token, revision,
+          extend: (at) => {
+            this.hostStateDeadline = val.freshness_ms > 0 && !this.standingAuthority ? at + val.freshness_ms : null;
+            if (about) this.aboutDeadline = this.hostStateDeadline;
+            if (this.lease && this.lease.standing !== true) this.lease = { ...this.lease, receivedAt: at };
+            scheduleExpiry();
+          },
+        };
       }
       this.notify();
+      await this.afterState(val);
+    }
+
+    // A batch the app didn't take is offered again after the retry delay,
+    // doubling each time the same batch is not taken, up to the maximum. The
+    // wait counts from when it was last offered (already waited, for one that
+    // went unanswered).
+    retryWait(batchId, waited = 0) {
+      const step = this.retryBackoff?.batchId === batchId ? Math.min(this.retryBackoff.step + 1, 20) : 0;
+      this.retryBackoff = { batchId, step };
+      return Math.max(0, Math.min(this.retryDelayMs * 2 ** step, this.retryMaxMs) - waited);
+    }
+
+    async afterState(val) {
       if (typeof val.destination_generation === "string" && val.destination_generation.length > 0) {
         this.retryAfterState = false;
       }
@@ -1056,7 +1133,6 @@
         this.pumpRuleQueue();
       }
       await this.drain();
-      return;
     }
 
     commitLeftOut(patch, setCfg = this.persistCfg) {
@@ -1234,6 +1310,7 @@
 
     async reapplyLastCapture() {
       if (!this.lastCaptureMessage || this.handshake !== "ready") return;
+      this.heldState = null;
       return await this.applyCaptureMessage(this.lastCaptureMessage, this.opEpoch, this.connectionGeneration, this.connectionToken);
     }
 
@@ -1297,7 +1374,9 @@
         this.pumpMigration();
       }
 
-      await this.refreshStorageStatus();
+      // Only a full store needs looking at again to notice it has room: every
+      // write, receipt and refusal already updates the pressure it causes.
+      if (this.pressure?.active) await this.refreshStorageStatus();
       this.notify();
       if (!this.livePort) {
         this.connect();
@@ -1326,7 +1405,19 @@
       if (this.drainOwner || !this.livePort || this.handshake !== "ready") return;
       if (!this.destinationGeneration) return;
       if (!["permitted", "paused", "intake_off"].includes(this.hostCapture)) return;
-      if (this.retryNotBefore && this.now() < this.retryNotBefore) return;
+      if (this.retryNotBefore && this.now() < this.retryNotBefore) {
+        // The wait belongs to the batch that was refused. If that batch has
+        // left the store, the next one doesn't inherit it.
+        const waiting = this.retryBackoff;
+        if (!waiting) return;
+        let stillHeld = true;
+        try { stillHeld = (await DB.get("outbox", waiting.batchId)) != null; } catch (_e) {}
+        if (stillHeld || this.retryBackoff !== waiting) return;
+        this.retryBackoff = null;
+        this.retryNotBefore = 0;
+        if (this.drainOwner || !this.livePort || this.handshake !== "ready" || !this.destinationGeneration ||
+            !["permitted", "paused", "intake_off"].includes(this.hostCapture)) return;
+      }
 
       const owner = {};
       this.drainOwner = owner;
@@ -1389,7 +1480,15 @@
           if (this.inflightBatch === operation && this.drainOwner === owner && !operation.receipting) {
             this.inflightBatch = null;
             this.drainOwner = false;
-            this.drain();
+            // Unanswered: offer it again, sooner the first time, as the
+            // retry wait counts from when it went out.
+            const wait = this.retryWait(operation.batchId, this.inflightAckMs);
+            if (wait > 0) {
+              this.retryNotBefore = this.now() + wait;
+              this.schedule(() => this.drain(), wait);
+            } else {
+              this.drain();
+            }
           }
         }, this.inflightAckMs);
       } catch (_err) {

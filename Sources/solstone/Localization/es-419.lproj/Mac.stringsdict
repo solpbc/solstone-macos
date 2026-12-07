@@ -1,0 +1,1212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>m6d61636f732e6170702e7365676d656e746b6570746f6e746869736d61632e6e61746976652e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ segmentos guardados en esta mac</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ segmento guardado en esta mac</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ segmentos guardados en esta mac</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e617564696f2e7265636f7665726564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ se desconectaron antes y ya volvieron. puede faltar parte de este segmento.</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ se desconectó antes y ya volvió. puede faltar parte de este segmento.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ se desconectaron antes y ya volvieron. puede faltar parte de este segmento.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e617564696f2e7265636f766572696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ no están llegando ahora. la app de solstone vuelve a intentarlo sola.</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ no está llegando ahora. la app de solstone vuelve a intentarlo sola.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ no están llegando ahora. la app de solstone vuelve a intentarlo sola.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e62726f777365722e686f75727361676f</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>hace ⁨%2$@⁩ horas</string>
+			<key>one</key>
+			<string>hace 1 hora</string>
+			<key>other</key>
+			<string>hace ⁨%2$@⁩ horas</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e62726f777365722e6c6566746f757473706f6b656e</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ quedan fuera de lo que la app de solstone recibe de tu pantalla</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ queda fuera de lo que la app de solstone recibe de tu pantalla</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ quedan fuera de lo que la app de solstone recibe de tu pantalla</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465636b2e646973636f766572792e6f6273696469616e2e6d616e792e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ de bóvedas están listas para agregar a tu diario.</string>
+			<key>one</key>
+			<string>1 bóveda está lista para agregar a tu diario.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ bóvedas están listas para agregar a tu diario.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465636b2e71756965742e68656164696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>en curso discretamente (⁨%2$@⁩)</string>
+			<key>one</key>
+			<string>en curso discretamente (1)</string>
+			<key>other</key>
+			<string>en curso discretamente (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465636b2e71756965742e68656164696e672e6261636b67726f756e64</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>en segundo plano (⁨%2$@⁩)</string>
+			<key>one</key>
+			<string>en segundo plano (1)</string>
+			<key>other</key>
+			<string>en segundo plano (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e64656772616465642e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>se leyeron ⁨%2$@⁩ de notas como texto sin formato.</string>
+			<key>one</key>
+			<string>se leyó 1 nota como texto sin formato.</string>
+			<key>other</key>
+			<string>se leyeron ⁨%2$@⁩ notas como texto sin formato.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e6c6f636b6564736b69707065642e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>se dejaron fuera ⁨%2$@⁩ de notas bloqueadas.</string>
+			<key>one</key>
+			<string>se dejó fuera 1 nota bloqueada.</string>
+			<key>other</key>
+			<string>se dejaron fuera ⁨%2$@⁩ notas bloqueadas.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e646179732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ de días</string>
+			<key>one</key>
+			<string>1 día</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ días</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e74686f75676874732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ de pensamientos</string>
+			<key>one</key>
+			<string>1 pensamiento</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ pensamientos</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e70696c6c72656164792e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ listas para revisar</string>
+			<key>one</key>
+			<string>1 lista para revisar</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ listas para revisar</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e7374617475737265616479686561646c696e652e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ importaciones listas para revisar</string>
+			<key>one</key>
+			<string>1 importación lista para revisar</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ importaciones listas para revisar</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c6566696c65732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ archivos</string>
+			<key>one</key>
+			<string>1 archivo</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ archivos</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c656974656d732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ elementos</string>
+			<key>one</key>
+			<string>1 elemento</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ elementos</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c6570726f67726573736d6f72652e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ de ⁨%3$@⁩ · ⁨%4$@⁩ más en espera</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ de ⁨%3$@⁩ · 1 más en espera</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ de ⁨%3$@⁩ · ⁨%4$@⁩ más en espera</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c6572656164792e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ listas en tu diario</string>
+			<key>one</key>
+			<string>1 lista en tu diario</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ listas en tu diario</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c6577616974696e672e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ en espera</string>
+			<key>one</key>
+			<string>1 en espera</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ en espera</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e686f75727361676f2e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>hace ⁨%2$@⁩ horas</string>
+			<key>one</key>
+			<string>hace 1 hora</string>
+			<key>other</key>
+			<string>hace ⁨%2$@⁩ horas</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6974656d732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ elementos</string>
+			<key>one</key>
+			<string>1 elemento</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ elementos</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6d696e757465732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ minutos</string>
+			<key>one</key>
+			<string>1 minuto</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ minutos</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6e6f7465732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ notas</string>
+			<key>one</key>
+			<string>1 nota</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ notas</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70616765732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ páginas</string>
+			<key>one</key>
+			<string>1 página</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ páginas</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e6272696e67696e</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>agregar ⁨%2$@⁩ elementos</string>
+			<key>one</key>
+			<string>agregar 1 elemento</string>
+			<key>other</key>
+			<string>agregar ⁨%2$@⁩ elementos</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e63616e7472656164</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>no se pudieron leer ⁨%2$@⁩ archivos.</string>
+			<key>one</key>
+			<string>no se pudo leer 1 archivo.</string>
+			<key>other</key>
+			<string>no se pudieron leer ⁨%2$@⁩ archivos.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e646f776e6c6f6164696e672e69636c6f7564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ archivos por descargar de iCloud.</string>
+			<key>one</key>
+			<string>1 archivo por descargar de iCloud.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ archivos por descargar de iCloud.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e646f776e6c6f6164696e672e73746f72616765</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ archivos por descargar del almacenamiento en la nube.</string>
+			<key>one</key>
+			<string>1 archivo por descargar del almacenamiento en la nube.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ archivos por descargar del almacenamiento en la nube.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e686f6c642e6c6f77706f776572</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ archivos en espera de descarga. en pausa mientras el modo de bajo consumo está activado.</string>
+			<key>one</key>
+			<string>1 archivo en espera de descarga. en pausa mientras el modo de bajo consumo está activado.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ archivos en espera de descarga. en pausa mientras el modo de bajo consumo está activado.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e686f6c642e6d657465726564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ archivos en espera de descarga. en pausa en conexiones de uso medido o con ahorro de datos.</string>
+			<key>one</key>
+			<string>1 archivo en espera de descarga. en pausa en conexiones de uso medido o con ahorro de datos.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ archivos en espera de descarga. en pausa en conexiones de uso medido o con ahorro de datos.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e686f6c642e6f66666c696e65</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ archivos en espera de descarga. en pausa mientras no haya conexión.</string>
+			<key>one</key>
+			<string>1 archivo en espera de descarga. en pausa mientras no haya conexión.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ archivos en espera de descarga. en pausa mientras no haya conexión.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e686f6c642e736c656570696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ archivos en espera de descarga. en pausa mientras esta mac está en reposo.</string>
+			<key>one</key>
+			<string>1 archivo en espera de descarga. en pausa mientras esta mac está en reposo.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ archivos en espera de descarga. en pausa mientras esta mac está en reposo.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e707265766965776f66662e69636c6f7564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%3$@⁩ archivos más están solo en iCloud (⁨%2$@⁩)</string>
+			<key>one</key>
+			<string>1 archivo más está solo en iCloud (⁨%2$@⁩)</string>
+			<key>other</key>
+			<string>⁨%3$@⁩ archivos más están solo en iCloud (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e707265766965776f66662e73746f72616765</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%3$@⁩ archivos más están solo en el almacenamiento en la nube (⁨%2$@⁩)</string>
+			<key>one</key>
+			<string>1 archivo más está solo en el almacenamiento en la nube (⁨%2$@⁩)</string>
+			<key>other</key>
+			<string>⁨%3$@⁩ archivos más están solo en el almacenamiento en la nube (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e707265766965776f6e2e69636c6f7564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%3$@⁩ de estos archivos se descargan primero de iCloud (⁨%2$@⁩)</string>
+			<key>one</key>
+			<string>1 de estos archivos se descarga primero de iCloud (⁨%2$@⁩)</string>
+			<key>other</key>
+			<string>⁨%3$@⁩ de estos archivos se descargan primero de iCloud (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e707265766965776f6e2e73746f72616765</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%3$@⁩ de estos archivos se descargan primero del almacenamiento en la nube (⁨%2$@⁩)</string>
+			<key>one</key>
+			<string>1 de estos archivos se descarga primero del almacenamiento en la nube (⁨%2$@⁩)</string>
+			<key>other</key>
+			<string>⁨%3$@⁩ de estos archivos se descargan primero del almacenamiento en la nube (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e77616974696e676f66662e69636c6f7564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ archivos están solo en iCloud, así que todavía no se pueden agregar.</string>
+			<key>one</key>
+			<string>1 archivo está solo en iCloud, así que todavía no se puede agregar.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ archivos están solo en iCloud, así que todavía no se pueden agregar.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e77616974696e676f66662e73746f72616765</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ archivos están solo en el almacenamiento en la nube, así que todavía no se pueden agregar.</string>
+			<key>one</key>
+			<string>1 archivo está solo en el almacenamiento en la nube, así que todavía no se puede agregar.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ archivos están solo en el almacenamiento en la nube, así que todavía no se pueden agregar.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e65737464617973</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ días</string>
+			<key>one</key>
+			<string>1 día</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ días</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e6573747365676d656e7473</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>~⁨%2$@⁩ segmentos</string>
+			<key>one</key>
+			<string>~1 segmento</string>
+			<key>other</key>
+			<string>~⁨%2$@⁩ segmentos</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e65737474686f7567687473</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>~⁨%2$@⁩ pensamientos</string>
+			<key>one</key>
+			<string>~1 pensamiento</string>
+			<key>other</key>
+			<string>~⁨%2$@⁩ pensamientos</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e66616c6c6261636b</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>no se pudo agregar el contenido de ⁨%2$@⁩ archivos, así que solo se agregaron sus detalles.</string>
+			<key>one</key>
+			<string>no se pudo agregar el contenido de 1 archivo, así que solo se agregaron sus detalles.</string>
+			<key>other</key>
+			<string>no se pudo agregar el contenido de ⁨%2$@⁩ archivos, así que solo se agregaron sus detalles.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e6d616e79</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ carpetas</string>
+			<key>one</key>
+			<string>1 carpeta</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ carpetas</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e6e656564617474656e74696f6e6d616e79</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ carpetas requieren atención</string>
+			<key>one</key>
+			<string>1 carpeta requiere atención</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ carpetas requieren atención</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e70726576696577636f6e74656e746f6e6c79</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%3$@⁩ archivos con contenido (⁨%2$@⁩)</string>
+			<key>one</key>
+			<string>1 archivo con contenido (⁨%2$@⁩)</string>
+			<key>other</key>
+			<string>⁨%3$@⁩ archivos con contenido (⁨%2$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e70726576696577636f756e74</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ elementos</string>
+			<key>one</key>
+			<string>1 elemento</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ elementos</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e707265766965776d6574616f6e6c79</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ archivos más (solo detalles)</string>
+			<key>one</key>
+			<string>1 archivo más (solo detalles)</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ archivos más (solo detalles)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e666f6c646572732e707265766965777370616e</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%4$@⁩ elementos · del ⁨%2$@⁩ al ⁨%3$@⁩</string>
+			<key>one</key>
+			<string>1 elemento · del ⁨%2$@⁩ al ⁨%3$@⁩</string>
+			<key>other</key>
+			<string>⁨%4$@⁩ elementos · del ⁨%2$@⁩ al ⁨%3$@⁩</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e70617573652e6465636b686f757273</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>en pausa, quedan ⁨%2$@⁩ horas</string>
+			<key>one</key>
+			<string>en pausa, queda 1 hora</string>
+			<key>other</key>
+			<string>en pausa, quedan ⁨%2$@⁩ horas</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e70617573652e6465636b686f7572736d696e75746573</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>en pausa, quedan ⁨%3$@⁩ horas ⁨%2$@⁩ min</string>
+			<key>one</key>
+			<string>en pausa, queda 1 hora ⁨%2$@⁩ min</string>
+			<key>other</key>
+			<string>en pausa, quedan ⁨%3$@⁩ horas ⁨%2$@⁩ min</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e70617573656d616e616765722e6d696e732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ min</string>
+			<key>one</key>
+			<string>1 min</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ min</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e73637265656e73686f74636f70792e73637265656e73686f74732e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ capturas de pantalla</string>
+			<key>one</key>
+			<string>1 captura de pantalla</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ capturas de pantalla</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e73637265656e73686f74732e6272696e67696e</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>importar ⁨%2$@⁩ capturas de pantalla</string>
+			<key>one</key>
+			<string>importar 1 captura de pantalla</string>
+			<key>other</key>
+			<string>importar ⁨%2$@⁩ capturas de pantalla</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e73637265656e73686f74732e63616e6e6f746272696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ capturas de pantalla no pueden entrar, así que permanecen en la carpeta.</string>
+			<key>one</key>
+			<string>1 captura de pantalla no puede entrar, así que permanece en la carpeta.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ capturas de pantalla no pueden entrar, así que permanecen en la carpeta.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e73637265656e73686f74732e63616e6e6f7472656164</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>no se pudieron leer ⁨%2$@⁩ capturas de pantalla.</string>
+			<key>one</key>
+			<string>no se pudo leer 1 captura de pantalla.</string>
+			<key>other</key>
+			<string>no se pudieron leer ⁨%2$@⁩ capturas de pantalla.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7368617265642e73613132</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>de otros ⁨%2$@⁩ dispositivos</string>
+			<key>one</key>
+			<string>de otro dispositivo</string>
+			<key>other</key>
+			<string>de otros ⁨%2$@⁩ dispositivos</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e736f757263652e686f757273</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ horas</string>
+			<key>one</key>
+			<string>1 hora</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ horas</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475732e666f6f746572617474656e74696f6e</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>todo se queda en esta mac · permisos necesitan atención · ⁨%2$@⁩ micrófonos</string>
+			<key>one</key>
+			<string>todo se queda en esta mac · permisos necesitan atención · 1 micrófono</string>
+			<key>other</key>
+			<string>todo se queda en esta mac · permisos necesitan atención · ⁨%2$@⁩ micrófonos</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475732e666f6f7465726772616e746564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>todo se queda en esta mac · permisos concedidos · ⁨%2$@⁩ micrófonos</string>
+			<key>one</key>
+			<string>todo se queda en esta mac · permisos concedidos · 1 micrófono</string>
+			<key>other</key>
+			<string>todo se queda en esta mac · permisos concedidos · ⁨%2$@⁩ micrófonos</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475732e72656c696e6b77616974696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ segmentos en espera en esta mac. vuelve a vincular en la configuración del diario para reanudar la sincronización.</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ segmento en espera en esta mac. vuelve a vincular en la configuración del diario para reanudar la sincronización.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ segmentos en espera en esta mac. vuelve a vincular en la configuración del diario para reanudar la sincronización.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e7365676d656e7477616974696e672e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ segmentos en espera</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ segmento en espera</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ segmentos en espera</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e7365676d656e7477616974696e67686572652e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ segmentos en espera aquí</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ segmento en espera aquí</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ segmentos en espera aquí</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e7365676d656e7477616974696e67686572656b6570746f6e746869736d6163756e74696c796f75726a6f75726e2e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ segmentos en espera aquí · conservados en esta mac hasta que tu diario pueda leer ese día</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ segmento en espera aquí · conservado en esta mac hasta que tu diario pueda leer ese día</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ segmentos en espera aquí · conservados en esta mac hasta que tu diario pueda leer ese día</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e7365676d656e7477616974696e67686572656e6f7468696e6769736c6f737473796e63726573756d65737768652e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ segmentos en espera aquí · no se pierde nada, la sincronización se reanuda cuando vuelva</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ segmento en espera aquí · no se pierde nada, la sincronización se reanuda cuando vuelva</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ segmentos en espera aquí · no se pierde nada, la sincronización se reanuda cuando vuelva</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7465726d696e616c2e68656c647365676d656e7473</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>no se pudieron enviar ⁨%2$@⁩ segmentos anteriores y quedaron en esta mac</string>
+			<key>one</key>
+			<string>no se pudo enviar ⁨%2$@⁩ segmento anterior y quedó en esta mac</string>
+			<key>other</key>
+			<string>no se pudieron enviar ⁨%2$@⁩ segmentos anteriores y quedaron en esta mac</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e75692e63616e74626573656e742e6e61746976652e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ segmentos no se pueden enviar</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ segmento no se puede enviar</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ segmentos no se pueden enviar</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e7569636f70792e7468696e67736e656564617474656e74696f6e2e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ cosas necesitan atención</string>
+			<key>one</key>
+			<string>1 cosa necesita atención</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ cosas necesitan atención</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

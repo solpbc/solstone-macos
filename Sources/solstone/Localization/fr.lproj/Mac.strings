@@ -1,0 +1,2363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>m6d61636f732e61626f75742e617075626c696362656e65666974636f72706f726174696f6e796f7572646174616973</key>
+	<string>une public benefit corporation (forme de société du Colorado). tes données ne sont jamais vendues, en vertu d’un engagement juridique contraignant.</string>
+	<key>m6d61636f732e61626f75742e6279736f6c7062632e6d61726b</key>
+	<string>par sol pbc</string>
+	<key>m6d61636f732e61626f75742e636f70696564</key>
+	<string>copié</string>
+	<key>m6d61636f732e61626f75742e736f6c73746f6e65</key>
+	<string>solstone</string>
+	<key>m6d61636f732e61626f75742e736f6c73746f6e65617070</key>
+	<string>solstone.app</string>
+	<key>m6d61636f732e61626f75742e736f75726365636f64656f6e676974687562</key>
+	<string>code source sur github</string>
+	<key>m6d61636f732e61626f757470726573656e746174696f6e2e6a6f75726e616c76657273696f6e756e6b6e6f776e</key>
+	<string>version du journal inconnue</string>
+	<key>m6d61636f732e6163636573736962696c6974792e7072697661746577696e646f77736b657074</key>
+	<string>les fenêtres privées de Safari, Chrome, Edge et Brave sont exclues de ton journal</string>
+	<key>m6d61636f732e6163636573736962696c6974792e7072697661746577696e646f77736e6f74776f726b696e67</key>
+	<string>la vérification dans Safari, Chrome, Edge et Brave ne fonctionne pas. leurs fenêtres privées parviennent donc à ton journal</string>
+	<key>m6d61636f732e6163636573736962696c6974792e72656d6f76656974656d</key>
+	<string>retirer ⁨%1$@⁩</string>
+	<key>m6d61636f732e6164646d6f72652e696d706f72742e62726f777365616c6c</key>
+	<string>parcourir tous les outils d’importation dans ton journal</string>
+	<key>m6d61636f732e6164646d6f72652e696d706f72742e62726f777365616c6c2e737562</key>
+	<string>journaux intimes, notes, conversations IA, blogs, entraînements et corps, calendrier et audio</string>
+	<key>m6d61636f732e6164646d6f72652e696d706f72742e66616c6c6261636b</key>
+	<string>ouvre ton journal pour parcourir les outils d’importation guidés d’autres apps.</string>
+	<key>m6d61636f732e6164646d6f72652e696d706f72742e66696c652e737562</key>
+	<string>PDF, audio, images, notes ou exports d’apps</string>
+	<key>m6d61636f732e6164646d6f72652e696d706f72742e66696c652e7469746c65</key>
+	<string>importer un fichier depuis ce mac</string>
+	<key>m6d61636f732e6164646d6f72652e696d706f72742e696e636c75646573</key>
+	<string>inclut ⁨%1$@⁩</string>
+	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e66616c6c6261636b</key>
+	<string>gère les e-mails et autres synchronisations directement dans ton journal.</string>
+	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e6c6f6164696e67</key>
+	<string>chargement des sources du journal…</string>
+	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e6e6f747265616479</key>
+	<string>termine la connexion de ce mac dans ton journal pour ajouter des synchronisations du journal.</string>
+	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e6f70656e736f7572636573</key>
+	<string>ouvrir les sources dans ton journal</string>
+	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e756e706169726564</key>
+	<string>connecte un journal pour ajouter les e-mails et autres synchronisations du journal.</string>
+	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e617564696f</key>
+	<string>son de ton microphone</string>
+	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e62726f7773657273</key>
+	<string>pages que tu visites sur les sites que tu autorises</string>
+	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e666f6c64657273</key>
+	<string>documents, notes, transcriptions et images de dossiers choisis</string>
+	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e6f6273696469616e</key>
+	<string>notes Markdown d’un coffre sur ce mac</string>
+	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e</key>
+	<string>contenu de ton écran, son de l’ordinateur et activité</string>
+	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e73686f7473</key>
+	<string>captures d’écran enregistrées sur ce mac</string>
+	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e7465726d696e616c</key>
+	<string>tes sessions tmux</string>
+	<key>m6d61636f732e6164646d6f72652e6f70656e73696e6a6f75726e616c</key>
+	<string>s’ouvre dans ton journal</string>
+	<key>m6d61636f732e6164646d6f72652e6f746865722e757365646f6e</key>
+	<string>utilisée sur ⁨%1$@⁩</string>
+	<key>m6d61636f732e6164646d6f72652e7365617263682e61313179</key>
+	<string>rechercher des sources, apps ou formats</string>
+	<key>m6d61636f732e6164646d6f72652e7365617263682e636c656172</key>
+	<string>effacer la recherche</string>
+	<key>m6d61636f732e6164646d6f72652e7365617263682e656d707479</key>
+	<string>aucune source correspondante</string>
+	<key>m6d61636f732e6164646d6f72652e7365617263682e656d70747964657461696c</key>
+	<string>essaie un autre nom d’app ou format.</string>
+	<key>m6d61636f732e6164646d6f72652e7365617263682e706c616365686f6c646572</key>
+	<string>rechercher des sources, apps ou formats</string>
+	<key>m6d61636f732e6164646d6f72652e73656374696f6e2e696d706f7274</key>
+	<string>importer depuis une autre app</string>
+	<key>m6d61636f732e6164646d6f72652e73656374696f6e2e6a6f75726e616c</key>
+	<string>connecter à ton journal</string>
+	<key>m6d61636f732e6164646d6f72652e73656374696f6e2e6f7468657264657669636573</key>
+	<string>disponible sur tes autres appareils</string>
+	<key>m6d61636f732e6164646d6f72652e73656374696f6e2e746869736d6163</key>
+	<string>sur ce mac</string>
+	<key>m6d61636f732e6164646d6f72652e7365747570</key>
+	<string>configurer</string>
+	<key>m6d61636f732e6170702e616c6c676f6f646f6e73796e636564746f</key>
+	<string>tout va bien · actif, synchronisé avec ⁨%1$@⁩</string>
+	<key>m6d61636f732e6170702e63616e747265616368796f75726a6f75726e616c72696768746e6f77</key>
+	<string>impossible de joindre ton journal pour l’instant</string>
+	<key>m6d61636f732e6170702e63616e7473796e636f766572746865696e7465726e6574796574</key>
+	<string>synchronisation par internet encore impossible</string>
+	<key>m6d61636f732e6170702e6361746368696e6775706f667365676d656e7473</key>
+	<string>rattrapage · ⁨%1$@⁩ segments sur ⁨%2$@⁩</string>
+	<key>m6d61636f732e6170702e6361746368696e6775707265747279696e67616e75706c6f6164</key>
+	<string>rattrapage · nouvel essai d’envoi</string>
+	<key>m6d61636f732e6170702e6361746368696e67757073656e64696e677468656c6174657374</key>
+	<string>rattrapage · envoi du dernier</string>
+	<key>m6d61636f732e6170702e636f6e6e656374696f6e756e617661696c61626c65</key>
+	<string>connexion indisponible</string>
+	<key>m6d61636f732e6170702e636f756c646e7461646474686973746f796f75726a6f75726e616c</key>
+	<string>impossible d’ajouter ceci à ton journal</string>
+	<key>m6d61636f732e6170702e636f756c646e747365747570</key>
+	<string>⁨%1$@⁩ : configuration impossible (⁨%2$@⁩)</string>
+	<key>m6d61636f732e6170702e636f756c646e74756e6465727374616e64796f75726a6f75726e616c</key>
+	<string>impossible de comprendre la réponse de ton journal</string>
+	<key>m6d61636f732e6170702e6461676f</key>
+	<string>il y a ⁨%1$@⁩ j</string>
+	<key>m6d61636f732e6170702e66696e69736873657474696e677570696e7468656a6f75726e616c617070</key>
+	<string>termine la configuration dans l’app journal. ton journal apparaîtra ici quand il sera prêt</string>
+	<key>m6d61636f732e6170702e66697273746c617374726570656174</key>
+	<string>⁨%1$@⁩ · début ⁨%2$@⁩ · fin ⁨%3$@⁩ · répétition ⁨%4$@⁩</string>
+	<key>m6d61636f732e6170702e6861676f</key>
+	<string>il y a ⁨%1$@⁩ h</string>
+	<key>m6d61636f732e6170702e696e76616c69646a6f75726e616c61646472657373</key>
+	<string>adresse du journal invalide</string>
+	<key>m6d61636f732e6170702e6a6f75726e616c6170706275696c646973746f6f6f6c64666f72</key>
+	<string>l’app journal est trop ancienne pour trouver un journal sur le disque</string>
+	<key>m6d61636f732e6170702e6a6f75726e616c636f6e6e656374696f6e6572726f72</key>
+	<string>erreur de connexion au journal</string>
+	<key>m6d61636f732e6170702e6a6f75726e616c6865616c7468796f6e746869736d6163</key>
+	<string>le journal fonctionne sur ce mac</string>
+	<key>m6d61636f732e6170702e6d61676f</key>
+	<string>il y a ⁨%1$@⁩ min</string>
+	<key>m6d61636f732e6170702e6d696e61676f2e6e6174697665</key>
+	<string>il y a ⁨%1$@⁩ min</string>
+	<key>m6d61636f732e6170702e6e6f6163717569726572617661696c61626c65</key>
+	<string>acquisition indisponible</string>
+	<key>m6d61636f732e6170702e6e6f7468696e67746f616464796574</key>
+	<string>rien à ajouter pour l’instant</string>
+	<key>m6d61636f732e6170702e6f70656e6a6f75726e616c73657474696e6773</key>
+	<string>ouvrir les paramètres du journal</string>
+	<key>m6d61636f732e6170702e6f70656e796f75726a6f75726e616c70616e656c746f636f6e6e65637474686973</key>
+	<string>ouvre le panneau de ton journal pour reconnecter ce mac</string>
+	<key>m6d61636f732e6170702e706167657368756d616e</key>
+	<string>solstone en pause</string>
+	<key>m6d61636f732e6170702e7061697265646275747468656c6f63616c636f6e6e656374696f6e636f756c646e74</key>
+	<string>association réussie, mais la connexion locale n’a pas pu démarrer</string>
+	<key>m6d61636f732e6170702e706169726564627574746869736d6163636f756c646e7472656164</key>
+	<string>association réussie, mais ce mac n’a pas pu la lire</string>
+	<key>m6d61636f732e6170702e70616972696e676c696e6b69736d616c666f726d6564</key>
+	<string>lien d’association mal formé</string>
+	<key>m6d61636f732e6170702e70616972696e677761737265766f6b656470616972616761696e746f7265636f6e6e656374</key>
+	<string>l’association a été révoquée. associe à nouveau pour te reconnecter.</string>
+	<key>m6d61636f732e6170702e7265616479</key>
+	<string>⁨%1$@⁩ : prêt</string>
+	<key>m6d61636f732e6170702e72656c696e6b696e6a6f75726e616c73657474696e6773746f726573756d65</key>
+	<string>refais l’association dans les paramètres du journal pour reprendre la synchronisation.</string>
+	<key>m6d61636f732e6170702e726570616972656461746c61756e6368</key>
+	<string>⁨%1$@⁩ : réparé au lancement</string>
+	<key>m6d61636f732e6170702e7365676d656e74736f6e746869736d6163</key>
+	<string>segments sur ce mac</string>
+	<key>m6d61636f732e6170702e73657474696e6773</key>
+	<string>paramètres… · ⁨%1$@⁩</string>
+	<key>m6d61636f732e6170702e73657474696e67736368616e6765647374617274696e676f766572</key>
+	<string>paramètres modifiés, reprise depuis le début</string>
+	<key>m6d61636f732e6170702e73657474696e67736c61737464656c69766572796e6f746c696e6b6564</key>
+	<string>ton journal n’est pas associé</string>
+	<key>m6d61636f732e6170702e7365747570636f6e6e656374696e67746f796f75726a6f75726e616c</key>
+	<string>connexion à ton journal en cours…</string>
+	<key>m6d61636f732e6170702e736574757076616c7565</key>
+	<string>⁨%1$@⁩ prêts</string>
+	<key>m6d61636f732e6170702e736f6c73746f6e656973706175736564</key>
+	<string>solstone est en pause</string>
+	<key>m6d61636f732e6170702e736f6c73746f6e656a6f75726e616c6c696e6b6e65656473617474656e74696f6e</key>
+	<string>solstone · lien au journal à vérifier</string>
+	<key>m6d61636f732e6170702e73796e63636865636b636f6d706c657465</key>
+	<string>vérification terminée</string>
+	<key>m6d61636f732e6170702e73796e636861736e74636865636b6564796574</key>
+	<string>pas encore vérifiée</string>
+	<key>m6d61636f732e6170702e73796e63696e67746f796f75726a6f75726e616c</key>
+	<string>synchronisation avec ton journal en cours</string>
+	<key>m6d61636f732e6170702e73796e63696e67746f796f75726a6f75726e616c32</key>
+	<string>synchronisation vers ton journal en cours…</string>
+	<key>m6d61636f732e6170702e73796e63706175736564</key>
+	<string>synchronisation en pause</string>
+	<key>m6d61636f732e6170702e7468697370616972696e676c696e6b636f6e7461696e73616e6164647265737374686174</key>
+	<string>ce lien d’association contient une adresse inutilisable pour une association directe. récupère un nouveau lien dans ton journal et réessaie.</string>
+	<key>m6d61636f732e6170702e77616974696e67666f7261636f6e6e656374696f6e</key>
+	<string>en attente de connexion</string>
+	<key>m6d61636f732e6170702e77616974696e67666f72616469726563746e6574776f726b726f7574656f72</key>
+	<string>en attente d’une route réseau directe ou d’une connexion par relais</string>
+	<key>m6d61636f732e6170702e77616974696e67746f7265747279</key>
+	<string>en attente d’un nouvel essai</string>
+	<key>m6d61636f732e6170702e796f75726a6f75726e616c636f756c646e7472656164</key>
+	<string>ton journal n’a pas pu lire ⁨%1$@⁩</string>
+	<key>m6d61636f732e6170702e796f75726a6f75726e616c69736e7474616b696e6774686973696e</key>
+	<string>ton journal ne reçoit pas cet élément</string>
+	<key>m6d61636f732e6170702e796f75726a6f75726e616c6e65656473616e65776c696e6b</key>
+	<string>ton journal a besoin d’un nouveau lien</string>
+	<key>m6d61636f732e6170702e796f75726a6f75726e616c726566757365647468697373796e63</key>
+	<string>ton journal a refusé cette synchronisation.</string>
+	<key>m6d61636f732e617070706c6163656d656e747265706169722e696e7374616c6c616e6472656f70656e</key>
+	<string>installer et rouvrir</string>
+	<key>m6d61636f732e617070706c6163656d656e747265706169722e696e7374616c6c736f6c73746f6e65696e6170706c69636174696f6e73</key>
+	<string>installer solstone dans Applications</string>
+	<key>m6d61636f732e617070706c6163656d656e747265706169722e6d6f7665736f6c73746f6e65617070746f6170706c69636174696f6e73696e66696e6465727468656e6f70656e</key>
+	<string>dans le Finder, déplace solstone.app dans Applications, puis ouvre-la depuis ce dossier.</string>
+	<key>m6d61636f732e617070706c6163656d656e747265706169722e6f70656e6170706c69636174696f6e73</key>
+	<string>ouvrir Applications</string>
+	<key>m6d61636f732e617070706c6163656d656e747265706169722e736f6c73746f6e65636f756c646e746d6f7665697473656c66</key>
+	<string>solstone n’a pas pu se déplacer</string>
+	<key>m6d61636f732e617070706c6163656d656e747265706169722e736f6c73746f6e65697372756e6e696e6766726f6d616c6f636174696f6e69746d696768746e6f7466696e6461</key>
+	<string>solstone s’exécute depuis un emplacement qu’elle pourrait ne pas retrouver au prochain lancement. macOS risque alors d’oublier l’autorisation d’enregistrer l’écran. installe solstone dans Applications, un emplacement fiable, et elle se rouvrira.</string>
+	<key>m6d61636f732e62726f777365722e68656c64</key>
+	<string>retenu</string>
+	<key>m6d61636f732e62726f777365722e796573746572646179</key>
+	<string>hier</string>
+	<key>m6d61636f732e636170747572652e616c6c646973706c617973</key>
+	<string>tous les écrans sont déconnectés</string>
+	<key>m6d61636f732e636170747572652e617564696f6f7574707574</key>
+	<string>Impossible de créer la sortie audio</string>
+	<key>m6d61636f732e636170747572652e6469726563746f7279</key>
+	<string>Échec de la création du dossier du segment : ⁨%1$@⁩</string>
+	<key>m6d61636f732e636170747572652e66696c746572</key>
+	<string>SCContentFilter manquant pour l’écran ⁨%1$@⁩</string>
+	<key>m6d61636f732e636170747572652e66696e6973686564617564696f</key>
+	<string>ce segment ne reçoit plus de son.</string>
+	<key>m6d61636f732e636170747572652e6e65777365676d656e74</key>
+	<string>Impossible de démarrer un nouveau segment : ⁨%1$@⁩</string>
+	<key>m6d61636f732e636170747572652e6e6f646973706c617973</key>
+	<string>Aucun écran disponible pour la réception</string>
+	<key>m6d61636f732e636170747572652e6e6f74696e697469616c697a6564</key>
+	<string>Le gestionnaire de réception n’est pas initialisé</string>
+	<key>m6d61636f732e636170747572652e726573756d65</key>
+	<string>Impossible de reprendre après ⁨%1$@⁩ : ⁨%2$@⁩</string>
+	<key>m6d61636f732e636170747572652e726573756d657061757365646561646c696e65</key>
+	<string>fin de la pause</string>
+	<key>m6d61636f732e636170747572652e726573756d6570726f746563746564766964656f636c6561726564</key>
+	<string>fin de la vidéo protégée</string>
+	<key>m6d61636f732e636170747572652e726573756d657265636f76657279</key>
+	<string>récupération</string>
+	<key>m6d61636f732e636170747572652e726573756d65756e6c6f636b</key>
+	<string>déverrouillage</string>
+	<key>m6d61636f732e636170747572652e726573756d6575736572</key>
+	<string>action manuelle</string>
+	<key>m6d61636f732e636170747572652e726573756d6577616b65</key>
+	<string>sortie de veille</string>
+	<key>m6d61636f732e636170747572652e726f746174696f6e74696d656f7574</key>
+	<string>Le délai de rotation du segment a expiré</string>
+	<key>m6d61636f732e636170747572652e73637265656e73686f74</key>
+	<string>Impossible de créer le module de capture d’écran pour l’écran ⁨%1$@⁩</string>
+	<key>m6d61636f732e636f6e6e656374696f6e2e73616d656d6163</key>
+	<string>connexion à ton journal sur ce mac</string>
+	<key>m6d61636f732e636f6e6e656374696f6e2e7468726f7567686a6f75726e616c</key>
+	<string>la synchronisation peut se connecter via ton journal</string>
+	<key>m6d61636f732e636f70792e6163636573736962696c69747963617574696f6e</key>
+	<string>impossible de copier les diagnostics</string>
+	<key>m6d61636f732e636f70792e6163636573736962696c6974796578706c616e6174696f6e</key>
+	<string>microphone</string>
+	<key>m6d61636f732e636f70792e616464746f</key>
+	<string>ajouter à ⁨%1$@⁩</string>
+	<key>m6d61636f732e636f70792e617564696f736f757263656d6963726f70686f6e65</key>
+	<string>un microphone</string>
+	<key>m6d61636f732e636f70792e62726f7773657273</key>
+	<string>navigateurs · ⁨%1$@⁩</string>
+	<key>m6d61636f732e636f70792e636f6e6e65637465646e6f776c61737470616765</key>
+	<string>connexion active · dernière page ⁨%1$@⁩</string>
+	<key>m6d61636f732e636f70792e636f6e6e6563746564746f</key>
+	<string>connexion à ⁨%1$@⁩</string>
+	<key>m6d61636f732e636f70792e636f756c646e746f70656e74686573746f726570616765696e</key>
+	<string>impossible d’ouvrir la page de la boutique dans ⁨%1$@⁩.</string>
+	<key>m6d61636f732e636f70792e636f756c646e74726570616972</key>
+	<string>réparation impossible : ⁨%1$@⁩</string>
+	<key>m6d61636f732e636f70792e6372656174656a6f75726e616c6f6e746869736d6163</key>
+	<string>créer un nouveau journal sur ce mac</string>
+	<key>m6d61636f732e636f70792e6465736372697074696f6e70617261677261706831</key>
+	<string>copier les diagnostics</string>
+	<key>m6d61636f732e636f70792e646961676e6f737469637362726f7773657273657475706c6162656c</key>
+	<string>configuration du navigateur</string>
+	<key>m6d61636f732e636f70792e646961676e6f737469637362726f77736572737365656e6c6162656c</key>
+	<string>navigateurs détectés</string>
+	<key>m6d61636f732e636f70792e6572726f72</key>
+	<string>erreur : ⁨%1$@⁩ →</string>
+	<key>m6d61636f732e636f70792e6572726f72696e76616c696461646472657373</key>
+	<string>saisis une adresse de site web, comme bank.com.</string>
+	<key>m6d61636f732e636f70792e6572726f726c696d697472656163686564</key>
+	<string>tu peux exclure jusqu’à 200 sites web.</string>
+	<key>m6d61636f732e636f70792e6572726f726c6f67696e6974656d</key>
+	<string>ton mac n’a pas modifié l’option "démarrer à l’ouverture de session". utilise l’interrupteur pour réessayer.</string>
+	<key>m6d61636f732e636f70792e6572726f7273617665636f6e666967</key>
+	<string>impossible d’enregistrer ce changement. réessaie.</string>
+	<key>m6d61636f732e636f70792e696e707574</key>
+	<string>entrée ⁨%1$@⁩, ⁨%2$@⁩</string>
+	<key>m6d61636f732e636f70792e696e70757432</key>
+	<string>entrée ⁨%1$@⁩</string>
+	<key>m6d61636f732e636f70792e6a6f75726e616c61646472657373657374726965646c6162656c</key>
+	<string>adresses essayées</string>
+	<key>m6d61636f732e636f70792e6a6f75726e616c617070646f776e6c6f6164</key>
+	<string>télécharger l’app journal</string>
+	<key>m6d61636f732e636f70792e6a6f75726e616c636f6e6e65637465647468726f7567686c6162656c</key>
+	<string>connexion via</string>
+	<key>m6d61636f732e636f70792e6a6f75726e616c636f6e6e65637465647468726f75676872656c6179</key>
+	<string>le relais</string>
+	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b636f6e6669726d616374696f6e</key>
+	<string>confirmer la marque de ton journal</string>
+	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b636f6e6669726d73756274657874</key>
+	<string>ton journal affiche cette même marque dans son app réseau. elle doit correspondre exactement.</string>
+	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b68656c64</key>
+	<string>en attente de ta confirmation de la marque de ton journal</string>
+	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b68656c6463617074696f6e</key>
+	<string>rien de ce qui est en attente n’arrive dans ton journal avant ta confirmation.</string>
+	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b6d69736d61746368626f6479</key>
+	<string>activer le microphone</string>
+	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b6d69736d6174636866726573686c696e6b</key>
+	<string>obtenir un nouveau lien</string>
+	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b6d69736d61746368737570706f7274</key>
+	<string>écrire à support@solstone.app</string>
+	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b6d69736d617463687469746c65</key>
+	<string>le microphone reste désactivé jusqu’à ce que tu l’actives. ce que tu actives va dans ton journal.</string>
+	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b756e7665726966696564626f6479</key>
+	<string>impossible d’enregistrer l’avancement de la configuration.</string>
+	<key>m6d61636f732e636f70792e6a6f75726e616c6d6f6465616e6f746865726d616368696e656c6162656c</key>
+	<string>un autre appareil</string>
+	<key>m6d61636f732e636f70792e6a6f75726e616c6d6f6465746869736d61636c6162656c</key>
+	<string>ce mac</string>
+	<key>m6d61636f732e636f70792e6a6f75726e616c77696e646f776572726f72</key>
+	<string>ton journal n’a pas chargé</string>
+	<key>m6d61636f732e636f70792e6c61737470616765</key>
+	<string>dernière page ⁨%1$@⁩</string>
+	<key>m6d61636f732e636f70792e6c6173747365656e</key>
+	<string>dernière activité ⁨%1$@⁩</string>
+	<key>m6d61636f732e636f70792e6c696d697473646973636c6f73757265</key>
+	<string>diagnostics copiés dans le presse-papiers</string>
+	<key>m6d61636f732e636f70792e6c696e6b696e67616761696e74616b65736170616972696e676c696e6b676574</key>
+	<string>il faut un lien d’association pour refaire l’association. récupère-le dans l’app réseau de ton journal et colle-le ci-dessous.</string>
+	<key>m6d61636f732e636f70792e6d656e75626172613131796177616974696e676d61726b636f6e6669726d6174696f6e</key>
+	<string>solstone · confirmer la marque de ton journal</string>
+	<key>m6d61636f732e636f70792e6d656e75626172613131796572726f72</key>
+	<string>solstone · erreur</string>
+	<key>m6d61636f732e636f70792e6d656e75626172613131796a6f75726e616c73657475706e6565646564</key>
+	<string>solstone · journal à configurer</string>
+	<key>m6d61636f732e636f70792e6d656e75626172613131796e65656473617474656e74696f6e</key>
+	<string>solstone · à vérifier</string>
+	<key>m6d61636f732e636f70792e6d656e75626172613131796f6273657276696e67636f6e6e6563746564</key>
+	<string>solstone · activé, connexion établie</string>
+	<key>m6d61636f732e636f70792e6d656e75626172613131796f6273657276696e6773617665646c6f63616c6c79</key>
+	<string>solstone · activé, enregistré en local</string>
+	<key>m6d61636f732e636f70792e6d656e75626172613131796f6273657276696e6773796e63706175736564</key>
+	<string>solstone · activé, synchronisation en pause</string>
+	<key>m6d61636f732e636f70792e6d656e7562617261313179706175736564</key>
+	<string>solstone · en pause</string>
+	<key>m6d61636f732e636f70792e6d656e75626172613131797065726d697373696f6e736e6565646564</key>
+	<string>solstone · autorisations requises</string>
+	<key>m6d61636f732e636f70792e6d656e75626172613131797374617274696e67</key>
+	<string>solstone · démarrage en cours</string>
+	<key>m6d61636f732e636f70792e6d656e756261726131317977616974696e67666f726a6f75726e616c</key>
+	<string>solstone · en attente du journal</string>
+	<key>m6d61636f732e636f70792e6d656e756261726177616974696e676d61726b636f6e6669726d6174696f6e</key>
+	<string>activé · confirmer la marque de ton journal →</string>
+	<key>m6d61636f732e636f70792e6d656e7562617262726f77736572736e6f6e65796574</key>
+	<string>navigateurs · aucun pour l’instant</string>
+	<key>m6d61636f732e636f70792e6d656e7562617262726f7773657273706175736564</key>
+	<string>navigateurs · solstone en pause</string>
+	<key>m6d61636f732e636f70792e6d656e756261726c6f63616c6f6e6c7973657475706a6f75726e616c</key>
+	<string>activé · configurer ton journal →</string>
+	<key>m6d61636f732e636f70792e6d656e756261726e6f736f757263656f70656e73657474696e6773</key>
+	<string>en attente d’une autorisation · ouvrir les autorisations →</string>
+	<key>m6d61636f732e636f70792e6d656e756261726f62736572766174696f6e77656467656f70656e73657474696e6773</key>
+	<string>à vérifier · ouvrir les paramètres →</string>
+	<key>m6d61636f732e636f70792e6d656e756261726f6273657276696e67636f6e6e6563746564</key>
+	<string>activé, connexion établie</string>
+	<key>m6d61636f732e636f70792e6d656e756261726f6273657276696e676f66666c696e6573617665646c6f63616c6c79</key>
+	<string>activé, hors ligne (enregistré en local) →</string>
+	<key>m6d61636f732e636f70792e6d656e75626172736f75726365736f66666f70656e73657474696e6773</key>
+	<string>toutes les sources sont désactivées · ouvrir les sources →</string>
+	<key>m6d61636f732e636f70792e6d656e75626172736f75726365736f66666f70656e73657474696e677332</key>
+	<string>les deux sources sont désactivées · ouvrir les sources →</string>
+	<key>m6d61636f732e636f70792e6d656e7562617273796e63706175736564</key>
+	<string>activé, synchronisation en pause</string>
+	<key>m6d61636f732e636f70792e6d6963726f70686f6e65616c7761797363616c6c6d6f6465</key>
+	<string>réglé sur toujours, ce casque reste en appel, donc ce que tu entends par lui sonne comme un appel.</string>
+	<key>m6d61636f732e636f70792e6d6963726f70686f6e65696e707574736368616e676564</key>
+	<string>les entrées de cette interface ont changé. choisis une entrée pour ton journal.</string>
+	<key>m6d61636f732e636f70792e6d6963726f70686f6e656c61796f7574756e617661696c61626c65</key>
+	<string>impossible de lire les entrées de cette interface.</string>
+	<key>m6d61636f732e636f70792e6d6963726f70686f6e656d6f646568656c70</key>
+	<string>le son d’un casque bluetooth baisse en qualité tant que son micro est ouvert. par défaut, il ne va dans ton journal que pendant qu’une autre app, comme une app d’appel, l’utilise déjà.</string>
+	<key>m6d61636f732e636f70792e6d6963726f70686f6e656d6f64657768656e696e757365</key>
+	<string>quand une autre app l’utilise</string>
+	<key>m6d61636f732e636f70792e6d6963726f70686f6e656e6565647363686f696365</key>
+	<string>cette interface a plus de deux entrées. choisis-en une pour ton journal.</string>
+	<key>m6d61636f732e636f70792e6d6963726f70686f6e6573656d7074796163636573736465736372697074696f6e</key>
+	<string>vérifie l’accès au micro dans les autorisations.</string>
+	<key>m6d61636f732e636f70792e6d6963726f70686f6e6573656d707479636f6e6e6563746465736372697074696f6e</key>
+	<string>connecte un micro. pour le bluetooth, vérifie la connexion dans Réglages Système.</string>
+	<key>m6d61636f732e636f70792e6d6963726f70686f6e6573656d7074796f70656e7065726d697373696f6e73</key>
+	<string>ouvrir les autorisations</string>
+	<key>m6d61636f732e636f70792e6d6963726f70686f6e6573656d7074796f70656e736f756e64</key>
+	<string>ouvrir les réglages du son</string>
+	<key>m6d61636f732e636f70792e6d6963726f70686f6e6573656d7074797469746c65</key>
+	<string>aucun micro disponible</string>
+	<key>m6d61636f732e636f70792e6d6963726f70686f6e65736c69737463617074696f6e</key>
+	<string>le son de chaque micro activé va dans ton journal.</string>
+	<key>m6d61636f732e636f70792e6f6e</key>
+	<string>activé · ⁨%1$@⁩</string>
+	<key>m6d61636f732e636f70792e70616972696e67646973636f6e6e656374636f6e6669726d</key>
+	<string>déconnecter ce mac de ton journal ? ton journal garde tout. tu peux refaire l’association à tout moment.</string>
+	<key>m6d61636f732e636f70792e70616972696e676e6f74656e7469746c65647265636f76657279</key>
+	<string>ton journal est associé. sans abonnement payant, il ne peut pas se synchroniser par internet. tu peux toujours le joindre directement, sans abonnement, quand il est joignable.</string>
+	<key>m6d61636f732e636f70792e70616972696e67736176656661696c6564</key>
+	<string>l’association a réussi, mais ce mac n’a pas pu l’enregistrer. réessaie.</string>
+	<key>m6d61636f732e636f70792e7065726d697373696f6e736f70656e616374696f6e</key>
+	<string>ouvrir les autorisations →</string>
+	<key>m6d61636f732e636f70792e70726f66696c65732e6e6174697665</key>
+	<string>⁨%1$@⁩ · ⁨%2$@⁩ profils</string>
+	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b616c72656164796c696e6b6564</key>
+	<string>déjà associé à ton journal sur ce mac.</string>
+	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b63726564656e7469616c73756e617661696c61626c65</key>
+	<string>ce mac n’a pas pu lire la connexion enregistrée. l’association est donc encore impossible. réessaie ou redémarre solstone.</string>
+	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b6f746865726a6f75726e616c</key>
+	<string>ce mac est déjà associé à un journal sur un autre appareil.</string>
+	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b72656675736564</key>
+	<string>ton journal sur ce mac n’a pas accepté la demande d’association. réessaie ou colle ci-dessous un lien d’association de l’app réseau de ton journal.</string>
+	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b756e6578706563746564</key>
+	<string>ton journal sur ce mac a renvoyé quelque chose que l’app solstone n’a pas pu utiliser. réessaie ou colle ci-dessous un lien d’association de l’app réseau de ton journal.</string>
+	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b756e66696e6973686564</key>
+	<string>l’association ne s’est pas terminée. réessaie.</string>
+	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b756e726561636861626c65</key>
+	<string>impossible d’accéder à ton journal sur ce mac. vérifie que l’app journal est ouverte, puis réessaie.</string>
+	<key>m6d61636f732e636f70792e73637265656e696e74616b65636f756c646e6f747374617274</key>
+	<string>un écran n’a pas pu démarrer. ouvre les paramètres.</string>
+	<key>m6d61636f732e636f70792e73637265656e696e74616b6573746f70706564</key>
+	<string>un écran ne parvient pas. ouvre les paramètres.</string>
+	<key>m6d61636f732e636f70792e73657474696e6773617474656e74696f6e6a6f75726e616c</key>
+	<string>journal à configurer</string>
+	<key>m6d61636f732e636f70792e73657474696e6773617474656e74696f6e7065726d697373696f6e73</key>
+	<string>autorisations requises</string>
+	<key>m6d61636f732e636f70792e73657474696e6773617474656e74696f6e7072697661746577696e646f7773</key>
+	<string>impossible de vérifier les fenêtres privées dans Safari, Chrome, Edge et Brave</string>
+	<key>m6d61636f732e636f70792e73657474696e6773617474656e74696f6e757064617465617661696c61626c65</key>
+	<string>mise à jour disponible</string>
+	<key>m6d61636f732e636f70792e73657474696e6773617474656e74696f6e757064617465636865636b6661696c6564</key>
+	<string>échec de la vérification des mises à jour</string>
+	<key>m6d61636f732e636f70792e73657474696e6773646961676e6f737469637361707076657273696f6e</key>
+	<string>version de l’app</string>
+	<key>m6d61636f732e636f70792e73657474696e6773646961676e6f7374696373636865636b65646174</key>
+	<string>vérifié à</string>
+	<key>m6d61636f732e636f70792e73657474696e6773646961676e6f737469637368696465</key>
+	<string>masquer les diagnostics</string>
+	<key>m6d61636f732e636f70792e73657474696e6773646961676e6f7374696373696e67657374726561736f6e</key>
+	<string>réception par le journal</string>
+	<key>m6d61636f732e636f70792e73657474696e6773646961676e6f7374696373696e67657374726f757465</key>
+	<string>adresse de réception par le journal</string>
+	<key>m6d61636f732e636f70792e73657474696e6773646961676e6f7374696373696e74726f</key>
+	<string>un bref résumé pour le dépannage.</string>
+	<key>m6d61636f732e636f70792e73657474696e6773646961676e6f73746963736a6f75726e616c6c696e6b</key>
+	<string>lien au journal</string>
+	<key>m6d61636f732e636f70792e73657474696e6773646961676e6f73746963736c6173746a6f75726e616c636f6e6e656374696f6e</key>
+	<string>dernière connexion au journal</string>
+	<key>m6d61636f732e636f70792e73657474696e6773646961676e6f73746963736e6f636f6e6e656374696f6e</key>
+	<string>aucune connexion pour l’instant</string>
+	<key>m6d61636f732e636f70792e73657474696e6773646961676e6f73746963736e6f6c696e6b7265667573616c73</key>
+	<string>aucun refus ni arrêt prématuré</string>
+	<key>m6d61636f732e636f70792e73657474696e6773646961676e6f73746963736e6f726563656e74636f646573</key>
+	<string>aucun code d’état récent</string>
+	<key>m6d61636f732e636f70792e73657474696e6773646961676e6f7374696373726563656e747374617465636f646573</key>
+	<string>codes d’état récents</string>
+	<key>m6d61636f732e636f70792e73657474696e6773646961676e6f737469637373686f77</key>
+	<string>afficher les diagnostics</string>
+	<key>m6d61636f732e636f70792e73657474696e67736c61737464656c69766572796c6162656c</key>
+	<string>dernier ajout à ton journal</string>
+	<key>m6d61636f732e636f70792e73657474696e67736c61737464656c69766572796e65766572</key>
+	<string>aucun ajout pour l’instant</string>
+	<key>m6d61636f732e636f70792e73657474696e67736c6f63616c6a6f75726e616c666f756e646578697374696e67</key>
+	<string>un journal trouvé sur ce mac</string>
+	<key>m6d61636f732e636f70792e73657474696e67736c6f63616c6a6f75726e616c696e7374616c6c6578697374696e67</key>
+	<string>installe l’app journal pour le remettre en ligne</string>
+	<key>m6d61636f732e636f70792e73657474696e67736c6f63616c6a6f75726e616c6f70656e6578697374696e67</key>
+	<string>ouvre l’app journal pour le remettre en ligne</string>
+	<key>m6d61636f732e636f70792e73657474696e67736c6f676578706f7274616374696f6e</key>
+	<string>afficher les logs récents</string>
+	<key>m6d61636f732e636f70792e73657474696e67736c6f676578706f7274656d707479</key>
+	<string>aucun log dans les dernières 24 heures</string>
+	<key>m6d61636f732e636f70792e73657474696e67736c6f676578706f72746661696c6564</key>
+	<string>impossible de lire les logs récents</string>
+	<key>m6d61636f732e636f70792e73657474696e67736c6f676578706f7274696e74726f</key>
+	<string>lis jusqu’aux 24 dernières heures de logs de solstone sur ce mac. enregistre une copie si tu en veux une.</string>
+	<key>m6d61636f732e636f70792e73657474696e67736c6f676578706f72747061727469616c</key>
+	<string>certains logs n’ont pas pu être lus</string>
+	<key>m6d61636f732e636f70792e73657474696e67736c6f676578706f727470726576696577737562736574</key>
+	<string>affichage des %%d entrées les plus récentes sur %%d. enregistrer écrit toutes les entrées.</string>
+	<key>m6d61636f732e636f70792e73657474696e67736c6f676578706f7274776f726b696e67</key>
+	<string>lecture des logs récents en cours…</string>
+	<key>m6d61636f732e636f70792e73657474696e67736c6f676578706f727477726974656661696c6564</key>
+	<string>impossible d’enregistrer la copie</string>
+	<key>m6d61636f732e636f70792e73657474696e67736e657874636865636b737461747573</key>
+	<string>étape suivante : vérifier l’état →</string>
+	<key>m6d61636f732e636f70792e73657474696e67736e657874636f6e6e6563746a6f75726e616c</key>
+	<string>étape suivante : connecter ton journal →</string>
+	<key>m6d61636f732e636f70792e73657474696e67736e6578746772616e747065726d697373696f6e73</key>
+	<string>étape suivante : accorder les autorisations →</string>
+	<key>m6d61636f732e636f70792e73657474696e67736f62736572766174696f6e617474656e74696f6e</key>
+	<string>à vérifier</string>
+	<key>m6d61636f732e636f70792e73657474696e67736f62736572766174696f6e6572726f72</key>
+	<string>quelque chose est cassé</string>
+	<key>m6d61636f732e636f70792e73657474696e67736f62736572766174696f6e6e6f6a6f75726e616c</key>
+	<string>activé · aucun journal</string>
+	<key>m6d61636f732e636f70792e73657474696e67736f62736572766174696f6e6e6f747265616368696e67</key>
+	<string>activé · n’atteint pas ton journal</string>
+	<key>m6d61636f732e636f70792e73657474696e67736f62736572766174696f6e6f6273657276696e67</key>
+	<string>activé · joint ton journal</string>
+	<key>m6d61636f732e636f70792e73657474696e67736f62736572766174696f6e70726f746563746564766964656f</key>
+	<string>en pause pour une vidéo protégée</string>
+	<key>m6d61636f732e636f70792e73657474696e67736f62736572766174696f6e73617665646c6f63616c6c79</key>
+	<string>activé · enregistré sur ce mac, ne joint pas ton journal pour l’instant</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e73636865636b737461747573</key>
+	<string>vérifier l’état →</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e73656e61626c656d6963726f70686f6e65</key>
+	<string>activer le microphone</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e73656e61626c6573637265656e7265636f7264696e67</key>
+	<string>activer l’enregistrement de l’écran →</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736c6976656e6f7472756e6e696e67</key>
+	<string>autorisation accordée, désactivé pour l’instant</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736c6976656f666668696e74</key>
+	<string>désactivé dans les sources.</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736c6976656f6e68696e74</key>
+	<string>tu peux tout mettre en pause à tout moment.</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736c697665706175736564616374697669747968696e74</key>
+	<string>tant que cette app est en pause, seule l’activité entre dans ton journal.</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736c69766570617573656468696e74</key>
+	<string>rien de nouveau ne passe de cette app à ton journal pendant la pause.</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736d696364656e696564</key>
+	<string>l’accès au microphone est désactivé. si tu as manqué ou refusé la demande, active solstone dans Réglages Système.</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736d696372657374726963746564</key>
+	<string>micro restreint par ce mac.</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736d6963726f70686f6e6562726561646372756d62</key>
+	<string>Réglages Système › Confidentialité et sécurité › Microphone</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736f70656e73797374656d73657474696e6773</key>
+	<string>ouvrir Réglages Système →</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e6578706c61696e6572</key>
+	<string>accorde cette autorisation pour que ce que tu partages puisse aller dans ton journal.</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e7265636f7264696e6762726561646372756d62</key>
+	<string>Réglages Système › Confidentialité et sécurité › Enregistrement de l’écran et des sons du système</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e7265636f7264696e67726573657468696e74</key>
+	<string>si solstone est déjà dans Applications mais n’apparaît pas dans Enregistrement de l’écran et des sons du système, retire toute ancienne entrée solstone et réessaie d’activer l’enregistrement de l’écran.</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e72656f70656e</key>
+	<string>tu l’as déjà activé ? rouvre solstone</string>
+	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e7373637265656e77616974696e67</key>
+	<string>en attente que tu actives solstone dans Réglages Système…</string>
+	<key>m6d61636f732e636f70792e73657474696e67737072657265717065726d697373696f6e73</key>
+	<string>tu devras aussi accorder les autorisations →</string>
+	<key>m6d61636f732e636f70792e73657474696e6773736574757067726f75707469746c65</key>
+	<string>vérifier ma configuration</string>
+	<key>m6d61636f732e636f70792e73657474696e677373657475706a6f75726e616c617070616374696f6e</key>
+	<string>ouvrir les paramètres du journal →</string>
+	<key>m6d61636f732e636f70792e73657474696e677373657475706a6f75726e616c6170706c6162656c</key>
+	<string>app journal</string>
+	<key>m6d61636f732e636f70792e73657474696e677373657475706a6f75726e616c6170706e65656473617474656e74696f6e</key>
+	<string>non installée</string>
+	<key>m6d61636f732e636f70792e73657474696e677373657475706a6f75726e616c6c696e6b616374696f6e</key>
+	<string>connecter ton journal →</string>
+	<key>m6d61636f732e636f70792e73657474696e677373657475706a6f75726e616c6c696e6b6e65656473617474656e74696f6e</key>
+	<string>non associé</string>
+	<key>m6d61636f732e636f70792e73657474696e6773736574757073637265656e7265636f7264696e67616374696f6e</key>
+	<string>autoriser l’accès →</string>
+	<key>m6d61636f732e636f70792e73657474696e6773736574757073637265656e7265636f7264696e676c6162656c</key>
+	<string>enregistrement de l’écran</string>
+	<key>m6d61636f732e636f70792e73657474696e67737365747570736861726564636f756c646e6f74636865636b</key>
+	<string>impossible de vérifier</string>
+	<key>m6d61636f732e636f70792e73657474696e677373657475707368617265646e6f746772616e746564</key>
+	<string>non accordée</string>
+	<key>m6d61636f732e636f70792e73657474696e677373657475707368617265646e6f747265717569726564</key>
+	<string>non requis sur ce mac</string>
+	<key>m6d61636f732e636f70792e73657474696e67737365747570736f6c617070616374696f6e</key>
+	<string>ouvrir Applications →</string>
+	<key>m6d61636f732e636f70792e73657474696e67737365747570736f6c6170706c6162656c</key>
+	<string>app solstone</string>
+	<key>m6d61636f732e636f70792e73657474696e67737365747570736f6c6170706e65656473617474656e74696f6e</key>
+	<string>à déplacer</string>
+	<key>m6d61636f732e636f70792e73657474696e67737365747570736f6c6170707265616479</key>
+	<string>dans Applications</string>
+	<key>m6d61636f732e636f70792e73657474696e67737365747570766572646963747265616479</key>
+	<string>ta configuration est prête</string>
+	<key>m6d61636f732e636f70792e73657474696e6773736574757076657264696374756e617661696c61626c65</key>
+	<string>certaines vérifications de la configuration sont indisponibles</string>
+	<key>m6d61636f732e636f70792e73657474696e6773747279616761696e696e666c69676874</key>
+	<string>nouvel essai en cours…</string>
+	<key>m6d61636f732e636f70792e736574757061636b6e6f776c656467656d656e746661696c6564</key>
+	<string>ton journal n’a pas reçu la réponse. réessaie.</string>
+	<key>m6d61636f732e636f70792e7365747570636f6e6e65637465646578706c616e6174696f6e</key>
+	<string>l’app solstone sur ce mac est connectée à ton journal. ce que tu actives va dans ton journal.</string>
+	<key>m6d61636f732e636f70792e7365747570636f6e6e6563746a6f75726e616c63686f696365</key>
+	<string>vers un journal que tu as déjà</string>
+	<key>m6d61636f732e636f70792e7365747570636f6e6e656374746f796f75726a6f75726e616c</key>
+	<string>se connecter à ton journal</string>
+	<key>m6d61636f732e636f70792e7365747570636f756c646e7466696e697368</key>
+	<string>impossible de terminer la configuration. réessaie.</string>
+	<key>m6d61636f732e636f70792e7365747570636f756c646e74696e7374616c6c6a6f75726e616c617070</key>
+	<string>impossible d’installer l’app journal dans Applications. télécharge-la, glisse-la dans Applications et saisis le nom et le mot de passe d’un administrateur quand ton mac te le demande. puis réessaie.</string>
+	<key>m6d61636f732e636f70792e7365747570636f756c646e747265616368796f75726a6f75726e616c</key>
+	<string>impossible de joindre ton journal. réessaie.</string>
+	<key>m6d61636f732e636f70792e7365747570636f756c646e747665726966796d61726b</key>
+	<string>impossible de vérifier la marque de ton journal. réessaie.</string>
+	<key>m6d61636f732e636f70792e73657475706372656174656a6f75726e616c63686f696365</key>
+	<string>créer ton journal sur ce mac</string>
+	<key>m6d61636f732e636f70792e73657475706a6f75726e616c63617264626f6479</key>
+	<string>tout ce que reçoit l’app solstone va dans ton journal. ton journal réside sur l’ordinateur de ton choix.</string>
+	<key>m6d61636f732e636f70792e73657475706a6f75726e616c7374696c6c6265696e677365747570</key>
+	<string>la configuration de ton journal est encore en cours.</string>
+	<key>m6d61636f732e636f70792e73657475706d6963726f70686f6e657374617475736f6666</key>
+	<string>microphone désactivé</string>
+	<key>m6d61636f732e636f70792e73657475706d6963726f70686f6e657374617475736f6e</key>
+	<string>microphone activé</string>
+	<key>m6d61636f732e636f70792e73657475706d6963726f70686f6e65737461747573706175736564</key>
+	<string>microphone en pause</string>
+	<key>m6d61636f732e636f70792e73657475706f70656e696e67796f75726a6f75726e616c</key>
+	<string>ouverture de ton journal en cours…</string>
+	<key>m6d61636f732e636f70792e73657475706f70656e7468656a6f75726e616c617070746f636f6e74696e7565</key>
+	<string>ouvre l’app journal pour continuer.</string>
+	<key>m6d61636f732e636f70792e736574757073637265656e616e64636f6d7075746572736f756e64</key>
+	<string>écran et son de l’ordinateur</string>
+	<key>m6d61636f732e636f70792e736574757073637265656e6578706c61696e6572</key>
+	<string>ton écran et le son de ton ordinateur vont dans ton journal, avec les apps que tu utilises et les titres de leurs fenêtres. ces sources restent désactivées jusqu’à ce que tu les actives.</string>
+	<key>m6d61636f732e636f70792e736574757073637265656e686561646c696e65</key>
+	<string>partage ton écran et le son de ton ordinateur</string>
+	<key>m6d61636f732e636f70792e736574757073637265656e6c6566746f7574</key>
+	<string>1Password, Bitwarden et les autres gestionnaires de mots de passe listés dans les paramètres sont exclus. un gestionnaire de mots de passe dans ton navigateur ne l’est pas.</string>
+	<key>m6d61636f732e636f70792e736574757073637265656e73686f777368657265</key>
+	<string>ton écran s’affiche ici quand il est activé.</string>
+	<key>m6d61636f732e636f70792e736574757073637265656e7374617475736f6666</key>
+	<string>écran désactivé</string>
+	<key>m6d61636f732e636f70792e736574757073637265656e7374617475736f6e</key>
+	<string>écran activé</string>
+	<key>m6d61636f732e636f70792e736574757073637265656e737461747573706175736564</key>
+	<string>écran en pause</string>
+	<key>m6d61636f732e636f70792e736574757073637265656e73746f72616765</key>
+	<string>ce que tu partages reste sur ce mac jusqu’à son arrivée dans ton journal sur tes propres appareils. ton journal est toujours privé, rien qu’à toi.</string>
+	<key>m6d61636f732e636f70792e73657475707475726e6f6e73637265656e</key>
+	<string>activer l’écran et le son de l’ordinateur</string>
+	<key>m6d61636f732e636f70792e736574757077656c636f6d65686561646c696e65</key>
+	<string>bienvenue dans solstone.</string>
+	<key>m6d61636f732e636f70792e73686f72746375746572726f72636d646f726374726c</key>
+	<string>utilise Commande ou Contrôle avec une autre touche.</string>
+	<key>m6d61636f732e636f70792e73686f72746375746572726f72636f6e666c696374</key>
+	<string>macos utilise ce raccourci. choisis-en un autre.</string>
+	<key>m6d61636f732e636f70792e73686f72746375746572726f72756e617661696c61626c65</key>
+	<string>ce raccourci est indisponible. choisis-en un autre.</string>
+	<key>m6d61636f732e636f70792e73686f72746375746d656e757265636f76657279</key>
+	<string>raccourci indisponible. ouvre les paramètres pour en choisir un autre.</string>
+	<key>m6d61636f732e636f70792e73686f72746375747065726d697373696f6e6e6f7465</key>
+	<string>aucune autorisation macos en plus.</string>
+	<key>m6d61636f732e636f70792e73686f72746375747072657373</key>
+	<string>appuie sur un raccourci</string>
+	<key>m6d61636f732e636f70792e73686f727463757473656374696f6e6465736372697074696f6e</key>
+	<string>mettre en pause ou reprendre depuis n’importe quelle app</string>
+	<key>m6d61636f732e636f70792e73686f727463757473656374696f6e7469746c65</key>
+	<string>raccourci clavier</string>
+	<key>m6d61636f732e636f70792e73686f7274637574736574</key>
+	<string>définir le raccourci</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f7773657263616e6e6f747374617274</key>
+	<string>la réception des pages web ne peut pas démarrer pour l’instant.</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f7773657264656c69766572796661696c6564</key>
+	<string>conservé sur ce mac, sans parvenir à ton journal pour l’instant</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f77736572646973636172646661696c6564</key>
+	<string>impossible de finir la suppression. ce qui reste est toujours sur ce mac.</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f77736572647261696e696e67</key>
+	<string>la réception des pages web est désactivée. l’app ne reçoit rien de nouveau de tes navigateurs. les désactiver ne retient pas ce qui est déjà conservé sur ce mac.</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f7773657266756c6c</key>
+	<string>l’espace de ce mac pour ce que tu partages depuis tes navigateurs est plein.</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f77736572686561646c696e657265616479</key>
+	<string>activé · pages web uniquement</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f77736572686561646c696e6577616974696e67</key>
+	<string>activé · en attente d’un navigateur</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f77736572696e74616b656f6666</key>
+	<string>la réception des pages web est désactivée. l’app ne reçoit rien de nouveau de tes navigateurs.</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f777365726c6f7374616e6468656c64</key>
+	<string>certaines pages web n’ont pas pu être conservées, donc elles n’iront pas dans ton journal. l’app n’en reçoit pas de nouvelles pour l’instant.</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f777365726e65656473617070757064617465</key>
+	<string>mise à jour de l’app solstone requise</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f777365726e65656473657874757064617465</key>
+	<string>mise à jour de l’extension requise</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f777365726e65776572657874656e73696f6e</key>
+	<string>l’extension solstone d’un navigateur requiert une app solstone plus récente. regarde dans les mises à jour.</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f77736572706175736564</key>
+	<string>en pause avec le reste de l’app solstone, sauf si l’extension solstone est réglée pour continuer. la pause ne retient pas ce qui a déjà été reçu.</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f77736572726567697374726174696f6e62726f6b656e</key>
+	<string>tes navigateurs ne trouvent pas l’app solstone sur ce mac.</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f777365727361666172696f6666</key>
+	<string>désactivée dans Safari. active solstone dans les extensions.</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f777365727361666172696f6e</key>
+	<string>activée dans Safari</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f7773657273616661726973657474696e6773616374696f6e</key>
+	<string>ouvrir les réglages de Safari</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f7773657273616661726973657474696e67736661696c6564</key>
+	<string>impossible d’ouvrir les réglages de Safari. dans Safari, ouvre les réglages, puis les extensions.</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f77736572736166617269756e617661696c61626c65</key>
+	<string>impossible de vérifier l’extension solstone dans Safari</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f77736572736e6f686973746f7279</key>
+	<string>aucun navigateur connecté pour l’instant</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f777365727374616c65</key>
+	<string>certaines pages web attendent depuis plus d’une semaine d’entrer dans ton journal. elles sont toujours conservées sur ce mac.</string>
+	<key>m6d61636f732e636f70792e736f757263657362726f77736572756e6b6e6f776e</key>
+	<string>l’état du navigateur est encore inconnu.</string>
+	<key>m6d61636f732e636f70792e736f75726365736772616e746f726368616e6765</key>
+	<string>accorde l’autorisation ci-dessous ou active l’autre source.</string>
+	<key>m6d61636f732e636f70792e736f757263657368656c70</key>
+	<string>ce que tu actives ici va dans ton journal.</string>
+	<key>m6d61636f732e636f70792e736f75726365736e6f6e65</key>
+	<string>toutes les sources sont désactivées</string>
+	<key>m6d61636f732e636f70792e736f75726365736e6f6e6532</key>
+	<string>les deux sources sont désactivées</string>
+	<key>m6d61636f732e636f70792e736f75726365736e6f6e656772616e746564</key>
+	<string>ce que tu as activé n’est pas encore autorisé</string>
+	<key>m6d61636f732e636f70792e736f75726365736e6f6e65726561736f6e</key>
+	<string>l’app ne reçoit rien de nouveau tant que tu ne réactives pas une source. ce qui est déjà conservé n’est pas retenu.</string>
+	<key>m6d61636f732e636f70792e736f75726365736e6f6e65726561736f6e32</key>
+	<string>rien n’entre dans ton journal tant que tu ne réactives pas une source.</string>
+	<key>m6d61636f732e636f70792e736f75726365736f70656e616374696f6e</key>
+	<string>ouvrir les sources →</string>
+	<key>m6d61636f732e636f70792e736f757263657372657374617274</key>
+	<string>redémarrer maintenant</string>
+	<key>m6d61636f732e636f70792e736f7572636573726573746172747265616479</key>
+	<string>autorisation accordée. solstone doit redémarrer pour que le contenu de ton écran puisse aller dans ton journal.</string>
+	<key>m6d61636f732e636f70792e736f757263657373637265656e64656e696564</key>
+	<string>autorisation d’écran non accordée. le microphone peut fonctionner seul.</string>
+	<key>m6d61636f732e636f70792e736f75726365737365676d656e74736578706c61696e6572</key>
+	<string>les écrans et le son que tu actives ici vont dans ton journal par segments de cinq minutes. ils attendent sur ce mac que ton journal confirme leur réception. par défaut, la copie locale confirmée est supprimée.</string>
+	<key>m6d61636f732e636f70792e736f7572636573756e617661696c61626c65</key>
+	<string>la source que tu as activée n’a pas démarré</string>
+	<key>m6d61636f732e636f70792e736f7572636573756e617661696c61626c65726561736f6e</key>
+	<string>l’appareil est peut-être utilisé par une autre app ou débranché.</string>
+	<key>m6d61636f732e636f70792e737465706f66</key>
+	<string>étape ⁨%1$@⁩ sur ⁨%2$@⁩</string>
+	<key>m6d61636f732e636f70792e74686561707069736e74617661696c61626c65</key>
+	<string>l’app est indisponible</string>
+	<key>m6d61636f732e636f70792e74686561707073636f6e6e656374696f6e636f756c646e746265</key>
+	<string>impossible de vérifier la connexion de l’app</string>
+	<key>m6d61636f732e636f70792e7468656170707366696c6573636f756c646e746265</key>
+	<string>impossible de vérifier les fichiers de l’app</string>
+	<key>m6d61636f732e636f70792e74686562726f777365727365747570636f756c646e7462656368616e676564</key>
+	<string>impossible de modifier la configuration du navigateur</string>
+	<key>m6d61636f732e636f70792e7468657365747570636f756c646e746265636865636b6564</key>
+	<string>impossible de vérifier la configuration</string>
+	<key>m6d61636f732e636f70792e746869736d616369737365747570666f7261</key>
+	<string>ce mac est configuré pour un journal à l’adresse ⁨%1$@⁩. pour refaire l’association, récupère un lien dans l’app réseau de ce journal et colle-le ci-dessous.</string>
+	<key>m6d61636f732e636f70792e7472696564</key>
+	<string>essai : ⁨%1$@⁩</string>
+	<key>m6d61636f732e636f70792e7472696564616e64</key>
+	<string>essais : ⁨%1$@⁩ et ⁨%2$@⁩</string>
+	<key>m6d61636f732e636f70792e796f75726a6f75726e616c656e64656472657175657374736561726c796c6173742e6e6174697665</key>
+	<string>ton journal a mis fin prématurément à des requêtes (⁨%1$@⁩) · dernière ⁨%2$@⁩</string>
+	<key>m6d61636f732e636f70792e796f75726a6f75726e616c7475726e656461776179726571756573747361746974732e6e6174697665</key>
+	<string>ton journal a refusé des requêtes (⁨%1$@⁩) parce qu’il avait atteint sa limite · dernière ⁨%2$@⁩</string>
+	<key>m6d61636f732e64617368626f6172646c6f636b2e62726f77736572</key>
+	<string>dans ton navigateur, le verrouillage exige un code PIN du journal.</string>
+	<key>m6d61636f732e64617368626f6172646c6f636b2e64697361626c65</key>
+	<string>désactiver le verrouillage ici</string>
+	<key>m6d61636f732e64617368626f6172646c6f636b2e656e61626c65</key>
+	<string>activer le verrouillage ici</string>
+	<key>m6d61636f732e64617368626f6172646c6f636b2e68656164696e67</key>
+	<string>verrouillage</string>
+	<key>m6d61636f732e64617368626f6172646c6f636b2e6c6f636b6564</key>
+	<string>tableau de bord verrouillé</string>
+	<key>m6d61636f732e64617368626f6172646c6f636b2e6e6f7465</key>
+	<string>activé pour la fenêtre du journal dans l’app solstone sur ce mac. utilise Touch ID, l’apple watch ou le mot de passe mac. dans ton navigateur, il faut un code PIN du journal.</string>
+	<key>m6d61636f732e64617368626f6172646c6f636b2e70617373776f7264</key>
+	<string>mot de passe du mac</string>
+	<key>m6d61636f732e64617368626f6172646c6f636b2e706175736564</key>
+	<string>verrouillage du tableau de bord activé, sans mot de passe sur ce mac. cette app ne peut pas le verrouiller. ton code PIN du journal fonctionne toujours s’il est défini. configure un mot de passe dans Réglages Système ou désactive ici.</string>
+	<key>m6d61636f732e64617368626f6172646c6f636b2e7265747279</key>
+	<string>non déverrouillé. réessaie.</string>
+	<key>m6d61636f732e64617368626f6172646c6f636b2e73657474696e6773</key>
+	<string>ouvrir les réglages</string>
+	<key>m6d61636f732e64617368626f6172646c6f636b2e7365747570</key>
+	<string>configure un mot de passe mac dans Réglages Système pour utiliser le déverrouillage de l’appareil ici. tu peux aussi définir un code PIN dans les paramètres de ton journal.</string>
+	<key>m6d61636f732e64617368626f6172646c6f636b2e746f756368</key>
+	<string>Touch ID ou mot de passe du mac</string>
+	<key>m6d61636f732e64617368626f6172646c6f636b2e7475726e6f6666</key>
+	<string>désactiver le verrouillage du tableau de bord</string>
+	<key>m6d61636f732e64617368626f6172646c6f636b2e756e617661696c61626c65</key>
+	<string>déverrouillage indisponible. réessaie ou ouvre Réglages Système.</string>
+	<key>m6d61636f732e64617368626f6172646c6f636b2e756e6c6f636b</key>
+	<string>déverrouiller le tableau</string>
+	<key>m6d61636f732e6465636b2e646973636f766572792e65796562726f77</key>
+	<string>trouvé sur ce mac</string>
+	<key>m6d61636f732e6465636b2e646973636f766572792e6f6273696469616e2e6f6e65</key>
+	<string>⁨%1$@⁩ est prêt à ajouter à ton journal.</string>
+	<key>m6d61636f732e6465636b2e646973636f766572792e7475726e6f6e</key>
+	<string>activer</string>
+	<key>m6d61636f732e6465636b2e71756965742e613131792e636f6c6c61707365</key>
+	<string>masquer les sources en cours discrètement</string>
+	<key>m6d61636f732e6465636b2e71756965742e613131792e636f6c6c617073652e6261636b67726f756e64</key>
+	<string>masquer les sources en arrière-plan</string>
+	<key>m6d61636f732e6465636b2e71756965742e613131792e657870616e64</key>
+	<string>afficher les sources en cours discrètement</string>
+	<key>m6d61636f732e6465636b2e71756965742e613131792e657870616e642e6261636b67726f756e64</key>
+	<string>afficher les sources en arrière-plan</string>
+	<key>m6d61636f732e6465636b2e74696c652e613131792e68696e74</key>
+	<string>ouvre cette tuile</string>
+	<key>m6d61636f732e6465636b2e74696c652e613131792e6b696e64</key>
+	<string>tuile</string>
+	<key>m6d61636f732e6465636b2e74696c652e613131792e6d6f766564</key>
+	<string>déplacée en ⁨%1$@⁩ sur ⁨%2$@⁩</string>
+	<key>m6d61636f732e6465636b2e74696c652e6d656e752e6561726c696572</key>
+	<string>déplacer vers l’avant</string>
+	<key>m6d61636f732e6465636b2e74696c652e6d656e752e6c61746572</key>
+	<string>déplacer vers l’arrière</string>
+	<key>m6d61636f732e6465636b2e74696c652e6d656e752e756e70696e</key>
+	<string>retirer de l’accueil</string>
+	<key>m6d61636f732e6465636b2e74696c652e6f66666c696e65</key>
+	<string>s’ouvre à la reconnexion</string>
+	<key>m6d61636f732e6465636b2e74696c652e6f726967696e2e6167656e74</key>
+	<string>faite par ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465636b2e74696c652e6f726967696e2e66696c65</key>
+	<string>ajoutée depuis un fichier</string>
+	<key>m6d61636f732e6465636b2e74696c652e6f726967696e2e7265636f7264</key>
+	<string>de @⁨%1$@⁩</string>
+	<key>m6d61636f732e6465636b2e74696c652e6f726967696e2e7265636f72642e6e6f68616e646c65</key>
+	<string>une tuile publique</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e61626f75742e6f70656e736f757263656c6f63616c6669727374</key>
+	<string>open source, en local d’abord.</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e61626f75742e70656e64696e6773657474696e6773746162</key>
+	<string>journal</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e61626f75742e736574757077656c636f6d65626f647931</key>
+	<string>l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal.</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e61626f75742e74657874636f6e74656e74</key>
+	<string>copier</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e61626f75742e74657874636f6e74656e7432</key>
+	<string>impossible de copier. sélectionne le texte et copie-le.</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e6170702e61626f7574736f6c73746f6e65</key>
+	<string>à propos de solstone</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e6170702e656d70747974657874</key>
+	<string>rien pour l’instant</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e6170702e6a7573746e6f77</key>
+	<string>à l’instant</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e6170702e6d6963726f70686f6e656d6f64656f6666</key>
+	<string>désactivé</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e6170702e6e6f74706169726564</key>
+	<string>non associé</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e6170702e6f66666c696e657469746c65</key>
+	<string>impossible de joindre ton journal</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e6170702e73657474696e6773646961676e6f73746963736f6e</key>
+	<string>activé</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e6170702e736f75726365737469746c65</key>
+	<string>sources</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e636865636b616761696e</key>
+	<string>vérifier de nouveau</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e63686f6f7365646576696365</key>
+	<string>choisir un appareil</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6465636964696e677469746c65</key>
+	<string>enregistrement de ton choix en cours</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6465636973696f6e72656675736564626f6479</key>
+	<string>ton journal n’a pas pu appliquer ce choix. ta connexion actuelle fonctionne toujours.</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6465636973696f6e726566757365647469746c65</key>
+	<string>choix à vérifier</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6465636973696f6e756e6b6e6f776e626f6479</key>
+	<string>ton journal n’a pas encore confirmé le résultat.</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6465636973696f6e756e6b6e6f776e7469746c65</key>
+	<string>vérification de ton choix en cours</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e646566657263686f696365</key>
+	<string>pas maintenant</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6a6f75726e616c6d61726b636f6e6669726d627574746f6e</key>
+	<string>oui, c’est mon journal</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6a6f75726e616c6d61726b636f6e6669726d7175657374696f6e</key>
+	<string>est-ce que ça correspond à ton journal ?</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6a6f75726e616c6d61726b6d69736d61746368627574746f6e</key>
+	<string>ça ne correspond pas</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6a6f75726e616c6d61726b756e766572696669656463616e63656c627574746f6e</key>
+	<string>annuler l’association</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6a6f75726e616c6d61726b756e7665726966696564636f6e74696e7565627574746f6e</key>
+	<string>continuer quand même</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6a6f75726e616c6d61726b756e76657269666965647469746c65</key>
+	<string>vérification impossible</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6b656570626f7468</key>
+	<string>garder les deux</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6c697374756e617661696c61626c65626f6479</key>
+	<string>impossible de charger les appareils de ton journal. réessaie quand ton journal sera joignable.</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6c697374756e617661696c61626c657469746c65</key>
+	<string>appareils indisponibles</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6d656e7562617262726f77736572736e6f6e65636f6e6e6563746564</key>
+	<string>navigateurs · aucun connecté</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6d656e7562617262726f77736572736f6666</key>
+	<string>navigateurs · désactivés</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e6f66666c696e65626f6479</key>
+	<string>tout ce qui est en attente d’envoi reste sur cet appareil. réessaie quand ton journal sera joignable.</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7069636b6572656d707479</key>
+	<string>aucun autre appareil associé</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7265706c616365636f6e6669726d626f6479</key>
+	<string>cet appareil reprend le nom et l’historique de l’appareil sélectionné. celui-ci perdra l’accès à ton journal.</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7265706c616365636f6e6669726d7469746c652e617267756d656e74</key>
+	<string>remplacer "⁨%1$@⁩" ?</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7265706c616365636f6e6669726d7469746c6566616c6c6261636b</key>
+	<string>remplacer l’appareil sélectionné ?</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7265706c616365646576696365</key>
+	<string>remplacer l’appareil</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7265706c6163656f66666572626f6479</key>
+	<string>tu peux garder les deux appareils ou choisir lequel celui-ci remplacera.</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7265706c6163656f666665727469746c65</key>
+	<string>cet appareil en remplace-t-il un autre parmi les tiens ?</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e73657474696e67736a6f75726e616c6f70656e</key>
+	<string>ouvrir le journal</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e73657474696e67736c6f676578706f727473617665</key>
+	<string>enregistrer une copie…</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e73657474696e67736c6f676578706f72747469746c65</key>
+	<string>logs récents</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e73657474696e6773746162617474656e74696f6e61313179</key>
+	<string>à vérifier</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e73657474696e677374616275706461746573646f6e6561313179</key>
+	<string>solstone est à jour</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e73657475706170706c6162656c</key>
+	<string>l’app solstone</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e73657475706261636b</key>
+	<string>retour</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7365747570636f6e6e6563746564746f796f75726a6f75726e616c</key>
+	<string>connexion à ton journal établie</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7365747570636f6e74696e7565</key>
+	<string>continuer</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e73657475706a6f75726e616c6361726468656164696e67</key>
+	<string>ton journal</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e73657475706d6963726f70686f6e65686561646c696e65</key>
+	<string>partage tes conversations</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e73657475706f70656e796f75726a6f75726e616c</key>
+	<string>ouvrir ton journal</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736574757073637265656e6672616d6563617074696f6e</key>
+	<string>ton écran, il y a un instant</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736574757077656c636f6d65626f647932</key>
+	<string>ton journal est toujours privé, rien qu’à toi.</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736574757077696e646f777469746c65</key>
+	<string>configurer solstone</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f77736572636f6e6e65637465646e6f77</key>
+	<string>connexion active</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f7773657264697363617264</key>
+	<string>supprimer les pages web en attente</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f7773657264697363617264636f6d6d6974</key>
+	<string>supprimer les pages</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f7773657264697363617264636f6e6669726d</key>
+	<string>les pages web encore en attente d’envoi seront supprimées de cet appareil.</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f7773657268656c64</key>
+	<string>l’app ne reçoit pas de nouvelles pages web pour l’instant.</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e736f757263657362726f777365727061676573</key>
+	<string>pages web</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e73746f72616765756e617661696c61626c65626f6479</key>
+	<string>cet appareil n’a pas pu lire sa connexion enregistrée. rien de ce qui est en attente d’envoi n’a été supprimé.</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e73746f72616765756e617661696c61626c657469746c65</key>
+	<string>connexion enregistrée indisponible</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7461726765746d697373696e67626f6479</key>
+	<string>l’appareil choisi ne figure plus dans ton journal. choisis-en un autre ou garde les deux.</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7461726765746d697373696e677469746c65</key>
+	<string>appareil désormais indisponible</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e746563686e6963616c64657461696c73</key>
+	<string>détails techniques</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e747279616761696e</key>
+	<string>réessayer</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e73657474696e67732e616464</key>
+	<string>ajouter</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e73657474696e67732e616c69676e6974656d73</key>
+	<string>démarrer</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e73657474696e67732e6578636c7564656461707073</key>
+	<string>apps exclues</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e73657474696e67732e67657468656c70</key>
+	<string>obtenir de l’aide</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e73657474696e67732e68656c70</key>
+	<string>aide</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e73657474696e67732e7265706f72746170726f626c656d</key>
+	<string>signaler un problème</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e73657474696e67732e7365766572697479</key>
+	<string>ok</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e73657474696e67732e74657874636f6e74656e74</key>
+	<string>réessayer</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e73657474696e67732e77696e646f777469746c6573</key>
+	<string>titres des fenêtres</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e73657475702e63616e63656c</key>
+	<string>annuler</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e73657475702e70616972</key>
+	<string>associer</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e73657475702e737461727461746c6f67696e</key>
+	<string>démarrer à l’ouverture de session</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e73657475702e77697a61726470617573656661696c757265</key>
+	<string>mettre en pause</string>
+	<key>m6d61636f732e6465736b746f702e7368617265642e73657475702e77697a61726470617573656661696c75726532</key>
+	<string>reprendre</string>
+	<key>m6d61636f732e6465736b746f706163746976697479736f757263652e6163746976697479636f756c646e7462657361766564636865636b6672656573706163656f6e746869736d6163</key>
+	<string>impossible d’enregistrer l’activité. vérifie l’espace libre sur ce mac.</string>
+	<key>m6d61636f732e6465736b746f706163746976697479736f757263652e616374697669747969736f6666</key>
+	<string>activité désactivée</string>
+	<key>m6d61636f732e6465736b746f706163746976697479736f757263652e616374697669747969736f6e</key>
+	<string>activité activée</string>
+	<key>m6d61636f732e6465736b746f706163746976697479736f757263652e61637469766974796973706175736564</key>
+	<string>activité en pause</string>
+	<key>m6d61636f732e6465736b746f70676c616e63652e636f6e6e6563746564</key>
+	<string>connecté · ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465736b746f70676c616e63652e636f6e6e6563746564616c6c6361756768747570</key>
+	<string>connecté · tout est à jour</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6164647370646673617564696f696d61676573616e6474657874796f7563686f6f7365686572656f7264726f70</key>
+	<string>ajoute les fichiers que tu choisis ici ou déposes dans cette fenêtre. ton journal détermine leur type.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e616c6c696d706f7274686973746f7279</key>
+	<string>historique complet des importations dans ton journal</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e627574746f6e</key>
+	<string>importer depuis Apple Notes</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e636865636b616761696e</key>
+	<string>vérifier de nouveau toutes les notes</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e656d707479</key>
+	<string>aucune note trouvée dans Apple Notes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e68656164696e67</key>
+	<string>Apple Notes</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e6f6e6c796c6f636b6564</key>
+	<string>seules des notes verrouillées ont été trouvées dans Apple Notes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e6f70656e73657474696e6773</key>
+	<string>ouvrir les réglages d’automatisation</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7061636b6167696e67</key>
+	<string>préparation des notes pour ton journal en cours…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7065726d697373696f6e64656e696564</key>
+	<string>autorise l’app solstone à lire Apple Notes dans Réglages Système, puis réessaie.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e707265706172656661696c6564</key>
+	<string>impossible de préparer ton importation depuis Apple Notes. réessaie.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e726561646661696c6564</key>
+	<string>impossible de lire Apple Notes. ouvre Apple Notes sur ce mac, puis réessaie.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e72656164696e67</key>
+	<string>lecture d’Apple Notes en cours…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e72656164696e67636f756e74</key>
+	<string>lecture d’Apple Notes en cours (⁨%1$@⁩ sur ⁨%2$@⁩)…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7375627469746c65</key>
+	<string>ajoute à ton journal tes notes et les images qu’elles contiennent depuis Apple Notes sur ce mac. les notes verrouillées, les PDF, les coches et les transcriptions audio sont exclus.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7570746f64617465</key>
+	<string>aucune modification depuis ta dernière importation.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e63616e63656c6974656d</key>
+	<string>annuler ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e636865636b696e67636f6d706c65746566696c65</key>
+	<string>vérification du fichier complet en cours</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e636865636b696e6766696c65</key>
+	<string>vérification du fichier en cours</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e636865636b696e67796f75726a6f75726e616c</key>
+	<string>vérification de ton journal en cours.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e63686f6f736566696c6573</key>
+	<string>choisir des fichiers…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e636f756c646e7472656164696d706f7274736f6e746869736465766963656e6f7468696e676861736265656e72</key>
+	<string>impossible de lire les importations sur cet appareil. rien n’a été supprimé. redémarre l’app solstone pour réessayer.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e65787069726564</key>
+	<string>expiré</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e66696c6573</key>
+	<string>fichiers</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e696d706f7274</key>
+	<string>importer</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e696d706f7274736e656564796f75</key>
+	<string>importations à vérifier</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e696d706f727473776169746f6e74686973646576696365756e74696c796f75636f6e6e656374616a6f75726e61</key>
+	<string>les importations restent en attente sur cet appareil jusqu’à ce que tu connectes un journal.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e696d706f72747377616974756e74696c796f75636f6e6669726d796f75726a6f75726e616c736d61726b</key>
+	<string>les importations restent en attente jusqu’à ce que tu confirmes la marque de ton journal.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e696d706f72747377616974756e74696c796f75726a6f75726e616c697375706461746564</key>
+	<string>les importations restent en attente jusqu’à la mise à jour de ton journal.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e696e73756666696369656e747370616365</key>
+	<string>il n’y a pas assez de place pour ce fichier de ⁨%1$@⁩ à l’emplacement de ton journal. libère de l’espace à cet endroit ou annule des importations inachevées, puis réessaie.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e696e746567726974796d69736d61746368</key>
+	<string>le fichier n’est pas arrivé intact. réessaie de l’envoyer.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e696e796f75726a6f75726e616c</key>
+	<string>dans ton journal.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e696e796f75726a6f75726e616c72656c6174697665</key>
+	<string>dans ton journal · ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e697473616c7265616479676f6e6566726f6d74686973646576696365</key>
+	<string>cet élément n’est déjà plus sur cet appareil.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e697473616c7265616479696e796f75726a6f75726e616c</key>
+	<string>cet élément est déjà dans ton journal.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6974736c61726765727468616e796f75726a6f75726e616c74616b6573</key>
+	<string>cet élément dépasse la taille acceptée par ton journal</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e69747373656e64696e676e6f77736f6e6f7468696e676368616e676564</key>
+	<string>l’envoi est en cours, donc rien n’a changé.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e64657461696c</key>
+	<string>en attente d’examen dans ton journal.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e73756d6d617279</key>
+	<string>⁨%1$@⁩ · ⁨%2$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6d6f7265696d706f727473</key>
+	<string>autres importations</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6d6f7265696d706f7274737375626c696e65</key>
+	<string>guides, options et historique des importations dans ton journal</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6e6f74676f696e67746f796f75726a6f75726e616c72696768746e6f77656163686f6e6573617973776879</key>
+	<string>ces éléments ne vont pas dans ton journal pour l’instant. chacun indique pourquoi.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6e6f7468696e676368616e67656469746d6179686176656d6f7665646f6e636865636b7468656c697374</key>
+	<string>rien n’a changé. cet élément a peut-être changé d’état ; vérifie la liste.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6e6f7468696e6777617373617665646f6e74686973646576696365</key>
+	<string>rien n’a été enregistré sur cet appareil.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6e6f7468696e67796574</key>
+	<string>rien pour l’instant.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6f70656e696d706f7274746f726576696577</key>
+	<string>ouvre "importation" pour vérifier et commencer.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6f70656e696d706f7274746f736565776879</key>
+	<string>ouvre "importation" pour voir pourquoi.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6f70656e73637265656e73686f7473</key>
+	<string>ouvrir les captures d’écran</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e706175736564</key>
+	<string>en pause</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e70617573656464657461696c</key>
+	<string>en pause à ⁨%1$@⁩ sur ⁨%2$@⁩. l’envoi reprendra à cet endroit dès qu’il le pourra.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e7061757365647375626c696e65</key>
+	<string>en pause à ⁨%1$@⁩ sur ⁨%2$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e70726f67726573736279746573</key>
+	<string>⁨%1$@⁩ sur ⁨%2$@⁩ (⁨%3$@⁩ %%)</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e7265616479746f726576696577</key>
+	<string>à examiner</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e726563656e74</key>
+	<string>récent</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e726563656e74726f7761313179</key>
+	<string>⁨%1$@⁩, dans ton journal, ⁨%2$@⁩. ouvrir dans ton journal.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e726563656e74726f77706c61696e61313179</key>
+	<string>⁨%1$@⁩, dans ton journal, ⁨%2$@⁩.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e72656d6f7665</key>
+	<string>retirer</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e72656d6f766532</key>
+	<string>retirer ⁨%1$@⁩ ?</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e726573756d696e6766726f6d</key>
+	<string>reprise à ⁨%1$@⁩ sur ⁨%2$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e72657669657764657461696c</key>
+	<string>enregistré dans ton journal. consulte l’aperçu et confirme pour commencer.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e72657669657764657461696c686f7572</key>
+	<string>enregistré dans ton journal. vérifie dans l’heure qui suit, avant que ton journal ne supprime la copie en attente.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e72657669657765787069726564</key>
+	<string>la copie en attente dans ton journal a expiré. cet appareil conserve encore le fichier.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e726576696577696e796f75726a6f75726e616c</key>
+	<string>vérifier dans ton journal</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e7265766965776974656d696e796f75726a6f75726e616c</key>
+	<string>vérifier ⁨%1$@⁩ dans ton journal</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e73617665646f6e74686973646576696365</key>
+	<string>enregistré sur cet appareil : ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e736176696e676f6e746869736465766963656f66</key>
+	<string>enregistrement sur cet appareil : ⁨%1$@⁩ sur ⁨%2$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e73637265656e73686f7473636f6d65696e6f6e74686569726f776e</key>
+	<string>les captures d’écran arrivent automatiquement.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e73656e64616761696e746f726576696577</key>
+	<string>renvoyer pour vérification</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e73656e64696e67</key>
+	<string>envoi en cours</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e73656e64696e67746f796f75726a6f75726e616c</key>
+	<string>envoi vers ton journal en cours…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e73656e646974656d616761696e746f726576696577</key>
+	<string>renvoyer ⁨%1$@⁩ pour vérification</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e736574757073637265656e73686f7473</key>
+	<string>configurer les captures d’écran</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e736f6d657468696e67796f7577657265616464696e676469646e7466696e697368736176696e67616464697461</key>
+	<string>l’enregistrement d’un élément que tu ajoutais ne s’est pas terminé. ajoute-le à nouveau.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e7374617465616e6e6f756e63656d656e74</key>
+	<string>⁨%1$@⁩, ⁨%2$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e746865636f70796973616c7265616479676f6e65736f746869736f6e6c79636c65617273697466726f6d686572</key>
+	<string>la copie a déjà disparu. cela retire seulement l’élément de cette liste.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e746865636f70796f6e7468697364657669636569736d697373696e67</key>
+	<string>la copie sur cet appareil est introuvable</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e746865726569736e74656e6f756768726f6f6d6f6e74686973646576696365</key>
+	<string>il n’y a pas assez de place sur cet appareil</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74686973636f756c646e746265726561646164646974616761696e</key>
+	<string>impossible de lire cet élément. ajoute-le à nouveau</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e7468697364657669636563616e74636f6e766572747468697370686f746f</key>
+	<string>cet appareil ne peut pas convertir cette photo</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e7468697372656d6f766573746865636f70796f6e74686973646576696365736f6974776f6e747265616368796f</key>
+	<string>cette action retire la copie de cet appareil. elle n’arrivera donc pas dans ton journal.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e7468697372656d6f766573746865636f70796f6e74686973646576696365796f75726a6f75726e616c6d617973</key>
+	<string>cette action retire la copie de cet appareil. la copie en attente dans ton journal y reste jusqu’à ce que tu l’abandonnes ou qu’elle expire.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c6570726f6772657373</key>
+	<string>⁨%1$@⁩ sur ⁨%2$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c6576616c7565</key>
+	<string>⁨%1$@⁩. ⁨%2$@⁩.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e7472796e6f77</key>
+	<string>essayer maintenant</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e7472796e6f776974656d</key>
+	<string>essayer maintenant, ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e75706c6f616465787069726564</key>
+	<string>cette importation inachevée n’est plus en attente dans ton journal. réessaie pour recommencer.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e77616974696e67</key>
+	<string>en attente</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e77616974696e67666f726a6f75726e616c</key>
+	<string>en attente de ton journal</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e77616974696e67666f727265636f6e6e656374</key>
+	<string>en attente de la reconnexion de ton journal.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e77616974696e67666f72796f7572726576696577</key>
+	<string>en attente de ta vérification</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e77616974696e67746f676f746f796f75726a6f75726e616c</key>
+	<string>en attente d’envoi vers ton journal</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e796f75726a6f75726e616c63616e7474616b65746869736b696e646f6666696c65</key>
+	<string>ton journal ne peut pas recevoir ce type de fichier</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e796f75726a6f75726e616c73746f70706564616363657074696e6774686973646576696365696d706f72747377</key>
+	<string>ton journal n’accepte plus cet appareil. les importations restent en attente ici jusqu’à ce que tu associes de nouveau cet appareil.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6368726f6d652e636c6f736564</key>
+	<string>fermé</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6368726f6d652e6f70656e</key>
+	<string>ouvert</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6368726f6d652e73696465626172</key>
+	<string>barre latérale</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6163746976697479636f756c646e7462657361766564636865636b6672656573706163656f6e746869736d6163</key>
+	<string>impossible d’enregistrer l’activité. vérifie l’espace libre sur ce mac.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e616374697669747969737374696c6c6f6e</key>
+	<string>l’activité est toujours activée.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e616464746865736f6c73746f6e65657874656e73696f6e746f6162726f777365726f6e746869736d6163</key>
+	<string>ajoute l’extension solstone à un navigateur sur ce mac.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6173637265656e636f756c646e747374617274</key>
+	<string>un écran n’a pas pu démarrer.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6173637265656e69736e74636f6d696e677468726f756768</key>
+	<string>un écran ne parvient pas.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e617564696f</key>
+	<string>audio</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e62726f77736572706167657373746172746f6e6365796f7570616972746869736d616377697468616a6f75726e</key>
+	<string>la réception des pages web commence quand tu associes ce mac à un journal.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636865636b666f7275706461746573</key>
+	<string>rechercher des mises à jour…</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e63686f6f7365617661756c74746f7374617274</key>
+	<string>choisis un coffre pour commencer.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6e6669726d7468656d61726b77616974696e67</key>
+	<string>confirmer la marque · ⁨%1$@⁩ en attente</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e636f6e6e6563746564</key>
+	<string>connecté</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f6461667465726e6f6f6e</key>
+	<string>bonjour</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f646576656e696e67</key>
+	<string>bonsoir</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e676f6f646d6f726e696e67</key>
+	<string>bonjour</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6c6573737468616e616d696e757465</key>
+	<string>moins d’une minute</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6d6963726f70686f6e6561636365737369736f6666666f72746865736f6c73746f6e65617070</key>
+	<string>l’accès au microphone est désactivé pour l’app solstone.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6d696e61676f</key>
+	<string>il y a ⁨%1$@⁩ min</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6e65656473617474656e74696f6e</key>
+	<string>⁨%1$@⁩ à vérifier</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6e6f7468696e67796574</key>
+	<string>rien pour l’instant</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6e6f747265616368696e67796f75726a6f75726e616c72696768746e6f77</key>
+	<string>ne joint pas ton journal pour l’instant</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6f66666c696e6577616974696e67</key>
+	<string>hors ligne · ⁨%1$@⁩ en attente</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6f6e7468657369746573796f75616c6c6f77746865736f6c73746f6e65657874656e73696f6e74616b6573696e</key>
+	<string>sur les sites que tu autorises, l’extension solstone reçoit le texte de la page et sa mise en page approximative. tout va dans ton journal.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6f70656e73657474696e6773</key>
+	<string>ouvrir les paramètres</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70616972616761696e</key>
+	<string>associer de nouveau</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70616972616761696e77616974696e67</key>
+	<string>associer de nouveau · ⁨%1$@⁩ en attente</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7061757365646c6573737468616e616d696e7574656c656674</key>
+	<string>en pause, moins d’une minute restante</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7061757365646d696e6c656674</key>
+	<string>en pause, encore ⁨%1$@⁩ min</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e706175736564756e74696c796f75726573756d65</key>
+	<string>en pause jusqu’à ce que tu reprennes</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7265616479746f7365747570</key>
+	<string>à configurer</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73637265656e7265636f7264696e6769736f6666666f72746865736f6c73746f6e65617070</key>
+	<string>l’enregistrement de l’écran est désactivé pour l’app solstone.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73657474696e677570</key>
+	<string>configuration en cours</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73696e6365</key>
+	<string>⁨%1$@⁩, depuis ⁨%2$@⁩</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e67</key>
+	<string>⁨%1$@⁩ en cours de synchronisation</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e6370617573656477616974696e67</key>
+	<string>synchronisation en pause · ⁨%1$@⁩ en attente</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e656564736d6963726f70686f6e65616363657373</key>
+	<string>l’app solstone a besoin d’accéder au microphone.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e6565647373637265656e7265636f7264696e67616363657373</key>
+	<string>l’app solstone a besoin de l’autorisation d’enregistrer l’écran.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e6561707074616b6573696e796f7572746d757873657373696f6e73616e64616c6c6f66</key>
+	<string>l’app solstone reçoit tes sessions tmux, et tout va dans ton journal. tmux doit être installé sur ce mac. cela fonctionne dans toute session de terminal, y compris quand tu te connectes à ce mac par SSH.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746d757869736e74696e7374616c6c6564</key>
+	<string>tmux n’est pas installé.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7475726e69746f6e616e7974696d65</key>
+	<string>tu peux l’activer à tout moment.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7570646174657265616479</key>
+	<string>mise à jour prête · s’installe quand tu quittes et rouvres l’app</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77616974696e67</key>
+	<string>⁨%1$@⁩ en attente</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e736f756e6466726f6d796f</key>
+	<string>tant que cette source est activée, l’app solstone reçoit le son de tes microphones, et tout va dans ton journal.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7768696c657468697369736f6e746865736f6c73746f6e6561707074616b6573696e77686174736f6e796f7572</key>
+	<string>tant que cette source est activée, l’app solstone reçoit le contenu de ton écran, le son que joue ton mac et les apps et fenêtres que tu utilises. tout va dans ton journal.</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77697468636f6d7075746572736f756e64</key>
+	<string>avec le son de l’ordinateur</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77697468636f6d7075746572736f756e64616e646163746976697479</key>
+	<string>avec le son de l’ordinateur et l’activité</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e796573746572646179</key>
+	<string>hier</string>
+	<key>m6d61636f732e6465736b746f707368656c6c76696577732e6164646d6f7265</key>
+	<string>ajouter d’autres sources</string>
+	<key>m6d61636f732e6465736b746f707368656c6c76696577732e6164646d6f7265736f7572636573</key>
+	<string>ajouter des sources</string>
+	<key>m6d61636f732e6465736b746f707368656c6c76696577732e616c72656164796f6e686f6d65</key>
+	<string>déjà à l’accueil</string>
+	<key>m6d61636f732e6465736b746f707368656c6c76696577732e636c6f7365</key>
+	<string>fermer</string>
+	<key>m6d61636f732e6465736b746f707368656c6c76696577732e686f6d65</key>
+	<string>‹ accueil</string>
+	<key>m6d61636f732e6465736b746f707368656c6c76696577732e686f6d6532</key>
+	<string>accueil</string>
+	<key>m6d61636f732e6465736b746f70736f757263652e676f6573616c6f6e67776974686974</key>
+	<string>l’accompagne</string>
+	<key>m6d61636f732e6465736b746f70736f757263652e6c61737474616b656e696e</key>
+	<string>dernière réception</string>
+	<key>m6d61636f732e6465736b746f70736f757263652e6c6566746f7574</key>
+	<string>exclu</string>
+	<key>m6d61636f732e6465736b746f70736f757263652e6d6963726f70686f6e6573</key>
+	<string>microphones</string>
+	<key>m6d61636f732e6465736b746f70736f757263652e736f666172</key>
+	<string>jusqu’ici</string>
+	<key>m6d61636f732e6465736b746f70736f757263652e746869736c6973746170706c696573746f</key>
+	<string>cette liste s’applique aussi à l’activité</string>
+	<key>m6d61636f732e6465736b746f70736f757263652e746869736c6973746170706c696573746f32</key>
+	<string>cette liste s’applique aussi à l’activité et aux navigateurs</string>
+	<key>m6d61636f732e6465736b746f70736f757263652e746869736c6973746170706c696573746f33</key>
+	<string>cette liste s’applique aussi à l’écran et à l’activité</string>
+	<key>m6d61636f732e6465736b746f7073746174757370616e652e616c6c6361756768747570</key>
+	<string>tout est à jour</string>
+	<key>m6d61636f732e6465736b746f7073746174757370616e652e636f6e6669726d7468656d61726b</key>
+	<string>confirmer la marque</string>
+	<key>m6d61636f732e6465736b746f7073746174757370616e652e636f6e6e656374616a6f75726e616c</key>
+	<string>connecter un journal</string>
+	<key>m6d61636f732e6465736b746f7073746174757370616e652e636f6e6e656374696e67</key>
+	<string>connexion en cours…</string>
+	<key>m6d61636f732e6465736b746f7073746174757370616e652e636f6e6e656374696f6e</key>
+	<string>connexion</string>
+	<key>m6d61636f732e6465736b746f7073746174757370616e652e65766572797468696e676973696e796f7572</key>
+	<string>tout est dans ton journal</string>
+	<key>m6d61636f732e6465736b746f7073746174757370616e652e6e6f7468696e6777616974696e67746f73796e63</key>
+	<string>rien en attente de synchronisation</string>
+	<key>m6d61636f732e6465736b746f7073746174757370616e652e6f6e74686973646576696365</key>
+	<string>sur cet appareil</string>
+	<key>m6d61636f732e6465736b746f7073746174757370616e652e72656d6f7665</key>
+	<string>retirer ⁨%1$@⁩ ?</string>
+	<key>m6d61636f732e6465736b746f7073746174757370616e652e7468697372656d6f766573746865636f70796f6e74686973646576696365736f77686174796f75726a6f75726e</key>
+	<string>cela supprime la copie sur cet appareil. ce que ton journal n’a pas reçu n’y arrivera pas.</string>
+	<key>m6d61636f732e6465736b746f7073746174757370616e652e77616974696e67746f73796e63</key>
+	<string>en attente de synchronisation</string>
+	<key>m6d61636f732e6465736b746f7073746174757370616e652e796f75726a6f75726e616c636f756c646e7474616b65616c6c6f6674686973</key>
+	<string>ton journal n’a pas pu tout recevoir.</string>
+	<key>m6d61636f732e646961676e6f73746963732e6261636b6c6f67</key>
+	<string>pending=⁨%1$@⁩ · oldest_pending_folder_age_s=⁨%2$@⁩ · preserved_failure_folders=⁨%3$@⁩ (acheminement inconnu)</string>
+	<key>m6d61636f732e646961676e6f73746963732e756e617661696c61626c65</key>
+	<string>indisponible</string>
+	<key>m6d61636f732e666f6c646572732e6163636573736f6666</key>
+	<string>l’app solstone n’a pas accès à ⁨%1$@⁩.</string>
+	<key>m6d61636f732e666f6c646572732e616464666f6c646572</key>
+	<string>ajouter un dossier</string>
+	<key>m6d61636f732e666f6c646572732e616c72656164796164646564</key>
+	<string>le dossier ⁨%1$@⁩ a déjà été ajouté.</string>
+	<key>m6d61636f732e666f6c646572732e6261636b66696c6c737461747573</key>
+	<string>les jours plus anciens sont traités après les jours récents. suis la progression dans "état" de ton journal.</string>
+	<key>m6d61636f732e666f6c646572732e6272696e67696e6f6c646572</key>
+	<string>importer les fichiers plus anciens</string>
+	<key>m6d61636f732e666f6c646572732e636865636b696e67666f6c646572</key>
+	<string>vérification de ce dossier en cours…</string>
+	<key>m6d61636f732e666f6c646572732e63686f6f736561746c656173746f6e65</key>
+	<string>choisis au moins un type de fichier à importer.</string>
+	<key>m6d61636f732e666f6c646572732e63686f6f7365666f6c646572</key>
+	<string>choisir un dossier</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d626f64792e69636c6f7564</key>
+	<string>activer cette option télécharge seulement les fichiers dont le contenu pourrait être reçu. ce qui correspond va dans ton journal, puis chaque copie téléchargée est supprimée de ce mac. tes fichiers restent dans iCloud, sans modification. les téléchargements attendent en mode économie d’énergie, en veille ou sur une connexion limitée ou en mode Faibles données.</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d626f64792e73746f72616765</key>
+	<string>activer cette option télécharge seulement les fichiers dont le contenu pourrait être reçu. ce qui correspond va dans ton journal. la copie téléchargée reste sur ce mac jusqu’à ce que ton app de stockage la libère. tes fichiers restent dans le stockage cloud, sans modification. les téléchargements attendent en mode économie d’énergie, en veille ou sur une connexion limitée ou en mode Faibles données.</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d73697a65</key>
+	<string>environ ⁨%1$@⁩ à télécharger.</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d7469746c652e69636c6f7564</key>
+	<string>télécharger depuis iCloud ?</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e636f6e6669726d7469746c652e73746f72616765</key>
+	<string>télécharger depuis le stockage cloud ?</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e68656164696e672e69636c6f7564</key>
+	<string>iCloud</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e68656164696e672e73746f72616765</key>
+	<string>stockage cloud</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e6f66666e6f74652e69636c6f7564</key>
+	<string>le contenu des fichiers stockés uniquement dans iCloud ne peut pas être reçu avant que tu actives cette option ou que tu ouvres ces fichiers sur ce mac.</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e6f66666e6f74652e73746f72616765</key>
+	<string>le contenu des fichiers stockés uniquement dans le stockage cloud ne peut pas être reçu avant que tu actives cette option ou que tu ouvres ces fichiers sur ce mac.</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e6f6e6e6f74652e69636c6f7564</key>
+	<string>seuls les fichiers dont le contenu pourrait être reçu sont téléchargés. ce qui correspond va dans ton journal, puis chaque copie téléchargée est supprimée de ce mac.</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e6f6e6e6f74652e73746f72616765</key>
+	<string>seuls les fichiers dont le contenu pourrait être reçu sont téléchargés. ce qui correspond va dans ton journal. la copie téléchargée reste sur ce mac jusqu’à ce que ton app de stockage la libère.</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e746f67676c652e69636c6f7564</key>
+	<string>télécharger depuis iCloud</string>
+	<key>m6d61636f732e666f6c646572732e636c6f75642e746f67676c652e73746f72616765</key>
+	<string>télécharger depuis le stockage cloud</string>
+	<key>m6d61636f732e666f6c646572732e657374676c6f7373</key>
+	<string>les fichiers modifiés dans un même intervalle de 5 minutes partagent un segment. les fichiers dont seuls les détails sont reçus ne demandent aucune réflexion.</string>
+	<key>m6d61636f732e666f6c646572732e65737468656164696e67</key>
+	<string>travail estimé dans ton journal</string>
+	<key>m6d61636f732e666f6c646572732e6573746f66666c696e65</key>
+	<string>l’estimation est indisponible tant que ton journal est hors ligne. tu peux quand même confirmer. les fichiers resteront en attente sur ce mac.</string>
+	<key>m6d61636f732e666f6c646572732e657374756e706169726564</key>
+	<string>connecte un journal pour voir une estimation. tu peux quand même confirmer. les fichiers resteront en attente sur ce mac.</string>
+	<key>m6d61636f732e666f6c646572732e65737476616c756573</key>
+	<string>⁨%1$@⁩ · ⁨%2$@⁩ · ⁨%3$@⁩</string>
+	<key>m6d61636f732e666f6c646572732e666163657468656164696e67</key>
+	<string>facette (facultative)</string>
+	<key>m6d61636f732e666f6c646572732e666163657468656c70616374697665</key>
+	<string>les nouveaux segments de ce dossier sont associés à ⁨%1$@⁩.</string>
+	<key>m6d61636f732e666f6c646572732e666163657468656c706e6f6e65</key>
+	<string>choisis une facette à ajouter aux segments de ce dossier.</string>
+	<key>m6d61636f732e666f6c646572732e666163657468656c707365747570</key>
+	<string>chaque segment de ce dossier est associé à ⁨%1$@⁩.</string>
+	<key>m6d61636f732e666f6c646572732e66616365746a6f75726e616c757064617465</key>
+	<string>mets ton journal à jour pour choisir une facette.</string>
+	<key>m6d61636f732e666f6c646572732e66616365746e6f6e65</key>
+	<string>aucune</string>
+	<key>m6d61636f732e666f6c646572732e66616365746f66666c696e65</key>
+	<string>les facettes sont indisponibles tant que ton journal est hors ligne.</string>
+	<key>m6d61636f732e666f6c646572732e6661636574756e706169726564</key>
+	<string>connecte un journal pour choisir une facette.</string>
+	<key>m6d61636f732e666f6c646572732e66696e6973687365747570</key>
+	<string>termine de configurer ⁨%1$@⁩.</string>
+	<key>m6d61636f732e666f6c646572732e69636c6f75646e6f7465</key>
+	<string>les fichiers stockés uniquement dans iCloud ou une autre app de stockage cloud y restent, sauf si tu actives les téléchargements depuis le cloud pour ce dossier ou si tu les ouvres sur ce mac.</string>
+	<key>m6d61636f732e666f6c646572732e696e74726f</key>
+	<string>tant que cette source est activée, l’app solstone reçoit les modifications des dossiers que tu choisis et les ajoute à ton journal par segments de cinq minutes.</string>
+	<key>m6d61636f732e666f6c646572732e6a6f75726e616c757064617465</key>
+	<string>en attente d’une mise à jour du journal. les changements restent en attente sur ce mac.</string>
+	<key>m6d61636f732e666f6c646572732e6b696e642e646f63756d656e7473</key>
+	<string>documents</string>
+	<key>m6d61636f732e666f6c646572732e6b696e642e646f63756d656e74732e64657363</key>
+	<string>PDF et documents texte plus longs. les révisions sont reçues après une heure sans enregistrement.</string>
+	<key>m6d61636f732e666f6c646572732e6b696e642e6e6f746573</key>
+	<string>notes</string>
+	<key>m6d61636f732e666f6c646572732e6b696e642e6e6f7465732e64657363</key>
+	<string>notes en markdown et en texte brut. l’app reçoit les modifications à mesure que tu les fais.</string>
+	<key>m6d61636f732e666f6c646572732e6b696e642e6f74686572</key>
+	<string>autres fichiers (noms et détails seulement)</string>
+	<key>m6d61636f732e666f6c646572732e6b696e642e6f746865722e64657363</key>
+	<string>programmes d’installation, fichiers audio et vidéo, et autres fichiers. l’app ne reçoit que les noms, les tailles et les détails des fichiers. jamais leur contenu.</string>
+	<key>m6d61636f732e666f6c646572732e6b696e642e70686f746f73</key>
+	<string>photos</string>
+	<key>m6d61636f732e666f6c646572732e6b696e642e70686f746f732e64657363</key>
+	<string>photos et autres images.</string>
+	<key>m6d61636f732e666f6c646572732e6b696e642e73637265656e73686f7473</key>
+	<string>captures d’écran</string>
+	<key>m6d61636f732e666f6c646572732e6b696e642e73637265656e73686f74732e64657363</key>
+	<string>captures d’écran enregistrées dans ce dossier.</string>
+	<key>m6d61636f732e666f6c646572732e6b696e642e7472616e73637269707473</key>
+	<string>transcriptions</string>
+	<key>m6d61636f732e666f6c646572732e6b696e642e7472616e736372697074732e64657363</key>
+	<string>sous-titres et transcriptions enregistrées.</string>
+	<key>m6d61636f732e666f6c646572732e6b696e6473676f696e67666f7277617264</key>
+	<string>les nouveaux choix de types s’appliquent à partir de maintenant. ce qui est déjà dans ton journal y reste.</string>
+	<key>m6d61636f732e666f6c646572732e6c6162656c</key>
+	<string>dossiers</string>
+	<key>m6d61636f732e666f6c646572732e6d697373696e67</key>
+	<string>le dossier ⁨%1$@⁩ n’est plus sur ce mac.</string>
+	<key>m6d61636f732e666f6c646572732e6e6f726570656174</key>
+	<string>les éléments déjà dans ton journal ne sont pas réimportés.</string>
+	<key>m6d61636f732e666f6c646572732e6e6f7468696e67756e74696c636f6e6669726d</key>
+	<string>l’app ne reçoit rien de ce dossier tant que tu ne confirmes pas.</string>
+	<key>m6d61636f732e666f6c646572732e6f6666</key>
+	<string>ce dossier est désactivé. ce qui est déjà dans ton journal y reste.</string>
+	<key>m6d61636f732e666f6c646572732e6f6e65696e74726f</key>
+	<string>tant que cette source est activée, l’app solstone reçoit les modifications du dossier ⁨%1$@⁩ et les ajoute à ton journal par segments de cinq minutes.</string>
+	<key>m6d61636f732e666f6c646572732e6f70656e666f6c646572</key>
+	<string>ouvrir ⁨%1$@⁩</string>
+	<key>m6d61636f732e666f6c646572732e6f746865726f6666</key>
+	<string>seuls les fichiers des types que tu choisis vont dans ton journal. si l’un de ces fichiers est trop volumineux ou illisible, seuls son nom et ses détails y vont.</string>
+	<key>m6d61636f732e666f6c646572732e6f746865726f6e</key>
+	<string>pour les fichiers hors des types que tu choisis, y compris les types non reconnus, seuls les noms et les détails vont dans ton journal. pour les types choisis, il en va de même si un fichier est trop volumineux ou illisible.</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c6170626f6479</key>
+	<string>les fichiers présents aux deux endroits peuvent arriver deux fois dans ton journal. tu peux choisir un autre dossier ou utiliser celui-ci quand même.</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c617063686f6f7365</key>
+	<string>choisir un autre dossier</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c617066616374</key>
+	<string>chevauche ⁨%1$@⁩.</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c6170666f6c646572</key>
+	<string>ton dossier ⁨%1$@⁩</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e67</key>
+	<string>ce dossier chevauche ⁨%1$@⁩.</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c61706f6273696469616e</key>
+	<string>ton coffre Obsidian (⁨%1$@⁩)</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c61706f76657272696465</key>
+	<string>utiliser ce dossier quand même</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c617073637265656e73686f7473</key>
+	<string>ton dossier de captures d’écran (⁨%1$@⁩)</string>
+	<key>m6d61636f732e666f6c646572732e7061676570726f6772657373</key>
+	<string>éléments dans ton journal : ⁨%1$@⁩ sur ⁨%2$@⁩</string>
+	<key>m6d61636f732e666f6c646572732e706175736564666f6c646572</key>
+	<string>tu as mis en pause la synchronisation de ce dossier. les changements restent sur ce mac jusqu’à ce que tu reprennes.</string>
+	<key>m6d61636f732e666f6c646572732e7061757365646d6163</key>
+	<string>les changements restent en attente sur ce mac.</string>
+	<key>m6d61636f732e666f6c646572732e70726576696577</key>
+	<string>aperçu</string>
+	<key>m6d61636f732e666f6c646572732e70726576696577626f7468</key>
+	<string>⁨%1$@⁩ · ⁨%2$@⁩</string>
+	<key>m6d61636f732e666f6c646572732e707265766965776661696c6564</key>
+	<string>impossible de lire ce dossier pour compter les éléments qu’il contient.</string>
+	<key>m6d61636f732e666f6c646572732e707265766965777a65726f</key>
+	<string>0 élément existant sélectionné</string>
+	<key>m6d61636f732e666f6c646572732e72656675736564</key>
+	<string>l’app solstone ne peut pas ouvrir ce dossier. choisis-en un autre.</string>
+	<key>m6d61636f732e666f6c646572732e7265667573656473746f72616765</key>
+	<string>cette app de stockage ne laisse pas l’app solstone ouvrir ce dossier. choisis un dossier sur ce mac.</string>
+	<key>m6d61636f732e666f6c646572732e72656d6f7665</key>
+	<string>retirer le dossier</string>
+	<key>m6d61636f732e666f6c646572732e72656d6f7665626f6479</key>
+	<string>plus rien de ce dossier n’ira dans ton journal. ton journal garde ce qu’il contient déjà, et rien ne change dans ⁨%1$@⁩.</string>
+	<key>m6d61636f732e666f6c646572732e72656d6f766568656164696e67</key>
+	<string>retirer ⁨%1$@⁩ de l’app solstone ?</string>
+	<key>m6d61636f732e666f6c646572732e73636f70656e6f7465</key>
+	<string>les sous-dossiers sont inclus. l’app attend la fin des téléchargements en cours et ignore les fichiers masqués.</string>
+	<key>m6d61636f732e666f6c646572732e73706c6974</key>
+	<string>actifs : ⁨%1$@⁩ · en pause : ⁨%2$@⁩</string>
+	<key>m6d61636f732e666f6c646572732e7374617973</key>
+	<string>ce qui est déjà dans ton journal y reste si tu supprimes un fichier du dossier, si tu mets cette source en pause ou si tu la désactives.</string>
+	<key>m6d61636f732e666f6c646572732e74696c6570726f6772657373</key>
+	<string>⁨%1$@⁩ · ⁨%2$@⁩ sur ⁨%3$@⁩ dans ton journal</string>
+	<key>m6d61636f732e666f6c646572732e74776f</key>
+	<string>⁨%1$@⁩, ⁨%2$@⁩</string>
+	<key>m6d61636f732e666f6c646572732e756e706169726564</key>
+	<string>les changements restent en attente sur ce mac jusqu’à ce que tu connectes un journal.</string>
+	<key>m6d61636f732e666f6c646572732e756e7265616461626c65</key>
+	<string>impossible de lire ⁨%1$@⁩.</string>
+	<key>m6d61636f732e666f6c646572732e77616974696e67</key>
+	<string>⁨%1$@⁩ en attente de synchronisation</string>
+	<key>m6d61636f732e666f6c646572732e77616974696e67666f6c646572</key>
+	<string>⁨%1$@⁩ · ⁨%2$@⁩ en attente de synchronisation</string>
+	<key>m6d61636f732e666f6c646572732e77686174636f6d6573696e</key>
+	<string>ce qui entre dans ton journal</string>
+	<key>m6d61636f732e696d706f72746c6f6769632e796f75726a6f75726e616c636f756c646e7461636365707474686973</key>
+	<string>ton journal n’a pas pu accepter cet élément.</string>
+	<key>m6d61636f732e6a6f75726e616c696d706f7274686f73742e616c6c66696c6573</key>
+	<string>tous les fichiers</string>
+	<key>m6d61636f732e6a6f75726e616c696d706f7274686f73742e66696c657479706566696c746572</key>
+	<string>types de fichiers</string>
+	<key>m6d61636f732e6a6f75726e616c75706461746564657374696e6174696f6e766965772e6f70656e696e676a6f75726e616c</key>
+	<string>ouverture du journal en cours…</string>
+	<key>m6d61636f732e6a6f75726e616c75706461746564657374696e6174696f6e766965772e6f70656e6a6f75726e616c617070</key>
+	<string>ouvrir l’app journal</string>
+	<key>m6d61636f732e6c6973742e616e6470616972</key>
+	<string>⁨%1$@⁩ et ⁨%2$@⁩</string>
+	<key>m6d61636f732e6c6973742e6f7270616972</key>
+	<string>⁨%1$@⁩ ou ⁨%2$@⁩</string>
+	<key>m6d61636f732e6c6f67732e70726576696577737562736574</key>
+	<string>affichage des ⁨%1$@⁩ entrées les plus récentes sur ⁨%2$@⁩. l’enregistrement les écrit toutes.</string>
+	<key>m6d61636f732e6d656e752e71756974736f6c73746f6e65</key>
+	<string>quitter solstone</string>
+	<key>m6d61636f732e6d656e752e796f75726a6f75726e616c6e65656473616e65776c696e6b</key>
+	<string>ton journal a besoin d’un nouveau lien →</string>
+	<key>m6d61636f732e6d6967726174696f6e2e636865636b696e67666f727468656a6f75726e616c617070</key>
+	<string>recherche de l’app journal en cours</string>
+	<key>m6d61636f732e6d6967726174696f6e2e636865636b696e677468656a6f75726e616c617070</key>
+	<string>vérification de l’app journal en cours</string>
+	<key>m6d61636f732e6d6967726174696f6e2e636865636b696e6774686573617665646a6f75726e616c6b6579</key>
+	<string>vérification de la clé de journal enregistrée en cours</string>
+	<key>m6d61636f732e6d6967726174696f6e2e636f756c646e7466696e646170706c69636174696f6e73736f6c73746f6e656469646e6f74</key>
+	<string>impossible de trouver /Applications. solstone n’a pas modifié le lien avec ton journal.</string>
+	<key>m6d61636f732e6d6967726174696f6e2e67657474696e676a6f75726e616c7265616479</key>
+	<string>préparation du journal en cours</string>
+	<key>m6d61636f732e6d6967726174696f6e2e67657474696e677468656a6f75726e616c617070</key>
+	<string>récupération de l’app journal en cours</string>
+	<key>m6d61636f732e6d6967726174696f6e2e696e7374616c6c696e677468656a6f75726e616c617070</key>
+	<string>installation de l’app journal en cours</string>
+	<key>m6d61636f732e6d6967726174696f6e2e6a6f75726e616c6469646e7466696e6973687365747570696e74696d65</key>
+	<string>journal n’a pas terminé la configuration à temps. solstone n’a pas modifié le lien avec ton journal.</string>
+	<key>m6d61636f732e6d6967726174696f6e2e6a6f75726e616c68616e646f6666636f756c646e7466696e697368736f6c73746f6e65646964</key>
+	<string>le transfert du journal n’a pas pu se terminer. solstone n’a pas modifié le lien avec ton journal.</string>
+	<key>m6d61636f732e6d6967726174696f6e2e6a6f75726e616c68616e646f666673746f70706564736f6c73746f6e656469646e6f746368616e6765</key>
+	<string>le transfert du journal s’est arrêté. solstone n’a pas modifié le lien avec ton journal.</string>
+	<key>m6d61636f732e6d6967726174696f6e2e6a6f75726e616c69737374696c6c6f70656e717569746a6f75726e616c616e64</key>
+	<string>journal est encore ouvert. quitte-le et réessaie.</string>
+	<key>m6d61636f732e6d6967726174696f6e2e6c696e6b696e67736f6c73746f6e65746f7468656a6f75726e616c617070</key>
+	<string>liaison de solstone à l’app journal</string>
+	<key>m6d61636f732e6d6967726174696f6e2e6f70656e696e676a6f75726e616c</key>
+	<string>ouverture du journal en cours</string>
+	<key>m6d61636f732e6d6967726174696f6e2e707265706172696e67796f75726a6f75726e616c</key>
+	<string>préparation de ton journal en cours</string>
+	<key>m6d61636f732e6d6967726174696f6e2e7265616479746f6d6f7665796f75726a6f75726e616c696e746f697473</key>
+	<string>prêt à déplacer ton journal dans sa propre app</string>
+	<key>m6d61636f732e6d6967726174696f6e2e73656e64696e676b6570747365676d656e7473746f796f75726a6f75726e616c</key>
+	<string>envoi des segments conservés vers ton journal</string>
+	<key>m6d61636f732e6d6967726174696f6e2e736f6c73746f6e65636f756c646e7466696e64796f75726a6f75726e616c666f6c646572</key>
+	<string>solstone n’a pas trouvé le dossier de ton journal. ouvre les paramètres et choisis de nouveau ton journal.</string>
+	<key>m6d61636f732e6d6967726174696f6e2e7468656a6f75726e616c61707069736e74617661696c61626c65796574</key>
+	<string>l’app journal n’est pas encore disponible. solstone garde tout en sécurité sur ce mac</string>
+	<key>m6d61636f732e6d6967726174696f6e2e746869736a6f75726e616c6469646e74616363657074736f6c73746f6e6573</key>
+	<string>ce journal n’a pas accepté la clé enregistrée de solstone. solstone n’a pas modifié ton lien.</string>
+	<key>m6d61636f732e6d6967726174696f6e2e77616974696e67666f726a6f75726e616c746f66696e6973687365747570</key>
+	<string>en attente de la fin de la configuration de journal</string>
+	<key>m6d61636f732e6d6967726174696f6e2e796f75726a6f75726e616c61707069737265616479</key>
+	<string>ton app journal est prête</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e636f756c646e747265616368796f75726a6f75726e616c61746d616b657375726569747372756e6e696e677468</key>
+	<string>impossible de joindre ton journal à l’adresse ⁨%1$@⁩. vérifie qu’il est en cours d’exécution, puis réessaie.</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e636f756c646e747265616368796f75726a6f75726e616c6d616b657375726569747372756e6e696e677468656e</key>
+	<string>impossible de joindre ton journal. vérifie qu’il est en cours d’exécution, puis réessaie.</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e6c6f63616c6e6574776f726b61636365737369736f6666</key>
+	<string>l’accès au réseau local est désactivé pour l’app solstone. elle n’a donc pas pu accéder à ton journal. active solstone dans Réglages Système › Confidentialité et sécurité › Réseau local, puis réessaie.</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e6c6f7374746865636f6e6e656374696f6e746f796f75726a6f75726e616c6265666f72656974616e7377657265</key>
+	<string>la connexion à ton journal s’est coupée avant sa réponse. réessaie.</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e67636f756c646e747265616368796f75726a6f75726e616c636865636b796f7572636f6e6e6563</key>
+	<string>impossible d’accéder à ton journal pour l’associer. vérifie ta connexion et réessaie.</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e67636f756c646e7473746172746f6e746869736d6163747279616761696e</key>
+	<string>l’association n’a pas pu démarrer sur ce mac. réessaie.</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b61646472657373747970656973756e737570706f72746564</key>
+	<string>type d’adresse du lien d’association non pris en charge : ⁨%1$@⁩</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b636f6e7461696e73616e696e76616c6964636861726163746572</key>
+	<string>le lien d’association contient un caractère invalide : ⁨%1$@⁩</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b636f6e7461696e73696e76616c6964656e636f64656464617461</key>
+	<string>le lien d’association contient des données encodées invalides</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b646174616c656e6774686973696e76616c69646279746573</key>
+	<string>longueur des données du lien d’association invalide : ⁨%1$@⁩ o</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b66696e6765727072696e74747970656973756e737570706f72746564</key>
+	<string>type d’empreinte du lien d’association non pris en charge : ⁨%1$@⁩</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b69736d697373696e67697473636f6465</key>
+	<string>le code du lien d’association manque</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b6d757374757365676f736f6c73746f6e65617070</key>
+	<string>le lien d’association doit utiliser go.solstone.app</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b6d757374757365676f736f6c73746f6e65617070676f74</key>
+	<string>le lien d’association doit utiliser go.solstone.app. valeur reçue : ⁨%1$@⁩</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b6d7573747573656874747073</key>
+	<string>le lien d’association doit utiliser https</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b6d7573747573656874747073676f74</key>
+	<string>le lien d’association doit utiliser https. valeur reçue : ⁨%1$@⁩</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b706174686d757374626570676f74</key>
+	<string>le chemin du lien d’association doit être /p. chemin reçu : ⁨%1$@⁩</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b72656c61796f726967696e6973696e76616c6964</key>
+	<string>l’origine du relais du lien d’association est invalide</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e676c696e6b76657273696f6e6973756e737570706f72746564</key>
+	<string>version du lien d’association non prise en charge : ⁨%1$@⁩</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e746869736c696e6b6973666f7261646966666572656e746a6f75726e616c6765746166726573686c696e6b6672</key>
+	<string>ce lien correspond à un autre journal. récupère un nouveau lien dans le journal voulu.</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e7468697370616972696e6777696e646f77636c6f7365646f72657870697265646765746166726573686c696e6b</key>
+	<string>cette fenêtre d’association s’est fermée ou a expiré. récupère un nouveau lien dans l’app réseau de ton journal et réessaie.</string>
+	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e796f75726a6f75726e616c6469646e746163636570747468697370616972696e676c696e6b6765746166726573</key>
+	<string>ton journal n’a pas accepté ce lien d’association. récupère un nouveau lien dans son app réseau et réessaie.</string>
+	<key>m6d61636f732e70617573652e6d656e75686f757273</key>
+	<string>en pause, encore ⁨%1$@⁩ h</string>
+	<key>m6d61636f732e70617573652e6d656e75686f7572736d696e75746573</key>
+	<string>en pause, encore ⁨%1$@⁩ h ⁨%2$@⁩ min</string>
+	<key>m6d61636f732e70617573652e6d656e756d696e75746573</key>
+	<string>en pause, encore ⁨%1$@⁩ min</string>
+	<key>m6d61636f732e70617573652e6d656e757365636f6e6473</key>
+	<string>en pause, encore ⁨%1$@⁩ s</string>
+	<key>m6d61636f732e70617573656d616e616765722e687273</key>
+	<string>⁨%1$@⁩ h</string>
+	<key>m6d61636f732e70617573656d616e616765722e6872736d696e73</key>
+	<string>⁨%1$@⁩ h ⁨%2$@⁩ min</string>
+	<key>m6d61636f732e70617573656d616e616765722e6e316872</key>
+	<string>1 h</string>
+	<key>m6d61636f732e70617573656d616e616765722e73656373</key>
+	<string>⁨%1$@⁩ s</string>
+	<key>m6d61636f732e73637265656e73686f742e616363657373746f796f7572666f6c646572</key>
+	<string>l’app solstone n’a pas accès à ton dossier ⁨%1$@⁩.</string>
+	<key>m6d61636f732e73637265656e73686f742e616c6c6f666974</key>
+	<string>tout</string>
+	<key>m6d61636f732e73637265656e73686f742e616c6c6f77</key>
+	<string>autoriser</string>
+	<key>m6d61636f732e73637265656e73686f742e6173637265656e73686f74616c7265616479696e</key>
+	<string>une capture d’écran déjà dans ton journal y reste si tu la supprimes du dossier.</string>
+	<key>m6d61636f732e73637265656e73686f742e6173637265656e73686f74636f70696564746f</key>
+	<string>une capture d’écran copiée dans le presse-papiers n’est pas enregistrée et n’est donc pas reçue.</string>
+	<key>m6d61636f732e73637265656e73686f742e636865636b696e67</key>
+	<string>vérification en cours…</string>
+	<key>m6d61636f732e73637265656e73686f742e63686f6f736561666f6c646572</key>
+	<string>choisir un dossier…</string>
+	<key>m6d61636f732e73637265656e73686f742e63686f6f7365686f776661726261636b</key>
+	<string>choisis jusqu’où remonter, puis importe les captures d’écran.</string>
+	<key>m6d61636f732e73637265656e73686f742e636f756c646e74636f756e74796f7572</key>
+	<string>impossible de compter tes captures d’écran.</string>
+	<key>m6d61636f732e73637265656e73686f742e666f6c646572</key>
+	<string>dossier</string>
+	<key>m6d61636f732e73637265656e73686f742e66726f6d</key>
+	<string>depuis ⁨%1$@⁩</string>
+	<key>m6d61636f732e73637265656e73686f742e66726f6d6265666f7265746f646179</key>
+	<string>d’avant aujourd’hui</string>
+	<key>m6d61636f732e73637265656e73686f742e6c617374636865636b6564</key>
+	<string>dernière vérification</string>
+	<key>m6d61636f732e73637265656e73686f742e6d6f726561626f757474686973</key>
+	<string>en savoir plus</string>
+	<key>m6d61636f732e73637265656e73686f742e6e6f7468696e6766726f6d6265666f7265746f646179</key>
+	<string>rien d’avant aujourd’hui</string>
+	<key>m6d61636f732e73637265656e73686f742e6f66696e796f75726a6f75726e616c</key>
+	<string>⁨%1$@⁩ sur ⁨%2$@⁩ dans ton journal</string>
+	<key>m6d61636f732e73637265656e73686f742e6f6673637265656e73686f7473696e796f7572</key>
+	<string>captures d’écran dans ton journal : ⁨%1$@⁩ sur ⁨%2$@⁩</string>
+	<key>m6d61636f732e73637265656e73686f742e6f6e6c7977686174746865736f6c73746f6e65</key>
+	<string>l’app solstone ne reçoit que ce qu’elle reconnaît comme une capture d’écran.</string>
+	<key>m6d61636f732e73637265656e73686f742e6f70656e73797374656d73657474696e6773</key>
+	<string>ouvrir Réglages Système</string>
+	<key>m6d61636f732e73637265656e73686f742e6f7468657266696c6573696e73746179</key>
+	<string>les autres fichiers dans ⁨%1$@⁩ restent où ils sont.</string>
+	<key>m6d61636f732e73637265656e73686f742e6f7468657266696c65736f6e796f7572</key>
+	<string>les autres fichiers sur ton ⁨%1$@⁩ restent où ils sont.</string>
+	<key>m6d61636f732e73637265656e73686f742e73637265656e73686f747332</key>
+	<string>captures d’écran</string>
+	<key>m6d61636f732e73637265656e73686f742e73637265656e73686f7473616c7265616479696e796f7572</key>
+	<string>les captures d’écran déjà dans ton journal ne sont pas réimportées.</string>
+	<key>m6d61636f732e73637265656e73686f742e73637265656e73686f74736e6f7773617665746f</key>
+	<string>les captures d’écran sont désormais enregistrées dans ⁨%1$@⁩. l’app solstone doit avoir accès à ce dossier.</string>
+	<key>m6d61636f732e73637265656e73686f742e73637265656e73686f74736f6e746869736d6163</key>
+	<string>sur ce mac, les captures d’écran sont enregistrées dans ton dossier ⁨%1$@⁩. l’app solstone doit avoir accès à ce dossier.</string>
+	<key>m6d61636f732e73637265656e73686f742e73637265656e73686f7473796f7574616b657768696c65</key>
+	<string>tes captures d’écran prises en pause n’arrivent pas.</string>
+	<key>m6d61636f732e73637265656e73686f742e737461727466726f6d746f646179</key>
+	<string>dès aujourd’hui</string>
+	<key>m6d61636f732e73637265656e73686f742e7468656c617374333064617973</key>
+	<string>les 30 derniers jours</string>
+	<key>m6d61636f732e73637265656e73686f742e7468656c617374366d6f6e746873</key>
+	<string>les 6 derniers mois</string>
+	<key>m6d61636f732e73637265656e73686f742e7468656c61737479656172</key>
+	<string>les 12 derniers mois</string>
+	<key>m6d61636f732e73637265656e73686f742e77616974696e67666f72616a6f75726e616c</key>
+	<string>en attente d’une mise à jour du journal. tes captures d’écran attendent sur ce mac.</string>
+	<key>m6d61636f732e73637265656e73686f742e77616974696e67746f676f746f</key>
+	<string>en attente d’envoi vers ton journal</string>
+	<key>m6d61636f732e73637265656e73686f742e7768617473616c7265616479696e</key>
+	<string>ce qui est déjà dans ton journal y reste quand tu mets cette source en pause ou que tu la désactives.</string>
+	<key>m6d61636f732e73637265656e73686f742e7768696c657468697369736f6e</key>
+	<string>tant que cette source est activée, l’app solstone reçoit les captures d’écran que tu prends sur ce mac. ton journal garde chacune à la minute où tu l’as prise.</string>
+	<key>m6d61636f732e73637265656e73686f742e796f756c6c736565686f77</key>
+	<string>tu verras le nombre de captures d’écran avant qu’elles soient importées.</string>
+	<key>m6d61636f732e73657474696e67732e6163746976697479</key>
+	<string>activité</string>
+	<key>m6d61636f732e73657474696e67732e6163746976697479666f6c6c6f7773796f75726578636c7573696f6e736974636f6e74696e7565737768696c65</key>
+	<string>l’activité respecte tes exclusions. elle continue tant que l’écran et le son laissent la place aux vidéos protégées. un titre n’indique pas que tu as regardé ou lu le contenu.</string>
+	<key>m6d61636f732e73657474696e67732e61646472657373</key>
+	<string>adresse</string>
+	<key>m6d61636f732e73657474696e67732e616464726573736573696e636c75646574686573697465616e6470617468776974686f7574</key>
+	<string>les adresses comprennent le site et le chemin, sans paramètres de requête ni fragments.</string>
+	<key>m6d61636f732e73657474696e67732e616476616e636564</key>
+	<string>avancé</string>
+	<key>m6d61636f732e73657474696e67732e6167656e74696e737472756374696f6e73</key>
+	<string>instructions pour les agents</string>
+	<key>m6d61636f732e73657474696e67732e616c7265616479616c6c6f77656472656f70656e736f6c73746f6e65</key>
+	<string>déjà autorisé ? rouvre solstone</string>
+	<key>m6d61636f732e73657474696e67732e616c7265616479706169726564</key>
+	<string>déjà associé ✓</string>
+	<key>m6d61636f732e73657474696e67732e616c736f636865636b7361666172696368726f6d6565646765616e646272617665</key>
+	<string>vérifier aussi Safari, Chrome, Edge et Brave</string>
+	<key>m6d61636f732e73657474696e67732e617564696f70726f63657373696e67</key>
+	<string>traitement audio</string>
+	<key>m6d61636f732e73657474696e67732e62616e6b636f6d</key>
+	<string>bank.com</string>
+	<key>m6d61636f732e73657474696e67732e626f6f73746d6963726f70686f6e65696e7075746c6576656c6368616e67657374616b65656666656374</key>
+	<string>augmente le niveau d’entrée du microphone. les changements prennent effet immédiatement.</string>
+	<key>m6d61636f732e73657474696e67732e62726f77736572616464726573736573</key>
+	<string>adresses du navigateur</string>
+	<key>m6d61636f732e73657474696e67732e62726f77736572616464726573736573617265756e617661696c61626c65</key>
+	<string>adresses du navigateur indisponibles</string>
+	<key>m6d61636f732e73657474696e67732e636865636b65646f6e66697265666f78313537736574746f656e676c697368</key>
+	<string>vérifié sur Firefox 157 réglé en anglais. une mise à jour du navigateur ou une autre langue peut modifier un titre. une fenêtre privée de Firefox peut alors parvenir à ton journal. une page web peut terminer son titre comme Firefox le fait pour une fenêtre privée. la fenêtre Firefox ordinaire qui affiche cette page est alors exclue elle aussi. Safari, Chrome, Edge et Brave n’indiquent pas le mode privé dans ce titre. l’option ci-dessous les vérifie autrement. les autres navigateurs ne sont pas vérifiés et leurs fenêtres privées parviennent à ton journal. pour exclure toutes les fenêtres d’un navigateur, ajoute-le aux apps exclues ci-dessus.</string>
+	<key>m6d61636f732e73657474696e67732e63686f6f7365616e6f70656e617070</key>
+	<string>choisir une app ouverte…</string>
+	<key>m6d61636f732e73657474696e67732e636f6e6e656374</key>
+	<string>connecter</string>
+	<key>m6d61636f732e73657474696e67732e63757272656e746c796f70656e61707073</key>
+	<string>apps ouvertes</string>
+	<key>m6d61636f732e73657474696e67732e63757272656e746c797573696e67</key>
+	<string>utilisé actuellement</string>
+	<key>m6d61636f732e73657474696e67732e6465627567</key>
+	<string>débogage</string>
+	<key>m6d61636f732e73657474696e67732e64657461696c73</key>
+	<string>détails</string>
+	<key>m6d61636f732e73657474696e67732e646973636f6e6e656374</key>
+	<string>déconnecter</string>
+	<key>m6d61636f732e73657474696e67732e646973636f6e6e6563746564</key>
+	<string>déconnecté</string>
+	<key>m6d61636f732e73657474696e67732e646973636f6e6e656374746869736d616366726f6d796f75726a6f75726e616c6b65657073</key>
+	<string>déconnecter ce mac de ⁨%1$@⁩ ? ton journal garde tout. tu peux refaire l’association à tout moment.</string>
+	<key>m6d61636f732e73657474696e67732e666f756e64796f75726a6f75726e616c6f6e746869736d6163</key>
+	<string>ton journal a été trouvé sur ce mac</string>
+	<key>m6d61636f732e73657474696e67732e6761696e</key>
+	<string>gain</string>
+	<key>m6d61636f732e73657474696e67732e67656e6572616c</key>
+	<string>général</string>
+	<key>m6d61636f732e73657474696e67732e6772616e74616363657373746f7365656f70656e61707073</key>
+	<string>autoriser l’accès aux apps ouvertes</string>
+	<key>m6d61636f732e73657474696e67732e6869646577696e646f777377686f73657469746c65636f6e7461696e7374686573656b6579776f726473</key>
+	<string>masquer les fenêtres dont le titre contient ces mots-clés.</string>
+	<key>m6d61636f732e73657474696e67732e68747470736c696e6b736f6c73746f6e65617070</key>
+	<string>https://link.solstone.app</string>
+	<key>m6d61636f732e73657474696e67732e69636f6e737461746573</key>
+	<string>états de l’icône</string>
+	<key>m6d61636f732e73657474696e67732e69666974636f6e6e65637473616761696e6974636f6d65736261636b</key>
+	<string>s’il se reconnecte, il retrouve son réglage par défaut. pour qu’il reste désactivé, désactive-le au lieu de le retirer.</string>
+	<key>m6d61636f732e73657474696e67732e6966736f6c73746f6e6569736f6e696e73797374656d73657474696e6773</key>
+	<string>si solstone est activée dans Réglages Système et que la rouvrir ne suffit pas, retire-la de la liste avec le bouton moins, puis désactive et réactive cette option.</string>
+	<key>m6d61636f732e73657474696e67732e6b65657061637469766974796f6e7768696c65706175736564</key>
+	<string>garder l’activité activée pendant la pause</string>
+	<key>m6d61636f732e73657474696e67732e6b656570636f6e6669726d65647365676d656e7473666f72646562756767696e67</key>
+	<string>conserver les segments confirmés pour le débogage</string>
+	<key>m6d61636f732e73657474696e67732e6b6565707072697661746577696e646f77736f75746f66796f75726a6f75726e616c</key>
+	<string>exclure les fenêtres privées de ton journal : Firefox réglé en anglais</string>
+	<key>m6d61636f732e73657474696e67732e6b65657073736f6c73746f6e6572756e6e696e676c6f63616c6c7962757473746f707373656e64696e67</key>
+	<string>solstone tourne en local, mais n’envoie plus au journal</string>
+	<key>m6d61636f732e73657474696e67732e6b6570746f6e746869736d6163</key>
+	<string>conservé sur ce mac</string>
+	<key>m6d61636f732e73657474696e67732e6b6579</key>
+	<string>clé</string>
+	<key>m6d61636f732e73657474696e67732e6c656176656f7574</key>
+	<string>exclure</string>
+	<key>m6d61636f732e73657474696e67732e6c6f63616c616464726573736e616d65706f72746f726874747073</key>
+	<string>adresse locale, nom:port ou https://...</string>
+	<key>m6d61636f732e73657474696e67732e6c6f6f6b696e67666f72796f75726a6f75726e616c6f6e746869736d6163</key>
+	<string>recherche de ton journal sur ce mac en cours</string>
+	<key>m6d61636f732e73657474696e67732e6d61636f736973626c6f636b696e677468657365796f7563616e7475726e</key>
+	<string>macOS bloque ces éléments. tu peux les réactiver à tout moment.</string>
+	<key>m6d61636f732e73657474696e67732e6d62</key>
+	<string>⁨%1$@⁩ Mo</string>
+	<key>m6d61636f732e73657474696e67732e6d6232</key>
+	<string>⁨%1$@⁩ Mo</string>
+	<key>m6d61636f732e73657474696e67732e6d6963726f70686f6e656761696e</key>
+	<string>gain du microphone</string>
+	<key>m6d61636f732e73657474696e67732e6d6963726f70686f6e657072696f72697479</key>
+	<string>priorité du microphone</string>
+	<key>m6d61636f732e73657474696e67732e6d756269</key>
+	<string>mubi</string>
+	<key>m6d61636f732e73657474696e67732e6e316d696e7574657365676d656e7473</key>
+	<string>segments d’une minute</string>
+	<key>m6d61636f732e73657474696e67732e6e6565646168616e647265616368</key>
+	<string>besoin d’aide ? contacte-nous. on est là pour t’aider.</string>
+	<key>m6d61636f732e73657474696e67732e6e6f617070736578636c75646564</key>
+	<string>aucune app exclue</string>
+	<key>m6d61636f732e73657474696e67732e6e6f7061747465726e736164646564</key>
+	<string>aucun motif ajouté</string>
+	<key>m6d61636f732e73657474696e67732e6e6f74636f6e66696775726564</key>
+	<string>non configuré</string>
+	<key>m6d61636f732e73657474696e67732e6e6f7468696e67617661696c61626c6572696768746e6f77</key>
+	<string>rien de disponible pour l’instant</string>
+	<key>m6d61636f732e73657474696e67732e6e6f7468696e676d6f766564796f75726a6f75726e616c776173616c7761797368657265</key>
+	<string>rien n’a bougé. ton journal a toujours été ici. tu le reconnais à sa marque.</string>
+	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e73</key>
+	<string>notifications</string>
+	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172657475726e65646f6666666f72736f6c73746f6e65</key>
+	<string>les notifications sont désactivées pour solstone</string>
+	<key>m6d61636f732e73657474696e67732e6e6f77656273697465736c6566746f7574</key>
+	<string>aucun site web exclu</string>
+	<key>m6d61636f732e73657474696e67732e6f6e736f6c73746f6e6563616e72656164746865736562726f777365727377696e646f77</key>
+	<string>activé : solstone peut lire le titre des fenêtres de ces navigateurs. leurs fenêtres privées sont donc exclues de ton journal.</string>
+	<key>m6d61636f732e73657474696e67732e6f70656e696e66696e646572</key>
+	<string>ouvrir dans le Finder</string>
+	<key>m6d61636f732e73657474696e67732e6f70656e6e6f74696669636174696f6e73657474696e6773</key>
+	<string>ouvrir les réglages des notifications</string>
+	<key>m6d61636f732e73657474696e67732e6f70656e73797374656d73657474696e6773</key>
+	<string>ouvrir Réglages Système</string>
+	<key>m6d61636f732e73657474696e67732e706169726564</key>
+	<string>associé ✓</string>
+	<key>m6d61636f732e73657474696e67732e70616972696e67</key>
+	<string>association</string>
+	<key>m6d61636f732e73657474696e67732e70616972696e676c696e6b</key>
+	<string>lien d’association</string>
+	<key>m6d61636f732e73657474696e67732e70616972746f616a6f75726e616c6f6e616e6f74686572646576696365</key>
+	<string>associer à un journal sur un autre appareil</string>
+	<key>m6d61636f732e73657474696e67732e70616972746f616e6f746865726a6f75726e616c</key>
+	<string>associer à un autre journal</string>
+	<key>m6d61636f732e73657474696e67732e70617374656b657966726f6d796f75726a6f75726e616c</key>
+	<string>colle la clé de ton journal</string>
+	<key>m6d61636f732e73657474696e67732e706175736573796e63</key>
+	<string>mettre la synchronisation en pause</string>
+	<key>m6d61636f732e73657474696e67732e7072657365727665647365676d656e7473</key>
+	<string>segments conservés</string>
+	<key>m6d61636f732e73657474696e67732e7072697661746562726f7773696e67</key>
+	<string>navigation privée</string>
+	<key>m6d61636f732e73657474696e67732e70726f746563746564766964656f</key>
+	<string>vidéo protégée</string>
+	<key>m6d61636f732e73657474696e67732e726561647374686577696e646f777469746c65616e646d61746368657370726976617465</key>
+	<string>lit le titre des fenêtres et repère les fenêtres privées de Firefox réglé en anglais. Safari, Chrome, Edge et Brave n’indiquent pas le mode privé dans ce titre. l’option ci-dessous les vérifie autrement. les autres navigateurs ne sont pas reconnus et leurs fenêtres privées parviennent à ton journal. pour exclure toutes les fenêtres d’un navigateur, ajoute-le aux apps exclues.</string>
+	<key>m6d61636f732e73657474696e67732e7265636865636b616c6c64617973696e636c7564696e6770726576696f75736c7973796e636564</key>
+	<string>revérifier tous les jours, même ceux déjà synchronisés</string>
+	<key>m6d61636f732e73657474696e67732e72656464697466616365626f6f6b657463</key>
+	<string>reddit, facebook, etc.</string>
+	<key>m6d61636f732e73657474696e67732e72656d6f7665617070</key>
+	<string>retirer l’app</string>
+	<key>m6d61636f732e73657474696e67732e72656d6f76657061747465726e</key>
+	<string>retirer le motif</string>
+	<key>m6d61636f732e73657474696e67732e726573796e63616c6c</key>
+	<string>tout resynchroniser</string>
+	<key>m6d61636f732e73657474696e67732e736166617269</key>
+	<string>Safari</string>
+	<key>m6d61636f732e73657474696e67732e7365676d656e74736172656b6570746f6e746869736d6163756e74696c</key>
+	<string>les segments restent sur ce mac jusqu’au retour de ton journal</string>
+	<key>m6d61636f732e73657474696e67732e73657475706775696465736f6c73746f6e65617070696e7374616c6c</key>
+	<string>guide de configuration : solstone.app/install</string>
+	<key>m6d61636f732e73657474696e67732e736574757074686570616964706c616e</key>
+	<string>configurer l’abonnement payant ↗</string>
+	<key>m6d61636f732e73657474696e67732e73696c656e6365736261636b67726f756e646d757369637768656e6e6f626f64797374616c6b696e67</key>
+	<string>coupe la musique de fond quand personne ne parle</string>
+	<key>m6d61636f732e73657474696e67732e73746f706c656176696e676f7574</key>
+	<string>ne plus exclure</string>
+	<key>m6d61636f732e73657474696e67732e73746f72616765666f6c646572</key>
+	<string>dossier de stockage</string>
+	<key>m6d61636f732e73657474696e67732e73746f7261676573657474696e6773</key>
+	<string>paramètres de stockage →</string>
+	<key>m6d61636f732e73657474696e67732e7374726f6e676572626f6f737463616e7069636b75706d6f72656261636b67726f756e64</key>
+	<string>un gain plus élevé peut capter plus de bruit de fond dans une pièce calme.</string>
+	<key>m6d61636f732e73657474696e67732e737570706f7274736f6c73746f6e65617070</key>
+	<string>support@solstone.app</string>
+	<key>m6d61636f732e73657474696e67732e737769746368</key>
+	<string>basculer</string>
+	<key>m6d61636f732e73657474696e67732e7377697463686564</key>
+	<string>basculé ✓</string>
+	<key>m6d61636f732e73657474696e67732e73796e63</key>
+	<string>synchronisation</string>
+	<key>m6d61636f732e73657474696e67732e73797374656d73657474696e6773</key>
+	<string>Réglages Système</string>
+	<key>m6d61636f732e73657474696e67732e73797374656d73657474696e67736e6f74696669636174696f6e73736f6c73746f6e65</key>
+	<string>Réglages Système → Notifications → solstone</string>
+	<key>m6d61636f732e73657474696e67732e74657374636f6e6e656374696f6e</key>
+	<string>tester la connexion</string>
+	<key>m6d61636f732e73657474696e67732e74686569727072697661746577696e646f77737265616368796f75726a6f75726e616c</key>
+	<string>leurs fenêtres privées parviennent à ton journal.</string>
+	<key>m6d61636f732e73657474696e67732e746869736973736f6c73746f6e65666f726d61636f73746865736f6c73746f6e65</key>
+	<string>voici solstone pour macos.
+l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal.
+installation : ⁨%1$@⁩
+fichiers : ~/Library/Application Support/Solstone/captures/
+logs : /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h
+adresse de ton journal : ⁨%3$@⁩
+
+si la réception ne tourne pas, vérifie paramètres → autorisations.
+si la synchronisation ne se fait pas, vérifie paramètres → journal.
+source : https://github.com/solpbc/solstone-macos</string>
+	<key>m6d61636f732e73657474696e67732e746869736c696e6b6973666f7261646966666572656e746a6f75726e616c</key>
+	<string>ce lien correspond à un autre journal. basculer vers ce journal ?</string>
+	<key>m6d61636f732e73657474696e67732e74686973726561647374686577696e646f777469746c65616e646b65657073</key>
+	<string>lit le titre des fenêtres et exclut les fenêtres privées de Firefox de ton journal. toute nouvelle fenêtre Firefox est exclue de ton journal le temps de la vérification.</string>
+	<key>m6d61636f732e73657474696e67732e7469746c657061747465726e73</key>
+	<string>motifs de titre</string>
+	<key>m6d61636f732e73657474696e67732e7475726e6f6e62616e6e657273</key>
+	<string>activer les bannières</string>
+	<key>m6d61636f732e73657474696e67732e756e73796e6365647365676d656e74736172656e6576657264656c65746564</key>
+	<string>les segments non synchronisés ne sont jamais supprimés.</string>
+	<key>m6d61636f732e73657474696e67732e757365316d696e7574657365676d656e7473696e73746561646f6635</key>
+	<string>utiliser des segments d’une minute au lieu de cinq pour les tests</string>
+	<key>m6d61636f732e73657474696e67732e76696577737461747573</key>
+	<string>voir l’état →</string>
+	<key>m6d61636f732e73657474696e67732e77616e74736f6c73746f6e65736e6f746573746f73686f777570</key>
+	<string>tu veux les notes de solstone en bannière, avec un son ?</string>
+	<key>m6d61636f732e73657474696e67732e7765627369746573796f756c656176656f7574</key>
+	<string>sites web que tu exclus</string>
+	<key>m6d61636f732e73657474696e67732e7768656e6f6e7365676d656e7473796f75726a6f75726e616c686173636f6e6669726d6564</key>
+	<string>quand cette option est activée, les segments confirmés par ton journal sont déplacés dans un dossier séparé sur ce mac au lieu d’être supprimés. ils s’accumulent jusqu’à ce que tu les supprimes toi-même.</string>
+	<key>m6d61636f732e73657474696e67732e7768657265</key>
+	<string>où</string>
+	<key>m6d61636f732e73657474696e67732e77696e646f777366726f6d746865736561707073617265616c776179736578636c75646564</key>
+	<string>les fenêtres de ces apps sont toujours exclues.</string>
+	<key>m6d61636f732e73657474696e67732e77696e646f777469746c6573617265756e617661696c61626c65</key>
+	<string>titres des fenêtres indisponibles</string>
+	<key>m6d61636f732e73657474696e67732e776f726b696e677769746861636f64696e676167656e7468616e646974</key>
+	<string>tu travailles avec un agent de code ? donne-lui ce contexte.</string>
+	<key>m6d61636f732e73657474696e67732e78</key>
+	<string>⁨%1$@⁩×</string>
+	<key>m6d61636f732e73657474696e67732e796f7563616e7265766965776f727265766f6b657468657365616e7974696d65</key>
+	<string>tu peux les vérifier ou les révoquer à tout moment dans</string>
+	<key>m6d61636f732e73657474696e67732e796f75726a6f75726e616c697367657474696e676974736f776e617070</key>
+	<string>ton journal va avoir sa propre app</string>
+	<key>m6d61636f732e73657474696e67732e796f75726d656d6f7269657361726573656e746f6e6c79746f796f7572</key>
+	<string>tes souvenirs sont envoyés uniquement au journal que tu as configuré. rien d’autre ne part, et rien ne va ailleurs.</string>
+	<key>m6d61636f732e73657474696e6773766965772e61637469766974796b65657073676f696e677768656e796f757061757365616e647768656e73637265656e616e</key>
+	<string>l’activité continue pendant la pause et quand l’écran et le son de l’ordinateur sont désactivés.</string>
+	<key>m6d61636f732e73657474696e6773766965772e616464736170706e616d657377696e646f777469746c6573616e646163746976656f7269646c6574696d65746f</key>
+	<string>ajoute à ton journal les noms des apps, les titres des fenêtres et les durées d’activité ou d’inactivité, ainsi que les adresses du navigateur si tu autorises ⁨%1$@⁩. cette source démarre et se met en pause avec l’écran et le son de l’ordinateur.</string>
+	<key>m6d61636f732e73657474696e6773766965772e616c6c6f77666f726163746976697479</key>
+	<string>autoriser ⁨%1$@⁩ pour l’activité</string>
+	<key>m6d61636f732e73657474696e6773766965772e6170706e616d65</key>
+	<string>nom de l’app</string>
+	<key>m6d61636f732e73657474696e6773766965772e6174797065646e616d65776f726b736f6e6c797768656e69746d617463686573746865617070736e616d656578</key>
+	<string>le nom saisi doit correspondre exactement au nom de l’app affiché dans les apps ouvertes.</string>
+	<key>m6d61636f732e73657474696e6773766965772e63616c63756c6174696e67</key>
+	<string>calcul en cours</string>
+	<key>m6d61636f732e73657474696e6773766965772e636865636b65646f6e73616661726932376368726f6d6531353465646765313534616e64627261766531393673</key>
+	<string>vérifié sur Safari 27, Chrome 154, Edge 154 et Brave 1.96 réglés en anglais. une mise à jour ou une autre langue peut modifier un titre. une fenêtre privée peut alors parvenir à ton journal. une nouvelle fenêtre de ces navigateurs est exclue de ton journal le temps de la vérification. désactiver cette option arrête la lecture des titres. pour retirer aussi l’accès, désactive solstone dans Réglages Système, sous Confidentialité et sécurité, dans ⁨%1$@⁩.</string>
+	<key>m6d61636f732e73657474696e6773766965772e64697361626c656d6963726f70686f6e65</key>
+	<string>désactiver le microphone</string>
+	<key>m6d61636f732e73657474696e6773766965772e706175736573637265656e616e64617564696f7768696c6570726f746563746564766964656f69736f6e736372</key>
+	<string>mettre l’écran et le son en pause pendant qu’une vidéo protégée est à l’écran</string>
+	<key>m6d61636f732e73657474696e6773766965772e70617573657373637265656e616e64617564696f7768696c65737570706f7274656473747265616d696e677669</key>
+	<string>met l’écran et le son en pause pendant que des apps ou sites de streaming vidéo pris en charge sont visibles, pour éviter que la vidéo ne devienne noire. une brève note indiquant le service et le titre de la fenêtre va dans ton journal.</string>
+	<key>m6d61636f732e73657474696e6773766965772e73696c656e63656d75736963696e636f6d7075746572736f756e64</key>
+	<string>couper la musique dans le son de l’ordinateur</string>
+	<key>m6d61636f732e73657474696e6773766965772e73696c656e636573706f7274696f6e736f66636f6d7075746572736f756e6477686572656d7573696369736465</key>
+	<string>coupe les passages du son de l’ordinateur où de la musique est détectée sans parole.</string>
+	<key>m6d61636f732e73657474696e6773766965772e746869736e65656473736f6c73746f6e65757365736974746f7265616474686577696e646f777469746c657374</key>
+	<string>cette option requiert ⁨%1$@⁩. solstone s’en sert pour lire les titres de fenêtres que ces navigateurs fournissent aux outils d’accessibilité et vérifier que l’accès fonctionne. l’autoriser permet aussi à l’activité d’ajouter les adresses du navigateur à ton journal, sauf si tu désactives cette possibilité dans activité. activer cette option déclenche la demande d’autorisation.</string>
+	<key>m6d61636f732e73657474696e6773766965772e7475726e696e67746869736f6e61736b73666f72736f6c73746f6e65757365736974746f726561647468657365</key>
+	<string>activer cette option demande ⁨%1$@⁩. solstone s’en sert pour lire les titres des fenêtres de ces navigateurs et vérifier que l’accès fonctionne. l’autoriser permet aussi à l’activité d’ajouter les adresses du navigateur à ton journal, sauf si tu désactives cette possibilité dans activité.</string>
+	<key>m6d61636f732e73657474696e6773766965772e77616974696e67666f72616c6c6f77736f6c73746f6e65696e73797374656d73657474696e6773697461736b73</key>
+	<string>en attente de l’autorisation suivante : ⁨%1$@⁩. autorise solstone dans Réglages Système. le mot de passe de ton mac est demandé. jusque-là, les fenêtres privées de Safari, Chrome, Edge et Brave parviennent à ton journal.</string>
+	<key>m6d61636f732e73657475702e646f776e6c6f61646661696c6564</key>
+	<string>échec du téléchargement.</string>
+	<key>m6d61636f732e73657475702e646f776e6c6f616470726f677265737369736e74617661696c61626c65</key>
+	<string>l’avancement du téléchargement est indisponible.</string>
+	<key>m6d61636f732e73657475702e6c6f63616c7468696e6b696e67</key>
+	<string>réflexion locale</string>
+	<key>m6d61636f732e73657475702e6e31356d696e75746573</key>
+	<string>15 minutes</string>
+	<key>m6d61636f732e73657475702e6e31686f7572</key>
+	<string>1 heure</string>
+	<key>m6d61636f732e73657475702e6e33306d696e75746573</key>
+	<string>30 minutes</string>
+	<key>m6d61636f732e73657475702e6e6f7473746172746564</key>
+	<string>pas démarré</string>
+	<key>m6d61636f732e73657475702e6f66</key>
+	<string>⁨%1$@⁩ sur ⁨%2$@⁩</string>
+	<key>m6d61636f732e73657475702e6f7270616972746f616a6f75726e616c6f6e616e6f74686572</key>
+	<string>ou associe l’app à un journal sur un autre appareil</string>
+	<key>m6d61636f732e73657475702e70616972696e676c696e6b706c616365686f6c646572</key>
+	<string>coller un lien d’association</string>
+	<key>m6d61636f732e73657475702e7370656563687265636f676e6974696f6e</key>
+	<string>reconnaissance vocale</string>
+	<key>m6d61636f732e73657475702e746865736f6c73746f6e656170706973616c7265616479636f6e6e6563746564746f</key>
+	<string>l’app solstone est déjà connectée à un journal.</string>
+	<key>m6d61636f732e73657475702e746865736f6c73746f6e656170706973616c726561647966696e697368696e67616e6f74686572</key>
+	<string>l’app solstone termine déjà une autre configuration.</string>
+	<key>m6d61636f732e73657475702e756e74696c69726573756d65</key>
+	<string>jusqu’à ce que je reprenne</string>
+	<key>m6d61636f732e7365747570646f776e6c6f6164666f6f7465722e63616e63656c6c6564</key>
+	<string>annulé</string>
+	<key>m6d61636f732e7365747570646f776e6c6f6164666f6f7465722e646f776e6c6f6164696e67</key>
+	<string>téléchargement en cours…</string>
+	<key>m6d61636f732e7365747570646f776e6c6f6164666f6f7465722e7265616479</key>
+	<string>prêt</string>
+	<key>m6d61636f732e7365747570646f776e6c6f616470726573656e746174696f6e2e63616e63656c6c6564</key>
+	<string>annulé</string>
+	<key>m6d61636f732e736574757073637265656e6672616d652e73637265656e</key>
+	<string>écran</string>
+	<key>m6d61636f732e7368617265642e736133</key>
+	<string>⁨%1$@⁩ · ⁨%2$@⁩ · ⁨%3$@⁩</string>
+	<key>m6d61636f732e7368617265642e7361337374617465</key>
+	<string>⁨%1$@⁩ · ⁨%2$@⁩</string>
+	<key>m6d61636f732e7368617265642e73613374696d65</key>
+	<string>⁨%1$@⁩ · ⁨%2$@⁩</string>
+	<key>m6d61636f732e7368617265642e736134</key>
+	<string>⁨%1$@⁩ · ⁨%2$@⁩ · ⁨%3$@⁩</string>
+	<key>m6d61636f732e7368617265642e7361347374617465</key>
+	<string>⁨%1$@⁩ · ⁨%2$@⁩</string>
+	<key>m6d61636f732e7368617265642e736134737461746574696d65</key>
+	<string>⁨%1$@⁩ · ⁨%2$@⁩</string>
+	<key>m6d61636f732e7368617265642e73613474696d65</key>
+	<string>⁨%1$@⁩ · ⁨%2$@⁩</string>
+	<key>m6d61636f732e7368617265642e736135</key>
+	<string>aussi sur</string>
+	<key>m6d61636f732e73686f72746375742e6b6579</key>
+	<string>Touche ⁨%1$@⁩</string>
+	<key>m6d61636f732e73686f72746375742e7370616365</key>
+	<string>Espace</string>
+	<key>m6d61636f732e736f6369616c2e6a6f696e2e64697363617264</key>
+	<string>abandonner l’invitation</string>
+	<key>m6d61636f732e736f6369616c2e6a6f696e2e666565646261636b2e6e65656473757064617465</key>
+	<string>vérifié à l’instant. ton journal ne peut toujours pas ouvrir cette invitation.</string>
+	<key>m6d61636f732e736f6369616c2e6a6f696e2e666565646261636b2e6e6f747265616479</key>
+	<string>vérifié à l’instant. ton journal est encore en cours de configuration ou de restauration.</string>
+	<key>m6d61636f732e736f6369616c2e6a6f696e2e666565646261636b2e756e726561636861626c65</key>
+	<string>impossible de vérifier ton journal pour l’instant. l’invitation reste enregistrée sur cet appareil. réessaie dans un instant.</string>
+	<key>m6d61636f732e736f6369616c2e6a6f696e2e6e656564737570646174652e626f6479</key>
+	<string>cette invitation nécessite une version plus récente de ton journal prenant en charge le partage. l’invitation reste enregistrée sur cet appareil ; inutile de te la renvoyer. une fois ton journal mis à jour, réessaie.</string>
+	<key>m6d61636f732e736f6369616c2e6a6f696e2e6e656564737570646174652e7469746c65</key>
+	<string>ton journal ne peut pas encore ouvrir cette invitation</string>
+	<key>m6d61636f732e736f6369616c2e6a6f696e2e6e6f7472656164792e626f6479</key>
+	<string>ton journal est encore en cours de configuration ou de restauration. l’invitation reste enregistrée sur cet appareil ; inutile de te la renvoyer. termine dans ton journal, puis réessaie.</string>
+	<key>m6d61636f732e736f6369616c2e6a6f696e2e6e6f7472656164792e7469746c65</key>
+	<string>ton journal n’est pas encore prêt</string>
+	<key>m6d61636f732e736f6c73746f6e65636170747572656170702e73657474696e6773</key>
+	<string>paramètres…</string>
+	<key>m6d61636f732e736f75726365732e7374617475736f6e</key>
+	<string>activé · ⁨%1$@⁩</string>
+	<key>m6d61636f732e736f75726365732e737461747573706175736564</key>
+	<string>en pause · ⁨%1$@⁩</string>
+	<key>m6d61636f732e7374617475732e64656c697665726564656d707479</key>
+	<string>dernier ajout à ton journal ⁨%1$@⁩ · rien en attente</string>
+	<key>m6d61636f732e7374617475732e64656c69766572656477616974696e67</key>
+	<string>dernier ajout à ton journal ⁨%1$@⁩ · ⁨%2$@⁩ en attente</string>
+	<key>m6d61636f732e7374617475732e6e65766572656d707479</key>
+	<string>aucun ajout pour l’instant · rien en attente</string>
+	<key>m6d61636f732e7374617475732e6e6576657277616974696e67</key>
+	<string>aucun ajout pour l’instant · ⁨%1$@⁩ en attente</string>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e6d6f726577616974696e67</key>
+	<string>⁨%1$@⁩ de plus en attente</string>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e6e6f7468696e6769736c6f737473796e63726573756d65737768656e6974736261636b</key>
+	<string>rien n’est perdu · la synchronisation reprendra quand le journal sera de nouveau joignable</string>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e6e6f7468696e6769737265616368696e67796f75726a6f75726e616c796574</key>
+	<string>rien ne parvient encore à ton journal</string>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e706175736564</key>
+	<string>en pause · ⁨%1$@⁩</string>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e7265747279696e677468656c61737475706c6f6164</key>
+	<string>nouvel essai du dernier envoi</string>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e73796e636564746f</key>
+	<string>synchronisé avec ⁨%1$@⁩</string>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e73796e63726573756d65736f6e6365796f75726a6f75726e616c63616e7265616474686174646179</key>
+	<string>la synchronisation reprend quand ton journal peut lire cette journée</string>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e73796e63726573756d65737768656e7468656a6f75726e616c636f6e6e656374696f6e69737265616479</key>
+	<string>la synchronisation reprend dès que la connexion au journal est prête</string>
+	<key>m6d61636f732e7374617475736865616c746873756d6d6172792e796f75726a6f75726e616c697366696e65</key>
+	<string>ton journal va bien</string>
+	<key>m6d61636f732e73746f726167652e6e65787473617665</key>
+	<string>prochain enregistrement dans ⁨%1$@⁩:⁨%2$@⁩</string>
+	<key>m6d61636f732e7465726d696e616c636f6e74696e75697479706c616e2e737461747573</key>
+	<string>état ⁨%1$@⁩</string>
+	<key>m6d61636f732e7465726d696e616c74616b656f7665722e6a6f75726e616c756e726561636861626c65</key>
+	<string>journal injoignable</string>
+	<key>m6d61636f732e75692e6163636573736962696c697479</key>
+	<string>Accessibilité</string>
+	<key>m6d61636f732e75692e616464726573736573</key>
+	<string>adresses</string>
+	<key>m6d61636f732e75692e616464746865736f6c73746f6e65657874656e73696f6e</key>
+	<string>ajoute l’extension solstone à un navigateur sur ce mac. ce que tu partages va dans ton journal.</string>
+	<key>m6d61636f732e75692e616c77617973</key>
+	<string>toujours</string>
+	<key>m6d61636f732e75692e62726f7773657273</key>
+	<string>navigateurs</string>
+	<key>m6d61636f732e75692e636865636b696e67</key>
+	<string>vérification en cours</string>
+	<key>m6d61636f732e75692e63686f6f7365</key>
+	<string>choisir</string>
+	<key>m6d61636f732e75692e63686f6f7365796f75726f6273696469616e7661756c74</key>
+	<string>choisis ton coffre Obsidian</string>
+	<key>m6d61636f732e75692e636c61696d65646e6f747665726966696564</key>
+	<string>identité déclarée, non vérifiée</string>
+	<key>m6d61636f732e75692e636c656172</key>
+	<string>effacer</string>
+	<key>m6d61636f732e75692e636f6e66696775726564</key>
+	<string>configuré</string>
+	<key>m6d61636f732e75692e636f6e6e656374696e67</key>
+	<string>connexion en cours</string>
+	<key>m6d61636f732e75692e636f756c646e746f70656e796f7572</key>
+	<string>impossible d’ouvrir ton journal dans ton navigateur. réessaie.</string>
+	<key>m6d61636f732e75692e646576696365636f6e74726f6c616e6464617461</key>
+	<string>Contrôle de l’appareil et accès aux données</string>
+	<key>m6d61636f732e75692e646961676e6f7374696373</key>
+	<string>diagnostics</string>
+	<key>m6d61636f732e75692e646973636172646564</key>
+	<string>supprimé</string>
+	<key>m6d61636f732e75692e6572726f72</key>
+	<string>erreur</string>
+	<key>m6d61636f732e75692e66696e697368</key>
+	<string>terminer</string>
+	<key>m6d61636f732e75692e66726f6d616e6f74686572646576696365</key>
+	<string>depuis un autre appareil</string>
+	<key>m6d61636f732e75692e6772616e746564</key>
+	<string>accordée</string>
+	<key>m6d61636f732e75692e686f7774686973776f726b73</key>
+	<string>comment ça marche</string>
+	<key>m6d61636f732e75692e696e7374616c6c6564</key>
+	<string>installée</string>
+	<key>m6d61636f732e75692e6c61737475706461746564</key>
+	<string>, dernière mise à jour ⁨%1$@⁩</string>
+	<key>m6d61636f732e75692e6c696e6b6564</key>
+	<string>associé</string>
+	<key>m6d61636f732e75692e6d61636f736861736f6666666f72</key>
+	<string>macOS a désactivé ⁨%1$@⁩ pour solstone.</string>
+	<key>m6d61636f732e75692e6d6f76656974</key>
+	<string>transférer</string>
+	<key>m6d61636f732e75692e6d6f7665736f6c73746f6e65666f72746d7578</key>
+	<string>transférer solstone pour tmux dans cette app ?</string>
+	<key>m6d61636f732e75692e6d6f76696e67736f6c73746f6e65666f72746d7578</key>
+	<string>transfert de solstone pour tmux en cours</string>
+	<key>m6d61636f732e75692e6e65777465726d696e616c686973746f727966726f6d</key>
+	<string>nouvel historique du terminal à partir d’ici. ce qui est déjà dans ton journal y reste (⁨%1$@⁩)</string>
+	<key>m6d61636f732e75692e6e6f6964656e7469747970726573656e746564</key>
+	<string>aucune identité présentée</string>
+	<key>m6d61636f732e75692e6e6f746368616e676564</key>
+	<string>aucun changement</string>
+	<key>m6d61636f732e75692e6e6f7468696e67746869736d6163686173</key>
+	<string>rien de ce que ce mac a gardé n’a été transmis à ce journal par ce lien. tu as peut-être collé le mauvais lien, ou quelque chose ne va pas. réessaie ou contacte-nous, on t’aidera.</string>
+	<key>m6d61636f732e75692e6e6f746f6e746869736d61632e6e6174697665</key>
+	<string>⁨%1$@⁩ pas encore sur ce mac</string>
+	<key>m6d61636f732e75692e6f6273696469616e</key>
+	<string>Obsidian</string>
+	<key>m6d61636f732e75692e6f6273696469616e69736f6e</key>
+	<string>Obsidian est activé · ⁨%1$@⁩</string>
+	<key>m6d61636f732e75692e6f6273696469616e69736f6e32</key>
+	<string>Obsidian est activé</string>
+	<key>m6d61636f732e75692e6f6273696469616e6973706175736564796f7572</key>
+	<string>Obsidian est en pause. tes notes attendent sur ce mac.</string>
+	<key>m6d61636f732e75692e6f6273696469616e6e65656473617474656e74696f6e</key>
+	<string>Obsidian est à vérifier</string>
+	<key>m6d61636f732e75692e6f666e6f746573696e796f7572</key>
+	<string>notes dans ton journal : ⁨%1$@⁩ sur ⁨%2$@⁩</string>
+	<key>m6d61636f732e75692e6f766572346d626e6f742e6e6174697665</key>
+	<string>⁨%1$@⁩ de plus de 4 Mo, sans envoi</string>
+	<key>m6d61636f732e75692e706169727468697361707077697468</key>
+	<string>associer cette app à ton journal</string>
+	<key>m6d61636f732e75692e706172746f66746869737661756c74</key>
+	<string>impossible de lire une partie de ce coffre. le reste continue d’aller dans ton journal.</string>
+	<key>m6d61636f732e75692e706175736564</key>
+	<string>en pause</string>
+	<key>m6d61636f732e75692e7061757365646f726576657279736f75726365</key>
+	<string>en pause ou toutes les sources désactivées</string>
+	<key>m6d61636f732e75692e70726f626c656d</key>
+	<string>problème : ⁨%1$@⁩</string>
+	<key>m6d61636f732e75692e72656c6179</key>
+	<string>relais</string>
+	<key>m6d61636f732e75692e726570616972</key>
+	<string>réparer</string>
+	<key>m6d61636f732e75692e7265706169726564</key>
+	<string>réparé</string>
+	<key>m6d61636f732e75692e73637265656e706175736564666f727765627369746573</key>
+	<string>écran en pause à cause des sites web que tu exclus</string>
+	<key>m6d61636f732e75692e736f6c73746f6e65666f72746d75786973</key>
+	<string>solstone pour tmux est encore installé sur ce mac. le terminal reste donc désactivé pour l’instant.</string>
+	<key>m6d61636f732e75692e736f6c73746f6e65666f72746d7578697332</key>
+	<string>solstone pour tmux tourne encore.</string>
+	<key>m6d61636f732e75692e736f6c73746f6e656973616c726561647972756e6e696e67</key>
+	<string>solstone tourne déjà. cherche-la dans ta barre des menus.</string>
+	<key>m6d61636f732e75692e736f6c73746f6e656973746865617070</key>
+	<string>solstone est l’app dans ta barre des menus. elle n’a pas de commande à exécuter ici.
+pour l’ouvrir : open -a solstone
+pour les commandes du journal, choisis "ouvrir le terminal d’administration" dans le menu de l’app journal.</string>
+	<key>m6d61636f732e75692e736f6d656e6f746573636f756c646e74</key>
+	<string>certaines notes n’ont pas pu aller dans ton journal. l’app solstone réessaiera au prochain démarrage.</string>
+	<key>m6d61636f732e75692e736f6d657468696e67616e737765726564696e73746561646f66</key>
+	<string>quelque chose a répondu à la place de ton journal</string>
+	<key>m6d61636f732e75692e736f6d657468696e67616e737765726564746869736d6163</key>
+	<string>quelque chose a répondu à ce mac par le relais, et ce n’est pas le journal associé à ce mac. le constat est moins certain qu’avec une connexion directe.</string>
+	<key>m6d61636f732e75692e736f6d657468696e67616e737765726564746869736d616332</key>
+	<string>quelque chose a répondu à ce mac à l’adresse ⁨%1$@⁩, et ce n’est pas le journal associé à ce mac. un autre appareil utilise peut-être cette adresse, ou c’est ton journal si son identité a été réinitialisée. si la marque sous "ce qui a répondu" correspond à celle qu’affiche ton journal, associe de nouveau ce mac.</string>
+	<key>m6d61636f732e75692e736f6d657468696e67736f6c73746f6e65666f72746d7578</key>
+	<string>impossible de lire un élément laissé par solstone pour tmux.</string>
+	<key>m6d61636f732e75692e7374617274696e67</key>
+	<string>démarrage en cours…</string>
+	<key>m6d61636f732e75692e74616b6573696e796f7572746d7578</key>
+	<string>reçoit tes sessions tmux, et tout va dans ton journal. tmux doit être installé sur ce mac. cela fonctionne dans toute session de terminal, y compris quand tu te connectes à ce mac par SSH.</string>
+	<key>m6d61636f732e75692e7465726d696e616c</key>
+	<string>terminal</string>
+	<key>m6d61636f732e75692e7465726d696e616c706175736564</key>
+	<string>terminal : en pause</string>
+	<key>m6d61636f732e75692e7465726d696e616c72756e6e696e67</key>
+	<string>terminal : tourne</string>
+	<key>m6d61636f732e75692e7465726d696e616c73746f707065646279616e</key>
+	<string>terminal : arrêté sur erreur, redémarrage en cours</string>
+	<key>m6d61636f732e75692e7465726d696e616c746d757869736e74</key>
+	<string>terminal : tmux n’est pas installé</string>
+	<key>m6d61636f732e75692e74686174666f6c64657269736e74</key>
+	<string>ce dossier n’est pas un coffre Obsidian. rien n’a donc été envoyé.</string>
+	<key>m6d61636f732e75692e746865636865636b6f66796f7572</key>
+	<string>la vérification de la marque de ton journal ne s’est pas terminée. cela ne veut pas dire que les marques diffèrent.</string>
+	<key>m6d61636f732e75692e7468656a6f75726e616c72756e6e696e676f6e</key>
+	<string>le journal en cours d’exécution sur ce mac n’est pas le tien. l’app solstone ne s’y connectera pas, ne l’ouvrira pas et n’affichera pas sa marque. sur un mac partagé, c’est généralement le journal de quelqu’un d’autre.</string>
+	<key>m6d61636f732e75692e7468657265636f72646f666d6f76696e67</key>
+	<string>impossible de lire le relevé du transfert de solstone pour tmux : ⁨%1$@⁩. contacte l’assistance et ne le supprime pas.</string>
+	<key>m6d61636f732e75692e746865736f6c73746f6e6561707063616e</key>
+	<string>l’app solstone ne peut pas lire ce coffre. vérifie que le dossier est toujours là et vérifie son autorisation dans Réglages Système, sous Confidentialité et sécurité.</string>
+	<key>m6d61636f732e75692e746865736f6c73746f6e65617070636f756c646e</key>
+	<string>l’app solstone n’a pas pu lire ce dossier. vérifie son autorisation dans Réglages Système, sous Confidentialité et sécurité.</string>
+	<key>m6d61636f732e75692e746865736f6c73746f6e6561707074616b6573</key>
+	<string>l’app solstone reçoit les notes d’un seul coffre sur ce mac. elles vont toutes dans ton journal, puis chacune à mesure qu’elle change. ton coffre reste tel quel.</string>
+	<key>m6d61636f732e75692e746865736f6c73746f6e65657874656e73696f6e73686f7773</key>
+	<string>l’extension solstone affiche les mêmes icônes dans la barre d’outils de ton navigateur pour ce que tu partages depuis ce navigateur.</string>
+	<key>m6d61636f732e75692e746865736f6c73746f6e65657874656e73696f6e776f726b73</key>
+	<string>l’extension solstone fonctionne dans Chrome, Edge, Firefox et Safari.</string>
+	<key>m6d61636f732e75692e746865736f6c73746f6e65666f72746d7578</key>
+	<string>l’élément d’ouverture de solstone pour tmux sur ce mac n’a pas été installé par solstone. rien n’a donc changé.</string>
+	<key>m6d61636f732e75692e7468697361707069736e74</key>
+	<string>cette app n’est pas encore associée. rien n’ira donc dans ton journal avant que tu l’associes.</string>
+	<key>m6d61636f732e75692e74686973666f6c646572736e616d65</key>
+	<string>le nom de ce dossier est inutilisable. renomme-le, puis réessaie.</string>
+	<key>m6d61636f732e75692e746869736d6f766573736f6c73746f6e65666f72</key>
+	<string>cela transfère solstone pour tmux dans cette app et l’arrête définitivement. ce qui est encore en attente va dans ton journal via cette app. ce qui ne peut pas être envoyé reste sur ce mac.</string>
+	<key>m6d61636f732e75692e746869736e65656473617474656e74696f6e706c65617365</key>
+	<string>à vérifier : contacte l’assistance</string>
+	<key>m6d61636f732e75692e7475726e696e67746869736f666672656d6f766573</key>
+	<string>le désactiver ne retire rien de ton journal.</string>
+	<key>m6d61636f732e75692e7475726e6f6666</key>
+	<string>désactiver</string>
+	<key>m6d61636f732e75692e756e6b6e6f776e6a6f75726e616c7365656e6174</key>
+	<string>journal inconnu détecté à l’adresse ⁨%1$@⁩</string>
+	<key>m6d61636f732e75692e756e6b6e6f776e6a6f75726e616c7365656e7468726f756768</key>
+	<string>journal inconnu vu via le relais</string>
+	<key>m6d61636f732e75692e7661756c74736f6e746869736d6163</key>
+	<string>coffres sur ce mac</string>
+	<key>m6d61636f732e75692e7669657764657461696c73</key>
+	<string>voir les détails</string>
+	<key>m6d61636f732e75692e77616974696e67</key>
+	<string>en attente : ⁨%1$@⁩</string>
+	<key>m6d61636f732e75692e77616974696e67666f72616a6f75726e616c</key>
+	<string>en attente d’une mise à jour du journal. tes notes attendent sur ce mac.</string>
+	<key>m6d61636f732e75692e77616974696e67746f73796e632e6e6174697665</key>
+	<string>⁨%1$@⁩ en attente de synchronisation</string>
+	<key>m6d61636f732e75692e77686174616e737765726564</key>
+	<string>ce qui a répondu</string>
+	<key>m6d61636f732e75692e796f757263757272656e7470616972696e677374617973</key>
+	<string>ton association actuelle reste active. rien de ce que ce mac a gardé n’a été transmis à ce journal par ce lien.</string>
+	<key>m6d61636f732e75692e796f75726a6f75726e616c616c7265616479686173</key>
+	<string>ton journal a déjà un coffre nommé ⁨%1$@⁩ ⁨%2$@⁩⁨%3$@⁩. si tu continues, les changements des deux appareils iront dans ton journal.</string>
+	<key>m6d61636f732e7569636f70792e616c6c6f776669727374736f736f6c73746f6e6563616e74656c6c7768696368776562736974656177696e646f</key>
+	<string>autorise ⁨%1$@⁩ d’abord pour que solstone sache quel site une fenêtre affiche.</string>
+	<key>m6d61636f732e7569636f70792e616e64</key>
+	<string>⁨%1$@⁩ et ⁨%2$@⁩</string>
+	<key>m6d61636f732e7569636f70792e6272617665</key>
+	<string>Brave</string>
+	<key>m6d61636f732e7569636f70792e63616e7466696e64746865736f6c73746f6e65617070</key>
+	<string>impossible de trouver l’app solstone</string>
+	<key>m6d61636f732e7569636f70792e636865636b6564696e7361666172696368726f6d6565646765616e64627261766566697265666f786f74686572</key>
+	<string>vérifié dans Safari, Chrome, Edge et Brave, ainsi que dans Firefox et Firefox Beta à partir de la version 162. la vérification ne couvre pas les anciennes versions de Firefox, Firefox Developer Edition et Nightly, les navigateurs basés sur Firefox comme Zen ou LibreWolf, les autres navigateurs, les versions bêta et de préversion de Chrome, Edge et Brave, ni les apps web ajoutées au Dock depuis Safari. pour en exclure un, ajoute-le aux apps exclues. quand tu changes d’onglet ou de page, l’app solstone cesse un instant de recevoir les images de ton écran pendant la vérification, et quelques secondes si tu exclus la page. tant qu’une fenêtre Chrome, Edge, Brave ou Firefox affiche deux pages côte à côte, solstone ne sait pas quels sites elle affiche. après un instant, ce navigateur est donc exclu de ce que l’app solstone reçoit de ton écran, jusqu’à ce que la fenêtre n’affiche de nouveau qu’une page. Firefox est aussi exclu de ce que l’app solstone reçoit de ton écran tant que son menu principal, un panneau Firefox, un aperçu d’onglet, la Bibliothèque ou le panneau latéral de son chatbot IA est ouvert. un site affiché dans la page d’un autre site n’est pas reconnu. il en va de même pour un site ouvert dans un panneau ou une barre latérale de Chrome, Edge ou Brave, ou dans le panneau latéral d’une extension Firefox. le titre d’un onglet d’un site exclu peut rester visible dans la barre d’onglets. l’image d’une fenêtre réduite peut rester visible dans le Dock. une page qui change sans modifier le titre de sa fenêtre, ou qui s’ouvre moins d’une demi-seconde, peut passer inaperçue. dans Chrome, Edge ou Brave, son image peut rester à l’écran et aller dans ton journal pendant quelques secondes après que tu as quitté la page. l’extension solstone utilise aussi cette liste dans Safari, où elle est fournie avec cette app, et depuis la version 0.5.0 dans les autres navigateurs. un site exclu dans l’extension apparaît ici. si tu cesses de l’exclure dans l’extension, il disparaît de cette liste. les fenêtres Safari, Chrome, Edge, Brave et Firefox qui l’affichent vont alors de nouveau dans ton journal, à l’écran et dans l’activité. avec une extension plus ancienne, exclus le site dans l’extension aussi. tant qu’un site est exclu, l’image dans l’image de Safari et des autres apps qui utilisent le lecteur de macOS est exclue de ce que l’app solstone reçoit de ton écran. l’image dans l’image de Chrome, Edge ou Brave compte comme une fenêtre de ce navigateur. si elle affiche le contenu d’un site exclu, ce navigateur est exclu de ce que l’app solstone reçoit de ton écran. tant que l’image dans l’image de Firefox est ouverte, Firefox est exclu de ce que l’app solstone reçoit de ton écran, quel que soit son contenu.</string>
+	<key>m6d61636f732e7569636f70792e636865636b696e67666f72</key>
+	<string>vérification de ⁨%1$@⁩ en cours…</string>
+	<key>m6d61636f732e7569636f70792e6368726f6d65</key>
+	<string>Chrome</string>
+	<key>m6d61636f732e7569636f70792e636f6d7075746572736f756e64</key>
+	<string>son de l’ordinateur</string>
+	<key>m6d61636f732e7569636f70792e636f707974686566756c6c6c696e6b66726f6d796f757263686174616e646f70656e6974616761696e</key>
+	<string>copie le lien complet de ta conversation et rouvre-le.</string>
+	<key>m6d61636f732e7569636f70792e65646765</key>
+	<string>Edge</string>
+	<key>m6d61636f732e7569636f70792e66697265666f78</key>
+	<string>Firefox</string>
+	<key>m6d61636f732e7569636f70792e6c6566746f75746f6673637265656e</key>
+	<string>⁨%1$@⁩ exclu de l’écran →</string>
+	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e657065726d697373696f6e6e6f746772616e74656473637265656e616e64636f6d707574</key>
+	<string>autorisation du microphone non accordée. l’écran et le son de l’ordinateur peuvent fonctionner seuls.</string>
+	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e6573637265656e616e64636f6d7075746572736f756e64</key>
+	<string>microphone, écran et son de l’ordinateur</string>
+	<key>m6d61636f732e7569636f70792e6d6963726f70686f6e65756e617661696c61626c6573637265656e616e64636f6d7075746572736f756e646172</key>
+	<string>microphone indisponible. l’écran et le son de l’ordinateur sont actifs.</string>
+	<key>m6d61636f732e7569636f70792e6e6f74636f6e6e6563746564796574</key>
+	<string>pas encore connecté</string>
+	<key>m6d61636f732e7569636f70792e73616661726969736c6566746f75746f6677686174746865736f6c73746f6e6561707074616b6573696e66726f</key>
+	<string>Safari est exclu des images de ton écran que reçoit l’app solstone</string>
+	<key>m6d61636f732e7569636f70792e7361666172696c6566746f75746f6673637265656e</key>
+	<string>Safari exclu des images de l’écran →</string>
+	<key>m6d61636f732e7569636f70792e73637265656e616e64617564696f636f756c646e747374617274636865636b7065726d697373696f6e73696e73</key>
+	<string>l’écran et le son n’ont pas pu démarrer. vérifie les autorisations dans les paramètres, puis réessaie.</string>
+	<key>m6d61636f732e7569636f70792e73637265656e616e64617564696f73746f70706564616e64636f756c646e747374617274616761696e6f6e7468</key>
+	<string>l’écran et le son se sont arrêtés et n’ont pas pu redémarrer tout seuls.</string>
+	<key>m6d61636f732e7569636f70792e73637265656e616e64636f6d7075746572736f756e64756e617661696c61626c656d6963726f70686f6e656973</key>
+	<string>écran et son de l’ordinateur indisponibles. le microphone est actif.</string>
+	<key>m6d61636f732e7569636f70792e736f6c73746f6e6563616e747265616470616765616464726573736573696e72696768746e6f77736f73746179</key>
+	<string>solstone ne peut pas lire les adresses des pages dans ⁨%1$@⁩ pour l’instant. ⁨%2$@⁩ reste donc exclu des images de ton écran qu’elle reçoit jusqu’à ce que la lecture soit possible.</string>
+	<key>m6d61636f732e7569636f70792e746869736a6f75726e616c6c696e6b69736e7476616c6964</key>
+	<string>ce lien vers le journal est invalide.</string>
+	<key>m6d61636f732e7569636f70792e746f636865636b736f6c73746f6e657265616473746865616464726573736f6674686570616765656163687361</key>
+	<string>pour vérifier, solstone lit l’adresse de la page affichée dans chaque fenêtre de Safari, Chrome, Edge, Brave et Firefox avec ⁨%1$@⁩, puis la compare à cette liste sur ce mac. l’adresse est ajoutée à l’activité, sauf si tu désactives les adresses du navigateur. dans Firefox, lire ces adresses active la prise en charge de l’accessibilité de Firefox. elle utilise un peu plus de mémoire et reste active jusqu’à ce que tu quittes Firefox.</string>
+	<key>m6d61636f732e7569636f70792e746f6c6561766577656273697465736f7574736f6c73746f6e656e65656473736f697463616e72656164776869</key>
+	<string>pour exclure des sites web, solstone a besoin de l’autorisation suivante : ⁨%1$@⁩. elle peut ainsi lire quel site est affiché dans chaque fenêtre de Safari, Chrome, Edge, Brave et Firefox. une fois cette autorisation accordée, l’activité ajoute aussi les adresses du navigateur à ton journal, sauf pour les sites que tu exclus. tu peux désactiver les adresses dans activité.</string>
+	<key>m6d61636f732e7569636f70792e7475726e65646f6666696e736166617269</key>
+	<string>désactivée dans Safari</string>
+	<key>m6d61636f732e7569636f70792e756e74696c697473616c6c6f776564746865736577656273697465736172656e746b6570746f75746f66796f75</key>
+	<string>tant que l’autorisation n’est pas accordée, ces sites web ne sont pas exclus de ton journal.</string>
+	<key>m6d61636f732e7569636f70792e7768696c656177656273697465796f756c656176656f757473686f7773696e616e797361666172696368726f6d</key>
+	<string>tant qu’un site que tu exclus s’affiche dans une fenêtre de Safari, Chrome, Edge, Brave ou Firefox sur ton écran (Firefox à partir de la version 162), même derrière d’autres fenêtres, l’app solstone ne reçoit aucune image de ce navigateur, et le titre et l’adresse du site n’entrent pas dans l’activité. le reste de ton écran continue d’aller dans ton journal. exclure bank.com exclut aussi login.bank.com.</string>
+	<key>m6d61636f732e7569636f70792e77697468616374697669747963616e61646462726f77736572616464726573736573746f796f75726a6f75726e</key>
+	<string>avec ⁨%1$@⁩, l’activité peut ajouter les adresses du navigateur à ton journal, ainsi que les titres des fenêtres quand l’enregistrement de l’écran est indisponible. la vérification des sites que tu exclus s’appuie sur le même accès, que ce réglage soit activé ou non.</string>
+	<key>m6d61636f732e756e6b6e6f776e6a6f75726e616c6e6f746963652e72656c696e6b</key>
+	<string>refaire l’association</string>
+	<key>m6d61636f732e757064617465732e63686f6f736575706461746573696e7468656a6f75726e616c61707073</key>
+	<string>choisis "mises à jour" dans la barre latérale de l’app journal.</string>
+	<key>m6d61636f732e757064617465732e6a6f75726e616c75706461746568656c70</key>
+	<string>aide à la mise à jour du journal</string>
+	<key>m6d61636f732e757064617465732e6c617374636865636b6564</key>
+	<string>dernière vérification ⁨%1$@⁩</string>
+	<key>m6d61636f732e757064617465732e6c61756e63686572726f72</key>
+	<string>impossible d’ouvrir l’app journal pour ce journal. suis l’aide à la mise à jour du journal.</string>
+	<key>m6d61636f732e757064617465732e6c61756e63686572726f7232</key>
+	<string>impossible d’ouvrir l’app journal. suis l’aide à la mise à jour du journal.</string>
+	<key>m6d61636f732e757064617465732e7061697265646a6f75726e616c</key>
+	<string>journal associé ⁨%1$@⁩</string>
+	<key>m6d61636f732e757064617465732e736f6c73746f6e65616e64796f75726a6f75726e616c75706461746573657061726174656c797468656972</key>
+	<string>solstone et ton journal se mettent à jour séparément. leurs numéros de version peuvent différer.</string>
+	<key>m6d61636f732e757064617465732e757064617465796f75726a6f75726e616c6f6e746865636f6d707574657274686174</key>
+	<string>mets à jour ton journal sur l’ordinateur où il tourne.</string>
+	<key>m6d61636f732e75706c6f61642e696e76616c696475726c</key>
+	<string>URL invalide</string>
+	<key>m6d61636f732e75706c6f61642e6e6f74636f6e66696775726564</key>
+	<string>Non configuré</string>
+	<key>m6d61636f732e75706c6f6164636c69656e742e63616e747265616368796f75726a6f75726e616c61747468697361646472657373636865636b74686174697473</key>
+	<string>impossible de joindre ton journal à cette adresse. vérifie qu’il tourne et qu’il est joignable.</string>
+	<key>m6d61636f732e75706c6f6164636c69656e742e636f6e6e656374696f6e74696d65646f7574</key>
+	<string>Le délai de connexion a expiré</string>
+	<key>m6d61636f732e75706c6f6164636c69656e742e636f756c646e747072657061726566696c6573666f7275706c6f6164</key>
+	<string>impossible de préparer les fichiers à téléverser</string>
+	<key>m6d61636f732e75706c6f6164636c69656e742e696e76616c69646a6f75726e616c726573706f6e7365</key>
+	<string>réponse du journal invalide</string>
+	<key>m6d61636f732e75706c6f6164636c69656e742e6a6f75726e616c6572726f72</key>
+	<string>erreur du journal (⁨%1$@⁩)</string>
+	<key>m6d61636f732e75706c6f6164636c69656e742e6a6f75726e616c6e6f74666f756e64</key>
+	<string>journal introuvable</string>
+	<key>m6d61636f732e75706c6f6164636c69656e742e6e6f66696c6573746f75706c6f6164</key>
+	<string>Aucun fichier à téléverser</string>
+	<key>m6d61636f732e75706c6f6164636c69656e742e6e6f696e7465726e6574636f6e6e656374696f6e</key>
+	<string>Pas de connexion internet</string>
+	<key>m6d61636f732e75706c6f6164636c69656e742e75706c6f6164657863656564736a6f75726e616c6c696d697473</key>
+	<string>le téléversement dépasse les limites du journal</string>
+	<key>m6d61636f732e76657273696f6e2e6a6f75726e616c756e6b6e6f776e</key>
+	<string>journal inconnu</string>
+	<key>m6d61636f732e76657273696f6e2e6c6173746b6e6f776e</key>
+	<string>⁨%1$@⁩ (dernière version connue)</string>
+	<key>m6d61636f732e76657273696f6e2e756e6b6e6f776e</key>
+	<string>inconnu</string>
+</dict>
+</plist>

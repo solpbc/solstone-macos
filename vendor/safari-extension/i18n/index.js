@@ -4,20 +4,109 @@
   "use strict";
   const api = globalThis.SolstoneI18nBundles.browser;
   const contracts = globalThis.SolstoneI18nContracts;
-  const locale = "en-US";
+  const SOURCE_LOCALE = "en-US";
+  const PROBE_ID = "browser.options.remove";
+  const ES_419_REGIONS = new Set([
+    "AR", "BO", "BR", "BZ", "CL", "CO", "CR", "CU", "DO", "EC", "GT",
+    "HN", "MX", "NI", "PA", "PE", "PR", "PY", "SV", "US", "UY", "VE",
+  ]);
+  const SIBLING_LOCALES = { es: "es-419", "es-es": "es-419" };
+  function hasPackagedLocale(tag) {
+    try {
+      api.render(tag, PROBE_ID, [], { useIsolating: false });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  function parseLocale(raw) {
+    const normalized = String(raw).trim().replace(/_/g, "-");
+    if (!normalized || normalized === "*") return null;
+    try {
+      return new Intl.Locale(normalized);
+    } catch {
+      return null;
+    }
+  }
+  function resolveLocale() {
+    const rawCandidates = [];
+    if (typeof globalThis.SOLSTONE_LOCALE === "string" && globalThis.SOLSTONE_LOCALE.trim()) {
+      rawCandidates.push(globalThis.SOLSTONE_LOCALE);
+    }
+    try {
+      const ui = globalThis.chrome?.i18n?.getUILanguage?.();
+      if (typeof ui === "string" && ui.trim()) rawCandidates.push(ui);
+    } catch {}
+    if (typeof navigator !== "undefined") {
+      if (Array.isArray(navigator.languages)) rawCandidates.push(...navigator.languages);
+      if (typeof navigator.language === "string") rawCandidates.push(navigator.language);
+    }
+    let blockBareZh = false;
+    for (const raw of rawCandidates) {
+      const tag = String(raw).trim().replace(/_/g, "-");
+      if (!tag) continue;
+      if (hasPackagedLocale(tag)) return tag;
+      const loc = parseLocale(tag);
+      if (!loc) continue;
+      if (hasPackagedLocale(loc.baseName)) return loc.baseName;
+      const lang = loc.language;
+      if (lang === "zh" && !loc.script && !loc.region && blockBareZh) continue;
+      const max = loc.maximize();
+      if (lang === "zh") {
+        if (max.script === "Hans") {
+          if (hasPackagedLocale("zh-Hans")) return "zh-Hans";
+          if (hasPackagedLocale("zh")) return "zh";
+          continue;
+        }
+        if (max.script === "Hant" && hasPackagedLocale("zh-Hant")) return "zh-Hant";
+        blockBareZh = true;
+        continue;
+      }
+      if (loc.script && loc.region) {
+        const full = `${lang}-${loc.script}-${loc.region}`;
+        if (hasPackagedLocale(full)) return full;
+      }
+      if (loc.region) {
+        const reg = `${lang}-${loc.region}`;
+        if (hasPackagedLocale(reg)) return reg;
+      }
+      if (lang === "es" && max.script === "Latn" && loc.region && ES_419_REGIONS.has(loc.region) && hasPackagedLocale("es-419")) {
+        return "es-419";
+      }
+      if (loc.script) {
+        const scr = `${lang}-${loc.script}`;
+        if (hasPackagedLocale(scr)) return scr;
+      }
+      if (lang === "en" && max.script === "Latn") {
+        if (hasPackagedLocale(SOURCE_LOCALE)) return SOURCE_LOCALE;
+        if (hasPackagedLocale("en")) return "en";
+      }
+      if (hasPackagedLocale(lang)) {
+        const bareMax = parseLocale(lang)?.maximize();
+        if (bareMax && bareMax.script === max.script) return lang;
+      }
+      if (!loc.script || loc.script === "Latn") {
+        const sibling = SIBLING_LOCALES[loc.baseName.toLowerCase()];
+        if (sibling && hasPackagedLocale(sibling)) return sibling;
+      }
+    }
+    return SOURCE_LOCALE;
+  }
+  const locale = resolveLocale();
   function t(id, input = {}) {
     const args = { ...input };
     const selector = contracts[id]?.selector?.name;
     if (selector === "place" && typeof args.place === "string") args.place = args.place.replace(/^this /, "");
     if (selector === "browser" && typeof args.browser === "string") args.browser = args.browser.toLowerCase();
-    return api.render(locale, id, Object.entries(args), { useIsolating: locale !== "en-US" });
+    return api.render(locale, id, Object.entries(args), { useIsolating: locale !== SOURCE_LOCALE });
   }
   function localize(root = document) {
+    if (locale !== SOURCE_LOCALE && root?.documentElement) root.documentElement.lang = locale;
     for (const element of root.querySelectorAll("[data-i18n]")) element.textContent = t(element.dataset.i18n, JSON.parse(element.getAttribute("data-i18n-args") || "{}"));
     for (const attribute of ["aria-label", "title", "placeholder"]) {
       for (const element of root.querySelectorAll(`[data-i18n-${attribute}]`)) element.setAttribute(attribute, t(element.getAttribute(`data-i18n-${attribute}`)));
     }
   }
-  globalThis.SolstoneI18n = Object.freeze({ t, localize, ids: Object.freeze(Object.keys(contracts)) });
+  globalThis.SolstoneI18n = Object.freeze({ t, localize, locale, ids: Object.freeze(Object.keys(contracts)) });
   if (typeof document !== "undefined") localize();
 })();

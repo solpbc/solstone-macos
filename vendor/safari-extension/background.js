@@ -161,6 +161,10 @@ let badgeEpoch = 0;
 let openTabsGeneration = 0;
 let badgeChain = Promise.resolve();
 let paintEpoch = 0;
+let leaseEpoch = 0;
+let leaseSent = null;
+// What the toolbar was last asked to show, so an unchanged state isn't painted again.
+let toolbarPainted = null;
 let toolbarLink = null;
 let toolbarWake = null;
 let lastAppNudgeAt = -Infinity;
@@ -206,12 +210,11 @@ const ICON_SET = (prefix) => ({
 
 async function updateBadge(status) {
   badgeEpoch++;
-  const currentBadgeEpoch = badgeEpoch;
 
   if (!status && port) status = port.getStatus();
   if (!status) return;
 
-  // A routine host state renewal withdraws authority and re-grants it a moment
+  // A state change from the app withdraws authority and re-grants it a moment
   // later. Content scripts hear the withdrawal; the owner's surfaces wait for
   // the settled state rather than flash "can't reach the solstone app".
   const settling = status.hostSettling === true;
@@ -223,7 +226,7 @@ async function updateBadge(status) {
       catch (_e) { statusPorts.delete(sp); }
     }
   }
-  broadcastLeaseUpdate(status, currentBadgeEpoch);
+  broadcastLeaseUpdate(status);
   if (settling) return;
   await paintToolbar(status);
 }
@@ -251,16 +254,25 @@ async function paintToolbar(status) {
   const prefix = iconInfo.prefix;
   const badge = iconInfo.badge || "";
   const title = iconInfo.title || t("browser.brand.name");
+  const painting = JSON.stringify([prefix, badge, title]);
+  if (painting === toolbarPainted) return;
+  toolbarPainted = painting;
   const currentPaint = ++paintEpoch;
   badgeChain = badgeChain.catch(() => {}).then(async () => {
     if (paintEpoch !== currentPaint) return;
-    await chrome.action.setIcon({ path: ICON_SET(prefix) });
-    if (paintEpoch !== currentPaint) return;
-    await chrome.action.setBadgeText({ text: badge });
-    if (paintEpoch !== currentPaint) return;
-    if (badge) await chrome.action.setBadgeBackgroundColor({ color: "#9F2D2D" });
-    if (paintEpoch !== currentPaint) return;
-    await chrome.action.setTitle({ title });
+    try {
+      await chrome.action.setIcon({ path: ICON_SET(prefix) });
+      if (paintEpoch !== currentPaint) return;
+      await chrome.action.setBadgeText({ text: badge });
+      if (paintEpoch !== currentPaint) return;
+      if (badge) await chrome.action.setBadgeBackgroundColor({ color: "#9F2D2D" });
+      if (paintEpoch !== currentPaint) return;
+      await chrome.action.setTitle({ title });
+    } catch (err) {
+      // Not painted: the next status tries again.
+      if (toolbarPainted === painting) toolbarPainted = null;
+      throw err;
+    }
   });
   await badgeChain.catch(() => {});
 }
@@ -277,6 +289,9 @@ function tryAppNow() {
     if (live && typeof live.refresh !== "function") return;
     const now = port.now();
     if (now - lastAppNudgeAt < 5000) return;
+    // A connection opened moments ago asked with its hello, as when a page's
+    // message is what started the background.
+    if (live && now - port.handshakeStartedAt < 5000) return;
     lastAppNudgeAt = now;
     if (live) live.refresh();
     else port.connect();
@@ -319,7 +334,7 @@ function refreshOpenTabs() {
   }
 }
 
-function broadcastLeaseUpdate(status = port?.getStatus(), epoch = badgeEpoch) {
+function broadcastLeaseUpdate(status = port?.getStatus()) {
   if (!status) return;
   const message = {
     kind: "leaseUpdate",
@@ -342,9 +357,17 @@ function broadcastLeaseUpdate(status = port?.getStatus(), epoch = badgeEpoch) {
     connectionGeneration: status.connectionGeneration || 0,
     connectionToken: status.connectionToken || null,
   };
+  // Pages act only on their grant, not on delivery facts or the lease's clock.
+  // Telling every tab the same grant again changes nothing, and an update that
+  // repeats the last one leaves that one's delivery running.
+  const grant = JSON.stringify({ ...message, hostDelivery: null, hostFailure: null, custody: null, connectionToken: null,
+    lease: message.lease ? { token: message.lease.token, generation: message.lease.generation, standing: message.lease.standing === true } : null });
+  if (grant === leaseSent) return;
+  leaseSent = grant;
+  const epoch = ++leaseEpoch;
   const sent = new Set();
   const send = (tabId) => {
-    if (tabId == null || sent.has(tabId) || epoch !== badgeEpoch) return;
+    if (tabId == null || sent.has(tabId) || epoch !== leaseEpoch) return;
     sent.add(tabId);
     try { chrome.tabs.sendMessage(tabId, message, () => void chrome.runtime.lastError); }
     catch (_e) { /* The tab may have closed. */ }
@@ -353,7 +376,7 @@ function broadcastLeaseUpdate(status = port?.getStatus(), epoch = badgeEpoch) {
   for (const tabId of leaseTabs) send(tabId);
   // Discovery supplements known recipients; it never gates their withdrawal.
   chrome.tabs.query({}, (tabs) => {
-    if (epoch !== badgeEpoch) return;
+    if (epoch !== leaseEpoch) return;
     for (const tab of tabs || []) {
       if (tab.id == null) continue;
       leaseTabs.add(tab.id);
@@ -882,14 +905,39 @@ function beginRead() {
     const grantFanout = !sameStringSet(applied, grantWatch.patterns);
     await applySnapshot(applied, tombstoneFiltered, { grantFanout, serial });
     if (!port || serial !== port.readSerial) return superseded();
-    grantWatch.patterns = [...applied];
-    await saveGrantWatch();
-    if (!port || serial !== port.readSerial) return superseded();
+    // Most reads find the grant they found last time; only a change is saved.
+    if (grantFanout) {
+      grantWatch.patterns = [...applied];
+      await saveGrantWatch();
+      if (!port || serial !== port.readSerial) return superseded();
+    }
     await reinjectOpenTabs();
     return applied;
   })();
   latestRead = run;
   return run;
+}
+
+// The app renews an unchanged grant every few seconds and pages no longer say
+// hello for it. A browser can drop a site's access with no removal event
+// (Safari), so each renewal still looks at the browser's grant, and a grant
+// that differs from the one in force is read in full.
+let renewalGrantCheck = null;
+function checkGrantOnRenewal() {
+  if (!port || renewalGrantCheck) return renewalGrantCheck;
+  renewalGrantCheck = (async () => {
+    try {
+      const perms = await chrome.permissions.getAll();
+      if (!port || !Array.isArray(perms?.origins)) return;
+      const live = perms.origins.filter((p) => !port.tombstones?.has(p));
+      if (!sameStringSet(live, port.livePatterns)) await beginRead();
+    } catch (_e) {
+      /* the next renewal or the minute's read tries again */
+    } finally {
+      renewalGrantCheck = null;
+    }
+  })();
+  return renewalGrantCheck;
 }
 
 function decideAgreementRules(safariKnown) {
@@ -1070,7 +1118,9 @@ async function doInit() {
   } catch (_e) {}
 
   if (!port) {
-    await DB.clear("producer");
+    // Documents still open keep what was last sent for them, so an unchanged
+    // page sends nothing after a restart. Everything else starts over.
+    await Outbox.retainCursors(inst, await Router.restoreContexts(inst));
     port = new PortController({
       inst,
       platform,
@@ -1092,6 +1142,7 @@ async function doInit() {
 
   port.persistCfg = setCfg;
   port.syncSiteRegistrations = syncSiteRegistrations;
+  port.onRenewal = checkGrantOnRenewal;
 
   port.livePatterns = [];
   port.tombstones = sessionTombstones;

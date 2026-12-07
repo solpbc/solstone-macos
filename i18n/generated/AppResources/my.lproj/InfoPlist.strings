@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>solstone</string>
+	<key>CFBundleName</key>
+	<string>solstone</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>solstone အက်ပ်က ထည့်သွင်းသည့်အခါ ဤ mac ပေါ်ရှိ Apple Notes မှ သင့်မှတ်စုများကို ဖတ်ရှုပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 sol pbc။ အခွင့်အရေးအားလုံးကို ရယူထားသည်။</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>solstone အက်ပ်က ၎င်းနှင့် မျှဝေသည့်အရာကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>solstone အက်ပ်က ၎င်းနှင့် မျှဝေသည့်အရာကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>solstone အက်ပ်က ၎င်းနှင့် မျှဝေသည့်အရာကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။</string>
+	<key>NSSystemAudioRecordingUsageDescription</key>
+	<string>solstone အက်ပ်က ၎င်းနှင့် မျှဝေသည့်အရာကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။</string>
+</dict>
+</plist>

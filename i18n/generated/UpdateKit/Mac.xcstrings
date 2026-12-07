@@ -4,7 +4,61 @@
   "strings": {
     "m6d61636f732e61626f75742e736f6c73746f6e65": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
         "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "solstone"
@@ -14,7 +68,61 @@
     },
     "m6d61636f732e61626f75742e736f6c73746f6e65617070": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone.app"
+          }
+        },
         "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone.app"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone.app"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone.app"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone.app"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone.app"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone.app"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone.app"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone.app"
+          }
+        },
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "solstone.app"
@@ -24,17 +132,125 @@
     },
     "m6d61636f732e636f70792e73657474696e6773617474656e74696f6e757064617465636865636b6661696c6564": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updatesuche gescheitert"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "update check failed"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "falló la búsqueda de actualizaciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "échec de la vérification des mises à jour"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट की जाँच विफल"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ricerca degli aggiornamenti non riuscita"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အပ်ဒိတ်ရှိမရှိ စစ်ဆေး၍ မရပါ"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అప్‌డేట్‌లు సరిచూడలేకపోయింది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตรวจสอบการอัปเดตไม่สำเร็จ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新检查失败"
           }
         }
       }
     },
     "m6d61636f732e6465736b746f702e7368617265642e61626f75742e70656e64696e6773657474696e6773746162": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal"
+          }
+        },
         "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "journal"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "diario"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "journal"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जर्नल"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "diario"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဂျာနယ်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "జర్నల్"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "journal"
+          }
+        },
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "journal"
@@ -44,780 +260,4992 @@
     },
     "m6d61636f732e6465736b746f702e7368617265642e6170702e6a7573746e6f77": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "soeben"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "just now"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "justo ahora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "à l’instant"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी-अभी"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "proprio ora"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ခုနက"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఇప్పుడే"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เมื่อสักครู่"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刚刚"
           }
         }
       }
     },
     "m6d61636f732e6465736b746f702e7368617265642e636f70792e636865636b616761696e": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "erneut prüfen"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "check again"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "revisar de nuevo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vérifier de nouveau"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फिर जाँचें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "controlla di nuovo"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပြန်စစ်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మళ్ళీ సరిచూడండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตรวจสอบอีกครั้ง"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再次检查"
           }
         }
       }
     },
     "m6d61636f732e6465736b746f702e7368617265642e73657474696e67732e74657874636f6e74656e74": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "erneut versuchen"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "retry"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reintentar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "réessayer"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फिर कोशिश करें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "riprova"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ထပ်စမ်း"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మళ్ళీ ప్రయత్నించండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ลองอีกครั้ง"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重试"
           }
         }
       }
     },
     "m6d61636f732e6465736b746f702e7368617265642e73657474696e67732e75706461746573": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisierungen"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "updates"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "actualizaciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mises à jour"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aggiornamenti"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အပ်ဒိတ်များ"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అప్‌డేట్‌లు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การอัปเดต"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新"
           }
         }
       }
     },
     "m6d61636f732e6465736b746f702e7368617265642e73657475702e63616e63656c": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "abbrechen"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "cancel"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cancelar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "annuler"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रद्द करें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "annulla"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပယ်ဖျက်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "రద్దు చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยกเลิก"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
           }
         }
       }
     },
     "m6d61636f732e6465736b746f702e7368617265642e757064617465732e6175746f6d6174696375706461746573": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "automatische Aktualisierungen"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "automatic updates"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "actualizaciones automáticas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mises à jour automatiques"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपने आप अपडेट"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aggiornamenti automatici"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အလိုအလျောက် အပ်ဒိတ်များ"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "స్వయంచాలక అప్‌డేట్‌లు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การอัปเดตอัตโนมัติ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动更新"
           }
         }
       }
     },
     "m6d61636f732e6465736b746f702e7368617265642e757064617465732e636865636b666f72757064617465736175746f6d61746963616c6c79": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "automatisch nach Aktualisierungen suchen"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "check for updates automatically"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "buscar actualizaciones automáticamente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vérifier les mises à jour automatiquement"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट अपने आप जाँचें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cerca aggiornamenti automaticamente"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အပ်ဒိတ် ရှိမရှိ အလိုအလျောက် စစ်ဆေး"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అప్‌డేట్‌ల కోసం స్వయంచాలకంగా సరిచూడండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตรวจสอบการอัปเดตอัตโนมัติ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动检查更新"
           }
         }
       }
     },
     "m6d61636f732e6465736b746f702e7368617265642e757064617465732e636865636b6e6f77": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jetzt prüfen"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "check now"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "revisar ahora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vérifier maintenant"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी जाँचें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "controlla ora"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ယခု စစ်ဆေးပါ"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఇప్పుడు సరిచూడండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตรวจสอบตอนนี้"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即检查"
           }
         }
       }
     },
     "m6d61636f732e6465736b746f702e7368617265642e757064617465732e6469736d697373": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "verwerfen"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "dismiss"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "descartar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fermer"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बंद करें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ignora"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပိတ်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "వదిలివేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ปิด"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
           }
         }
       }
     },
     "m6d61636f732e6465736b746f702e7368617265642e757064617465732e646f776e6c6f6164": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "herunterladen"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "download"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "descargar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "télécharger"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डाउनलोड करें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scarica"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဒေါင်းလုဒ်လုပ်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "డౌన్‌లోడ్ చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดาวน์โหลด"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载"
           }
         }
       }
     },
     "m6d61636f732e6465736b746f702e7368617265642e757064617465732e646f776e6c6f616475706461746573696e7468656261636b67726f756e64": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisierungen im Hintergrund herunterladen"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "download updates in the background"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "descargar actualizaciones en segundo plano"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "télécharger les mises à jour en arrière-plan"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बैकग्राउंड में अपडेट डाउनलोड करें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scarica gli aggiornamenti in secondo piano"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နောက်ခံတွင် အပ်ဒိတ်များ ဒေါင်းလုဒ်လုပ်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అప్‌డేట్‌లను బ్యాక్‌గ్రౌండ్‌లో డౌన్‌లోడ్ చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดาวน์โหลดการอัปเดตในเบื้องหลัง"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在后台下载更新"
           }
         }
       }
     },
     "m6d61636f732e6465736b746f702e7368617265642e757064617465732e6576657279646179": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jeden Tag"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "every day"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cada día"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tous les jours"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हर दिन"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ogni giorno"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နေ့တိုင်း"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ప్రతి రోజు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ทุกวัน"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每天"
           }
         }
       }
     },
     "m6d61636f732e6465736b746f702e7368617265642e757064617465732e65766572796d6f6e7468": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jeden Monat"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "every month"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cada mes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "chaque mois"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हर महीने"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ogni mese"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လတိုင်း"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ప్రతి నెల"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ทุกเดือน"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每月"
           }
         }
       }
     },
     "m6d61636f732e6465736b746f702e7368617265642e757064617465732e65766572797765656b": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jede Woche"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "every week"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cada semana"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toutes les semaines"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हर हफ़्ते"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ogni settimana"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အပတ်တိုင်း"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ప్రతి వారం"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ทุกสัปดาห์"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每周"
           }
         }
       }
     },
     "m6d61636f732e6465736b746f702e7368617265642e757064617465732e686f776f6674656e": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wie oft"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "how often"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "con qué frecuencia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fréquence"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कितनी बार"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ogni quanto"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "မည်မျှမကြာခဏ"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఎంత తరచుగా"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บ่อยแค่ไหน"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "频率"
           }
         }
       }
     },
     "m6d61636f732e6465736b746f702e7368617265642e757064617465732e6e65766572636865636b6564666f7275706461746573": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "noch nie nach Aktualisierungen gesucht"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "never checked for updates"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nunca se buscaron actualizaciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jamais de vérification des mises à jour"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट के लिए कभी जाँच नहीं हुई"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aggiornamenti mai cercati"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အပ်ဒိတ်ရှိမရှိ တစ်ခါမျှ မစစ်ဆေးဖူးပါ"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అప్‌డేట్‌ల కోసం ఇప్పటివరకు సరిచూడలేదు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยังไม่เคยตรวจสอบการอัปเดต"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从未检查过更新"
           }
         }
       }
     },
     "m6d61636f732e6465736b746f702e7368617265642e757064617465732e74657874636f6e74656e74": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versionshinweise lesen"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "read the full notes online"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "leer todas las notas de la versión en línea"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lire les notes complètes en ligne"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूरे नोट ऑनलाइन पढ़ें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "leggi le note complete online"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "မှတ်စုအပြည့်အစုံကို အွန်လိုင်းတွင် ဖတ်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పూర్తి రిలీజ్ నోట్స్‌ను ఆన్‌లైన్‌లో చదవండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อ่านบันทึกฉบับเต็มออนไลน์"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在线阅读完整更新说明"
           }
         }
       }
     },
     "m6d61636f732e6465736b746f702e7368617265642e757064617465732e77686174736e6577": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "was ist neu"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "what's new"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "novedades"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nouveautés"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नया क्या है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "novità"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အသစ်ပါဝင်သည့်အရာများ"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "కొత్తవి ఏమిటి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มีอะไรใหม่"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新内容"
           }
         }
       }
     },
     "m6d61636f732e73637265656e73686f742e636865636b696e67": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wird geprüft…"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "checking…"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "revisando…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vérification en cours…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जाँच जारी है…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "controllo in corso…"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စစ်ဆေးနေသည်…"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సరిచూస్తోంది…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังตรวจสอบ…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在检查…"
           }
         }
       }
     },
     "m6d61636f732e757064617465636f6e74726f6c6c65722e74686575706461746572636f756c646e747374617274": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "das Aktualisierungsprogramm konnte nicht starten."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "the updater couldn't start."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no se pudo iniciar el actualizador."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l’outil de mise à jour n’a pas pu démarrer."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट करने वाला घटक शुरू नहीं हो सका।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "non è stato possibile avviare l'aggiornatore."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အပ်ဒိတ်လုပ်ပေးသည့် ပရိုဂရမ်ကို စတင်မရပါ။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అప్‌డేటర్ స్టార్ట్ కాలేదు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เริ่มตัวอัปเดตไม่ได้"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新程序无法启动。"
           }
         }
       }
     },
     "m6d61636f732e757064617465636f6e74726f6c6c65722e74686575706461746573797374656d636f756c646e7462657072657061726564": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "das Aktualisierungssystem konnte nicht vorbereitet werden."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "the update system couldn't be prepared."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no se pudo preparar el sistema de actualización."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "impossible de préparer le système de mise à jour."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट सिस्टम तैयार नहीं हो सका।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "non è stato possibile preparare il sistema di aggiornamento."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အပ်ဒိတ်စနစ်ကို ပြင်ဆင်မရပါ။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అప్‌డేట్ సిస్టమ్‌ను సిద్ధం చేయలేకపోయింది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เตรียมระบบอัปเดตไม่ได้"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新系统未能准备好。"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e61646f776e6c6f61646973616c7265616479696e70726f6772657373": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ein Download läuft schon"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "a download is already in progress"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "una descarga ya está en curso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "un téléchargement est déjà en cours"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डाउनलोड पहले से जारी है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "un download è già in corso"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဒေါင်းလုဒ်တစ်ခု လုပ်နေပြီးသား ဖြစ်သည်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఒక డౌన్‌లోడ్ ఇప్పటికే జరుగుతోంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังดาวน์โหลดอยู่แล้ว"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已有下载正在进行"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e61646f776e6c6f6164697366696e697368696e677570": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ein Download wird abgeschlossen"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "a download is finishing up"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "una descarga está terminando"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "un téléchargement se termine"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डाउनलोड पूरा हो रहा है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "un download sta finendo"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဒေါင်းလုဒ်တစ်ခု ပြီးခါနီးနေသည်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఒక డౌన్‌లోడ్ ముగుస్తోంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การดาวน์โหลดใกล้เสร็จแล้ว"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载正在收尾"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e616e696e7374616c6c68616e646f66666973616c7265616479696e70726f6772657373": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "eine Installationsübergabe läuft schon"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "an install handoff is already in progress"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "un traspaso de instalación ya está en curso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "transfert vers l’installeur en cours"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इंस्टॉलर को सौंपने की प्रक्रिया पहले से जारी है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "un passaggio di installazione è già in corso"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ထည့်သွင်းရေးပရိုဂရမ်ထံ လွှဲပြောင်းနေပြီးသား ဖြစ်သည်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఒక ఇన్‌స్టాల్ హ్యాండాఫ్ ఇప్పటికే జరుగుతోంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังส่งต่อการติดตั้งอยู่แล้ว"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装交接已在进行"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e616e7570646174656e656564736163686f6963656669727374": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "entscheide zuerst über die Aktualisierung"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "an update needs a choice first"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "elige qué hacer con la actualización"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "un choix est requis avant la mise à jour"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट से पहले एक विकल्प चुनना है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "un aggiornamento richiede prima una scelta"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အပ်ဒိတ်အတွက် ဦးစွာ ရွေးချယ်ရန် လိုသည်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఒక అప్‌డేట్‌కు ముందు ఒక ఎంపిక కావాలి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ต้องเลือกก่อนอัปเดต"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新需要先做选择"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e6175746f6d61746963636865636b736172656f6666796f7563616e7374696c6c": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "automatische Prüfungen sind aus. du kannst trotzdem von Hand prüfen."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "automatic checks are off. you can still check manually."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la búsqueda automática está desactivada. puedes buscar actualizaciones manualmente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "les vérifications automatiques sont désactivées. tu peux toujours vérifier manuellement."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपने आप होने वाली जाँच बंद है। आप अब भी खुद जाँच सकते हैं।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "le ricerche automatiche sono disattive. puoi ancora cercare manualmente."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အလိုအလျောက် စစ်ဆေးမှု ပိတ်ထားသည်။ ကိုယ်တိုင် စစ်ဆေးနိုင်ဆဲဖြစ်သည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అప్‌డేట్‌లను ఆటోమేటిక్‌గా సరిచూడడం ఆఫ్‌లో ఉంది. మీరు స్వయంగా సరిచూడవచ్చు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ปิดการตรวจสอบอัตโนมัติอยู่ คุณยังตรวจสอบด้วยตนเองได้"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动检查已关闭。你仍可以手动检查。"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e636865636b696e67666f7275706461746573": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wird nach Aktualisierungen gesucht"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "checking for updates"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "buscando actualizaciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vérification des mises à jour en cours"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट की जाँच जारी है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ricerca di aggiornamenti in corso"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အပ်ဒိတ်ရှိမရှိ စစ်ဆေးနေသည်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అప్‌డేట్‌లు సరిచూస్తోంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังตรวจสอบการอัปเดต"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在检查更新"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e646562756772656c656173656e6f746573313330": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "### Hinzugefügt\n- du kannst die Bildschirmanalyse jetzt ganz auf deinem eigenen Mac mit Apple Silicon laufen lassen. wähle in den Einstellungen die Option auf dem Gerät, und diese Arbeit läuft lokal, wobei nichts über diese Bildschirmbilder an einen Cloud-Anbieter geht. du schaltest die Funktion selbst ein. sie analysiert vorerst nur Bilder und braucht einen Mac mit mindestens 16 GB Arbeitsspeicher. das Modell wird einmal heruntergeladen, wenn du die Option das erste Mal einschaltest.\n- die Menüleiste sagt dir jetzt, wenn dein Journal Aufmerksamkeit braucht, und öffnet die Einstellungen für einen Neustart oder die Einrichtung.\n- du kannst solstone jetzt mit deinem Konto bei Anthropic oder OpenAI laufen lassen, ohne etwas getrennt zu installieren. aktiviere den Anbieter in den Einstellungen und füge deinen Schlüssel ein, dann installiert solstone von selbst, was es braucht.\n\n### Geändert\n- die Zeitachsenansicht ist neu aufgebaut. sie passt in jede Fensterbreite, zeigt, woher jeder Eintrag kommt, mit einem Link zu diesem Tag, und aktualisiert sich an Ort und Stelle, wenn neue Tage dazukommen.\n- lange Aufgabenlisten laden schneller. solstone zeigt jetzt einen fokussierten ersten Bildschirm mit einer Steuerung \"mehr anzeigen\", statt die ganze Liste vorab darzustellen.\n- das Koppeln eines Telefons ist verlässlicher, und der pausierte Zustand im Menü lautet jetzt \"pausiert - noch 8 min\", damit die restliche Pausenzeit klar ist, wenn solstone weitermacht.\n\n### Behoben\n- Videos und Audio in deinem Journal, die sich nicht abspielen ließen, werden jetzt richtig abgespielt, mit einer klareren Meldung bei der seltenen Datei, die es immer noch nicht kann.\n- wenn die Transkription auf einen dichten Abschnitt von Gesprochenem traf, konnte sie ganz scheitern; sie kommt jetzt von selbst wieder, und Segmente, die gescheitert sind, werden angezeigt, statt lautlos zu verschwinden.\n- Seiten blieben bei einem Kaltstart manchmal beim Laden hängen, und die Menüleistensymbole für pausiert und Fehler hatten in 1.2.1 ihre Sonne verloren. beides ist behoben, zusammen mit internen Stabilitätsverbesserungen."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "### Added\n- you can now run on-screen analysis entirely on your own Apple Silicon Mac. choose the on-device option in settings, and that work runs locally, with nothing about those frames going to a cloud provider. it's opt-in, vision-only for now, and needs a Mac with at least 16 GB of memory. a one-time model download happens the first time you turn it on.\n- the menu bar now tells you when your journal needs attention and opens settings for restart or setup.\n- you can now power solstone with your Anthropic or OpenAI account without installing anything separately. enable the provider in settings and paste your key, and solstone installs what it needs on its own.\n\n### Changed\n- the timeline view is rebuilt. it fits any window width, shows where each entry came from with a link to that day, and refreshes in place as new days roll up.\n- long todo lists load faster. solstone now shows a focused first screen with a \"show more\" control, instead of rendering the entire list up front.\n- pairing a phone is more reliable, and the paused state in the menu now reads \"paused - 8 min left\" so the remaining pause time is obvious when solstone resumes.\n\n### Fixed\n- videos and audio in your journal that wouldn't play now play correctly, with a clearer message on the rare file that still can't.\n- when transcription hit a dense stretch of speech it could fail outright; it now recovers on its own, and segments that did fail are surfaced instead of disappearing silently.\n- pages occasionally got stuck loading on a cold start, and the paused and error menu-bar icons had lost their sun in 1.2.1. both are resolved, alongside internal stability improvements."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "### Agregado\n- ahora puedes ejecutar el análisis en pantalla por completo en tu propia Mac con Apple Silicon. elige la opción en el dispositivo en configuración, y ese trabajo se ejecuta de forma local, sin que nada de esos fotogramas vaya a un proveedor en la nube. es opcional, solo de visión por ahora, y necesita una Mac con al menos 16 GB de memoria. una descarga única del modelo ocurre la primera vez que lo activas.\n- la barra de menús ahora te avisa cuando tu diario necesita atención y abre la configuración para reiniciar o para la configuración inicial.\n- ahora puedes hacer funcionar solstone con tu cuenta de Anthropic o de OpenAI sin instalar nada por separado. activa el proveedor en configuración y pega tu clave, y solstone instala lo que necesita por su cuenta.\n\n### Cambiado\n- la vista de línea de tiempo está reconstruida. se adapta a cualquier ancho de ventana, muestra de dónde vino cada entrada con un enlace a ese día, y se actualiza en el lugar a medida que se suman días nuevos.\n- las listas de tareas largas cargan más rápido. solstone ahora muestra una primera pantalla enfocada, con un control de \"mostrar más\", en lugar de dibujar toda la lista desde el principio.\n- vincular un teléfono es más confiable, y el estado en pausa del menú ahora dice \"en pausa - 8 min restantes\", para que el tiempo de pausa restante sea evidente cuando solstone se reanuda.\n\n### Corregido\n- los videos y el audio de tu diario que no se reproducían ahora se reproducen correctamente, con un mensaje más claro en el archivo poco común que todavía no puede.\n- cuando la transcripción encontraba un tramo denso de habla, podía fallar por completo; ahora se recupera por su cuenta, y los segmentos que sí fallaron se muestran en lugar de desaparecer en silencio.\n- a veces las páginas se quedaban atascadas cargando en un arranque en frío, y los íconos de en pausa y de error de la barra de menús habían perdido su sol en 1.2.1. ambos están resueltos, junto con mejoras internas de estabilidad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "### Ajouts\n- tu peux maintenant analyser ton écran entièrement sur ton propre Mac avec puce Apple. choisis l’option sur l’appareil dans les paramètres. cette analyse se fait en local, et rien de ces images n’est transmis à un fournisseur cloud. cette option est à activer, se limite pour l’instant aux images et nécessite un Mac avec au moins 16 Go de mémoire vive. le modèle se télécharge une seule fois, à la première activation.\n- la barre des menus indique maintenant quand ton journal est à vérifier et ouvre les paramètres pour le redémarrer ou le configurer.\n- tu peux maintenant utiliser ton compte Anthropic ou OpenAI avec solstone sans installation séparée. active le fournisseur dans les paramètres et colle ta clé. solstone installe automatiquement ce dont elle a besoin.\n\n### Changements\n- la chronologie a été refaite. elle s’adapte à toutes les largeurs de fenêtre, indique d’où vient chaque entrée avec un lien vers la journée et s’actualise sur place à mesure que de nouvelles journées sont ajoutées.\n- les longues listes de tâches se chargent plus vite. solstone affiche d’abord une sélection avec un bouton \"afficher plus\", sans afficher toute la liste d’un coup.\n- l’association d’un téléphone est plus fiable. le menu affiche maintenant \"en pause - encore 8 min\" pour indiquer clairement le temps restant avant que solstone reprenne.\n\n### Corrections\n- les vidéos et sons de ton journal qui ne se lisaient pas fonctionnent maintenant. un message plus clair s’affiche dans les rares cas où un fichier ne se lit toujours pas.\n- la transcription pouvait échouer sur un passage dense en paroles. elle reprend désormais toute seule et signale les segments qui n’ont pas pu être traités.\n- le chargement des pages se bloquait parfois au premier lancement, et le soleil avait disparu des icônes de pause et d’erreur dans la barre des menus en 1.2.1. ces deux problèmes sont corrigés et la stabilité interne a été améliorée."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "### जोड़ा गया\n- अब स्क्रीन का विश्लेषण पूरी तरह अपने Apple Silicon Mac पर चला सकते हैं। सेटिंग में डिवाइस पर चलाने का विकल्प चुनें। काम यहीं होता है और उन फ़्रेम की कोई जानकारी क्लाउड प्रदाता को नहीं जाती। इसे अपनी मर्ज़ी से चालू करें। अभी यह सिर्फ़ दृश्य विश्लेषण के लिए है और Mac में कम से कम 16 GB मेमोरी चाहिए। पहली बार चालू करने पर मॉडल एक बार डाउनलोड होता है।\n- अब मेनू बार बताता है कि आपके जर्नल पर कब ध्यान देने की ज़रूरत है और फिर शुरू करने या सेटअप के लिए सेटिंग खोलता है।\n- अब कुछ अलग से इंस्टॉल किए बिना अपने Anthropic या OpenAI खाते से solstone चला सकते हैं। सेटिंग में प्रदाता चालू करें और अपनी कुंजी पेस्ट करें। solstone ज़रूरी चीज़ें अपने आप इंस्टॉल करता है।\n\n### बदलाव\n- टाइमलाइन का दृश्य फिर बनाया गया है। यह किसी भी विंडो की चौड़ाई में फ़िट होता है। हर प्रविष्टि कहाँ से आई, यह उस दिन के लिंक के साथ दिखता है। नए दिनों का सार बनते ही दृश्य वहीं अपडेट हो जाता है।\n- लंबी काम की सूचियाँ जल्दी लोड होती हैं। solstone अब पूरी सूची एक साथ दिखाने की जगह पहले हिस्से के साथ \"और दिखाएँ\" का विकल्प देता है।\n- फ़ोन की जोड़ी बनाना ज़्यादा भरोसेमंद है और अब मेनू में \"रुका है - 8 मिनट बाकी\" दिखता है, ताकि solstone के फिर शुरू होने तक बचा समय साफ़ पता चले।\n\n### सुधार\n- आपके जर्नल के जो वीडियो और ऑडियो पहले नहीं चलते थे, अब सही चलते हैं। जो इक्का-दुक्का फ़ाइल अब भी नहीं चलती, उसके लिए साफ़ संदेश दिखता है।\n- तेज़ी से लगातार बोली जाने पर बातचीत को टेक्स्ट में बदलना पहले पूरी तरह विफल हो सकता था। अब यह अपने आप फिर चलने लगता है और जिन खंडों में यह विफल हुआ, वे चुपचाप गायब होने के बजाय दिखते हैं।\n- नए सिरे से शुरू करने पर कभी-कभी पेज लोड होते हुए अटक जाते थे और 1.2.1 में रुकी और त्रुटि वाली स्थितियों के मेनू बार आइकन से सूरज गायब था। दोनों ठीक किए गए हैं और अंदरूनी स्थिरता भी सुधारी गई है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "### Aggiunte\n- ora puoi eseguire l'analisi dello schermo interamente sul tuo Mac Apple Silicon. scegli l'opzione sul dispositivo nelle impostazioni, e quel lavoro avviene in locale, senza che nulla di quei fotogrammi vada a un fornitore cloud. è facoltativo, per ora solo visione, e serve un Mac con almeno 16 GB di memoria. un download del modello, una volta sola, avviene la prima volta che l'attivi.\n- la barra dei menu ora ti dice quando il tuo diario ha bisogno di attenzione e apre le impostazioni per il riavvio o la configurazione iniziale.\n- ora puoi far funzionare solstone con il tuo account Anthropic o OpenAI senza installare niente separatamente. attiva il fornitore nelle impostazioni e incolla la tua chiave, e solstone installa da solo ciò che gli serve.\n\n### Modifiche\n- la vista della cronologia è stata rifatta. si adatta a qualsiasi larghezza di finestra, mostra da dove viene ogni elemento con un link a quel giorno, e si aggiorna sul posto man mano che arrivano nuovi giorni.\n- le liste lunghe di compiti si caricano più in fretta. solstone ora mostra una prima schermata mirata con un controllo \"mostra altro\", invece di disegnare subito l'intera lista.\n- l'abbinamento di un telefono è più affidabile, e lo stato in pausa nel menu ora dice \"in pausa - 8 min rimasti\", così il tempo di pausa che resta è evidente quando solstone riprende.\n\n### Correzioni\n- i video e l'audio nel tuo diario che non si riproducevano ora si riproducono correttamente, con un messaggio più chiaro per il raro file che ancora non si riproduce.\n- quando la trascrizione incontrava un tratto denso di parlato poteva fallire del tutto; ora si riprende da sola, e i segmenti che sono falliti vengono mostrati invece di sparire in silenzio.\n- a volte delle pagine restavano bloccate a caricare in un avvio a freddo, e le icone di pausa e di errore nella barra dei menu avevano perso il loro sole nella 1.2.1. entrambe le cose sono risolte, insieme a miglioramenti interni di stabilità."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "### ထပ်ထည့်ထားသည့်အရာများ\n- ယခု ကိုယ်ပိုင် Apple Silicon Mac ပေါ်တွင် မျက်နှာပြင် ခွဲခြမ်းစိတ်ဖြာမှု တစ်ခုလုံး လုပ်ဆောင်နိုင်သည်။ ဆက်တင်များတွင် စက်ပေါ်တွင် လုပ်ဆောင်မည့် ရွေးချယ်စရာကို ရွေးပါ။ ထိုလုပ်ငန်းကို စက်တွင်းတွင် လုပ်ဆောင်ပြီး မျက်နှာပြင်ပုံကွက်များအကြောင်း ဘာကိုမျှ ကလောက်ဒ် ဝန်ဆောင်မှုပေးသူထံ မပို့ပါ။ ကိုယ်တိုင် ဖွင့်မှ သုံးနိုင်ပြီး ယခု ပုံပိုင်းဆိုင်ရာအတွက်သာ ဖြစ်သည်။ မမ်မိုရီ အနည်းဆုံး 16 GB ရှိသည့် Mac လိုသည်။ ပထမဆုံး ဖွင့်ချိန်တွင် မော်ဒယ်ကို တစ်ကြိမ် ဒေါင်းလုဒ်လုပ်သည်။\n- ဂျာနယ်ကို စစ်ဆေးရန်လိုသည့်အခါ မီနူးဘားက အသိပေးပြီး ပြန်စတင်ရန် သို့မဟုတ် ကနဦး စီစဉ်သတ်မှတ်ရန် ဆက်တင်များကို ဖွင့်ပေးသည်။\n- ယခု solstone ကို Anthropic သို့မဟုတ် OpenAI အကောင့်ဖြင့် သုံးနိုင်ပြီး သီးခြား ထည့်သွင်းရန် မလိုပါ။ ဆက်တင်များတွင် ဝန်ဆောင်မှုပေးသူကို ဖွင့်သုံးပြီး ကီးကို ကူးထည့်ပါ။ လိုအပ်သည့်အရာများကို solstone က အလိုအလျောက် ထည့်သွင်းမည်။\n\n### ပြောင်းလဲထားသည့်အရာများ\n- အချိန်စဉ်ပြကွက်ကို ပြန်တည်ဆောက်ထားသည်။ ဝင်းဒိုးအကျယ် မည်မျှမဆို ကိုက်ညီသည်။ ထည့်သွင်းချက်တစ်ခုစီ၏ ရင်းမြစ်ကို ထိုနေ့သို့ သွားနိုင်သည့် လင့်ခ်နှင့်အတူ ပြသည်။ ရက်အသစ်များ ပေါင်းစည်းလာသည်နှင့် ထိုနေရာတွင်ပင် ပြန်လန်းဆန်းသည်။\n- လုပ်ရန်စာရင်းရှည်များကို ပိုမြန်စွာ ဖွင့်သည်။ စာရင်းတစ်ခုလုံးကို အစတွင် ပြမည့်အစား solstone က ပထမမျက်နှာပြင်တွင် လိုအပ်သမျှနှင့် \"ထပ်ပြ\" ခလုတ်ကို ပြသည်။\n- ဖုန်းတွဲချိတ်ခြင်း ပိုစိတ်ချရသည်။ မီနူးတွင် ခဏရပ်ထားသည့် အခြေအနေကို \"ခဏရပ်ထားသည်၊ 8 မိနစ် ကျန်သည်\" ဟု ယခု ပြသဖြင့် solstone ပြန်လည်ပတ်ရန် ကျန်သည့်အချိန်ကို သိသာစေသည်။\n\n### ပြင်ဆင်ထားသည့်အရာများ\n- ဂျာနယ်ထဲတွင် ဖွင့်မရခဲ့သည့် ဗီဒီယိုများနှင့် အသံများ ယခု မှန်ကန်စွာ ဖွင့်နိုင်သည်။ မဖွင့်နိုင်သေးသည့် ရှားပါး ဖိုင်အတွက် ပိုရှင်းသည့် စာသား ပြသည်။\n- စကားပြောသံ အလွန်များသည့် အပိုင်းကို အသံမှ စာသားပြောင်းရာတွင် လုံးဝ မအောင်မြင်နိုင်ခဲ့သည်။ ယခု အလိုအလျောက် ပြန်လုပ်နိုင်ပြီး မအောင်မြင်သည့် အပိုင်းများကို တိတ်တဆိတ် ပျောက်သွားစေမည့်အစား ပြသသည်။\n- အစက စတင်ချိန်တွင် တစ်ခါတစ်ရံ စာမျက်နှာ ဖွင့်နေရာတွင် ရပ်သွားခဲ့သည်။ 1.2.1 တွင် မီနူးဘား၏ ခဏရပ်နှင့် အမှား အိုင်ကွန်များမှ နေရောင်ပုံ ပျောက်ခဲ့သည်။ ပြဿနာ နှစ်ခုလုံးကို ပြင်ထားပြီး စနစ်တွင်း တည်ငြိမ်မှုကိုလည်း မြှင့်ထားသည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "### చేర్చినవి\n- ఇప్పుడు ఆన్-స్క్రీన్ విశ్లేషణను మీ సొంత Apple Silicon Mac లోనే నడపవచ్చు. సెట్టింగ్‌లలో ఈ పరికరంలో ఆప్షన్ ఎంచుకోండి, ఆ పని లోకల్‌గా నడుస్తుంది, ఆ ఫ్రేమ్‌ల గురించి ఏదీ క్లౌడ్ ప్రొవైడర్‌కు వెళ్ళదు. ఇది ఇప్పుడు మీరు ఎంచుకుంటేనే, విజన్ మాత్రమే, కనీసం 16 GB మెమరీ ఉన్న Mac కావాలి. దీన్ని ఆన్ చేసిన మొదటిసారి ఒకసారి మోడల్ డౌన్‌లోడ్ అవుతుంది.\n- మెనూ బార్ ఇప్పుడు మీ జర్నల్‌కు శ్రద్ధ కావాల్సి వచ్చినప్పుడు చెబుతుంది, రీస్టార్ట్ లేదా సెటప్ కోసం సెట్టింగ్‌లు తెరుస్తుంది.\n- ఇప్పుడు విడిగా ఏదీ ఇన్‌స్టాల్ చేయకుండా మీ Anthropic లేదా OpenAI ఖాతాతో solstone‌ను నడపవచ్చు. సెట్టింగ్‌లలో ప్రొవైడర్‌ను ఎనేబుల్ చేసి మీ కీని పేస్ట్ చేయండి, solstone కావలసింది దానంతట అదే ఇన్‌స్టాల్ చేసుకుంటుంది.\n\n### మార్పులు\n- టైమ్‌లైన్ వ్యూ మళ్ళీ బిల్డ్ చేయబడింది. ఏ విండో వెడల్పుకైనా సరిపోతుంది, ప్రతి ఎంట్రీ ఎక్కడి నుండి వచ్చిందో ఆ రోజు లింక్‌తో చూపిస్తుంది, కొత్త రోజులు వచ్చేకొద్దీ అక్కడే రిఫ్రెష్ అవుతుంది.\n- పొడవైన టుడు జాబితాలు వేగంగా లోడ్ అవుతాయి. మొత్తం జాబితాను ముందే రెండర్ చేయడానికి బదులు, solstone ఇప్పుడు \"మరిన్ని చూడండి\" నియంత్రణతో ఒక దృష్టిగా ఉన్న మొదటి స్క్రీన్ చూపిస్తుంది.\n- ఫోన్ పెయిరింగ్ మరింత నమ్మకంగా ఉంది, మెనూ‌లో పాజ్ స్థితి ఇప్పుడు \"పాజ్ - 8 ని మిగిలి ఉంది\" అని చదువుతుంది, solstone కొనసాగించినప్పుడు మిగిలిన పాజ్ సమయం స్పష్టంగా ఉంటుంది.\n\n### సరిచేసినవి\n- మీ జర్నల్‌లో ప్లే కాని వీడియోలు మరియు ఆడియో ఇప్పుడు సరిగా ప్లే అవుతాయి, ఇంకా ప్లే కాని అరుదైన ఫైల్‌పై స్పష్టమైన సందేశంతో.\n- ట్రాన్స్‌క్రిప్ట్ దట్టమైన మాట కాలాన్ని చేరినప్పుడు పూర్తిగా విఫలం కావచ్చు; ఇప్పుడు అది దానంతట అదే కోలుకుంటుంది, విఫలమైన సెగ్మెంట్‌లు నిశ్శబ్దంగా మాయం కాకుండా కనబడతాయి.\n- కోల్డ్ స్టార్ట్‌లో పేజీలు అప్పుడప్పుడు లోడ్‌లో ఇరుక్కునేవి, పాజ్ మరియు లోపం మెనూ-బార్ ఐకాన్‌లు 1.2.1 లో తమ సూర్యుడిని కోల్పోయాయి. రెండూ పరిష్కారం అయ్యాయి, లోపలి స్థిరత్వ మెరుగుదలలతో పాటు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "### เพิ่ม\n- ตอนนี้คุณวิเคราะห์ภาพบนหน้าจอทั้งหมดบน Apple Silicon Mac ของคุณได้ เลือกตัวเลือกบนอุปกรณ์ในการตั้งค่า งานจะทำบนเครื่องโดยไม่ส่งข้อมูลเกี่ยวกับเฟรมเหล่านั้นให้ผู้ให้บริการคลาวด์ คุณต้องเปิดใช้เอง ตอนนี้ใช้กับภาพเท่านั้น และต้องมี Mac ที่มีหน่วยความจำอย่างน้อย 16 GB ระบบจะดาวน์โหลดโมเดลครั้งเดียวเมื่อเปิดใช้ครั้งแรก\n- ตอนนี้แถบเมนูจะแจ้งเมื่อ journal ของคุณต้องตรวจสอบ และเปิดการตั้งค่าเพื่อเริ่มใหม่หรือตั้งค่า\n- ตอนนี้คุณใช้ solstone กับบัญชี Anthropic หรือ OpenAI ได้โดยไม่ต้องติดตั้งแยก เปิดผู้ให้บริการในการตั้งค่าแล้ววางคีย์ solstone จะติดตั้งสิ่งที่ต้องใช้เอง\n\n### เปลี่ยนแปลง\n- สร้างมุมมองไทม์ไลน์ใหม่ให้พอดีกับหน้าต่างทุกขนาด แสดงที่มาของแต่ละรายการพร้อมลิงก์ไปยังวันนั้น และอัปเดตในที่เดิมเมื่อมีสรุปของวันใหม่\n- รายการสิ่งที่ต้องทำแบบยาวโหลดเร็วขึ้น solstone แสดงหน้าแรกเฉพาะรายการหลักพร้อมปุ่ม \"แสดงเพิ่มเติม\" โดยจะทยอยแสดงส่วนที่เหลือ\n- การจับคู่โทรศัพท์เสถียรขึ้น สถานะพักในเมนูจะแสดง \"พักไว้ - เหลือ 8 นาที\" เพื่อให้เห็นว่าจะทำงานต่อเมื่อไร\n\n### แก้ไข\n- วิดีโอและเสียงใน journal ของคุณที่เคยเล่นไม่ได้จะเล่นได้ และไฟล์ที่ยังเล่นไม่ได้จะแสดงข้อความชัดเจนขึ้น\n- การถอดเสียงเคยล้มเหลวทั้งหมดเมื่อเจอช่วงที่พูดต่อเนื่อง ตอนนี้จะกู้คืนเอง และจะแสดงช่วงที่ทำไม่สำเร็จ\n- แก้หน้าเว็บที่ค้างขณะโหลดเมื่อเริ่มแอปใหม่ และคืนรูปดวงอาทิตย์ให้ไอคอนพักและข้อผิดพลาดในแถบเมนูที่หายไปใน 1.2.1 พร้อมปรับความเสถียรภายใน"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "### 新增\n- 你现在可以完全在你自己的 Apple 芯片 Mac 上运行屏幕分析。在设置中选择本机选项，这项工作在本地运行，这些帧的任何内容都不会送到云提供商。它需要主动开启，目前仅限视觉，并且需要至少有 16 GB 内存的 Mac。第一次打开时会下载一次模型。\n- 菜单栏现在会在你的 journal 需要处理时告诉你，并打开设置以便重新启动或首次设置。\n- 你现在可以用自己的 Anthropic 或 OpenAI 账户来运行 solstone，无需另外安装任何东西。在设置中启用该提供商并粘贴你的密钥，solstone 会自行安装它需要的内容。\n\n### 更改\n- 时间线视图已重新构建。它适应任何窗口宽度，用指向那一天的链接显示每个条目的来源，并在新的一天汇入时就地刷新。\n- 很长的待办列表加载得更快。solstone 现在会显示一个聚焦的首屏，并带有“显示更多”控件，而不是一开始就渲染整个列表。\n- 配对手机更可靠了，菜单中的暂停状态现在显示为“已暂停 - 还剩 8 分钟”，这样在 solstone 继续时，剩余的暂停时间很清楚。\n\n### 修复\n- 你的 journal 里以前无法播放的视频和音频现在可以正确播放，对仍然无法播放的少数文件会给出更清楚的消息。\n- 转写遇到一段密集的语音时，以前可能直接失败；现在它会自行恢复，失败的段会被显示出来，而不是悄无声息地消失。\n- 页面偶尔会在冷启动时一直停在加载中，暂停和错误状态的菜单栏图标在 1.2.1 中丢失了太阳图案。两者都已解决，同时还有内部稳定性改进。"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e64656275677374617465": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Debugstatus"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "debug state"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "estado de depuración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "état de débogage"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डीबग की स्थिति"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stato di debug"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အမှားရှာဖွေမှု အခြေအနေ"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "డీబగ్ స్థితి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สถานะดีบัก"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "调试状态"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e646566657272656477696c6c636f6e74696e756561667465726a6f75726e616c7365747570": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zurückgestellt, es geht nach der Ersteinrichtung des Journals weiter."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "deferred, will continue after journal setup."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "diferido, continuará después de la configuración inicial del diario."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reportée, elle reprendra après la configuration du journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रुका है, जर्नल के सेटअप के बाद जारी रहेगा।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rinviato, continuerà dopo la configurazione iniziale del diario."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရွှေ့ဆိုင်းထားသည်။ ဂျာနယ်၏ ကနဦး စီစဉ်သတ်မှတ်မှု ပြီးလျှင် ဆက်လုပ်မည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "వాయిదాలో ఉంది, జర్నల్ సెటప్ తర్వాత కొనసాగుతుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลื่อนไว้ จะดำเนินการต่อหลังตั้งค่า journal"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已延后，会在 journal 首次设置后继续。"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e646566657272656477696c6c636f6e74696e75656166746572796f75726a6f75726e616c6973": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zurückgestellt, es geht weiter, sobald dein Journal bereit ist."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "deferred, will continue after your journal is ready."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "diferido, continuará después de que tu diario esté listo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reportée jusqu’à ce que ton journal soit prêt."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रुका है, आपका जर्नल तैयार होने पर जारी रहेगा।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rinviato, continuerà dopo che il tuo diario è pronto."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရွှေ့ဆိုင်းထားသည်။ ဂျာနယ် အဆင်သင့်ဖြစ်လျှင် ဆက်လုပ်မည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "వాయిదాలో ఉంది, మీ జర్నల్ సిద్ధమైన తర్వాత కొనసాగుతుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลื่อนไว้ จะดำเนินการต่อเมื่อ journal ของคุณพร้อม"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已延后，会在你的 journal 就绪后继续。"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e646f776e6c6f6164636f6d706c657465": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download fertig, ⁨%1$@⁩."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "download complete, %1$@."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "descarga completa, ⁨%1$@⁩."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "téléchargement terminé, ⁨%1$@⁩."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डाउनलोड पूरा, ⁨%1$@⁩।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scaricamento completato, ⁨%1$@⁩."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဒေါင်းလုဒ် ပြီးပြီ၊ ⁨%1$@⁩။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "డౌన్‌లోడ్ పూర్తి, ⁨%1$@⁩."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดาวน์โหลดเสร็จแล้ว ⁨%1$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载完成，⁨%1$@⁩。"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e646f776e6c6f61646564": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ heruntergeladen."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ downloaded."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ descargado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ téléchargés."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ डाउनलोड हो गया।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ scaricati."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ဒေါင်းလုဒ်လုပ်ပြီးပါပြီ။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ డౌన్‌లోడ్ అయింది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดาวน์โหลดแล้ว ⁨%1$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已下载 ⁨%1$@⁩。"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e646f776e6c6f6164696e67": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lädt ⁨%1$@⁩ herunter"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "downloading %1$@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "descargando ⁨%1$@⁩"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "téléchargement de ⁨%1$@⁩ en cours"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ डाउनलोड हो रहा है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scaricamento ⁨%1$@⁩"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ကို ဒေါင်းလုဒ်လုပ်နေသည်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ డౌన్‌లోడ్ అవుతోంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังดาวน์โหลด ⁨%1$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在下载 ⁨%1$@⁩"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e646f776e6c6f6164696e67616e757064617465696e7468656261636b67726f756e64": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lädt eine Aktualisierung im Hintergrund herunter…"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "downloading an update in the background…"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "descargando una actualización en segundo plano…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "téléchargement d’une mise à jour en arrière-plan…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बैकग्राउंड में अपडेट डाउनलोड हो रहा है…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scaricamento di un aggiornamento in secondo piano…"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နောက်ကွယ်တွင် အပ်ဒိတ်တစ်ခု ဒေါင်းလုဒ်လုပ်နေသည်…"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "బ్యాక్‌గ్రౌండ్‌లో ఒక అప్‌డేట్ డౌన్‌లోడ్ అవుతోంది…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังดาวน์โหลดการอัปเดตในเบื้องหลัง…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在后台下载更新…"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e646f776e6c6f6164696e67696e7468656261636b67726f756e64": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lädt ⁨%1$@⁩ im Hintergrund herunter…"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "downloading %1$@ in the background…"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "descargando ⁨%1$@⁩ en segundo plano…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "téléchargement de ⁨%1$@⁩ en arrière-plan…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ बैकग्राउंड में डाउनलोड हो रहा है…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scaricamento di ⁨%1$@⁩ in secondo piano…"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ကို နောက်ကွယ်တွင် ဒေါင်းလုဒ်လုပ်နေသည်…"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "బ్యాక్‌గ్రౌండ్‌లో ⁨%1$@⁩ డౌన్‌లోడ్ అవుతోంది…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังดาวน์โหลด ⁨%1$@⁩ ในเบื้องหลัง…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在后台下载 ⁨%1$@⁩…"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e656e61626c656175746f6d61746963636865636b73": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "automatische Prüfungen aktivieren"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "enable automatic checks"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "activar búsqueda automática"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "activer les vérifications automatiques"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपने आप जाँच चालू करें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "attiva la ricerca automatica"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အလိုအလျောက် စစ်ဆေးမှု ဖွင့်သုံး"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అప్‌డేట్‌లను ఆటోమేటిక్‌గా సరిచూడడం ఎనేబుల్ చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดการตรวจสอบอัตโนมัติ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用自动检查"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e66696e616c697a696e67": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wird fertig"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "finalizing"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "finalizando"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "finalisation en cours"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आखिरी चरण जारी है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "finalizzazione"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အပြီးသတ်နေသည်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ముగిస్తోంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังทำขั้นตอนสุดท้าย"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在收尾"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e66696e697368696e677570696e7468656261636b67726f756e64": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macht ⁨%1$@⁩ im Hintergrund fertig…"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "finishing up %1$@ in the background…"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "terminando ⁨%1$@⁩ en segundo plano…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "finalisation de ⁨%1$@⁩ en arrière-plan…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ का आखिरी चरण बैकग्राउंड में है…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "completamento di ⁨%1$@⁩ in secondo piano…"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ကို နောက်ကွယ်တွင် အပြီးသတ်နေသည်…"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "బ్యాక్‌గ్రౌండ్‌లో ⁨%1$@⁩ ముగుస్తోంది…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังทำขั้นตอนสุดท้ายของ ⁨%1$@⁩ ในเบื้องหลัง…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在后台收尾 ⁨%1$@⁩…"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e66696e697368696e677570696e7468656261636b67726f756e6432": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wird im Hintergrund fertig…"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "finishing up in the background…"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "terminando en segundo plano…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "finalisation en arrière-plan…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बैकग्राउंड में आखिरी चरण जारी है…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "completamento in secondo piano…"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နောက်ကွယ်တွင် အပြီးသတ်နေသည်…"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "బ్యాక్‌గ్రౌండ్‌లో ముగుస్తోంది…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังทำขั้นตอนสุดท้ายในเบื้องหลัง…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在后台收尾…"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e696e7374616c6c616e6472657374617274": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "installieren und ⁨%1$@⁩ neu starten"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "install and restart %1$@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "instalar y reiniciar ⁨%1$@⁩"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "installer et redémarrer ⁨%1$@⁩"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इंस्टॉल करें और ⁨%1$@⁩ फिर शुरू करें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "installa e riavvia ⁨%1$@⁩"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ထည့်သွင်းပြီး ⁨%1$@⁩ ကို ပြန်စတင်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ఇన్‌స్టాల్ చేసి రీస్టార్ట్ చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ติดตั้งแล้วเริ่ม ⁨%1$@⁩ ใหม่"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装并重新启动 ⁨%1$@⁩"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e696e7374616c6c696e67": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ wird installiert"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "installing %1$@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "instalando ⁨%1$@⁩"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "installation de ⁨%1$@⁩ en cours"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ इंस्टॉल हो रहा है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "installazione ⁨%1$@⁩"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ကို ထည့်သွင်းနေသည်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ఇన్‌స్టాల్ అవుతోంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังติดตั้ง ⁨%1$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在安装 ⁨%1$@⁩"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e697368616e64696e676f6666746f746865696e7374616c6c6572": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ übergibt an das Installationsprogramm."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ is handing off to the installer."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ está traspasando al instalador."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ passe la main à l’installeur."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ इंस्टॉलर को काम सौंप रहा है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ sta passando al programma di installazione."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ က ထည့်သွင်းရေးပရိုဂရမ်ထံ လွှဲပြောင်းနေသည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ఇన్‌స్టాలర్‌కు హ్యాండాఫ్ అవుతోంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ กำลังส่งต่อให้ตัวติดตั้ง"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在将 ⁨%1$@⁩ 的更新交给安装程序。"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e69737265616479746f646f776e6c6f6164": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ ist bereit zum Herunterladen."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ %2$@ is ready to download."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ está listo para descargar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ est disponible au téléchargement."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ डाउनलोड के लिए तैयार है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ è pronto per il download."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ ဒေါင်းလုဒ်လုပ်ရန် အဆင်သင့်ဖြစ်သည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ డౌన్‌లోడ్ చేయడానికి సిద్ధంగా ఉంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ พร้อมดาวน์โหลด"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ 可以下载了。"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e697372656164797768656e796f75617265": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ ist bereit, wenn du bereit bist"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ %2$@ is ready when you are"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ está listo cuando lo estés"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ est disponible quand tu veux"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ तैयार है, जब चाहें आगे बढ़ें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ è pronto quando vuoi"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဆင်သင့်ဖြစ်သည့်အခါ ⁨%1$@⁩ ⁨%2$@⁩ ကို သုံးနိုင်သည်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ మీరు సిద్ధమైనప్పుడు సిద్ధంగా ఉంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ พร้อมเมื่อคุณต้องการ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ 已准备好，就等你了"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e69746c6c62656170706c6965647468656e65787474696d65": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "es wird angewendet, wenn du ⁨%1$@⁩ das nächste Mal beendest und wieder öffnest."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "it'll be applied the next time you quit and reopen %1$@."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "se aplicará la próxima vez que cierres y vuelvas a abrir ⁨%1$@⁩."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la mise à jour s’appliquera quand tu quitteras et rouvriras ⁨%1$@⁩."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अगली बार ⁨%1$@⁩ बंद करके फिर खोलने पर यह अपडेट लग जाएगा।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l'aggiornamento verrà applicato la prossima volta che chiudi e riapri ⁨%1$@⁩."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ကို နောက်တစ်ကြိမ် ပိတ်ပြီး ပြန်ဖွင့်သည့်အခါ ထည့်သွင်းမည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీరు ⁨%1$@⁩‌ను క్విట్ చేసి మళ్ళీ తెరిచిన తర్వాత అది అమలు అవుతుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ระบบจะติดตั้งเมื่อคุณออกจาก ⁨%1$@⁩ แล้วเปิดใหม่ครั้งถัดไป"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下次退出并重新打开 ⁨%1$@⁩ 时，更新会生效。"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e6c617374636865636b6564": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zuletzt geprüft ⁨%1$@⁩"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "last checked %1$@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "última búsqueda ⁨%1$@⁩"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dernière vérification ⁨%1$@⁩"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आखिरी जाँच ⁨%1$@⁩"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ultimo controllo ⁨%1$@⁩"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နောက်ဆုံး စစ်ဆေးချိန် ⁨%1$@⁩"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "చివరిసారి సరిచూసింది ⁨%1$@⁩"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตรวจสอบล่าสุดเมื่อ ⁨%1$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次检查 ⁨%1$@⁩"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e6c617374636865636b6564636865636b6661696c6564": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zuletzt geprüft ⁨%1$@⁩ · Prüfung fehlgeschlagen"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "last checked %1$@ · check failed"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "última búsqueda ⁨%1$@⁩ · falló la búsqueda"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dernière vérification ⁨%1$@⁩ · échec"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आखिरी जाँच ⁨%1$@⁩ · जाँच विफल"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ultimo controllo ⁨%1$@⁩ · fallito"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နောက်ဆုံး စစ်ဆေးချိန် ⁨%1$@⁩ · စစ်ဆေးမှု မအောင်မြင်ပါ"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "చివరిసారి సరిచూసింది ⁨%1$@⁩ · సరిచూపు విఫలమైంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตรวจสอบล่าสุดเมื่อ ⁨%1$@⁩ · ตรวจสอบไม่สำเร็จ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次检查 ⁨%1$@⁩ · 检查失败"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e6c617374636865636b65646e6f757064617465666f756e64": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zuletzt geprüft ⁨%1$@⁩ · keine Aktualisierung gefunden"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "last checked %1$@ · no update found"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "última búsqueda ⁨%1$@⁩ · no se encontró actualización"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dernière vérification ⁨%1$@⁩ · aucune mise à jour trouvée"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आखिरी जाँच ⁨%1$@⁩ · कोई अपडेट नहीं मिला"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ultimo controllo ⁨%1$@⁩ · nessun aggiornamento trovato"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နောက်ဆုံး စစ်ဆေးချိန် ⁨%1$@⁩ · အပ်ဒိတ် မတွေ့ပါ"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "చివరిసారి సరిచూసింది ⁨%1$@⁩ · అప్‌డేట్ దొరకలేదు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตรวจสอบล่าสุดเมื่อ ⁨%1$@⁩ · ไม่พบการอัปเดต"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次检查 ⁨%1$@⁩ · 未发现更新"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e6c617374636865636b656476657273696f6e666f756e64": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zuletzt geprüft ⁨%1$@⁩ · Version ⁨%2$@⁩ gefunden"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "last checked %1$@ · version %2$@ found"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "última búsqueda ⁨%1$@⁩ · se encontró la versión ⁨%2$@⁩"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dernière vérification ⁨%1$@⁩ · version ⁨%2$@⁩ trouvée"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आखिरी जाँच ⁨%1$@⁩ · वर्शन ⁨%2$@⁩ मिला"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ultimo controllo ⁨%1$@⁩ · versione ⁨%2$@⁩ trovata"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နောက်ဆုံး စစ်ဆေးချိန် ⁨%1$@⁩ · ဗားရှင်း ⁨%2$@⁩ တွေ့သည်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "చివరిసారి సరిచూసింది ⁨%1$@⁩ · వెర్షన్ ⁨%2$@⁩ దొరికింది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตรวจสอบล่าสุดเมื่อ ⁨%1$@⁩ · พบเวอร์ชัน ⁨%2$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次检查 ⁨%1$@⁩ · 已找到版本 ⁨%2$@⁩"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e6c617374636865636b656476657273696f6e7265616479746f696e7374616c6c": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zuletzt geprüft ⁨%1$@⁩ · Version ⁨%2$@⁩ bereit zum Installieren"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "last checked %1$@ · version %2$@ ready to install"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "última búsqueda ⁨%1$@⁩ · versión ⁨%2$@⁩ lista para instalar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dernière vérification ⁨%1$@⁩ · version ⁨%2$@⁩ prête à installer"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आखिरी जाँच ⁨%1$@⁩ · वर्शन ⁨%2$@⁩ इंस्टॉल करने के लिए तैयार"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ultimo controllo ⁨%1$@⁩ · versione ⁨%2$@⁩ pronta da installare"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နောက်ဆုံး စစ်ဆေးချိန် ⁨%1$@⁩ · ဗားရှင်း ⁨%2$@⁩ ထည့်သွင်းရန် အဆင်သင့်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "చివరిసారి సరిచూసింది ⁨%1$@⁩ · వెర్షన్ ⁨%2$@⁩ ఇన్‌స్టాల్ చేయడానికి సిద్ధంగా ఉంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตรวจสอบล่าสุดเมื่อ ⁨%1$@⁩ · เวอร์ชัน ⁨%2$@⁩ พร้อมติดตั้ง"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次检查 ⁨%1$@⁩ · 版本 ⁨%2$@⁩ 可以安装"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e6c6f6f6b696e67666f727468656c617465737476657273696f6e6e6f77": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sucht gerade nach der neuesten Version."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "looking for the latest version now."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "buscando la versión más reciente ahora."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "recherche de la dernière version en cours."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सबसे नया वर्शन अभी ढूँढा जा रहा है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "si cerca l'ultima versione ora."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ယခု နောက်ဆုံးဗားရှင်းကို ရှာနေသည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఇప్పుడు తాజా వెర్షన్‌ను వెతుకుతోంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังค้นหาเวอร์ชันล่าสุด"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在查找最新版本。"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e6e6f75736167656461746169736576657273656e74757064617465": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "es werden nie Nutzungsdaten gesendet. Prüfungen auf Aktualisierungen holen die Versionsliste, dann laden sie die Aktualisierung selbst im Hintergrund herunter."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "no usage data is ever sent. update checks fetch the version list, then download the update itself in the background."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nunca se envían datos de uso. al buscar actualizaciones, se obtiene la lista de versiones y luego se descarga la actualización en segundo plano."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aucune donnée d’utilisation n’est jamais envoyée. la vérification récupère la liste des versions, puis télécharge la mise à jour en arrière-plan."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस्तेमाल का कोई डेटा कभी नहीं भेजा जाता। अपडेट की जाँच में वर्शन की सूची मँगाई जाती है, फिर अपडेट बैकग्राउंड में डाउनलोड होता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "non vengono mai inviati dati di utilizzo. le ricerche di aggiornamenti recuperano l'elenco delle versioni, poi scaricano l'aggiornamento stesso in secondo piano."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အသုံးပြုမှုအချက်အလက်ကို ဘယ်တော့မှ မပို့ပါ။ အပ်ဒိတ် စစ်ဆေးချိန်တွင် ဗားရှင်းစာရင်းကို ရယူပြီး အပ်ဒိတ်ကို နောက်ကွယ်တွင် ဒေါင်းလုဒ်လုပ်သည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "వినియోగ డేటా ఎప్పుడూ పంపబడదు. అప్‌డేట్‌ల కోసం సరిచూసేటప్పుడు వెర్షన్‌ల జాబితాను తెచ్చుకుంటుంది. ఆ తర్వాత అప్‌డేట్‌ బ్యాక్‌గ్రౌండ్‌లో డౌన్‌లోడ్ అవుతుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่มีการส่งข้อมูลการใช้งาน การตรวจสอบการอัปเดตจะดึงรายการเวอร์ชัน แล้วดาวน์โหลดตัวอัปเดตในเบื้องหลัง"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从不发送任何使用数据。更新检查会获取版本列表，然后在后台下载更新本身。"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e6f66646f776e6c6f61646564": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ von ⁨%2$@⁩ heruntergeladen."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ of %2$@ downloaded."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ de ⁨%2$@⁩ descargado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ téléchargés sur ⁨%2$@⁩."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%2$@⁩ में से ⁨%1$@⁩ डाउनलोड हो गया।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ di ⁨%2$@⁩ scaricati."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%2$@⁩ အနက် ⁨%1$@⁩ ဒေါင်းလုဒ်လုပ်ပြီးပါပြီ။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ / ⁨%2$@⁩ డౌన్‌లోడ్ అయింది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดาวน์โหลดแล้ว ⁨%1$@⁩ จาก ⁨%2$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已下载 ⁨%1$@⁩ / ⁨%2$@⁩。"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e707265706172696e67746865646f776e6c6f61646564757064617465": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die heruntergeladene Aktualisierung wird vorbereitet"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "preparing the downloaded update"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "preparando la actualización descargada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "préparation de la mise à jour téléchargée"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डाउनलोड हुआ अपडेट तैयार हो रहा है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "preparazione dell'aggiornamento scaricato"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဒေါင်းလုဒ်လုပ်ထားသည့် အပ်ဒိတ်ကို ပြင်ဆင်နေသည်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "డౌన్‌లోడ్ అయిన అప్‌డేట్‌ను సిద్ధం చేస్తోంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังเตรียมการอัปเดตที่ดาวน์โหลดไว้"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在准备已下载的更新"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e7265616479746f696e7374616c6c": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bereit zum Installieren ⁨%1$@⁩"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "ready to install %1$@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "listo para instalar ⁨%1$@⁩"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ prête à installer"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ इंस्टॉल करने के लिए तैयार"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pronto da installare ⁨%1$@⁩"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ထည့်သွင်းရန် အဆင်သင့်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ఇన్‌స్టాల్ చేయడానికి సిద్ధంగా ఉంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "พร้อมติดตั้ง ⁨%1$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以安装 ⁨%1$@⁩"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e7265616479746f696e7374616c6c76": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bereit zum Installieren v⁨%1$@⁩"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "ready to install v%1$@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "listo para instalar v⁨%1$@⁩"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "v⁨%1$@⁩ prête à installer"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "v⁨%1$@⁩ इंस्टॉल करने के लिए तैयार"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pronto da installare v⁨%1$@⁩"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "v⁨%1$@⁩ ထည့်သွင်းရန် အဆင်သင့်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "v⁨%1$@⁩ ఇన్‌స్టాల్ చేయడానికి సిద్ధంగా ఉంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "พร้อมติดตั้ง v⁨%1$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以安装 v⁨%1$@⁩"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e72657374617274746f696e7374616c6c": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ neu starten zum Installieren"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "restart %1$@ to install"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reiniciar ⁨%1$@⁩ para instalar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "redémarrer ⁨%1$@⁩ pour installer"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इंस्टॉल करने के लिए ⁨%1$@⁩ फिर शुरू करें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "riavvia ⁨%1$@⁩ per installare"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ထည့်သွင်းရန် ⁨%1$@⁩ ကို ပြန်စတင်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఇన్‌స్టాల్ చేయడానికి ⁨%1$@⁩‌ను రీస్టార్ట్ చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เริ่ม ⁨%1$@⁩ ใหม่เพื่อติดตั้ง"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新启动 ⁨%1$@⁩ 以安装"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e7265747279696e67": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wird erneut versucht…"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "retrying…"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reintentando…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nouvelle tentative en cours…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फिर कोशिश जारी है…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ritentando…"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ထပ်စမ်းနေသည်…"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మళ్ళీ ప్రయత్నిస్తోంది…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังลองอีกครั้ง…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在重试…"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e7468657570646174656973646f776e6c6f61646564616e6472656164797768656e": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die Aktualisierung ist heruntergeladen und bereit, wenn du bereit bist. ⁨%1$@⁩"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "the update is downloaded and ready when you are. %1$@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la actualización está descargada y lista cuando lo estés. ⁨%1$@⁩"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mise à jour téléchargée, prête quand tu veux. ⁨%1$@⁩"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट डाउनलोड हो चुका है और आपके आगे बढ़ने के लिए तैयार है। ⁨%1$@⁩"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l'aggiornamento è scaricato ed è pronto quando vuoi. ⁨%1$@⁩"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အပ်ဒိတ်ကို ဒေါင်းလုဒ်လုပ်ပြီးပါပြီ။ လိုအပ်သည့်အခါ ထည့်သွင်းရန် အဆင်သင့်ဖြစ်သည်။ ⁨%1$@⁩"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అప్‌డేట్ డౌన్‌లోడ్ అయింది. మీరు సిద్ధమైనప్పుడు ఇన్‌స్టాల్ చేయవచ్చు. ⁨%1$@⁩"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดาวน์โหลดการอัปเดตแล้ว พร้อมติดตั้งเมื่อคุณต้องการ ⁨%1$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新已下载，你随时可以安装。⁨%1$@⁩"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e7468657570646174656973646f776e6c6f61646564616e6477696c6c696e7374616c6c": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die Aktualisierung ist heruntergeladen und wird installiert, wenn ⁨%1$@⁩ neu startet. ⁨%2$@⁩"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "the update is downloaded and will install when %1$@ relaunches. %2$@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la actualización está descargada y se instalará cuando ⁨%1$@⁩ se vuelva a abrir. ⁨%2$@⁩"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la mise à jour est téléchargée et s’installera au redémarrage de ⁨%1$@⁩. ⁨%2$@⁩"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट डाउनलोड हो चुका है और ⁨%1$@⁩ फिर खुलने पर इंस्टॉल होगा। ⁨%2$@⁩"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l'aggiornamento è scaricato e si installerà quando ⁨%1$@⁩ si riavvia. ⁨%2$@⁩"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အပ်ဒိတ်ကို ဒေါင်းလုဒ်လုပ်ပြီးပါပြီ။ ⁨%1$@⁩ ပြန်စတင်ချိန် ထည့်သွင်းမည်။ ⁨%2$@⁩"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అప్‌డేట్ డౌన్‌లోడ్ అయింది, ⁨%1$@⁩ మళ్ళీ తెరిచినప్పుడు ఇన్‌స్టాల్ అవుతుంది. ⁨%2$@⁩"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดาวน์โหลดการอัปเดตแล้ว จะติดตั้งเมื่อ ⁨%1$@⁩ เริ่มทำงานใหม่ ⁨%2$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新已下载，会在 ⁨%1$@⁩ 重新启动时安装。⁨%2$@⁩"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e746869736275696c6463616e74636865636b666f7275706461746573": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dieser Build kann nicht von selbst nach Aktualisierungen suchen. lade die neueste von ⁨%1$@⁩ herunter."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "this build can't check for updates on its own. download the latest from %1$@."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "esta compilación no puede buscar actualizaciones por su cuenta. descarga la versión más reciente desde ⁨%1$@⁩."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ce build ne peut pas vérifier les mises à jour tout seul. télécharge la dernière depuis ⁨%1$@⁩."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह बिल्ड अपने आप अपडेट की जाँच नहीं कर सकता। ⁨%1$@⁩ से सबसे नया वर्शन डाउनलोड करें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "questa build non può cercare aggiornamenti da sola. scarica l'ultima da ⁨%1$@⁩."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤဗားရှင်းက အပ်ဒိတ်ရှိမရှိ အလိုအလျောက် မစစ်ဆေးနိုင်ပါ။ ⁨%1$@⁩ မှ နောက်ဆုံးဗားရှင်းကို ဒေါင်းလုဒ်လုပ်ပါ။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ బిల్డ్ దానంతట అదే అప్‌డేట్‌లు సరిచూడలేదు. తాజాదాన్ని ⁨%1$@⁩ నుండి డౌన్‌లోడ్ చేయండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บิลด์นี้ตรวจสอบการอัปเดตเองไม่ได้ ดาวน์โหลดเวอร์ชันล่าสุดจาก ⁨%1$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此构建无法自行检查更新。从 ⁨%1$@⁩ 下载最新版本。"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e757064617465636865636b736172656e7472756e6e696e6772696768746e6f77": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfungen auf Aktualisierungen laufen gerade nicht"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "update checks aren't running right now"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "las búsquedas de actualizaciones no están en ejecución en este momento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la vérification des mises à jour ne se fait pas pour l’instant"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट की जाँच अभी नहीं चल रही है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "le ricerche di aggiornamenti non sono in esecuzione ora"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အပ်ဒိတ် စစ်ဆေးမှု လောလောဆယ် မလုပ်ဆောင်ပါ"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అప్‌డేట్ సరిచూపులు ఇప్పుడు నడవడం లేదు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตอนนี้ไม่มีการตรวจสอบการอัปเดต"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新检查现在没有运行"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e75706461746573617265756e617661696c61626c65696e746869736275696c64": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisierungen sind in diesem Build nicht verfügbar"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "updates are unavailable in this build"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "las actualizaciones no están disponibles en esta compilación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "les mises à jour sont indisponibles dans ce build"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस बिल्ड में अपडेट उपलब्ध नहीं हैं"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gli aggiornamenti non sono disponibili in questa build"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤဗားရှင်းတွင် အပ်ဒိတ်များ မရနိုင်ပါ"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ బిల్డ్‌లో అప్‌డేట్‌లు అందుబాటులో లేవు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บิลด์นี้อัปเดตไม่ได้"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此构建中更新不可用"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e75706461746573756e617661696c61626c65": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisierungen nicht verfügbar"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "updates unavailable"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "actualizaciones no disponibles"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mises à jour indisponibles"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट उपलब्ध नहीं हैं"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aggiornamenti non disponibili"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အပ်ဒိတ်များ မရနိုင်ပါ"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అప్‌డేట్‌లు అందుబాటులో లేవు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้การอัปเดตไม่ได้"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新不可用"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e76657273696f6e6973617661696c61626c65": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version ⁨%1$@⁩ ist verfügbar"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "version %1$@ is available"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la versión ⁨%1$@⁩ está disponible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la version ⁨%1$@⁩ est disponible"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वर्शन ⁨%1$@⁩ उपलब्ध है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la versione ⁨%1$@⁩ è disponibile"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဗားရှင်း ⁨%1$@⁩ ရရှိနိုင်ပါပြီ"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "వెర్షన్ ⁨%1$@⁩ అందుబాటులో ఉంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เวอร์ชัน ⁨%1$@⁩ พร้อมให้ใช้งานแล้ว"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本 ⁨%1$@⁩ 可用"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e77616974696e67666f7274686575706461746572746f66696e697368": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wartet, bis das Aktualisierungsprogramm fertig ist"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "waiting for the updater to finish"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en espera de que el actualizador termine"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fin de l’outil de mise à jour"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट करने वाले घटक के पूरा होने की प्रतीक्षा है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in attesa che l'aggiornatore finisca"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အပ်ဒိတ်လုပ်ပေးသည့် ပရိုဂရမ် ပြီးရန် စောင့်နေသည်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అప్‌డేటర్ ముగించడం కోసం వేచి ఉంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังรอให้ตัวอัปเดตทำงานเสร็จ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在等待更新程序完成"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e7765636f756c646e74636865636b72696768746e6f77": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wir konnten gerade nicht prüfen."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "we couldn't check right now."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no se pudo buscar actualizaciones ahora."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "on n’a pas pu vérifier pour l’instant."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी जाँच नहीं हो सकी।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "non è stato possibile cercare in questo momento."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ယခု စစ်ဆေးမရပါ။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఇప్పుడు సరిచూడలేకపోయింది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตอนนี้ตรวจสอบไม่ได้"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "现在无法检查。"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e7765636f756c646e74636865636b72696768746e6f7776657273696f6e": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wir konnten gerade nicht prüfen. Version ⁨%1$@⁩ wurde früher gefunden."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "we couldn't check right now. version %1$@ was found earlier."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no se pudo buscar actualizaciones ahora. ya se había encontrado la versión ⁨%1$@⁩."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "on n’a pas pu vérifier pour l’instant. la version ⁨%1$@⁩ avait été trouvée plus tôt."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी जाँच नहीं हो सकी। वर्शन ⁨%1$@⁩ पहले मिला था।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "non è stato possibile cercare in questo momento. la versione ⁨%1$@⁩ era stata trovata prima."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ယခု စစ်ဆေးမရပါ။ ဗားရှင်း ⁨%1$@⁩ ကို ယခင်က တွေ့ရှိခဲ့သည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఇప్పుడు సరిచూడలేకపోయింది. వెర్షన్ ⁨%1$@⁩ ముందు దొరికింది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตอนนี้ตรวจสอบไม่ได้ ก่อนหน้านี้พบเวอร์ชัน ⁨%1$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "现在无法检查。早些时候找到过版本 ⁨%1$@⁩。"
           }
         }
       }
     },
     "m6d61636f732e757064617465732e77696c6c6c6574796f756b6e6f777768656e746865757064617465": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ sagt dir Bescheid, wenn die Aktualisierung bereit zum Installieren ist."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ will let you know when the update is ready to install."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ te avisará cuando la actualización esté lista para instalar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ te préviendra quand la mise à jour sera prête à installer."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट इंस्टॉल करने के लिए तैयार होने पर ⁨%1$@⁩ आपको बताएगा।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ti avviserà quando l'aggiornamento è pronto da installare."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အပ်ဒိတ် ထည့်သွင်းရန် အဆင်သင့်ဖြစ်သည့်အခါ ⁨%1$@⁩ က အသိပေးမည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అప్‌డేట్ ఇన్‌స్టాల్ చేయడానికి సిద్ధమైనప్పుడు ⁨%1$@⁩ తెలియజేస్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ จะแจ้งเมื่อการอัปเดตพร้อมติดตั้ง"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ 会在更新可以安装时告诉你。"
           }
         }
       }
     },
     "m6d61636f732e75706461746573636f70792e616e7570646174656861736265656e7265616479666f726166657764617973726573746172747468656170706e": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "eine Aktualisierung ist seit ein paar Tagen bereit. starte die ⁨%1$@⁩ App jetzt neu, um sie zu installieren, oder wähle später. ⁨%2$@⁩"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "an update has been ready for a few days. restart the %1$@ app now to install it, or choose later. %2$@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "una actualización está lista desde hace unos días. reinicia ahora la app ⁨%1$@⁩ para instalarla, o elige más tarde. ⁨%2$@⁩"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "une mise à jour est prête depuis quelques jours. redémarre l’app ⁨%1$@⁩ maintenant pour l’installer, ou choisis \"plus tard\". ⁨%2$@⁩"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट कुछ दिनों से तैयार है। इंस्टॉल करने के लिए अभी ⁨%1$@⁩ ऐप फिर शुरू करें या \"बाद में\" चुनें। ⁨%2$@⁩"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "un aggiornamento è pronto da qualche giorno. riavvia l'app di ⁨%1$@⁩ ora per installarlo, oppure scegli più tardi. ⁨%2$@⁩"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အပ်ဒိတ် အဆင်သင့်ဖြစ်နေသည်မှာ ရက်အနည်းငယ် ရှိပြီ။ ထည့်သွင်းရန် ⁨%1$@⁩ အက်ပ်ကို ယခု ပြန်စတင်ပါ၊ သို့မဟုတ် \"နောက်မှ\" ကို ရွေးပါ။ ⁨%2$@⁩"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఒక అప్‌డేట్ కొన్ని రోజులుగా సిద్ధంగా ఉంది. దీన్ని ఇన్‌స్టాల్ చేయడానికి ⁨%1$@⁩ యాప్‌ను ఇప్పుడు రీస్టార్ట్ చేయండి, లేదా తర్వాత ఎంచుకోండి. ⁨%2$@⁩"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การอัปเดตพร้อมมาสองสามวันแล้ว เริ่มแอป ⁨%1$@⁩ ใหม่ตอนนี้เพื่อติดตั้ง หรือเลือก \"ภายหลัง\" ⁨%2$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有一个更新已就绪好几天。现在重新启动 ⁨%1$@⁩ 应用以安装，或选择稍后。 ⁨%2$@⁩"
           }
         }
       }
     },
     "m6d61636f732e75706461746573636f70792e6465666572726564757064617465": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zurückgestellte Aktualisierung"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "deferred update"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "actualización diferida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mise à jour reportée"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टाला गया अपडेट"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aggiornamento rinviato"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရွှေ့ဆိုင်းထားသည့် အပ်ဒိတ်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "వాయిదాలో ఉన్న అప్‌డేట్"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การอัปเดตที่เลื่อนไว้"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已延后的更新"
           }
         }
       }
     },
     "m6d61636f732e75706461746573636f70792e646566657272656475706461746532": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zurückgestellte Aktualisierung ⁨%1$@⁩"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "deferred update %1$@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "actualización diferida ⁨%1$@⁩"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mise à jour reportée ⁨%1$@⁩"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टाला गया अपडेट ⁨%1$@⁩"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aggiornamento rinviato ⁨%1$@⁩"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရွှေ့ဆိုင်းထားသည့် အပ်ဒိတ် ⁨%1$@⁩"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "వాయిదాలో ఉన్న అప్‌డేట్ ⁨%1$@⁩"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การอัปเดตที่เลื่อนไว้ ⁨%1$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已延后的更新 ⁨%1$@⁩"
           }
         }
       }
     },
     "m6d61636f732e75706461746573636f70792e696e74616b6577696c6c70617573657768696c65746865736f6c73746f6e656170707265737461727473": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die Annahme pausiert, während die solstone-App neu startet."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "intake will pause while the solstone app restarts."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la recepción se pondrá en pausa mientras la app de solstone se reinicia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la réception se mettra en pause pendant le redémarrage de l’app solstone."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone ऐप के फिर शुरू होते समय डेटा लेना रुकेगा।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la ricezione andrà in pausa mentre l'app di solstone si riavvia."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone အက်ပ် ပြန်စတင်စဉ် လက်ခံရရှိမှု ခဏရပ်မည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone యాప్ రీస్టార్ట్ అయ్యేంతవరకు స్వీకరణ పాజ్ అవుతుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การรับข้อมูลจะพักไว้ขณะที่แอป solstone เริ่มใหม่"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 应用重启期间，接收会暂停。"
           }
         }
       }
     },
     "m6d61636f732e75706461746573636f70792e697377616974696e67746f696e7374616c6c": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ wartet auf die Installation"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ %2$@ is waiting to install"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ está pendiente de instalación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ en attente d’installation"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ इंस्टॉल होने की प्रतीक्षा में है"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ è in attesa di installazione"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ ထည့်သွင်းရန် စောင့်နေသည်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ ఇన్‌స్టాల్ కోసం వేచి ఉంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ กำลังรอติดตั้ง"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ 等待安装"
           }
         }
       }
     },
     "m6d61636f732e75706461746573636f70792e6c61746572": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "später"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "later"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "más tarde"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "plus tard"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बाद में"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "più tardi"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နောက်မှ"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "తర్వాత"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ภายหลัง"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "稍后"
           }
         }
       }
     },
     "m6d61636f732e75706461746573636f70792e796f75726a6f75726e616c77696c6c6265756e617661696c61626c657768696c657468656a6f75726e616c6170": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dein Journal wird nicht verfügbar sein, während die Journal-App neu startet."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "your journal will be unavailable while the journal app restarts."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tu diario no estará disponible mientras la app del diario se reinicia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ton journal sera indisponible pendant le redémarrage de l’app journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जर्नल ऐप के फिर शुरू होते समय आपका जर्नल उपलब्ध नहीं होगा।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "il tuo diario non sarà disponibile mentre l'app del diario si riavvia."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဂျာနယ်အက်ပ် ပြန်စတင်စဉ် ဂျာနယ်ကို သုံးမရပါ။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "జర్నల్ యాప్ రీస్టార్ట్ అయ్యేంతవరకు మీ జర్నల్ అందుబాటులో ఉండదు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คุณจะใช้ journal ไม่ได้ขณะที่แอป journal เริ่มใหม่"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "journal 应用重启期间，你的 journal 将不可用。"
           }
         }
       }
     },
     "m6d61636f732e75706461746573746162766965772e756e6b6e6f776e": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unbekannt"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "unknown"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "desconocido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "inconnu"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मालूम नहीं"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sconosciuto"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "မသိရသေးပါ"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "తెలియదు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่ทราบ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
           }
         }
       }

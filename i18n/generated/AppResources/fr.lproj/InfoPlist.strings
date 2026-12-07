@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>solstone</string>
+	<key>CFBundleName</key>
+	<string>solstone</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>l’app solstone lit tes notes dans Apple Notes sur ce mac lorsque tu les importes, et tout va dans ton journal.</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 sol pbc. tous droits réservés.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal.</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal.</string>
+	<key>NSSystemAudioRecordingUsageDescription</key>
+	<string>l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal.</string>
+</dict>
+</plist>

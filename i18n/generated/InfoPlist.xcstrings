@@ -4,7 +4,61 @@
   "strings": {
     "CFBundleName": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
         "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "solstone"
@@ -14,7 +68,61 @@
     },
     "CFBundleDisplayName": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
         "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "solstone"
@@ -24,60 +132,384 @@
     },
     "NSScreenCaptureUsageDescription": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die solstone-App nimmt entgegen, was du mit ihr teilst, und all das geht in dein Journal."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "the solstone app takes in what you share with it, and all of it goes into your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la app de solstone recibe lo que compartes con ella, y todo va a tu diario."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप solstone ऐप के साथ जो साझा करें, ऐप उसे लेता है और वह सब आपके जर्नल में जाता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l'app di solstone prende ciò che condividi con lei, e tutto va nel tuo diario."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone အက်ပ်က ၎င်းနှင့် မျှဝေသည့်အရာကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอป solstone รับสิ่งที่คุณแชร์กับแอป และทุกอย่างจะเข้า journal ของคุณ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 应用收下你分享给它的内容，全部进入你的 journal。"
           }
         }
       }
     },
     "NSMicrophoneUsageDescription": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die solstone-App nimmt entgegen, was du mit ihr teilst, und all das geht in dein Journal."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "the solstone app takes in what you share with it, and all of it goes into your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la app de solstone recibe lo que compartes con ella, y todo va a tu diario."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप solstone ऐप के साथ जो साझा करें, ऐप उसे लेता है और वह सब आपके जर्नल में जाता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l'app di solstone prende ciò che condividi con lei, e tutto va nel tuo diario."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone အက်ပ်က ၎င်းနှင့် မျှဝေသည့်အရာကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอป solstone รับสิ่งที่คุณแชร์กับแอป และทุกอย่างจะเข้า journal ของคุณ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 应用收下你分享给它的内容，全部进入你的 journal。"
           }
         }
       }
     },
     "NSSystemAudioRecordingUsageDescription": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die solstone-App nimmt entgegen, was du mit ihr teilst, und all das geht in dein Journal."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "the solstone app takes in what you share with it, and all of it goes into your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la app de solstone recibe lo que compartes con ella, y todo va a tu diario."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप solstone ऐप के साथ जो साझा करें, ऐप उसे लेता है और वह सब आपके जर्नल में जाता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l'app di solstone prende ciò che condividi con lei, e tutto va nel tuo diario."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone အက်ပ်က ၎င်းနှင့် မျှဝေသည့်အရာကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอป solstone รับสิ่งที่คุณแชร์กับแอป และทุกอย่างจะเข้า journal ของคุณ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 应用收下你分享给它的内容，全部进入你的 journal。"
           }
         }
       }
     },
     "NSLocalNetworkUsageDescription": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die solstone-App nimmt entgegen, was du mit ihr teilst, und all das geht in dein Journal."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "the solstone app takes in what you share with it, and all of it goes into your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la app de solstone recibe lo que compartes con ella, y todo va a tu diario."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप solstone ऐप के साथ जो साझा करें, ऐप उसे लेता है और वह सब आपके जर्नल में जाता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l'app di solstone prende ciò che condividi con lei, e tutto va nel tuo diario."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone အက်ပ်က ၎င်းနှင့် မျှဝေသည့်အရာကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอป solstone รับสิ่งที่คุณแชร์กับแอป และทุกอย่างจะเข้า journal ของคุณ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 应用收下你分享给它的内容，全部进入你的 journal。"
           }
         }
       }
     },
     "NSHumanReadableCopyright": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "© 2026 sol pbc. alle Rechte vorbehalten."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "© 2026 sol pbc. all rights reserved."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "© 2026 sol pbc. todos los derechos reservados."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "© 2026 sol pbc. tous droits réservés."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "© 2026 sol pbc। सभी अधिकार सुरक्षित हैं।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "© 2026 sol pbc. tutti i diritti riservati."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "© 2026 sol pbc။ အခွင့်အရေးအားလုံးကို ရယူထားသည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "© 2026 sol pbc. అన్ని హక్కులు రిజర్వ్ చేయబడ్డాయి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "© 2026 sol pbc สงวนลิขสิทธิ์"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "© 2026 sol pbc。保留所有权利。"
           }
         }
       }
     },
     "NSAppleEventsUsageDescription": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die solstone-App liest deine Notizen aus Apple Notizen auf diesem Mac, wenn du sie importierst, und alles davon geht in dein Journal."
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "the solstone app reads your notes from Apple Notes on this mac when you import them, and all of it goes into your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la app de solstone lee tus notas de Apple Notes en esta mac cuando las importas, y todo va a tu diario."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l’app solstone lit tes notes dans Apple Notes sur ce mac lorsque tu les importes, et tout va dans ton journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जब आप इस Mac पर Apple Notes से अपने नोट इंपोर्ट करते हैं, तो solstone ऐप उन्हें पढ़ता है और वह सब आपके जर्नल में जाता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l'app di solstone legge le tue note da Apple Notes su questo mac quando le importi, e tutto va nel tuo diario."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone အက်ပ်က ထည့်သွင်းသည့်အခါ ဤ mac ပေါ်ရှိ Apple Notes မှ သင့်မှတ်စုများကို ဖတ်ရှုပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీరు ఇంపోర్ట్ చేసినప్పుడు solstone యాప్ ఈ mac లోని Apple Notes నుండి మీ నోట్‌లను చదువుతుంది, అదంతా మీ జర్నల్‌లోకి వెళ్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอป solstone อ่านโน้ตของคุณจาก Apple Notes บน mac เครื่องนี้เมื่อคุณนำเข้า และทั้งหมดจะเข้า journal ของคุณ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 应用会在你导入时，从这台 mac 上的备忘录读取你的笔记，全部进入你的 journal。"
           }
         }
       }

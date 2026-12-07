@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>solstone</string>
+	<key>CFBundleName</key>
+	<string>solstone</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>แอป solstone อ่านโน้ตของคุณจาก Apple Notes บน mac เครื่องนี้เมื่อคุณนำเข้า และทั้งหมดจะเข้า journal ของคุณ</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 sol pbc สงวนลิขสิทธิ์</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>แอป solstone รับสิ่งที่คุณแชร์กับแอป และทุกอย่างจะเข้า journal ของคุณ</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>แอป solstone รับสิ่งที่คุณแชร์กับแอป และทุกอย่างจะเข้า journal ของคุณ</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>แอป solstone รับสิ่งที่คุณแชร์กับแอป และทุกอย่างจะเข้า journal ของคุณ</string>
+	<key>NSSystemAudioRecordingUsageDescription</key>
+	<string>แอป solstone รับสิ่งที่คุณแชร์กับแอป และทุกอย่างจะเข้า journal ของคุณ</string>
+</dict>
+</plist>

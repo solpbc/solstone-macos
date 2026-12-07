@@ -4,40 +4,256 @@
   "strings": {
     "m6d61636f732e6a6f75726e616c6c6f63616c68747470636c69656e742e6e6f616e73776572": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keine Antwort: ⁨%1$@⁩"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "no answer: %1$@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sin respuesta: ⁨%1$@⁩"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pas de réponse : ⁨%1$@⁩"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई जवाब नहीं: ⁨%1$@⁩"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nessuna risposta: ⁨%1$@⁩"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "မတုံ့ပြန်ပါ: ⁨%1$@⁩"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సమాధానం లేదు: ⁨%1$@⁩"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่มีคำตอบ: ⁨%1$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有应答： ⁨%1$@⁩"
           }
         }
       }
     },
     "m6d61636f732e6a6f75726e616c6c6f63616c68747470636c69656e742e737461747573": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status ⁨%1$@⁩: ⁨%2$@⁩"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "status %1$@: %2$@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "estado ⁨%1$@⁩: ⁨%2$@⁩"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "état ⁨%1$@⁩ : ⁨%2$@⁩"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्थिति ⁨%1$@⁩: ⁨%2$@⁩"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stato ⁨%1$@⁩: ⁨%2$@⁩"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အခြေအနေ ⁨%1$@⁩: ⁨%2$@⁩"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "స్థితి ⁨%1$@⁩: ⁨%2$@⁩"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สถานะ ⁨%1$@⁩: ⁨%2$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "状态 ⁨%1$@⁩： ⁨%2$@⁩"
           }
         }
       }
     },
     "m6d61636f732e6a6f75726e616c6c6f63616c68747470636c69656e742e746865616e7377657268656c646e6f": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antwort ohne nutzbaren Link"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "the answer held no usable link"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la respuesta no tenía un enlace utilizable"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la réponse ne contenait aucun lien utilisable"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जवाब में इस्तेमाल करने लायक लिंक नहीं था"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la risposta non aveva alcun link usabile"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တုံ့ပြန်ချက်ထဲတွင် သုံးနိုင်သည့် လင့်ခ် မပါပါ"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సమాధానంలో ఉపయోగపడే లింక్ లేదు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คำตอบไม่มีลิงก์ที่ใช้ได้"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应答里没有可用的链接"
           }
         }
       }
     },
     "m6d61636f732e6c6f63616c6163636573732e6e6f726561736f6e": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kein Grund angegeben"
+          }
+        },
         "en-US": {
           "stringUnit": {
             "state": "translated",
             "value": "no reason given"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no se dio un motivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aucune raison indiquée"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई वजह नहीं दी गई"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "motivo non indicato"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အကြောင်းရင်း မဖော်ပြပါ"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "కారణం ఇవ్వలేదు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่ได้ระบุสาเหตุ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未给出原因"
           }
         }
       }

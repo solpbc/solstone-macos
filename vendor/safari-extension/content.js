@@ -21,6 +21,15 @@
   const DOCUMENT_KEY = [...documentKeyBytes].map((b) => b.toString(16).padStart(2, "0")).join("");
 
   const DEBOUNCE_MS = 500;
+  // A page that keeps changing is read at most once in this long, and a change
+  // waits no longer than this however often the page changes again, so a page
+  // that never goes quiet for the debounce is still read.
+  const CHANGE_READ_MIN_MS = 5000;
+  const CHANGE_READ_MAX_WAIT_MS = 5000;
+  // The app renews its unchanged grant every few seconds. A reading frame asks
+  // for its remaining time this long before its own lease runs out, so an
+  // unchanged grant never restarts the page.
+  const RENEW_LEAD_MS = 5000;
 
   let lease = null;
   let paused = false;
@@ -43,6 +52,8 @@
   let adapter = null;
   let observer = null;
   let debounceTimer = null;
+  let changePendingSince = null;
+  let lastChangeReadAt = null;
   let rootInterval = null;
   let idleCallbackId = null;
   let rootEl = null;
@@ -50,6 +61,7 @@
   let grantEpoch = 0;
   let grantSequence = 0;
   let leaseTimer = null;
+  let renewTimer = null;
 
   function now() {
     return typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
@@ -141,18 +153,31 @@
     send(msg);
   }
 
+  function changeRead() {
+    changePendingSince = null;
+    lastChangeReadAt = now();
+    doSkim("change");
+  }
+
   function scheduleSkim() {
+    // A read already waiting for an idle moment takes this change in too.
+    if (idleCallbackId != null) return;
+    const t = now();
+    if (changePendingSince == null) changePendingSince = t;
+    const settled = Math.min(t + DEBOUNCE_MS, changePendingSince + CHANGE_READ_MAX_WAIT_MS);
+    const at = lastChangeReadAt == null ? settled : Math.max(settled, lastChangeReadAt + CHANGE_READ_MIN_MS);
     clearTimeout(debounceTimer);
     debounceTimer = setTimeout(() => {
+      debounceTimer = null;
       if (typeof requestIdleCallback === "function") {
         idleCallbackId = requestIdleCallback(() => {
           idleCallbackId = null;
-          doSkim("change");
+          changeRead();
         }, { timeout: 1000 });
       } else {
-        doSkim("change");
+        changeRead();
       }
-    }, DEBOUNCE_MS);
+    }, Math.max(0, at - t));
   }
 
   function startObserving() {
@@ -193,12 +218,15 @@
     clearTimeout(readTimer);
     clearTimeout(leaseTimer);
     leaseTimer = null;
+    clearTimeout(renewTimer);
+    renewTimer = null;
     if (observer) {
       observer.disconnect();
       observer = null;
     }
     clearTimeout(debounceTimer);
     debounceTimer = null;
+    changePendingSince = null;
     if (rootInterval) {
       clearInterval(rootInterval);
       rootInterval = null;
@@ -244,20 +272,72 @@
       lease = null;
     }
 
+    holdGrant();
+  }
+
+  function holdGrant() {
     const decision = getDecision();
     clearTimeout(leaseTimer);
+    clearTimeout(renewTimer);
+    renewTimer = null;
     if (decision.open) {
       const grantedLease = lease;
-      if (lease.standing !== true) leaseTimer = setTimeout(() => {
-        if (lease !== grantedLease) return;
-        lease = null;
-        stopObserving();
-      }, Math.max(0, lease.receivedAt + lease.freshnessMs - now()));
+      if (lease.standing !== true) {
+        const remaining = lease.receivedAt + lease.freshnessMs - now();
+        leaseTimer = setTimeout(() => {
+          if (lease !== grantedLease) return;
+          lease = null;
+          stopObserving();
+          // The app may have renewed after the last ask; one more ask finds out.
+          renewLease(grantedLease, true);
+        }, Math.max(0, remaining));
+        const delay = remaining > 2 * RENEW_LEAD_MS ? remaining - RENEW_LEAD_MS : remaining / 2;
+        if (delay >= 250) renewTimer = setTimeout(() => renewLease(grantedLease, false), delay);
+      }
       if (!observer && !rootEl) {
-        if (refusedReadCount < 3) waitForRoot();
+        if (refusedReadCount < 3 && rootInterval === null) waitForRoot();
       } else if (!observer && rootEl) startObserving();
     } else {
       stopObserving();
+    }
+  }
+
+  // Renewing keeps the grant this frame holds and only moves its deadline,
+  // mapped from the time of asking. A different grant closes reading and asks
+  // for the new one, as a lease update does.
+  function renewLease(held, lapsed) {
+    renewTimer = null;
+    const reqTime = now();
+    const epoch = grantEpoch;
+    const sequence = ++grantSequence;
+    const heldEpoch = captureEpoch;
+    try {
+      chrome.runtime.sendMessage({ kind: "renew", realmToken: REALM_TOKEN, documentKey: DOCUMENT_KEY }, (response) => {
+        void chrome.runtime.lastError;
+        if (epoch !== grantEpoch || sequence !== grantSequence || !response || !response.ok) return;
+        const next = response.lease;
+        if (response.captureEpoch !== heldEpoch || !next || next.token !== held.token || next.generation !== held.generation) {
+          if (!lapsed) {
+            lease = null;
+            stopObserving();
+          }
+          requestGrant();
+          return;
+        }
+        const freshnessMs = Number(next.freshnessMs || 0);
+        if (lapsed && freshnessMs <= RENEW_LEAD_MS) {
+          // The grant stands for a moment more. A renewal of it tells nobody,
+          // so ask again when that moment is up rather than go quiet; a lapse
+          // or a change in between closes this through a lease update.
+          if (freshnessMs > 0) renewTimer = setTimeout(() => renewLease(held, true), Math.max(250, freshnessMs));
+          return;
+        }
+        if (now() >= reqTime + freshnessMs) return;
+        lease = { ...held, freshnessMs, receivedAt: reqTime };
+        holdGrant();
+      });
+    } catch (_e) {
+      /* worker asleep / context invalidated */
     }
   }
 
