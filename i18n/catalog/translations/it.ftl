@@ -2733,3 +2733,206 @@ macos.folders.fallback = { $count ->
 macos.folders.refused = l'app di solstone non può aprire questa cartella. scegline un'altra.
 
 macos.folders.refusedstorage = l'app di archiviazione non consente all'app di solstone di aprire questa cartella. scegli una cartella su questo mac.
+
+macos.addmore.import.browseall = sfoglia tutti gli importatori nel tuo diario
+
+macos.addmore.import.browseall.sub = diari, note, chat di IA, blog, allenamenti e corpo, calendario e audio
+
+macos.addmore.import.fallback = apri il tuo diario per sfogliare gli importatori guidati per altre app.
+
+macos.addmore.import.file.sub = PDF, audio, immagini, note o esportazioni di app
+
+macos.addmore.import.file.title = importa un file da questo mac
+
+macos.addmore.import.includes = include { $name }
+
+macos.addmore.journal.fallback = gestisci email e altre sincronizzazioni direttamente nel tuo diario.
+
+macos.addmore.journal.loading = caricamento delle fonti del diario in corso…
+
+macos.addmore.journal.notready = termina di connettere questo mac nel tuo diario per aggiungere sincronizzazioni del diario.
+
+macos.addmore.journal.opensources = apri fonti nel tuo diario
+
+macos.addmore.journal.unpaired = connetti un diario per aggiungere email e altre sincronizzazioni del diario.
+
+macos.addmore.local.audio = audio dal tuo microfono
+
+macos.addmore.local.browsers = pagine che visiti sui siti che consenti
+
+macos.addmore.local.folders = documenti, note, trascrizioni e immagini nelle cartelle scelte
+
+macos.addmore.local.obsidian = note markdown da un vault su questo mac
+
+macos.addmore.local.screen = cosa c'è sullo schermo, audio del computer e attività
+
+macos.addmore.local.screenshots = screenshot salvati su questo mac
+
+macos.addmore.local.terminal = le tue sessioni tmux
+
+macos.addmore.opensinjournal = si apre nel tuo diario
+
+macos.addmore.other.usedon = usato su { $devices }
+
+macos.addmore.search.a11y = cerca fonti, app o formati
+
+macos.addmore.search.clear = cancella ricerca
+
+macos.addmore.search.empty = nessuna fonte corrispondente
+
+macos.addmore.search.emptydetail = prova un altro nome di app o un altro formato.
+
+macos.addmore.search.placeholder = cerca fonti, app o formati
+
+macos.addmore.section.import = importa da un'altra app
+
+macos.addmore.section.journal = connetti al tuo diario
+
+macos.addmore.section.otherdevices = disponibili sugli altri tuoi dispositivi
+
+macos.addmore.section.thismac = su questo mac
+
+macos.addmore.setup = configura
+
+macos.dashboardlock.browser = le pagine aperte nel browser si bloccano solo se imposti anche un PIN del diario.
+
+macos.dashboardlock.disable = disattiva il blocco del pannello su questo mac
+
+macos.dashboardlock.enable = attiva il blocco del pannello su questo mac
+
+macos.dashboardlock.heading = blocco del pannello
+
+macos.dashboardlock.locked = il pannello del tuo diario è bloccato
+
+macos.dashboardlock.note = attivo per la finestra del diario nell'app di solstone su questo mac. usa Touch ID, apple watch o la password del mac. le pagine aperte nel browser si bloccano solo se imposti anche un PIN del diario.
+
+macos.dashboardlock.password = sblocca con la password del mac
+
+macos.dashboardlock.paused = il blocco del pannello è attivo, ma questo mac non ha una password di login ora, quindi questa app non può bloccarlo. il PIN del diario lo fa, se l'hai impostato. imposta una password in Impostazioni di Sistema o disattiva il blocco qui.
+
+macos.dashboardlock.retry = sblocco non completato. riprova.
+
+macos.dashboardlock.settings = apri le impostazioni del dispositivo
+
+macos.dashboardlock.setup = imposta una password del mac in Impostazioni di Sistema per usare lo sblocco del dispositivo qui. puoi anche impostare un PIN del diario nelle impostazioni del tuo diario.
+
+macos.dashboardlock.touch = sblocca con Touch ID o la password del mac
+
+macos.dashboardlock.turnoff = disattiva il blocco del pannello
+
+macos.dashboardlock.unavailable = lo sblocco del dispositivo non è disponibile. riprova o apri Impostazioni di Sistema.
+
+macos.dashboardlock.unlock = sblocca il pannello del tuo diario
+
+macos.deck.discovery.eyebrow = trovato su questo mac
+
+macos.deck.discovery.obsidian.many.plural =
+    { $count ->
+         [one] 1 vault è pronto da aggiungere al tuo diario.
+         [many] { $count } di vault sono pronti da aggiungere al tuo diario.
+        *[other] { $count } vault sono pronti da aggiungere al tuo diario.
+        }
+
+macos.deck.discovery.obsidian.one = { $vault } è pronto da aggiungere al tuo diario.
+
+macos.deck.discovery.turnon = attiva
+
+macos.deck.quiet.a11y.collapse = nascondi le fonti in esecuzione in silenzio
+
+macos.deck.quiet.a11y.collapse.background = nascondi le fonti in secondo piano
+
+macos.deck.quiet.a11y.expand = mostra le fonti in esecuzione in silenzio
+
+macos.deck.quiet.a11y.expand.background = mostra le fonti in secondo piano
+
+macos.deck.quiet.heading =
+    { $count ->
+         [one] in esecuzione in silenzio (1)
+         [many] in esecuzione in silenzio ({ $count })
+        *[other] in esecuzione in silenzio ({ $count })
+        }
+
+macos.deck.quiet.heading.background =
+    { $count ->
+         [one] in secondo piano (1)
+         [many] in secondo piano ({ $count })
+        *[other] in secondo piano ({ $count })
+        }
+
+macos.desktopimportpage.applenotes.button = importa da Apple Notes
+
+macos.desktopimportpage.applenotes.checkagain = controlla di nuovo tutte le note
+
+macos.desktopimportpage.applenotes.degraded.plural =
+    { $count ->
+         [one] 1 nota è stata letta come testo semplice.
+         [many] { $count } di note sono state lette come testo semplice.
+        *[other] { $count } note sono state lette come testo semplice.
+        }
+
+macos.desktopimportpage.applenotes.empty = nessuna nota trovata in Apple Notes.
+
+macos.desktopimportpage.applenotes.heading = Apple Notes
+
+macos.desktopimportpage.applenotes.lockedskipped.plural =
+    { $count ->
+         [one] 1 nota bloccata è rimasta fuori.
+         [many] { $count } di note bloccate sono rimaste fuori.
+        *[other] { $count } note bloccate sono rimaste fuori.
+        }
+
+macos.desktopimportpage.applenotes.onlylocked = sono state trovate solo note bloccate in Apple Notes.
+
+macos.desktopimportpage.applenotes.opensettings = apri le impostazioni di Automazione
+
+macos.desktopimportpage.applenotes.packaging = preparazione delle note per il tuo diario in corso…
+
+macos.desktopimportpage.applenotes.permissiondenied = consenti all'app di solstone di leggere Apple Notes in Impostazioni di Sistema, poi riprova.
+
+macos.desktopimportpage.applenotes.preparefailed = non è stato possibile preparare l'importazione da Apple Notes. riprova.
+
+macos.desktopimportpage.applenotes.readfailed = non è stato possibile leggere Apple Notes. apri Apple Notes su questo mac e riprova.
+
+macos.desktopimportpage.applenotes.reading = lettura di Apple Notes in corso…
+
+macos.desktopimportpage.applenotes.readingcount = lettura di Apple Notes in corso ({ $done } di { $total })…
+
+macos.desktopimportpage.applenotes.subtitle = porta nel tuo diario le note e le immagini incorporate da Apple Notes su questo mac. le note bloccate, i PDF, i segni di spunta e le trascrizioni audio restano fuori.
+
+macos.desktopimportpage.applenotes.uptodate = nessuna modifica dall'ultima importazione.
+
+macos.desktopimportpage.journalreview.days.plural =
+    { $count ->
+         [one] 1 giorno
+         [many] { $count } di giorni
+        *[other] { $count } giorni
+        }
+
+macos.desktopimportpage.journalreview.detail = in attesa della tua revisione nel tuo diario.
+
+macos.desktopimportpage.journalreview.summary = { $days } · { $thoughts }
+
+macos.desktopimportpage.journalreview.thoughts.plural =
+    { $count ->
+         [one] 1 ragionamento
+         [many] { $count } di ragionamenti
+        *[other] { $count } ragionamenti
+        }
+
+macos.info.nsappleeventsusagedescription = l'app di solstone legge le tue note da Apple Notes su questo mac quando le importi, e tutto va nel tuo diario.
+
+macos.social.join.discard = scarta invito
+
+macos.social.join.feedback.needsupdate = controllato proprio ora. il tuo diario non può ancora aprire questo invito.
+
+macos.social.join.feedback.notready = controllato proprio ora. il tuo diario è ancora in fase di configurazione iniziale o ripristino.
+
+macos.social.join.feedback.unreachable = non è stato possibile controllare il tuo diario ora. l'invito è ancora salvato su questo dispositivo. riprova tra poco.
+
+macos.social.join.needsupdate.body = questo invito richiede una versione più recente del tuo diario che supporti la condivisione. l'invito resta salvato su questo dispositivo, così non dovrai fartelo inviare di nuovo. una volta aggiornato il tuo diario, riprova.
+
+macos.social.join.needsupdate.title = il tuo diario non può ancora aprire questo invito
+
+macos.social.join.notready.body = il tuo diario è ancora in fase di configurazione iniziale o ripristino. l'invito resta salvato su questo dispositivo, così non dovrai fartelo inviare di nuovo. termina nel tuo diario, poi riprova.
+
+macos.social.join.notready.title = il tuo diario non è ancora pronto
