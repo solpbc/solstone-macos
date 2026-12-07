@@ -1,4 +1,4 @@
-macos.about.apublicbenefitcorporationyourdatais = ఒక పబ్లిక్ బెనిఫిట్ కార్పొరేషన్. మీ డేటా ఎప్పుడూ అమ్మబడదు లేదా పంచబడదు, బైండింగ్ చట్టపరమైన ఒడంబడిక ద్వారా.
+macos.about.apublicbenefitcorporationyourdatais = పబ్లిక్ బెనిఫిట్ కార్పొరేషన్. మీ డేటా ఎప్పుడూ అమ్మబడదు, బైండింగ్ చట్టపరమైన ఒడంబడిక ద్వారా.
 
 macos.about.bysolpbc.mark = { $company } ద్వారా
 
@@ -2894,3 +2894,26 @@ macos.social.join.needsupdate.title = మీ జర్నల్ ఈ ఆహ్వ
 macos.social.join.notready.body = మీ జర్నల్ ఇంకా సెటప్ అవుతోంది లేదా రీస్టోర్ అవుతోంది. ఆహ్వానం ఈ పరికరంలోనే సేవ్ అయి ఉంటుంది, కాబట్టి దాన్ని మళ్ళీ పంపాల్సిన అవసరం లేదు. మీ జర్నల్‌లో పూర్తి చేసి, తర్వాత మళ్ళీ ప్రయత్నించండి.
 
 macos.social.join.notready.title = మీ జర్నల్ ఇంకా సిద్ధంగా లేదు
+
+
+macos.deck.tile.a11y.hint = ఈ టైల్‌ను తెరుస్తుంది
+
+macos.deck.tile.a11y.kind = టైల్
+
+macos.deck.tile.a11y.moved = { $count }లో { $position } స్థానానికి జరిపాం
+
+macos.deck.tile.menu.earlier = ముందుకు జరపండి
+
+macos.deck.tile.menu.later = తర్వాతికి జరపండి
+
+macos.deck.tile.menu.unpin = హోమ్ నుండి తీసివేయండి
+
+macos.deck.tile.offline = కనెక్ట్ అయాక తెరుస్తుంది
+
+macos.deck.tile.origin.agent = { $agent } చేసింది
+
+macos.deck.tile.origin.file = ఫైల్ నుండి చేర్చాం
+
+macos.deck.tile.origin.record = @{ $handle } నుండి
+
+macos.deck.tile.origin.record.nohandle = పబ్లిక్ టైల్
