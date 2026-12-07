@@ -59,7 +59,15 @@ extension SettingsView {
 
     private var deckColumn: some View {
         let layout = deriveHomeDeckLayout(tiles: appState.deckTiles)
-        let tiles = layout.visibleTiles
+        let tilesLit = appState.homeTilesLit
+        let cards = deriveHomeCards(
+            sources: layout.visibleTiles,
+            tiles: tilesLit ? appState.homeTileCards : [],
+            savedOrder: appState.homeCardOrder,
+            tilesLit: tilesLit
+        )
+        let order = cards.map(\.key)
+        let tilesOffline = appState.homeTilesOffline
         let columns = Array(repeating: GridItem(.flexible(), spacing: 12), count: shellLayout.deckColumns)
         let pane = homePane ?? .status
         let paused = appState.pauseManager.isPaused
@@ -81,27 +89,8 @@ extension SettingsView {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 12) {
-                        ForEach(tiles, id: \.source) { tile in
-                            DeckTileView(
-                                tile: tile,
-                                peers: peersForTile(tile),
-                                selected: shellLayout != .phone && pane == .source(tile.source),
-                                compact: shellLayout == .narrow,
-                                keyboardFocused: tileFocusFromKeyboard && focusedTile == .source(tile.source),
-                                onOpen: { openPane(.source(tile.source)) },
-                                onSwitch: { on in switchSource(tile.source, on: on) }
-                            )
-                            .focusable()
-                            .focusEffectDisabled()
-                            .focused($focusedTile, equals: .source(tile.source))
-                            .onKeyPress(.space) {
-                                if let on = tile.switchOn { switchSource(tile.source, on: !on) }
-                                return .handled
-                            }
-                            .onKeyPress(.return) {
-                                openPane(.source(tile.source))
-                                return .handled
-                            }
+                        ForEach(cards, id: \.key) { card in
+                            homeCard(card, order: order, arranging: tilesLit, offline: tilesOffline, pane: pane)
                         }
                         ImportTile(
                             snapshot: appState.importSource?.snapshot ?? ImportSnapshot(),
@@ -145,7 +134,7 @@ extension SettingsView {
                     .padding(4)
                     .onMoveCommand { direction in
                         tileFocusFromKeyboard = true
-                        moveTileFocus(direction, tiles: tiles)
+                        moveTileFocus(direction, order: order)
                     }
                     // A click focuses a tile too; only focus that arrived by key draws the ring.
                     .onChange(of: focusedTile) { _, _ in
@@ -174,6 +163,8 @@ extension SettingsView {
                 }
             }
             .scrollContentBackground(.hidden)
+            .onAppear { appState.tilePins?.setHomeVisible(true) }
+            .onDisappear { appState.tilePins?.setHomeVisible(false) }
             HStack {
                 Spacer()
                 DeckJournalPill(appState: appState) { navigate(.service) }
@@ -204,8 +195,93 @@ extension SettingsView {
         appState.setDeckSource(source, on: on)
     }
 
-    private func moveTileFocus(_ direction: MoveCommandDirection, tiles: [DeckTile]) {
-        let order: [DeckTileFocus] = tiles.map { .source($0.source) } + [.importTile, .addMore]
+    // MARK: - the cards
+
+    /// One movable card: a source, or a pinned tile. Arranging exists only while tiles are lit, so
+    /// with tiles dark the deck is exactly what it was.
+    @ViewBuilder
+    private func homeCard(_ card: HomeCard, order: [HomeCardKey], arranging: Bool, offline: Bool, pane: HomePane) -> some View {
+        let key = card.key
+        let arrange = arranging ? homeCardArrange(key, order: order) : nil
+        switch card {
+        case .source(let tile):
+            DeckTileView(
+                tile: tile,
+                peers: peersForTile(tile),
+                selected: shellLayout != .phone && pane == .source(tile.source),
+                compact: shellLayout == .narrow,
+                keyboardFocused: tileFocusFromKeyboard && focusedTile == .source(tile.source),
+                arrange: arrange,
+                onOpen: { openPane(.source(tile.source)) },
+                onSwitch: { on in switchSource(tile.source, on: on) }
+            )
+            .modifier(HomeCardChrome(keyboardFocused: false, dropTargeted: homeDropTarget == key))
+            .contextMenu { HomeCardMenu(arrange: arrange) }
+            .modifier(HomeCardDragAndDrop(enabled: arranging, key: key, order: order, target: $homeDropTarget, onDrop: moveHomeCard))
+            .focusable()
+            .focusEffectDisabled()
+            .focused($focusedTile, equals: .source(tile.source))
+            .onKeyPress(.space) {
+                if let on = tile.switchOn { switchSource(tile.source, on: !on) }
+                return .handled
+            }
+            .onKeyPress(.return) {
+                openPane(.source(tile.source))
+                return .handled
+            }
+        case .tile(let tile):
+            HomeTileCardView(
+                card: tile,
+                offline: offline,
+                compact: shellLayout == .narrow,
+                keyboardFocused: tileFocusFromKeyboard && focusedTile == .tile(tile.tileID),
+                dropTargeted: homeDropTarget == key,
+                arrange: arrange,
+                onOpen: { openTile(tile) }
+            )
+            .modifier(HomeCardDragAndDrop(enabled: arranging, key: key, order: order, target: $homeDropTarget, onDrop: moveHomeCard))
+            .focusable()
+            .focusEffectDisabled()
+            .focused($focusedTile, equals: .tile(tile.tileID))
+            .onKeyPress(.return) {
+                openTile(tile)
+                return .handled
+            }
+            .onKeyPress(.space) {
+                openTile(tile)
+                return .handled
+            }
+        }
+    }
+
+    private func homeCardArrange(_ key: HomeCardKey, order: [HomeCardKey]) -> HomeCardArrange {
+        let index = order.firstIndex(of: key) ?? 0
+        var remove: (() -> Void)?
+        if case .tile(let id) = key {
+            remove = { Task { _ = await appState.tilePins?.unpin(tileId: id) } }
+        }
+        return HomeCardArrange(
+            canMoveEarlier: index > 0,
+            canMoveLater: index < order.count - 1,
+            moveEarlier: { moveHomeCard(key, to: movingHomeCard(key, by: -1, in: order)) },
+            moveLater: { moveHomeCard(key, to: movingHomeCard(key, by: 1, in: order)) },
+            remove: remove
+        )
+    }
+
+    private func moveHomeCard(_ key: HomeCardKey, to next: [HomeCardKey]?) {
+        guard let next, let position = next.firstIndex(of: key) else { return }
+        appState.saveHomeCardOrder(next)
+        announceHomeCardMove(position: position + 1, count: next.count)
+    }
+
+    /// The card's one action. The tile view shows whatever comes of it, so the result is ignored.
+    private func openTile(_ tile: HomeTileCard) {
+        Task { _ = await WebTileOpener.shared.open(tileId: tile.tileID, manifestCid: tile.manifestCID, title: tile.title) }
+    }
+
+    private func moveTileFocus(_ direction: MoveCommandDirection, order cards: [HomeCardKey]) {
+        let order: [DeckTileFocus] = cards.map(DeckTileFocus.init) + [.importTile, .addMore]
         let mapped: DeckFocusDirection
         switch direction {
         case .left: mapped = .left

@@ -61,6 +61,11 @@ public final class AppState {
     var activitySource: DesktopActivitySource?
     var sharedSources: SharedSources?
     var discoveryCatalog: JournalDiscoveryCatalogStore?
+    /// The tiles client: tiles on or off, the pinned list, and unpinning. The tile view reads it too.
+    var tilePins: TilePins?
+    /// This Mac's order for the cards on `home`, for the current pairing.
+    private(set) var homeCardOrder: [String] = []
+    @ObservationIgnored private var homeCardOrderScope: String?
     private static let obsidianLocalDiscoveryDismissedKey = "solstone.discovery.obsidianDismissed"
     @ObservationIgnored private var discoveryDefaults: UserDefaults?
     var obsidianLocalDiscoveryDismissed = false
@@ -91,6 +96,10 @@ public final class AppState {
     var snapshotSourceTotals: SourceTotals.View?
     /// The status pane's journal facts as label and value, for renders with no journal behind them.
     var snapshotJournalFacts: [[String]]?
+    /// Pinned tiles for renders: the list, each icon's bytes by tile id, and whether the journal is reachable.
+    var snapshotTilePins: [TilePinItem]?
+    var snapshotTileIcons: [String: Data] = [:]
+    var snapshotTilesOffline = false
 #endif
     public let audioDeviceMonitor: AudioDeviceMonitor
     public var captureManager: CaptureManager { capture.captureManager }
@@ -2386,6 +2395,7 @@ public final class AppState {
         guard !isAdoptingSameMachineHomeAutomatically else { return }
         sharedSources?.wipe()
         discoveryCatalog?.wipe()
+        tilePins?.wipe()
         await obsidianSource?.restartFirstSetup()
         await screenshotSource?.restartFirstSetup()
         await folderSource?.restartFirstSetup()
@@ -2394,6 +2404,7 @@ public final class AppState {
     internal func clearJournalMarkConfirmation() {
         sharedSources?.wipe()
         discoveryCatalog?.wipe()
+        tilePins?.wipe()
         // A cleared answer also ends any mark attempt for the old credential, so a
         // later pairing never compares its answer against a stale revision.
         pendingMarkCredentialRevision = nil
@@ -2814,6 +2825,16 @@ public final class AppState {
             shared.currentRoute = { [weak self] in self?.sharedSourceRoute }
             sharedSources = shared
             discoveryCatalog = JournalDiscoveryCatalogStore(transport: client)
+            let tiles = TilePins(
+                transport: client,
+                statusRead: { [weak shared] route in
+                    guard let shared else { throw CancellationError() }
+                    return try await shared.readStatus(for: route)
+                },
+                directory: TilePins.defaultDirectory()
+            )
+            shared.onStatus = { [weak tiles] route, status in tiles?.ingest(status, route: route) }
+            tilePins = tiles
             folderSourceClient = UploadClient { url in try await shared.folderCapabilities(serverURL: url) }
         }
         self.discoveryDefaults = .standard
@@ -3330,12 +3351,17 @@ public final class AppState {
         if input.wipe {
             sharedSources.wipe()
             discoveryCatalog?.wipe()
+            tilePins?.wipe()
         }
         if input.revoked, let identity = input.revision {
             sharedSources.revoke(identity: identity)
             discoveryCatalog?.revoke(identity: identity)
+            // The pairing itself was revoked. A refused tiles request never gets here.
+            tilePins?.wipe()
         }
         sharedSources.update(identity: input.revision, route: input.route, sources: input.sources)
+        tilePins?.update(identity: input.revision, route: input.route)
+        loadHomeCardOrder(scope: input.revision)
         if let discoveryCatalog {
             let hasJournal = deckHasJournal
             let admitted = admittedSharedSourceIdentity
@@ -3455,6 +3481,51 @@ public final class AppState {
     func bindDiscoveryDefaultsForTesting(_ defaults: UserDefaults) {
         discoveryDefaults = defaults
         obsidianLocalDiscoveryDismissed = defaults.bool(forKey: Self.obsidianLocalDiscoveryDismissedKey)
+    }
+
+    // MARK: - tiles on home
+
+    private static let homeCardOrderKeyPrefix = "solstone.home.cardOrder."
+
+    /// One saved order per pairing on this Mac, beside the app's other local preferences.
+    private func loadHomeCardOrder(scope: String?) {
+        let scope = scope ?? "unpaired"
+        guard scope != homeCardOrderScope else { return }
+        homeCardOrderScope = scope
+        homeCardOrder = discoveryDefaults?.stringArray(forKey: Self.homeCardOrderKeyPrefix + scope) ?? []
+    }
+
+    func saveHomeCardOrder(_ order: [HomeCardKey]) {
+        let keys = order.map(\.storageKey)
+        homeCardOrder = keys
+        let scope = homeCardOrderScope ?? "unpaired"
+        discoveryDefaults?.set(keys, forKey: Self.homeCardOrderKeyPrefix + scope)
+    }
+
+    /// The pinned tiles `home` draws, already reduced to what a card shows.
+    var homeTileCards: [HomeTileCard] {
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        if let snapshotTilePins {
+            return snapshotTilePins.filter(\.isWellFormed).map { deriveHomeTileCard($0, iconData: snapshotTileIcons[$0.tile_id]) }
+        }
+#endif
+        guard let tilePins else { return [] }
+        return tilePins.pins.map { deriveHomeTileCard($0, iconData: tilePins.iconData(for: $0)) }
+    }
+
+    /// Whether this pairing has tiles. Dark, `home` stays exactly as it was: no cards and no arranging.
+    var homeTilesLit: Bool {
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        if snapshotTilePins != nil { return true }
+#endif
+        return tilePins?.tilesLit ?? false
+    }
+
+    var homeTilesOffline: Bool {
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        if snapshotTilePins != nil { return snapshotTilesOffline }
+#endif
+        return tilePins?.isOffline ?? false
     }
 
     internal func startTunnelLifecycleOwner() {

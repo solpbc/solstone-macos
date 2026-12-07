@@ -555,8 +555,16 @@ func mergeStagedReviews(
 
 enum DeckTileFocus: Hashable, Sendable {
     case source(DeckSource)
+    case tile(String)
     case importTile
     case addMore
+
+    init(_ key: HomeCardKey) {
+        switch key {
+        case .source(let source): self = .source(source)
+        case .tile(let id): self = .tile(id)
+        }
+    }
 }
 
 enum DeckFocusDirection: Equatable, Sendable {

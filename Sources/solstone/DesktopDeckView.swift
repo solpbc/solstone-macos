@@ -31,6 +31,8 @@ struct DeckTileView: View {
     var compact = false
     /// Drawn only when focus came from the keyboard, at the card's own radius.
     var keyboardFocused = false
+    /// The moves this card offers as accessibility actions, while tiles are lit.
+    var arrange: HomeCardArrange?
     let onOpen: () -> Void
     let onSwitch: (Bool) -> Void
     @Environment(\.colorScheme) private var scheme
@@ -91,6 +93,7 @@ struct DeckTileView: View {
             .accessibilityLabel(tile.source.label)
             .accessibilityValue(peers.first.map { MacStrings.macos_shared_sa12(peers.count) + ". " + $0.summary(at: now) } ?? tile.accessibilityValue)
             .accessibilityIdentifier(AXID.Deck.tile(tile.source))
+            .modifier(HomeCardArrangeActions(arrange: arrange))
             .overlay(alignment: .topLeading) {
                 AXStateCompanion(id: AXID.Deck.tileState(tile.source), value: tile.state.axToken)
             }

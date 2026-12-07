@@ -328,6 +328,82 @@ struct DesktopShellSnapshotTests {
         try sampleDiscoveryCatalog()
     }
 
+    // MARK: pinned tiles
+
+    /// A made-up icon, drawn here: an orange square with a pale ring.
+    private static func sampleTileIcon() -> Data {
+        let side = 96
+        let context = CGContext(
+            data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: 0,
+            space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        )!
+        context.setFillColor(CGColor(srgbRed: 0.91, green: 0.57, blue: 0.23, alpha: 1))
+        context.fill(CGRect(x: 0, y: 0, width: side, height: side))
+        context.setStrokeColor(CGColor(srgbRed: 1, green: 0.95, blue: 0.85, alpha: 1))
+        context.setLineWidth(8)
+        context.strokeEllipse(in: CGRect(x: 22, y: 22, width: 52, height: 52))
+        let rep = NSBitmapImageRep(cgImage: context.makeImage()!)
+        return rep.representation(using: .png, properties: [:])!
+    }
+
+    /// Three invented pins, one of each origin: an icon, a letter on its own colours, a neutral letter.
+    static let samplePins: [TilePinItem] = [
+        TilePinItem(tile_id: "tl_0123456789abcdef01234567", manifest_cid: "bafyreiaaaa", name: "who i talked with this month",
+                    icons: [TileIconRef(cid: "bafkreiicon", content_type: "image/png", sizes: "96x96", purpose: nil)],
+                    origin: .agent(label: "Claude"), pinned_at_ms: 1),
+        TilePinItem(tile_id: "tl_89abcdef0123456789abcdef", manifest_cid: "bafyreibbbb", name: "sleep and walking rhythm",
+                    theme_color: "#F2C14E", background_color: "#1F3A5F", origin: .ownerFile, pinned_at_ms: 2),
+        TilePinItem(tile_id: "tl_fedcba9876543210fedcba98", manifest_cid: "bafyreicccc", name: "minesweeper",
+                    origin: .record(handle: "alice.example.com"), pinned_at_ms: 3),
+    ]
+
+    private func tilesState(offline: Bool = false, order: [HomeCardKey]? = nil) -> AppState {
+        let app = state(offline ? .offline : .good)
+        app.snapshotTilePins = Self.samplePins
+        app.snapshotTileIcons = [Self.samplePins[0].tile_id: Self.sampleTileIcon()]
+        app.snapshotTilesOffline = offline
+        if let order { app.saveHomeCardOrder(order) }
+        return app
+    }
+
+    @Test(arguments: [
+        ("full", CGFloat(1240), false),
+        ("full-1160", CGFloat(1160), false),
+        ("narrow", CGFloat(900), false),
+        ("phone", CGFloat(420), false),
+        ("offline-full", CGFloat(1240), true),
+        ("offline-narrow", CGFloat(900), true),
+    ])
+    func homePinnedTiles(_ name: String, _ width: CGFloat, _ offline: Bool) throws {
+        let app = tilesState(offline: offline)
+        for dark in [false, true] {
+            let view = SettingsView(appState: app, updateController: updateController(), selectedTab: .home, initialStorageUsedMB: 42)
+            try render(view, size: CGSize(width: width, height: 760), to: "tiles-\(name)", dark: dark)
+        }
+    }
+
+    /// The owner moved a tile to the front and a source after it: this Mac's order, not the default.
+    @Test func homePinnedTilesArranged() throws {
+        let pins = Self.samplePins.map { HomeCardKey.tile($0.tile_id) }
+        let app = tilesState(order: [pins[1], .source(.screen), pins[0]])
+        for dark in [false, true] {
+            let view = SettingsView(appState: app, updateController: updateController(), selectedTab: .home, initialStorageUsedMB: 42)
+            try render(view, size: CGSize(width: 1240, height: 760), to: "tiles-arranged", dark: dark)
+        }
+    }
+
+    /// A journal without tiles: the same home as before this change.
+    @Test func homeWithTilesDark() throws {
+        let app = state(.good)
+        app.saveHomeCardOrder([.tile(Self.samplePins[0].tile_id), .source(.screen)])
+        #expect(!app.homeTilesLit)
+        #expect(app.homeTileCards.isEmpty)
+        for dark in [false, true] {
+            let view = SettingsView(appState: app, updateController: updateController(), selectedTab: .home, initialStorageUsedMB: 42)
+            try render(view, size: CGSize(width: 1240, height: 760), to: "tiles-dark-journal", dark: dark)
+        }
+    }
+
     @Test func homeQuietFoldAndFaultPromotion() throws {
         // 5+ active sources on BOTH default builds and browser-preview builds (screenshots as 5th non-browser source)
         let app = state(.good)

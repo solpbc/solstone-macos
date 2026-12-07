@@ -200,6 +200,8 @@ struct SettingsView: View {
     @State var quietFoldExpanded = false
     @State var addMoreSearchQuery = ""
     @FocusState var focusedTile: DeckTileFocus?
+    /// The card a dragged card is over, drawn with the dashed slot where it will land.
+    @State var homeDropTarget: HomeCardKey?
     @Environment(\.dismiss) private var dismiss
 
     @State var storageUsedMB: Int?
@@ -423,6 +425,7 @@ struct SettingsView: View {
                SolstoneSceneID.settings.matches(windowIdentifier: window.identifier?.rawValue) {
                 appState.sharedSources?.opened(detail: false)
                 appState.refreshDiscoveryCatalog(force: false)
+                appState.tilePins?.refresh()
                 Task { await appState.obsidianSource?.refreshFoundVaultsAsync() }
             }
         }
