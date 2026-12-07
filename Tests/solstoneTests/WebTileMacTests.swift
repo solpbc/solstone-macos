@@ -50,9 +50,9 @@ struct WebTileMacTests {
         host.tilesAvailable = { true }
         let lit = try #require(host.userScript(for: base)).source
         #expect(lit.contains(#"["tile.open"])"#))
-        #expect(lit.contains("sol-dashboard-locked"))
-        // A cover while the page is hidden or being left isn't a lock, and isn't forwarded.
-        #expect(lit.contains("if (leaving || document.hidden) return;"))
+        // Only the journal's real-lock event closes a tile; its every-cover event doesn't.
+        #expect(lit.contains("'sol-dashboard-lock-engaged'"))
+        #expect(!lit.contains("sol-dashboard-locked"))
     }
 
     @Test func tileOpenAnswersWithItsResult() async throws {

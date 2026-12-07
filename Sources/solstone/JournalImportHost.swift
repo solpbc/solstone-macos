@@ -640,13 +640,9 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
           return reply;
         }
       })});
-      // The dashboard covers itself whenever its page is hidden or left, which isn't a lock: only
-      // a cover while the page is showing (its PIN timer, or the lock button) closes a tile.
-      let leaving = false;
-      window.addEventListener('pagehide', () => { leaving = true; }, true);
-      window.addEventListener('pageshow', () => { leaving = false; }, true);
-      window.addEventListener('sol-dashboard-locked', () => {
-        if (leaving || document.hidden) return;
+      // Only a real lock closes a tile: lock now, the device deadline, or another tab's lock.
+      // The page covering itself when it's hidden, left or offline isn't one, and doesn't fire this.
+      window.addEventListener('sol-dashboard-lock-engaged', () => {
         post({type: 'tile.covered'}).catch(() => {});
       });
       window.addEventListener(contract.drop, event => {
