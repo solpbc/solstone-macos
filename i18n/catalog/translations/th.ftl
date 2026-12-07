@@ -48,7 +48,7 @@ macos.addmore.journal.fallback = จัดการอีเมลและก�
 
 macos.addmore.journal.loading = กำลังโหลดแหล่งข้อมูลใน journal…
 
-macos.addmore.journal.notready = เชื่อมต่อ mac เครื่องนี้ให้เสร็จใต้เมนู journal ของคุณเพื่อเพิ่มการซิงก์ของ journal
+macos.addmore.journal.notready = เชื่อมต่อ mac เครื่องนี้ให้เสร็จในส่วน journal ของคุณเพื่อเพิ่มการซิงก์ของ journal
 
 macos.addmore.journal.opensources = เปิดแหล่งข้อมูลใน journal ของคุณ
 
@@ -782,13 +782,13 @@ macos.dashboardlock.heading = การล็อกแดชบอร์ด
 
 macos.dashboardlock.locked = แดชบอร์ด journal ของคุณล็อกอยู่
 
-macos.dashboardlock.note = เปิดใช้สำหรับหน้าต่าง journal ในแอป solstone บน mac เครื่องนี้ ใช้ Touch ID apple watch หรือรหัสผ่าน mac ของคุณ หน้าที่เปิดในเบราว์เซอร์จะล็อกก็ต่อเมื่อคุณตั้ง PIN ของ journal ไว้ด้วย
+macos.dashboardlock.note = เปิดใช้สำหรับหน้าต่าง journal ในแอป solstone บน mac เครื่องนี้ ใช้ Touch ID, apple watch หรือรหัสผ่าน mac ของคุณ หน้าที่เปิดในเบราว์เซอร์จะล็อกก็ต่อเมื่อคุณตั้ง PIN ของ journal ไว้ด้วย
 
 macos.dashboardlock.password = ปลดล็อกด้วยรหัสผ่าน mac
 
 macos.dashboardlock.paused = การล็อกแดชบอร์ดเปิดอยู่ แต่ตอนนี้ mac เครื่องนี้ยังไม่ได้ตั้งรหัสผ่านเข้าสู่ระบบ แอปนี้จึงล็อกแดชบอร์ดไม่ได้ ส่วน PIN ของ journal ยังล็อกอยู่ หากคุณตั้งไว้ ตั้งรหัสผ่านในการตั้งค่าระบบ หรือปิดการล็อกแดชบอร์ดที่นี่
 
-macos.dashboardlock.retry = การปลดล็อกยังไม่เสร็จ ลองอีกครั้ง
+macos.dashboardlock.retry = การปลดล็อกไม่เสร็จ ลองอีกครั้ง
 
 macos.dashboardlock.settings = เปิดการตั้งค่าอุปกรณ์
 
@@ -798,7 +798,7 @@ macos.dashboardlock.touch = ปลดล็อกด้วย Touch ID หรื
 
 macos.dashboardlock.turnoff = ปิดการล็อกแดชบอร์ด
 
-macos.dashboardlock.unavailable = การปลดล็อกอุปกรณ์ไม่พร้อมใช้งาน ลองอีกครั้งหรือเปิดการตั้งค่าระบบ
+macos.dashboardlock.unavailable = การปลดล็อกอุปกรณ์ใช้งานไม่ได้ ลองอีกครั้งหรือเปิดการตั้งค่าระบบ
 
 macos.dashboardlock.unlock = ปลดล็อกแดชบอร์ด journal ของคุณ
 
@@ -1052,7 +1052,7 @@ macos.desktopimportpage.applenotes.heading = Apple Notes
 
 macos.desktopimportpage.applenotes.lockedskipped.plural = {
     $count ->
-   *[other] ข้ามโน้ตที่ล็อกอยู่ { $count } รายการ
+   *[other] เว้นโน้ตที่ล็อกอยู่ { $count } รายการ
 }
 
 macos.desktopimportpage.applenotes.onlylocked = พบเฉพาะโน้ตที่ล็อกอยู่ใน Apple Notes
