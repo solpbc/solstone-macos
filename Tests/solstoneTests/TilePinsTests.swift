@@ -2,6 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 import CoreGraphics
+import CryptoKit
 import Foundation
 import ImageIO
 import MacTestSupport
@@ -51,6 +52,25 @@ private func pngBytes(side: Int) throws -> Data {
     CGImageDestinationAddImage(destination, image, nil)
     #expect(CGImageDestinationFinalize(destination))
     return out as Data
+}
+
+/// `b` + lowercase base32 of `01 55 12 20` and the SHA-256 of `data`: the CID the journal serves it by.
+private func rawCID(_ data: Data) -> String {
+    let alphabet = Array("abcdefghijklmnopqrstuvwxyz234567")
+    var out = "b"
+    var buffer = 0
+    var bits = 0
+    for byte in Data([0x01, 0x55, 0x12, 0x20]) + Data(SHA256.hash(data: data)) {
+        buffer = (buffer << 8) | Int(byte)
+        bits += 8
+        while bits >= 5 {
+            bits -= 5
+            out.append(alphabet[(buffer >> bits) & 31])
+        }
+        buffer &= (1 << bits) - 1
+    }
+    if bits > 0 { out.append(alphabet[(buffer << (5 - bits)) & 31]) }
+    return out
 }
 
 @MainActor
@@ -392,10 +412,63 @@ struct TilePinsTests {
         #expect(rig.store.pins.map(\.tile_id) == [tileA])
     }
 
+    /// One (bytes, CID) pair computed outside every app (Python `hashlib` and `base64.b32encode`).
+    @Test func iconCIDCheckReadsAnIndependentVector() {
+        let bytes = Data("solstone tile icon cid vector 1".utf8)
+        let raw = "bafkreiamwkjl4g2rn2cjsj7jc7ibor3fld6soilu2dr6su2xdgileu5mva"
+        let dagCBOR = "bafyreiamwkjl4g2rn2cjsj7jc7ibor3fld6soilu2dr6su2xdgileu5mva"
+        #expect(tileIconMatchesCID(raw, bytes))
+        #expect(rawCID(bytes) == raw)
+        var changed = bytes
+        changed[0] ^= 1
+        #expect(!tileIconMatchesCID(raw, changed))
+        #expect(!tileIconMatchesCID(dagCBOR, bytes))
+        #expect(!tileIconMatchesCID(String(raw.dropLast(4)), bytes))
+        #expect(!tileIconMatchesCID("bafkrei!!", bytes))
+    }
+
+    @Test func anIconWhoseBytesAreNotItsCIDIsNeitherKeptNorStored() async throws {
+        let rig = TilesRig()
+        defer { rig.clean() }
+        let iconCID = rawCID(try pngBytes(side: 96))
+        // Another drawable PNG, served under the first one's CID.
+        rig.journal.blobs[iconCID] = try pngBytes(side: 97)
+        let icon = TileIconRef(cid: iconCID, content_type: "image/png", sizes: "96x96", purpose: nil)
+        rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [
+            item(tileA, name: "talks", at: 1, icons: [icon]),
+        ])
+        await rig.connect()
+        #expect(rig.journal.blobReads == [iconCID])
+        #expect(rig.store.iconData(for: rig.store.pins[0]) == nil)
+        let file = rig.directory.appendingPathComponent("icons").appendingPathComponent(iconCID)
+        #expect(!FileManager.default.fileExists(atPath: file.path))
+    }
+
+    @Test func aStoredIconWhoseBytesAreNotItsCIDIsNotRestored() async throws {
+        let rig = TilesRig()
+        defer { rig.clean() }
+        let png = try pngBytes(side: 96)
+        let iconCID = rawCID(png)
+        rig.journal.blobs[iconCID] = png
+        let icon = TileIconRef(cid: iconCID, content_type: "image/png", sizes: "96x96", purpose: nil)
+        rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [
+            item(tileA, name: "talks", at: 1, icons: [icon]),
+        ])
+        await rig.connect()
+        let file = rig.directory.appendingPathComponent("icons").appendingPathComponent(iconCID)
+        try pngBytes(side: 97).write(to: file)
+
+        let relaunched = rig.makeStore()
+        relaunched.update(identity: rig.route?.identity, route: nil)
+        #expect(relaunched.pins.map(\.tile_id) == [tileA])
+        #expect(relaunched.iconData(for: relaunched.pins[0]) == nil)
+    }
+
     @Test func offlineRelaunchKeepsTheCardsAndTheirIcons() async throws {
         let rig = TilesRig()
         defer { rig.clean() }
         let png = try pngBytes(side: 96)
+        let iconCID = rawCID(png)
         rig.journal.blobs[iconCID] = png
         let icon = TileIconRef(cid: iconCID, content_type: "image/png", sizes: "96x96", purpose: nil)
         rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [

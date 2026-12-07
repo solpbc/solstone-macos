@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+import CryptoKit
 import Foundation
 import ImageIO
 import Observation
@@ -214,6 +215,39 @@ func chooseTileIcon(_ icons: [TileIconRef], chipPoints: Int = TileIconRules.chip
     let unsized = usable.filter { size($0) == nil }
     if let first = unsized.first { return first }
     return usable.sorted { (size($0) ?? 0) > (size($1) ?? 0) }.first
+}
+
+/// The SHA-256 digest a raw-codec CIDv1 names (`b` + lowercase base32 of `01 55 12 20` and 32 digest
+/// bytes), or nil when `cid` isn't one.
+func rawTileCIDDigest(_ cid: String) -> Data? {
+    guard cid.first == "b" else { return nil }
+    var out = Data()
+    var buffer: UInt64 = 0
+    var bits = 0
+    for byte in cid.utf8.dropFirst() {
+        let value: UInt64
+        switch byte {
+        case UInt8(ascii: "a")...UInt8(ascii: "z"): value = UInt64(byte - UInt8(ascii: "a"))
+        case UInt8(ascii: "2")...UInt8(ascii: "7"): value = UInt64(byte - UInt8(ascii: "2") + 26)
+        default: return nil
+        }
+        buffer = (buffer << 5) | value
+        bits += 5
+        if bits >= 8 {
+            bits -= 8
+            out.append(UInt8((buffer >> UInt64(bits)) & 0xFF))
+            buffer &= (1 << UInt64(bits)) - 1
+        }
+    }
+    let prefix = Data([0x01, 0x55, 0x12, 0x20])
+    guard out.count == prefix.count + 32, out.prefix(prefix.count) == prefix else { return nil }
+    return out.suffix(32)
+}
+
+/// True when `data` is the blob `cid` names. An icon that fails this is neither stored nor drawn.
+func tileIconMatchesCID(_ cid: String, _ data: Data) -> Bool {
+    guard let digest = rawTileCIDDigest(cid) else { return false }
+    return Data(SHA256.hash(data: data)) == digest
 }
 
 /// True when the platform's decoder reads these bytes as one PNG, JPEG or WebP image within the caps.
@@ -562,10 +596,11 @@ final class TilePins {
                 do {
                     let data = try await transport.tileBlob(serverURL: target.base, cid: cid, maxBytes: TileIconRules.maxBytes)
                     guard target == route else { break }
-                    if tileIconIsDrawable(data) {
+                    if tileIconIsDrawable(data), tileIconMatchesCID(cid, data) {
                         icons[cid] = data
                         persistIcon(cid, data)
                     } else {
+                        Logger.upload.debug("A tile icon was refused: \(cid, privacy: .public)")
                         failedIcons.insert(cid)
                     }
                 } catch is CancellationError {
@@ -593,7 +628,8 @@ final class TilePins {
               let saved = try? JSONDecoder().decode(Stored.self, from: data) else { return }
         stored = saved
         for cid in Set(saved.items.compactMap({ chooseTileIcon($0.icons)?.cid })) {
-            if let url = iconFile(cid), let bytes = try? Data(contentsOf: url), tileIconIsDrawable(bytes) {
+            if let url = iconFile(cid), let bytes = try? Data(contentsOf: url), tileIconIsDrawable(bytes),
+               tileIconMatchesCID(cid, bytes) {
                 icons[cid] = bytes
             }
         }
