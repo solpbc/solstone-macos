@@ -2359,5 +2359,21 @@ solstone 应用收下你分享给它的内容，全部进入你的 journal。
 	<string>⁨%1$@⁩（上次已知）</string>
 	<key>m6d61636f732e76657273696f6e2e756e6b6e6f776e</key>
 	<string>未知</string>
+	<key>m6d61636f732e77656274696c652e6261722e6d6f7265</key>
+	<string>more options</string>
+	<key>m6d61636f732e77656274696c652e6261722e72656c6f6164</key>
+	<string>reload</string>
+	<key>m6d61636f732e77656274696c652e62757379</key>
+	<string>too many tiles are open on your journal. close one you're not using, or try again later.</string>
+	<key>m6d61636f732e77656274696c652e63616e746f70656e</key>
+	<string>this tile can't open right now. try again in a moment.</string>
+	<key>m6d61636f732e77656274696c652e636c6f736564</key>
+	<string>this tile closed. open it again from home if it's still there.</string>
+	<key>m6d61636f732e77656274696c652e6d656e752e6d616e616765</key>
+	<string>manage in tiles</string>
+	<key>m6d61636f732e77656274696c652e6d656e752e72656c6f6164</key>
+	<string>reload tile</string>
+	<key>m6d61636f732e77656274696c652e6f66666c696e65</key>
+	<string>your journal isn't reachable right now. reconnect to open this tile.</string>
 </dict>
 </plist>

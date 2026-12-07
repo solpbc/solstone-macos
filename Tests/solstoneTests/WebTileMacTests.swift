@@ -1,0 +1,143 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (c) 2026 sol pbc
+
+import Foundation
+import Testing
+@testable import solstone
+
+// The Mac's ways into a tile: the dashboard bridge, the link, and the lock that closes it.
+// Every fixture here is made up.
+
+private let tileA = "tl_0123456789abcdef01234567"
+
+@Suite("Web Tile on the Mac")
+@MainActor
+struct WebTileMacTests {
+    private let base = URL(string: "http://127.0.0.1:52123/")!
+    private let top = JournalImportSender(isMainFrame: true, scheme: "http", host: "127.0.0.1", port: 52123, isThisWebView: true)
+
+    private func host() throws -> JournalImportHost {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let data = try Data(contentsOf: root.appendingPathComponent("Sources/solstone/Resources/import-host-contract.json"))
+        let contract = try #require(JournalImportContract(data: data))
+        let tiles = try Data(contentsOf: root.appendingPathComponent("Sources/solstone/Resources/tile-host-contract.json"))
+        let base = self.base
+        let host = JournalImportHost(
+            contract: contract,
+            intake: { nil },
+            liveBaseURL: { base },
+            presentPicker: { _, _ in nil }
+        )
+        host.tileContract = try #require(JournalTileContract(data: tiles))
+        return host
+    }
+
+    private func json(_ object: [String: Any]) -> String {
+        String(data: try! JSONSerialization.data(withJSONObject: object), encoding: .utf8)!
+    }
+
+    private func decode(_ reply: String?) throws -> [String: Any] {
+        let text = try #require(reply)
+        return try #require(try JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any])
+    }
+
+    @Test func theDashboardHearsOfTileOpenOnlyWhileTheJournalHasTiles() throws {
+        let host = try host()
+        host.tilesAvailable = { false }
+        let dark = try #require(host.userScript(for: base)).source
+        #expect(dark.contains(", [])"))
+        #expect(!dark.contains(#"["tile.open"]"#))
+        host.tilesAvailable = { true }
+        let lit = try #require(host.userScript(for: base)).source
+        #expect(lit.contains(#"["tile.open"])"#))
+        #expect(lit.contains("sol-dashboard-locked"))
+        // A cover while the page is hidden or being left isn't a lock, and isn't forwarded.
+        #expect(lit.contains("if (leaving || document.hidden) return;"))
+    }
+
+    @Test func tileOpenAnswersWithItsResult() async throws {
+        let host = try host()
+        host.tilesAvailable = { true }
+        var asked: [String] = []
+        host.openTile = { tileId in
+            asked.append(tileId)
+            return .unavailable(reason: "busy")
+        }
+        let reply = try decode(await host.handle(body: json(["type": "tile.open", "id": "o-1", "tileId": tileA]), from: top))
+        #expect(reply["type"] as? String == "tile.result")
+        #expect(reply["id"] as? String == "o-1")
+        #expect(reply["status"] as? String == "unavailable")
+        #expect(reply["reason"] as? String == "busy")
+        #expect(asked == [tileA])
+
+        let malformed = try decode(await host.handle(body: json(["type": "tile.open", "id": "o-2", "tileId": "tl_../x"]), from: top))
+        #expect(malformed["type"] as? String == "unsupported")
+        #expect(asked == [tileA])
+
+        // A page that wasn't told `tile.open` exists can't use it.
+        host.tilesAvailable = { false }
+        let dark = try decode(await host.handle(body: json(["type": "tile.open", "id": "o-3", "tileId": tileA]), from: top))
+        #expect(dark["type"] as? String == "unsupported")
+        #expect(asked == [tileA])
+    }
+
+    @Test func theDashboardCoveringItselfClosesTheTile() async throws {
+        let host = try host()
+        var covered = 0
+        host.tileCovered = { covered += 1 }
+        _ = await host.handle(body: json(["type": "tile.covered"]), from: top)
+        #expect(covered == 1)
+    }
+
+    @Test func tileLinksParse() {
+        #expect(JournalLink("solstone://tile/\(tileA)") == .tile(tileA))
+        #expect(JournalLink("solstone://tile/\(tileA)?x=1") == .invalid)
+        #expect(JournalLink("solstone://tile/TL_0123") == .invalid)
+    }
+
+    @Test func everyLossOfAdmissionClosesTheTileButClosingTheJournalWindowDoesNot() async {
+        var supported = true
+        let lock = DashboardDeviceLock(enabled: true, save: { _ in }, capability: { (supported, false) }, verify: { _, _ in true })
+        var closes = 0
+        var journalClosed = 0
+        lock.closeTiles = { closes += 1 }
+        lock.journalClosed = { journalClosed += 1 }
+
+        lock.journalWindowOpened()
+        lock.setActive(true)
+        await lock.perform(.unlock)
+        lock.journalWindowClosed()
+        #expect(closes == 0)
+        #expect(journalClosed == 1)
+        #expect(!lock.journalWindowOpen)
+
+        lock.lock()
+        #expect(closes == 1)
+        lock.screenLocked()
+        #expect(closes == 2)
+        lock.changeJournal()
+        #expect(closes == 3)
+        supported = false
+        lock.refresh()
+        #expect(closes == 4)
+        supported = true
+        lock.refresh()
+        lock.setActive(true)
+        await lock.perform(.unlock)
+        lock.policy(pinEnabled: true, seconds: 0)
+        let before = closes
+        lock.setActive(false)
+        #expect(closes == before + 1, "leaving with an immediate timeout locks, and the tile goes")
+    }
+
+    @Test func theTileWindowTimesOutUnderTheJournalPinWhenItIsTheOnlyLock() {
+        let off = DashboardDeviceLock(enabled: false, save: { _ in }, capability: { (true, false) }, verify: { _, _ in true })
+        #expect(!WebTileWindowController.timed(off))
+        off.policy(pinEnabled: true, seconds: 120)
+        #expect(WebTileWindowController.timed(off))
+        #expect(off.interval == 120)
+        let device = DashboardDeviceLock(enabled: true, save: { _ in }, capability: { (true, false) }, verify: { _, _ in true })
+        device.refresh()
+        #expect(WebTileWindowController.timed(device))
+    }
+}

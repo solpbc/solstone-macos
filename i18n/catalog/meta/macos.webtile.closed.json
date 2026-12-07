@@ -1,0 +1,16 @@
+{
+  "description": "this tile closed. open it again from home if it's still there.",
+  "context": "Shown alone in a tile's window in place of the tile when it closed on its own: the journal no longer has this version of it (updated or removed), its content stopped, or a link or card asked for a tile the journal no longer has.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "e9a07de3066228057010c79cd5f2ccb709c2f6a86fa6e49b805c49eb61206082",
+  "risk": "routine",
+  "auto_merge": true
+}

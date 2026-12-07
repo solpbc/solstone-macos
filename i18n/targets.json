@@ -1343,7 +1343,15 @@
       "macos.uploadclient.uploadexceedsjournallimits",
       "macos.version.journalunknown",
       "macos.version.lastknown",
-      "macos.version.unknown"
+      "macos.version.unknown",
+      "macos.webtile.bar.more",
+      "macos.webtile.bar.reload",
+      "macos.webtile.busy",
+      "macos.webtile.cantopen",
+      "macos.webtile.closed",
+      "macos.webtile.menu.manage",
+      "macos.webtile.menu.reload",
+      "macos.webtile.offline"
     ],
     "SetupChrome": [
       "macos.accessibility.downloadaction",

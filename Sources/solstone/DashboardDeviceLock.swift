@@ -37,6 +37,17 @@ final class DashboardDeviceLock {
     static let focusReturnGrace: TimeInterval = 30
     @ObservationIgnored var publish: (() -> Void)?
     @ObservationIgnored var notifyScreenLock: (() -> Void)?
+    /// An open tile is part of the journal view: every loss of admission closes it. Closing the
+    /// journal window is the one exception; `journalClosed` hears about that instead.
+    @ObservationIgnored var closeTiles: (() -> Void)?
+    @ObservationIgnored var journalClosed: (() -> Void)?
+    /// Whether the journal window's lifecycle is running. While it isn't, an open tile window
+    /// drives focus, activity and expiry itself.
+    @ObservationIgnored private(set) var journalWindowOpen = false
+
+    func journalWindowOpened() {
+        journalWindowOpen = true
+    }
     private let save: (Bool) -> Void
     private let now: () -> Date
     private let capability: () -> (Bool, Bool)
@@ -202,7 +213,8 @@ final class DashboardDeviceLock {
         endRevealHold()
     }
 
-    private func clearAdmission(pinHandoff: Bool = false) {
+    private func clearAdmission(pinHandoff: Bool = false, closingTiles: Bool = true) {
+        if closingTiles { closeTiles?() }
         generation += 1
         endRevealHold()
         attempt?.invalidate()
@@ -228,9 +240,12 @@ final class DashboardDeviceLock {
     }
 
     func journalWindowClosed() {
+        journalWindowOpen = false
         active = false
         settingsOpenedFromJournal = false
-        lock()
+        clearAdmission(closingTiles: false)
+        journalClosed?()
+        publish?()
     }
 
     func appResignedActive() {
@@ -442,7 +457,10 @@ struct DashboardLockLifecycle: ViewModifier {
     }
 
     private func foreground() -> Bool {
-        guard NSApp.isActive, let window = findJournalWindow(in: NSApp.windows),
+        guard NSApp.isActive else { return false }
+        // The tile window is part of the journal view, whatever the journal window is doing.
+        if WebTileOpener.shared.isTileWindow(NSApp.keyWindow) { return true }
+        guard let window = findJournalWindow(in: NSApp.windows),
               window.isVisible, !window.isMiniaturized else { return false }
         return window.isKeyWindow || NSApp.keyWindow?.sheetParent === window
     }
@@ -466,9 +484,11 @@ struct DashboardLockLifecycle: ViewModifier {
     func body(content: Content) -> some View {
         content
             .onAppear {
+                lock.journalWindowOpened()
                 updateForeground()
                 inputMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .leftMouseDown, .rightMouseDown, .scrollWheel]) { event in
-                    if isJournalWindow(event.window) || isJournalWindow(event.window?.sheetParent) {
+                    if isJournalWindow(event.window) || isJournalWindow(event.window?.sheetParent)
+                        || WebTileOpener.shared.isTileWindow(event.window) {
                         lock.activity()
                     }
                     return event
@@ -509,7 +529,12 @@ struct DashboardLockLifecycle: ViewModifier {
                 guard let window = event.object as? NSWindow, isJournalWindow(window) else { return }
                 focusCoordinator.didResignKey(
                     hasAttachedSheet: window.attachedSheet != nil,
-                    immediateDeactivate: { lock.setActive(false) },
+                    // Focus moving to the tile window stays inside the journal view: decide once the
+                    // new key window is known.
+                    immediateDeactivate: {
+                        if WebTileOpener.shared.hasTileWindow { scheduleDeferred { updateForeground() } }
+                        else { lock.setActive(false) }
+                    },
                     schedule: scheduleDeferred,
                     onDefer: { updateForeground() }
                 )

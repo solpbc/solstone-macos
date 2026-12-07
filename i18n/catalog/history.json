@@ -23708,6 +23708,102 @@
       "arguments": [],
       "protected_slots": [],
       "selector": null
+    },
+    {
+      "id": "macos.webtile.bar.more",
+      "resource": "m6d61636f732e77656274696c652e6261722e6d6f7265",
+      "namespace": "macos.webtile.bar",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.webtile.bar.reload",
+      "resource": "m6d61636f732e77656274696c652e6261722e72656c6f6164",
+      "namespace": "macos.webtile.bar",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.webtile.busy",
+      "resource": "m6d61636f732e77656274696c652e62757379",
+      "namespace": "macos.webtile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.webtile.cantopen",
+      "resource": "m6d61636f732e77656274696c652e63616e746f70656e",
+      "namespace": "macos.webtile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.webtile.closed",
+      "resource": "m6d61636f732e77656274696c652e636c6f736564",
+      "namespace": "macos.webtile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.webtile.menu.manage",
+      "resource": "m6d61636f732e77656274696c652e6d656e752e6d616e616765",
+      "namespace": "macos.webtile.menu",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.webtile.menu.reload",
+      "resource": "m6d61636f732e77656274696c652e6d656e752e72656c6f6164",
+      "namespace": "macos.webtile.menu",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.webtile.offline",
+      "resource": "m6d61636f732e77656274696c652e6f66666c696e65",
+      "namespace": "macos.webtile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
     }
   ]
 }

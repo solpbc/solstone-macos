@@ -1,0 +1,16 @@
+{
+  "description": "this tile can't open right now. try again in a moment.",
+  "context": "Shown alone in a tile's window in place of the tile when it can't open or stopped: the journal didn't answer in time, or the tile's files didn't check out.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "a17445a811eaad0df41bb7f532cb9ae6d2631ee32a4eb11dc14dae0675614bba",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "more options",
+  "context": "Toolbar menu button in a tile's window. Opens a short menu: reload tile, manage in tiles, remove from home.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "c77b3faa848e65fc635aaf76491c2cad781ed327fe737db831bdc3a17d51bb74",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -94101,6 +94101,518 @@
           }
         }
       }
+    },
+    "m6d61636f732e77656274696c652e6261722e6d6f7265": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "more options"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "more options"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "more options"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "more options"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "more options"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "more options"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "more options"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "more options"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "more options"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "more options"
+          }
+        }
+      }
+    },
+    "m6d61636f732e77656274696c652e6261722e72656c6f6164": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reload"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reload"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reload"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reload"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reload"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reload"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reload"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reload"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reload"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reload"
+          }
+        }
+      }
+    },
+    "m6d61636f732e77656274696c652e62757379": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "too many tiles are open on your journal. close one you're not using, or try again later."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "too many tiles are open on your journal. close one you're not using, or try again later."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "too many tiles are open on your journal. close one you're not using, or try again later."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "too many tiles are open on your journal. close one you're not using, or try again later."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "too many tiles are open on your journal. close one you're not using, or try again later."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "too many tiles are open on your journal. close one you're not using, or try again later."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "too many tiles are open on your journal. close one you're not using, or try again later."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "too many tiles are open on your journal. close one you're not using, or try again later."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "too many tiles are open on your journal. close one you're not using, or try again later."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "too many tiles are open on your journal. close one you're not using, or try again later."
+          }
+        }
+      }
+    },
+    "m6d61636f732e77656274696c652e63616e746f70656e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this tile can't open right now. try again in a moment."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this tile can't open right now. try again in a moment."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this tile can't open right now. try again in a moment."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this tile can't open right now. try again in a moment."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this tile can't open right now. try again in a moment."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this tile can't open right now. try again in a moment."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this tile can't open right now. try again in a moment."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this tile can't open right now. try again in a moment."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this tile can't open right now. try again in a moment."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this tile can't open right now. try again in a moment."
+          }
+        }
+      }
+    },
+    "m6d61636f732e77656274696c652e636c6f736564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this tile closed. open it again from home if it's still there."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this tile closed. open it again from home if it's still there."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this tile closed. open it again from home if it's still there."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this tile closed. open it again from home if it's still there."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this tile closed. open it again from home if it's still there."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this tile closed. open it again from home if it's still there."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this tile closed. open it again from home if it's still there."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this tile closed. open it again from home if it's still there."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this tile closed. open it again from home if it's still there."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this tile closed. open it again from home if it's still there."
+          }
+        }
+      }
+    },
+    "m6d61636f732e77656274696c652e6d656e752e6d616e616765": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "manage in tiles"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "manage in tiles"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "manage in tiles"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "manage in tiles"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "manage in tiles"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "manage in tiles"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "manage in tiles"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "manage in tiles"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "manage in tiles"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "manage in tiles"
+          }
+        }
+      }
+    },
+    "m6d61636f732e77656274696c652e6d656e752e72656c6f6164": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reload tile"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reload tile"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reload tile"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reload tile"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reload tile"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reload tile"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reload tile"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reload tile"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reload tile"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reload tile"
+          }
+        }
+      }
+    },
+    "m6d61636f732e77656274696c652e6f66666c696e65": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't reachable right now. reconnect to open this tile."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't reachable right now. reconnect to open this tile."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't reachable right now. reconnect to open this tile."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't reachable right now. reconnect to open this tile."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't reachable right now. reconnect to open this tile."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't reachable right now. reconnect to open this tile."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't reachable right now. reconnect to open this tile."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't reachable right now. reconnect to open this tile."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't reachable right now. reconnect to open this tile."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't reachable right now. reconnect to open this tile."
+          }
+        }
+      }
     }
   }
 }

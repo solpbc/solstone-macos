@@ -1,0 +1,16 @@
+{
+  "description": "too many tiles are open on your journal. close one you're not using, or try again later.",
+  "context": "Shown alone in a tile's window in place of the tile when the journal already has as many tiles open as it allows, across all of the owner's devices. Open tiles close on their own after a short idle time.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "7600a58271ba7631a7e971e2c22e08496df8351ed66e73f4547e7ae2ba1dacc0",
+  "risk": "routine",
+  "auto_merge": true
+}

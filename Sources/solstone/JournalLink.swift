@@ -7,10 +7,17 @@ internal enum JournalLink: Equatable {
     case unrelated
     case invalid
     case destination(JournalWindowDestination)
+    /// `solstone://tile/<tl_…>`: open a tile the owner already added.
+    case tile(String)
 
     init(_ raw: String) {
         if let join = SocialJoinLink.classify(raw) {
             self = join
+            return
+        }
+        if let components = URLComponents(string: raw),
+           components.scheme?.lowercased() == "solstone", components.host?.lowercased() == "tile" {
+            self = WebTileLink.tileID(from: raw).map { .tile($0) } ?? .invalid
             return
         }
         let parts = raw.split(separator: "#", maxSplits: 1, omittingEmptySubsequences: false)

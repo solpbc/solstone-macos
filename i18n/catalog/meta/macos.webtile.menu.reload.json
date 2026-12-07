@@ -1,0 +1,16 @@
+{
+  "description": "reload tile",
+  "context": "Menu item in a tile's window. Loads the tile again from the start.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "9f1560e460379c5e50a65e242673fbe69edf445a046fe75e4cdcc47e9d6d5259",
+  "risk": "routine",
+  "auto_merge": true
+}

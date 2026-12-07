@@ -313,6 +313,10 @@ public final class AppState {
     @discardableResult
     internal func handleJournalLinkURLString(_ raw: String) -> Bool {
         switch JournalLink(raw) {
+        case .tile(let tileId):
+            // The same flow as a card tap, unlock first included. It brings its own window up.
+            Task { @MainActor in await WebTileOpener.shared.open(tileId: tileId, title: "", entry: .link) }
+            return true
         case .destination(let destination):
             if let spaceRef = SocialJoinLink.spaceRef(from: destination) {
                 heldSocialJoinStore.save(spaceRef)
@@ -2396,6 +2400,7 @@ public final class AppState {
         sharedSources?.wipe()
         discoveryCatalog?.wipe()
         tilePins?.wipe()
+        WebTileOpener.shared.forgetJournal()
         await obsidianSource?.restartFirstSetup()
         await screenshotSource?.restartFirstSetup()
         await folderSource?.restartFirstSetup()
@@ -2405,6 +2410,7 @@ public final class AppState {
         sharedSources?.wipe()
         discoveryCatalog?.wipe()
         tilePins?.wipe()
+        WebTileOpener.shared.forgetJournal()
         // A cleared answer also ends any mark attempt for the old credential, so a
         // later pairing never compares its answer against a stale revision.
         pendingMarkCredentialRevision = nil
@@ -2833,8 +2839,19 @@ public final class AppState {
                 },
                 directory: TilePins.defaultDirectory()
             )
-            shared.onStatus = { [weak tiles] route, status in tiles?.ingest(status, route: route) }
+            shared.onStatus = { [weak tiles] route, status in
+                tiles?.ingest(status, route: route)
+                guard let tiles, tiles.route == route else { return }
+                switch tiles.availability {
+                case .on, .unreadable: WebTileOpener.shared.flow.lockRevisionChanged(to: tiles.dashboardLockRevision)
+                case .off, .unavailable: WebTileOpener.shared.flow.tilesOff()
+                case .unknown: break
+                }
+            }
             tilePins = tiles
+            WebTileOpener.shared.appState = self
+            dashboardLock.closeTiles = { WebTileOpener.shared.flow.lockFired() }
+            dashboardLock.journalClosed = { WebTileOpener.shared.journalWindowClosed() }
             folderSourceClient = UploadClient { url in try await shared.folderCapabilities(serverURL: url) }
         }
         self.discoveryDefaults = .standard
@@ -3352,12 +3369,14 @@ public final class AppState {
             sharedSources.wipe()
             discoveryCatalog?.wipe()
             tilePins?.wipe()
+            WebTileOpener.shared.forgetJournal()
         }
         if input.revoked, let identity = input.revision {
             sharedSources.revoke(identity: identity)
             discoveryCatalog?.revoke(identity: identity)
             // The pairing itself was revoked. A refused tiles request never gets here.
             tilePins?.wipe()
+            WebTileOpener.shared.forgetJournal()
         }
         sharedSources.update(identity: input.revision, route: input.route, sources: input.sources)
         tilePins?.update(identity: input.revision, route: input.route)

@@ -423,6 +423,13 @@ final class TilePins {
         }
     }
 
+    /// Read status once, now, and wait for it: an open with no answer yet, a link, or a
+    /// dropped tile session deciding whether to renew. No poller.
+    func checkNow() async {
+        guard route != nil else { return }
+        await runCheck()
+    }
+
     func waitForPendingWork() async {
         while let task = checkTask ?? pinsTask ?? iconTask {
             await task.value

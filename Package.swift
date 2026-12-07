@@ -100,6 +100,7 @@ let package = Package(
                 .target(name: "JournalMarkKit"),
                 .target(name: "SetupChrome"),
                 .target(name: "UpdateKit"),
+                .target(name: "TileHostKit"),
                 .product(name: "SPLTunnel", package: "spl-swift"),
                 .product(name: "SPLMark", package: "spl-swift"),
                 .target(name: "ObjCHelpers"),
@@ -113,7 +114,8 @@ let package = Package(
                 "app.solstone.observer.watchdog.plist",
                 "host-contract.provenance.json",
                 "import-host-contract.provenance.json",
-                "export-host-contract.provenance.json"
+                "export-host-contract.provenance.json",
+                "tile-host-contract.provenance.json"
             ],
             resources: [
                 .process("Localization"),
@@ -248,6 +250,7 @@ let package = Package(
                 .target(name: "JournalMarkKit"),
                 .target(name: "SetupChrome"),
                 .target(name: "UpdateKit"),
+                .target(name: "TileHostKit"),
                 .product(name: "SPLTunnel", package: "spl-swift"),
                 .product(name: "SPLMark", package: "spl-swift"),
                 .target(name: "MacTestSupport"),

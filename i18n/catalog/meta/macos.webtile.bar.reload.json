@@ -1,0 +1,16 @@
+{
+  "description": "reload",
+  "context": "Toolbar button in the window that shows a tile (a small web app the owner pinned on Home). Loads the tile again from the start.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "85eb3626f429e07d7931f52ff02570372994521644a4d44f8be6be7b80e6bfcb",
+  "risk": "routine",
+  "auto_merge": true
+}

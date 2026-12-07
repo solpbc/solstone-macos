@@ -6242,4 +6242,44 @@ nonisolated enum MacStrings {
     static func macos_version_unknown() -> String {
         render("m6d61636f732e76657273696f6e2e756e6b6e6f776e", [])
     }
+
+    @usableFromInline
+    static func macos_webtile_bar_more() -> String {
+        render("m6d61636f732e77656274696c652e6261722e6d6f7265", [])
+    }
+
+    @usableFromInline
+    static func macos_webtile_bar_reload() -> String {
+        render("m6d61636f732e77656274696c652e6261722e72656c6f6164", [])
+    }
+
+    @usableFromInline
+    static func macos_webtile_busy() -> String {
+        render("m6d61636f732e77656274696c652e62757379", [])
+    }
+
+    @usableFromInline
+    static func macos_webtile_cantopen() -> String {
+        render("m6d61636f732e77656274696c652e63616e746f70656e", [])
+    }
+
+    @usableFromInline
+    static func macos_webtile_closed() -> String {
+        render("m6d61636f732e77656274696c652e636c6f736564", [])
+    }
+
+    @usableFromInline
+    static func macos_webtile_menu_manage() -> String {
+        render("m6d61636f732e77656274696c652e6d656e752e6d616e616765", [])
+    }
+
+    @usableFromInline
+    static func macos_webtile_menu_reload() -> String {
+        render("m6d61636f732e77656274696c652e6d656e752e72656c6f6164", [])
+    }
+
+    @usableFromInline
+    static func macos_webtile_offline() -> String {
+        render("m6d61636f732e77656274696c652e6f66666c696e65", [])
+    }
 }

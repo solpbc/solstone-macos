@@ -2868,3 +2868,19 @@ macos.deck.tile.a11y.kind = tile
 macos.deck.tile.a11y.hint = opens this tile
 
 macos.deck.tile.a11y.moved = moved to { $position } of { $count }
+
+macos.webtile.bar.reload = reload
+
+macos.webtile.bar.more = more options
+
+macos.webtile.menu.reload = reload tile
+
+macos.webtile.menu.manage = manage in tiles
+
+macos.webtile.offline = your journal isn't reachable right now. reconnect to open this tile.
+
+macos.webtile.closed = this tile closed. open it again from home if it's still there.
+
+macos.webtile.cantopen = this tile can't open right now. try again in a moment.
+
+macos.webtile.busy = too many tiles are open on your journal. close one you're not using, or try again later.

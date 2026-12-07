@@ -76,6 +76,9 @@ public nonisolated enum TileHostError: Error, Sendable, Equatable {
     case contentRuleCompileFailed
     case payloadInvalidOrTooLarge
     case notReady
+    /// Thrown by a `ReadHandler` when the journal no longer knows the tile's session; the
+    /// tile's call rejects with `"session_not_found"` rather than `"denied"`.
+    case sessionNotFound
 }
 
 /// One decoded MASL Bundle Mode resource entry supplied by the trusted importer.
@@ -277,6 +280,9 @@ public final class SolstoneTileHost: NSObject,
     public private(set) var canceledNavigations: [String] = []
     public private(set) var canceledDownloads: [String] = []
     public private(set) var deniedPopups: [String] = []
+    /// Called once when the opening retires, whoever retired it (the app, or the tile's
+    /// content process ending).
+    public var onClosed: (@MainActor () -> Void)?
 
     private let scope: TileScope
     private let isAuthorized: @MainActor (TileScope) -> Bool
@@ -494,6 +500,7 @@ public final class SolstoneTileHost: NSObject,
     /// Immediately retire the opening: cancel pending reads, detach handlers,
     /// remove the view, and clean up the temporary compiled content-rule store.
     public func close() {
+        let wasClosed = closed
         closed = true
         isReady = false
         package = nil
@@ -526,6 +533,10 @@ public final class SolstoneTileHost: NSObject,
         if let dir = ruleStoreDir {
             try? FileManager.default.removeItem(at: dir)
             ruleStoreDir = nil
+        }
+        if !wasClosed, let closedCallback = onClosed {
+            onClosed = nil
+            closedCallback()
         }
     }
 
@@ -728,6 +739,8 @@ public final class SolstoneTileHost: NSObject,
                           Self.fitsJSON(reply)
                     else { throw TileHostError.unauthorized }
                     replyHandler(reply, nil)
+                } catch TileHostError.sessionNotFound {
+                    replyHandler(nil, "session_not_found")
                 } catch {
                     replyHandler(nil, "denied")
                 }
