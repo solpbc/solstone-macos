@@ -2934,3 +2934,25 @@ macos.deck.quiet.heading.background =
 macos.deck.quiet.a11y.expand.background = afficher les sources en arrière-plan
 
 macos.deck.quiet.a11y.collapse.background = masquer les sources en arrière-plan
+
+macos.deck.tile.a11y.hint = ouvre cette tuile
+
+macos.deck.tile.a11y.kind = tuile
+
+macos.deck.tile.a11y.moved = déplacée en { $position } sur { $count }
+
+macos.deck.tile.menu.earlier = déplacer vers l’avant
+
+macos.deck.tile.menu.later = déplacer vers l’arrière
+
+macos.deck.tile.menu.unpin = retirer de l’accueil
+
+macos.deck.tile.offline = s’ouvre à la reconnexion
+
+macos.deck.tile.origin.agent = faite par { $agent }
+
+macos.deck.tile.origin.file = ajoutée depuis un fichier
+
+macos.deck.tile.origin.record = de @{ $handle }
+
+macos.deck.tile.origin.record.nohandle = une tuile publique
