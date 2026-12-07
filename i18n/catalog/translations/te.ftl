@@ -2698,3 +2698,199 @@ macos.folders.fallback =
 macos.folders.refused = solstone యాప్ ఈ ఫోల్డర్‌ను తెరవలేకపోయింది. మరో ఫోల్డర్‌ను ఎంచుకోండి.
 
 macos.folders.refusedstorage = ఆ నిల్వ యాప్ ఈ ఫోల్డర్‌ను తెరవడానికి solstone యాప్‌ను అనుమతించడం లేదు. ఈ macలో ఒక ఫోల్డర్‌ను ఎంచుకోండి.
+
+macos.addmore.import.browseall = మీ జర్నల్‌లో అన్ని ఇంపోర్టర్‌లను చూడండి
+
+macos.addmore.import.browseall.sub = జర్నల్‌లు, నోట్‌లు, AI చాట్‌లు, బ్లాగ్‌లు, వ్యాయామాలు, శరీరం, క్యాలెండర్, ఆడియో
+
+macos.addmore.import.fallback = గైడెడ్ ఇంపోర్టర్‌లను చూడటానికి మీ జర్నల్‌ను తెరవండి.
+
+macos.addmore.import.file.sub = PDFలు, ఆడియో, చిత్రాలు, నోట్‌లు లేదా యాప్ ఎక్స్‌పోర్ట్‌లు
+
+macos.addmore.import.file.title = ఈ mac నుండి ఫైల్ ఇంపోర్ట్ చేయండి
+
+macos.addmore.import.includes = ఇందులో { $name } ఉంది
+
+macos.addmore.journal.fallback = ఈమెయిల్, ఇతర సింక్‌లను నేరుగా మీ జర్నల్‌లో నిర్వహించండి.
+
+macos.addmore.journal.loading = జర్నల్ మూలాలను లోడ్ చేస్తోంది…
+
+macos.addmore.journal.notready = జర్నల్ సింక్‌లను చేర్చడానికి మీ జర్నల్ కింద ఈ mac కనెక్షన్‌ను పూర్తి చేయండి.
+
+macos.addmore.journal.opensources = మీ జర్నల్‌లో మూలాలు తెరవండి
+
+macos.addmore.journal.unpaired = ఈమెయిల్, ఇతర జర్నల్ సింక్‌లను చేర్చడానికి జర్నల్‌ను కనెక్ట్ చేయండి.
+
+macos.addmore.local.audio = మీ మైక్రోఫోన్ నుండి ధ్వని
+
+macos.addmore.local.browsers = మీరు అనుమతించిన సైట్‌లలో చూసే పేజీలు
+
+macos.addmore.local.folders = ఎంచుకున్న ఫోల్డర్‌లలోని డాక్యుమెంట్‌లు, నోట్‌లు, ట్రాన్స్‌క్రిప్ట్‌లు, చిత్రాలు
+
+macos.addmore.local.obsidian = ఈ mac లో ఉన్న వాల్ట్ నుండి మార్క్‌డౌన్ నోట్‌లు
+
+macos.addmore.local.screen = మీ స్క్రీన్‌పై ఉన్నది, కంప్యూటర్ ధ్వని, కార్యకలాపం
+
+macos.addmore.local.screenshots = ఈ mac లో సేవ్ చేసిన స్క్రీన్‌షాట్‌లు
+
+macos.addmore.local.terminal = మీ tmux సెషన్‌లు
+
+macos.addmore.opensinjournal = మీ జర్నల్‌లో తెరుచుకుంటుంది
+
+macos.addmore.other.usedon = { $devices } లో వాడుకలో ఉంది
+
+macos.addmore.search.a11y = మూలాలు, యాప్‌లు లేదా ఆకృతులను వెతకండి
+
+macos.addmore.search.clear = శోధన క్లియర్ చేయండి
+
+macos.addmore.search.empty = సరిపోలే మూలాలు లేవు
+
+macos.addmore.search.emptydetail = వేరే యాప్ పేరు లేదా ఆకృతితో ప్రయత్నించండి.
+
+macos.addmore.search.placeholder = మూలాలు, యాప్‌లు లేదా ఆకృతులను వెతకండి
+
+macos.addmore.section.import = మరో యాప్ నుండి ఇంపోర్ట్ చేయండి
+
+macos.addmore.section.journal = మీ జర్నల్‌కు కనెక్ట్ చేయండి
+
+macos.addmore.section.otherdevices = మీ ఇతర పరికరాల్లో అందుబాటులో ఉన్నాయి
+
+macos.addmore.section.thismac = ఈ mac లో
+
+macos.addmore.setup = సెటప్ చేయండి
+
+macos.dashboardlock.browser = మీరు జర్నల్ PIN కూడా సెట్ చేస్తేనే మీ బ్రౌజర్‌లో తెరిచిన పేజీలు లాక్ అవుతాయి.
+
+macos.dashboardlock.disable = ఈ mac లో డాష్‌బోర్డ్ లాక్ ఆఫ్ చేయండి
+
+macos.dashboardlock.enable = ఈ mac లో డాష్‌బోర్డ్ లాక్ ఆన్ చేయండి
+
+macos.dashboardlock.heading = డాష్‌బోర్డ్ లాక్
+
+macos.dashboardlock.locked = మీ జర్నల్ డాష్‌బోర్డ్ లాక్ అయి ఉంది
+
+macos.dashboardlock.note = ఈ mac లోని solstone యాప్‌లో ఉన్న జర్నల్ విండో కోసం ఆన్‌లో ఉంది. Touch ID, apple watch లేదా మీ mac పాస్‌వర్డ్ వాడుతుంది. మీరు జర్నల్ PIN కూడా సెట్ చేస్తేనే మీ బ్రౌజర్‌లో తెరిచిన పేజీలు లాక్ అవుతాయి.
+
+macos.dashboardlock.password = mac పాస్‌వర్డ్‌తో అన్‌లాక్ చేయండి
+
+macos.dashboardlock.paused = డాష్‌బోర్డ్ లాక్ ఆన్‌లో ఉంది, కానీ ఈ mac లో ప్రస్తుతం లాగిన్ పాస్‌వర్డ్ లేదు కాబట్టి ఈ యాప్ మీ డాష్‌బోర్డ్‌ను లాక్ చేయలేకపోతోంది. మీరు జర్నల్ PIN సెట్ చేసి ఉంటే, అది ఇంకా లాక్ చేస్తుంది. System Settings లో పాస్‌వర్డ్ సెటప్ చేయండి, లేదా ఇక్కడ డాష్‌బోర్డ్ లాక్ ఆఫ్ చేయండి.
+
+macos.dashboardlock.retry = అన్‌లాక్ పూర్తి కాలేదు. మళ్ళీ ప్రయత్నించండి.
+
+macos.dashboardlock.settings = పరికర సెట్టింగ్‌లు తెరవండి
+
+macos.dashboardlock.setup = ఇక్కడ పరికర అన్‌లాక్ వాడటానికి System Settings లో mac పాస్‌వర్డ్ సెటప్ చేయండి. మీరు మీ జర్నల్ సెట్టింగ్‌లలో జర్నల్ PIN కూడా సెట్ చేయవచ్చు.
+
+macos.dashboardlock.touch = Touch ID లేదా mac పాస్‌వర్డ్‌తో అన్‌లాక్ చేయండి
+
+macos.dashboardlock.turnoff = డాష్‌బోర్డ్ లాక్ ఆఫ్ చేయండి
+
+macos.dashboardlock.unavailable = పరికర అన్‌లాక్ అందుబాటులో లేదు. మళ్ళీ ప్రయత్నించండి లేదా System Settings తెరవండి.
+
+macos.dashboardlock.unlock = మీ జర్నల్ డాష్‌బోర్డ్ అన్‌లాక్ చేయండి
+
+macos.deck.discovery.eyebrow = ఈ mac లో దొరికింది
+
+macos.deck.discovery.obsidian.many.plural = {
+    $count ->
+        [one] మీ జర్నల్‌కు చేర్చడానికి 1 వాల్ట్ సిద్ధంగా ఉంది.
+       *[other] మీ జర్నల్‌కు చేర్చడానికి { $count } వాల్ట్‌లు సిద్ధంగా ఉన్నాయి.
+}
+
+macos.deck.discovery.obsidian.one = { $vault } వాల్ట్ మీ జర్నల్‌కు చేర్చడానికి సిద్ధంగా ఉంది.
+
+macos.deck.discovery.turnon = ఆన్ చేయండి
+
+macos.deck.quiet.a11y.collapse = నిశ్శబ్దంగా నడుస్తున్న మూలాలను దాచండి
+
+macos.deck.quiet.a11y.collapse.background = బ్యాక్‌గ్రౌండ్ మూలాలను దాచండి
+
+macos.deck.quiet.a11y.expand = నిశ్శబ్దంగా నడుస్తున్న మూలాలను చూపండి
+
+macos.deck.quiet.a11y.expand.background = బ్యాక్‌గ్రౌండ్ మూలాలను చూపండి
+
+macos.deck.quiet.heading = {
+    $count ->
+        [one] నిశ్శబ్దంగా నడుస్తోంది (1)
+       *[other] నిశ్శబ్దంగా నడుస్తున్నాయి ({ $count })
+}
+
+macos.deck.quiet.heading.background = {
+    $count ->
+        [one] బ్యాక్‌గ్రౌండ్‌లో (1)
+       *[other] బ్యాక్‌గ్రౌండ్‌లో ({ $count })
+}
+
+macos.desktopimportpage.applenotes.button = Apple Notes నుండి ఇంపోర్ట్ చేయండి
+
+macos.desktopimportpage.applenotes.checkagain = అన్ని నోట్‌లను మళ్ళీ సరిచూడండి
+
+macos.desktopimportpage.applenotes.degraded.plural = {
+    $count ->
+        [one] 1 నోట్ సాదా వచనంగా చదివింది.
+       *[other] { $count } నోట్‌లను సాదా వచనంగా చదివింది.
+}
+
+macos.desktopimportpage.applenotes.empty = Apple Notes లో నోట్‌లు ఏవీ దొరకలేదు.
+
+macos.desktopimportpage.applenotes.heading = Apple Notes
+
+macos.desktopimportpage.applenotes.lockedskipped.plural = {
+    $count ->
+        [one] లాక్ చేసిన 1 నోట్‌ను వదిలేసింది.
+       *[other] లాక్ చేసిన { $count } నోట్‌లను వదిలేసింది.
+}
+
+macos.desktopimportpage.applenotes.onlylocked = Apple Notes లో లాక్ చేసిన నోట్‌లు మాత్రమే దొరికాయి.
+
+macos.desktopimportpage.applenotes.opensettings = Automation సెట్టింగ్‌లు తెరవండి
+
+macos.desktopimportpage.applenotes.packaging = మీ జర్నల్ కోసం నోట్‌లను సిద్ధం చేస్తోంది…
+
+macos.desktopimportpage.applenotes.permissiondenied = System Settings లో solstone యాప్ Apple Notes చదవడానికి అనుమతించి, తర్వాత మళ్ళీ ప్రయత్నించండి.
+
+macos.desktopimportpage.applenotes.preparefailed = మీ Apple Notes ఇంపోర్ట్‌ను సిద్ధం చేయలేకపోయింది. మళ్ళీ ప్రయత్నించండి.
+
+macos.desktopimportpage.applenotes.readfailed = Apple Notes చదవలేకపోయింది. ఈ mac లో Apple Notes తెరిచి మళ్ళీ ప్రయత్నించండి.
+
+macos.desktopimportpage.applenotes.reading = Apple Notes చదువుతోంది…
+
+macos.desktopimportpage.applenotes.readingcount = Apple Notes చదువుతోంది ({ $total } లో { $done })…
+
+macos.desktopimportpage.applenotes.subtitle = ఈ mac లోని Apple Notes నుండి మీ నోట్‌లను, వాటిలోని చిత్రాలను మీ జర్నల్‌లోకి తీసుకొస్తుంది. లాక్ చేసిన నోట్‌లు, PDFలు, చెక్‌మార్క్‌లు, ఆడియో ట్రాన్స్‌క్రిప్ట్‌లు బయటే ఉంటాయి.
+
+macos.desktopimportpage.applenotes.uptodate = మీ చివరి ఇంపోర్ట్ తర్వాత మార్పులు ఏవీ లేవు.
+
+macos.desktopimportpage.journalreview.days.plural = {
+    $count ->
+        [one] 1 రోజు
+       *[other] { $count } రోజులు
+}
+
+macos.desktopimportpage.journalreview.detail = మీ సమీక్ష కోసం మీ జర్నల్‌లో వేచి ఉంది.
+
+macos.desktopimportpage.journalreview.summary = { $days } · { $thoughts }
+
+macos.desktopimportpage.journalreview.thoughts.plural = {
+    $count ->
+        [one] 1 ఆలోచన
+       *[other] { $count } ఆలోచనలు
+}
+
+macos.info.nsappleeventsusagedescription = మీరు ఇంపోర్ట్ చేసినప్పుడు solstone యాప్ ఈ mac లోని Apple Notes నుండి మీ నోట్‌లను చదువుతుంది, అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.
+
+macos.social.join.discard = ఆహ్వానాన్ని వదలండి
+
+macos.social.join.feedback.needsupdate = ఇప్పుడే సరిచూసింది. మీ జర్నల్ ఈ ఆహ్వానాన్ని ఇంకా తెరవలేకపోతోంది.
+
+macos.social.join.feedback.notready = ఇప్పుడే సరిచూసింది. మీ జర్నల్ ఇంకా సెటప్ అవుతోంది లేదా రీస్టోర్ అవుతోంది.
+
+macos.social.join.feedback.unreachable = ఇప్పుడు మీ జర్నల్‌ను సరిచూడలేకపోయింది. ఆహ్వానం ఇంకా ఈ పరికరంలోనే సేవ్ అయి ఉంది. కాసేపట్లో మళ్ళీ ప్రయత్నించండి.
+
+macos.social.join.needsupdate.body = ఈ ఆహ్వానానికి పంచుకోవడానికి మద్దతు ఇచ్చే మీ జర్నల్ కొత్త వెర్షన్ అవసరం. ఆహ్వానం ఈ పరికరంలోనే సేవ్ అయి ఉంటుంది, కాబట్టి దాన్ని మళ్ళీ పంపాల్సిన అవసరం లేదు. మీ జర్నల్ అప్‌డేట్ అయిన తర్వాత మళ్ళీ ప్రయత్నించండి.
+
+macos.social.join.needsupdate.title = మీ జర్నల్ ఈ ఆహ్వానాన్ని ఇంకా తెరవలేకపోతోంది
+
+macos.social.join.notready.body = మీ జర్నల్ ఇంకా సెటప్ అవుతోంది లేదా రీస్టోర్ అవుతోంది. ఆహ్వానం ఈ పరికరంలోనే సేవ్ అయి ఉంటుంది, కాబట్టి దాన్ని మళ్ళీ పంపాల్సిన అవసరం లేదు. మీ జర్నల్‌లో పూర్తి చేసి, తర్వాత మళ్ళీ ప్రయత్నించండి.
+
+macos.social.join.notready.title = మీ జర్నల్ ఇంకా సిద్ధంగా లేదు
