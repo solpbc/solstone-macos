@@ -1,4 +1,4 @@
-macos.about.apublicbenefitcorporationyourdatais = una corporación de beneficio público. tus datos nunca se venden ni se comparten, por un pacto legal vinculante.
+macos.about.apublicbenefitcorporationyourdatais = corporación de beneficio público. tus datos nunca se venden, por un pacto legal vinculante.
 
 macos.about.bysolpbc.mark = por { $company }
 
@@ -2936,3 +2936,15 @@ macos.deck.quiet.heading.background =
 macos.deck.quiet.a11y.expand.background = mostrar fuentes en segundo plano
 
 macos.deck.quiet.a11y.collapse.background = ocultar fuentes en segundo plano
+
+macos.deck.tile.a11y.hint = abre este mosaico
+macos.deck.tile.a11y.kind = mosaico
+macos.deck.tile.a11y.moved = pasó al { $position } de { $count }
+macos.deck.tile.menu.earlier = mover antes
+macos.deck.tile.menu.later = mover después
+macos.deck.tile.menu.unpin = quitar de inicio
+macos.deck.tile.offline = se abre al conectar
+macos.deck.tile.origin.agent = creado por { $agent }
+macos.deck.tile.origin.file = agregado desde un archivo
+macos.deck.tile.origin.record = de @{ $handle }
+macos.deck.tile.origin.record.nohandle = un mosaico público
