@@ -1,4 +1,4 @@
-macos.about.apublicbenefitcorporationyourdatais = a public benefit corporation. your data is never sold or shared, by binding legal covenant.
+macos.about.apublicbenefitcorporationyourdatais = a public benefit corporation. your data is never sold, by binding legal covenant.
 
 macos.about.bysolpbc.mark = by { $company }
 

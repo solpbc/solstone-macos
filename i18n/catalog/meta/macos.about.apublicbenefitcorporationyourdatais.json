@@ -1,5 +1,5 @@
 {
-  "description": "a public benefit corporation. your data is never sold or shared, by binding legal covenant.",
+  "description": "a public benefit corporation. your data is never sold, by binding legal covenant.",
   "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/AboutView.swift.",
   "surfaces": [
     "about"
@@ -10,7 +10,7 @@
   "arguments": [],
   "format_intent": "text",
   "max_length": 91,
-  "source_revision": "c96bf2fdb5ff49e63fd8d4e5cd490c79c47176418721a55b8c43509b7cbd50e1",
+  "source_revision": "e8fafba3ba7bd7bfb0b46caa92d2cc8ca1e12387064828bd328513e8f276e856",
   "risk": "consent",
   "auto_merge": false
 }
