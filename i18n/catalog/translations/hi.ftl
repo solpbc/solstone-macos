@@ -2731,7 +2731,7 @@ macos.social.join.feedback.needsupdate = अभी जाँच की। आप
 
 macos.social.join.feedback.notready = अभी जाँच की। आपका जर्नल अभी भी सेट अप या रीस्टोर हो रहा है।
 
-macos.social.join.feedback.unreachable = अभी आपका जर्नल जाँचा नहीं जा सका। न्योता अब भी इस डिवाइस पर सहेजा है। थोड़ी देर में फिर कोशिश करें।
+macos.social.join.feedback.unreachable = अभी आपका जर्नल जाँचा नहीं जा सका। न्योता अब भी इस डिवाइस पर सहेजा हुआ है। थोड़ी देर में फिर कोशिश करें।
 
 macos.dashboardlock.heading = डैशबोर्ड लॉक
 
@@ -2757,9 +2757,9 @@ macos.dashboardlock.disable = इस Mac पर डैशबोर्ड लॉ�
 
 macos.dashboardlock.unlock = जर्नल डैशबोर्ड अनलॉक करें
 
-macos.dashboardlock.retry = अनलॉक पूरा नहीं हुआ। फिर कोशिश करें।
+macos.dashboardlock.retry = अनलॉक पूरा नहीं। फिर कोशिश करें।
 
-macos.dashboardlock.unavailable = डिवाइस अनलॉक उपलब्ध नहीं है। फिर कोशिश करें या सिस्टम सेटिंग्ज़ खोलें।
+macos.dashboardlock.unavailable = डिवाइस अनलॉक अनुपलब्ध। फिर कोशिश करें या सिस्टम सेटिंग्ज़ खोलें।
 
 macos.dashboardlock.browser = ब्राउज़र में खुले पेज तभी लॉक होते हैं जब आप जर्नल PIN भी सेट करें।
 
@@ -2855,7 +2855,7 @@ macos.addmore.import.browseall = अपने जर्नल में सभ�
 
 macos.addmore.import.browseall.sub = जर्नल, नोट, AI चैट, ब्लॉग, वर्कआउट और शरीर, कैलेंडर व ऑडियो
 
-macos.addmore.import.fallback = दूसरे ऐप्स के लिए गाइड वाले इंपोर्टर देखने के लिए अपना जर्नल खोलें।
+macos.addmore.import.fallback = दूसरे ऐपों के लिए गाइड वाले इंपोर्टर देखने के लिए अपना जर्नल खोलें।
 
 macos.addmore.import.includes = इसमें { $name } शामिल है
 
