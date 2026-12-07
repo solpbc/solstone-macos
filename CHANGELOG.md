@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.90] - 2026-12-06
+
+### Changed
+
+- starting with this version, the solstone app also checks a post-quantum signature (ML-DSA-65), alongside the existing update signature, before it installs an update. when the solstone app installs the journal app for you, it checks the journal app the same way before opening it.
+
 ### Fixed
 
 - settings no longer labels a paired journal on another device as "this mac" when an older saved local address is still on disk.
