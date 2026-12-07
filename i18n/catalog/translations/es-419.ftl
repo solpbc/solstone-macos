@@ -1,4 +1,4 @@
-macos.about.apublicbenefitcorporationyourdatais = corporación de beneficio público. tus datos nunca se venden, por un pacto legal vinculante.
+macos.about.apublicbenefitcorporationyourdatais = una public benefit corporation (forma societaria en Colorado). tus datos nunca se venden, por un pacto legal vinculante.
 
 macos.about.bysolpbc.mark = por { $company }
 

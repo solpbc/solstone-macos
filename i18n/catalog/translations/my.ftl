@@ -1,4 +1,4 @@
-macos.about.apublicbenefitcorporationyourdatais = public benefit corporation တစ်ခု ဖြစ်သည်။ ဥပဒေအရ စည်းနှောင်သည့် ကတိကဝတ်ကြောင့် သင့်အချက်အလက်ကို ဘယ်တော့မှ ရောင်းချခြင်း၊ မျှဝေခြင်း မပြုပါ။
+macos.about.apublicbenefitcorporationyourdatais = public benefit corporation (Colorado ကုမ္ပဏီဖွဲ့စည်းမှုပုံစံ) တစ်ခု ဖြစ်သည်။ ဥပဒေအရ စည်းနှောင်သည့် ကတိကဝတ်ကြောင့် သင့်အချက်အလက်ကို ဘယ်တော့မှ မရောင်းချပါ။
 
 macos.about.bysolpbc.mark = { $company } မှ
 

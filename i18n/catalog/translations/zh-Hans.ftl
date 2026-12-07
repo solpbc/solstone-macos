@@ -1,4 +1,4 @@
-macos.about.apublicbenefitcorporationyourdatais = public benefit corporation。你的数据从不出售或分享，这是一项有约束力的法律约定。
+macos.about.apublicbenefitcorporationyourdatais = 一家 public benefit corporation（Colorado 公司形式）。依据具有法律约束力的约定，你的数据绝不出售。
 
 macos.about.bysolpbc.mark = 由 { $company }
 

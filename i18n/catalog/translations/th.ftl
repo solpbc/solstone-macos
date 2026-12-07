@@ -1,4 +1,4 @@
-macos.about.apublicbenefitcorporationyourdatais = public benefit corporation ข้อตกลงที่มีผลผูกพันตามกฎหมายกำหนดว่าจะไม่มีการขายหรือแชร์ข้อมูลของคุณ
+macos.about.apublicbenefitcorporationyourdatais = public benefit corporation (รูปแบบบริษัทใน Colorado) ข้อมูลของคุณจะไม่มีวันถูกขาย ตามข้อผูกพันที่มีผลผูกพันตามกฎหมาย
 
 macos.about.bysolpbc.mark = โดย { $company }
 

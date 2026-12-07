@@ -1,4 +1,4 @@
-macos.about.apublicbenefitcorporationyourdatais = एक public benefit corporation। बाध्यकारी कानूनी करार के तहत आपका डेटा कभी बेचा या साझा नहीं किया जाता।
+macos.about.apublicbenefitcorporationyourdatais = एक public benefit corporation (Colorado का कॉरपोरेट रूप)। बाध्यकारी कानूनी शर्त के तहत आपका डेटा कभी बेचा नहीं जाता।
 
 macos.about.bysolpbc.mark = { $company } की ओर से
 
