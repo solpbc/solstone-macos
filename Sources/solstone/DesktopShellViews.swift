@@ -216,7 +216,7 @@ extension SettingsView {
                 onSwitch: { on in switchSource(tile.source, on: on) }
             )
             .modifier(HomeCardChrome(keyboardFocused: false, dropTargeted: homeDropTarget == key))
-            .contextMenu { HomeCardMenu(arrange: arrange) }
+            .modifier(HomeCardContextMenu(arrange: arrange))
             .modifier(HomeCardDragAndDrop(enabled: arranging, key: key, order: order, target: $homeDropTarget, onDrop: moveHomeCard))
             .focusable()
             .focusEffectDisabled()

@@ -74,7 +74,7 @@ struct HomeTileCardView: View {
                 .stroke(SetupChromeColor.hairline(for: scheme), lineWidth: 1)
         )
         .modifier(HomeCardChrome(keyboardFocused: keyboardFocused, dropTargeted: dropTargeted))
-        .contextMenu { HomeCardMenu(arrange: arrange) }
+        .modifier(HomeCardContextMenu(arrange: arrange))
     }
 
     private func title(_ size: CGFloat) -> some View {
@@ -172,6 +172,19 @@ struct HomeCardMenu: View {
                 Divider()
                 Button(MacStrings.macos_deck_tile_menu_unpin(), action: remove)
             }
+        }
+    }
+}
+
+/// The menu, only where there is something to arrange: with tiles dark a card has no menu at all.
+struct HomeCardContextMenu: ViewModifier {
+    let arrange: HomeCardArrange?
+
+    func body(content: Content) -> some View {
+        if arrange != nil {
+            content.contextMenu { HomeCardMenu(arrange: arrange) }
+        } else {
+            content
         }
     }
 }

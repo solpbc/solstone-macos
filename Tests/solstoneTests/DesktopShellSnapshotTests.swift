@@ -362,6 +362,7 @@ struct DesktopShellSnapshotTests {
         app.snapshotTilePins = Self.samplePins
         app.snapshotTileIcons = [Self.samplePins[0].tile_id: Self.sampleTileIcon()]
         app.snapshotTilesOffline = offline
+        app.bindDiscoveryDefaultsForTesting(isolatedDefaults.defaults)
         if let order { app.saveHomeCardOrder(order) }
         return app
     }
@@ -395,6 +396,7 @@ struct DesktopShellSnapshotTests {
     /// A journal without tiles: the same home as before this change.
     @Test func homeWithTilesDark() throws {
         let app = state(.good)
+        app.bindDiscoveryDefaultsForTesting(isolatedDefaults.defaults)
         app.saveHomeCardOrder([.tile(Self.samplePins[0].tile_id), .source(.screen)])
         #expect(!app.homeTilesLit)
         #expect(app.homeTileCards.isEmpty)

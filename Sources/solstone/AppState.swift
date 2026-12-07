@@ -3485,21 +3485,22 @@ public final class AppState {
 
     // MARK: - tiles on home
 
-    private static let homeCardOrderKeyPrefix = "solstone.home.cardOrder."
+    private static let homeCardOrderKey = "solstone.home.cardOrder"
 
-    /// One saved order per pairing on this Mac, beside the app's other local preferences.
+    /// This Mac's order for the current pairing, beside the app's other local preferences. A new
+    /// pairing starts from the default order, and its first move replaces the old one.
     private func loadHomeCardOrder(scope: String?) {
-        let scope = scope ?? "unpaired"
+        let scope = scope ?? ""
         guard scope != homeCardOrderScope else { return }
         homeCardOrderScope = scope
-        homeCardOrder = discoveryDefaults?.stringArray(forKey: Self.homeCardOrderKeyPrefix + scope) ?? []
+        let saved = discoveryDefaults?.dictionary(forKey: Self.homeCardOrderKey)
+        homeCardOrder = saved?["pairing"] as? String == scope ? (saved?["order"] as? [String] ?? []) : []
     }
 
     func saveHomeCardOrder(_ order: [HomeCardKey]) {
         let keys = order.map(\.storageKey)
         homeCardOrder = keys
-        let scope = homeCardOrderScope ?? "unpaired"
-        discoveryDefaults?.set(keys, forKey: Self.homeCardOrderKeyPrefix + scope)
+        discoveryDefaults?.set(["pairing": homeCardOrderScope ?? "", "order": keys], forKey: Self.homeCardOrderKey)
     }
 
     /// The pinned tiles `home` draws, already reduced to what a card shows.
