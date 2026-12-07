@@ -2862,3 +2862,25 @@ macos.deck.quiet.heading.background =
 macos.deck.quiet.a11y.expand.background = နောက်ကွယ်မှ ရင်းမြစ်များ ပြ
 
 macos.deck.quiet.a11y.collapse.background = နောက်ကွယ်မှ ရင်းမြစ်များ ဝှက်
+
+macos.deck.tile.a11y.hint = ဤ tile ကို ဖွင့်သည်
+
+macos.deck.tile.a11y.kind = tile
+
+macos.deck.tile.a11y.moved = { $count } ခုတွင် { $position } သို့ ရွှေ့ပြီး
+
+macos.deck.tile.menu.earlier = အရှေ့သို့ ရွှေ့
+
+macos.deck.tile.menu.later = အနောက်သို့ ရွှေ့
+
+macos.deck.tile.menu.unpin = ပင်မမှ ဖယ်ရှား
+
+macos.deck.tile.offline = ချိတ်ဆက်သောအခါ ဖွင့်သည်
+
+macos.deck.tile.origin.agent = { $agent } ပြုလုပ်သည်
+
+macos.deck.tile.origin.file = ဖိုင်မှ ထည့်ထားသည်
+
+macos.deck.tile.origin.record = @{ $handle } မှ
+
+macos.deck.tile.origin.record.nohandle = အများသုံး tile
