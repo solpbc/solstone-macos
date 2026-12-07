@@ -2656,11 +2656,11 @@ macos.desktopimportpage.applenotes.preparefailed = 无法准备你的备忘录�
 
 macos.social.join.needsupdate.title = 你的 journal 还无法打开这条邀请
 
-macos.social.join.needsupdate.body = 这条邀请需要支持共享功能的较新版本 journal。邀请会一直保存在这台设备上，不必让对方重新发送。更新你的 journal 后再试一次。
+macos.social.join.needsupdate.body = 这条邀请需要你的 journal 的较新版本，且该版本支持分享。邀请会一直保存在这台设备上，不必让对方重新发送。更新你的 journal 后再试一次。
 
 macos.social.join.notready.title = 你的 journal 还没准备好
 
-macos.social.join.notready.body = 你的 journal 仍在设置或恢复中。邀请会一直保存在这台设备上，不必让对方重新发送。在你的 journal 中完成后再试一次。
+macos.social.join.notready.body = 你的 journal 仍在设置或恢复中。邀请会一直保存在这台设备上，不必让对方重新发送。在你的 journal 里完成后再试一次。
 
 macos.social.join.discard = 丢弃邀请
 
@@ -2678,7 +2678,7 @@ macos.dashboardlock.touch = 用触控 ID 或 mac 密码解锁
 
 macos.dashboardlock.password = 用 mac 密码解锁
 
-macos.dashboardlock.note = 在这台 mac 上的 solstone 应用中为 journal 窗口开启。可使用触控 ID、Apple Watch 或你的 mac 密码。在浏览器中打开的页面只有在另外设置 journal PIN 后才会锁定。
+macos.dashboardlock.note = 在这台 mac 上的 solstone 应用中为 journal 窗口开启。可使用触控 ID、apple watch 或你的 mac 密码。在浏览器中打开的页面只有在另外设置 journal PIN 后才会锁定。
 
 macos.dashboardlock.setup = 在“系统设置”中设置 mac 密码，即可在这里使用设备解锁。你也可以在你的 journal 设置中设置 journal PIN。
 
@@ -2688,7 +2688,7 @@ macos.dashboardlock.turnoff = 关闭仪表盘锁定
 
 macos.dashboardlock.settings = 打开设备设置
 
-macos.dashboardlock.enable = 在这台 mac 上开启仪表盘锁定
+macos.dashboardlock.enable = 在这台 mac 上打开仪表盘锁定
 
 macos.dashboardlock.disable = 在这台 mac 上关闭仪表盘锁定
 
@@ -2720,7 +2720,7 @@ macos.deck.discovery.obsidian.many.plural =
 
 macos.deck.discovery.turnon = 打开
 
-macos.desktopimportpage.journalreview.detail = 正在你的 journal 中等待检查。
+macos.desktopimportpage.journalreview.detail = 正在你的 journal 里等待检查。
 
 macos.desktopimportpage.journalreview.days.plural =
     { $count ->
@@ -2754,11 +2754,11 @@ macos.addmore.section.otherdevices = 在你的其他设备上可用
 
 macos.addmore.setup = 设置
 
-macos.addmore.opensinjournal = 在你的 journal 中打开
+macos.addmore.opensinjournal = 在你的 journal 里打开
 
 macos.addmore.local.audio = 来自麦克风的声音
 
-macos.addmore.local.screen = 屏幕上的内容、电脑声音和活动
+macos.addmore.local.screen = 屏幕上的内容、电脑声音和屏幕活动
 
 macos.addmore.local.terminal = 你的 tmux 会话
 
@@ -2772,21 +2772,21 @@ macos.addmore.local.folders = 所选文件夹中的文档、笔记、转写和�
 
 macos.addmore.journal.loading = 正在加载 journal 来源…
 
-macos.addmore.journal.unpaired = 连接 journal 以添加电子邮件和其他 journal 同步。
+macos.addmore.journal.unpaired = 连接 journal，来添加电子邮件和其他 journal 同步。
 
-macos.addmore.journal.notready = 在你的 journal 中完成这台 mac 的连接，以添加 journal 同步。
+macos.addmore.journal.notready = 在你的 journal 里完成这台 mac 的连接，来添加 journal 同步。
 
-macos.addmore.journal.fallback = 直接在你的 journal 中管理电子邮件和其他同步。
+macos.addmore.journal.fallback = 直接在你的 journal 里管理电子邮件和其他同步。
 
-macos.addmore.journal.opensources = 在你的 journal 中打开来源
+macos.addmore.journal.opensources = 打开你的 journal 里的来源
 
 macos.addmore.import.file.title = 从这台 mac 导入文件
 
 macos.addmore.import.file.sub = PDF、音频、图像、笔记或应用导出文件
 
-macos.addmore.import.browseall = 在你的 journal 中浏览全部导入器
+macos.addmore.import.browseall = 浏览你的 journal 里的全部导入器
 
-macos.addmore.import.browseall.sub = 手记、笔记、AI 对话、博客、体能训练与身体、日历和音频
+macos.addmore.import.browseall.sub = 手记、笔记、AI 聊天、博客、体能训练与身体、日历和音频
 
 macos.addmore.import.fallback = 打开你的 journal，浏览适用于其他应用的引导式导入器。
 
