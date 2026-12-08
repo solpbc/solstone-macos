@@ -1,0 +1,16 @@
+{
+  "description": "Canonical status line when active with zero chosen and zero in-journal photos.",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "f3d1b14b59b407cd02456dad1a3a85e3cbe34912a59734c1337c1c46168df05e",
+  "risk": "routine",
+  "auto_merge": true
+}

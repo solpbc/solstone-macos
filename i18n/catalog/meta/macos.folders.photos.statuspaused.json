@@ -1,0 +1,16 @@
+{
+  "description": "Canonical status line when folder photo selection is paused.",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "3cfc6be7ea334d66f0368f59e90ed75287ea750aec5a237367bff03bf2da5a31",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Action button to scan details of held-out older photos without committing a range.",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "b4e1b1ea983c9b4282164b09be877bad740d5fc1e9b9f8f17fd8fe746c4e5411",
+  "risk": "routine",
+  "auto_merge": true
+}

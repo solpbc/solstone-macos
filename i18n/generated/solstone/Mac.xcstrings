@@ -59218,6 +59218,3310 @@
         }
       }
     },
+    "m6d61636f732e666f6c646572732e70686f746f732e63686f6f7365696e6a6f75726e616c": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose what comes in"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose what comes in"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose what comes in"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose what comes in"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose what comes in"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose what comes in"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose what comes in"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose what comes in"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose what comes in"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose what comes in"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e63686f6f73656f6c646572696e6a6f75726e616c": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose older photos in your journal"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose older photos in your journal"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose older photos in your journal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose older photos in your journal"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose older photos in your journal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose older photos in your journal"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose older photos in your journal"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose older photos in your journal"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose older photos in your journal"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose older photos in your journal"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e6578706f727467656e65726963": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this looks like a photo export. open your journal for details."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this looks like a photo export. open your journal for details."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this looks like a photo export. open your journal for details."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this looks like a photo export. open your journal for details."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this looks like a photo export. open your journal for details."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this looks like a photo export. open your journal for details."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this looks like a photo export. open your journal for details."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this looks like a photo export. open your journal for details."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this looks like a photo export. open your journal for details."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this looks like a photo export. open your journal for details."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e6578706f727474616b656f7574": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this looks like a Google Takeout export. open your journal for details."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this looks like a Google Takeout export. open your journal for details."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this looks like a Google Takeout export. open your journal for details."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this looks like a Google Takeout export. open your journal for details."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this looks like a Google Takeout export. open your journal for details."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this looks like a Google Takeout export. open your journal for details."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this looks like a Google Takeout export. open your journal for details."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this looks like a Google Takeout export. open your journal for details."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this looks like a Google Takeout export. open your journal for details."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this looks like a Google Takeout export. open your journal for details."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e6675747572656f6e6c796e6f7465": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e68656164696e67": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos in this folder"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos in this folder"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos in this folder"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos in this folder"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos in this folder"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos in this folder"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos in this folder"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos in this folder"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos in this folder"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos in this folder"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e696e746572707265746174696f6e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what kind of folder this is"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what kind of folder this is"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what kind of folder this is"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what kind of folder this is"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what kind of folder this is"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what kind of folder this is"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what kind of folder this is"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what kind of folder this is"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what kind of folder this is"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what kind of folder this is"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e696e746572707265746174696f6e6e6f7465": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e6b6565706f726967696e616c73": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keep original photo files"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keep original photo files"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keep original photo files"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keep original photo files"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keep original photo files"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keep original photo files"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keep original photo files"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keep original photo files"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keep original photo files"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keep original photo files"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e6b6565706f726967696e616c736e6f7465": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e6d69786564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mixed folder"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mixed folder"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mixed folder"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mixed folder"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mixed folder"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mixed folder"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mixed folder"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mixed folder"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mixed folder"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mixed folder"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e6f70656e6a6f75726e616c": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open in your journal"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open in your journal"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open in your journal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open in your journal"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open in your journal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open in your journal"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open in your journal"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open in your journal"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open in your journal"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open in your journal"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e706572736f6e616c": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "personal photo collection"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "personal photo collection"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "personal photo collection"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "personal photo collection"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "personal photo collection"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "personal photo collection"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "personal photo collection"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "personal photo collection"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "personal photo collection"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "personal photo collection"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e7363616e6f6c646572": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan older photos"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan older photos"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan older photos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan older photos"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan older photos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan older photos"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan older photos"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan older photos"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan older photos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan older photos"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e7365747570696e74726f": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e73746174757363686f6f7365": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan done. open your journal to see counts and choose what comes in."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan done. open your journal to see counts and choose what comes in."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan done. open your journal to see counts and choose what comes in."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan done. open your journal to see counts and choose what comes in."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan done. open your journal to see counts and choose what comes in."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan done. open your journal to see counts and choose what comes in."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan done. open your journal to see counts and choose what comes in."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan done. open your journal to see counts and choose what comes in."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan done. open your journal to see counts and choose what comes in."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan done. open your journal to see counts and choose what comes in."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e737461747573636f756e7473": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of 1 chosen photo in your journal"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ chosen photos in your journal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ of 1 chosen photo in your journal"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ of %3$@ chosen photos in your journal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of 1 chosen photo in your journal"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ chosen photos in your journal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of 1 chosen photo in your journal"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ chosen photos in your journal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of 1 chosen photo in your journal"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ chosen photos in your journal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of 1 chosen photo in your journal"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ chosen photos in your journal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of 1 chosen photo in your journal"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ chosen photos in your journal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of 1 chosen photo in your journal"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ chosen photos in your journal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of 1 chosen photo in your journal"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ chosen photos in your journal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of 1 chosen photo in your journal"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ chosen photos in your journal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e737461747573696e6a6f75726e616c": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo in your journal"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos in your journal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo in your journal"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ photos in your journal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo in your journal"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos in your journal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo in your journal"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos in your journal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo in your journal"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos in your journal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo in your journal"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos in your journal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo in your journal"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos in your journal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo in your journal"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos in your journal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo in your journal"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos in your journal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo in your journal"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos in your journal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e7374617475736e6f6e65": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no chosen photos yet."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no chosen photos yet."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no chosen photos yet."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no chosen photos yet."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no chosen photos yet."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no chosen photos yet."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no chosen photos yet."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no chosen photos yet."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no chosen photos yet."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no chosen photos yet."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e7374617475736f6c6465727363616e6e6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "older photos scanned. open your journal to see counts and choose how far back."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "older photos scanned. open your journal to see counts and choose how far back."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "older photos scanned. open your journal to see counts and choose how far back."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "older photos scanned. open your journal to see counts and choose how far back."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "older photos scanned. open your journal to see counts and choose how far back."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "older photos scanned. open your journal to see counts and choose how far back."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "older photos scanned. open your journal to see counts and choose how far back."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "older photos scanned. open your journal to see counts and choose how far back."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "older photos scanned. open your journal to see counts and choose how far back."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "older photos scanned. open your journal to see counts and choose how far back."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e7374617475736f726967696e616c73": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 original file chosen"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ original files chosen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 original file chosen"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ original files chosen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 original file chosen"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ original files chosen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 original file chosen"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ original files chosen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 original file chosen"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ original files chosen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 original file chosen"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ original files chosen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 original file chosen"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ original files chosen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 original file chosen"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ original files chosen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 original file chosen"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ original files chosen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 original file chosen"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ original files chosen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e737461747573706175736564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo selection is paused. no photos are coming in."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo selection is paused. no photos are coming in."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo selection is paused. no photos are coming in."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo selection is paused. no photos are coming in."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo selection is paused. no photos are coming in."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo selection is paused. no photos are coming in."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo selection is paused. no photos are coming in."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo selection is paused. no photos are coming in."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo selection is paused. no photos are coming in."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo selection is paused. no photos are coming in."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e7374617475737363616e6e696e67": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning photo details… no photos are coming in during the scan."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning photo details… no photos are coming in during the scan."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning photo details… no photos are coming in during the scan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning photo details… no photos are coming in during the scan."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning photo details… no photos are coming in during the scan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning photo details… no photos are coming in during the scan."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning photo details… no photos are coming in during the scan."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning photo details… no photos are coming in during the scan."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning photo details… no photos are coming in during the scan."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning photo details… no photos are coming in during the scan."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e7374617475737363616e706175736564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo scan paused. keep the solstone app open to finish scanning details."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo scan paused. keep the solstone app open to finish scanning details."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo scan paused. keep the solstone app open to finish scanning details."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo scan paused. keep the solstone app open to finish scanning details."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo scan paused. keep the solstone app open to finish scanning details."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo scan paused. keep the solstone app open to finish scanning details."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo scan paused. keep the solstone app open to finish scanning details."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo scan paused. keep the solstone app open to finish scanning details."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo scan paused. keep the solstone app open to finish scanning details."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo scan paused. keep the solstone app open to finish scanning details."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e737461747573756e617661696c61626c65": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo unavailable"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos unavailable"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo unavailable"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ photos unavailable"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo unavailable"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos unavailable"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo unavailable"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos unavailable"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo unavailable"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos unavailable"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo unavailable"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos unavailable"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo unavailable"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos unavailable"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo unavailable"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos unavailable"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo unavailable"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos unavailable"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo unavailable"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos unavailable"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e737461747573756e6461746564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo without a date taken. review in your journal."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos without a date taken. review in your journal."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo without a date taken. review in your journal."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ photos without a date taken. review in your journal."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo without a date taken. review in your journal."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos without a date taken. review in your journal."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo without a date taken. review in your journal."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos without a date taken. review in your journal."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo without a date taken. review in your journal."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos without a date taken. review in your journal."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo without a date taken. review in your journal."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos without a date taken. review in your journal."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo without a date taken. review in your journal."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos without a date taken. review in your journal."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo without a date taken. review in your journal."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos without a date taken. review in your journal."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo without a date taken. review in your journal."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos without a date taken. review in your journal."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo without a date taken. review in your journal."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos without a date taken. review in your journal."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e73746174757377616974696e67": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo waiting on this mac"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos waiting on this mac"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo waiting on this mac"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ photos waiting on this mac"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo waiting on this mac"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos waiting on this mac"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo waiting on this mac"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos waiting on this mac"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo waiting on this mac"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos waiting on this mac"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo waiting on this mac"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos waiting on this mac"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo waiting on this mac"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos waiting on this mac"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo waiting on this mac"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos waiting on this mac"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo waiting on this mac"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos waiting on this mac"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo waiting on this mac"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos waiting on this mac"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e73746174757377616974696e676e6577": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for new photos."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for new photos."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for new photos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for new photos."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for new photos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for new photos."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for new photos."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for new photos."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for new photos."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for new photos."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e75736573656c656374696f6e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose photos with your journal"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose photos with your journal"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose photos with your journal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose photos with your journal"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose photos with your journal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose photos with your journal"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose photos with your journal"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose photos with your journal"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose photos with your journal"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose photos with your journal"
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e75736573656c656374696f6e6f6666": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "existing photos stay as they are. turning this on applies only to new photos added going forward."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "existing photos stay as they are. turning this on applies only to new photos added going forward."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "existing photos stay as they are. turning this on applies only to new photos added going forward."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "existing photos stay as they are. turning this on applies only to new photos added going forward."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "existing photos stay as they are. turning this on applies only to new photos added going forward."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "existing photos stay as they are. turning this on applies only to new photos added going forward."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "existing photos stay as they are. turning this on applies only to new photos added going forward."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "existing photos stay as they are. turning this on applies only to new photos added going forward."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "existing photos stay as they are. turning this on applies only to new photos added going forward."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "existing photos stay as they are. turning this on applies only to new photos added going forward."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e70686f746f732e75736573656c656374696f6e6f6e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files."
+          }
+        }
+      }
+    },
     "m6d61636f732e666f6c646572732e70726576696577": {
       "localizations": {
         "de": {

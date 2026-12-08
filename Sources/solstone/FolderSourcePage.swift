@@ -3,7 +3,170 @@
 
 import AppKit
 import SetupChrome
+import SolstonePhotosCore
 import SwiftUI
+
+/// Pure view-presentation model for the folder photo-selection section on macOS.
+/// Built directly from the shared `FolderPhotoControlsPolicy` and canonical status summary.
+struct FolderPhotoSectionPresentation: Equatable, Sendable {
+    enum PrimaryStatus: Equatable, Sendable {
+        case scanning
+        case scanPaused
+        case choose
+        case paused
+        case counts(inJournal: Int, selected: Int)
+        case inJournalOnly(Int)
+        case olderScanned
+        case waitingNew
+        case noneYet
+    }
+
+    enum ExportNotice: Equatable, Sendable {
+        case googleTakeout
+        case generic
+    }
+
+    enum JournalAction: Equatable, Sendable {
+        case none
+        case chooseInitial(JournalWindowDestination)
+        case chooseOlder(prominent: Bool, destination: JournalWindowDestination)
+        case openInJournal(JournalWindowDestination)
+
+        var destination: JournalWindowDestination? {
+            switch self {
+            case .none: return nil
+            case .chooseInitial(let dest), .chooseOlder(_, let dest), .openInJournal(let dest):
+                return dest
+            }
+        }
+
+        var isProminent: Bool {
+            switch self {
+            case .chooseInitial: return true
+            case .chooseOlder(let prominent, _): return prominent
+            case .openInJournal, .none: return false
+            }
+        }
+    }
+
+    let isVisible: Bool
+    let showsOptInSwitch: Bool
+    let showsSetupIntro: Bool
+    let showsControls: Bool
+    let showsScanOlderAction: Bool
+    let showsStatus: Bool
+    let primaryStatus: PrimaryStatus?
+    let waitingOnDevice: Int
+    let unavailable: Int
+    let selectedOriginals: Int
+    let undated: Int
+    let exportNotice: ExportNotice?
+    let journalAction: JournalAction
+
+    init(folder: FolderSummary, snapshot: FoldersSnapshot) {
+        let isSetup = folder.mode == .settingUp
+        let policy = FolderPhotoControlsPolicy(
+            folderID: folder.id,
+            folderPhotosCapabilityListed: snapshot.folderPhotosCapabilityListed,
+            isSetup: isSetup,
+            kindsPhotosEnabled: folder.kinds.photos,
+            photoPathOptedIn: folder.photoPathOptedIn,
+            photoHistoryOptedIn: folder.photoHistoryOptedIn,
+            hasHeldOutPhotoHistory: folder.hasHeldOutPhotoHistory,
+            olderPhotoHistoryScanned: folder.olderPhotoHistoryScanned,
+            photoStatus: folder.photoStatus
+        )
+
+        let wideningUnopted = isSetup && folder.returning && !folder.photoPathOptedIn
+        let visible = policy.showsSharedPhotoControls && folder.mode != .off && !wideningUnopted
+        let showOptIn = visible && !isSetup
+        let showSetupIntro = visible && isSetup && !folder.returning
+        let showControls = visible && policy.showsInterpretationAndOriginals
+        let showScanOlder = visible
+            && policy.showsScanOlderPhotosAction
+            && folder.mode == .on
+            && folder.attention == nil
+
+        let status = folder.photoStatus
+        let showStatus = visible && !isSetup && folder.photoPathOptedIn && status != nil
+
+        let primary: PrimaryStatus?
+        if showStatus, let status {
+            let counts = status.counts
+            if status.state == "setting_up" && status.substate == "scanning" {
+                primary = .scanning
+            } else if status.state == "setting_up" && status.substate == "scan_paused" {
+                primary = .scanPaused
+            } else if policy.showsChooseInitialRangeInJournal {
+                primary = .choose
+            } else if status.state == "paused" {
+                primary = .paused
+            } else if counts.selected > 0 {
+                primary = .counts(inJournal: counts.inJournal, selected: counts.selected)
+            } else if counts.inJournal > 0 {
+                primary = .inJournalOnly(counts.inJournal)
+            } else if policy.showsOlderPhotosScannedPrompt {
+                primary = .olderScanned
+            } else if folder.hasHeldOutPhotoHistory || !folder.photoHistoryOptedIn {
+                primary = .waitingNew
+            } else {
+                primary = .noneYet
+            }
+        } else {
+            primary = nil
+        }
+
+        let exportHint = folder.recognizedExport ?? status?.recognizedExport
+        let notice: ExportNotice?
+        if visible && showControls, let exportHint {
+            notice = exportHint.kind == "google_takeout" ? .googleTakeout : .generic
+        } else {
+            notice = nil
+        }
+
+        let action: JournalAction
+        if visible && snapshot.paired && !isSetup && folder.photoPathOptedIn {
+            let deviceCID = status?.collectionDeviceCID
+            let detailDest = Self.destination(folderID: folder.id, deviceCID: deviceCID, openHistory: false)
+            let historyDest = Self.destination(folderID: folder.id, deviceCID: deviceCID, openHistory: true)
+            if policy.showsChooseInitialRangeInJournal {
+                action = .chooseInitial(historyDest)
+            } else if policy.showsOlderPhotosScannedPrompt {
+                action = .chooseOlder(prominent: !policy.showsActiveCounts, destination: historyDest)
+            } else if policy.showsOpenInJournalAction {
+                action = .openInJournal(detailDest)
+            } else {
+                action = .none
+            }
+        } else {
+            action = .none
+        }
+
+        self.isVisible = visible
+        self.showsOptInSwitch = showOptIn
+        self.showsSetupIntro = showSetupIntro
+        self.showsControls = showControls
+        self.showsScanOlderAction = showScanOlder
+        self.showsStatus = showStatus
+        self.primaryStatus = primary
+        self.waitingOnDevice = showStatus ? max(0, status?.counts.waitingOnDevice ?? 0) : 0
+        self.unavailable = showStatus ? max(0, status?.counts.unavailable ?? 0) : 0
+        self.selectedOriginals = showStatus ? max(0, status?.counts.selectedOriginals ?? 0) : 0
+        self.undated = showStatus ? max(0, status?.counts.undated ?? 0) : 0
+        self.exportNotice = notice
+        self.journalAction = action
+    }
+
+    static func destination(folderID: String, deviceCID: String?, openHistory: Bool) -> JournalWindowDestination {
+        let components = FolderPhotoWire.journalFolderDetailDestination(
+            folderID: folderID,
+            deviceCID: deviceCID,
+            openHistory: openHistory
+        )
+        return JournalWindowDestination(path: components.path, query: components.query)
+            ?? JournalWindowDestination(path: FolderPhotoWire.sourcesFallbackPath)!
+    }
+}
 
 extension SettingsView {
     @ViewBuilder
@@ -293,6 +456,12 @@ struct FolderSourcePaneView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             kindsSection(folder)
+
+            let photoPresentation = FolderPhotoSectionPresentation(folder: folder, snapshot: snapshot)
+            if photoPresentation.isVisible {
+                photoSelectionSection(folder, presentation: photoPresentation)
+            }
+
             facetSection(folder)
 
             if showsCloudSection(folder) {
@@ -612,6 +781,248 @@ struct FolderSourcePaneView: View {
             }
         }
         .accessibilityIdentifier(AXID.Settings.Sources.foldersKinds)
+    }
+
+    private func photoSelectionSection(
+        _ folder: FolderSummary,
+        presentation: FolderPhotoSectionPresentation
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(FolderSourceCopy.photosHeading)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(.secondary)
+                .accessibilityAddTraits(.isHeader)
+
+            if presentation.showsOptInSwitch {
+                VStack(alignment: .leading, spacing: 4) {
+                    Toggle(FolderSourceCopy.photosUseSelection, isOn: Binding(
+                        get: { folder.photoPathOptedIn },
+                        set: { next in
+                            Task {
+                                await appState.folderSource?.setPhotoPath(
+                                    id: folder.id,
+                                    enabled: next,
+                                    includeHistory: false
+                                )
+                            }
+                        }
+                    ))
+                    .toggleStyle(.switch)
+                    .tint(SetupChromeColor.solOrange)
+                    .accessibilityIdentifier(AXID.Settings.Sources.foldersPhotosOptIn)
+
+                    Text(photoOptInCaption(folder))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            } else if presentation.showsSetupIntro {
+                Text(FolderSourceCopy.photosSetupIntro)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else if presentation.showsControls {
+                Text(FolderSourceCopy.photosUseSelectionOn)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            if presentation.showsControls {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(FolderSourceCopy.photosInterpretation)
+                        .font(.callout)
+
+                    Picker(FolderSourceCopy.photosInterpretation, selection: Binding(
+                        get: { folder.photoInterpretation },
+                        set: { next in
+                            Task {
+                                await appState.folderSource?.setPhotoInterpretation(
+                                    id: folder.id,
+                                    interpretation: next
+                                )
+                            }
+                        }
+                    )) {
+                        Text(FolderSourceCopy.photosMixed).tag(FolderPhotoInterpretation.mixed)
+                        Text(FolderSourceCopy.photosPersonal).tag(FolderPhotoInterpretation.personalPhotoCollection)
+                    }
+                    .pickerStyle(.radioGroup)
+                    .tint(SetupChromeColor.solOrange)
+                    .labelsHidden()
+                    .accessibilityIdentifier(AXID.Settings.Sources.foldersPhotosInterpretation)
+
+                    Text(FolderSourceCopy.photosInterpretationNote)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Toggle(FolderSourceCopy.photosKeepOriginals, isOn: Binding(
+                        get: { folder.keepOriginals },
+                        set: { next in
+                            Task {
+                                await appState.folderSource?.setKeepOriginals(
+                                    id: folder.id,
+                                    enabled: next
+                                )
+                            }
+                        }
+                    ))
+                    .toggleStyle(.checkbox)
+                    .tint(SetupChromeColor.solOrange)
+                    .accessibilityIdentifier(AXID.Settings.Sources.foldersPhotosKeepOriginals)
+
+                    Text(FolderSourceCopy.photosKeepOriginalsNote)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+
+            if presentation.showsStatus, let primary = presentation.primaryStatus {
+                photoStatusCard(primary: primary, presentation: presentation)
+            }
+
+            if let notice = presentation.exportNotice {
+                Text(notice == .googleTakeout
+                     ? FolderSourceCopy.photosExportTakeout
+                     : FolderSourceCopy.photosExportGeneric)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier(AXID.Settings.Sources.foldersPhotosExportNotice)
+            }
+
+            if presentation.showsScanOlderAction || presentation.journalAction != .none {
+                HStack(spacing: 8) {
+                    if presentation.showsScanOlderAction {
+                        Button(FolderSourceCopy.photosScanOlder) {
+                            Task { await appState.folderSource?.scanOlderPhotoHistory(id: folder.id) }
+                        }
+                        .accessibilityIdentifier(AXID.Settings.Sources.foldersPhotosScanOlder)
+                    }
+
+                    photoJournalActionButton(presentation.journalAction)
+                }
+            }
+        }
+        .accessibilityIdentifier(AXID.Settings.Sources.foldersPhotosSection)
+    }
+
+    private func photoOptInCaption(_ folder: FolderSummary) -> String {
+        if !folder.photoPathOptedIn {
+            return FolderSourceCopy.photosUseSelectionOff
+        }
+        if folder.hasHeldOutPhotoHistory {
+            return FolderSourceCopy.photosFutureOnlyNote
+        }
+        return FolderSourceCopy.photosUseSelectionOn
+    }
+
+    private func photoStatusCard(
+        primary: FolderPhotoSectionPresentation.PrimaryStatus,
+        presentation: FolderPhotoSectionPresentation
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(photoPrimaryStatusText(primary))
+                .font(.callout)
+                .fixedSize(horizontal: false, vertical: true)
+
+            if presentation.waitingOnDevice > 0 {
+                Text(FolderSourceCopy.photosStatusWaiting(presentation.waitingOnDevice))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if presentation.unavailable > 0 {
+                Text(FolderSourceCopy.photosStatusUnavailable(presentation.unavailable))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if presentation.selectedOriginals > 0 {
+                Text(FolderSourceCopy.photosStatusOriginals(presentation.selectedOriginals))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if presentation.undated > 0 {
+                Text(FolderSourceCopy.photosStatusUndated(presentation.undated))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(Color.primary.opacity(0.04))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .stroke(Color.primary.opacity(0.07), lineWidth: 1)
+        )
+        .accessibilityIdentifier(AXID.Settings.Sources.foldersPhotosStatus)
+    }
+
+    private func photoPrimaryStatusText(_ status: FolderPhotoSectionPresentation.PrimaryStatus) -> String {
+        switch status {
+        case .scanning:
+            return FolderSourceCopy.photosStatusScanning
+        case .scanPaused:
+            return FolderSourceCopy.photosStatusScanPaused
+        case .choose:
+            return FolderSourceCopy.photosStatusChoose
+        case .paused:
+            return FolderSourceCopy.photosStatusPaused
+        case .counts(let inJournal, let selected):
+            return FolderSourceCopy.photosStatusCounts(inJournal: inJournal, selected: selected)
+        case .inJournalOnly(let count):
+            return FolderSourceCopy.photosStatusInJournal(count)
+        case .olderScanned:
+            return FolderSourceCopy.photosStatusOlderScanned
+        case .waitingNew:
+            return FolderSourceCopy.photosStatusWaitingNew
+        case .noneYet:
+            return FolderSourceCopy.photosStatusNone
+        }
+    }
+
+    @ViewBuilder
+    private func photoJournalActionButton(_ action: FolderPhotoSectionPresentation.JournalAction) -> some View {
+        switch action {
+        case .none:
+            EmptyView()
+        case .chooseInitial(let destination):
+            Button(FolderSourceCopy.photosChooseInJournal) {
+                appState.openJournalWindowDirectly(destination)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(SetupChromeColor.solOrange)
+            .accessibilityIdentifier(AXID.Settings.Sources.foldersPhotosOpenJournal)
+        case .chooseOlder(let prominent, let destination):
+            if prominent {
+                Button(FolderSourceCopy.photosChooseOlderInJournal) {
+                    appState.openJournalWindowDirectly(destination)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(SetupChromeColor.solOrange)
+                .accessibilityIdentifier(AXID.Settings.Sources.foldersPhotosOpenJournal)
+            } else {
+                Button(FolderSourceCopy.photosChooseOlderInJournal) {
+                    appState.openJournalWindowDirectly(destination)
+                }
+                .accessibilityIdentifier(AXID.Settings.Sources.foldersPhotosOpenJournal)
+            }
+        case .openInJournal(let destination):
+            Button(FolderSourceCopy.photosOpenJournal) {
+                appState.openJournalWindowDirectly(destination)
+            }
+            .accessibilityIdentifier(AXID.Settings.Sources.foldersPhotosOpenJournal)
+        }
     }
 
     private func kindToggleRow(title: String, detail: String, isOn: Bool, onChange: @escaping @Sendable @MainActor (Bool) -> Void) -> some View {

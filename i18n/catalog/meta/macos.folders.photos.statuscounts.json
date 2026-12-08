@@ -1,0 +1,35 @@
+{
+  "description": "Canonical status count showing how many chosen photos are in the journal.",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "selected",
+      "type": "cardinal",
+      "numeric_style": "ungrouped",
+      "min": 0
+    },
+    {
+      "name": "inJournal",
+      "type": "string"
+    },
+    {
+      "name": "selectedDisplay",
+      "type": "string"
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 1000,
+  "source_revision": "e8b0082a5a05355667aec9f401eacaf0166e30fd91085d296d19e8a57d77a7ff",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "selected",
+    "type": "cardinal"
+  }
+}

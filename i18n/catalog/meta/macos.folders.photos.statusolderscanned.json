@@ -1,0 +1,16 @@
+{
+  "description": "Canonical status line after scanning held-out older photos on an existing folder.",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "98b3b30622943fceccc56a2e07eaf2c3b43946a6bfbb540dcbf5f495f146328c",
+  "risk": "routine",
+  "auto_merge": true
+}

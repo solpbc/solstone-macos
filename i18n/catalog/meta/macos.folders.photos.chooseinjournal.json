@@ -1,0 +1,16 @@
+{
+  "description": "Button opening the folder photo page in the journal to choose what comes in.",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "80e02b092050eb06a5856ad5b66a5927e3ebb3925e22235e03673ff737844c76",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -206,10 +206,64 @@ enum FolderSourceCopy {
         return "\(base)\n\n\(sizeLine)"
     }
     static func itemCount(_ count: Int) -> String {
+        MacStrings.macos_desktopshellmodel_items_plural(count, grouped(count))
+    }
+
+    // Folder photo selection
+    static var photosHeading: String { MacStrings.macos_folders_photos_heading() }
+    static var photosSetupIntro: String { MacStrings.macos_folders_photos_setupintro() }
+    static var photosUseSelection: String { MacStrings.macos_folders_photos_useselection() }
+    static var photosUseSelectionOff: String { MacStrings.macos_folders_photos_useselectionoff() }
+    static var photosFutureOnlyNote: String { MacStrings.macos_folders_photos_futureonlynote() }
+    static var photosUseSelectionOn: String { MacStrings.macos_folders_photos_useselectionon() }
+    static var photosInterpretation: String { MacStrings.macos_folders_photos_interpretation() }
+    static var photosMixed: String { MacStrings.macos_folders_photos_mixed() }
+    static var photosPersonal: String { MacStrings.macos_folders_photos_personal() }
+    static var photosInterpretationNote: String { MacStrings.macos_folders_photos_interpretationnote() }
+    static var photosKeepOriginals: String { MacStrings.macos_folders_photos_keeporiginals() }
+    static var photosKeepOriginalsNote: String { MacStrings.macos_folders_photos_keeporiginalsnote() }
+    static var photosScanOlder: String { MacStrings.macos_folders_photos_scanolder() }
+    static var photosStatusScanning: String { MacStrings.macos_folders_photos_statusscanning() }
+    static var photosStatusScanPaused: String { MacStrings.macos_folders_photos_statusscanpaused() }
+    static var photosStatusChoose: String { MacStrings.macos_folders_photos_statuschoose() }
+    static var photosStatusOlderScanned: String { MacStrings.macos_folders_photos_statusolderscanned() }
+    static var photosStatusPaused: String { MacStrings.macos_folders_photos_statuspaused() }
+    static var photosStatusWaitingNew: String { MacStrings.macos_folders_photos_statuswaitingnew() }
+    static var photosStatusNone: String { MacStrings.macos_folders_photos_statusnone() }
+    static var photosExportTakeout: String { MacStrings.macos_folders_photos_exporttakeout() }
+    static var photosExportGeneric: String { MacStrings.macos_folders_photos_exportgeneric() }
+    static var photosChooseInJournal: String { MacStrings.macos_folders_photos_chooseinjournal() }
+    static var photosChooseOlderInJournal: String { MacStrings.macos_folders_photos_chooseolderinjournal() }
+    static var photosOpenJournal: String { MacStrings.macos_folders_photos_openjournal() }
+
+    static func photosStatusCounts(inJournal: Int, selected: Int) -> String {
+        MacStrings.macos_folders_photos_statuscounts(selected, grouped(inJournal), grouped(selected))
+    }
+
+    static func photosStatusInJournal(_ count: Int) -> String {
+        MacStrings.macos_folders_photos_statusinjournal(count, grouped(count))
+    }
+
+    static func photosStatusWaiting(_ count: Int) -> String {
+        MacStrings.macos_folders_photos_statuswaiting(count, grouped(count))
+    }
+
+    static func photosStatusUnavailable(_ count: Int) -> String {
+        MacStrings.macos_folders_photos_statusunavailable(count, grouped(count))
+    }
+
+    static func photosStatusOriginals(_ count: Int) -> String {
+        MacStrings.macos_folders_photos_statusoriginals(count, grouped(count))
+    }
+
+    static func photosStatusUndated(_ count: Int) -> String {
+        MacStrings.macos_folders_photos_statusundated(count, grouped(count))
+    }
+
+    private static func grouped(_ value: Int) -> String {
         let formatter = NumberFormatter()
         formatter.numberStyle = .decimal
         formatter.usesGroupingSeparator = true
-        let display = formatter.string(from: NSNumber(value: count)) ?? String(count)
-        return MacStrings.macos_desktopshellmodel_items_plural(count, display)
+        return formatter.string(from: NSNumber(value: value)) ?? String(value)
     }
 }

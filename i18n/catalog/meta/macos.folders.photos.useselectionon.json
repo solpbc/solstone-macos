@@ -1,0 +1,16 @@
+{
+  "description": "Caption under the opt-in switch once older photos have been scanned or included.",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "1dc9061f364026717227c82e15d4b6df947c7475a117a32af88c68fd1f3d1a70",
+  "risk": "routine",
+  "auto_merge": true
+}

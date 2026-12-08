@@ -1,0 +1,16 @@
+{
+  "description": "Explanation of how mixed folders and personal photo collections select photos.",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "e794c6a12cf6ca7f7f8a30b2d6472553643c9558382171079511eaf535373be2",
+  "risk": "routine",
+  "auto_merge": true
+}

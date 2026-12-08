@@ -1,0 +1,16 @@
+{
+  "description": "Calm notice when the journal recognizes a Google Takeout photo export. Keep Google Takeout casing.",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "80fde989b9009f28acd5ffb1432d79607c49525591c32c826c4074d4ddb8092a",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Caption under the opt-in switch when off on an existing folder.",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "29375775026940c3894ff9dc6a637bd8754983898a0f232912710274eb5417b1",
+  "risk": "routine",
+  "auto_merge": true
+}

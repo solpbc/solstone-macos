@@ -1,0 +1,16 @@
+{
+  "description": "Canonical status line while the folder photo detail scan is active.",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "092ac358e2afce75cbfac77112bbe2c07d1d884643bd3d099176c5adfc9b2c32",
+  "risk": "routine",
+  "auto_merge": true
+}

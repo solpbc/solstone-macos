@@ -1,0 +1,16 @@
+{
+  "description": "Button opening the folder photo page in the journal to choose older photos after scanning them.",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "42ad7f40436e4231cfe8918d3471c19a307c6db81a6f76af20d61468f5333ecb",
+  "risk": "routine",
+  "auto_merge": true
+}

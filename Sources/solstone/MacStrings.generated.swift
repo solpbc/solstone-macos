@@ -3914,6 +3914,161 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_folders_photos_chooseinjournal() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e63686f6f7365696e6a6f75726e616c", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_chooseolderinjournal() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e63686f6f73656f6c646572696e6a6f75726e616c", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_exportgeneric() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e6578706f727467656e65726963", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_exporttakeout() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e6578706f727474616b656f7574", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_futureonlynote() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e6675747572656f6e6c796e6f7465", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_heading() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e68656164696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_interpretation() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e696e746572707265746174696f6e", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_interpretationnote() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e696e746572707265746174696f6e6e6f7465", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_keeporiginals() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e6b6565706f726967696e616c73", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_keeporiginalsnote() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e6b6565706f726967696e616c736e6f7465", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_mixed() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e6d69786564", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_openjournal() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e6f70656e6a6f75726e616c", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_personal() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e706572736f6e616c", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_scanolder() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e7363616e6f6c646572", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_setupintro() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e7365747570696e74726f", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_statuschoose() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e73746174757363686f6f7365", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_statuscounts(_ selected: Int, _ inJournal: String, _ selectedDisplay: String) -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e737461747573636f756e7473", [Int64(selected), inJournal, selectedDisplay, String(selected)])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_statusinjournal(_ count: Int, _ display: String) -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e737461747573696e6a6f75726e616c", [Int64(count), display, String(count)])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_statusnone() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e7374617475736e6f6e65", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_statusolderscanned() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e7374617475736f6c6465727363616e6e6564", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_statusoriginals(_ count: Int, _ display: String) -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e7374617475736f726967696e616c73", [Int64(count), display, String(count)])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_statuspaused() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e737461747573706175736564", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_statusscanning() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e7374617475737363616e6e696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_statusscanpaused() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e7374617475737363616e706175736564", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_statusunavailable(_ count: Int, _ display: String) -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e737461747573756e617661696c61626c65", [Int64(count), display, String(count)])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_statusundated(_ count: Int, _ display: String) -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e737461747573756e6461746564", [Int64(count), display, String(count)])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_statuswaiting(_ count: Int, _ display: String) -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e73746174757377616974696e67", [Int64(count), display, String(count)])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_statuswaitingnew() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e73746174757377616974696e676e6577", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_useselection() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e75736573656c656374696f6e", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_useselectionoff() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e75736573656c656374696f6e6f6666", [])
+    }
+
+    @usableFromInline
+    static func macos_folders_photos_useselectionon() -> String {
+        render("m6d61636f732e666f6c646572732e70686f746f732e75736573656c656374696f6e6f6e", [])
+    }
+
+    @usableFromInline
     static func macos_folders_preview() -> String {
         render("m6d61636f732e666f6c646572732e70726576696577", [])
     }

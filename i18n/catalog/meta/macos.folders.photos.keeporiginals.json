@@ -1,0 +1,16 @@
+{
+  "description": "Checkbox or switch label to keep original photo files going forward.",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "d3a077d85ac0370c9e9ef48d537b8fc71173064bffd2361db3865179583fe15d",
+  "risk": "routine",
+  "auto_merge": true
+}

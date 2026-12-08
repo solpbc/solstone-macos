@@ -1,0 +1,16 @@
+{
+  "description": "Opt-in switch label on an existing configured folder.",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "bda77c023b459618ae993d64a530cebd74b91a4498f5abccc977c78d00a80384",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Subheading above the mixed folder vs personal photo collection choice.",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "2542742b62246c1730b7ca9e360c28dcea72bb562dad929a43ab1cf6bdf91342",
+  "risk": "routine",
+  "auto_merge": true
+}

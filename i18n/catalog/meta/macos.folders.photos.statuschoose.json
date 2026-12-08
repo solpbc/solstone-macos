@@ -1,0 +1,16 @@
+{
+  "description": "Canonical status line when initial scan is complete and waiting for choice in the journal.",
+  "context": "the solstone app on macOS, folders source UI. Translate the whole message; named values may be reordered.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "2ed79e2a0719849ce841c4d57d7739607b29c7e6c320a76cd0ed57ff8b43d6a0",
+  "risk": "routine",
+  "auto_merge": true
+}

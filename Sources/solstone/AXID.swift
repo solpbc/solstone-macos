@@ -275,6 +275,14 @@ enum AXID {
             static let foldersOverlapOverride = "settings.sources.folders.overlapOverride"
             static let foldersDetail = "settings.sources.folders.detail"
             static let foldersRemove = "settings.sources.folders.remove"
+            static let foldersPhotosSection = "settings.sources.folders.photos.section"
+            static let foldersPhotosOptIn = "settings.sources.folders.photos.optIn"
+            static let foldersPhotosInterpretation = "settings.sources.folders.photos.interpretation"
+            static let foldersPhotosKeepOriginals = "settings.sources.folders.photos.keepOriginals"
+            static let foldersPhotosScanOlder = "settings.sources.folders.photos.scanOlder"
+            static let foldersPhotosStatus = "settings.sources.folders.photos.status"
+            static let foldersPhotosExportNotice = "settings.sources.folders.photos.exportNotice"
+            static let foldersPhotosOpenJournal = "settings.sources.folders.photos.openJournal"
         }
 
         enum Permissions {

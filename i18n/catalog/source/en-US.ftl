@@ -2884,3 +2884,83 @@ macos.webtile.closed = this tile closed. open it again from home if it's still t
 macos.webtile.cantopen = this tile can't open right now. try again in a moment.
 
 macos.webtile.busy = too many tiles are open on your journal. close one you're not using, or try again later.
+
+macos.folders.photos.heading = photos in this folder
+
+macos.folders.photos.setupintro = the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal.
+
+macos.folders.photos.useselection = choose photos with your journal
+
+macos.folders.photos.useselectionoff = existing photos stay as they are. turning this on applies only to new photos added going forward.
+
+macos.folders.photos.futureonlynote = applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal.
+
+macos.folders.photos.useselectionon = the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files.
+
+macos.folders.photos.interpretation = what kind of folder this is
+
+macos.folders.photos.mixed = mixed folder
+
+macos.folders.photos.personal = personal photo collection
+
+macos.folders.photos.interpretationnote = personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal.
+
+macos.folders.photos.keeporiginals = keep original photo files
+
+macos.folders.photos.keeporiginalsnote = small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are.
+
+macos.folders.photos.scanolder = scan older photos
+
+macos.folders.photos.statusscanning = scanning photo details… no photos are coming in during the scan.
+
+macos.folders.photos.statusscanpaused = photo scan paused. keep the solstone app open to finish scanning details.
+
+macos.folders.photos.statuschoose = scan done. open your journal to see counts and choose what comes in.
+
+macos.folders.photos.statusolderscanned = older photos scanned. open your journal to see counts and choose how far back.
+
+macos.folders.photos.statuspaused = photo selection is paused. no photos are coming in.
+
+macos.folders.photos.statuscounts = { $selected ->
+    [one] { $inJournal } of 1 chosen photo in your journal
+   *[other] { $inJournal } of { $selectedDisplay } chosen photos in your journal
+}
+
+macos.folders.photos.statusinjournal = { $count ->
+    [one] 1 photo in your journal
+   *[other] { $display } photos in your journal
+}
+
+macos.folders.photos.statuswaitingnew = waiting for new photos.
+
+macos.folders.photos.statusnone = no chosen photos yet.
+
+macos.folders.photos.statusunavailable = { $count ->
+    [one] 1 photo unavailable
+   *[other] { $display } photos unavailable
+}
+
+macos.folders.photos.statusoriginals = { $count ->
+    [one] 1 original file chosen
+   *[other] { $display } original files chosen
+}
+
+macos.folders.photos.statusundated = { $count ->
+    [one] 1 photo without a date taken. review in your journal.
+   *[other] { $display } photos without a date taken. review in your journal.
+}
+
+macos.folders.photos.exporttakeout = this looks like a Google Takeout export. open your journal for details.
+
+macos.folders.photos.exportgeneric = this looks like a photo export. open your journal for details.
+
+macos.folders.photos.chooseinjournal = choose what comes in
+
+macos.folders.photos.chooseolderinjournal = choose older photos in your journal
+
+macos.folders.photos.openjournal = open in your journal
+
+macos.folders.photos.statuswaiting = { $count ->
+    [one] 1 photo waiting on this mac
+   *[other] { $display } photos waiting on this mac
+}
