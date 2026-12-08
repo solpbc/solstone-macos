@@ -479,6 +479,78 @@ public struct UploadClient: Sendable, SharedSourceTransport, JournalDiscoveryCat
         )
     }
 
+    /// Raw Protocol v3 GET preserving status code, JSON body, and `Retry-After` on non-2xx replies
+    /// (used by `/app/devices/ingest/folder/photos/*`, sharing this client's single `URLSession`).
+    func folderRawGet(serverURL: String, path: String) async throws -> (data: Data, statusCode: Int, retryAfter: String?) {
+        guard let url = URL(string: "\(serverURL)\(path)") else {
+            throw UploadError.invalidURL
+        }
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue(IngestProtocolV3.headerValue, forHTTPHeaderField: IngestProtocolV3.headerName)
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.attachLoopbackCapability()
+        let (data, response) = try await session.data(for: request)
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw UploadError.invalidResponse
+        }
+        return (data, httpResponse.statusCode, httpResponse.value(forHTTPHeaderField: "Retry-After"))
+    }
+
+    /// Raw Protocol v3 JSON POST preserving status code, JSON body, and `Retry-After` on non-2xx replies
+    /// (used by `/app/devices/ingest/folder/photos/*`, sharing this client's single `URLSession`).
+    func folderRawPostJSON(serverURL: String, path: String, body: Data) async throws -> (data: Data, statusCode: Int, retryAfter: String?) {
+        guard let url = URL(string: "\(serverURL)\(path)") else {
+            throw UploadError.invalidURL
+        }
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue(IngestProtocolV3.headerValue, forHTTPHeaderField: IngestProtocolV3.headerName)
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.httpBody = body
+        request.attachLoopbackCapability()
+        let (data, response) = try await session.data(for: request)
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw UploadError.invalidResponse
+        }
+        return (data, httpResponse.statusCode, httpResponse.value(forHTTPHeaderField: "Retry-After"))
+    }
+
+    /// Prepare and upload one or more staged files via Protocol v3 while preserving non-2xx response
+    /// bodies and `Retry-After` headers (required for `source == "photos"` `PixelReceiptAck` replies).
+    func uploadFolderFilesRaw(
+        _ files: [URL],
+        serverURL: String,
+        day: String,
+        segment: String,
+        metadata: [String: IngestJSONValue]?,
+        source: String,
+        bodyURL: URL,
+        isCurrent: @Sendable () async -> Bool
+    ) async -> (data: Data, statusCode: Int, retryAfter: String?)? {
+        guard !files.isEmpty, !Task.isCancelled, await isCurrent() else { return nil }
+        defer { try? FileManager.default.removeItem(at: bodyURL) }
+        do {
+            let prepared = try prepareUpload(
+                serverURL: serverURL,
+                day: day,
+                segment: segment,
+                mediaFiles: files,
+                metadata: metadata,
+                source: source,
+                bodyURL: bodyURL
+            )
+            guard !Task.isCancelled, await isCurrent() else { return nil }
+            let (data, response) = try await session.upload(for: prepared.request, fromFile: prepared.bodyURL)
+            guard let httpResponse = response as? HTTPURLResponse else { return nil }
+            return (data, httpResponse.statusCode, httpResponse.value(forHTTPHeaderField: "Retry-After"))
+        } catch {
+            Logger.upload.info("Folder photo upload failed: \(error.localizedDescription, privacy: .public)")
+            return nil
+        }
+    }
+
     /// Raw Protocol v3 GET for folder-source endpoints (`/folder/facets`, `/folder/supported`).
     func folderGet(serverURL: String, path: String) async throws -> Data {
         guard let url = URL(string: "\(serverURL)\(path)") else {

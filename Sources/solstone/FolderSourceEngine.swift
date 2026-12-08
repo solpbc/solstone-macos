@@ -3,6 +3,7 @@
 
 import CryptoKit
 import Foundation
+import SolstonePhotosCore
 
 /// Serial engine owning the durable per-folder ledger (`Solstone/folders/ledger.json`),
 /// recursive non-hydrating scans, five-minute windowing, note edit coalescing & revert
@@ -141,15 +142,159 @@ actor FolderSourceEngine {
         var cloudWaiting: Int?
         /// Total bytes of those waiting cloud-only files, shown in the confirmation prompt.
         var cloudWaitingBytes: Int64?
+        /// True when this folder uses the shared journal-guided photo selection path.
+        var photoPathOptedIn: Bool = false
+        /// True once a historical photo range wider than `"none"` has been confirmed on the journal.
+        var photoHistoryOptedIn: Bool = false
+        /// Forward-only opt-in to keep supported original photo files (up to 64 MiB); default `false`.
+        var keepOriginals: Bool = false
+        /// Safe default `.mixed`; owner may choose `.personalPhotoCollection`.
+        var photoInterpretation: FolderPhotoInterpretation = .mixed
+
+        var sharedPhotoPathActive: Bool { photoPathOptedIn && kinds.photos }
+
+        mutating func downgradePendingPhotoContentToMetadataOnly() {
+            for i in pending.indices where pending[i].kind == .photos && pending[i].delivery == .content {
+                pending[i].delivery = .metadataOnly
+                pending[i].contentHash = nil
+                pending[i].inlineNoteText = nil
+            }
+        }
+
+        init(
+            id: String,
+            path: String,
+            name: String,
+            bookmark: Data? = nil,
+            mode: FolderMode = .settingUp,
+            pausedBeforeSetup: Bool? = nil,
+            returning: Bool = false,
+            widening: Bool = false,
+            kinds: FolderKinds = .allOn,
+            facet: String? = nil,
+            span: FolderSpan = .last30Days,
+            overlap: FolderOverlapInfo? = nil,
+            spanFromMs: Int64? = nil,
+            files: [String: TrackedFile] = [:],
+            pending: [PendingEvent] = [],
+            backfillDone: Int = 0,
+            deliveredTotal: Int = 0,
+            lastAddedMs: Int64? = nil,
+            lastCheckedMs: Int64? = nil,
+            fallbackToDetails: Int = 0,
+            attention: FolderAttention? = nil,
+            cantRead: Int = 0,
+            downloadsFromCloud: Bool? = nil,
+            cloudRequested: [String]? = nil,
+            cloudWaiting: Int? = nil,
+            cloudWaitingBytes: Int64? = nil,
+            photoPathOptedIn: Bool = false,
+            photoHistoryOptedIn: Bool = false,
+            keepOriginals: Bool = false,
+            photoInterpretation: FolderPhotoInterpretation = .mixed
+        ) {
+            self.id = id
+            self.path = path
+            self.name = name
+            self.bookmark = bookmark
+            self.mode = mode
+            self.pausedBeforeSetup = pausedBeforeSetup
+            self.returning = returning
+            self.widening = widening
+            self.kinds = kinds
+            self.facet = facet
+            self.span = span
+            self.overlap = overlap
+            self.spanFromMs = spanFromMs
+            self.files = files
+            self.pending = pending
+            self.backfillDone = backfillDone
+            self.deliveredTotal = deliveredTotal
+            self.lastAddedMs = lastAddedMs
+            self.lastCheckedMs = lastCheckedMs
+            self.fallbackToDetails = fallbackToDetails
+            self.attention = attention
+            self.cantRead = cantRead
+            self.downloadsFromCloud = downloadsFromCloud
+            self.cloudRequested = cloudRequested
+            self.cloudWaiting = cloudWaiting
+            self.cloudWaitingBytes = cloudWaitingBytes
+            self.photoPathOptedIn = photoPathOptedIn
+            self.photoHistoryOptedIn = photoHistoryOptedIn
+            self.keepOriginals = keepOriginals
+            self.photoInterpretation = photoInterpretation
+        }
+
+        enum CodingKeys: String, CodingKey {
+            case id, path, name, bookmark, mode, pausedBeforeSetup, returning, widening
+            case kinds, facet, span, overlap, spanFromMs, files, pending
+            case backfillDone, deliveredTotal, lastAddedMs, lastCheckedMs, fallbackToDetails
+            case attention, cantRead, downloadsFromCloud, cloudRequested, cloudWaiting, cloudWaitingBytes
+            case photoPathOptedIn, photoHistoryOptedIn, keepOriginals, photoInterpretation
+        }
+
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            id = try c.decode(String.self, forKey: .id)
+            path = try c.decode(String.self, forKey: .path)
+            name = try c.decode(String.self, forKey: .name)
+            bookmark = try c.decodeIfPresent(Data.self, forKey: .bookmark)
+            mode = try c.decodeIfPresent(FolderMode.self, forKey: .mode) ?? .settingUp
+            pausedBeforeSetup = try c.decodeIfPresent(Bool.self, forKey: .pausedBeforeSetup)
+            returning = try c.decodeIfPresent(Bool.self, forKey: .returning) ?? false
+            widening = try c.decodeIfPresent(Bool.self, forKey: .widening) ?? false
+            kinds = try c.decodeIfPresent(FolderKinds.self, forKey: .kinds) ?? .allOn
+            facet = try c.decodeIfPresent(String.self, forKey: .facet)
+            span = try c.decodeIfPresent(FolderSpan.self, forKey: .span) ?? .last30Days
+            overlap = try c.decodeIfPresent(FolderOverlapInfo.self, forKey: .overlap)
+            spanFromMs = try c.decodeIfPresent(Int64.self, forKey: .spanFromMs)
+            files = try c.decodeIfPresent([String: TrackedFile].self, forKey: .files) ?? [:]
+            pending = try c.decodeIfPresent([PendingEvent].self, forKey: .pending) ?? []
+            backfillDone = try c.decodeIfPresent(Int.self, forKey: .backfillDone) ?? 0
+            deliveredTotal = try c.decodeIfPresent(Int.self, forKey: .deliveredTotal) ?? 0
+            lastAddedMs = try c.decodeIfPresent(Int64.self, forKey: .lastAddedMs)
+            lastCheckedMs = try c.decodeIfPresent(Int64.self, forKey: .lastCheckedMs)
+            fallbackToDetails = try c.decodeIfPresent(Int.self, forKey: .fallbackToDetails) ?? 0
+            attention = try c.decodeIfPresent(FolderAttention.self, forKey: .attention)
+            cantRead = try c.decodeIfPresent(Int.self, forKey: .cantRead) ?? 0
+            downloadsFromCloud = try c.decodeIfPresent(Bool.self, forKey: .downloadsFromCloud)
+            cloudRequested = try c.decodeIfPresent([String].self, forKey: .cloudRequested)
+            cloudWaiting = try c.decodeIfPresent(Int.self, forKey: .cloudWaiting)
+            cloudWaitingBytes = try c.decodeIfPresent(Int64.self, forKey: .cloudWaitingBytes)
+            // Backwards-compatible defaults for pre-upgrade ledger.json files:
+            photoPathOptedIn = try c.decodeIfPresent(Bool.self, forKey: .photoPathOptedIn) ?? false
+            photoHistoryOptedIn = try c.decodeIfPresent(Bool.self, forKey: .photoHistoryOptedIn) ?? false
+            keepOriginals = try c.decodeIfPresent(Bool.self, forKey: .keepOriginals) ?? false
+            photoInterpretation = try c.decodeIfPresent(FolderPhotoInterpretation.self, forKey: .photoInterpretation) ?? .mixed
+        }
     }
 
     private struct Ledger: Codable, Equatable {
         var v: Int
         var folders: [FolderRecord]
+        var pendingPhotoTurnOffs: Set<String> = []
+
+        init(v: Int, folders: [FolderRecord], pendingPhotoTurnOffs: Set<String> = []) {
+            self.v = v
+            self.folders = folders
+            self.pendingPhotoTurnOffs = pendingPhotoTurnOffs
+        }
+
+        enum CodingKeys: String, CodingKey {
+            case v, folders, pendingPhotoTurnOffs
+        }
+
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            v = try c.decode(Int.self, forKey: .v)
+            folders = try c.decodeIfPresent([FolderRecord].self, forKey: .folders) ?? []
+            pendingPhotoTurnOffs = try c.decodeIfPresent(Set<String>.self, forKey: .pendingPhotoTurnOffs) ?? []
+        }
     }
 
     private let directory: URL
     private let ledgerURL: URL
+    private let photosDirectoryURL: URL
     private let reader: any FolderSystemReading
     private let totals: SourceTotals?
     private let timeZone: @Sendable () -> TimeZone
@@ -159,6 +304,10 @@ actor FolderSourceEngine {
     private var supported: FolderSupportedList = .defaults
     private var previews: [String: FolderPreviewSummary] = [:]
     private var cloudReleaseTasks: [UUID: Task<Void, Never>] = [:]
+    private var folderPhotosCapabilityListed: Bool? = nil
+    private var photoStates: [String: FolderPhotoSyncState] = [:]
+    private var corruptPhotoStateIDs: Set<String> = []
+    let photoIOCounters = FolderPhotoIOCounters()
 
     init(
         directory: URL,
@@ -169,6 +318,7 @@ actor FolderSourceEngine {
     ) {
         self.directory = directory
         self.ledgerURL = directory.appendingPathComponent(Self.ledgerFileName)
+        self.photosDirectoryURL = directory.appendingPathComponent("photos", isDirectory: true)
         self.reader = reader
         self.totals = totals
         self.timeZone = timeZone
@@ -177,10 +327,27 @@ actor FolderSourceEngine {
            let decoded = try? JSONDecoder().decode(Ledger.self, from: data),
            decoded.v == Self.ledgerVersion {
             self.ledger = decoded
-            for index in ledger.folders.indices { ledger.folders[index].applyKindChoices() }
+            for index in ledger.folders.indices {
+                ledger.folders[index].applyKindChoices()
+                if ledger.folders[index].sharedPhotoPathActive {
+                    ledger.folders[index].downgradePendingPhotoContentToMetadataOnly()
+                }
+            }
         } else {
             self.ledger = Ledger(v: Self.ledgerVersion, folders: [])
         }
+    }
+
+    func setFolderPhotosCapabilityListed(_ listed: Bool?) {
+        folderPhotosCapabilityListed = listed
+    }
+
+    func isFolderPhotosCapabilityListed() -> Bool? {
+        folderPhotosCapabilityListed
+    }
+
+    func ioSnapshot() -> FolderPhotoIOSnapshot {
+        photoIOCounters.snapshot()
     }
 
     func setSupportedList(_ list: FolderSupportedList) {
@@ -242,6 +409,8 @@ actor FolderSourceEngine {
         }
 
         let id = FolderSourceClassify.makeFolderID(name: name, canonicalPath: canonical)
+        let enableSharedPhotos = folderPhotosCapabilityListed == true
+        let suggestedInterp = FolderPhotoWire.suggestedInterpretation(forFolderName: name)
         let record = FolderRecord(
             id: id,
             path: canonical,
@@ -253,9 +422,19 @@ actor FolderSourceEngine {
             kinds: .allOn,
             facet: nil,
             span: .last30Days,
-            overlap: overlapInfo
+            overlap: overlapInfo,
+            photoPathOptedIn: enableSharedPhotos,
+            photoHistoryOptedIn: false,
+            keepOriginals: false,
+            photoInterpretation: suggestedInterp
         )
         ledger.folders.append(record)
+        if enableSharedPhotos {
+            var state = FolderPhotoSyncState()
+            state.prepareNewFolderSetup()
+            photoStates[id] = state
+            savePhotoSyncState(state, folderID: id)
+        }
         save()
         return .added(id: id)
     }
@@ -301,6 +480,14 @@ actor FolderSourceEngine {
                 // because iCloud Drive releases local copies while third-party storage does not.
                 ledger.folders[idx].downloadsFromCloud = nil
             }
+            if ledger.folders[idx].photoPathOptedIn {
+                var fresh = FolderPhotoSyncState()
+                fresh.prepareNewFolderSetup()
+                fresh.needsWalkBeforeFullScan = true
+                photoStates[id] = fresh
+                savePhotoSyncState(fresh, folderID: id)
+                ledger.folders[idx].photoHistoryOptedIn = false
+            }
         }
 
         ledger.folders[idx].path = canonical
@@ -315,8 +502,26 @@ actor FolderSourceEngine {
     func updateKinds(id: String, kinds: FolderKinds) -> Bool {
         guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
         guard ledger.folders[idx].kinds != kinds else { return false }
+        let wasSharedActive = ledger.folders[idx].sharedPhotoPathActive
         ledger.folders[idx].kinds = kinds
         ledger.folders[idx].applyKindChoices()
+        let nowSharedActive = ledger.folders[idx].sharedPhotoPathActive
+        if nowSharedActive {
+            ledger.folders[idx].downgradePendingPhotoContentToMetadataOnly()
+        }
+        if wasSharedActive && !nowSharedActive {
+            ledger.pendingPhotoTurnOffs.insert(id)
+            photoStates[id]?.lastStatus = nil
+        } else if !wasSharedActive && nowSharedActive {
+            ledger.pendingPhotoTurnOffs.remove(id)
+            if var state = loadPhotoSyncState(folderID: id) {
+                state.configDirty = true
+                state.needsFullScan = true
+                state.needsWalkBeforeFullScan = true
+                photoStates[id] = state
+                savePhotoSyncState(state, folderID: id)
+            }
+        }
         let unwantedKeys = ledger.folders[idx].files.compactMap { key, tracked in
             (!tracked.deliveredToJournal && tracked.cloudEvaluatedUnwanted == true) ? key : nil
         }
@@ -420,6 +625,11 @@ actor FolderSourceEngine {
         let value = (cleaned?.isEmpty == true) ? nil : cleaned
         guard ledger.folders[idx].facet != value else { return false }
         ledger.folders[idx].facet = value
+        if ledger.folders[idx].sharedPhotoPathActive, var state = loadPhotoSyncState(folderID: id) {
+            state.configDirty = true
+            photoStates[id] = state
+            savePhotoSyncState(state, folderID: id)
+        }
         save()
         return true
     }
@@ -451,6 +661,11 @@ actor FolderSourceEngine {
         guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
         guard ledger.folders[idx].mode == .on else { return false }
         ledger.folders[idx].mode = .paused
+        if ledger.folders[idx].sharedPhotoPathActive, var state = loadPhotoSyncState(folderID: id) {
+            state.configDirty = true
+            photoStates[id] = state
+            savePhotoSyncState(state, folderID: id)
+        }
         save()
         return true
     }
@@ -459,12 +674,18 @@ actor FolderSourceEngine {
         guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
         guard ledger.folders[idx].mode == .paused else { return false }
         ledger.folders[idx].mode = .on
+        if ledger.folders[idx].sharedPhotoPathActive, var state = loadPhotoSyncState(folderID: id) {
+            state.configDirty = true
+            photoStates[id] = state
+            savePhotoSyncState(state, folderID: id)
+        }
         save()
         return true
     }
 
     func turnOffFolder(id: String) -> Bool {
         guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
+        let hadPhotoPath = ledger.folders[idx].photoPathOptedIn
         let rootPath = ledger.folders[idx].path
         let bookmark = ledger.folders[idx].bookmark
         var releases: [CloudReleaseTarget] = []
@@ -489,6 +710,10 @@ actor FolderSourceEngine {
         for key in ledger.folders[idx].files.keys {
             ledger.folders[idx].files[key]?.fetchedFromCloud = nil
         }
+        if hadPhotoPath {
+            ledger.pendingPhotoTurnOffs.insert(id)
+            photoStates[id]?.lastStatus = nil
+        }
         previews[id] = nil
         save()
         scheduleCloudReleases(releases)
@@ -504,12 +729,23 @@ actor FolderSourceEngine {
         ledger.folders[idx].cloudRequested = nil
         ledger.folders[idx].cloudWaiting = nil
         ledger.folders[idx].cloudWaitingBytes = nil
+        if ledger.folders[idx].photoPathOptedIn {
+            ledger.pendingPhotoTurnOffs.remove(id)
+            if var state = loadPhotoSyncState(folderID: id) {
+                state.configDirty = true
+                state.needsFullScan = true
+                state.needsWalkBeforeFullScan = true
+                photoStates[id] = state
+                savePhotoSyncState(state, folderID: id)
+            }
+        }
         save()
         return true
     }
 
     func removeFolder(id: String) -> Bool {
         var releases: [CloudReleaseTarget] = []
+        let hadPhotoPath = ledger.folders.first(where: { $0.id == id })?.photoPathOptedIn == true
         for folder in ledger.folders where folder.id == id {
             for (relPath, tracked) in folder.files where tracked.fetchedFromCloud == true {
                 releases.append(CloudReleaseTarget(
@@ -524,8 +760,13 @@ actor FolderSourceEngine {
         let before = ledger.folders.count
         ledger.folders.removeAll { $0.id == id }
         previews[id] = nil
+        photoStates.removeValue(forKey: id)
+        deletePhotoSyncState(folderID: id)
         let removed = ledger.folders.count != before
         if removed {
+            if hadPhotoPath {
+                ledger.pendingPhotoTurnOffs.insert(id)
+            }
             save()
             scheduleCloudReleases(releases)
         }
@@ -551,6 +792,7 @@ actor FolderSourceEngine {
             ledger.folders[idx].spanFromMs = nil
             ledger.folders[idx].cloudWaiting = nil
             ledger.folders[idx].cloudWaitingBytes = nil
+            ledger.folders[idx].photoHistoryOptedIn = false
             for key in ledger.folders[idx].files.keys {
                 ledger.folders[idx].files[key]?.deliveredToJournal = false
                 ledger.folders[idx].files[key]?.contentHash = nil
@@ -561,9 +803,174 @@ actor FolderSourceEngine {
                 ledger.folders[idx].files[key]?.refusedContentHash = nil
                 ledger.folders[idx].files[key]?.cloudEvaluatedUnwanted = nil
             }
+            let fid = ledger.folders[idx].id
+            if var state = loadPhotoSyncState(folderID: fid) {
+                state.restartSetup()
+                photoStates[fid] = state
+                savePhotoSyncState(state, folderID: fid)
+            }
         }
+        ledger.pendingPhotoTurnOffs.removeAll()
+        folderPhotosCapabilityListed = nil
         previews.removeAll()
         save()
+    }
+
+    // MARK: - Shared Folder-Photo Owner Mutations
+
+    func setPhotoPath(id: String, enabled: Bool, includeHistory: Bool = false) -> Bool {
+        guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
+        if enabled {
+            ledger.folders[idx].photoPathOptedIn = true
+            ledger.folders[idx].downgradePendingPhotoContentToMetadataOnly()
+            ledger.pendingPhotoTurnOffs.remove(id)
+            var state = loadPhotoSyncState(folderID: id) ?? FolderPhotoSyncState()
+            let isConfigured = ledger.folders[idx].mode == .on || ledger.folders[idx].mode == .paused
+            if isConfigured && !includeHistory {
+                let existing: [(relPath: String, inode: FolderPhotoInode?)] = ledger.folders[idx].files.values.map { tracked in
+                    let ino = tracked.inode != 0 ? FolderPhotoInode(device: tracked.device, inode: tracked.inode) : nil
+                    return (tracked.relPath, ino)
+                }
+                state.optInExistingFolder(existing: existing)
+                ledger.folders[idx].photoHistoryOptedIn = false
+            } else {
+                state.prepareNewFolderSetup()
+                ledger.folders[idx].photoHistoryOptedIn = false
+            }
+            photoStates[id] = state
+            savePhotoSyncState(state, folderID: id)
+            previews[id] = nil
+            save()
+            return true
+        } else {
+            ledger.folders[idx].photoPathOptedIn = false
+            ledger.folders[idx].photoHistoryOptedIn = false
+            ledger.pendingPhotoTurnOffs.insert(id)
+            photoStates.removeValue(forKey: id)
+            deletePhotoSyncState(folderID: id)
+            previews[id] = nil
+            save()
+            return true
+        }
+    }
+
+    func setPhotoInterpretation(id: String, interpretation: FolderPhotoInterpretation) -> Bool {
+        guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
+        guard ledger.folders[idx].photoInterpretation != interpretation else { return false }
+        ledger.folders[idx].photoInterpretation = interpretation
+        if ledger.folders[idx].photoPathOptedIn, var state = loadPhotoSyncState(folderID: id) {
+            state.configDirty = true
+            photoStates[id] = state
+            savePhotoSyncState(state, folderID: id)
+        }
+        save()
+        return true
+    }
+
+    func setKeepOriginals(id: String, enabled: Bool) -> Bool {
+        guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
+        guard ledger.folders[idx].keepOriginals != enabled else { return false }
+        ledger.folders[idx].keepOriginals = enabled
+        if ledger.folders[idx].photoPathOptedIn, var state = loadPhotoSyncState(folderID: id) {
+            state.configDirty = true
+            photoStates[id] = state
+            savePhotoSyncState(state, folderID: id)
+        }
+        save()
+        return true
+    }
+
+    func scanOlderPhotoHistory(id: String) -> Bool {
+        guard let idx = ledger.folders.firstIndex(where: { $0.id == id }),
+              ledger.folders[idx].photoPathOptedIn,
+              var state = loadPhotoSyncState(folderID: id)
+        else { return false }
+        state.scanOlderPhotoHistory()
+        photoStates[id] = state
+        savePhotoSyncState(state, folderID: id)
+        return true
+    }
+
+    func includePhotoHistory(id: String, range: PhotoRangeSpec) -> Bool {
+        guard let idx = ledger.folders.firstIndex(where: { $0.id == id }),
+              ledger.folders[idx].photoPathOptedIn,
+              var state = loadPhotoSyncState(folderID: id)
+        else { return false }
+        state.unlockHistory(range: range)
+        photoStates[id] = state
+        savePhotoSyncState(state, folderID: id)
+        return true
+    }
+
+    func pendingPhotoTurnOffIDs() -> [String] {
+        ledger.pendingPhotoTurnOffs.sorted()
+    }
+
+    func clearPendingPhotoTurnOff(id: String) {
+        if ledger.pendingPhotoTurnOffs.remove(id) != nil {
+            save()
+        }
+    }
+
+    struct ActivePhotoFolderSpec: Sendable {
+        var id: String
+        var name: String
+        var path: String
+        var bookmark: Data?
+        var mode: FolderMode
+        var facet: String?
+        var interpretation: FolderPhotoInterpretation
+        var keepOriginals: Bool
+        var downloadsFromCloud: Bool
+    }
+
+    func activePhotoFolders() -> [ActivePhotoFolderSpec] {
+        guard folderPhotosCapabilityListed == true else { return [] }
+        return ledger.folders.compactMap { f in
+            guard (f.mode == .on || f.mode == .paused), f.sharedPhotoPathActive, f.attention == nil else {
+                return nil
+            }
+            return ActivePhotoFolderSpec(
+                id: f.id,
+                name: f.name,
+                path: f.path,
+                bookmark: f.bookmark,
+                mode: f.mode,
+                facet: f.facet,
+                interpretation: f.photoInterpretation,
+                keepOriginals: f.keepOriginals,
+                downloadsFromCloud: f.downloadsFromCloudOn
+            )
+        }
+    }
+
+    func readPhotoSyncState(folderID: String) -> FolderPhotoSyncState? {
+        loadPhotoSyncState(folderID: folderID)
+    }
+
+    func writePhotoSyncState(
+        _ state: FolderPhotoSyncState,
+        folderID: String,
+        status: PhotoCollectionStatus? = nil
+    ) {
+        guard !corruptPhotoStateIDs.contains(folderID) else { return }
+        var next = state
+        if let status {
+            next.hydrateStatus(status)
+            if let idx = ledger.folders.firstIndex(where: { $0.id == folderID }) {
+                let opted = status.isPhotoHistoryOptedIn
+                if ledger.folders[idx].photoHistoryOptedIn != opted {
+                    ledger.folders[idx].photoHistoryOptedIn = opted
+                    save()
+                }
+            }
+        }
+        photoStates[folderID] = next
+        savePhotoSyncState(next, folderID: folderID)
+    }
+
+    func isCorruptPhotoState(folderID: String) -> Bool {
+        corruptPhotoStateIDs.contains(folderID)
     }
 
     // MARK: - Preview & Confirm
@@ -602,6 +1009,7 @@ actor FolderSourceEngine {
         }
 
         let canonicalRoot = FolderSourceClassify.canonicalPath(folder.path)
+        let sharedPhotoPath = folder.sharedPhotoPathActive && folderPhotosCapabilityListed == true
         var summary = FolderPreviewSummary(span: folder.span, unreadable: walk.unreadableDirs, scanFailed: false, scanning: false)
         summary.earliestMs = cutoffMs
         summary.latestMs = cutoffMs == nil ? nil : nowMs
@@ -621,11 +1029,16 @@ actor FolderSourceEngine {
             }
 
             if file.isPlaceholder {
+                let isProvenScreenshot = sharedPhotoPath
+                    && supported.isImageExtension(file.fileExtension)
+                    && reader.isCloudScreenshotPlaceholder(path: file.absolutePath, rootPath: folder.path, bookmark: folder.bookmark)
                 if FolderSourceClassify.couldBeContent(
                     extension: file.fileExtension,
                     sizeBytes: file.sizeBytes,
                     kinds: folder.kinds,
-                    supported: supported
+                    supported: supported,
+                    sharedPhotoPath: sharedPhotoPath,
+                    isProvenScreenshot: isProvenScreenshot
                 ) {
                     let bytes = max(0, file.sizeBytes)
                     summary.cloudItems += 1
@@ -691,7 +1104,8 @@ actor FolderSourceEngine {
                 isScreenshot: isScreenshot,
                 noteBytes: noteData,
                 kinds: folder.kinds,
-                supported: supported
+                supported: supported,
+                sharedPhotoPath: sharedPhotoPath
             )
             if delivery == .ignore { continue }
 
@@ -754,6 +1168,7 @@ actor FolderSourceEngine {
         let span = ledger.folders[idx].span
         let cutoffMs = span.cutoffMilliseconds(now: now, calendar: calendar)
         let kinds = ledger.folders[idx].kinds
+        let sharedPhotoPath = ledger.folders[idx].sharedPhotoPathActive && folderPhotosCapabilityListed == true
         let canonicalRoot = FolderSourceClassify.canonicalPath(rootPath)
 
         switch walk.status {
@@ -840,11 +1255,16 @@ actor FolderSourceEngine {
             }
 
             if file.isPlaceholder {
+                let isProvenScreenshot = sharedPhotoPath
+                    && supported.isImageExtension(file.fileExtension)
+                    && reader.isCloudScreenshotPlaceholder(path: file.absolutePath, rootPath: rootPath, bookmark: bookmark)
                 if FolderSourceClassify.couldBeContent(
                     extension: file.fileExtension,
                     sizeBytes: file.sizeBytes,
                     kinds: kinds,
-                    supported: supported
+                    supported: supported,
+                    sharedPhotoPath: sharedPhotoPath,
+                    isProvenScreenshot: isProvenScreenshot
                 ) {
                     if let existing = ledger.folders[idx].files[file.relativePath] {
                         if existing.cloudEvaluatedUnwanted == true,
@@ -897,7 +1317,8 @@ actor FolderSourceEngine {
                 isScreenshot: isScreenshot,
                 noteBytes: noteData,
                 kinds: kinds,
-                supported: supported
+                supported: supported,
+                sharedPhotoPath: sharedPhotoPath
             )
             if delivery == .ignore { continue }
 
@@ -982,6 +1403,12 @@ actor FolderSourceEngine {
 
         ledger.folders[idx].cloudWaiting = cloudWaitingCount > 0 ? cloudWaitingCount : nil
         ledger.folders[idx].cloudWaitingBytes = cloudWaitingBytes > 0 ? cloudWaitingBytes : nil
+        if ledger.folders[idx].photoPathOptedIn && !corruptPhotoStateIDs.contains(id) && loadPhotoSyncState(folderID: id) == nil {
+            var state = FolderPhotoSyncState()
+            state.prepareNewFolderSetup()
+            photoStates[id] = state
+            savePhotoSyncState(state, folderID: id)
+        }
         previews[id] = nil
         save()
         return true
@@ -1088,6 +1515,7 @@ actor FolderSourceEngine {
         let rootPath = ledger.folders[idx].path
         let bookmark = ledger.folders[idx].bookmark
         let kinds = ledger.folders[idx].kinds
+        let sharedPhotoPath = ledger.folders[idx].sharedPhotoPathActive && folderPhotosCapabilityListed == true
         let canonicalRoot = FolderSourceClassify.canonicalPath(rootPath)
 
         ledger.folders[idx].lastCheckedMs = nowMs
@@ -1136,11 +1564,16 @@ actor FolderSourceEngine {
                     ledger.folders[idx].files[file.relativePath]?.fetchedFromCloud = nil
                     changed = true
                 }
+                let isProvenScreenshot = sharedPhotoPath
+                    && supported.isImageExtension(file.fileExtension)
+                    && reader.isCloudScreenshotPlaceholder(path: file.absolutePath, rootPath: rootPath, bookmark: bookmark)
                 if FolderSourceClassify.couldBeContent(
                     extension: file.fileExtension,
                     sizeBytes: file.sizeBytes,
                     kinds: kinds,
-                    supported: supported
+                    supported: supported,
+                    sharedPhotoPath: sharedPhotoPath,
+                    isProvenScreenshot: isProvenScreenshot
                 ) {
                     cloudCandidates.append(file)
                     continue
@@ -1210,8 +1643,10 @@ actor FolderSourceEngine {
                     break
                 }
             }
-            // Content hash fallback match (local files only; never open cloud-only placeholders).
-            if matchedOld == nil && !cand.isPlaceholder && disappearedSizes.contains(cand.sizeBytes) {
+            // Content hash fallback match (local files only; never open cloud-only placeholders
+            // or read still image bytes when the shared photo path owns photo reads).
+            let allowHashRenameFallback = !(sharedPhotoPath && supported.isImageExtension(cand.fileExtension))
+            if matchedOld == nil && allowHashRenameFallback && !cand.isPlaceholder && disappearedSizes.contains(cand.sizeBytes) {
                 if let read = reader.readAndHash(
                     path: cand.absolutePath,
                     canonicalRoot: canonicalRoot,
@@ -1433,7 +1868,8 @@ actor FolderSourceEngine {
                 isScreenshot: isScreenshot,
                 noteBytes: noteData,
                 kinds: kinds,
-                supported: supported
+                supported: supported,
+                sharedPhotoPath: sharedPhotoPath
             )
             if delivery == .ignore {
                 if arrivedFromCloud.contains(file.relativePath) {
@@ -1573,7 +2009,8 @@ actor FolderSourceEngine {
                 isScreenshot: isScreenshot,
                 noteBytes: noteData,
                 kinds: kinds,
-                supported: supported
+                supported: supported,
+                sharedPhotoPath: sharedPhotoPath
             )
             if rawDelivery == .ignore {
                 if arrivedFromCloud.contains(file.relativePath),
@@ -2361,6 +2798,7 @@ actor FolderSourceEngine {
             let backfillRemaining = waitingBackfill + activeCloudWaiting
             let preview = previews[f.id] ?? FolderPreviewSummary(span: f.span)
             let effectiveHold: FolderCloudHoldReason? = (activeCloudWaiting > 0 && !ownerPaused) ? cloudHoldReason : nil
+            let pState = f.photoPathOptedIn ? loadPhotoSyncState(folderID: f.id) : nil
             return FolderSummary(
                 id: f.id,
                 name: f.name,
@@ -2389,7 +2827,15 @@ actor FolderSourceEngine {
                 downloadsFromCloud: f.downloadsFromCloudOn,
                 cloudWaiting: cloudWaiting,
                 cloudWaitingBytes: f.cloudWaitingBytes ?? 0,
-                cloudHoldReason: effectiveHold
+                cloudHoldReason: effectiveHold,
+                photoPathOptedIn: f.photoPathOptedIn,
+                photoHistoryOptedIn: f.photoHistoryOptedIn,
+                photoInterpretation: f.photoInterpretation,
+                keepOriginals: f.keepOriginals,
+                hasHeldOutPhotoHistory: pState?.hasHeldOutPhotoHistory ?? false,
+                olderPhotoHistoryScanned: pState?.olderPhotoHistoryScanned ?? false,
+                recognizedExport: pState?.lastStatus?.recognizedExport ?? pState?.recognizedExport,
+                photoStatus: pState?.lastStatus.map(FolderPhotoStatusSummary.init(status:))
             )
         }
         let busy = ledger.folders.contains { f in
@@ -2400,6 +2846,7 @@ actor FolderSourceEngine {
             paired: paired,
             ownerPaused: ownerPaused,
             journalNeedsUpdate: journalNeedsUpdate,
+            folderPhotosCapabilityListed: folderPhotosCapabilityListed,
             facets: facets,
             facetsState: facetsState,
             busy: busy
@@ -2415,6 +2862,67 @@ actor FolderSourceEngine {
     }
 
     // MARK: - Persistence & helpers
+
+    func photoSyncStateURL(for folderID: String) -> URL {
+        directory
+            .appendingPathComponent("photos", isDirectory: true)
+            .appendingPathComponent("\(folderID).json")
+    }
+
+    private func loadPhotoSyncState(folderID: String) -> FolderPhotoSyncState? {
+        guard !corruptPhotoStateIDs.contains(folderID) else { return nil }
+        if let cached = photoStates[folderID] { return cached }
+        let url = photoSyncStateURL(for: folderID)
+        guard FileManager.default.fileExists(atPath: url.path) else { return nil }
+        do {
+            let data = try Data(contentsOf: url)
+            var decoded = try JSONDecoder().decode(FolderPhotoSyncState.self, from: data)
+            guard decoded.schema == FolderPhotoSyncState.currentSchema else {
+                corruptPhotoStateIDs.insert(folderID)
+                return nil
+            }
+            for cid in Array(decoded.pendingWanted.keys) {
+                let valid = decoded.items[cid].map { $0.syncedRevision != nil && !$0.reprobeRequired } ?? false
+                if !valid {
+                    decoded.pendingWanted[cid]?.boundRevision = nil
+                }
+            }
+            photoStates[folderID] = decoded
+            return decoded
+        } catch {
+            corruptPhotoStateIDs.insert(folderID)
+            return nil
+        }
+    }
+
+    private func savePhotoSyncState(_ state: FolderPhotoSyncState, folderID: String) {
+        guard !corruptPhotoStateIDs.contains(folderID) else { return }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        guard let data = try? encoder.encode(state) else { return }
+        let url = photoSyncStateURL(for: folderID)
+        let parent = url.deletingLastPathComponent()
+        let temp = parent.appendingPathComponent(".\(folderID).\(UUID().uuidString).tmp")
+        do {
+            try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
+            try data.write(to: temp, options: .atomic)
+            try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: temp.path)
+            if FileManager.default.fileExists(atPath: url.path) {
+                _ = try FileManager.default.replaceItemAt(url, withItemAt: temp)
+            } else {
+                try FileManager.default.moveItem(at: temp, to: url)
+            }
+        } catch {
+            try? FileManager.default.removeItem(at: temp)
+        }
+    }
+
+    private func deletePhotoSyncState(folderID: String) {
+        corruptPhotoStateIDs.remove(folderID)
+        photoStates.removeValue(forKey: folderID)
+        let url = photoSyncStateURL(for: folderID)
+        try? FileManager.default.removeItem(at: url)
+    }
 
     private func save() {
         let encoder = JSONEncoder()

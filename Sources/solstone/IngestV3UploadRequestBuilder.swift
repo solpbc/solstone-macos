@@ -3,6 +3,7 @@
 
 import CryptoKit
 import Foundation
+import SolstonePhotosCore
 
 struct PreparedIngestV3Upload: Sendable {
     var request: URLRequest
@@ -133,6 +134,8 @@ struct IngestV3UploadRequestBuilder {
                 mimeType = "application/jsonl"
             } else if source == FolderSourceWireConstants.source {
                 mimeType = FolderSourceWire.mimeType(for: filename)
+            } else if source == FolderPhotoWire.photosIngestSource {
+                mimeType = FolderPhotoWire.mimeType(forSubmittedFilename: filename)
             } else if source == "screenshots" {
                 switch fileURL.pathExtension.lowercased() {
                 case "png": mimeType = "image/png"

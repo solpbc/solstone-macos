@@ -2,11 +2,15 @@
 // Copyright (c) 2026 sol pbc
 
 import Foundation
+import SolstonePhotosCore
+
+typealias RecognizedExportHint = PhotoRecognizedExportHint
 
 /// Wire and framing constants for the folder source (Protocol v3).
 enum FolderSourceWireConstants {
     static let source = "folder"
     static let capability = "folder"
+    static let folderPhotosCapability = "folder_photos"
     static let filePrefix = "folder_"
     static let fileSuffix = ".jsonl"
     static let windowSeconds: Int64 = 300
@@ -525,6 +529,14 @@ struct FolderSummary: Identifiable, Equatable, Sendable {
     var cloudWaiting: Int = 0
     var cloudWaitingBytes: Int64 = 0
     var cloudHoldReason: FolderCloudHoldReason? = nil
+    var photoPathOptedIn: Bool = false
+    var photoHistoryOptedIn: Bool = false
+    var photoInterpretation: FolderPhotoInterpretation = .mixed
+    var keepOriginals: Bool = false
+    var hasHeldOutPhotoHistory: Bool = false
+    var olderPhotoHistoryScanned: Bool = false
+    var recognizedExport: RecognizedExportHint? = nil
+    var photoStatus: FolderPhotoStatusSummary? = nil
 
     var isBackfilling: Bool {
         guard let total = backfillTotal, total > 0 else { return false }
@@ -541,6 +553,8 @@ struct FoldersSnapshot: Equatable, Sendable {
     var paired: Bool = true
     var ownerPaused: Bool = false
     var journalNeedsUpdate: Bool = false
+    /// `true` iff the paired journal advertises `"folder_photos"` in `/api/system/status`.
+    var folderPhotosCapabilityListed: Bool? = nil
     var facets: [FolderFacet] = []
     var facetsState: FolderFacetsState = .unpaired
     var busy: Bool = false
@@ -595,6 +609,7 @@ struct FoldersSnapshot: Equatable, Sendable {
         paired: Bool,
         ownerPaused: Bool,
         journalNeedsUpdate: Bool,
+        folderPhotosCapabilityListed: Bool? = nil,
         facets: [FolderFacet],
         facetsState: FolderFacetsState,
         busy: Bool
@@ -609,6 +624,7 @@ struct FoldersSnapshot: Equatable, Sendable {
                 paired: paired,
                 ownerPaused: ownerPaused,
                 journalNeedsUpdate: journalNeedsUpdate,
+                folderPhotosCapabilityListed: folderPhotosCapabilityListed,
                 facets: facets,
                 facetsState: facetsState,
                 busy: busy
@@ -686,6 +702,7 @@ struct FoldersSnapshot: Equatable, Sendable {
             paired: paired,
             ownerPaused: ownerPaused,
             journalNeedsUpdate: journalNeedsUpdate,
+            folderPhotosCapabilityListed: folderPhotosCapabilityListed,
             facets: facets,
             facetsState: facetsState,
             busy: busy

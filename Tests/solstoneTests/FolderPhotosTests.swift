@@ -1,0 +1,915 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (c) 2026 sol pbc
+
+import CoreGraphics
+import CryptoKit
+import Darwin
+import Foundation
+import ImageIO
+import SolstonePhotosCore
+import Testing
+import UniformTypeIdentifiers
+@testable import solstone
+
+@Suite("Folder photos")
+struct FolderPhotosTests {
+
+    private final class StubTransport: FolderSourceTransport, @unchecked Sendable {
+        private let lock = NSLock()
+        var caps: [String] = ["folder", "folder_photos"]
+        var deviceCID = "cid-mac-test"
+        var scanStarts: [FolderPhotoScanStartRequest] = []
+        var scanBatches: [FolderPhotoScanBatchRequest] = []
+        var scanFinishes: [FolderPhotoScanFinishRequest] = []
+        var scanChanges: [FolderPhotoScanChangesRequest] = []
+        var configures: [FolderPhotoConfigureRequest] = []
+        var nonCopies: [PhotoNonCopyReport] = []
+        var uploadedSegments: [FolderSegmentUpload] = []
+        var uploadedPixels: [(filename: String, bytes: Data, meta: MetaPhotoUpload, capturedAt: String?)] = []
+
+        var statusOverride: PhotoCollectionStatus?
+        var wantedQueue: [FolderPhotoWantedResponse] = []
+        var statusResultOverride: FolderPhotoHTTPResult<FolderPhotoStatusResponse>?
+        var scanStartResultOverride: FolderPhotoHTTPResult<FolderPhotoScanStartResponse>?
+        var pixelUploadResultOverride: FolderPhotoPixelUploadResult?
+
+        private func defaultStatus(folderID: String) -> PhotoCollectionStatus {
+            if let override = self.statusOverride { return override }
+            return PhotoCollectionStatus(
+                collection: .folder(deviceCID: self.deviceCID, folderID: folderID),
+                state: "setting_up",
+                substate: "choose",
+                upgradeState: .sharedPhotoPathActive,
+                counts: PhotoCollectionCounts(scannedTotal: 1, available: 1)
+            )
+        }
+
+        func capabilities(serverURL: String) async throws -> [String] {
+            self.lock.withLock { self.caps }
+        }
+
+        func fetchFacets(serverURL: String) async throws -> [FolderFacet] { [] }
+        func fetchSupported(serverURL: String) async throws -> FolderSupportedList { .defaults }
+        func fetchEstimate(serverURL: String, request: FolderEstimateRequest) async throws -> FolderBackfillEstimate {
+            FolderBackfillEstimate(alreadyInJournal: 0, segments: 1, days: 1, thoughts: 0)
+        }
+
+        func sendSegment(
+            _ upload: FolderSegmentUpload,
+            reader: any FolderSystemReading,
+            supported: FolderSupportedList,
+            serverURL: String,
+            isCurrent: @Sendable () async -> Bool
+        ) async -> FolderDeliveryAnswer {
+            guard await isCurrent() else { return .retry }
+            self.lock.withLock { self.uploadedSegments.append(upload) }
+            return .delivered()
+        }
+
+        func postFolderPhotoScanStart(_ request: FolderPhotoScanStartRequest, serverURL: String) async -> FolderPhotoHTTPResult<FolderPhotoScanStartResponse> {
+            self.lock.withLock {
+                self.scanStarts.append(request)
+                if let override = self.scanStartResultOverride { return override }
+                return .ok(FolderPhotoScanStartResponse(
+                    ok: true,
+                    collection: .folder(deviceCID: self.deviceCID, folderID: request.folderID)
+                ))
+            }
+        }
+
+        func postFolderPhotoScanBatch(_ request: FolderPhotoScanBatchRequest, serverURL: String) async -> FolderPhotoHTTPResult<FolderPhotoScanBatchResponse> {
+            self.lock.withLock {
+                self.scanBatches.append(request)
+                return .ok(FolderPhotoScanBatchResponse(ok: true, accepted: request.candidates.count))
+            }
+        }
+
+        func postFolderPhotoScanFinish(_ request: FolderPhotoScanFinishRequest, serverURL: String) async -> FolderPhotoHTTPResult<FolderPhotoScanFinishResponse> {
+            self.lock.withLock {
+                self.scanFinishes.append(request)
+                return .ok(FolderPhotoScanFinishResponse(
+                    ok: true,
+                    selectionRevision: "srev-1",
+                    status: self.defaultStatus(folderID: request.folderID)
+                ))
+            }
+        }
+
+        func postFolderPhotoScanChanges(_ request: FolderPhotoScanChangesRequest, serverURL: String) async -> FolderPhotoHTTPResult<FolderPhotoScanChangesResponse> {
+            self.lock.withLock {
+                self.scanChanges.append(request)
+                return .ok(FolderPhotoScanChangesResponse(
+                    ok: true,
+                    selectionRevision: "srev-2",
+                    status: self.defaultStatus(folderID: request.folderID)
+                ))
+            }
+        }
+
+        func postFolderPhotoConfigure(_ request: FolderPhotoConfigureRequest, serverURL: String) async -> FolderPhotoHTTPResult<PhotoCollectionStatus> {
+            self.lock.withLock {
+                self.configures.append(request)
+                return .ok(self.defaultStatus(folderID: request.folderID))
+            }
+        }
+
+        func fetchFolderPhotoWanted(folderID: String, limit: Int, serverURL: String) async -> FolderPhotoHTTPResult<FolderPhotoWantedResponse> {
+            self.lock.withLock {
+                if !self.wantedQueue.isEmpty {
+                    return .ok(self.wantedQueue.removeFirst())
+                }
+                return .ok(FolderPhotoWantedResponse(
+                    collection: .folder(deviceCID: self.deviceCID, folderID: folderID),
+                    wanted: []
+                ))
+            }
+        }
+
+        func postFolderPhotoNonCopy(_ request: PhotoNonCopyReport, serverURL: String) async -> FolderPhotoHTTPResult<FolderPhotoNonCopyResponse> {
+            self.lock.withLock {
+                self.nonCopies.append(request)
+                return .ok(FolderPhotoNonCopyResponse(
+                    ok: true,
+                    status: request.status.rawValue,
+                    candidateID: request.candidateID,
+                    wantedRevision: request.wantedRevision
+                ))
+            }
+        }
+
+        func fetchFolderPhotoStatus(folderID: String, serverURL: String) async -> FolderPhotoHTTPResult<FolderPhotoStatusResponse> {
+            self.lock.withLock {
+                if let override = self.statusResultOverride { return override }
+                return .ok(FolderPhotoStatusResponse(ok: true, status: self.defaultStatus(folderID: folderID)))
+            }
+        }
+
+        func uploadFolderPhotoPixels(
+            filename: String,
+            bytes: Data,
+            metaPhoto: MetaPhotoUpload,
+            capturedAt: String?,
+            serverURL: String,
+            isCurrent: @Sendable () async -> Bool
+        ) async -> FolderPhotoPixelUploadResult {
+            guard await isCurrent() else { return .retryable(statusCode: nil, retryAfterMs: nil) }
+            return self.lock.withLock {
+                self.uploadedPixels.append((filename, bytes, metaPhoto, capturedAt))
+                if let override = self.pixelUploadResultOverride { return override }
+                return .ack(PhotoPixelReceiptAck(
+                    collection: metaPhoto.collection,
+                    candidateID: metaPhoto.assetID,
+                    wantedRevision: metaPhoto.wantedRevision,
+                    clientClass: .delivered,
+                    receiptID: "rcpt-mac-1"
+                ))
+            }
+        }
+    }
+
+    private final class CloudStubReader: FolderSystemReading, @unchecked Sendable {
+        private let inner = FolderSourceMacReader()
+        private let lock = NSLock()
+        var placeholderRelPaths: Set<String> = []
+        var fetchCalls: [String] = []
+        var releaseCalls: [String] = []
+        var readAndHashCalls: [String] = []
+
+        private func isPlaceholder(path: String, rootPath: String) -> Bool {
+            let prefix = rootPath.hasSuffix("/") ? rootPath : rootPath + "/"
+            let rel = path.hasPrefix(prefix) ? String(path.dropFirst(prefix.count)) : (path as NSString).lastPathComponent
+            return self.lock.withLock { self.placeholderRelPaths.contains(rel) }
+        }
+
+        func homePath() -> String { self.inner.homePath() }
+        func checkFolderAccess(path: String) -> FolderWalkResult.RootStatus { self.inner.checkFolderAccess(path: path) }
+        func isThirdPartyStoragePath(_ path: String) -> Bool { self.inner.isThirdPartyStoragePath(path) }
+        func walk(rootPath: String, bookmark: Data?) -> FolderWalkResult {
+            var res = self.inner.walk(rootPath: rootPath, bookmark: bookmark)
+            let placeholders = self.lock.withLock { self.placeholderRelPaths }
+            for i in res.files.indices where placeholders.contains(res.files[i].relativePath) {
+                res.files[i].isPlaceholder = true
+            }
+            return res
+        }
+        func probeFile(path: String, rootPath: String, bookmark: Data?) -> FolderFileProbe? {
+            guard var p = self.inner.probeFile(path: path, rootPath: rootPath, bookmark: bookmark) else { return nil }
+            if self.isPlaceholder(path: path, rootPath: rootPath) { p.isDataless = true }
+            return p
+        }
+        func readMetadata(path: String, canonicalRoot: String, isImage: Bool) -> (isScreenshot: Bool, platform: FolderPlatformMetadata?) {
+            self.inner.readMetadata(path: path, canonicalRoot: canonicalRoot, isImage: isImage)
+        }
+        func isCloudScreenshotPlaceholder(path: String, rootPath: String, bookmark: Data?) -> Bool {
+            self.inner.isCloudScreenshotPlaceholder(path: path, rootPath: rootPath, bookmark: bookmark)
+        }
+        func readAndHash(path: String, canonicalRoot: String, expectedDevice: UInt64?, expectedInode: UInt64?, maxInlineBytes: Int?) -> FolderFileReadResult? {
+            self.lock.withLock { self.readAndHashCalls.append(path) }
+            return self.inner.readAndHash(path: path, canonicalRoot: canonicalRoot, expectedDevice: expectedDevice, expectedInode: expectedInode, maxInlineBytes: maxInlineBytes)
+        }
+        func stageFile(sourcePath: String, canonicalRoot: String, destinationURL: URL, expectedSHA256: String?, imageConversion: FolderImageConversion, maxImagePixels: Int64, maxBytes: Int64) -> FolderStagedFileResult {
+            self.inner.stageFile(sourcePath: sourcePath, canonicalRoot: canonicalRoot, destinationURL: destinationURL, expectedSHA256: expectedSHA256, imageConversion: imageConversion, maxImagePixels: maxImagePixels, maxBytes: maxBytes)
+        }
+        func cloudProvider(for path: String) -> FolderCloudProvider { .icloud }
+        func fetchFromCloud(path: String, rootPath: String, bookmark: Data?, timeout: TimeInterval) -> FolderCloudFetchResult {
+            let prefix = rootPath.hasSuffix("/") ? rootPath : rootPath + "/"
+            let rel = path.hasPrefix(prefix) ? String(path.dropFirst(prefix.count)) : (path as NSString).lastPathComponent
+            self.lock.withLock {
+                self.fetchCalls.append(rel)
+                self.placeholderRelPaths.remove(rel)
+            }
+            var st = stat()
+            if lstat(path, &st) == 0 {
+                let mtimeMs = Int64(st.st_mtimespec.tv_sec) * 1000 + Int64(st.st_mtimespec.tv_nsec) / 1_000_000
+                return .downloaded(sizeBytes: Int64(st.st_size), modifiedMs: mtimeMs)
+            }
+            return .failed
+        }
+        func releaseCloudDownload(path: String, rootPath: String, bookmark: Data?, sizeBytes: Int64, modifiedMs: Int64) {
+            let prefix = rootPath.hasSuffix("/") ? rootPath : rootPath + "/"
+            let rel = path.hasPrefix(prefix) ? String(path.dropFirst(prefix.count)) : (path as NSString).lastPathComponent
+            self.lock.withLock { self.releaseCalls.append(rel) }
+        }
+        func statPhotoFile(path: String, rootPath: String, bookmark: Data?) -> FolderPhotoFileStat {
+            guard case .present(let ino, let size, let mtime, _, _) = self.inner.statPhotoFile(path: path, rootPath: rootPath, bookmark: bookmark) else {
+                return self.inner.statPhotoFile(path: path, rootPath: rootPath, bookmark: bookmark)
+            }
+            let isPH = self.isPlaceholder(path: path, rootPath: rootPath)
+            return .present(inode: ino, sizeBytes: size, mtimeMs: mtime, resident: !isPH, isPlaceholder: isPH)
+        }
+        func inspectPhotoHeader(path: String, sidecarPath: String?, sidecarState: PhotoSidecarPairingState, rootPath: String, bookmark: Data?) -> (outcome: FolderPhotoEdgeMetadataResult, bytesRead: UInt64) {
+            if self.isPlaceholder(path: path, rootPath: rootPath) { return (.cloudOnly, 0) }
+            return self.inner.inspectPhotoHeader(path: path, sidecarPath: sidecarPath, sidecarState: sidecarState, rootPath: rootPath, bookmark: bookmark)
+        }
+        func preparePhotoPreview512(path: String, rootPath: String, bookmark: Data?, maxEdge: Int, maxBytes: UInt64, allowRemote: Bool, timeout: TimeInterval) -> Result<FolderPhotoPreparedPayload, FolderPhotoPrepareFailure> {
+            let wasPH = self.isPlaceholder(path: path, rootPath: rootPath)
+            if wasPH {
+                guard allowRemote else { return .failure(.cloudWaiting) }
+                _ = self.fetchFromCloud(path: path, rootPath: rootPath, bookmark: bookmark, timeout: timeout)
+            }
+            switch self.inner.preparePhotoPreview512(path: path, rootPath: rootPath, bookmark: bookmark, maxEdge: maxEdge, maxBytes: maxBytes, allowRemote: false, timeout: timeout) {
+            case .success(let p):
+                return .success(FolderPhotoPreparedPayload(
+                    bytes: p.bytes,
+                    originalSHA256: p.originalSHA256,
+                    downloadedFromCloud: wasPH
+                ))
+            case .failure(let f):
+                return .failure(f)
+            }
+        }
+        func readPhotoOriginal(path: String, rootPath: String, bookmark: Data?, maxBytes: UInt64, allowRemote: Bool, timeout: TimeInterval) -> Result<FolderPhotoPreparedPayload, FolderPhotoPrepareFailure> {
+            let wasPH = self.isPlaceholder(path: path, rootPath: rootPath)
+            if wasPH {
+                guard allowRemote else { return .failure(.cloudWaiting) }
+                _ = self.fetchFromCloud(path: path, rootPath: rootPath, bookmark: bookmark, timeout: timeout)
+            }
+            switch self.inner.readPhotoOriginal(path: path, rootPath: rootPath, bookmark: bookmark, maxBytes: maxBytes, allowRemote: false, timeout: timeout) {
+            case .success(let p):
+                return .success(FolderPhotoPreparedPayload(
+                    bytes: p.bytes,
+                    originalSHA256: p.originalSHA256,
+                    downloadedFromCloud: wasPH
+                ))
+            case .failure(let f):
+                return .failure(f)
+            }
+        }
+    }
+
+    private func makeTempDir(_ label: String) throws -> URL {
+        let dir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("solstone-mac-folder-photos-\(label)-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir
+    }
+
+    private func makeJPEG(
+        width: Int = 80,
+        height: Int = 60,
+        dateTimeOriginal: String? = "2026:07:14 10:00:00",
+        offset: String? = "+00:00"
+    ) throws -> Data {
+        let cs = CGColorSpaceCreateDeviceRGB()
+        let ctx = try #require(CGContext(
+            data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+            space: cs, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ))
+        ctx.setFillColor(red: 0.3, green: 0.6, blue: 0.2, alpha: 1.0)
+        ctx.fill(CGRect(x: 0, y: 0, width: width, height: height))
+        let cg = try #require(ctx.makeImage())
+        let out = NSMutableData()
+        let dest = try #require(CGImageDestinationCreateWithData(out, UTType.jpeg.identifier as CFString, 1, nil))
+        var props: [CFString: Any] = [kCGImageDestinationLossyCompressionQuality: 0.85]
+        var exif: [CFString: Any] = [:]
+        if let dateTimeOriginal { exif[kCGImagePropertyExifDateTimeOriginal] = dateTimeOriginal }
+        if let offset { exif[kCGImagePropertyExifOffsetTimeOriginal] = offset }
+        if !exif.isEmpty { props[kCGImagePropertyExifDictionary] = exif }
+        CGImageDestinationAddImage(dest, cg, props as CFDictionary)
+        #expect(CGImageDestinationFinalize(dest))
+        return out as Data
+    }
+
+    // MARK: - C1: Pre-Upgrade Ledger, Corrupt Photo State Fail-Closed, & Classifier/Wire Guards
+
+    @Test func preUpgradeLedgerDecodesSafelyAndCorruptPhotoStateFailsClosed() async throws {
+        let root = try makeTempDir("preupgrade")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let storeDir = root.appendingPathComponent("store", isDirectory: true)
+        try FileManager.default.createDirectory(at: storeDir, withIntermediateDirectories: true)
+
+        let legacyJSON = Data("""
+        {
+          "v": 1,
+          "folders": [
+            {
+              "id": "legacy-mac-1",
+              "name": "Legacy",
+              "path": "/tmp/legacy-mac",
+              "mode": "on",
+              "kinds": {
+                "notes": true,
+                "documents": true,
+                "transcripts": true,
+                "screenshots": true,
+                "photos": true,
+                "other": true
+              },
+              "span": "last30Days",
+              "returning": true,
+              "widening": false,
+              "files": {},
+              "pending": [],
+              "deliveredTotal": 2,
+              "backfillDone": 0,
+              "cantRead": 0,
+              "fallbackToDetails": 0
+            }
+          ]
+        }
+        """.utf8)
+        try legacyJSON.write(to: storeDir.appendingPathComponent("ledger.json"))
+
+        // Corrupt photos/legacy-mac-1.json must fail closed and never be overwritten.
+        let photosDir = storeDir.appendingPathComponent("photos", isDirectory: true)
+        try FileManager.default.createDirectory(at: photosDir, withIntermediateDirectories: true)
+        let corruptURL = photosDir.appendingPathComponent("legacy-mac-1.json")
+        let corruptBytes = Data("{broken".utf8)
+        try corruptBytes.write(to: corruptURL)
+
+        let engine = FolderSourceEngine(directory: storeDir)
+        let snap = await engine.snapshot(paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready)
+        let summary = try #require(snap.folders.first)
+        #expect(summary.photoPathOptedIn == false)
+        #expect(summary.photoHistoryOptedIn == false)
+        #expect(summary.keepOriginals == false)
+        #expect(summary.photoInterpretation == .mixed)
+
+        #expect(await engine.readPhotoSyncState(folderID: "legacy-mac-1") == nil)
+        #expect(await engine.isCorruptPhotoState(folderID: "legacy-mac-1") == true)
+        await engine.writePhotoSyncState(FolderPhotoSyncState(), folderID: "legacy-mac-1")
+        #expect(try Data(contentsOf: corruptURL) == corruptBytes)
+
+        // Valid write persists zero device_cid / journal identity and 0o600 permissions.
+        var clean = FolderPhotoSyncState()
+        clean.hydrateCollection(.folder(deviceCID: "secret-mac-cid", folderID: "fresh-mac"))
+        await engine.writePhotoSyncState(clean, folderID: "fresh-mac")
+        let savedURL = await engine.photoSyncStateURL(for: "fresh-mac")
+        let savedText = String(decoding: try Data(contentsOf: savedURL), as: UTF8.self)
+        #expect(!savedText.contains("secret-mac-cid"))
+        let perms = (try FileManager.default.attributesOfItem(atPath: savedURL.path)[.posixPermissions] as? NSNumber)?.intValue
+        #expect(perms == 0o600)
+    }
+
+    @Test func classifierCloudScreenshotXattrMetadataAckAndIngestPhotoMIME() throws {
+        let dir = try makeTempDir("guards")
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let photosOnly = FolderKinds(notes: false, documents: false, transcripts: false, screenshots: false, photos: true, other: false)
+        #expect(FolderSourceClassify.classifyFile(
+            extension: "jpg", sizeBytes: 120_000, isScreenshot: false, noteBytes: nil,
+            kinds: photosOnly, supported: .defaults, sharedPhotoPath: true
+        ) == (.photos, .metadataOnly))
+
+        // Cloud-only still images never proactively download on shared photo path unless proven screenshot.
+        #expect(!FolderSourceClassify.couldBeContent(
+            extension: "png", sizeBytes: 120_000, kinds: .allOn, supported: .defaults,
+            sharedPhotoPath: true, isProvenScreenshot: false
+        ))
+        #expect(FolderSourceClassify.couldBeContent(
+            extension: "png", sizeBytes: 120_000, kinds: .allOn, supported: .defaults,
+            sharedPhotoPath: true, isProvenScreenshot: true
+        ))
+        #expect(FolderSourceClassify.couldBeContent(
+            extension: "jpg", sizeBytes: 120_000, kinds: .allOn, supported: .defaults,
+            sharedPhotoPath: false, isProvenScreenshot: false
+        ))
+
+        // Real kMDItemIsScreenCapture xattr test (no hydration / no open).
+        let normalFile = dir.appendingPathComponent("normal.png")
+        let shotFile = dir.appendingPathComponent("shot.png")
+        try Data([0x89, 0x50, 0x4E, 0x47]).write(to: normalFile)
+        try Data([0x89, 0x50, 0x4E, 0x47]).write(to: shotFile)
+        let plistTrue = try PropertyListSerialization.data(fromPropertyList: true, format: .binary, options: 0)
+        plistTrue.withUnsafeBytes { raw in
+            _ = setxattr(shotFile.path, "com.apple.metadata:kMDItemIsScreenCapture", raw.baseAddress, raw.count, 0, XATTR_NOFOLLOW)
+        }
+        let reader = FolderSourceMacReader()
+        #expect(!reader.isCloudScreenshotPlaceholder(path: normalFile.path, rootPath: dir.path, bookmark: nil))
+        #expect(reader.isCloudScreenshotPlaceholder(path: shotFile.path, rootPath: dir.path, bookmark: nil))
+
+        // MetadataAck releases_pending_pixels == true MUST be rejected.
+        let badAck = Data("""
+        {"status":"ok","metadata_ack":{"ack_kind":"metadata_activity","collection":{"kind":"folder","device_cid":"cid-1","folder_id":"f1"},"events_accepted":1,"pending_pixels_remaining":1,"releases_pending_pixels":true,"segment":{"day":"20261208","stream":"folder","segment":"120000_300"}}}
+        """.utf8)
+        #expect(FolderSourceWire.classifyAnswer(statusCode: 200, body: badAck) == .retry)
+
+        let goodAck = Data("""
+        {"status":"ok","metadata_ack":{"ack_kind":"metadata_activity","collection":{"kind":"folder","device_cid":"cid-1","folder_id":"f1"},"events_accepted":1,"pending_pixels_remaining":1,"releases_pending_pixels":false,"segment":{"day":"20261208","stream":"folder","segment":"120000_300"}}}
+        """.utf8)
+        #expect(FolderSourceWire.classifyAnswer(statusCode: 200, body: goodAck) == .delivered())
+
+        // IngestV3UploadRequestBuilder uses image MIME types for source == "photos" (never audio/mp4).
+        let jpgURL = dir.appendingPathComponent("library_photo.jpg")
+        let pngURL = dir.appendingPathComponent("photo_original.png")
+        let webpURL = dir.appendingPathComponent("photo_original.webp")
+        let gifURL = dir.appendingPathComponent("photo_original.gif")
+        try Data([0xFF, 0xD8]).write(to: jpgURL)
+        try Data([0x89, 0x50]).write(to: pngURL)
+        try Data([0x52, 0x49]).write(to: webpURL)
+        try Data([0x47, 0x49]).write(to: gifURL)
+        let bodyURL = dir.appendingPathComponent("multipart.body")
+        _ = try IngestV3UploadRequestBuilder.build(
+            baseURL: "http://127.0.0.1:1",
+            day: "20260714",
+            segment: "100000_0",
+            selectedFiles: [jpgURL, pngURL, webpURL, gifURL],
+            meta: ["platform": .string("macos")],
+            source: FolderPhotoWire.photosIngestSource,
+            boundary: "B-TEST",
+            bodyURL: bodyURL
+        )
+        let bodyText = String(decoding: try Data(contentsOf: bodyURL), as: UTF8.self)
+        #expect(bodyText.contains("Content-Type: image/jpeg"))
+        #expect(bodyText.contains("Content-Type: image/png"))
+        #expect(bodyText.contains("Content-Type: image/webp"))
+        #expect(bodyText.contains("Content-Type: image/gif"))
+        #expect(!bodyText.contains("audio/mp4"))
+    }
+
+    @Test func walkerExcludesPhotoLibraryPackagesAndSkipsRenameHashForPhotos() async throws {
+        let root = try makeTempDir("pkg-and-rename")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let watched = root.appendingPathComponent("Watched", isDirectory: true)
+        let pkg = watched.appendingPathComponent("MyLib.photoslibrary/originals", isDirectory: true)
+        let lr = watched.appendingPathComponent("Edit.lrdata", isDirectory: true)
+        try FileManager.default.createDirectory(at: pkg, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: lr, withIntermediateDirectories: true)
+
+        let jpg = try makeJPEG()
+        let settled = Date().addingTimeInterval(-600)
+        try jpg.write(to: pkg.appendingPathComponent("inside.jpg"))
+        try jpg.write(to: lr.appendingPathComponent("thumb.jpg"))
+        let p1 = watched.appendingPathComponent("a.jpg")
+        try jpg.write(to: p1)
+        try FileManager.default.setAttributes([.modificationDate: settled], ofItemAtPath: p1.path)
+
+        let reader = CloudStubReader()
+        let walk = reader.walk(rootPath: watched.path, bookmark: nil)
+        #expect(walk.files.map(\.relativePath) == ["a.jpg"])
+
+        let engine = FolderSourceEngine(directory: root.appendingPathComponent("store", isDirectory: true), reader: reader)
+        await engine.setFolderPhotosCapabilityListed(true)
+        guard case .added(let fid) = await engine.checkAndAddFolder(rawPath: watched.path, bookmark: nil, overlapContext: .init()) else {
+            Issue.record("expected .added")
+            return
+        }
+        _ = await engine.confirmFolder(id: fid, now: Date())
+        reader.readAndHashCalls.removeAll()
+
+        // Rename by copy+unlink (new inode, same size): shared photo path must NOT call readAndHash on still images!
+        let p2 = watched.appendingPathComponent("b.jpg")
+        try jpg.write(to: p2)
+        try FileManager.default.setAttributes([.modificationDate: settled], ofItemAtPath: p2.path)
+        try FileManager.default.removeItem(at: p1)
+        _ = await engine.scanAll(now: Date())
+        #expect(reader.readAndHashCalls.isEmpty, "Shared photo path must not full-read still images for rename hash fallback")
+    }
+
+    // MARK: - C2: End-to-End FolderSource Flows, Policy Matrix, Cloud Hold, Offline Turn-Off, & Errors
+
+    @Test @MainActor func newFolderSetupActivitySpanNeverAuthorizesPhotosAndDeliversPreviewAndOriginal() async throws {
+        let root = try makeTempDir("new-folder")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let watched = root.appendingPathComponent("Photos", isDirectory: true)
+        try FileManager.default.createDirectory(at: watched, withIntermediateDirectories: true)
+
+        let img = try makeJPEG(width: 120, height: 90, dateTimeOriginal: "2026:07:14 10:00:00", offset: "+00:00")
+        let imgURL = watched.appendingPathComponent("IMG_001.jpg")
+        try img.write(to: imgURL)
+        let settled = Date(timeIntervalSince1970: 1_796_700_000 - 600)
+        try FileManager.default.setAttributes([.modificationDate: settled], ofItemAtPath: imgURL.path)
+
+        let clockNow = Date(timeIntervalSince1970: 1_796_700_000)
+        let transport = StubTransport()
+        let engine = FolderSourceEngine(directory: root.appendingPathComponent("store", isDirectory: true))
+        let source = FolderSource(
+            engine: engine,
+            transport: transport,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:1" },
+            now: { clockNow },
+            runsLoop: false
+        )
+
+        #expect(source.suggestedPhotoInterpretation(name: "Photos") == .personalPhotoCollection)
+        #expect(source.suggestedPhotoInterpretation(name: "Work") == .mixed)
+
+        guard case .added(let fid) = await source.pickFolder(url: watched) else {
+            Issue.record("expected .added")
+            return
+        }
+        #expect(source.snapshot.folderPhotosCapabilityListed == true)
+        let picked = try #require(source.snapshot.folders.first { $0.id == fid })
+        #expect(picked.photoPathOptedIn == true)
+        #expect(picked.keepOriginals == false)
+        #expect(picked.photoInterpretation == .personalPhotoCollection)
+
+        // Confirm with FolderSpan.allOfIt: ordinary activity span MUST NOT authorize photo history!
+        await source.selectSpan(id: fid, span: .allOfIt)
+        await source.confirmFolder(id: fid)
+        await source.tick()
+
+        #expect(transport.scanStarts.count == 1)
+        #expect(transport.scanFinishes.count == 1)
+        #expect(transport.uploadedPixels.isEmpty, "Zero historical photo pixels before journal range selection")
+        #expect(source.photoIOCounters.snapshot().fullReads == 0)
+        // Ordinary folder segment must carry zero companion photo bytes (copy-day metadata only).
+        #expect(transport.uploadedSegments.allSatisfy { seg in
+            seg.items.allSatisfy { $0.kindHint != "photo" && $0.sourcePath == nil }
+        })
+        let afterScan = try #require(source.snapshot.folders.first { $0.id == fid })
+        #expect(afterScan.photoStatus?.collectionDeviceCID == "cid-mac-test")
+        #expect(afterScan.photoStatus?.substate == "choose")
+
+        // Journal leases preview_512 -> uploads library_photo.jpg!
+        let cid = try #require(transport.scanBatches.first?.candidates.first?.candidateID)
+        transport.wantedQueue = [
+            FolderPhotoWantedResponse(
+                collection: .folder(deviceCID: "cid-mac-test", folderID: fid),
+                wanted: [
+                    PhotoWantedContractItem(
+                        candidateID: cid,
+                        capturedAt: "2026-07-14T10:00:00Z",
+                        reasonKind: "initial_range",
+                        deliveryMode: "preview_512",
+                        maxEdge: 512,
+                        maxBytes: 262_144,
+                        selectionRevision: "srev-1",
+                        wantedRevision: "wrev-1",
+                        canReportGone: true
+                    ),
+                ]
+            ),
+        ]
+        await source.tick()
+        #expect(transport.uploadedPixels.count == 1)
+        #expect(transport.uploadedPixels[0].filename == "library_photo.jpg")
+        #expect(transport.uploadedPixels[0].meta.deliveryMode == .preview512)
+        #expect(PhotosImageEncoder.isRasterOnlyJPEG(transport.uploadedPixels[0].bytes))
+        #expect(transport.uploadedPixels[0].meta.senderOriginalSHA256 == PhotosHashing.sha256Hex(img))
+
+        // Turn on keep_originals -> journal leases original -> uploads exact photo_original.jpg bytes!
+        await source.setKeepOriginals(id: fid, enabled: true)
+        transport.wantedQueue = [
+            FolderPhotoWantedResponse(
+                collection: .folder(deviceCID: "cid-mac-test", folderID: fid),
+                wanted: [
+                    PhotoWantedContractItem(
+                        candidateID: cid,
+                        capturedAt: "2026-07-14T10:00:00Z",
+                        reasonKind: "keep_originals",
+                        deliveryMode: "original",
+                        maxBytes: 64 * 1024 * 1024,
+                        selectionRevision: "srev-2",
+                        wantedRevision: "wrev-2",
+                        canReportGone: true
+                    ),
+                ]
+            ),
+        ]
+        await source.tick()
+        #expect(transport.configures.last?.keepOriginals == true)
+        #expect(transport.uploadedPixels.count == 2)
+        #expect(transport.uploadedPixels[1].filename == "photo_original.jpg")
+        #expect(transport.uploadedPixels[1].bytes == img)
+
+        // Editing a photo on disk must NOT trigger the inline edited-photo content branch on ordinary folder segments.
+        let edited = try makeJPEG(width: 140, height: 100)
+        try edited.write(to: imgURL)
+        try FileManager.default.setAttributes([.modificationDate: Date(timeIntervalSince1970: 1_796_700_000 - 300)], ofItemAtPath: imgURL.path)
+        transport.uploadedSegments.removeAll()
+        await source.tick()
+        #expect(transport.uploadedSegments.allSatisfy { seg in
+            seg.items.allSatisfy { $0.sourcePath == nil }
+        })
+    }
+
+    @Test @MainActor func existingFolderOptInScanOlderHistoryKeepsRangeNoneAndPolicyMatrix() async throws {
+        let root = try makeTempDir("existing-optin")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let watched = root.appendingPathComponent("Archive", isDirectory: true)
+        try FileManager.default.createDirectory(at: watched, withIntermediateDirectories: true)
+
+        let oldImg = try makeJPEG(dateTimeOriginal: "2025:01:10 10:00:00")
+        let oldURL = watched.appendingPathComponent("old.jpg")
+        try oldImg.write(to: oldURL)
+        final class Box<T>: @unchecked Sendable {
+            private let lock = NSLock()
+            private var storage: T
+            init(_ value: T) { self.storage = value }
+            var value: T {
+                get { self.lock.withLock { self.storage } }
+                set { self.lock.withLock { self.storage = newValue } }
+            }
+        }
+        let clockBox = Box(Date(timeIntervalSince1970: 1_796_700_000))
+        try FileManager.default.setAttributes([.modificationDate: clockBox.value.addingTimeInterval(-600)], ofItemAtPath: oldURL.path)
+
+        let transport = StubTransport()
+        transport.caps = ["folder"] // Legacy journal initially
+        let engine = FolderSourceEngine(directory: root.appendingPathComponent("store", isDirectory: true))
+        let source = FolderSource(
+            engine: engine,
+            transport: transport,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:1" },
+            now: { clockBox.value },
+            runsLoop: false
+        )
+
+        guard case .added(let fid) = await source.pickFolder(url: watched) else {
+            Issue.record("expected .added")
+            return
+        }
+        #expect(source.snapshot.folderPhotosCapabilityListed == false)
+        #expect(source.snapshot.folders.first?.photoPathOptedIn == false)
+        await source.selectSpan(id: fid, span: .allOfIt)
+        await source.confirmFolder(id: fid)
+        // Before ticking delivery, old.jpg is queued as legacy content (.photos, .content).
+        // Now journal upgrades to folder_photos -> advance clock past 60s recheck!
+        transport.caps = ["folder", "folder_photos"]
+        clockBox.value = clockBox.value.addingTimeInterval(120)
+        await source.setPhotoPath(id: fid, enabled: true, includeHistory: false)
+
+        // Bootstrap sent 0 candidates + configure(range: "none"); old.jpg held out; 0 pixels sent.
+        #expect(transport.scanStarts.first?.totalItems == 0)
+        #expect(transport.configures.first?.range == .newOnly)
+        #expect(transport.uploadedPixels.isEmpty)
+        let afterOptIn = try #require(source.snapshot.folders.first { $0.id == fid })
+        #expect(afterOptIn.hasHeldOutPhotoHistory == true)
+        #expect(afterOptIn.olderPhotoHistoryScanned == false)
+
+        // Delivery tick must send old.jpg ONLY as metadata-only (downgraded queued legacy photo).
+        await source.tick()
+        #expect(transport.uploadedSegments.allSatisfy { seg in
+            seg.items.allSatisfy { $0.sourcePath == nil }
+        })
+
+        // Trigger scanOlderPhotoHistory: rescans old.jpg metadata ONLY, NEVER commits history range!
+        let postScanZero = PhotoCollectionStatus(
+            collection: .folder(deviceCID: "cid-mac-test", folderID: fid),
+            state: "on",
+            substate: "steady",
+            upgradeState: .sharedPhotoPathActive,
+            counts: PhotoCollectionCounts(scannedTotal: 1, selected: 0, inJournal: 0, available: 1),
+            historyEstimates: [
+                "none": PhotoCollectionHistoryEstimate(covered: true),
+                "all": PhotoCollectionHistoryEstimate(covered: false, deltaPhotos: 1, photos: 1),
+            ]
+        )
+        transport.statusOverride = postScanZero
+        await source.scanOlderPhotoHistory(id: fid)
+
+        let afterScan = try #require(source.snapshot.folders.first { $0.id == fid })
+        #expect(afterScan.hasHeldOutPhotoHistory == false)
+        #expect(afterScan.olderPhotoHistoryScanned == true)
+        #expect(afterScan.photoHistoryOptedIn == false)
+        #expect(transport.scanBatches.last?.candidates.map(\.relativePath) == ["old.jpg"])
+        #expect(transport.configures.last?.range == nil, "scanOlderPhotoHistory must not commit a range")
+        #expect(transport.configures.last?.widenRange == nil, "scanOlderPhotoHistory must not commit widen_range")
+        #expect(transport.uploadedPixels.isEmpty)
+
+        // Policy matrix: scanned folder (zero vs later nonzero counts) vs fresh range="none" folder.
+        let scannedZeroPolicy = FolderPhotoControlsPolicy(
+            folderID: fid,
+            folderPhotosCapabilityListed: source.snapshot.folderPhotosCapabilityListed,
+            isSetup: false,
+            kindsPhotosEnabled: afterScan.kinds.photos,
+            photoPathOptedIn: afterScan.photoPathOptedIn,
+            photoHistoryOptedIn: afterScan.photoHistoryOptedIn,
+            hasHeldOutPhotoHistory: afterScan.hasHeldOutPhotoHistory,
+            olderPhotoHistoryScanned: afterScan.olderPhotoHistoryScanned,
+            photoStatus: afterScan.photoStatus
+        )
+        #expect(!scannedZeroPolicy.showsActiveCounts)
+        #expect(scannedZeroPolicy.showsOlderPhotosScannedPrompt)
+        #expect(scannedZeroPolicy.journalHistoryReviewPath == "/app/sources/folders/\(fid)?device_cid=cid-mac-test&action=history")
+
+        let postScanNonzero = PhotoCollectionStatus(
+            collection: .folder(deviceCID: "cid-mac-test", folderID: fid),
+            state: "on",
+            substate: "steady",
+            upgradeState: .sharedPhotoPathActive,
+            counts: PhotoCollectionCounts(scannedTotal: 2, selected: 1, inJournal: 1, available: 2),
+            historyEstimates: [
+                "none": PhotoCollectionHistoryEstimate(covered: true, photos: 1),
+                "all": PhotoCollectionHistoryEstimate(covered: false, deltaPhotos: 1, photos: 2),
+            ]
+        )
+        transport.statusOverride = postScanNonzero
+        await source.tick()
+        let afterArrival = try #require(source.snapshot.folders.first { $0.id == fid })
+        let scannedNonzeroPolicy = FolderPhotoControlsPolicy(
+            folderID: fid,
+            folderPhotosCapabilityListed: source.snapshot.folderPhotosCapabilityListed,
+            isSetup: false,
+            kindsPhotosEnabled: afterArrival.kinds.photos,
+            photoPathOptedIn: afterArrival.photoPathOptedIn,
+            photoHistoryOptedIn: afterArrival.photoHistoryOptedIn,
+            hasHeldOutPhotoHistory: afterArrival.hasHeldOutPhotoHistory,
+            olderPhotoHistoryScanned: afterArrival.olderPhotoHistoryScanned,
+            photoStatus: afterArrival.photoStatus
+        )
+        #expect(scannedNonzeroPolicy.showsActiveCounts)
+        #expect(scannedNonzeroPolicy.showsOlderPhotosScannedPrompt)
+
+        let freshZeroPolicy = FolderPhotoControlsPolicy(
+            folderID: "fresh-new-only",
+            folderPhotosCapabilityListed: true,
+            isSetup: false,
+            kindsPhotosEnabled: true,
+            photoPathOptedIn: true,
+            photoHistoryOptedIn: false,
+            hasHeldOutPhotoHistory: false,
+            olderPhotoHistoryScanned: false,
+            photoStatus: FolderPhotoStatusSummary(status: postScanZero)
+        )
+        #expect(!freshZeroPolicy.showsActiveCounts)
+        #expect(!freshZeroPolicy.showsOlderPhotosScannedPrompt)
+        #expect(freshZeroPolicy.showsOpenInJournalAction)
+
+        let freshNonzeroPolicy = FolderPhotoControlsPolicy(
+            folderID: "fresh-new-only",
+            folderPhotosCapabilityListed: true,
+            isSetup: false,
+            kindsPhotosEnabled: true,
+            photoPathOptedIn: true,
+            photoHistoryOptedIn: false,
+            hasHeldOutPhotoHistory: false,
+            olderPhotoHistoryScanned: false,
+            photoStatus: FolderPhotoStatusSummary(status: postScanNonzero)
+        )
+        #expect(freshNonzeroPolicy.showsActiveCounts)
+        #expect(!freshNonzeroPolicy.showsOlderPhotosScannedPrompt)
+        #expect(freshNonzeroPolicy.showsOpenInJournalAction)
+    }
+
+    @Test @MainActor func cloudHoldBlocksHydrationOfflineTurnOffSurvivesRestartAndErrorHandling() async throws {
+        let root = try makeTempDir("cloud-hold-and-errors")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let watched = root.appendingPathComponent("CloudPhotos", isDirectory: true)
+        try FileManager.default.createDirectory(at: watched, withIntermediateDirectories: true)
+
+        let img = try makeJPEG()
+        let imgURL = watched.appendingPathComponent("cloud.jpg")
+        try img.write(to: imgURL)
+        let clockNow = Date(timeIntervalSince1970: 1_796_700_000)
+        try FileManager.default.setAttributes([.modificationDate: clockNow.addingTimeInterval(-600)], ofItemAtPath: imgURL.path)
+
+        let reader = CloudStubReader()
+        reader.placeholderRelPaths = ["cloud.jpg"]
+        let transport = StubTransport()
+        let storeDir = root.appendingPathComponent("store", isDirectory: true)
+        final class OnlineFlag: @unchecked Sendable {
+            private let lock = NSLock()
+            private var flag = true
+            var value: Bool {
+                get { self.lock.withLock { self.flag } }
+                set { self.lock.withLock { self.flag = newValue } }
+            }
+        }
+        let online = OnlineFlag()
+        var holdReason: FolderCloudHoldReason? = .lowPower
+
+        let engine1 = FolderSourceEngine(directory: storeDir, reader: reader)
+        let source1 = FolderSource(
+            engine: engine1,
+            reader: reader,
+            transport: transport,
+            ownerPaused: { false },
+            paired: { online.value },
+            syncPaused: { false },
+            serverURL: { online.value ? "http://127.0.0.1:1" : nil },
+            cloudFetchHoldReason: { holdReason },
+            now: { clockNow },
+            runsLoop: false
+        )
+
+        guard case .added(let fid) = await source1.pickFolder(url: watched) else {
+            Issue.record("expected .added")
+            return
+        }
+        await source1.setDownloadsFromCloud(id: fid, on: true)
+        await source1.confirmFolder(id: fid)
+        await source1.tick()
+
+        let cid = try #require(transport.scanBatches.first?.candidates.first?.candidateID)
+        // With lowPowerMode hold active: wanted cloud.jpg MUST report cloud_waiting with 0 fetchFromCloud calls!
+        transport.wantedQueue = [
+            FolderPhotoWantedResponse(
+                collection: .folder(deviceCID: "cid-mac-test", folderID: fid),
+                wanted: [
+                    PhotoWantedContractItem(
+                        candidateID: cid,
+                        reasonKind: "initial_range",
+                        deliveryMode: "preview_512",
+                        selectionRevision: "srev-1",
+                        wantedRevision: "w-cloud-1",
+                        canReportGone: true
+                    ),
+                ]
+            ),
+        ]
+        await source1.tick()
+        #expect(reader.fetchCalls.isEmpty, "MacCloudDownloadPolicy hold must block cloud photo hydration")
+        #expect(transport.nonCopies.last?.status == .cloudWaiting)
+
+        // Clear hold -> hydrates, uploads library_photo.jpg, receives delivered ACK -> releases cloud download!
+        holdReason = nil
+        transport.wantedQueue = [
+            FolderPhotoWantedResponse(
+                collection: .folder(deviceCID: "cid-mac-test", folderID: fid),
+                wanted: [
+                    PhotoWantedContractItem(
+                        candidateID: cid,
+                        reasonKind: "initial_range",
+                        deliveryMode: "preview_512",
+                        selectionRevision: "srev-1",
+                        wantedRevision: "w-cloud-2",
+                        canReportGone: true
+                    ),
+                ]
+            ),
+        ]
+        await source1.tick()
+        #expect(reader.fetchCalls == ["cloud.jpg"])
+        #expect(transport.uploadedPixels.count == 1)
+        // Give detached release task a moment to complete.
+        for _ in 0..<20 where reader.releaseCalls.isEmpty {
+            try await Task.sleep(for: .milliseconds(25))
+        }
+        #expect(reader.releaseCalls == ["cloud.jpg"])
+
+        // 409 photos_scan_restart triggers fresh full scan; 404 folder_photos_disabled flips capability to false.
+        transport.statusResultOverride = .scanRestartRequired
+        await source1.tick()
+        transport.statusResultOverride = nil
+        let startsBefore = transport.scanStarts.count
+        await source1.tick()
+        #expect(transport.scanStarts.count == startsBefore + 1)
+
+        transport.statusResultOverride = .folderPhotosDisabled
+        await source1.tick()
+        #expect(source1.snapshot.folderPhotosCapabilityListed == false)
+        transport.statusResultOverride = nil
+
+        // Offline turn-off persists across FolderSourceEngine restart and flushes configure(turn_off: true) on reconnect!
+        online.value = false
+        await source1.setPhotoPath(id: fid, enabled: false)
+        #expect(await engine1.pendingPhotoTurnOffIDs() == [fid])
+
+        online.value = true
+        let engine2 = FolderSourceEngine(directory: storeDir, reader: reader)
+        let source2 = FolderSource(
+            engine: engine2,
+            reader: reader,
+            transport: transport,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:1" },
+            now: { clockNow },
+            runsLoop: false
+        )
+        #expect(await engine2.pendingPhotoTurnOffIDs() == [fid])
+        await source2.tick()
+        #expect(await engine2.pendingPhotoTurnOffIDs().isEmpty)
+        #expect(transport.configures.last?.turnOff == true)
+        #expect(transport.configures.last?.folderID == fid)
+    }
+}

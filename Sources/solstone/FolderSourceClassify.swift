@@ -152,13 +152,16 @@ enum FolderSourceClassify {
 
     /// Deterministic sorting table: assigns a file kind and decides whether bytes travel
     /// (`.content`), only details travel (`.metadataOnly`), or the file is skipped (`.ignore`).
+    /// When `sharedPhotoPath == true`, `.photos` travel as copy-day `.metadataOnly` folder activity
+    /// only (never inline photo bytes), even when `kinds.other == false && kinds.photos == true`.
     static func classifyFile(
         extension ext: String?,
         sizeBytes: Int64,
         isScreenshot: Bool,
         noteBytes: Data?,
         kinds: FolderKinds,
-        supported: FolderSupportedList
+        supported: FolderSupportedList,
+        sharedPhotoPath: Bool = false
     ) -> (FolderFileKind, FolderDeliveryMode) {
         let lowerExt = (ext ?? "").trimmingCharacters(in: CharacterSet(charactersIn: ".")).lowercased()
         let isImage = supported.isImageExtension(lowerExt)
@@ -187,7 +190,9 @@ enum FolderSourceClassify {
 
         let withinSize = sizeBytes >= 0 && sizeBytes <= supported.maxContentBytes
         let delivery: FolderDeliveryMode
-        if fileKind == .other {
+        if fileKind == .photos && sharedPhotoPath {
+            delivery = (kinds.photos || kinds.other) ? .metadataOnly : .ignore
+        } else if fileKind == .other {
             delivery = kinds.other ? .metadataOnly : .ignore
         } else if kinds.includes(fileKind) {
             delivery = withinSize ? .content : .metadataOnly
@@ -202,18 +207,26 @@ enum FolderSourceClassify {
     /// Whether a cloud-only file whose bytes are not on this Mac could come in as content once
     /// downloaded. Decided from name, extension, size, and enabled kinds alone so nothing is
     /// downloaded that the folder would only describe or ignore.
+    /// When `sharedPhotoPath == true`, cloud-only still images are NEVER proactively downloaded
+    /// unless non-hydrating screenshot proof (`isProvenScreenshot == true`) holds.
     static func couldBeContent(
         extension ext: String?,
         sizeBytes: Int64,
         kinds: FolderKinds,
-        supported: FolderSupportedList
+        supported: FolderSupportedList,
+        sharedPhotoPath: Bool = false,
+        isProvenScreenshot: Bool = false
     ) -> Bool {
         guard sizeBytes >= 0 && sizeBytes <= supported.maxContentBytes else { return false }
         let lowerExt = (ext ?? "").trimmingCharacters(in: CharacterSet(charactersIn: ".")).lowercased()
         guard !lowerExt.isEmpty else { return false }
         var possible: [FolderFileKind] = []
         if supported.isImageExtension(lowerExt) {
-            possible += [.screenshots, .photos]
+            if !sharedPhotoPath {
+                possible += [.screenshots, .photos]
+            } else if isProvenScreenshot {
+                possible.append(.screenshots)
+            }
         }
         if supported.transcriptExtensions.contains(lowerExt) {
             let limit = supported.classificationLimit(for: lowerExt)
