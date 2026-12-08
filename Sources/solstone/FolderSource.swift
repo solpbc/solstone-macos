@@ -28,7 +28,7 @@ final class FolderSource {
 
     private let worker = FolderSyncWorker()
     private var capability = FolderSyncCapability(FolderSourceWireConstants.capability, policy: .untilSupported(recheck: 60))
-    private var photoCapability = FolderSyncCapability(FolderSourceWireConstants.folderPhotosCapability, policy: .untilSupported(recheck: 60))
+    private var photoCapability = FolderSyncCapability(FolderPhotoWire.capabilityV2, policy: .untilSupported(recheck: 60))
     private var backoff = FolderSyncBackoff(initial: 15, limit: 900)
     private var shuttingDown = false
     private var facets: [FolderFacet] = []
@@ -815,7 +815,7 @@ final class FolderSource {
             do {
                 let caps = try await transport.capabilities(serverURL: serverURL)
                 capability.record(caps.contains(capability.name), at: currentNow)
-                photoCapability.record(caps.contains(photoCapability.name), at: currentNow)
+                photoCapability.record(FolderPhotoWire.supportsCapability(caps), at: currentNow)
                 await engine.setFolderPhotosCapabilityListed(photoCapability.supported)
             } catch {
                 return false

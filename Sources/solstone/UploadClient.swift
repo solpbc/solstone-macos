@@ -481,7 +481,11 @@ public struct UploadClient: Sendable, SharedSourceTransport, JournalDiscoveryCat
 
     /// Raw Protocol v3 GET preserving status code, JSON body, and `Retry-After` on non-2xx replies
     /// (used by `/app/devices/ingest/folder/photos/*`, sharing this client's single `URLSession`).
-    func folderRawGet(serverURL: String, path: String) async throws -> (data: Data, statusCode: Int, retryAfter: String?) {
+    func folderRawGet(
+        serverURL: String,
+        path: String,
+        additionalHeaders: [String: String] = [:]
+    ) async throws -> (data: Data, statusCode: Int, retryAfter: String?) {
         guard let url = URL(string: "\(serverURL)\(path)") else {
             throw UploadError.invalidURL
         }
@@ -489,6 +493,9 @@ public struct UploadClient: Sendable, SharedSourceTransport, JournalDiscoveryCat
         request.httpMethod = "GET"
         request.setValue(IngestProtocolV3.headerValue, forHTTPHeaderField: IngestProtocolV3.headerName)
         request.setValue("application/json", forHTTPHeaderField: "Accept")
+        for (header, value) in additionalHeaders {
+            request.setValue(value, forHTTPHeaderField: header)
+        }
         request.attachLoopbackCapability()
         let (data, response) = try await session.data(for: request)
         guard let httpResponse = response as? HTTPURLResponse else {
@@ -499,7 +506,12 @@ public struct UploadClient: Sendable, SharedSourceTransport, JournalDiscoveryCat
 
     /// Raw Protocol v3 JSON POST preserving status code, JSON body, and `Retry-After` on non-2xx replies
     /// (used by `/app/devices/ingest/folder/photos/*`, sharing this client's single `URLSession`).
-    func folderRawPostJSON(serverURL: String, path: String, body: Data) async throws -> (data: Data, statusCode: Int, retryAfter: String?) {
+    func folderRawPostJSON(
+        serverURL: String,
+        path: String,
+        body: Data,
+        additionalHeaders: [String: String] = [:]
+    ) async throws -> (data: Data, statusCode: Int, retryAfter: String?) {
         guard let url = URL(string: "\(serverURL)\(path)") else {
             throw UploadError.invalidURL
         }
@@ -508,6 +520,9 @@ public struct UploadClient: Sendable, SharedSourceTransport, JournalDiscoveryCat
         request.setValue(IngestProtocolV3.headerValue, forHTTPHeaderField: IngestProtocolV3.headerName)
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
+        for (header, value) in additionalHeaders {
+            request.setValue(value, forHTTPHeaderField: header)
+        }
         request.httpBody = body
         request.attachLoopbackCapability()
         let (data, response) = try await session.data(for: request)

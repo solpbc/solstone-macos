@@ -10,7 +10,8 @@ typealias RecognizedExportHint = PhotoRecognizedExportHint
 enum FolderSourceWireConstants {
     static let source = "folder"
     static let capability = "folder"
-    static let folderPhotosCapability = "folder_photos"
+    static let folderPhotosCapability = PhotoCollectionContract.folderPhotosCapability
+    static let folderPhotosV2Capability = PhotoCollectionContract.folderPhotosV2Capability
     static let filePrefix = "folder_"
     static let fileSuffix = ".jsonl"
     static let windowSeconds: Int64 = 300
@@ -553,7 +554,7 @@ struct FoldersSnapshot: Equatable, Sendable {
     var paired: Bool = true
     var ownerPaused: Bool = false
     var journalNeedsUpdate: Bool = false
-    /// `true` iff the paired journal advertises `"folder_photos"` in `/api/system/status`.
+    /// `true` iff the paired journal advertises `"folder_photos_v2"` or legacy `"folder_photos"` in `/api/system/status`.
     var folderPhotosCapabilityListed: Bool? = nil
     var facets: [FolderFacet] = []
     var facetsState: FolderFacetsState = .unpaired

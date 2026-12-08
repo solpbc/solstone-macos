@@ -781,12 +781,17 @@ struct FolderLiveTransport: FolderSourceTransport {
             let reply: (data: Data, statusCode: Int, retryAfter: String?)
             switch spec.method {
             case "GET":
-                reply = try await journal.folderRawGet(serverURL: serverURL, path: spec.path)
+                reply = try await journal.folderRawGet(
+                    serverURL: serverURL,
+                    path: spec.path,
+                    additionalHeaders: spec.headers
+                )
             case "POST":
                 reply = try await journal.folderRawPostJSON(
                     serverURL: serverURL,
                     path: spec.path,
-                    body: spec.body ?? Data()
+                    body: spec.body ?? Data(),
+                    additionalHeaders: spec.headers
                 )
             default:
                 return .permanentFailure(statusCode: 400, reasonCode: "unsupported_method")

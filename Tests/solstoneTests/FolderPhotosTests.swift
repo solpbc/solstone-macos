@@ -1198,6 +1198,7 @@ struct FolderPhotosTests {
             let method: String
             let url: URL
             let protocolVersion: String?
+            let folderPhotosHeader: String?
             let contentType: String?
             let body: Data
         }
@@ -1236,6 +1237,7 @@ struct FolderPhotosTests {
                 method: self.request.httpMethod ?? "",
                 url: self.request.url ?? URL(string: "http://127.0.0.1")!,
                 protocolVersion: self.request.value(forHTTPHeaderField: "X-Solstone-Protocol-Version"),
+                folderPhotosHeader: self.request.value(forHTTPHeaderField: FolderPhotoWire.headerName),
                 contentType: self.request.value(forHTTPHeaderField: "Content-Type"),
                 body: body
             )
@@ -1299,6 +1301,7 @@ struct FolderPhotosTests {
         #expect(statusReq.url.path == FolderPhotoWire.statusPath)
         #expect(statusReq.url.query == nil)
         #expect(statusReq.protocolVersion == "3")
+        #expect(statusReq.folderPhotosHeader == "2")
         #expect(statusReq.contentType == "application/json")
         let reqBody = try JSONDecoder().decode(FolderPhotoStatusRequest.self, from: statusReq.body)
         #expect(reqBody.folderID == "photos-wire-test")
@@ -1328,6 +1331,7 @@ struct FolderPhotosTests {
         #expect(wantedReq.url.path == FolderPhotoWire.wantedPath)
         #expect(wantedReq.url.query == "folder_id=photos-wire-test&limit=12")
         #expect(wantedReq.protocolVersion == "3")
+        #expect(wantedReq.folderPhotosHeader == "2")
 
         // Verify actual serialized JSON wire bodies for scan/start and configure through FolderLiveTransport:
         // 1. scan/start omits keep_originals (never clobbers H).
@@ -1343,6 +1347,7 @@ struct FolderPhotosTests {
         ))
         _ = await transport.postFolderPhotoScanStart(full.start, serverURL: "http://127.0.0.1:19999")
         let startReq = try #require(FolderPhotoWireCaptureProtocol.snapshot().first)
+        #expect(startReq.folderPhotosHeader == "2")
         let startJSON = try #require(JSONSerialization.jsonObject(with: startReq.body) as? [String: Any])
         #expect(startJSON["keep_originals"] == nil)
         #expect(startJSON["paused"] == nil)
@@ -1367,6 +1372,7 @@ struct FolderPhotosTests {
         ))
         _ = await transport.postFolderPhotoConfigure(autoCfg, serverURL: "http://127.0.0.1:19999")
         let cfgReq = try #require(FolderPhotoWireCaptureProtocol.snapshot().first)
+        #expect(cfgReq.folderPhotosHeader == "2")
         let cfgJSON = try #require(JSONSerialization.jsonObject(with: cfgReq.body) as? [String: Any])
         #expect(cfgJSON["initial_range"] as? String == "none")
         #expect(cfgJSON["range"] == nil)
@@ -1511,9 +1517,10 @@ struct FolderPhotosTests {
         #expect(transport.scanStarts.last?.activate == true, "Explicit re-enable first attempt sends activate: true")
         #expect(transport.journalTurnedOff == false, "Journal accepted start before reply was lost")
         // H clicks Turn off before retry!
+        let startsBeforeLostRetry = transport.scanStarts.count
         transport.journalTurnedOff = true
         await restartedSource.tick()
-        #expect(transport.scanStarts.last?.activate == false, "Retry after lost scan/start reply must send activate: false")
+        #expect(transport.scanStarts.count == startsBeforeLostRetry, "Lost-reply retry seeing status=off must send 0 scan/start and never resurrect tombstone")
         #expect(transport.journalTurnedOff == true, "Lost-reply retry must NOT resurrect H turn_off tombstone")
         #expect(transport.uploadedPixels.isEmpty)
 
@@ -1651,5 +1658,194 @@ struct FolderPhotosTests {
         let diskAfterRecover = FolderPhotoSyncState.fromJSONData(try Data(contentsOf: stateFile))
         #expect(diskAfterRecover.pendingActivate == false)
         #expect(diskAfterRecover.scanCompleted == true)
+    }
+
+    private final class CapabilityWireCaptureProtocol: URLProtocol, @unchecked Sendable {
+        struct Record: Sendable {
+            let method: String
+            let path: String
+            let folderPhotosHeader: String?
+        }
+
+        private static let lock = NSLock()
+        nonisolated(unsafe) private static var captured: [Record] = []
+        nonisolated(unsafe) private static var replyBody: Data = Data()
+
+        static func reset(replyJSON: String) {
+            self.lock.withLock {
+                self.captured = []
+                self.replyBody = Data(replyJSON.utf8)
+            }
+        }
+
+        static func snapshot() -> [Record] {
+            self.lock.withLock { self.captured }
+        }
+
+        override class func canInit(with request: URLRequest) -> Bool { true }
+        override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+
+        override func startLoading() {
+            let url = self.request.url ?? URL(string: "http://127.0.0.1")!
+            let rec = Record(
+                method: self.request.httpMethod ?? "",
+                path: url.path,
+                folderPhotosHeader: self.request.value(forHTTPHeaderField: FolderPhotoWire.headerName)
+            )
+            let data = Self.lock.withLock { () -> Data in
+                Self.captured.append(rec)
+                return Self.replyBody
+            }
+            let response = HTTPURLResponse(
+                url: url,
+                statusCode: 200,
+                httpVersion: "HTTP/1.1",
+                headerFields: ["Content-Type": "application/json"]
+            )!
+            self.client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+            self.client?.urlProtocol(self, didLoad: data)
+            self.client?.urlProtocolDidFinishLoading(self)
+        }
+
+        override func stopLoading() {}
+    }
+
+    @Test("Mac folder capability reader accepts old-only, new-only, or both markers and rejects neither")
+    @MainActor
+    func folderPhotosCapabilityAcceptsOldOnlyNewOnlyOrBothAndRejectsNeither() async throws {
+        let cases: [(label: String, statusJSON: String, expected: Bool)] = [
+            ("old-only", #"{"capabilities":["folder","folder_photos"]}"#, true),
+            ("new-only", #"{"capabilities":["folder","folder_photos_v2"]}"#, true),
+            ("both", #"{"capabilities":["folder","folder_photos","folder_photos_v2"]}"#, true),
+            ("neither", #"{"capabilities":["folder","photos_library_ingest"]}"#, false),
+        ]
+
+        for entry in cases {
+            let root = FileManager.default.temporaryDirectory
+                .appendingPathComponent("mac-pf-cap-\(entry.label)-\(UUID().uuidString)", isDirectory: true)
+            let watched = root.appendingPathComponent("Watched", isDirectory: true)
+            try FileManager.default.createDirectory(at: watched, withIntermediateDirectories: true)
+            defer { try? FileManager.default.removeItem(at: root) }
+
+            CapabilityWireCaptureProtocol.reset(replyJSON: entry.statusJSON)
+            let config = URLSessionConfiguration.ephemeral
+            config.protocolClasses = [CapabilityWireCaptureProtocol.self]
+            let liveTransport = FolderLiveTransport(journal: UploadClient(sessionConfiguration: config))
+
+            let engine = FolderSourceEngine(directory: root.appendingPathComponent("store", isDirectory: true))
+            let source = FolderSource(
+                engine: engine,
+                transport: liveTransport,
+                ownerPaused: { false },
+                paired: { true },
+                syncPaused: { false },
+                serverURL: { "http://127.0.0.1:19999" },
+                runsLoop: false
+            )
+
+            _ = await source.pickFolder(url: watched)
+            #expect(
+                source.snapshot.folderPhotosCapabilityListed == entry.expected,
+                "Unexpected folderPhotosCapabilityListed for \(entry.label)"
+            )
+            let preScoped = CapabilityWireCaptureProtocol.snapshot()
+            let statusCall = try #require(preScoped.first(where: { $0.path == "/api/system/status" }))
+            #expect(statusCall.folderPhotosHeader == nil, "Status check must not send X-Solstone-Folder-Photos")
+            if let facetsCall = preScoped.first(where: { $0.path == "/app/devices/ingest/folder/facets" }) {
+                #expect(facetsCall.folderPhotosHeader == nil, "Ordinary folder route must not send X-Solstone-Folder-Photos")
+            }
+
+            if entry.label == "new-only" {
+                // Capture actual `X-Solstone-Folder-Photos: 2` header on scoped `/folder/photos/*` calls
+                // alongside the v2-only capability case, and verify multipart photo ingest omits it.
+                CapabilityWireCaptureProtocol.reset(replyJSON: "{}")
+                _ = await liveTransport.fetchFolderPhotoStatus(folderID: "f-v2", serverURL: "http://127.0.0.1:19999")
+                _ = await liveTransport.fetchFolderPhotoWanted(folderID: "f-v2", limit: 5, serverURL: "http://127.0.0.1:19999")
+                _ = await liveTransport.uploadFolderPhotoPixels(
+                    filename: "library_photo.jpg",
+                    bytes: Data([0xFF, 0xD8, 0xFF, 0xD9]),
+                    metaPhoto: MetaPhotoUpload(
+                        assetID: "cand-1",
+                        collection: .folder(deviceCID: "sha256:abc", folderID: "f-v2"),
+                        wantedRevision: "w-1",
+                        deliveryMode: .preview512,
+                        renditionKind: .preview
+                    ),
+                    capturedAt: nil,
+                    serverURL: "http://127.0.0.1:19999",
+                    isCurrent: { true }
+                )
+                let scoped = CapabilityWireCaptureProtocol.snapshot()
+                let photoStatusCall = try #require(scoped.first(where: { $0.path == FolderPhotoWire.statusPath }))
+                #expect(photoStatusCall.folderPhotosHeader == "2")
+                let photoWantedCall = try #require(scoped.first(where: { $0.path == FolderPhotoWire.wantedPath }))
+                #expect(photoWantedCall.folderPhotosHeader == "2")
+                let multipartCall = try #require(scoped.first(where: { $0.path == FolderPhotoWire.ingestPath }))
+                #expect(multipartCall.folderPhotosHeader == nil, "Multipart /app/devices/ingest must not send X-Solstone-Folder-Photos")
+            }
+        }
+    }
+
+    @Test("Nondefault initial originals and facet seed on initial scan/start only and never replay on lost-reply retry")
+    @MainActor
+    func nondefaultInitialOriginalsAndFacetNeverReplayAfterLostScanStart() async throws {
+        let root = try makeTempDir("mac-nondef-init")
+        let watched = root.appendingPathComponent("Studio", isDirectory: true)
+        try FileManager.default.createDirectory(at: watched, withIntermediateDirectories: true)
+        let img = watched.appendingPathComponent("IMG_001.jpg")
+        try makeJPEG().write(to: img)
+        let settled = Date().addingTimeInterval(-300)
+        try FileManager.default.setAttributes([.modificationDate: settled], ofItemAtPath: img.path)
+
+        let transport = StubTransport()
+        let engine = FolderSourceEngine(directory: root.appendingPathComponent("store", isDirectory: true))
+        let source = FolderSource(
+            engine: engine,
+            transport: transport,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:1" },
+            runsLoop: false
+        )
+
+        guard case .added(let fid) = await source.pickFolder(url: watched) else {
+            Issue.record("expected .added")
+            return
+        }
+        // Choose nondefault initial settings BEFORE confirming / before first scan.
+        await source.setKeepOriginals(id: fid, enabled: true)
+        await source.setFacet(id: fid, facet: "work")
+        await source.setPhotoInterpretation(id: fid, interpretation: .personalPhotoCollection)
+        let preState = try #require(await engine.readPhotoSyncState(folderID: fid))
+        #expect(!preState.hasDirtyConfigFields, "Pre-setup edits must not mark configure dirty")
+
+        await source.confirmFolder(id: fid)
+        transport.dropNextScanStartReply = true
+        await source.tick()
+        #expect(transport.scanStarts.count == 1)
+        #expect(transport.scanStarts[0].keepOriginals == true)
+        #expect(transport.scanStarts[0].facet == "work")
+        #expect(transport.scanStarts[0].interpretation == .personalPhotoCollection)
+        #expect(transport.configures.isEmpty)
+
+        // Retry after lost scan/start reply (status reports existing collection, not never_set_up):
+        // must omit keep_originals/facet/interpretation/display_name and emit 0 automatic configures!
+        await source.tick()
+        #expect(transport.scanStarts.count == 2)
+        #expect(transport.scanStarts[1].keepOriginals == nil)
+        #expect(transport.scanStarts[1].facet == nil)
+        #expect(transport.scanStarts[1].interpretation == nil)
+        #expect(transport.scanStarts[1].displayName == nil)
+        #expect(transport.configures.isEmpty, "New-folder initial setup must not send automatic configure")
+
+        // Post-setup explicit toggle sends ONLY keep_originals via configure.
+        await source.setKeepOriginals(id: fid, enabled: false)
+        await source.tick()
+        #expect(transport.configures.count == 1)
+        #expect(transport.configures[0].keepOriginals == false)
+        #expect(transport.configures[0].facet == nil)
+        #expect(transport.configures[0].interpretation == nil)
+        #expect(transport.configures[0].paused == nil)
     }
 }
