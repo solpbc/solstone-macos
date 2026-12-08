@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - the solstone app on your mac and its Safari extension now follow your mac's language across nine additional languages: Latin American Spanish, German, Italian, French, Thai, Hindi, Telugu, Burmese, and Simplified Chinese. the journal dashboard inside the app stays in English for now. for Burmese, the extension's description in Safari stays in English while its popup and settings show Burmese. anything not yet translated stays in English.
 
+## [2.0.90] - 2026-12-06
+
+### Changed
+
+- starting with this version, the solstone app also checks a post-quantum signature (ML-DSA-65), alongside the existing update signature, before it installs an update. when the solstone app installs the journal app for you, it checks the journal app the same way before opening it.
+
 ### Fixed
 
 - settings no longer labels a paired journal on another device as "this mac" when an older saved local address is still on disk.
