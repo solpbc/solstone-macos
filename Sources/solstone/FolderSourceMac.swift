@@ -845,28 +845,26 @@ struct FolderSourceMacReader: FolderSystemReading {
                 defer { close(opened.fd) }
                 if FolderSyncFile.isDataless(flags: opened.info.st_flags) { return (.cloudOnly, 0) }
                 guard opened.info.st_size > 0 else { return (.notSupportedStill, 0) }
-
-                let reader = MacPOSIXSeekableReader(fd: opened.fd, fileLength: UInt64(opened.info.st_size))
-                guard var extracted = try? FolderPhotoMetadataExtractor.inspectStillHeader(reader: reader) else {
-                    return (.notSupportedStill, min(UInt64(opened.info.st_size), FolderPhotoMetadataConstants.maxHeaderReadBytes))
-                }
-                var totalRead = extracted.headerBytesRead
-                if sidecarState == .unique, let sidecarPath,
-                   let xmpOpened = Self.openLocalRegularFile(path: sidecarPath, canonicalRoot: canonicalRoot)
-                {
-                    defer { close(xmpOpened.fd) }
-                    if !FolderSyncFile.isDataless(flags: xmpOpened.info.st_flags),
-                       xmpOpened.info.st_size > 0,
-                       UInt64(xmpOpened.info.st_size) <= FolderPhotoMetadataConstants.maxSidecarBytes
-                    {
-                        let xmpReader = MacPOSIXSeekableReader(fd: xmpOpened.fd, fileLength: UInt64(xmpOpened.info.st_size))
-                        if let xmpData = try? xmpReader.read(at: 0, length: Int(xmpOpened.info.st_size)) {
-                            totalRead += UInt64(xmpData.count)
-                            FolderPhotoMetadataExtractor.mergeSidecarXMP(into: &extracted, sidecarState: .unique, sidecarData: xmpData)
-                        }
+                return FolderPhotoPOSIXFileProcessor.inspectStillHeader(
+                    fd: opened.fd,
+                    fileLength: UInt64(opened.info.st_size),
+                    sidecarState: sidecarState,
+                    readSidecar: {
+                        guard let sidecarPath,
+                              let xmpOpened = Self.openLocalRegularFile(path: sidecarPath, canonicalRoot: canonicalRoot)
+                        else { return nil }
+                        defer { close(xmpOpened.fd) }
+                        guard !FolderSyncFile.isDataless(flags: xmpOpened.info.st_flags),
+                              xmpOpened.info.st_size > 0,
+                              UInt64(xmpOpened.info.st_size) <= FolderPhotoMetadataConstants.maxSidecarBytes
+                        else { return nil }
+                        let xmpReader = FolderPhotoPOSIXSeekableReader(
+                            fd: xmpOpened.fd,
+                            fileLength: UInt64(xmpOpened.info.st_size)
+                        )
+                        return try? xmpReader.read(at: 0, length: Int(xmpOpened.info.st_size))
                     }
-                }
-                return (.extracted(extracted), totalRead)
+                )
             } ?? (.unavailable, 0)
         }
     }
@@ -908,59 +906,24 @@ struct FolderSourceMacReader: FolderSystemReading {
                 defer { close(opened.fd) }
                 if FolderSyncFile.isDataless(flags: opened.info.st_flags) { return .failure(.cloudWaiting) }
 
-                var hasher = SHA256()
-                var buf = [UInt8](repeating: 0, count: 65_536)
-                while true {
-                    let n = read(opened.fd, &buf, buf.count)
-                    if n > 0 { hasher.update(data: buf[0..<n]) }
-                    else if n == 0 { break }
-                    else if errno == EINTR { continue }
-                    else { return .failure(.unavailable) }
-                }
-                let origSHA = hasher.finalize().map { String(format: "%02x", $0) }.joined()
-                let encoded = FolderPhotoPreviewEncoder.encodePreview512(
-                    fileURL: URL(fileURLWithPath: resolved),
+                let result = FolderPhotoPOSIXFileProcessor.preparePreview512(
+                    fd: opened.fd,
+                    resolvedPath: resolved,
+                    beforeStat: opened.info,
                     maxEdge: maxEdge,
-                    maxBytes: maxBytes
+                    maxBytes: maxBytes,
+                    downloadedFromCloud: downloaded
                 )
-                var afterSt = stat()
-                var pathSt = stat()
-                guard fstat(opened.fd, &afterSt) == 0,
-                      lstat(resolved, &pathSt) == 0,
-                      pathSt.st_dev == opened.info.st_dev,
-                      pathSt.st_ino == opened.info.st_ino,
-                      afterSt.st_size == opened.info.st_size,
-                      afterSt.st_mtimespec.tv_sec == opened.info.st_mtimespec.tv_sec,
-                      afterSt.st_mtimespec.tv_nsec == opened.info.st_mtimespec.tv_nsec,
-                      afterSt.st_nlink > 0
-                else { return .failure(.unavailable) }
-
-                switch encoded {
-                case .success(let jpeg):
-                    return .success(FolderPhotoPreparedPayload(bytes: jpeg, originalSHA256: origSHA, downloadedFromCloud: downloaded))
-                case .failure(.exceedsMaxBytes):
-                    if downloaded {
-                        self.releaseCloudDownload(
-                            path: path,
-                            rootPath: rootPath,
-                            bookmark: bookmark,
-                            sizeBytes: Int64(max(0, opened.info.st_size)),
-                            modifiedMs: Self.statModifiedMs(opened.info)
-                        )
-                    }
-                    return .failure(.exceedsMaxBytes)
-                case .failure(.unsupportedOrInvalidImage):
-                    if downloaded {
-                        self.releaseCloudDownload(
-                            path: path,
-                            rootPath: rootPath,
-                            bookmark: bookmark,
-                            sizeBytes: Int64(max(0, opened.info.st_size)),
-                            modifiedMs: Self.statModifiedMs(opened.info)
-                        )
-                    }
-                    return .failure(.decodeFailed)
+                if case .failure(let err) = result, downloaded, err == .exceedsMaxBytes || err == .decodeFailed {
+                    self.releaseCloudDownload(
+                        path: path,
+                        rootPath: rootPath,
+                        bookmark: bookmark,
+                        sizeBytes: Int64(max(0, opened.info.st_size)),
+                        modifiedMs: Self.statModifiedMs(opened.info)
+                    )
                 }
+                return result
             } ?? .failure(.unmounted)
         }
     }
@@ -991,20 +954,34 @@ struct FolderSourceMacReader: FolderSystemReading {
         }
         let accessURL = Self.resolveAccessURL(path: rootPath, bookmark: bookmark)
         return FolderSyncFiles.withAccess(to: accessURL) {
-            let canonicalRoot = FolderSourceClassify.canonicalPath(accessURL.path)
-            guard let read = self.readAndHash(
-                path: path,
-                canonicalRoot: canonicalRoot,
-                expectedDevice: nil,
-                expectedInode: nil,
-                maxInlineBytes: Int(min(maxBytes, UInt64(Int.max)))
-            ), let data = read.inlineData else {
-                return .failure(.unavailable)
-            }
-            guard UInt64(data.count) <= maxBytes else {
-                return .failure(.exceedsMaxBytes)
-            }
-            return .success(FolderPhotoPreparedPayload(bytes: data, originalSHA256: read.sha256, downloadedFromCloud: downloaded))
+            FolderSyncFiles.withoutMaterialization {
+                let canonicalRoot = FolderSourceClassify.canonicalPath(accessURL.path)
+                guard let resolved = FolderSourceClassify.realpathString(path),
+                      resolved == canonicalRoot || resolved.hasPrefix(canonicalRoot + "/")
+                else { return .failure(.unavailable) }
+                guard let opened = Self.openLocalRegularFile(path: resolved, canonicalRoot: canonicalRoot) else {
+                    return .failure(.unavailable)
+                }
+                defer { close(opened.fd) }
+                if FolderSyncFile.isDataless(flags: opened.info.st_flags) { return .failure(.cloudWaiting) }
+                let result = FolderPhotoPOSIXFileProcessor.readOriginal(
+                    fd: opened.fd,
+                    resolvedPath: resolved,
+                    beforeStat: opened.info,
+                    maxBytes: maxBytes,
+                    downloadedFromCloud: downloaded
+                )
+                if case .failure(.exceedsMaxBytes) = result, downloaded {
+                    self.releaseCloudDownload(
+                        path: path,
+                        rootPath: rootPath,
+                        bookmark: bookmark,
+                        sizeBytes: Int64(max(0, opened.info.st_size)),
+                        modifiedMs: Self.statModifiedMs(opened.info)
+                    )
+                }
+                return result
+            } ?? .failure(.unmounted)
         }
     }
 
@@ -1372,31 +1349,6 @@ struct FolderSourceMacReader: FolderSystemReading {
             }
         }
         return URL(fileURLWithPath: path, isDirectory: true)
-    }
-}
-
-private struct MacPOSIXSeekableReader: FolderPhotoSeekableReader {
-    let fd: Int32
-    let fileLength: UInt64
-
-    func read(at offset: UInt64, length: Int) throws -> Data {
-        guard length > 0, offset < self.fileLength, offset <= UInt64(Int64.max) else { return Data() }
-        let toRead = Int(min(UInt64(length), self.fileLength - offset))
-        guard UInt64(toRead) <= UInt64(Int64.max) - offset else { return Data() }
-        var out = Data(count: toRead)
-        var filled = 0
-        while filled < toRead {
-            let n = out.withUnsafeMutableBytes { raw -> Int in
-                guard let base = raw.baseAddress else { return -1 }
-                return pread(self.fd, base.advanced(by: filled), toRead - filled, off_t(offset) + off_t(filled))
-            }
-            if n > 0 { filled += n }
-            else if n == 0 { break }
-            else if errno == EINTR { continue }
-            else { throw CocoaError(.fileReadUnknown) }
-        }
-        if filled < out.count { out.removeSubrange(filled..<out.count) }
-        return out
     }
 }
 
