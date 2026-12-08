@@ -38,7 +38,7 @@ final class FolderSource {
     private var cloudBackoffUntil = Date.distantPast
     private var cloudFileSetAside: [String: [String: Date]] = [:]
     private var photoRetryAfter: [String: Date] = [:]
-    private var activePhotoSyncFolders: Set<String> = []
+    private var activePhotoSyncTokens: [String: UUID] = [:]
     let photoIOCounters = FolderPhotoIOCounters()
 
     init(
@@ -369,7 +369,7 @@ final class FolderSource {
         cloudBackoffUntil = .distantPast
         cloudFileSetAside.removeAll()
         photoRetryAfter.removeAll()
-        activePhotoSyncFolders.removeAll()
+        activePhotoSyncTokens.removeAll()
         supportedRefreshDue = .distantPast
         facets = []
         facetsState = paired() ? .offline : .unpaired
@@ -528,25 +528,34 @@ final class FolderSource {
         await publishSnapshot()
     }
 
-    // MARK: - Shared Folder-Photo Sync Loop
+    // MARK: - Shared Folder-Photo Sync Loop (delegates to SolstonePhotosCore.FolderPhotoSyncRunner)
 
     func flushPendingPhotoTurnOffs(serverURL: String, generation: UInt64) async {
         let pendingIDs = await engine.pendingPhotoTurnOffIDs()
         guard !pendingIDs.isEmpty else { return }
-        for folderID in pendingIDs {
-            guard !shuttingDown, paired(), generation == pairingGeneration else { return }
-            let req = FolderPhotoConfigureRequest(folderID: folderID, turnOff: true)
-            switch await transport.postFolderPhotoConfigure(req, serverURL: serverURL) {
-            case .ok, .permanentFailure(statusCode: 404, _):
+        let adapter = MacFolderPhotoTransportAdapter(transport: transport, serverURL: serverURL)
+        await FolderPhotoSyncRunner.flushPendingTurnOffs(
+            folderIDs: pendingIDs,
+            transport: adapter,
+            isCurrent: { [weak self] in
+                await MainActor.run { [weak self] in
+                    guard let self else { return false }
+                    return !self.shuttingDown && self.paired() && self.pairingGeneration == generation
+                }
+            },
+            onCleared: { [engine] folderID in
                 await engine.clearPendingPhotoTurnOff(id: folderID)
-            case .folderPhotosDisabled:
-                photoCapability.record(false, at: now())
-                await engine.setFolderPhotosCapabilityListed(false)
-                return
-            case .scanBusy, .scanRestartRequired, .retryable, .permanentFailure:
-                break
+            },
+            onDisabled: { [weak self] in
+                await MainActor.run { [weak self] in
+                    guard let self else { return }
+                    self.photoCapability.record(false, at: self.now())
+                }
+                if let engine = await MainActor.run(body: { [weak self] in self?.engine }) {
+                    await engine.setFolderPhotosCapabilityListed(false)
+                }
             }
-        }
+        )
     }
 
     func syncAllFolderPhotos(serverURL: String, generation: UInt64) async {
@@ -569,363 +578,59 @@ final class FolderSource {
         generation: UInt64
     ) async {
         let folderID = spec.id
-        guard !activePhotoSyncFolders.contains(folderID) else { return }
+        guard activePhotoSyncTokens[folderID] == nil else { return }
         guard !(await engine.isCorruptPhotoState(folderID: folderID)) else { return }
         let currentNow = now()
         if let due = photoRetryAfter[folderID], currentNow < due { return }
 
-        activePhotoSyncFolders.insert(folderID)
-        defer { activePhotoSyncFolders.remove(folderID) }
+        let passToken = UUID()
+        activePhotoSyncTokens[folderID] = passToken
+        defer {
+            if activePhotoSyncTokens[folderID] == passToken {
+                activePhotoSyncTokens.removeValue(forKey: folderID)
+            }
+        }
 
-        var state = await engine.readPhotoSyncState(folderID: folderID) ?? FolderPhotoSyncState()
-        let edge = FolderPhotoEdgeMac(
+        let supported = await engine.supportedList()
+        let host = MacFolderPhotoSyncHost(
+            source: self,
+            engine: engine,
             reader: reader,
-            rootPath: spec.path,
-            bookmark: spec.bookmark,
+            supported: supported,
+            spec: spec,
+            generation: generation,
             counters: photoIOCounters
         )
-        let reader = self.reader
-        let supported = await engine.supportedList()
-        let capturedState = state
-
-        struct WalkProbeResult: Sendable {
-            var state: FolderPhotoSyncState
-            var completeListing: Bool
-            var changed: Bool
-        }
-        let walkProbe: WalkProbeResult? = await Task.detached(priority: .utility) { () -> WalkProbeResult? in
-            let walk = reader.walk(rootPath: spec.path, bookmark: spec.bookmark)
-            guard walk.status == .ok else { return nil }
-            let allWalked: [FolderPhotoWalkedFile] = walk.files.map { file in
-                let ino = file.inode != 0 ? FolderPhotoInode(device: file.device, inode: file.inode) : nil
-                return FolderPhotoWalkedFile(
-                    relativePath: file.relativePath,
-                    inode: ino,
-                    sizeBytes: UInt64(max(0, file.sizeBytes)),
-                    mtimeMs: file.modifiedMs,
-                    isPlaceholder: file.isPlaceholder
-                )
-            }
-            let photoFiles: [FolderPhotoWalkedFile] = walk.files.compactMap { file -> FolderPhotoWalkedFile? in
-                let ext = file.fileExtension.lowercased()
-                guard FolderPhotoMetadataConstants.supportedStillExtensions.contains(ext)
-                        || supported.isImageExtension(ext)
-                else { return nil }
-                if reader.isCloudScreenshotPlaceholder(path: file.absolutePath, rootPath: spec.path, bookmark: spec.bookmark) {
-                    return nil
-                }
-                let ino = file.inode != 0 ? FolderPhotoInode(device: file.device, inode: file.inode) : nil
-                return FolderPhotoWalkedFile(
-                    relativePath: file.relativePath,
-                    inode: ino,
-                    sizeBytes: UInt64(max(0, file.sizeBytes)),
-                    mtimeMs: file.modifiedMs,
-                    isPlaceholder: file.isPlaceholder
-                )
-            }
-            var working = capturedState
-            let probes = working.planMetadataProbes(
-                allWalkedFiles: allWalked,
-                photoFiles: photoFiles,
-                allowRemote: false
-            )
-            var results: [FolderPhotoMetadataProbeResult] = []
-            results.reserveCapacity(probes.count)
-            for probe in probes {
-                if Task.isCancelled { break }
-                let outcome = edge.inspectMetadata(
-                    relativePath: probe.relativePath,
-                    sidecarPath: probe.sidecarPath,
-                    sidecarState: probe.sidecarState,
-                    allowRemote: false
-                )
-                results.append(FolderPhotoMetadataProbeResult(relativePath: probe.relativePath, outcome: outcome))
-            }
-            let downed = walk.unreachablePrefixes + Array(walk.deferredPaths)
-            let changed = working.applyWalkAndProbes(
-                allWalkedFiles: allWalked,
-                photoFiles: photoFiles,
-                probeResults: results,
-                completeListing: walk.complete,
-                downedSubmounts: downed
-            )
-            return WalkProbeResult(state: working, completeListing: walk.complete, changed: changed)
-        }.value
-
-        guard generation == pairingGeneration, !shuttingDown else { return }
-
-        var walkComplete = false
-        if let walkProbe {
-            var merged = walkProbe.state
-            if let concurrent = await engine.readPhotoSyncState(folderID: folderID) {
-                if concurrent.configDirty { merged.configDirty = true }
-                if concurrent.olderPhotoHistoryScanRequested && !merged.olderPhotoHistoryScanRequested {
-                    merged.scanOlderPhotoHistory()
-                }
-                if let pendingRange = concurrent.pendingRange ?? concurrent.pendingWidenRange,
-                   merged.pendingRange == nil && merged.pendingWidenRange == nil
-                {
-                    merged.unlockHistory(range: pendingRange)
-                }
-            }
-            state = merged
-            walkComplete = walkProbe.completeListing
-            if walkProbe.changed {
-                await engine.writePhotoSyncState(state, folderID: folderID)
-            }
-        }
-
+        let adapter = MacFolderPhotoTransportAdapter(transport: transport, serverURL: serverURL)
         let deviceName = Host.current().localizedName ?? ProcessInfo.processInfo.hostName
-        let deviceKind = "mac"
-
-        func handleRouteFailure(_ result: (disabled: Bool, restart: Bool, busyMs: Int64?)) async {
-            if result.disabled {
-                photoCapability.record(false, at: now())
-                await engine.setFolderPhotosCapabilityListed(false)
-            } else if result.restart {
-                state.handleScanRestart()
-                await engine.writePhotoSyncState(state, folderID: folderID)
-            } else if let ms = result.busyMs {
-                photoRetryAfter[folderID] = now().addingTimeInterval(Double(ms) / 1000.0)
-            }
-        }
-
-        // 1. Full scan (`scan/start -> scan/batch* -> scan/finish`).
-        if state.canRunFullScan,
-           let full = state.buildFullScan(
-            folderID: folderID,
-            scanID: "scan-\(UUID().uuidString.lowercased())",
-            displayName: spec.name,
+        await FolderPhotoSyncRunner.runPass(
             deviceName: deviceName,
-            deviceKind: deviceKind,
-            interpretation: spec.interpretation,
-            keepOriginals: spec.keepOriginals,
-            facet: spec.facet
-           )
-        {
-            switch await transport.postFolderPhotoScanStart(full.start, serverURL: serverURL) {
-            case .ok(let startResp):
-                state.hydrateCollection(startResp.collection)
-            case .folderPhotosDisabled:
-                await handleRouteFailure((true, false, nil)); return
-            case .scanRestartRequired:
-                await handleRouteFailure((false, true, nil)); return
-            case .scanBusy(let ms):
-                await handleRouteFailure((false, false, ms)); return
-            case .retryable(_, let ms):
-                await handleRouteFailure((false, false, ms)); return
-            case .permanentFailure:
-                return
-            }
+            deviceKind: "mac",
+            host: host,
+            transport: adapter
+        )
+    }
 
-            for batch in full.batches {
-                guard !Task.isCancelled, !shuttingDown, generation == pairingGeneration else { return }
-                switch await transport.postFolderPhotoScanBatch(batch, serverURL: serverURL) {
-                case .ok:
-                    continue
-                case .folderPhotosDisabled:
-                    await handleRouteFailure((true, false, nil)); return
-                case .scanRestartRequired:
-                    await handleRouteFailure((false, true, nil)); return
-                case .scanBusy(let ms):
-                    await handleRouteFailure((false, false, ms)); return
-                case .retryable(_, let ms):
-                    await handleRouteFailure((false, false, ms)); return
-                case .permanentFailure:
-                    return
-                }
-            }
-
-            switch await transport.postFolderPhotoScanFinish(full.finish, serverURL: serverURL) {
-            case .ok(let finishResp):
-                state.markFullScanFinished(sentRevisions: full.sentRevisions, status: finishResp.status)
-                await engine.writePhotoSyncState(state, folderID: folderID, status: finishResp.status)
-            case .folderPhotosDisabled:
-                await handleRouteFailure((true, false, nil)); return
-            case .scanRestartRequired:
-                await handleRouteFailure((false, true, nil)); return
-            case .scanBusy(let ms):
-                await handleRouteFailure((false, false, ms)); return
-            case .retryable(_, let ms):
-                await handleRouteFailure((false, false, ms)); return
-            case .permanentFailure:
-                return
-            }
-        }
-
-        // 2. Pending configure (`interpretation`, `keep_originals`, `paused`, `facet`, bootstrap `range = "none"`).
-        if let cfg = state.buildConfigure(
+    fileprivate func livePhotoPolicy(folderID: String, expectedEpoch: UInt64, generation: UInt64) async -> FolderPhotoLivePolicy? {
+        guard generation == pairingGeneration else { return nil }
+        return await engine.livePhotoPolicy(
             folderID: folderID,
-            displayName: spec.name,
-            interpretation: spec.interpretation,
-            keepOriginals: spec.keepOriginals,
-            paused: spec.mode == .paused,
-            facet: spec.facet
-        ) {
-            switch await transport.postFolderPhotoConfigure(cfg, serverURL: serverURL) {
-            case .ok(let status):
-                state.markConfigured(status: status)
-                await engine.writePhotoSyncState(state, folderID: folderID, status: status)
-            case .folderPhotosDisabled:
-                await handleRouteFailure((true, false, nil)); return
-            case .scanRestartRequired:
-                await handleRouteFailure((false, true, nil)); return
-            case .scanBusy(let ms):
-                await handleRouteFailure((false, false, ms)); return
-            case .retryable(_, let ms):
-                await handleRouteFailure((false, false, ms)); return
-            case .permanentFailure:
-                return
-            }
-        }
+            expectedEpoch: expectedEpoch,
+            paired: paired(),
+            ownerPaused: ownerPaused(),
+            syncPaused: syncPaused(),
+            shuttingDown: shuttingDown,
+            cloudHoldReason: cloudFetchHoldReason()
+        )
+    }
 
-        // 3. Incremental metadata changes (`scan/changes`).
-        for chunk in state.buildChanges(folderID: folderID, completeListing: walkComplete) {
-            guard !Task.isCancelled, !shuttingDown, generation == pairingGeneration else { return }
-            switch await transport.postFolderPhotoScanChanges(chunk.request, serverURL: serverURL) {
-            case .ok(let resp):
-                state.markChangesApplied(
-                    sentRevisions: chunk.sentRevisions,
-                    sentRemovedIDs: chunk.sentRemovedIDs,
-                    status: resp.status
-                )
-                await engine.writePhotoSyncState(state, folderID: folderID, status: resp.status)
-            case .folderPhotosDisabled:
-                await handleRouteFailure((true, false, nil)); return
-            case .scanRestartRequired:
-                await handleRouteFailure((false, true, nil)); return
-            case .scanBusy(let ms):
-                await handleRouteFailure((false, false, ms)); return
-            case .retryable(_, let ms):
-                await handleRouteFailure((false, false, ms)); return
-            case .permanentFailure:
-                return
-            }
-        }
+    fileprivate func markFolderPhotosDisabledFromRunner() async {
+        photoCapability.record(false, at: now())
+        await engine.setFolderPhotosCapabilityListed(false)
+    }
 
-        // 4. Hydrate canonical status (restores runtime `collection.device_cid` after restart).
-        switch await transport.fetchFolderPhotoStatus(folderID: folderID, serverURL: serverURL) {
-        case .ok(let resp):
-            await engine.writePhotoSyncState(state, folderID: folderID, status: resp.status)
-            state.hydrateStatus(resp.status)
-        case .folderPhotosDisabled:
-            await handleRouteFailure((true, false, nil)); return
-        case .scanRestartRequired:
-            await handleRouteFailure((false, true, nil)); return
-        case .scanBusy(let ms):
-            await handleRouteFailure((false, false, ms)); return
-        case .retryable(_, let ms):
-            await handleRouteFailure((false, false, ms)); return
-        case .permanentFailure:
-            return
-        }
-
-        // 5. Poll wanted list and upload selected copies ONLY when `.on` and not paused.
-        guard spec.mode == .on, !ownerPaused(), !syncPaused(), !shuttingDown else { return }
-
-        switch await transport.fetchFolderPhotoWanted(folderID: folderID, limit: 16, serverURL: serverURL) {
-        case .ok(let wantedResp):
-            state.applyWantedResponse(wantedResp)
-            await engine.writePhotoSyncState(state, folderID: folderID)
-        case .folderPhotosDisabled:
-            await handleRouteFailure((true, false, nil)); return
-        case .scanRestartRequired:
-            await handleRouteFailure((false, true, nil)); return
-        case .scanBusy(let ms):
-            await handleRouteFailure((false, false, ms)); return
-        case .retryable(_, let ms):
-            await handleRouteFailure((false, false, ms)); return
-        case .permanentFailure:
-            return
-        }
-
-        let candidateIDs = state.pendingWanted.keys.sorted()
-        var deliveredAny = false
-        for cid in candidateIDs {
-            guard !Task.isCancelled, !shuttingDown, !ownerPaused(), !syncPaused(), generation == pairingGeneration else { break }
-            let allowRemote = spec.downloadsFromCloud && cloudFetchHoldReason() == nil
-            let prepSnapshot = state
-            let (updatedState, outcome): (FolderPhotoSyncState, FolderPhotoWantedPreparationOutcome) = await Task.detached(priority: .utility) {
-                var mutable = prepSnapshot
-                let res = mutable.prepareWantedUpload(candidateID: cid, edge: edge, allowRemote: allowRemote)
-                return (mutable, res)
-            }.value
-            state = updatedState
-            await engine.writePhotoSyncState(state, folderID: folderID)
-
-            switch outcome {
-            case .nothingToDo, .holdOffline, .needsCollectionHydration:
-                break
-
-            case .nonCopy(let report):
-                switch await transport.postFolderPhotoNonCopy(report, serverURL: serverURL) {
-                case .ok:
-                    state.releaseWantedAfterNonCopy(candidateID: report.candidateID, wantedRevision: report.wantedRevision)
-                    await engine.writePhotoSyncState(state, folderID: folderID)
-                    deliveredAny = true
-                case .folderPhotosDisabled:
-                    await handleRouteFailure((true, false, nil)); return
-                case .scanRestartRequired:
-                    await handleRouteFailure((false, true, nil)); return
-                case .scanBusy(let ms):
-                    await handleRouteFailure((false, false, ms)); return
-                case .retryable(_, let ms):
-                    await handleRouteFailure((false, false, ms)); return
-                case .permanentFailure:
-                    break
-                }
-
-            case .upload(let filename, let bytes, let metaPhoto, let capturedAt, let relPath, let sizeBytes, let mtimeMs, let downloadedFromCloud):
-                let uploadResult = await transport.uploadFolderPhotoPixels(
-                    filename: filename,
-                    bytes: bytes,
-                    metaPhoto: metaPhoto,
-                    capturedAt: capturedAt,
-                    serverURL: serverURL,
-                    isCurrent: { [weak self] in
-                        guard let self else { return false }
-                        return await MainActor.run {
-                            !self.shuttingDown && self.paired() && !self.ownerPaused() && !self.syncPaused() && self.pairingGeneration == generation
-                        }
-                    }
-                )
-                guard generation == pairingGeneration else { return }
-                let absPath = (spec.path as NSString).appendingPathComponent(relPath)
-                switch uploadResult {
-                case .ack(let ack):
-                    let released = state.applyPixelReceiptAck(ack)
-                    await engine.writePhotoSyncState(state, folderID: folderID)
-                    if released {
-                        deliveredAny = true
-                        if downloadedFromCloud {
-                            Task.detached(priority: .utility) {
-                                reader.releaseCloudDownload(
-                                    path: absPath,
-                                    rootPath: spec.path,
-                                    bookmark: spec.bookmark,
-                                    sizeBytes: Int64(min(sizeBytes, UInt64(Int64.max))),
-                                    modifiedMs: mtimeMs
-                                )
-                            }
-                        }
-                    }
-                case .folderPhotosDisabled:
-                    await handleRouteFailure((true, false, nil)); return
-                case .scanRestartRequired:
-                    await handleRouteFailure((false, true, nil)); return
-                case .retryable(_, let ms):
-                    await handleRouteFailure((false, false, ms)); return
-                case .permanentFailure:
-                    break
-                }
-            }
-        }
-
-        if deliveredAny,
-           case .ok(let refreshed) = await transport.fetchFolderPhotoStatus(folderID: folderID, serverURL: serverURL)
-        {
-            await engine.writePhotoSyncState(state, folderID: folderID, status: refreshed.status)
-        }
+    fileprivate func schedulePhotoRetryFromRunner(folderID: String, milliseconds: Int64) {
+        photoRetryAfter[folderID] = now().addingTimeInterval(Double(milliseconds) / 1000.0)
     }
 
     private func runCloudFetchBatch(
@@ -1130,6 +835,231 @@ final class FolderSource {
             facetsState: facetsState,
             cloudHoldReason: holdReason
         )
+    }
+}
+
+/// Thin macOS transport binding bridging `FolderSourceTransport` to `FolderPhotoSyncTransport`.
+private struct MacFolderPhotoTransportAdapter: FolderPhotoSyncTransport {
+    let transport: any FolderSourceTransport
+    let serverURL: String
+
+    private static func mapResult<T>(_ result: FolderPhotoHTTPResult<T>) -> FolderPhotoRouteOutcome<T> {
+        switch result {
+        case .ok(let value): return .ok(value)
+        case .folderPhotosDisabled: return .disabled
+        case .scanRestartRequired: return .scanRestart
+        case .scanBusy(let ms): return .busy(retryAfterSeconds: Double(ms) / 1000.0)
+        case .retryable(_, let ms):
+            if let ms { return .busy(retryAfterSeconds: Double(ms) / 1000.0) }
+            return .transient
+        case .permanentFailure(let code, let reason): return .rejected(statusCode: code, reasonCode: reason)
+        }
+    }
+
+    func postScanStart(_ request: FolderPhotoScanStartRequest) async -> FolderPhotoRouteOutcome<FolderPhotoScanStartResponse> {
+        Self.mapResult(await transport.postFolderPhotoScanStart(request, serverURL: serverURL))
+    }
+
+    func postScanBatch(_ request: FolderPhotoScanBatchRequest) async -> FolderPhotoRouteOutcome<FolderPhotoScanBatchResponse> {
+        Self.mapResult(await transport.postFolderPhotoScanBatch(request, serverURL: serverURL))
+    }
+
+    func postScanFinish(_ request: FolderPhotoScanFinishRequest) async -> FolderPhotoRouteOutcome<FolderPhotoScanFinishResponse> {
+        Self.mapResult(await transport.postFolderPhotoScanFinish(request, serverURL: serverURL))
+    }
+
+    func postScanChanges(_ request: FolderPhotoScanChangesRequest) async -> FolderPhotoRouteOutcome<FolderPhotoScanChangesResponse> {
+        Self.mapResult(await transport.postFolderPhotoScanChanges(request, serverURL: serverURL))
+    }
+
+    func postConfigure(_ request: FolderPhotoConfigureRequest) async -> FolderPhotoRouteOutcome<PhotoCollectionStatus> {
+        Self.mapResult(await transport.postFolderPhotoConfigure(request, serverURL: serverURL))
+    }
+
+    func fetchStatus(folderID: String) async -> FolderPhotoRouteOutcome<FolderPhotoStatusResponse> {
+        Self.mapResult(await transport.fetchFolderPhotoStatus(folderID: folderID, serverURL: serverURL))
+    }
+
+    func fetchWanted(folderID: String, limit: Int) async -> FolderPhotoRouteOutcome<FolderPhotoWantedResponse> {
+        Self.mapResult(await transport.fetchFolderPhotoWanted(folderID: folderID, limit: limit, serverURL: serverURL))
+    }
+
+    func postNonCopy(_ request: PhotoNonCopyReport) async -> FolderPhotoRouteOutcome<FolderPhotoNonCopyResponse> {
+        Self.mapResult(await transport.postFolderPhotoNonCopy(request, serverURL: serverURL))
+    }
+
+    func uploadPixels(
+        filename: String,
+        bytes: Data,
+        metaPhoto: MetaPhotoUpload,
+        capturedAt: String?,
+        isCurrent: @escaping @Sendable () async -> Bool
+    ) async -> FolderPhotoPixelUploadOutcome {
+        switch await transport.uploadFolderPhotoPixels(
+            filename: filename,
+            bytes: bytes,
+            metaPhoto: metaPhoto,
+            capturedAt: capturedAt,
+            serverURL: serverURL,
+            isCurrent: isCurrent
+        ) {
+        case .ack(let ack): return .ack(ack)
+        case .folderPhotosDisabled: return .disabled
+        case .scanRestartRequired: return .scanRestart
+        case .retryable(_, let ms):
+            if let ms { return .busy(retryAfterSeconds: Double(ms) / 1000.0) }
+            return .transient
+        case .permanentFailure(let code, let reason): return .rejected(statusCode: code, reasonCode: reason)
+        }
+    }
+}
+
+/// Thin macOS host binding bridging `FolderSource` + `FolderSourceEngine` + `FolderSystemReading`
+/// to `FolderPhotoSyncHost` with live epoch/folder checks at every effect and commit.
+private struct MacFolderPhotoSyncHost: FolderPhotoSyncHost, @unchecked Sendable {
+    weak var source: FolderSource?
+    let engine: FolderSourceEngine
+    let reader: any FolderSystemReading
+    let supported: FolderSupportedList
+    let spec: FolderSourceEngine.ActivePhotoFolderSpec
+    let generation: UInt64
+    let counters: FolderPhotoIOCounters
+
+    func livePolicy() async -> FolderPhotoLivePolicy? {
+        guard let source else { return nil }
+        return await source.livePhotoPolicy(
+            folderID: spec.id,
+            expectedEpoch: spec.stateEpoch,
+            generation: generation
+        )
+    }
+
+    func loadState() async -> FolderPhotoSyncState? {
+        await engine.readPhotoSyncState(folderID: spec.id, expectedEpoch: spec.stateEpoch)
+    }
+
+    func latestStateForMerge() async -> FolderPhotoSyncState? {
+        await engine.readPhotoSyncState(folderID: spec.id, expectedEpoch: spec.stateEpoch)
+    }
+
+    func commitState(_ state: FolderPhotoSyncState, status: PhotoCollectionStatus?) async -> Bool {
+        await engine.commitPhotoSyncState(
+            state,
+            folderID: spec.id,
+            expectedEpoch: spec.stateEpoch,
+            status: status
+        )
+    }
+
+    func performWalkAndProbes(state: FolderPhotoSyncState) async -> FolderPhotoWalkProbeOutcome? {
+        let reader = self.reader
+        let supported = self.supported
+        let spec = self.spec
+        let edge = FolderPhotoEdgeMac(
+            reader: reader,
+            rootPath: spec.path,
+            bookmark: spec.bookmark,
+            counters: counters
+        )
+        return await Task.detached(priority: .utility) { () -> FolderPhotoWalkProbeOutcome? in
+            let walk = reader.walk(rootPath: spec.path, bookmark: spec.bookmark)
+            guard walk.status == .ok else { return nil }
+            let allWalked: [FolderPhotoWalkedFile] = walk.files.map { file in
+                let ino = file.inode != 0 ? FolderPhotoInode(device: file.device, inode: file.inode) : nil
+                return FolderPhotoWalkedFile(
+                    relativePath: file.relativePath,
+                    inode: ino,
+                    sizeBytes: UInt64(max(0, file.sizeBytes)),
+                    mtimeMs: file.modifiedMs,
+                    isPlaceholder: file.isPlaceholder
+                )
+            }
+            let photoFiles: [FolderPhotoWalkedFile] = walk.files.compactMap { file -> FolderPhotoWalkedFile? in
+                let ext = file.fileExtension.lowercased()
+                guard FolderPhotoMetadataConstants.supportedStillExtensions.contains(ext)
+                        || supported.isImageExtension(ext)
+                else { return nil }
+                if reader.isCloudScreenshotPlaceholder(path: file.absolutePath, rootPath: spec.path, bookmark: spec.bookmark) {
+                    return nil
+                }
+                let ino = file.inode != 0 ? FolderPhotoInode(device: file.device, inode: file.inode) : nil
+                return FolderPhotoWalkedFile(
+                    relativePath: file.relativePath,
+                    inode: ino,
+                    sizeBytes: UInt64(max(0, file.sizeBytes)),
+                    mtimeMs: file.modifiedMs,
+                    isPlaceholder: file.isPlaceholder
+                )
+            }
+            var working = state
+            let probes = working.planMetadataProbes(
+                allWalkedFiles: allWalked,
+                photoFiles: photoFiles,
+                allowRemote: false
+            )
+            var results: [FolderPhotoMetadataProbeResult] = []
+            results.reserveCapacity(probes.count)
+            for probe in probes {
+                if Task.isCancelled { break }
+                let outcome = edge.inspectMetadata(
+                    relativePath: probe.relativePath,
+                    sidecarPath: probe.sidecarPath,
+                    sidecarState: probe.sidecarState,
+                    allowRemote: false
+                )
+                results.append(FolderPhotoMetadataProbeResult(relativePath: probe.relativePath, outcome: outcome))
+            }
+            let downed = walk.unreachablePrefixes + Array(walk.deferredPaths)
+            let changed = working.applyWalkAndProbes(
+                allWalkedFiles: allWalked,
+                photoFiles: photoFiles,
+                probeResults: results,
+                completeListing: walk.complete,
+                downedSubmounts: downed
+            )
+            return FolderPhotoWalkProbeOutcome(state: working, completeListing: walk.complete, changed: changed)
+        }.value
+    }
+
+    func prepareWanted(
+        candidateID: String,
+        state: FolderPhotoSyncState,
+        allowRemote: Bool
+    ) async -> (state: FolderPhotoSyncState, outcome: FolderPhotoWantedPreparationOutcome) {
+        let edge = FolderPhotoEdgeMac(
+            reader: reader,
+            rootPath: spec.path,
+            bookmark: spec.bookmark,
+            counters: counters
+        )
+        return await Task.detached(priority: .utility) {
+            var mutable = state
+            let res = mutable.prepareWantedUpload(candidateID: candidateID, edge: edge, allowRemote: allowRemote)
+            return (mutable, res)
+        }.value
+    }
+
+    func releaseCloudDownload(relativePath: String, sizeBytes: UInt64, mtimeMs: Int64) async {
+        let absPath = (spec.path as NSString).appendingPathComponent(relativePath)
+        let reader = self.reader
+        let spec = self.spec
+        Task.detached(priority: .utility) {
+            reader.releaseCloudDownload(
+                path: absPath,
+                rootPath: spec.path,
+                bookmark: spec.bookmark,
+                sizeBytes: Int64(min(sizeBytes, UInt64(Int64.max))),
+                modifiedMs: mtimeMs
+            )
+        }
+    }
+
+    func markFolderPhotosDisabled() async {
+        await source?.markFolderPhotosDisabledFromRunner()
+    }
+
+    func scheduleRetryAfter(milliseconds: Int64) async {
+        await source?.schedulePhotoRetryFromRunner(folderID: spec.id, milliseconds: milliseconds)
     }
 }
 

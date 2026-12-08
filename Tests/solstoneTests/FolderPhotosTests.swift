@@ -32,6 +32,7 @@ struct FolderPhotosTests {
         var statusResultOverride: FolderPhotoHTTPResult<FolderPhotoStatusResponse>?
         var scanStartResultOverride: FolderPhotoHTTPResult<FolderPhotoScanStartResponse>?
         var pixelUploadResultOverride: FolderPhotoPixelUploadResult?
+        var ownerActionWhileWanted: (@Sendable () async -> Void)?
 
         private func defaultStatus(folderID: String) -> PhotoCollectionStatus {
             if let override = self.statusOverride { return override }
@@ -114,7 +115,15 @@ struct FolderPhotosTests {
         }
 
         func fetchFolderPhotoWanted(folderID: String, limit: Int, serverURL: String) async -> FolderPhotoHTTPResult<FolderPhotoWantedResponse> {
-            self.lock.withLock {
+            let hook: (@Sendable () async -> Void)? = self.lock.withLock {
+                let h = self.ownerActionWhileWanted
+                self.ownerActionWhileWanted = nil
+                return h
+            }
+            if let hook {
+                await hook()
+            }
+            return self.lock.withLock {
                 if !self.wantedQueue.isEmpty {
                     return .ok(self.wantedQueue.removeFirst())
                 }
@@ -174,6 +183,7 @@ struct FolderPhotosTests {
         var fetchCalls: [String] = []
         var releaseCalls: [String] = []
         var readAndHashCalls: [String] = []
+        var onPreparePreview: (@Sendable () -> Void)?
 
         private func isPlaceholder(path: String, rootPath: String) -> Bool {
             let prefix = rootPath.hasSuffix("/") ? rootPath : rootPath + "/"
@@ -242,6 +252,12 @@ struct FolderPhotosTests {
             return self.inner.inspectPhotoHeader(path: path, sidecarPath: sidecarPath, sidecarState: sidecarState, rootPath: rootPath, bookmark: bookmark)
         }
         func preparePhotoPreview512(path: String, rootPath: String, bookmark: Data?, maxEdge: Int, maxBytes: UInt64, allowRemote: Bool, timeout: TimeInterval) -> Result<FolderPhotoPreparedPayload, FolderPhotoPrepareFailure> {
+            let hook: (@Sendable () -> Void)? = self.lock.withLock {
+                let h = self.onPreparePreview
+                self.onPreparePreview = nil
+                return h
+            }
+            hook?()
             let wasPH = self.isPlaceholder(path: path, rootPath: rootPath)
             if wasPH {
                 guard allowRemote else { return .failure(.cloudWaiting) }
@@ -370,11 +386,24 @@ struct FolderPhotosTests {
         await engine.writePhotoSyncState(FolderPhotoSyncState(), folderID: "legacy-mac-1")
         #expect(try Data(contentsOf: corruptURL) == corruptBytes)
 
-        // Valid write persists zero device_cid / journal identity and 0o600 permissions.
+        // Stale/untracked folder write must refuse to create or recreate state on disk.
         var clean = FolderPhotoSyncState()
-        clean.hydrateCollection(.folder(deviceCID: "secret-mac-cid", folderID: "fresh-mac"))
-        await engine.writePhotoSyncState(clean, folderID: "fresh-mac")
-        let savedURL = await engine.photoSyncStateURL(for: "fresh-mac")
+        clean.hydrateCollection(.folder(deviceCID: "secret-mac-cid", folderID: "deleted-mac"))
+        await engine.writePhotoSyncState(clean, folderID: "deleted-mac")
+        #expect(!FileManager.default.fileExists(atPath: await engine.photoSyncStateURL(for: "deleted-mac").path))
+
+        // Valid save for a real opted-in folder persists zero device_cid / journal identity and 0o600 permissions.
+        let optedDir = root.appendingPathComponent("OptedIn", isDirectory: true)
+        try FileManager.default.createDirectory(at: optedDir, withIntermediateDirectories: true)
+        await engine.setFolderPhotosCapabilityListed(true)
+        guard case .added(let optedID) = await engine.checkAndAddFolder(rawPath: optedDir.path, bookmark: nil, overlapContext: .init()) else {
+            Issue.record("expected .added")
+            return
+        }
+        _ = await engine.confirmFolder(id: optedID, now: Date())
+        clean.hydrateCollection(.folder(deviceCID: "secret-mac-cid", folderID: optedID))
+        await engine.writePhotoSyncState(clean, folderID: optedID)
+        let savedURL = await engine.photoSyncStateURL(for: optedID)
         let savedText = String(decoding: try Data(contentsOf: savedURL), as: UTF8.self)
         #expect(!savedText.contains("secret-mac-cid"))
         let perms = (try FileManager.default.attributesOfItem(atPath: savedURL.path)[.posixPermissions] as? NSNumber)?.intValue
@@ -795,16 +824,17 @@ struct FolderPhotosTests {
         reader.placeholderRelPaths = ["cloud.jpg"]
         let transport = StubTransport()
         let storeDir = root.appendingPathComponent("store", isDirectory: true)
-        final class OnlineFlag: @unchecked Sendable {
+        final class SendableBox<T>: @unchecked Sendable {
             private let lock = NSLock()
-            private var flag = true
-            var value: Bool {
-                get { self.lock.withLock { self.flag } }
-                set { self.lock.withLock { self.flag = newValue } }
+            private var storage: T
+            init(_ value: T) { self.storage = value }
+            var value: T {
+                get { self.lock.withLock { self.storage } }
+                set { self.lock.withLock { self.storage = newValue } }
             }
         }
-        let online = OnlineFlag()
-        var holdReason: FolderCloudHoldReason? = .lowPower
+        let online = SendableBox(true)
+        let holdReason = SendableBox<FolderCloudHoldReason?>(.lowPower)
 
         let engine1 = FolderSourceEngine(directory: storeDir, reader: reader)
         let source1 = FolderSource(
@@ -815,7 +845,7 @@ struct FolderPhotosTests {
             paired: { online.value },
             syncPaused: { false },
             serverURL: { online.value ? "http://127.0.0.1:1" : nil },
-            cloudFetchHoldReason: { holdReason },
+            cloudFetchHoldReason: { holdReason.value },
             now: { clockNow },
             runsLoop: false
         )
@@ -850,7 +880,7 @@ struct FolderPhotosTests {
         #expect(transport.nonCopies.last?.status == .cloudWaiting)
 
         // Clear hold -> hydrates, uploads library_photo.jpg, receives delivered ACK -> releases cloud download!
-        holdReason = nil
+        holdReason.value = nil
         transport.wantedQueue = [
             FolderPhotoWantedResponse(
                 collection: .folder(deviceCID: "cid-mac-test", folderID: fid),
@@ -911,5 +941,156 @@ struct FolderPhotosTests {
         #expect(await engine2.pendingPhotoTurnOffIDs().isEmpty)
         #expect(transport.configures.last?.turnOff == true)
         #expect(transport.configures.last?.folderID == fid)
+    }
+
+    @Test @MainActor func ownerStopDuringWantedOrPrepareHaltsReadsUploadsAndNeverRecreatesDeletedState() async throws {
+        let clockNow = Date(timeIntervalSince1970: 1_796_700_000)
+        let settled = clockNow.addingTimeInterval(-600)
+
+        enum StopAction: CaseIterable {
+            case disablePhotoPath
+            case pauseFolder
+            case turnOffFolder
+            case removeFolder
+            case disableThenReenable
+        }
+
+        // 1. Deterministic stop-during-/wanted for every owner stop action + epoch-bump re-enable race.
+        for action in StopAction.allCases {
+            let root = try makeTempDir("stop-wanted-\(action)")
+            defer { try? FileManager.default.removeItem(at: root) }
+            let watched = root.appendingPathComponent("Photos", isDirectory: true)
+            try FileManager.default.createDirectory(at: watched, withIntermediateDirectories: true)
+            let imgURL = watched.appendingPathComponent("IMG_001.jpg")
+            try makeJPEG().write(to: imgURL)
+            try FileManager.default.setAttributes([.modificationDate: settled], ofItemAtPath: imgURL.path)
+
+            let transport = StubTransport()
+            let engine = FolderSourceEngine(directory: root.appendingPathComponent("store", isDirectory: true))
+            let source = FolderSource(
+                engine: engine,
+                transport: transport,
+                ownerPaused: { false },
+                paired: { true },
+                syncPaused: { false },
+                serverURL: { "http://127.0.0.1:1" },
+                now: { clockNow },
+                runsLoop: false
+            )
+            guard case .added(let fid) = await source.pickFolder(url: watched) else {
+                Issue.record("expected .added")
+                return
+            }
+            await source.confirmFolder(id: fid)
+            await source.tick()
+            let cid = try #require(transport.scanBatches.first?.candidates.first?.candidateID)
+            let stateFile = await engine.photoSyncStateURL(for: fid)
+            #expect(FileManager.default.fileExists(atPath: stateFile.path))
+
+            transport.wantedQueue = [
+                FolderPhotoWantedResponse(
+                    collection: .folder(deviceCID: "cid-mac-test", folderID: fid),
+                    wanted: [
+                        PhotoWantedContractItem(
+                            candidateID: cid,
+                            capturedAt: "2026-07-14T10:00:00Z",
+                            reasonKind: "initial_range",
+                            deliveryMode: "preview_512",
+                            maxEdge: 512,
+                            maxBytes: 262_144,
+                            selectionRevision: "srev-1",
+                            wantedRevision: "w-race",
+                            canReportGone: true
+                        ),
+                    ]
+                ),
+            ]
+            transport.ownerActionWhileWanted = { @MainActor in
+                switch action {
+                case .disablePhotoPath:
+                    await source.setPhotoPath(id: fid, enabled: false)
+                case .pauseFolder:
+                    await source.pauseFolder(id: fid)
+                case .turnOffFolder:
+                    await source.turnOffFolder(id: fid)
+                case .removeFolder:
+                    await source.removeFolder(id: fid)
+                case .disableThenReenable:
+                    await source.setPhotoPath(id: fid, enabled: false)
+                    await source.setPhotoPath(id: fid, enabled: true, includeHistory: false)
+                }
+            }
+
+            await source.tick()
+            #expect(transport.uploadedPixels.isEmpty, "Owner action \(action) during /wanted must upload 0 pixels")
+            #expect(source.photoIOCounters.snapshot().fullReads == 0, "Owner action \(action) during /wanted must do 0 full reads")
+            if action == .disablePhotoPath || action == .removeFolder {
+                #expect(!FileManager.default.fileExists(atPath: stateFile.path), "Deleted state must not be recreated for \(action)")
+            }
+        }
+
+        // 2. Deterministic stop-during-prepare: owner disables photo path while off-actor preview prep runs.
+        let root = try makeTempDir("stop-prepare")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let watched = root.appendingPathComponent("Photos", isDirectory: true)
+        try FileManager.default.createDirectory(at: watched, withIntermediateDirectories: true)
+        let imgURL = watched.appendingPathComponent("IMG_002.jpg")
+        try makeJPEG().write(to: imgURL)
+        try FileManager.default.setAttributes([.modificationDate: settled], ofItemAtPath: imgURL.path)
+
+        let reader = CloudStubReader()
+        let transport = StubTransport()
+        let engine = FolderSourceEngine(directory: root.appendingPathComponent("store", isDirectory: true), reader: reader)
+        let source = FolderSource(
+            engine: engine,
+            reader: reader,
+            transport: transport,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:1" },
+            now: { clockNow },
+            runsLoop: false
+        )
+        guard case .added(let fid) = await source.pickFolder(url: watched) else {
+            Issue.record("expected .added")
+            return
+        }
+        await source.confirmFolder(id: fid)
+        await source.tick()
+        let cid = try #require(transport.scanBatches.first?.candidates.first?.candidateID)
+        let stateFile = await engine.photoSyncStateURL(for: fid)
+
+        transport.wantedQueue = [
+            FolderPhotoWantedResponse(
+                collection: .folder(deviceCID: "cid-mac-test", folderID: fid),
+                wanted: [
+                    PhotoWantedContractItem(
+                        candidateID: cid,
+                        capturedAt: "2026-07-14T10:00:00Z",
+                        reasonKind: "initial_range",
+                        deliveryMode: "preview_512",
+                        maxEdge: 512,
+                        maxBytes: 262_144,
+                        selectionRevision: "srev-1",
+                        wantedRevision: "w-prep",
+                        canReportGone: true
+                    ),
+                ]
+            ),
+        ]
+        // Synchronously block preparePhotoPreview512 until MainActor finishes disabling the folder!
+        reader.onPreparePreview = {
+            let sem = DispatchSemaphore(value: 0)
+            Task { @MainActor in
+                await source.setPhotoPath(id: fid, enabled: false)
+                sem.signal()
+            }
+            sem.wait()
+        }
+
+        await source.tick()
+        #expect(transport.uploadedPixels.isEmpty, "Stopping folder during preview preparation must upload 0 pixels")
+        #expect(!FileManager.default.fileExists(atPath: stateFile.path), "Stopping folder during preview preparation must not recreate deleted state")
     }
 }

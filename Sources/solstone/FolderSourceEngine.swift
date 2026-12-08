@@ -307,7 +307,17 @@ actor FolderSourceEngine {
     private var folderPhotosCapabilityListed: Bool? = nil
     private var photoStates: [String: FolderPhotoSyncState] = [:]
     private var corruptPhotoStateIDs: Set<String> = []
+    private var photoStateEpoch: [String: UInt64] = [:]
+    private var photoConfigGen: [String: UInt64] = [:]
     let photoIOCounters = FolderPhotoIOCounters()
+
+    private func bumpPhotoStateEpoch(for folderID: String) {
+        photoStateEpoch[folderID, default: 0] &+= 1
+    }
+
+    private func bumpPhotoConfigGen(for folderID: String) {
+        photoConfigGen[folderID, default: 0] &+= 1
+    }
 
     init(
         directory: URL,
@@ -481,6 +491,7 @@ actor FolderSourceEngine {
                 ledger.folders[idx].downloadsFromCloud = nil
             }
             if ledger.folders[idx].photoPathOptedIn {
+                bumpPhotoStateEpoch(for: id)
                 var fresh = FolderPhotoSyncState()
                 fresh.prepareNewFolderSetup()
                 fresh.needsWalkBeforeFullScan = true
@@ -510,9 +521,11 @@ actor FolderSourceEngine {
             ledger.folders[idx].downgradePendingPhotoContentToMetadataOnly()
         }
         if wasSharedActive && !nowSharedActive {
+            bumpPhotoStateEpoch(for: id)
             ledger.pendingPhotoTurnOffs.insert(id)
             photoStates[id]?.lastStatus = nil
         } else if !wasSharedActive && nowSharedActive {
+            bumpPhotoStateEpoch(for: id)
             ledger.pendingPhotoTurnOffs.remove(id)
             if var state = loadPhotoSyncState(folderID: id) {
                 state.configDirty = true
@@ -625,10 +638,13 @@ actor FolderSourceEngine {
         let value = (cleaned?.isEmpty == true) ? nil : cleaned
         guard ledger.folders[idx].facet != value else { return false }
         ledger.folders[idx].facet = value
-        if ledger.folders[idx].sharedPhotoPathActive, var state = loadPhotoSyncState(folderID: id) {
-            state.configDirty = true
-            photoStates[id] = state
-            savePhotoSyncState(state, folderID: id)
+        if ledger.folders[idx].sharedPhotoPathActive {
+            bumpPhotoConfigGen(for: id)
+            if var state = loadPhotoSyncState(folderID: id) {
+                state.configDirty = true
+                photoStates[id] = state
+                savePhotoSyncState(state, folderID: id)
+            }
         }
         save()
         return true
@@ -661,10 +677,13 @@ actor FolderSourceEngine {
         guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
         guard ledger.folders[idx].mode == .on else { return false }
         ledger.folders[idx].mode = .paused
-        if ledger.folders[idx].sharedPhotoPathActive, var state = loadPhotoSyncState(folderID: id) {
-            state.configDirty = true
-            photoStates[id] = state
-            savePhotoSyncState(state, folderID: id)
+        if ledger.folders[idx].sharedPhotoPathActive {
+            bumpPhotoConfigGen(for: id)
+            if var state = loadPhotoSyncState(folderID: id) {
+                state.configDirty = true
+                photoStates[id] = state
+                savePhotoSyncState(state, folderID: id)
+            }
         }
         save()
         return true
@@ -674,10 +693,13 @@ actor FolderSourceEngine {
         guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
         guard ledger.folders[idx].mode == .paused else { return false }
         ledger.folders[idx].mode = .on
-        if ledger.folders[idx].sharedPhotoPathActive, var state = loadPhotoSyncState(folderID: id) {
-            state.configDirty = true
-            photoStates[id] = state
-            savePhotoSyncState(state, folderID: id)
+        if ledger.folders[idx].sharedPhotoPathActive {
+            bumpPhotoConfigGen(for: id)
+            if var state = loadPhotoSyncState(folderID: id) {
+                state.configDirty = true
+                photoStates[id] = state
+                savePhotoSyncState(state, folderID: id)
+            }
         }
         save()
         return true
@@ -711,6 +733,7 @@ actor FolderSourceEngine {
             ledger.folders[idx].files[key]?.fetchedFromCloud = nil
         }
         if hadPhotoPath {
+            bumpPhotoStateEpoch(for: id)
             ledger.pendingPhotoTurnOffs.insert(id)
             photoStates[id]?.lastStatus = nil
         }
@@ -730,6 +753,7 @@ actor FolderSourceEngine {
         ledger.folders[idx].cloudWaiting = nil
         ledger.folders[idx].cloudWaitingBytes = nil
         if ledger.folders[idx].photoPathOptedIn {
+            bumpPhotoStateEpoch(for: id)
             ledger.pendingPhotoTurnOffs.remove(id)
             if var state = loadPhotoSyncState(folderID: id) {
                 state.configDirty = true
@@ -760,6 +784,7 @@ actor FolderSourceEngine {
         let before = ledger.folders.count
         ledger.folders.removeAll { $0.id == id }
         previews[id] = nil
+        bumpPhotoStateEpoch(for: id)
         photoStates.removeValue(forKey: id)
         deletePhotoSyncState(folderID: id)
         let removed = ledger.folders.count != before
@@ -804,6 +829,7 @@ actor FolderSourceEngine {
                 ledger.folders[idx].files[key]?.cloudEvaluatedUnwanted = nil
             }
             let fid = ledger.folders[idx].id
+            bumpPhotoStateEpoch(for: fid)
             if var state = loadPhotoSyncState(folderID: fid) {
                 state.restartSetup()
                 photoStates[fid] = state
@@ -820,6 +846,7 @@ actor FolderSourceEngine {
 
     func setPhotoPath(id: String, enabled: Bool, includeHistory: Bool = false) -> Bool {
         guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
+        bumpPhotoStateEpoch(for: id)
         if enabled {
             ledger.folders[idx].photoPathOptedIn = true
             ledger.folders[idx].downgradePendingPhotoContentToMetadataOnly()
@@ -858,6 +885,7 @@ actor FolderSourceEngine {
         guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
         guard ledger.folders[idx].photoInterpretation != interpretation else { return false }
         ledger.folders[idx].photoInterpretation = interpretation
+        bumpPhotoConfigGen(for: id)
         if ledger.folders[idx].photoPathOptedIn, var state = loadPhotoSyncState(folderID: id) {
             state.configDirty = true
             photoStates[id] = state
@@ -871,6 +899,7 @@ actor FolderSourceEngine {
         guard let idx = ledger.folders.firstIndex(where: { $0.id == id }) else { return false }
         guard ledger.folders[idx].keepOriginals != enabled else { return false }
         ledger.folders[idx].keepOriginals = enabled
+        bumpPhotoConfigGen(for: id)
         if ledger.folders[idx].photoPathOptedIn, var state = loadPhotoSyncState(folderID: id) {
             state.configDirty = true
             photoStates[id] = state
@@ -885,6 +914,7 @@ actor FolderSourceEngine {
               ledger.folders[idx].photoPathOptedIn,
               var state = loadPhotoSyncState(folderID: id)
         else { return false }
+        bumpPhotoConfigGen(for: id)
         state.scanOlderPhotoHistory()
         photoStates[id] = state
         savePhotoSyncState(state, folderID: id)
@@ -896,6 +926,7 @@ actor FolderSourceEngine {
               ledger.folders[idx].photoPathOptedIn,
               var state = loadPhotoSyncState(folderID: id)
         else { return false }
+        bumpPhotoConfigGen(for: id)
         state.unlockHistory(range: range)
         photoStates[id] = state
         savePhotoSyncState(state, folderID: id)
@@ -914,14 +945,9 @@ actor FolderSourceEngine {
 
     struct ActivePhotoFolderSpec: Sendable {
         var id: String
-        var name: String
         var path: String
         var bookmark: Data?
-        var mode: FolderMode
-        var facet: String?
-        var interpretation: FolderPhotoInterpretation
-        var keepOriginals: Bool
-        var downloadsFromCloud: Bool
+        var stateEpoch: UInt64
     }
 
     func activePhotoFolders() -> [ActivePhotoFolderSpec] {
@@ -932,20 +958,97 @@ actor FolderSourceEngine {
             }
             return ActivePhotoFolderSpec(
                 id: f.id,
-                name: f.name,
                 path: f.path,
                 bookmark: f.bookmark,
-                mode: f.mode,
-                facet: f.facet,
-                interpretation: f.photoInterpretation,
-                keepOriginals: f.keepOriginals,
-                downloadsFromCloud: f.downloadsFromCloudOn
+                stateEpoch: photoStateEpoch[f.id] ?? 0
             )
         }
     }
 
+    /// Re-evaluates live folder authorization and settings for one in-flight photo sync pass.
+    /// Returns `nil` whenever the folder was paused/turned off/disabled/removed/repointed or its
+    /// epoch changed since the pass started.
+    func livePhotoPolicy(
+        folderID: String,
+        expectedEpoch: UInt64,
+        paired: Bool,
+        ownerPaused: Bool,
+        syncPaused: Bool,
+        shuttingDown: Bool,
+        cloudHoldReason: FolderCloudHoldReason?
+    ) -> FolderPhotoLivePolicy? {
+        guard folderPhotosCapabilityListed == true,
+              paired,
+              !shuttingDown,
+              (photoStateEpoch[folderID] ?? 0) == expectedEpoch,
+              !corruptPhotoStateIDs.contains(folderID),
+              let f = ledger.folders.first(where: { $0.id == folderID }),
+              (f.mode == .on || f.mode == .paused),
+              f.sharedPhotoPathActive,
+              f.attention == nil
+        else { return nil }
+
+        let canTransfer = f.mode == .on && !ownerPaused && !syncPaused
+        let allowRemote = canTransfer && f.downloadsFromCloudOn && cloudHoldReason == nil
+        return FolderPhotoLivePolicy(
+            folderID: f.id,
+            displayName: f.name,
+            interpretation: f.photoInterpretation,
+            keepOriginals: f.keepOriginals,
+            facet: f.facet,
+            isPaused: f.mode == .paused,
+            canSyncMetadata: true,
+            canTransferPixels: canTransfer,
+            allowRemoteCloudFetch: allowRemote,
+            configGeneration: photoConfigGen[folderID] ?? 0
+        )
+    }
+
     func readPhotoSyncState(folderID: String) -> FolderPhotoSyncState? {
         loadPhotoSyncState(folderID: folderID)
+    }
+
+    func readPhotoSyncState(folderID: String, expectedEpoch: UInt64) -> FolderPhotoSyncState? {
+        guard (photoStateEpoch[folderID] ?? 0) == expectedEpoch,
+              !corruptPhotoStateIDs.contains(folderID),
+              let f = ledger.folders.first(where: { $0.id == folderID }),
+              (f.mode == .on || f.mode == .paused),
+              f.sharedPhotoPathActive,
+              f.attention == nil
+        else { return nil }
+        return loadPhotoSyncState(folderID: folderID) ?? FolderPhotoSyncState()
+    }
+
+    /// Durably commits `state` ONLY if the folder still exists on `expectedEpoch` and remains
+    /// opted into the shared photo path. Refuses stale writes so a stopped/deleted folder's
+    /// `photos/<folder_id>.json` is never recreated.
+    @discardableResult
+    func commitPhotoSyncState(
+        _ state: FolderPhotoSyncState,
+        folderID: String,
+        expectedEpoch: UInt64,
+        status: PhotoCollectionStatus? = nil
+    ) -> Bool {
+        guard (photoStateEpoch[folderID] ?? 0) == expectedEpoch,
+              !corruptPhotoStateIDs.contains(folderID),
+              let idx = ledger.folders.firstIndex(where: { $0.id == folderID }),
+              (ledger.folders[idx].mode == .on || ledger.folders[idx].mode == .paused),
+              ledger.folders[idx].sharedPhotoPathActive,
+              ledger.folders[idx].attention == nil
+        else { return false }
+
+        var next = state
+        if let status {
+            next.hydrateStatus(status)
+            let opted = status.isPhotoHistoryOptedIn
+            if ledger.folders[idx].photoHistoryOptedIn != opted {
+                ledger.folders[idx].photoHistoryOptedIn = opted
+                save()
+            }
+        }
+        photoStates[folderID] = next
+        savePhotoSyncState(next, folderID: folderID)
+        return true
     }
 
     func writePhotoSyncState(
@@ -953,20 +1056,10 @@ actor FolderSourceEngine {
         folderID: String,
         status: PhotoCollectionStatus? = nil
     ) {
-        guard !corruptPhotoStateIDs.contains(folderID) else { return }
-        var next = state
-        if let status {
-            next.hydrateStatus(status)
-            if let idx = ledger.folders.firstIndex(where: { $0.id == folderID }) {
-                let opted = status.isPhotoHistoryOptedIn
-                if ledger.folders[idx].photoHistoryOptedIn != opted {
-                    ledger.folders[idx].photoHistoryOptedIn = opted
-                    save()
-                }
-            }
+        guard let epoch = photoStateEpoch[folderID] ?? (ledger.folders.contains(where: { $0.id == folderID && $0.sharedPhotoPathActive }) ? 0 : nil) else {
+            return
         }
-        photoStates[folderID] = next
-        savePhotoSyncState(next, folderID: folderID)
+        _ = commitPhotoSyncState(state, folderID: folderID, expectedEpoch: epoch, status: status)
     }
 
     func isCorruptPhotoState(folderID: String) -> Bool {
