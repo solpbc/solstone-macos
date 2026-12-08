@@ -1564,4 +1564,92 @@ struct FolderPhotosTests {
         await restartedSource.tick()
         #expect(transport.uploadedPixels.count == 2, "Resumed folder must deliver retained wanted lease")
     }
+
+    @Test
+    @MainActor
+    func failedSpendOfSavedActivationSendsZeroScanStartThenRecovers() async throws {
+        let root = try makeTempDir("mac-failed-spend-activation")
+        let photosStateDir = root.appendingPathComponent("store/photos", isDirectory: true)
+        defer {
+            try? FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: photosStateDir.path)
+            try? FileManager.default.removeItem(at: root)
+        }
+        let watched = root.appendingPathComponent("Photos", isDirectory: true)
+        try FileManager.default.createDirectory(at: watched, withIntermediateDirectories: true)
+        let clockNow = Date(timeIntervalSince1970: 1_796_700_000)
+        let settled = clockNow.addingTimeInterval(-300)
+        let imgURL = watched.appendingPathComponent("IMG_001.jpg")
+        try makeJPEG().write(to: imgURL)
+        try FileManager.default.setAttributes([.modificationDate: settled], ofItemAtPath: imgURL.path)
+
+        let storeDir = root.appendingPathComponent("store", isDirectory: true)
+        let transport = StubTransport()
+        final class PairedFlag: @unchecked Sendable {
+            private let lock = NSLock()
+            var value = true
+            var isPaired: Bool {
+                get { lock.withLock { value } }
+                set { lock.withLock { value = newValue } }
+            }
+        }
+        let pairedFlag = PairedFlag()
+        let engine = FolderSourceEngine(directory: storeDir)
+        let source = FolderSource(
+            engine: engine,
+            transport: transport,
+            ownerPaused: { false },
+            paired: { pairedFlag.isPaired },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:1" },
+            now: { clockNow },
+            runsLoop: false
+        )
+
+        // 1. Initial setup completes (items populated and unchanged on disk).
+        guard case .added(let fid) = await source.pickFolder(url: watched) else {
+            Issue.record("expected .added")
+            return
+        }
+        await source.confirmFolder(id: fid)
+        await source.tick()
+        #expect(transport.scanStarts.count == 1)
+        let stateFile = await engine.photoSyncStateURL(for: fid)
+
+        // 2. H turns off; owner explicitly re-enables while unpaired so `pendingActivate = true`
+        //    is ALREADY durably saved on disk (and `needsWalkBeforeFullScan == false`, `items` unchanged
+        //    so Step 1 walk has `changed == false` and the runner hits Step 2's pre-send spend directly).
+        transport.journalTurnedOff = true
+        pairedFlag.isPaired = false
+        await source.setPhotoPath(id: fid, enabled: true, includeHistory: true)
+        let savedBeforeSpend = FolderPhotoSyncState.fromJSONData(try Data(contentsOf: stateFile))
+        #expect(savedBeforeSpend.pendingActivate == true)
+        #expect(savedBeforeSpend.needsWalkBeforeFullScan == false)
+
+        // 3. Make `store/photos` read-only (`0o500`) so `savePhotoSyncState` fails during the pre-send
+        //    spend of `pendingActivate = false`!
+        try FileManager.default.setAttributes([.posixPermissions: 0o500], ofItemAtPath: photosStateDir.path)
+        pairedFlag.isPaired = true
+        let startsBeforeFailedSpend = transport.scanStarts.count
+        await source.tick()
+
+        // Failed durable spend MUST send ZERO `scan/start`, leave tombstone untouched, AND keep
+        // `pendingActivate == true` in BOTH in-memory cache and on-disk state!
+        #expect(transport.scanStarts.count == startsBeforeFailedSpend, "Failed spend of saved activation must send 0 scan/start")
+        #expect(transport.journalTurnedOff == true, "Failed spend must not touch journal tombstone")
+        let cachedAfterFail = try #require(await engine.readPhotoSyncState(folderID: fid))
+        #expect(cachedAfterFail.pendingActivate == true, "Failed save must NOT advance in-memory cache")
+        let diskAfterFail = FolderPhotoSyncState.fromJSONData(try Data(contentsOf: stateFile))
+        #expect(diskAfterFail.pendingActivate == true)
+
+        // 4. Restore directory writable (`0o700`) -> next tick spends durably, sends `activate: true`,
+        //    clears tombstone, and recovers cleanly!
+        try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: photosStateDir.path)
+        await source.tick()
+        #expect(transport.scanStarts.count == startsBeforeFailedSpend + 1)
+        #expect(transport.scanStarts.last?.activate == true)
+        #expect(transport.journalTurnedOff == false, "Recovery after writable disk must clear tombstone")
+        let diskAfterRecover = FolderPhotoSyncState.fromJSONData(try Data(contentsOf: stateFile))
+        #expect(diskAfterRecover.pendingActivate == false)
+        #expect(diskAfterRecover.scanCompleted == true)
+    }
 }

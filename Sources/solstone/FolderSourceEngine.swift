@@ -1056,14 +1056,18 @@ actor FolderSourceEngine {
         var next = state
         if let status {
             next.hydrateStatus(status)
+        }
+        guard savePhotoSyncState(next, folderID: folderID) else {
+            return false
+        }
+        photoStates[folderID] = next
+        if let status {
             let opted = status.isPhotoHistoryOptedIn
             if ledger.folders[idx].photoHistoryOptedIn != opted {
                 ledger.folders[idx].photoHistoryOptedIn = opted
                 save()
             }
         }
-        photoStates[folderID] = next
-        savePhotoSyncState(next, folderID: folderID)
         return true
     }
 
@@ -3028,11 +3032,12 @@ actor FolderSourceEngine {
         }
     }
 
-    private func savePhotoSyncState(_ state: FolderPhotoSyncState, folderID: String) {
-        guard !corruptPhotoStateIDs.contains(folderID) else { return }
+    @discardableResult
+    private func savePhotoSyncState(_ state: FolderPhotoSyncState, folderID: String) -> Bool {
+        guard !corruptPhotoStateIDs.contains(folderID) else { return false }
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        guard let data = try? encoder.encode(state) else { return }
+        guard let data = try? encoder.encode(state) else { return false }
         let url = photoSyncStateURL(for: folderID)
         let parent = url.deletingLastPathComponent()
         let temp = parent.appendingPathComponent(".\(folderID).\(UUID().uuidString).tmp")
@@ -3045,8 +3050,10 @@ actor FolderSourceEngine {
             } else {
                 try FileManager.default.moveItem(at: temp, to: url)
             }
+            return true
         } catch {
             try? FileManager.default.removeItem(at: temp)
+            return false
         }
     }
 
