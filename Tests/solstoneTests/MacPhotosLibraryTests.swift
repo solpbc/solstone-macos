@@ -618,6 +618,138 @@ struct MacPhotosLibraryTests {
         #expect(!repointRefused)
     }
 
+    @Test func preUpgradePackageRootRetiresLocallyWithoutEmittingOrDeliveringFiles() async throws {
+        let dir = try Self.makeTempDir("preupgrade-pkg")
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let libRoot = dir.appendingPathComponent("Test.photoslibrary", isDirectory: true)
+        let originals = libRoot.appendingPathComponent("originals", isDirectory: true)
+        try FileManager.default.createDirectory(at: originals, withIntermediateDirectories: true)
+        try Data([0xFF, 0xD8, 0xFF, 0xD9]).write(to: originals.appendingPathComponent("IMG_0001.jpg"))
+
+        let rtfdSub = dir.appendingPathComponent("Notes.rtfd/sub", isDirectory: true)
+        try FileManager.default.createDirectory(at: rtfdSub, withIntermediateDirectories: true)
+        try Data("hello".utf8).write(to: rtfdSub.appendingPathComponent("note.txt"))
+
+        let realReader = FolderSourceMacReader()
+
+        // 1. Real macOS walk on .photoslibrary root, nested originals subfolder, and .rtfd package subdir.
+        for target in [libRoot.path, originals.path, rtfdSub.path] {
+            let walk = realReader.walk(rootPath: target, bookmark: nil)
+            #expect(walk.status == .ok)
+            #expect(walk.complete)
+            #expect(walk.files.isEmpty)
+            #expect(walk.packagePrefixes == [""])
+            #expect(realReader.isPackageDirectory(target))
+        }
+
+        // 2. Stale pre-move path whose URL bookmark now resolves inside .photoslibrary/originals.
+        let bookmark = try originals.bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil)
+        let stalePath = dir.appendingPathComponent("RenamedOldFolder").path
+        #expect(realReader.isPackageDirectory(path: stalePath, bookmark: bookmark))
+        let bookmarkedWalk = realReader.walk(rootPath: stalePath, bookmark: bookmark)
+        #expect(bookmarkedWalk.status == .ok && bookmarkedWalk.files.isEmpty && bookmarkedWalk.packagePrefixes == [""])
+
+        // 3. Control: ordinary sibling folder still walks its file normally.
+        let regular = dir.appendingPathComponent("Regular", isDirectory: true)
+        try FileManager.default.createDirectory(at: regular, withIntermediateDirectories: true)
+        try Data("ok".utf8).write(to: regular.appendingPathComponent("doc.txt"))
+        let regularWalk = realReader.walk(rootPath: regular.path, bookmark: nil)
+        #expect(regularWalk.status == .ok && regularWalk.files.map(\.relativePath) == ["doc.txt"] && regularWalk.packagePrefixes.isEmpty)
+
+        // 4. Synthetic pre-upgrade ledger with restored .photoslibrary/originals root + retained work.
+        struct TestLedger: Codable {
+            var v: Int
+            var folders: [FolderSourceEngine.FolderRecord]
+        }
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let pastMs = Int64((now.timeIntervalSince1970 - 600) * 1000)
+        func writePreUpgradeLedger(to stateDir: URL, path: String, bookmark: Data?) throws {
+            try FileManager.default.createDirectory(at: stateDir, withIntermediateDirectories: true)
+            let tracked = FolderSourceEngine.TrackedFile(
+                relPath: "IMG_0001.jpg",
+                device: 1,
+                inode: 101,
+                sizeBytes: 4,
+                modifiedMs: pastMs,
+                createdMs: pastMs,
+                fileExtension: "jpg",
+                kind: .photos,
+                delivery: .content,
+                contentHash: String(repeating: "a", count: 64),
+                deliveredToJournal: true
+            )
+            let pending = FolderSourceEngine.PendingEvent(
+                id: "ev-1",
+                relPath: "IMG_0001.jpg",
+                verb: .added,
+                kind: .photos,
+                delivery: .content,
+                eventMs: pastMs,
+                observedMs: pastMs,
+                atRFC3339: "2027-01-15T07:50:00Z",
+                observedRFC3339: "2027-01-15T07:50:00Z",
+                fileExtension: "jpg",
+                sizeBytes: 4,
+                window: ObsidianWindow(day: "20270115", segment: "075000_0"),
+                windowEndMs: pastMs + 300_000
+            )
+            var record = FolderSourceEngine.FolderRecord(
+                id: "legacy-photos-sub",
+                path: path,
+                name: "originals",
+                bookmark: bookmark,
+                mode: .on,
+                files: ["IMG_0001.jpg": tracked],
+                pending: [pending],
+                backfillDone: 2,
+                deliveredTotal: 3
+            )
+            record.cloudRequested = ["IMG_0001.jpg"]
+            record.cloudWaiting = 1
+            record.cloudWaitingBytes = 4
+            record.photoPathOptedIn = true
+            let data = try JSONEncoder().encode(TestLedger(v: FolderSourceEngine.ledgerVersion, folders: [record]))
+            try data.write(to: stateDir.appendingPathComponent(FolderSourceEngine.ledgerFileName))
+        }
+
+        // 4a. Resume -> nextDelivery BEFORE scan must NOT deliver retained work, and retires it locally.
+        let stateA = dir.appendingPathComponent("state-a", isDirectory: true)
+        try writePreUpgradeLedger(to: stateA, path: originals.path, bookmark: nil)
+        let engineA = FolderSourceEngine(directory: stateA, reader: realReader)
+        await engineA.setFolderPhotosCapabilityListed(true)
+        #expect(await !engineA.hasPendingUploads())
+        #expect(await engineA.activePhotoFolders().isEmpty)
+        let uploadA = await engineA.nextDelivery(now: now, ownerPaused: false)
+        #expect(uploadA == nil)
+        let persistedA = try JSONDecoder().decode(
+            TestLedger.self,
+            from: Data(contentsOf: stateA.appendingPathComponent(FolderSourceEngine.ledgerFileName))
+        )
+        let recA = try #require(persistedA.folders.first)
+        #expect(recA.files.isEmpty)
+        #expect(recA.pending.isEmpty)
+        #expect(recA.cloudRequested == nil)
+        #expect(recA.cloudWaiting == nil)
+        #expect(recA.deliveredTotal == 3)
+
+        // 4b. Resume with stale path + bookmark into .photoslibrary/originals -> scanAll retires locally with zero .removed events.
+        let stateB = dir.appendingPathComponent("state-b", isDirectory: true)
+        try writePreUpgradeLedger(to: stateB, path: stalePath, bookmark: bookmark)
+        let engineB = FolderSourceEngine(directory: stateB, reader: realReader)
+        let outcomeB = await engineB.scanAll(now: now)
+        #expect(outcomeB.fetchTargets.isEmpty)
+        #expect(await engineB.nextDelivery(now: now, ownerPaused: false) == nil)
+        let persistedB = try JSONDecoder().decode(
+            TestLedger.self,
+            from: Data(contentsOf: stateB.appendingPathComponent(FolderSourceEngine.ledgerFileName))
+        )
+        let recB = try #require(persistedB.folders.first)
+        #expect(recB.files.isEmpty)
+        #expect(recB.pending.isEmpty)
+        #expect(recB.deliveredTotal == 3)
+    }
+
     @Test func outboxPersistsCopiesWithAdvisoryDigestAcrossRestart() async throws {
         let dir = try Self.makeTempDir("outbox")
         defer { try? FileManager.default.removeItem(at: dir) }

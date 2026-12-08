@@ -380,7 +380,11 @@ actor FolderSourceEngine {
     private func walkOffActor(rootPath: String, bookmark: Data?) async -> FolderWalkResult {
         let reader = self.reader
         return await Task.detached(priority: .utility) {
-            reader.walk(rootPath: rootPath, bookmark: bookmark)
+            let canonical = FolderSourceClassify.canonicalPath(rootPath)
+            if reader.isPackageDirectory(path: canonical, bookmark: bookmark) {
+                return FolderWalkResult(status: .ok, complete: true, files: [], packagePrefixes: [""])
+            }
+            return reader.walk(rootPath: rootPath, bookmark: bookmark)
         }.value
     }
 
@@ -395,7 +399,7 @@ actor FolderSourceEngine {
             return reader.isThirdPartyStoragePath(rawPath) ? .refusedStorageProvider : .refusedLocal
         }
         let canonical = FolderSourceClassify.canonicalPath(rawPath)
-        if reader.isPackageDirectory(canonical) {
+        if reader.isPackageDirectory(path: canonical, bookmark: bookmark) {
             return .refusedLocal
         }
         let name = FolderSourceClassify.usableFolderName(URL(fileURLWithPath: canonical).lastPathComponent)
@@ -467,7 +471,7 @@ actor FolderSourceEngine {
         let oldBookmark = ledger.folders[idx].bookmark
         let oldProvider = reader.cloudProvider(for: oldPath)
         let canonical = FolderSourceClassify.canonicalPath(newPath)
-        if reader.isPackageDirectory(canonical) {
+        if reader.isPackageDirectory(path: canonical, bookmark: bookmark) {
             return false
         }
         let newProvider = reader.cloudProvider(for: canonical)
@@ -960,6 +964,9 @@ actor FolderSourceEngine {
         guard folderPhotosCapabilityListed == true else { return [] }
         return ledger.folders.compactMap { f in
             guard (f.mode == .on || f.mode == .paused), f.sharedPhotoPathActive, f.attention == nil else {
+                return nil
+            }
+            if reader.isPackageDirectory(path: FolderSourceClassify.canonicalPath(f.path), bookmark: f.bookmark) {
                 return nil
             }
             return ActivePhotoFolderSpec(
@@ -1574,27 +1581,35 @@ actor FolderSourceEngine {
     @discardableResult
     private func retirePackageParts(idx: Int, packagePrefixes: [String]) -> Bool {
         guard !packagePrefixes.isEmpty else { return false }
-        let prefixes = packagePrefixes.map { $0 + "/" }
-        let matchingKeys = ledger.folders[idx].files.keys.filter { rel in
-            prefixes.contains { rel.hasPrefix($0) }
+        let retireAll = packagePrefixes.contains("")
+        let prefixes = packagePrefixes.filter { !$0.isEmpty }.map { $0 + "/" }
+        let matches: (String) -> Bool = { rel in
+            retireAll || prefixes.contains { rel.hasPrefix($0) }
         }
+        let matchingKeys = ledger.folders[idx].files.keys.filter(matches)
         var removedAny = false
         for key in matchingKeys {
             ledger.folders[idx].files.removeValue(forKey: key)
             removedAny = true
         }
         let beforePending = ledger.folders[idx].pending.count
-        ledger.folders[idx].pending.removeAll { ev in
-            prefixes.contains { ev.relPath.hasPrefix($0) }
-        }
+        ledger.folders[idx].pending.removeAll { matches($0.relPath) }
         if ledger.folders[idx].pending.count != beforePending {
             removedAny = true
         }
         if var requested = ledger.folders[idx].cloudRequested {
             let beforeReq = requested.count
-            requested.removeAll { rel in prefixes.contains { rel.hasPrefix($0) } }
+            requested.removeAll(where: matches)
             if requested.count != beforeReq {
                 ledger.folders[idx].cloudRequested = requested.isEmpty ? nil : requested
+                removedAny = true
+            }
+        }
+        if retireAll {
+            if ledger.folders[idx].cloudWaiting != nil || ledger.folders[idx].cloudWaitingBytes != nil || ledger.folders[idx].backfillDone != 0 {
+                ledger.folders[idx].cloudWaiting = nil
+                ledger.folders[idx].cloudWaitingBytes = nil
+                ledger.folders[idx].backfillDone = 0
                 removedAny = true
             }
         }
@@ -2555,14 +2570,25 @@ actor FolderSourceEngine {
             let window: ObsidianWindow
         }
 
+        var retiredPackageRoot = false
         var candidateSet: Set<CandidateWindow> = []
-        for (idx, folder) in ledger.folders.enumerated() {
+        for idx in ledger.folders.indices {
+            let folder = ledger.folders[idx]
             guard folder.canDeliver, folder.attention == nil else { continue }
+            if reader.isPackageDirectory(path: FolderSourceClassify.canonicalPath(folder.path), bookmark: folder.bookmark) {
+                if retirePackageParts(idx: idx, packagePrefixes: [""]) {
+                    retiredPackageRoot = true
+                }
+                continue
+            }
             for ev in folder.pending {
                 guard ev.windowEndMs <= nowMs else { continue }
                 if let retry = ev.retryAtMs, retry > nowMs { continue }
                 candidateSet.insert(CandidateWindow(idx: idx, window: ev.window))
             }
+        }
+        if retiredPackageRoot {
+            save()
         }
 
         let orderedCandidates = candidateSet.sorted { lhs, rhs in
@@ -2957,7 +2983,12 @@ actor FolderSourceEngine {
     }
 
     func hasPendingUploads() -> Bool {
-        ledger.folders.contains { $0.canDeliver && $0.attention == nil && !$0.pending.isEmpty }
+        ledger.folders.contains {
+            $0.canDeliver
+                && $0.attention == nil
+                && !$0.pending.isEmpty
+                && !reader.isPackageDirectory(path: FolderSourceClassify.canonicalPath($0.path), bookmark: $0.bookmark)
+        }
     }
 
     // MARK: - Persistence & helpers

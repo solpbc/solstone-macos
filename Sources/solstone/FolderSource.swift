@@ -963,7 +963,7 @@ private struct MacFolderPhotoSyncHost: FolderPhotoSyncHost, @unchecked Sendable 
         )
         return await Task.detached(priority: .utility) { () -> FolderPhotoWalkProbeOutcome? in
             let walk = reader.walk(rootPath: spec.path, bookmark: spec.bookmark)
-            guard walk.status == .ok else { return nil }
+            guard walk.status == .ok, !walk.packagePrefixes.contains("") else { return nil }
             let allWalked: [FolderPhotoWalkedFile] = walk.files.map { file in
                 let ino = file.inode != 0 ? FolderPhotoInode(device: file.device, inode: file.inode) : nil
                 return FolderPhotoWalkedFile(

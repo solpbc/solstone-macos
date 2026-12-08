@@ -2965,7 +2965,7 @@ macos.folders.photos.statuswaiting = { $count ->
    *[other] { $display } photos waiting on this mac
 }
 
-# Mac Photo Library source (vpx/workspace/mac-photo-library-261207/copy.md)
+# Mac Photo Library source
 macos.info.nsphotolibraryusagedescription = the solstone app reads the details of the photos in your library and takes in small copies of only the photos your journal picks, adding them to your journal. nothing in your library is changed, and hidden photos are never read.
 
 macos.photos.label = photos

@@ -84,6 +84,7 @@ protocol FolderSystemReading: Sendable {
     func checkFolderAccess(path: String) -> FolderWalkResult.RootStatus
     func isThirdPartyStoragePath(_ path: String) -> Bool
     func isPackageDirectory(_ path: String) -> Bool
+    func isPackageDirectory(path: String, bookmark: Data?) -> Bool
     func cloudProvider(for path: String) -> FolderCloudProvider
     func walk(rootPath: String, bookmark: Data?) -> FolderWalkResult
     func probeFile(path: String, rootPath: String, bookmark: Data?) -> FolderFileProbe?
@@ -133,6 +134,10 @@ extension FolderSystemReading {
         return url.pathComponents.contains {
             FolderPhotoMetadataConstants.isPhotoLibraryPackageDirectory($0)
         }
+    }
+
+    func isPackageDirectory(path: String, bookmark: Data?) -> Bool {
+        isPackageDirectory(path)
     }
 
     func cloudProvider(for path: String) -> FolderCloudProvider {
@@ -398,6 +403,13 @@ struct FolderSourceMacReader: FolderSystemReading {
             return FolderWalkResult(status: errno == ENOENT ? .missing : (errno == EPERM || errno == EACCES ? .accessOff : .unreadable), complete: false)
         }
 
+        // Pre-upgrade watched roots or bookmark targets pointing at a Photos library or macOS package
+        // (or any subdirectory inside one) reuse the package exclusion so direct files never emit
+        // and previously tracked parts retire locally without emitting journal removals.
+        if Self.isPackageDirectory(rootPath) || Self.isPackageDirectory(canonicalRoot) {
+            return FolderWalkResult(status: .ok, complete: true, files: [], packagePrefixes: [""])
+        }
+
         var result = FolderWalkResult(status: .ok, complete: true)
         var visitedDirs: Set<DirIdentity> = [DirIdentity(dev: canonicalStat.st_dev, ino: canonicalStat.st_ino)]
 
@@ -533,12 +545,41 @@ struct FolderSourceMacReader: FolderSystemReading {
         Self.isPackageDirectory(path)
     }
 
+    func isPackageDirectory(path: String, bookmark: Data?) -> Bool {
+        if Self.isPackageDirectory(path) {
+            return true
+        }
+        guard let bookmark else { return false }
+        let resolvedURL = Self.resolveAccessURL(path: path, bookmark: bookmark)
+        let resolvedPath = resolvedURL.path
+        if Self.isPackageDirectory(resolvedPath) {
+            return true
+        }
+        if let real = FolderSourceClassify.realpathString(resolvedPath), Self.isPackageDirectory(real) {
+            return true
+        }
+        return false
+    }
+
     private static func isPackageDirectory(_ path: String) -> Bool {
-        let url = URL(fileURLWithPath: path, isDirectory: true)
+        let url = URL(fileURLWithPath: path, isDirectory: true).standardizedFileURL
         if url.pathComponents.contains(where: { FolderPhotoMetadataConstants.isPhotoLibraryPackageDirectory($0) }) {
             return true
         }
-        return (try? url.resourceValues(forKeys: [.isPackageKey]))?.isPackage == true
+        return FolderSyncFiles.withoutMaterialization {
+            var current = url
+            for _ in 0..<256 {
+                if (try? current.resourceValues(forKeys: [.isPackageKey]))?.isPackage == true {
+                    return true
+                }
+                let parent = current.deletingLastPathComponent()
+                if parent.path == current.path {
+                    break
+                }
+                current = parent
+            }
+            return false
+        } ?? false
     }
 
     private static func canListDirectory(_ path: String) -> FolderSyncFiles.Listing {
