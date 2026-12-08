@@ -1,5 +1,5 @@
 {
-  "originHash" : "2596c2853b1a97e1a0977f9f689c6680e940e402b2f01538db2bfca608401a6c",
+  "originHash" : "a78fcec8875fa520bd29b0017c20a7112a92162195ff8fd4e3356297788693ff",
   "pins" : [
     {
       "identity" : "solstone-photos-swift",
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/solpbc/spl-swift.git",
       "state" : {
-        "revision" : "478016e33f18ad3df1bba411c83844086687d76a",
-        "version" : "0.10.6"
+        "revision" : "d8ed29ee0f827e06bc85d11f13403ddcbc965b66",
+        "version" : "0.10.7"
       }
     },
     {

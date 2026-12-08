@@ -463,7 +463,7 @@ private enum LoopbackHTTP {
     /// complete head, so a partial request no longer reaches the door at all.)
     static func connectAndHold(port: Int, path: String) throws -> Int32 {
         let descriptor = try connect(port: port)
-        try sendAll(descriptor, "GET \(path) HTTP/1.1\r\nHost: 127.0.0.1\r\n\(capabilityCookieLine)\r\n")
+        try sendAll(descriptor, "GET \(path) HTTP/1.1\r\nHost: 127.0.0.1:\(port)\r\n\(capabilityCookieLine)\r\n")
         return descriptor
     }
 
@@ -477,7 +477,7 @@ private enum LoopbackHTTP {
         defer { close(descriptor) }
         var timeout = timeval(tv_sec: readTimeoutSeconds, tv_usec: 0)
         _ = setsockopt(descriptor, SOL_SOCKET, SO_RCVTIMEO, &timeout, socklen_t(MemoryLayout<timeval>.size))
-        try sendAll(descriptor, "GET \(path) HTTP/1.1\r\nHost: 127.0.0.1\r\n\(capabilityCookieLine)Connection: close\r\n\r\n")
+        try sendAll(descriptor, "GET \(path) HTTP/1.1\r\nHost: 127.0.0.1:\(port)\r\n\(capabilityCookieLine)Connection: close\r\n\r\n")
         var received = Data()
         var buffer = [UInt8](repeating: 0, count: 16_384)
         while true {
