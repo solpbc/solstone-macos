@@ -1060,6 +1060,7 @@ verify-ja1r-gate-sol: ja1r-gate-clean-tree
 	@test -n '$(JOURNAL_APP_HEAD)' || { echo "error: JOURNAL_APP_CHECKOUT=$(JOURNAL_APP_CHECKOUT) is not a Journal app checkout in a git clone" >&2; exit 1; }
 	$(VERIFY_JA1R) --profile sol \
 		--report-dir '$(or $(JA1R_GATE_REPORT_DIR),$(JA1R_GATE_REPORT_DIR_SOL))' \
+		--fresh-use-journal-handoff '$(or $(JA1R_GATE_FRESH_USE_JOURNAL_HANDOFF),staging)' \
 		--sync-receipt '$(JA1R_GATE_SYNC_RECEIPT)' \
 		--expected-journal-runtime '$(JA1R_GATE_JOURNAL_RUNTIME_PIN)' \
 		--sol-dmg '$(DMG_NAME)' \
@@ -1077,6 +1078,7 @@ verify-ja1r-gate-paired: ja1r-gate-clean-tree
 	@test -n '$(JOURNAL_APP_HEAD)' || { echo "error: JOURNAL_APP_CHECKOUT=$(JOURNAL_APP_CHECKOUT) is not a Journal app checkout in a git clone" >&2; exit 1; }
 	$(VERIFY_JA1R) --profile paired \
 		--report-dir '$(or $(JA1R_GATE_REPORT_DIR),$(JA1R_GATE_REPORT_DIR_PAIRED))' \
+		--fresh-use-journal-handoff '$(or $(JA1R_GATE_FRESH_USE_JOURNAL_HANDOFF),staging)' \
 		--sync-receipt '$(JA1R_GATE_SYNC_RECEIPT)' \
 		--expected-journal-runtime '$(JA1R_GATE_JOURNAL_RUNTIME_PIN)' \
 		--expected-journal-baseline-runtime '$(JA1R_GATE_JOURNAL_BASELINE_RUNTIME_PIN)' \
@@ -1098,8 +1100,13 @@ PQ_PUBLISH_ARGS ?=
 publish-appcast: publish-preflight verify-ja1r-gate-sol
 	$(PUBLISH_PY) scripts/publish-appcast.py $(DIST_VERSION) --app sol --source-checkout . $(PQ_PUBLISH_ARGS)
 
-publish-appcast-staging: publish-preflight
-	$(PUBLISH_PY) scripts/publish-appcast.py $(DIST_VERSION) --app sol --staging
+# Staging publishes the candidate with its own offer and trust bundle to the
+# staging site over S3 (no wrangler), so pass
+# PQ_STAGING_ARGS="--pq-offer <offer.cose> --pq-trust-bundle <trust.cbor>".
+PQ_STAGING_ARGS ?=
+
+publish-appcast-staging:
+	$(PUBLISH_PY) scripts/publish-appcast.py $(DIST_VERSION) --app sol --staging $(PQ_STAGING_ARGS)
 
 # Cut a GitHub Release: annotated tag + `gh release create` with the DMG
 # attached and CHANGELOG notes. Run AFTER `make publish-appcast` and operator

@@ -39,9 +39,11 @@ SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from release_identity import APP_CONFIG, BASE_URL, ReleaseIdentity, build_identity
+from release_identity import APP_CONFIG, BASE_URL, STAGING_BASE_URL, ReleaseIdentity, build_identity
 
 R2_BUCKET = "solstone-updates"
+# The staging site: same key layout as the live bucket, served on its own origin.
+STAGING_R2_BUCKET = "solstone-updates-staging"
 SPARKLE_NS = "http://www.andymatuschak.org/xml-namespaces/sparkle"
 MIN_SYSTEM = "15.0"
 DEFAULT_KEY_PATH = "/tmp/sparkle-priv.key"
@@ -3059,6 +3061,171 @@ def _run_pq_publish(
         print(f"signature: {signature}")
 
 
+STAGING_REFUSED_FLAGS = (
+    ("renew", "--renew"),
+    ("activate_served", "--activate-served"),
+    ("first_publish", "--first-publish"),
+    ("pq_private_gate_receipt", "--pq-private-gate-receipt"),
+    ("pq_identity_record", "--pq-identity-record"),
+    ("pq_gate_report", "--pq-gate-report"),
+    ("published_receipt", "--published-receipt"),
+    ("allow_revoked_peer", "--allow-revoked-peer"),
+    ("pq_policy", "--pq-policy"),
+    ("pq_transition", "--pq-transition"),
+    ("pq_signer", "--pq-signer"),
+    ("pq_signer_sha256", "--pq-signer-sha256"),
+    ("pq_root_pub", "--pq-root-pub"),
+    ("source_checkout", "--source-checkout"),
+    ("support_checkout", "--support-checkout"),
+)
+
+
+def _staging_put_bytes(client, bucket: str, key: str, data: bytes, content_type: str) -> None:
+    try:
+        client.put_object(Bucket=bucket, Key=key, Body=data, ContentType=content_type, CacheControl=NO_STORE_CACHE)
+    except Exception as exc:
+        die(f"staging put_object failed for {bucket}/{key}: {exc}")
+
+
+def _staging_put_file(client, bucket: str, key: str, local_path: str, content_type: str) -> None:
+    try:
+        client.upload_file(
+            local_path,
+            bucket,
+            key,
+            ExtraArgs={"ContentType": content_type, "CacheControl": NO_STORE_CACHE},
+        )
+    except Exception as exc:
+        die(f"staging upload failed for {bucket}/{key}: {exc}")
+
+
+def _run_staging_publish(
+    args: argparse.Namespace,
+    *,
+    fixture_mode: bool,
+    s3_endpoint: Optional[str],
+    public_base_url: str,
+    now_flag: Optional[int],
+) -> None:
+    """Publish a candidate to the staging site exactly as it would go live.
+
+    The staging site has the live key layout on its own origin, so an installed
+    app pointed at a staging feed reads this candidate's own trust bundle and
+    offer. Every object is overwritable and uncached: a discarded candidate is
+    simply replaced by the next one. The appcast is written last, so a
+    half-staged candidate is never offered.
+    """
+    for attr, flag in STAGING_REFUSED_FLAGS:
+        if getattr(args, attr):
+            die(
+                f"{flag} cannot be used with --staging: staging is pre-gate; "
+                "renew, activate and gate inputs belong to the live publish"
+            )
+    if not args.pq_offer or not args.pq_trust_bundle:
+        die(
+            "--staging requires --pq-offer and --pq-trust-bundle: an installed app reads the "
+            "candidate's offer from the staging site, so a staged item without one cannot update"
+        )
+    base_url = public_base_url if fixture_mode else STAGING_BASE_URL
+    bucket = STAGING_R2_BUCKET
+
+    config = APP_CONFIG[args.app]
+    product = APP_TO_PRODUCT[args.app]
+    if args.app == "journal":
+        if not (args.build or "").strip():
+            die("--build is required for journal publishes")
+        bundle_version = read_info_plist(args.version, config["plist_path"], args.build)
+        identity = build_identity(args.app, short_version=args.version, bundle_version=bundle_version, staging=True)
+    else:
+        bundle_version = read_info_plist(args.version, config["plist_path"])
+        identity = build_identity(args.app, short_version=args.version, staging=True)
+
+    dmg_path = os.path.abspath(args.dmg if args.dmg else identity.dmg_name)
+    key = load_private_key(os.environ.get("SOLSTONE_SPARKLE_KEY_PATH", DEFAULT_KEY_PATH))
+    signature, length = sign_dmg(key, dmg_path)
+    dmg_sha256 = hash_file_sha256(dmg_path)
+    if args.expected_dmg_sha256:
+        exp = args.expected_dmg_sha256.strip().lower()
+        if not SHA256_RE.fullmatch(exp) or dmg_sha256 != exp:
+            die(f"{dmg_path}: sha256 {dmg_sha256} != --expected-dmg-sha256 {args.expected_dmg_sha256}")
+
+    trust_bytes = pathlib.Path(args.pq_trust_bundle).read_bytes()
+    offer_bytes = pathlib.Path(args.pq_offer).read_bytes()
+    trust_info = inspect_trust_bundle_cbor(trust_bytes, label=args.pq_trust_bundle)
+    now_unix = now_flag if now_flag is not None else int(time.time())
+    inspect_mac_offer_cbor(
+        offer_bytes,
+        trust_info=trust_info,
+        expected_product=product,
+        expected_version=args.version,
+        expected_build=bundle_version,
+        expected_path=identity.dmg_key,
+        expected_length=length,
+        expected_sha256=dmg_sha256,
+        now_unix=now_unix,
+        label=args.pq_offer,
+    )
+
+    notes = extract_release_notes(identity.changelog_key, config["changelog_path"])
+    tree = seed_appcast(config, identity.feed_prefix, base_url=base_url)
+    update_channel_identity(tree, config)
+    item = build_item(
+        config,
+        args.version,
+        bundle_version,
+        signature,
+        length,
+        f"{base_url.rstrip('/')}/{identity.dmg_key}",
+        notes,
+        item_title=identity.appcast_item_title,
+    )
+    merge_item(tree, item, bundle_version)
+    appcast_bytes = serialize_appcast(tree)
+    offer_key = f"{PQ_PREFIX}{product}/{LANE_RELEASE}/offer.cose"
+    if args.dry_run:
+        print(f"dry-run staging ok: {args.version}")
+        return
+
+    client = create_r2_client(fixture_mode=fixture_mode, s3_endpoint=s3_endpoint)
+    _staging_put_file(client, bucket, identity.dmg_key, dmg_path, CT_DMG)
+    _staging_put_bytes(client, bucket, TRUST_KEY, trust_bytes, CT_CBOR)
+    _staging_put_bytes(client, bucket, offer_key, offer_bytes, CT_COSE)
+    _staging_put_bytes(client, bucket, identity.appcast_key, appcast_bytes, CT_XML)
+
+    objects = {
+        identity.dmg_key: (dmg_sha256, length),
+        TRUST_KEY: (sha256_bytes(trust_bytes), len(trust_bytes)),
+        offer_key: (sha256_bytes(offer_bytes), len(offer_bytes)),
+        identity.appcast_key: (sha256_bytes(appcast_bytes), len(appcast_bytes)),
+    }
+    for r2_key, (digest, size) in objects.items():
+        verify_public_readback(base_url, r2_key, digest, size)
+
+    _write_receipt(
+        args.receipt_out,
+        {
+            "schema": "solstone-macos-staged/1",
+            "product": product,
+            "version": args.version,
+            "build": bundle_version,
+            "base_url": base_url,
+            "dmg_key": identity.dmg_key,
+            "dmg_sha256": dmg_sha256,
+            "dmg_length": length,
+            "ed_signature": signature,
+            "offer_key": offer_key,
+            "offer_sha256": sha256_bytes(offer_bytes),
+            "trust_sha256": sha256_bytes(trust_bytes),
+            "appcast_key": identity.appcast_key,
+            "appcast_sha256": sha256_bytes(appcast_bytes),
+        },
+    )
+    print(f"staged {args.version}")
+    print(f"appcast: {base_url.rstrip('/')}/{identity.appcast_key}")
+    print(f"enclosure: {base_url.rstrip('/')}/{identity.dmg_key}")
+    print(f"offer: {base_url.rstrip('/')}/{offer_key}")
+
+
 def resolve_mode_and_endpoints(args: argparse.Namespace) -> tuple[bool, Optional[str], str, Optional[int], str]:
     has_override = bool(args.s3_endpoint or args.public_base_url or args.now is not None or args.sparkle_pub_key_b64)
     if args.fixture_mode:
@@ -3085,7 +3252,7 @@ def main() -> None:
     parser.add_argument("version", help='CFBundleShortVersionString, e.g. "1.1.0"')
     parser.add_argument("--app", choices=sorted(APP_CONFIG), required=True, help="App feed to publish")
     parser.add_argument("--build", help="CFBundleVersion; required for journal publishes, --renew, and --activate-served")
-    parser.add_argument("--staging", action="store_true", help="Publish to the staging feed")
+    parser.add_argument("--staging", action="store_true", help="Publish the candidate, its offer and trust bundle to the staging site")
     parser.add_argument("--first-publish", action="store_true", help="Seed a new appcast feed if none exists")
     parser.add_argument("--dmg", help="Explicit path to DMG file (defaults to ./<canonical-dmg-name>)")
     parser.add_argument("--source-checkout", help="Path to desktop source checkout for pre-bridge inspection")
@@ -3136,6 +3303,16 @@ def main() -> None:
     args = parser.parse_args()
 
     fixture_mode, s3_endpoint, public_base_url, now_flag, sparkle_pub_b64 = resolve_mode_and_endpoints(args)
+
+    if args.staging:
+        _run_staging_publish(
+            args,
+            fixture_mode=fixture_mode,
+            s3_endpoint=s3_endpoint,
+            public_base_url=public_base_url,
+            now_flag=now_flag,
+        )
+        return
 
     pq_mode = any(
         (

@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -60,8 +61,14 @@ class ReleaseIdentityTest(unittest.TestCase):
         self.assertEqual(build15["dmg_name"], "journal-1.0.12-build-15.dmg")
         self.assertEqual(
             build15["dmg_key"],
-            "journal-macos/_staging/releases/v1.0.12/build-15/journal-1.0.12-build-15.dmg",
+            "journal-macos/releases/v1.0.12/build-15/journal-1.0.12-build-15.dmg",
         )
+        self.assertEqual(
+            build15["enclosure_url"],
+            "https://staging-updates.solstone.app/journal-macos/releases/v1.0.12/build-15/journal-1.0.12-build-15.dmg",
+        )
+        self.assertEqual(build15["appcast_url"], "https://staging-updates.solstone.app/journal-macos/appcast.xml")
+        self.assertEqual(build14["appcast_url"], "https://updates.solstone.app/journal-macos/appcast.xml")
         self.assertEqual(build15["github_title"], "journal 1.0.12 (build 15)")
         self.assertEqual(build15["appcast_item_title"], "journal 1.0.12 (build 15)")
         self.assertEqual(build15["changelog_key"], "1.0.12 (build 15)")
@@ -166,32 +173,67 @@ def appcast(*builds):
     ).encode()
 
 
+LIVE = "https://updates.solstone.app/{prefix}/appcast.xml"
+STAGING_SITE = "https://staging-updates.solstone.app/{prefix}/appcast.xml"
+
+
 class CheckBuildUnconsumedTest(unittest.TestCase):
-    def check(self, feeds, build, app="sol"):
+    def check(self, build, *, live=None, staging_site=None, app="sol"):
+        prefix = "solstone-macos" if app == "sol" else "journal-macos"
+        feeds = {
+            LIVE.format(prefix=prefix): live,
+            STAGING_SITE.format(prefix=prefix): staging_site,
+        }
         module = load_release_identity()
-        module.fetch_feed = lambda url: feeds[url.rsplit("/", 1)[0].rsplit("/", 1)[-1]]
+        seen = []
+
+        def fetch(url):
+            seen.append(url)
+            return feeds[url]
+
+        module.fetch_feed = fetch
         module.check_build_unconsumed(app, build)
+        self.assertEqual(sorted(seen), sorted(feeds))
 
-    def test_staging_build_above_production_is_consumed(self):
-        feeds = {"solstone-macos": appcast(120, 117), "_staging": appcast(118, 123)}
-        with self.assertRaises(SystemExit):
-            self.check(feeds, 122)
-        with self.assertRaises(SystemExit):
-            self.check(feeds, 123)
-        self.check(feeds, 124)
+    def test_each_feed_alone_consumes_its_builds(self):
+        for feed in ("live", "staging_site"):
+            for app in ("sol", "journal"):
+                with self.subTest(feed=feed, app=app):
+                    with self.assertRaises(SystemExit):
+                        self.check(123, app=app, **{feed: appcast(117, 123)})
+                    self.check(124, app=app, **{feed: appcast(117, 123)})
 
-    def test_production_build_is_consumed(self):
-        feeds = {"journal-macos": appcast(97), "_staging": appcast(95)}
+    def test_highest_build_across_feeds_wins(self):
         with self.assertRaises(SystemExit):
-            self.check(feeds, 97, app="journal")
-        self.check(feeds, 98, app="journal")
+            self.check(122, live=appcast(120), staging_site=appcast(122))
+        self.check(123, live=appcast(120), staging_site=appcast(122))
 
-    def test_missing_feed_holds_no_build(self):
-        self.check({"solstone-macos": None, "_staging": None}, 1)
+    def test_missing_feeds_hold_no_build(self):
+        self.check(1)
 
     def test_unreadable_feed_refuses(self):
         with self.assertRaises(SystemExit):
-            self.check({"solstone-macos": b"<rss", "_staging": appcast(1)}, 5)
+            self.check(5, live=b"<rss", staging_site=appcast(1))
+
+
+class FetchFeedTest(unittest.TestCase):
+    def fetch(self, status, body=b"<rss/>"):
+        module = load_release_identity()
+
+        class Result:
+            returncode = 0
+            stdout = body + b"\n" + status
+            stderr = b""
+
+        with mock.patch.object(module.subprocess, "run", return_value=Result()):
+            return module.fetch_feed("https://staging-updates.solstone.app/solstone-macos/appcast.xml")
+
+    def test_not_found_is_an_empty_feed(self):
+        self.assertIsNone(self.fetch(b"404"))
+
+    def test_server_error_fails_closed(self):
+        with self.assertRaises(SystemExit):
+            self.fetch(b"503")
 
 
 if __name__ == "__main__":

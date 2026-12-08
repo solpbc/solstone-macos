@@ -118,6 +118,20 @@ struct JournalHandoffTests {
         #expect(selection == productionFeedSelection)
     }
 
+    @Test func stagingHandoffFeedIsTheStagingSiteJournalFeed() throws {
+        #expect(JournalHandoffConstants.stagingAppcastURLString == "https://staging-updates.solstone.app/journal-macos/appcast.xml")
+        let isolated = try makeIsolatedDefaults()
+        defer { isolated.remove() }
+        isolated.defaults.set(
+            "https://staging-updates.solstone.app/journal-macos/appcast.xml",
+            forKey: JournalHandoffConstants.handoffFeedOverrideDefaultsKey
+        )
+
+        let selection = JournalHandoffFeed.resolve(defaults: isolated.defaults)
+
+        #expect(selection == stagingFeedSelection)
+    }
+
     @Test func handoffFeedOverrideCanonicalStagingWithWhitespaceUsesStaging() throws {
         let isolated = try makeIsolatedDefaults()
         defer { isolated.remove() }
@@ -137,14 +151,15 @@ struct JournalHandoffTests {
             ("whitespace-only", " \n\t "),
             ("non-string", 42),
             ("malformed", "not a url"),
-            ("http", "http://updates.solstone.app/journal-macos/_staging/appcast.xml"),
+            ("http", "http://staging-updates.solstone.app/journal-macos/appcast.xml"),
             ("query", "\(JournalHandoffConstants.stagingAppcastURLString)?x=1"),
             ("fragment", "\(JournalHandoffConstants.stagingAppcastURLString)#frag"),
-            ("userinfo", "https://u:p@updates.solstone.app/journal-macos/_staging/appcast.xml"),
-            ("explicit-port", "https://updates.solstone.app:443/journal-macos/_staging/appcast.xml"),
-            ("encoded-path", "https://updates.solstone.app/journal-macos/%5Fstaging/appcast.xml"),
-            ("wrong-host", "https://staging.updates.solstone.app/journal-macos/_staging/appcast.xml"),
-            ("wrong-path", "https://updates.solstone.app/journal-macos/staging/appcast.xml"),
+            ("userinfo", "https://u:p@staging-updates.solstone.app/journal-macos/appcast.xml"),
+            ("explicit-port", "https://staging-updates.solstone.app:443/journal-macos/appcast.xml"),
+            ("encoded-path", "https://staging-updates.solstone.app/journal-macos/%61ppcast.xml"),
+            ("wrong-host", "https://updates.solstone.app/journal-macos/appcast.xml.staging"),
+            ("wrong-path", "https://staging-updates.solstone.app/journal-macos/_staging/appcast.xml"),
+            ("former-live-origin-staging", "https://updates.solstone.app/journal-macos/_staging/appcast.xml"),
         ]
 
         for variant in variants {
@@ -513,7 +528,8 @@ struct JournalHandoffTests {
     }
 
     @Test func freshFlowUsesSelectedFeedResolver() async throws {
-        let staging = signedWorld()
+        // The staging feed is its own origin, so its enclosure must sit on that origin too.
+        let staging = signedWorld(host: "staging-updates.solstone.app")
         staging.selectFeed(stagingFeedSelection)
         let stagingFlow = freshFlow(world: staging)
 
@@ -1120,12 +1136,17 @@ struct JournalHandoffTests {
         #expect(!provider())
     }
 
-    private func signedWorld() -> TestWorld {
+    private func signedWorld(host: String = "updates.solstone.app") -> TestWorld {
         let privateKey = Curve25519.Signing.PrivateKey()
         let bytes = Data("real journal dmg bytes".utf8)
         let signature = try! privateKey.signature(for: bytes).base64EncodedString()
         let world = TestWorld(appcastData: appcast([
-            appcastItem(version: 1, length: "\(bytes.count)", signature: signature)
+            appcastItem(
+                version: 1,
+                length: "\(bytes.count)",
+                url: "https://\(host)/journal-macos/releases/v1.0.1/build-1/journal-1.0.1-build-1.dmg",
+                signature: signature
+            )
         ]))
         world.dependencies.publicEDKeyBase64 = privateKey.publicKey.rawRepresentation.base64EncodedString()
         world.downloader.bytes = bytes

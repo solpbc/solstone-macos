@@ -415,7 +415,7 @@ enum JournalHandoffConstants {
     static let journalProduct = "solstone-journal-macos"
     static let teamIdentifier = "7QCG8V4M6H"
     static let appcastURL = URL(string: "https://updates.solstone.app/journal-macos/appcast.xml")!
-    static let stagingAppcastURLString = "https://updates.solstone.app/journal-macos/_staging/appcast.xml"
+    static let stagingAppcastURLString = "https://staging-updates.solstone.app/journal-macos/appcast.xml"
     static let stagingAppcastURL = URL(string: stagingAppcastURLString)!
     static let handoffFeedOverrideDefaultsKey = "solstone.journal.handoffFeedOverride"
     static let productionPublicEDKeyBase64 = "5EP/CLtfMrN2qC8zWsHeIWcPVPjqFH7hW4m8cGX7Qg0="

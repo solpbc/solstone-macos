@@ -18,12 +18,14 @@ from typing import Any, NoReturn
 
 
 BASE_URL = "https://updates.solstone.app"
+# The staging site mirrors the live key layout on its own origin, so a staged
+# candidate carries its own trust bundle and offer and never touches the live feed.
+STAGING_BASE_URL = "https://staging-updates.solstone.app"
 SPARKLE_NS = "http://www.andymatuschak.org/xml-namespaces/sparkle"
 
 APP_CONFIG: dict[str, dict[str, str]] = {
     "sol": {
         "prod_prefix": "solstone-macos",
-        "staging_prefix": "solstone-macos/_staging",
         "plist_path": "Sources/solstone/Info.plist",
         "changelog_path": "CHANGELOG.md",
         "dmg_name": "solstone-{version}.dmg",
@@ -37,7 +39,6 @@ APP_CONFIG: dict[str, dict[str, str]] = {
     },
     "journal": {
         "prod_prefix": "journal-macos",
-        "staging_prefix": "journal-macos/_staging",
         "plist_path": "Sources/journal/Info.plist",
         "changelog_path": "CHANGELOG-journal.md",
         "dmg_name": "journal-{version}-build-{build}.dmg",
@@ -181,9 +182,10 @@ def build_identity(
     else:
         build = parse_bundle_version(bundle_version, "--build")
 
-    prefix = config["staging_prefix"] if staging else config["prod_prefix"]
+    prefix = config["prod_prefix"]
+    base_url = STAGING_BASE_URL if staging else BASE_URL
     appcast_key = f"{prefix}/appcast.xml"
-    appcast_url = f"{BASE_URL}/{appcast_key}"
+    appcast_url = f"{base_url}/{appcast_key}"
 
     if app == "journal":
         assert build is not None
@@ -210,7 +212,7 @@ def build_identity(
         release_dir=release_dir,
         dmg_name=dmg_name,
         dmg_key=dmg_key,
-        enclosure_url=f"{BASE_URL}/{dmg_key}",
+        enclosure_url=f"{base_url}/{dmg_key}",
         appcast_item_title=config["item_title"].format(**format_args),
         github_tag=config["github_tag"].format(**format_args),
         github_title=config["github_title"].format(**format_args),
@@ -251,15 +253,22 @@ def fetch_feed(url: str) -> bytes | None:
     die(f"{url}: HTTP {status.decode(errors='replace')}")
 
 
+def consumed_build_feeds(app: str) -> list[str]:
+    """Every feed whose builds a new build must exceed: live and the staging site."""
+    config = APP_CONFIG[app]
+    return [
+        f"{BASE_URL}/{config['prod_prefix']}/appcast.xml",
+        f"{STAGING_BASE_URL}/{config['prod_prefix']}/appcast.xml",
+    ]
+
+
 def check_build_unconsumed(app: str, build: int) -> None:
-    """Refuse a build that is not newer than every build either feed already holds.
+    """Refuse a build that is not newer than every build any feed already holds.
 
     A stopped or unpublished staging cut consumes its build number: the staging
     feed refuses anything not newer, so Info.plist alone is not the baseline.
     """
-    config = APP_CONFIG[app]
-    for prefix in (config["prod_prefix"], config["staging_prefix"]):
-        url = f"{BASE_URL}/{prefix}/appcast.xml"
+    for url in consumed_build_feeds(app):
         appcast = fetch_feed(url)
         highest = 0 if appcast is None else highest_feed_build(appcast, url)
         if build <= highest:
@@ -311,7 +320,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "check-build":
         check_build_unconsumed(args.app, parse_bundle_version(args.build, "--build"))
-        print(f"BUILD={args.build} is newer than both {args.app} feeds")
+        print(f"BUILD={args.build} is newer than every {args.app} feed")
         return 0
 
     if args.command == "set-plist-version":

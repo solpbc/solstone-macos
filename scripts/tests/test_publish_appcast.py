@@ -86,7 +86,6 @@ class AppConfigTest(unittest.TestCase):
         journal = module.APP_CONFIG["journal"]
 
         self.assertEqual(sol["prod_prefix"], "solstone-macos")
-        self.assertEqual(sol["staging_prefix"], "solstone-macos/_staging")
         self.assertEqual(sol["plist_path"], "Sources/solstone/Info.plist")
         self.assertEqual(sol["changelog_path"], "CHANGELOG.md")
         self.assertEqual(sol["dmg_name"].format(version="1.2.3"), "solstone-1.2.3.dmg")
@@ -95,7 +94,6 @@ class AppConfigTest(unittest.TestCase):
         self.assertEqual(sol["seed_description"], "solstone for macos updates")
 
         self.assertEqual(journal["prod_prefix"], "journal-macos")
-        self.assertEqual(journal["staging_prefix"], "journal-macos/_staging")
         self.assertEqual(journal["plist_path"], "Sources/journal/Info.plist")
         self.assertEqual(journal["changelog_path"], "CHANGELOG-journal.md")
         identity = module.build_identity("journal", short_version="1.0.0", bundle_version=14)
@@ -730,56 +728,6 @@ class Appcast404Test(unittest.TestCase):
         seed.assert_called_once_with(module.APP_CONFIG["sol"], module.APP_CONFIG["sol"]["prod_prefix"])
         self.assertEqual(upload.call_count, 2)
 
-    def test_journal_staging_first_publish_uses_journal_paths(self):
-        module = load_publish_appcast()
-        plist_paths = []
-        note_keys = []
-
-        def fake_run(cmd, **kwargs):
-            return types.SimpleNamespace(returncode=0, stdout="404", stderr="")
-
-        def fake_read_info(version, plist_path, build=None):
-            plist_paths.append((plist_path, build))
-            return int(build)
-
-        def fake_notes(key, changelog_path):
-            note_keys.append((key, changelog_path))
-            return "notes"
-
-        with mock.patch.object(sys, "argv", [
-            "publish-appcast.py",
-            "1.0.0",
-            "--app",
-            "journal",
-            "--build",
-            "14",
-            "--staging",
-            "--first-publish",
-        ]), \
-             mock.patch.object(module, "preflight_wrangler"), \
-             mock.patch.object(module, "preflight_r2"), \
-             mock.patch.object(module, "load_private_key", return_value=object()), \
-             mock.patch.object(module, "sign_dmg", return_value=("signature", 123)), \
-             mock.patch.object(module, "hash_file_sha256", return_value="a" * 64), \
-             mock.patch.object(module, "read_info_plist", side_effect=fake_read_info), \
-             mock.patch.object(module, "extract_release_notes", side_effect=fake_notes), \
-             mock.patch.object(module, "run", fake_run), \
-             mock.patch.object(module, "seed_appcast", wraps=module.seed_appcast) as seed, \
-             mock.patch.object(module, "upload_journal_dmg_create_or_reuse") as journal_upload, \
-             mock.patch.object(module, "upload") as upload, \
-             mock.patch.object(module, "head_check"):
-            module.main()
-
-        self.assertEqual(plist_paths, [("Sources/journal/Info.plist", "14")])
-        self.assertEqual(note_keys, [("1.0.0 (build 14)", "CHANGELOG-journal.md")])
-        seed.assert_called_once_with(module.APP_CONFIG["journal"], module.APP_CONFIG["journal"]["staging_prefix"])
-        journal_identity = journal_upload.call_args.args[1]
-        self.assertEqual(
-            journal_identity.dmg_key,
-            "journal-macos/_staging/releases/v1.0.0/build-14/journal-1.0.0-build-14.dmg",
-        )
-        self.assertEqual(upload.call_args_list[0].args[1], "journal-macos/_staging/appcast.xml")
-
     def test_journal_identity_gate_runs_before_publish_side_effects(self):
         module = load_publish_appcast()
         with mock.patch.object(sys, "argv", [
@@ -878,29 +826,6 @@ class PostQuantumModeAndGuardTest(unittest.TestCase):
         self.assertEqual(loaded_path, pathlib.Path(root_path))
         self.assertEqual(len(loaded_bytes), module.ROOT_PUB_LEN)
         self.assertEqual(kid, module.sha256_bytes(b"\x42" * module.ROOT_PUB_LEN))
-
-    def test_staging_with_pq_flags_refused(self):
-        module = load_publish_appcast()
-        with mock.patch.object(
-            sys,
-            "argv",
-            [
-                "publish-appcast.py",
-                "2.0.90",
-                "--app",
-                "sol",
-                "--staging",
-                "--pq-offer",
-                "offer.cose",
-                "--pq-trust-bundle",
-                "trust.cbor",
-                "--pq-signer",
-                "/bin/true",
-            ],
-        ):
-            with self.assertRaises(SystemExit) as ctx:
-                module.main()
-        self.assertEqual(ctx.exception.code, 1)
 
     def test_native_prod_requires_explicit_checkout_flag(self):
         module = load_publish_appcast()
@@ -1293,6 +1218,187 @@ class PostQuantumModeAndGuardTest(unittest.TestCase):
             g_bad_commit = module.json.loads(module.json.dumps(gate_doc))
             g_bad_commit["observations"]["sol_commit"] = "2" * 40
             _check_bad_gate(g_bad_commit)
+
+
+class FakeStagingS3:
+    def __init__(self, fail_on_key=None):
+        self.calls = []
+        self.objects = {}
+        self.fail_on_key = fail_on_key
+
+    def _record(self, op, bucket, key):
+        self.calls.append((op, bucket, key))
+        if self.fail_on_key == key:
+            raise RuntimeError("injected failure")
+
+    def put_object(self, *, Bucket, Key, Body, ContentType, CacheControl):
+        self._record("put_object", Bucket, Key)
+        self.objects[Key] = (bytes(Body), CacheControl)
+
+    def upload_file(self, local_path, bucket, key, ExtraArgs):
+        self._record("upload_file", bucket, key)
+        self.objects[key] = (pathlib.Path(local_path).read_bytes(), ExtraArgs["CacheControl"])
+
+
+class StagingPublishTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = pathlib.Path(self.tmp.name)
+        self.dmg = root / "candidate.dmg"
+        self.dmg.write_bytes(b"dmg-bytes-v1")
+        self.offer = root / "offer.cose"
+        self.offer.write_bytes(b"offer-bytes")
+        self.trust = root / "trust.cbor"
+        self.trust.write_bytes(b"trust-bytes")
+        self.receipt = root / "staged.json"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def argv(self, app="sol", extra=()):
+        base = ["publish-appcast.py", "2.0.91", "--app", app]
+        if app == "journal":
+            base += ["--build", "156"]
+        return base + [
+            "--staging",
+            "--dmg", str(self.dmg),
+            "--pq-offer", str(self.offer),
+            "--pq-trust-bundle", str(self.trust),
+            "--receipt-out", str(self.receipt),
+            *extra,
+        ]
+
+    def run_main(self, argv, *, client=None, inspect_offer=None, readback=None):
+        module = load_publish_appcast()
+        client = client or FakeStagingS3()
+        readbacks = []
+
+        def fake_readback(base_url, key, sha, length):
+            readbacks.append((base_url, key))
+            if readback is not None:
+                readback(base_url, key, sha, length)
+
+        with mock.patch.object(sys, "argv", argv), \
+             mock.patch.object(module, "read_info_plist", side_effect=lambda v, p, b=None: int(b) if b else 172), \
+             mock.patch.object(module, "load_private_key", return_value=object()), \
+             mock.patch.object(module, "sign_dmg", side_effect=lambda key, path: ("sig", os.path.getsize(path))), \
+             mock.patch.object(module, "extract_release_notes", return_value="notes"), \
+             mock.patch.object(module, "inspect_trust_bundle_cbor", return_value={"generation": 3}) as inspect_trust, \
+             mock.patch.object(module, "inspect_mac_offer_cbor", side_effect=inspect_offer) as inspect_offer_mock, \
+             mock.patch.object(module, "create_r2_client", return_value=client), \
+             mock.patch.object(module, "preflight_r2", side_effect=AssertionError("staging must not touch the live bucket")), \
+             mock.patch.object(module, "preflight_wrangler", side_effect=AssertionError("staging does not use wrangler")), \
+             mock.patch.object(module, "upload", side_effect=AssertionError("staging does not use wrangler")), \
+             mock.patch.object(module, "verify_public_readback", side_effect=fake_readback):
+            module.main()
+        return module, client, inspect_offer_mock, inspect_trust, readbacks
+
+    def test_sol_stages_live_layout_on_the_staging_bucket_only(self):
+        module, client, inspect_offer, _, readbacks = self.run_main(self.argv())
+
+        self.assertEqual(
+            [(op, key) for op, _, key in client.calls],
+            [
+                ("upload_file", "solstone-macos/releases/v2.0.91/solstone-2.0.91.dmg"),
+                ("put_object", "solstone/update-auth/v1/trust.cbor"),
+                ("put_object", "solstone/update-auth/v1/solstone-macos/release/offer.cose"),
+                ("put_object", "solstone-macos/appcast.xml"),
+            ],
+        )
+        self.assertEqual({bucket for _, bucket, _ in client.calls}, {"solstone-updates-staging"})
+        self.assertTrue(all(cache == module.NO_STORE_CACHE for _, cache in client.objects.values()))
+        appcast = client.objects["solstone-macos/appcast.xml"][0].decode()
+        self.assertIn(
+            'url="https://staging-updates.solstone.app/solstone-macos/releases/v2.0.91/solstone-2.0.91.dmg"',
+            appcast,
+        )
+        self.assertNotIn("https://updates.solstone.app/solstone-macos/releases", appcast)
+        self.assertEqual(
+            sorted(key for _, key in readbacks),
+            sorted(key for _, _, key in client.calls),
+        )
+        self.assertEqual({base for base, _ in readbacks}, {"https://staging-updates.solstone.app"})
+        kwargs = inspect_offer.call_args.kwargs
+        self.assertEqual(kwargs["expected_product"], "solstone-macos")
+        self.assertEqual(kwargs["expected_version"], "2.0.91")
+        self.assertEqual(kwargs["expected_build"], 172)
+        self.assertEqual(kwargs["expected_path"], "solstone-macos/releases/v2.0.91/solstone-2.0.91.dmg")
+        self.assertEqual(kwargs["expected_length"], len(b"dmg-bytes-v1"))
+        self.assertEqual(kwargs["expected_sha256"], module.sha256_bytes(b"dmg-bytes-v1"))
+        receipt = __import__("json").loads(self.receipt.read_text())
+        self.assertEqual(receipt["offer_sha256"], module.sha256_bytes(b"offer-bytes"))
+        self.assertEqual(receipt["dmg_sha256"], module.sha256_bytes(b"dmg-bytes-v1"))
+
+    def test_journal_stages_build_scoped_live_layout(self):
+        _, client, inspect_offer, _, _ = self.run_main(self.argv(app="journal"))
+
+        keys = [key for _, _, key in client.calls]
+        self.assertEqual(keys[0], "journal-macos/releases/v2.0.91/build-156/journal-2.0.91-build-156.dmg")
+        self.assertEqual(keys[2], "solstone/update-auth/v1/solstone-journal-macos/release/offer.cose")
+        self.assertEqual(keys[3], "journal-macos/appcast.xml")
+        self.assertEqual({bucket for _, bucket, _ in client.calls}, {"solstone-updates-staging"})
+        self.assertEqual(inspect_offer.call_args.kwargs["expected_product"], "solstone-journal-macos")
+        self.assertEqual(inspect_offer.call_args.kwargs["expected_build"], 156)
+
+    def test_offer_that_does_not_cover_the_dmg_writes_nothing(self):
+        client = FakeStagingS3()
+        with self.assertRaises(SystemExit):
+            self.run_main(self.argv(), client=client, inspect_offer=SystemExit(1))
+        self.assertEqual(client.calls, [])
+
+    def test_staging_requires_offer_and_trust(self):
+        for drop in ("--pq-offer", "--pq-trust-bundle"):
+            argv = self.argv()
+            i = argv.index(drop)
+            del argv[i:i + 2]
+            client = FakeStagingS3()
+            with self.subTest(drop=drop), self.assertRaises(SystemExit):
+                self.run_main(argv, client=client)
+            self.assertEqual(client.calls, [])
+
+    def test_live_only_flags_are_refused_before_any_write(self):
+        for extra in (
+            ["--renew"],
+            ["--activate-served"],
+            ["--first-publish"],
+            ["--pq-gate-report", "r.json"],
+            ["--pq-identity-record", "i.json"],
+            ["--pq-private-gate-receipt", "g.json"],
+            ["--published-receipt", "p.json"],
+            ["--allow-revoked-peer", "solstone-linux-tree"],
+            ["--source-checkout", "."],
+            ["--support-checkout", "."],
+            ["--pq-policy", "p.json"],
+            ["--pq-transition", "t.json"],
+            ["--pq-signer", "/bin/true"],
+            ["--pq-signer-sha256", "0" * 64],
+            ["--pq-root-pub", "root.pub"],
+        ):
+            client = FakeStagingS3()
+            stderr = io.StringIO()
+            with self.subTest(extra=extra), self.assertRaises(SystemExit), mock.patch.object(sys, "stderr", stderr):
+                self.run_main(self.argv(extra=extra), client=client)
+            self.assertEqual(client.calls, [])
+            self.assertIn("staging is pre-gate", stderr.getvalue())
+
+    def test_restaging_a_version_overwrites_with_the_new_bytes(self):
+        client = FakeStagingS3()
+        self.run_main(self.argv(), client=client)
+        self.dmg.write_bytes(b"dmg-bytes-v2-rebuilt")
+        self.run_main(self.argv(), client=client)
+        self.assertEqual(
+            client.objects["solstone-macos/releases/v2.0.91/solstone-2.0.91.dmg"][0],
+            b"dmg-bytes-v2-rebuilt",
+        )
+
+    def test_rerun_after_failure_before_the_appcast_completes(self):
+        client = FakeStagingS3(fail_on_key="solstone-macos/appcast.xml")
+        with self.assertRaises(SystemExit):
+            self.run_main(self.argv(), client=client)
+        self.assertNotIn("solstone-macos/appcast.xml", client.objects)
+        client.fail_on_key = None
+        self.run_main(self.argv(), client=client)
+        self.assertIn("solstone-macos/appcast.xml", client.objects)
 
 
 if __name__ == "__main__":
