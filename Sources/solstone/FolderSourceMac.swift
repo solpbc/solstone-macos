@@ -83,6 +83,7 @@ protocol FolderSystemReading: Sendable {
     func homePath() -> String
     func checkFolderAccess(path: String) -> FolderWalkResult.RootStatus
     func isThirdPartyStoragePath(_ path: String) -> Bool
+    func isPackageDirectory(_ path: String) -> Bool
     func cloudProvider(for path: String) -> FolderCloudProvider
     func walk(rootPath: String, bookmark: Data?) -> FolderWalkResult
     func probeFile(path: String, rootPath: String, bookmark: Data?) -> FolderFileProbe?
@@ -127,6 +128,13 @@ protocol FolderSystemReading: Sendable {
 }
 
 extension FolderSystemReading {
+    func isPackageDirectory(_ path: String) -> Bool {
+        let url = URL(fileURLWithPath: path, isDirectory: true)
+        return url.pathComponents.contains {
+            FolderPhotoMetadataConstants.isPhotoLibraryPackageDirectory($0)
+        }
+    }
+
     func cloudProvider(for path: String) -> FolderCloudProvider {
         isThirdPartyStoragePath(path) ? .thirdPartyStorage : .none
     }
@@ -521,9 +529,13 @@ struct FolderSourceMacReader: FolderSystemReading {
         return result
     }
 
+    func isPackageDirectory(_ path: String) -> Bool {
+        Self.isPackageDirectory(path)
+    }
+
     private static func isPackageDirectory(_ path: String) -> Bool {
         let url = URL(fileURLWithPath: path, isDirectory: true)
-        if FolderPhotoMetadataConstants.isPhotoLibraryPackageDirectory(url.lastPathComponent) {
+        if url.pathComponents.contains(where: { FolderPhotoMetadataConstants.isPhotoLibraryPackageDirectory($0) }) {
             return true
         }
         return (try? url.resourceValues(forKeys: [.isPackageKey]))?.isPackage == true

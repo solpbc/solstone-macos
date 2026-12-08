@@ -1,0 +1,16 @@
+{
+  "description": "photo access is off.",
+  "context": "Mac Photo Library source in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "e17f447c8655ea25c692fc322fd3a80b269c3d695211d7a60bc41ead9861fe42",
+  "risk": "routine",
+  "auto_merge": true
+}

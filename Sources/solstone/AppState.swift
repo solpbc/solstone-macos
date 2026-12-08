@@ -72,6 +72,7 @@ public final class AppState {
     private var folderSourceClient = UploadClient()
     var obsidianSource: ObsidianVaultSource?
     var screenshotSource: ScreenshotSource?
+    var photosSource: MacPhotosLibrarySource?
     var folderSource: FolderSource?
     var importSource: ImportSource?
     let dashboardLock = DashboardDeviceLock()
@@ -948,6 +949,7 @@ public final class AppState {
         shortcutController.unregister()
         obsidianSource?.shutdown()
         screenshotSource?.shutdown()
+        photosSource?.shutdown()
         folderSource?.shutdown()
         importSource?.shutdown()
         exportTransferManager.cancelForUnpair()
@@ -1048,6 +1050,7 @@ public final class AppState {
 #endif
         obsidianSource?.shutdown()
         screenshotSource?.shutdown()
+        photosSource?.shutdown()
         folderSource?.shutdown()
         importSource?.shutdown()
         exportTransferManager.cancelForUnpair()
@@ -1237,6 +1240,7 @@ public final class AppState {
         if oldConfig.syncPaused != newConfig.syncPaused {
             obsidianSource?.nudge()
             screenshotSource?.nudge()
+            photosSource?.nudge()
             folderSource?.nudge()
             importSource?.nudge()
         }
@@ -2403,6 +2407,7 @@ public final class AppState {
         WebTileOpener.shared.forgetJournal()
         await obsidianSource?.restartFirstSetup()
         await screenshotSource?.restartFirstSetup()
+        await photosSource?.restartFirstSetup()
         await folderSource?.restartFirstSetup()
     }
 
@@ -2858,6 +2863,7 @@ public final class AppState {
         self.obsidianLocalDiscoveryDismissed = UserDefaults.standard.bool(forKey: Self.obsidianLocalDiscoveryDismissedKey)
         configureObsidianSource()
         configureScreenshotSource()
+        configurePhotosSource()
         configureFolderSource()
         configureImportSource()
         configureTerminalSource()
@@ -3693,6 +3699,32 @@ public final class AppState {
             }
         )
         screenshotSource = source
+        let previousPause = pauseManager.onPauseIntake
+        pauseManager.onPauseIntake = { [weak source] in previousPause?(); source?.nudge() }
+        let previousResume = pauseManager.onResumeIntake
+        pauseManager.onResumeIntake = { [weak source] in previousResume?(); source?.nudge() }
+        Task { await source.start() }
+    }
+
+    private func configurePhotosSource() {
+        guard automaticObservationPipelineEnabled,
+              let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else { return }
+        let source = MacPhotosLibrarySource.make(
+            appSupportDirectory: appSupport,
+            journal: folderSourceClient,
+            resolver: ingestBaseURLResolver,
+            ownerPaused: { [weak self] in self?.pauseManager.isPaused ?? false },
+            paired: { [weak self] in self?.deckHasJournal ?? false },
+            syncPaused: { [weak self] in self?.config.syncPaused ?? true },
+            sourceTotals: sourceTotals ?? openSourceTotals(appSupport: appSupport),
+            reportDelivery: { [weak self] in
+                await MainActor.run {
+                    guard let self, case .identified(let fingerprint) = self.currentJournalIdentity() else { return }
+                    self.uploadCoordinator.noteBrowserDelivery(captured: fingerprint)
+                }
+            }
+        )
+        photosSource = source
         let previousPause = pauseManager.onPauseIntake
         pauseManager.onPauseIntake = { [weak source] in previousPause?(); source?.nudge() }
         let previousResume = pauseManager.onResumeIntake

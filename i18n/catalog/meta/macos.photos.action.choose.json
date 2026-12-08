@@ -1,0 +1,16 @@
+{
+  "description": "choose what comes in",
+  "context": "Mac Photo Library source in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "80e02b092050eb06a5856ad5b66a5927e3ebb3925e22235e03673ff737844c76",
+  "risk": "routine",
+  "auto_merge": true
+}

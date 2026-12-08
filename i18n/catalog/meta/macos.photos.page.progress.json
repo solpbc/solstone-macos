@@ -1,0 +1,25 @@
+{
+  "description": "{ $done } of { $total } photos checked",
+  "context": "Mac Photo Library source in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "done",
+      "type": "string"
+    },
+    {
+      "name": "total",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "7e4bcb798ed93bca5f4b2729718a19e085a3245049850bf818377db7bdfea83e",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -98,5 +98,7 @@
 	</array>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>the solstone app reads your notes from Apple Notes on this mac when you import them, and all of it goes into your journal.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>the solstone app reads the details of the photos in your library and takes in small copies of only the photos your journal picks, adding them to your journal. nothing in your library is changed, and hidden photos are never read.</string>
 </dict>
 </plist>

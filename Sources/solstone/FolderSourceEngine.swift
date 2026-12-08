@@ -395,6 +395,9 @@ actor FolderSourceEngine {
             return reader.isThirdPartyStoragePath(rawPath) ? .refusedStorageProvider : .refusedLocal
         }
         let canonical = FolderSourceClassify.canonicalPath(rawPath)
+        if reader.isPackageDirectory(canonical) {
+            return .refusedLocal
+        }
         let name = FolderSourceClassify.usableFolderName(URL(fileURLWithPath: canonical).lastPathComponent)
         let existing = ledger.folders.map { (id: $0.id, path: $0.path, name: $0.name) }
 
@@ -464,6 +467,9 @@ actor FolderSourceEngine {
         let oldBookmark = ledger.folders[idx].bookmark
         let oldProvider = reader.cloudProvider(for: oldPath)
         let canonical = FolderSourceClassify.canonicalPath(newPath)
+        if reader.isPackageDirectory(canonical) {
+            return false
+        }
         let newProvider = reader.cloudProvider(for: canonical)
         let name = FolderSourceClassify.usableFolderName(URL(fileURLWithPath: canonical).lastPathComponent)
 

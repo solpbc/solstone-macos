@@ -1,0 +1,16 @@
+{
+  "description": "the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos.",
+  "context": "Mac Photo Library source in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "e2bc8e95cb81e181442cb371557458b30969f6fe93e93e960cc300214918268a",
+  "risk": "routine",
+  "auto_merge": true
+}

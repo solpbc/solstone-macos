@@ -1,0 +1,16 @@
+{
+  "description": "photos",
+  "context": "Mac Photo Library source in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "84def6dfe44253e83d20a9d65236dd39317d78be94530ee00dc07af408799de2",
+  "risk": "routine",
+  "auto_merge": true
+}

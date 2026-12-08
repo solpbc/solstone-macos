@@ -1,0 +1,16 @@
+{
+  "description": "the solstone app can't read your photos. switch on solstone in System Settings to turn this on.",
+  "context": "Mac Photo Library source in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "003be4f54b2ae8cbf6a74b043010c1f3e74c55c6aa9d73a701d8160bdde3bdd6",
+  "risk": "routine",
+  "auto_merge": true
+}

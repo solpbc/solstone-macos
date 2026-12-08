@@ -1,0 +1,16 @@
+{
+  "description": "photos your journal picks from your Photos library",
+  "context": "Short description for the photos source row in the + add more pane.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "c08fae2fac0483f68d5e5e84495794bd71e5278e1d7bbf72fe19efea6c545729",
+  "risk": "routine",
+  "auto_merge": true
+}

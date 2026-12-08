@@ -513,6 +513,70 @@
           }
         }
       }
+    },
+    "NSPhotoLibraryUsageDescription": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads the details of the photos in your library and takes in small copies of only the photos your journal picks, adding them to your journal. nothing in your library is changed, and hidden photos are never read."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads the details of the photos in your library and takes in small copies of only the photos your journal picks, adding them to your journal. nothing in your library is changed, and hidden photos are never read."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads the details of the photos in your library and takes in small copies of only the photos your journal picks, adding them to your journal. nothing in your library is changed, and hidden photos are never read."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads the details of the photos in your library and takes in small copies of only the photos your journal picks, adding them to your journal. nothing in your library is changed, and hidden photos are never read."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads the details of the photos in your library and takes in small copies of only the photos your journal picks, adding them to your journal. nothing in your library is changed, and hidden photos are never read."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads the details of the photos in your library and takes in small copies of only the photos your journal picks, adding them to your journal. nothing in your library is changed, and hidden photos are never read."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads the details of the photos in your library and takes in small copies of only the photos your journal picks, adding them to your journal. nothing in your library is changed, and hidden photos are never read."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads the details of the photos in your library and takes in small copies of only the photos your journal picks, adding them to your journal. nothing in your library is changed, and hidden photos are never read."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads the details of the photos in your library and takes in small copies of only the photos your journal picks, adding them to your journal. nothing in your library is changed, and hidden photos are never read."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app reads the details of the photos in your library and takes in small copies of only the photos your journal picks, adding them to your journal. nothing in your library is changed, and hidden photos are never read."
+          }
+        }
+      }
     }
   }
 }

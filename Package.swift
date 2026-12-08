@@ -107,7 +107,8 @@ let package = Package(
                 .target(name: "ObjCHelpers"),
                 .target(name: "Sparkle"),
                 .product(name: "Crypto", package: "swift-crypto"),
-                .product(name: "SolstonePhotosCore", package: "solstone-photos-swift")
+                .product(name: "SolstonePhotosCore", package: "solstone-photos-swift"),
+                .product(name: "SolstonePhotoKit", package: "solstone-photos-swift")
             ],
             path: "Sources/solstone",
             exclude: [

@@ -1,0 +1,16 @@
+{
+  "description": "while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed.",
+  "context": "Mac Photo Library source in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "a08af5a16a42deec0ca5d31d55830bea63f43afae3ab0f7b90a834a9f4a5026b",
+  "risk": "routine",
+  "auto_merge": true
+}

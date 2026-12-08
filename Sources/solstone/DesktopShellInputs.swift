@@ -101,6 +101,9 @@ extension AppState {
         if let screenshotSource {
             i.screenshot = screenshotSource.snapshot
         }
+        if let photosSource {
+            i.photos = photosSource.snapshot
+        }
         if let folderSource {
             i.folders = folderSource.snapshot
         }
@@ -237,6 +240,9 @@ extension AppState {
         case .screenshots:
             guard !on, let screenshotSource else { return }
             Task { await screenshotSource.turnOff() }
+        case .photos:
+            guard let photosSource else { return }
+            Task { await photosSource.setTile(on: on) }
         case .folders:
             break
         }
@@ -264,11 +270,12 @@ extension AppState {
         let resume = activityResumable || capture.isUserPaused || ownerPauseHeldIdle
 #endif
         let shots = screenshotSource?.snapshot
+        let photos = photosSource?.snapshot
         let folders = folderSource?.snapshot
         return withScreenshotsPause(
             (pause, resume),
-            screenshotsRunning: shots?.state == .on || folders?.hasRunning == true,
-            screenshotsPaused: shots?.state == .paused || folders?.hasPausedForMac == true,
+            screenshotsRunning: shots?.state == .on || photos?.runningForMacPause == true || folders?.hasRunning == true,
+            screenshotsPaused: shots?.state == .paused || photos?.pausedForMac == true || folders?.hasPausedForMac == true,
             computerPaused: pauseManager.isPaused
         )
     }

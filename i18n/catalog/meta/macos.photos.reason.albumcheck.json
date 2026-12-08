@@ -1,0 +1,16 @@
+{
+  "description": "your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update.",
+  "context": "Mac Photo Library source in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "7e9640f7f2d2293f919a9fec0b675f076cc3383ece66725ed162d54ab9e24ffc",
+  "risk": "routine",
+  "auto_merge": true
+}

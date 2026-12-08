@@ -1,0 +1,16 @@
+{
+  "description": "photo sync stopped. check for a solstone update.",
+  "context": "Mac Photo Library source in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "292e06685e7782223eebff388a22eb70c0c411731adb8bbeca86fc3614713913",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays.",
+  "context": "Mac Photo Library source in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "7a6bb2a41996e4e32632a4b144609b8a0ecf43deb2559cb989679bd0c32833e5",
+  "risk": "routine",
+  "auto_merge": true
+}

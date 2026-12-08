@@ -100,6 +100,7 @@ struct SharedSourcesTests {
         deck.obsidianState = .on
         deck.obsidianVaultName = "Notes"
         deck.screenshot.state = .needsAttention
+        deck.photos.state = .on
         func rows(_ confirmed: Bool) -> [SourceDeclaration] {
             deck.declarations(vaultConfirmed: confirmed, browserConfigured: false, permissionsChecked: true)
         }
@@ -115,11 +116,13 @@ struct SharedSourcesTests {
         deck.terminalOn = true
         deck.terminalState = .paused
         deck.screenshot.configuredForDeclaration = true
+        deck.photos.configuredForDeclaration = true
         let all = deck.declarations(vaultConfirmed: true, browserConfigured: true, permissionsChecked: true)
         let nonFolderSources = Set(DeckSource.allCases.filter { $0 != .folders }.map(\.rawValue))
         #expect(Set(all.map(\.source)) == nonFolderSources)
         #expect(all.first { $0.source == "terminal" }?.state == "paused")
         #expect(all.first { $0.source == "screenshots" }?.state == "needs_attention")
+        #expect(all.first { $0.source == "photos" }?.state == "on")
     }
 
     @Test func latestArrayWinsAndReadsAreEventDriven() async throws {

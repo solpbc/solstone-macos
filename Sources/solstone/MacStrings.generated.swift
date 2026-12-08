@@ -6437,4 +6437,234 @@ nonisolated enum MacStrings {
     static func macos_webtile_offline() -> String {
         render("m6d61636f732e77656274696c652e6f66666c696e65", [])
     }
+
+    @usableFromInline
+    static func macos_addmore_local_photos() -> String {
+        render("m6d61636f732e6164646d6f72652e6c6f63616c2e70686f746f73", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopshellmodel_photos_plural(_ count: Int, _ display: String) -> String {
+        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70686f746f732e706c7572616c", [Int64(count), display, String(count)])
+    }
+
+    @usableFromInline
+    static func macos_photos_action_checknow() -> String {
+        render("m6d61636f732e70686f746f732e616374696f6e2e636865636b6e6f77", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_action_choose() -> String {
+        render("m6d61636f732e70686f746f732e616374696f6e2e63686f6f7365", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_action_openjournal() -> String {
+        render("m6d61636f732e70686f746f732e616374696f6e2e6f70656e6a6f75726e616c", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_action_scan() -> String {
+        render("m6d61636f732e70686f746f732e616374696f6e2e7363616e", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_action_turnon() -> String {
+        render("m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6e", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_fact_keepswhatsin() -> String {
+        render("m6d61636f732e70686f746f732e666163742e6b656570737768617473696e", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_fact_staysifdeleted() -> String {
+        render("m6d61636f732e70686f746f732e666163742e7374617973696664656c65746564", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_hint_scan() -> String {
+        render("m6d61636f732e70686f746f732e68696e742e7363616e", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_hint_turnon() -> String {
+        render("m6d61636f732e70686f746f732e68696e742e7475726e6f6e", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_label() -> String {
+        render("m6d61636f732e70686f746f732e6c6162656c", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_page_alreadygranted() -> String {
+        render("m6d61636f732e70686f746f732e706167652e616c72656164796772616e746564", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_page_checkretrying() -> String {
+        render("m6d61636f732e70686f746f732e706167652e636865636b7265747279696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_page_off() -> String {
+        render("m6d61636f732e70686f746f732e706167652e6f6666", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_page_progress(_ done: String, _ total: String) -> String {
+        render("m6d61636f732e70686f746f732e706167652e70726f6772657373", [done, total])
+    }
+
+    @usableFromInline
+    static func macos_photos_page_scandone() -> String {
+        render("m6d61636f732e70686f746f732e706167652e7363616e646f6e65", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_page_scanning_progress(_ checked: String, _ total: String) -> String {
+        render("m6d61636f732e70686f746f732e706167652e7363616e6e696e672e70726f6772657373", [checked, total])
+    }
+
+    @usableFromInline
+    static func macos_photos_page_scanning_starting() -> String {
+        render("m6d61636f732e70686f746f732e706167652e7363616e6e696e672e7374617274696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_page_steady_all() -> String {
+        render("m6d61636f732e70686f746f732e706167652e7374656164792e616c6c", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_page_steady_widen() -> String {
+        render("m6d61636f732e70686f746f732e706167652e7374656164792e776964656e", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_page_systemlibrary() -> String {
+        render("m6d61636f732e70686f746f732e706167652e73797374656d6c696272617279", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_page_whatittakesin() -> String {
+        render("m6d61636f732e70686f746f732e706167652e77686174697474616b6573696e", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_reason_albumcheck() -> String {
+        render("m6d61636f732e70686f746f732e726561736f6e2e616c62756d636865636b", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_reason_checkfailed() -> String {
+        render("m6d61636f732e70686f746f732e726561736f6e2e636865636b6661696c6564", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_reason_declined() -> String {
+        render("m6d61636f732e70686f746f732e726561736f6e2e6465636c696e6564", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_reason_drive() -> String {
+        render("m6d61636f732e70686f746f732e726561736f6e2e6472697665", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_reason_journaltooold() -> String {
+        render("m6d61636f732e70686f746f732e726561736f6e2e6a6f75726e616c746f6f6f6c64", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_reason_offlater() -> String {
+        render("m6d61636f732e70686f746f732e726561736f6e2e6f66666c61746572", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_reason_restricted() -> String {
+        render("m6d61636f732e70686f746f732e726561736f6e2e72657374726963746564", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_reason_scanfailed() -> String {
+        render("m6d61636f732e70686f746f732e726561736f6e2e7363616e6661696c6564", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_reason_unavailable() -> String {
+        render("m6d61636f732e70686f746f732e726561736f6e2e756e617661696c61626c65", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_reason_unpaired() -> String {
+        render("m6d61636f732e70686f746f732e726561736f6e2e756e706169726564", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_tile_accessoff() -> String {
+        render("m6d61636f732e70686f746f732e74696c652e6163636573736f6666", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_tile_albumcheck() -> String {
+        render("m6d61636f732e70686f746f732e74696c652e616c62756d636865636b", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_tile_checkfailed() -> String {
+        render("m6d61636f732e70686f746f732e74696c652e636865636b6661696c6564", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_tile_checkretrying() -> String {
+        render("m6d61636f732e70686f746f732e74696c652e636865636b7265747279696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_tile_choose() -> String {
+        render("m6d61636f732e70686f746f732e74696c652e63686f6f7365", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_tile_drive() -> String {
+        render("m6d61636f732e70686f746f732e74696c652e6472697665", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_tile_paused() -> String {
+        render("m6d61636f732e70686f746f732e74696c652e706175736564", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_tile_progress(_ done: String, _ total: String) -> String {
+        render("m6d61636f732e70686f746f732e74696c652e70726f6772657373", [done, total])
+    }
+
+    @usableFromInline
+    static func macos_photos_tile_restricted() -> String {
+        render("m6d61636f732e70686f746f732e74696c652e72657374726963746564", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_tile_scanfailed() -> String {
+        render("m6d61636f732e70686f746f732e74696c652e7363616e6661696c6564", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_tile_scanning() -> String {
+        render("m6d61636f732e70686f746f732e74696c652e7363616e6e696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_tile_steady() -> String {
+        render("m6d61636f732e70686f746f732e74696c652e737465616479", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_tile_unavailable() -> String {
+        render("m6d61636f732e70686f746f732e74696c652e756e617661696c61626c65", [])
+    }
 }

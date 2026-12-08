@@ -1,0 +1,16 @@
+{
+  "description": "scan finished. no photos come in until you choose how far back in your journal.",
+  "context": "Mac Photo Library source in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "ba203d27cddcc359ee5cac44d43e1ca63049251b02d286f917db06a388b4998c",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "asks macos for access to your photos.",
+  "context": "Mac Photo Library source in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "ea8a40c52b16b6a4c0afac99a170e36d3391ca0491a74e9eff0d83c87e3acff2",
+  "risk": "routine",
+  "auto_merge": true
+}

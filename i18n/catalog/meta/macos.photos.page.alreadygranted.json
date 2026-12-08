@@ -1,0 +1,16 @@
+{
+  "description": "photo access is already on for the solstone app.",
+  "context": "Mac Photo Library source in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "16f7fb58b6f3b0ee47e97759e2981c93b64b2ba5e190f3333a9706f0482f9789",
+  "risk": "routine",
+  "auto_merge": true
+}

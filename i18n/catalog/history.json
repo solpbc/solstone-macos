@@ -610,6 +610,18 @@
       "selector": null
     },
     {
+      "id": "macos.addmore.local.photos",
+      "resource": "m6d61636f732e6164646d6f72652e6c6f63616c2e70686f746f73",
+      "namespace": "macos.addmore.local",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.addmore.local.screen",
       "resource": "m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e",
       "namespace": "macos.addmore.local",
@@ -10923,6 +10935,38 @@
       "selector": null
     },
     {
+      "id": "macos.desktopshellmodel.photos.plural",
+      "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70686f746f732e706c7572616c",
+      "namespace": "macos.desktopshellmodel.photos",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
       "id": "macos.desktopshellmodel.readytosetup",
       "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7265616479746f7365747570",
       "namespace": "macos.desktopshellmodel",
@@ -14564,6 +14608,18 @@
       "selector": null
     },
     {
+      "id": "macos.info.nsphotolibraryusagedescription",
+      "resource": "m6d61636f732e696e666f2e6e7370686f746f6c69627261727975736167656465736372697074696f6e",
+      "namespace": "macos.info",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.info.nsscreencaptureusagedescription",
       "resource": "m6d61636f732e696e666f2e6e7373637265656e6361707475726575736167656465736372697074696f6e",
       "namespace": "macos.info",
@@ -16009,6 +16065,579 @@
           "value": " "
         }
       ],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.action.checknow",
+      "resource": "m6d61636f732e70686f746f732e616374696f6e2e636865636b6e6f77",
+      "namespace": "macos.photos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.action.choose",
+      "resource": "m6d61636f732e70686f746f732e616374696f6e2e63686f6f7365",
+      "namespace": "macos.photos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.action.openjournal",
+      "resource": "m6d61636f732e70686f746f732e616374696f6e2e6f70656e6a6f75726e616c",
+      "namespace": "macos.photos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.action.scan",
+      "resource": "m6d61636f732e70686f746f732e616374696f6e2e7363616e",
+      "namespace": "macos.photos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.action.turnon",
+      "resource": "m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6e",
+      "namespace": "macos.photos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.fact.keepswhatsin",
+      "resource": "m6d61636f732e70686f746f732e666163742e6b656570737768617473696e",
+      "namespace": "macos.photos.fact",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.fact.staysifdeleted",
+      "resource": "m6d61636f732e70686f746f732e666163742e7374617973696664656c65746564",
+      "namespace": "macos.photos.fact",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.hint.scan",
+      "resource": "m6d61636f732e70686f746f732e68696e742e7363616e",
+      "namespace": "macos.photos.hint",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.hint.turnon",
+      "resource": "m6d61636f732e70686f746f732e68696e742e7475726e6f6e",
+      "namespace": "macos.photos.hint",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.label",
+      "resource": "m6d61636f732e70686f746f732e6c6162656c",
+      "namespace": "macos.photos",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.page.alreadygranted",
+      "resource": "m6d61636f732e70686f746f732e706167652e616c72656164796772616e746564",
+      "namespace": "macos.photos.page",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.page.checkretrying",
+      "resource": "m6d61636f732e70686f746f732e706167652e636865636b7265747279696e67",
+      "namespace": "macos.photos.page",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.page.off",
+      "resource": "m6d61636f732e70686f746f732e706167652e6f6666",
+      "namespace": "macos.photos.page",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.page.progress",
+      "resource": "m6d61636f732e70686f746f732e706167652e70726f6772657373",
+      "namespace": "macos.photos.page",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "done",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "total",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.page.scandone",
+      "resource": "m6d61636f732e70686f746f732e706167652e7363616e646f6e65",
+      "namespace": "macos.photos.page",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.page.scanning.progress",
+      "resource": "m6d61636f732e70686f746f732e706167652e7363616e6e696e672e70726f6772657373",
+      "namespace": "macos.photos.page.scanning",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "checked",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "total",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.page.scanning.starting",
+      "resource": "m6d61636f732e70686f746f732e706167652e7363616e6e696e672e7374617274696e67",
+      "namespace": "macos.photos.page.scanning",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.page.steady.all",
+      "resource": "m6d61636f732e70686f746f732e706167652e7374656164792e616c6c",
+      "namespace": "macos.photos.page.steady",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.page.steady.widen",
+      "resource": "m6d61636f732e70686f746f732e706167652e7374656164792e776964656e",
+      "namespace": "macos.photos.page.steady",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.page.systemlibrary",
+      "resource": "m6d61636f732e70686f746f732e706167652e73797374656d6c696272617279",
+      "namespace": "macos.photos.page",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.page.whatittakesin",
+      "resource": "m6d61636f732e70686f746f732e706167652e77686174697474616b6573696e",
+      "namespace": "macos.photos.page",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.reason.albumcheck",
+      "resource": "m6d61636f732e70686f746f732e726561736f6e2e616c62756d636865636b",
+      "namespace": "macos.photos.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.reason.checkfailed",
+      "resource": "m6d61636f732e70686f746f732e726561736f6e2e636865636b6661696c6564",
+      "namespace": "macos.photos.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.reason.declined",
+      "resource": "m6d61636f732e70686f746f732e726561736f6e2e6465636c696e6564",
+      "namespace": "macos.photos.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.reason.drive",
+      "resource": "m6d61636f732e70686f746f732e726561736f6e2e6472697665",
+      "namespace": "macos.photos.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.reason.journaltooold",
+      "resource": "m6d61636f732e70686f746f732e726561736f6e2e6a6f75726e616c746f6f6f6c64",
+      "namespace": "macos.photos.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.reason.offlater",
+      "resource": "m6d61636f732e70686f746f732e726561736f6e2e6f66666c61746572",
+      "namespace": "macos.photos.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.reason.restricted",
+      "resource": "m6d61636f732e70686f746f732e726561736f6e2e72657374726963746564",
+      "namespace": "macos.photos.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.reason.scanfailed",
+      "resource": "m6d61636f732e70686f746f732e726561736f6e2e7363616e6661696c6564",
+      "namespace": "macos.photos.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.reason.unavailable",
+      "resource": "m6d61636f732e70686f746f732e726561736f6e2e756e617661696c61626c65",
+      "namespace": "macos.photos.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.reason.unpaired",
+      "resource": "m6d61636f732e70686f746f732e726561736f6e2e756e706169726564",
+      "namespace": "macos.photos.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.tile.accessoff",
+      "resource": "m6d61636f732e70686f746f732e74696c652e6163636573736f6666",
+      "namespace": "macos.photos.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.tile.albumcheck",
+      "resource": "m6d61636f732e70686f746f732e74696c652e616c62756d636865636b",
+      "namespace": "macos.photos.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.tile.checkfailed",
+      "resource": "m6d61636f732e70686f746f732e74696c652e636865636b6661696c6564",
+      "namespace": "macos.photos.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.tile.checkretrying",
+      "resource": "m6d61636f732e70686f746f732e74696c652e636865636b7265747279696e67",
+      "namespace": "macos.photos.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.tile.choose",
+      "resource": "m6d61636f732e70686f746f732e74696c652e63686f6f7365",
+      "namespace": "macos.photos.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.tile.drive",
+      "resource": "m6d61636f732e70686f746f732e74696c652e6472697665",
+      "namespace": "macos.photos.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.tile.paused",
+      "resource": "m6d61636f732e70686f746f732e74696c652e706175736564",
+      "namespace": "macos.photos.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.tile.progress",
+      "resource": "m6d61636f732e70686f746f732e74696c652e70726f6772657373",
+      "namespace": "macos.photos.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "done",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "total",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.tile.restricted",
+      "resource": "m6d61636f732e70686f746f732e74696c652e72657374726963746564",
+      "namespace": "macos.photos.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.tile.scanfailed",
+      "resource": "m6d61636f732e70686f746f732e74696c652e7363616e6661696c6564",
+      "namespace": "macos.photos.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.tile.scanning",
+      "resource": "m6d61636f732e70686f746f732e74696c652e7363616e6e696e67",
+      "namespace": "macos.photos.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.tile.steady",
+      "resource": "m6d61636f732e70686f746f732e74696c652e737465616479",
+      "namespace": "macos.photos.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.photos.tile.unavailable",
+      "resource": "m6d61636f732e70686f746f732e74696c652e756e617661696c61626c65",
+      "namespace": "macos.photos.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
       "selector": null
     },
     {

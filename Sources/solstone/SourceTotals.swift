@@ -97,6 +97,10 @@ final class SourceTotals: @unchecked Sendable {
         var foldersLast: String? = nil
         var foldersIDs: Set<String> = []
         var foldersStarted: String = ""
+        var photosTotal: Int = 0
+        var photosLast: String? = nil
+        var photosIDs: Set<String> = []
+        var photosStarted: String = ""
     }
 
     enum ObsidianEvent: Equatable, Sendable {
@@ -306,6 +310,17 @@ final class SourceTotals: @unchecked Sendable {
         }
     }
 
+    /// One photo library copy sent from this Mac, counted once by its asset identity across retries.
+    func applyPhoto(assetID: String, at: Date? = nil) -> SourceTotalsOutcome {
+        mutate { model in
+            if model.photos.ids.contains(assetID) { return false }
+            model.photos.ids.insert(assetID)
+            model.photos.total += 1
+            model.photos.last = Self.iso(at ?? clock.now)
+            return true
+        }
+    }
+
     static func localDay(_ date: Date, zone: TimeZone) -> String {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = zone
@@ -476,6 +491,7 @@ final class SourceTotals: @unchecked Sendable {
         var screenshots: ShotSource
         var imports: ImportTotalSource
         var folders: ImportTotalSource
+        var photos: ImportTotalSource
 
         static func fresh(day: String) -> Model {
             Model(
@@ -486,7 +502,8 @@ final class SourceTotals: @unchecked Sendable {
                 obsidian: NoteSource(total: 0, started: day, last: nil, notes: [], baseline: false),
                 screenshots: ShotSource(total: 0, started: day, last: nil, hashes: []),
                 imports: ImportTotalSource(total: 0, started: day, last: nil, ids: []),
-                folders: ImportTotalSource(total: 0, started: day, last: nil, ids: [])
+                folders: ImportTotalSource(total: 0, started: day, last: nil, ids: []),
+                photos: ImportTotalSource(total: 0, started: day, last: nil, ids: [])
             )
         }
 
@@ -526,7 +543,11 @@ final class SourceTotals: @unchecked Sendable {
                 foldersTotal: folders.total,
                 foldersLast: folders.last,
                 foldersIDs: folders.ids,
-                foldersStarted: folders.started
+                foldersStarted: folders.started,
+                photosTotal: photos.total,
+                photosLast: photos.last,
+                photosIDs: photos.ids,
+                photosStarted: photos.started
             )
         }
     }
@@ -556,6 +577,7 @@ final class SourceTotals: @unchecked Sendable {
             "screenshots": shotJSON(model.screenshots),
             "imports": importJSON(model.imports),
             "folders": importJSON(model.folders),
+            "photos": importJSON(model.photos),
         ]
         return try JSONSerialization.data(withJSONObject: root, options: [.sortedKeys])
     }
@@ -630,7 +652,8 @@ final class SourceTotals: @unchecked Sendable {
         let screenshots = shots(root["screenshots"]) ?? ShotSource(total: 0, started: audio.started, last: nil, hashes: [])
         let imports = importsSource(root["imports"]) ?? ImportTotalSource(total: 0, started: audio.started, last: nil, ids: [])
         let folders = importsSource(root["folders"]) ?? ImportTotalSource(total: 0, started: audio.started, last: nil, ids: [])
-        return Model(audio: audio, screen: screen, terminal: terminal, browsers: browsers, obsidian: obsidian, screenshots: screenshots, imports: imports, folders: folders)
+        let photos = importsSource(root["photos"]) ?? ImportTotalSource(total: 0, started: audio.started, last: nil, ids: [])
+        return Model(audio: audio, screen: screen, terminal: terminal, browsers: browsers, obsidian: obsidian, screenshots: screenshots, imports: imports, folders: folders, photos: photos)
     }
 
     private static func shots(_ value: Any?) -> ShotSource? {

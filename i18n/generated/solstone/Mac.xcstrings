@@ -97917,6 +97917,3170 @@
           }
         }
       }
+    },
+    "m6d61636f732e6164646d6f72652e6c6f63616c2e70686f746f73": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos your journal picks from your Photos library"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos your journal picks from your Photos library"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos your journal picks from your Photos library"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos your journal picks from your Photos library"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos your journal picks from your Photos library"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos your journal picks from your Photos library"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos your journal picks from your Photos library"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos your journal picks from your Photos library"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos your journal picks from your Photos library"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos your journal picks from your Photos library"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e70686f746f732e706c7572616c": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$@ photos"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@quantity@"
+          },
+          "substitutions": {
+            "quantity": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "1 photo"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ photos"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e616374696f6e2e636865636b6e6f77": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "check now"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "check now"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "check now"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "check now"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "check now"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "check now"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "check now"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "check now"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "check now"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "check now"
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e616374696f6e2e63686f6f7365": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose what comes in"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose what comes in"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose what comes in"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose what comes in"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose what comes in"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose what comes in"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose what comes in"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose what comes in"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose what comes in"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose what comes in"
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e616374696f6e2e6f70656e6a6f75726e616c": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open photos in your journal"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open photos in your journal"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open photos in your journal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open photos in your journal"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open photos in your journal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open photos in your journal"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open photos in your journal"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open photos in your journal"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open photos in your journal"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open photos in your journal"
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e616374696f6e2e7363616e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan your library"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan your library"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan your library"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan your library"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan your library"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan your library"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan your library"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan your library"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan your library"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan your library"
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on photos"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on photos"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on photos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on photos"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on photos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on photos"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on photos"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on photos"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on photos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on photos"
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e666163742e6b656570737768617473696e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays when you pause or turn this off."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays when you pause or turn this off."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays when you pause or turn this off."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays when you pause or turn this off."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays when you pause or turn this off."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays when you pause or turn this off."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays when you pause or turn this off."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays when you pause or turn this off."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays when you pause or turn this off."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what's already in your journal stays when you pause or turn this off."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e666163742e7374617973696664656c65746564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a photo already in your journal stays there if you delete it from Photos."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a photo already in your journal stays there if you delete it from Photos."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a photo already in your journal stays there if you delete it from Photos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a photo already in your journal stays there if you delete it from Photos."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a photo already in your journal stays there if you delete it from Photos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a photo already in your journal stays there if you delete it from Photos."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a photo already in your journal stays there if you delete it from Photos."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a photo already in your journal stays there if you delete it from Photos."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a photo already in your journal stays there if you delete it from Photos."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a photo already in your journal stays there if you delete it from Photos."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e68696e742e7363616e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scans your photo library details so you can open your journal and choose what comes in."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scans your photo library details so you can open your journal and choose what comes in."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scans your photo library details so you can open your journal and choose what comes in."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scans your photo library details so you can open your journal and choose what comes in."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scans your photo library details so you can open your journal and choose what comes in."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scans your photo library details so you can open your journal and choose what comes in."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scans your photo library details so you can open your journal and choose what comes in."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scans your photo library details so you can open your journal and choose what comes in."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scans your photo library details so you can open your journal and choose what comes in."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scans your photo library details so you can open your journal and choose what comes in."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e68696e742e7475726e6f6e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "asks macos for access to your photos."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "asks macos for access to your photos."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "asks macos for access to your photos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "asks macos for access to your photos."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "asks macos for access to your photos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "asks macos for access to your photos."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "asks macos for access to your photos."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "asks macos for access to your photos."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "asks macos for access to your photos."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "asks macos for access to your photos."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e6c6162656c": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos"
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e706167652e616c72656164796772616e746564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is already on for the solstone app."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is already on for the solstone app."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is already on for the solstone app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is already on for the solstone app."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is already on for the solstone app."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is already on for the solstone app."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is already on for the solstone app."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is already on for the solstone app."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is already on for the solstone app."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is already on for the solstone app."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e706167652e636865636b7265747279696e67": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't check for new photos. it will try again on the next check."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't check for new photos. it will try again on the next check."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't check for new photos. it will try again on the next check."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't check for new photos. it will try again on the next check."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't check for new photos. it will try again on the next check."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't check for new photos. it will try again on the next check."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't check for new photos. it will try again on the next check."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't check for new photos. it will try again on the next check."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't check for new photos. it will try again on the next check."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't check for new photos. it will try again on the next check."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e706167652e6f6666": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos is off. what's already in your journal stays."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos is off. what's already in your journal stays."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos is off. what's already in your journal stays."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos is off. what's already in your journal stays."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos is off. what's already in your journal stays."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos is off. what's already in your journal stays."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos is off. what's already in your journal stays."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos is off. what's already in your journal stays."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos is off. what's already in your journal stays."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos is off. what's already in your journal stays."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e706167652e70726f6772657373": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ photos checked"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ of %2$@ photos checked"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ photos checked"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ photos checked"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ photos checked"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ photos checked"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ photos checked"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ photos checked"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ photos checked"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ photos checked"
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e706167652e7363616e646f6e65": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan finished. no photos come in until you choose how far back in your journal."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan finished. no photos come in until you choose how far back in your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan finished. no photos come in until you choose how far back in your journal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan finished. no photos come in until you choose how far back in your journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan finished. no photos come in until you choose how far back in your journal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan finished. no photos come in until you choose how far back in your journal."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan finished. no photos come in until you choose how far back in your journal."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan finished. no photos come in until you choose how far back in your journal."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan finished. no photos come in until you choose how far back in your journal."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scan finished. no photos come in until you choose how far back in your journal."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e706167652e7363616e6e696e672e70726f6772657373": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning ⁨%1$@⁩ of ⁨%2$@⁩ items… details only, no photos brought in yet."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning %1$@ of %2$@ items… details only, no photos brought in yet."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning ⁨%1$@⁩ of ⁨%2$@⁩ items… details only, no photos brought in yet."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning ⁨%1$@⁩ of ⁨%2$@⁩ items… details only, no photos brought in yet."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning ⁨%1$@⁩ of ⁨%2$@⁩ items… details only, no photos brought in yet."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning ⁨%1$@⁩ of ⁨%2$@⁩ items… details only, no photos brought in yet."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning ⁨%1$@⁩ of ⁨%2$@⁩ items… details only, no photos brought in yet."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning ⁨%1$@⁩ of ⁨%2$@⁩ items… details only, no photos brought in yet."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning ⁨%1$@⁩ of ⁨%2$@⁩ items… details only, no photos brought in yet."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning ⁨%1$@⁩ of ⁨%2$@⁩ items… details only, no photos brought in yet."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e706167652e7363616e6e696e672e7374617274696e67": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning your library… details only, no photos brought in yet."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning your library… details only, no photos brought in yet."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning your library… details only, no photos brought in yet."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning your library… details only, no photos brought in yet."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning your library… details only, no photos brought in yet."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning your library… details only, no photos brought in yet."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning your library… details only, no photos brought in yet."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning your library… details only, no photos brought in yet."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning your library… details only, no photos brought in yet."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning your library… details only, no photos brought in yet."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e706167652e7374656164792e616c6c": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up to date. see left-out counts, pause, or turn off in your journal."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up to date. see left-out counts, pause, or turn off in your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up to date. see left-out counts, pause, or turn off in your journal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up to date. see left-out counts, pause, or turn off in your journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up to date. see left-out counts, pause, or turn off in your journal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up to date. see left-out counts, pause, or turn off in your journal."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up to date. see left-out counts, pause, or turn off in your journal."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up to date. see left-out counts, pause, or turn off in your journal."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up to date. see left-out counts, pause, or turn off in your journal."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up to date. see left-out counts, pause, or turn off in your journal."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e706167652e7374656164792e776964656e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up to date. widen range, see left-out counts, pause, or turn off in your journal."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up to date. widen range, see left-out counts, pause, or turn off in your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up to date. widen range, see left-out counts, pause, or turn off in your journal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up to date. widen range, see left-out counts, pause, or turn off in your journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up to date. widen range, see left-out counts, pause, or turn off in your journal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up to date. widen range, see left-out counts, pause, or turn off in your journal."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up to date. widen range, see left-out counts, pause, or turn off in your journal."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up to date. widen range, see left-out counts, pause, or turn off in your journal."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up to date. widen range, see left-out counts, pause, or turn off in your journal."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up to date. widen range, see left-out counts, pause, or turn off in your journal."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e706167652e73797374656d6c696272617279": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "if you keep more than one photo library, only your System Photo Library comes in."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "if you keep more than one photo library, only your System Photo Library comes in."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "if you keep more than one photo library, only your System Photo Library comes in."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "if you keep more than one photo library, only your System Photo Library comes in."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "if you keep more than one photo library, only your System Photo Library comes in."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "if you keep more than one photo library, only your System Photo Library comes in."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "if you keep more than one photo library, only your System Photo Library comes in."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "if you keep more than one photo library, only your System Photo Library comes in."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "if you keep more than one photo library, only your System Photo Library comes in."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "if you keep more than one photo library, only your System Photo Library comes in."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e706167652e77686174697474616b6573696e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e726561736f6e2e616c62756d636865636b": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e726561736f6e2e636865636b6661696c6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e726561736f6e2e6465636c696e6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app can't read your photos. switch on solstone in System Settings to turn this on."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app can't read your photos. switch on solstone in System Settings to turn this on."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app can't read your photos. switch on solstone in System Settings to turn this on."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app can't read your photos. switch on solstone in System Settings to turn this on."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app can't read your photos. switch on solstone in System Settings to turn this on."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app can't read your photos. switch on solstone in System Settings to turn this on."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app can't read your photos. switch on solstone in System Settings to turn this on."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app can't read your photos. switch on solstone in System Settings to turn this on."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app can't read your photos. switch on solstone in System Settings to turn this on."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app can't read your photos. switch on solstone in System Settings to turn this on."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e726561736f6e2e6472697665": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your photo library is on a drive that isn't connected. photos come in from this mac again once it's back."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your photo library is on a drive that isn't connected. photos come in from this mac again once it's back."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your photo library is on a drive that isn't connected. photos come in from this mac again once it's back."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your photo library is on a drive that isn't connected. photos come in from this mac again once it's back."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your photo library is on a drive that isn't connected. photos come in from this mac again once it's back."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your photo library is on a drive that isn't connected. photos come in from this mac again once it's back."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your photo library is on a drive that isn't connected. photos come in from this mac again once it's back."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your photo library is on a drive that isn't connected. photos come in from this mac again once it's back."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your photo library is on a drive that isn't connected. photos come in from this mac again once it's back."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your photo library is on a drive that isn't connected. photos come in from this mac again once it's back."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e726561736f6e2e6a6f75726e616c746f6f6f6c64": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for a journal update."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for a journal update."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for a journal update."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for a journal update."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for a journal update."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for a journal update."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for a journal update."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for a journal update."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for a journal update."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for a journal update."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e726561736f6e2e6f66666c61746572": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e726561736f6e2e72657374726963746564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos are turned off for the solstone app by a restriction on this mac."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos are turned off for the solstone app by a restriction on this mac."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos are turned off for the solstone app by a restriction on this mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos are turned off for the solstone app by a restriction on this mac."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos are turned off for the solstone app by a restriction on this mac."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos are turned off for the solstone app by a restriction on this mac."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos are turned off for the solstone app by a restriction on this mac."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos are turned off for the solstone app by a restriction on this mac."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos are turned off for the solstone app by a restriction on this mac."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photos are turned off for the solstone app by a restriction on this mac."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e726561736f6e2e7363616e6661696c6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't finish scanning your library. it will try again on the next check."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't finish scanning your library. it will try again on the next check."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't finish scanning your library. it will try again on the next check."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't finish scanning your library. it will try again on the next check."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't finish scanning your library. it will try again on the next check."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't finish scanning your library. it will try again on the next check."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't finish scanning your library. it will try again on the next check."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't finish scanning your library. it will try again on the next check."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't finish scanning your library. it will try again on the next check."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app couldn't finish scanning your library. it will try again on the next check."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e726561736f6e2e756e617661696c61626c65": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e726561736f6e2e756e706169726564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal first to scan your library and choose which photos come in."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal first to scan your library and choose which photos come in."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal first to scan your library and choose which photos come in."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal first to scan your library and choose which photos come in."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal first to scan your library and choose which photos come in."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal first to scan your library and choose which photos come in."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal first to scan your library and choose which photos come in."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal first to scan your library and choose which photos come in."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal first to scan your library and choose which photos come in."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal first to scan your library and choose which photos come in."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e74696c652e6163636573736f6666": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is off."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is off."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is off."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is off."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is off."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is off."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is off."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is off."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is off."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is off."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e74696c652e616c62756d636865636b": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo sync stopped. check for a solstone update."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo sync stopped. check for a solstone update."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo sync stopped. check for a solstone update."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo sync stopped. check for a solstone update."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo sync stopped. check for a solstone update."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo sync stopped. check for a solstone update."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo sync stopped. check for a solstone update."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo sync stopped. check for a solstone update."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo sync stopped. check for a solstone update."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo sync stopped. check for a solstone update."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e74696c652e636865636b6661696c6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check for new photos. open to try again."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check for new photos. open to try again."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check for new photos. open to try again."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check for new photos. open to try again."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check for new photos. open to try again."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check for new photos. open to try again."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check for new photos. open to try again."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check for new photos. open to try again."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check for new photos. open to try again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check for new photos. open to try again."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e74696c652e636865636b7265747279696e67": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check for new photos. will try again."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check for new photos. will try again."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check for new photos. will try again."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check for new photos. will try again."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check for new photos. will try again."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check for new photos. will try again."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check for new photos. will try again."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check for new photos. will try again."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check for new photos. will try again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't check for new photos. will try again."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e74696c652e63686f6f7365": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanned. open your journal to choose what comes in."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanned. open your journal to choose what comes in."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanned. open your journal to choose what comes in."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanned. open your journal to choose what comes in."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanned. open your journal to choose what comes in."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanned. open your journal to choose what comes in."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanned. open your journal to choose what comes in."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanned. open your journal to choose what comes in."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanned. open your journal to choose what comes in."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanned. open your journal to choose what comes in."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e74696c652e6472697665": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for the drive with your photo library."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for the drive with your photo library."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for the drive with your photo library."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for the drive with your photo library."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for the drive with your photo library."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for the drive with your photo library."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for the drive with your photo library."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for the drive with your photo library."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for the drive with your photo library."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for the drive with your photo library."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e74696c652e706175736564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paused. no photos are coming in."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paused. no photos are coming in."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paused. no photos are coming in."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paused. no photos are coming in."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paused. no photos are coming in."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paused. no photos are coming in."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paused. no photos are coming in."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paused. no photos are coming in."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paused. no photos are coming in."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paused. no photos are coming in."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e74696c652e70726f6772657373": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ checked"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ of %2$@ checked"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ checked"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ checked"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ checked"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ checked"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ checked"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ checked"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ checked"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ of ⁨%2$@⁩ checked"
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e74696c652e72657374726963746564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is restricted."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is restricted."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is restricted."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is restricted."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is restricted."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is restricted."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is restricted."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is restricted."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is restricted."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo access is restricted."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e74696c652e7363616e6661696c6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't finish scanning your library."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't finish scanning your library."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't finish scanning your library."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't finish scanning your library."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't finish scanning your library."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't finish scanning your library."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't finish scanning your library."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't finish scanning your library."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't finish scanning your library."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't finish scanning your library."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e74696c652e7363616e6e696e67": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning your library…"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning your library…"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning your library…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning your library…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning your library…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning your library…"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning your library…"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning your library…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning your library…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scanning your library…"
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e74696c652e737465616479": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "from Photos"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "from Photos"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "from Photos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "from Photos"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "from Photos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "from Photos"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "from Photos"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "from Photos"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "from Photos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "from Photos"
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e74696c652e756e617661696c61626c65": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "can't open your photo library."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "can't open your photo library."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "can't open your photo library."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "can't open your photo library."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "can't open your photo library."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "can't open your photo library."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "can't open your photo library."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "can't open your photo library."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "can't open your photo library."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "can't open your photo library."
+          }
+        }
+      }
     }
   }
 }

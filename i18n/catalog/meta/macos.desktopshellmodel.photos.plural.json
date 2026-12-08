@@ -1,0 +1,31 @@
+{
+  "description": "1 photo",
+  "context": "Lifetime total of photos sent from this Mac on the photos source page and status row.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped",
+      "min": 0
+    },
+    {
+      "name": "display",
+      "type": "string"
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 1000,
+  "source_revision": "80aa9f2ce9fe5969ea4b13206e33bdfd6f0f512f91befebe518b509cceb3db57",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

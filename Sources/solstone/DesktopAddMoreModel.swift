@@ -19,7 +19,7 @@ struct AddMoreLocalRow: Equatable, Sendable, Identifiable {
         switch tile.source {
         case .audio, .screen, .terminal, .browsers:
             return tile.switchOn != nil && tile.state != .readyToSetUp
-        case .obsidian, .screenshots, .folders:
+        case .obsidian, .screenshots, .photos, .folders:
             return false
         }
     }
@@ -81,6 +81,7 @@ enum AddMoreCopy {
         case .browsers: return MacStrings.macos_addmore_local_browsers()
         case .obsidian: return MacStrings.macos_addmore_local_obsidian()
         case .screenshots: return MacStrings.macos_addmore_local_screenshots()
+        case .photos: return MacStrings.macos_addmore_local_photos()
         case .folders: return MacStrings.macos_addmore_local_folders()
         }
     }
@@ -93,6 +94,7 @@ enum AddMoreCopy {
         case .browsers: return ["chrome", "safari", "firefox", "edge", "arc", "brave", "web", "pages"]
         case .obsidian: return ["vault", "markdown", "notes", "md", "wiki"]
         case .screenshots: return ["screen grabs", "images", "pictures", "snapshots"]
+        case .photos: return ["photo library", "mac photos", "photos app", "pictures", "images", "icloud photos", "camera"]
         case .folders: return ["files", "directory", "local folders", "documents"]
         }
     }

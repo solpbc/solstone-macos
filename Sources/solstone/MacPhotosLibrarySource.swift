@@ -1,0 +1,1065 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (c) 2026 sol pbc
+
+import AppKit
+import Foundation
+import Observation
+import os
+import SolstonePhotoKit
+import SolstonePhotosCore
+
+/// HTTP transport for Mac Photo Library over the app's single shared `UploadClient`
+/// (`AppState.folderSourceClient`, `uploadConnectionsPerHost = 2` — never a second `URLSession`).
+/// Gates capability strictly on `photos_library_mac` so an older single-library journal is never
+/// sent `scan/start`.
+final class MacPhotosLibraryTransport: PhotosLibraryTransport, Sendable {
+    private let journal: UploadClient
+    private let serverURL: @Sendable () async -> String?
+    private let admitSend: @Sendable () async -> Bool
+
+    init(
+        journal: UploadClient,
+        serverURL: @escaping @Sendable () async -> String?,
+        admitSend: @escaping @Sendable () async -> Bool
+    ) {
+        self.journal = journal
+        self.serverURL = serverURL
+        self.admitSend = admitSend
+    }
+
+    func capabilities() async -> [String]? {
+        guard let base = await serverURL() else { return nil }
+        return try? await journal.journalCapabilities(serverURL: base)
+    }
+
+    func checkCapability() async -> Bool? {
+        guard let caps = await capabilities() else { return nil }
+        return caps.contains(PhotosLibraryWire.macCapability)
+    }
+
+    func postScanStart(_ payload: PhotosScanStartPayload) async throws {
+        try await postJSON(path: "/app/devices/photos-library/scan/start", payload: payload)
+    }
+
+    func postScanBatch(_ payload: PhotosScanBatchPayload) async throws {
+        try await postJSON(path: "/app/devices/photos-library/scan/batch", payload: payload)
+    }
+
+    func postScanFinish(_ payload: PhotosScanFinishPayload) async throws {
+        try await postJSON(path: "/app/devices/photos-library/scan/finish", payload: payload)
+    }
+
+    func postScanChanges(_ payload: PhotosScanChangesPayload) async throws {
+        let body = try JSONEncoder().encode(payload)
+        let limit = PhotosLibraryWire.maxDeltaBytesForChanges
+        if body.count > limit {
+            throw PhotosLibraryTransportError.payloadTooLarge(bytes: body.count, limit: limit)
+        }
+        try await postEncodedJSON(path: "/app/devices/photos-library/scan/changes", body: body)
+    }
+
+    func postStatus(_ payload: PhotosDeviceStatusPayload) async throws {
+        try await postJSON(path: "/app/devices/photos-library/status", payload: payload)
+    }
+
+    func fetchWanted(limit: Int) async throws -> PhotosWantedResponse {
+        guard await admitSend() else {
+            throw PhotosLibraryTransportError.sendNotAdmitted
+        }
+        guard let base = await serverURL() else {
+            throw PhotosLibraryTransportError.unpaired
+        }
+        let capped = max(1, min(limit, 100))
+        let reply = try await journal.folderRawGet(
+            serverURL: base,
+            path: "/app/devices/photos-library/wanted?limit=\(capped)"
+        )
+        guard (200..<300).contains(reply.statusCode) else {
+            throw PhotosLibraryTransportError.classifyHTTPFailure(statusCode: reply.statusCode, data: reply.data)
+        }
+        guard let decoded = try? JSONDecoder().decode(PhotosWantedResponse.self, from: reply.data) else {
+            throw PhotosLibraryTransportError.decodeFailed
+        }
+        return decoded
+    }
+
+    func postCopy(_ payload: PhotosCopyUploadPayload) async throws -> PhotosCopyReceipt {
+        let data = try await postJSON(path: "/app/devices/photos-library/copy", payload: payload)
+        return try PhotosCopyReceipt.decode(data, submittedStatus: payload.status)
+    }
+
+    func fetchDashboardState() async -> PhotosJournalDashboardSummary? {
+        guard case .ok(let summary) = await fetchDashboardStateResult() else { return nil }
+        return summary
+    }
+
+    func fetchDashboardStateResult() async -> PhotosDashboardFetchResult {
+        guard await admitSend(),
+              let base = await serverURL()
+        else { return .failed }
+        guard let reply = try? await journal.folderRawGet(
+            serverURL: base,
+            path: "/app/sources/photos/api/state"
+        ) else { return .failed }
+        if reply.statusCode == 404 {
+            return .notFound
+        }
+        guard (200..<300).contains(reply.statusCode),
+              let decoded = try? JSONDecoder().decode(PhotosJournalDashboardSummary.self, from: reply.data)
+        else { return .failed }
+        return .ok(decoded)
+    }
+
+    func postPause() async throws {
+        try await postJSON(path: "/app/sources/photos/api/pause", payload: [String: String]())
+    }
+
+    func postResume() async throws {
+        try await postJSON(path: "/app/sources/photos/api/resume", payload: [String: String]())
+    }
+
+    @discardableResult
+    private func postJSON<T: Encodable>(path: String, payload: T) async throws -> Data {
+        let body = try JSONEncoder().encode(payload)
+        return try await postEncodedJSON(path: path, body: body)
+    }
+
+    @discardableResult
+    private func postEncodedJSON(path: String, body: Data) async throws -> Data {
+        guard await admitSend() else {
+            throw PhotosLibraryTransportError.sendNotAdmitted
+        }
+        guard let base = await serverURL() else {
+            throw PhotosLibraryTransportError.unpaired
+        }
+        let reply = try await journal.folderRawPostJSON(serverURL: base, path: path, body: body)
+        guard (200..<300).contains(reply.statusCode) else {
+            throw PhotosLibraryTransportError.classifyHTTPFailure(statusCode: reply.statusCode, data: reply.data)
+        }
+        return reply.data
+    }
+}
+
+/// Wraps a `PhotosLibraryMediaAccess` (production `PhotoKitLibrary` or test fake) to enforce the
+/// macOS System Photo Library switch (`PHPhotosError` 3143) safety guard:
+/// - Persists `switch-guard.flag` across relaunches until a fresh full scan succeeds.
+/// - While active, remaps `.missingOnDevice` -> `.failed` so photos from the previous System Photo
+///   Library are NEVER reported `"gone"` to the journal.
+/// - Forces `.expired(.tokenExpired)` on the next delta check so `PhotosLibraryEngine` runs a clean
+///   full scan replacing this Mac's per-device namespace without sending `removed_ids`.
+final class MacPhotosMediaAdapter: PhotosLibraryMediaAccess, Sendable {
+    private static let armedAtPrefix = "armedAt="
+    private let inner: any PhotosLibraryMediaAccess
+    private let flagURL: URL
+    private let switchGuardArmedAtLock: OSAllocatedUnfairLock<Date?>
+
+    init(inner: any PhotosLibraryMediaAccess, stateDirectory: URL) {
+        self.inner = inner
+        self.flagURL = stateDirectory.appendingPathComponent("switch-guard.flag")
+        let persisted = Self.readPersistedArmedAt(from: flagURL)
+        self.switchGuardArmedAtLock = OSAllocatedUnfairLock(initialState: persisted)
+    }
+
+    var isSwitchGuardActive: Bool {
+        switchGuardArmedAtLock.withLock { $0 != nil }
+    }
+
+    var switchGuardArmedAt: Date? {
+        switchGuardArmedAtLock.withLock { $0 }
+    }
+
+    func armLibrarySwitchGuard(at date: Date = Date()) {
+        switchGuardArmedAtLock.withLock { $0 = date }
+        try? FileManager.default.createDirectory(
+            at: flagURL.deletingLastPathComponent(),
+            withIntermediateDirectories: true
+        )
+        let body = "\(Self.armedAtPrefix)\(date.timeIntervalSince1970)"
+        try? Data(body.utf8).write(to: flagURL, options: .atomic)
+    }
+
+    func clearLibrarySwitchGuard() {
+        switchGuardArmedAtLock.withLock { $0 = nil }
+        try? FileManager.default.removeItem(at: flagURL)
+    }
+
+    private static func readPersistedArmedAt(from url: URL) -> Date? {
+        guard FileManager.default.fileExists(atPath: url.path) else { return nil }
+        if let raw = try? String(contentsOf: url, encoding: .utf8) {
+            let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+            if trimmed.hasPrefix(armedAtPrefix),
+               let secs = Double(trimmed.dropFirst(armedAtPrefix.count)),
+               secs.isFinite {
+                return Date(timeIntervalSince1970: secs)
+            }
+        }
+        if let vals = try? url.resourceValues(forKeys: [.contentModificationDateKey]),
+           let mtime = vals.contentModificationDate {
+            return mtime
+        }
+        return Date()
+    }
+
+    func photosAccess() -> PhotosAccessState { inner.photosAccess() }
+    func requestPhotosAccess() async -> PhotosAccessState { await inner.requestPhotosAccess() }
+    func setPhotosLibraryObserving(_ on: Bool) { inner.setPhotosLibraryObserving(on) }
+    func addPhotosLibraryOnChange(_ listener: @escaping @Sendable () -> Void) { inner.addPhotosLibraryOnChange(listener) }
+    func libraryAvailability() -> PhotosLibraryAvailabilityState { inner.libraryAvailability() }
+    func addPhotosLibraryAvailabilityOnChange(_ listener: @escaping @Sendable (PhotosLibraryAvailabilityState) -> Void) {
+        inner.addPhotosLibraryAvailabilityOnChange(listener)
+    }
+
+    func fetchSmartAlbumCatalog() async throws -> [PhotosSmartAlbumEntry] {
+        try await inner.fetchSmartAlbumCatalog()
+    }
+
+    func scanAllVisibleMetadata(
+        batchSize: Int,
+        onBatch: @escaping @Sendable (Int, [PhotosScanAssetRow], Int) async throws -> Void
+    ) async throws -> PhotosFullScanSummary {
+        try await inner.scanAllVisibleMetadata(batchSize: batchSize, onBatch: onBatch)
+    }
+
+    func fetchMetadataChanges(since token: Data?) async -> PhotosMetadataChanges {
+        if isSwitchGuardActive {
+            return .expired(reason: "library_switched")
+        }
+        return await inner.fetchMetadataChanges(since: token)
+    }
+
+    func currentPhotosChangeToken() async -> Data? {
+        await inner.currentPhotosChangeToken()
+    }
+
+    func exportPhotoCopy(
+        localIdentifier: String,
+        cloudID: String?,
+        maxEdge: Int,
+        allowNetwork: Bool
+    ) async -> PhotosCopyExportResult {
+        let result = await inner.exportPhotoCopy(
+            localIdentifier: localIdentifier,
+            cloudID: cloudID,
+            maxEdge: maxEdge,
+            allowNetwork: allowNetwork
+        )
+        if result == .missingOnDevice && isSwitchGuardActive {
+            // Never report old-library photos "gone" across a System Photo Library switch (3143).
+            return .failed
+        }
+        return result
+    }
+
+    func originalUnmodifiedBytesSHA256(localIdentifier: String, cloudID: String?) async -> String? {
+        await inner.originalUnmodifiedBytesSHA256(localIdentifier: localIdentifier, cloudID: cloudID)
+    }
+}
+
+/// Durable on-disk Protocol v3 outbox for Mac Photo Library preview JPEGs.
+/// Shares `AppState.folderSourceClient` (`uploadConnectionsPerHost = 2`), preserves staged copies
+/// across app restarts/upgrades, and emits advisory `sender_original_sha256` when already local.
+actor MacPhotosOutbox: PhotosOutbox {
+    struct QueuedEntry: Codable, Equatable, Sendable {
+        let itemID: UUID
+        let assetID: String
+        let cloudID: String?
+        let capturedAt: String?
+        let senderOriginalSHA256: String?
+        let queuedAt: Date
+        var attempts: Int
+        var nextAttemptAt: Date
+        var refusalPaced: Bool
+    }
+
+    private let directory: URL
+    private let journal: UploadClient
+    private let serverURL: @Sendable () async -> String?
+    private let admitSend: @Sendable () async -> Bool
+    private let capabilityCheck: @Sendable () async -> [String]?
+    private let now: @Sendable () -> Date
+    private let onOutcome: @MainActor @Sendable (String, PhotosOutboxDeliveryOutcome) -> Void
+    private let onAttention: @MainActor @Sendable () -> Void
+
+    private var entries: [UUID: QueuedEntry] = [:]
+    private var loaded = false
+    private var cachedCapability: PhotosIngestCapability = .unknown
+    private var settledCount = 0
+    private var inFlightCount = 0
+    private var draining = false
+    private var pendingDrain = false
+    private var endpointHeld = false
+    private var lastUpdatedAt = Date()
+    private static let retryLadderSeconds: [TimeInterval] = [5, 15, 60, 300]
+    private static let refusalPaceSeconds: TimeInterval = 24 * 60 * 60
+
+    init(
+        directory: URL,
+        journal: UploadClient,
+        serverURL: @escaping @Sendable () async -> String?,
+        admitSend: @escaping @Sendable () async -> Bool,
+        capabilityCheck: @escaping @Sendable () async -> [String]?,
+        now: @escaping @Sendable () -> Date = Date.init,
+        onOutcome: @escaping @MainActor @Sendable (String, PhotosOutboxDeliveryOutcome) -> Void,
+        onAttention: @escaping @MainActor @Sendable () -> Void
+    ) {
+        self.directory = directory
+        self.journal = journal
+        self.serverURL = serverURL
+        self.admitSend = admitSend
+        self.capabilityCheck = capabilityCheck
+        self.now = now
+        self.onOutcome = onOutcome
+        self.onAttention = onAttention
+    }
+
+    func loadFromDisk() {
+        guard !loaded else { return }
+        loaded = true
+        guard let urls = try? FileManager.default.contentsOfDirectory(
+            at: directory,
+            includingPropertiesForKeys: nil
+        ) else { return }
+        let decoder = JSONDecoder()
+        for url in urls where url.lastPathComponent.hasPrefix("tmp-") {
+            try? FileManager.default.removeItem(at: url)
+        }
+        for url in urls where url.pathExtension == "json" {
+            guard let data = try? Data(contentsOf: url),
+                  let entry = try? decoder.decode(QueuedEntry.self, from: data),
+                  FileManager.default.fileExists(atPath: jpegURL(for: entry.itemID).path)
+            else {
+                try? FileManager.default.removeItem(at: url)
+                continue
+            }
+            entries[entry.itemID] = entry
+        }
+        for url in urls where url.pathExtension == "jpg" {
+            let stem = url.deletingPathExtension().lastPathComponent
+            guard let id = UUID(uuidString: stem), entries[id] != nil else {
+                try? FileManager.default.removeItem(at: url)
+                continue
+            }
+        }
+    }
+
+    func clearAll() {
+        entries.removeAll()
+        cachedCapability = .unknown
+        endpointHeld = false
+        lastUpdatedAt = now()
+        if let urls = try? FileManager.default.contentsOfDirectory(
+            at: directory,
+            includingPropertiesForKeys: nil
+        ) {
+            for url in urls {
+                try? FileManager.default.removeItem(at: url)
+            }
+        }
+    }
+
+    func awaitSpoolLoaded() async -> Bool {
+        loadFromDisk()
+        return true
+    }
+
+    func depth() async -> Int {
+        loadFromDisk()
+        return entries.values.filter { !$0.refusalPaced }.count
+    }
+
+    func holds(assetID: String) async -> Bool {
+        loadFromDisk()
+        return entries[PhotosOutboxWire.itemID(assetID: assetID)] != nil
+    }
+
+    func stage(_ copy: PhotosOutboxCopy) async throws {
+        loadFromDisk()
+        let id = PhotosOutboxWire.itemID(assetID: copy.assetID)
+        if entries[id] != nil { return }
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let current = now()
+        let entry = QueuedEntry(
+            itemID: id,
+            assetID: copy.assetID,
+            cloudID: copy.cloudID,
+            capturedAt: copy.capturedAt,
+            senderOriginalSHA256: copy.senderOriginalSHA256,
+            queuedAt: current,
+            attempts: 0,
+            nextAttemptAt: current,
+            refusalPaced: false
+        )
+        let encoded = try JSONEncoder().encode(entry)
+        try copy.jpeg.write(to: jpegURL(for: id), options: .atomic)
+        try encoded.write(to: metaURL(for: id), options: .atomic)
+        entries[id] = entry
+        lastUpdatedAt = current
+    }
+
+    func ingestCapability() async -> PhotosIngestCapability {
+        if let caps = await capabilityCheck() {
+            let listed = caps.contains(PhotosLibraryWire.macCapability)
+                && caps.contains(PhotosOutboxWire.capability)
+            cachedCapability = listed ? .listed : .notListed
+        }
+        return cachedCapability
+    }
+
+    func kick() async {
+        loadFromDisk()
+        pendingDrain = true
+        guard !draining else { return }
+        draining = true
+        defer { draining = false }
+        while pendingDrain && !Task.isCancelled {
+            pendingDrain = false
+            await drainReady()
+        }
+    }
+
+    func sendProgress() async -> PhotosSendProgress {
+        loadFromDisk()
+        let current = now()
+        let waiting = entries.values.filter { !$0.refusalPaced }.count
+        let soonest = entries.values
+            .filter { !$0.refusalPaced && $0.nextAttemptAt > current }
+            .map { $0.nextAttemptAt.timeIntervalSince(current) }
+            .min()
+        return PhotosSendProgress(
+            settled: settledCount,
+            inFlight: inFlightCount,
+            photosWaiting: waiting,
+            endpointHeld: endpointHeld,
+            retryDueIn: soonest,
+            queueStarting: !loaded
+        )
+    }
+
+    private func drainReady() async {
+        let current = now()
+        let ready = entries.values
+            .filter { $0.nextAttemptAt <= current }
+            .sorted { $0.queuedAt < $1.queuedAt }
+        guard !ready.isEmpty else {
+            endpointHeld = false
+            return
+        }
+        guard await admitSend(), let base = await serverURL() else {
+            endpointHeld = true
+            lastUpdatedAt = now()
+            return
+        }
+        endpointHeld = false
+
+        for entry in ready {
+            guard !Task.isCancelled, entries[entry.itemID] != nil else { continue }
+            guard await admitSend() else {
+                endpointHeld = true
+                return
+            }
+            let fileURL = jpegURL(for: entry.itemID)
+            guard FileManager.default.fileExists(atPath: fileURL.path) else {
+                removeEntry(entry.itemID)
+                continue
+            }
+            let staging = directory.appendingPathComponent("tmp-\(entry.itemID.uuidString)", isDirectory: true)
+            try? FileManager.default.createDirectory(at: staging, withIntermediateDirectories: true)
+            let namedJPEG = staging.appendingPathComponent(PhotosOutboxWire.filename)
+            let bodyURL = staging.appendingPathComponent("body")
+            defer { try? FileManager.default.removeItem(at: staging) }
+            do {
+                if FileManager.default.fileExists(atPath: namedJPEG.path) {
+                    try FileManager.default.removeItem(at: namedJPEG)
+                }
+                try FileManager.default.copyItem(at: fileURL, to: namedJPEG)
+            } catch {
+                continue
+            }
+
+            let created = PhotosOutboxWire.createdAt(capturedAt: entry.capturedAt, now: now())
+            let tz = TimeZone.current
+            let placement = Self.placement(for: created, timeZone: tz)
+            var photoObj: [String: IngestJSONValue] = [
+                "v": .integer(1),
+                "asset_id": .string(entry.assetID),
+            ]
+            if let cloudID = entry.cloudID, !cloudID.isEmpty {
+                photoObj["cloud_id"] = .string(cloudID)
+            }
+            if let sha = entry.senderOriginalSHA256, FolderPhotoWire.isSHA256Hex(sha) {
+                photoObj["sender_original_sha256"] = .string(sha)
+            }
+            let metadata: [String: IngestJSONValue] = [
+                "platform": .string("macos"),
+                "started_at": .string(ISO8601DateFormatter().string(from: created)),
+                "duration_s": .integer(1),
+                "sources": .array([.string(PhotosLibraryWire.sourceKey)]),
+                "tz": .string(tz.identifier),
+                "utc_offset_seconds": .integer(placement.offsetSeconds),
+                "photo": .object(photoObj),
+            ]
+
+            inFlightCount += 1
+            let reply = await journal.uploadFolderFilesRaw(
+                [namedJPEG],
+                serverURL: base,
+                day: placement.day,
+                segment: placement.segment,
+                metadata: metadata,
+                source: PhotosLibraryWire.sourceKey,
+                bodyURL: bodyURL,
+                isCurrent: { [admitSend] in await admitSend() }
+            )
+            inFlightCount = max(0, inFlightCount - 1)
+            let doneAt = now()
+            lastUpdatedAt = doneAt
+
+            guard let reply else {
+                rescheduleTransient(entry.itemID, now: doneAt)
+                endpointHeld = true
+                return
+            }
+
+            if (200..<300).contains(reply.statusCode) {
+                removeEntry(entry.itemID)
+                settledCount += 1
+                await onOutcome(entry.assetID, .delivered)
+            } else if Self.isRemovedInJournal(statusCode: reply.statusCode, data: reply.data) {
+                removeEntry(entry.itemID)
+                settledCount += 1
+                await onOutcome(entry.assetID, .removedInJournal)
+            } else if Self.isTransientStatus(reply.statusCode) {
+                rescheduleTransient(entry.itemID, now: doneAt)
+                if reply.statusCode == 503 || reply.statusCode == 429 {
+                    endpointHeld = true
+                    return
+                }
+            } else {
+                paceRefusal(entry.itemID, now: doneAt)
+                await onAttention()
+            }
+        }
+    }
+
+    private func rescheduleTransient(_ id: UUID, now: Date) {
+        guard var entry = entries[id] else { return }
+        let idx = min(entry.attempts, Self.retryLadderSeconds.count - 1)
+        entry.attempts += 1
+        entry.nextAttemptAt = now.addingTimeInterval(Self.retryLadderSeconds[idx])
+        entries[id] = entry
+        if let data = try? JSONEncoder().encode(entry) {
+            try? data.write(to: metaURL(for: id), options: .atomic)
+        }
+    }
+
+    private func paceRefusal(_ id: UUID, now: Date) {
+        guard var entry = entries[id] else { return }
+        entry.attempts += 1
+        entry.refusalPaced = true
+        entry.nextAttemptAt = now.addingTimeInterval(Self.refusalPaceSeconds)
+        entries[id] = entry
+        if let data = try? JSONEncoder().encode(entry) {
+            try? data.write(to: metaURL(for: id), options: .atomic)
+        }
+    }
+
+    private func removeEntry(_ id: UUID) {
+        entries.removeValue(forKey: id)
+        try? FileManager.default.removeItem(at: metaURL(for: id))
+        try? FileManager.default.removeItem(at: jpegURL(for: id))
+    }
+
+    private func metaURL(for id: UUID) -> URL {
+        directory.appendingPathComponent("\(id.uuidString).json")
+    }
+
+    private func jpegURL(for id: UUID) -> URL {
+        directory.appendingPathComponent("\(id.uuidString).jpg")
+    }
+
+    private static func isTransientStatus(_ code: Int) -> Bool {
+        code == 401 || code == 403 || code == 408 || code == 429 || code >= 500
+    }
+
+    static func isRemovedInJournal(statusCode: Int, data: Data) -> Bool {
+        if statusCode == 410 { return true }
+        guard statusCode == 400 || statusCode == 404 || statusCode == 409 || statusCode == 422 else {
+            return false
+        }
+        guard let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            return false
+        }
+        if let ack = obj["pixel_receipt_ack"] as? [String: Any],
+           (ack["client_class"] as? String)?.lowercased() == "not_wanted" {
+            return true
+        }
+        let tokens = [obj["reason_code"], obj["error"], obj["code"], obj["reason"], obj["message"]]
+            .compactMap { ($0 as? String)?.lowercased() }
+            .joined(separator: " ")
+        return tokens.contains("photo_not_wanted")
+            || tokens.contains("segment_removed")
+            || tokens.contains("missing selected photo")
+            || tokens.contains("not_wanted")
+            || tokens.contains("selection_changed")
+            || tokens.contains("not selected")
+    }
+
+    private static func placement(for date: Date, timeZone: TimeZone) -> (day: String, segment: String, offsetSeconds: Int) {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        let comps = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: date)
+        let day = String(
+            format: "%04d%02d%02d",
+            comps.year ?? 2026,
+            comps.month ?? 1,
+            comps.day ?? 1
+        )
+        let segment = String(
+            format: "%02d%02d%02d_0",
+            comps.hour ?? 0,
+            comps.minute ?? 0,
+            comps.second ?? 0
+        )
+        return (day, segment, timeZone.secondsFromGMT(for: date))
+    }
+}
+
+/// Mac Photo Library source coordinator (`macOS 15.0+`, no OS 27 gate).
+/// Reuses `SolstonePhotosCore.PhotosLibraryEngine`, `SolstonePhotoKit.PhotoKitLibrary`,
+/// `AppState.folderSourceClient`, `FolderSyncWorker`, `MacCloudDownloadPolicy`, and
+/// `ProcessInfo.beginActivity`.
+@MainActor @Observable
+final class MacPhotosLibrarySource {
+    private static let privacyPhotosURL = URL(
+        string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Photos"
+    )!
+
+    private(set) var snapshot = MacPhotosSnapshot.notSetUp
+    private(set) var availability: PhotosLibraryAvailabilityState = .available
+
+    private let engine: PhotosLibraryEngine
+    private let media: MacPhotosMediaAdapter
+    private let outbox: MacPhotosOutbox?
+    private let cloudPolicy: MacCloudDownloadPolicy?
+    private let allowCloudFlag: OSAllocatedUnfairLock<Bool>
+    private let ownerPaused: @MainActor () -> Bool
+    private let paired: @MainActor () -> Bool
+    private let syncPaused: @MainActor () -> Bool
+    private let runsLoop: Bool
+
+    private let worker = FolderSyncWorker()
+    private var workspaceObservers: [NSObjectProtocol] = []
+    private var mediaObserversInstalled = false
+    private var observingEngine = false
+    private var shuttingDown = false
+    private var isSleeping = false
+
+    init(
+        engine: PhotosLibraryEngine,
+        media: MacPhotosMediaAdapter,
+        outbox: MacPhotosOutbox? = nil,
+        cloudPolicy: MacCloudDownloadPolicy? = nil,
+        allowCloudFlag: OSAllocatedUnfairLock<Bool> = OSAllocatedUnfairLock(initialState: true),
+        ownerPaused: @escaping @MainActor () -> Bool,
+        paired: @escaping @MainActor () -> Bool,
+        syncPaused: @escaping @MainActor () -> Bool,
+        runsLoop: Bool = true
+    ) {
+        self.engine = engine
+        self.media = media
+        self.outbox = outbox
+        self.cloudPolicy = cloudPolicy
+        self.allowCloudFlag = allowCloudFlag
+        self.ownerPaused = ownerPaused
+        self.paired = paired
+        self.syncPaused = syncPaused
+        self.runsLoop = runsLoop
+        self.availability = media.libraryAvailability()
+        self.engine.isPaired = paired
+        publishSnapshot()
+    }
+
+    static func make(
+        appSupportDirectory: URL,
+        journal: UploadClient,
+        resolver: HomeBaseURLResolver,
+        ownerPaused: @escaping @MainActor () -> Bool,
+        paired: @escaping @MainActor () -> Bool,
+        syncPaused: @escaping @MainActor () -> Bool,
+        sourceTotals: SourceTotals? = nil,
+        reportDelivery: @escaping @Sendable () async -> Void = {}
+    ) -> MacPhotosLibrarySource {
+        let stateDir = appSupportDirectory.appendingPathComponent("Solstone/photos-library", isDirectory: true)
+        let store = PhotosLibraryStore(fileURL: stateDir.appendingPathComponent("state.json"))
+        let rawPhotoKit = PhotoKitLibrary(loggerSubsystem: "app.solstone.observer")
+        let media = MacPhotosMediaAdapter(inner: rawPhotoKit, stateDirectory: stateDir)
+        let serverURL: @Sendable () async -> String? = {
+            guard case .url(let url) = await resolver.resolve() else { return nil }
+            return url
+        }
+        let admitSend: @Sendable () async -> Bool = {
+            await MainActor.run { paired() && !syncPaused() }
+        }
+        let allowAutoSend: @Sendable () async -> Bool = {
+            await MainActor.run { paired() && !syncPaused() && !ownerPaused() }
+        }
+        let transport = MacPhotosLibraryTransport(
+            journal: journal,
+            serverURL: serverURL,
+            admitSend: admitSend
+        )
+        let allowCloudFlag = OSAllocatedUnfairLock(initialState: false)
+        let cloudPolicy = MacCloudDownloadPolicy()
+
+        @MainActor final class EngineBox { weak var engine: PhotosLibraryEngine? }
+        let engineBox = EngineBox()
+        let outbox = MacPhotosOutbox(
+            directory: stateDir.appendingPathComponent("outbox", isDirectory: true),
+            journal: journal,
+            serverURL: serverURL,
+            admitSend: allowAutoSend,
+            capabilityCheck: { await transport.capabilities() },
+            onOutcome: { assetID, outcome in
+                engineBox.engine?.noteOutboxDelivered(assetID: assetID, outcome: outcome)
+            },
+            onAttention: {
+                engineBox.engine?.noteOutboxAttention()
+            }
+        )
+
+        let engine = PhotosLibraryEngine(
+            media: media,
+            store: store,
+            transport: transport,
+            onPhotoRecorded: { assetID, at in
+                _ = sourceTotals?.applyPhoto(assetID: assetID, at: at)
+                Task { await reportDelivery() }
+            },
+            deviceNameProvider: { Host.current().localizedName ?? "Mac" },
+            deviceKind: "mac",
+            allowICloudDownloadProvider: { allowCloudFlag.withLock { $0 } },
+            outbox: outbox,
+            loggerSubsystem: "app.solstone.observer"
+        )
+        engineBox.engine = engine
+
+        let source = MacPhotosLibrarySource(
+            engine: engine,
+            media: media,
+            outbox: outbox,
+            cloudPolicy: cloudPolicy,
+            allowCloudFlag: allowCloudFlag,
+            ownerPaused: ownerPaused,
+            paired: paired,
+            syncPaused: syncPaused
+        )
+        cloudPolicy.onHoldReasonChanged = { [weak source] reason in
+            source?.allowCloudFlag.withLock { $0 = (reason == nil) }
+            if reason == nil {
+                source?.nudge()
+            }
+        }
+        return source
+    }
+
+    func start() async {
+        shuttingDown = false
+        cloudPolicy?.start()
+        if let cloudPolicy {
+            let allowed = (cloudPolicy.holdReason == nil)
+            allowCloudFlag.withLock { $0 = allowed }
+        }
+        availability = media.libraryAvailability()
+        if availability == .switchingSystemLibrary {
+            armSwitchGuard()
+        }
+        if !mediaObserversInstalled {
+            mediaObserversInstalled = true
+            media.addPhotosLibraryAvailabilityOnChange { [weak self] next in
+                Task { @MainActor in
+                    self?.handleAvailabilityChange(next)
+                }
+            }
+            media.addPhotosLibraryOnChange { [weak self] in
+                Task { @MainActor in
+                    self?.nudge()
+                }
+            }
+        }
+        if media.photosAccess() == .full && engine.document.enabled {
+            media.setPhotosLibraryObserving(true)
+        }
+        installWorkspaceObservers()
+        startEngineObservation()
+        await outbox?.loadFromDisk()
+        publishSnapshot()
+
+        guard runsLoop, !shuttingDown else { return }
+        worker.start { [weak self] in
+            guard let self else { return nil }
+            await self.tick()
+            return self.snapshot.busy ? .seconds(15) : .seconds(60)
+        }
+    }
+
+    func shutdown() {
+        shuttingDown = true
+        observingEngine = false
+        worker.stop()
+        cloudPolicy?.stop()
+        media.setPhotosLibraryObserving(false)
+        removeWorkspaceObservers()
+        engine.setForegroundActive(false)
+    }
+
+    func nudge() {
+        publishSnapshot()
+        guard !shuttingDown else { return }
+        worker.wake()
+    }
+
+    func turnOnOrScan() async {
+        guard paired(), !shuttingDown else {
+            publishSnapshot()
+            return
+        }
+        await withBackgroundActivity(reason: "solstone photos library setup") {
+            _ = await self.engine.enableAndScan()
+            if self.media.photosAccess() == .full && self.engine.document.enabled {
+                self.media.setPhotosLibraryObserving(true)
+            }
+            self.reconcileSwitchGuardAfterPass()
+            self.publishSnapshot()
+        }
+        worker.wake()
+    }
+
+    func setTile(on: Bool) async {
+        guard !shuttingDown else { return }
+        let restoreInactive = ownerPaused() || syncPaused() || isSleeping
+        engine.setForegroundActive(true)
+        if on {
+            await engine.resume()
+        } else {
+            await engine.pauseWithJournalSync()
+        }
+        if restoreInactive {
+            engine.setForegroundActive(false)
+        }
+        publishSnapshot()
+        worker.wake()
+    }
+
+    func checkNow() async {
+        guard paired(), !shuttingDown, !ownerPaused(), !syncPaused(), !isSleeping else {
+            publishSnapshot()
+            return
+        }
+        availability = media.libraryAvailability()
+        guard availability == .available else {
+            if availability == .switchingSystemLibrary { armSwitchGuard() }
+            publishSnapshot()
+            return
+        }
+        engine.setForegroundActive(true)
+        await withBackgroundActivity(reason: "solstone photos library check") {
+            await self.engine.checkNow()
+            await self.outbox?.kick()
+            self.reconcileSwitchGuardAfterPass()
+            self.publishSnapshot()
+        }
+    }
+
+    /// Resets per-journal state on pairing a new journal (never clears existing Photos TCC access).
+    func restartFirstSetup() async {
+        media.clearLibrarySwitchGuard()
+        await outbox?.clearAll()
+        engine.restartFirstSetup()
+        media.setPhotosLibraryObserving(false)
+        publishSnapshot()
+    }
+
+    static func openSystemSettings() {
+        NSWorkspace.shared.open(privacyPhotosURL)
+    }
+
+    /// Exposed for unit tests to drive availability transitions deterministically.
+    func handleAvailabilityChange(_ next: PhotosLibraryAvailabilityState) {
+        availability = next
+        if next == .switchingSystemLibrary {
+            armSwitchGuard()
+        }
+        publishSnapshot()
+        if next == .available {
+            worker.wake()
+        }
+    }
+
+    func tick() async {
+        guard !shuttingDown else { return }
+        availability = media.libraryAvailability()
+        if availability == .switchingSystemLibrary {
+            armSwitchGuard()
+            publishSnapshot()
+            return
+        }
+        // Whole-computer pause stops this Mac's scanning & answering WITHOUT pausing the journal's
+        // photos source, so an iPhone on the same library keeps answering.
+        if ownerPaused() || syncPaused() || isSleeping {
+            engine.setForegroundActive(false)
+            publishSnapshot()
+            return
+        }
+        guard paired() else {
+            engine.setForegroundActive(false)
+            publishSnapshot()
+            return
+        }
+        // On macOS library unavailability (3114, 3142, 5423, no system library), skip leasing and
+        // scanning cleanly so no failure streak builds and no journal attention is raised.
+        if engine.document.enabled && availability != .available {
+            engine.setForegroundActive(false)
+            publishSnapshot()
+            return
+        }
+        if media.photosAccess() == .full && engine.document.enabled {
+            media.setPhotosLibraryObserving(true)
+        }
+        engine.setForegroundActive(true)
+        await withBackgroundActivity(reason: "solstone photos library sync") {
+            await self.outbox?.kick()
+            if self.engine.document.enabled {
+                if self.media.isSwitchGuardActive {
+                    await self.engine.libraryChanged()
+                }
+                await self.engine.foreground()
+                await self.outbox?.kick()
+            } else {
+                // Keep capability & journal off/ready status fresh without calling scan/start.
+                await self.engine.foreground()
+            }
+            self.reconcileSwitchGuardAfterPass()
+            self.publishSnapshot()
+        }
+    }
+
+    private func armSwitchGuard() {
+        media.armLibrarySwitchGuard()
+    }
+
+    private func reconcileSwitchGuardAfterPass() {
+        guard let armedAt = media.switchGuardArmedAt,
+              availability == .available,
+              !engine.isScanning,
+              engine.document.scanComplete,
+              let lastScan = engine.document.lastFullScanAt,
+              lastScan >= armedAt
+        else { return }
+        media.clearLibrarySwitchGuard()
+    }
+
+    private func startEngineObservation() {
+        guard !shuttingDown, !observingEngine else { return }
+        observingEngine = true
+        trackNextEngineChange()
+    }
+
+    private func trackNextEngineChange() {
+        guard !shuttingDown, observingEngine else { return }
+        withObservationTracking {
+            _ = engine.access
+            _ = engine.capability
+            _ = engine.document
+            _ = engine.isScanning
+            _ = engine.isSyncingCopies
+            _ = engine.scanChecked
+            _ = engine.scanTotal
+            _ = engine.journalSummary
+            _ = engine.lastPromptResult
+        } onChange: { [weak self] in
+            Task { @MainActor [weak self] in
+                guard let self, !self.shuttingDown, self.observingEngine else { return }
+                self.publishSnapshot()
+                self.trackNextEngineChange()
+            }
+        }
+    }
+
+    private func removeWorkspaceObservers() {
+        let ws = NSWorkspace.shared.notificationCenter
+        for observer in workspaceObservers {
+            ws.removeObserver(observer)
+        }
+        workspaceObservers.removeAll()
+    }
+
+    private func installWorkspaceObservers() {
+        guard runsLoop else { return }
+        removeWorkspaceObservers()
+        let ws = NSWorkspace.shared.notificationCenter
+        workspaceObservers.append(ws.addObserver(
+            forName: NSWorkspace.willSleepNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in
+                self?.isSleeping = true
+                self?.engine.setForegroundActive(false)
+                self?.publishSnapshot()
+            }
+        })
+        workspaceObservers.append(ws.addObserver(
+            forName: NSWorkspace.didWakeNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in
+                self?.isSleeping = false
+                self?.nudge()
+            }
+        })
+        workspaceObservers.append(ws.addObserver(
+            forName: NSWorkspace.didMountNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in
+                guard let self else { return }
+                let refreshed = self.media.libraryAvailability()
+                if refreshed != self.availability {
+                    self.handleAvailabilityChange(refreshed)
+                }
+            }
+        })
+    }
+
+    private func withBackgroundActivity(reason: String, _ work: @escaping @MainActor () async -> Void) async {
+        let token = ProcessInfo.processInfo.beginActivity(
+            options: [.background, .suddenTerminationDisabled],
+            reason: reason
+        )
+        defer { ProcessInfo.processInfo.endActivity(token) }
+        await work()
+    }
+
+    func publishSnapshot() {
+        let next = MacPhotosSnapshot.resolve(
+            paired: paired(),
+            access: engine.access,
+            capability: engine.capability,
+            availability: availability,
+            document: engine.document,
+            isScanning: engine.isScanning,
+            isSyncingCopies: engine.isSyncingCopies,
+            scanChecked: engine.scanChecked,
+            scanTotal: engine.scanTotal,
+            journal: engine.journalSummary,
+            lastPromptResult: engine.lastPromptResult,
+            ownerPaused: ownerPaused(),
+            switchingLibraryGuard: media.isSwitchGuardActive
+        )
+        if next != snapshot {
+            snapshot = next
+        }
+    }
+}

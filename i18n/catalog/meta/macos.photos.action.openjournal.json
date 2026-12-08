@@ -1,0 +1,16 @@
+{
+  "description": "open photos in your journal",
+  "context": "Mac Photo Library source in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "c207b7aba68176d184bff5876db60a707559cb86f9f0db1ffd8410808966669a",
+  "risk": "routine",
+  "auto_merge": true
+}

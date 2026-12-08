@@ -1,0 +1,16 @@
+{
+  "description": "the solstone app reads the details of the photos in your library and takes in small copies of only the photos your journal picks, adding them to your journal. nothing in your library is changed, and hidden photos are never read.",
+  "context": "macOS bundle metadata: NSPhotoLibraryUsageDescription. Permission usage descriptions are consent wording.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "3fa1edd7ad5b3fb94a00c4ea4f174fbe43d66aa07ec3ae6939d764c1277db560",
+  "risk": "consent",
+  "auto_merge": false
+}

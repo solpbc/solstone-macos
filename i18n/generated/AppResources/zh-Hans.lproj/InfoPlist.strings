@@ -14,6 +14,8 @@
 	<string>solstone 应用收下你分享给它的内容，全部进入你的 journal。</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>solstone 应用收下你分享给它的内容，全部进入你的 journal。</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>the solstone app reads the details of the photos in your library and takes in small copies of only the photos your journal picks, adding them to your journal. nothing in your library is changed, and hidden photos are never read.</string>
 	<key>NSScreenCaptureUsageDescription</key>
 	<string>solstone 应用收下你分享给它的内容，全部进入你的 journal。</string>
 	<key>NSSystemAudioRecordingUsageDescription</key>

@@ -2964,3 +2964,101 @@ macos.folders.photos.statuswaiting = { $count ->
     [one] 1 photo waiting on this mac
    *[other] { $display } photos waiting on this mac
 }
+
+# Mac Photo Library source (vpx/workspace/mac-photo-library-261207/copy.md)
+macos.info.nsphotolibraryusagedescription = the solstone app reads the details of the photos in your library and takes in small copies of only the photos your journal picks, adding them to your journal. nothing in your library is changed, and hidden photos are never read.
+
+macos.photos.label = photos
+
+macos.photos.tile.steady = from Photos
+
+macos.photos.tile.scanning = scanning your library…
+
+macos.photos.tile.choose = scanned. open your journal to choose what comes in.
+
+macos.photos.tile.progress = { $done } of { $total } checked
+
+macos.photos.tile.paused = paused. no photos are coming in.
+
+macos.photos.tile.albumcheck = photo sync stopped. check for a solstone update.
+
+macos.photos.page.whatittakesin = while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed.
+
+macos.photos.page.systemlibrary = if you keep more than one photo library, only your System Photo Library comes in.
+
+macos.photos.page.off = photos is off. what's already in your journal stays.
+
+macos.photos.action.turnon = turn on photos
+
+macos.photos.hint.turnon = asks macos for access to your photos.
+
+macos.photos.page.alreadygranted = photo access is already on for the solstone app.
+
+macos.photos.action.scan = scan your library
+
+macos.photos.hint.scan = scans your photo library details so you can open your journal and choose what comes in.
+
+macos.photos.page.scanning.starting = scanning your library… details only, no photos brought in yet.
+
+macos.photos.page.scanning.progress = scanning { $checked } of { $total } items… details only, no photos brought in yet.
+
+macos.photos.page.scandone = scan finished. no photos come in until you choose how far back in your journal.
+
+macos.photos.action.choose = choose what comes in
+
+macos.photos.page.progress = { $done } of { $total } photos checked
+
+macos.photos.page.steady.widen = up to date. widen range, see left-out counts, pause, or turn off in your journal.
+
+macos.photos.page.steady.all = up to date. see left-out counts, pause, or turn off in your journal.
+
+macos.photos.action.openjournal = open photos in your journal
+
+macos.photos.fact.staysifdeleted = a photo already in your journal stays there if you delete it from Photos.
+
+macos.photos.fact.keepswhatsin = what's already in your journal stays when you pause or turn this off.
+
+macos.photos.reason.unpaired = connect a journal first to scan your library and choose which photos come in.
+
+macos.photos.reason.journaltooold = waiting for a journal update.
+
+macos.photos.reason.declined = the solstone app can't read your photos. switch on solstone in System Settings to turn this on.
+
+macos.photos.reason.restricted = photos are turned off for the solstone app by a restriction on this mac.
+
+macos.photos.tile.restricted = photo access is restricted.
+
+macos.photos.tile.accessoff = photo access is off.
+
+macos.photos.reason.offlater = photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays.
+
+macos.photos.reason.albumcheck = your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update.
+
+macos.photos.tile.checkretrying = couldn't check for new photos. will try again.
+
+macos.photos.page.checkretrying = the solstone app couldn't check for new photos. it will try again on the next check.
+
+macos.photos.tile.checkfailed = couldn't check for new photos. open to try again.
+
+macos.photos.reason.checkfailed = the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays.
+
+macos.photos.tile.scanfailed = couldn't finish scanning your library.
+
+macos.photos.reason.scanfailed = the solstone app couldn't finish scanning your library. it will try again on the next check.
+
+macos.photos.action.checknow = check now
+
+macos.photos.tile.drive = waiting for the drive with your photo library.
+
+macos.photos.reason.drive = your photo library is on a drive that isn't connected. photos come in from this mac again once it's back.
+
+macos.photos.tile.unavailable = can't open your photo library.
+
+macos.photos.reason.unavailable = the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos.
+
+macos.addmore.local.photos = photos your journal picks from your Photos library
+
+macos.desktopshellmodel.photos.plural = { $count ->
+    [one] 1 photo
+   *[other] { $display } photos
+}

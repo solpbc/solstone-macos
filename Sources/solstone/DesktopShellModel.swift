@@ -11,7 +11,7 @@ import UpdateKit
 
 /// The sources this Mac has, in tile order.
 enum DeckSource: String, CaseIterable, Hashable, Sendable {
-    case audio, screen, terminal, browsers, obsidian, screenshots, folders
+    case audio, screen, terminal, browsers, obsidian, screenshots, photos, folders
 
     var label: String {
         switch self {
@@ -21,6 +21,7 @@ enum DeckSource: String, CaseIterable, Hashable, Sendable {
         case .browsers: return MacStrings.macos_ui_browsers()
         case .obsidian: return MacStrings.macos_ui_obsidian()
         case .screenshots: return ScreenshotCopy.label
+        case .photos: return MacPhotosCopy.label
         case .folders: return FolderSourceCopy.label
         }
     }
@@ -33,6 +34,7 @@ enum DeckSource: String, CaseIterable, Hashable, Sendable {
         case .browsers: return "globe"
         case .obsidian: return "diamond"
         case .screenshots: return "photo"
+        case .photos: return "photo.on.rectangle.angled"
         case .folders: return "folder"
         }
     }
@@ -42,7 +44,7 @@ enum DeckSource: String, CaseIterable, Hashable, Sendable {
         switch self {
         case .audio: return "microphones"
         case .screen: return "privacy"
-        case .terminal, .browsers, .obsidian, .screenshots, .folders: return "sources"
+        case .terminal, .browsers, .obsidian, .screenshots, .photos, .folders: return "sources"
         }
     }
 
@@ -105,6 +107,14 @@ enum DeckSourceAction: Equatable, Sendable {
     case openScreenshotSettings
     case retryScreenshotCount
     case resumeIntake
+    case turnOnPhotos
+    case scanPhotosLibrary
+    case choosePhotosInJournal
+    case openPhotosInJournal
+    case openPhotosSettings
+    case checkPhotosNow
+    case checkPhotosUpdates
+    case resumePhotos
 }
 
 struct DeckTile: Equatable, Sendable {
@@ -221,6 +231,7 @@ struct DeckInputs: Equatable, Sendable {
     var obsidianAttentionLine: String?
 
     var screenshot = ScreenshotSnapshot.notSetUp
+    var photos = MacPhotosSnapshot.notSetUp
     var folders = FoldersSnapshot.empty
 }
 
@@ -233,6 +244,7 @@ extension DeckInputs {
             switch source {
             case .obsidian: guard vaultConfirmed else { return nil }
             case .screenshots: guard screenshot.configuredForDeclaration else { return nil }
+            case .photos: guard photos.configuredForDeclaration else { return nil }
             case .folders: return nil
             case .audio: guard microphoneOn && permissionsChecked else { return nil }
             case .screen: guard screenOn && permissionsChecked else { return nil }
@@ -271,8 +283,21 @@ func deriveDeckTile(_ source: DeckSource, _ i: DeckInputs) -> DeckTile {
     case .browsers: return deriveBrowsersTile(i)
     case .obsidian: return deriveObsidianTile(i)
     case .screenshots: return deriveScreenshotTile(i)
+    case .photos: return derivePhotosTile(i)
     case .folders: return deriveFoldersTile(i)
     }
+}
+
+private func derivePhotosTile(_ i: DeckInputs) -> DeckTile {
+    let photos = i.photos
+    return DeckTile(
+        source: .photos,
+        state: photos.state,
+        subline: photos.subline,
+        reason: photos.reason,
+        action: photos.action,
+        switchOn: photos.switchOn
+    )
 }
 
 private func deriveFoldersTile(_ i: DeckInputs) -> DeckTile {
@@ -485,24 +510,27 @@ struct HomeDeckLayout: Equatable, Sendable {
 
 /// Partitions local Mac tiles for the Home deck:
 /// - High-touch sources (`audio`, `screen`) always stay on Home, even when `off` or `ready to set up`.
-/// - Steady background feeders (`terminal`, `browsers`, `obsidian`, `screenshots`, `folders`) stay in
-///   `+ add more` while `off` or `ready to set up`.
+/// - Steady background feeders (`terminal`, `browsers`, `obsidian`, `screenshots`, `photos`, `folders`)
+///   stay in `+ add more` while `off` or `ready to set up`.
 /// - When active sources on this Mac are small (`<= 4` active and `<= 2` healthy background feeders),
 ///   all active sources render directly on the grid without folding.
 /// - Once healthy background feeders exceed 2 or total active sources reach 5+, healthy steady
 ///   background feeders tuck into `quietTiles`, while any background feeder in `needsAttention`
-///   auto-promotes onto `visibleTiles`.
+///   or `settingUp` (mid-setup, contract § 4) auto-promotes onto `visibleTiles`.
 func deriveHomeDeckLayout(tiles: [DeckTile]) -> HomeDeckLayout {
     func isActive(_ tile: DeckTile) -> Bool {
         tile.state != .off && tile.state != .readyToSetUp
     }
+    func isPromoted(_ tile: DeckTile) -> Bool {
+        tile.state == .needsAttention || tile.state == .settingUp
+    }
 
     let homeEligible = tiles.filter { $0.source.isHighTouch || isActive($0) }
     let activeCount = tiles.filter(isActive).count
-    let healthyBackground = homeEligible.filter { !$0.source.isHighTouch && $0.state != .needsAttention }
+    let healthyBackground = homeEligible.filter { !$0.source.isHighTouch && !isPromoted($0) }
 
     if healthyBackground.count > 2 || (activeCount >= 5 && !healthyBackground.isEmpty) {
-        let visible = homeEligible.filter { $0.source.isHighTouch || $0.state == .needsAttention }
+        let visible = homeEligible.filter { $0.source.isHighTouch || isPromoted($0) }
         return HomeDeckLayout(visibleTiles: visible, quietTiles: healthyBackground)
     }
 
@@ -918,7 +946,7 @@ struct SourceTotalFacts: Equatable, Sendable {
 }
 
 enum SourceTotalUnit: Sendable {
-    case seconds, pages, notes, screenshots, items
+    case seconds, pages, notes, screenshots, photos, items
 }
 
 /// The words for one source's total, or nil when the record can't be read (the rows are then absent).
@@ -937,6 +965,7 @@ func sourceTotalFacts(
     case .browsers: (amount, started, last, unit) = (view.browsersTotal, view.browsersStarted, view.browsersLast, .pages)
     case .obsidian: (amount, started, last, unit) = (view.obsidianTotal, view.obsidianStarted, view.obsidianLast, .notes)
     case .screenshots: (amount, started, last, unit) = (view.screenshotsTotal, view.screenshotsStarted, view.screenshotsLast, .screenshots)
+    case .photos: (amount, started, last, unit) = (view.photosTotal, view.photosStarted, view.photosLast, .photos)
     case .folders: (amount, started, last, unit) = (view.foldersTotal, view.foldersStarted, view.foldersLast, .items)
     }
     let lastDate = last.flatMap(SourceTotals.parseInstant)
@@ -974,6 +1003,8 @@ func totalWords(_ amount: Int, unit: SourceTotalUnit) -> String {
         return MacStrings.macos_desktopshellmodel_notes_plural(amount, "\(grouped(amount))")
     case .screenshots:
         return ScreenshotCopy.total(amount)
+    case .photos:
+        return MacStrings.macos_desktopshellmodel_photos_plural(amount, "\(grouped(amount))")
     case .items:
         return MacStrings.macos_desktopshellmodel_items_plural(amount, "\(grouped(amount))")
     }

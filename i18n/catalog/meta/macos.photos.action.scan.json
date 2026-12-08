@@ -1,0 +1,16 @@
+{
+  "description": "scan your library",
+  "context": "Mac Photo Library source in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "5b571a030c4ef20f0da188260b75643c1dad6e4ea39483caa39721d18870ec69",
+  "risk": "routine",
+  "auto_merge": true
+}

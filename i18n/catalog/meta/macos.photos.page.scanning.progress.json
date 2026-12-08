@@ -1,0 +1,25 @@
+{
+  "description": "scanning { $checked } of { $total } items… details only, no photos brought in yet.",
+  "context": "Mac Photo Library source in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "checked",
+      "type": "string"
+    },
+    {
+      "name": "total",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "8ac1b31e106c52c1060a0e6d7ae62f3bc195165091d5d8e71b7a8b790d3127c0",
+  "risk": "routine",
+  "auto_merge": true
+}

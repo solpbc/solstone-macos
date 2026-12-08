@@ -1,0 +1,16 @@
+{
+  "description": "up to date. see left-out counts, pause, or turn off in your journal.",
+  "context": "Mac Photo Library source in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "4e442cdd2340dbc4ccdafd6e1f6e620bb44c009fc5fcb0c966be9aad16233563",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "photos are turned off for the solstone app by a restriction on this mac.",
+  "context": "Mac Photo Library source in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "9017a6fc0bc961cf9be11fbbde6d2a2abe27aed2fae2e5b8ca23568fd64f6dcb",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -14,6 +14,8 @@ extension SettingsView {
     func sourcePage(_ source: DeckSource, scrollProxy: ScrollViewProxy) -> some View {
         if source == .screenshots {
             screenshotPage()
+        } else if source == .photos {
+            photosPage()
         } else if source == .folders {
             foldersPage()
         } else {
@@ -63,6 +65,7 @@ extension SettingsView {
         case .browsers: return DeckCopy.browsersTakesIn
         case .obsidian: return UICopy.Obsidian.EXPLAINER
         case .screenshots: return ScreenshotCopy.takesIn
+        case .photos: return MacPhotosCopy.whatItTakesIn
         case .folders: return FolderSourceCopy.intro
         }
     }
@@ -92,6 +95,7 @@ extension SettingsView {
         case .browsers: return AXID.Settings.Sources.browserIntakeEnabled
         case .obsidian: return AXID.Deck.tileSwitch(.obsidian) + ".page"
         case .screenshots: return AXID.Deck.tileSwitch(.screenshots) + ".page"
+        case .photos: return AXID.Deck.tileSwitch(.photos) + ".page"
         case .folders: return AXID.Deck.tileSwitch(.folders) + ".page"
         }
     }
@@ -215,7 +219,7 @@ extension SettingsView {
             if let obsidianSource = appState.obsidianSource {
                 ObsidianSourceSettingsView(source: obsidianSource, onSourcePage: true)
             }
-        case .screenshots, .folders:
+        case .screenshots, .photos, .folders:
             EmptyView()
         }
     }
@@ -260,7 +264,7 @@ extension SettingsView {
             appState.markSettingsTabVisited(.permissions)
             privateWindowAnnouncements.reset(to: privateWindowAccessibilityState)
             refreshSetupProbes()
-        case .terminal, .browsers, .obsidian, .screenshots, .folders:
+        case .terminal, .browsers, .obsidian, .screenshots, .photos, .folders:
             appState.markSettingsTabVisited(.sources)
         }
     }

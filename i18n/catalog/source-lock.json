@@ -1986,6 +1986,13 @@
       ]
     },
     {
+      "id": "macos.addmore.local.photos",
+      "source": "c08fae2fac0483f68d5e5e84495794bd71e5278e1d7bbf72fe19efea6c545729",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.addmore.local.screen",
       "source": "cb184da24e0e7736700a602805799ab8d0e382b0f80235d95fc41e6a263daeab",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -40860,6 +40867,13 @@
       ]
     },
     {
+      "id": "macos.desktopshellmodel.photos.plural",
+      "source": "80aa9f2ce9fe5969ea4b13206e33bdfd6f0f512f91befebe518b509cceb3db57",
+      "contract": "7074d50c192e020afb6a1b130029cf9a8839b3cbfac6aad3e09454695dc49c08",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.desktopshellmodel.readytosetup",
       "source": "4cc1b74ea3e8d33468614712786377f76d444ecd29f55627f36c204febea024e",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -51431,6 +51445,13 @@
       ]
     },
     {
+      "id": "macos.info.nsphotolibraryusagedescription",
+      "source": "3fa1edd7ad5b3fb94a00c4ea4f174fbe43d66aa07ec3ae6939d764c1277db560",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.info.nsscreencaptureusagedescription",
       "source": "3cad74fd1f0dee4b9f1b2429a347722fff8e231a2721a20ecd42b34484c7ce09",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -56203,6 +56224,314 @@
           "protected": "ccf9e50c7c88a6d452e65b0bb51cb95329333dc38e160296a936c677a027d86f"
         }
       ]
+    },
+    {
+      "id": "macos.photos.action.checknow",
+      "source": "b05a174ef7667abfc07de6ca8da426907b89d7384d84fa603b8d54a79b5661d7",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.action.choose",
+      "source": "80e02b092050eb06a5856ad5b66a5927e3ebb3925e22235e03673ff737844c76",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.action.openjournal",
+      "source": "c207b7aba68176d184bff5876db60a707559cb86f9f0db1ffd8410808966669a",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.action.scan",
+      "source": "5b571a030c4ef20f0da188260b75643c1dad6e4ea39483caa39721d18870ec69",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.action.turnon",
+      "source": "b833a01ad233d4224f831a47dd9a97794dc6e660516aff79da9fe3dc9207b7a8",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.fact.keepswhatsin",
+      "source": "88d091123442517ed9e24a0fc07f81919cb38d25ec542373965970d004011c5b",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.fact.staysifdeleted",
+      "source": "3fe7a21dc92ccb79aeb7d84592be0641d0fda4ed19e8252bf9b22b67fddce707",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.hint.scan",
+      "source": "1ade5b984f89ecb2f58b6de432529176cd6c02dbb9db1e5e6dda4d7cfecc6723",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.hint.turnon",
+      "source": "ea8a40c52b16b6a4c0afac99a170e36d3391ca0491a74e9eff0d83c87e3acff2",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.label",
+      "source": "84def6dfe44253e83d20a9d65236dd39317d78be94530ee00dc07af408799de2",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.page.alreadygranted",
+      "source": "16f7fb58b6f3b0ee47e97759e2981c93b64b2ba5e190f3333a9706f0482f9789",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.page.checkretrying",
+      "source": "b4baaaedef32b63b9a14df113f618d221616b78453c85bd7f6c2a04f37311d97",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.page.off",
+      "source": "b406458ec1d6635fdffd42119ac48990ffdb0a7c7fc08e60bab3b95b72b09ad0",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.page.progress",
+      "source": "7e4bcb798ed93bca5f4b2729718a19e085a3245049850bf818377db7bdfea83e",
+      "contract": "ff2c5f39372e1da459f1490c2e7ea020c40e12a9bfafa4c5e8581d7427516539",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.page.scandone",
+      "source": "ba203d27cddcc359ee5cac44d43e1ca63049251b02d286f917db06a388b4998c",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.page.scanning.progress",
+      "source": "8ac1b31e106c52c1060a0e6d7ae62f3bc195165091d5d8e71b7a8b790d3127c0",
+      "contract": "123532ccbb86d4f7a9a6e964024fca331e1966bf978c7ae74d56d4aa1fc628a5",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.page.scanning.starting",
+      "source": "005dd1e36cad578144f9549849ecb61aae317ac543b149bc7e18dd3bf75edfed",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.page.steady.all",
+      "source": "4e442cdd2340dbc4ccdafd6e1f6e620bb44c009fc5fcb0c966be9aad16233563",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.page.steady.widen",
+      "source": "60ed6769e2c91d7aece2cf29f29f851916b8c5f24b2510f79d410adb5c0306e9",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.page.systemlibrary",
+      "source": "8eabdee57d02dd7e85f682e62f8325c9fad8bdb975631ab7af49cb099a5e9521",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.page.whatittakesin",
+      "source": "a08af5a16a42deec0ca5d31d55830bea63f43afae3ab0f7b90a834a9f4a5026b",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.reason.albumcheck",
+      "source": "7e9640f7f2d2293f919a9fec0b675f076cc3383ece66725ed162d54ab9e24ffc",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.reason.checkfailed",
+      "source": "e4a3d7090b5b55eb03793b7bc573f8ac85fb1028325a9a8210720a011f598c77",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.reason.declined",
+      "source": "003be4f54b2ae8cbf6a74b043010c1f3e74c55c6aa9d73a701d8160bdde3bdd6",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.reason.drive",
+      "source": "1374578a947c98dee109ce0ef3c303a584197265d88072568ba6bb5956adb38b",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.reason.journaltooold",
+      "source": "dfaaa24bac1d9d7feb73516c6c8623c1dbb8a99978328976ccabf909fd79034f",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.reason.offlater",
+      "source": "7a6bb2a41996e4e32632a4b144609b8a0ecf43deb2559cb989679bd0c32833e5",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.reason.restricted",
+      "source": "9017a6fc0bc961cf9be11fbbde6d2a2abe27aed2fae2e5b8ca23568fd64f6dcb",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.reason.scanfailed",
+      "source": "37a98d61385926334fac634c835c4165d4908fdcd5e75413934c7265afdd320e",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.reason.unavailable",
+      "source": "e2bc8e95cb81e181442cb371557458b30969f6fe93e93e960cc300214918268a",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.reason.unpaired",
+      "source": "04737121d4f65d1e1042cb279bcb24e15dbeebaef63092a9cb14a9d738e937e2",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.tile.accessoff",
+      "source": "e17f447c8655ea25c692fc322fd3a80b269c3d695211d7a60bc41ead9861fe42",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.tile.albumcheck",
+      "source": "292e06685e7782223eebff388a22eb70c0c411731adb8bbeca86fc3614713913",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.tile.checkfailed",
+      "source": "4ed5c5cfec5dc907779ac76b9c711f993eaecc7e47bd0fc92309b52a0dff3214",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.tile.checkretrying",
+      "source": "a17d80f55777a357caca35b31b2a05f36b5a0290de96d60b9fb4f11bca67346f",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.tile.choose",
+      "source": "72c6d0492a998516ebeaa01ba62c2021bbbbdbe88ec3fca8489a9bdda371f98f",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.tile.drive",
+      "source": "42ffac4fd60a2969e4ad0937c78290df2ac0101d6c7fe6116609963e4e69542f",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.tile.paused",
+      "source": "d9c657728a6109057bbfb9ec96721f7bd2173a0e68081b09a4e8f663a348b64a",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.tile.progress",
+      "source": "333ad2853e5281c4b89fc75613f10645baba562518dc72a539ad5f2047ac460a",
+      "contract": "ff2c5f39372e1da459f1490c2e7ea020c40e12a9bfafa4c5e8581d7427516539",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.tile.restricted",
+      "source": "d6528c2e488ea5cc912f78678097bbe6aebac006bea357eadd33e4bf33261a98",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.tile.scanfailed",
+      "source": "6e137761b3207f8fa050995cf350d1ec476c9a27988ae4b0d1f968fff0014654",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.tile.scanning",
+      "source": "571ab1e218ae31c60614293dee61dcb705faec529cdf76564c2da10f40a5c036",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.tile.steady",
+      "source": "66e75a3bcbb85f72a28d499e348a3cc238d48985fb487a6a02e52faa5d17400f",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.tile.unavailable",
+      "source": "6aef022785b34978a739f4b9677eabe8dec4e84959c53dea48e48788d7fa8e51",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
     },
     {
       "id": "macos.screenshot.accesstoyourfolder",

@@ -1,0 +1,16 @@
+{
+  "description": "the solstone app couldn't finish scanning your library. it will try again on the next check.",
+  "context": "Mac Photo Library source in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "37a98d61385926334fac634c835c4165d4908fdcd5e75413934c7265afdd320e",
+  "risk": "routine",
+  "auto_merge": true
+}
