@@ -130,6 +130,36 @@ struct WebTileMacTests {
         #expect(closes == before + 1, "leaving with an immediate timeout locks, and the tile goes")
     }
 
+    @Test func usingTheTileWindowIsUsingTheJournalSoNeitherUnlockTimesOutUnderIt() async {
+        var clock = Date(timeIntervalSince1970: 1_000_000)
+        let lock = DashboardDeviceLock(enabled: true, save: { _ in }, now: { clock },
+                                       capability: { (true, false) }, verify: { _, _ in true })
+        var closes = 0
+        var pageTold = 0
+        lock.closeTiles = { closes += 1 }
+        lock.pageActivity = { pageTold += 1 }
+        lock.journalWindowOpened()
+        lock.setActive(true)
+        await lock.perform(.unlock)
+        #expect(lock.admitted)
+        #expect(lock.interval == 300, "no PIN: this Mac's own unlock lasts 300 s")
+        // The owner works only in the tile window, past both unlocks' timeouts.
+        for _ in 0..<12 {
+            clock += 60
+            lock.tileActivity()
+        }
+        #expect(closes == 0)
+        #expect(lock.admitted)
+        #expect(pageTold == 12, "each input is passed to the open journal page")
+        // Input stops: the Mac's unlock still times out, and the tile goes.
+        clock += 301
+        lock.expire()
+        #expect(!lock.admitted)
+        #expect(closes == 1)
+        lock.tileActivity()
+        #expect(pageTold == 12, "a locked journal isn't kept open by tile input")
+    }
+
     @Test func theTileWindowTimesOutUnderTheJournalPinWhenItIsTheOnlyLock() {
         let off = DashboardDeviceLock(enabled: false, save: { _ in }, capability: { (true, false) }, verify: { _, _ in true })
         #expect(!WebTileWindowController.timed(off))

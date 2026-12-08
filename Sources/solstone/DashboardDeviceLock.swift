@@ -39,6 +39,8 @@ final class DashboardDeviceLock {
     private var attempt: LAContext?
     static let focusReturnGrace: TimeInterval = 30
     @ObservationIgnored var publish: (() -> Void)?
+    /// Tells the open journal page that its owner is using this journal, from the tile window.
+    @ObservationIgnored var pageActivity: (() -> Void)?
     @ObservationIgnored var notifyScreenLock: (() -> Void)?
     /// An open tile is part of the journal view: every loss of admission closes it. Closing the
     /// journal window is the one exception; `journalClosed` hears about that instead.
@@ -282,6 +284,16 @@ final class DashboardDeviceLock {
     func activity() {
         expire()
         if active && admitted { lastUse = now() }
+    }
+
+    /// Input in a tile window is use of this journal: the tile is part of the journal view. It
+    /// keeps this Mac's unlock alive and, with a journal window open, the page's own deadline too,
+    /// which otherwise counts only input on the dashboard and would lock it mid-use.
+    func tileActivity() {
+        expire()
+        guard admitted else { return }
+        lastUse = now()
+        if journalWindowOpen { pageActivity?() }
     }
 
     func expire() {

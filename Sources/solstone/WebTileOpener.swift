@@ -396,7 +396,7 @@ final class WebTileWindowController: NSObject, NSWindowDelegate, NSToolbarDelega
             if event.window === self.window || findJournalWindow(in: [event.window].compactMap { $0 }) != nil {
                 self.lastActivity = Date()
                 if event.window === self.window { self.idle.input() }
-                if event.window === self.window, let lock = self.lock, !lock.journalWindowOpen { lock.activity() }
+                if event.window === self.window, let lock = self.lock { lock.tileActivity() }
             }
             return event
         }

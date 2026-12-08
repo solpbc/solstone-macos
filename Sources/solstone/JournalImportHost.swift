@@ -131,6 +131,7 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
     private var policySequence = 0
     private var pinEnabled = false
     private var stateSerial = 0
+    private var lastDashboardActivity: Date?
     private var pendingScreenLock = false
     private var picking = false
     private var drops: [String: (urls: [URL], expires: Date)] = [:]
@@ -539,6 +540,22 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
     func screenLocked() {
         pendingScreenLock = true
         publishDashboardState()
+    }
+
+    /// Owner input in a tile window counts as input on the dashboard, so the page's device
+    /// deadline doesn't lock the journal, and close the tile, while the owner uses the tile.
+    /// A journal without `deviceActivity` ignores it.
+    func publishDashboardActivity() {
+        guard let webView, let document = dashboardDocument, let base = liveBaseURL(),
+              let origin = Self.documentOrigin(of: base) else { return }
+        let time = Date()
+        if let last = lastDashboardActivity, time.timeIntervalSince(last) < 0.5 { return }
+        lastDashboardActivity = time
+        webView.callAsyncJavaScript("""
+            if (location.origin !== origin || window.top !== window || window.solstoneDashboardDocument !== doc ||
+                !window.solDashboardLock || typeof window.solDashboardLock.deviceActivity !== 'function') return;
+            window.solDashboardLock.deviceActivity();
+            """, arguments: ["origin": origin, "doc": document], in: nil, in: .page) { _ in }
     }
 
     /// Each update belongs to a single top document. Also order replies to asynchronous

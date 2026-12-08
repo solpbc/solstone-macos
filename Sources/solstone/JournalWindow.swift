@@ -703,6 +703,7 @@ struct JournalWebView: NSViewRepresentable {
                 orderSolstoneSettingsWindowFront()
             }
             dashboardLock.publish = { [weak host] in host?.publishDashboardState() }
+            dashboardLock.pageActivity = { [weak host] in host?.publishDashboardActivity() }
             dashboardLock.notifyScreenLock = { [weak host] in host?.screenLocked() }
         }
         let configuration = Self.makeConfiguration(dataStore: websiteDataStore(), importHost: context.coordinator.importHost)
