@@ -504,6 +504,9 @@ actor FolderSourceEngine {
                 bumpPhotoStateEpoch(for: id)
                 var fresh = FolderPhotoSyncState()
                 fresh.prepareNewFolderSetup()
+                if ledger.folders[idx].keepOriginals {
+                    fresh.markKeepOriginalsDirty()
+                }
                 fresh.needsWalkBeforeFullScan = true
                 photoStates[id] = fresh
                 savePhotoSyncState(fresh, folderID: id)
@@ -538,7 +541,6 @@ actor FolderSourceEngine {
             bumpPhotoStateEpoch(for: id)
             ledger.pendingPhotoTurnOffs.remove(id)
             if var state = loadPhotoSyncState(folderID: id) {
-                state.configDirty = true
                 state.needsFullScan = true
                 state.needsWalkBeforeFullScan = true
                 photoStates[id] = state
@@ -651,7 +653,7 @@ actor FolderSourceEngine {
         if ledger.folders[idx].sharedPhotoPathActive {
             bumpPhotoConfigGen(for: id)
             if var state = loadPhotoSyncState(folderID: id) {
-                state.configDirty = true
+                state.markFacetDirty()
                 photoStates[id] = state
                 savePhotoSyncState(state, folderID: id)
             }
@@ -690,7 +692,7 @@ actor FolderSourceEngine {
         if ledger.folders[idx].sharedPhotoPathActive {
             bumpPhotoConfigGen(for: id)
             if var state = loadPhotoSyncState(folderID: id) {
-                state.configDirty = true
+                state.markPausedDirty()
                 photoStates[id] = state
                 savePhotoSyncState(state, folderID: id)
             }
@@ -706,7 +708,7 @@ actor FolderSourceEngine {
         if ledger.folders[idx].sharedPhotoPathActive {
             bumpPhotoConfigGen(for: id)
             if var state = loadPhotoSyncState(folderID: id) {
-                state.configDirty = true
+                state.markPausedDirty()
                 photoStates[id] = state
                 savePhotoSyncState(state, folderID: id)
             }
@@ -766,7 +768,6 @@ actor FolderSourceEngine {
             bumpPhotoStateEpoch(for: id)
             ledger.pendingPhotoTurnOffs.remove(id)
             if var state = loadPhotoSyncState(folderID: id) {
-                state.configDirty = true
                 state.needsFullScan = true
                 state.needsWalkBeforeFullScan = true
                 photoStates[id] = state
@@ -897,7 +898,7 @@ actor FolderSourceEngine {
         ledger.folders[idx].photoInterpretation = interpretation
         bumpPhotoConfigGen(for: id)
         if ledger.folders[idx].photoPathOptedIn, var state = loadPhotoSyncState(folderID: id) {
-            state.configDirty = true
+            state.markInterpretationDirty()
             photoStates[id] = state
             savePhotoSyncState(state, folderID: id)
         }
@@ -911,7 +912,7 @@ actor FolderSourceEngine {
         ledger.folders[idx].keepOriginals = enabled
         bumpPhotoConfigGen(for: id)
         if ledger.folders[idx].photoPathOptedIn, var state = loadPhotoSyncState(folderID: id) {
-            state.configDirty = true
+            state.markKeepOriginalsDirty()
             photoStates[id] = state
             savePhotoSyncState(state, folderID: id)
         }

@@ -695,9 +695,17 @@ struct FolderPhotosTests {
         clockBox.value = clockBox.value.addingTimeInterval(120)
         await source.setPhotoPath(id: fid, enabled: true, includeHistory: false)
 
-        // Bootstrap sent 0 candidates + configure(range: "none"); old.jpg held out; 0 pixels sent.
+        // Bootstrap sent 0 candidates + conditional configure(initial_range: "none") without range/paused/keep_originals;
+        // old.jpg stays held out; 0 pixels sent.
         #expect(transport.scanStarts.first?.totalItems == 0)
-        #expect(transport.configures.first?.range == .newOnly)
+        #expect(transport.scanStarts.first?.keepOriginals == nil, "scan/start must omit keep_originals so H is never overwritten")
+        #expect(transport.configures.count == 1)
+        #expect(transport.configures.first?.initialRange == .newOnly)
+        #expect(transport.configures.first?.range == nil)
+        #expect(transport.configures.first?.widenRange == nil)
+        #expect(transport.configures.first?.paused == nil)
+        #expect(transport.configures.first?.keepOriginals == nil)
+        #expect(transport.configures.first?.interpretation == nil)
         #expect(transport.uploadedPixels.isEmpty)
         let afterOptIn = try #require(source.snapshot.folders.first { $0.id == fid })
         #expect(afterOptIn.hasHeldOutPhotoHistory == true)
@@ -729,9 +737,65 @@ struct FolderPhotosTests {
         #expect(afterScan.olderPhotoHistoryScanned == true)
         #expect(afterScan.photoHistoryOptedIn == false)
         #expect(transport.scanBatches.last?.candidates.map(\.relativePath) == ["old.jpg"])
+        #expect(transport.scanStarts.last?.keepOriginals == nil)
+        #expect(transport.configures.count == 1, "post-bootstrap scanOlderPhotoHistory must stay scan-only with zero extra configure")
         #expect(transport.configures.last?.range == nil, "scanOlderPhotoHistory must not commit a range")
         #expect(transport.configures.last?.widenRange == nil, "scanOlderPhotoHistory must not commit widen_range")
         #expect(transport.uploadedPixels.isEmpty)
+
+        // Single-field explicit edits emit ONLY the edited field and omit all unrelated fields so H settings stay intact.
+        await source.setKeepOriginals(id: fid, enabled: true)
+        await source.tick()
+        #expect(transport.configures.count == 2)
+        #expect(transport.configures.last?.keepOriginals == true)
+        #expect(transport.configures.last?.interpretation == nil)
+        #expect(transport.configures.last?.paused == nil)
+        #expect(transport.configures.last?.initialRange == nil)
+        #expect(transport.configures.last?.range == nil)
+
+        await source.setPhotoInterpretation(id: fid, interpretation: .personalPhotoCollection)
+        await source.tick()
+        #expect(transport.configures.count == 3)
+        #expect(transport.configures.last?.interpretation == .personalPhotoCollection)
+        #expect(transport.configures.last?.keepOriginals == nil)
+        #expect(transport.configures.last?.paused == nil)
+
+        await source.pauseFolder(id: fid)
+        await source.tick()
+        #expect(transport.configures.count == 4)
+        #expect(transport.configures.last?.paused == true)
+        #expect(transport.configures.last?.keepOriginals == nil)
+        #expect(transport.configures.last?.interpretation == nil)
+
+        await source.resumeFolder(id: fid)
+        await source.tick()
+        #expect(transport.configures.count == 5)
+        #expect(transport.configures.last?.paused == false)
+        #expect(transport.configures.last?.keepOriginals == nil)
+        #expect(transport.configures.last?.interpretation == nil)
+
+        // Older pre-15.10.0 journal fallback: substate=="choose" with held-out history keeps explicit review open.
+        let olderChooseStatus = PhotoCollectionStatus(
+            collection: .folder(deviceCID: "cid-mac-test", folderID: fid),
+            state: "setting_up",
+            substate: "choose",
+            upgradeState: .sharedPhotoPathActive,
+            counts: PhotoCollectionCounts(),
+            historyEstimates: [:]
+        )
+        let olderChoosePolicy = FolderPhotoControlsPolicy(
+            folderID: fid,
+            folderPhotosCapabilityListed: true,
+            isSetup: false,
+            kindsPhotosEnabled: true,
+            photoPathOptedIn: true,
+            photoHistoryOptedIn: false,
+            hasHeldOutPhotoHistory: true,
+            olderPhotoHistoryScanned: false,
+            photoStatus: FolderPhotoStatusSummary(status: olderChooseStatus)
+        )
+        #expect(olderChoosePolicy.showsChooseInitialRangeInJournal)
+        #expect(olderChoosePolicy.showsScanOlderPhotosAction)
 
         // Policy matrix: scanned folder (zero vs later nonzero counts) vs fresh range="none" folder.
         let scannedZeroPolicy = FolderPhotoControlsPolicy(
@@ -1229,5 +1293,70 @@ struct FolderPhotosTests {
         #expect(wantedReq.url.path == FolderPhotoWire.wantedPath)
         #expect(wantedReq.url.query == "folder_id=photos-wire-test&limit=12")
         #expect(wantedReq.protocolVersion == "3")
+
+        // Verify actual serialized JSON wire bodies for scan/start and configure through FolderLiveTransport:
+        // 1. scan/start omits keep_originals (never clobbers H).
+        let startReply = """
+        {"ok": true, "collection": {"kind": "folder", "device_cid": "sha256:abc", "folder_id": "photos-wire-test"}}
+        """
+        FolderPhotoWireCaptureProtocol.reset(replyJSON: startReply)
+        var st = FolderPhotoSyncState()
+        st.optInExistingFolder(existing: [(relPath: "old.jpg", inode: nil)])
+        let full = try #require(st.buildFullScan(
+            folderID: "photos-wire-test", scanID: "s-1", displayName: "Photos",
+            deviceName: "Mac", deviceKind: "mac", interpretation: .mixed, keepOriginals: false, facet: nil
+        ))
+        _ = await transport.postFolderPhotoScanStart(full.start, serverURL: "http://127.0.0.1:19999")
+        let startReq = try #require(FolderPhotoWireCaptureProtocol.snapshot().first)
+        let startJSON = try #require(JSONSerialization.jsonObject(with: startReq.body) as? [String: Any])
+        #expect(startJSON["keep_originals"] == nil)
+        #expect(startJSON["paused"] == nil)
+
+        // 2. Automatic bootstrap configure serializes strictly initial_range="none" and omits range/paused/keep_originals/interpretation.
+        let cfgReply = """
+        {
+          "contract_version": 1,
+          "collection": {"kind": "folder", "device_cid": "sha256:abc", "folder_id": "photos-wire-test"},
+          "state": "paused",
+          "substate": "steady",
+          "keep_originals": true,
+          "counts": {"scanned_total": 0, "selected": 0, "received": 0, "pending_analysis": 0, "in_journal": 0, "waiting_on_device": 0, "available": 0, "left_out": 0, "undated": 0, "unavailable": 0, "selected_originals": 0, "moved_to_trash_by_owner": 0},
+          "upgrade_state": "shared_photo_path_active"
+        }
+        """
+        FolderPhotoWireCaptureProtocol.reset(replyJSON: cfgReply)
+        st.markFullScanFinished(sentRevisions: full.sentRevisions, status: decodedStatus.status)
+        let autoCfg = try #require(st.buildConfigure(
+            folderID: "photos-wire-test", displayName: "Photos",
+            interpretation: .mixed, keepOriginals: false, paused: false, facet: nil
+        ))
+        _ = await transport.postFolderPhotoConfigure(autoCfg, serverURL: "http://127.0.0.1:19999")
+        let cfgReq = try #require(FolderPhotoWireCaptureProtocol.snapshot().first)
+        let cfgJSON = try #require(JSONSerialization.jsonObject(with: cfgReq.body) as? [String: Any])
+        #expect(cfgJSON["initial_range"] as? String == "none")
+        #expect(cfgJSON["range"] == nil)
+        #expect(cfgJSON["widen_range"] == nil)
+        #expect(cfgJSON["paused"] == nil)
+        #expect(cfgJSON["keep_originals"] == nil)
+        #expect(cfgJSON["interpretation"] == nil)
+        #expect(cfgJSON["display_name"] == nil)
+        #expect(cfgJSON["facet"] == nil)
+
+        // 3. Explicit single-field keep_originals edit serializes ONLY keep_originals and omits unrelated keys.
+        FolderPhotoWireCaptureProtocol.reset(replyJSON: cfgReply)
+        st.markConfigured(status: decodedStatus.status, sentRequest: autoCfg)
+        st.markKeepOriginalsDirty()
+        let koCfg = try #require(st.buildConfigure(
+            folderID: "photos-wire-test", displayName: "Photos",
+            interpretation: .mixed, keepOriginals: true, paused: false, facet: nil
+        ))
+        _ = await transport.postFolderPhotoConfigure(koCfg, serverURL: "http://127.0.0.1:19999")
+        let koReq = try #require(FolderPhotoWireCaptureProtocol.snapshot().first)
+        let koJSON = try #require(JSONSerialization.jsonObject(with: koReq.body) as? [String: Any])
+        #expect(koJSON["keep_originals"] as? Bool == true)
+        #expect(koJSON["interpretation"] == nil)
+        #expect(koJSON["paused"] == nil)
+        #expect(koJSON["initial_range"] == nil)
+        #expect(koJSON["range"] == nil)
     }
 }
