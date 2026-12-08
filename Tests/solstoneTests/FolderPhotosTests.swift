@@ -1093,4 +1093,141 @@ struct FolderPhotosTests {
         #expect(transport.uploadedPixels.isEmpty, "Stopping folder during preview preparation must upload 0 pixels")
         #expect(!FileManager.default.fileExists(atPath: stateFile.path), "Stopping folder during preview preparation must not recreate deleted state")
     }
+
+    private final class FolderPhotoWireCaptureProtocol: URLProtocol, @unchecked Sendable {
+        struct Captured: Sendable {
+            let method: String
+            let url: URL
+            let protocolVersion: String?
+            let contentType: String?
+            let body: Data
+        }
+
+        private static let lock = NSLock()
+        nonisolated(unsafe) private static var captured: [Captured] = []
+        nonisolated(unsafe) private static var replyBody: Data = Data()
+
+        static func reset(replyJSON: String) {
+            self.lock.withLock {
+                self.captured = []
+                self.replyBody = Data(replyJSON.utf8)
+            }
+        }
+
+        static func snapshot() -> [Captured] {
+            self.lock.withLock { self.captured }
+        }
+
+        override class func canInit(with request: URLRequest) -> Bool { true }
+        override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+
+        override func startLoading() {
+            var body = self.request.httpBody ?? Data()
+            if body.isEmpty, let stream = self.request.httpBodyStream {
+                stream.open()
+                var buffer = [UInt8](repeating: 0, count: 4096)
+                while stream.hasBytesAvailable {
+                    let n = stream.read(&buffer, maxLength: buffer.count)
+                    if n <= 0 { break }
+                    body.append(buffer, count: n)
+                }
+                stream.close()
+            }
+            let record = Captured(
+                method: self.request.httpMethod ?? "",
+                url: self.request.url ?? URL(string: "http://127.0.0.1")!,
+                protocolVersion: self.request.value(forHTTPHeaderField: "X-Solstone-Protocol-Version"),
+                contentType: self.request.value(forHTTPHeaderField: "Content-Type"),
+                body: body
+            )
+            let data = Self.lock.withLock { () -> Data in
+                Self.captured.append(record)
+                return Self.replyBody
+            }
+            let response = HTTPURLResponse(
+                url: record.url,
+                statusCode: 200,
+                httpVersion: "HTTP/1.1",
+                headerFields: ["Content-Type": "application/json"]
+            )!
+            self.client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+            self.client?.urlProtocol(self, didLoad: data)
+            self.client?.urlProtocolDidFinishLoading(self)
+        }
+
+        override func stopLoading() {}
+    }
+
+    @Test("FolderLiveTransport sends POST JSON for /folder/photos/status and GET query for /folder/photos/wanted")
+    func liveTransportUsesPostForPhotoStatusAndGetForWanted() async throws {
+        let statusReply = """
+        {
+          "ok": true,
+          "status": {
+            "contract_version": 1,
+            "collection": {"kind": "folder", "device_cid": "sha256:abc", "folder_id": "photos-wire-test"},
+            "display_name": "Photos",
+            "state": "setting_up",
+            "substate": "choose",
+            "keep_originals": false,
+            "counts": {
+              "scanned_total": 1, "selected": 0, "received": 0, "pending_analysis": 0,
+              "in_journal": 0, "waiting_on_device": 0, "available": 1, "left_out": 0,
+              "undated": 0, "unavailable": 0, "selected_originals": 0, "moved_to_trash_by_owner": 0
+            },
+            "upgrade_state": "shared_photo_path_active"
+          }
+        }
+        """
+        FolderPhotoWireCaptureProtocol.reset(replyJSON: statusReply)
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [FolderPhotoWireCaptureProtocol.self]
+        let transport = FolderLiveTransport(journal: UploadClient(sessionConfiguration: config))
+
+        let statusResult = await transport.fetchFolderPhotoStatus(
+            folderID: "photos-wire-test",
+            serverURL: "http://127.0.0.1:19999"
+        )
+        guard case .ok(let decodedStatus) = statusResult else {
+            Issue.record("Expected .ok status response, got \(statusResult)")
+            return
+        }
+        #expect(decodedStatus.status.substate == "choose")
+        #expect(decodedStatus.status.collection == .folder(deviceCID: "sha256:abc", folderID: "photos-wire-test"))
+
+        let statusReq = try #require(FolderPhotoWireCaptureProtocol.snapshot().first)
+        #expect(statusReq.method == "POST")
+        #expect(statusReq.url.path == FolderPhotoWire.statusPath)
+        #expect(statusReq.url.query == nil)
+        #expect(statusReq.protocolVersion == "3")
+        #expect(statusReq.contentType == "application/json")
+        let reqBody = try JSONDecoder().decode(FolderPhotoStatusRequest.self, from: statusReq.body)
+        #expect(reqBody.folderID == "photos-wire-test")
+
+        let wantedReply = """
+        {
+          "collection": {"kind": "folder", "device_cid": "sha256:abc", "folder_id": "photos-wire-test"},
+          "backpressured": false,
+          "paused": false,
+          "remaining": 0,
+          "wanted": []
+        }
+        """
+        FolderPhotoWireCaptureProtocol.reset(replyJSON: wantedReply)
+        let wantedResult = await transport.fetchFolderPhotoWanted(
+            folderID: "photos-wire-test",
+            limit: 12,
+            serverURL: "http://127.0.0.1:19999"
+        )
+        guard case .ok(let decodedWanted) = wantedResult else {
+            Issue.record("Expected .ok wanted response, got \(wantedResult)")
+            return
+        }
+        #expect(decodedWanted.wanted.isEmpty)
+        let wantedReq = try #require(FolderPhotoWireCaptureProtocol.snapshot().first)
+        #expect(wantedReq.method == "GET")
+        #expect(wantedReq.url.path == FolderPhotoWire.wantedPath)
+        #expect(wantedReq.url.query == "folder_id=photos-wire-test&limit=12")
+        #expect(wantedReq.protocolVersion == "3")
+    }
 }

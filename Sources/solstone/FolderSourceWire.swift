@@ -681,11 +681,11 @@ struct FolderLiveTransport: FolderSourceTransport {
     }
 
     func fetchFolderPhotoStatus(folderID: String, serverURL: String) async -> FolderPhotoHTTPResult<FolderPhotoStatusResponse> {
-        var components = URLComponents()
-        components.path = FolderPhotoWire.statusPath
-        components.queryItems = [URLQueryItem(name: "folder_id", value: folderID)]
-        guard let path = components.string else { return .permanentFailure(statusCode: 400, reasonCode: "invalid_query") }
-        return await self.getFolderPhotoJSON(path: path, serverURL: serverURL)
+        await self.postFolderPhotoJSON(
+            path: FolderPhotoWire.statusPath,
+            payload: FolderPhotoStatusRequest(folderID: folderID),
+            serverURL: serverURL
+        )
     }
 
     func uploadFolderPhotoPixels(
