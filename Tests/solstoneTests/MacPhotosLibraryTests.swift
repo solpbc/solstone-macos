@@ -11,7 +11,9 @@ private final class StubPhotosMedia: PhotosLibraryMediaAccess, @unchecked Sendab
     var accessValue: PhotosAccessState = .full
     var availabilityValue: PhotosLibraryAvailabilityState = .available
     var exportResult: PhotosCopyExportResult = .missingOnDevice
+    var exportHandler: (@Sendable (String, String?) -> PhotosCopyExportResult)?
     var changesResult: PhotosMetadataChanges = .delta(addedOrUpdated: [], removedIDs: [], token: nil)
+    var changesHandler: (@Sendable (Data?) -> PhotosMetadataChanges)?
     var catalogValue: [PhotosSmartAlbumEntry] = [
         PhotosSmartAlbumEntry(id: "recents-lib-a/L0/040", subtype: 209, title: "Recents", count: 0),
     ]
@@ -19,6 +21,10 @@ private final class StubPhotosMedia: PhotosLibraryMediaAccess, @unchecked Sendab
     var scanTokenValue: Data? = Data([1, 2, 3])
     var scanRows: [PhotosScanAssetRow] = []
     var scanCount = 0
+    var catalogCallCount = 0
+    var currentTokenCallCount = 0
+    var changesCallCount = 0
+    var exportCallCount = 0
     var availabilityListener: (@Sendable (PhotosLibraryAvailabilityState) -> Void)?
 
     func photosAccess() -> PhotosAccessState { accessValue }
@@ -31,7 +37,8 @@ private final class StubPhotosMedia: PhotosLibraryMediaAccess, @unchecked Sendab
     }
 
     func fetchSmartAlbumCatalog() async throws -> [PhotosSmartAlbumEntry] {
-        catalogValue
+        catalogCallCount += 1
+        return catalogValue
     }
 
     func scanAllVisibleMetadata(
@@ -45,8 +52,16 @@ private final class StubPhotosMedia: PhotosLibraryMediaAccess, @unchecked Sendab
         return PhotosFullScanSummary(totalItems: scanRows.count, earliestItemAt: nil, changeToken: scanTokenValue)
     }
 
-    func fetchMetadataChanges(since token: Data?) async -> PhotosMetadataChanges { changesResult }
-    func currentPhotosChangeToken() async -> Data? { currentTokenValue }
+    func fetchMetadataChanges(since token: Data?) async -> PhotosMetadataChanges {
+        changesCallCount += 1
+        if let changesHandler { return changesHandler(token) }
+        return changesResult
+    }
+
+    func currentPhotosChangeToken() async -> Data? {
+        currentTokenCallCount += 1
+        return currentTokenValue
+    }
 
     func exportPhotoCopy(
         localIdentifier: String,
@@ -54,7 +69,9 @@ private final class StubPhotosMedia: PhotosLibraryMediaAccess, @unchecked Sendab
         maxEdge: Int,
         allowNetwork: Bool
     ) async -> PhotosCopyExportResult {
-        exportResult
+        exportCallCount += 1
+        if let exportHandler { return exportHandler(localIdentifier, cloudID) }
+        return exportResult
     }
 }
 
@@ -62,18 +79,21 @@ private final class StubPhotosTransport: PhotosLibraryTransport, @unchecked Send
     var capabilityResult: Bool? = false
     var dashboardResult: PhotosDashboardFetchResult = .failed
     var scanStartCount = 0
+    var scanFinishCount = 0
     var pauseCount = 0
     var resumeCount = 0
     var postedStatuses: [PhotosCopyUploadPayload] = []
+    var postedChanges: [PhotosScanChangesPayload] = []
+    var wantedItems: [PhotosWantedItem] = []
 
     func checkCapability() async -> Bool? { capabilityResult }
     func postScanStart(_ payload: PhotosScanStartPayload) async throws { scanStartCount += 1 }
     func postScanBatch(_ payload: PhotosScanBatchPayload) async throws {}
-    func postScanFinish(_ payload: PhotosScanFinishPayload) async throws {}
-    func postScanChanges(_ payload: PhotosScanChangesPayload) async throws {}
+    func postScanFinish(_ payload: PhotosScanFinishPayload) async throws { scanFinishCount += 1 }
+    func postScanChanges(_ payload: PhotosScanChangesPayload) async throws { postedChanges.append(payload) }
     func postStatus(_ payload: PhotosDeviceStatusPayload) async throws {}
     func fetchWanted(limit: Int) async throws -> PhotosWantedResponse {
-        PhotosWantedResponse(paused: false, range: nil, wanted: [], remaining: 0)
+        PhotosWantedResponse(paused: false, range: wantedItems.isEmpty ? nil : "all", wanted: wantedItems, remaining: 0)
     }
     func postCopy(_ payload: PhotosCopyUploadPayload) async throws -> PhotosCopyReceipt {
         postedStatuses.append(payload)
@@ -488,6 +508,10 @@ struct MacPhotosLibraryTests {
         stub.exportResult = .missingOnDevice
         let adapter1 = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
         #expect(!adapter1.isSwitchGuardActive)
+        // Before any library baseline is established, missingOnDevice stays retryable.
+        #expect(await adapter1.exportPhotoCopy(localIdentifier: "old-1", cloudID: nil, maxEdge: 512, allowNetwork: false) == .failed)
+        _ = try await adapter1.scanAllVisibleMetadata(batchSize: 50) { _, _, _ in }
+        adapter1.commitCompletedFullScan(lastFullScanAt: Date().addingTimeInterval(1))
         #expect(await adapter1.exportPhotoCopy(localIdentifier: "old-1", cloudID: nil, maxEdge: 512, allowNetwork: false) == .missingOnDevice)
 
         adapter1.armLibrarySwitchGuard()
@@ -1093,5 +1117,266 @@ struct MacPhotosLibraryTests {
         adapter.commitCompletedFullScan(lastFullScanAt: Date().addingTimeInterval(1))
         #expect(adapter.persistedLibraryFingerprint == "RECENTS-EMPTY/L0/040")
         #expect(!adapter.isSwitchGuardActive)
+    }
+
+    @Test @MainActor func silentSwitchAcrossTwoWorkerPassesCommitsBAndReportsGenuineBDeletion() async throws {
+        let dir = try Self.makeTempDir("silent-switch-two-passes")
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let tokenA = Data("tok-lib-a".utf8)
+        let tokenB1 = Data("tok-lib-b-1".utf8)
+        let tokenB2 = Data("tok-lib-b-2".utf8)
+        let tokenB3 = Data("tok-lib-b-3".utf8)
+
+        let stub = StubPhotosMedia()
+        stub.catalogValue = [
+            PhotosSmartAlbumEntry(id: "RECENTS-LIB-A/L0/040", subtype: 209, title: "Recents", count: 1),
+        ]
+        stub.currentTokenValue = tokenA
+        stub.scanTokenValue = tokenA
+        stub.exportResult = .missingOnDevice
+
+        let adapter = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
+        let store = PhotosLibraryStore(fileURL: dir.appendingPathComponent("state.json"))
+        let transport = StubPhotosTransport()
+        transport.capabilityResult = true
+        transport.dashboardResult = .ok(Self.summary(state: "on", substate: "up_to_date"))
+
+        let engine = PhotosLibraryEngine(media: adapter, store: store, transport: transport, deviceKind: "mac")
+        let source = MacPhotosLibrarySource(
+            engine: engine,
+            media: adapter,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            runsLoop: false
+        )
+
+        // Complete initial scan on library A (and clear rescan cooldown as if A ran >30m ago).
+        await source.turnOnOrScan()
+        #expect(adapter.persistedLibraryFingerprint == "RECENTS-LIB-A/L0/040")
+        #expect(!adapter.isSwitchGuardActive)
+        #expect(transport.scanFinishCount == 1)
+        store.document.nextFullRescanAllowedAt = nil
+
+        // Silent System Photo Library switch A -> B (no 3143 callback).
+        stub.catalogValue = [
+            PhotosSmartAlbumEntry(id: "RECENTS-LIB-B/L0/040", subtype: 209, title: "Recents", count: 1),
+        ]
+        stub.currentTokenValue = tokenB1
+        stub.scanTokenValue = tokenB1
+        let deleteB1 = OSAllocatedUnfairLock(initialState: false)
+        stub.changesHandler = { since in
+            if since == tokenA {
+                return .expired(reason: "expired_3105")
+            }
+            if deleteB1.withLock({ $0 }) {
+                return .delta(addedOrUpdated: [], removedIDs: ["b-1/L0/001"], token: tokenB3)
+            }
+            return .delta(addedOrUpdated: [], removedIDs: [], token: tokenB2)
+        }
+
+        // Worker pass 1: libraryChanged() runs replacement scan on B; fingerprint B MUST commit
+        // and switch guard MUST clear BEFORE foreground() runs delta sync (no re-arm into 30m cooldown).
+        await source.tick()
+        #expect(transport.scanFinishCount == 2)
+        #expect(adapter.persistedLibraryFingerprint == "RECENTS-LIB-B/L0/040")
+        #expect(!adapter.isSwitchGuardActive)
+        #expect(!adapter.isAwaitingRecoveryScan)
+        #expect(transport.postedStatuses.isEmpty)
+        #expect(transport.postedChanges.allSatisfy { $0.removedIDs.isEmpty })
+
+        // Genuine deletion of a library B asset immediately on worker pass 2 (still inside 30m cooldown).
+        deleteB1.withLock { $0 = true }
+        stub.currentTokenValue = tokenB3
+        transport.wantedItems = [
+            PhotosWantedItem(
+                assetID: "b-1/L0/001",
+                cloudID: nil,
+                maxEdge: 512,
+                capturedAt: "2026-12-08T12:00:00Z",
+                reasonKind: "taken_by_me",
+                canReportGone: true
+            ),
+        ]
+        await source.tick()
+        #expect(transport.scanFinishCount == 2)
+        #expect(!adapter.isSwitchGuardActive)
+        #expect(transport.postedChanges.contains { $0.removedIDs == ["b-1/L0/001"] })
+        #expect(transport.postedStatuses.contains { $0.assetID == "b-1/L0/001" && $0.status == "gone" })
+    }
+
+    @Test @MainActor func pausedAndSleepingTicksSkipMetadataProbesWhileKeepingPassiveNotifications() async throws {
+        let dir = try Self.makeTempDir("paused-no-probe")
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let stub = StubPhotosMedia()
+        let adapter = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
+        let store = PhotosLibraryStore(fileURL: dir.appendingPathComponent("state.json"))
+        store.document.enabled = true
+        store.document.everEnabled = true
+        store.document.scanComplete = true
+        let transport = StubPhotosTransport()
+        transport.capabilityResult = true
+        transport.dashboardResult = .ok(Self.summary(state: "on", substate: "up_to_date"))
+
+        var ownerPaused = true
+        var syncPaused = false
+        let engine = PhotosLibraryEngine(media: adapter, store: store, transport: transport, deviceKind: "mac")
+        let source = MacPhotosLibrarySource(
+            engine: engine,
+            media: adapter,
+            ownerPaused: { ownerPaused },
+            paired: { true },
+            syncPaused: { syncPaused },
+            runsLoop: false
+        )
+        await source.start()
+        stub.catalogCallCount = 0
+        stub.currentTokenCallCount = 0
+        stub.changesCallCount = 0
+
+        // Owner-paused ticks must not query PhotoKit smart albums or change tokens.
+        await source.tick()
+        await source.tick()
+        #expect(stub.catalogCallCount == 0)
+        #expect(stub.currentTokenCallCount == 0)
+        #expect(stub.changesCallCount == 0)
+
+        // Sync-paused tick must not query PhotoKit.
+        ownerPaused = false
+        syncPaused = true
+        await source.tick()
+        #expect(stub.catalogCallCount == 0)
+        #expect(stub.currentTokenCallCount == 0)
+
+        // Sleeping tick must not query PhotoKit.
+        syncPaused = false
+        source.handleSleepStateChange(sleeping: true)
+        await source.tick()
+        #expect(stub.catalogCallCount == 0)
+        #expect(stub.currentTokenCallCount == 0)
+
+        // Passive availability notifications still propagate and arm switch guard without probing.
+        stub.availabilityValue = .volumeOffline
+        source.handleAvailabilityChange(.volumeOffline)
+        #expect(source.availability == .volumeOffline)
+        stub.availabilityValue = .switchingSystemLibrary
+        source.handleAvailabilityChange(.switchingSystemLibrary)
+        #expect(adapter.isSwitchGuardActive)
+        #expect(stub.catalogCallCount == 0)
+        #expect(stub.currentTokenCallCount == 0)
+    }
+
+    @Test @MainActor func legacyCompletedStateWithoutFingerprintProtectsOutstandingLeaseUntilBaselineEstablished() async throws {
+        // Sub-case A: upgraded pre-fingerprint state (scanComplete=true, no library-fingerprint.txt)
+        // on a readable DIFFERENT library B while discovery is deferred via peerDeferralUntil.
+        let dirA = try Self.makeTempDir("legacy-upgrade-diff-lib")
+        defer { try? FileManager.default.removeItem(at: dirA) }
+
+        let tokenA = Data("legacy-tok-a".utf8)
+        let tokenB = Data("tok-b-fresh".utf8)
+        let stubA = StubPhotosMedia()
+        stubA.catalogValue = [
+            PhotosSmartAlbumEntry(id: "RECENTS-LIB-B/L0/040", subtype: 209, title: "Recents", count: 1),
+        ]
+        stubA.currentTokenValue = tokenB
+        stubA.scanTokenValue = tokenB
+        stubA.exportResult = .missingOnDevice
+        stubA.changesHandler = { since in
+            since == tokenA
+                ? .expired(reason: "expired_3105")
+                : .delta(addedOrUpdated: [], removedIDs: [], token: tokenB)
+        }
+
+        let adapterA = MacPhotosMediaAdapter(inner: stubA, stateDirectory: dirA, tokenValidator: Self.stubTokenValidator)
+        #expect(adapterA.persistedLibraryFingerprint == nil)
+        let storeA = PhotosLibraryStore(fileURL: dirA.appendingPathComponent("state.json"))
+        storeA.document.enabled = true
+        storeA.document.everEnabled = true
+        storeA.document.scanComplete = true
+        storeA.document.changeToken = tokenA
+        storeA.document.lastFullScanAt = Date(timeIntervalSinceNow: -7200)
+        storeA.document.peerDeferralUntil = Date(timeIntervalSinceNow: 3600)
+
+        let transportA = StubPhotosTransport()
+        transportA.capabilityResult = true
+        transportA.dashboardResult = .ok(Self.summary(state: "on", substate: "bringing_in"))
+        transportA.wantedItems = [
+            PhotosWantedItem(
+                assetID: "a-only-1/L0/001",
+                cloudID: nil,
+                maxEdge: 512,
+                capturedAt: "2026-12-08T10:00:00Z",
+                reasonKind: "taken_by_me",
+                canReportGone: true
+            ),
+        ]
+
+        let engineA = PhotosLibraryEngine(media: adapterA, store: storeA, transport: transportA, deviceKind: "mac")
+        let sourceA = MacPhotosLibrarySource(
+            engine: engineA,
+            media: adapterA,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            runsLoop: false
+        )
+
+        // Deferred discovery polls the outstanding local-only lease: must NOT report "gone".
+        await sourceA.tick()
+        #expect(stubA.exportCallCount >= 1)
+        #expect(transportA.postedStatuses.isEmpty)
+        #expect(adapterA.persistedLibraryFingerprint == nil)
+
+        // Clear deferral: old token expires (3105) -> replacement full scan establishes baseline B.
+        storeA.document.peerDeferralUntil = nil
+        transportA.wantedItems = []
+        await sourceA.tick()
+        #expect(transportA.scanFinishCount == 1)
+        #expect(adapterA.persistedLibraryFingerprint == "RECENTS-LIB-B/L0/040")
+        #expect(!adapterA.isAwaitingRecoveryScan)
+        #expect(!adapterA.isSwitchGuardActive)
+
+        // After baseline B is established, a genuinely deleted B asset reports "gone" normally.
+        transportA.wantedItems = [
+            PhotosWantedItem(
+                assetID: "b-gone-1/L0/001",
+                cloudID: nil,
+                maxEdge: 512,
+                capturedAt: "2026-12-08T11:00:00Z",
+                reasonKind: "taken_by_me",
+                canReportGone: true
+            ),
+        ]
+        await sourceA.tick()
+        #expect(transportA.postedStatuses.contains { $0.assetID == "b-gone-1/L0/001" && $0.status == "gone" })
+
+        // Sub-case B: upgraded pre-fingerprint state on the SAME library A verifies its old token
+        // via an ordinary delta, seeding library-fingerprint.txt across relaunches.
+        let dirB = try Self.makeTempDir("legacy-upgrade-same-lib")
+        defer { try? FileManager.default.removeItem(at: dirB) }
+
+        let stubB = StubPhotosMedia()
+        stubB.catalogValue = [
+            PhotosSmartAlbumEntry(id: "RECENTS-LIB-A/L0/040", subtype: 209, title: "Recents", count: 1),
+        ]
+        stubB.currentTokenValue = tokenA
+        stubB.exportResult = .missingOnDevice
+        stubB.changesResult = .delta(addedOrUpdated: [], removedIDs: [], token: Data("tok-a-2".utf8))
+
+        let adapterB = MacPhotosMediaAdapter(inner: stubB, stateDirectory: dirB, tokenValidator: Self.stubTokenValidator)
+        #expect(adapterB.persistedLibraryFingerprint == nil)
+        #expect(await adapterB.exportPhotoCopy(localIdentifier: "a-1", cloudID: nil, maxEdge: 512, allowNetwork: false) == .failed)
+        // A nil token delta must not seed the missing baseline.
+        _ = await adapterB.fetchMetadataChanges(since: nil)
+        #expect(adapterB.persistedLibraryFingerprint == nil)
+        // Valid saved token delta proves the library matches and seeds the baseline.
+        _ = await adapterB.fetchMetadataChanges(since: tokenA)
+        #expect(adapterB.persistedLibraryFingerprint == "RECENTS-LIB-A/L0/040")
+
+        let relaunchedB = MacPhotosMediaAdapter(inner: stubB, stateDirectory: dirB, tokenValidator: Self.stubTokenValidator)
+        #expect(relaunchedB.persistedLibraryFingerprint == "RECENTS-LIB-A/L0/040")
+        #expect(await relaunchedB.exportPhotoCopy(localIdentifier: "a-1", cloudID: nil, maxEdge: 512, allowNetwork: false) == .missingOnDevice)
     }
 }
