@@ -646,46 +646,35 @@ struct FolderLiveTransport: FolderSourceTransport {
     // MARK: - Shared Folder-Photo Routes
 
     func postFolderPhotoScanStart(_ request: FolderPhotoScanStartRequest, serverURL: String) async -> FolderPhotoHTTPResult<FolderPhotoScanStartResponse> {
-        await self.postFolderPhotoJSON(path: FolderPhotoWire.scanStartPath, payload: request, serverURL: serverURL)
+        await self.sendFolderPhotoWireRequest(serverURL: serverURL) { try FolderPhotoWire.scanStartRequest(request) }
     }
 
     func postFolderPhotoScanBatch(_ request: FolderPhotoScanBatchRequest, serverURL: String) async -> FolderPhotoHTTPResult<FolderPhotoScanBatchResponse> {
-        await self.postFolderPhotoJSON(path: FolderPhotoWire.scanBatchPath, payload: request, serverURL: serverURL)
+        await self.sendFolderPhotoWireRequest(serverURL: serverURL) { try FolderPhotoWire.scanBatchRequest(request) }
     }
 
     func postFolderPhotoScanFinish(_ request: FolderPhotoScanFinishRequest, serverURL: String) async -> FolderPhotoHTTPResult<FolderPhotoScanFinishResponse> {
-        await self.postFolderPhotoJSON(path: FolderPhotoWire.scanFinishPath, payload: request, serverURL: serverURL)
+        await self.sendFolderPhotoWireRequest(serverURL: serverURL) { try FolderPhotoWire.scanFinishRequest(request) }
     }
 
     func postFolderPhotoScanChanges(_ request: FolderPhotoScanChangesRequest, serverURL: String) async -> FolderPhotoHTTPResult<FolderPhotoScanChangesResponse> {
-        await self.postFolderPhotoJSON(path: FolderPhotoWire.scanChangesPath, payload: request, serverURL: serverURL)
+        await self.sendFolderPhotoWireRequest(serverURL: serverURL) { try FolderPhotoWire.scanChangesRequest(request) }
     }
 
     func postFolderPhotoConfigure(_ request: FolderPhotoConfigureRequest, serverURL: String) async -> FolderPhotoHTTPResult<PhotoCollectionStatus> {
-        await self.postFolderPhotoJSON(path: FolderPhotoWire.configurePath, payload: request, serverURL: serverURL)
+        await self.sendFolderPhotoWireRequest(serverURL: serverURL) { try FolderPhotoWire.configureRequest(request) }
     }
 
     func fetchFolderPhotoWanted(folderID: String, limit: Int, serverURL: String) async -> FolderPhotoHTTPResult<FolderPhotoWantedResponse> {
-        var components = URLComponents()
-        components.path = FolderPhotoWire.wantedPath
-        components.queryItems = [
-            URLQueryItem(name: "folder_id", value: folderID),
-            URLQueryItem(name: "limit", value: String(max(1, min(limit, 50)))),
-        ]
-        guard let path = components.string else { return .permanentFailure(statusCode: 400, reasonCode: "invalid_query") }
-        return await self.getFolderPhotoJSON(path: path, serverURL: serverURL)
+        await self.sendFolderPhotoWireRequest(FolderPhotoWire.wantedRequest(folderID: folderID, limit: limit), serverURL: serverURL)
     }
 
     func postFolderPhotoNonCopy(_ request: PhotoNonCopyReport, serverURL: String) async -> FolderPhotoHTTPResult<FolderPhotoNonCopyResponse> {
-        await self.postFolderPhotoJSON(path: FolderPhotoWire.nonCopyPath, payload: request, serverURL: serverURL)
+        await self.sendFolderPhotoWireRequest(serverURL: serverURL) { try FolderPhotoWire.nonCopyRequest(request) }
     }
 
     func fetchFolderPhotoStatus(folderID: String, serverURL: String) async -> FolderPhotoHTTPResult<FolderPhotoStatusResponse> {
-        await self.postFolderPhotoJSON(
-            path: FolderPhotoWire.statusPath,
-            payload: FolderPhotoStatusRequest(folderID: folderID),
-            serverURL: serverURL
-        )
+        await self.sendFolderPhotoWireRequest(serverURL: serverURL) { try FolderPhotoWire.statusRequest(folderID: folderID) }
     }
 
     func uploadFolderPhotoPixels(
@@ -771,30 +760,37 @@ struct FolderLiveTransport: FolderSourceTransport {
         }
     }
 
-    private func getFolderPhotoJSON<Response: Decodable & Sendable>(
-        path: String,
-        serverURL: String
+    private func sendFolderPhotoWireRequest<Response: Decodable & Sendable>(
+        serverURL: String,
+        build: () throws -> FolderPhotoWireRequest
     ) async -> FolderPhotoHTTPResult<Response> {
+        let spec: FolderPhotoWireRequest
         do {
-            let reply = try await journal.folderRawGet(serverURL: serverURL, path: path)
-            return Self.classifyPhotoRoute(statusCode: reply.statusCode, data: reply.data, retryAfter: reply.retryAfter)
+            spec = try build()
         } catch {
-            return .retryable(statusCode: nil, retryAfterMs: nil)
-        }
-    }
-
-    private func postFolderPhotoJSON<Request: Encodable, Response: Decodable & Sendable>(
-        path: String,
-        payload: Request,
-        serverURL: String
-    ) async -> FolderPhotoHTTPResult<Response> {
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
-        guard let body = try? encoder.encode(payload) else {
             return .permanentFailure(statusCode: 400, reasonCode: "encode_failed")
         }
+        return await self.sendFolderPhotoWireRequest(spec, serverURL: serverURL)
+    }
+
+    private func sendFolderPhotoWireRequest<Response: Decodable & Sendable>(
+        _ spec: FolderPhotoWireRequest,
+        serverURL: String
+    ) async -> FolderPhotoHTTPResult<Response> {
         do {
-            let reply = try await journal.folderRawPostJSON(serverURL: serverURL, path: path, body: body)
+            let reply: (data: Data, statusCode: Int, retryAfter: String?)
+            switch spec.method {
+            case "GET":
+                reply = try await journal.folderRawGet(serverURL: serverURL, path: spec.path)
+            case "POST":
+                reply = try await journal.folderRawPostJSON(
+                    serverURL: serverURL,
+                    path: spec.path,
+                    body: spec.body ?? Data()
+                )
+            default:
+                return .permanentFailure(statusCode: 400, reasonCode: "unsupported_method")
+            }
             return Self.classifyPhotoRoute(statusCode: reply.statusCode, data: reply.data, retryAfter: reply.retryAfter)
         } catch {
             return .retryable(statusCode: nil, retryAfterMs: nil)
