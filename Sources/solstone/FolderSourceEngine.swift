@@ -541,8 +541,7 @@ actor FolderSourceEngine {
             bumpPhotoStateEpoch(for: id)
             ledger.pendingPhotoTurnOffs.remove(id)
             if var state = loadPhotoSyncState(folderID: id) {
-                state.needsFullScan = true
-                state.needsWalkBeforeFullScan = true
+                state.requestExplicitReenable()
                 photoStates[id] = state
                 savePhotoSyncState(state, folderID: id)
             }
@@ -768,8 +767,7 @@ actor FolderSourceEngine {
             bumpPhotoStateEpoch(for: id)
             ledger.pendingPhotoTurnOffs.remove(id)
             if var state = loadPhotoSyncState(folderID: id) {
-                state.needsFullScan = true
-                state.needsWalkBeforeFullScan = true
+                state.requestExplicitReenable()
                 photoStates[id] = state
                 savePhotoSyncState(state, folderID: id)
             }
@@ -870,9 +868,13 @@ actor FolderSourceEngine {
                     return (tracked.relPath, ino)
                 }
                 state.optInExistingFolder(existing: existing)
+                state.markExplicitActivation()
                 ledger.folders[idx].photoHistoryOptedIn = false
             } else {
                 state.prepareNewFolderSetup()
+                if isConfigured {
+                    state.markExplicitActivation()
+                }
                 ledger.folders[idx].photoHistoryOptedIn = false
             }
             photoStates[id] = state

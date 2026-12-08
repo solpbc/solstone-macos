@@ -33,6 +33,9 @@ struct FolderPhotosTests {
         var scanStartResultOverride: FolderPhotoHTTPResult<FolderPhotoScanStartResponse>?
         var pixelUploadResultOverride: FolderPhotoPixelUploadResult?
         var ownerActionWhileWanted: (@Sendable () async -> Void)?
+        var journalTurnedOff = false
+        var dropNextScanStartReply = false
+        var journalPaused = false
 
         private func defaultStatus(folderID: String) -> PhotoCollectionStatus {
             if let override = self.statusOverride { return override }
@@ -71,6 +74,16 @@ struct FolderPhotosTests {
             self.lock.withLock {
                 self.scanStarts.append(request)
                 if let override = self.scanStartResultOverride { return override }
+                if self.journalTurnedOff {
+                    if !request.activate {
+                        return .permanentFailure(statusCode: 400, reasonCode: "photo collection is turned off")
+                    }
+                    self.journalTurnedOff = false
+                }
+                if self.dropNextScanStartReply {
+                    self.dropNextScanStartReply = false
+                    return .retryable(statusCode: nil, retryAfterMs: nil)
+                }
                 return .ok(FolderPhotoScanStartResponse(
                     ok: true,
                     collection: .folder(deviceCID: self.deviceCID, folderID: request.folderID)
@@ -124,6 +137,17 @@ struct FolderPhotosTests {
                 await hook()
             }
             return self.lock.withLock {
+                if self.journalTurnedOff {
+                    return .permanentFailure(statusCode: 400, reasonCode: "photo collection is turned off")
+                }
+                if self.journalPaused {
+                    return .ok(FolderPhotoWantedResponse(
+                        collection: .folder(deviceCID: self.deviceCID, folderID: folderID),
+                        backpressured: false,
+                        paused: true,
+                        wanted: []
+                    ))
+                }
                 if !self.wantedQueue.isEmpty {
                     return .ok(self.wantedQueue.removeFirst())
                 }
@@ -149,6 +173,17 @@ struct FolderPhotosTests {
         func fetchFolderPhotoStatus(folderID: String, serverURL: String) async -> FolderPhotoHTTPResult<FolderPhotoStatusResponse> {
             self.lock.withLock {
                 if let override = self.statusResultOverride { return override }
+                if self.journalTurnedOff {
+                    return .ok(FolderPhotoStatusResponse(
+                        ok: true,
+                        status: PhotoCollectionStatus(
+                            collection: .folder(deviceCID: self.deviceCID, folderID: folderID),
+                            state: "off",
+                            substate: "turned_off",
+                            upgradeState: .sharedPhotoPathActive
+                        )
+                    ))
+                }
                 return .ok(FolderPhotoStatusResponse(ok: true, status: self.defaultStatus(folderID: folderID)))
             }
         }
@@ -1358,5 +1393,175 @@ struct FolderPhotosTests {
         #expect(koJSON["paused"] == nil)
         #expect(koJSON["initial_range"] == nil)
         #expect(koJSON["range"] == nil)
+    }
+
+    @Test
+    @MainActor
+    func turnOffTombstoneSurvivesRoutineQueuedRestartedFullScanAndResumesOnExplicitReenable() async throws {
+        let root = try makeTempDir("mac-turnoff-tombstone")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let watched = root.appendingPathComponent("Photos", isDirectory: true)
+        try FileManager.default.createDirectory(at: watched, withIntermediateDirectories: true)
+        let clockNow = Date(timeIntervalSince1970: 1_796_700_000)
+        let settled = clockNow.addingTimeInterval(-300)
+        let imgURL = watched.appendingPathComponent("IMG_001.jpg")
+        try makeJPEG().write(to: imgURL)
+        try FileManager.default.setAttributes([.modificationDate: settled], ofItemAtPath: imgURL.path)
+
+        let storeDir = root.appendingPathComponent("store", isDirectory: true)
+        let transport = StubTransport()
+        let engine = FolderSourceEngine(directory: storeDir)
+        let source = FolderSource(
+            engine: engine,
+            transport: transport,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:1" },
+            now: { clockNow },
+            runsLoop: false
+        )
+
+        // 1. Initial brand-new folder setup uses `activate: false` (succeeds for new collections without
+        //    ever clearing a tombstone).
+        guard case .added(let fid) = await source.pickFolder(url: watched) else {
+            Issue.record("expected .added")
+            return
+        }
+        await source.confirmFolder(id: fid)
+        await source.tick()
+        #expect(transport.scanStarts.map(\.activate) == [false])
+        let cid = try #require(transport.scanBatches.first?.candidates.first?.candidateID)
+
+        // 2. Simulate Sources -> Turn off on the journal BEFORE a routine full rescan runs
+        //    (`scanOlderPhotoHistory` on the live worker), across an app restart, AND across ordinary repoint!
+        transport.journalTurnedOff = true
+        transport.wantedQueue = [
+            FolderPhotoWantedResponse(
+                collection: .folder(deviceCID: "cid-mac-test", folderID: fid),
+                wanted: [
+                    PhotoWantedContractItem(
+                        candidateID: cid,
+                        capturedAt: "2026-07-14T10:00:00Z",
+                        reasonKind: "initial_range",
+                        deliveryMode: "preview_512",
+                        maxEdge: 512,
+                        maxBytes: 262_144,
+                        selectionRevision: "srev-1",
+                        wantedRevision: "w-tomb-1",
+                        canReportGone: true
+                    ),
+                ]
+            ),
+        ]
+        await source.scanOlderPhotoHistory(id: fid)
+
+        // Queued routine full scan on real worker sends `activate: false`, leaves tombstone intact,
+        // uploads 0 pixels, and refreshes folder photoStatus to "off".
+        #expect(transport.scanStarts.map(\.activate) == [false, false])
+        #expect(transport.journalTurnedOff == true, "Queued routine full scan must leave journal turn_off tombstone intact")
+        #expect(transport.uploadedPixels.isEmpty, "Turned-off collection must upload 0 pixels")
+        #expect(source.snapshot.folders.first { $0.id == fid }?.photoStatus?.state == "off")
+
+        // Additional routine tick while off does not spam scan/start or upload pixels.
+        await source.tick()
+        #expect(transport.scanStarts.map(\.activate) == [false, false])
+        #expect(transport.journalTurnedOff == true)
+        #expect(transport.uploadedPixels.isEmpty)
+
+        // App restart reloading persisted state from disk: routine rescan STILL sends `activate: false`
+        // and leaves tombstone intact with 0 pixels!
+        let restartedEngine = FolderSourceEngine(directory: storeDir)
+        let restartedSource = FolderSource(
+            engine: restartedEngine,
+            transport: transport,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:1" },
+            now: { clockNow },
+            runsLoop: false
+        )
+        await restartedSource.tick()
+        #expect(transport.scanStarts.map(\.activate) == [false, false, false])
+        #expect(transport.journalTurnedOff == true, "Restarted full scan must leave journal turn_off tombstone intact")
+        #expect(transport.uploadedPixels.isEmpty)
+        #expect(restartedSource.snapshot.folders.first { $0.id == fid }?.photoStatus?.state == "off")
+
+        // Ordinary repoint MUST NOT set re-enable (`activate: false`, leaves tombstone intact)!
+        let repointedDir = root.appendingPathComponent("PhotosMoved", isDirectory: true)
+        try FileManager.default.createDirectory(at: repointedDir, withIntermediateDirectories: true)
+        let movedImg = repointedDir.appendingPathComponent("IMG_001.jpg")
+        try makeJPEG().write(to: movedImg)
+        try FileManager.default.setAttributes([.modificationDate: settled], ofItemAtPath: movedImg.path)
+        let repointed = await restartedSource.repointFolder(id: fid, url: repointedDir)
+        #expect(repointed == true)
+        await restartedSource.tick()
+        #expect(transport.scanStarts.last?.activate == false, "Ordinary repoint must send activate: false")
+        #expect(transport.journalTurnedOff == true, "Ordinary repoint must leave journal turn_off tombstone intact")
+        #expect(transport.uploadedPixels.isEmpty)
+
+        // 3. Explicit re-enable with start accepted + reply lost + H off + retry MUST NOT resurrect!
+        var kindsWithoutPhotos = FolderKinds.allOn
+        kindsWithoutPhotos.photos = false
+        await restartedSource.setKinds(id: fid, kinds: kindsWithoutPhotos)
+        await restartedSource.setKinds(id: fid, kinds: .allOn)
+        transport.dropNextScanStartReply = true
+        await restartedSource.tick()
+        #expect(transport.scanStarts.last?.activate == true, "Explicit re-enable first attempt sends activate: true")
+        #expect(transport.journalTurnedOff == false, "Journal accepted start before reply was lost")
+        // H clicks Turn off before retry!
+        transport.journalTurnedOff = true
+        await restartedSource.tick()
+        #expect(transport.scanStarts.last?.activate == false, "Retry after lost scan/start reply must send activate: false")
+        #expect(transport.journalTurnedOff == true, "Lost-reply retry must NOT resurrect H turn_off tombstone")
+        #expect(transport.uploadedPixels.isEmpty)
+
+        // 4. Normal explicit device re-enable (Photos kind off -> on) sends `activate: true`,
+        //    deletes tombstone, then transient upload retains wanted lease across H folder pause
+        //    (`paused: true, wanted: []` -> 0 reads/uploads) and delivers once H resumes!
+        transport.wantedQueue.removeAll()
+        await restartedSource.setKinds(id: fid, kinds: kindsWithoutPhotos)
+        await restartedSource.setKinds(id: fid, kinds: .allOn)
+        await restartedSource.tick()
+        #expect(transport.scanStarts.last?.activate == true, "Explicit device re-enable must send activate: true")
+        #expect(transport.journalTurnedOff == false, "Explicit device re-enable must clear journal tombstone")
+        let resumedCID = try #require(transport.scanBatches.last?.candidates.first?.candidateID)
+        // Lease resumedCID, fail transiently -> lease retained in pendingWanted.
+        transport.pixelUploadResultOverride = .retryable(statusCode: 503, retryAfterMs: nil)
+        transport.wantedQueue = [
+            FolderPhotoWantedResponse(
+                collection: .folder(deviceCID: "cid-mac-test", folderID: fid),
+                wanted: [
+                    PhotoWantedContractItem(
+                        candidateID: resumedCID,
+                        capturedAt: "2026-07-14T10:00:00Z",
+                        reasonKind: "initial_range",
+                        deliveryMode: "preview_512",
+                        maxEdge: 512,
+                        maxBytes: 262_144,
+                        selectionRevision: "srev-2",
+                        wantedRevision: "w-pause-mac-1",
+                        canReportGone: true
+                    ),
+                ]
+            ),
+        ]
+        await restartedSource.tick()
+        #expect(transport.uploadedPixels.count == 1)
+        let fullReadsBeforePause = restartedSource.photoIOCounters.snapshot().fullReads
+
+        // H pauses folder -> /wanted returns `paused: true, wanted: []` (status still reports setting_up/on in stub):
+        // Retained lease MUST NOT be prepared/read/uploaded on this pass, and MUST stay queued for resume!
+        transport.pixelUploadResultOverride = nil
+        transport.journalPaused = true
+        await restartedSource.tick()
+        #expect(restartedSource.photoIOCounters.snapshot().fullReads == fullReadsBeforePause, "Paused folder must NOT prepare/read retained wanted lease")
+        #expect(transport.uploadedPixels.count == 1, "Paused folder must NOT send retained wanted lease")
+
+        // H resumes folder (`paused: false, wanted: []`) -> retained lease now uploads and settles!
+        transport.journalPaused = false
+        await restartedSource.tick()
+        #expect(transport.uploadedPixels.count == 2, "Resumed folder must deliver retained wanted lease")
     }
 }
