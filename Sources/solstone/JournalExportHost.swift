@@ -665,6 +665,14 @@ final class JournalExportTransferManager {
         statusListeners.removeValue(forKey: token)
     }
 
+    var statusListenerCount: Int {
+        statusListeners.count
+    }
+
+    func publishStatusForTesting(_ next: JournalExportStatusSnapshot) {
+        publish(next)
+    }
+
     private func publish(_ next: JournalExportStatusSnapshot) {
         snapshot = next
         for listener in statusListeners.values {
@@ -1707,6 +1715,10 @@ final class JournalExportHost {
         self.transportKind = transportKind
         self.presentSavePanel = presentSavePanel
         self.windowProvider = windowProvider ?? { nil }
+    }
+
+    var hasEventEmitter: Bool {
+        listenerToken != nil
     }
 
     func attachEventEmitter(_ emitter: @escaping @MainActor ([String: Any]) -> Void) {

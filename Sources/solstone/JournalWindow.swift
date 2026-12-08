@@ -294,7 +294,6 @@ struct JournalWindowSceneRoot: View {
                 }
                 .modifier(DashboardLockLifecycle(lock: appState.dashboardLock))
                 .onAppear { appState.dashboardLock.refresh() }
-                .onChange(of: appState.journalHomeBaseChangeToken) { _, _ in appState.dashboardLock.changeJournal() }
                 .onChange(of: routeRevoked) { _, revoked in if revoked { appState.dashboardLock.lock() } }
                 .task(id: markRestoreKey) {
                     guard Self.shouldRunMarkRestore(for: markRestoreKey, lastAttemptedToken: &attemptedMarkRestoreToken) else {
@@ -443,34 +442,25 @@ private struct JournalWindowView: View {
             if let card = session.socialJoinHeldCard,
                !routeRevoked || card.opensInSameMacBrowser {
                 socialJoinHeldCardView(card)
-            } else if routeRevoked {
+            } else if session.showsHonestyOverlay(routeRevoked: routeRevoked) {
                 honestyOverlay
-            } else {
-                switch session.state {
-                case .held, .linkDown:
-                    honestyOverlay
-                case .loading:
-                    ProgressView(UICopy.JOURNAL_WINDOW_LOADING)
-                        .controlSize(.large)
-                case .loaded:
-                    EmptyView()
-                case .error:
-                    VStack(spacing: 12) {
-                        Text(UICopy.JOURNAL_WINDOW_ERROR)
-                            .font(.headline)
-                        Button(UICopy.JOURNAL_WINDOW_RETRY) {
-                            Task {
-                                await session.retry()
-                            }
+            } else if session.showsLoadingOverlay {
+                ProgressView(UICopy.JOURNAL_WINDOW_LOADING)
+                    .controlSize(.large)
+            } else if session.state == .error {
+                VStack(spacing: 12) {
+                    Text(UICopy.JOURNAL_WINDOW_ERROR)
+                        .font(.headline)
+                    Button(UICopy.JOURNAL_WINDOW_RETRY) {
+                        Task {
+                            await session.retry()
                         }
-                        .accessibilityIdentifier(AXID.Journal.Browser.retry)
                     }
-                    .padding(24)
-                    .background(.regularMaterial)
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
-                case .socialJoinHeld:
-                    EmptyView()
+                    .accessibilityIdentifier(AXID.Journal.Browser.retry)
                 }
+                .padding(24)
+                .background(.regularMaterial)
+                .clipShape(RoundedRectangle(cornerRadius: 8))
             }
 
             AXStateCompanion(
@@ -870,6 +860,7 @@ struct JournalWebView: NSViewRepresentable {
                       self.pendingLoadGeneration == command.generation
                 else { return }
                 logJournalWindowLoad(command.url)
+                self.importHost?.ensureExportEmitterAttached()
                 self.importHost?.install(on: webView.configuration.userContentController, for: command.baseURL)
                 let navigation = webView.load(URLRequest(url: command.url))
                 self.seam.registerAppInitiatedLoad(navigation: navigation, generation: command.generation, command: command)
@@ -946,6 +937,9 @@ struct JournalWebView: NSViewRepresentable {
         }
 
         func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+            if !isTornDown {
+                importHost?.ensureExportEmitterAttached()
+            }
             importHost?.mainFrameCommitted()
             seam.didCommit(navigation: navigation, committedDocumentURL: webView.url)
         }
@@ -967,7 +961,7 @@ struct JournalWebView: NSViewRepresentable {
         }
 
         func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
-            importHost?.tearDown()
+            importHost?.handleProcessTerminated()
             downloads.cancelActive()
             seam.contentProcessTerminated()
         }

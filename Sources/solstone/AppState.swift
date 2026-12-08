@@ -75,7 +75,8 @@ public final class AppState {
     var photosSource: MacPhotosLibrarySource?
     var folderSource: FolderSource?
     var importSource: ImportSource?
-    let dashboardLock = DashboardDeviceLock()
+    let dashboardLock: DashboardDeviceLock
+    @ObservationIgnored private var dashboardLockPairingState: DashboardLockPairingState = .untracked
     @ObservationIgnored let exportTransferManager = JournalExportTransferManager()
     var terminalSource: TerminalSource?
     /// The owner turned terminal on and solstone for tmux is still here: ask first.
@@ -1614,6 +1615,7 @@ public final class AppState {
         browserRepair.destinationGeneration += 1
 #endif
         await tunnelLifecycleOwner.reevaluatePairing()
+        reconcileDashboardLockPairing()
         uploadCoordinator.refreshLastJournalDelivery()
     }
 
@@ -2405,6 +2407,8 @@ public final class AppState {
         discoveryCatalog?.wipe()
         tilePins?.wipe()
         WebTileOpener.shared.forgetJournal()
+        dashboardLockPairingState = .cleared
+        dashboardLock.changeJournal()
         await obsidianSource?.restartFirstSetup()
         await screenshotSource?.restartFirstSetup()
         await photosSource?.restartFirstSetup()
@@ -2416,6 +2420,8 @@ public final class AppState {
         discoveryCatalog?.wipe()
         tilePins?.wipe()
         WebTileOpener.shared.forgetJournal()
+        dashboardLockPairingState = .cleared
+        dashboardLock.changeJournal()
         // A cleared answer also ends any mark attempt for the old credential, so a
         // later pairing never compares its answer against a stale revision.
         pendingMarkCredentialRevision = nil
@@ -2553,6 +2559,7 @@ public final class AppState {
         )
         self.setupModel = setupModel
         self.bringSolstoneToFront = orderSolstoneSettingsWindowFront
+        self.dashboardLock = DashboardDeviceLock()
 
         self.pauseManager = pauseManager
         self.storageManager = storageManager
@@ -2868,6 +2875,7 @@ public final class AppState {
         configureImportSource()
         configureTerminalSource()
         observeSharedSourceInputs()
+        observeDashboardLockPairing()
         syncMicrophonePriorityList()
 
         if automaticObservationPipelineEnabled {
@@ -2951,7 +2959,8 @@ public final class AppState {
         emptyMicrophoneState: MicrophoneEmptyState? = nil,
         snapshotSafariCaution: Bool = false,
         snapshotAccessibilityCaution: Bool = false,
-        journalWebDataStore: JournalWebDataStoreController? = nil
+        journalWebDataStore: JournalWebDataStoreController? = nil,
+        dashboardLock: DashboardDeviceLock = DashboardDeviceLock()
     ) -> AppState {
         snapshotAudioMonitorMode = true
         defer { snapshotAudioMonitorMode = false }
@@ -2980,7 +2989,8 @@ public final class AppState {
             permissionPollScheduler: permissionPollScheduler,
             logAdapter: logAdapter,
             captureStartOperation: captureStartOperation,
-            journalWebDataStore: journalWebDataStore
+            journalWebDataStore: journalWebDataStore,
+            dashboardLock: dashboardLock
         )
         state.shortcutController.seedSnapshotState(shortcutState)
         if let screenFailure {
@@ -3098,8 +3108,10 @@ public final class AppState {
         permissionPollScheduler: PermissionPollScheduler = .live(),
         logAdapter: DiagnosticEvidenceLoggingAdapter = .live,
         captureStartOperation: CaptureCoordinator.StartOperation? = nil,
-        journalWebDataStore providedJournalWebDataStore: JournalWebDataStoreController? = nil
+        journalWebDataStore providedJournalWebDataStore: JournalWebDataStoreController? = nil,
+        dashboardLock providedDashboardLock: DashboardDeviceLock = DashboardDeviceLock()
     ) {
+        self.dashboardLock = providedDashboardLock
         let pauseManager = PauseManager()
         let captureTarget = AppStateBridgeTarget()
         let shortcutController = PauseShortcutController(
@@ -3311,6 +3323,7 @@ public final class AppState {
         configureScreenPreviewInvalidation()
         uploadCoordinator.refreshLastSuccessfulJournalContact()
         uploadCoordinator.refreshLastJournalDelivery()
+        observeDashboardLockPairing()
 
         // No pause restore, no segment recovery,
         // no startRecording, no upload sync, no AppState.shared assignment.
@@ -3340,6 +3353,59 @@ public final class AppState {
         guard let sharedSources, let identity = admittedSharedSourceIdentity else { return [] }
         if let source = obsidianSource, source.isOn && !source.vaultConfirmed { return [] }
         return sharedSources.devices(for: identity)
+    }
+
+    private enum DashboardLockPairingState: Equatable {
+        case untracked
+        case paired(String)
+        case cleared
+    }
+
+    private func observeDashboardLockPairing() {
+        withObservationTracking {
+            _ = tunnelLifecycleOwner.currentSourcePairing
+            _ = tunnelLifecycleOwner.sourcePairingAbsent
+            _ = tunnelLifecycleOwner.ordinaryRouteRevoked
+            _ = tunnelLifecycleOwner.connectionVerdict.failureCause
+        } onChange: { [weak self] in
+            Task { @MainActor in self?.observeDashboardLockPairing() }
+        }
+        reconcileDashboardLockPairing()
+    }
+
+    internal func reconcileDashboardLockPairing() {
+        let owner = tunnelLifecycleOwner
+        let revision = owner.currentSourcePairing
+        let revoked = owner.ordinaryRouteRevoked || owner.connectionVerdict.failureCause == .revoked
+        let absent = owner.sourcePairingAbsent
+
+        if absent || revoked {
+            let hadLockState = dashboardLock.admitted
+                || dashboardLock.pinEnabled
+                || dashboardLock.journalTimeoutSeconds != nil
+            let shouldReset = dashboardLockPairingState != .cleared || hadLockState
+            dashboardLockPairingState = .cleared
+            if shouldReset {
+                dashboardLock.changeJournal()
+            }
+            return
+        }
+
+        guard let revision else {
+            // A transient nil revision while a credential refresh or reconnect is in flight
+            // without absence or revocation leaves the current journal's lock state intact.
+            return
+        }
+
+        switch dashboardLockPairingState {
+        case .paired(let previous) where previous != revision:
+            dashboardLockPairingState = .paired(revision)
+            dashboardLock.changeJournal()
+        case .paired:
+            break
+        case .untracked, .cleared:
+            dashboardLockPairingState = .paired(revision)
+        }
     }
 
     private func observeSharedSourceInputs() {
@@ -3607,9 +3673,17 @@ public final class AppState {
             exportTransferManager.handleTransportChange(newTransport: route == .relay ? "relay" : "local")
         case .error(.revoked), .error(.refusalsExhausted):
             exportTransferManager.cancelForUnpair()
+            let hadLockState = dashboardLock.admitted
+                || dashboardLock.pinEnabled
+                || dashboardLock.journalTimeoutSeconds != nil
+            if dashboardLockPairingState != .cleared || hadLockState {
+                dashboardLockPairingState = .cleared
+                dashboardLock.changeJournal()
+            }
         case .disconnected, .connecting, .error:
             break
         }
+        reconcileDashboardLockPairing()
 
         let becameConnected = isConnected(newState) && !isConnected(previousState)
         if isConnected(newState) && isConnected(previousState) && newState != previousState {

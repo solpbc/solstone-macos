@@ -2433,6 +2433,445 @@ struct JournalWindowHonestyTests {
 
         _ = command
     }
+
+    @Test func transientTunnelTransitionsPreserveDashboardLockWhileJournalChangesResetIt() async throws {
+        for journalWindowOpen in [true, false] {
+            let pairingA = pairing(instanceID: "journal-a", clientCertPEM: "cert-a-1", fingerprint: "fp-a")
+            let pairingA2 = pairing(instanceID: "journal-a", clientCertPEM: "cert-a-2", fingerprint: "fp-a")
+            let pairingB = pairing(instanceID: "journal-b", clientCertPEM: "cert-b-1", fingerprint: "fp-b")
+            let store = PairingStore(pairing: pairingA)
+            let lock = DashboardDeviceLock(
+                enabled: true,
+                save: { _ in },
+                capability: { (true, true) },
+                verify: { _, _ in true }
+            )
+            var closeTilesCount = 0
+            lock.closeTiles = { closeTilesCount += 1 }
+
+            let state = AppState.forSnapshot(
+                triggerTunnelConnectedSync: { _ in },
+                pairingStoring: store,
+                pairingLoad: { try store.load() },
+                dashboardLock: lock
+            )
+            if journalWindowOpen {
+                state.didOpenWindow(.journal)
+            }
+            await state.reevaluateTunnelPairing()
+
+            func seedAdmittedPolicy() async {
+                lock.setActive(true)
+                await lock.perform(.unlock)
+                lock.policy(pinEnabled: true, seconds: 60)
+                #expect(lock.admitted)
+                #expect(lock.pinEnabled)
+                #expect(lock.journalTimeoutSeconds == 60)
+                #expect(lock.interval == 60)
+            }
+
+            await seedAdmittedPolicy()
+            let baselineCloseTiles = closeTilesCount
+
+            // Transient tunnel blips and route changes bump journalHomeBaseChangeToken but keep admission and tiles.
+            state.handleTunnelLifecycleState(.connected(localPort: 41000, via: .lan))
+            state.handleTunnelLifecycleState(.connecting)
+            state.handleTunnelLifecycleState(.connected(localPort: 41000, via: .relay))
+            state.handleTunnelLifecycleState(.connected(localPort: 42000, via: .lan))
+            #expect(lock.admitted)
+            #expect(lock.pinEnabled)
+            #expect(lock.journalTimeoutSeconds == 60)
+            #expect(lock.interval == 60)
+            #expect(closeTilesCount == baselineCloseTiles)
+
+            // Switch to Journal B resets admission, PIN policy, interval, and closes tiles.
+            try store.save(pairingB)
+            await state.reevaluateTunnelPairing()
+            #expect(!lock.admitted)
+            #expect(!lock.pinEnabled)
+            #expect(lock.journalTimeoutSeconds == nil)
+            #expect(lock.interval == 300)
+            #expect(closeTilesCount == baselineCloseTiles + 1)
+
+            // Direct re-pair with a new credential to Journal A resets lock state too.
+            try store.save(pairingA)
+            await state.reevaluateTunnelPairing()
+            await seedAdmittedPolicy()
+            let beforeDirectRepair = closeTilesCount
+            try store.save(pairingA2)
+            await state.reevaluateTunnelPairing()
+            #expect(!lock.admitted)
+            #expect(!lock.pinEnabled)
+            #expect(lock.journalTimeoutSeconds == nil)
+            #expect(lock.interval == 300)
+            #expect(closeTilesCount == beforeDirectRepair + 1)
+
+            // Unpair (store deleted) resets lock state.
+            await seedAdmittedPolicy()
+            let beforeUnpair = closeTilesCount
+            try store.delete()
+            await state.reevaluateTunnelPairing()
+            #expect(!lock.admitted)
+            #expect(!lock.pinEnabled)
+            #expect(lock.journalTimeoutSeconds == nil)
+            #expect(lock.interval == 300)
+            #expect(closeTilesCount == beforeUnpair + 1)
+
+            // Revocation resets lock state.
+            try store.save(pairingA)
+            await state.reevaluateTunnelPairing()
+            await seedAdmittedPolicy()
+            let beforeRevoke = closeTilesCount
+            state.handleTunnelLifecycleState(.error(.revoked))
+            #expect(!lock.admitted)
+            #expect(!lock.pinEnabled)
+            #expect(lock.journalTimeoutSeconds == nil)
+            #expect(lock.interval == 300)
+            #expect(closeTilesCount == beforeRevoke + 1)
+
+            // Clearing journal mark confirmation resets lock state.
+            state.handleTunnelLifecycleState(.connected(localPort: 41000, via: .lan))
+            await seedAdmittedPolicy()
+            let beforeMarkClear = closeTilesCount
+            state.clearJournalMarkConfirmation()
+            #expect(!lock.admitted)
+            #expect(!lock.pinEnabled)
+            #expect(lock.journalTimeoutSeconds == nil)
+            #expect(lock.interval == 300)
+            #expect(closeTilesCount == beforeMarkClear + 1)
+        }
+    }
+
+    @Test func honestyAndLoadingOverlaysStayQuietAcrossBriefReconnectsAndInWindowNavigation() async throws {
+        let base = JournalWindowLiveBase(.held)
+        let verdict = JournalWindowLiveVerdict(journalWindowConnectingVerdict())
+        final class LiveBool: @unchecked Sendable { var value = false }
+        let markHeld = LiveBool()
+        let session = JournalWindowSession(
+            resolveHomeBase: { base.value },
+            connectionVerdict: { verdict.value },
+            markHeld: { markHeld.value }
+        )
+        let seam = makeJournalWindowSeam(session: session)
+
+        // Cold held state shows honesty overlay even while connecting.
+        _ = await session.open(destination: .root)
+        #expect(session.state == .held)
+        #expect(session.showsHonestyOverlay(routeRevoked: false))
+        #expect(!session.showsLoadingOverlay)
+
+        // Cold load shows loading overlay until content commits.
+        base.value = .url("http://127.0.0.1:41000")
+        verdict.value = journalWindowConnectedVerdict()
+        let initial = try #require(await session.reloadRetainedDestination())
+        #expect(session.state == .loading)
+        #expect(!session.hasDisplayedContent)
+        #expect(session.showsLoadingOverlay)
+        #expect(!session.showsHonestyOverlay(routeRevoked: false))
+
+        completeJournalWindowLoad(initial, seam: seam)
+        #expect(session.state == .loaded)
+        #expect(session.hasDisplayedContent)
+        #expect(!session.showsLoadingOverlay)
+        #expect(!session.showsHonestyOverlay(routeRevoked: false))
+
+        // Ordinary in-window cross-document navigation does not flash loading overlay over displayed content.
+        _ = session.beginUserInitiatedNavigation(
+            url: URL(string: "http://127.0.0.1:41000/app/agents")!,
+            baseURL: initial.baseURL
+        )
+        #expect(session.state == .loading)
+        #expect(session.hasDisplayedContent)
+        #expect(!session.showsLoadingOverlay)
+        let navToken = NSObject()
+        seam.didStartProvisionalNavigation(navToken)
+        seam.didCommit(navigation: navToken, committedDocumentURL: URL(string: "http://127.0.0.1:41000/app/agents")!)
+        seam.didFinish(navigation: navToken)
+        #expect(session.state == .loaded)
+
+        // Brief transient .connecting linkDown stays quiet while loaded.
+        base.value = .held
+        verdict.value = journalWindowConnectingVerdict()
+        _ = await session.reloadRetainedDestination()
+        #expect(session.state == .linkDown)
+        #expect(session.isTransientConnectingVerdict)
+        #expect(!session.showsHonestyOverlay(routeRevoked: false))
+
+        // Connected axToken with nil failureCause also stays quiet during linkDown.
+        verdict.value = journalWindowConnectedVerdict()
+        #expect(!session.showsHonestyOverlay(routeRevoked: false))
+
+        // Non-transient verdicts, mark held, and unpaired disconnected all surface honesty overlay during linkDown.
+        let overlayVerdicts: [JournalConnectionVerdict] = [
+            journalWindowUnreachableVerdict(),
+            journalWindowNoRouteVerdict(),
+            journalWindowLoopbackVerdict(),
+            journalWindowNotEntitledVerdict(),
+            journalWindowRevokedVerdict(),
+            journalWindowKeychainVerdict(),
+            journalWindowVerdict(for: .mismatch),
+            journalWindowVerdict(for: .notServing),
+            journalWindowDisconnectedVerdict(),
+        ]
+        for v in overlayVerdicts {
+            verdict.value = v
+            #expect(session.showsHonestyOverlay(routeRevoked: false), "expected honesty overlay for verdict \(v.axToken) cause=\(String(describing: v.failureCause))")
+        }
+
+        verdict.value = journalWindowConnectingVerdict()
+        markHeld.value = true
+        #expect(session.showsHonestyOverlay(routeRevoked: false))
+        markHeld.value = false
+        #expect(!session.showsHonestyOverlay(routeRevoked: false))
+
+        // Owner clicking a blocked same-origin link during quiet linkDown surfaces honesty overlay immediately.
+        let blocked = seam.decideNavigationAction(
+            requestURL: URL(string: "http://127.0.0.1:41000/app/settings")!,
+            targetFrameIsMainFrame: true,
+            targetFrameIsNil: false,
+            shouldPerformDownload: false,
+            isUserInitiated: true
+        )
+        #expect(blocked == .cancel)
+        #expect(session.linkDownInteractionAttempted)
+        #expect(session.showsHonestyOverlay(routeRevoked: false))
+
+        // Recovering on the same port clears linkDownInteractionAttempted so the next brief blip is quiet again.
+        base.value = .url("http://127.0.0.1:41000")
+        verdict.value = journalWindowConnectedVerdict()
+        let recovered = await session.reloadRetainedDestination()
+        #expect(recovered == nil)
+        #expect(session.state == .loaded)
+        #expect(!session.linkDownInteractionAttempted)
+
+        base.value = .held
+        verdict.value = journalWindowConnectingVerdict()
+        _ = await session.reloadRetainedDestination()
+        #expect(session.state == .linkDown)
+        #expect(!session.showsHonestyOverlay(routeRevoked: false))
+
+        // Same-Mac socialJoinHeldCard takes precedence over routeRevoked.
+        let validSpaceRef = "at:space/did:plc:ewvi7nxzyoun6zhxrhs64oiz/app.solstone.memory.shared/3lbkxqpbsmt2c"
+        session.presentSameMacHeldSocialJoin(
+            SameMacHeldSocialJoinIntent(spaceRef: validSpaceRef, reason: .needsUpdate),
+            destination: .root
+        )
+        #expect(session.state == .socialJoinHeld)
+        #expect(!session.showsHonestyOverlay(routeRevoked: true))
+
+        // Active social-join probe shows loading overlay even after prior displayed content.
+        let store = InMemoryHeldSocialJoinStore()
+        store.save(validSpaceRef)
+        #expect(store.load() == validSpaceRef)
+        actor ProbeHold {
+            var continuation: CheckedContinuation<SocialStatusProbeResult, Never>?
+            var startedWaiters: [CheckedContinuation<Void, Never>] = []
+            func wait() async -> SocialStatusProbeResult {
+                await withCheckedContinuation { cont in
+                    continuation = cont
+                    let waiters = startedWaiters
+                    startedWaiters.removeAll()
+                    for waiter in waiters {
+                        waiter.resume()
+                    }
+                }
+            }
+            func waitUntilStarted() async {
+                if continuation != nil { return }
+                await withCheckedContinuation { startedWaiters.append($0) }
+            }
+            func release(_ result: SocialStatusProbeResult) {
+                continuation?.resume(returning: result)
+                continuation = nil
+            }
+        }
+        let probeHold = ProbeHold()
+        let probeSession = JournalWindowSession(
+            resolveHomeBase: { .url("http://127.0.0.1:41000") },
+            heldSocialJoinStore: store,
+            probeSocialStatus: { _ in
+                await probeHold.wait()
+            }
+        )
+        let probeSeam = makeJournalWindowSeam(session: probeSession)
+        let agentsDest = try #require(JournalWindowDestination(path: "/app/agents"))
+        let agentsCmd = try #require(await probeSession.open(destination: agentsDest))
+        completeJournalWindowLoad(agentsCmd, seam: probeSeam)
+        let probeTask = Task { @MainActor in
+            await probeSession.open(destination: .root)
+        }
+        await probeHold.waitUntilStarted()
+        #expect(probeSession.state == .loading)
+        #expect(probeSession.hasDisplayedContent)
+        #expect(probeSession.showsLoadingOverlay)
+        await probeHold.release(.needsUpdate)
+        let afterProbe = await probeTask.value
+        #expect(afterProbe == nil)
+        #expect(probeSession.state == .loaded)
+        #expect(probeSession.destination == agentsDest)
+        #expect(!probeSession.showsLoadingOverlay)
+
+        // Wire-up check on JournalWindow.swift.
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let windowSource = try String(contentsOf: root.appendingPathComponent("Sources/solstone/JournalWindow.swift"), encoding: .utf8)
+        #expect(windowSource.contains("session.showsHonestyOverlay(routeRevoked: routeRevoked)"))
+        #expect(windowSource.contains("session.showsLoadingOverlay"))
+        #expect(!windowSource.contains(".onChange(of: appState.journalHomeBaseChangeToken) { _, _ in appState.dashboardLock.changeJournal() }"))
+    }
+
+    @Test func refocusingLoadedJournalWithRootPreservesCurrentPageAcrossLoadedLoadingAndLinkDown() async throws {
+        let base = JournalWindowLiveBase(.url("http://127.0.0.1:41000"))
+        let verdict = JournalWindowLiveVerdict(journalWindowConnectedVerdict())
+        let session = JournalWindowSession(
+            resolveHomeBase: { base.value },
+            connectionVerdict: { verdict.value }
+        )
+        let seam = makeJournalWindowSeam(session: session)
+        let agents = try #require(JournalWindowDestination(path: "/app/agents"))
+
+        let first = try #require(await session.open(destination: agents))
+        completeJournalWindowLoad(first, seam: seam)
+        let genAfterLoad = session.generation
+
+        // 1. .loaded + same port: refocusing via .root is a no-op and preserves /app/agents.
+        let refocusLoaded = await session.open(destination: .root)
+        #expect(refocusLoaded == nil)
+        #expect(session.destination == agents)
+        #expect(session.generation == genAfterLoad)
+        #expect(session.state == .loaded)
+
+        // 2. .loading (with displayed content) + same port: preserves /app/agents without clobbering to /.
+        _ = session.beginUserInitiatedNavigation(
+            url: URL(string: "http://127.0.0.1:41000/app/agents")!,
+            baseURL: first.baseURL
+        )
+        let genWhileLoading = session.generation
+        #expect(session.state == .loading)
+        let refocusLoading = await session.open(destination: .root)
+        #expect(refocusLoading == nil)
+        #expect(session.destination == agents)
+        #expect(session.generation == genWhileLoading)
+
+        let navToken = NSObject()
+        seam.didStartProvisionalNavigation(navToken)
+        seam.didCommit(navigation: navToken, committedDocumentURL: URL(string: "http://127.0.0.1:41000/app/agents")!)
+        seam.didFinish(navigation: navToken)
+
+        // 3. .linkDown + same port: refocusing recovers .linkDown -> .loaded on /app/agents without reload.
+        base.value = .held
+        verdict.value = journalWindowConnectingVerdict()
+        _ = await session.reloadRetainedDestination()
+        #expect(session.state == .linkDown)
+        base.value = .url("http://127.0.0.1:41000")
+        verdict.value = journalWindowConnectedVerdict()
+        let refocusLinkDown = await session.open(destination: .root)
+        #expect(refocusLinkDown == nil)
+        #expect(session.state == .loaded)
+        #expect(session.destination == agents)
+
+        // 4. Rotated port: refocusing via .root reloads on the new port at /app/agents (not /).
+        base.value = .url("http://127.0.0.1:42000")
+        let rotated = try #require(await session.open(destination: .root))
+        #expect(rotated.url.absoluteString == "http://127.0.0.1:42000/app/agents")
+        completeJournalWindowLoad(rotated, seam: seam)
+
+        // 5. Negative twin: explicit non-root deep link still navigates in place.
+        let deepLink = try #require(JournalWindowDestination(path: "/app/home", fragment: "section"))
+        let deepCmd = try #require(await session.open(destination: deepLink))
+        #expect(deepCmd.url.absoluteString == "http://127.0.0.1:42000/app/home#section")
+        #expect(session.destination == deepLink)
+
+        // 6. Negative twin: errored state still reloads root cleanly when opened with .root.
+        let errNav = NSObject()
+        seam.registerAppInitiatedLoad(navigation: errNav, generation: deepCmd.generation)
+        seam.didFail(navigation: errNav, isSelfInflictedCancellation: false)
+        #expect(session.state == .error)
+        let afterError = try #require(await session.open(destination: .root))
+        #expect(afterError.url.absoluteString == "http://127.0.0.1:42000/")
+    }
+
+    @Test func processTerminationReattachesExportEmitterOnReloadAndDismantleLeavesZeroListeners() async throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let importData = try Data(contentsOf: root.appendingPathComponent("Sources/solstone/Resources/import-host-contract.json"))
+        let exportData = try Data(contentsOf: root.appendingPathComponent("Sources/solstone/Resources/export-host-contract.json"))
+        let importContract = try #require(JournalImportContract(data: importData))
+        let exportContract = try #require(JournalExportContract(data: exportData))
+        let manager = JournalExportTransferManager(prepareRequest: { _ in })
+        let session = JournalWindowSession(resolveHomeBase: { .url("http://127.0.0.1:41000") })
+        let coordinator = JournalWebView.Coordinator(
+            session: session,
+            openExternalURL: { _ in },
+            exportTransferManager: manager,
+            importContract: importContract,
+            authContract: nil,
+            exportContract: exportContract
+        )
+        let importHost = try #require(coordinator.importHost)
+        #expect(manager.statusListenerCount == 0, "must not attach listener before webView is mounted")
+
+        let frame = NSRect(x: 0, y: 0, width: 400, height: 300)
+        let config = JournalWebView.makeConfiguration(dataStore: .nonPersistent(), importHost: importHost)
+        let webView = WKWebView(frame: frame, configuration: config)
+        let window = NSWindow(contentRect: frame, styleMask: [.titled], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.contentView = webView
+        importHost.webView = webView
+        webView.navigationDelegate = coordinator
+        defer {
+            coordinator.tearDown()
+            webView.navigationDelegate = nil
+            window.contentView = nil
+            window.close()
+        }
+        #expect(manager.statusListenerCount == 1)
+        _ = await session.open(destination: .root)
+        let baseURL = URL(string: "http://127.0.0.1:41000/")!
+
+        func loadListenerHTML(title: String) async throws {
+            let html = """
+            <!doctype html><title>\(title)</title><script>
+            window.__exportEvents = [];
+            window.addEventListener('\(exportContract.event)', (e) => window.__exportEvents.push(e.detail.phase));
+            </script>
+            """
+            webView.loadHTMLString(html, baseURL: baseURL)
+            let deadline = ContinuousClock.now.advanced(by: .seconds(5))
+            while ContinuousClock.now < deadline {
+                if try await webView.evaluateJavaScript("document.title") as? String == title {
+                    return
+                }
+                try await Task.sleep(for: .milliseconds(50))
+            }
+            Issue.record("listener HTML \(title) did not finish loading")
+        }
+
+        try await loadListenerHTML(title: "export-ready-1")
+        manager.publishStatusForTesting(JournalExportStatusSnapshot(phase: "downloading"))
+        try await Task.sleep(for: .milliseconds(100))
+        let beforeTermination = try await webView.evaluateJavaScript("window.__exportEvents") as? [String]
+        #expect(beforeTermination == ["downloading"])
+
+        // Content-process termination detaches the emitter, keeping webView reference for recovery.
+        coordinator.webViewWebContentProcessDidTerminate(webView)
+        #expect(manager.statusListenerCount == 0)
+        #expect(importHost.webView === webView)
+
+        // Reloading and committing on the retained WKWebView re-attaches the emitter and delivers events again.
+        try await loadListenerHTML(title: "export-ready-2")
+        coordinator.webView(webView, didCommit: nil)
+        #expect(manager.statusListenerCount == 1)
+        manager.publishStatusForTesting(JournalExportStatusSnapshot(phase: "verifying"))
+        try await Task.sleep(for: .milliseconds(100))
+        let afterRecovery = try await webView.evaluateJavaScript("window.__exportEvents") as? [String]
+        #expect(afterRecovery == ["verifying"])
+
+        // Negative twin: permanent dismantle tearDown clears webView, leaves zero listeners, and stays detached.
+        coordinator.tearDown()
+        #expect(importHost.webView == nil)
+        #expect(manager.statusListenerCount == 0)
+        coordinator.webView(webView, didCommit: nil)
+        #expect(manager.statusListenerCount == 0)
+    }
 }
 
 @MainActor

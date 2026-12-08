@@ -114,7 +114,12 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
     private let clock: () -> Date
     weak var webView: WKWebView? {
         didSet {
-            attachExportEmitter()
+            if webView != nil {
+                attachExportEmitter()
+            } else {
+                exportHost?.presentationWindow = nil
+                exportHost?.detachEventEmitter()
+            }
         }
     }
     weak var dashboardLock: DashboardDeviceLock?
@@ -155,12 +160,16 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
         self.presentPicker = presentPicker
         self.clock = clock
         super.init()
+    }
+
+    func ensureExportEmitterAttached() {
+        guard let exportHost, !exportHost.hasEventEmitter, webView != nil else { return }
         attachExportEmitter()
     }
 
     private func attachExportEmitter() {
-        guard let exportHost else { return }
-        exportHost.presentationWindow = webView?.window
+        guard let exportHost, let webView else { return }
+        exportHost.presentationWindow = webView.window
         exportHost.attachEventEmitter { [weak self] detail in
             guard let self, let webView = self.webView else { return }
             self.exportHost?.presentationWindow = webView.window
@@ -227,12 +236,17 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
         authHost?.tearDown()
     }
 
-    func tearDown() {
+    func handleProcessTerminated() {
         dashboardNavigationStarted()
         drops.removeAll()
         pageAcceptsHandoff = false
         authHost?.tearDown()
         exportHost?.detachEventEmitter()
+    }
+
+    func tearDown() {
+        handleProcessTerminated()
+        webView = nil
     }
 
     // MARK: - drops

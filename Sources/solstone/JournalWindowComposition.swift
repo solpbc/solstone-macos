@@ -349,6 +349,27 @@ internal struct JournalWindowComposition: Sendable, Equatable {
         return generation
     }
 
+    mutating func restoreAfterNoOpSocialProbe(
+        destination retainedDestination: JournalWindowDestination,
+        previousState: JournalWindowAXState,
+        resolvedBase: ResolvedHomeBase,
+        verdictClass: JournalWindowVerdictClass
+    ) -> JournalWindowLoadCommand? {
+        destination = retainedDestination
+        if case .url(let base) = resolvedBase,
+           let candidate = Self.composeLoadCommand(
+               base: base,
+               destination: retainedDestination,
+               generation: generation
+           ),
+           candidate.baseURL == currentBaseURL,
+           previousState == .loaded || previousState == .linkDown {
+            state = .loaded
+            return nil
+        }
+        return beginLoad(resolvedBase: resolvedBase, verdictClass: verdictClass)
+    }
+
     mutating func showSocialJoinHeld(
         _ card: SocialJoinHeldCardState,
         destination newDestination: JournalWindowDestination
@@ -662,9 +683,16 @@ internal final class JournalWindowSession {
     private let openSameMacBrowserTarget: SameMacBrowserOpenHandler
     private let announceSocialJoinFeedback: SocialFeedbackAnnouncer
     private let dismissWindow: WindowDismissHandler
-    private var composition = JournalWindowComposition()
+    private var composition = JournalWindowComposition() {
+        didSet {
+            if composition.state != .linkDown, linkDownInteractionAttempted {
+                linkDownInteractionAttempted = false
+            }
+        }
+    }
     private var actionSequence: UInt64 = 0
     private var activeSocialProbeSequence: UInt64?
+    private(set) var linkDownInteractionAttempted = false
 
     var state: JournalWindowAXState { composition.state }
     var destination: JournalWindowDestination { composition.destination }
@@ -700,6 +728,37 @@ internal final class JournalWindowSession {
     }
     var isPairingBusy: Bool { pairingBusy() }
     var retryEnabled: Bool { overlayAction == .retry && !isPairingBusy }
+    var isTransientConnectingVerdict: Bool {
+        guard !isMarkHeld, liveVerdict.failureCause == nil else { return false }
+        return liveVerdict.axToken == PairingConnectionAXState.connecting.axToken
+            || liveVerdict.axToken == PairingConnectionAXState.connected.axToken
+    }
+
+    func showsHonestyOverlay(routeRevoked: Bool) -> Bool {
+        if let card = socialJoinHeldCard, !routeRevoked || card.opensInSameMacBrowser {
+            return false
+        }
+        if routeRevoked {
+            return true
+        }
+        switch state {
+        case .held:
+            return true
+        case .linkDown:
+            return !isTransientConnectingVerdict || linkDownInteractionAttempted
+        case .loading, .loaded, .error, .socialJoinHeld:
+            return false
+        }
+    }
+
+    var showsLoadingOverlay: Bool {
+        state == .loading && (!hasDisplayedContent || activeSocialProbeSequence != nil)
+    }
+
+    func noteLinkDownInteractionAttempted() {
+        guard composition.state == .linkDown else { return }
+        linkDownInteractionAttempted = true
+    }
 
     private var liveVerdict: JournalConnectionVerdict { connectionVerdict() }
 
@@ -772,6 +831,11 @@ internal final class JournalWindowSession {
         }
         if destination == .root, let heldSpaceRef = heldSocialJoinStore.load() {
             return await openRootWithHeldSocialJoin(spaceRef: heldSpaceRef)
+        }
+        if destination == .root,
+           composition.hasDisplayedContent,
+           composition.state == .loaded || composition.state == .loading || composition.state == .linkDown {
+            return await reloadRetainedDestination()
         }
         return await openDirectDestination(destination)
     }
@@ -1126,6 +1190,11 @@ internal final class JournalWindowSession {
 
     private func openRootWithHeldSocialJoin(spaceRef: String) async -> JournalWindowLoadCommand? {
         let sequence = nextActionSequence()
+        let preservedDestination = composition.destination
+        let preservedState = composition.state
+        let wasDisplayingContent = composition.hasDisplayedContent
+            && (preservedState == .loaded || preservedState == .loading || preservedState == .linkDown)
+        let fallbackDestination = wasDisplayingContent ? preservedDestination : .root
         guard routeAuthority() else {
             composition.revokeRoute()
             return nil
@@ -1139,7 +1208,7 @@ internal final class JournalWindowSession {
         logBaseOutcome(resolved)
         guard case .url(let base) = resolved else {
             let command = composition.open(
-                destination: .root,
+                destination: fallbackDestination,
                 resolvedBase: .held,
                 verdictClass: currentVerdictClass()
             )
@@ -1147,7 +1216,7 @@ internal final class JournalWindowSession {
             return command
         }
 
-        let probeGeneration = composition.beginSocialProbe(destination: .root)
+        let probeGeneration = composition.beginSocialProbe(destination: fallbackDestination)
         activeSocialProbeSequence = sequence
         defer {
             if activeSocialProbeSequence == sequence {
@@ -1178,23 +1247,43 @@ internal final class JournalWindowSession {
                 logLoadCommand(command)
                 return command
             }
-            let command = composition.open(
-                destination: .root,
-                resolvedBase: resolved,
-                verdictClass: currentVerdictClass()
-            )
+            let command: JournalWindowLoadCommand?
+            if wasDisplayingContent {
+                command = composition.restoreAfterNoOpSocialProbe(
+                    destination: preservedDestination,
+                    previousState: preservedState,
+                    resolvedBase: resolved,
+                    verdictClass: currentVerdictClass()
+                )
+            } else {
+                command = composition.open(
+                    destination: .root,
+                    resolvedBase: resolved,
+                    verdictClass: currentVerdictClass()
+                )
+            }
             logLoadCommand(command)
             return command
         case .needsUpdate, .notReady:
-            let command = composition.open(
-                destination: .root,
-                resolvedBase: resolved,
-                verdictClass: currentVerdictClass()
-            )
+            let command: JournalWindowLoadCommand?
+            if wasDisplayingContent {
+                command = composition.restoreAfterNoOpSocialProbe(
+                    destination: preservedDestination,
+                    previousState: preservedState,
+                    resolvedBase: resolved,
+                    verdictClass: currentVerdictClass()
+                )
+            } else {
+                command = composition.open(
+                    destination: .root,
+                    resolvedBase: resolved,
+                    verdictClass: currentVerdictClass()
+                )
+            }
             logLoadCommand(command)
             return command
         case .unreachable:
-            applySocialProbeUnreachable(destination: .root)
+            applySocialProbeUnreachable(destination: fallbackDestination)
             return nil
         }
     }
@@ -1484,6 +1573,9 @@ internal final class JournalWindowWebViewSeam {
         case .download:
             return .download
         case .cancel:
+            if JournalWindowPolicy.actionBlockedByLinkDown(input) {
+                session.noteLinkDownInteractionAttempted()
+            }
             return .cancel
         case .cancelAndOpenExternal(let url):
             openExternalURL(url)
@@ -1514,6 +1606,9 @@ internal final class JournalWindowWebViewSeam {
         case .download:
             return .download
         case .cancel:
+            if JournalWindowPolicy.actionBlockedByLinkDown(input) {
+                session.noteLinkDownInteractionAttempted()
+            }
             return .cancel
         case .cancelAndOpenExternal(let url):
             openExternalURL(url)
@@ -1529,13 +1624,20 @@ internal final class JournalWindowWebViewSeam {
         contentDisposition: String? = nil,
         isForMainFrame: Bool = true
     ) -> JournalWindowNavigationResponseDecision {
+        let isLinkDown = session.state == .linkDown
         let decision = JournalWindowPolicy.decideNavigationResponse(
             canShowMIMEType: canShowMIMEType,
             responseURL: responseURL,
             contentDisposition: contentDisposition,
             currentBaseURL: session.currentBaseURL,
-            isLinkDown: session.state == .linkDown
+            isLinkDown: isLinkDown
         )
+        if decision == .cancel,
+           isLinkDown,
+           (!canShowMIMEType || JournalWindowPolicy.isAttachmentContentDisposition(contentDisposition)),
+           JournalWindowPolicy.isJournalDownloadURL(responseURL, currentBaseURL: session.currentBaseURL) {
+            session.noteLinkDownInteractionAttempted()
+        }
         if decision == .download, isForMainFrame {
             session.restoreCommittedDestination()
         }
@@ -1809,6 +1911,24 @@ internal enum JournalWindowPolicy {
         }
 
         return decision
+    }
+
+    static func actionBlockedByLinkDown(_ input: JournalWindowNavigationPolicyInput) -> Bool {
+        guard input.isLinkDown else { return false }
+        let liveInput = JournalWindowNavigationPolicyInput(
+            requestURL: input.requestURL,
+            targetFrameIsMainFrame: input.targetFrameIsMainFrame,
+            targetFrameIsNil: input.targetFrameIsNil,
+            shouldPerformDownload: input.shouldPerformDownload,
+            currentBaseURL: input.currentBaseURL,
+            isLinkDown: false
+        )
+        switch decideNavigationAction(liveInput) {
+        case .allow, .download, .cancelAndLoadInWindow:
+            return true
+        case .cancel, .cancelAndOpenExternal:
+            return false
+        }
     }
 
     static func decideNavigationResponse(
