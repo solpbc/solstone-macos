@@ -1379,4 +1379,116 @@ struct MacPhotosLibraryTests {
         #expect(relaunchedB.persistedLibraryFingerprint == "RECENTS-LIB-A/L0/040")
         #expect(await relaunchedB.exportPhotoCopy(localIdentifier: "a-1", cloudID: nil, maxEdge: 512, allowNetwork: false) == .missingOnDevice)
     }
+
+    @Test @MainActor func turnOnOrScanAndSetTileRespectPauseAndSleepGateThenHonorExplicitIntentOnResume() async throws {
+        // 1. turnOnOrScan() while whole-Mac paused defers scanning with zero PhotoKit metadata reads,
+        //    then executes the queued scan automatically once the active-read gate re-opens.
+        let dir1 = try Self.makeTempDir("pause-turn-on")
+        defer { try? FileManager.default.removeItem(at: dir1) }
+
+        let stub1 = StubPhotosMedia()
+        let adapter1 = MacPhotosMediaAdapter(inner: stub1, stateDirectory: dir1, tokenValidator: Self.stubTokenValidator)
+        let store1 = PhotosLibraryStore(fileURL: dir1.appendingPathComponent("state.json"))
+        let transport1 = StubPhotosTransport()
+        transport1.capabilityResult = true
+        transport1.dashboardResult = .ok(Self.summary(state: "ready_to_set_up", substate: ""))
+
+        var ownerPaused1 = true
+        let engine1 = PhotosLibraryEngine(media: adapter1, store: store1, transport: transport1, deviceKind: "mac")
+        let source1 = MacPhotosLibrarySource(
+            engine: engine1,
+            media: adapter1,
+            ownerPaused: { ownerPaused1 },
+            paired: { true },
+            syncPaused: { false },
+            runsLoop: false
+        )
+
+        await source1.turnOnOrScan()
+        #expect(source1.hasPendingScanAfterResume)
+        #expect(stub1.catalogCallCount == 0)
+        #expect(stub1.currentTokenCallCount == 0)
+        #expect(stub1.scanCount == 0)
+        #expect(transport1.scanStartCount == 0)
+
+        // Turning tile off while still paused cancels the deferred scan without probing PhotoKit.
+        await source1.setTile(on: false)
+        #expect(!source1.hasPendingScanAfterResume)
+        #expect(stub1.catalogCallCount == 0)
+        #expect(stub1.currentTokenCallCount == 0)
+
+        // Queue again while sleeping; still zero PhotoKit reads until wake + unpause.
+        ownerPaused1 = false
+        source1.handleSleepStateChange(sleeping: true)
+        await source1.turnOnOrScan()
+        #expect(source1.hasPendingScanAfterResume)
+        #expect(stub1.catalogCallCount == 0)
+        #expect(stub1.currentTokenCallCount == 0)
+        #expect(stub1.scanCount == 0)
+        #expect(transport1.scanStartCount == 0)
+
+        // Unpause + wake: next worker tick runs the deferred scan cleanly.
+        source1.handleSleepStateChange(sleeping: false)
+        await source1.tick()
+        #expect(!source1.hasPendingScanAfterResume)
+        #expect(stub1.scanCount == 1)
+        #expect(transport1.scanStartCount == 1)
+        #expect(transport1.scanFinishCount == 1)
+        #expect(adapter1.persistedLibraryFingerprint == "recents-lib-a/L0/040")
+
+        // 2. setTile(on: true) while whole-Mac paused/sleeping persists the explicit resume choice
+        //    without forcing foregroundActive or discovering/reading PhotoKit, then syncs on resume.
+        let dir2 = try Self.makeTempDir("pause-set-tile")
+        defer { try? FileManager.default.removeItem(at: dir2) }
+
+        let stub2 = StubPhotosMedia()
+        let adapter2 = MacPhotosMediaAdapter(inner: stub2, stateDirectory: dir2, tokenValidator: Self.stubTokenValidator)
+        let store2 = PhotosLibraryStore(fileURL: dir2.appendingPathComponent("state.json"))
+        store2.document.enabled = true
+        store2.document.everEnabled = true
+        store2.document.paused = true
+        store2.document.scanComplete = true
+        store2.document.changeToken = Data([1, 2, 3])
+
+        let transport2 = StubPhotosTransport()
+        transport2.capabilityResult = true
+        transport2.dashboardResult = .ok(Self.summary(state: "paused", substate: ""))
+
+        var ownerPaused2 = true
+        let engine2 = PhotosLibraryEngine(media: adapter2, store: store2, transport: transport2, deviceKind: "mac")
+        let source2 = MacPhotosLibrarySource(
+            engine: engine2,
+            media: adapter2,
+            ownerPaused: { ownerPaused2 },
+            paired: { true },
+            syncPaused: { false },
+            runsLoop: false
+        )
+
+        await source2.setTile(on: true)
+        #expect(!store2.document.paused)
+        #expect(store2.document.pendingJournalPause == false)
+        #expect(stub2.catalogCallCount == 0)
+        #expect(stub2.currentTokenCallCount == 0)
+        #expect(stub2.changesCallCount == 0)
+        #expect(stub2.exportCallCount == 0)
+        #expect(transport2.resumeCount == 0)
+
+        // Still blocked under sleep even if ownerPaused flips false.
+        ownerPaused2 = false
+        source2.handleSleepStateChange(sleeping: true)
+        await source2.setTile(on: true)
+        #expect(stub2.catalogCallCount == 0)
+        #expect(stub2.currentTokenCallCount == 0)
+        #expect(stub2.changesCallCount == 0)
+        #expect(transport2.resumeCount == 0)
+
+        // Wake and run tick: replays pendingJournalPause=false (postResume) and runs discovery.
+        source2.handleSleepStateChange(sleeping: false)
+        await source2.tick()
+        #expect(transport2.resumeCount == 1)
+        #expect(store2.document.pendingJournalPause == nil)
+        #expect(stub2.changesCallCount >= 1)
+        #expect(adapter2.persistedLibraryFingerprint == "recents-lib-a/L0/040")
+    }
 }

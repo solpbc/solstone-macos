@@ -1013,6 +1013,17 @@ final class MacPhotosLibrarySource {
     private var observingEngine = false
     private var shuttingDown = false
     private var isSleeping = false
+    private var pendingScanAfterResume = false
+
+    /// Shared active-read gate for the worker loop and direct Settings/tile actions.
+    /// Passive `PHPhotoLibraryAvailabilityObserver` callbacks remain active even when false.
+    private var allowsActiveRead: Bool {
+        !shuttingDown && paired() && !ownerPaused() && !syncPaused() && !isSleeping
+    }
+
+    var hasPendingScanAfterResume: Bool {
+        pendingScanAfterResume
+    }
 
     init(
         engine: PhotosLibraryEngine,
@@ -1171,6 +1182,7 @@ final class MacPhotosLibrarySource {
 
     func shutdown() {
         shuttingDown = true
+        pendingScanAfterResume = false
         observingEngine = false
         worker.stop()
         cloudPolicy?.stop()
@@ -1190,6 +1202,30 @@ final class MacPhotosLibrarySource {
             publishSnapshot()
             return
         }
+        guard allowsActiveRead else {
+            engine.setForegroundActive(false)
+            // Preserve explicit "Scan your library" intent when Photos access is already granted,
+            // without reading PhotoKit metadata while paused/sleeping or deferring a surprise TCC
+            // prompt until wake.
+            if media.photosAccess() == .full {
+                pendingScanAfterResume = true
+            }
+            publishSnapshot()
+            return
+        }
+        await performActiveTurnOnOrScan()
+        worker.wake()
+    }
+
+    private func performActiveTurnOnOrScan() async {
+        availability = await media.refreshAvailability()
+        guard availability == .available else {
+            if availability == .switchingSystemLibrary { armSwitchGuard() }
+            engine.setForegroundActive(false)
+            publishSnapshot()
+            return
+        }
+        pendingScanAfterResume = false
         await withBackgroundActivity(reason: "solstone photos library setup") {
             _ = await self.engine.enableAndScan()
             if self.media.photosAccess() == .full && self.engine.document.enabled {
@@ -1199,27 +1235,51 @@ final class MacPhotosLibrarySource {
             self.reconcileSwitchGuardAfterPass()
             self.publishSnapshot()
         }
-        worker.wake()
     }
 
     func setTile(on: Bool) async {
         guard !shuttingDown else { return }
-        let restoreInactive = ownerPaused() || syncPaused() || isSleeping
-        engine.setForegroundActive(true)
+        if !on {
+            pendingScanAfterResume = false
+            if !engine.document.enabled && !engine.document.everEnabled {
+                publishSnapshot()
+                return
+            }
+        }
+        let canRunForeground: Bool
+        if allowsActiveRead {
+            if on && engine.document.enabled {
+                availability = await media.refreshAvailability()
+                if availability == .switchingSystemLibrary {
+                    armSwitchGuard()
+                }
+                canRunForeground = (availability == .available)
+            } else {
+                canRunForeground = true
+            }
+        } else {
+            canRunForeground = false
+        }
+        // When paused, sleeping, unpaired, or unavailable, keep foregroundActive false so
+        // engine.resume()/pauseWithJournalSync() persists the owner's explicit pendingJournalPause
+        // choice without probing PhotoKit or running discovery until the gate re-opens.
+        engine.setForegroundActive(canRunForeground)
         if on {
             await engine.resume()
         } else {
             await engine.pauseWithJournalSync()
         }
-        if restoreInactive {
-            engine.setForegroundActive(false)
+        availability = media.libraryAvailability()
+        if canRunForeground {
+            reconcileSwitchGuardAfterPass()
         }
         publishSnapshot()
         worker.wake()
     }
 
     func checkNow() async {
-        guard paired(), !shuttingDown, !ownerPaused(), !syncPaused(), !isSleeping else {
+        guard allowsActiveRead else {
+            engine.setForegroundActive(false)
             publishSnapshot()
             return
         }
@@ -1241,6 +1301,7 @@ final class MacPhotosLibrarySource {
 
     /// Resets per-journal state on pairing a new journal (never clears existing Photos TCC access).
     func restartFirstSetup() async {
+        pendingScanAfterResume = false
         media.resetPersistedIdentity()
         await outbox?.clearAll()
         engine.restartFirstSetup()
@@ -1273,18 +1334,17 @@ final class MacPhotosLibrarySource {
             publishSnapshot()
             return
         }
-        // Whole-computer pause or sleep stops this Mac's PhotoKit probing, scanning, & answering
-        // WITHOUT pausing the journal's photos source, so an iPhone on the same library keeps
-        // answering and passive availability notifications remain active.
-        if ownerPaused() || syncPaused() || isSleeping {
+        // Whole-computer pause, sync pause, sleep, or unpairing stops this Mac's PhotoKit probing,
+        // scanning, & answering WITHOUT pausing the journal's photos source, so an iPhone on the
+        // same library keeps answering and passive availability notifications remain active.
+        guard allowsActiveRead else {
             engine.setForegroundActive(false)
             publishSnapshot()
             return
         }
-        guard paired() else {
-            engine.setForegroundActive(false)
-            publishSnapshot()
-            return
+        if pendingScanAfterResume {
+            await performActiveTurnOnOrScan()
+            guard availability == .available else { return }
         }
         if engine.document.enabled && (!engine.document.paused || availability != .available) {
             availability = await media.refreshAvailability()
