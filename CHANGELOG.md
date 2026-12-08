@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.91] - 2026-12-08
+
 ### Added
 
 - the solstone app on your mac and its Safari extension now follow your mac's language across nine additional languages: Latin American Spanish, German, Italian, French, Thai, Hindi, Telugu, Burmese, and Simplified Chinese. the journal dashboard inside the app stays in English for now. for Burmese, the extension's description in Safari stays in English while its popup and settings show Burmese. anything not yet translated stays in English.
