@@ -1014,6 +1014,7 @@ final class MacPhotosLibrarySource {
     private var shuttingDown = false
     private var isSleeping = false
     private var pendingScanAfterResume = false
+    private var pendingScanGeneration: UInt64 = 0
 
     /// Shared active-read gate for the worker loop and direct Settings/tile actions.
     /// Passive `PHPhotoLibraryAvailabilityObserver` callbacks remain active even when false.
@@ -1182,6 +1183,7 @@ final class MacPhotosLibrarySource {
 
     func shutdown() {
         shuttingDown = true
+        pendingScanGeneration &+= 1
         pendingScanAfterResume = false
         observingEngine = false
         worker.stop()
@@ -1208,16 +1210,18 @@ final class MacPhotosLibrarySource {
             // without reading PhotoKit metadata while paused/sleeping or deferring a surprise TCC
             // prompt until wake.
             if media.photosAccess() == .full {
+                pendingScanGeneration &+= 1
                 pendingScanAfterResume = true
             }
             publishSnapshot()
             return
         }
-        await performActiveTurnOnOrScan()
+        await performActiveTurnOnOrScan(preserveOnTransientFailure: false)
         worker.wake()
     }
 
-    private func performActiveTurnOnOrScan() async {
+    private func performActiveTurnOnOrScan(preserveOnTransientFailure: Bool) async {
+        let generation = pendingScanGeneration
         availability = await media.refreshAvailability()
         guard availability == .available else {
             if availability == .switchingSystemLibrary { armSwitchGuard() }
@@ -1225,9 +1229,19 @@ final class MacPhotosLibrarySource {
             publishSnapshot()
             return
         }
-        pendingScanAfterResume = false
         await withBackgroundActivity(reason: "solstone photos library setup") {
             _ = await self.engine.enableAndScan()
+            if self.pendingScanGeneration == generation {
+                // Keep a deferred scan queued across transient offline capability checks
+                // (`capability == .unknown` with Photos still disabled), while clearing once
+                // enabled (engine owns durable retry), unsupported (`.notListed`), or denied.
+                self.pendingScanAfterResume = preserveOnTransientFailure
+                    && !self.engine.document.enabled
+                    && self.engine.capability == .unknown
+                    && self.media.photosAccess() == .full
+                    && !self.shuttingDown
+                    && self.paired()
+            }
             if self.media.photosAccess() == .full && self.engine.document.enabled {
                 self.media.setPhotosLibraryObserving(true)
             }
@@ -1240,6 +1254,7 @@ final class MacPhotosLibrarySource {
     func setTile(on: Bool) async {
         guard !shuttingDown else { return }
         if !on {
+            pendingScanGeneration &+= 1
             pendingScanAfterResume = false
             if !engine.document.enabled && !engine.document.everEnabled {
                 publishSnapshot()
@@ -1301,6 +1316,7 @@ final class MacPhotosLibrarySource {
 
     /// Resets per-journal state on pairing a new journal (never clears existing Photos TCC access).
     func restartFirstSetup() async {
+        pendingScanGeneration &+= 1
         pendingScanAfterResume = false
         media.resetPersistedIdentity()
         await outbox?.clearAll()
@@ -1343,7 +1359,7 @@ final class MacPhotosLibrarySource {
             return
         }
         if pendingScanAfterResume {
-            await performActiveTurnOnOrScan()
+            await performActiveTurnOnOrScan(preserveOnTransientFailure: true)
             guard availability == .available else { return }
         }
         if engine.document.enabled && (!engine.document.paused || availability != .available) {

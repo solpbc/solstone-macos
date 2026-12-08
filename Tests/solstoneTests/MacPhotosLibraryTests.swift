@@ -1427,10 +1427,21 @@ struct MacPhotosLibraryTests {
         #expect(stub1.scanCount == 0)
         #expect(transport1.scanStartCount == 0)
 
-        // Unpause + wake: next worker tick runs the deferred scan cleanly.
+        // Unpause + wake while journal is still transiently unreachable (capability == nil):
+        // deferred scan must remain queued without dropping the owner's explicit request.
+        transport1.capabilityResult = nil
         source1.handleSleepStateChange(sleeping: false)
         await source1.tick()
+        #expect(source1.hasPendingScanAfterResume)
+        #expect(!store1.document.enabled)
+        #expect(stub1.scanCount == 0)
+        #expect(transport1.scanStartCount == 0)
+
+        // Connectivity returns: next healthy worker tick runs the deferred scan cleanly once.
+        transport1.capabilityResult = true
+        await source1.tick()
         #expect(!source1.hasPendingScanAfterResume)
+        #expect(store1.document.enabled)
         #expect(stub1.scanCount == 1)
         #expect(transport1.scanStartCount == 1)
         #expect(transport1.scanFinishCount == 1)
