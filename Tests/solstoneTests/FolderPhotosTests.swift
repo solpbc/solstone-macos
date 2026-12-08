@@ -1839,13 +1839,41 @@ struct FolderPhotosTests {
         #expect(transport.scanStarts[1].displayName == nil)
         #expect(transport.configures.isEmpty, "New-folder initial setup must not send automatic configure")
 
-        // Post-setup explicit toggle sends ONLY keep_originals via configure.
+        // Post-setup explicit toggle sends ONLY keep_originals via configure (omits unchanged facet).
         await source.setKeepOriginals(id: fid, enabled: false)
         await source.tick()
         #expect(transport.configures.count == 1)
         #expect(transport.configures[0].keepOriginals == false)
         #expect(transport.configures[0].facet == nil)
+        #expect(transport.configures[0].clearFacet == false)
         #expect(transport.configures[0].interpretation == nil)
         #expect(transport.configures[0].paused == nil)
+        let unchangedFacetBody = try #require(try FolderPhotoWire.configureRequest(transport.configures[0]).body)
+        let unchangedFacetJSON = try #require(JSONSerialization.jsonObject(with: unchangedFacetBody) as? [String: Any])
+        #expect(unchangedFacetJSON["facet"] == nil, "Unchanged facet must omit `facet` key in JSON")
+
+        // Deliberate named->none facet clear (`work -> nil`) serializes explicit `"facet": null` (NSNull).
+        await source.setFacet(id: fid, facet: nil)
+        await source.tick()
+        #expect(transport.configures.count == 2)
+        #expect(transport.configures[1].facet == nil)
+        #expect(transport.configures[1].clearFacet == true)
+        let clearFacetBody = try #require(try FolderPhotoWire.configureRequest(transport.configures[1]).body)
+        let clearFacetJSON = try #require(JSONSerialization.jsonObject(with: clearFacetBody) as? [String: Any])
+        #expect(clearFacetJSON["facet"] is NSNull, "Deliberate work->none facet clear must emit JSON null (NSNull)")
+        #expect(clearFacetJSON["keep_originals"] == nil)
+        #expect(clearFacetJSON["interpretation"] == nil)
+        #expect(clearFacetJSON["paused"] == nil)
+
+        // No-op nil->nil setFacet emits 0 configures; subsequent unrelated edit omits `facet`.
+        await source.setFacet(id: fid, facet: nil)
+        await source.tick()
+        #expect(transport.configures.count == 2)
+        await source.setKeepOriginals(id: fid, enabled: true)
+        await source.tick()
+        #expect(transport.configures.count == 3)
+        let postClearBody = try #require(try FolderPhotoWire.configureRequest(transport.configures[2]).body)
+        let postClearJSON = try #require(JSONSerialization.jsonObject(with: postClearBody) as? [String: Any])
+        #expect(postClearJSON["facet"] == nil, "Unchanged nil facet must omit `facet` key after clear")
     }
 }

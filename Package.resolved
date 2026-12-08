@@ -1,13 +1,13 @@
 {
-  "originHash" : "4569162b8323e06f85bc9d8239fc56f28c03713540fc273bb0dac3e414fade17",
+  "originHash" : "2596c2853b1a97e1a0977f9f689c6680e940e402b2f01538db2bfca608401a6c",
   "pins" : [
     {
       "identity" : "solstone-photos-swift",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/solpbc/solstone-photos-swift.git",
       "state" : {
-        "revision" : "15bdafb7a72b843bbf4f00e60d3d187bccee799a",
-        "version" : "0.2.12"
+        "revision" : "5c42f84d0dc9bac4eb6ec98efec5ce149712f162",
+        "version" : "0.2.13"
       }
     },
     {

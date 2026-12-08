@@ -225,8 +225,11 @@ final class FolderSource {
     }
 
     func setFacet(id: String, facet: String?) async {
-        _ = await engine.updateFacet(id: id, facet: facet)
+        let changed = await engine.updateFacet(id: id, facet: facet)
         await publishSnapshot()
+        if changed {
+            nudge()
+        }
     }
 
     func selectSpan(id: String, span: FolderSpan) async {
