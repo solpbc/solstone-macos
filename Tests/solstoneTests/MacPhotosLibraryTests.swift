@@ -12,17 +12,26 @@ private final class StubPhotosMedia: PhotosLibraryMediaAccess, @unchecked Sendab
     var availabilityValue: PhotosLibraryAvailabilityState = .available
     var exportResult: PhotosCopyExportResult = .missingOnDevice
     var changesResult: PhotosMetadataChanges = .delta(addedOrUpdated: [], removedIDs: [], token: nil)
+    var catalogValue: [PhotosSmartAlbumEntry] = [
+        PhotosSmartAlbumEntry(id: "recents-lib-a/L0/040", subtype: 209, title: "Recents", count: 0),
+    ]
+    var currentTokenValue: Data? = Data([1, 2, 3])
+    var scanTokenValue: Data? = Data([1, 2, 3])
+    var scanRows: [PhotosScanAssetRow] = []
     var scanCount = 0
+    var availabilityListener: (@Sendable (PhotosLibraryAvailabilityState) -> Void)?
 
     func photosAccess() -> PhotosAccessState { accessValue }
     func requestPhotosAccess() async -> PhotosAccessState { accessValue }
     func setPhotosLibraryObserving(_ on: Bool) {}
     func addPhotosLibraryOnChange(_ listener: @escaping @Sendable () -> Void) {}
     func libraryAvailability() -> PhotosLibraryAvailabilityState { availabilityValue }
-    func addPhotosLibraryAvailabilityOnChange(_ listener: @escaping @Sendable (PhotosLibraryAvailabilityState) -> Void) {}
+    func addPhotosLibraryAvailabilityOnChange(_ listener: @escaping @Sendable (PhotosLibraryAvailabilityState) -> Void) {
+        availabilityListener = listener
+    }
 
     func fetchSmartAlbumCatalog() async throws -> [PhotosSmartAlbumEntry] {
-        [PhotosSmartAlbumEntry(id: "recents", subtype: 209, title: "Recents", count: 0)]
+        catalogValue
     }
 
     func scanAllVisibleMetadata(
@@ -30,11 +39,14 @@ private final class StubPhotosMedia: PhotosLibraryMediaAccess, @unchecked Sendab
         onBatch: @escaping @Sendable (Int, [PhotosScanAssetRow], Int) async throws -> Void
     ) async throws -> PhotosFullScanSummary {
         scanCount += 1
-        return PhotosFullScanSummary(totalItems: 0, earliestItemAt: nil, changeToken: Data([1, 2, 3]))
+        if !scanRows.isEmpty {
+            try await onBatch(0, scanRows, scanRows.count)
+        }
+        return PhotosFullScanSummary(totalItems: scanRows.count, earliestItemAt: nil, changeToken: scanTokenValue)
     }
 
     func fetchMetadataChanges(since token: Data?) async -> PhotosMetadataChanges { changesResult }
-    func currentPhotosChangeToken() async -> Data? { Data([1, 2, 3]) }
+    func currentPhotosChangeToken() async -> Data? { currentTokenValue }
 
     func exportPhotoCopy(
         localIdentifier: String,
@@ -464,26 +476,30 @@ struct MacPhotosLibraryTests {
         #expect(hasMenuDot(restrictedAfter))
     }
 
+    private static let stubTokenValidator: @Sendable (Data) -> Bool = { data in
+        !data.isEmpty && data != Data("null-token".utf8)
+    }
+
     @Test func librarySwitchGuard3143SuppressesGoneAndPersistsAcrossRestart() async throws {
         let dir = try Self.makeTempDir("switch3143")
         defer { try? FileManager.default.removeItem(at: dir) }
 
         let stub = StubPhotosMedia()
         stub.exportResult = .missingOnDevice
-        let adapter1 = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir)
+        let adapter1 = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
         #expect(!adapter1.isSwitchGuardActive)
         #expect(await adapter1.exportPhotoCopy(localIdentifier: "old-1", cloudID: nil, maxEdge: 512, allowNetwork: false) == .missingOnDevice)
 
         adapter1.armLibrarySwitchGuard()
         // Re-instantiate to verify persistence across relaunch.
-        let adapter2 = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir)
+        let adapter2 = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
         #expect(adapter2.isSwitchGuardActive)
         #expect(await adapter2.exportPhotoCopy(localIdentifier: "old-1", cloudID: nil, maxEdge: 512, allowNetwork: false) == .failed)
         let changes = await adapter2.fetchMetadataChanges(since: Data([9]))
         #expect(changes == .expired(reason: "library_switched"))
 
         adapter2.clearLibrarySwitchGuard()
-        let adapter3 = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir)
+        let adapter3 = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
         #expect(!adapter3.isSwitchGuardActive)
         #expect(await adapter3.exportPhotoCopy(localIdentifier: "old-1", cloudID: nil, maxEdge: 512, allowNetwork: false) == .missingOnDevice)
     }
@@ -493,7 +509,7 @@ struct MacPhotosLibraryTests {
         defer { try? FileManager.default.removeItem(at: dir) }
 
         let stub = StubPhotosMedia()
-        let adapter = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir)
+        let adapter = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
         let store = PhotosLibraryStore(fileURL: dir.appendingPathComponent("state.json"))
         let transport = StubPhotosTransport()
         transport.capabilityResult = false
@@ -524,7 +540,7 @@ struct MacPhotosLibraryTests {
         defer { try? FileManager.default.removeItem(at: dir) }
 
         let stub = StubPhotosMedia()
-        let adapter = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir)
+        let adapter = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
         let store = PhotosLibraryStore(fileURL: dir.appendingPathComponent("state.json"))
         store.document.enabled = true
         store.document.everEnabled = true
@@ -818,11 +834,11 @@ struct MacPhotosLibraryTests {
 
         let oldScanAt = Date(timeIntervalSince1970: 1_800_000_000)
         let switchAt = oldScanAt.addingTimeInterval(600)
-        let firstAdapter = MacPhotosMediaAdapter(inner: StubPhotosMedia(), stateDirectory: dir)
+        let firstAdapter = MacPhotosMediaAdapter(inner: StubPhotosMedia(), stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
         firstAdapter.armLibrarySwitchGuard(at: switchAt)
 
         // Simulated relaunch: new adapter reads persisted armedAt from switch-guard.flag.
-        let reloaded = MacPhotosMediaAdapter(inner: StubPhotosMedia(), stateDirectory: dir)
+        let reloaded = MacPhotosMediaAdapter(inner: StubPhotosMedia(), stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
         #expect(reloaded.isSwitchGuardActive)
         #expect(reloaded.switchGuardArmedAt == switchAt)
 
@@ -855,7 +871,7 @@ struct MacPhotosLibraryTests {
         defer { try? FileManager.default.removeItem(at: dir) }
 
         let stub = StubPhotosMedia()
-        let adapter = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir)
+        let adapter = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
         let store = PhotosLibraryStore(fileURL: dir.appendingPathComponent("state.json"))
         store.document.enabled = true
         store.document.everEnabled = true
@@ -893,5 +909,189 @@ struct MacPhotosLibraryTests {
         )
         let decls = inputs.declarations(vaultConfirmed: false, browserConfigured: false, permissionsChecked: true)
         #expect(decls.contains(SourceDeclaration(source: "photos", state: "on")))
+    }
+
+    @Test func realNSKeyedArchiverNullTokenIsRejectedWithoutByteLengthAssumption() throws {
+        let nullArchive = try NSKeyedArchiver.archivedData(withRootObject: NSNull(), requiringSecureCoding: true)
+        let stringArchive = try NSKeyedArchiver.archivedData(withRootObject: "not-a-token" as NSString, requiringSecureCoding: true)
+        #expect(!MacPhotosMediaAdapter.isReadableArchivedChangeToken(nullArchive))
+        #expect(!MacPhotosMediaAdapter.isReadableArchivedChangeToken(stringArchive))
+        #expect(!MacPhotosMediaAdapter.isReadableArchivedChangeToken(Data()))
+    }
+
+    @Test @MainActor func coldUnmountAmbiguousAvailabilityRetriesWithoutGoneRemovedOrEmptyScan() async throws {
+        let dir = try Self.makeTempDir("cold-unmount")
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let nullArchive = try NSKeyedArchiver.archivedData(withRootObject: NSNull(), requiringSecureCoding: true)
+        let stub = StubPhotosMedia()
+        stub.availabilityValue = .available
+        stub.currentTokenValue = nullArchive
+        stub.scanTokenValue = nullArchive
+        stub.catalogValue = []
+        stub.exportResult = .missingOnDevice
+        stub.changesResult = .delta(addedOrUpdated: [], removedIDs: ["keep-1"], token: nullArchive)
+
+        let adapter = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir)
+        #expect(await adapter.currentPhotosChangeToken() == nil)
+        #expect(await adapter.exportPhotoCopy(localIdentifier: "keep-1", cloudID: nil, maxEdge: 512, allowNetwork: false) == .failed)
+        let delta = await adapter.fetchMetadataChanges(since: Data([1, 2, 3]))
+        if case .failed = delta {
+            // Expected retryable failure — never emits removedIDs.
+        } else {
+            Issue.record("expected retryable .failed on cold unmount, got \(delta)")
+        }
+        await #expect(throws: PhotosLibraryPhotoKitError.self) {
+            _ = try await adapter.fetchSmartAlbumCatalog()
+        }
+        await #expect(throws: PhotosLibraryPhotoKitError.self) {
+            _ = try await adapter.scanAllVisibleMetadata(batchSize: 50) { _, _, _ in }
+        }
+        #expect(stub.scanCount == 0)
+
+        let store = PhotosLibraryStore(fileURL: dir.appendingPathComponent("state.json"))
+        store.document.enabled = true
+        store.document.everEnabled = true
+        store.document.scanComplete = true
+        let transport = StubPhotosTransport()
+        transport.capabilityResult = true
+        let engine = PhotosLibraryEngine(media: adapter, store: store, transport: transport, deviceKind: "mac")
+        let source = MacPhotosLibrarySource(
+            engine: engine,
+            media: adapter,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            runsLoop: false
+        )
+        await source.tick()
+        #expect(source.availability == .unavailable(code: -1))
+        #expect(source.snapshot.state == .on)
+        #expect(source.snapshot.subline == MacPhotosCopy.libraryUnavailableTile)
+        #expect(transport.scanStartCount == 0)
+        #expect(transport.postedStatuses.isEmpty)
+    }
+
+    @Test @MainActor func liveEjectCodeMinusOnePausesCalmlyWithoutGone() async throws {
+        let dir = try Self.makeTempDir("live-eject")
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let stub = StubPhotosMedia()
+        stub.exportResult = .missingOnDevice
+        let adapter = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
+        let store = PhotosLibraryStore(fileURL: dir.appendingPathComponent("state.json"))
+        store.document.enabled = true
+        store.document.everEnabled = true
+        store.document.scanComplete = true
+        let transport = StubPhotosTransport()
+        transport.capabilityResult = true
+        let engine = PhotosLibraryEngine(media: adapter, store: store, transport: transport, deviceKind: "mac")
+        let source = MacPhotosLibrarySource(
+            engine: engine,
+            media: adapter,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            runsLoop: false
+        )
+
+        stub.availabilityValue = .unavailable(code: -1)
+        source.handleAvailabilityChange(.unavailable(code: -1))
+        #expect(source.snapshot.state == .on)
+        #expect(source.snapshot.subline == MacPhotosCopy.libraryUnavailableTile)
+        #expect(await adapter.exportPhotoCopy(localIdentifier: "ext-1", cloudID: nil, maxEdge: 512, allowNetwork: false) == .failed)
+        await source.tick()
+        #expect(transport.scanStartCount == 0)
+        #expect(transport.postedStatuses.isEmpty)
+    }
+
+    @Test func silentSwitchWithout3143ArmsGuardWhileOrdinary3105DoesNot() async throws {
+        let dir = try Self.makeTempDir("silent-switch")
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let stub = StubPhotosMedia()
+        stub.catalogValue = [
+            PhotosSmartAlbumEntry(id: "RECENTS-LIB-A/L0/040", subtype: 209, title: "Recents", count: 2),
+        ]
+        stub.exportResult = .missingOnDevice
+
+        let adapter = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
+        _ = try await adapter.scanAllVisibleMetadata(batchSize: 50) { _, _, _ in }
+        let firstScanAt = Date()
+        adapter.commitCompletedFullScan(lastFullScanAt: firstScanAt)
+        #expect(adapter.persistedLibraryFingerprint == "RECENTS-LIB-A/L0/040")
+
+        // Ordinary token expiry (3105) on the SAME library must NOT persist switch-guard.flag,
+        // yet suppresses false .missingOnDevice until a NEW recovery full scan finishes (an older
+        // pre-expiry scan timestamp during cooldown must not clear it).
+        stub.changesResult = .expired(reason: "expired_3105")
+        let expiry = await adapter.fetchMetadataChanges(since: Data([1, 2, 3]))
+        #expect(expiry == .expired(reason: "expired_3105"))
+        #expect(!adapter.isSwitchGuardActive)
+        #expect(adapter.isAwaitingRecoveryScan)
+        adapter.commitCompletedFullScan(lastFullScanAt: firstScanAt.addingTimeInterval(-10))
+        #expect(adapter.isAwaitingRecoveryScan)
+        #expect(await adapter.exportPhotoCopy(localIdentifier: "a-1", cloudID: nil, maxEdge: 512, allowNetwork: false) == .failed)
+        _ = try await adapter.scanAllVisibleMetadata(batchSize: 50) { _, _, _ in }
+        adapter.commitCompletedFullScan(lastFullScanAt: Date().addingTimeInterval(1))
+        #expect(!adapter.isAwaitingRecoveryScan)
+        #expect(await adapter.exportPhotoCopy(localIdentifier: "a-1", cloudID: nil, maxEdge: 512, allowNetwork: false) == .missingOnDevice)
+
+        // Silent System Photo Library switch (no 3143 callback): Recents localIdentifier changes.
+        stub.catalogValue = [
+            PhotosSmartAlbumEntry(id: "RECENTS-LIB-B/L0/040", subtype: 209, title: "Recents", count: 0),
+        ]
+        stub.changesResult = .delta(addedOrUpdated: [], removedIDs: ["a-1"], token: Data([4, 5, 6]))
+        #expect(await adapter.exportPhotoCopy(localIdentifier: "a-1", cloudID: nil, maxEdge: 512, allowNetwork: false) == .failed)
+        #expect(adapter.isSwitchGuardActive)
+        let relaunched = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
+        #expect(relaunched.isSwitchGuardActive)
+        #expect(await relaunched.fetchMetadataChanges(since: Data([1, 2, 3])) == .expired(reason: "library_switched"))
+    }
+
+    @Test func remountAndRelaunchRecoverOnceReadableLibraryIsProved() async throws {
+        let dir = try Self.makeTempDir("remount-recover")
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let stub = StubPhotosMedia()
+        stub.catalogValue = []
+        stub.currentTokenValue = Data("null-token".utf8)
+        let adapter = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
+        #expect(await adapter.refreshAvailability() == .unavailable(code: -1))
+        #expect(adapter.libraryAvailability() == .unavailable(code: -1))
+
+        stub.catalogValue = [
+            PhotosSmartAlbumEntry(id: "RECENTS-MOUNTED/L0/040", subtype: 209, title: "Recents", count: 1),
+        ]
+        stub.currentTokenValue = Data([7, 8, 9])
+        #expect(await adapter.refreshAvailability() == .available)
+        #expect(adapter.libraryAvailability() == .available)
+
+        let relaunched = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
+        #expect(await relaunched.refreshAvailability() == .available)
+        #expect(await relaunched.currentPhotosChangeToken() == Data([7, 8, 9]))
+    }
+
+    @Test func healthyEmptyLibraryRemainsReadableAndCommitsZeroAssetScan() async throws {
+        let dir = try Self.makeTempDir("healthy-empty")
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let stub = StubPhotosMedia()
+        stub.scanRows = []
+        stub.catalogValue = [
+            PhotosSmartAlbumEntry(id: "RECENTS-EMPTY/L0/040", subtype: 209, title: "Recents", count: 0),
+            PhotosSmartAlbumEntry(id: "SAVED-EMPTY/L0/040", subtype: 1000000218, title: "Recently Saved", count: 0),
+        ]
+        stub.currentTokenValue = Data([10, 11, 12])
+        stub.scanTokenValue = Data([10, 11, 12])
+
+        let adapter = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
+        #expect(await adapter.refreshAvailability() == .available)
+        let summary = try await adapter.scanAllVisibleMetadata(batchSize: 50) { _, _, _ in }
+        #expect(summary.totalItems == 0)
+        #expect(stub.scanCount == 1)
+        adapter.commitCompletedFullScan(lastFullScanAt: Date().addingTimeInterval(1))
+        #expect(adapter.persistedLibraryFingerprint == "RECENTS-EMPTY/L0/040")
+        #expect(!adapter.isSwitchGuardActive)
     }
 }

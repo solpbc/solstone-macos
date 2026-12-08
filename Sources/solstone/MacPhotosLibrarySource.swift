@@ -5,6 +5,7 @@ import AppKit
 import Foundation
 import Observation
 import os
+import Photos
 import SolstonePhotoKit
 import SolstonePhotosCore
 
@@ -140,24 +141,74 @@ final class MacPhotosLibraryTransport: PhotosLibraryTransport, Sendable {
     }
 }
 
-/// Wraps a `PhotosLibraryMediaAccess` (production `PhotoKitLibrary` or test fake) to enforce the
-/// macOS System Photo Library switch (`PHPhotosError` 3143) safety guard:
-/// - Persists `switch-guard.flag` across relaunches until a fresh full scan succeeds.
-/// - While active, remaps `.missingOnDevice` -> `.failed` so photos from the previous System Photo
-///   Library are NEVER reported `"gone"` to the journal.
-/// - Forces `.expired(.tokenExpired)` on the next delta check so `PhotosLibraryEngine` runs a clean
-///   full scan replacing this Mac's per-device namespace without sending `removed_ids`.
+/// Wraps a `PhotosLibraryMediaAccess` (production `PhotoKitLibrary` or test fake) to enforce
+/// macOS System Photo Library availability and switch safety:
+/// - Persists `switch-guard.flag` (`armedAt=<epoch>`) across relaunches until a fresh full scan
+///   succeeds after a System Photo Library switch (explicit `PHPhotosError` 3143 OR silent switch
+///   detected via smart-album identity change when `photolibraryd` restarts without firing 3143).
+/// - Persists `library-fingerprint.txt` (canonical `Recents` smart-album local identifier) when a
+///   full scan completes so ordinary token expiry (`3105`) is NOT treated as a library switch.
+/// - Treats ambiguous availability (e.g. cold launch with an unmounted external library where
+///   `unavailabilityReason` is `nil`, the archived `PHPersistentChangeToken` decodes to `nil`,
+///   and smart-album enumeration returns empty) as retryable unavailability: no `"gone"`, no
+///   `removed_ids`, and no empty replacement scan until a readable library is positively proved.
+/// - Preserves healthy empty libraries (`0` assets with a decodable `PHPersistentChangeToken` and
+///   a non-empty smart-album catalog).
 final class MacPhotosMediaAdapter: PhotosLibraryMediaAccess, Sendable {
     private static let armedAtPrefix = "armedAt="
+    private static let recentsSmartAlbumSubtype = 209
     private let inner: any PhotosLibraryMediaAccess
     private let flagURL: URL
+    private let fingerprintURL: URL
+    private let tokenValidator: @Sendable (Data) -> Bool
     private let switchGuardArmedAtLock: OSAllocatedUnfairLock<Date?>
+    private let libraryFingerprintLock: OSAllocatedUnfairLock<String?>
+    private let pendingFingerprintLock: OSAllocatedUnfairLock<(fingerprint: String, recordedAt: Date)?>
+    private let inferredUnavailableLock: OSAllocatedUnfairLock<PhotosLibraryAvailabilityState?>
+    private let awaitingRecoveryScanAtLock: OSAllocatedUnfairLock<Date?>
 
-    init(inner: any PhotosLibraryMediaAccess, stateDirectory: URL) {
+    init(
+        inner: any PhotosLibraryMediaAccess,
+        stateDirectory: URL,
+        tokenValidator: @escaping @Sendable (Data) -> Bool = MacPhotosMediaAdapter.isReadableArchivedChangeToken
+    ) {
         self.inner = inner
         self.flagURL = stateDirectory.appendingPathComponent("switch-guard.flag")
+        self.fingerprintURL = stateDirectory.appendingPathComponent("library-fingerprint.txt")
+        self.tokenValidator = tokenValidator
         let persisted = Self.readPersistedArmedAt(from: flagURL)
         self.switchGuardArmedAtLock = OSAllocatedUnfairLock(initialState: persisted)
+        self.libraryFingerprintLock = OSAllocatedUnfairLock(
+            initialState: Self.readPersistedFingerprint(from: fingerprintURL)
+        )
+        self.pendingFingerprintLock = OSAllocatedUnfairLock(initialState: nil)
+        self.inferredUnavailableLock = OSAllocatedUnfairLock(initialState: nil)
+        self.awaitingRecoveryScanAtLock = OSAllocatedUnfairLock(initialState: nil)
+    }
+
+    /// Validates an archived `PHPersistentChangeToken` via `NSKeyedUnarchiver` rather than raw
+    /// byte length, catching Objective-C `nil` tokens archived as `$null` when PhotoKit opens an
+    /// offline library bundle.
+    static func isReadableArchivedChangeToken(_ data: Data) -> Bool {
+        guard !data.isEmpty else { return false }
+        return (try? NSKeyedUnarchiver.unarchivedObject(
+            ofClass: PHPersistentChangeToken.self,
+            from: data
+        )) != nil
+    }
+
+    /// Extracts a stable per-library identity from public smart-album identifiers (preferring the
+    /// system `Recents` smart album, subtype 209).
+    static func canonicalLibraryFingerprint(from catalog: [PhotosSmartAlbumEntry]) -> String? {
+        if let recents = catalog.first(where: { $0.subtype == recentsSmartAlbumSubtype }) {
+            let trimmed = recents.id.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !trimmed.isEmpty { return trimmed }
+        }
+        return catalog
+            .sorted { $0.subtype < $1.subtype }
+            .lazy
+            .map { $0.id.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .first { !$0.isEmpty }
     }
 
     var isSwitchGuardActive: Bool {
@@ -166,6 +217,14 @@ final class MacPhotosMediaAdapter: PhotosLibraryMediaAccess, Sendable {
 
     var switchGuardArmedAt: Date? {
         switchGuardArmedAtLock.withLock { $0 }
+    }
+
+    var isAwaitingRecoveryScan: Bool {
+        awaitingRecoveryScanAtLock.withLock { $0 != nil }
+    }
+
+    var persistedLibraryFingerprint: String? {
+        libraryFingerprintLock.withLock { $0 }
     }
 
     func armLibrarySwitchGuard(at date: Date = Date()) {
@@ -180,7 +239,47 @@ final class MacPhotosMediaAdapter: PhotosLibraryMediaAccess, Sendable {
 
     func clearLibrarySwitchGuard() {
         switchGuardArmedAtLock.withLock { $0 = nil }
+        awaitingRecoveryScanAtLock.withLock { $0 = nil }
         try? FileManager.default.removeItem(at: flagURL)
+    }
+
+    func resetPersistedIdentity() {
+        clearLibrarySwitchGuard()
+        libraryFingerprintLock.withLock { $0 = nil }
+        pendingFingerprintLock.withLock { $0 = nil }
+        inferredUnavailableLock.withLock { $0 = nil }
+        try? FileManager.default.removeItem(at: fingerprintURL)
+    }
+
+    func commitCompletedFullScan(lastFullScanAt: Date?) {
+        guard let lastFullScanAt else { return }
+        awaitingRecoveryScanAtLock.withLock { armedAt in
+            if let setAt = armedAt, lastFullScanAt >= setAt {
+                armedAt = nil
+            }
+        }
+        if let pending = pendingFingerprintLock.withLock({ val -> String? in
+            guard let item = val, lastFullScanAt >= item.recordedAt else { return nil }
+            val = nil
+            return item.fingerprint
+        }) {
+            persistLibraryFingerprint(pending)
+        }
+    }
+
+    private func persistLibraryFingerprint(_ fingerprint: String) {
+        libraryFingerprintLock.withLock { $0 = fingerprint }
+        try? FileManager.default.createDirectory(
+            at: fingerprintURL.deletingLastPathComponent(),
+            withIntermediateDirectories: true
+        )
+        try? Data(fingerprint.utf8).write(to: fingerprintURL, options: .atomic)
+    }
+
+    private static func readPersistedFingerprint(from url: URL) -> String? {
+        guard let raw = try? String(contentsOf: url, encoding: .utf8) else { return nil }
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? nil : trimmed
     }
 
     private static func readPersistedArmedAt(from url: URL) -> Date? {
@@ -200,35 +299,204 @@ final class MacPhotosMediaAdapter: PhotosLibraryMediaAccess, Sendable {
         return Date()
     }
 
+    private func markAmbiguousUnavailable() -> PhotosLibraryAvailabilityState {
+        let raw = inner.libraryAvailability()
+        if raw != .available {
+            inferredUnavailableLock.withLock { $0 = nil }
+            return raw
+        }
+        let inferred = PhotosLibraryAvailabilityState.unavailable(code: -1)
+        inferredUnavailableLock.withLock { $0 = inferred }
+        return inferred
+    }
+
+    private func clearInferredUnavailable() {
+        inferredUnavailableLock.withLock { $0 = nil }
+    }
+
+    private func probeReadableLibrary() async -> (readable: Bool, catalog: [PhotosSmartAlbumEntry]) {
+        guard inner.photosAccess() == .full, inner.libraryAvailability() == .available else {
+            return (false, [])
+        }
+        guard let token = await inner.currentPhotosChangeToken(), tokenValidator(token) else {
+            return (false, [])
+        }
+        guard let catalog = try? await inner.fetchSmartAlbumCatalog(), !catalog.isEmpty else {
+            return (false, [])
+        }
+        guard inner.libraryAvailability() == .available else {
+            return (false, [])
+        }
+        return (true, catalog)
+    }
+
+    private func detectSilentSwitchIfChanged(catalog: [PhotosSmartAlbumEntry]) -> Bool {
+        guard let saved = persistedLibraryFingerprint,
+              let live = Self.canonicalLibraryFingerprint(from: catalog),
+              saved != live
+        else { return false }
+        armLibrarySwitchGuard()
+        return true
+    }
+
+    /// Re-evaluates library readability off the main actor. Clears inferred cold-unmount state as
+    /// soon as a remounted/relaunched library is proved readable, and arms the persisted switch
+    /// guard if the System Photo Library identity changed without delivering `PHPhotosError` 3143.
+    func refreshAvailability() async -> PhotosLibraryAvailabilityState {
+        let raw = inner.libraryAvailability()
+        if raw != .available {
+            clearInferredUnavailable()
+            return raw
+        }
+        guard inner.photosAccess() == .full else {
+            clearInferredUnavailable()
+            return .available
+        }
+        let probe = await probeReadableLibrary()
+        guard probe.readable else {
+            return markAmbiguousUnavailable()
+        }
+        clearInferredUnavailable()
+        _ = detectSilentSwitchIfChanged(catalog: probe.catalog)
+        return .available
+    }
+
     func photosAccess() -> PhotosAccessState { inner.photosAccess() }
     func requestPhotosAccess() async -> PhotosAccessState { await inner.requestPhotosAccess() }
     func setPhotosLibraryObserving(_ on: Bool) { inner.setPhotosLibraryObserving(on) }
     func addPhotosLibraryOnChange(_ listener: @escaping @Sendable () -> Void) { inner.addPhotosLibraryOnChange(listener) }
-    func libraryAvailability() -> PhotosLibraryAvailabilityState { inner.libraryAvailability() }
+
+    func libraryAvailability() -> PhotosLibraryAvailabilityState {
+        let raw = inner.libraryAvailability()
+        if raw != .available {
+            return raw
+        }
+        return inferredUnavailableLock.withLock { $0 } ?? .available
+    }
+
     func addPhotosLibraryAvailabilityOnChange(_ listener: @escaping @Sendable (PhotosLibraryAvailabilityState) -> Void) {
-        inner.addPhotosLibraryAvailabilityOnChange(listener)
+        inner.addPhotosLibraryAvailabilityOnChange { [weak self] next in
+            if next == .available {
+                self?.clearInferredUnavailable()
+            } else {
+                self?.inferredUnavailableLock.withLock { $0 = nil }
+            }
+            listener(next)
+        }
     }
 
     func fetchSmartAlbumCatalog() async throws -> [PhotosSmartAlbumEntry] {
-        try await inner.fetchSmartAlbumCatalog()
+        let raw = inner.libraryAvailability()
+        guard raw == .available else {
+            throw PhotosLibraryPhotoKitError.libraryUnavailable(raw)
+        }
+        let catalog = try await inner.fetchSmartAlbumCatalog()
+        guard !catalog.isEmpty,
+              let token = await inner.currentPhotosChangeToken(),
+              tokenValidator(token),
+              inner.libraryAvailability() == .available
+        else {
+            throw PhotosLibraryPhotoKitError.libraryUnavailable(markAmbiguousUnavailable())
+        }
+        clearInferredUnavailable()
+        return catalog
     }
 
     func scanAllVisibleMetadata(
         batchSize: Int,
         onBatch: @escaping @Sendable (Int, [PhotosScanAssetRow], Int) async throws -> Void
     ) async throws -> PhotosFullScanSummary {
-        try await inner.scanAllVisibleMetadata(batchSize: batchSize, onBatch: onBatch)
+        let probe = await probeReadableLibrary()
+        guard probe.readable else {
+            throw PhotosLibraryPhotoKitError.libraryUnavailable(markAmbiguousUnavailable())
+        }
+        clearInferredUnavailable()
+        let scanStartedAt = Date()
+        let summary = try await inner.scanAllVisibleMetadata(batchSize: batchSize, onBatch: onBatch)
+        guard inner.libraryAvailability() == .available,
+              let scanToken = summary.changeToken,
+              tokenValidator(scanToken)
+        else {
+            throw PhotosLibraryPhotoKitError.libraryUnavailable(markAmbiguousUnavailable())
+        }
+        // Extra guard against a library detaching right after reading zero assets: confirm
+        // smart-album metadata is still readable before allowing an empty scan to commit.
+        if summary.totalItems == 0 {
+            let postProbe = await probeReadableLibrary()
+            guard postProbe.readable else {
+                throw PhotosLibraryPhotoKitError.libraryUnavailable(markAmbiguousUnavailable())
+            }
+        }
+        if let scannedFingerprint = Self.canonicalLibraryFingerprint(from: probe.catalog) {
+            pendingFingerprintLock.withLock { $0 = (scannedFingerprint, scanStartedAt) }
+        }
+        return summary
     }
 
     func fetchMetadataChanges(since token: Data?) async -> PhotosMetadataChanges {
-        if isSwitchGuardActive {
+        let probe = await probeReadableLibrary()
+        guard probe.readable else {
+            _ = markAmbiguousUnavailable()
+            return .failed(domain: "NSCocoaErrorDomain", code: -1, summary: "photo library unavailable")
+        }
+        clearInferredUnavailable()
+        if detectSilentSwitchIfChanged(catalog: probe.catalog) || isSwitchGuardActive {
             return .expired(reason: "library_switched")
         }
-        return await inner.fetchMetadataChanges(since: token)
+        let result = await inner.fetchMetadataChanges(since: token)
+        switch result {
+        case .delta(_, let removedIDs, let nextToken):
+            if inner.libraryAvailability() != .available {
+                return .failed(domain: "NSCocoaErrorDomain", code: -1, summary: "photo library unavailable")
+            }
+            if let nextToken, !tokenValidator(nextToken) {
+                _ = markAmbiguousUnavailable()
+                return .failed(domain: "NSCocoaErrorDomain", code: -1, summary: "unreadable photo library change token")
+            }
+            if !removedIDs.isEmpty {
+                let postProbe = await probeReadableLibrary()
+                guard postProbe.readable else {
+                    _ = markAmbiguousUnavailable()
+                    return .failed(domain: "NSCocoaErrorDomain", code: -1, summary: "photo library unavailable")
+                }
+                if detectSilentSwitchIfChanged(catalog: postProbe.catalog) {
+                    return .expired(reason: "library_switched")
+                }
+            }
+            return result
+        case .expired(let reason):
+            let postProbe = await probeReadableLibrary()
+            guard postProbe.readable else {
+                _ = markAmbiguousUnavailable()
+                return .failed(domain: "NSCocoaErrorDomain", code: -1, summary: "photo library unavailable")
+            }
+            if detectSilentSwitchIfChanged(catalog: postProbe.catalog) {
+                return .expired(reason: "library_switched")
+            }
+            // Ordinary token expiry (e.g. 3105) on the same library identity: do NOT persist
+            // switch-guard.flag as a library switch, only suppress false "gone" reports in memory
+            // until a fresh recovery full scan completes (checked by timestamp, never cleared on
+            // an older prior scan during cooldown).
+            let expiredAt = Date()
+            awaitingRecoveryScanAtLock.withLock { $0 = expiredAt }
+            return .expired(reason: reason)
+        case .failed:
+            let postProbe = await probeReadableLibrary()
+            if !postProbe.readable {
+                _ = markAmbiguousUnavailable()
+            }
+            return result
+        case .tooLarge, .cancelled:
+            return result
+        }
     }
 
     func currentPhotosChangeToken() async -> Data? {
-        await inner.currentPhotosChangeToken()
+        guard inner.libraryAvailability() == .available,
+              let data = await inner.currentPhotosChangeToken(),
+              tokenValidator(data)
+        else { return nil }
+        return data
     }
 
     func exportPhotoCopy(
@@ -237,21 +505,35 @@ final class MacPhotosMediaAdapter: PhotosLibraryMediaAccess, Sendable {
         maxEdge: Int,
         allowNetwork: Bool
     ) async -> PhotosCopyExportResult {
+        guard libraryAvailability() == .available else {
+            return .failed
+        }
         let result = await inner.exportPhotoCopy(
             localIdentifier: localIdentifier,
             cloudID: cloudID,
             maxEdge: maxEdge,
             allowNetwork: allowNetwork
         )
-        if result == .missingOnDevice && isSwitchGuardActive {
-            // Never report old-library photos "gone" across a System Photo Library switch (3143).
-            return .failed
+        if result == .missingOnDevice {
+            // Never report photos "gone" across a switch, pending recovery scan, or unreadable library.
+            if isSwitchGuardActive || isAwaitingRecoveryScan {
+                return .failed
+            }
+            let probe = await probeReadableLibrary()
+            guard probe.readable else {
+                _ = markAmbiguousUnavailable()
+                return .failed
+            }
+            if detectSilentSwitchIfChanged(catalog: probe.catalog) {
+                return .failed
+            }
         }
         return result
     }
 
     func originalUnmodifiedBytesSHA256(localIdentifier: String, cloudID: String?) async -> String? {
-        await inner.originalUnmodifiedBytesSHA256(localIdentifier: localIdentifier, cloudID: cloudID)
+        guard libraryAvailability() == .available else { return nil }
+        return await inner.originalUnmodifiedBytesSHA256(localIdentifier: localIdentifier, cloudID: cloudID)
     }
 }
 
@@ -828,6 +1110,7 @@ final class MacPhotosLibrarySource {
             if self.media.photosAccess() == .full && self.engine.document.enabled {
                 self.media.setPhotosLibraryObserving(true)
             }
+            self.availability = self.media.libraryAvailability()
             self.reconcileSwitchGuardAfterPass()
             self.publishSnapshot()
         }
@@ -855,7 +1138,7 @@ final class MacPhotosLibrarySource {
             publishSnapshot()
             return
         }
-        availability = media.libraryAvailability()
+        availability = await media.refreshAvailability()
         guard availability == .available else {
             if availability == .switchingSystemLibrary { armSwitchGuard() }
             publishSnapshot()
@@ -865,6 +1148,7 @@ final class MacPhotosLibrarySource {
         await withBackgroundActivity(reason: "solstone photos library check") {
             await self.engine.checkNow()
             await self.outbox?.kick()
+            self.availability = self.media.libraryAvailability()
             self.reconcileSwitchGuardAfterPass()
             self.publishSnapshot()
         }
@@ -872,7 +1156,7 @@ final class MacPhotosLibrarySource {
 
     /// Resets per-journal state on pairing a new journal (never clears existing Photos TCC access).
     func restartFirstSetup() async {
-        media.clearLibrarySwitchGuard()
+        media.resetPersistedIdentity()
         await outbox?.clearAll()
         engine.restartFirstSetup()
         media.setPhotosLibraryObserving(false)
@@ -897,7 +1181,9 @@ final class MacPhotosLibrarySource {
 
     func tick() async {
         guard !shuttingDown else { return }
-        availability = media.libraryAvailability()
+        availability = engine.document.enabled
+            ? await media.refreshAvailability()
+            : media.libraryAvailability()
         if availability == .switchingSystemLibrary {
             armSwitchGuard()
             publishSnapshot()
@@ -938,6 +1224,7 @@ final class MacPhotosLibrarySource {
                 // Keep capability & journal off/ready status fresh without calling scan/start.
                 await self.engine.foreground()
             }
+            self.availability = self.media.libraryAvailability()
             self.reconcileSwitchGuardAfterPass()
             self.publishSnapshot()
         }
@@ -948,10 +1235,12 @@ final class MacPhotosLibrarySource {
     }
 
     private func reconcileSwitchGuardAfterPass() {
-        guard let armedAt = media.switchGuardArmedAt,
-              availability == .available,
+        guard availability == .available,
               !engine.isScanning,
-              engine.document.scanComplete,
+              engine.document.scanComplete
+        else { return }
+        media.commitCompletedFullScan(lastFullScanAt: engine.document.lastFullScanAt)
+        guard let armedAt = media.switchGuardArmedAt,
               let lastScan = engine.document.lastFullScanAt,
               lastScan >= armedAt
         else { return }
