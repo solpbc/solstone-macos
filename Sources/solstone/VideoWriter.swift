@@ -8,7 +8,7 @@ import CoreVideo
 import ObjCHelpers
 import os
 
-/// Manages video capture and .mov file writing using hardware H.264 encoding
+/// Manages video capture and .mp4 file writing using hardware H.264 encoding
 public final class VideoWriter: @unchecked Sendable {
     private let writer: AVAssetWriter
     private let videoInput: AVAssetWriterInput
@@ -24,7 +24,7 @@ public final class VideoWriter: @unchecked Sendable {
 
     /// Creates a video writer instance
     /// - Parameters:
-    ///   - url: Output URL for the .mov file
+    ///   - url: Output URL for the .mp4 file
     ///   - width: Video width in pixels
     ///   - height: Video height in pixels
     ///   - frameRate: Frame rate in Hz
