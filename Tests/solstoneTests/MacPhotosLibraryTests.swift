@@ -26,14 +26,38 @@ private final class StubPhotosMedia: PhotosLibraryMediaAccess, @unchecked Sendab
     var changesCallCount = 0
     var exportCallCount = 0
     var availabilityListener: (@Sendable (PhotosLibraryAvailabilityState) -> Void)?
+    /// Answers `requestPhotosAccess()` when set (a test holds the owner's answer here);
+    /// otherwise the request returns `accessValue`.
+    var requestHandler: (@Sendable () async -> PhotosAccessState)?
+    var requestCount = 0
+    var availabilityReadCount = 0
+    var availabilityObserverRegistrations = 0
+    var observingOnCount = 0
 
     func photosAccess() -> PhotosAccessState { accessValue }
-    func requestPhotosAccess() async -> PhotosAccessState { accessValue }
-    func setPhotosLibraryObserving(_ on: Bool) {}
+    func requestPhotosAccess() async -> PhotosAccessState {
+        requestCount += 1
+        if let requestHandler { return await requestHandler() }
+        return accessValue
+    }
+    func setPhotosLibraryObserving(_ on: Bool) {
+        if on { observingOnCount += 1 }
+    }
     func addPhotosLibraryOnChange(_ listener: @escaping @Sendable () -> Void) {}
-    func libraryAvailability() -> PhotosLibraryAvailabilityState { availabilityValue }
+    func libraryAvailability() -> PhotosLibraryAvailabilityState {
+        availabilityReadCount += 1
+        return availabilityValue
+    }
     func addPhotosLibraryAvailabilityOnChange(_ listener: @escaping @Sendable (PhotosLibraryAvailabilityState) -> Void) {
+        availabilityObserverRegistrations += 1
         availabilityListener = listener
+    }
+
+    /// Every PhotoKit call that can raise the Photos prompt, or reads the library, while access
+    /// is undecided. `photosAccess()` (`authorizationStatus`) is the one allowed read.
+    var promptingContactCount: Int {
+        requestCount + availabilityReadCount + availabilityObserverRegistrations + observingOnCount
+            + catalogCallCount + currentTokenCallCount + changesCallCount + scanCount + exportCallCount
     }
 
     func fetchSmartAlbumCatalog() async throws -> [PhotosSmartAlbumEntry] {
@@ -557,6 +581,136 @@ struct MacPhotosLibraryTests {
         #expect(transport.scanStartCount == 0)
         #expect(source.snapshot.state == .readyToSetUp)
         #expect(source.snapshot.reason == MacPhotosCopy.waitingForJournalUpdate)
+    }
+
+    @MainActor
+    private static func makeUndecidedSource(
+        _ label: String,
+        stub: StubPhotosMedia
+    ) throws -> (dir: URL, engine: PhotosLibraryEngine, source: MacPhotosLibrarySource) {
+        let dir = try Self.makeTempDir(label)
+        stub.accessValue = .notDetermined
+        let adapter = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
+        let store = PhotosLibraryStore(fileURL: dir.appendingPathComponent("state.json"))
+        let transport = StubPhotosTransport()
+        transport.capabilityResult = true
+        let engine = PhotosLibraryEngine(media: adapter, store: store, transport: transport, deviceKind: "mac")
+        let source = MacPhotosLibrarySource(
+            engine: engine,
+            media: adapter,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            runsLoop: false
+        )
+        return (dir, engine, source)
+    }
+
+    /// 2.0.92 registered the PhotoKit availability observer at launch, which raised the Photos
+    /// prompt nobody asked for and held the main thread until it was answered.
+    @Test @MainActor func undecidedAccessWithSourceOffMakesNoPromptingCall() async throws {
+        let stub = StubPhotosMedia()
+        let (dir, engine, source) = try Self.makeUndecidedSource("undecided-off", stub: stub)
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        // Launch, then the worker's passes, with the source off and Photos undecided.
+        await source.start()
+        await source.tick()
+        await source.tick()
+
+        #expect(stub.requestCount == 0)
+        #expect(stub.availabilityObserverRegistrations == 0)
+        #expect(stub.observingOnCount == 0)
+        #expect(stub.promptingContactCount == 0)
+        #expect(!engine.document.enabled)
+        // The source waits for the owner's own choice to turn it on.
+        #expect(source.snapshot.state == .readyToSetUp)
+        #expect(source.snapshot.action == .turnOnPhotos)
+    }
+
+    @Test @MainActor func undecidedAccessWithSourceTurnedOnRequestsAsynchronously() async throws {
+        let stub = StubPhotosMedia()
+        let (dir, engine, source) = try Self.makeUndecidedSource("undecided-on", stub: stub)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let (answers, answer) = AsyncStream<PhotosAccessState>.makeStream()
+        stub.requestHandler = {
+            for await decision in answers { return decision }
+            return .notDetermined
+        }
+
+        await source.start()
+        #expect(stub.promptingContactCount == 0)
+
+        // The owner turns the source on. The request goes out and waits for the owner's answer
+        // without holding the main actor: this test keeps running on it meanwhile.
+        let turnOn = Task { @MainActor in await source.turnOnOrScan() }
+        var waits = 0
+        while stub.requestCount == 0 && waits < 500 {
+            try await Task.sleep(for: .milliseconds(10))
+            waits += 1
+        }
+        #expect(stub.requestCount == 1)
+        #expect(stub.availabilityObserverRegistrations == 0)
+        #expect(stub.observingOnCount == 0)
+        #expect(!engine.document.enabled)
+
+        stub.accessValue = .full
+        answer.yield(.full)
+        answer.finish()
+        await turnOn.value
+
+        #expect(stub.requestCount == 1)
+        #expect(engine.lastPromptResult == .full)
+        // Observers are registered once access is granted, never before.
+        #expect(stub.availabilityObserverRegistrations == 1)
+    }
+
+    @Test @MainActor func deniedAccessLeavesTheSourceOffWithoutRetrying() async throws {
+        let stub = StubPhotosMedia()
+        let (dir, engine, source) = try Self.makeUndecidedSource("undecided-denied", stub: stub)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        stub.requestHandler = { [stub] in
+            stub.accessValue = .denied
+            return .denied
+        }
+
+        await source.start()
+        await source.turnOnOrScan()
+
+        #expect(stub.requestCount == 1)
+        #expect(engine.lastPromptResult == .denied)
+        #expect(!engine.document.enabled)
+        #expect(source.snapshot.state == .readyToSetUp)
+        #expect(source.snapshot.reason == MacPhotosCopy.declinedAtPrompt)
+        #expect(source.snapshot.action == .openPhotosSettings)
+
+        // No retry loop: later passes never ask again and never touch the library.
+        await source.tick()
+        await source.tick()
+        #expect(stub.requestCount == 1)
+        #expect(!source.hasPendingScanAfterResume)
+        #expect(stub.availabilityObserverRegistrations == 0)
+        #expect(stub.promptingContactCount == 1)
+        #expect(!engine.document.enabled)
+    }
+
+    @Test(arguments: [PhotosAccessState.denied, .restricted])
+    @MainActor func accessAlreadyRefusedIsNeverAskedAndLeavesTheSourceOff(_ refused: PhotosAccessState) async throws {
+        let stub = StubPhotosMedia()
+        let (dir, engine, source) = try Self.makeUndecidedSource("refused-\(refused.rawValue)", stub: stub)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        stub.accessValue = refused
+
+        await source.start()
+        await source.turnOnOrScan()
+        await source.tick()
+
+        #expect(stub.promptingContactCount == 0)
+        #expect(engine.lastPromptResult == nil)
+        #expect(!engine.document.enabled)
+        #expect(!source.hasPendingScanAfterResume)
+        #expect(source.snapshot.state == .readyToSetUp)
+        #expect(source.snapshot.reason == (refused == .denied ? MacPhotosCopy.declinedAtPrompt : MacPhotosCopy.restricted))
     }
 
     @Test @MainActor func wholeComputerPauseDoesNotPauseJournalWhileTileSwitchDoes() async throws {

@@ -141,6 +141,16 @@ final class MacPhotosLibraryTransport: PhotosLibraryTransport, Sendable {
     }
 }
 
+extension PhotosAccessState {
+    /// Whether this Mac may touch PhotoKit beyond `PHPhotoLibrary.authorizationStatus(for:)`.
+    /// While access is undecided, registering an observer or fetching makes PhotoKit show the
+    /// Photos prompt and wait for the answer on the calling thread (2.0.92: the availability
+    /// observer did this at launch, before the menu bar item appeared). The source holds library
+    /// state reads back with them: until the owner turns the source on and answers the prompt
+    /// `requestPhotosAccess()` raises, it does nothing in PhotoKit but read the status.
+    var allowsPhotoKitContact: Bool { self == .full || self == .limited }
+}
+
 /// Wraps a `PhotosLibraryMediaAccess` (production `PhotoKitLibrary` or test fake) to enforce
 /// macOS System Photo Library availability and switch safety:
 /// - Persists `switch-guard.flag` (`armedAt=<epoch>`) across relaunches until a fresh full scan
@@ -389,6 +399,10 @@ final class MacPhotosMediaAdapter: PhotosLibraryMediaAccess, Sendable {
     /// soon as a remounted/relaunched library is proved readable, and arms the persisted switch
     /// guard if the System Photo Library identity changed without delivering `PHPhotosError` 3143.
     func refreshAvailability() async -> PhotosLibraryAvailabilityState {
+        guard inner.photosAccess().allowsPhotoKitContact else {
+            clearInferredUnavailable()
+            return .available
+        }
         let raw = inner.libraryAvailability()
         if raw != .available {
             clearInferredUnavailable()
@@ -413,7 +427,10 @@ final class MacPhotosMediaAdapter: PhotosLibraryMediaAccess, Sendable {
     func setPhotosLibraryObserving(_ on: Bool) { inner.setPhotosLibraryObserving(on) }
     func addPhotosLibraryOnChange(_ listener: @escaping @Sendable () -> Void) { inner.addPhotosLibraryOnChange(listener) }
 
+    /// Reads no library state until the owner has granted access: before that, only
+    /// `authorizationStatus` is safe (see `allowsPhotoKitContact`).
     func libraryAvailability() -> PhotosLibraryAvailabilityState {
+        guard inner.photosAccess().allowsPhotoKitContact else { return .available }
         let raw = inner.libraryAvailability()
         if raw != .available {
             return raw
@@ -1010,6 +1027,7 @@ final class MacPhotosLibrarySource {
     private let worker = FolderSyncWorker()
     private var workspaceObservers: [NSObjectProtocol] = []
     private var mediaObserversInstalled = false
+    private var changeListenerInstalled = false
     private var observingEngine = false
     private var shuttingDown = false
     private var isSleeping = false
@@ -1152,19 +1170,7 @@ final class MacPhotosLibrarySource {
         if availability == .switchingSystemLibrary {
             armSwitchGuard()
         }
-        if !mediaObserversInstalled {
-            mediaObserversInstalled = true
-            media.addPhotosLibraryAvailabilityOnChange { [weak self] next in
-                Task { @MainActor in
-                    self?.handleAvailabilityChange(next)
-                }
-            }
-            media.addPhotosLibraryOnChange { [weak self] in
-                Task { @MainActor in
-                    self?.nudge()
-                }
-            }
-        }
+        installMediaObserversIfAllowed()
         if media.photosAccess() == .full && engine.document.enabled {
             media.setPhotosLibraryObserving(true)
         }
@@ -1178,6 +1184,30 @@ final class MacPhotosLibrarySource {
             guard let self else { return nil }
             await self.tick()
             return self.snapshot.busy ? .seconds(15) : .seconds(60)
+        }
+    }
+
+    /// Adds the change listener at once (it only joins a list; PhotoKit change registration is
+    /// `setPhotosLibraryObserving`, gated on full access), and registers the PhotoKit
+    /// availability observer once access is granted, never before: registering it while access
+    /// is undecided makes PhotoKit prompt synchronously on the main thread. Called at start,
+    /// after the owner's own request is answered, and on each tick (access granted later in
+    /// System Settings).
+    private func installMediaObserversIfAllowed() {
+        if !changeListenerInstalled {
+            changeListenerInstalled = true
+            media.addPhotosLibraryOnChange { [weak self] in
+                Task { @MainActor in
+                    self?.nudge()
+                }
+            }
+        }
+        guard !mediaObserversInstalled, media.photosAccess().allowsPhotoKitContact else { return }
+        mediaObserversInstalled = true
+        media.addPhotosLibraryAvailabilityOnChange { [weak self] next in
+            Task { @MainActor in
+                self?.handleAvailabilityChange(next)
+            }
         }
     }
 
@@ -1230,7 +1260,10 @@ final class MacPhotosLibrarySource {
             return
         }
         await withBackgroundActivity(reason: "solstone photos library setup") {
+            // The owner's action: an undecided Mac asks here, asynchronously (the engine awaits
+            // `requestPhotosAccess()`), and a denied or restricted answer leaves the source off.
             _ = await self.engine.enableAndScan()
+            self.installMediaObserversIfAllowed()
             if self.pendingScanGeneration == generation {
                 // Keep a deferred scan queued across transient offline capability checks
                 // (`capability == .unknown` with Photos still disabled), while clearing once
@@ -1343,6 +1376,7 @@ final class MacPhotosLibrarySource {
 
     func tick() async {
         guard !shuttingDown else { return }
+        installMediaObserversIfAllowed()
         // Passive observer/cached availability check first (zero PhotoKit metadata fetches).
         availability = media.libraryAvailability()
         if availability == .switchingSystemLibrary {
