@@ -15,6 +15,10 @@ internal enum JournalLink: Equatable {
             self = join
             return
         }
+        if let root = Self.classifyJournalRoot(raw) {
+            self = root
+            return
+        }
         if let components = URLComponents(string: raw),
            components.scheme?.lowercased() == "solstone", components.host?.lowercased() == "tile" {
             self = WebTileLink.tileID(from: raw).map { .tile($0) } ?? .invalid
@@ -68,6 +72,36 @@ internal enum JournalLink: Equatable {
             return
         }
         self = .destination(destination)
+    }
+
+    /// `solstone://journal` (with optional single trailing `/`) brings the journal forward.
+    /// Anything else targeting `solstone://` with host `journal` (including whitespace-padded
+    /// forms that `translatePairingLink` would trim) is `.invalid` so it never enters pairing.
+    private static func classifyJournalRoot(_ raw: String) -> JournalLink? {
+        let rawBytes = Array(raw.utf8)
+        let rootBytes = Array("solstone://journal".utf8)
+        let rootSlashBytes = Array("solstone://journal/".utf8)
+        if (rawBytes.count == rootBytes.count && zip(rawBytes, rootBytes).allSatisfy { asciiLower($0) == $1 })
+            || (rawBytes.count == rootSlashBytes.count && zip(rawBytes, rootSlashBytes).allSatisfy { asciiLower($0) == $1 }) {
+            return .destination(.root)
+        }
+        let trimmedBytes = Array(raw.trimmingCharacters(in: .whitespacesAndNewlines).utf8)
+        let scheme = Array("solstone://".utf8)
+        guard trimmedBytes.count >= scheme.count,
+              zip(trimmedBytes, scheme).allSatisfy({ asciiLower($0) == $1 })
+        else { return nil }
+        let authorityStart = scheme.count
+        let authorityEnd = trimmedBytes[authorityStart...].firstIndex(where: { [0x2F, 0x3F, 0x23].contains($0) })
+            ?? trimmedBytes.endIndex
+        let authority = trimmedBytes[authorityStart..<authorityEnd]
+        let hostStart = authority.lastIndex(of: 0x40).map { $0 + 1 } ?? authorityStart
+        let hostEnd = trimmedBytes[hostStart..<authorityEnd].firstIndex(of: 0x3A) ?? authorityEnd
+        guard trimmedBytes[hostStart..<hostEnd].map(asciiLower) == Array("journal".utf8) else { return nil }
+        return .invalid
+    }
+
+    private static func asciiLower(_ byte: UInt8) -> UInt8 {
+        (65...90).contains(byte) ? byte + 32 : byte
     }
 }
 

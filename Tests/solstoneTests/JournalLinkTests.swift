@@ -254,6 +254,100 @@ struct JournalLinkTests {
         #expect(repeated!.generation > first.generation)
         #expect(composition.state == .loading)
     }
+
+    @Test func journalRootDeepLinkGrammarIsStrictASCII() {
+        for valid in [
+            "solstone://journal",
+            "solstone://journal/",
+            "SOLSTONE://JOURNAL",
+            "SolStone://Journal/",
+        ] {
+            #expect(JournalLink(valid) == .destination(.root), "expected root for \(valid)")
+        }
+        for invalid in [
+            "solstone://journal/open",
+            "solstone://journal/agents",
+            "solstone://journal//",
+            "solstone://journal?x=1",
+            "solstone://journal?",
+            "solstone://journal#frag",
+            "solstone://journal#",
+            "solstone://user@journal",
+            "solstone://user:pass@journal",
+            "solstone://pair@journal",
+            "solstone://journal:443",
+            " solstone://journal",
+            "solstone://journal ",
+            "solstone://journal\n",
+            "\u{00A0}solstone://journal",
+        ] {
+            #expect(JournalLink(invalid) == .invalid, "expected invalid for \(invalid)")
+        }
+        for unrelated in [
+            "solstone://journals",
+            "https://go.solstone.app/journal#a",
+            "ſolstone://journal",
+            "solſtone://journal",
+        ] {
+            #expect(JournalLink(unrelated) == .unrelated, "expected unrelated for \(unrelated)")
+        }
+    }
+
+    @Test func journalRootDeepLinkOpensWindowWithoutTouchingPairingWhenPairedOrUnpaired() async throws {
+        // Paired (same-Mac and remote) routes to .root and leaves pairing state untouched.
+        for held in [pairing(), pairing(localEndpoints: [LocalEndpoint(host: "192.168.1.10", port: 7657, scope: "lan")])] {
+            let state = AppState.forSnapshot(initialTunnelPairing: held)
+            state.handleIngressURLString("solstone://journal")
+            #expect(state.journalOpenIntent?.destination == .root)
+            #expect(state.pendingJournalWindowOpen)
+            #expect(state.pendingPairingLink == nil)
+            #expect(state.pendingPairingLinkError == nil)
+
+            let firstID = state.journalOpenIntent?.id
+            state.handleIngressURLString("SOLSTONE://JOURNAL/")
+            #expect(state.journalOpenIntent?.destination == .root)
+            #expect(state.journalOpenIntent?.id != firstID)
+            #expect(state.pendingPairingLinkError == nil)
+        }
+
+        // Unpaired opens the journal window (honesty overlay) with zero pairing error or draft.
+        let unpaired = AppState.forSnapshot()
+        unpaired.handleIngressURLString("solstone://journal")
+        #expect(unpaired.journalOpenIntent?.destination == .root)
+        #expect(unpaired.pendingJournalWindowOpen)
+        #expect(unpaired.pendingPairingLink == nil)
+        #expect(unpaired.pendingPairingLinkError == nil)
+
+        // Legacy unpaired same-Mac saved-address setup preserves its browser door.
+        let probe = BrowserProbe()
+        let legacy = AppState.forSnapshot(
+            config: AppConfig(serverURL: "http://localhost:5015", serverKey: ""),
+            journalURLOpener: { url in probe.url = url; return true }
+        )
+        let oneTime = URL(string: "http://localhost:15915/?auth=one-time")!
+        legacy.sameMacBrowserLink = { path, _ in probe.target = path; return oneTime }
+        legacy.handleIngressURLString("solstone://journal/")
+        for _ in 0..<100 where probe.url == nil { await Task.yield() }
+        #expect(probe.target == "/")
+        #expect(probe.url == oneTime)
+        #expect(legacy.pendingPairingLinkError == nil)
+
+        // Malformed and Unicode-whitespace-padded variants show the invalid notice and never enter pairing.
+        let malformedState = AppState.forSnapshot()
+        var notices = 0
+        malformedState.showInvalidJournalLinkNotice = { notices += 1 }
+        malformedState.pendingPairingLink = "existing pairing draft"
+        for raw in ["solstone://journal/open", "solstone://journal?x=1", "solstone://pair@journal", "\u{00A0}solstone://journal"] {
+            malformedState.handleIngressURLString(raw)
+        }
+        #expect(notices == 4)
+        #expect(malformedState.journalOpenIntent == nil)
+        #expect(malformedState.pendingPairingLink == "existing pairing draft")
+        #expect(malformedState.pendingPairingLinkError == nil)
+
+        // Universal-link entry continues to reject custom schemes.
+        #expect(!unpaired.handleJournalUniversalLinkURL(try #require(URL(string: "solstone://journal"))))
+    }
 }
 
 @MainActor

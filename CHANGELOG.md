@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- opening a link from your browser to return to the solstone app on your mac now brings up the app or your journal (keeping your current page if its window is already open) instead of showing a pairing error in settings.
 - the journal window on your mac now keeps your open page during brief connection drops without locking again when dashboard lock is on. opening your journal from the solstone app while it's already open also stays on your current page instead of going back to today. if a page has to reload unexpectedly, export status updates keep coming through.
 
 ## [2.0.91] - 2026-12-08
