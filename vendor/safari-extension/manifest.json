@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "__MSG_m62726f777365722e6272616e642e6e616d65__",
+  "name": "solstone",
   "version": "0.5.10",
   "description": "__MSG_m62726f777365722e6d616e69666573742e7361666172696465736372697074696f6e__",
   "incognito": "not_allowed",
