@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (c) 2026 sol pbc
+
+# Advisory policy for Rust crates shipped inside solstone.app for macOS
+# (vendor/sparkle/update-auth and the bundled solstone-terminal helper).
+# Kept at repository root so policy updates do not invalidate vendor/sparkle/build.json.
+
+[advisories]
+yanked = "deny"
+ignore = []
+
+[graph]
+targets = [
+    "aarch64-apple-darwin",
+    "x86_64-apple-darwin",
+]

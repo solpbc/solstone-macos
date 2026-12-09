@@ -1,6 +1,6 @@
 .PHONY: check-app-notices build release release-universal safari-appex debug-universal release-universal-adhoc release-browser-preview run clean test ax-contract snapshot integration-native install setup reset reset-full icons check-icons-deps check-brand-assets-fresh check-dev-deps ci \
         signing-check notary-restore unlock-signing bundle-dist bundle-dist-debug bundle-adhoc bundle-adhoc-debug dmg dmg-both notarize notarize-both staple staple-both verify-notarization verify-notarization-both release-dmg seal-both \
-        supply-chain-check release-dmg-smoke both-resolve both-compose both-verify both-publish brand-sync \
+        supply-chain-check audit release-dmg-smoke both-resolve both-compose both-verify both-publish brand-sync \
         release-preflight bump-release publish-preflight publish-appcast publish-appcast-staging github-release
 
 # The Journal app's source, build, signing and publication live in
@@ -354,7 +354,7 @@ bundle-dist: unlock-signing signing-check $(BUNDLE_BUILD_TARGET)
 
 # The terminal helper is built from a pinned revision of the shared engine, with that
 # revision's own lockfile.
-TERMINAL_CRATE_REV := 78e615311ac23992fa765959ab7e9da4bc57dd53
+TERMINAL_CRATE_REV := c8496e21957745c9d0058cc7b9d4e547b3df495c
 TERMINAL_RUST_TOOLCHAIN := 1.97.1
 TERMINAL_HELPER_DIR := .build/terminal-helper
 
@@ -749,6 +749,20 @@ supply-chain-check: check-sparkle
 	    echo "error: THIRD_PARTY_NOTICES.md still lists the retired python-era runtime"; exit 1; \
 	fi
 	@echo "supply-chain checklist: ok"
+
+audit:
+	@set -eu; \
+	[ -n "$${AUDIT_ADVISORY_BUNDLE:-}" ] || { echo "audit: AUDIT_ADVISORY_BUNDLE is required" >&2; exit 2; }; \
+	[ -n "$${AUDIT_ADVISORY_RECEIPT:-}" ] || { echo "audit: AUDIT_ADVISORY_RECEIPT is required" >&2; exit 2; }; \
+	[ -n "$${AUDIT_ADVISORY_PUBKEY:-}" ] || { echo "audit: AUDIT_ADVISORY_PUBKEY is required" >&2; exit 2; }; \
+	[ -n "$${AUDIT_ADVISORY_LOCATOR:-}" ] || { echo "audit: AUDIT_ADVISORY_LOCATOR is required" >&2; exit 2; }; \
+	[ -n "$${SOLSTONE_LINUX_REPO:-}" ] || { echo "audit: SOLSTONE_LINUX_REPO is required" >&2; exit 2; }; \
+	python3 scripts/advisory_audit.py \
+		--bundle "$${AUDIT_ADVISORY_BUNDLE}" \
+		--receipt "$${AUDIT_ADVISORY_RECEIPT}" \
+		--pubkey "$${AUDIT_ADVISORY_PUBKEY}" \
+		--locator "$${AUDIT_ADVISORY_LOCATOR}" \
+		--linux-repo "$${SOLSTONE_LINUX_REPO}"
 
 release-dmg-smoke:
 	@test -f "$(DMG_NAME)" || { echo "error: $(DMG_NAME) not found — run make release-dmg first"; exit 1; }

@@ -20,7 +20,7 @@
   },
   "update_auth_probe_sha256": "084b1c5914f7d3be69f1ab78e17c38d6458137af71acbac666619f332633d2ab",
   "update_auth_sources": {
-    "Cargo.lock": "1acaf351d99ef901e367338c880c48b41119c4922719a9e4dfb49d942f55d121",
+    "Cargo.lock": "e7b0b0cb133f0ab7021a32c085e9bcdca86bd41afd6c92bdf4bd1eec8032791d",
     "Cargo.toml": "71f7f7c4e5fe8aaca6b8fdde5a47e95877de6f37351b56b2da13d2c99ed417a5",
     "build.rs": "f0bff8bba424d882ebfd2ce40573ae8c3a847516c42266e1a9395e652ea284fa",
     "include/solpbc_update_auth.h": "f7027f9b3b56aa8fb6d03f38f6ca5fa665f6b5903c04fcfa35f0092c4629242b",
@@ -61,7 +61,7 @@
       "symlink": "Versions/Current/Updater.app"
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Autoupdate": {
-      "sha256": "c5fe092ef11f7c5586c31a6211b60dff8b61eb86e4013ccbcf4c2e65327dd637",
+      "sha256": "e55a9a2764b2ef48a6d3662a9a26472f85053c66e88f90a8ce0effe9131eeb4b",
       "executable": true
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Headers/SPUAppcastSigningValidationStatus.h": {
@@ -361,7 +361,7 @@
       "executable": false
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Sparkle": {
-      "sha256": "b90c833334ab25c5e4568398d1ffaaee68b789c3d131a294ac2f31b1381e9953",
+      "sha256": "26bd2029cbb69b23f3b729b3c7b6592288ce2ad0972b84b8a01be846c777a31a",
       "executable": true
     },
     "macos-arm64_x86_64/Sparkle.framework/Versions/B/Updater.app/Contents/Info.plist": {
