@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.93] - 2026-12-09
+
+### Added
+
+- you can now bring photos from your Photos library into your journal with the solstone app on your mac, once your journal is on 2.0.105 or later. it reads the details of your photos and takes in small copies of only the photos your journal picks. nothing in your library is changed, and hidden photos are never read.
+
 ### Fixed
 
 - opening a link from your browser to return to the solstone app on your mac now brings up the app or your journal (keeping your current page if its window is already open) instead of showing a pairing error in settings.
