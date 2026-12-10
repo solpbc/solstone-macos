@@ -397,6 +397,7 @@ assemble-dist-bundle: terminal-helper
 	@cp -R i18n/generated/AppResources/ solstone.app/Contents/Resources/
 	@cp -R "$(SPARKLE_FRAMEWORK)" solstone.app/Contents/Frameworks/
 	@install_name_tool -add_rpath "@executable_path/../Frameworks" solstone.app/Contents/MacOS/solstone
+	@scripts/strip-build-rpaths.sh strip solstone.app/Contents/MacOS/solstone solstone.app/Contents/MacOS/solstone-watchdog solstone.app/Contents/MacOS/solstone-terminal
 	@codesign --force --options runtime --timestamp \
 		--sign "$(DEVELOPER_ID_APP)" --keychain "$(SIGNING_KEYCHAIN)" \
 		solstone.app/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc
@@ -431,6 +432,7 @@ assemble-dist-bundle: terminal-helper
 		solstone.app/Contents/MacOS/solstone-terminal
 ifeq ($(BROWSER_PREVIEW),1)
 	@cp "$(SWIFT_PRODUCTS_DIR)/solstone-browser-host" solstone.app/Contents/MacOS/
+	@scripts/strip-build-rpaths.sh strip solstone.app/Contents/MacOS/solstone-browser-host
 	@mkdir -p solstone.app/Contents/Resources/vendor/contracts/native-browser/registration solstone.app/Contents/Resources/vendor/crates/native-browser-frame/src
 	@cp vendor/contracts/native-browser/authority.json vendor/contracts/native-browser/envelope.schema.json vendor/contracts/native-browser/browser.schema.json vendor/contracts/native-browser/manifest.json solstone.app/Contents/Resources/vendor/contracts/native-browser/
 	@cp vendor/crates/native-browser-frame/src/constants.rs solstone.app/Contents/Resources/vendor/crates/native-browser-frame/src/
@@ -466,6 +468,7 @@ endif
 	@BAD="$$(find solstone.app -path '*uv*' -o -path '*/python' -o -path '*python3.13*' -o -path '*wheelhouse*' 2>/dev/null | head -1)"; \
 		[ -z "$$BAD" ] || { echo "error: solstone.app must not ship the journal runtime plane (found: $$BAD)"; exit 1; }
 	@$(MAKE) --no-print-directory check-app-notices
+	@scripts/strip-build-rpaths.sh check solstone.app
 	@echo "✓ Signed: solstone.app (keychain-access-group + embedded profile verified)"
 
 # Debug-only app bundle for the live v3 fixture probe. It intentionally keeps
@@ -513,6 +516,7 @@ assemble-adhoc-bundle: terminal-helper
 	@cp -R i18n/generated/AppResources/ solstone.app/Contents/Resources/
 	@cp -R "$(SPARKLE_FRAMEWORK)" solstone.app/Contents/Frameworks/
 	@install_name_tool -add_rpath "@executable_path/../Frameworks" solstone.app/Contents/MacOS/solstone
+	@scripts/strip-build-rpaths.sh strip solstone.app/Contents/MacOS/solstone solstone.app/Contents/MacOS/solstone-watchdog solstone.app/Contents/MacOS/solstone-terminal
 	@codesign --force --options runtime --timestamp=none \
 		--sign "$(ADHOC_SIGN_ID)" \
 		solstone.app/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc
@@ -547,6 +551,7 @@ assemble-adhoc-bundle: terminal-helper
 		solstone.app/Contents/MacOS/solstone-terminal
 ifeq ($(BROWSER_PREVIEW),1)
 	@cp "$(SWIFT_PRODUCTS_DIR)/solstone-browser-host" solstone.app/Contents/MacOS/
+	@scripts/strip-build-rpaths.sh strip solstone.app/Contents/MacOS/solstone-browser-host
 	@mkdir -p solstone.app/Contents/Resources/vendor/contracts/native-browser/registration solstone.app/Contents/Resources/vendor/crates/native-browser-frame/src
 	@cp vendor/contracts/native-browser/authority.json vendor/contracts/native-browser/envelope.schema.json vendor/contracts/native-browser/browser.schema.json vendor/contracts/native-browser/manifest.json solstone.app/Contents/Resources/vendor/contracts/native-browser/
 	@cp vendor/crates/native-browser-frame/src/constants.rs solstone.app/Contents/Resources/vendor/crates/native-browser-frame/src/
@@ -566,6 +571,7 @@ endif
 		solstone.app
 	@codesign --verify --strict --deep --verbose=2 solstone.app
 	@$(MAKE) --no-print-directory check-app-notices
+	@scripts/strip-build-rpaths.sh check solstone.app
 	@echo "✓ Signed: solstone.app (local ad-hoc signing)"
 
 # Local ad-hoc debug bundle only; never shipped, never update-served, never production.

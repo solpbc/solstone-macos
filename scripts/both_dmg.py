@@ -324,6 +324,8 @@ def codesign_verify(bundle: pathlib.Path) -> None:
     details = run(["codesign", "-dvvv", str(bundle)]).stderr
     if f"TeamIdentifier={TEAM_ID}" not in details:
         die(f"{bundle}: not signed by team {TEAM_ID}")
+    # Build-host rpaths make Gatekeeper refuse a new owner's first launch.
+    run([str(REPO_ROOT / "scripts" / "strip-build-rpaths.sh"), "check", str(bundle)])
 
 
 # ── compose ───────────────────────────────────────────────────────────────
@@ -458,6 +460,7 @@ def cmd_verify(args: argparse.Namespace) -> None:
             "volume entries equal the composed image",
             "each bundle tree equals the published bundle",
             "codesign --verify --strict --deep on each bundle",
+            "no build-host rpath in any Mach-O of each bundle",
         ],
         "apps": apps,
     }
