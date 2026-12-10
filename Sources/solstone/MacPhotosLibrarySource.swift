@@ -515,7 +515,7 @@ final class MacPhotosMediaAdapter: PhotosLibraryMediaAccess, Sendable {
         let preFingerprint = Self.canonicalLibraryFingerprint(from: probe.catalog)
         let result = await inner.fetchMetadataChanges(since: token)
         switch result {
-        case .delta(_, let removedIDs, let nextToken):
+        case .delta(_, let removedIDs, let nextToken, _):
             if inner.libraryAvailability() != .available {
                 return .failed(domain: "NSCocoaErrorDomain", code: -1, summary: "photo library unavailable")
             }
