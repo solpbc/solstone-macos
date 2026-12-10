@@ -399,7 +399,8 @@ struct MacPhotosLibraryTests {
         )
         #expect(steadyAll.reason == MacPhotosCopy.steadyAll)
 
-        // Retrying check failure stays `on` with NO check now action and NO menu dot.
+        // Retrying check failure stays `on` with NO check now action and NO menu dot; the subline keeps
+        // its steady line and only the reason says checking is failing.
         var retryingDoc = activeDoc
         retryingDoc.discoveryError = "http_503"
         retryingDoc.discoveryFailureCount = 1
@@ -409,7 +410,7 @@ struct MacPhotosLibraryTests {
             document: retryingDoc, isScanning: false, isSyncingCopies: false, scanChecked: 0, scanTotal: 0,
             journal: steadyJournal, lastPromptResult: nil, ownerPaused: false, locale: enUS, now: now
         )
-        #expect(retrying.state == .on && retrying.subline == MacPhotosCopy.checkRetryingTile && retrying.reason == MacPhotosCopy.checkRetryingLine && retrying.action == nil)
+        #expect(retrying.state == .on && retrying.subline == MacPhotosCopy.tileSteady && retrying.reason == MacPhotosCopy.checkRetryingLine && retrying.action == nil)
         #expect(!hasMenuDot(retrying))
 
         // macOS edge states: calm `on` or silent `setting up`, NEVER menu dot!
