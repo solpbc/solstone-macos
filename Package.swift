@@ -25,7 +25,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-crypto.git", from: "3.0.0"),
-        .package(url: "https://github.com/solpbc/spl-swift.git", exact: "0.10.7"),
+        .package(url: "https://github.com/solpbc/spl-swift.git", exact: "0.10.8"),
         .package(url: "https://github.com/solpbc/solstone-photos-swift.git", exact: "0.2.13")
     ],
     targets: [
