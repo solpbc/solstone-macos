@@ -644,10 +644,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>⁨%2$@⁩ of 1 chosen photo in your journal</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ of ⁨%3$@⁩ chosen photos in your journal</string>
+			<string>ရွေးထားသည့် ဓာတ်ပုံ ⁨%3$@⁩ ပုံအနက် ⁨%2$@⁩ ပုံ သင့်ဂျာနယ်ထဲတွင် ရှိသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e737461747573696e6a6f75726e616c</key>
@@ -660,10 +658,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>1 photo in your journal</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ photos in your journal</string>
+			<string>သင့်ဂျာနယ်ထဲတွင် ဓာတ်ပုံ ⁨%2$@⁩ ပုံ ရှိသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e7374617475736f726967696e616c73</key>
@@ -676,10 +672,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>1 original file chosen</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ original files chosen</string>
+			<string>မူရင်းဖိုင် ⁨%2$@⁩ ဖိုင် ရွေးထားသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e737461747573756e617661696c61626c65</key>
@@ -692,10 +686,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>1 photo unavailable</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ photos unavailable</string>
+			<string>ဓာတ်ပုံ ⁨%2$@⁩ ပုံ မရနိုင်ပါ</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e737461747573756e6461746564</key>
@@ -708,10 +700,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>1 photo without a date taken. review in your journal.</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ photos without a date taken. review in your journal.</string>
+			<string>ရိုက်ကူးရက်စွဲ မပါသည့် ဓာတ်ပုံ ⁨%2$@⁩ ပုံ။ သင့်ဂျာနယ်တွင် ပြန်စစ်ပါ။</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e73746174757377616974696e67</key>
@@ -724,10 +714,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
-			<key>one</key>
-			<string>1 photo waiting on this mac</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ photos waiting on this mac</string>
+			<string>ဤ mac တွင် ဓာတ်ပုံ ⁨%2$@⁩ ပုံ စောင့်နေသည်</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e70726576696577636f6e74656e746f6e6c79</key>

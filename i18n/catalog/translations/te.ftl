@@ -2917,3 +2917,89 @@ macos.deck.tile.origin.file = ఫైల్ నుండి చేర్చాం
 macos.deck.tile.origin.record = @{ $handle } నుండి
 
 macos.deck.tile.origin.record.nohandle = పబ్లిక్ టైల్
+
+macos.folders.photos.chooseinjournal = ఏవి రావాలో ఎంచుకోండి
+
+macos.folders.photos.chooseolderinjournal = మీ జర్నల్‌లో పాత ఫోటోలను ఎంచుకోండి
+
+macos.folders.photos.exportgeneric = ఇది ఫోటో ఎక్స్‌పోర్ట్ లాగా ఉంది. వివరాల కోసం మీ జర్నల్ తెరవండి.
+
+macos.folders.photos.exporttakeout = ఇది Google Takeout ఎక్స్‌పోర్ట్ లాగా ఉంది. వివరాల కోసం మీ జర్నల్ తెరవండి.
+
+macos.folders.photos.futureonlynote = ఇకపై చేరే కొత్త ఫోటోలకు వర్తిస్తుంది. మీరు స్కాన్ చేసి మీ జర్నల్‌లో ఎంచుకునే వరకు పాత ఫోటోలు అలాగే ఉంటాయి.
+
+macos.folders.photos.heading = ఈ ఫోల్డర్‌లోని ఫోటోలు
+
+macos.folders.photos.interpretation = ఇది ఎలాంటి ఫోల్డర్
+
+macos.folders.photos.interpretationnote = వ్యక్తిగత ఫోటో సేకరణలలో ఈ ఫోల్డర్‌లోని తేదీ ఉన్న ఫోటోల నుండి మీ జర్నల్ ఎంచుకోగలదు. ఫోటోలకు తేదీతో పాటు సానుకూల రేటింగ్, క్యాప్షన్ లేదా కీవర్డ్‌లు ఉంటే తప్ప, లేదా మీరు వాటిని మీ జర్నల్‌లో చేర్చితే తప్ప, మిశ్రమ ఫోల్డర్‌లు వాటిని మినహాయిస్తాయి.
+
+macos.folders.photos.keeporiginals = అసలు ఫోటో ఫైల్‌లను ఉంచండి
+
+macos.folders.photos.keeporiginalsnote = ఎంచుకున్న ఫోటోల చిన్న కాపీలు డిఫాల్ట్‌గా వస్తాయి. దీన్ని ఆన్ చేస్తే ఇకపై కొత్తగా ఎంచుకునే ఫోటోల అసలు ఫైల్‌లు (మద్దతు ఉన్న ఫార్మాట్‌లలో 64 MB వరకు) ఉంచుతుంది. ఇప్పటికే మీ జర్నల్‌లో ఉన్న ఫోటోలు అలాగే ఉంటాయి.
+
+macos.folders.photos.mixed = మిశ్రమ ఫోల్డర్
+
+macos.folders.photos.openjournal = మీ జర్నల్‌లో తెరవండి
+
+macos.folders.photos.personal = వ్యక్తిగత ఫోటో సేకరణ
+
+macos.folders.photos.scanolder = పాత ఫోటోలను స్కాన్ చేయండి
+
+macos.folders.photos.setupintro = ఇక్కడ ఏమున్నాయో మీ జర్నల్ లెక్కించడానికి solstone యాప్ ముందు ఫోటో వివరాలను స్కాన్ చేస్తుంది. మీరు మీ జర్నల్‌లో ఎంత వెనక్కి వెళ్ళాలో ఎంచుకునే వరకు ఫోటోలేవీ రావు.
+
+macos.folders.photos.statuschoose = స్కాన్ పూర్తయింది. సంఖ్యలు చూసి ఏవి రావాలో ఎంచుకోవడానికి మీ జర్నల్ తెరవండి.
+
+macos.folders.photos.statuscounts =
+    { $selected ->
+        [one] ఎంచుకున్న { $selectedDisplay } ఫోటోలో { $inJournal } మీ జర్నల్‌లో
+       *[other] ఎంచుకున్న { $selectedDisplay } ఫోటోలలో { $inJournal } మీ జర్నల్‌లో
+    }
+
+macos.folders.photos.statusinjournal =
+    { $count ->
+        [one] మీ జర్నల్‌లో { $display } ఫోటో
+       *[other] మీ జర్నల్‌లో { $display } ఫోటోలు
+    }
+
+macos.folders.photos.statusnone = ఇంకా ఫోటోలేవీ ఎంచుకోలేదు.
+
+macos.folders.photos.statusolderscanned = పాత ఫోటోల స్కాన్ పూర్తయింది. సంఖ్యలు చూసి ఎంత వెనక్కి వెళ్ళాలో ఎంచుకోవడానికి మీ జర్నల్ తెరవండి.
+
+macos.folders.photos.statusoriginals =
+    { $count ->
+        [one] { $display } అసలు ఫైల్ ఎంచుకున్నారు
+       *[other] { $display } అసలు ఫైల్‌లు ఎంచుకున్నారు
+    }
+
+macos.folders.photos.statuspaused = ఫోటో ఎంపిక పాజ్ అయి ఉంది. ఫోటోలేవీ రావడం లేదు.
+
+macos.folders.photos.statusscanning = ఫోటో వివరాలు స్కాన్ చేస్తోంది… స్కాన్ జరుగుతున్నప్పుడు ఫోటోలేవీ రావు.
+
+macos.folders.photos.statusscanpaused = ఫోటో స్కాన్ పాజ్ అయి ఉంది. వివరాల స్కాన్ పూర్తి చేయడానికి solstone యాప్‌ను తెరిచి ఉంచండి.
+
+macos.folders.photos.statusunavailable =
+    { $count ->
+        [one] { $display } ఫోటో అందుబాటులో లేదు
+       *[other] { $display } ఫోటోలు అందుబాటులో లేవు
+    }
+
+macos.folders.photos.statusundated =
+    { $count ->
+        [one] తీసిన తేదీ లేని { $display } ఫోటో. మీ జర్నల్‌లో సమీక్షించండి.
+       *[other] తీసిన తేదీ లేని { $display } ఫోటోలు. మీ జర్నల్‌లో సమీక్షించండి.
+    }
+
+macos.folders.photos.statuswaiting =
+    { $count ->
+        [one] ఈ macలో { $display } ఫోటో వేచి ఉంది
+       *[other] ఈ macలో { $display } ఫోటోలు వేచి ఉన్నాయి
+    }
+
+macos.folders.photos.statuswaitingnew = కొత్త ఫోటోల కోసం వేచి ఉంది.
+
+macos.folders.photos.useselection = మీ జర్నల్‌తో ఫోటోలను ఎంచుకోండి
+
+macos.folders.photos.useselectionoff = ఇప్పటికే ఉన్న ఫోటోలు అలాగే ఉంటాయి. దీన్ని ఆన్ చేయడం ఇకపై చేరే కొత్త ఫోటోలకు మాత్రమే వర్తిస్తుంది.
+
+macos.folders.photos.useselectionon = యాప్ పూర్తి ఫైల్‌లను చదివే ముందు ఏ ఫోటోలు తీసుకురావాలో మీ జర్నల్ ఎంచుకోగలిగేలా solstone యాప్ ఫోటో వివరాలను చదువుతుంది.

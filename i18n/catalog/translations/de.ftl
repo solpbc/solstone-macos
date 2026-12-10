@@ -2899,3 +2899,89 @@ macos.deck.tile.origin.agent = von { $agent }
 macos.deck.tile.origin.file = aus einer Datei hinzugefügt
 macos.deck.tile.origin.record = von @{ $handle }
 macos.deck.tile.origin.record.nohandle = eine öffentliche Kachel
+
+macos.folders.photos.chooseinjournal = wählen, was hereinkommt
+
+macos.folders.photos.chooseolderinjournal = ältere Fotos in deinem Journal wählen
+
+macos.folders.photos.exportgeneric = das sieht nach einem Fotoexport aus. öffne dein Journal für Details.
+
+macos.folders.photos.exporttakeout = das sieht nach einem Google Takeout-Export aus. öffne dein Journal für Details.
+
+macos.folders.photos.futureonlynote = gilt für neue Fotos ab jetzt. ältere Fotos bleiben, wie sie sind, außer du prüfst sie, um sie in deinem Journal auszuwählen.
+
+macos.folders.photos.heading = Fotos in diesem Ordner
+
+macos.folders.photos.interpretation = was für ein Ordner das ist
+
+macos.folders.photos.interpretationnote = bei persönlichen Fotosammlungen wählt dein Journal aus datierten Fotos in diesem Ordner. bei gemischten Ordnern werden Fotos ausgelassen, außer sie haben ein Datum und eine positive Bewertung, Bildunterschrift oder Stichwörter, oder du beziehst sie in deinem Journal ein.
+
+macos.folders.photos.keeporiginals = Original-Fotodateien behalten
+
+macos.folders.photos.keeporiginalsnote = standardmäßig kommen kleine Kopien ausgewählter Fotos herein. wenn du das einschaltest, bleiben ab jetzt bei neu ausgewählten Fotos die Originaldateien erhalten (bis 64 MB in unterstützten Formaten). Fotos, die schon in deinem Journal sind, bleiben, wie sie sind.
+
+macos.folders.photos.mixed = gemischter Ordner
+
+macos.folders.photos.openjournal = in deinem Journal öffnen
+
+macos.folders.photos.personal = persönliche Fotosammlung
+
+macos.folders.photos.scanolder = ältere Fotos prüfen
+
+macos.folders.photos.setupintro = die solstone-App prüft zuerst Fotodetails, damit dein Journal zählen kann, was hier liegt. es kommen keine Fotos herein, bis du in deinem Journal wählst, wie weit zurück.
+
+macos.folders.photos.statuschoose = Prüfung fertig. öffne dein Journal, um die Anzahl zu sehen und zu wählen, was hereinkommt.
+
+macos.folders.photos.statuscounts =
+    { $selected ->
+        [one] { $inJournal } von { $selectedDisplay } ausgewähltem Foto in deinem Journal
+       *[other] { $inJournal } von { $selectedDisplay } ausgewählten Fotos in deinem Journal
+    }
+
+macos.folders.photos.statusinjournal =
+    { $count ->
+        [one] { $display } Foto in deinem Journal
+       *[other] { $display } Fotos in deinem Journal
+    }
+
+macos.folders.photos.statusnone = noch keine Fotos ausgewählt.
+
+macos.folders.photos.statusolderscanned = ältere Fotos geprüft. öffne dein Journal, um die Anzahl zu sehen und zu wählen, wie weit zurück.
+
+macos.folders.photos.statusoriginals =
+    { $count ->
+        [one] { $display } Originaldatei ausgewählt
+       *[other] { $display } Originaldateien ausgewählt
+    }
+
+macos.folders.photos.statuspaused = Fotoauswahl ist pausiert. es kommen keine Fotos herein.
+
+macos.folders.photos.statusscanning = Fotodetails werden geprüft… während der Prüfung kommen keine Fotos herein.
+
+macos.folders.photos.statusscanpaused = Fotoprüfung pausiert. lass die solstone-App offen, um die Prüfung der Details abzuschließen.
+
+macos.folders.photos.statusunavailable =
+    { $count ->
+        [one] { $display } Foto nicht verfügbar
+       *[other] { $display } Fotos nicht verfügbar
+    }
+
+macos.folders.photos.statusundated =
+    { $count ->
+        [one] { $display } Foto ohne Aufnahmedatum. in deinem Journal prüfen.
+       *[other] { $display } Fotos ohne Aufnahmedatum. in deinem Journal prüfen.
+    }
+
+macos.folders.photos.statuswaiting =
+    { $count ->
+        [one] { $display } Foto wartet auf diesem Mac
+       *[other] { $display } Fotos warten auf diesem Mac
+    }
+
+macos.folders.photos.statuswaitingnew = wartet auf neue Fotos.
+
+macos.folders.photos.useselection = Fotos mit deinem Journal wählen
+
+macos.folders.photos.useselectionoff = vorhandene Fotos bleiben, wie sie sind. das Einschalten gilt nur für neue Fotos ab jetzt.
+
+macos.folders.photos.useselectionon = die solstone-App liest Fotodetails, damit dein Journal wählen kann, welche Fotos hereinkommen, bevor die App ganze Dateien liest.

@@ -1465,55 +1465,55 @@
 	<key>m6d61636f732e666f6c646572732e7061757365646d6163</key>
 	<string>మార్పులు ఈ macలోనే వేచి ఉంటాయి.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e63686f6f7365696e6a6f75726e616c</key>
-	<string>choose what comes in</string>
+	<string>ఏవి రావాలో ఎంచుకోండి</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e63686f6f73656f6c646572696e6a6f75726e616c</key>
-	<string>choose older photos in your journal</string>
+	<string>మీ జర్నల్‌లో పాత ఫోటోలను ఎంచుకోండి</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6578706f727467656e65726963</key>
-	<string>this looks like a photo export. open your journal for details.</string>
+	<string>ఇది ఫోటో ఎక్స్‌పోర్ట్ లాగా ఉంది. వివరాల కోసం మీ జర్నల్ తెరవండి.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6578706f727474616b656f7574</key>
-	<string>this looks like a Google Takeout export. open your journal for details.</string>
+	<string>ఇది Google Takeout ఎక్స్‌పోర్ట్ లాగా ఉంది. వివరాల కోసం మీ జర్నల్ తెరవండి.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6675747572656f6e6c796e6f7465</key>
-	<string>applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal.</string>
+	<string>ఇకపై చేరే కొత్త ఫోటోలకు వర్తిస్తుంది. మీరు స్కాన్ చేసి మీ జర్నల్‌లో ఎంచుకునే వరకు పాత ఫోటోలు అలాగే ఉంటాయి.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e68656164696e67</key>
-	<string>photos in this folder</string>
+	<string>ఈ ఫోల్డర్‌లోని ఫోటోలు</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e696e746572707265746174696f6e</key>
-	<string>what kind of folder this is</string>
+	<string>ఇది ఎలాంటి ఫోల్డర్</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e696e746572707265746174696f6e6e6f7465</key>
-	<string>personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal.</string>
+	<string>వ్యక్తిగత ఫోటో సేకరణలలో ఈ ఫోల్డర్‌లోని తేదీ ఉన్న ఫోటోల నుండి మీ జర్నల్ ఎంచుకోగలదు. ఫోటోలకు తేదీతో పాటు సానుకూల రేటింగ్, క్యాప్షన్ లేదా కీవర్డ్‌లు ఉంటే తప్ప, లేదా మీరు వాటిని మీ జర్నల్‌లో చేర్చితే తప్ప, మిశ్రమ ఫోల్డర్‌లు వాటిని మినహాయిస్తాయి.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6b6565706f726967696e616c73</key>
-	<string>keep original photo files</string>
+	<string>అసలు ఫోటో ఫైల్‌లను ఉంచండి</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6b6565706f726967696e616c736e6f7465</key>
-	<string>small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are.</string>
+	<string>ఎంచుకున్న ఫోటోల చిన్న కాపీలు డిఫాల్ట్‌గా వస్తాయి. దీన్ని ఆన్ చేస్తే ఇకపై కొత్తగా ఎంచుకునే ఫోటోల అసలు ఫైల్‌లు (మద్దతు ఉన్న ఫార్మాట్‌లలో 64 MB వరకు) ఉంచుతుంది. ఇప్పటికే మీ జర్నల్‌లో ఉన్న ఫోటోలు అలాగే ఉంటాయి.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6d69786564</key>
-	<string>mixed folder</string>
+	<string>మిశ్రమ ఫోల్డర్</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6f70656e6a6f75726e616c</key>
-	<string>open in your journal</string>
+	<string>మీ జర్నల్‌లో తెరవండి</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e706572736f6e616c</key>
-	<string>personal photo collection</string>
+	<string>వ్యక్తిగత ఫోటో సేకరణ</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e7363616e6f6c646572</key>
-	<string>scan older photos</string>
+	<string>పాత ఫోటోలను స్కాన్ చేయండి</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e7365747570696e74726f</key>
-	<string>the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal.</string>
+	<string>ఇక్కడ ఏమున్నాయో మీ జర్నల్ లెక్కించడానికి solstone యాప్ ముందు ఫోటో వివరాలను స్కాన్ చేస్తుంది. మీరు మీ జర్నల్‌లో ఎంత వెనక్కి వెళ్ళాలో ఎంచుకునే వరకు ఫోటోలేవీ రావు.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e73746174757363686f6f7365</key>
-	<string>scan done. open your journal to see counts and choose what comes in.</string>
+	<string>స్కాన్ పూర్తయింది. సంఖ్యలు చూసి ఏవి రావాలో ఎంచుకోవడానికి మీ జర్నల్ తెరవండి.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e7374617475736e6f6e65</key>
-	<string>no chosen photos yet.</string>
+	<string>ఇంకా ఫోటోలేవీ ఎంచుకోలేదు.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e7374617475736f6c6465727363616e6e6564</key>
-	<string>older photos scanned. open your journal to see counts and choose how far back.</string>
+	<string>పాత ఫోటోల స్కాన్ పూర్తయింది. సంఖ్యలు చూసి ఎంత వెనక్కి వెళ్ళాలో ఎంచుకోవడానికి మీ జర్నల్ తెరవండి.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e737461747573706175736564</key>
-	<string>photo selection is paused. no photos are coming in.</string>
+	<string>ఫోటో ఎంపిక పాజ్ అయి ఉంది. ఫోటోలేవీ రావడం లేదు.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e7374617475737363616e6e696e67</key>
-	<string>scanning photo details… no photos are coming in during the scan.</string>
+	<string>ఫోటో వివరాలు స్కాన్ చేస్తోంది… స్కాన్ జరుగుతున్నప్పుడు ఫోటోలేవీ రావు.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e7374617475737363616e706175736564</key>
-	<string>photo scan paused. keep the solstone app open to finish scanning details.</string>
+	<string>ఫోటో స్కాన్ పాజ్ అయి ఉంది. వివరాల స్కాన్ పూర్తి చేయడానికి solstone యాప్‌ను తెరిచి ఉంచండి.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e73746174757377616974696e676e6577</key>
-	<string>waiting for new photos.</string>
+	<string>కొత్త ఫోటోల కోసం వేచి ఉంది.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e75736573656c656374696f6e</key>
-	<string>choose photos with your journal</string>
+	<string>మీ జర్నల్‌తో ఫోటోలను ఎంచుకోండి</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e75736573656c656374696f6e6f6666</key>
-	<string>existing photos stay as they are. turning this on applies only to new photos added going forward.</string>
+	<string>ఇప్పటికే ఉన్న ఫోటోలు అలాగే ఉంటాయి. దీన్ని ఆన్ చేయడం ఇకపై చేరే కొత్త ఫోటోలకు మాత్రమే వర్తిస్తుంది.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e75736573656c656374696f6e6f6e</key>
-	<string>the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files.</string>
+	<string>యాప్ పూర్తి ఫైల్‌లను చదివే ముందు ఏ ఫోటోలు తీసుకురావాలో మీ జర్నల్ ఎంచుకోగలిగేలా solstone యాప్ ఫోటో వివరాలను చదువుతుంది.</string>
 	<key>m6d61636f732e666f6c646572732e70726576696577</key>
 	<string>ప్రివ్యూ</string>
 	<key>m6d61636f732e666f6c646572732e70726576696577626f7468</key>

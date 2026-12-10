@@ -1465,55 +1465,55 @@
 	<key>m6d61636f732e666f6c646572732e7061757365646d6163</key>
 	<string>更改在这台 mac 上等待。</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e63686f6f7365696e6a6f75726e616c</key>
-	<string>choose what comes in</string>
+	<string>选择要导入的内容</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e63686f6f73656f6c646572696e6a6f75726e616c</key>
-	<string>choose older photos in your journal</string>
+	<string>在你的 journal 里选择较早的照片</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6578706f727467656e65726963</key>
-	<string>this looks like a photo export. open your journal for details.</string>
+	<string>这看起来像是照片导出内容。打开你的 journal 查看详细信息。</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6578706f727474616b656f7574</key>
-	<string>this looks like a Google Takeout export. open your journal for details.</string>
+	<string>这看起来像是 Google Takeout 导出内容。打开你的 journal 查看详细信息。</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6675747572656f6e6c796e6f7465</key>
-	<string>applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal.</string>
+	<string>适用于此后新添加的照片。较早的照片保持原样，除非你扫描并在 journal 里选择。</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e68656164696e67</key>
-	<string>photos in this folder</string>
+	<string>此文件夹中的照片</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e696e746572707265746174696f6e</key>
-	<string>what kind of folder this is</string>
+	<string>此文件夹的类型</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e696e746572707265746174696f6e6e6f7465</key>
-	<string>personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal.</string>
+	<string>设为个人照片合集后，你的 journal 可从此文件夹中带日期的照片里选择。混合文件夹会排除照片，除非照片带有日期且有正面评分、说明文字或关键词，或者你在 journal 里将其纳入。</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6b6565706f726967696e616c73</key>
-	<string>keep original photo files</string>
+	<string>保留原始照片文件</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6b6565706f726967696e616c736e6f7465</key>
-	<string>small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are.</string>
+	<string>默认导入所选照片的小尺寸副本。打开后，此后新选中的照片会保留原始文件（支持的格式，最大 64 MB）。你的 journal 里已有的照片保持原样。</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6d69786564</key>
-	<string>mixed folder</string>
+	<string>混合文件夹</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6f70656e6a6f75726e616c</key>
-	<string>open in your journal</string>
+	<string>在你的 journal 里打开</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e706572736f6e616c</key>
-	<string>personal photo collection</string>
+	<string>个人照片合集</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e7363616e6f6c646572</key>
-	<string>scan older photos</string>
+	<string>扫描较早的照片</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e7365747570696e74726f</key>
-	<string>the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal.</string>
+	<string>solstone 应用会先扫描照片详细信息，方便你的 journal 统计这里的内容。在你到 journal 里选择回溯范围之前，不会有照片进来。</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e73746174757363686f6f7365</key>
-	<string>scan done. open your journal to see counts and choose what comes in.</string>
+	<string>扫描完成。打开你的 journal 查看数量并选择要导入的内容。</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e7374617475736e6f6e65</key>
-	<string>no chosen photos yet.</string>
+	<string>还没有选中的照片。</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e7374617475736f6c6465727363616e6e6564</key>
-	<string>older photos scanned. open your journal to see counts and choose how far back.</string>
+	<string>较早的照片已扫描。打开你的 journal 查看数量并选择回溯范围。</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e737461747573706175736564</key>
-	<string>photo selection is paused. no photos are coming in.</string>
+	<string>照片选择已暂停。不会有照片进来。</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e7374617475737363616e6e696e67</key>
-	<string>scanning photo details… no photos are coming in during the scan.</string>
+	<string>正在扫描照片详细信息…扫描期间不会有照片进来。</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e7374617475737363616e706175736564</key>
-	<string>photo scan paused. keep the solstone app open to finish scanning details.</string>
+	<string>照片扫描已暂停。保持 solstone 应用打开，继续完成详细信息扫描。</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e73746174757377616974696e676e6577</key>
-	<string>waiting for new photos.</string>
+	<string>等待新照片。</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e75736573656c656374696f6e</key>
-	<string>choose photos with your journal</string>
+	<string>用你的 journal 选择照片</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e75736573656c656374696f6e6f6666</key>
-	<string>existing photos stay as they are. turning this on applies only to new photos added going forward.</string>
+	<string>现有照片保持原样。打开此选项后，仅适用于此后新添加的照片。</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e75736573656c656374696f6e6f6e</key>
-	<string>the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files.</string>
+	<string>solstone 应用会先读取照片详细信息，让你的 journal 在应用读取完整文件之前选择要导入哪些照片。</string>
 	<key>m6d61636f732e666f6c646572732e70726576696577</key>
 	<string>预览</string>
 	<key>m6d61636f732e666f6c646572732e70726576696577626f7468</key>

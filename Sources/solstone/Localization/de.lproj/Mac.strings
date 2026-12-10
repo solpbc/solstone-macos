@@ -1465,55 +1465,55 @@
 	<key>m6d61636f732e666f6c646572732e7061757365646d6163</key>
 	<string>Änderungen warten auf diesem Mac.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e63686f6f7365696e6a6f75726e616c</key>
-	<string>choose what comes in</string>
+	<string>wählen, was hereinkommt</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e63686f6f73656f6c646572696e6a6f75726e616c</key>
-	<string>choose older photos in your journal</string>
+	<string>ältere Fotos in deinem Journal wählen</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6578706f727467656e65726963</key>
-	<string>this looks like a photo export. open your journal for details.</string>
+	<string>das sieht nach einem Fotoexport aus. öffne dein Journal für Details.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6578706f727474616b656f7574</key>
-	<string>this looks like a Google Takeout export. open your journal for details.</string>
+	<string>das sieht nach einem Google Takeout-Export aus. öffne dein Journal für Details.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6675747572656f6e6c796e6f7465</key>
-	<string>applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal.</string>
+	<string>gilt für neue Fotos ab jetzt. ältere Fotos bleiben, wie sie sind, außer du prüfst sie, um sie in deinem Journal auszuwählen.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e68656164696e67</key>
-	<string>photos in this folder</string>
+	<string>Fotos in diesem Ordner</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e696e746572707265746174696f6e</key>
-	<string>what kind of folder this is</string>
+	<string>was für ein Ordner das ist</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e696e746572707265746174696f6e6e6f7465</key>
-	<string>personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal.</string>
+	<string>bei persönlichen Fotosammlungen wählt dein Journal aus datierten Fotos in diesem Ordner. bei gemischten Ordnern werden Fotos ausgelassen, außer sie haben ein Datum und eine positive Bewertung, Bildunterschrift oder Stichwörter, oder du beziehst sie in deinem Journal ein.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6b6565706f726967696e616c73</key>
-	<string>keep original photo files</string>
+	<string>Original-Fotodateien behalten</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6b6565706f726967696e616c736e6f7465</key>
-	<string>small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are.</string>
+	<string>standardmäßig kommen kleine Kopien ausgewählter Fotos herein. wenn du das einschaltest, bleiben ab jetzt bei neu ausgewählten Fotos die Originaldateien erhalten (bis 64 MB in unterstützten Formaten). Fotos, die schon in deinem Journal sind, bleiben, wie sie sind.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6d69786564</key>
-	<string>mixed folder</string>
+	<string>gemischter Ordner</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e6f70656e6a6f75726e616c</key>
-	<string>open in your journal</string>
+	<string>in deinem Journal öffnen</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e706572736f6e616c</key>
-	<string>personal photo collection</string>
+	<string>persönliche Fotosammlung</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e7363616e6f6c646572</key>
-	<string>scan older photos</string>
+	<string>ältere Fotos prüfen</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e7365747570696e74726f</key>
-	<string>the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal.</string>
+	<string>die solstone-App prüft zuerst Fotodetails, damit dein Journal zählen kann, was hier liegt. es kommen keine Fotos herein, bis du in deinem Journal wählst, wie weit zurück.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e73746174757363686f6f7365</key>
-	<string>scan done. open your journal to see counts and choose what comes in.</string>
+	<string>Prüfung fertig. öffne dein Journal, um die Anzahl zu sehen und zu wählen, was hereinkommt.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e7374617475736e6f6e65</key>
-	<string>no chosen photos yet.</string>
+	<string>noch keine Fotos ausgewählt.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e7374617475736f6c6465727363616e6e6564</key>
-	<string>older photos scanned. open your journal to see counts and choose how far back.</string>
+	<string>ältere Fotos geprüft. öffne dein Journal, um die Anzahl zu sehen und zu wählen, wie weit zurück.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e737461747573706175736564</key>
-	<string>photo selection is paused. no photos are coming in.</string>
+	<string>Fotoauswahl ist pausiert. es kommen keine Fotos herein.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e7374617475737363616e6e696e67</key>
-	<string>scanning photo details… no photos are coming in during the scan.</string>
+	<string>Fotodetails werden geprüft… während der Prüfung kommen keine Fotos herein.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e7374617475737363616e706175736564</key>
-	<string>photo scan paused. keep the solstone app open to finish scanning details.</string>
+	<string>Fotoprüfung pausiert. lass die solstone-App offen, um die Prüfung der Details abzuschließen.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e73746174757377616974696e676e6577</key>
-	<string>waiting for new photos.</string>
+	<string>wartet auf neue Fotos.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e75736573656c656374696f6e</key>
-	<string>choose photos with your journal</string>
+	<string>Fotos mit deinem Journal wählen</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e75736573656c656374696f6e6f6666</key>
-	<string>existing photos stay as they are. turning this on applies only to new photos added going forward.</string>
+	<string>vorhandene Fotos bleiben, wie sie sind. das Einschalten gilt nur für neue Fotos ab jetzt.</string>
 	<key>m6d61636f732e666f6c646572732e70686f746f732e75736573656c656374696f6e6f6e</key>
-	<string>the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files.</string>
+	<string>die solstone-App liest Fotodetails, damit dein Journal wählen kann, welche Fotos hereinkommen, bevor die App ganze Dateien liest.</string>
 	<key>m6d61636f732e666f6c646572732e70726576696577</key>
 	<string>Vorschau</string>
 	<key>m6d61636f732e666f6c646572732e70726576696577626f7468</key>

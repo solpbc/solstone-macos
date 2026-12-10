@@ -2814,3 +2814,83 @@ macos.deck.tile.origin.agent = สร้างโดย { $agent }
 macos.deck.tile.origin.file = เพิ่มจากไฟล์
 macos.deck.tile.origin.record = จาก @{ $handle }
 macos.deck.tile.origin.record.nohandle = ไทล์สาธารณะ
+
+macos.folders.photos.chooseinjournal = เลือกสิ่งที่จะนำเข้า
+
+macos.folders.photos.chooseolderinjournal = เลือกรูปภาพเก่าใน journal ของคุณ
+
+macos.folders.photos.exportgeneric = โฟลเดอร์นี้ดูเหมือนไฟล์ส่งออกรูปภาพ เปิด journal ของคุณเพื่อดูรายละเอียด
+
+macos.folders.photos.exporttakeout = โฟลเดอร์นี้ดูเหมือนไฟล์ส่งออกจาก Google Takeout เปิด journal ของคุณเพื่อดูรายละเอียด
+
+macos.folders.photos.futureonlynote = มีผลกับรูปภาพใหม่ที่เพิ่มต่อจากนี้ รูปภาพเก่าจะคงเดิม ยกเว้นคุณจะสแกนเพื่อเลือกใน journal ของคุณ
+
+macos.folders.photos.heading = รูปภาพในโฟลเดอร์นี้
+
+macos.folders.photos.interpretation = ชนิดของโฟลเดอร์นี้
+
+macos.folders.photos.interpretationnote = คอลเลกชันรูปภาพส่วนตัวให้ journal ของคุณเลือกจากรูปภาพที่มีวันที่ในโฟลเดอร์นี้ ส่วนโฟลเดอร์รวมหลายประเภทจะเว้นรูปภาพไว้ ยกเว้นรูปที่มีวันที่พร้อมคะแนนบวก คำบรรยาย หรือคำสำคัญ หรือที่คุณรวมไว้ใน journal
+
+macos.folders.photos.keeporiginals = เก็บไฟล์รูปภาพต้นฉบับ
+
+macos.folders.photos.keeporiginalsnote = โดยค่าเริ่มต้นจะนำเข้าสำเนาขนาดเล็กของรูปภาพที่เลือก หากเปิดใช้จะเก็บไฟล์ต้นฉบับ (ไม่เกิน 64 MB ในรูปแบบที่รองรับ) สำหรับรูปภาพที่เลือกใหม่ต่อจากนี้ รูปภาพที่อยู่ใน journal ของคุณแล้วจะคงเดิม
+
+macos.folders.photos.mixed = โฟลเดอร์รวมหลายประเภท
+
+macos.folders.photos.openjournal = เปิดใน journal ของคุณ
+
+macos.folders.photos.personal = คอลเลกชันรูปภาพส่วนตัว
+
+macos.folders.photos.scanolder = สแกนรูปภาพเก่า
+
+macos.folders.photos.setupintro = แอป solstone สแกนรายละเอียดรูปภาพก่อนเพื่อให้ journal ของคุณนับจำนวนที่มีอยู่ จะไม่มีรูปภาพเข้ามาจนกว่าคุณจะเลือกช่วงเวลาย้อนหลังใน journal
+
+macos.folders.photos.statuschoose = สแกนเสร็จแล้ว เปิด journal ของคุณเพื่อดูจำนวนและเลือกสิ่งที่จะนำเข้า
+
+macos.folders.photos.statuscounts =
+    { $selected ->
+       *[other] รูปภาพที่เลือก { $inJournal } จาก { $selectedDisplay } รูปอยู่ใน journal ของคุณ
+    }
+
+macos.folders.photos.statusinjournal =
+    { $count ->
+       *[other] รูปภาพ { $display } รูปอยู่ใน journal ของคุณ
+    }
+
+macos.folders.photos.statusnone = ยังไม่มีรูปภาพที่เลือก
+
+macos.folders.photos.statusolderscanned = สแกนรูปภาพเก่าแล้ว เปิด journal ของคุณเพื่อดูจำนวนและเลือกช่วงเวลาย้อนหลัง
+
+macos.folders.photos.statusoriginals =
+    { $count ->
+       *[other] ไฟล์ต้นฉบับที่เลือก { $display } ไฟล์
+    }
+
+macos.folders.photos.statuspaused = พักการเลือกรูปภาพอยู่ ไม่มีรูปภาพเข้ามา
+
+macos.folders.photos.statusscanning = กำลังสแกนรายละเอียดรูปภาพ… ไม่มีรูปภาพเข้ามาระหว่างสแกน
+
+macos.folders.photos.statusscanpaused = พักการสแกนรูปภาพอยู่ เปิดแอป solstone ค้างไว้เพื่อสแกนรายละเอียดให้เสร็จ
+
+macos.folders.photos.statusunavailable =
+    { $count ->
+       *[other] รูปภาพ { $display } รูปใช้งานไม่ได้
+    }
+
+macos.folders.photos.statusundated =
+    { $count ->
+       *[other] รูปภาพ { $display } รูปไม่มีวันที่ถ่าย ตรวจทานใน journal ของคุณ
+    }
+
+macos.folders.photos.statuswaiting =
+    { $count ->
+       *[other] รูปภาพ { $display } รูปรออยู่บน mac เครื่องนี้
+    }
+
+macos.folders.photos.statuswaitingnew = กำลังรอรูปภาพใหม่
+
+macos.folders.photos.useselection = เลือกรูปภาพด้วย journal ของคุณ
+
+macos.folders.photos.useselectionoff = รูปภาพที่มีอยู่แล้วจะคงเดิม การเปิดใช้จะมีผลกับรูปภาพใหม่ที่เพิ่มต่อจากนี้เท่านั้น
+
+macos.folders.photos.useselectionon = แอป solstone อ่านรายละเอียดรูปภาพเพื่อให้ journal ของคุณเลือกได้ว่าจะนำเข้ารูปไหนก่อนที่แอปจะอ่านไฟล์ฉบับเต็ม

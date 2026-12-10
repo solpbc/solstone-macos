@@ -2882,3 +2882,89 @@ macos.deck.tile.menu.unpin = होम से हटाएँ
 macos.deck.tile.a11y.kind = टाइल
 macos.deck.tile.a11y.hint = इस टाइल को खोलती है
 macos.deck.tile.a11y.moved = { $count } में से { $position } पर
+
+macos.folders.photos.chooseinjournal = चुनें कि क्या आए
+
+macos.folders.photos.chooseolderinjournal = अपने जर्नल में पुरानी फ़ोटो चुनें
+
+macos.folders.photos.exportgeneric = यह फ़ोटो एक्सपोर्ट जैसा लगता है। विवरण के लिए अपना जर्नल खोलें।
+
+macos.folders.photos.exporttakeout = यह Google Takeout एक्सपोर्ट जैसा लगता है। विवरण के लिए अपना जर्नल खोलें।
+
+macos.folders.photos.futureonlynote = अब से जोड़ी जाने वाली नई फ़ोटो पर लागू होता है। पुरानी फ़ोटो जैसी हैं वैसी रहती हैं, जब तक आप उन्हें स्कैन करके अपने जर्नल में चुन न लें।
+
+macos.folders.photos.heading = इस फ़ोल्डर की फ़ोटो
+
+macos.folders.photos.interpretation = यह किस तरह का फ़ोल्डर है
+
+macos.folders.photos.interpretationnote = व्यक्तिगत फ़ोटो संग्रह से आपका जर्नल इस फ़ोल्डर की तारीख वाली फ़ोटो में से चुन सकता है। मिश्रित फ़ोल्डर में फ़ोटो शामिल नहीं की जातीं, जब तक उनमें तारीख के साथ सकारात्मक रेटिंग, कैप्शन या कीवर्ड न हों, या आप उन्हें अपने जर्नल में शामिल न करें।
+
+macos.folders.photos.keeporiginals = मूल फ़ोटो फ़ाइलें रखें
+
+macos.folders.photos.keeporiginalsnote = चुनी हुई फ़ोटो की छोटी कॉपियाँ डिफ़ॉल्ट रूप से आती हैं। इसे चालू करने पर आगे से नई चुनी गई फ़ोटो की मूल फ़ाइलें (समर्थित फ़ॉर्मैट में 64 MB तक) रखी जाती हैं। आपके जर्नल में पहले से मौजूद फ़ोटो वैसी ही रहती हैं।
+
+macos.folders.photos.mixed = मिश्रित फ़ोल्डर
+
+macos.folders.photos.openjournal = अपने जर्नल में खोलें
+
+macos.folders.photos.personal = व्यक्तिगत फ़ोटो संग्रह
+
+macos.folders.photos.scanolder = पुरानी फ़ोटो स्कैन करें
+
+macos.folders.photos.setupintro = solstone ऐप पहले फ़ोटो विवरण स्कैन करता है ताकि आपका जर्नल यहाँ की गिनती कर सके। जब तक आप अपने जर्नल में यह न चुनें कि कब तक पीछे जाएँ, कोई फ़ोटो नहीं आती।
+
+macos.folders.photos.statuschoose = स्कैन पूरा हुआ। संख्या देखने और क्या आए यह चुनने के लिए अपना जर्नल खोलें।
+
+macos.folders.photos.statuscounts =
+    { $selected ->
+        [one] चुनी गई { $selectedDisplay } फ़ोटो में से { $inJournal } आपके जर्नल में
+       *[other] चुनी गई { $selectedDisplay } फ़ोटो में से { $inJournal } आपके जर्नल में
+    }
+
+macos.folders.photos.statusinjournal =
+    { $count ->
+        [one] आपके जर्नल में { $display } फ़ोटो
+       *[other] आपके जर्नल में { $display } फ़ोटो
+    }
+
+macos.folders.photos.statusnone = अभी कोई फ़ोटो नहीं चुनी गई।
+
+macos.folders.photos.statusolderscanned = पुरानी फ़ोटो स्कैन हो गईं। संख्या देखने और यह चुनने के लिए कि कब तक पीछे जाएँ, अपना जर्नल खोलें।
+
+macos.folders.photos.statusoriginals =
+    { $count ->
+        [one] { $display } मूल फ़ाइल चुनी गई
+       *[other] { $display } मूल फ़ाइलें चुनी गईं
+    }
+
+macos.folders.photos.statuspaused = फ़ोटो चयन रुका है। कोई फ़ोटो नहीं आ रही।
+
+macos.folders.photos.statusscanning = फ़ोटो विवरण स्कैन हो रहे हैं… स्कैन के दौरान कोई फ़ोटो नहीं आती।
+
+macos.folders.photos.statusscanpaused = फ़ोटो स्कैन रुका है। विवरण स्कैन पूरा करने के लिए solstone ऐप खुला रखें।
+
+macos.folders.photos.statusunavailable =
+    { $count ->
+        [one] { $display } फ़ोटो उपलब्ध नहीं
+       *[other] { $display } फ़ोटो उपलब्ध नहीं
+    }
+
+macos.folders.photos.statusundated =
+    { $count ->
+        [one] खींचने की तारीख के बिना { $display } फ़ोटो। अपने जर्नल में समीक्षा करें।
+       *[other] खींचने की तारीख के बिना { $display } फ़ोटो। अपने जर्नल में समीक्षा करें।
+    }
+
+macos.folders.photos.statuswaiting =
+    { $count ->
+        [one] इस mac पर { $display } फ़ोटो प्रतीक्षा में
+       *[other] इस mac पर { $display } फ़ोटो प्रतीक्षा में
+    }
+
+macos.folders.photos.statuswaitingnew = नई फ़ोटो की प्रतीक्षा है।
+
+macos.folders.photos.useselection = अपने जर्नल के साथ फ़ोटो चुनें
+
+macos.folders.photos.useselectionoff = मौजूदा फ़ोटो जैसी हैं वैसी रहती हैं। इसे चालू करने पर यह सिर्फ़ अब से जोड़ी जाने वाली नई फ़ोटो पर लागू होता है।
+
+macos.folders.photos.useselectionon = solstone ऐप फ़ोटो विवरण पढ़ता है ताकि ऐप के पूरी फ़ाइलें पढ़ने से पहले आपका जर्नल चुन सके कि कौन-सी फ़ोटो लानी हैं।

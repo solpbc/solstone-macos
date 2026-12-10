@@ -2948,3 +2948,95 @@ macos.deck.tile.origin.agent = creado por { $agent }
 macos.deck.tile.origin.file = agregado desde un archivo
 macos.deck.tile.origin.record = de @{ $handle }
 macos.deck.tile.origin.record.nohandle = un mosaico público
+
+macos.folders.photos.chooseinjournal = elegir qué entra
+
+macos.folders.photos.chooseolderinjournal = elegir fotos anteriores en tu diario
+
+macos.folders.photos.exportgeneric = esto parece una exportación de fotos. abre tu diario para ver detalles.
+
+macos.folders.photos.exporttakeout = esto parece una exportación de Google Takeout. abre tu diario para ver detalles.
+
+macos.folders.photos.futureonlynote = aplica a las fotos nuevas que se agreguen de ahora en adelante. las fotos anteriores quedan como están, a menos que las examines para elegirlas en tu diario.
+
+macos.folders.photos.heading = fotos en esta carpeta
+
+macos.folders.photos.interpretation = qué tipo de carpeta es
+
+macos.folders.photos.interpretationnote = las colecciones personales de fotos permiten que tu diario elija entre las fotos con fecha de esta carpeta. las carpetas mixtas dejan las fotos afuera a menos que tengan fecha y una calificación positiva, pie de foto o palabras clave, o que las incluyas en tu diario.
+
+macos.folders.photos.keeporiginals = conservar archivos originales de fotos
+
+macos.folders.photos.keeporiginalsnote = de forma predeterminada entran copias pequeñas de las fotos elegidas. al activar esto, se conservan los archivos originales (de hasta 64 MB en formatos compatibles) para las fotos nuevas que elijas de ahora en adelante. las fotos que ya están en tu diario quedan como están.
+
+macos.folders.photos.mixed = carpeta mixta
+
+macos.folders.photos.openjournal = abrir en tu diario
+
+macos.folders.photos.personal = colección personal de fotos
+
+macos.folders.photos.scanolder = examinar fotos anteriores
+
+macos.folders.photos.setupintro = la app de solstone examina primero los detalles de las fotos para que tu diario pueda contar lo que hay aquí. no entra ninguna foto hasta que elijas en tu diario hasta qué fecha incluir.
+
+macos.folders.photos.statuschoose = examen listo. abre tu diario para ver las cantidades y elegir qué entra.
+
+macos.folders.photos.statuscounts =
+    { $selected ->
+        [one] { $inJournal } de { $selectedDisplay } foto elegida en tu diario
+        [many] { $inJournal } de { $selectedDisplay } de fotos elegidas en tu diario
+       *[other] { $inJournal } de { $selectedDisplay } fotos elegidas en tu diario
+    }
+
+macos.folders.photos.statusinjournal =
+    { $count ->
+        [one] { $display } foto en tu diario
+        [many] { $display } de fotos en tu diario
+       *[other] { $display } fotos en tu diario
+    }
+
+macos.folders.photos.statusnone = todavía no hay fotos elegidas.
+
+macos.folders.photos.statusolderscanned = fotos anteriores examinadas. abre tu diario para ver las cantidades y elegir hasta qué fecha incluir.
+
+macos.folders.photos.statusoriginals =
+    { $count ->
+        [one] { $display } archivo original elegido
+        [many] { $display } de archivos originales elegidos
+       *[other] { $display } archivos originales elegidos
+    }
+
+macos.folders.photos.statuspaused = la selección de fotos está en pausa. no entran fotos.
+
+macos.folders.photos.statusscanning = examinando detalles de fotos… no entran fotos durante el examen.
+
+macos.folders.photos.statusscanpaused = examen de fotos en pausa. mantén abierta la app de solstone para terminar de examinar los detalles.
+
+macos.folders.photos.statusunavailable =
+    { $count ->
+        [one] { $display } foto no disponible
+        [many] { $display } de fotos no disponibles
+       *[other] { $display } fotos no disponibles
+    }
+
+macos.folders.photos.statusundated =
+    { $count ->
+        [one] { $display } foto sin fecha de captura. revísala en tu diario.
+        [many] { $display } de fotos sin fecha de captura. revísalas en tu diario.
+       *[other] { $display } fotos sin fecha de captura. revísalas en tu diario.
+    }
+
+macos.folders.photos.statuswaiting =
+    { $count ->
+        [one] { $display } foto en espera en esta mac
+        [many] { $display } de fotos en espera en esta mac
+       *[other] { $display } fotos en espera en esta mac
+    }
+
+macos.folders.photos.statuswaitingnew = en espera de fotos nuevas.
+
+macos.folders.photos.useselection = elegir fotos con tu diario
+
+macos.folders.photos.useselectionoff = las fotos existentes quedan como están. activar esto aplica solo a las fotos nuevas que se agreguen de ahora en adelante.
+
+macos.folders.photos.useselectionon = la app de solstone lee los detalles de las fotos para que tu diario pueda elegir qué fotos traer antes de que la app lea los archivos completos.

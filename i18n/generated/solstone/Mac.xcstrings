@@ -59223,7 +59223,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose what comes in"
+            "value": "wählen, was hereinkommt"
           }
         },
         "en-US": {
@@ -59235,49 +59235,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose what comes in"
+            "value": "elegir qué entra"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose what comes in"
+            "value": "choisir ce qui entre"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose what comes in"
+            "value": "चुनें कि क्या आए"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose what comes in"
+            "value": "scegli cosa importare"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose what comes in"
+            "value": "ဝင်လာမည့်အရာ ရွေးပါ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose what comes in"
+            "value": "ఏవి రావాలో ఎంచుకోండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose what comes in"
+            "value": "เลือกสิ่งที่จะนำเข้า"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose what comes in"
+            "value": "选择要导入的内容"
           }
         }
       }
@@ -59287,7 +59287,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose older photos in your journal"
+            "value": "ältere Fotos in deinem Journal wählen"
           }
         },
         "en-US": {
@@ -59299,49 +59299,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose older photos in your journal"
+            "value": "elegir fotos anteriores en tu diario"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose older photos in your journal"
+            "value": "choisir des photos plus anciennes dans ton journal"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose older photos in your journal"
+            "value": "अपने जर्नल में पुरानी फ़ोटो चुनें"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose older photos in your journal"
+            "value": "scegli foto meno recenti nel tuo diario"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose older photos in your journal"
+            "value": "သင့်ဂျာနယ်တွင် ဓာတ်ပုံအဟောင်းများ ရွေးပါ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose older photos in your journal"
+            "value": "మీ జర్నల్‌లో పాత ఫోటోలను ఎంచుకోండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose older photos in your journal"
+            "value": "เลือกรูปภาพเก่าใน journal ของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose older photos in your journal"
+            "value": "在你的 journal 里选择较早的照片"
           }
         }
       }
@@ -59351,7 +59351,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "this looks like a photo export. open your journal for details."
+            "value": "das sieht nach einem Fotoexport aus. öffne dein Journal für Details."
           }
         },
         "en-US": {
@@ -59363,49 +59363,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "this looks like a photo export. open your journal for details."
+            "value": "esto parece una exportación de fotos. abre tu diario para ver detalles."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "this looks like a photo export. open your journal for details."
+            "value": "ceci ressemble à une exportation de photos. ouvre ton journal pour les détails."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "this looks like a photo export. open your journal for details."
+            "value": "यह फ़ोटो एक्सपोर्ट जैसा लगता है। विवरण के लिए अपना जर्नल खोलें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "this looks like a photo export. open your journal for details."
+            "value": "questa sembra un'esportazione di foto. apri il tuo diario per i dettagli."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "this looks like a photo export. open your journal for details."
+            "value": "ဤအရာသည် ဓာတ်ပုံ ထုတ်ယူမှု ဖြစ်ပုံရသည်။ အသေးစိတ်အတွက် သင့်ဂျာနယ်ကို ဖွင့်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "this looks like a photo export. open your journal for details."
+            "value": "ఇది ఫోటో ఎక్స్‌పోర్ట్ లాగా ఉంది. వివరాల కోసం మీ జర్నల్ తెరవండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "this looks like a photo export. open your journal for details."
+            "value": "โฟลเดอร์นี้ดูเหมือนไฟล์ส่งออกรูปภาพ เปิด journal ของคุณเพื่อดูรายละเอียด"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "this looks like a photo export. open your journal for details."
+            "value": "这看起来像是照片导出内容。打开你的 journal 查看详细信息。"
           }
         }
       }
@@ -59415,7 +59415,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "this looks like a Google Takeout export. open your journal for details."
+            "value": "das sieht nach einem Google Takeout-Export aus. öffne dein Journal für Details."
           }
         },
         "en-US": {
@@ -59427,49 +59427,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "this looks like a Google Takeout export. open your journal for details."
+            "value": "esto parece una exportación de Google Takeout. abre tu diario para ver detalles."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "this looks like a Google Takeout export. open your journal for details."
+            "value": "ceci ressemble à une exportation Google Takeout. ouvre ton journal pour les détails."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "this looks like a Google Takeout export. open your journal for details."
+            "value": "यह Google Takeout एक्सपोर्ट जैसा लगता है। विवरण के लिए अपना जर्नल खोलें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "this looks like a Google Takeout export. open your journal for details."
+            "value": "questa sembra un'esportazione di Google Takeout. apri il tuo diario per i dettagli."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "this looks like a Google Takeout export. open your journal for details."
+            "value": "ဤအရာသည် Google Takeout ထုတ်ယူမှု ဖြစ်ပုံရသည်။ အသေးစိတ်အတွက် သင့်ဂျာနယ်ကို ဖွင့်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "this looks like a Google Takeout export. open your journal for details."
+            "value": "ఇది Google Takeout ఎక్స్‌పోర్ట్ లాగా ఉంది. వివరాల కోసం మీ జర్నల్ తెరవండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "this looks like a Google Takeout export. open your journal for details."
+            "value": "โฟลเดอร์นี้ดูเหมือนไฟล์ส่งออกจาก Google Takeout เปิด journal ของคุณเพื่อดูรายละเอียด"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "this looks like a Google Takeout export. open your journal for details."
+            "value": "这看起来像是 Google Takeout 导出内容。打开你的 journal 查看详细信息。"
           }
         }
       }
@@ -59479,7 +59479,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal."
+            "value": "gilt für neue Fotos ab jetzt. ältere Fotos bleiben, wie sie sind, außer du prüfst sie, um sie in deinem Journal auszuwählen."
           }
         },
         "en-US": {
@@ -59491,49 +59491,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal."
+            "value": "aplica a las fotos nuevas que se agreguen de ahora en adelante. las fotos anteriores quedan como están, a menos que las examines para elegirlas en tu diario."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal."
+            "value": "s’applique aux nouvelles photos ajoutées à partir de maintenant. les photos plus anciennes restent telles quelles, sauf si tu les analyses pour faire ton choix dans ton journal."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal."
+            "value": "अब से जोड़ी जाने वाली नई फ़ोटो पर लागू होता है। पुरानी फ़ोटो जैसी हैं वैसी रहती हैं, जब तक आप उन्हें स्कैन करके अपने जर्नल में चुन न लें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal."
+            "value": "vale per le nuove foto aggiunte d'ora in poi. le foto meno recenti restano come sono, a meno che tu non le analizzi per sceglierle nel tuo diario."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal."
+            "value": "နောက်ပိုင်း ထည့်သည့် ဓာတ်ပုံအသစ်များအတွက် သက်ရောက်သည်။ ဓာတ်ပုံအဟောင်းများကို သင့်ဂျာနယ်တွင် ရွေးရန် စကင်မဖတ်ပါက ရှိနေသည့်အတိုင်း ဆက်ရှိမည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal."
+            "value": "ఇకపై చేరే కొత్త ఫోటోలకు వర్తిస్తుంది. మీరు స్కాన్ చేసి మీ జర్నల్‌లో ఎంచుకునే వరకు పాత ఫోటోలు అలాగే ఉంటాయి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal."
+            "value": "มีผลกับรูปภาพใหม่ที่เพิ่มต่อจากนี้ รูปภาพเก่าจะคงเดิม ยกเว้นคุณจะสแกนเพื่อเลือกใน journal ของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "applies to new photos added going forward. older photos stay as they are unless you scan them to choose in your journal."
+            "value": "适用于此后新添加的照片。较早的照片保持原样，除非你扫描并在 journal 里选择。"
           }
         }
       }
@@ -59543,7 +59543,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos in this folder"
+            "value": "Fotos in diesem Ordner"
           }
         },
         "en-US": {
@@ -59555,49 +59555,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos in this folder"
+            "value": "fotos en esta carpeta"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos in this folder"
+            "value": "photos dans ce dossier"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos in this folder"
+            "value": "इस फ़ोल्डर की फ़ोटो"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos in this folder"
+            "value": "foto in questa cartella"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos in this folder"
+            "value": "ဤဖိုင်တွဲရှိ ဓာတ်ပုံများ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos in this folder"
+            "value": "ఈ ఫోల్డర్‌లోని ఫోటోలు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos in this folder"
+            "value": "รูปภาพในโฟลเดอร์นี้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos in this folder"
+            "value": "此文件夹中的照片"
           }
         }
       }
@@ -59607,7 +59607,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "what kind of folder this is"
+            "value": "was für ein Ordner das ist"
           }
         },
         "en-US": {
@@ -59619,49 +59619,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "what kind of folder this is"
+            "value": "qué tipo de carpeta es"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "what kind of folder this is"
+            "value": "type de dossier"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "what kind of folder this is"
+            "value": "यह किस तरह का फ़ोल्डर है"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "what kind of folder this is"
+            "value": "che tipo di cartella è"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "what kind of folder this is"
+            "value": "ဤဖိုင်တွဲ အမျိုးအစား"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "what kind of folder this is"
+            "value": "ఇది ఎలాంటి ఫోల్డర్"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "what kind of folder this is"
+            "value": "ชนิดของโฟลเดอร์นี้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "what kind of folder this is"
+            "value": "此文件夹的类型"
           }
         }
       }
@@ -59671,7 +59671,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal."
+            "value": "bei persönlichen Fotosammlungen wählt dein Journal aus datierten Fotos in diesem Ordner. bei gemischten Ordnern werden Fotos ausgelassen, außer sie haben ein Datum und eine positive Bewertung, Bildunterschrift oder Stichwörter, oder du beziehst sie in deinem Journal ein."
           }
         },
         "en-US": {
@@ -59683,49 +59683,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal."
+            "value": "las colecciones personales de fotos permiten que tu diario elija entre las fotos con fecha de esta carpeta. las carpetas mixtas dejan las fotos afuera a menos que tengan fecha y una calificación positiva, pie de foto o palabras clave, o que las incluyas en tu diario."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal."
+            "value": "les collections personnelles de photos permettent à ton journal de choisir parmi les photos datées de ce dossier. les dossiers mixtes excluent les photos, sauf si elles sont datées et ont une note positive, une légende ou des mots-clés, ou si tu les inclus dans ton journal."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal."
+            "value": "व्यक्तिगत फ़ोटो संग्रह से आपका जर्नल इस फ़ोल्डर की तारीख वाली फ़ोटो में से चुन सकता है। मिश्रित फ़ोल्डर में फ़ोटो शामिल नहीं की जातीं, जब तक उनमें तारीख के साथ सकारात्मक रेटिंग, कैप्शन या कीवर्ड न हों, या आप उन्हें अपने जर्नल में शामिल न करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal."
+            "value": "le raccolte personali di foto permettono al tuo diario di scegliere tra le foto con data in questa cartella. le cartelle miste escludono le foto a meno che non abbiano, oltre a una data, una valutazione positiva, una didascalia o parole chiave, oppure che tu le includa nel tuo diario."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal."
+            "value": "ကိုယ်ပိုင် ဓာတ်ပုံစုတွင် ဤဖိုင်တွဲရှိ ရက်စွဲပါ ဓာတ်ပုံများမှ သင့်ဂျာနယ်က ရွေးနိုင်သည်။ ရောနှော ဖိုင်တွဲတွင် ရက်စွဲပါပြီး အပြုသဘော အဆင့်သတ်မှတ်ချက်၊ စာတန်း သို့မဟုတ် သော့ချက်စကားလုံး ပါသည့် ဓာတ်ပုံများနှင့် သင့်ဂျာနယ်တွင် သင် ထည့်သွင်းသည့် ဓာတ်ပုံများမှလွဲ၍ ကျန်ဓာတ်ပုံများကို ချန်ထားသည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal."
+            "value": "వ్యక్తిగత ఫోటో సేకరణలలో ఈ ఫోల్డర్‌లోని తేదీ ఉన్న ఫోటోల నుండి మీ జర్నల్ ఎంచుకోగలదు. ఫోటోలకు తేదీతో పాటు సానుకూల రేటింగ్, క్యాప్షన్ లేదా కీవర్డ్‌లు ఉంటే తప్ప, లేదా మీరు వాటిని మీ జర్నల్‌లో చేర్చితే తప్ప, మిశ్రమ ఫోల్డర్‌లు వాటిని మినహాయిస్తాయి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal."
+            "value": "คอลเลกชันรูปภาพส่วนตัวให้ journal ของคุณเลือกจากรูปภาพที่มีวันที่ในโฟลเดอร์นี้ ส่วนโฟลเดอร์รวมหลายประเภทจะเว้นรูปภาพไว้ ยกเว้นรูปที่มีวันที่พร้อมคะแนนบวก คำบรรยาย หรือคำสำคัญ หรือที่คุณรวมไว้ใน journal"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "personal photo collections let your journal choose from dated photos in this folder. mixed folders leave photos out unless they're dated and have a positive rating, caption, or keywords, or you include them in your journal."
+            "value": "设为个人照片合集后，你的 journal 可从此文件夹中带日期的照片里选择。混合文件夹会排除照片，除非照片带有日期且有正面评分、说明文字或关键词，或者你在 journal 里将其纳入。"
           }
         }
       }
@@ -59735,7 +59735,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "keep original photo files"
+            "value": "Original-Fotodateien behalten"
           }
         },
         "en-US": {
@@ -59747,49 +59747,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "keep original photo files"
+            "value": "conservar archivos originales de fotos"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "keep original photo files"
+            "value": "conserver les fichiers photo d’origine"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "keep original photo files"
+            "value": "मूल फ़ोटो फ़ाइलें रखें"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "keep original photo files"
+            "value": "conserva i file originali delle foto"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "keep original photo files"
+            "value": "မူရင်း ဓာတ်ပုံဖိုင်များ သိမ်းထားပါ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "keep original photo files"
+            "value": "అసలు ఫోటో ఫైల్‌లను ఉంచండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "keep original photo files"
+            "value": "เก็บไฟล์รูปภาพต้นฉบับ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "keep original photo files"
+            "value": "保留原始照片文件"
           }
         }
       }
@@ -59799,7 +59799,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are."
+            "value": "standardmäßig kommen kleine Kopien ausgewählter Fotos herein. wenn du das einschaltest, bleiben ab jetzt bei neu ausgewählten Fotos die Originaldateien erhalten (bis 64 MB in unterstützten Formaten). Fotos, die schon in deinem Journal sind, bleiben, wie sie sind."
           }
         },
         "en-US": {
@@ -59811,49 +59811,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are."
+            "value": "de forma predeterminada entran copias pequeñas de las fotos elegidas. al activar esto, se conservan los archivos originales (de hasta 64 MB en formatos compatibles) para las fotos nuevas que elijas de ahora en adelante. las fotos que ya están en tu diario quedan como están."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are."
+            "value": "de petites copies des photos choisies arrivent par défaut. activer cette option conserve désormais les fichiers d’origine (jusqu’à 64 Mo dans les formats pris en charge) pour les nouvelles photos choisies. les photos déjà dans ton journal restent telles quelles."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are."
+            "value": "चुनी हुई फ़ोटो की छोटी कॉपियाँ डिफ़ॉल्ट रूप से आती हैं। इसे चालू करने पर आगे से नई चुनी गई फ़ोटो की मूल फ़ाइलें (समर्थित फ़ॉर्मैट में 64 MB तक) रखी जाती हैं। आपके जर्नल में पहले से मौजूद फ़ोटो वैसी ही रहती हैं।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are."
+            "value": "per impostazione predefinita entrano piccole copie delle foto scelte. attivando questa opzione vengono conservati i file originali (fino a 64 MB nei formati supportati) per le nuove foto scelte d'ora in poi. le foto già nel tuo diario restano come sono."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are."
+            "value": "ရွေးထားသည့် ဓာတ်ပုံများ၏ မိတ္တူအသေးများသည် မူလသတ်မှတ်ချက်အရ ဝင်လာသည်။ ဤအရာကို ဖွင့်ထားလျှင် နောက်ပိုင်း အသစ်ရွေးသည့် ဓာတ်ပုံများအတွက် မူရင်းဖိုင်များ (ပံ့ပိုးသည့် ဖော်မတ်တွင် 64 MB အထိ) ကို သိမ်းထားမည်။ သင့်ဂျာနယ်ထဲတွင် ရှိပြီးသား ဓာတ်ပုံများ ရှိနေသည့်အတိုင်း ဆက်ရှိမည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are."
+            "value": "ఎంచుకున్న ఫోటోల చిన్న కాపీలు డిఫాల్ట్‌గా వస్తాయి. దీన్ని ఆన్ చేస్తే ఇకపై కొత్తగా ఎంచుకునే ఫోటోల అసలు ఫైల్‌లు (మద్దతు ఉన్న ఫార్మాట్‌లలో 64 MB వరకు) ఉంచుతుంది. ఇప్పటికే మీ జర్నల్‌లో ఉన్న ఫోటోలు అలాగే ఉంటాయి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are."
+            "value": "โดยค่าเริ่มต้นจะนำเข้าสำเนาขนาดเล็กของรูปภาพที่เลือก หากเปิดใช้จะเก็บไฟล์ต้นฉบับ (ไม่เกิน 64 MB ในรูปแบบที่รองรับ) สำหรับรูปภาพที่เลือกใหม่ต่อจากนี้ รูปภาพที่อยู่ใน journal ของคุณแล้วจะคงเดิม"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "small copies of chosen photos come in by default. turning this on keeps original files (up to 64 MB in supported formats) going forward for newly chosen photos. photos already in your journal stay as they are."
+            "value": "默认导入所选照片的小尺寸副本。打开后，此后新选中的照片会保留原始文件（支持的格式，最大 64 MB）。你的 journal 里已有的照片保持原样。"
           }
         }
       }
@@ -59863,7 +59863,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "mixed folder"
+            "value": "gemischter Ordner"
           }
         },
         "en-US": {
@@ -59875,49 +59875,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "mixed folder"
+            "value": "carpeta mixta"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "mixed folder"
+            "value": "dossier mixte"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "mixed folder"
+            "value": "मिश्रित फ़ोल्डर"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "mixed folder"
+            "value": "cartella mista"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "mixed folder"
+            "value": "ရောနှော ဖိုင်တွဲ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "mixed folder"
+            "value": "మిశ్రమ ఫోల్డర్"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "mixed folder"
+            "value": "โฟลเดอร์รวมหลายประเภท"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "mixed folder"
+            "value": "混合文件夹"
           }
         }
       }
@@ -59927,7 +59927,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "open in your journal"
+            "value": "in deinem Journal öffnen"
           }
         },
         "en-US": {
@@ -59939,49 +59939,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "open in your journal"
+            "value": "abrir en tu diario"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "open in your journal"
+            "value": "ouvrir dans ton journal"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "open in your journal"
+            "value": "अपने जर्नल में खोलें"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "open in your journal"
+            "value": "apri nel tuo diario"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "open in your journal"
+            "value": "သင့်ဂျာနယ်တွင် ဖွင့်ပါ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "open in your journal"
+            "value": "మీ జర్నల్‌లో తెరవండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "open in your journal"
+            "value": "เปิดใน journal ของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "open in your journal"
+            "value": "在你的 journal 里打开"
           }
         }
       }
@@ -59991,7 +59991,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "personal photo collection"
+            "value": "persönliche Fotosammlung"
           }
         },
         "en-US": {
@@ -60003,49 +60003,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "personal photo collection"
+            "value": "colección personal de fotos"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "personal photo collection"
+            "value": "collection personnelle de photos"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "personal photo collection"
+            "value": "व्यक्तिगत फ़ोटो संग्रह"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "personal photo collection"
+            "value": "raccolta personale di foto"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "personal photo collection"
+            "value": "ကိုယ်ပိုင် ဓာတ်ပုံစု"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "personal photo collection"
+            "value": "వ్యక్తిగత ఫోటో సేకరణ"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "personal photo collection"
+            "value": "คอลเลกชันรูปภาพส่วนตัว"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "personal photo collection"
+            "value": "个人照片合集"
           }
         }
       }
@@ -60055,7 +60055,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan older photos"
+            "value": "ältere Fotos prüfen"
           }
         },
         "en-US": {
@@ -60067,49 +60067,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan older photos"
+            "value": "examinar fotos anteriores"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan older photos"
+            "value": "analyser les photos plus anciennes"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan older photos"
+            "value": "पुरानी फ़ोटो स्कैन करें"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan older photos"
+            "value": "analizza le foto meno recenti"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan older photos"
+            "value": "ဓာတ်ပုံအဟောင်းများ စကင်ဖတ်"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan older photos"
+            "value": "పాత ఫోటోలను స్కాన్ చేయండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan older photos"
+            "value": "สแกนรูปภาพเก่า"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan older photos"
+            "value": "扫描较早的照片"
           }
         }
       }
@@ -60119,7 +60119,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal."
+            "value": "die solstone-App prüft zuerst Fotodetails, damit dein Journal zählen kann, was hier liegt. es kommen keine Fotos herein, bis du in deinem Journal wählst, wie weit zurück."
           }
         },
         "en-US": {
@@ -60131,49 +60131,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal."
+            "value": "la app de solstone examina primero los detalles de las fotos para que tu diario pueda contar lo que hay aquí. no entra ninguna foto hasta que elijas en tu diario hasta qué fecha incluir."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal."
+            "value": "l’app solstone analyse d’abord les détails des photos pour que ton journal compte ce qui se trouve ici. aucune photo n’arrive avant que tu choisisses dans ton journal jusqu’où remonter."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal."
+            "value": "solstone ऐप पहले फ़ोटो विवरण स्कैन करता है ताकि आपका जर्नल यहाँ की गिनती कर सके। जब तक आप अपने जर्नल में यह न चुनें कि कब तक पीछे जाएँ, कोई फ़ोटो नहीं आती।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal."
+            "value": "l'app di solstone analizza prima i dettagli delle foto così il tuo diario può contare cosa c'è qui. nessuna foto arriva finché non scegli nel tuo diario fino a quando risalire."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal."
+            "value": "ဤနေရာရှိ အရာများကို သင့်ဂျာနယ် ရေတွက်နိုင်ရန် solstone အက်ပ်က ဓာတ်ပုံ အသေးစိတ်များကို ဦးစွာ စကင်ဖတ်သည်။ သင့်ဂျာနယ်တွင် မည်မျှနောက်ပြန်ယူမည်ကို မရွေးမချင်း ဓာတ်ပုံ မဝင်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal."
+            "value": "ఇక్కడ ఏమున్నాయో మీ జర్నల్ లెక్కించడానికి solstone యాప్ ముందు ఫోటో వివరాలను స్కాన్ చేస్తుంది. మీరు మీ జర్నల్‌లో ఎంత వెనక్కి వెళ్ళాలో ఎంచుకునే వరకు ఫోటోలేవీ రావు."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal."
+            "value": "แอป solstone สแกนรายละเอียดรูปภาพก่อนเพื่อให้ journal ของคุณนับจำนวนที่มีอยู่ จะไม่มีรูปภาพเข้ามาจนกว่าคุณจะเลือกช่วงเวลาย้อนหลังใน journal"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app scans photo details first so your journal can count what's here. no photos come in until you choose how far back in your journal."
+            "value": "solstone 应用会先扫描照片详细信息，方便你的 journal 统计这里的内容。在你到 journal 里选择回溯范围之前，不会有照片进来。"
           }
         }
       }
@@ -60183,7 +60183,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan done. open your journal to see counts and choose what comes in."
+            "value": "Prüfung fertig. öffne dein Journal, um die Anzahl zu sehen und zu wählen, was hereinkommt."
           }
         },
         "en-US": {
@@ -60195,49 +60195,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan done. open your journal to see counts and choose what comes in."
+            "value": "examen listo. abre tu diario para ver las cantidades y elegir qué entra."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan done. open your journal to see counts and choose what comes in."
+            "value": "analyse terminée. ouvre ton journal pour voir les nombres et choisir ce qui entre."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan done. open your journal to see counts and choose what comes in."
+            "value": "स्कैन पूरा हुआ। संख्या देखने और क्या आए यह चुनने के लिए अपना जर्नल खोलें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan done. open your journal to see counts and choose what comes in."
+            "value": "scansione completata. apri il tuo diario per vedere i conteggi e scegliere cosa importare."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan done. open your journal to see counts and choose what comes in."
+            "value": "စကင်ဖတ်မှု ပြီးပြီ။ အရေအတွက်ကြည့်ပြီး ဝင်လာမည့်အရာ ရွေးရန် သင့်ဂျာနယ်ကို ဖွင့်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan done. open your journal to see counts and choose what comes in."
+            "value": "స్కాన్ పూర్తయింది. సంఖ్యలు చూసి ఏవి రావాలో ఎంచుకోవడానికి మీ జర్నల్ తెరవండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan done. open your journal to see counts and choose what comes in."
+            "value": "สแกนเสร็จแล้ว เปิด journal ของคุณเพื่อดูจำนวนและเลือกสิ่งที่จะนำเข้า"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan done. open your journal to see counts and choose what comes in."
+            "value": "扫描完成。打开你的 journal 查看数量并选择要导入的内容。"
           }
         }
       }
@@ -60258,13 +60258,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of 1 chosen photo in your journal"
+                      "value": "⁨%2$@⁩ von ⁨%3$@⁩ ausgewähltem Foto in deinem Journal"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ chosen photos in your journal"
+                      "value": "⁨%2$@⁩ von ⁨%3$@⁩ ausgewählten Fotos in deinem Journal"
                     }
                   }
                 }
@@ -60311,16 +60311,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ de fotos elegidas en tu diario"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of 1 chosen photo in your journal"
+                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ foto elegida en tu diario"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ chosen photos in your journal"
+                      "value": "⁨%2$@⁩ de ⁨%3$@⁩ fotos elegidas en tu diario"
                     }
                   }
                 }
@@ -60339,16 +60345,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ sur ⁨%3$@⁩ de photos choisies dans ton journal"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of 1 chosen photo in your journal"
+                      "value": "⁨%2$@⁩ sur ⁨%3$@⁩ photo choisie dans ton journal"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ chosen photos in your journal"
+                      "value": "⁨%2$@⁩ sur ⁨%3$@⁩ photos choisies dans ton journal"
                     }
                   }
                 }
@@ -60370,13 +60382,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of 1 chosen photo in your journal"
+                      "value": "चुनी गई ⁨%3$@⁩ फ़ोटो में से ⁨%2$@⁩ आपके जर्नल में"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ chosen photos in your journal"
+                      "value": "चुनी गई ⁨%3$@⁩ फ़ोटो में से ⁨%2$@⁩ आपके जर्नल में"
                     }
                   }
                 }
@@ -60395,16 +60407,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ su ⁨%3$@⁩ di foto scelte nel tuo diario"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of 1 chosen photo in your journal"
+                      "value": "⁨%2$@⁩ su ⁨%3$@⁩ foto scelta nel tuo diario"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ chosen photos in your journal"
+                      "value": "⁨%2$@⁩ su ⁨%3$@⁩ foto scelte nel tuo diario"
                     }
                   }
                 }
@@ -60423,16 +60441,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ of 1 chosen photo in your journal"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ chosen photos in your journal"
+                      "value": "ရွေးထားသည့် ဓာတ်ပုံ ⁨%3$@⁩ ပုံအနက် ⁨%2$@⁩ ပုံ သင့်ဂျာနယ်ထဲတွင် ရှိသည်"
                     }
                   }
                 }
@@ -60454,13 +60466,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of 1 chosen photo in your journal"
+                      "value": "ఎంచుకున్న ⁨%3$@⁩ ఫోటోలో ⁨%2$@⁩ మీ జర్నల్‌లో"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ chosen photos in your journal"
+                      "value": "ఎంచుకున్న ⁨%3$@⁩ ఫోటోలలో ⁨%2$@⁩ మీ జర్నల్‌లో"
                     }
                   }
                 }
@@ -60479,16 +60491,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ of 1 chosen photo in your journal"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ chosen photos in your journal"
+                      "value": "รูปภาพที่เลือก ⁨%2$@⁩ จาก ⁨%3$@⁩ รูปอยู่ใน journal ของคุณ"
                     }
                   }
                 }
@@ -60507,16 +60513,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "⁨%2$@⁩ of 1 chosen photo in your journal"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ of ⁨%3$@⁩ chosen photos in your journal"
+                      "value": "所选 ⁨%3$@⁩ 张照片中已有 ⁨%2$@⁩ 张在你的 journal 里"
                     }
                   }
                 }
@@ -60542,13 +60542,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo in your journal"
+                      "value": "⁨%2$@⁩ Foto in deinem Journal"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos in your journal"
+                      "value": "⁨%2$@⁩ Fotos in deinem Journal"
                     }
                   }
                 }
@@ -60595,16 +60595,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ de fotos en tu diario"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo in your journal"
+                      "value": "⁨%2$@⁩ foto en tu diario"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos in your journal"
+                      "value": "⁨%2$@⁩ fotos en tu diario"
                     }
                   }
                 }
@@ -60623,16 +60629,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ de photos dans ton journal"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo in your journal"
+                      "value": "⁨%2$@⁩ photo dans ton journal"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos in your journal"
+                      "value": "⁨%2$@⁩ photos dans ton journal"
                     }
                   }
                 }
@@ -60654,13 +60666,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo in your journal"
+                      "value": "आपके जर्नल में ⁨%2$@⁩ फ़ोटो"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos in your journal"
+                      "value": "आपके जर्नल में ⁨%2$@⁩ फ़ोटो"
                     }
                   }
                 }
@@ -60679,16 +60691,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ di foto nel tuo diario"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo in your journal"
+                      "value": "⁨%2$@⁩ foto nel tuo diario"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos in your journal"
+                      "value": "⁨%2$@⁩ foto nel tuo diario"
                     }
                   }
                 }
@@ -60707,16 +60725,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "1 photo in your journal"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos in your journal"
+                      "value": "သင့်ဂျာနယ်ထဲတွင် ဓာတ်ပုံ ⁨%2$@⁩ ပုံ ရှိသည်"
                     }
                   }
                 }
@@ -60738,13 +60750,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo in your journal"
+                      "value": "మీ జర్నల్‌లో ⁨%2$@⁩ ఫోటో"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos in your journal"
+                      "value": "మీ జర్నల్‌లో ⁨%2$@⁩ ఫోటోలు"
                     }
                   }
                 }
@@ -60763,16 +60775,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "1 photo in your journal"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos in your journal"
+                      "value": "รูปภาพ ⁨%2$@⁩ รูปอยู่ใน journal ของคุณ"
                     }
                   }
                 }
@@ -60791,16 +60797,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "1 photo in your journal"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos in your journal"
+                      "value": "你的 journal 里有 ⁨%2$@⁩ 张照片"
                     }
                   }
                 }
@@ -60815,7 +60815,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "no chosen photos yet."
+            "value": "noch keine Fotos ausgewählt."
           }
         },
         "en-US": {
@@ -60827,49 +60827,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "no chosen photos yet."
+            "value": "todavía no hay fotos elegidas."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "no chosen photos yet."
+            "value": "aucune photo choisie pour l’instant."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "no chosen photos yet."
+            "value": "अभी कोई फ़ोटो नहीं चुनी गई।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "no chosen photos yet."
+            "value": "ancora nessuna foto scelta."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "no chosen photos yet."
+            "value": "ရွေးထားသည့် ဓာတ်ပုံ မရှိသေးပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "no chosen photos yet."
+            "value": "ఇంకా ఫోటోలేవీ ఎంచుకోలేదు."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "no chosen photos yet."
+            "value": "ยังไม่มีรูปภาพที่เลือก"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "no chosen photos yet."
+            "value": "还没有选中的照片。"
           }
         }
       }
@@ -60879,7 +60879,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "older photos scanned. open your journal to see counts and choose how far back."
+            "value": "ältere Fotos geprüft. öffne dein Journal, um die Anzahl zu sehen und zu wählen, wie weit zurück."
           }
         },
         "en-US": {
@@ -60891,49 +60891,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "older photos scanned. open your journal to see counts and choose how far back."
+            "value": "fotos anteriores examinadas. abre tu diario para ver las cantidades y elegir hasta qué fecha incluir."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "older photos scanned. open your journal to see counts and choose how far back."
+            "value": "photos plus anciennes analysées. ouvre ton journal pour voir les nombres et choisir jusqu’où remonter."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "older photos scanned. open your journal to see counts and choose how far back."
+            "value": "पुरानी फ़ोटो स्कैन हो गईं। संख्या देखने और यह चुनने के लिए कि कब तक पीछे जाएँ, अपना जर्नल खोलें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "older photos scanned. open your journal to see counts and choose how far back."
+            "value": "foto meno recenti analizzate. apri il tuo diario per vedere i conteggi e scegliere fino a quando risalire."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "older photos scanned. open your journal to see counts and choose how far back."
+            "value": "ဓာတ်ပုံအဟောင်းများ စကင်ဖတ်ပြီးပြီ။ အရေအတွက်ကြည့်ပြီး မည်မျှနောက်ပြန်ယူမည်ကို ရွေးရန် သင့်ဂျာနယ်ကို ဖွင့်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "older photos scanned. open your journal to see counts and choose how far back."
+            "value": "పాత ఫోటోల స్కాన్ పూర్తయింది. సంఖ్యలు చూసి ఎంత వెనక్కి వెళ్ళాలో ఎంచుకోవడానికి మీ జర్నల్ తెరవండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "older photos scanned. open your journal to see counts and choose how far back."
+            "value": "สแกนรูปภาพเก่าแล้ว เปิด journal ของคุณเพื่อดูจำนวนและเลือกช่วงเวลาย้อนหลัง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "older photos scanned. open your journal to see counts and choose how far back."
+            "value": "较早的照片已扫描。打开你的 journal 查看数量并选择回溯范围。"
           }
         }
       }
@@ -60954,13 +60954,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 original file chosen"
+                      "value": "⁨%2$@⁩ Originaldatei ausgewählt"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ original files chosen"
+                      "value": "⁨%2$@⁩ Originaldateien ausgewählt"
                     }
                   }
                 }
@@ -61007,16 +61007,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ de archivos originales elegidos"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 original file chosen"
+                      "value": "⁨%2$@⁩ archivo original elegido"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ original files chosen"
+                      "value": "⁨%2$@⁩ archivos originales elegidos"
                     }
                   }
                 }
@@ -61035,16 +61041,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ de fichiers d’origine choisis"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 original file chosen"
+                      "value": "⁨%2$@⁩ fichier d’origine choisi"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ original files chosen"
+                      "value": "⁨%2$@⁩ fichiers d’origine choisis"
                     }
                   }
                 }
@@ -61066,13 +61078,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 original file chosen"
+                      "value": "⁨%2$@⁩ मूल फ़ाइल चुनी गई"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ original files chosen"
+                      "value": "⁨%2$@⁩ मूल फ़ाइलें चुनी गईं"
                     }
                   }
                 }
@@ -61091,16 +61103,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ di file originali scelti"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 original file chosen"
+                      "value": "⁨%2$@⁩ file originale scelto"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ original files chosen"
+                      "value": "⁨%2$@⁩ file originali scelti"
                     }
                   }
                 }
@@ -61119,16 +61137,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "1 original file chosen"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ original files chosen"
+                      "value": "မူရင်းဖိုင် ⁨%2$@⁩ ဖိုင် ရွေးထားသည်"
                     }
                   }
                 }
@@ -61150,13 +61162,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 original file chosen"
+                      "value": "⁨%2$@⁩ అసలు ఫైల్ ఎంచుకున్నారు"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ original files chosen"
+                      "value": "⁨%2$@⁩ అసలు ఫైల్‌లు ఎంచుకున్నారు"
                     }
                   }
                 }
@@ -61175,16 +61187,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "1 original file chosen"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ original files chosen"
+                      "value": "ไฟล์ต้นฉบับที่เลือก ⁨%2$@⁩ ไฟล์"
                     }
                   }
                 }
@@ -61203,16 +61209,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "1 original file chosen"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ original files chosen"
+                      "value": "已选 ⁨%2$@⁩ 个原始文件"
                     }
                   }
                 }
@@ -61227,7 +61227,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo selection is paused. no photos are coming in."
+            "value": "Fotoauswahl ist pausiert. es kommen keine Fotos herein."
           }
         },
         "en-US": {
@@ -61239,49 +61239,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo selection is paused. no photos are coming in."
+            "value": "la selección de fotos está en pausa. no entran fotos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo selection is paused. no photos are coming in."
+            "value": "la sélection de photos est en pause. aucune photo n’arrive."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo selection is paused. no photos are coming in."
+            "value": "फ़ोटो चयन रुका है। कोई फ़ोटो नहीं आ रही।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo selection is paused. no photos are coming in."
+            "value": "la selezione delle foto è in pausa. non stanno arrivando foto."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo selection is paused. no photos are coming in."
+            "value": "ဓာတ်ပုံ ရွေးချယ်မှု ခဏရပ်ထားသည်။ ဓာတ်ပုံ မဝင်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo selection is paused. no photos are coming in."
+            "value": "ఫోటో ఎంపిక పాజ్ అయి ఉంది. ఫోటోలేవీ రావడం లేదు."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo selection is paused. no photos are coming in."
+            "value": "พักการเลือกรูปภาพอยู่ ไม่มีรูปภาพเข้ามา"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo selection is paused. no photos are coming in."
+            "value": "照片选择已暂停。不会有照片进来。"
           }
         }
       }
@@ -61291,7 +61291,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning photo details… no photos are coming in during the scan."
+            "value": "Fotodetails werden geprüft… während der Prüfung kommen keine Fotos herein."
           }
         },
         "en-US": {
@@ -61303,49 +61303,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning photo details… no photos are coming in during the scan."
+            "value": "examinando detalles de fotos… no entran fotos durante el examen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning photo details… no photos are coming in during the scan."
+            "value": "analyse des détails des photos en cours… aucune photo n’arrive pendant l’analyse."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning photo details… no photos are coming in during the scan."
+            "value": "फ़ोटो विवरण स्कैन हो रहे हैं… स्कैन के दौरान कोई फ़ोटो नहीं आती।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning photo details… no photos are coming in during the scan."
+            "value": "scansione dei dettagli delle foto in corso… nessuna foto arriva durante la scansione."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning photo details… no photos are coming in during the scan."
+            "value": "ဓာတ်ပုံ အသေးစိတ်များ စကင်ဖတ်နေသည်… စကင်ဖတ်နေစဉ် ဓာတ်ပုံ မဝင်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning photo details… no photos are coming in during the scan."
+            "value": "ఫోటో వివరాలు స్కాన్ చేస్తోంది… స్కాన్ జరుగుతున్నప్పుడు ఫోటోలేవీ రావు."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning photo details… no photos are coming in during the scan."
+            "value": "กำลังสแกนรายละเอียดรูปภาพ… ไม่มีรูปภาพเข้ามาระหว่างสแกน"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning photo details… no photos are coming in during the scan."
+            "value": "正在扫描照片详细信息…扫描期间不会有照片进来。"
           }
         }
       }
@@ -61355,7 +61355,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo scan paused. keep the solstone app open to finish scanning details."
+            "value": "Fotoprüfung pausiert. lass die solstone-App offen, um die Prüfung der Details abzuschließen."
           }
         },
         "en-US": {
@@ -61367,49 +61367,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo scan paused. keep the solstone app open to finish scanning details."
+            "value": "examen de fotos en pausa. mantén abierta la app de solstone para terminar de examinar los detalles."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo scan paused. keep the solstone app open to finish scanning details."
+            "value": "analyse des photos en pause. garde l’app solstone ouverte pour finir d’analyser les détails."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo scan paused. keep the solstone app open to finish scanning details."
+            "value": "फ़ोटो स्कैन रुका है। विवरण स्कैन पूरा करने के लिए solstone ऐप खुला रखें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo scan paused. keep the solstone app open to finish scanning details."
+            "value": "scansione delle foto in pausa. tieni aperta l'app di solstone per completare la scansione dei dettagli."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo scan paused. keep the solstone app open to finish scanning details."
+            "value": "ဓာတ်ပုံ စကင်ဖတ်မှု ခဏရပ်ထားသည်။ အသေးစိတ် စကင်ဖတ်မှု ပြီးစီးစေရန် solstone အက်ပ်ကို ဖွင့်ထားပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo scan paused. keep the solstone app open to finish scanning details."
+            "value": "ఫోటో స్కాన్ పాజ్ అయి ఉంది. వివరాల స్కాన్ పూర్తి చేయడానికి solstone యాప్‌ను తెరిచి ఉంచండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo scan paused. keep the solstone app open to finish scanning details."
+            "value": "พักการสแกนรูปภาพอยู่ เปิดแอป solstone ค้างไว้เพื่อสแกนรายละเอียดให้เสร็จ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo scan paused. keep the solstone app open to finish scanning details."
+            "value": "照片扫描已暂停。保持 solstone 应用打开，继续完成详细信息扫描。"
           }
         }
       }
@@ -61430,13 +61430,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo unavailable"
+                      "value": "⁨%2$@⁩ Foto nicht verfügbar"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos unavailable"
+                      "value": "⁨%2$@⁩ Fotos nicht verfügbar"
                     }
                   }
                 }
@@ -61483,16 +61483,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ de fotos no disponibles"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo unavailable"
+                      "value": "⁨%2$@⁩ foto no disponible"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos unavailable"
+                      "value": "⁨%2$@⁩ fotos no disponibles"
                     }
                   }
                 }
@@ -61511,16 +61517,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ de photos indisponibles"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo unavailable"
+                      "value": "⁨%2$@⁩ photo indisponible"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos unavailable"
+                      "value": "⁨%2$@⁩ photos indisponibles"
                     }
                   }
                 }
@@ -61542,13 +61554,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo unavailable"
+                      "value": "⁨%2$@⁩ फ़ोटो उपलब्ध नहीं"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos unavailable"
+                      "value": "⁨%2$@⁩ फ़ोटो उपलब्ध नहीं"
                     }
                   }
                 }
@@ -61567,16 +61579,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ di foto non disponibili"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo unavailable"
+                      "value": "⁨%2$@⁩ foto non disponibile"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos unavailable"
+                      "value": "⁨%2$@⁩ foto non disponibili"
                     }
                   }
                 }
@@ -61595,16 +61613,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "1 photo unavailable"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos unavailable"
+                      "value": "ဓာတ်ပုံ ⁨%2$@⁩ ပုံ မရနိုင်ပါ"
                     }
                   }
                 }
@@ -61626,13 +61638,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo unavailable"
+                      "value": "⁨%2$@⁩ ఫోటో అందుబాటులో లేదు"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos unavailable"
+                      "value": "⁨%2$@⁩ ఫోటోలు అందుబాటులో లేవు"
                     }
                   }
                 }
@@ -61651,16 +61663,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "1 photo unavailable"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos unavailable"
+                      "value": "รูปภาพ ⁨%2$@⁩ รูปใช้งานไม่ได้"
                     }
                   }
                 }
@@ -61679,16 +61685,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "1 photo unavailable"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos unavailable"
+                      "value": "⁨%2$@⁩ 张照片不可用"
                     }
                   }
                 }
@@ -61714,13 +61714,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo without a date taken. review in your journal."
+                      "value": "⁨%2$@⁩ Foto ohne Aufnahmedatum. in deinem Journal prüfen."
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos without a date taken. review in your journal."
+                      "value": "⁨%2$@⁩ Fotos ohne Aufnahmedatum. in deinem Journal prüfen."
                     }
                   }
                 }
@@ -61767,16 +61767,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ de fotos sin fecha de captura. revísalas en tu diario."
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo without a date taken. review in your journal."
+                      "value": "⁨%2$@⁩ foto sin fecha de captura. revísala en tu diario."
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos without a date taken. review in your journal."
+                      "value": "⁨%2$@⁩ fotos sin fecha de captura. revísalas en tu diario."
                     }
                   }
                 }
@@ -61795,16 +61801,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ de photos sans date de prise de vue. à vérifier dans ton journal."
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo without a date taken. review in your journal."
+                      "value": "⁨%2$@⁩ photo sans date de prise de vue. à vérifier dans ton journal."
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos without a date taken. review in your journal."
+                      "value": "⁨%2$@⁩ photos sans date de prise de vue. à vérifier dans ton journal."
                     }
                   }
                 }
@@ -61826,13 +61838,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo without a date taken. review in your journal."
+                      "value": "खींचने की तारीख के बिना ⁨%2$@⁩ फ़ोटो। अपने जर्नल में समीक्षा करें।"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos without a date taken. review in your journal."
+                      "value": "खींचने की तारीख के बिना ⁨%2$@⁩ फ़ोटो। अपने जर्नल में समीक्षा करें।"
                     }
                   }
                 }
@@ -61851,16 +61863,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ di foto senza data di scatto. rivedile nel tuo diario."
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo without a date taken. review in your journal."
+                      "value": "⁨%2$@⁩ foto senza data di scatto. rivedila nel tuo diario."
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos without a date taken. review in your journal."
+                      "value": "⁨%2$@⁩ foto senza data di scatto. rivedile nel tuo diario."
                     }
                   }
                 }
@@ -61879,16 +61897,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "1 photo without a date taken. review in your journal."
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos without a date taken. review in your journal."
+                      "value": "ရိုက်ကူးရက်စွဲ မပါသည့် ဓာတ်ပုံ ⁨%2$@⁩ ပုံ။ သင့်ဂျာနယ်တွင် ပြန်စစ်ပါ။"
                     }
                   }
                 }
@@ -61910,13 +61922,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo without a date taken. review in your journal."
+                      "value": "తీసిన తేదీ లేని ⁨%2$@⁩ ఫోటో. మీ జర్నల్‌లో సమీక్షించండి."
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos without a date taken. review in your journal."
+                      "value": "తీసిన తేదీ లేని ⁨%2$@⁩ ఫోటోలు. మీ జర్నల్‌లో సమీక్షించండి."
                     }
                   }
                 }
@@ -61935,16 +61947,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "1 photo without a date taken. review in your journal."
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos without a date taken. review in your journal."
+                      "value": "รูปภาพ ⁨%2$@⁩ รูปไม่มีวันที่ถ่าย ตรวจทานใน journal ของคุณ"
                     }
                   }
                 }
@@ -61963,16 +61969,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "1 photo without a date taken. review in your journal."
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos without a date taken. review in your journal."
+                      "value": "⁨%2$@⁩ 张照片没有拍摄日期。在你的 journal 里检查。"
                     }
                   }
                 }
@@ -61998,13 +61998,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo waiting on this mac"
+                      "value": "⁨%2$@⁩ Foto wartet auf diesem Mac"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos waiting on this mac"
+                      "value": "⁨%2$@⁩ Fotos warten auf diesem Mac"
                     }
                   }
                 }
@@ -62051,16 +62051,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ de fotos en espera en esta mac"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo waiting on this mac"
+                      "value": "⁨%2$@⁩ foto en espera en esta mac"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos waiting on this mac"
+                      "value": "⁨%2$@⁩ fotos en espera en esta mac"
                     }
                   }
                 }
@@ -62079,16 +62085,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ de photos en attente sur ce mac"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo waiting on this mac"
+                      "value": "⁨%2$@⁩ photo en attente sur ce mac"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos waiting on this mac"
+                      "value": "⁨%2$@⁩ photos en attente sur ce mac"
                     }
                   }
                 }
@@ -62110,13 +62122,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo waiting on this mac"
+                      "value": "इस mac पर ⁨%2$@⁩ फ़ोटो प्रतीक्षा में"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos waiting on this mac"
+                      "value": "इस mac पर ⁨%2$@⁩ फ़ोटो प्रतीक्षा में"
                     }
                   }
                 }
@@ -62135,16 +62147,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ di foto in attesa su questo mac"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo waiting on this mac"
+                      "value": "⁨%2$@⁩ foto in attesa su questo mac"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos waiting on this mac"
+                      "value": "⁨%2$@⁩ foto in attesa su questo mac"
                     }
                   }
                 }
@@ -62163,16 +62181,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "1 photo waiting on this mac"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos waiting on this mac"
+                      "value": "ဤ mac တွင် ဓာတ်ပုံ ⁨%2$@⁩ ပုံ စောင့်နေသည်"
                     }
                   }
                 }
@@ -62194,13 +62206,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo waiting on this mac"
+                      "value": "ఈ macలో ⁨%2$@⁩ ఫోటో వేచి ఉంది"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos waiting on this mac"
+                      "value": "ఈ macలో ⁨%2$@⁩ ఫోటోలు వేచి ఉన్నాయి"
                     }
                   }
                 }
@@ -62219,16 +62231,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "1 photo waiting on this mac"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos waiting on this mac"
+                      "value": "รูปภาพ ⁨%2$@⁩ รูปรออยู่บน mac เครื่องนี้"
                     }
                   }
                 }
@@ -62247,16 +62253,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "1 photo waiting on this mac"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos waiting on this mac"
+                      "value": "这台 mac 上有 ⁨%2$@⁩ 张照片等待处理"
                     }
                   }
                 }
@@ -62271,7 +62271,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for new photos."
+            "value": "wartet auf neue Fotos."
           }
         },
         "en-US": {
@@ -62283,49 +62283,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for new photos."
+            "value": "en espera de fotos nuevas."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for new photos."
+            "value": "en attente de nouvelles photos."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for new photos."
+            "value": "नई फ़ोटो की प्रतीक्षा है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for new photos."
+            "value": "in attesa di nuove foto."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for new photos."
+            "value": "ဓာတ်ပုံအသစ်များကို စောင့်နေသည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for new photos."
+            "value": "కొత్త ఫోటోల కోసం వేచి ఉంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for new photos."
+            "value": "กำลังรอรูปภาพใหม่"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for new photos."
+            "value": "等待新照片。"
           }
         }
       }
@@ -62335,7 +62335,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose photos with your journal"
+            "value": "Fotos mit deinem Journal wählen"
           }
         },
         "en-US": {
@@ -62347,49 +62347,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose photos with your journal"
+            "value": "elegir fotos con tu diario"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose photos with your journal"
+            "value": "choisir des photos avec ton journal"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose photos with your journal"
+            "value": "अपने जर्नल के साथ फ़ोटो चुनें"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose photos with your journal"
+            "value": "scegli le foto con il tuo diario"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose photos with your journal"
+            "value": "သင့်ဂျာနယ်ဖြင့် ဓာတ်ပုံများ ရွေးပါ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose photos with your journal"
+            "value": "మీ జర్నల్‌తో ఫోటోలను ఎంచుకోండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose photos with your journal"
+            "value": "เลือกรูปภาพด้วย journal ของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose photos with your journal"
+            "value": "用你的 journal 选择照片"
           }
         }
       }
@@ -62399,7 +62399,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "existing photos stay as they are. turning this on applies only to new photos added going forward."
+            "value": "vorhandene Fotos bleiben, wie sie sind. das Einschalten gilt nur für neue Fotos ab jetzt."
           }
         },
         "en-US": {
@@ -62411,49 +62411,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "existing photos stay as they are. turning this on applies only to new photos added going forward."
+            "value": "las fotos existentes quedan como están. activar esto aplica solo a las fotos nuevas que se agreguen de ahora en adelante."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "existing photos stay as they are. turning this on applies only to new photos added going forward."
+            "value": "les photos existantes restent telles quelles. activer cette option s’applique uniquement aux nouvelles photos ajoutées à partir de maintenant."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "existing photos stay as they are. turning this on applies only to new photos added going forward."
+            "value": "मौजूदा फ़ोटो जैसी हैं वैसी रहती हैं। इसे चालू करने पर यह सिर्फ़ अब से जोड़ी जाने वाली नई फ़ोटो पर लागू होता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "existing photos stay as they are. turning this on applies only to new photos added going forward."
+            "value": "le foto esistenti restano come sono. attivare questa opzione vale solo per le nuove foto aggiunte d'ora in poi."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "existing photos stay as they are. turning this on applies only to new photos added going forward."
+            "value": "ရှိပြီးသား ဓာတ်ပုံများ ရှိနေသည့်အတိုင်း ဆက်ရှိမည်။ ဤအရာကို ဖွင့်ခြင်းသည် နောက်ပိုင်း ထည့်သည့် ဓာတ်ပုံအသစ်များအတွက်သာ သက်ရောက်သည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "existing photos stay as they are. turning this on applies only to new photos added going forward."
+            "value": "ఇప్పటికే ఉన్న ఫోటోలు అలాగే ఉంటాయి. దీన్ని ఆన్ చేయడం ఇకపై చేరే కొత్త ఫోటోలకు మాత్రమే వర్తిస్తుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "existing photos stay as they are. turning this on applies only to new photos added going forward."
+            "value": "รูปภาพที่มีอยู่แล้วจะคงเดิม การเปิดใช้จะมีผลกับรูปภาพใหม่ที่เพิ่มต่อจากนี้เท่านั้น"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "existing photos stay as they are. turning this on applies only to new photos added going forward."
+            "value": "现有照片保持原样。打开此选项后，仅适用于此后新添加的照片。"
           }
         }
       }
@@ -62463,7 +62463,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files."
+            "value": "die solstone-App liest Fotodetails, damit dein Journal wählen kann, welche Fotos hereinkommen, bevor die App ganze Dateien liest."
           }
         },
         "en-US": {
@@ -62475,49 +62475,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files."
+            "value": "la app de solstone lee los detalles de las fotos para que tu diario pueda elegir qué fotos traer antes de que la app lea los archivos completos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files."
+            "value": "l’app solstone lit les détails des photos pour que ton journal choisisse celles à importer avant que l’app ne lise les fichiers complets."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files."
+            "value": "solstone ऐप फ़ोटो विवरण पढ़ता है ताकि ऐप के पूरी फ़ाइलें पढ़ने से पहले आपका जर्नल चुन सके कि कौन-सी फ़ोटो लानी हैं।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files."
+            "value": "l'app di solstone legge i dettagli delle foto così il tuo diario può scegliere quali foto importare prima che l'app legga i file completi."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files."
+            "value": "အက်ပ်က ဖိုင်အပြည့်အစုံကို မဖတ်မီ မည်သည့်ဓာတ်ပုံများ ထည့်သွင်းမည်ကို သင့်ဂျာနယ် ရွေးနိုင်ရန် solstone အက်ပ်က ဓာတ်ပုံ အသေးစိတ်များကို ဖတ်သည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files."
+            "value": "యాప్ పూర్తి ఫైల్‌లను చదివే ముందు ఏ ఫోటోలు తీసుకురావాలో మీ జర్నల్ ఎంచుకోగలిగేలా solstone యాప్ ఫోటో వివరాలను చదువుతుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files."
+            "value": "แอป solstone อ่านรายละเอียดรูปภาพเพื่อให้ journal ของคุณเลือกได้ว่าจะนำเข้ารูปไหนก่อนที่แอปจะอ่านไฟล์ฉบับเต็ม"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app reads photo details so your journal can choose which photos to bring in before the app reads full files."
+            "value": "solstone 应用会先读取照片详细信息，让你的 journal 在应用读取完整文件之前选择要导入哪些照片。"
           }
         }
       }
