@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.94] - 2026-12-09
+
+### Changed
+
+- the screens for bringing photos from your Photos library or from folders on your mac into your journal, and the request to use your Photos library, now follow your mac's language in the languages the app already follows. they were in English before.
+
+### Fixed
+
+- on a mac that has never had the solstone app, a freshly downloaded copy now opens. from 2.0.61 through 2.0.93, your mac would not open it, saying Apple could not verify it was free of malware. updating from inside the app was not affected.
+
 ## [2.0.93] - 2026-12-09
 
 ### Added
