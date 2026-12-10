@@ -2985,3 +2985,100 @@ macos.folders.photos.useselection = Fotos mit deinem Journal wählen
 macos.folders.photos.useselectionoff = vorhandene Fotos bleiben, wie sie sind. das Einschalten gilt nur für neue Fotos ab jetzt.
 
 macos.folders.photos.useselectionon = die solstone-App liest Fotodetails, damit dein Journal wählen kann, welche Fotos hereinkommen, bevor die App ganze Dateien liest.
+
+macos.info.nsphotolibraryusagedescription = die solstone-App liest die Details der Fotos in deiner Fotomediathek, nimmt nur von den Fotos, die dein Journal auswählt, kleine Kopien entgegen und fügt sie deinem Journal hinzu. in deiner Fotomediathek wird nichts geändert, und ausgeblendete Fotos werden nie gelesen.
+
+macos.photos.label = Fotos
+
+macos.photos.tile.steady = aus der Fotos-App
+
+macos.photos.tile.scanning = deine Fotomediathek wird geprüft…
+
+macos.photos.tile.choose = geprüft. öffne dein Journal, um zu wählen, was hereinkommt.
+
+macos.photos.tile.progress = { $done } von { $total } geprüft
+
+macos.photos.tile.paused = pausiert. es kommen keine Fotos herein.
+
+macos.photos.tile.albumcheck = Fotoabgleich beendet. suche nach einer Aktualisierung für solstone.
+
+macos.photos.page.whatittakesin = solange das an ist, liest die solstone-App die Details der Fotos in deiner Fotomediathek, damit dein Journal auswählen kann, welche Fotos zu deinen Tagen gehören. danach nimmt sie nur von diesen Fotos kleine Kopien entgegen und fügt sie deinem Journal hinzu. Originale bleiben in deiner Fotomediathek, ausgeblendete Fotos werden nie gelesen und in deiner Fotomediathek wird nichts geändert.
+
+macos.photos.page.systemlibrary = wenn du mehr als eine Fotomediathek hast, wird nur deine Systemfotomediathek übernommen.
+
+macos.photos.page.off = Fotos sind aus. was schon in deinem Journal ist, bleibt.
+
+macos.photos.action.turnon = Fotos einschalten
+
+macos.photos.hint.turnon = bittet macOS um Zugriff auf deine Fotos.
+
+macos.photos.page.alreadygranted = Fotozugriff ist für die solstone-App bereits an.
+
+macos.photos.action.scan = deine Fotomediathek prüfen
+
+macos.photos.hint.scan = prüft die Details deiner Fotomediathek, damit du dein Journal öffnen und wählen kannst, was hereinkommt.
+
+macos.photos.page.scanning.starting = deine Fotomediathek wird geprüft… nur Details, noch keine Fotos übernommen.
+
+macos.photos.page.scanning.progress = Prüfung läuft: { $checked } von { $total } Elementen… nur Details, noch keine Fotos übernommen.
+
+macos.photos.page.scandone = Prüfung abgeschlossen. es kommen keine Fotos herein, bis du in deinem Journal wählst, wie weit zurück.
+
+macos.photos.action.choose = wählen, was hereinkommt
+
+macos.photos.page.progress = { $done } von { $total } Fotos geprüft
+
+macos.photos.page.steady.widen = auf dem neuesten Stand. in deinem Journal kannst du den Zeitraum erweitern, die Anzahl ausgelassener Fotos ansehen, pausieren oder ausschalten.
+
+macos.photos.page.steady.all = auf dem neuesten Stand. in deinem Journal kannst du die Anzahl ausgelassener Fotos ansehen, pausieren oder ausschalten.
+
+macos.photos.action.openjournal = Fotos in deinem Journal öffnen
+
+macos.photos.fact.staysifdeleted = ein Foto, das schon in deinem Journal ist, bleibt dort, wenn du es aus der Fotos-App löschst.
+
+macos.photos.fact.keepswhatsin = was schon in deinem Journal ist, bleibt, wenn du pausierst oder das ausschaltest.
+
+macos.photos.reason.unpaired = verbinde zuerst ein Journal, um deine Fotomediathek zu prüfen und zu wählen, welche Fotos hereinkommen.
+
+macos.photos.reason.journaltooold = wartet auf eine Aktualisierung des Journals.
+
+macos.photos.reason.declined = die solstone-App kann deine Fotos nicht lesen. schalte solstone in den Systemeinstellungen ein, um das einzuschalten.
+
+macos.photos.reason.restricted = Fotos sind für die solstone-App durch eine Einschränkung auf diesem Mac ausgeschaltet.
+
+macos.photos.tile.restricted = Fotozugriff ist eingeschränkt.
+
+macos.photos.tile.accessoff = Fotozugriff ist aus.
+
+macos.photos.reason.offlater = Fotozugriff ist in den Systemeinstellungen aus, daher kommt von diesem Mac nichts Neues herein. was schon in deinem Journal ist, bleibt.
+
+macos.photos.reason.albumcheck = dein Journal konnte nicht feststellen, welche Fotos du aufgenommen hast, daher wurde der Fotoabgleich beendet, damit keine Fotos übergangen werden. suche nach einer Aktualisierung für solstone.
+
+macos.photos.tile.checkretrying = Prüfung auf neue Fotos fehlgeschlagen. wird erneut versucht.
+
+macos.photos.page.checkretrying = die solstone-App konnte nicht auf neue Fotos prüfen. sie versucht es bei der nächsten Prüfung erneut.
+
+macos.photos.tile.checkfailed = Prüfung auf neue Fotos fehlgeschlagen. öffne, um es erneut zu versuchen.
+
+macos.photos.reason.checkfailed = die solstone-App konnte nicht auf neue Fotos prüfen. sie versucht es bei der nächsten Prüfung erneut. was schon in deinem Journal ist, bleibt.
+
+macos.photos.tile.scanfailed = deine Fotomediathek konnte nicht vollständig geprüft werden.
+
+macos.photos.reason.scanfailed = die solstone-App konnte deine Fotomediathek nicht vollständig prüfen. sie versucht es bei der nächsten Prüfung erneut.
+
+macos.photos.action.checknow = jetzt prüfen
+
+macos.photos.tile.drive = wartet auf das Laufwerk mit deiner Fotomediathek.
+
+macos.photos.reason.drive = deine Fotomediathek liegt auf einem Laufwerk, das nicht verbunden ist. sobald es wieder verbunden ist, kommen wieder Fotos von diesem Mac herein.
+
+macos.photos.tile.unavailable = deine Fotomediathek kann nicht geöffnet werden.
+
+macos.photos.reason.unavailable = die solstone-App kann deine Fotomediathek nicht öffnen, daher kommt von diesem Mac nichts Neues herein. es geht weiter, sobald sich deine Systemfotomediathek in der Fotos-App öffnet.
+
+macos.addmore.local.photos = Fotos, die dein Journal aus deiner Fotomediathek auswählt
+
+macos.desktopshellmodel.photos.plural = { $count ->
+    [one] 1 Foto
+    *[other] { $display } Fotos
+    }

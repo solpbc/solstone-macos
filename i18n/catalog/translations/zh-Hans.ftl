@@ -2894,3 +2894,99 @@ macos.folders.photos.useselection = 用你的 journal 选择照片
 macos.folders.photos.useselectionoff = 现有照片保持原样。打开此选项后，仅适用于此后新添加的照片。
 
 macos.folders.photos.useselectionon = solstone 应用会先读取照片详细信息，让你的 journal 在应用读取完整文件之前选择要导入哪些照片。
+
+macos.info.nsphotolibraryusagedescription = solstone 应用读取你照片图库里的照片详细信息，并只收下你的 journal 所选照片的小尺寸副本，添加到你的 journal。你的图库不会有任何改变，已隐藏的照片绝不会被读取。
+
+macos.photos.label = 照片
+
+macos.photos.tile.steady = 来自“照片”
+
+macos.photos.tile.scanning = 正在扫描你的图库…
+
+macos.photos.tile.choose = 已扫描。打开你的 journal 选择要导入的内容。
+
+macos.photos.tile.progress = 已检查 { $done } / { $total }
+
+macos.photos.tile.paused = 已暂停。不会有照片进来。
+
+macos.photos.tile.albumcheck = 照片同步已停止。检查是否有 solstone 更新。
+
+macos.photos.page.whatittakesin = 此项开启时，solstone 应用会读取你照片图库里的照片详细信息，让你的 journal 选择哪些照片属于你的每一天，随后只收下这些照片的小尺寸副本，并添加到你的 journal。原始文件留在你的图库中，已隐藏的照片绝不会被读取，图库中也不会有任何改变。
+
+macos.photos.page.systemlibrary = 如果你有多个照片图库，只有你的系统照片图库中的照片会进来。
+
+macos.photos.page.off = 照片已关闭。已经在你的 journal 里的内容会留着。
+
+macos.photos.action.turnon = 打开照片
+
+macos.photos.hint.turnon = 向 macos 请求你的照片访问权限。
+
+macos.photos.page.alreadygranted = solstone 应用的照片访问权限已开启。
+
+macos.photos.action.scan = 扫描你的图库
+
+macos.photos.hint.scan = 扫描你的照片图库详细信息，方便你打开 journal 选择要导入的内容。
+
+macos.photos.page.scanning.starting = 正在扫描你的图库…仅扫描详细信息，尚未导入任何照片。
+
+macos.photos.page.scanning.progress = 正在扫描 { $checked } / { $total } 项…仅扫描详细信息，尚未导入任何照片。
+
+macos.photos.page.scandone = 扫描完成。在你到 journal 里选择追溯范围之前，不会有照片进来。
+
+macos.photos.action.choose = 选择要导入的内容
+
+macos.photos.page.progress = 已检查 { $done } / { $total } 张照片
+
+macos.photos.page.steady.widen = 已是最新。可在你的 journal 里扩大范围、查看排除数量、暂停或关闭。
+
+macos.photos.page.steady.all = 已是最新。可在你的 journal 里查看排除数量、暂停或关闭。
+
+macos.photos.action.openjournal = 在你的 journal 里打开照片
+
+macos.photos.fact.staysifdeleted = 已经在你的 journal 里的照片，即使你从“照片”中删除，也会留在那里。
+
+macos.photos.fact.keepswhatsin = 暂停或关闭此项时，已经在你的 journal 里的内容会留着。
+
+macos.photos.reason.unpaired = 先连接 journal，再扫描你的图库并选择要导入的照片。
+
+macos.photos.reason.journaltooold = 正在等待 journal 更新。
+
+macos.photos.reason.declined = solstone 应用无法读取你的照片。在“系统设置”中打开 solstone 即可开启此项。
+
+macos.photos.reason.restricted = 由于这台 mac 上的限制，solstone 应用的照片功能已关闭。
+
+macos.photos.tile.restricted = 照片访问权限受限。
+
+macos.photos.tile.accessoff = 照片访问权限已关闭。
+
+macos.photos.reason.offlater = “系统设置”中的照片访问权限已关闭，因此不会有新内容从这台 mac 进来。已经在你的 journal 里的内容会留着。
+
+macos.photos.reason.albumcheck = 你的 journal 无法确认哪些照片是你拍摄的，因此照片同步已停止，以免遗漏你的照片。检查是否有 solstone 更新。
+
+macos.photos.tile.checkretrying = 无法检查新照片。将会重试。
+
+macos.photos.page.checkretrying = solstone 应用无法检查新照片。将在下次检查时重试。
+
+macos.photos.tile.checkfailed = 无法检查新照片。打开后重试。
+
+macos.photos.reason.checkfailed = solstone 应用无法检查新照片。将在下次检查时重试。已经在你的 journal 里的内容会留着。
+
+macos.photos.tile.scanfailed = 未能完成你的图库扫描。
+
+macos.photos.reason.scanfailed = solstone 应用未能完成你的图库扫描。将在下次检查时重试。
+
+macos.photos.action.checknow = 立即检查
+
+macos.photos.tile.drive = 正在等待存放你照片图库的磁盘。
+
+macos.photos.reason.drive = 你的照片图库位于未连接的磁盘上。磁盘恢复连接后，照片会重新从这台 mac 进来。
+
+macos.photos.tile.unavailable = 无法打开你的照片图库。
+
+macos.photos.reason.unavailable = solstone 应用无法打开你的照片图库，因此不会有新内容从这台 mac 进来。你的系统照片图库在“照片”中打开后，就会恢复。
+
+macos.addmore.local.photos = 你的 journal 从照片图库中选取的照片
+
+macos.desktopshellmodel.photos.plural = { $count ->
+    *[other] { $display } 张照片
+    }

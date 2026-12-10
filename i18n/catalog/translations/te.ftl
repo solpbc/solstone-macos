@@ -3003,3 +3003,100 @@ macos.folders.photos.useselection = మీ జర్నల్‌తో ఫోట
 macos.folders.photos.useselectionoff = ఇప్పటికే ఉన్న ఫోటోలు అలాగే ఉంటాయి. దీన్ని ఆన్ చేయడం ఇకపై చేరే కొత్త ఫోటోలకు మాత్రమే వర్తిస్తుంది.
 
 macos.folders.photos.useselectionon = యాప్ పూర్తి ఫైల్‌లను చదివే ముందు ఏ ఫోటోలు తీసుకురావాలో మీ జర్నల్ ఎంచుకోగలిగేలా solstone యాప్ ఫోటో వివరాలను చదువుతుంది.
+
+macos.info.nsphotolibraryusagedescription = solstone యాప్ మీ లైబ్రరీలోని ఫోటోల వివరాలను చదివి, మీ జర్నల్ ఎంచుకున్న ఫోటోల చిన్న కాపీలను మాత్రమే స్వీకరించి మీ జర్నల్‌కు చేరుస్తుంది. మీ లైబ్రరీలో ఏదీ మారదు, దాచిన ఫోటోలను యాప్ ఎప్పుడూ చదవదు.
+
+macos.photos.label = ఫోటోలు
+
+macos.photos.tile.steady = Photos నుండి
+
+macos.photos.tile.scanning = మీ లైబ్రరీని స్కాన్ చేస్తోంది…
+
+macos.photos.tile.choose = స్కాన్ అయింది. ఏవి రావాలో ఎంచుకోవడానికి మీ జర్నల్ తెరవండి.
+
+macos.photos.tile.progress = మొత్తం { $total } వాటిలో { $done } సరిచూసింది
+
+macos.photos.tile.paused = పాజ్ అయి ఉంది. ఫోటోలేవీ రావడం లేదు.
+
+macos.photos.tile.albumcheck = ఫోటో సింక్ ఆగింది. solstone అప్‌డేట్ ఉందో సరిచూడండి.
+
+macos.photos.page.whatittakesin = ఇది ఆన్‌లో ఉన్నప్పుడు, ఏ ఫోటోలు మీ రోజులకు చెందినవో మీ జర్నల్ ఎంచుకోగలిగేలా solstone యాప్ మీ లైబ్రరీలోని ఫోటోల వివరాలను చదువుతుంది. ఆ తర్వాత యాప్ మీ జర్నల్ ఎంచుకున్న ఫోటోల చిన్న కాపీలను మాత్రమే స్వీకరించి మీ జర్నల్‌కు చేరుస్తుంది. అసలు ప్రతులు మీ లైబ్రరీలోనే ఉంటాయి, దాచిన ఫోటోలను యాప్ ఎప్పుడూ చదవదు, మీ లైబ్రరీలో ఏదీ మారదు.
+
+macos.photos.page.systemlibrary = మీరు ఒకటి కంటే ఎక్కువ ఫోటో లైబ్రరీలను ఉంచుకుంటే, మీ System Photo Library మాత్రమే వస్తుంది.
+
+macos.photos.page.off = ఫోటోలు ఆఫ్‌లో ఉన్నాయి. ఇప్పటికే మీ జర్నల్‌లో ఉన్నది అలాగే ఉంటుంది.
+
+macos.photos.action.turnon = ఫోటోలను ఆన్ చేయండి
+
+macos.photos.hint.turnon = మీ ఫోటోలకు యాక్సెస్ కోసం macosను అడుగుతుంది.
+
+macos.photos.page.alreadygranted = solstone యాప్‌కు ఫోటో యాక్సెస్ ఇప్పటికే ఆన్‌లో ఉంది.
+
+macos.photos.action.scan = మీ లైబ్రరీని స్కాన్ చేయండి
+
+macos.photos.hint.scan = మీరు మీ జర్నల్ తెరిచి ఏవి రావాలో ఎంచుకోగలిగేలా మీ ఫోటో లైబ్రరీ వివరాలను స్కాన్ చేస్తుంది.
+
+macos.photos.page.scanning.starting = మీ లైబ్రరీని స్కాన్ చేస్తోంది… వివరాలు మాత్రమే, ఇంకా ఫోటోలేవీ తీసుకురాలేదు.
+
+macos.photos.page.scanning.progress = మొత్తం { $total } అంశాలలో { $checked } స్కాన్ చేస్తోంది… వివరాలు మాత్రమే, ఇంకా ఫోటోలేవీ తీసుకురాలేదు.
+
+macos.photos.page.scandone = స్కాన్ పూర్తయింది. మీరు మీ జర్నల్‌లో ఎంత వెనుకకు వెళ్ళాలో ఎంచుకునే వరకు ఫోటోలేవీ రావు.
+
+macos.photos.action.choose = ఏవి రావాలో ఎంచుకోండి
+
+macos.photos.page.progress = మొత్తం { $total } ఫోటోలలో { $done } సరిచూసింది
+
+macos.photos.page.steady.widen = తాజాగా ఉంది. మీ జర్నల్‌లో కాలపరిధిని పెంచవచ్చు, మినహాయించిన వాటి సంఖ్యలు చూడవచ్చు, పాజ్ చేయవచ్చు లేదా ఆఫ్ చేయవచ్చు.
+
+macos.photos.page.steady.all = తాజాగా ఉంది. మీ జర్నల్‌లో మినహాయించిన వాటి సంఖ్యలు చూడవచ్చు, పాజ్ చేయవచ్చు లేదా ఆఫ్ చేయవచ్చు.
+
+macos.photos.action.openjournal = మీ జర్నల్‌లో ఫోటోలను తెరవండి
+
+macos.photos.fact.staysifdeleted = మీరు Photos నుండి ఫోటోను తొలగించినా, ఇప్పటికే మీ జర్నల్‌లో ఉన్న ఆ ఫోటో అక్కడే ఉంటుంది.
+
+macos.photos.fact.keepswhatsin = మీరు పాజ్ చేసినా, లేదా దీన్ని ఆఫ్ చేసినా, మీ జర్నల్‌లో ఇప్పటికే ఉన్నది అలాగే ఉంటుంది.
+
+macos.photos.reason.unpaired = మీ లైబ్రరీని స్కాన్ చేసి ఏ ఫోటోలు రావాలో ఎంచుకోవడానికి ముందు జర్నల్‌ను కనెక్ట్ చేయండి.
+
+macos.photos.reason.journaltooold = జర్నల్ అప్‌డేట్ కోసం వేచి ఉంది.
+
+macos.photos.reason.declined = solstone యాప్ మీ ఫోటోలను చదవలేకపోతోంది. దీన్ని ఆన్ చేయడానికి System Settingsలో solstone యాప్‌ను ఆన్ చేయండి.
+
+macos.photos.reason.restricted = ఈ macలోని పరిమితి వల్ల solstone యాప్‌కు ఫోటోలు ఆఫ్‌లో ఉన్నాయి.
+
+macos.photos.tile.restricted = ఫోటో యాక్సెస్‌పై పరిమితి ఉంది.
+
+macos.photos.tile.accessoff = ఫోటో యాక్సెస్ ఆఫ్‌లో ఉంది.
+
+macos.photos.reason.offlater = System Settingsలో ఫోటో యాక్సెస్ ఆఫ్‌లో ఉంది, దాంతో ఈ mac నుండి కొత్తవేవీ రావు. ఇప్పటికే మీ జర్నల్‌లో ఉన్నది అలాగే ఉంటుంది.
+
+macos.photos.reason.albumcheck = మీరు తీసిన ఫోటోలు ఏవో మీ జర్నల్ నిర్ధారించలేకపోయింది. మీ ఫోటోలు తప్పిపోకుండా ఫోటో సింక్ ఆగింది. solstone అప్‌డేట్ ఉందో సరిచూడండి.
+
+macos.photos.tile.checkretrying = కొత్త ఫోటోల కోసం సరిచూడలేకపోయింది. మళ్ళీ ప్రయత్నిస్తుంది.
+
+macos.photos.page.checkretrying = solstone యాప్ కొత్త ఫోటోల కోసం సరిచూడలేకపోయింది. తర్వాతిసారి సరిచూసేటప్పుడు మళ్ళీ ప్రయత్నిస్తుంది.
+
+macos.photos.tile.checkfailed = కొత్త ఫోటోల కోసం సరిచూడలేకపోయింది. మళ్ళీ ప్రయత్నించడానికి తెరవండి.
+
+macos.photos.reason.checkfailed = solstone యాప్ కొత్త ఫోటోల కోసం సరిచూడలేకపోయింది. తర్వాతిసారి సరిచూసేటప్పుడు మళ్ళీ ప్రయత్నిస్తుంది. ఇప్పటికే మీ జర్నల్‌లో ఉన్నది అలాగే ఉంటుంది.
+
+macos.photos.tile.scanfailed = మీ లైబ్రరీ స్కాన్ పూర్తి చేయలేకపోయింది.
+
+macos.photos.reason.scanfailed = solstone యాప్ మీ లైబ్రరీ స్కాన్ పూర్తి చేయలేకపోయింది. తర్వాతిసారి సరిచూసేటప్పుడు మళ్ళీ ప్రయత్నిస్తుంది.
+
+macos.photos.action.checknow = ఇప్పుడు సరిచూడండి
+
+macos.photos.tile.drive = మీ ఫోటో లైబ్రరీ ఉన్న డ్రైవ్ కోసం వేచి ఉంది.
+
+macos.photos.reason.drive = మీ ఫోటో లైబ్రరీ కనెక్ట్ కాని డ్రైవ్‌లో ఉంది. ఆ డ్రైవ్ మళ్ళీ కనెక్ట్ అయ్యాక ఈ mac నుండి ఫోటోలు తిరిగి వస్తాయి.
+
+macos.photos.tile.unavailable = మీ ఫోటో లైబ్రరీని తెరవలేకపోతోంది.
+
+macos.photos.reason.unavailable = solstone యాప్ మీ ఫోటో లైబ్రరీని తెరవలేకపోతోంది, దాంతో ఈ mac నుండి కొత్తవేవీ రావు. Photosలో మీ System Photo Library తెరిచిన తర్వాత ఇది మళ్ళీ కొనసాగుతుంది.
+
+macos.addmore.local.photos = మీ Photos లైబ్రరీ నుండి మీ జర్నల్ ఎంచుకునే ఫోటోలు
+
+macos.desktopshellmodel.photos.plural = { $count ->
+    [one] 1 ఫోటో
+    *[other] { $display } ఫోటోలు
+    }

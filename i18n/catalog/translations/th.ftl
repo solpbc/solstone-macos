@@ -2894,3 +2894,99 @@ macos.folders.photos.useselection = เลือกรูปภาพด้ว�
 macos.folders.photos.useselectionoff = รูปภาพที่มีอยู่แล้วจะคงเดิม การเปิดใช้จะมีผลกับรูปภาพใหม่ที่เพิ่มต่อจากนี้เท่านั้น
 
 macos.folders.photos.useselectionon = แอป solstone อ่านรายละเอียดรูปภาพเพื่อให้ journal ของคุณเลือกได้ว่าจะนำเข้ารูปไหนก่อนที่แอปจะอ่านไฟล์ฉบับเต็ม
+
+macos.info.nsphotolibraryusagedescription = แอป solstone อ่านรายละเอียดของรูปภาพในคลังรูปภาพของคุณ และรับสำเนาขนาดเล็กเฉพาะของรูปภาพที่ journal ของคุณเลือก แล้วเพิ่มลงใน journal ของคุณ ไม่มีอะไรในคลังรูปภาพเปลี่ยนแปลง และแอปจะไม่อ่านรูปภาพที่ซ่อนเลย
+
+macos.photos.label = รูปภาพ
+
+macos.photos.tile.steady = จากแอปรูปภาพ
+
+macos.photos.tile.scanning = กำลังสแกนคลังรูปภาพของคุณ…
+
+macos.photos.tile.choose = สแกนแล้ว เปิด journal ของคุณเพื่อเลือกสิ่งที่จะนำเข้า
+
+macos.photos.tile.progress = ตรวจสอบแล้ว { $done } จาก { $total } รายการ
+
+macos.photos.tile.paused = พักอยู่ ไม่มีรูปภาพเข้ามา
+
+macos.photos.tile.albumcheck = หยุดซิงก์รูปภาพแล้ว ตรวจสอบการอัปเดต solstone
+
+macos.photos.page.whatittakesin = เมื่อเปิดไว้ แอป solstone จะอ่านรายละเอียดรูปภาพในคลังรูปภาพของคุณ เพื่อให้ journal เลือกรูปภาพที่เป็นของแต่ละวัน จากนั้นแอปจะรับสำเนาขนาดเล็กเฉพาะของรูปเหล่านั้นและเพิ่มลงใน journal ของคุณ ต้นฉบับจะยังอยู่ในคลังรูปภาพ แอปจะไม่อ่านรูปภาพที่ซ่อนเลย และไม่มีอะไรในคลังรูปภาพเปลี่ยนแปลง
+
+macos.photos.page.systemlibrary = หากคุณมีคลังรูปภาพมากกว่าหนึ่งคลัง จะมีเฉพาะคลังรูปภาพระบบของคุณที่เข้ามา
+
+macos.photos.page.off = รูปภาพปิดอยู่ สิ่งที่อยู่ใน journal ของคุณแล้วจะยังอยู่
+
+macos.photos.action.turnon = เปิดรูปภาพ
+
+macos.photos.hint.turnon = ขอสิทธิ์เข้าถึงรูปภาพของคุณจาก macos
+
+macos.photos.page.alreadygranted = สิทธิ์เข้าถึงรูปภาพของแอป solstone เปิดอยู่แล้ว
+
+macos.photos.action.scan = สแกนคลังรูปภาพของคุณ
+
+macos.photos.hint.scan = สแกนรายละเอียดคลังรูปภาพของคุณเพื่อให้เปิด journal แล้วเลือกสิ่งที่จะนำเข้าได้
+
+macos.photos.page.scanning.starting = กำลังสแกนคลังรูปภาพของคุณ… เฉพาะรายละเอียด ยังไม่ได้นำเข้ารูปภาพ
+
+macos.photos.page.scanning.progress = กำลังสแกน { $checked } จาก { $total } รายการ… เฉพาะรายละเอียด ยังไม่ได้นำเข้ารูปภาพ
+
+macos.photos.page.scandone = สแกนเสร็จแล้ว จะไม่มีรูปภาพเข้ามาจนกว่าคุณจะเลือกช่วงย้อนหลังใน journal ของคุณ
+
+macos.photos.action.choose = เลือกสิ่งที่จะนำเข้า
+
+macos.photos.page.progress = ตรวจสอบแล้ว { $done } จาก { $total } รูป
+
+macos.photos.page.steady.widen = เป็นปัจจุบันแล้ว ขยายช่วง ดูจำนวนที่เว้นไว้ พัก หรือปิดได้ใน journal ของคุณ
+
+macos.photos.page.steady.all = เป็นปัจจุบันแล้ว ดูจำนวนที่เว้นไว้ พัก หรือปิดได้ใน journal ของคุณ
+
+macos.photos.action.openjournal = เปิดรูปภาพใน journal ของคุณ
+
+macos.photos.fact.staysifdeleted = รูปภาพที่อยู่ใน journal ของคุณแล้วจะยังอยู่หากคุณลบจากแอปรูปภาพ
+
+macos.photos.fact.keepswhatsin = สิ่งที่อยู่ใน journal ของคุณแล้วจะยังอยู่เมื่อคุณพักหรือปิดตัวเลือกนี้
+
+macos.photos.reason.unpaired = เชื่อมต่อกับ journal ก่อนเพื่อสแกนคลังรูปภาพของคุณและเลือกว่าจะนำเข้ารูปภาพใด
+
+macos.photos.reason.journaltooold = กำลังรอการอัปเดต journal
+
+macos.photos.reason.declined = แอป solstone อ่านรูปภาพของคุณไม่ได้ เปิดสวิตช์ solstone ใน "การตั้งค่าระบบ" เพื่อเปิดใช้
+
+macos.photos.reason.restricted = รูปภาพปิดอยู่สำหรับแอป solstone เนื่องจากข้อจำกัดบน mac เครื่องนี้
+
+macos.photos.tile.restricted = สิทธิ์เข้าถึงรูปภาพถูกจำกัด
+
+macos.photos.tile.accessoff = สิทธิ์เข้าถึงรูปภาพปิดอยู่
+
+macos.photos.reason.offlater = สิทธิ์เข้าถึงรูปภาพปิดอยู่ใน "การตั้งค่าระบบ" จึงไม่มีรายการใหม่เข้ามาจาก mac เครื่องนี้ สิ่งที่อยู่ใน journal ของคุณแล้วจะยังอยู่
+
+macos.photos.reason.albumcheck = journal ของคุณยืนยันไม่ได้ว่าคุณถ่ายรูปใด จึงหยุดซิงก์เพื่อไม่ให้พลาดรูปของคุณ ตรวจสอบการอัปเดต solstone
+
+macos.photos.tile.checkretrying = ตรวจสอบรูปภาพใหม่ไม่ได้ จะลองอีกครั้ง
+
+macos.photos.page.checkretrying = แอป solstone ตรวจสอบรูปภาพใหม่ไม่ได้ แอปจะลองอีกครั้งในการตรวจสอบครั้งถัดไป
+
+macos.photos.tile.checkfailed = ตรวจสอบรูปภาพใหม่ไม่ได้ เปิดเพื่อลองอีกครั้ง
+
+macos.photos.reason.checkfailed = แอป solstone ตรวจสอบรูปภาพใหม่ไม่ได้ แอปจะลองอีกครั้งในการตรวจสอบครั้งถัดไป สิ่งที่อยู่ใน journal ของคุณแล้วจะยังอยู่
+
+macos.photos.tile.scanfailed = สแกนคลังรูปภาพของคุณไม่เสร็จ
+
+macos.photos.reason.scanfailed = แอป solstone สแกนคลังรูปภาพของคุณไม่เสร็จ แอปจะลองอีกครั้งในการตรวจสอบครั้งถัดไป
+
+macos.photos.action.checknow = ตรวจสอบตอนนี้
+
+macos.photos.tile.drive = กำลังรอไดรฟ์ที่มีคลังรูปภาพของคุณ
+
+macos.photos.reason.drive = คลังรูปภาพของคุณอยู่ในไดรฟ์ที่ไม่ได้เชื่อมต่อ รูปภาพจะเข้ามาจาก mac เครื่องนี้อีกครั้งเมื่อไดรฟ์กลับมาเชื่อมต่อ
+
+macos.photos.tile.unavailable = เปิดคลังรูปภาพของคุณไม่ได้
+
+macos.photos.reason.unavailable = แอป solstone เปิดคลังรูปภาพของคุณไม่ได้ จึงไม่มีรายการใหม่เข้ามาจาก mac เครื่องนี้ การรับข้อมูลจะทำงานต่อเมื่อเปิดคลังรูปภาพระบบในแอปรูปภาพได้
+
+macos.addmore.local.photos = รูปภาพที่ journal ของคุณเลือกจากคลังรูปภาพของคุณ
+
+macos.desktopshellmodel.photos.plural = { $count ->
+    *[other] รูปภาพ { $display } รูป
+    }

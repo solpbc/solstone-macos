@@ -97923,7 +97923,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos your journal picks from your Photos library"
+            "value": "Fotos, die dein Journal aus deiner Fotomediathek auswählt"
           }
         },
         "en-US": {
@@ -97935,49 +97935,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos your journal picks from your Photos library"
+            "value": "fotos que tu diario elige de tu fototeca de Fotos"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos your journal picks from your Photos library"
+            "value": "photos que ton journal choisit dans ta photothèque Photos"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos your journal picks from your Photos library"
+            "value": "फ़ोटो ऐप की आपकी लाइब्रेरी से वे फ़ोटो जिन्हें आपका जर्नल चुनता है"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos your journal picks from your Photos library"
+            "value": "foto che il tuo diario sceglie dalla tua libreria di Foto"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos your journal picks from your Photos library"
+            "value": "သင့် Photos ဓာတ်ပုံစုမှ ဂျာနယ် ရွေးချယ်သည့် ဓာတ်ပုံများ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos your journal picks from your Photos library"
+            "value": "మీ Photos లైబ్రరీ నుండి మీ జర్నల్ ఎంచుకునే ఫోటోలు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos your journal picks from your Photos library"
+            "value": "รูปภาพที่ journal ของคุณเลือกจากคลังรูปภาพของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos your journal picks from your Photos library"
+            "value": "你的 journal 从照片图库中选取的照片"
           }
         }
       }
@@ -97998,13 +97998,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo"
+                      "value": "1 Foto"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos"
+                      "value": "⁨%2$@⁩ Fotos"
                     }
                   }
                 }
@@ -98051,16 +98051,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ de fotos"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo"
+                      "value": "1 foto"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos"
+                      "value": "⁨%2$@⁩ fotos"
                     }
                   }
                 }
@@ -98079,10 +98085,16 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ de photos"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo"
+                      "value": "⁨%2$@⁩ photo"
                     }
                   },
                   "other": {
@@ -98110,13 +98122,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo"
+                      "value": "⁨%2$@⁩ फ़ोटो"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos"
+                      "value": "⁨%2$@⁩ फ़ोटो"
                     }
                   }
                 }
@@ -98135,16 +98147,22 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "⁨%2$@⁩ di foto"
+                    }
+                  },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo"
+                      "value": "1 foto"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos"
+                      "value": "⁨%2$@⁩ foto"
                     }
                   }
                 }
@@ -98163,16 +98181,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "1 photo"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos"
+                      "value": "ဓာတ်ပုံ ⁨%2$@⁩ ပုံ"
                     }
                   }
                 }
@@ -98194,13 +98206,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "1 photo"
+                      "value": "1 ఫోటో"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos"
+                      "value": "⁨%2$@⁩ ఫోటోలు"
                     }
                   }
                 }
@@ -98219,16 +98231,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "1 photo"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos"
+                      "value": "รูปภาพ ⁨%2$@⁩ รูป"
                     }
                   }
                 }
@@ -98247,16 +98253,10 @@
               "formatSpecifier": "lld",
               "variations": {
                 "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "1 photo"
-                    }
-                  },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ photos"
+                      "value": "⁨%2$@⁩ 张照片"
                     }
                   }
                 }
@@ -98271,7 +98271,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "check now"
+            "value": "jetzt prüfen"
           }
         },
         "en-US": {
@@ -98283,49 +98283,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "check now"
+            "value": "revisar ahora"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "check now"
+            "value": "vérifier maintenant"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "check now"
+            "value": "अभी जाँचें"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "check now"
+            "value": "controlla ora"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "check now"
+            "value": "ယခု စစ်ဆေးပါ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "check now"
+            "value": "ఇప్పుడు సరిచూడండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "check now"
+            "value": "ตรวจสอบตอนนี้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "check now"
+            "value": "立即检查"
           }
         }
       }
@@ -98335,7 +98335,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose what comes in"
+            "value": "wählen, was hereinkommt"
           }
         },
         "en-US": {
@@ -98347,49 +98347,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose what comes in"
+            "value": "elegir qué entra"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose what comes in"
+            "value": "choisir ce qui entre"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose what comes in"
+            "value": "चुनें कि क्या आए"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose what comes in"
+            "value": "scegli cosa importare"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose what comes in"
+            "value": "ဝင်လာမည့်အရာ ရွေးပါ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose what comes in"
+            "value": "ఏవి రావాలో ఎంచుకోండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose what comes in"
+            "value": "เลือกสิ่งที่จะนำเข้า"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "choose what comes in"
+            "value": "选择要导入的内容"
           }
         }
       }
@@ -98399,7 +98399,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "open photos in your journal"
+            "value": "Fotos in deinem Journal öffnen"
           }
         },
         "en-US": {
@@ -98411,49 +98411,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "open photos in your journal"
+            "value": "abrir fotos en tu diario"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "open photos in your journal"
+            "value": "ouvrir les photos dans ton journal"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "open photos in your journal"
+            "value": "अपने जर्नल में फ़ोटो खोलें"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "open photos in your journal"
+            "value": "apri le foto nel tuo diario"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "open photos in your journal"
+            "value": "သင့်ဂျာနယ်တွင် ဓာတ်ပုံများ ဖွင့်"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "open photos in your journal"
+            "value": "మీ జర్నల్‌లో ఫోటోలను తెరవండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "open photos in your journal"
+            "value": "เปิดรูปภาพใน journal ของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "open photos in your journal"
+            "value": "在你的 journal 里打开照片"
           }
         }
       }
@@ -98463,7 +98463,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan your library"
+            "value": "deine Fotomediathek prüfen"
           }
         },
         "en-US": {
@@ -98475,49 +98475,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan your library"
+            "value": "examinar tu fototeca"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan your library"
+            "value": "analyser ta photothèque"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan your library"
+            "value": "अपनी लाइब्रेरी स्कैन करें"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan your library"
+            "value": "scansiona la tua libreria"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan your library"
+            "value": "သင့်ဓာတ်ပုံစု စကင်ဖတ်"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan your library"
+            "value": "మీ లైబ్రరీని స్కాన్ చేయండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan your library"
+            "value": "สแกนคลังรูปภาพของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan your library"
+            "value": "扫描你的图库"
           }
         }
       }
@@ -98527,7 +98527,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on photos"
+            "value": "Fotos einschalten"
           }
         },
         "en-US": {
@@ -98539,49 +98539,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on photos"
+            "value": "activar fotos"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on photos"
+            "value": "activer les photos"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on photos"
+            "value": "फ़ोटो चालू करें"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on photos"
+            "value": "attiva le foto"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on photos"
+            "value": "ဓာတ်ပုံများ ဖွင့်"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on photos"
+            "value": "ఫోటోలను ఆన్ చేయండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on photos"
+            "value": "เปิดรูปภาพ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "turn on photos"
+            "value": "打开照片"
           }
         }
       }
@@ -98591,7 +98591,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays when you pause or turn this off."
+            "value": "was schon in deinem Journal ist, bleibt, wenn du pausierst oder das ausschaltest."
           }
         },
         "en-US": {
@@ -98603,49 +98603,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays when you pause or turn this off."
+            "value": "lo que ya está en tu diario se queda cuando pausas o desactivas esto."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays when you pause or turn this off."
+            "value": "ce qui est déjà dans ton journal y reste quand tu mets cette source en pause ou que tu la désactives."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays when you pause or turn this off."
+            "value": "इसे रोकने या बंद करने पर आपके जर्नल में पहले से मौजूद डेटा वहीं रहता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays when you pause or turn this off."
+            "value": "ciò che è già nel tuo diario resta quando metti in pausa o disattivi."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays when you pause or turn this off."
+            "value": "ခဏရပ်လျှင် သို့မဟုတ် ယင်းကို ပိတ်လျှင် ဂျာနယ်ထဲ ရှိပြီးသားအရာများ ဆက်ရှိနေမည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays when you pause or turn this off."
+            "value": "మీరు పాజ్ చేసినా, లేదా దీన్ని ఆఫ్ చేసినా, మీ జర్నల్‌లో ఇప్పటికే ఉన్నది అలాగే ఉంటుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays when you pause or turn this off."
+            "value": "สิ่งที่อยู่ใน journal ของคุณแล้วจะยังอยู่เมื่อคุณพักหรือปิดตัวเลือกนี้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "what's already in your journal stays when you pause or turn this off."
+            "value": "暂停或关闭此项时，已经在你的 journal 里的内容会留着。"
           }
         }
       }
@@ -98655,7 +98655,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "a photo already in your journal stays there if you delete it from Photos."
+            "value": "ein Foto, das schon in deinem Journal ist, bleibt dort, wenn du es aus der Fotos-App löschst."
           }
         },
         "en-US": {
@@ -98667,49 +98667,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "a photo already in your journal stays there if you delete it from Photos."
+            "value": "una foto que ya está en tu diario se queda ahí si la eliminas de Fotos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "a photo already in your journal stays there if you delete it from Photos."
+            "value": "une photo déjà dans ton journal y reste si tu la supprimes de Photos."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "a photo already in your journal stays there if you delete it from Photos."
+            "value": "जो फ़ोटो पहले से आपके जर्नल में है, वह फ़ोटो ऐप से मिटाने पर भी वहीं बनी रहती है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "a photo already in your journal stays there if you delete it from Photos."
+            "value": "una foto già nel tuo diario resta lì se la elimini da Foto."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "a photo already in your journal stays there if you delete it from Photos."
+            "value": "ဂျာနယ်ထဲ ရှိပြီးသား ဓာတ်ပုံတစ်ပုံကို Photos မှ ဖျက်လျှင် ဂျာနယ်ထဲတွင် ဆက်ရှိနေမည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "a photo already in your journal stays there if you delete it from Photos."
+            "value": "మీరు Photos నుండి ఫోటోను తొలగించినా, ఇప్పటికే మీ జర్నల్‌లో ఉన్న ఆ ఫోటో అక్కడే ఉంటుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "a photo already in your journal stays there if you delete it from Photos."
+            "value": "รูปภาพที่อยู่ใน journal ของคุณแล้วจะยังอยู่หากคุณลบจากแอปรูปภาพ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "a photo already in your journal stays there if you delete it from Photos."
+            "value": "已经在你的 journal 里的照片，即使你从“照片”中删除，也会留在那里。"
           }
         }
       }
@@ -98719,7 +98719,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "scans your photo library details so you can open your journal and choose what comes in."
+            "value": "prüft die Details deiner Fotomediathek, damit du dein Journal öffnen und wählen kannst, was hereinkommt."
           }
         },
         "en-US": {
@@ -98731,49 +98731,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "scans your photo library details so you can open your journal and choose what comes in."
+            "value": "examina los detalles de tu fototeca para que puedas abrir tu diario y elegir qué entra."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "scans your photo library details so you can open your journal and choose what comes in."
+            "value": "l’app analyse les détails de ta photothèque pour que tu puisses ouvrir ton journal et choisir ce qui entre."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "scans your photo library details so you can open your journal and choose what comes in."
+            "value": "आपकी फ़ोटो लाइब्रेरी का विवरण स्कैन करता है ताकि आप अपना जर्नल खोलकर चुन सकें कि क्या आए।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "scans your photo library details so you can open your journal and choose what comes in."
+            "value": "scansiona i dettagli della tua libreria foto così puoi aprire il tuo diario e scegliere cosa importare."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "scans your photo library details so you can open your journal and choose what comes in."
+            "value": "သင့်ဂျာနယ်ကို ဖွင့်ပြီး ဝင်လာမည့်အရာ ရွေးနိုင်ရန် သင့်ဓာတ်ပုံစု အသေးစိတ်များကို စကင်ဖတ်သည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "scans your photo library details so you can open your journal and choose what comes in."
+            "value": "మీరు మీ జర్నల్ తెరిచి ఏవి రావాలో ఎంచుకోగలిగేలా మీ ఫోటో లైబ్రరీ వివరాలను స్కాన్ చేస్తుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "scans your photo library details so you can open your journal and choose what comes in."
+            "value": "สแกนรายละเอียดคลังรูปภาพของคุณเพื่อให้เปิด journal แล้วเลือกสิ่งที่จะนำเข้าได้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "scans your photo library details so you can open your journal and choose what comes in."
+            "value": "扫描你的照片图库详细信息，方便你打开 journal 选择要导入的内容。"
           }
         }
       }
@@ -98783,7 +98783,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "asks macos for access to your photos."
+            "value": "bittet macOS um Zugriff auf deine Fotos."
           }
         },
         "en-US": {
@@ -98795,49 +98795,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "asks macos for access to your photos."
+            "value": "le pide a macos acceso a tus fotos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "asks macos for access to your photos."
+            "value": "l’app demande à macos l’accès à tes photos."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "asks macos for access to your photos."
+            "value": "macOS से आपकी फ़ोटो तक पहुँच की अनुमति माँगता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "asks macos for access to your photos."
+            "value": "chiede a macos l'accesso alle tue foto."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "asks macos for access to your photos."
+            "value": "သင့်ဓာတ်ပုံများ ဝင်ရောက်အသုံးပြုခွင့်အတွက် macos ထံ တောင်းဆိုသည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "asks macos for access to your photos."
+            "value": "మీ ఫోటోలకు యాక్సెస్ కోసం macosను అడుగుతుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "asks macos for access to your photos."
+            "value": "ขอสิทธิ์เข้าถึงรูปภาพของคุณจาก macos"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "asks macos for access to your photos."
+            "value": "向 macos 请求你的照片访问权限。"
           }
         }
       }
@@ -98847,7 +98847,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos"
+            "value": "Fotos"
           }
         },
         "en-US": {
@@ -98859,7 +98859,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos"
+            "value": "fotos"
           }
         },
         "fr": {
@@ -98871,37 +98871,37 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos"
+            "value": "फ़ोटो"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos"
+            "value": "foto"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos"
+            "value": "ဓာတ်ပုံများ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos"
+            "value": "ఫోటోలు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos"
+            "value": "รูปภาพ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos"
+            "value": "照片"
           }
         }
       }
@@ -98911,7 +98911,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is already on for the solstone app."
+            "value": "Fotozugriff ist für die solstone-App bereits an."
           }
         },
         "en-US": {
@@ -98923,49 +98923,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is already on for the solstone app."
+            "value": "el acceso a fotos ya está activado para la app de solstone."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is already on for the solstone app."
+            "value": "l’accès aux photos est déjà activé pour l’app solstone."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is already on for the solstone app."
+            "value": "solstone ऐप के लिए फ़ोटो तक पहुँच पहले से चालू है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is already on for the solstone app."
+            "value": "l'accesso alle foto è già attivo per l'app di solstone."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is already on for the solstone app."
+            "value": "solstone အက်ပ်အတွက် ဓာတ်ပုံ ဝင်ရောက်အသုံးပြုခွင့် ဖွင့်ထားပြီးဖြစ်သည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is already on for the solstone app."
+            "value": "solstone యాప్‌కు ఫోటో యాక్సెస్ ఇప్పటికే ఆన్‌లో ఉంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is already on for the solstone app."
+            "value": "สิทธิ์เข้าถึงรูปภาพของแอป solstone เปิดอยู่แล้ว"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is already on for the solstone app."
+            "value": "solstone 应用的照片访问权限已开启。"
           }
         }
       }
@@ -98975,7 +98975,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't check for new photos. it will try again on the next check."
+            "value": "die solstone-App konnte nicht auf neue Fotos prüfen. sie versucht es bei der nächsten Prüfung erneut."
           }
         },
         "en-US": {
@@ -98987,49 +98987,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't check for new photos. it will try again on the next check."
+            "value": "la app de solstone no pudo revisar si hay fotos nuevas. volverá a intentarlo en la próxima revisión."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't check for new photos. it will try again on the next check."
+            "value": "l’app solstone n’a pas pu vérifier s’il y a de nouvelles photos. elle réessaiera lors de la prochaine vérification."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't check for new photos. it will try again on the next check."
+            "value": "solstone ऐप नई फ़ोटो की जाँच नहीं कर सका। अगली जाँच में यह फिर कोशिश करेगा।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't check for new photos. it will try again on the next check."
+            "value": "l'app di solstone non ha potuto controllare se ci sono nuove foto. riproverà al prossimo controllo."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't check for new photos. it will try again on the next check."
+            "value": "solstone အက်ပ်က ဓာတ်ပုံအသစ် ရှိမရှိ စစ်ဆေး၍ မရပါ။ နောက်တစ်ကြိမ် စစ်ဆေးချိန်တွင် ထပ်စမ်းမည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't check for new photos. it will try again on the next check."
+            "value": "solstone యాప్ కొత్త ఫోటోల కోసం సరిచూడలేకపోయింది. తర్వాతిసారి సరిచూసేటప్పుడు మళ్ళీ ప్రయత్నిస్తుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't check for new photos. it will try again on the next check."
+            "value": "แอป solstone ตรวจสอบรูปภาพใหม่ไม่ได้ แอปจะลองอีกครั้งในการตรวจสอบครั้งถัดไป"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't check for new photos. it will try again on the next check."
+            "value": "solstone 应用无法检查新照片。将在下次检查时重试。"
           }
         }
       }
@@ -99039,7 +99039,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos is off. what's already in your journal stays."
+            "value": "Fotos sind aus. was schon in deinem Journal ist, bleibt."
           }
         },
         "en-US": {
@@ -99051,49 +99051,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos is off. what's already in your journal stays."
+            "value": "fotos está desactivada. lo que ya está en tu diario se queda."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos is off. what's already in your journal stays."
+            "value": "la source photos est désactivée. ce qui est déjà dans ton journal y reste."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos is off. what's already in your journal stays."
+            "value": "फ़ोटो बंद है। आपके जर्नल में पहले से मौजूद डेटा वहीं रहता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos is off. what's already in your journal stays."
+            "value": "la fonte foto è disattiva. ciò che è già nel tuo diario resta."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos is off. what's already in your journal stays."
+            "value": "ဓာတ်ပုံများ ပိတ်ထားသည်။ ဂျာနယ်ထဲ ရှိပြီးသားအရာများ ဆက်ရှိနေမည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos is off. what's already in your journal stays."
+            "value": "ఫోటోలు ఆఫ్‌లో ఉన్నాయి. ఇప్పటికే మీ జర్నల్‌లో ఉన్నది అలాగే ఉంటుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos is off. what's already in your journal stays."
+            "value": "รูปภาพปิดอยู่ สิ่งที่อยู่ใน journal ของคุณแล้วจะยังอยู่"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos is off. what's already in your journal stays."
+            "value": "照片已关闭。已经在你的 journal 里的内容会留着。"
           }
         }
       }
@@ -99103,7 +99103,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ photos checked"
+            "value": "⁨%1$@⁩ von ⁨%2$@⁩ Fotos geprüft"
           }
         },
         "en-US": {
@@ -99115,49 +99115,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ photos checked"
+            "value": "⁨%1$@⁩ de ⁨%2$@⁩ fotos revisadas"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ photos checked"
+            "value": "photos vérifiées : ⁨%1$@⁩ sur ⁨%2$@⁩"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ photos checked"
+            "value": "⁨%2$@⁩ में से ⁨%1$@⁩ फ़ोटो की जाँच पूरी"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ photos checked"
+            "value": "⁨%1$@⁩ foto controllate su ⁨%2$@⁩"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ photos checked"
+            "value": "ဓာတ်ပုံ ⁨%2$@⁩ ပုံအနက် ⁨%1$@⁩ ပုံ စစ်ပြီး"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ photos checked"
+            "value": "మొత్తం ⁨%2$@⁩ ఫోటోలలో ⁨%1$@⁩ సరిచూసింది"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ photos checked"
+            "value": "ตรวจสอบแล้ว ⁨%1$@⁩ จาก ⁨%2$@⁩ รูป"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ photos checked"
+            "value": "已检查 ⁨%1$@⁩ / ⁨%2$@⁩ 张照片"
           }
         }
       }
@@ -99167,7 +99167,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan finished. no photos come in until you choose how far back in your journal."
+            "value": "Prüfung abgeschlossen. es kommen keine Fotos herein, bis du in deinem Journal wählst, wie weit zurück."
           }
         },
         "en-US": {
@@ -99179,49 +99179,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan finished. no photos come in until you choose how far back in your journal."
+            "value": "revisión completa. no entra ninguna foto hasta que elijas en tu diario hasta qué fecha incluir."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan finished. no photos come in until you choose how far back in your journal."
+            "value": "analyse terminée. aucune photo n’arrive avant que tu choisisses dans ton journal jusqu’où remonter."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan finished. no photos come in until you choose how far back in your journal."
+            "value": "स्कैन पूरा हुआ। जब तक आप अपने जर्नल में यह न चुनें कि कितनी पुरानी फ़ोटो लानी हैं, कोई फ़ोटो नहीं आती।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan finished. no photos come in until you choose how far back in your journal."
+            "value": "scansione terminata. non arriva nessuna foto finché non scegli nel tuo diario fino a quando risalire."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan finished. no photos come in until you choose how far back in your journal."
+            "value": "စကင်ဖတ်ပြီး။ သင့်ဂျာနယ်တွင် မည်မျှနောက်ပြန်ယူမည်ကို မရွေးမချင်း ဓာတ်ပုံ မဝင်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan finished. no photos come in until you choose how far back in your journal."
+            "value": "స్కాన్ పూర్తయింది. మీరు మీ జర్నల్‌లో ఎంత వెనుకకు వెళ్ళాలో ఎంచుకునే వరకు ఫోటోలేవీ రావు."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan finished. no photos come in until you choose how far back in your journal."
+            "value": "สแกนเสร็จแล้ว จะไม่มีรูปภาพเข้ามาจนกว่าคุณจะเลือกช่วงย้อนหลังใน journal ของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "scan finished. no photos come in until you choose how far back in your journal."
+            "value": "扫描完成。在你到 journal 里选择追溯范围之前，不会有照片进来。"
           }
         }
       }
@@ -99231,7 +99231,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning ⁨%1$@⁩ of ⁨%2$@⁩ items… details only, no photos brought in yet."
+            "value": "Prüfung läuft: ⁨%1$@⁩ von ⁨%2$@⁩ Elementen… nur Details, noch keine Fotos übernommen."
           }
         },
         "en-US": {
@@ -99243,49 +99243,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning ⁨%1$@⁩ of ⁨%2$@⁩ items… details only, no photos brought in yet."
+            "value": "examinando ⁨%1$@⁩ de ⁨%2$@⁩ elementos… solo detalles, todavía no se trajo ninguna foto."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning ⁨%1$@⁩ of ⁨%2$@⁩ items… details only, no photos brought in yet."
+            "value": "analyse en cours (⁨%1$@⁩ sur ⁨%2$@⁩ éléments)… détails seulement, aucune photo reçue pour l’instant."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning ⁨%1$@⁩ of ⁨%2$@⁩ items… details only, no photos brought in yet."
+            "value": "⁨%2$@⁩ में से ⁨%1$@⁩ आइटम स्कैन हो रहे हैं… सिर्फ़ विवरण, अभी तक कोई फ़ोटो नहीं लाई गई है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning ⁨%1$@⁩ of ⁨%2$@⁩ items… details only, no photos brought in yet."
+            "value": "scansione di ⁨%1$@⁩ elementi su ⁨%2$@⁩ in corso… solo dettagli, nessuna foto ancora importata."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning ⁨%1$@⁩ of ⁨%2$@⁩ items… details only, no photos brought in yet."
+            "value": "အရာ ⁨%2$@⁩ ခုအနက် ⁨%1$@⁩ ခု စကင်ဖတ်နေသည်… အသေးစိတ်အချက်အလက်သာ ဖြစ်ပြီး ဓာတ်ပုံ မထည့်သွင်းရသေးပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning ⁨%1$@⁩ of ⁨%2$@⁩ items… details only, no photos brought in yet."
+            "value": "మొత్తం ⁨%2$@⁩ అంశాలలో ⁨%1$@⁩ స్కాన్ చేస్తోంది… వివరాలు మాత్రమే, ఇంకా ఫోటోలేవీ తీసుకురాలేదు."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning ⁨%1$@⁩ of ⁨%2$@⁩ items… details only, no photos brought in yet."
+            "value": "กำลังสแกน ⁨%1$@⁩ จาก ⁨%2$@⁩ รายการ… เฉพาะรายละเอียด ยังไม่ได้นำเข้ารูปภาพ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning ⁨%1$@⁩ of ⁨%2$@⁩ items… details only, no photos brought in yet."
+            "value": "正在扫描 ⁨%1$@⁩ / ⁨%2$@⁩ 项…仅扫描详细信息，尚未导入任何照片。"
           }
         }
       }
@@ -99295,7 +99295,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning your library… details only, no photos brought in yet."
+            "value": "deine Fotomediathek wird geprüft… nur Details, noch keine Fotos übernommen."
           }
         },
         "en-US": {
@@ -99307,49 +99307,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning your library… details only, no photos brought in yet."
+            "value": "examinando tu fototeca… solo detalles, todavía no se trajo ninguna foto."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning your library… details only, no photos brought in yet."
+            "value": "analyse de ta photothèque en cours… détails seulement, aucune photo reçue pour l’instant."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning your library… details only, no photos brought in yet."
+            "value": "आपकी लाइब्रेरी स्कैन हो रही है… सिर्फ़ विवरण, अभी तक कोई फ़ोटो नहीं लाई गई है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning your library… details only, no photos brought in yet."
+            "value": "scansione della tua libreria in corso… solo dettagli, nessuna foto ancora importata."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning your library… details only, no photos brought in yet."
+            "value": "သင့်ဓာတ်ပုံစု စကင်ဖတ်နေသည်… အသေးစိတ်အချက်အလက်သာ ဖြစ်ပြီး ဓာတ်ပုံ မထည့်သွင်းရသေးပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning your library… details only, no photos brought in yet."
+            "value": "మీ లైబ్రరీని స్కాన్ చేస్తోంది… వివరాలు మాత్రమే, ఇంకా ఫోటోలేవీ తీసుకురాలేదు."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning your library… details only, no photos brought in yet."
+            "value": "กำลังสแกนคลังรูปภาพของคุณ… เฉพาะรายละเอียด ยังไม่ได้นำเข้ารูปภาพ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning your library… details only, no photos brought in yet."
+            "value": "正在扫描你的图库…仅扫描详细信息，尚未导入任何照片。"
           }
         }
       }
@@ -99359,7 +99359,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "up to date. see left-out counts, pause, or turn off in your journal."
+            "value": "auf dem neuesten Stand. in deinem Journal kannst du die Anzahl ausgelassener Fotos ansehen, pausieren oder ausschalten."
           }
         },
         "en-US": {
@@ -99371,49 +99371,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "up to date. see left-out counts, pause, or turn off in your journal."
+            "value": "al día. consulta los recuentos de fotos que quedaron fuera, pausa o desactiva esta fuente en tu diario."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "up to date. see left-out counts, pause, or turn off in your journal."
+            "value": "à jour. tu peux voir les nombres d’éléments exclus, mettre en pause ou désactiver cette source dans ton journal."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "up to date. see left-out counts, pause, or turn off in your journal."
+            "value": "सिंक पूरा है। अपने जर्नल में शामिल न किए गए आइटम की संख्या देखें, इसे रोकें या बंद करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "up to date. see left-out counts, pause, or turn off in your journal."
+            "value": "tutto aggiornato. vedi i conteggi delle esclusioni, metti in pausa o disattiva nel tuo diario."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "up to date. see left-out counts, pause, or turn off in your journal."
+            "value": "နောက်ဆုံးအခြေအနေအထိ ပြီးပြီ။ သင့်ဂျာနယ်တွင် ချန်ထားသည့် အရေအတွက် ကြည့်ပါ၊ ခဏရပ်ပါ သို့မဟုတ် ပိတ်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "up to date. see left-out counts, pause, or turn off in your journal."
+            "value": "తాజాగా ఉంది. మీ జర్నల్‌లో మినహాయించిన వాటి సంఖ్యలు చూడవచ్చు, పాజ్ చేయవచ్చు లేదా ఆఫ్ చేయవచ్చు."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "up to date. see left-out counts, pause, or turn off in your journal."
+            "value": "เป็นปัจจุบันแล้ว ดูจำนวนที่เว้นไว้ พัก หรือปิดได้ใน journal ของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "up to date. see left-out counts, pause, or turn off in your journal."
+            "value": "已是最新。可在你的 journal 里查看排除数量、暂停或关闭。"
           }
         }
       }
@@ -99423,7 +99423,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "up to date. widen range, see left-out counts, pause, or turn off in your journal."
+            "value": "auf dem neuesten Stand. in deinem Journal kannst du den Zeitraum erweitern, die Anzahl ausgelassener Fotos ansehen, pausieren oder ausschalten."
           }
         },
         "en-US": {
@@ -99435,49 +99435,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "up to date. widen range, see left-out counts, pause, or turn off in your journal."
+            "value": "al día. amplía el período, consulta los recuentos de fotos que quedaron fuera, pausa o desactiva esta fuente en tu diario."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "up to date. widen range, see left-out counts, pause, or turn off in your journal."
+            "value": "à jour. tu peux élargir la période, voir les nombres d’éléments exclus, mettre en pause ou désactiver cette source dans ton journal."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "up to date. widen range, see left-out counts, pause, or turn off in your journal."
+            "value": "सिंक पूरा है। अपने जर्नल में अवधि बढ़ाएँ, शामिल न किए गए आइटम की संख्या देखें, इसे रोकें या बंद करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "up to date. widen range, see left-out counts, pause, or turn off in your journal."
+            "value": "tutto aggiornato. amplia l'intervallo, vedi i conteggi delle esclusioni, metti in pausa o disattiva nel tuo diario."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "up to date. widen range, see left-out counts, pause, or turn off in your journal."
+            "value": "နောက်ဆုံးအခြေအနေအထိ ပြီးပြီ။ သင့်ဂျာနယ်တွင် ရက်အပိုင်းအခြား ချဲ့ပါ၊ ချန်ထားသည့် အရေအတွက် ကြည့်ပါ၊ ခဏရပ်ပါ သို့မဟုတ် ပိတ်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "up to date. widen range, see left-out counts, pause, or turn off in your journal."
+            "value": "తాజాగా ఉంది. మీ జర్నల్‌లో కాలపరిధిని పెంచవచ్చు, మినహాయించిన వాటి సంఖ్యలు చూడవచ్చు, పాజ్ చేయవచ్చు లేదా ఆఫ్ చేయవచ్చు."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "up to date. widen range, see left-out counts, pause, or turn off in your journal."
+            "value": "เป็นปัจจุบันแล้ว ขยายช่วง ดูจำนวนที่เว้นไว้ พัก หรือปิดได้ใน journal ของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "up to date. widen range, see left-out counts, pause, or turn off in your journal."
+            "value": "已是最新。可在你的 journal 里扩大范围、查看排除数量、暂停或关闭。"
           }
         }
       }
@@ -99487,7 +99487,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "if you keep more than one photo library, only your System Photo Library comes in."
+            "value": "wenn du mehr als eine Fotomediathek hast, wird nur deine Systemfotomediathek übernommen."
           }
         },
         "en-US": {
@@ -99499,49 +99499,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "if you keep more than one photo library, only your System Photo Library comes in."
+            "value": "si tienes más de una fototeca, solo entra tu Fototeca del sistema."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "if you keep more than one photo library, only your System Photo Library comes in."
+            "value": "si tu as plusieurs photothèques, seule ta Photothèque système est prise en compte."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "if you keep more than one photo library, only your System Photo Library comes in."
+            "value": "अगर आपके पास एक से ज़्यादा फ़ोटो लाइब्रेरी हैं, तो सिर्फ़ आपकी सिस्टम फ़ोटो लाइब्रेरी ही आती है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "if you keep more than one photo library, only your System Photo Library comes in."
+            "value": "se hai più di una libreria foto, arriva solo la tua Libreria foto di sistema."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "if you keep more than one photo library, only your System Photo Library comes in."
+            "value": "ဓာတ်ပုံစု တစ်ခုထက်ပို၍ သိမ်းထားပါက သင့် System Photo Library တစ်ခုတည်းသာ ဝင်လာသည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "if you keep more than one photo library, only your System Photo Library comes in."
+            "value": "మీరు ఒకటి కంటే ఎక్కువ ఫోటో లైబ్రరీలను ఉంచుకుంటే, మీ System Photo Library మాత్రమే వస్తుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "if you keep more than one photo library, only your System Photo Library comes in."
+            "value": "หากคุณมีคลังรูปภาพมากกว่าหนึ่งคลัง จะมีเฉพาะคลังรูปภาพระบบของคุณที่เข้ามา"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "if you keep more than one photo library, only your System Photo Library comes in."
+            "value": "如果你有多个照片图库，只有你的系统照片图库中的照片会进来。"
           }
         }
       }
@@ -99551,7 +99551,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed."
+            "value": "solange das an ist, liest die solstone-App die Details der Fotos in deiner Fotomediathek, damit dein Journal auswählen kann, welche Fotos zu deinen Tagen gehören. danach nimmt sie nur von diesen Fotos kleine Kopien entgegen und fügt sie deinem Journal hinzu. Originale bleiben in deiner Fotomediathek, ausgeblendete Fotos werden nie gelesen und in deiner Fotomediathek wird nichts geändert."
           }
         },
         "en-US": {
@@ -99563,49 +99563,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed."
+            "value": "mientras esto está activado, la app de solstone lee los detalles de las fotos de tu fototeca para que tu diario pueda elegir qué fotos corresponden a tus días. luego la app recibe copias pequeñas solo de esas fotos y las agrega a tu diario. los originales se quedan en tu fototeca, las fotos ocultas nunca se leen y nada cambia en tu fototeca."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed."
+            "value": "tant que cette source est activée, l’app solstone lit les détails des photos de ta photothèque pour que ton journal puisse choisir quelles photos appartiennent à tes journées. elle reçoit ensuite de petites copies de celles-ci uniquement et les ajoute à ton journal. les originaux restent dans ta photothèque, les photos masquées ne sont jamais lues et rien n’est modifié dans ta photothèque."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed."
+            "value": "इसके चालू रहने पर, solstone ऐप आपकी लाइब्रेरी की फ़ोटो का विवरण पढ़ता है ताकि आपका जर्नल चुन सके कि कौन-सी फ़ोटो आपके दिनों से जुड़ी हैं। इसके बाद यह सिर्फ़ उन्हीं की छोटी कॉपियाँ लेता है और उन्हें आपके जर्नल में जोड़ता है। मूल फ़ोटो आपकी लाइब्रेरी में रहती हैं, छिपी फ़ोटो कभी नहीं पढ़ी जातीं, और आपकी लाइब्रेरी में कुछ नहीं बदलता।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed."
+            "value": "mentre questa fonte è attiva, l'app di solstone legge i dettagli delle foto nella tua libreria così il tuo diario può scegliere quali foto appartengono ai tuoi giorni. poi prende piccole copie solo di quelle e le aggiunge al tuo diario. gli originali restano nella tua libreria, le foto nascoste non vengono mai lette e niente nella tua libreria viene modificato."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed."
+            "value": "ယင်းကို ဖွင့်ထားစဉ် သင့်ရက်များနှင့် သက်ဆိုင်သည့် ဓာတ်ပုံများကို သင့်ဂျာနယ် ရွေးချယ်နိုင်ရန် solstone အက်ပ်က သင့်ဓာတ်ပုံစုထဲရှိ ဓာတ်ပုံများ၏ အသေးစိတ်အချက်အလက်များကို ဖတ်ရှုသည်။ ထို့နောက် ထိုပုံများ၏ မိတ္တူအသေးများကိုသာ လက်ခံပြီး သင့်ဂျာနယ်ထဲသို့ ထည့်သွင်းသည်။ မူရင်းများသည် သင့်ဓာတ်ပုံစုထဲတွင် ဆက်ရှိပြီး ဖျောက်ထားသည့် ဓာတ်ပုံများကို မည်သည့်အခါမျှ မဖတ်ဘဲ သင့်ဓာတ်ပုံစုထဲတွင် မည်သည့်အရာမျှ မပြောင်းလဲပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed."
+            "value": "ఇది ఆన్‌లో ఉన్నప్పుడు, ఏ ఫోటోలు మీ రోజులకు చెందినవో మీ జర్నల్ ఎంచుకోగలిగేలా solstone యాప్ మీ లైబ్రరీలోని ఫోటోల వివరాలను చదువుతుంది. ఆ తర్వాత యాప్ మీ జర్నల్ ఎంచుకున్న ఫోటోల చిన్న కాపీలను మాత్రమే స్వీకరించి మీ జర్నల్‌కు చేరుస్తుంది. అసలు ప్రతులు మీ లైబ్రరీలోనే ఉంటాయి, దాచిన ఫోటోలను యాప్ ఎప్పుడూ చదవదు, మీ లైబ్రరీలో ఏదీ మారదు."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed."
+            "value": "เมื่อเปิดไว้ แอป solstone จะอ่านรายละเอียดรูปภาพในคลังรูปภาพของคุณ เพื่อให้ journal เลือกรูปภาพที่เป็นของแต่ละวัน จากนั้นแอปจะรับสำเนาขนาดเล็กเฉพาะของรูปเหล่านั้นและเพิ่มลงใน journal ของคุณ ต้นฉบับจะยังอยู่ในคลังรูปภาพ แอปจะไม่อ่านรูปภาพที่ซ่อนเลย และไม่มีอะไรในคลังรูปภาพเปลี่ยนแปลง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed."
+            "value": "此项开启时，solstone 应用会读取你照片图库里的照片详细信息，让你的 journal 选择哪些照片属于你的每一天，随后只收下这些照片的小尺寸副本，并添加到你的 journal。原始文件留在你的图库中，已隐藏的照片绝不会被读取，图库中也不会有任何改变。"
           }
         }
       }
@@ -99615,7 +99615,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update."
+            "value": "dein Journal konnte nicht feststellen, welche Fotos du aufgenommen hast, daher wurde der Fotoabgleich beendet, damit keine Fotos übergangen werden. suche nach einer Aktualisierung für solstone."
           }
         },
         "en-US": {
@@ -99627,49 +99627,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update."
+            "value": "tu diario no pudo confirmar qué fotos tomaste, así que se detuvo la sincronización de fotos para evitar que falten tus fotos. busca una actualización de solstone."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update."
+            "value": "ton journal n’a pas pu confirmer quelles photos tu as prises. la synchronisation des photos s’est arrêtée pour éviter d’en manquer. vérifie si une mise à jour de solstone est disponible."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update."
+            "value": "आपका जर्नल पुष्टि नहीं कर सका कि कौन-सी फ़ोटो आपने ली थीं, इसलिए आपकी फ़ोटो छूटने से बचाने के लिए फ़ोटो सिंक रुक गया। solstone के अपडेट की जाँच करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update."
+            "value": "il tuo diario non ha potuto confermare quali foto hai scattato, quindi la sincronizzazione delle foto si è fermata per non saltare nessuna tua foto. cerca un aggiornamento di solstone."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update."
+            "value": "သင့်ဂျာနယ်က မည်သည့်ပုံများကို ကိုယ်တိုင် ရိုက်ခဲ့ကြောင်း အတည်ပြုမရပါ။ ဓာတ်ပုံများ လွတ်မသွားစေရန် ထပ်တူညှိမှု ရပ်သွားသည်။ solstone အပ်ဒိတ် ရှိမရှိ စစ်ဆေးပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update."
+            "value": "మీరు తీసిన ఫోటోలు ఏవో మీ జర్నల్ నిర్ధారించలేకపోయింది. మీ ఫోటోలు తప్పిపోకుండా ఫోటో సింక్ ఆగింది. solstone అప్‌డేట్ ఉందో సరిచూడండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update."
+            "value": "journal ของคุณยืนยันไม่ได้ว่าคุณถ่ายรูปใด จึงหยุดซิงก์เพื่อไม่ให้พลาดรูปของคุณ ตรวจสอบการอัปเดต solstone"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update."
+            "value": "你的 journal 无法确认哪些照片是你拍摄的，因此照片同步已停止，以免遗漏你的照片。检查是否有 solstone 更新。"
           }
         }
       }
@@ -99679,7 +99679,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays."
+            "value": "die solstone-App konnte nicht auf neue Fotos prüfen. sie versucht es bei der nächsten Prüfung erneut. was schon in deinem Journal ist, bleibt."
           }
         },
         "en-US": {
@@ -99691,49 +99691,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays."
+            "value": "la app de solstone no pudo revisar si hay fotos nuevas. volverá a intentarlo en la próxima revisión. lo que ya está en tu diario se queda."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays."
+            "value": "l’app solstone n’a pas pu vérifier s’il y a de nouvelles photos. elle réessaiera lors de la prochaine vérification. ce qui est déjà dans ton journal y reste."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays."
+            "value": "solstone ऐप नई फ़ोटो की जाँच नहीं कर सका। अगली जाँच में यह फिर कोशिश करेगा। आपके जर्नल में पहले से मौजूद डेटा वहीं रहता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays."
+            "value": "l'app di solstone non ha potuto controllare se ci sono nuove foto. riproverà al prossimo controllo. ciò che è già nel tuo diario resta."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays."
+            "value": "solstone အက်ပ်က ဓာတ်ပုံအသစ် ရှိမရှိ စစ်ဆေး၍ မရပါ။ နောက်တစ်ကြိမ် စစ်ဆေးချိန်တွင် ထပ်စမ်းမည်။ ဂျာနယ်ထဲ ရှိပြီးသားအရာများ ဆက်ရှိနေမည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays."
+            "value": "solstone యాప్ కొత్త ఫోటోల కోసం సరిచూడలేకపోయింది. తర్వాతిసారి సరిచూసేటప్పుడు మళ్ళీ ప్రయత్నిస్తుంది. ఇప్పటికే మీ జర్నల్‌లో ఉన్నది అలాగే ఉంటుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays."
+            "value": "แอป solstone ตรวจสอบรูปภาพใหม่ไม่ได้ แอปจะลองอีกครั้งในการตรวจสอบครั้งถัดไป สิ่งที่อยู่ใน journal ของคุณแล้วจะยังอยู่"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays."
+            "value": "solstone 应用无法检查新照片。将在下次检查时重试。已经在你的 journal 里的内容会留着。"
           }
         }
       }
@@ -99743,7 +99743,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app can't read your photos. switch on solstone in System Settings to turn this on."
+            "value": "die solstone-App kann deine Fotos nicht lesen. schalte solstone in den Systemeinstellungen ein, um das einzuschalten."
           }
         },
         "en-US": {
@@ -99755,49 +99755,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app can't read your photos. switch on solstone in System Settings to turn this on."
+            "value": "la app de solstone no puede leer tus fotos. activa solstone en Configuración del Sistema para activar esta fuente."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app can't read your photos. switch on solstone in System Settings to turn this on."
+            "value": "l’app solstone ne peut pas lire tes photos. active solstone dans Réglages Système pour activer cette source."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app can't read your photos. switch on solstone in System Settings to turn this on."
+            "value": "solstone ऐप आपकी फ़ोटो नहीं पढ़ सकता। इसे चालू करने के लिए सिस्टम सेटिंग्ज़ में solstone चालू करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app can't read your photos. switch on solstone in System Settings to turn this on."
+            "value": "l'app di solstone non può leggere le tue foto. attiva solstone in Impostazioni di Sistema per attivare questa fonte."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app can't read your photos. switch on solstone in System Settings to turn this on."
+            "value": "solstone အက်ပ်က သင့်ဓာတ်ပုံများကို ဖတ်မရပါ။ ယင်းကို ဖွင့်ရန် System Settings တွင် solstone ကို ဖွင့်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app can't read your photos. switch on solstone in System Settings to turn this on."
+            "value": "solstone యాప్ మీ ఫోటోలను చదవలేకపోతోంది. దీన్ని ఆన్ చేయడానికి System Settingsలో solstone యాప్‌ను ఆన్ చేయండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app can't read your photos. switch on solstone in System Settings to turn this on."
+            "value": "แอป solstone อ่านรูปภาพของคุณไม่ได้ เปิดสวิตช์ solstone ใน \"การตั้งค่าระบบ\" เพื่อเปิดใช้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app can't read your photos. switch on solstone in System Settings to turn this on."
+            "value": "solstone 应用无法读取你的照片。在“系统设置”中打开 solstone 即可开启此项。"
           }
         }
       }
@@ -99807,7 +99807,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "your photo library is on a drive that isn't connected. photos come in from this mac again once it's back."
+            "value": "deine Fotomediathek liegt auf einem Laufwerk, das nicht verbunden ist. sobald es wieder verbunden ist, kommen wieder Fotos von diesem Mac herein."
           }
         },
         "en-US": {
@@ -99819,49 +99819,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "your photo library is on a drive that isn't connected. photos come in from this mac again once it's back."
+            "value": "tu fototeca está en una unidad que no está conectada. las fotos volverán a entrar desde esta mac cuando la unidad vuelva a conectarse."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "your photo library is on a drive that isn't connected. photos come in from this mac again once it's back."
+            "value": "ta photothèque se trouve sur un disque qui n’est pas connecté. les photos arriveront de nouveau depuis ce mac dès son retour."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "your photo library is on a drive that isn't connected. photos come in from this mac again once it's back."
+            "value": "आपकी फ़ोटो लाइब्रेरी जिस ड्राइव पर है, वह कनेक्ट नहीं है। ड्राइव वापस जुड़ते ही इस Mac से फ़ोटो फिर आने लगेंगी।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "your photo library is on a drive that isn't connected. photos come in from this mac again once it's back."
+            "value": "la tua libreria foto si trova su un'unità non connessa. le foto torneranno ad arrivare da questo mac quando sarà di nuovo connessa."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "your photo library is on a drive that isn't connected. photos come in from this mac again once it's back."
+            "value": "သင့်ဓာတ်ပုံစုသည် မချိတ်ဆက်ထားသည့် ဒရိုက်ဗ်တစ်ခုတွင် ရှိသည်။ ၎င်း ပြန်ချိတ်ဆက်သည်နှင့် ဤ mac မှ ဓာတ်ပုံများ ပြန်ဝင်လာမည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "your photo library is on a drive that isn't connected. photos come in from this mac again once it's back."
+            "value": "మీ ఫోటో లైబ్రరీ కనెక్ట్ కాని డ్రైవ్‌లో ఉంది. ఆ డ్రైవ్ మళ్ళీ కనెక్ట్ అయ్యాక ఈ mac నుండి ఫోటోలు తిరిగి వస్తాయి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "your photo library is on a drive that isn't connected. photos come in from this mac again once it's back."
+            "value": "คลังรูปภาพของคุณอยู่ในไดรฟ์ที่ไม่ได้เชื่อมต่อ รูปภาพจะเข้ามาจาก mac เครื่องนี้อีกครั้งเมื่อไดรฟ์กลับมาเชื่อมต่อ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "your photo library is on a drive that isn't connected. photos come in from this mac again once it's back."
+            "value": "你的照片图库位于未连接的磁盘上。磁盘恢复连接后，照片会重新从这台 mac 进来。"
           }
         }
       }
@@ -99871,7 +99871,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for a journal update."
+            "value": "wartet auf eine Aktualisierung des Journals."
           }
         },
         "en-US": {
@@ -99883,49 +99883,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for a journal update."
+            "value": "en espera de una actualización del diario."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for a journal update."
+            "value": "en attente d’une mise à jour du journal."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for a journal update."
+            "value": "जर्नल के अपडेट की प्रतीक्षा है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for a journal update."
+            "value": "in attesa di un aggiornamento del diario."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for a journal update."
+            "value": "ဂျာနယ် အပ်ဒိတ်ကို စောင့်နေသည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for a journal update."
+            "value": "జర్నల్ అప్‌డేట్ కోసం వేచి ఉంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for a journal update."
+            "value": "กำลังรอการอัปเดต journal"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for a journal update."
+            "value": "正在等待 journal 更新。"
           }
         }
       }
@@ -99935,7 +99935,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays."
+            "value": "Fotozugriff ist in den Systemeinstellungen aus, daher kommt von diesem Mac nichts Neues herein. was schon in deinem Journal ist, bleibt."
           }
         },
         "en-US": {
@@ -99947,49 +99947,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays."
+            "value": "el acceso a fotos está desactivado en Configuración del Sistema, así que no entra nada nuevo desde esta mac. lo que ya está en tu diario se queda."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays."
+            "value": "l’accès aux photos est désactivé dans Réglages Système, rien de nouveau n’arrive donc de ce mac. ce qui est déjà dans ton journal y reste."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays."
+            "value": "सिस्टम सेटिंग्ज़ में फ़ोटो तक पहुँच बंद है, इसलिए इस Mac से नया कुछ नहीं आता। आपके जर्नल में पहले से मौजूद डेटा वहीं रहता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays."
+            "value": "l'accesso alle foto è disattivo in Impostazioni di Sistema, quindi non arriva niente di nuovo da questo mac. ciò che è già nel tuo diario resta."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays."
+            "value": "System Settings တွင် ဓာတ်ပုံ ဝင်ရောက်အသုံးပြုခွင့် ပိတ်ထားသဖြင့် ဤ mac မှ အသစ် မဝင်ပါ။ ဂျာနယ်ထဲ ရှိပြီးသားအရာများ ဆက်ရှိနေမည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays."
+            "value": "System Settingsలో ఫోటో యాక్సెస్ ఆఫ్‌లో ఉంది, దాంతో ఈ mac నుండి కొత్తవేవీ రావు. ఇప్పటికే మీ జర్నల్‌లో ఉన్నది అలాగే ఉంటుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays."
+            "value": "สิทธิ์เข้าถึงรูปภาพปิดอยู่ใน \"การตั้งค่าระบบ\" จึงไม่มีรายการใหม่เข้ามาจาก mac เครื่องนี้ สิ่งที่อยู่ใน journal ของคุณแล้วจะยังอยู่"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays."
+            "value": "“系统设置”中的照片访问权限已关闭，因此不会有新内容从这台 mac 进来。已经在你的 journal 里的内容会留着。"
           }
         }
       }
@@ -99999,7 +99999,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos are turned off for the solstone app by a restriction on this mac."
+            "value": "Fotos sind für die solstone-App durch eine Einschränkung auf diesem Mac ausgeschaltet."
           }
         },
         "en-US": {
@@ -100011,49 +100011,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos are turned off for the solstone app by a restriction on this mac."
+            "value": "las fotos están desactivadas para la app de solstone por una restricción en esta mac."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos are turned off for the solstone app by a restriction on this mac."
+            "value": "les photos sont désactivées pour l’app solstone par une restriction sur ce mac."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos are turned off for the solstone app by a restriction on this mac."
+            "value": "इस Mac पर लगी पाबंदी के कारण solstone ऐप के लिए फ़ोटो बंद हैं।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos are turned off for the solstone app by a restriction on this mac."
+            "value": "le foto sono disattivate per l'app di solstone da una restrizione su questo mac."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos are turned off for the solstone app by a restriction on this mac."
+            "value": "ဤ mac ပေါ်ရှိ ကန့်သတ်ချက်ကြောင့် solstone အက်ပ်အတွက် ဓာတ်ပုံများ ပိတ်ထားသည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos are turned off for the solstone app by a restriction on this mac."
+            "value": "ఈ macలోని పరిమితి వల్ల solstone యాప్‌కు ఫోటోలు ఆఫ్‌లో ఉన్నాయి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos are turned off for the solstone app by a restriction on this mac."
+            "value": "รูปภาพปิดอยู่สำหรับแอป solstone เนื่องจากข้อจำกัดบน mac เครื่องนี้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "photos are turned off for the solstone app by a restriction on this mac."
+            "value": "由于这台 mac 上的限制，solstone 应用的照片功能已关闭。"
           }
         }
       }
@@ -100063,7 +100063,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't finish scanning your library. it will try again on the next check."
+            "value": "die solstone-App konnte deine Fotomediathek nicht vollständig prüfen. sie versucht es bei der nächsten Prüfung erneut."
           }
         },
         "en-US": {
@@ -100075,49 +100075,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't finish scanning your library. it will try again on the next check."
+            "value": "la app de solstone no pudo terminar de examinar tu fototeca. volverá a intentarlo en la próxima revisión."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't finish scanning your library. it will try again on the next check."
+            "value": "l’app solstone n’a pas pu terminer l’analyse de ta photothèque. elle réessaiera lors de la prochaine vérification."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't finish scanning your library. it will try again on the next check."
+            "value": "solstone ऐप आपकी लाइब्रेरी का स्कैन पूरा नहीं कर सका। अगली जाँच में यह फिर कोशिश करेगा।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't finish scanning your library. it will try again on the next check."
+            "value": "l'app di solstone non ha potuto completare la scansione della tua libreria. riproverà al prossimo controllo."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't finish scanning your library. it will try again on the next check."
+            "value": "solstone အက်ပ်က သင့်ဓာတ်ပုံစု စကင်ဖတ်မှု အပြီးမသတ်နိုင်ပါ။ နောက်တစ်ကြိမ် စစ်ဆေးချိန်တွင် ထပ်စမ်းမည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't finish scanning your library. it will try again on the next check."
+            "value": "solstone యాప్ మీ లైబ్రరీ స్కాన్ పూర్తి చేయలేకపోయింది. తర్వాతిసారి సరిచూసేటప్పుడు మళ్ళీ ప్రయత్నిస్తుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't finish scanning your library. it will try again on the next check."
+            "value": "แอป solstone สแกนคลังรูปภาพของคุณไม่เสร็จ แอปจะลองอีกครั้งในการตรวจสอบครั้งถัดไป"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't finish scanning your library. it will try again on the next check."
+            "value": "solstone 应用未能完成你的图库扫描。将在下次检查时重试。"
           }
         }
       }
@@ -100127,7 +100127,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos."
+            "value": "die solstone-App kann deine Fotomediathek nicht öffnen, daher kommt von diesem Mac nichts Neues herein. es geht weiter, sobald sich deine Systemfotomediathek in der Fotos-App öffnet."
           }
         },
         "en-US": {
@@ -100139,49 +100139,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos."
+            "value": "la app de solstone no puede abrir tu fototeca, así que no entra nada nuevo desde esta mac. la sincronización se reanudará cuando tu Fototeca del sistema se abra en Fotos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos."
+            "value": "l’app solstone ne peut pas ouvrir ta photothèque, rien de nouveau n’arrive donc de ce mac. la réception reprendra dès que ta Photothèque système s’ouvrira dans Photos."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos."
+            "value": "solstone ऐप आपकी फ़ोटो लाइब्रेरी नहीं खोल सकता, इसलिए इस Mac से नया कुछ नहीं आता। फ़ोटो ऐप में आपकी सिस्टम फ़ोटो लाइब्रेरी खुलते ही यह फिर शुरू हो जाता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos."
+            "value": "l'app di solstone non può aprire la tua libreria foto, quindi non arriva niente di nuovo da questo mac. riprenderà appena la tua Libreria foto di sistema si aprirà in Foto."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos."
+            "value": "solstone အက်ပ်က သင့်ဓာတ်ပုံစုကို ဖွင့်မရသဖြင့် ဤ mac မှ အသစ် မဝင်ပါ။ သင့် System Photo Library သည် Photos တွင် ပွင့်သည်နှင့် ပြန်စတင်မည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos."
+            "value": "solstone యాప్ మీ ఫోటో లైబ్రరీని తెరవలేకపోతోంది, దాంతో ఈ mac నుండి కొత్తవేవీ రావు. Photosలో మీ System Photo Library తెరిచిన తర్వాత ఇది మళ్ళీ కొనసాగుతుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos."
+            "value": "แอป solstone เปิดคลังรูปภาพของคุณไม่ได้ จึงไม่มีรายการใหม่เข้ามาจาก mac เครื่องนี้ การรับข้อมูลจะทำงานต่อเมื่อเปิดคลังรูปภาพระบบในแอปรูปภาพได้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos."
+            "value": "solstone 应用无法打开你的照片图库，因此不会有新内容从这台 mac 进来。你的系统照片图库在“照片”中打开后，就会恢复。"
           }
         }
       }
@@ -100191,7 +100191,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect a journal first to scan your library and choose which photos come in."
+            "value": "verbinde zuerst ein Journal, um deine Fotomediathek zu prüfen und zu wählen, welche Fotos hereinkommen."
           }
         },
         "en-US": {
@@ -100203,49 +100203,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect a journal first to scan your library and choose which photos come in."
+            "value": "conecta primero un diario para examinar tu fototeca y elegir qué fotos entran."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect a journal first to scan your library and choose which photos come in."
+            "value": "connecte d’abord un journal pour analyser ta photothèque et choisir quelles photos entrent."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect a journal first to scan your library and choose which photos come in."
+            "value": "अपनी लाइब्रेरी स्कैन करने और कौन-सी फ़ोटो आएँ यह चुनने के लिए पहले जर्नल से कनेक्ट करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect a journal first to scan your library and choose which photos come in."
+            "value": "connetti prima un diario per scansionare la tua libreria e scegliere quali foto arrivano."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect a journal first to scan your library and choose which photos come in."
+            "value": "သင့်ဓာတ်ပုံစုကို စကင်ဖတ်ပြီး မည်သည့်ဓာတ်ပုံများ ဝင်လာမည်ကို ရွေးရန် ဂျာနယ် ဦးစွာ ချိတ်ဆက်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect a journal first to scan your library and choose which photos come in."
+            "value": "మీ లైబ్రరీని స్కాన్ చేసి ఏ ఫోటోలు రావాలో ఎంచుకోవడానికి ముందు జర్నల్‌ను కనెక్ట్ చేయండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect a journal first to scan your library and choose which photos come in."
+            "value": "เชื่อมต่อกับ journal ก่อนเพื่อสแกนคลังรูปภาพของคุณและเลือกว่าจะนำเข้ารูปภาพใด"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect a journal first to scan your library and choose which photos come in."
+            "value": "先连接 journal，再扫描你的图库并选择要导入的照片。"
           }
         }
       }
@@ -100255,7 +100255,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is off."
+            "value": "Fotozugriff ist aus."
           }
         },
         "en-US": {
@@ -100267,49 +100267,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is off."
+            "value": "el acceso a fotos está desactivado."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is off."
+            "value": "l’accès aux photos est désactivé."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is off."
+            "value": "फ़ोटो तक पहुँच बंद है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is off."
+            "value": "l'accesso alle foto è disattivo."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is off."
+            "value": "ဓာတ်ပုံ ဝင်ရောက်အသုံးပြုခွင့် ပိတ်ထားသည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is off."
+            "value": "ఫోటో యాక్సెస్ ఆఫ్‌లో ఉంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is off."
+            "value": "สิทธิ์เข้าถึงรูปภาพปิดอยู่"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is off."
+            "value": "照片访问权限已关闭。"
           }
         }
       }
@@ -100319,7 +100319,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo sync stopped. check for a solstone update."
+            "value": "Fotoabgleich beendet. suche nach einer Aktualisierung für solstone."
           }
         },
         "en-US": {
@@ -100331,49 +100331,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo sync stopped. check for a solstone update."
+            "value": "se detuvo la sincronización de fotos. busca una actualización de solstone."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo sync stopped. check for a solstone update."
+            "value": "synchronisation des photos arrêtée. vérifie si une mise à jour de solstone est disponible."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo sync stopped. check for a solstone update."
+            "value": "फ़ोटो सिंक रुक गया। solstone के अपडेट की जाँच करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo sync stopped. check for a solstone update."
+            "value": "sincronizzazione delle foto interrotta. cerca un aggiornamento di solstone."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo sync stopped. check for a solstone update."
+            "value": "ဓာတ်ပုံ ထပ်တူညှိမှု ရပ်သွားသည်။ solstone အပ်ဒိတ် ရှိမရှိ စစ်ဆေးပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo sync stopped. check for a solstone update."
+            "value": "ఫోటో సింక్ ఆగింది. solstone అప్‌డేట్ ఉందో సరిచూడండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo sync stopped. check for a solstone update."
+            "value": "หยุดซิงก์รูปภาพแล้ว ตรวจสอบการอัปเดต solstone"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo sync stopped. check for a solstone update."
+            "value": "照片同步已停止。检查是否有 solstone 更新。"
           }
         }
       }
@@ -100383,7 +100383,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't check for new photos. open to try again."
+            "value": "Prüfung auf neue Fotos fehlgeschlagen. öffne, um es erneut zu versuchen."
           }
         },
         "en-US": {
@@ -100395,49 +100395,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't check for new photos. open to try again."
+            "value": "no se pudo revisar si hay fotos nuevas. abre para volver a intentarlo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't check for new photos. open to try again."
+            "value": "impossible de vérifier s’il y a de nouvelles photos. ouvre pour réessayer."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't check for new photos. open to try again."
+            "value": "नई फ़ोटो की जाँच नहीं हो सकी। फिर कोशिश करने के लिए खोलें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't check for new photos. open to try again."
+            "value": "non è stato possibile controllare se ci sono nuove foto. apri per riprovare."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't check for new photos. open to try again."
+            "value": "ဓာတ်ပုံအသစ် ရှိမရှိ စစ်ဆေး၍ မရပါ။ ထပ်စမ်းရန် ဖွင့်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't check for new photos. open to try again."
+            "value": "కొత్త ఫోటోల కోసం సరిచూడలేకపోయింది. మళ్ళీ ప్రయత్నించడానికి తెరవండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't check for new photos. open to try again."
+            "value": "ตรวจสอบรูปภาพใหม่ไม่ได้ เปิดเพื่อลองอีกครั้ง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't check for new photos. open to try again."
+            "value": "无法检查新照片。打开后重试。"
           }
         }
       }
@@ -100447,7 +100447,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't check for new photos. will try again."
+            "value": "Prüfung auf neue Fotos fehlgeschlagen. wird erneut versucht."
           }
         },
         "en-US": {
@@ -100459,49 +100459,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't check for new photos. will try again."
+            "value": "no se pudo revisar si hay fotos nuevas. se volverá a intentar."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't check for new photos. will try again."
+            "value": "impossible de vérifier s’il y a de nouvelles photos. l’app réessaiera."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't check for new photos. will try again."
+            "value": "नई फ़ोटो की जाँच नहीं हो सकी। फिर कोशिश की जाएगी।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't check for new photos. will try again."
+            "value": "non è stato possibile controllare se ci sono nuove foto. l'app riproverà."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't check for new photos. will try again."
+            "value": "ဓာတ်ပုံအသစ် ရှိမရှိ စစ်ဆေး၍ မရပါ။ ထပ်စမ်းမည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't check for new photos. will try again."
+            "value": "కొత్త ఫోటోల కోసం సరిచూడలేకపోయింది. మళ్ళీ ప్రయత్నిస్తుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't check for new photos. will try again."
+            "value": "ตรวจสอบรูปภาพใหม่ไม่ได้ จะลองอีกครั้ง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't check for new photos. will try again."
+            "value": "无法检查新照片。将会重试。"
           }
         }
       }
@@ -100511,7 +100511,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanned. open your journal to choose what comes in."
+            "value": "geprüft. öffne dein Journal, um zu wählen, was hereinkommt."
           }
         },
         "en-US": {
@@ -100523,49 +100523,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanned. open your journal to choose what comes in."
+            "value": "fototeca examinada. abre tu diario para elegir qué entra."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanned. open your journal to choose what comes in."
+            "value": "analyse terminée. ouvre ton journal pour choisir ce qui entre."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanned. open your journal to choose what comes in."
+            "value": "स्कैन हो गया। क्या आए यह चुनने के लिए अपना जर्नल खोलें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanned. open your journal to choose what comes in."
+            "value": "scansione terminata. apri il tuo diario per scegliere cosa importare."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanned. open your journal to choose what comes in."
+            "value": "စကင်ဖတ်ပြီး။ ဝင်လာမည့်အရာ ရွေးရန် သင့်ဂျာနယ်ကို ဖွင့်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanned. open your journal to choose what comes in."
+            "value": "స్కాన్ అయింది. ఏవి రావాలో ఎంచుకోవడానికి మీ జర్నల్ తెరవండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanned. open your journal to choose what comes in."
+            "value": "สแกนแล้ว เปิด journal ของคุณเพื่อเลือกสิ่งที่จะนำเข้า"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanned. open your journal to choose what comes in."
+            "value": "已扫描。打开你的 journal 选择要导入的内容。"
           }
         }
       }
@@ -100575,7 +100575,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for the drive with your photo library."
+            "value": "wartet auf das Laufwerk mit deiner Fotomediathek."
           }
         },
         "en-US": {
@@ -100587,49 +100587,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for the drive with your photo library."
+            "value": "en espera de la unidad con tu fototeca."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for the drive with your photo library."
+            "value": "en attente du disque qui contient ta photothèque."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for the drive with your photo library."
+            "value": "आपकी फ़ोटो लाइब्रेरी वाली ड्राइव की प्रतीक्षा है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for the drive with your photo library."
+            "value": "in attesa dell'unità con la tua libreria foto."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for the drive with your photo library."
+            "value": "သင့်ဓာတ်ပုံစုရှိသည့် ဒရိုက်ဗ်ကို စောင့်နေသည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for the drive with your photo library."
+            "value": "మీ ఫోటో లైబ్రరీ ఉన్న డ్రైవ్ కోసం వేచి ఉంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for the drive with your photo library."
+            "value": "กำลังรอไดรฟ์ที่มีคลังรูปภาพของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting for the drive with your photo library."
+            "value": "正在等待存放你照片图库的磁盘。"
           }
         }
       }
@@ -100639,7 +100639,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "paused. no photos are coming in."
+            "value": "pausiert. es kommen keine Fotos herein."
           }
         },
         "en-US": {
@@ -100651,49 +100651,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "paused. no photos are coming in."
+            "value": "en pausa. no entran fotos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "paused. no photos are coming in."
+            "value": "en pause. aucune photo n’arrive."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "paused. no photos are coming in."
+            "value": "रुका है। कोई फ़ोटो नहीं आ रही।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "paused. no photos are coming in."
+            "value": "in pausa. non stanno arrivando foto."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "paused. no photos are coming in."
+            "value": "ခဏရပ်ထားသည်။ ဓာတ်ပုံ မဝင်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "paused. no photos are coming in."
+            "value": "పాజ్ అయి ఉంది. ఫోటోలేవీ రావడం లేదు."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "paused. no photos are coming in."
+            "value": "พักอยู่ ไม่มีรูปภาพเข้ามา"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "paused. no photos are coming in."
+            "value": "已暂停。不会有照片进来。"
           }
         }
       }
@@ -100703,7 +100703,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ checked"
+            "value": "⁨%1$@⁩ von ⁨%2$@⁩ geprüft"
           }
         },
         "en-US": {
@@ -100715,49 +100715,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ checked"
+            "value": "⁨%1$@⁩ de ⁨%2$@⁩ revisadas"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ checked"
+            "value": "vérifiées : ⁨%1$@⁩ sur ⁨%2$@⁩"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ checked"
+            "value": "⁨%2$@⁩ में से ⁨%1$@⁩ की जाँच पूरी"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ checked"
+            "value": "⁨%1$@⁩ su ⁨%2$@⁩ controllate"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ checked"
+            "value": "⁨%2$@⁩ ခုအနက် ⁨%1$@⁩ ခု စစ်ပြီး"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ checked"
+            "value": "మొత్తం ⁨%2$@⁩ వాటిలో ⁨%1$@⁩ సరిచూసింది"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ checked"
+            "value": "ตรวจสอบแล้ว ⁨%1$@⁩ จาก ⁨%2$@⁩ รายการ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ of ⁨%2$@⁩ checked"
+            "value": "已检查 ⁨%1$@⁩ / ⁨%2$@⁩"
           }
         }
       }
@@ -100767,7 +100767,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is restricted."
+            "value": "Fotozugriff ist eingeschränkt."
           }
         },
         "en-US": {
@@ -100779,49 +100779,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is restricted."
+            "value": "el acceso a fotos está restringido."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is restricted."
+            "value": "l’accès aux photos est restreint."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is restricted."
+            "value": "फ़ोटो तक पहुँच पर पाबंदी है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is restricted."
+            "value": "l'accesso alle foto è soggetto a restrizioni."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is restricted."
+            "value": "ဓာတ်ပုံ ဝင်ရောက်အသုံးပြုခွင့် ကန့်သတ်ထားသည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is restricted."
+            "value": "ఫోటో యాక్సెస్‌పై పరిమితి ఉంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is restricted."
+            "value": "สิทธิ์เข้าถึงรูปภาพถูกจำกัด"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "photo access is restricted."
+            "value": "照片访问权限受限。"
           }
         }
       }
@@ -100831,7 +100831,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't finish scanning your library."
+            "value": "deine Fotomediathek konnte nicht vollständig geprüft werden."
           }
         },
         "en-US": {
@@ -100843,49 +100843,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't finish scanning your library."
+            "value": "no se pudo terminar de examinar tu fototeca."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't finish scanning your library."
+            "value": "impossible de terminer l’analyse de ta photothèque."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't finish scanning your library."
+            "value": "आपकी लाइब्रेरी का स्कैन पूरा नहीं हो सका।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't finish scanning your library."
+            "value": "non è stato possibile completare la scansione della tua libreria."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't finish scanning your library."
+            "value": "သင့်ဓာတ်ပုံစု စကင်ဖတ်မှု အပြီးမသတ်နိုင်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't finish scanning your library."
+            "value": "మీ లైబ్రరీ స్కాన్ పూర్తి చేయలేకపోయింది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't finish scanning your library."
+            "value": "สแกนคลังรูปภาพของคุณไม่เสร็จ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't finish scanning your library."
+            "value": "未能完成你的图库扫描。"
           }
         }
       }
@@ -100895,7 +100895,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning your library…"
+            "value": "deine Fotomediathek wird geprüft…"
           }
         },
         "en-US": {
@@ -100907,49 +100907,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning your library…"
+            "value": "examinando tu fototeca…"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning your library…"
+            "value": "analyse de ta photothèque en cours…"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning your library…"
+            "value": "आपकी लाइब्रेरी स्कैन हो रही है…"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning your library…"
+            "value": "scansione della tua libreria in corso…"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning your library…"
+            "value": "သင့်ဓာတ်ပုံစု စကင်ဖတ်နေသည်…"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning your library…"
+            "value": "మీ లైబ్రరీని స్కాన్ చేస్తోంది…"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning your library…"
+            "value": "กำลังสแกนคลังรูปภาพของคุณ…"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "scanning your library…"
+            "value": "正在扫描你的图库…"
           }
         }
       }
@@ -100959,7 +100959,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "from Photos"
+            "value": "aus der Fotos-App"
           }
         },
         "en-US": {
@@ -100971,49 +100971,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "from Photos"
+            "value": "de Fotos"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "from Photos"
+            "value": "depuis Photos"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "from Photos"
+            "value": "फ़ोटो ऐप से"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "from Photos"
+            "value": "da Foto"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "from Photos"
+            "value": "Photos မှ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "from Photos"
+            "value": "Photos నుండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "from Photos"
+            "value": "จากแอปรูปภาพ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "from Photos"
+            "value": "来自“照片”"
           }
         }
       }
@@ -101023,7 +101023,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "can't open your photo library."
+            "value": "deine Fotomediathek kann nicht geöffnet werden."
           }
         },
         "en-US": {
@@ -101035,49 +101035,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "can't open your photo library."
+            "value": "no se puede abrir tu fototeca."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "can't open your photo library."
+            "value": "impossible d’ouvrir ta photothèque."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "can't open your photo library."
+            "value": "आपकी फ़ोटो लाइब्रेरी खोली नहीं जा सकती।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "can't open your photo library."
+            "value": "non è possibile aprire la tua libreria foto."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "can't open your photo library."
+            "value": "သင့်ဓာတ်ပုံစုကို ဖွင့်မရပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "can't open your photo library."
+            "value": "మీ ఫోటో లైబ్రరీని తెరవలేకపోతోంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "can't open your photo library."
+            "value": "เปิดคลังรูปภาพของคุณไม่ได้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "can't open your photo library."
+            "value": "无法打开你的照片图库。"
           }
         }
       }

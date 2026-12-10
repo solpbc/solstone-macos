@@ -3040,3 +3040,101 @@ macos.folders.photos.useselection = elegir fotos con tu diario
 macos.folders.photos.useselectionoff = las fotos existentes quedan como están. activar esto aplica solo a las fotos nuevas que se agreguen de ahora en adelante.
 
 macos.folders.photos.useselectionon = la app de solstone lee los detalles de las fotos para que tu diario pueda elegir qué fotos traer antes de que la app lea los archivos completos.
+
+macos.info.nsphotolibraryusagedescription = la app de solstone lee los detalles de las fotos de tu fototeca, recibe copias pequeñas solo de las fotos que tu diario elige y las agrega a tu diario. nada cambia en tu fototeca y las fotos ocultas nunca se leen.
+
+macos.photos.label = fotos
+
+macos.photos.tile.steady = de Fotos
+
+macos.photos.tile.scanning = examinando tu fototeca…
+
+macos.photos.tile.choose = fototeca examinada. abre tu diario para elegir qué entra.
+
+macos.photos.tile.progress = { $done } de { $total } revisadas
+
+macos.photos.tile.paused = en pausa. no entran fotos.
+
+macos.photos.tile.albumcheck = se detuvo la sincronización de fotos. busca una actualización de solstone.
+
+macos.photos.page.whatittakesin = mientras esto está activado, la app de solstone lee los detalles de las fotos de tu fototeca para que tu diario pueda elegir qué fotos corresponden a tus días. luego la app recibe copias pequeñas solo de esas fotos y las agrega a tu diario. los originales se quedan en tu fototeca, las fotos ocultas nunca se leen y nada cambia en tu fototeca.
+
+macos.photos.page.systemlibrary = si tienes más de una fototeca, solo entra tu Fototeca del sistema.
+
+macos.photos.page.off = fotos está desactivada. lo que ya está en tu diario se queda.
+
+macos.photos.action.turnon = activar fotos
+
+macos.photos.hint.turnon = le pide a macos acceso a tus fotos.
+
+macos.photos.page.alreadygranted = el acceso a fotos ya está activado para la app de solstone.
+
+macos.photos.action.scan = examinar tu fototeca
+
+macos.photos.hint.scan = examina los detalles de tu fototeca para que puedas abrir tu diario y elegir qué entra.
+
+macos.photos.page.scanning.starting = examinando tu fototeca… solo detalles, todavía no se trajo ninguna foto.
+
+macos.photos.page.scanning.progress = examinando { $checked } de { $total } elementos… solo detalles, todavía no se trajo ninguna foto.
+
+macos.photos.page.scandone = revisión completa. no entra ninguna foto hasta que elijas en tu diario hasta qué fecha incluir.
+
+macos.photos.action.choose = elegir qué entra
+
+macos.photos.page.progress = { $done } de { $total } fotos revisadas
+
+macos.photos.page.steady.widen = al día. amplía el período, consulta los recuentos de fotos que quedaron fuera, pausa o desactiva esta fuente en tu diario.
+
+macos.photos.page.steady.all = al día. consulta los recuentos de fotos que quedaron fuera, pausa o desactiva esta fuente en tu diario.
+
+macos.photos.action.openjournal = abrir fotos en tu diario
+
+macos.photos.fact.staysifdeleted = una foto que ya está en tu diario se queda ahí si la eliminas de Fotos.
+
+macos.photos.fact.keepswhatsin = lo que ya está en tu diario se queda cuando pausas o desactivas esto.
+
+macos.photos.reason.unpaired = conecta primero un diario para examinar tu fototeca y elegir qué fotos entran.
+
+macos.photos.reason.journaltooold = en espera de una actualización del diario.
+
+macos.photos.reason.declined = la app de solstone no puede leer tus fotos. activa solstone en Configuración del Sistema para activar esta fuente.
+
+macos.photos.reason.restricted = las fotos están desactivadas para la app de solstone por una restricción en esta mac.
+
+macos.photos.tile.restricted = el acceso a fotos está restringido.
+
+macos.photos.tile.accessoff = el acceso a fotos está desactivado.
+
+macos.photos.reason.offlater = el acceso a fotos está desactivado en Configuración del Sistema, así que no entra nada nuevo desde esta mac. lo que ya está en tu diario se queda.
+
+macos.photos.reason.albumcheck = tu diario no pudo confirmar qué fotos tomaste, así que se detuvo la sincronización de fotos para evitar que falten tus fotos. busca una actualización de solstone.
+
+macos.photos.tile.checkretrying = no se pudo revisar si hay fotos nuevas. se volverá a intentar.
+
+macos.photos.page.checkretrying = la app de solstone no pudo revisar si hay fotos nuevas. volverá a intentarlo en la próxima revisión.
+
+macos.photos.tile.checkfailed = no se pudo revisar si hay fotos nuevas. abre para volver a intentarlo.
+
+macos.photos.reason.checkfailed = la app de solstone no pudo revisar si hay fotos nuevas. volverá a intentarlo en la próxima revisión. lo que ya está en tu diario se queda.
+
+macos.photos.tile.scanfailed = no se pudo terminar de examinar tu fototeca.
+
+macos.photos.reason.scanfailed = la app de solstone no pudo terminar de examinar tu fototeca. volverá a intentarlo en la próxima revisión.
+
+macos.photos.action.checknow = revisar ahora
+
+macos.photos.tile.drive = en espera de la unidad con tu fototeca.
+
+macos.photos.reason.drive = tu fototeca está en una unidad que no está conectada. las fotos volverán a entrar desde esta mac cuando la unidad vuelva a conectarse.
+
+macos.photos.tile.unavailable = no se puede abrir tu fototeca.
+
+macos.photos.reason.unavailable = la app de solstone no puede abrir tu fototeca, así que no entra nada nuevo desde esta mac. la sincronización se reanudará cuando tu Fototeca del sistema se abra en Fotos.
+
+macos.addmore.local.photos = fotos que tu diario elige de tu fototeca de Fotos
+
+macos.desktopshellmodel.photos.plural = { $count ->
+    [one] 1 foto
+    [many] { $display } de fotos
+    *[other] { $display } fotos
+    }

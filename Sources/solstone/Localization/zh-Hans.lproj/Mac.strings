@@ -53,7 +53,7 @@
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e6f6273696469616e</key>
 	<string>这台 mac 上某个仓库中的 Markdown 笔记</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e70686f746f73</key>
-	<string>photos your journal picks from your Photos library</string>
+	<string>你的 journal 从照片图库中选取的照片</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e</key>
 	<string>屏幕上的内容、电脑声音和屏幕活动</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e73686f7473</key>
@@ -1675,93 +1675,93 @@
 	<key>m6d61636f732e70617573656d616e616765722e73656373</key>
 	<string>⁨%1$@⁩ 秒</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e636865636b6e6f77</key>
-	<string>check now</string>
+	<string>立即检查</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e63686f6f7365</key>
-	<string>choose what comes in</string>
+	<string>选择要导入的内容</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e6f70656e6a6f75726e616c</key>
-	<string>open photos in your journal</string>
+	<string>在你的 journal 里打开照片</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7363616e</key>
-	<string>scan your library</string>
+	<string>扫描你的图库</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6e</key>
-	<string>turn on photos</string>
+	<string>打开照片</string>
 	<key>m6d61636f732e70686f746f732e666163742e6b656570737768617473696e</key>
-	<string>what's already in your journal stays when you pause or turn this off.</string>
+	<string>暂停或关闭此项时，已经在你的 journal 里的内容会留着。</string>
 	<key>m6d61636f732e70686f746f732e666163742e7374617973696664656c65746564</key>
-	<string>a photo already in your journal stays there if you delete it from Photos.</string>
+	<string>已经在你的 journal 里的照片，即使你从“照片”中删除，也会留在那里。</string>
 	<key>m6d61636f732e70686f746f732e68696e742e7363616e</key>
-	<string>scans your photo library details so you can open your journal and choose what comes in.</string>
+	<string>扫描你的照片图库详细信息，方便你打开 journal 选择要导入的内容。</string>
 	<key>m6d61636f732e70686f746f732e68696e742e7475726e6f6e</key>
-	<string>asks macos for access to your photos.</string>
+	<string>向 macos 请求你的照片访问权限。</string>
 	<key>m6d61636f732e70686f746f732e6c6162656c</key>
-	<string>photos</string>
+	<string>照片</string>
 	<key>m6d61636f732e70686f746f732e706167652e616c72656164796772616e746564</key>
-	<string>photo access is already on for the solstone app.</string>
+	<string>solstone 应用的照片访问权限已开启。</string>
 	<key>m6d61636f732e70686f746f732e706167652e636865636b7265747279696e67</key>
-	<string>the solstone app couldn't check for new photos. it will try again on the next check.</string>
+	<string>solstone 应用无法检查新照片。将在下次检查时重试。</string>
 	<key>m6d61636f732e70686f746f732e706167652e6f6666</key>
-	<string>photos is off. what's already in your journal stays.</string>
+	<string>照片已关闭。已经在你的 journal 里的内容会留着。</string>
 	<key>m6d61636f732e70686f746f732e706167652e70726f6772657373</key>
-	<string>⁨%1$@⁩ of ⁨%2$@⁩ photos checked</string>
+	<string>已检查 ⁨%1$@⁩ / ⁨%2$@⁩ 张照片</string>
 	<key>m6d61636f732e70686f746f732e706167652e7363616e646f6e65</key>
-	<string>scan finished. no photos come in until you choose how far back in your journal.</string>
+	<string>扫描完成。在你到 journal 里选择追溯范围之前，不会有照片进来。</string>
 	<key>m6d61636f732e70686f746f732e706167652e7363616e6e696e672e70726f6772657373</key>
-	<string>scanning ⁨%1$@⁩ of ⁨%2$@⁩ items… details only, no photos brought in yet.</string>
+	<string>正在扫描 ⁨%1$@⁩ / ⁨%2$@⁩ 项…仅扫描详细信息，尚未导入任何照片。</string>
 	<key>m6d61636f732e70686f746f732e706167652e7363616e6e696e672e7374617274696e67</key>
-	<string>scanning your library… details only, no photos brought in yet.</string>
+	<string>正在扫描你的图库…仅扫描详细信息，尚未导入任何照片。</string>
 	<key>m6d61636f732e70686f746f732e706167652e7374656164792e616c6c</key>
-	<string>up to date. see left-out counts, pause, or turn off in your journal.</string>
+	<string>已是最新。可在你的 journal 里查看排除数量、暂停或关闭。</string>
 	<key>m6d61636f732e70686f746f732e706167652e7374656164792e776964656e</key>
-	<string>up to date. widen range, see left-out counts, pause, or turn off in your journal.</string>
+	<string>已是最新。可在你的 journal 里扩大范围、查看排除数量、暂停或关闭。</string>
 	<key>m6d61636f732e70686f746f732e706167652e73797374656d6c696272617279</key>
-	<string>if you keep more than one photo library, only your System Photo Library comes in.</string>
+	<string>如果你有多个照片图库，只有你的系统照片图库中的照片会进来。</string>
 	<key>m6d61636f732e70686f746f732e706167652e77686174697474616b6573696e</key>
-	<string>while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed.</string>
+	<string>此项开启时，solstone 应用会读取你照片图库里的照片详细信息，让你的 journal 选择哪些照片属于你的每一天，随后只收下这些照片的小尺寸副本，并添加到你的 journal。原始文件留在你的图库中，已隐藏的照片绝不会被读取，图库中也不会有任何改变。</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e616c62756d636865636b</key>
-	<string>your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update.</string>
+	<string>你的 journal 无法确认哪些照片是你拍摄的，因此照片同步已停止，以免遗漏你的照片。检查是否有 solstone 更新。</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e636865636b6661696c6564</key>
-	<string>the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays.</string>
+	<string>solstone 应用无法检查新照片。将在下次检查时重试。已经在你的 journal 里的内容会留着。</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e6465636c696e6564</key>
-	<string>the solstone app can't read your photos. switch on solstone in System Settings to turn this on.</string>
+	<string>solstone 应用无法读取你的照片。在“系统设置”中打开 solstone 即可开启此项。</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e6472697665</key>
-	<string>your photo library is on a drive that isn't connected. photos come in from this mac again once it's back.</string>
+	<string>你的照片图库位于未连接的磁盘上。磁盘恢复连接后，照片会重新从这台 mac 进来。</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e6a6f75726e616c746f6f6f6c64</key>
-	<string>waiting for a journal update.</string>
+	<string>正在等待 journal 更新。</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e6f66666c61746572</key>
-	<string>photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays.</string>
+	<string>“系统设置”中的照片访问权限已关闭，因此不会有新内容从这台 mac 进来。已经在你的 journal 里的内容会留着。</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e72657374726963746564</key>
-	<string>photos are turned off for the solstone app by a restriction on this mac.</string>
+	<string>由于这台 mac 上的限制，solstone 应用的照片功能已关闭。</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e7363616e6661696c6564</key>
-	<string>the solstone app couldn't finish scanning your library. it will try again on the next check.</string>
+	<string>solstone 应用未能完成你的图库扫描。将在下次检查时重试。</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e756e617661696c61626c65</key>
-	<string>the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos.</string>
+	<string>solstone 应用无法打开你的照片图库，因此不会有新内容从这台 mac 进来。你的系统照片图库在“照片”中打开后，就会恢复。</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e756e706169726564</key>
-	<string>connect a journal first to scan your library and choose which photos come in.</string>
+	<string>先连接 journal，再扫描你的图库并选择要导入的照片。</string>
 	<key>m6d61636f732e70686f746f732e74696c652e6163636573736f6666</key>
-	<string>photo access is off.</string>
+	<string>照片访问权限已关闭。</string>
 	<key>m6d61636f732e70686f746f732e74696c652e616c62756d636865636b</key>
-	<string>photo sync stopped. check for a solstone update.</string>
+	<string>照片同步已停止。检查是否有 solstone 更新。</string>
 	<key>m6d61636f732e70686f746f732e74696c652e636865636b6661696c6564</key>
-	<string>couldn't check for new photos. open to try again.</string>
+	<string>无法检查新照片。打开后重试。</string>
 	<key>m6d61636f732e70686f746f732e74696c652e636865636b7265747279696e67</key>
-	<string>couldn't check for new photos. will try again.</string>
+	<string>无法检查新照片。将会重试。</string>
 	<key>m6d61636f732e70686f746f732e74696c652e63686f6f7365</key>
-	<string>scanned. open your journal to choose what comes in.</string>
+	<string>已扫描。打开你的 journal 选择要导入的内容。</string>
 	<key>m6d61636f732e70686f746f732e74696c652e6472697665</key>
-	<string>waiting for the drive with your photo library.</string>
+	<string>正在等待存放你照片图库的磁盘。</string>
 	<key>m6d61636f732e70686f746f732e74696c652e706175736564</key>
-	<string>paused. no photos are coming in.</string>
+	<string>已暂停。不会有照片进来。</string>
 	<key>m6d61636f732e70686f746f732e74696c652e70726f6772657373</key>
-	<string>⁨%1$@⁩ of ⁨%2$@⁩ checked</string>
+	<string>已检查 ⁨%1$@⁩ / ⁨%2$@⁩</string>
 	<key>m6d61636f732e70686f746f732e74696c652e72657374726963746564</key>
-	<string>photo access is restricted.</string>
+	<string>照片访问权限受限。</string>
 	<key>m6d61636f732e70686f746f732e74696c652e7363616e6661696c6564</key>
-	<string>couldn't finish scanning your library.</string>
+	<string>未能完成你的图库扫描。</string>
 	<key>m6d61636f732e70686f746f732e74696c652e7363616e6e696e67</key>
-	<string>scanning your library…</string>
+	<string>正在扫描你的图库…</string>
 	<key>m6d61636f732e70686f746f732e74696c652e737465616479</key>
-	<string>from Photos</string>
+	<string>来自“照片”</string>
 	<key>m6d61636f732e70686f746f732e74696c652e756e617661696c61626c65</key>
-	<string>can't open your photo library.</string>
+	<string>无法打开你的照片图库。</string>
 	<key>m6d61636f732e73637265656e73686f742e616363657373746f796f7572666f6c646572</key>
 	<string>solstone 应用对你的 ⁨%1$@⁩ 文件夹的访问已关闭。</string>
 	<key>m6d61636f732e73637265656e73686f742e616c6c6f666974</key>

@@ -15,7 +15,7 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>la app de solstone recibe lo que compartes con ella, y todo va a tu diario.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>the solstone app reads the details of the photos in your library and takes in small copies of only the photos your journal picks, adding them to your journal. nothing in your library is changed, and hidden photos are never read.</string>
+	<string>la app de solstone lee los detalles de las fotos de tu fototeca, recibe copias pequeñas solo de las fotos que tu diario elige y las agrega a tu diario. nada cambia en tu fototeca y las fotos ocultas nunca se leen.</string>
 	<key>NSScreenCaptureUsageDescription</key>
 	<string>la app de solstone recibe lo que compartes con ella, y todo va a tu diario.</string>
 	<key>NSSystemAudioRecordingUsageDescription</key>

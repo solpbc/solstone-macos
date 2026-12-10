@@ -2968,3 +2968,100 @@ macos.folders.photos.useselection = अपने जर्नल के सा�
 macos.folders.photos.useselectionoff = मौजूदा फ़ोटो जैसी हैं वैसी रहती हैं। इसे चालू करने पर यह सिर्फ़ अब से जोड़ी जाने वाली नई फ़ोटो पर लागू होता है।
 
 macos.folders.photos.useselectionon = solstone ऐप फ़ोटो विवरण पढ़ता है ताकि ऐप के पूरी फ़ाइलें पढ़ने से पहले आपका जर्नल चुन सके कि कौन-सी फ़ोटो लानी हैं।
+
+macos.info.nsphotolibraryusagedescription = solstone ऐप आपकी लाइब्रेरी की फ़ोटो का विवरण पढ़ता है, सिर्फ़ उन्हीं फ़ोटो की छोटी कॉपियाँ लेता है जिन्हें आपका जर्नल चुनता है, और उन्हें आपके जर्नल में जोड़ता है। आपकी लाइब्रेरी में कुछ नहीं बदलता, और छिपी फ़ोटो कभी नहीं पढ़ी जातीं।
+
+macos.photos.label = फ़ोटो
+
+macos.photos.tile.steady = फ़ोटो ऐप से
+
+macos.photos.tile.scanning = आपकी लाइब्रेरी स्कैन हो रही है…
+
+macos.photos.tile.choose = स्कैन हो गया। क्या आए यह चुनने के लिए अपना जर्नल खोलें।
+
+macos.photos.tile.progress = { $total } में से { $done } की जाँच पूरी
+
+macos.photos.tile.paused = रुका है। कोई फ़ोटो नहीं आ रही।
+
+macos.photos.tile.albumcheck = फ़ोटो सिंक रुक गया। solstone के अपडेट की जाँच करें।
+
+macos.photos.page.whatittakesin = इसके चालू रहने पर, solstone ऐप आपकी लाइब्रेरी की फ़ोटो का विवरण पढ़ता है ताकि आपका जर्नल चुन सके कि कौन-सी फ़ोटो आपके दिनों से जुड़ी हैं। इसके बाद यह सिर्फ़ उन्हीं की छोटी कॉपियाँ लेता है और उन्हें आपके जर्नल में जोड़ता है। मूल फ़ोटो आपकी लाइब्रेरी में रहती हैं, छिपी फ़ोटो कभी नहीं पढ़ी जातीं, और आपकी लाइब्रेरी में कुछ नहीं बदलता।
+
+macos.photos.page.systemlibrary = अगर आपके पास एक से ज़्यादा फ़ोटो लाइब्रेरी हैं, तो सिर्फ़ आपकी सिस्टम फ़ोटो लाइब्रेरी ही आती है।
+
+macos.photos.page.off = फ़ोटो बंद है। आपके जर्नल में पहले से मौजूद डेटा वहीं रहता है।
+
+macos.photos.action.turnon = फ़ोटो चालू करें
+
+macos.photos.hint.turnon = macOS से आपकी फ़ोटो तक पहुँच की अनुमति माँगता है।
+
+macos.photos.page.alreadygranted = solstone ऐप के लिए फ़ोटो तक पहुँच पहले से चालू है।
+
+macos.photos.action.scan = अपनी लाइब्रेरी स्कैन करें
+
+macos.photos.hint.scan = आपकी फ़ोटो लाइब्रेरी का विवरण स्कैन करता है ताकि आप अपना जर्नल खोलकर चुन सकें कि क्या आए।
+
+macos.photos.page.scanning.starting = आपकी लाइब्रेरी स्कैन हो रही है… सिर्फ़ विवरण, अभी तक कोई फ़ोटो नहीं लाई गई है।
+
+macos.photos.page.scanning.progress = { $total } में से { $checked } आइटम स्कैन हो रहे हैं… सिर्फ़ विवरण, अभी तक कोई फ़ोटो नहीं लाई गई है।
+
+macos.photos.page.scandone = स्कैन पूरा हुआ। जब तक आप अपने जर्नल में यह न चुनें कि कितनी पुरानी फ़ोटो लानी हैं, कोई फ़ोटो नहीं आती।
+
+macos.photos.action.choose = चुनें कि क्या आए
+
+macos.photos.page.progress = { $total } में से { $done } फ़ोटो की जाँच पूरी
+
+macos.photos.page.steady.widen = सिंक पूरा है। अपने जर्नल में अवधि बढ़ाएँ, शामिल न किए गए आइटम की संख्या देखें, इसे रोकें या बंद करें।
+
+macos.photos.page.steady.all = सिंक पूरा है। अपने जर्नल में शामिल न किए गए आइटम की संख्या देखें, इसे रोकें या बंद करें।
+
+macos.photos.action.openjournal = अपने जर्नल में फ़ोटो खोलें
+
+macos.photos.fact.staysifdeleted = जो फ़ोटो पहले से आपके जर्नल में है, वह फ़ोटो ऐप से मिटाने पर भी वहीं बनी रहती है।
+
+macos.photos.fact.keepswhatsin = इसे रोकने या बंद करने पर आपके जर्नल में पहले से मौजूद डेटा वहीं रहता है।
+
+macos.photos.reason.unpaired = अपनी लाइब्रेरी स्कैन करने और कौन-सी फ़ोटो आएँ यह चुनने के लिए पहले जर्नल से कनेक्ट करें।
+
+macos.photos.reason.journaltooold = जर्नल के अपडेट की प्रतीक्षा है।
+
+macos.photos.reason.declined = solstone ऐप आपकी फ़ोटो नहीं पढ़ सकता। इसे चालू करने के लिए सिस्टम सेटिंग्ज़ में solstone चालू करें।
+
+macos.photos.reason.restricted = इस Mac पर लगी पाबंदी के कारण solstone ऐप के लिए फ़ोटो बंद हैं।
+
+macos.photos.tile.restricted = फ़ोटो तक पहुँच पर पाबंदी है।
+
+macos.photos.tile.accessoff = फ़ोटो तक पहुँच बंद है।
+
+macos.photos.reason.offlater = सिस्टम सेटिंग्ज़ में फ़ोटो तक पहुँच बंद है, इसलिए इस Mac से नया कुछ नहीं आता। आपके जर्नल में पहले से मौजूद डेटा वहीं रहता है।
+
+macos.photos.reason.albumcheck = आपका जर्नल पुष्टि नहीं कर सका कि कौन-सी फ़ोटो आपने ली थीं, इसलिए आपकी फ़ोटो छूटने से बचाने के लिए फ़ोटो सिंक रुक गया। solstone के अपडेट की जाँच करें।
+
+macos.photos.tile.checkretrying = नई फ़ोटो की जाँच नहीं हो सकी। फिर कोशिश की जाएगी।
+
+macos.photos.page.checkretrying = solstone ऐप नई फ़ोटो की जाँच नहीं कर सका। अगली जाँच में यह फिर कोशिश करेगा।
+
+macos.photos.tile.checkfailed = नई फ़ोटो की जाँच नहीं हो सकी। फिर कोशिश करने के लिए खोलें।
+
+macos.photos.reason.checkfailed = solstone ऐप नई फ़ोटो की जाँच नहीं कर सका। अगली जाँच में यह फिर कोशिश करेगा। आपके जर्नल में पहले से मौजूद डेटा वहीं रहता है।
+
+macos.photos.tile.scanfailed = आपकी लाइब्रेरी का स्कैन पूरा नहीं हो सका।
+
+macos.photos.reason.scanfailed = solstone ऐप आपकी लाइब्रेरी का स्कैन पूरा नहीं कर सका। अगली जाँच में यह फिर कोशिश करेगा।
+
+macos.photos.action.checknow = अभी जाँचें
+
+macos.photos.tile.drive = आपकी फ़ोटो लाइब्रेरी वाली ड्राइव की प्रतीक्षा है।
+
+macos.photos.reason.drive = आपकी फ़ोटो लाइब्रेरी जिस ड्राइव पर है, वह कनेक्ट नहीं है। ड्राइव वापस जुड़ते ही इस Mac से फ़ोटो फिर आने लगेंगी।
+
+macos.photos.tile.unavailable = आपकी फ़ोटो लाइब्रेरी खोली नहीं जा सकती।
+
+macos.photos.reason.unavailable = solstone ऐप आपकी फ़ोटो लाइब्रेरी नहीं खोल सकता, इसलिए इस Mac से नया कुछ नहीं आता। फ़ोटो ऐप में आपकी सिस्टम फ़ोटो लाइब्रेरी खुलते ही यह फिर शुरू हो जाता है।
+
+macos.addmore.local.photos = फ़ोटो ऐप की आपकी लाइब्रेरी से वे फ़ोटो जिन्हें आपका जर्नल चुनता है
+
+macos.desktopshellmodel.photos.plural = { $count ->
+    [one] { $display } फ़ोटो
+    *[other] { $display } फ़ोटो
+    }

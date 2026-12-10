@@ -15,7 +15,7 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>the solstone app reads the details of the photos in your library and takes in small copies of only the photos your journal picks, adding them to your journal. nothing in your library is changed, and hidden photos are never read.</string>
+	<string>solstone యాప్ మీ లైబ్రరీలోని ఫోటోల వివరాలను చదివి, మీ జర్నల్ ఎంచుకున్న ఫోటోల చిన్న కాపీలను మాత్రమే స్వీకరించి మీ జర్నల్‌కు చేరుస్తుంది. మీ లైబ్రరీలో ఏదీ మారదు, దాచిన ఫోటోలను యాప్ ఎప్పుడూ చదవదు.</string>
 	<key>NSScreenCaptureUsageDescription</key>
 	<string>solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.</string>
 	<key>NSSystemAudioRecordingUsageDescription</key>

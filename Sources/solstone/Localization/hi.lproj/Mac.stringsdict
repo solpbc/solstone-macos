@@ -397,9 +397,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>1 photo</string>
+			<string>⁨%2$@⁩ फ़ोटो</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ photos</string>
+			<string>⁨%2$@⁩ फ़ोटो</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e6272696e67696e</key>

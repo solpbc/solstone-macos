@@ -3048,3 +3048,101 @@ macos.folders.photos.useselection = choisir des photos avec ton journal
 macos.folders.photos.useselectionoff = les photos existantes restent telles quelles. activer cette option s’applique uniquement aux nouvelles photos ajoutées à partir de maintenant.
 
 macos.folders.photos.useselectionon = l’app solstone lit les détails des photos pour que ton journal choisisse celles à importer avant que l’app ne lise les fichiers complets.
+
+macos.info.nsphotolibraryusagedescription = l’app solstone lit les détails des photos de ta photothèque, reçoit de petites copies des seules photos que ton journal choisit et les ajoute à ton journal. rien n’est modifié dans ta photothèque et les photos masquées ne sont jamais lues.
+
+macos.photos.label = photos
+
+macos.photos.tile.steady = depuis Photos
+
+macos.photos.tile.scanning = analyse de ta photothèque en cours…
+
+macos.photos.tile.choose = analyse terminée. ouvre ton journal pour choisir ce qui entre.
+
+macos.photos.tile.progress = vérifiées : { $done } sur { $total }
+
+macos.photos.tile.paused = en pause. aucune photo n’arrive.
+
+macos.photos.tile.albumcheck = synchronisation des photos arrêtée. vérifie si une mise à jour de solstone est disponible.
+
+macos.photos.page.whatittakesin = tant que cette source est activée, l’app solstone lit les détails des photos de ta photothèque pour que ton journal puisse choisir quelles photos appartiennent à tes journées. elle reçoit ensuite de petites copies de celles-ci uniquement et les ajoute à ton journal. les originaux restent dans ta photothèque, les photos masquées ne sont jamais lues et rien n’est modifié dans ta photothèque.
+
+macos.photos.page.systemlibrary = si tu as plusieurs photothèques, seule ta Photothèque système est prise en compte.
+
+macos.photos.page.off = la source photos est désactivée. ce qui est déjà dans ton journal y reste.
+
+macos.photos.action.turnon = activer les photos
+
+macos.photos.hint.turnon = l’app demande à macos l’accès à tes photos.
+
+macos.photos.page.alreadygranted = l’accès aux photos est déjà activé pour l’app solstone.
+
+macos.photos.action.scan = analyser ta photothèque
+
+macos.photos.hint.scan = l’app analyse les détails de ta photothèque pour que tu puisses ouvrir ton journal et choisir ce qui entre.
+
+macos.photos.page.scanning.starting = analyse de ta photothèque en cours… détails seulement, aucune photo reçue pour l’instant.
+
+macos.photos.page.scanning.progress = analyse en cours ({ $checked } sur { $total } éléments)… détails seulement, aucune photo reçue pour l’instant.
+
+macos.photos.page.scandone = analyse terminée. aucune photo n’arrive avant que tu choisisses dans ton journal jusqu’où remonter.
+
+macos.photos.action.choose = choisir ce qui entre
+
+macos.photos.page.progress = photos vérifiées : { $done } sur { $total }
+
+macos.photos.page.steady.widen = à jour. tu peux élargir la période, voir les nombres d’éléments exclus, mettre en pause ou désactiver cette source dans ton journal.
+
+macos.photos.page.steady.all = à jour. tu peux voir les nombres d’éléments exclus, mettre en pause ou désactiver cette source dans ton journal.
+
+macos.photos.action.openjournal = ouvrir les photos dans ton journal
+
+macos.photos.fact.staysifdeleted = une photo déjà dans ton journal y reste si tu la supprimes de Photos.
+
+macos.photos.fact.keepswhatsin = ce qui est déjà dans ton journal y reste quand tu mets cette source en pause ou que tu la désactives.
+
+macos.photos.reason.unpaired = connecte d’abord un journal pour analyser ta photothèque et choisir quelles photos entrent.
+
+macos.photos.reason.journaltooold = en attente d’une mise à jour du journal.
+
+macos.photos.reason.declined = l’app solstone ne peut pas lire tes photos. active solstone dans Réglages Système pour activer cette source.
+
+macos.photos.reason.restricted = les photos sont désactivées pour l’app solstone par une restriction sur ce mac.
+
+macos.photos.tile.restricted = l’accès aux photos est restreint.
+
+macos.photos.tile.accessoff = l’accès aux photos est désactivé.
+
+macos.photos.reason.offlater = l’accès aux photos est désactivé dans Réglages Système, rien de nouveau n’arrive donc de ce mac. ce qui est déjà dans ton journal y reste.
+
+macos.photos.reason.albumcheck = ton journal n’a pas pu confirmer quelles photos tu as prises. la synchronisation des photos s’est arrêtée pour éviter d’en manquer. vérifie si une mise à jour de solstone est disponible.
+
+macos.photos.tile.checkretrying = impossible de vérifier s’il y a de nouvelles photos. l’app réessaiera.
+
+macos.photos.page.checkretrying = l’app solstone n’a pas pu vérifier s’il y a de nouvelles photos. elle réessaiera lors de la prochaine vérification.
+
+macos.photos.tile.checkfailed = impossible de vérifier s’il y a de nouvelles photos. ouvre pour réessayer.
+
+macos.photos.reason.checkfailed = l’app solstone n’a pas pu vérifier s’il y a de nouvelles photos. elle réessaiera lors de la prochaine vérification. ce qui est déjà dans ton journal y reste.
+
+macos.photos.tile.scanfailed = impossible de terminer l’analyse de ta photothèque.
+
+macos.photos.reason.scanfailed = l’app solstone n’a pas pu terminer l’analyse de ta photothèque. elle réessaiera lors de la prochaine vérification.
+
+macos.photos.action.checknow = vérifier maintenant
+
+macos.photos.tile.drive = en attente du disque qui contient ta photothèque.
+
+macos.photos.reason.drive = ta photothèque se trouve sur un disque qui n’est pas connecté. les photos arriveront de nouveau depuis ce mac dès son retour.
+
+macos.photos.tile.unavailable = impossible d’ouvrir ta photothèque.
+
+macos.photos.reason.unavailable = l’app solstone ne peut pas ouvrir ta photothèque, rien de nouveau n’arrive donc de ce mac. la réception reprendra dès que ta Photothèque système s’ouvrira dans Photos.
+
+macos.addmore.local.photos = photos que ton journal choisit dans ta photothèque Photos
+
+macos.desktopshellmodel.photos.plural = { $count ->
+    [one] { $display } photo
+    [many] { $display } de photos
+    *[other] { $display } photos
+    }

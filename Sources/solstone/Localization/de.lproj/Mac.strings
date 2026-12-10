@@ -53,7 +53,7 @@
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e6f6273696469616e</key>
 	<string>Markdown-Notizen aus einem Vault auf diesem Mac</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e70686f746f73</key>
-	<string>photos your journal picks from your Photos library</string>
+	<string>Fotos, die dein Journal aus deiner Fotomediathek auswählt</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e</key>
 	<string>was auf deinem Bildschirm ist, Computerton und Bildschirmaktivität</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e73637265656e73686f7473</key>
@@ -1675,93 +1675,93 @@
 	<key>m6d61636f732e70617573656d616e616765722e73656373</key>
 	<string>⁨%1$@⁩ s</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e636865636b6e6f77</key>
-	<string>check now</string>
+	<string>jetzt prüfen</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e63686f6f7365</key>
-	<string>choose what comes in</string>
+	<string>wählen, was hereinkommt</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e6f70656e6a6f75726e616c</key>
-	<string>open photos in your journal</string>
+	<string>Fotos in deinem Journal öffnen</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7363616e</key>
-	<string>scan your library</string>
+	<string>deine Fotomediathek prüfen</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6e</key>
-	<string>turn on photos</string>
+	<string>Fotos einschalten</string>
 	<key>m6d61636f732e70686f746f732e666163742e6b656570737768617473696e</key>
-	<string>what's already in your journal stays when you pause or turn this off.</string>
+	<string>was schon in deinem Journal ist, bleibt, wenn du pausierst oder das ausschaltest.</string>
 	<key>m6d61636f732e70686f746f732e666163742e7374617973696664656c65746564</key>
-	<string>a photo already in your journal stays there if you delete it from Photos.</string>
+	<string>ein Foto, das schon in deinem Journal ist, bleibt dort, wenn du es aus der Fotos-App löschst.</string>
 	<key>m6d61636f732e70686f746f732e68696e742e7363616e</key>
-	<string>scans your photo library details so you can open your journal and choose what comes in.</string>
+	<string>prüft die Details deiner Fotomediathek, damit du dein Journal öffnen und wählen kannst, was hereinkommt.</string>
 	<key>m6d61636f732e70686f746f732e68696e742e7475726e6f6e</key>
-	<string>asks macos for access to your photos.</string>
+	<string>bittet macOS um Zugriff auf deine Fotos.</string>
 	<key>m6d61636f732e70686f746f732e6c6162656c</key>
-	<string>photos</string>
+	<string>Fotos</string>
 	<key>m6d61636f732e70686f746f732e706167652e616c72656164796772616e746564</key>
-	<string>photo access is already on for the solstone app.</string>
+	<string>Fotozugriff ist für die solstone-App bereits an.</string>
 	<key>m6d61636f732e70686f746f732e706167652e636865636b7265747279696e67</key>
-	<string>the solstone app couldn't check for new photos. it will try again on the next check.</string>
+	<string>die solstone-App konnte nicht auf neue Fotos prüfen. sie versucht es bei der nächsten Prüfung erneut.</string>
 	<key>m6d61636f732e70686f746f732e706167652e6f6666</key>
-	<string>photos is off. what's already in your journal stays.</string>
+	<string>Fotos sind aus. was schon in deinem Journal ist, bleibt.</string>
 	<key>m6d61636f732e70686f746f732e706167652e70726f6772657373</key>
-	<string>⁨%1$@⁩ of ⁨%2$@⁩ photos checked</string>
+	<string>⁨%1$@⁩ von ⁨%2$@⁩ Fotos geprüft</string>
 	<key>m6d61636f732e70686f746f732e706167652e7363616e646f6e65</key>
-	<string>scan finished. no photos come in until you choose how far back in your journal.</string>
+	<string>Prüfung abgeschlossen. es kommen keine Fotos herein, bis du in deinem Journal wählst, wie weit zurück.</string>
 	<key>m6d61636f732e70686f746f732e706167652e7363616e6e696e672e70726f6772657373</key>
-	<string>scanning ⁨%1$@⁩ of ⁨%2$@⁩ items… details only, no photos brought in yet.</string>
+	<string>Prüfung läuft: ⁨%1$@⁩ von ⁨%2$@⁩ Elementen… nur Details, noch keine Fotos übernommen.</string>
 	<key>m6d61636f732e70686f746f732e706167652e7363616e6e696e672e7374617274696e67</key>
-	<string>scanning your library… details only, no photos brought in yet.</string>
+	<string>deine Fotomediathek wird geprüft… nur Details, noch keine Fotos übernommen.</string>
 	<key>m6d61636f732e70686f746f732e706167652e7374656164792e616c6c</key>
-	<string>up to date. see left-out counts, pause, or turn off in your journal.</string>
+	<string>auf dem neuesten Stand. in deinem Journal kannst du die Anzahl ausgelassener Fotos ansehen, pausieren oder ausschalten.</string>
 	<key>m6d61636f732e70686f746f732e706167652e7374656164792e776964656e</key>
-	<string>up to date. widen range, see left-out counts, pause, or turn off in your journal.</string>
+	<string>auf dem neuesten Stand. in deinem Journal kannst du den Zeitraum erweitern, die Anzahl ausgelassener Fotos ansehen, pausieren oder ausschalten.</string>
 	<key>m6d61636f732e70686f746f732e706167652e73797374656d6c696272617279</key>
-	<string>if you keep more than one photo library, only your System Photo Library comes in.</string>
+	<string>wenn du mehr als eine Fotomediathek hast, wird nur deine Systemfotomediathek übernommen.</string>
 	<key>m6d61636f732e70686f746f732e706167652e77686174697474616b6573696e</key>
-	<string>while this is on, the solstone app reads the details of the photos in your library so your journal can choose which photos belong to your days. it then takes in small copies of only those and adds them to your journal. originals stay in your library, hidden photos are never read, and nothing in your library is changed.</string>
+	<string>solange das an ist, liest die solstone-App die Details der Fotos in deiner Fotomediathek, damit dein Journal auswählen kann, welche Fotos zu deinen Tagen gehören. danach nimmt sie nur von diesen Fotos kleine Kopien entgegen und fügt sie deinem Journal hinzu. Originale bleiben in deiner Fotomediathek, ausgeblendete Fotos werden nie gelesen und in deiner Fotomediathek wird nichts geändert.</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e616c62756d636865636b</key>
-	<string>your journal couldn't confirm which photos you took, so photo sync stopped rather than miss your photos. check for a solstone update.</string>
+	<string>dein Journal konnte nicht feststellen, welche Fotos du aufgenommen hast, daher wurde der Fotoabgleich beendet, damit keine Fotos übergangen werden. suche nach einer Aktualisierung für solstone.</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e636865636b6661696c6564</key>
-	<string>the solstone app couldn't check for new photos. it will try again on the next check. what's already in your journal stays.</string>
+	<string>die solstone-App konnte nicht auf neue Fotos prüfen. sie versucht es bei der nächsten Prüfung erneut. was schon in deinem Journal ist, bleibt.</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e6465636c696e6564</key>
-	<string>the solstone app can't read your photos. switch on solstone in System Settings to turn this on.</string>
+	<string>die solstone-App kann deine Fotos nicht lesen. schalte solstone in den Systemeinstellungen ein, um das einzuschalten.</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e6472697665</key>
-	<string>your photo library is on a drive that isn't connected. photos come in from this mac again once it's back.</string>
+	<string>deine Fotomediathek liegt auf einem Laufwerk, das nicht verbunden ist. sobald es wieder verbunden ist, kommen wieder Fotos von diesem Mac herein.</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e6a6f75726e616c746f6f6f6c64</key>
-	<string>waiting for a journal update.</string>
+	<string>wartet auf eine Aktualisierung des Journals.</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e6f66666c61746572</key>
-	<string>photo access is off in System Settings, so nothing new comes in from this mac. what's already in your journal stays.</string>
+	<string>Fotozugriff ist in den Systemeinstellungen aus, daher kommt von diesem Mac nichts Neues herein. was schon in deinem Journal ist, bleibt.</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e72657374726963746564</key>
-	<string>photos are turned off for the solstone app by a restriction on this mac.</string>
+	<string>Fotos sind für die solstone-App durch eine Einschränkung auf diesem Mac ausgeschaltet.</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e7363616e6661696c6564</key>
-	<string>the solstone app couldn't finish scanning your library. it will try again on the next check.</string>
+	<string>die solstone-App konnte deine Fotomediathek nicht vollständig prüfen. sie versucht es bei der nächsten Prüfung erneut.</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e756e617661696c61626c65</key>
-	<string>the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos.</string>
+	<string>die solstone-App kann deine Fotomediathek nicht öffnen, daher kommt von diesem Mac nichts Neues herein. es geht weiter, sobald sich deine Systemfotomediathek in der Fotos-App öffnet.</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e756e706169726564</key>
-	<string>connect a journal first to scan your library and choose which photos come in.</string>
+	<string>verbinde zuerst ein Journal, um deine Fotomediathek zu prüfen und zu wählen, welche Fotos hereinkommen.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e6163636573736f6666</key>
-	<string>photo access is off.</string>
+	<string>Fotozugriff ist aus.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e616c62756d636865636b</key>
-	<string>photo sync stopped. check for a solstone update.</string>
+	<string>Fotoabgleich beendet. suche nach einer Aktualisierung für solstone.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e636865636b6661696c6564</key>
-	<string>couldn't check for new photos. open to try again.</string>
+	<string>Prüfung auf neue Fotos fehlgeschlagen. öffne, um es erneut zu versuchen.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e636865636b7265747279696e67</key>
-	<string>couldn't check for new photos. will try again.</string>
+	<string>Prüfung auf neue Fotos fehlgeschlagen. wird erneut versucht.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e63686f6f7365</key>
-	<string>scanned. open your journal to choose what comes in.</string>
+	<string>geprüft. öffne dein Journal, um zu wählen, was hereinkommt.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e6472697665</key>
-	<string>waiting for the drive with your photo library.</string>
+	<string>wartet auf das Laufwerk mit deiner Fotomediathek.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e706175736564</key>
-	<string>paused. no photos are coming in.</string>
+	<string>pausiert. es kommen keine Fotos herein.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e70726f6772657373</key>
-	<string>⁨%1$@⁩ of ⁨%2$@⁩ checked</string>
+	<string>⁨%1$@⁩ von ⁨%2$@⁩ geprüft</string>
 	<key>m6d61636f732e70686f746f732e74696c652e72657374726963746564</key>
-	<string>photo access is restricted.</string>
+	<string>Fotozugriff ist eingeschränkt.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e7363616e6661696c6564</key>
-	<string>couldn't finish scanning your library.</string>
+	<string>deine Fotomediathek konnte nicht vollständig geprüft werden.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e7363616e6e696e67</key>
-	<string>scanning your library…</string>
+	<string>deine Fotomediathek wird geprüft…</string>
 	<key>m6d61636f732e70686f746f732e74696c652e737465616479</key>
-	<string>from Photos</string>
+	<string>aus der Fotos-App</string>
 	<key>m6d61636f732e70686f746f732e74696c652e756e617661696c61626c65</key>
-	<string>can't open your photo library.</string>
+	<string>deine Fotomediathek kann nicht geöffnet werden.</string>
 	<key>m6d61636f732e73637265656e73686f742e616363657373746f796f7572666f6c646572</key>
 	<string>der Zugriff auf deinen Ordner ⁨%1$@⁩ ist für die solstone-App aus.</string>
 	<key>m6d61636f732e73637265656e73686f742e616c6c6f666974</key>

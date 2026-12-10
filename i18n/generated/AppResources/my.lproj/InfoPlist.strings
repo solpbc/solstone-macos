@@ -15,7 +15,7 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>solstone အက်ပ်က ၎င်းနှင့် မျှဝေသည့်အရာကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>the solstone app reads the details of the photos in your library and takes in small copies of only the photos your journal picks, adding them to your journal. nothing in your library is changed, and hidden photos are never read.</string>
+	<string>solstone အက်ပ်က သင့်ဓာတ်ပုံစုထဲရှိ ဓာတ်ပုံများ၏ အသေးစိတ်အချက်အလက်များကို ဖတ်ရှုပြီး သင့်ဂျာနယ် ရွေးချယ်သည့် ဓာတ်ပုံများ၏ မိတ္တူအသေးများကိုသာ လက်ခံကာ သင့်ဂျာနယ်ထဲသို့ ထည့်သွင်းသည်။ သင့်ဓာတ်ပုံစုထဲတွင် မည်သည့်အရာမျှ မပြောင်းလဲဘဲ ဖျောက်ထားသည့် ဓာတ်ပုံများကို မည်သည့်အခါမျှ မဖတ်ပါ။</string>
 	<key>NSScreenCaptureUsageDescription</key>
 	<string>solstone အက်ပ်က ၎င်းနှင့် မျှဝေသည့်အရာကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။</string>
 	<key>NSSystemAudioRecordingUsageDescription</key>
