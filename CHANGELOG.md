@@ -7,10 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.95] - 2026-12-10
+
 ### Fixed
 
-- on your mac, when a lot has changed in your Photos library since the solstone app last checked, it now catches up in steps instead of checking your whole library again. a photo you delete and then restore before the next check is no longer left out.
-- on your mac, photos from your Photos library no longer says it needs attention when a check fails only because the connection to your journal dropped, the check was interrupted, or your journal was busy. the solstone app tries again on its own, and photos shows "needs attention" only when checks have kept failing for a day or a problem the app can't fix on its own keeps coming back.
+- on your mac, when a lot has changed in your Photos library since the solstone app last checked, it now catches up in steps instead of checking your whole library again.
+- on your mac, photos no longer says it needs attention when a check fails only because the connection to your journal dropped, the check was interrupted, or your journal was busy. the solstone app tries again on its own.
+- on your mac, if the solstone app goes so long without reaching your journal that its private network access runs out, it now reconnects on its own once your mac is back on your home network or your VPN. before, it kept retrying and did not reconnect on its own.
 
 ## [2.0.94] - 2026-12-09
 
