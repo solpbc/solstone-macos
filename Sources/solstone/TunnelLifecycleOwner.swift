@@ -63,17 +63,47 @@ enum PairingRelayAccessStatus: Sendable, Equatable {
 }
 
 struct TunnelDeviceTokenRefreshing: Sendable {
-    let refreshIfNeeded: @Sendable (StoredPairing, Date) async -> DeviceTokenRefreshResult
-    let refreshNow: @Sendable (StoredPairing) async -> DeviceTokenRefreshResult
+    let refreshIfNeeded: @Sendable (StoredPairing, Date) async -> TunnelTokenRefreshOutcome
+    let refreshNow: @Sendable (StoredPairing, Date) async -> TunnelTokenRefreshOutcome
 
-    static func live(clientInfo: SPLClientInfo = SPLRuntime.clientInfo) -> TunnelDeviceTokenRefreshing {
-        let refresher = DeviceTokenRefresher(clientInfo: clientInfo)
-        return TunnelDeviceTokenRefreshing(
+    init(
+        refreshIfNeeded: @escaping @Sendable (StoredPairing, Date) async -> DeviceTokenRefreshResult,
+        refreshNow: @escaping @Sendable (StoredPairing) async -> DeviceTokenRefreshResult
+    ) {
+        self.refreshIfNeeded = { pairing, now in
+            TunnelTokenRefreshOutcome(from: await refreshIfNeeded(pairing, now))
+        }
+        self.refreshNow = { pairing, _ in
+            TunnelTokenRefreshOutcome(from: await refreshNow(pairing))
+        }
+    }
+
+    static func withOutcomes(
+        refreshIfNeeded: @escaping @Sendable (StoredPairing, Date) async -> TunnelTokenRefreshOutcome,
+        refreshNow: @escaping @Sendable (StoredPairing, Date) async -> TunnelTokenRefreshOutcome
+    ) -> TunnelDeviceTokenRefreshing {
+        TunnelDeviceTokenRefreshing(
+            outcomeRefreshIfNeeded: refreshIfNeeded,
+            outcomeRefreshNow: refreshNow
+        )
+    }
+
+    private init(
+        outcomeRefreshIfNeeded: @escaping @Sendable (StoredPairing, Date) async -> TunnelTokenRefreshOutcome,
+        outcomeRefreshNow: @escaping @Sendable (StoredPairing, Date) async -> TunnelTokenRefreshOutcome
+    ) {
+        self.refreshIfNeeded = outcomeRefreshIfNeeded
+        self.refreshNow = outcomeRefreshNow
+    }
+
+    static func live(clientInfo _: SPLClientInfo = SPLRuntime.clientInfo) -> TunnelDeviceTokenRefreshing {
+        let refresher = MacRelayTokenRefresher()
+        return .withOutcomes(
             refreshIfNeeded: { pairing, now in
                 await refresher.refreshIfNeeded(pairing: pairing, now: now)
             },
-            refreshNow: { pairing in
-                await refresher.refreshNow(pairing: pairing)
+            refreshNow: { pairing, now in
+                await refresher.refreshNow(pairing: pairing, now: now)
             }
         )
     }
@@ -139,6 +169,7 @@ final class TunnelLifecycleOwner {
     private(set) var ordinaryRouteRevoked = false
     private(set) var relayAccessStatus: PairingRelayAccessStatus = .noPairing
     private(set) var liveRelayEligible: Bool = true
+    private(set) var relayAwaitingHomeRenewal: Bool = false
     /// The journal addresses dialed in the current connection cycle, distinct
     /// and in dial order. A `.connecting` plan is not a dial, and the relay is
     /// never listed.
@@ -246,7 +277,7 @@ final class TunnelLifecycleOwner {
         guard case .loaded(let pairing) = cachedPairingOutcome else {
             return nil
         }
-        for candidate in usableCandidates(for: pairing) {
+        for candidate in configuredCandidates(for: pairing) {
             if case .relay(let endpoint, _, _) = candidate {
                 return JournalAddressText.relayHost(endpoint)
             }
@@ -331,6 +362,10 @@ final class TunnelLifecycleOwner {
     private var authRefreshGeneration = 0
     @ObservationIgnored
     private var pendingReactiveRefresh = false
+    @ObservationIgnored
+    private var homeRenewalRedialTask: Task<Void, Never>?
+    @ObservationIgnored
+    private var homeRenewalRedialGeneration: UInt64 = 0
     @ObservationIgnored
     private var didWakeObserver: NSObjectProtocol?
     @ObservationIgnored
@@ -518,6 +553,7 @@ final class TunnelLifecycleOwner {
             return
         }
         running = true
+        clearHomeRenewalParking()
         presenter = JournalConnectionPresenter(now: now())
         screenLocked = false
         keepaliveResting = false
@@ -539,6 +575,7 @@ final class TunnelLifecycleOwner {
         removeWakeUnlockObservers()
         startTask?.cancel()
         startTask = nil
+        clearHomeRenewalParking()
         cancelReactiveTokenRefresh()
         pathMonitor.stop()
         currentPathSignature = nil
@@ -573,6 +610,7 @@ final class TunnelLifecycleOwner {
         connectedDirectEndpoint = nil
         invalidatePairingCache()
         liveRelayEligible = true
+        clearHomeRenewalParking()
         pendingDurableClear = nil
         refreshTunnelManagedFromStoredPairing()
         switch loadPairingCached() {
@@ -629,6 +667,11 @@ final class TunnelLifecycleOwner {
         recorder.enqueue(.tunnelReconnectManual)
         coalescedReconnectInFlight = true
 
+        if relayAwaitingHomeRenewal {
+            scheduleHomeRenewalDirectRedial(forCoalescedReconnect: true)
+            return
+        }
+
         if establishmentInFlight {
             if inFlightEstablishmentBackoffTask != nil {
                 inFlightEstablishmentBackoffTask?.cancel()
@@ -680,6 +723,7 @@ final class TunnelLifecycleOwner {
         transportAttemptID &+= 1
         startTask?.cancel()
         startTask = nil
+        clearHomeRenewalParking()
         cancelReactiveTokenRefresh()
         stopProbe()
         state = .disconnected
@@ -747,7 +791,15 @@ final class TunnelLifecycleOwner {
         presenter.resume(at: now())
         updateConnectionVerdict()
         if let transport { await reconcileKeepalive(on: transport) }
-        guard case .connected(let localPort, _) = state else { return }
+        guard case .connected(let localPort, _) = state else {
+            if relayAwaitingHomeRenewal {
+                scheduleHomeRenewalDirectRedial()
+            }
+            return
+        }
+        if let pairing = currentStoredPairing(), needsRelayAccessUpgrade(for: pairing) {
+            await retriggerRelayAccessIfIdle(localPort: localPort)
+        }
         let generation = probeGeneration
         let incarnation = transportIncarnation
         let succeeded = await probe(localPort, Self.probeTimeout)
@@ -901,6 +953,7 @@ final class TunnelLifecycleOwner {
                             _ = try RelayAccessValidation.decode(data, expectedInstanceID: pairing.instanceID, now: self.now())
                         }
                     )
+                    clearHomeRenewalParking()
                     cancelReactiveTokenRefresh()
                     transportAttemptID &+= 1
                     pendingDurableClear = nil
@@ -926,6 +979,7 @@ final class TunnelLifecycleOwner {
                 splOwnerLog.debug("handleRelayAccessOutcome .ready dropped: generation drift (store: \(currentPairingGen)/\(currentAccessGen), outcome: \(pairingGen)/\(newAccessGen))")
                 return
             }
+            clearHomeRenewalParking()
             liveRelayEligible = true
             setCachedPairingOutcome(.loaded(updatedPairing))
             await replaceLiveTransport(with: updatedPairing)
@@ -988,6 +1042,7 @@ final class TunnelLifecycleOwner {
     }
 
     private func performLiveDisable(deadline: ContinuousClock.Instant = .now + .seconds(15), burstID: UInt64? = nil) async {
+        clearHomeRenewalParking()
         liveRelayEligible = false
         relayAccessStatus = .unavailable
         cancelReactiveTokenRefresh()
@@ -1212,7 +1267,7 @@ final class TunnelLifecycleOwner {
         establishedLoopbackPort = connection.localPort
         installedPairing = pairing
         installedSourceGeneration = pairingGeneration
-        installedRelayEligible = liveRelayEligible
+        installedRelayEligible = liveRelayEligible && !relayAwaitingHomeRenewal
         observe(candidate, generation: transportIncarnation, initialBurstID: burstID)
         if let oldTransport, oldTransport !== candidate { Task { await oldTransport.disconnect() } }
         publishingOptionalBurstID = burstID
@@ -1290,7 +1345,7 @@ final class TunnelLifecycleOwner {
             }
             await connect()
 
-        case .notNeeded, .transientFailure:
+        case .notNeeded, .transientFailure, .renewFromHome:
             await connect()
 
         case .definitiveAuthFailure:
@@ -1857,7 +1912,7 @@ final class TunnelLifecycleOwner {
             }
 
             let (capturedPairingGen, capturedAccessGen) = credentialStore.currentGenerations()
-            let result = await tokenRefresher.refreshNow(pairing)
+            let result = await tokenRefresher.refreshNow(pairing, now())
             guard running, !Task.isCancelled, authRefreshGeneration == generation,
                   credentialStore.matches(pairing: capturedPairingGen, access: capturedAccessGen)
             else { return }
@@ -1882,6 +1937,7 @@ final class TunnelLifecycleOwner {
                         deviceToken: deviceToken,
                         expiresAtString: expiresAt
                     )
+                    clearHomeRenewalParking()
                     transportAttemptID &+= 1
                     setCachedPairingOutcome(.loaded(persisted))
                 } catch {
@@ -1950,11 +2006,313 @@ final class TunnelLifecycleOwner {
                     return
                 }
 
+            case .renewFromHome:
+                splOwnerLog.info("reactive token refresh requires home renewal; preserving pairing and parking relay")
+                pendingReactiveRefresh = false
+                relayAwaitingHomeRenewal = true
+                await disconnectCurrentTransport()
+                guard running, !Task.isCancelled, authRefreshGeneration == generation,
+                      relayAwaitingHomeRenewal,
+                      credentialStore.matches(pairing: capturedPairingGen, access: capturedAccessGen)
+                else { return }
+                isTunnelManaged = !configuredCandidates(for: pairing).isEmpty
+                state = .connecting
+                updateConnectionVerdict()
+                scheduleHomeRenewalDirectRedial()
+                return
+
             case .definitiveAuthFailure:
                 if credentialStore.matches(pairing: capturedPairingGen, access: capturedAccessGen) {
                     await retirePairingAndFailRevoked(expectedPairing: capturedPairingGen, expectedAccess: capturedAccessGen)
                 }
                 return
+            }
+        }
+    }
+
+    private func clearHomeRenewalParking() {
+        relayAwaitingHomeRenewal = false
+        homeRenewalRedialGeneration &+= 1
+        homeRenewalRedialTask?.cancel()
+        homeRenewalRedialTask = nil
+    }
+
+    private func needsRelayAccessUpgrade(for pairing: StoredPairing) -> Bool {
+        if relayAwaitingHomeRenewal {
+            return true
+        }
+        guard liveRelayEligible, !installedTransportDialsRelay else {
+            return false
+        }
+        if case .enrolled = pairing.relayEnrollment {
+            return true
+        }
+        return false
+    }
+
+    private func retriggerRelayAccessIfIdle(localPort: Int) async {
+        guard running, !Task.isCancelled,
+              case .connected(let currentPort, _) = state,
+              currentPort == localPort,
+              establishedLoopbackPort == localPort,
+              let pairing = currentStoredPairing(),
+              credentialStore.admission(for: pairing) == .ready,
+              needsRelayAccessUpgrade(for: pairing) else {
+            return
+        }
+        guard !(await relayAccessSequencer.isBusy) else {
+            return
+        }
+        guard running, !Task.isCancelled,
+              case .connected(let recheckedPort, _) = state,
+              recheckedPort == localPort,
+              establishedLoopbackPort == localPort,
+              let recheckedPairing = currentStoredPairing(),
+              recheckedPairing.instanceID == pairing.instanceID,
+              credentialStore.admission(for: recheckedPairing) == .ready,
+              needsRelayAccessUpgrade(for: recheckedPairing) else {
+            return
+        }
+        optionalBurstID &+= 1
+        let burst = optionalBurstID
+        let (pGen, aGen) = credentialStore.currentGenerations()
+        await relayAccessSequencer.enqueue(
+            target: .init(
+                localPort: localPort,
+                instanceID: recheckedPairing.instanceID,
+                pairingGeneration: pGen,
+                accessMutationGeneration: aGen,
+                transportAttempt: transportAttemptID
+            ),
+            burstID: burst
+        )
+    }
+
+    private func scheduleHomeRenewalDirectRedial(forCoalescedReconnect: Bool = false) {
+        guard running, relayAwaitingHomeRenewal else {
+            if forCoalescedReconnect { coalescedReconnectInFlight = false }
+            return
+        }
+        if case .connected(let localPort, _) = state, establishedLoopbackPort == localPort, transport != nil {
+            if forCoalescedReconnect { coalescedReconnectInFlight = false }
+            return
+        }
+        let previous = homeRenewalRedialTask
+        previous?.cancel()
+        homeRenewalRedialGeneration &+= 1
+        let generation = homeRenewalRedialGeneration
+        homeRenewalRedialTask = Task { @MainActor [weak self] in
+            defer {
+                if forCoalescedReconnect {
+                    self?.coalescedReconnectInFlight = false
+                }
+            }
+            await previous?.value
+            guard let self, self.running, !Task.isCancelled,
+                  self.relayAwaitingHomeRenewal,
+                  self.homeRenewalRedialGeneration == generation else {
+                return
+            }
+            await self.runHomeRenewalDirectRedial(generation: generation)
+            if self.homeRenewalRedialGeneration == generation {
+                self.homeRenewalRedialTask = nil
+            }
+        }
+    }
+
+    private func runHomeRenewalDirectRedial(generation: UInt64) async {
+        guard running, !Task.isCancelled, relayAwaitingHomeRenewal,
+              homeRenewalRedialGeneration == generation else {
+            return
+        }
+        if case .connected(let localPort, _) = state, establishedLoopbackPort == localPort, transport != nil {
+            return
+        }
+
+        let pairing: StoredPairing
+        switch loadPairingCached() {
+        case .loaded(let loaded):
+            pairing = loaded
+        case .absent:
+            clearHomeRenewalParking()
+            becomeDormant(tunnelManaged: false)
+            return
+        case .failed:
+            await failWithKeychainUnavailable()
+            return
+        }
+
+        let admission = credentialStore.admission(for: pairing)
+        carriedPairingAdmission = admission
+        guard admission == .ready else {
+            await failWithKeychainUnavailable()
+            return
+        }
+
+        isTunnelManaged = !configuredCandidates(for: pairing).isEmpty
+        let directCandidates = usableCandidates(for: pairing)
+        guard !directCandidates.isEmpty else {
+            state = .connecting
+            updateConnectionVerdict()
+            return
+        }
+
+        state = .connecting
+        stopProbe()
+
+        transportAttemptID &+= 1
+        let attemptID = transportAttemptID
+        let (pGen, aGen) = credentialStore.currentGenerations()
+        let candidate = makeTransport()
+        retainedCandidate = candidate
+        observeUnknownJournalSightings(of: candidate)
+
+        let singleShot = SingleShotTriggerBox()
+        let disconnectCandidateOnce: @MainActor () async -> Void = { [weak self] in
+            if let existing = singleShot.disconnectTask {
+                await existing.value
+                return
+            }
+            let task = Task { @MainActor [weak self] in
+                if let self, self.transportAttemptID == attemptID {
+                    self.attemptObservationTask?.cancel()
+                    self.attemptObservationTask = nil
+                    if self.retainedCandidate === candidate {
+                        self.retainedCandidate = nil
+                    }
+                }
+                await candidate.disconnect()
+            }
+            singleShot.disconnectTask = task
+            await task.value
+        }
+
+        attemptObservationTask?.cancel()
+        attemptObservationTask = Task { @MainActor [weak self] in
+            for await attemptState in candidate.attemptStateUpdates {
+                guard let self, self.running, !Task.isCancelled,
+                      self.transportAttemptID == attemptID else {
+                    return
+                }
+                self.supervisorAttemptState = attemptState
+                self.updateConnectionVerdict()
+                if case .unavailable(.retrying) = attemptState {
+                    singleShot.triggeredByRetry = true
+                    self.attemptObservationTask = nil
+                    if self.retainedCandidate === candidate {
+                        self.retainedCandidate = nil
+                    }
+                    Task { @MainActor in
+                        await disconnectCandidateOnce()
+                    }
+                    return
+                }
+            }
+            guard let self, self.running, !Task.isCancelled,
+                  self.transportAttemptID == attemptID,
+                  !self.isIntentionallyRetiring,
+                  !singleShot.triggeredByRetry,
+                  singleShot.disconnectTask == nil else {
+                return
+            }
+            await self.handleUnexpectedAttemptStreamCompletion(forIncarnation: nil, forAttempt: attemptID)
+        }
+
+        let dialObservation = Task { @MainActor [weak self] in
+            for await tunnelState in candidate.stateUpdates {
+                guard let self, self.running, !Task.isCancelled,
+                      self.transportAttemptID == attemptID else {
+                    return
+                }
+                self.noteDialProgress(tunnelState)
+            }
+        }
+        defer {
+            dialObservation.cancel()
+            if self.transportAttemptID == attemptID {
+                self.attemptObservationTask?.cancel()
+                self.attemptObservationTask = nil
+                if self.retainedCandidate === candidate {
+                    self.retainedCandidate = nil
+                }
+            }
+        }
+
+        let preferredPort = credentialStore.preferredWebOriginPort(for: pairing, expectedGeneration: pGen)
+        let connectTask = Task<TunnelTransportConnection, any Error> { @MainActor [weak self] in
+            try await candidate.connect(
+                pairing: pairing,
+                candidates: directCandidates,
+                preferredPort: preferredPort,
+                beforeLocalProxyStart: nil,
+                onLocalProxyStart: { starting in
+                    if starting {
+                        self?.beginProxyStart(attempt: attemptID)
+                    } else {
+                        self?.endProxyStart(attempt: attemptID)
+                    }
+                }
+            )
+        }
+        inFlightConnectTask = connectTask
+
+        do {
+            let connection = try await withTaskCancellationHandler {
+                try await connectTask.value
+            } onCancel: {
+                connectTask.cancel()
+                Task { @MainActor in
+                    await disconnectCandidateOnce()
+                }
+            }
+            if inFlightConnectTask == connectTask {
+                inFlightConnectTask = nil
+            }
+            guard operationIsCurrent(pairing: pGen, access: aGen, attempt: attemptID),
+                  !rejectedAttemptIDs.contains(attemptID),
+                  relayAwaitingHomeRenewal,
+                  homeRenewalRedialGeneration == generation else {
+                await disconnectCandidateOnce()
+                return
+            }
+            if self.retainedCandidate === candidate {
+                self.retainedCandidate = nil
+            }
+            attemptObservationTask?.cancel()
+            attemptObservationTask = nil
+            install(candidate, connection: connection, pairing: pairing, pairingGeneration: pGen, attemptID: attemptID)
+        } catch {
+            if inFlightConnectTask == connectTask {
+                inFlightConnectTask = nil
+            }
+            await disconnectCandidateOnce()
+            guard operationIsCurrent(pairing: pGen, access: aGen, attempt: attemptID),
+                  !rejectedAttemptIDs.contains(attemptID) else {
+                return
+            }
+            if let sessionError = error as? SessionError {
+                switch sessionError {
+                case .revoked:
+                    await retirePairingAndFailRevoked(expectedPairing: pGen, expectedAccess: aGen)
+                    return
+                case .refusalsExhausted:
+                    await failWithRefusalsExhausted()
+                    return
+                case .notEntitled:
+                    await failWithNotEntitled()
+                    return
+                default:
+                    break
+                }
+            }
+            if error is LoopbackProxyError {
+                clearHomeRenewalParking()
+                state = .error(.loopbackUnavailable)
+                return
+            }
+            if relayAwaitingHomeRenewal, homeRenewalRedialGeneration == generation {
+                state = .connecting
+                updateConnectionVerdict()
             }
         }
     }
@@ -1975,25 +2333,34 @@ final class TunnelLifecycleOwner {
             networkAvailable = status.isSatisfied
             updateConnectionVerdict()
         }
-        guard case .connected(let localPort, _) = state,
-              status.isSatisfied,
-              let previous,
-              previous.bucket != status.bucket
-        else {
+        guard status.isSatisfied, let previous, previous != status.signature else {
             return
         }
-
-        // A slow HTTP answer says nothing about the carrier. Try a better route
-        // without tearing down the working carrier.
-        let incarnation = transportIncarnation
-        let generation = probeGeneration
-        Task { @MainActor [weak self] in
-            guard let self else { return }
-            let answered = await self.probe(localPort, Self.probeTimeout)
-            guard self.probeResultIsCurrent(localPort: localPort, generation: generation, incarnation: incarnation) else { return }
-            if answered { self.noteJournalHeard(at: self.now()) }
-            splOwnerLog.notice("path change probe ok=\(answered, privacy: .public) reconnect=false")
-            await self.transport?.requestUpgrade()
+        if case .connected(let localPort, _) = state {
+            if let pairing = currentStoredPairing(), needsRelayAccessUpgrade(for: pairing) {
+                Task { @MainActor [weak self] in
+                    await self?.retriggerRelayAccessIfIdle(localPort: localPort)
+                }
+            }
+            guard previous.bucket != status.bucket else {
+                return
+            }
+            // A slow HTTP answer says nothing about the carrier. Try a better route
+            // without tearing down the working carrier.
+            let incarnation = transportIncarnation
+            let generation = probeGeneration
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                let answered = await self.probe(localPort, Self.probeTimeout)
+                guard self.probeResultIsCurrent(localPort: localPort, generation: generation, incarnation: incarnation) else { return }
+                if answered { self.noteJournalHeard(at: self.now()) }
+                splOwnerLog.notice("path change probe ok=\(answered, privacy: .public) reconnect=false")
+                await self.transport?.requestUpgrade()
+            }
+            return
+        }
+        if relayAwaitingHomeRenewal {
+            scheduleHomeRenewalDirectRedial()
         }
     }
 
@@ -2109,7 +2476,7 @@ final class TunnelLifecycleOwner {
         updateConnectionVerdict()
     }
 
-    private func usableCandidates(for pairing: StoredPairing) -> [TransportEndpoint] {
+    private func configuredCandidates(for pairing: StoredPairing) -> [TransportEndpoint] {
         TransportEndpoint.candidates(for: pairing).filter { candidate in
             switch candidate {
             case .lan(let host, let port, _, _):
@@ -2120,6 +2487,15 @@ final class TunnelLifecycleOwner {
                     !instanceID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
                     !deviceToken.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             }
+        }
+    }
+
+    private func usableCandidates(for pairing: StoredPairing) -> [TransportEndpoint] {
+        configuredCandidates(for: pairing).filter { candidate in
+            if relayAwaitingHomeRenewal, case .relay = candidate {
+                return false
+            }
+            return true
         }
     }
 
@@ -2210,7 +2586,7 @@ final class TunnelLifecycleOwner {
         switch outcome {
         case .loaded(let pairing):
             hasPersistedPairing = true
-            isTunnelManaged = !usableCandidates(for: pairing).isEmpty
+            isTunnelManaged = !configuredCandidates(for: pairing).isEmpty
             isPairedHome = Self.isHomePairing(pairing)
         case .absent:
             hasPersistedPairing = false
@@ -2225,6 +2601,7 @@ final class TunnelLifecycleOwner {
     }
 
     private func becomeDormant(tunnelManaged: Bool) {
+        clearHomeRenewalParking()
         isTunnelManaged = tunnelManaged
         inFlightConnectTask?.cancel()
         inFlightConnectTask = nil
@@ -2246,6 +2623,7 @@ final class TunnelLifecycleOwner {
             pairing: expectedPairing ?? currentGeneration.pairingGeneration,
             access: expectedAccess ?? currentGeneration.accessMutationGeneration
         ) else { return }
+        clearHomeRenewalParking()
         if let selfRetiringPairingGeneration, generationUnderTest == selfRetiringPairingGeneration {
             let existingInvalidation = try? credentialStore.carriedPairingRecord().invalidation
             let hasRevokedCleanup = existingInvalidation?.fingerprint == pairing.fingerprint
@@ -2311,6 +2689,7 @@ final class TunnelLifecycleOwner {
     }
 
     private func failWithKeychainUnavailable() async {
+        clearHomeRenewalParking()
         let attempt = transportAttemptID
         await disconnectCurrentTransport()
         guard running, transportAttemptID == attempt else { return }
@@ -2320,6 +2699,7 @@ final class TunnelLifecycleOwner {
     /// Keeps the credential, unlike `.revoked`: the stop holds until a new
     /// pairing replaces it, and anything waiting to be delivered stays queued.
     private func failWithRefusalsExhausted() async {
+        clearHomeRenewalParking()
         let attempt = transportAttemptID
         await disconnectCurrentTransport()
         guard running, transportAttemptID == attempt else { return }
@@ -2327,6 +2707,7 @@ final class TunnelLifecycleOwner {
     }
 
     private func failWithNotEntitled() async {
+        clearHomeRenewalParking()
         let attempt = transportAttemptID
         await disconnectCurrentTransport()
         guard running, transportAttemptID == attempt else { return }
@@ -2614,6 +2995,12 @@ private extension Duration {
 @MainActor
 private final class ReleasedTransportBox {
     var transport: (any TunnelTransporting)?
+}
+
+@MainActor
+private final class SingleShotTriggerBox {
+    var triggeredByRetry = false
+    var disconnectTask: Task<Void, Never>?
 }
 
 // A cancelled network operation may finish after its caller's deadline. The

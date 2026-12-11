@@ -121,33 +121,49 @@ final class PairingStore: @unchecked Sendable {
 extension PairingStore: PairingStoring {}
 
 actor FakeTokenRefresher {
-    private var ifNeededResults: [DeviceTokenRefreshResult]
-    private var nowResults: [DeviceTokenRefreshResult]
+    private var ifNeededResults: [TunnelTokenRefreshOutcome]
+    private var nowResults: [TunnelTokenRefreshOutcome]
+    private(set) var ifNeededCount = 0
+    private(set) var nowCount = 0
 
     nonisolated var seam: TunnelDeviceTokenRefreshing {
-        TunnelDeviceTokenRefreshing(
+        TunnelDeviceTokenRefreshing.withOutcomes(
             refreshIfNeeded: { pairing, _ in
                 await self.nextIfNeeded(defaultingTo: .notNeeded(pairing))
             },
-            refreshNow: { pairing in
+            refreshNow: { pairing, _ in
                 await self.nextNow(defaultingTo: .transientFailure(pairing))
             }
         )
     }
 
     init(ifNeededResults: [DeviceTokenRefreshResult] = [], nowResults: [DeviceTokenRefreshResult] = []) {
-        self.ifNeededResults = ifNeededResults
-        self.nowResults = nowResults
+        self.ifNeededResults = ifNeededResults.map(TunnelTokenRefreshOutcome.init(from:))
+        self.nowResults = nowResults.map(TunnelTokenRefreshOutcome.init(from:))
     }
 
-    private func nextIfNeeded(defaultingTo fallback: DeviceTokenRefreshResult) -> DeviceTokenRefreshResult {
+    static func withOutcomes(
+        ifNeeded: [TunnelTokenRefreshOutcome] = [],
+        now: [TunnelTokenRefreshOutcome] = []
+    ) -> FakeTokenRefresher {
+        FakeTokenRefresher(outcomeIfNeeded: ifNeeded, outcomeNow: now)
+    }
+
+    private init(outcomeIfNeeded: [TunnelTokenRefreshOutcome], outcomeNow: [TunnelTokenRefreshOutcome]) {
+        self.ifNeededResults = outcomeIfNeeded
+        self.nowResults = outcomeNow
+    }
+
+    private func nextIfNeeded(defaultingTo fallback: TunnelTokenRefreshOutcome) -> TunnelTokenRefreshOutcome {
+        ifNeededCount += 1
         guard !ifNeededResults.isEmpty else {
             return fallback
         }
         return ifNeededResults.removeFirst()
     }
 
-    private func nextNow(defaultingTo fallback: DeviceTokenRefreshResult) -> DeviceTokenRefreshResult {
+    private func nextNow(defaultingTo fallback: TunnelTokenRefreshOutcome) -> TunnelTokenRefreshOutcome {
+        nowCount += 1
         guard !nowResults.isEmpty else {
             return fallback
         }
@@ -958,11 +974,21 @@ final class ActualSupervisorRecorder: @unchecked Sendable {
     private let armGate: Bool
     private var sessionErrors: [Error?]
     private let useActualSupervisor: Bool
+    private let reconnectBackoff: ReconnectBackoff
+    private let sleeper: (@Sendable (Duration) async throws -> Void)?
 
-    init(armGate: Bool = false, sessionErrors: [Error?] = [], useActualSupervisor: Bool = false) {
+    init(
+        armGate: Bool = false,
+        sessionErrors: [Error?] = [],
+        useActualSupervisor: Bool = false,
+        reconnectBackoff: ReconnectBackoff = ReconnectBackoff(),
+        sleeper: (@Sendable (Duration) async throws -> Void)? = nil
+    ) {
         self.armGate = armGate
         self.sessionErrors = sessionErrors
         self.useActualSupervisor = useActualSupervisor
+        self.reconnectBackoff = reconnectBackoff
+        self.sleeper = sleeper
     }
 
     var count: Int { lock.withLock { useActualSupervisor ? supervisors.count : children.count } }
@@ -975,6 +1001,8 @@ final class ActualSupervisorRecorder: @unchecked Sendable {
                 pairing: pairing,
                 clientInfo: info,
                 policy: policy,
+                reconnectBackoff: reconnectBackoff,
+                sleeper: sleeper ?? { try await Task.sleep(for: $0) },
                 makeSession: { [children, weak self] p, i, pol, _ in
                     let err: Error? = self?.lock.withLock {
                         (self?.sessionErrors.isEmpty == false) ? self?.sessionErrors.removeFirst() : nil

@@ -16,15 +16,59 @@ struct NetworkPathStatus: Sendable, Equatable {
     let isSatisfied: Bool
     let isExpensive: Bool
     let isConstrained: Bool
+    let usesOtherInterface: Bool
+    let routedInterfaces: [String]
+    let gatewayCount: Int
+
+    init(
+        bucket: PathInterfaceBucket,
+        isSatisfied: Bool,
+        isExpensive: Bool,
+        isConstrained: Bool,
+        usesOtherInterface: Bool = false,
+        routedInterfaces: [String] = [],
+        gatewayCount: Int = 0
+    ) {
+        self.bucket = bucket
+        self.isSatisfied = isSatisfied
+        self.isExpensive = isExpensive
+        self.isConstrained = isConstrained
+        self.usesOtherInterface = usesOtherInterface
+        self.routedInterfaces = routedInterfaces
+        self.gatewayCount = gatewayCount
+    }
 
     var signature: NetworkPathSignature {
-        NetworkPathSignature(bucket: bucket, isSatisfied: isSatisfied)
+        NetworkPathSignature(
+            bucket: bucket,
+            isSatisfied: isSatisfied,
+            usesOtherInterface: usesOtherInterface,
+            routedInterfaces: routedInterfaces,
+            gatewayCount: gatewayCount
+        )
     }
 }
 
 struct NetworkPathSignature: Sendable, Equatable {
     let bucket: PathInterfaceBucket
     let isSatisfied: Bool
+    let usesOtherInterface: Bool
+    let routedInterfaces: [String]
+    let gatewayCount: Int
+
+    init(
+        bucket: PathInterfaceBucket,
+        isSatisfied: Bool,
+        usesOtherInterface: Bool = false,
+        routedInterfaces: [String] = [],
+        gatewayCount: Int = 0
+    ) {
+        self.bucket = bucket
+        self.isSatisfied = isSatisfied
+        self.usesOtherInterface = usesOtherInterface
+        self.routedInterfaces = routedInterfaces
+        self.gatewayCount = gatewayCount
+    }
 }
 
 protocol PathMonitoringSource: AnyObject, Sendable {
@@ -131,11 +175,28 @@ final class PathMonitor: Sendable {
 
 private extension NetworkPathStatus {
     init(path: NWPath) {
+        let routedInterfaces = path.availableInterfaces
+            .filter { interface in
+                switch interface.type {
+                case .wifi, .wiredEthernet, .cellular, .other:
+                    let name = interface.name.lowercased()
+                    return !name.hasPrefix("awdl") && !name.hasPrefix("llw")
+                case .loopback:
+                    return false
+                @unknown default:
+                    return false
+                }
+            }
+            .map(\.name)
+            .sorted()
         self.init(
             bucket: path.interfaceBucket,
             isSatisfied: path.status == .satisfied,
             isExpensive: path.isExpensive,
-            isConstrained: path.isConstrained
+            isConstrained: path.isConstrained,
+            usesOtherInterface: path.usesInterfaceType(.other),
+            routedInterfaces: routedInterfaces,
+            gatewayCount: path.gateways.count
         )
     }
 }
