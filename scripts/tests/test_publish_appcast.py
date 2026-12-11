@@ -4,6 +4,7 @@ import importlib.util
 import io
 import os
 import pathlib
+import subprocess
 import sys
 import tempfile
 import types
@@ -1368,6 +1369,8 @@ class StagingPublishTest(unittest.TestCase):
             ["--allow-revoked-peer", "solstone-linux-tree"],
             ["--source-checkout", "."],
             ["--support-checkout", "."],
+            ["--pq-git-repo", "."],
+            ["--pq-git-repo", ""],
             ["--pq-policy", "p.json"],
             ["--pq-transition", "t.json"],
             ["--pq-signer", "/bin/true"],
@@ -1399,6 +1402,551 @@ class StagingPublishTest(unittest.TestCase):
         client.fail_on_key = None
         self.run_main(self.argv(), client=client)
         self.assertIn("solstone-macos/appcast.xml", client.objects)
+
+
+class HarnessPinGateCommitTest(unittest.TestCase):
+    """Tests for harness-pin-only linear descendant gate commit binding."""
+
+    def _git(self, repo: pathlib.Path, *args: str) -> str:
+        env = {
+            **os.environ,
+            "GIT_AUTHOR_NAME": "Test Author",
+            "GIT_AUTHOR_EMAIL": "test@example.com",
+            "GIT_COMMITTER_NAME": "Test Author",
+            "GIT_COMMITTER_EMAIL": "test@example.com",
+        }
+        proc = subprocess.run(
+            ["git", "-C", str(repo), *args],
+            env=env,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        return proc.stdout.strip()
+
+    def _init_repo(self, root: pathlib.Path, pin_rel: str, initial_pin: str) -> tuple[pathlib.Path, str]:
+        repo = root / "repo"
+        repo.mkdir()
+        self._git(repo, "init", "-q", "-b", "main")
+        (repo / "App.swift").write_text("let version = 1\n", encoding="utf-8")
+        pin_file = repo / pin_rel
+        pin_file.parent.mkdir(parents=True, exist_ok=True)
+        pin_file.write_text(f"{initial_pin}\n", encoding="utf-8")
+        self._git(repo, "add", ".")
+        self._git(repo, "commit", "-q", "-m", "base release commit")
+        return repo, self._git(repo, "rev-parse", "HEAD")
+
+    def _write_gate_fixtures(
+        self,
+        module,
+        root: pathlib.Path,
+        *,
+        product: str,
+        source_commit: str,
+        obs_commit: str,
+        harness_pin: str | None = None,
+        harness_head: str | None = None,
+        receipt_extra: dict | None = None,
+        omit_receipt_gate_commit: bool = False,
+        omit_receipt_diff_only: bool = False,
+    ) -> tuple[pathlib.Path, pathlib.Path, pathlib.Path]:
+        spec = module.MAC_PRODUCT_SPEC[product]
+        profile = "sol" if product == "solstone-macos" else "journal"
+        lanes = list(module.GATE_PROFILE_REQUIREMENTS[profile]["lanes"])
+        steps = list(module.GATE_PROFILE_REQUIREMENTS[profile]["steps"])
+        id_doc = {
+            "schema": module.PRESIGN_IDENTITY_SCHEMA,
+            "product": product,
+            "bundle_id": spec["bundle_id"],
+            "version": "2.0.94",
+            "build": 176,
+            "coordinate": "2.0.94-r176",
+            "source_commit": source_commit,
+            "dmg_sha256": "a" * 64,
+            "bytes": 1234,
+        }
+        id_path = root / "identity.json"
+        id_path.write_text(module.json.dumps(id_doc), encoding="utf-8")
+
+        obs = {
+            spec["gate_commit_key"]: obs_commit,
+            "rig_dmg_sha256": {spec["gate_dmg_key"]: "a" * 64},
+            "rig_offer_sha256": {spec["gate_offer_key"]: "b" * 64},
+        }
+        if harness_pin is not None:
+            obs["harness_pin"] = harness_pin
+        if harness_head is not None:
+            obs["harness_head"] = harness_head
+
+        gate_doc = {
+            "result": "PASS",
+            "failure": None,
+            "profile": profile,
+            "observations": obs,
+            "lanes": [{"lane": ln, "result": "PASS", "exit_code": 0} for ln in lanes],
+            "steps": [{"step": st, "exit_code": 0} for st in steps],
+            "remote_delivery": {"result": "PASS", "exit_code": 0},
+        }
+        gate_path = root / "release-gate.json"
+        gate_path.write_text(module.json.dumps(gate_doc), encoding="utf-8")
+
+        receipt_doc = {
+            "schema": module.PRIVATE_GATE_SCHEMA,
+            "result": "PASS",
+            "gate_result": "PASS",
+            "profile": profile,
+            "product": product,
+            "lane": "release",
+            "bundle_id": spec["bundle_id"],
+            "coordinate": "2.0.94-r176",
+            "source_commit": source_commit,
+            "dmg_sha256": "a" * 64,
+            "dmg_bytes": 1234,
+            "offer_sha256": "b" * 64,
+            "observed_offer_sha256": "b" * 64,
+            "identity_record_sha256": module.sha256_bytes(id_path.read_bytes()),
+            "gate_report_sha256": module.sha256_bytes(gate_path.read_bytes()),
+            "checked_lanes": [{"name": ln, "result": "PASS"} for ln in lanes],
+            "origin": module.BASE_URL,
+            "ordinary_owner_tls": True,
+            "hosts_restored": True,
+            "ca_removed": True,
+        }
+        if obs_commit != source_commit:
+            if not omit_receipt_gate_commit:
+                receipt_doc["gate_commit"] = obs_commit
+            if not omit_receipt_diff_only:
+                receipt_doc["gate_commit_diff_only"] = [spec["harness_pin_path"]]
+        if receipt_extra:
+            receipt_doc.update(receipt_extra)
+        rec_path = root / "private-gate.json"
+        rec_path.write_text(module.json.dumps(receipt_doc), encoding="utf-8")
+        return id_path, gate_path, rec_path
+
+    def test_single_and_multi_commit_pin_only_descendants_pass_for_both_products(self):
+        module = load_publish_appcast()
+        for product, use_subdir in (("solstone-macos", False), ("solstone-journal-macos", True)):
+            with self.subTest(product=product), tempfile.TemporaryDirectory() as tmp:
+                root = pathlib.Path(tmp)
+                pin_rel = module.MAC_PRODUCT_SPEC[product]["harness_pin_path"]
+                pin0 = "1" * 40
+                pin1 = "2" * 40
+                pin2 = "3" * 40
+                repo, src_sha = self._init_repo(root, pin_rel, pin0)
+                (repo / pin_rel).write_text(f"{pin1}\n", encoding="utf-8")
+                self._git(repo, "add", pin_rel)
+                self._git(repo, "commit", "-q", "-m", "bump pin 1")
+                gate_sha_1 = self._git(repo, "rev-parse", "HEAD")
+
+                (repo / pin_rel).write_text(f"{pin2}\n", encoding="utf-8")
+                self._git(repo, "add", pin_rel)
+                self._git(repo, "commit", "-q", "-m", "bump pin 2")
+                gate_sha_2 = self._git(repo, "rev-parse", "HEAD")
+
+                repo_arg = (repo / "platforms/macos") if use_subdir else repo
+
+                for gate_sha, expected_pin in ((gate_sha_1, pin1), (gate_sha_2, pin2)):
+                    id_p, gate_p, rec_p = self._write_gate_fixtures(
+                        module,
+                        root,
+                        product=product,
+                        source_commit=src_sha,
+                        obs_commit=gate_sha,
+                        harness_pin=expected_pin,
+                        harness_head=expected_pin,
+                    )
+                    std_info = module.verify_standard_gate_inputs(
+                        expected_product=product,
+                        expected_coordinate="2.0.94-r176",
+                        expected_dmg_sha256="a" * 64,
+                        expected_dmg_bytes=1234,
+                        identity_record_path=str(id_p),
+                        gate_report_path=str(gate_p),
+                        git_repo=repo_arg,
+                    )
+                    self.assertEqual(std_info["source_commit"], src_sha)
+                    self.assertEqual(std_info["gate_commit"], gate_sha)
+                    self.assertEqual(std_info["gate_commit_diff_only"], [pin_rel])
+
+                    priv_info = module.verify_private_gate_receipt(
+                        str(rec_p),
+                        expected_product=product,
+                        expected_coordinate="2.0.94-r176",
+                        expected_dmg_sha256="a" * 64,
+                        expected_dmg_bytes=1234,
+                        expected_offer_sha256="b" * 64,
+                        identity_record_path=str(id_p),
+                        gate_report_path=str(gate_p),
+                        git_repo=repo_arg,
+                    )
+                    self.assertEqual(priv_info["source_commit"], src_sha)
+                    self.assertEqual(priv_info["gate_commit"], gate_sha)
+                    self.assertEqual(priv_info["gate_commit_diff_only"], [pin_rel])
+
+                # Exact-match return dict carries gate_commit == source_commit without gate_commit_diff_only
+                id_p, gate_p, rec_p = self._write_gate_fixtures(
+                    module, root, product=product, source_commit=src_sha, obs_commit=src_sha
+                )
+                std_exact = module.verify_standard_gate_inputs(
+                    expected_product=product,
+                    expected_coordinate="2.0.94-r176",
+                    expected_dmg_sha256="a" * 64,
+                    expected_dmg_bytes=1234,
+                    identity_record_path=str(id_p),
+                    gate_report_path=str(gate_p),
+                )
+                self.assertEqual(std_exact["gate_commit"], src_sha)
+                self.assertNotIn("gate_commit_diff_only", std_exact)
+                priv_exact = module.verify_private_gate_receipt(
+                    str(rec_p),
+                    expected_product=product,
+                    expected_coordinate="2.0.94-r176",
+                    expected_dmg_sha256="a" * 64,
+                    expected_dmg_bytes=1234,
+                    expected_offer_sha256="b" * 64,
+                    identity_record_path=str(id_p),
+                    gate_report_path=str(gate_p),
+                )
+                self.assertEqual(priv_exact["gate_commit"], src_sha)
+                self.assertNotIn("gate_commit_diff_only", priv_exact)
+
+    def test_negative_twins_fail_closed(self):
+        module = load_publish_appcast()
+        product = "solstone-macos"
+        pin_rel = module.MAC_PRODUCT_SPEC[product]["harness_pin_path"]
+        other_pin_rel = module.MAC_PRODUCT_SPEC["solstone-journal-macos"]["harness_pin_path"]
+        pin0 = "1" * 40
+        pin1 = "2" * 40
+        pin2 = "3" * 40
+
+        def assert_rejected(root, repo_arg, src_sha, gate_sha, **kw):
+            explicit = kw.pop("explicit_git_repo", False)
+            id_p, gate_p, rec_p = self._write_gate_fixtures(
+                module, root, product=product, source_commit=src_sha, obs_commit=gate_sha, **kw
+            )
+            with self.assertRaises(SystemExit):
+                module.verify_standard_gate_inputs(
+                    expected_product=product,
+                    expected_coordinate="2.0.94-r176",
+                    expected_dmg_sha256="a" * 64,
+                    expected_dmg_bytes=1234,
+                    identity_record_path=str(id_p),
+                    gate_report_path=str(gate_p),
+                    git_repo=repo_arg,
+                    explicit_git_repo=explicit,
+                )
+            with self.assertRaises(SystemExit):
+                module.verify_private_gate_receipt(
+                    str(rec_p),
+                    expected_product=product,
+                    expected_coordinate="2.0.94-r176",
+                    expected_dmg_sha256="a" * 64,
+                    expected_dmg_bytes=1234,
+                    expected_offer_sha256="b" * 64,
+                    identity_record_path=str(id_p),
+                    gate_report_path=str(gate_p),
+                    git_repo=repo_arg,
+                    explicit_git_repo=explicit,
+                )
+
+        # 1. Extra file modified alongside pin
+        with self.subTest("extra_file"), tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            repo, src_sha = self._init_repo(root, pin_rel, pin0)
+            (repo / pin_rel).write_text(f"{pin1}\n", encoding="utf-8")
+            (repo / "App.swift").write_text("let version = 2\n", encoding="utf-8")
+            self._git(repo, "add", ".")
+            self._git(repo, "commit", "-q", "-m", "pin plus code")
+            assert_rejected(root, repo, src_sha, self._git(repo, "rev-parse", "HEAD"))
+
+        # 2. Intermediate commit modifies code and second commit reverts code + bumps pin
+        with self.subTest("add_and_revert"), tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            repo, src_sha = self._init_repo(root, pin_rel, pin0)
+            (repo / "App.swift").write_text("let version = 99\n", encoding="utf-8")
+            self._git(repo, "add", ".")
+            self._git(repo, "commit", "-q", "-m", "sneaky edit")
+            (repo / "App.swift").write_text("let version = 1\n", encoding="utf-8")
+            (repo / pin_rel).write_text(f"{pin1}\n", encoding="utf-8")
+            self._git(repo, "add", ".")
+            self._git(repo, "commit", "-q", "-m", "revert code and bump pin")
+            assert_rejected(root, repo, src_sha, self._git(repo, "rev-parse", "HEAD"))
+
+        # 3. Merge commit in range
+        with self.subTest("merge_commit"), tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            repo, src_sha = self._init_repo(root, pin_rel, pin0)
+            self._git(repo, "checkout", "-q", "-b", "side")
+            (repo / pin_rel).write_text(f"{pin1}\n", encoding="utf-8")
+            self._git(repo, "add", pin_rel)
+            self._git(repo, "commit", "-q", "-m", "side pin")
+            self._git(repo, "checkout", "-q", "main")
+            self._git(repo, "merge", "--no-ff", "-q", "side", "-m", "merge side")
+            assert_rejected(root, repo, src_sha, self._git(repo, "rev-parse", "HEAD"))
+
+        # 4. Non-ancestor (diverged branch) and ancestor (older commit)
+        with self.subTest("non_ancestor_and_older"), tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            repo, base_sha = self._init_repo(root, pin_rel, pin0)
+            (repo / pin_rel).write_text(f"{pin1}\n", encoding="utf-8")
+            self._git(repo, "add", pin_rel)
+            self._git(repo, "commit", "-q", "-m", "main pin")
+            main_sha = self._git(repo, "rev-parse", "HEAD")
+            self._git(repo, "checkout", "-q", "-b", "other", base_sha)
+            (repo / pin_rel).write_text(f"{pin2}\n", encoding="utf-8")
+            self._git(repo, "add", pin_rel)
+            self._git(repo, "commit", "-q", "-m", "other pin")
+            other_sha = self._git(repo, "rev-parse", "HEAD")
+            assert_rejected(root, repo, main_sha, other_sha)
+            assert_rejected(root, repo, main_sha, base_sha)
+
+        # 5. Empty commit (no diff)
+        with self.subTest("empty_commit"), tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            repo, src_sha = self._init_repo(root, pin_rel, pin0)
+            self._git(repo, "commit", "--allow-empty", "-q", "-m", "empty")
+            assert_rejected(root, repo, src_sha, self._git(repo, "rev-parse", "HEAD"))
+
+        # 6. Non-40-hex pin contents
+        with self.subTest("bad_pin_content"), tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            repo, src_sha = self._init_repo(root, pin_rel, pin0)
+            (repo / pin_rel).write_text("not-a-sha\n", encoding="utf-8")
+            self._git(repo, "add", pin_rel)
+            self._git(repo, "commit", "-q", "-m", "bad content")
+            assert_rejected(root, repo, src_sha, self._git(repo, "rev-parse", "HEAD"))
+
+        # 7. Symlink with valid 40-hex target or executable mode on pin file
+        with self.subTest("symlink_pin"), tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            repo, src_sha = self._init_repo(root, pin_rel, pin0)
+            (repo / pin_rel).unlink()
+            (repo / pin_rel).symlink_to(pin1)
+            self._git(repo, "add", pin_rel)
+            self._git(repo, "commit", "-q", "-m", "symlink pin")
+            assert_rejected(root, repo, src_sha, self._git(repo, "rev-parse", "HEAD"))
+
+        # 12. Annotated tag SHA rejected as obs_commit and as source_commit
+        with self.subTest("annotated_tag"), tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            repo, src_sha = self._init_repo(root, pin_rel, pin0)
+            self._git(repo, "tag", "-a", "base-tag", "-m", "base tag", src_sha)
+            base_tag_sha = self._git(repo, "rev-parse", "base-tag")
+            (repo / pin_rel).write_text(f"{pin1}\n", encoding="utf-8")
+            self._git(repo, "add", pin_rel)
+            self._git(repo, "commit", "-q", "-m", "bump pin")
+            gate_sha = self._git(repo, "rev-parse", "HEAD")
+            self._git(repo, "tag", "-a", "gate-tag", "-m", "gate tag", gate_sha)
+            gate_tag_sha = self._git(repo, "rev-parse", "gate-tag")
+            assert_rejected(root, repo, src_sha, gate_tag_sha)
+            assert_rejected(root, repo, base_tag_sha, gate_sha)
+
+        # 13. Non-UTF8 filename raises SystemExit (not UnicodeDecodeError); pure git-object-store so macOS APFS passes
+        with self.subTest("non_utf8_filename"), tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            repo, src_sha = self._init_repo(root, pin_rel, pin0)
+            git_env = {
+                **os.environ,
+                "GIT_AUTHOR_NAME": "Test Author",
+                "GIT_AUTHOR_EMAIL": "test@example.com",
+                "GIT_COMMITTER_NAME": "Test Author",
+                "GIT_COMMITTER_EMAIL": "test@example.com",
+            }
+            blob_sha = subprocess.run(
+                ["git", "-C", str(repo), "hash-object", "-w", "--stdin"],
+                input=b"x\n",
+                capture_output=True,
+                check=True,
+            ).stdout.decode("ascii").strip()
+            base_tree = subprocess.run(
+                ["git", "-C", str(repo), "ls-tree", "-z", src_sha],
+                capture_output=True,
+                check=True,
+            ).stdout
+            bad_tree = subprocess.run(
+                ["git", "-C", str(repo), "mktree", "-z"],
+                input=base_tree + f"100644 blob {blob_sha}\t".encode("ascii") + b"bad\xfffile\x00",
+                capture_output=True,
+                check=True,
+            ).stdout.decode("ascii").strip()
+            bad_commit = subprocess.run(
+                ["git", "-C", str(repo), "commit-tree", bad_tree, "-p", src_sha, "-m", "add non-utf8"],
+                env=git_env,
+                capture_output=True,
+                text=True,
+                check=True,
+            ).stdout.strip()
+            assert_rejected(root, repo, src_sha, bad_commit)
+            (repo / pin_rel).write_text(f"{pin1}\n", encoding="utf-8")
+            self._git(repo, "add", pin_rel)
+            clean_tree = self._git(repo, "write-tree")
+            del_commit = subprocess.run(
+                ["git", "-C", str(repo), "commit-tree", clean_tree, "-p", bad_commit, "-m", "del non-utf8 and bump pin"],
+                env=git_env,
+                capture_output=True,
+                text=True,
+                check=True,
+            ).stdout.strip()
+            assert_rejected(root, repo, src_sha, del_commit)
+
+        # 14. Bare CR, trailing space, or extra line in pin blob rejected
+        for label_bad, raw_blob in (
+            ("bare_cr", f"{pin1}\r".encode("ascii")),
+            ("trailing_space", f"{pin1} \n".encode("ascii")),
+            ("extra_line", f"{pin1}\nextra\n".encode("ascii")),
+        ):
+            with self.subTest(bad_blob=label_bad), tempfile.TemporaryDirectory() as tmp:
+                root = pathlib.Path(tmp)
+                repo, src_sha = self._init_repo(root, pin_rel, pin0)
+                (repo / pin_rel).write_bytes(raw_blob)
+                self._git(repo, "add", pin_rel)
+                self._git(repo, "commit", "-q", "-m", label_bad)
+                assert_rejected(root, repo, src_sha, self._git(repo, "rev-parse", "HEAD"))
+
+        # 15. git replace bypass attempt rejected (--no-replace-objects)
+        with self.subTest("git_replace_bypass"), tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            repo, src_sha = self._init_repo(root, pin_rel, pin0)
+            (repo / pin_rel).write_text(f"{pin1}\n", encoding="utf-8")
+            (repo / "App.swift").write_text("let version = 999\n", encoding="utf-8")
+            self._git(repo, "add", ".")
+            self._git(repo, "commit", "-q", "-m", "bad commit")
+            bad_sha = self._git(repo, "rev-parse", "HEAD")
+            self._git(repo, "checkout", "-q", "-b", "clean", src_sha)
+            (repo / pin_rel).write_text(f"{pin1}\n", encoding="utf-8")
+            self._git(repo, "add", pin_rel)
+            self._git(repo, "commit", "-q", "-m", "clean pin")
+            clean_sha = self._git(repo, "rev-parse", "HEAD")
+            self._git(repo, "replace", bad_sha, clean_sha)
+            assert_rejected(root, repo, src_sha, bad_sha)
+
+        # 16. Pin bump then revert back to pin0 (empty net diff) rejected
+        with self.subTest("pin_bump_then_revert"), tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            repo, src_sha = self._init_repo(root, pin_rel, pin0)
+            (repo / pin_rel).write_text(f"{pin1}\n", encoding="utf-8")
+            self._git(repo, "add", pin_rel)
+            self._git(repo, "commit", "-q", "-m", "bump pin")
+            (repo / pin_rel).write_text(f"{pin0}\n", encoding="utf-8")
+            self._git(repo, "add", pin_rel)
+            self._git(repo, "commit", "-q", "-m", "revert pin")
+            assert_rejected(root, repo, src_sha, self._git(repo, "rev-parse", "HEAD"))
+
+        # 17. Inherited GIT_DIR env var does not hijack git_repo; empty explicit git_repo fails closed
+        with self.subTest("git_dir_sanitized_and_empty_explicit"), tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            repo, src_sha = self._init_repo(root, pin_rel, pin0)
+            (repo / pin_rel).write_text(f"{pin1}\n", encoding="utf-8")
+            self._git(repo, "add", pin_rel)
+            self._git(repo, "commit", "-q", "-m", "bump pin")
+            gate_sha = self._git(repo, "rev-parse", "HEAD")
+            id_p, gate_p, _ = self._write_gate_fixtures(
+                module, root, product=product, source_commit=src_sha, obs_commit=gate_sha
+            )
+            with mock.patch.dict(os.environ, {"GIT_DIR": str(root / "bogus.git")}):
+                info = module.verify_standard_gate_inputs(
+                    expected_product=product,
+                    expected_coordinate="2.0.94-r176",
+                    expected_dmg_sha256="a" * 64,
+                    expected_dmg_bytes=1234,
+                    identity_record_path=str(id_p),
+                    gate_report_path=str(gate_p),
+                    git_repo=repo,
+                )
+            self.assertEqual(info["gate_commit"], gate_sha)
+            assert_rejected(root, None, src_sha, src_sha, explicit_git_repo=True)
+
+        with self.subTest("executable_pin"), tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            repo, src_sha = self._init_repo(root, pin_rel, pin0)
+            (repo / pin_rel).write_text(f"{pin1}\n", encoding="utf-8")
+            os.chmod(repo / pin_rel, 0o755)
+            self._git(repo, "add", pin_rel)
+            self._git(repo, "commit", "-q", "-m", "exec pin")
+            assert_rejected(root, repo, src_sha, self._git(repo, "rev-parse", "HEAD"))
+
+        # 8. Wrong product's pin path
+        with self.subTest("wrong_product_pin"), tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            repo, src_sha = self._init_repo(root, pin_rel, pin0)
+            other = repo / other_pin_rel
+            other.parent.mkdir(parents=True, exist_ok=True)
+            other.write_text(f"{pin1}\n", encoding="utf-8")
+            self._git(repo, "add", other_pin_rel)
+            self._git(repo, "commit", "-q", "-m", "wrong product pin")
+            assert_rejected(root, repo, src_sha, self._git(repo, "rev-parse", "HEAD"))
+
+        # 9. Missing git repo on descendant AND bad explicit --pq-git-repo even on exact match
+        with self.subTest("missing_or_bad_repo"), tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            repo, src_sha = self._init_repo(root, pin_rel, pin0)
+            (repo / pin_rel).write_text(f"{pin1}\n", encoding="utf-8")
+            self._git(repo, "add", pin_rel)
+            self._git(repo, "commit", "-q", "-m", "bump pin")
+            gate_sha = self._git(repo, "rev-parse", "HEAD")
+            assert_rejected(root, None, src_sha, gate_sha)
+            assert_rejected(root, root / "no-such-dir", src_sha, src_sha, explicit_git_repo=True)
+
+        # 10. Report observations.harness_pin or harness_head mismatch
+        with self.subTest("harness_pin_obs_mismatch"), tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            repo, src_sha = self._init_repo(root, pin_rel, pin0)
+            (repo / pin_rel).write_text(f"{pin1}\n", encoding="utf-8")
+            self._git(repo, "add", pin_rel)
+            self._git(repo, "commit", "-q", "-m", "bump pin")
+            gate_sha = self._git(repo, "rev-parse", "HEAD")
+            assert_rejected(root, repo, src_sha, gate_sha, harness_pin="9" * 40)
+            assert_rejected(root, repo, src_sha, gate_sha, harness_head="9" * 40)
+
+        # 11. Private-gate receipt missing gate_commit, mismatched gate_commit, or bad gate_commit_diff_only
+        with self.subTest("private_receipt_fields"), tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            repo, src_sha = self._init_repo(root, pin_rel, pin0)
+            (repo / pin_rel).write_text(f"{pin1}\n", encoding="utf-8")
+            self._git(repo, "add", pin_rel)
+            self._git(repo, "commit", "-q", "-m", "bump pin")
+            gate_sha = self._git(repo, "rev-parse", "HEAD")
+            for case_kw in (
+                {"omit_receipt_gate_commit": True},
+                {"omit_receipt_diff_only": True},
+                {"receipt_extra": {"gate_commit": "8" * 40}},
+                {"receipt_extra": {"gate_commit_diff_only": ["App.swift"]}},
+            ):
+                id_p, gate_p, rec_p = self._write_gate_fixtures(
+                    module, root, product=product, source_commit=src_sha, obs_commit=gate_sha, **case_kw
+                )
+                with self.assertRaises(SystemExit):
+                    module.verify_private_gate_receipt(
+                        str(rec_p),
+                        expected_product=product,
+                        expected_coordinate="2.0.94-r176",
+                        expected_dmg_sha256="a" * 64,
+                        expected_dmg_bytes=1234,
+                        expected_offer_sha256="b" * 64,
+                        identity_record_path=str(id_p),
+                        gate_report_path=str(gate_p),
+                        git_repo=repo,
+                    )
+            # Unexpected gate_commit_diff_only on exact match
+            id_p, gate_p, rec_p = self._write_gate_fixtures(
+                module,
+                root,
+                product=product,
+                source_commit=src_sha,
+                obs_commit=src_sha,
+                receipt_extra={"gate_commit_diff_only": [pin_rel]},
+            )
+            with self.assertRaises(SystemExit):
+                module.verify_private_gate_receipt(
+                    str(rec_p),
+                    expected_product=product,
+                    expected_coordinate="2.0.94-r176",
+                    expected_dmg_sha256="a" * 64,
+                    expected_dmg_bytes=1234,
+                    expected_offer_sha256="b" * 64,
+                    identity_record_path=str(id_p),
+                    gate_report_path=str(gate_p),
+                )
 
 
 if __name__ == "__main__":

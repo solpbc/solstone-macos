@@ -133,6 +133,7 @@ MAC_PRODUCT_SPEC: dict[str, dict[str, Any]] = {
         "target_arch": "any",
         "required_grant_arches": ("aarch64", "x86_64"),
         "bundle_name": "solstone.app",
+        "harness_pin_path": "scripts/ja1r-gate/extro-tools.rev",
     },
     "solstone-journal-macos": {
         "app": "journal",
@@ -145,6 +146,7 @@ MAC_PRODUCT_SPEC: dict[str, dict[str, Any]] = {
         "target_arch": "aarch64",
         "required_grant_arches": ("aarch64",),
         "bundle_name": "journal.app",
+        "harness_pin_path": "platforms/macos/scripts/ja1r-gate/extro-tools.rev",
     },
 }
 
@@ -1865,6 +1867,185 @@ def _resolve_checkout_dir(args: argparse.Namespace) -> Optional[pathlib.Path]:
     return pathlib.Path(raw) if raw else None
 
 
+_GIT_ENV_STRIP = frozenset(
+    {
+        "GIT_DIR",
+        "GIT_WORK_TREE",
+        "GIT_COMMON_DIR",
+        "GIT_INDEX_FILE",
+        "GIT_OBJECT_DIRECTORY",
+        "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+        "GIT_REPLACE_REF_BASE",
+    }
+)
+
+
+def _sanitized_git_env() -> dict[str, str]:
+    return {k: v for k, v in os.environ.items() if k not in _GIT_ENV_STRIP}
+
+
+def _run_git_plumbing(repo_dir: pathlib.Path, args: list[str], *, label: str) -> bytes:
+    try:
+        proc = subprocess.run(
+            ["git", "--no-replace-objects", "-C", str(repo_dir), *args],
+            env=_sanitized_git_env(),
+            capture_output=True,
+            check=False,
+        )
+    except OSError as exc:
+        die(f"{label}: git invocation failed: {exc}")
+    if proc.returncode != 0:
+        err = proc.stderr.decode("utf-8", errors="replace").strip()
+        die(f"{label}: git {' '.join(args)} failed (rc={proc.returncode}): {err}")
+    return proc.stdout
+
+
+def _verify_gate_commit_binding(
+    *,
+    obs_commit: str,
+    source_commit: str,
+    harness_pin_path: str,
+    git_repo: Optional[pathlib.Path],
+    explicit_git_repo: bool,
+    obs: dict[str, Any],
+    commit_key: str,
+    label: str,
+) -> dict[str, Any]:
+    """Verify gate report commit equals source_commit OR is a strict linear descendant
+    whose diff from source_commit (net and per-commit) modifies only harness_pin_path."""
+    if not COMMIT40_RE.fullmatch(source_commit):
+        die(f"{label}: malformed identity record source_commit {source_commit!r}")
+    if not COMMIT40_RE.fullmatch(obs_commit):
+        die(f"{label}: missing or malformed observations.{commit_key} {obs_commit!r}")
+    if explicit_git_repo:
+        if git_repo is None or not git_repo.is_dir():
+            die(f"{label}: --pq-git-repo missing or not a directory: {git_repo}")
+    if obs_commit == source_commit:
+        return {
+            "source_commit": source_commit,
+            "gate_commit": obs_commit,
+            "harness_pin_only_delta": False,
+        }
+    if git_repo is None or not git_repo.is_dir():
+        die(
+            f"{label}: observations.{commit_key} {obs_commit!r} != identity record source_commit "
+            f"{source_commit!r} (no readable git checkout to verify harness-pin-only descendant)"
+        )
+    toplevel_raw = _run_git_plumbing(git_repo, ["rev-parse", "--show-toplevel"], label=label)
+    try:
+        toplevel = pathlib.Path(toplevel_raw.rstrip(b"\r\n").decode("utf-8", errors="strict"))
+    except UnicodeDecodeError:
+        die(f"{label}: resolved git toplevel path is not valid UTF-8")
+    if not toplevel.is_dir():
+        die(f"{label}: resolved git toplevel is not a directory: {toplevel}")
+
+    for commit_role, sha in (("source_commit", source_commit), (f"observations.{commit_key}", obs_commit)):
+        obj_type = _run_git_plumbing(toplevel, ["cat-file", "-t", sha], label=label).strip()
+        if obj_type != b"commit":
+            die(f"{label}: {commit_role} {sha!r} is git object type {obj_type.decode('utf-8', errors='replace')!r}, expected 'commit'")
+
+    try:
+        anc = subprocess.run(
+            ["git", "--no-replace-objects", "-C", str(toplevel), "merge-base", "--is-ancestor", source_commit, obs_commit],
+            env=_sanitized_git_env(),
+            capture_output=True,
+            check=False,
+        )
+    except OSError as exc:
+        die(f"{label}: git merge-base invocation failed: {exc}")
+    if anc.returncode != 0:
+        if anc.returncode != 1:
+            err = anc.stderr.decode("utf-8", errors="replace").strip()
+            die(f"{label}: git merge-base --is-ancestor failed (rc={anc.returncode}): {err}")
+        die(
+            f"{label}: observations.{commit_key} {obs_commit!r} is not a descendant of "
+            f"identity record source_commit {source_commit!r}"
+        )
+
+    merges_raw = _run_git_plumbing(
+        toplevel, ["rev-list", "--merges", f"{source_commit}..{obs_commit}"], label=label
+    )
+    if merges_raw.strip():
+        die(
+            f"{label}: merge commit(s) found between source_commit {source_commit!r} "
+            f"and gate commit {obs_commit!r}; only linear harness-pin commits are allowed"
+        )
+
+    pin_path_bytes = harness_pin_path.encode("utf-8")
+    net_raw = _run_git_plumbing(
+        toplevel,
+        ["diff-tree", "-r", "--no-renames", "--no-commit-id", "--name-only", "-z", source_commit, obs_commit],
+        label=label,
+    )
+    net_files_b = [p for p in net_raw.split(b"\x00") if p]
+    if net_files_b != [pin_path_bytes]:
+        shown = [p.decode("utf-8", errors="replace") for p in net_files_b]
+        die(
+            f"{label}: gate commit {obs_commit!r} differs from source_commit {source_commit!r} "
+            f"on {shown!r}; only [{harness_pin_path!r}] may change"
+        )
+
+    commits_raw = _run_git_plumbing(toplevel, ["rev-list", f"{source_commit}..{obs_commit}"], label=label)
+    commits = [c for c in commits_raw.decode("ascii", errors="strict").splitlines() if c]
+    if not commits:
+        die(f"{label}: empty commit range between {source_commit!r} and {obs_commit!r}")
+    for c in commits:
+        step_raw = _run_git_plumbing(
+            toplevel,
+            ["diff-tree", "--no-commit-id", "--no-renames", "--name-only", "-r", "-z", c],
+            label=label,
+        )
+        step_files_b = [p for p in step_raw.split(b"\x00") if p]
+        if step_files_b != [pin_path_bytes]:
+            shown = [p.decode("utf-8", errors="replace") for p in step_files_b]
+            die(
+                f"{label}: intermediate commit {c!r} between {source_commit!r} and {obs_commit!r} "
+                f"touched {shown!r}; only [{harness_pin_path!r}] may change"
+            )
+
+    ls_raw = _run_git_plumbing(
+        toplevel, ["ls-tree", "-z", obs_commit, "--", harness_pin_path], label=label
+    )
+    ls_entries_b = [e for e in ls_raw.split(b"\x00") if e]
+    expected_ls_re = re.compile(rb"^100644 blob [0-9a-f]{40}\t" + re.escape(pin_path_bytes) + rb"$")
+    if len(ls_entries_b) != 1 or not expected_ls_re.fullmatch(ls_entries_b[0]):
+        shown = [e.decode("utf-8", errors="replace") for e in ls_entries_b]
+        die(
+            f"{label}: {harness_pin_path!r} at {obs_commit!r} must be a 100644 regular blob, "
+            f"got {shown!r}"
+        )
+
+    blob_raw = _run_git_plumbing(
+        toplevel, ["cat-file", "blob", f"{obs_commit}:{harness_pin_path}"], label=label
+    )
+    try:
+        blob_text = blob_raw.decode("ascii")
+    except UnicodeDecodeError:
+        die(f"{label}: {harness_pin_path!r} at {obs_commit!r} is not ASCII 40-hex commit SHA")
+    pin_match = re.fullmatch(r"([0-9a-f]{40})(?:\r?\n)?", blob_text)
+    if not pin_match:
+        die(f"{label}: {harness_pin_path!r} at {obs_commit!r} must contain exactly a 40-hex commit SHA")
+    pin_sha = pin_match.group(1)
+
+    for obs_key in ("harness_pin", "harness_head"):
+        raw_val = obs.get(obs_key)
+        if raw_val is not None:
+            got_val = str(raw_val).strip().lower()
+            if got_val != pin_sha:
+                die(
+                    f"{label}: observations.{obs_key} {got_val!r} != {harness_pin_path} "
+                    f"pin {pin_sha!r} at gate commit {obs_commit!r}"
+                )
+
+    return {
+        "source_commit": source_commit,
+        "gate_commit": obs_commit,
+        "harness_pin_only_delta": True,
+        "gate_commit_diff_only": [harness_pin_path],
+        "harness_pin_sha": pin_sha,
+    }
+
+
 def verify_private_gate_receipt(
     receipt_path_str: str,
     *,
@@ -1875,6 +2056,8 @@ def verify_private_gate_receipt(
     expected_offer_sha256: str,
     identity_record_path: str,
     gate_report_path: str,
+    git_repo: Optional[pathlib.Path] = None,
+    explicit_git_repo: bool = False,
 ) -> dict[str, Any]:
     """Verify a PASS private exact-binary gate receipt and both underlying source records
     before the first public write.
@@ -2036,10 +2219,40 @@ def verify_private_gate_receipt(
     if obs_commit_raw is None and profile != "paired":
         obs_commit_raw = obs.get("product_commit")
     obs_commit = str(obs_commit_raw or "").strip().lower()
-    if obs_commit != id_commit:
+    commit_info = _verify_gate_commit_binding(
+        obs_commit=obs_commit,
+        source_commit=id_commit,
+        harness_pin_path=spec["harness_pin_path"],
+        git_repo=git_repo,
+        explicit_git_repo=explicit_git_repo,
+        obs=obs,
+        commit_key=commit_key,
+        label=f"--pq-gate-report {gp}",
+    )
+    rec_gate_commit_raw = doc.get("gate_commit")
+    if rec_gate_commit_raw is not None:
+        rec_gate_commit = str(rec_gate_commit_raw).strip().lower()
+        if not COMMIT40_RE.fullmatch(rec_gate_commit) or rec_gate_commit != commit_info["gate_commit"]:
+            die(
+                f"private-gate receipt {path}: gate_commit {rec_gate_commit!r} "
+                f"!= gate report commit {commit_info['gate_commit']!r}"
+            )
+    elif commit_info["harness_pin_only_delta"]:
         die(
-            f"--pq-gate-report {gp}: observations.{commit_key} {obs_commit!r} "
-            f"!= identity record source_commit {id_commit!r}"
+            f"private-gate receipt {path}: missing gate_commit required for harness-pin-only "
+            f"gate commit {commit_info['gate_commit']!r}"
+        )
+    rec_diff_only = doc.get("gate_commit_diff_only")
+    if commit_info["harness_pin_only_delta"]:
+        if rec_diff_only != commit_info["gate_commit_diff_only"]:
+            die(
+                f"private-gate receipt {path}: gate_commit_diff_only {rec_diff_only!r} "
+                f"!= {commit_info['gate_commit_diff_only']!r}"
+            )
+    elif rec_diff_only is not None:
+        die(
+            f"private-gate receipt {path}: unexpected gate_commit_diff_only {rec_diff_only!r} "
+            f"when gate_commit equals source_commit"
         )
 
     obs_dmgs = obs.get("rig_dmg_sha256")
@@ -2117,18 +2330,22 @@ def verify_private_gate_receipt(
     ):
         die(f"--pq-gate-report {gp}: remote_delivery must have result='PASS' and exit_code=0")
 
-    return {
+    result = {
         "mode": "private-origin",
         "path": str(path),
         "sha256": receipt_sha,
         "profile": profile,
         "source_commit": id_commit,
+        "gate_commit": commit_info["gate_commit"],
         "observed_offer_sha256": got_offer_sha,
         "identity_record_sha256": id_sha,
         "gate_report_sha256": gate_sha,
         "checked_lanes": gate_lane_names,
         "checked_steps": step_names,
     }
+    if commit_info["harness_pin_only_delta"]:
+        result["gate_commit_diff_only"] = commit_info["gate_commit_diff_only"]
+    return result
 
 
 def verify_standard_gate_inputs(
@@ -2139,6 +2356,8 @@ def verify_standard_gate_inputs(
     expected_dmg_bytes: int,
     identity_record_path: str,
     gate_report_path: str,
+    git_repo: Optional[pathlib.Path] = None,
+    explicit_git_repo: bool = False,
 ) -> dict[str, Any]:
     """Verify exact pre-sign identity record and passing ja1r gate report for routine
     Mac PQ releases where the on-demand private-origin TLS gate is not invoked."""
@@ -2195,11 +2414,16 @@ def verify_standard_gate_inputs(
     if obs_commit_raw is None and profile != "paired":
         obs_commit_raw = obs.get("product_commit")
     obs_commit = str(obs_commit_raw or "").strip().lower()
-    if obs_commit != id_commit:
-        die(
-            f"--pq-gate-report {gp}: observations.{commit_key} {obs_commit!r} "
-            f"!= identity record source_commit {id_commit!r}"
-        )
+    commit_info = _verify_gate_commit_binding(
+        obs_commit=obs_commit,
+        source_commit=id_commit,
+        harness_pin_path=spec["harness_pin_path"],
+        git_repo=git_repo,
+        explicit_git_repo=explicit_git_repo,
+        obs=obs,
+        commit_key=commit_key,
+        label=f"--pq-gate-report {gp}",
+    )
 
     obs_dmgs = obs.get("rig_dmg_sha256")
     if not isinstance(obs_dmgs, dict):
@@ -2259,15 +2483,19 @@ def verify_standard_gate_inputs(
     ):
         die(f"--pq-gate-report {gp}: remote_delivery must have result='PASS' and exit_code=0")
 
-    return {
+    result = {
         "mode": "standard-rig",
         "profile": profile,
         "source_commit": id_commit,
+        "gate_commit": commit_info["gate_commit"],
         "identity_record_sha256": id_sha,
         "gate_report_sha256": gate_sha,
         "checked_lanes": gate_lane_names,
         "checked_steps": step_names,
     }
+    if commit_info["harness_pin_only_delta"]:
+        result["gate_commit_diff_only"] = commit_info["gate_commit_diff_only"]
+    return result
 
 
 def verify_published_release_receipt(
@@ -2518,6 +2746,15 @@ def _run_pq_publish(
             dmg_sha256 = hash_file_sha256(dmg_path)
             if expected_dmg_sha is not None and dmg_sha256 != expected_dmg_sha:
                 die(f"{dmg_path}: sha256 {dmg_sha256} != --expected-dmg-sha256 {expected_dmg_sha}")
+            if args.pq_git_repo is not None:
+                pq_git_repo = pathlib.Path(args.pq_git_repo) if args.pq_git_repo.strip() else None
+                pq_git_repo_explicit = True
+            elif args.app == "sol" and args.source_checkout:
+                pq_git_repo = pathlib.Path(args.source_checkout)
+                pq_git_repo_explicit = False
+            else:
+                pq_git_repo = pathlib.Path.cwd()
+                pq_git_repo_explicit = False
             if args.pq_private_gate_receipt is not None:
                 private_gate_info = verify_private_gate_receipt(
                     args.pq_private_gate_receipt,
@@ -2528,6 +2765,8 @@ def _run_pq_publish(
                     expected_offer_sha256=sha256_bytes(cand_offer_bytes),
                     identity_record_path=args.pq_identity_record,
                     gate_report_path=args.pq_gate_report,
+                    git_repo=pq_git_repo,
+                    explicit_git_repo=pq_git_repo_explicit,
                 )
             else:
                 private_gate_info = verify_standard_gate_inputs(
@@ -2537,6 +2776,8 @@ def _run_pq_publish(
                     expected_dmg_bytes=length,
                     identity_record_path=args.pq_identity_record,
                     gate_report_path=args.pq_gate_report,
+                    git_repo=pq_git_repo,
+                    explicit_git_repo=pq_git_repo_explicit,
                 )
             verify_dmg_ed25519(dmg_path, signature, sparkle_pub_b64)
             notes = extract_release_notes(identity.changelog_key, config["changelog_path"])
@@ -2892,6 +3133,7 @@ def _run_pq_publish(
                 },
                 "appcast": {"key": identity.appcast_key, "action": appcast_plan},
                 "companion": companion_info,
+                "private_gate": private_gate_info,
             }
             _write_receipt(args.receipt_out, receipt)
             print(json.dumps(receipt, sort_keys=True))
@@ -3077,6 +3319,7 @@ STAGING_REFUSED_FLAGS = (
     ("pq_root_pub", "--pq-root-pub"),
     ("source_checkout", "--source-checkout"),
     ("support_checkout", "--support-checkout"),
+    ("pq_git_repo", "--pq-git-repo"),
 )
 
 
@@ -3116,7 +3359,8 @@ def _run_staging_publish(
     half-staged candidate is never offered.
     """
     for attr, flag in STAGING_REFUSED_FLAGS:
-        if getattr(args, attr):
+        val = getattr(args, attr)
+        if val or val == "":
             die(
                 f"{flag} cannot be used with --staging: staging is pre-gate; "
                 "renew, activate and gate inputs belong to the live publish"
@@ -3275,6 +3519,10 @@ def main() -> None:
     parser.add_argument(
         "--pq-gate-report",
         help="Optional underlying gate report JSON verified against the private-gate receipt digest",
+    )
+    parser.add_argument(
+        "--pq-git-repo",
+        help="Optional git checkout used to verify harness-pin-only gate commit descendants",
     )
     parser.add_argument(
         "--published-receipt",
