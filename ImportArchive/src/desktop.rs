@@ -133,6 +133,8 @@ fn handle(v: &Value, exchange: Exchange) -> Option<Value> {
             return Some(json!({}));
         }
         "update" => {
+            result["dashboard"] =
+                json!(discovery::dashboard_photos(&v["catalog"]["takeout_photos"]));
             let mut active = ACTIVE.lock().ok()?;
             let replaced = active.0 != binding;
             let stale = if replaced || active.1 != generation {
@@ -165,8 +167,7 @@ fn handle(v: &Value, exchange: Exchange) -> Option<Value> {
             if !binding.is_empty()
                 && binding.len() == 64
                 && binding.bytes().all(|b| b.is_ascii_hexdigit())
-                && v["catalog"]["takeout_photos"]["mode"] == "in_place"
-                && v["catalog"]["takeout_photos"]["version"] == 1
+                && discovery::dashboard_photos(&v["catalog"]["takeout_photos"])
             {
                 let dir = Path::new(v["private"].as_str()?).join(binding);
                 fs::create_dir_all(&dir).ok()?;
@@ -217,6 +218,9 @@ fn handle(v: &Value, exchange: Exchange) -> Option<Value> {
         "photos" => {
             let c = controller()?;
             let action = v["action"].as_str()?;
+            if matches!(action, "confirm_import" | "select_range") {
+                return None;
+            }
             if v["paths"].is_array() {
                 prepare(&c, action, &v["paths"])?;
             } else {

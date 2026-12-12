@@ -47,6 +47,7 @@ final class ImportSource {
     @ObservationIgnored private var discoveryStore: PairingCredentialStore?
     @ObservationIgnored private var discoveryJobs = 0
     @ObservationIgnored private var photosRunning = false
+    @ObservationIgnored var openTakeoutReview: (@MainActor () -> Void)?
     @ObservationIgnored private var photosReady = false
     private static weak var liveDiscovery: ImportSource?
     private(set) var appleNotesState = AppleNotesImportState.idle
@@ -607,6 +608,7 @@ extension ImportSource {
             takeoutPhotosData = Data()
             return [:]
         }
+        if let dashboard = reply["dashboard"] as? Bool { photosReady = dashboard }
         if let wire = reply["state"], let bytes = try? JSONSerialization.data(withJSONObject: wire),
            var state = try? ImportDiscoveryState.decodeWireJSON(bytes) {
             let paths = facts().discoveryFolderPaths
@@ -628,7 +630,7 @@ extension ImportSource {
                     "chips": [current.icon1,current.icon2].map { ["hex": $0.color.hex, "rotated": $0.rot != 0] as [String: Any] }] as [String: Any]
         }
         let phase = (reply["photos"] as? [String: Any])?["kind"] as? String ?? "idle"
-        photosRunning = ["scanning", "transferring"].contains(phase) || (phase == "selection_ready" && (reply["photos"] as? [String: Any])?["can_confirm"] as? Bool == false)
+        photosRunning = ["scanning", "ready_to_review", "transferring"].contains(phase) || (phase == "selection_ready" && (reply["photos"] as? [String: Any])?["can_confirm"] as? Bool == false)
         if !photosRunning && discoveryJobs == 0 { discoveryPoll?.cancel(); discoveryPoll = nil }
         let photos: [String: Any] = [
             "destination_mark": mark, "service_available": photosReady,
@@ -738,8 +740,7 @@ extension ImportSource {
         var update: [String: Any] = ["mark": facts().discoveryMark?.words.joined(separator: " · ") ?? ""]
         if status == 200, let catalog = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
             update["catalog"] = catalog
-            let capability = catalog["takeout_photos"] as? [String: Any]
-            photosReady = capability?["version"] as? Int == 1 && capability?["mode"] as? String == "in_place"
+            // Rust validates the exact dashboard capability for both listing and scan.
         } else if status != 0 {
             update["catalog"] = NSNull()
             photosReady = false
@@ -879,8 +880,17 @@ extension ImportSource {
         if action == "start_from_discovery" { await discoveryAction("prepare_photos", id: id); return }
         let binding = discoveryIdentity
         guard !binding.isEmpty, !discoveryLocked else { return }
-        if ["start_scan", "confirm_import", "retry_run", "rescan_to_resume"].contains(action) {
+        if ["confirm_import", "select_range"].contains(action) { return }
+        if ["start_scan", "open_review", "retry_run", "rescan_to_resume"].contains(action) {
             guard await refreshCapabilities(binding, required: true), photosReady else { return }
+        }
+        guard photosReady || ["cancel_run", "dismiss_run", "remove_input_item"].contains(action) else { return }
+        if action == "open_review" {
+            guard let view = try? JSONSerialization.jsonObject(with: takeoutPhotosData) as? [String: Any],
+                  let phase = view["phase"] as? [String: Any],
+                  phase["kind"] as? String == "ready_to_review" else { return }
+            openTakeoutReview?()
+            return
         }
         var values: [String: Any] = ["action": action, "id": id ?? ""]
         if ["pick_archives", "pick_folder", "pick_export", "add_more_parts", "relocate_export"].contains(action) {

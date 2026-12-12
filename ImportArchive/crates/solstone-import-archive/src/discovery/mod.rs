@@ -45,6 +45,11 @@ fn token() -> String {
     )
 }
 
+/// Only a journal with dashboard confirmation can authorize the Photos workflow.
+pub fn dashboard_photos(value: &Value) -> bool {
+    value == &json!({"version":2,"mode":"in_place","review":"dashboard"})
+}
+
 #[derive(Default, Clone, PartialEq, Eq)]
 struct Formats(BTreeSet<String>);
 impl Formats {
@@ -63,9 +68,7 @@ impl Formats {
                 "keep" | "blogger" | "gemini" | "chat" | "enex" | "journal" | "health"
             )
         });
-        if catalog["takeout_photos"]["version"].as_u64() == Some(1)
-            && catalog["takeout_photos"]["mode"] == "in_place"
-        {
+        if dashboard_photos(&catalog["takeout_photos"]) {
             formats.insert("takeout_photos".into());
         }
         Self(formats)

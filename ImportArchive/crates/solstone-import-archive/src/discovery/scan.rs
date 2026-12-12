@@ -284,7 +284,7 @@ impl Check {
         }
         let before = stamp(&file)?;
         let key = key(&file)?;
-        let mut evidence = None;
+
         let (kind, mixed) = if enex {
             ("enex", false)
         } else if folder {
@@ -325,7 +325,12 @@ impl Check {
                     }
                 }
             };
-            evidence = Some(facts);
+            // Keep only bounded in-memory evidence, including negative matches.
+            // Never reopen unchanged unrelated ZIP listings on a repeat pass.
+            if stamp(&file)? != before {
+                return Err("busy");
+            }
+            cache.insert(before.clone(), facts);
             let Some(pair) = classify(facts, formats)? else {
                 return Ok(None);
             };
@@ -333,9 +338,6 @@ impl Check {
         };
         if stamp(&file)? != before {
             return Err("busy");
-        }
-        if let Some(f) = evidence {
-            cache.insert(before.clone(), f);
         }
         #[cfg(target_os = "macos")]
         let key = if folder {
