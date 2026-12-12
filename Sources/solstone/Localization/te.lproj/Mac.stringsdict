@@ -162,6 +162,70 @@
 			<string>లాక్ చేసిన ⁨%2$@⁩ నోట్‌లను చేర్చలేదు.</string>
 		</dict>
 	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b6970706564636f756e7465642e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>తనిఖీ చేయలేని ⁨%3$@⁩ అంశం ⁨%2$@⁩లో దాటవేయబడింది.</string>
+			<key>other</key>
+			<string>తనిఖీ చేయలేని ⁨%3$@⁩ అంశాలు ⁨%2$@⁩లో దాటవేయబడ్డాయి.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c69746761702e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>భాగం ⁨%2$@⁩ ఇక్కడ లేదు, మొత్తం భాగాల సంఖ్య తెలియదు. solstone యాప్ భాగాలను దానంతట అదే కలపదు.</string>
+			<key>other</key>
+			<string>భాగాలు ⁨%2$@⁩ ఇక్కడ లేవు, మొత్తం భాగాల సంఖ్య తెలియదు. solstone యాప్ భాగాలను దానంతట అదే కలపదు.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c697468656164696e672e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>సంభావ్య విభజించిన ఎక్స్‌పోర్ట్ · ⁨%2$@⁩ భాగం కనబడింది</string>
+			<key>other</key>
+			<string>సంభావ్య విభజించిన ఎక్స్‌పోర్ట్ · ⁨%2$@⁩ భాగాలు కనబడ్డాయి</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c6974756e6b6e6f776e2e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ఇక్కడ భాగం ⁨%2$@⁩ మాత్రమే ఉంది, మొత్తం భాగాల సంఖ్య తెలియదు. solstone యాప్ భాగాలను దానంతట అదే కలపదు.</string>
+			<key>other</key>
+			<string>ఇక్కడ భాగాలు ⁨%2$@⁩ మాత్రమే ఉన్నాయి, మొత్తం భాగాల సంఖ్య తెలియదు. solstone యాప్ భాగాలను దానంతట అదే కలపదు.</string>
+		</dict>
+	</dict>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e646179732e706c7572616c</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -224,6 +288,38 @@
 			<string>1 ఇంపోర్ట్ సమీక్షించడానికి సిద్ధంగా ఉంది</string>
 			<key>other</key>
 			<string>⁨%2$@⁩ ఇంపోర్ట్‌లు సమీక్షించడానికి సిద్ధంగా ఉన్నాయి</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c65646973636f766572792e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ సంభావ్య ఎక్స్‌పోర్ట్</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ సంభావ్య ఎక్స్‌పోర్ట్‌లు</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c65646973636f76657279613131792e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ఇంపోర్ట్, ⁨%2$@⁩ సంభావ్య ఎక్స్‌పోర్ట్</string>
+			<key>other</key>
+			<string>ఇంపోర్ట్, ⁨%2$@⁩ సంభావ్య ఎక్స్‌పోర్ట్‌లు</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c6566696c65732e706c7572616c</key>

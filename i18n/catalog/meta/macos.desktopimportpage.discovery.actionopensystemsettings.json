@@ -1,0 +1,16 @@
+{
+  "description": "Open macOS Files & Folders privacy settings.",
+  "context": "Open macOS Files & Folders privacy settings.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "3da933218fe8de7a5f81c3700ec8da0c6ec4db54661f7a3ca72b0a658bfe3a43",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -6667,4 +6667,674 @@ nonisolated enum MacStrings {
     static func macos_photos_tile_unavailable() -> String {
         render("m6d61636f732e70686f746f732e74696c652e756e617661696c61626c65", [])
     }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_a11ydismiss(_ name: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e613131796469736d697373", [name])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_a11yimport(_ name: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e61313179696d706f7274", [name])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_a11yrecover(_ name: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e613131797265636f766572", [name])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_a11yreveal(_ name: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6131317972657665616c", [name])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_actioncancel() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e63616e63656c", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_actioncheckagain() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e636865636b616761696e", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_actioncheckanother() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e636865636b616e6f74686572", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_actioncheckdefault(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e636865636b64656661756c74", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_actionchecknow() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e636865636b6e6f77", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_actionchooseanother() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e63686f6f7365616e6f74686572", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_actionchoosefolder() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e63686f6f7365666f6c646572", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_actionchooselocal() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e63686f6f73656c6f63616c", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_actionclose() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e636c6f7365", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_actiondismiss() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e6469736d697373", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_actionerror() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e6572726f72", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_actionimport() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e696d706f7274", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_actionopensystemsettings() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e6f70656e73797374656d73657474696e6773", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_actionreveal() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e72657665616c", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_actionshowagain() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e73686f77616761696e", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_actionswitchrepeat(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e737769746368726570656174", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_actiontryagain() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e747279616761696e", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_actionturnoff() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e7475726e6f6666", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_alldismissed() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616c6c6469736d6973736564", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_cancelled() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e63616e63656c6c6564", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_checkedheader(_ folder: String, _ when: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636865636b6564686561646572", [folder, when])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_checkingdetail() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636865636b696e6764657461696c", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_checkingfolder(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636865636b696e67666f6c646572", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmbtnentire() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d62746e656e74697265", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmbtnfile() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d62746e66696c65", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmbtnleave() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d62746e6c65617665", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmbtnpackage() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d62746e7061636b616765", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmdestination() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d64657374696e6174696f6e", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmhealthsized(_ size: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6865616c746873697a6564", [size])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmhealthunsized() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6865616c7468756e73697a6564", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmmacjournalfolder() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c666f6c646572", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmmacjournalzipsized(_ size: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c7a697073697a6564", [size])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmmacjournalzipunsized() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c7a6970756e73697a6564", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmmixedbloggersized(_ size: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d69786564626c6f6767657273697a6564", [size])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmmixedbloggerunsized() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d69786564626c6f67676572756e73697a6564", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmmixedgeminisized(_ size: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d6978656467656d696e6973697a6564", [size])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmmixedgeminiunsized() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d6978656467656d696e69756e73697a6564", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmmixedkeepbloggersized(_ size: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d697865646b656570626c6f6767657273697a6564", [size])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmmixedkeepbloggerunsized() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d697865646b656570626c6f67676572756e73697a6564", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmmixedkeepsized(_ size: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d697865646b65657073697a6564", [size])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmmixedkeepunsized() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d697865646b656570756e73697a6564", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmregularautoremovesized(_ size: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d726567756c61726175746f72656d6f766573697a6564", [size])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmregularautoremoveunsized() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d726567756c61726175746f72656d6f7665756e73697a6564", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmregularkeepablesized(_ size: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d726567756c61726b65657061626c6573697a6564", [size])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_confirmregularkeepableunsized() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d726567756c61726b65657061626c65756e73697a6564", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_defermark() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64656665726d61726b", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_deferoffline() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64656665726f66666c696e65", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_deferunpaired() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6465666572756e706169726564", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_deferunsupported() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6465666572756e737570706f72746564", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_detailsb1() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c736231", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_detailsb2() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c736232", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_detailsb3() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c736233", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_detailsb4() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c736234", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_detailstoggle() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c73746f67676c65", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_dismissedtoggle(_ count: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6469736d6973736564746f67676c65", [count])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_emptyclean(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e656d707479636c65616e", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_emptypartial(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e656d7074797061727469616c", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_heading() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e68656164696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_issueaccess() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565616363657373", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_issuechanged() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e69737375656368616e676564", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_issuefailed() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e69737375656661696c6564", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_issuegone(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565676f6e65", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_issueunavailable() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565756e617661696c61626c65", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_kindblogger() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e64626c6f67676572", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_kindchat() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e6463686174", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_kindenex() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e64656e6578", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_kindgemini() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e6467656d696e69", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_kindhealth() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e646865616c7468", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_kindjournal() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e646a6f75726e616c", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_kindkeep() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e646b656570", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_kindkeepblogger() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e646b656570626c6f67676572", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_macjournalpair() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d61636a6f75726e616c70616972", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_metasized(_ folder: String, _ size: String, _ date: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d65746173697a6564", [folder, size, date])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_metaunsized(_ folder: String, _ date: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d657461756e73697a6564", [folder, date])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_mixedcaveatgemini() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617467656d696e69", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_mixedcaveattakeout() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617474616b656f7574", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_onetimeaccess(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65616363657373", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_onetimecloudbody() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65636c6f7564626f6479", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_onetimecloudheadline(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65636c6f7564686561646c696e65", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_otherheader(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f74686572686561646572", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_othersubnote(_ repeatfolder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f746865727375626e6f7465", [repeatfolder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_overlaponetime(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f7665726c61706f6e6574696d65", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_overlaprepeat(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f7665726c6170726570656174", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_oversizechip() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f76657273697a6563686970", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_oversizedetailsized(_ size: String, _ limit: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f76657273697a6564657461696c73697a6564", [size, limit])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_oversizedetailunsized(_ limit: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f76657273697a6564657461696c756e73697a6564", [limit])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_pausedaccessbody() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564616363657373626f6479", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_pausedaccessheadline(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564616363657373686561646c696e65", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_pausedcloudbody(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564636c6f7564626f6479", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_pausedcloudheadline(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564636c6f7564686561646c696e65", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_reasonblogger() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e626c6f67676572", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_reasonchat() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e63686174", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_reasonenex() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e656e6578", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_reasongemini() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e67656d696e69", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_reasonhealth() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6865616c7468", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_reasonjournalfolder() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6a6f75726e616c666f6c646572", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_reasonjournalzip() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6a6f75726e616c7a6970", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_reasonkeep() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6b656570", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_reasonkeepblogger() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6b656570626c6f67676572", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_reasonmixedblogger() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6d69786564626c6f67676572", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_reasonmixedgemini() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6d6978656467656d696e69", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_reasonmixedkeep() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6d697865646b656570", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_reasonmixedkeepblogger() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6d697865646b656570626c6f67676572", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_repeatactiveidle(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e72657065617461637469766569646c65", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_repeatmeta(_ when: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746d657461", [when])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_repeatmetapartial(_ when: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746d6574617061727469616c", [when])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_repeatoptinempty(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e656d707479", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_repeatoptinenable(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e656e61626c65", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_repeatoptinheading(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e68656164696e67", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_repeatoptinmatches(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e6d617463686573", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_repeatoptinnotnow() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e6e6f746e6f77", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_scopedefault(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73636f706564656661756c74", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_scopemanual() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73636f70656d616e75616c", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_skippedbody() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b6970706564626f6479", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_skippedcounted_plural(_ count: Int, _ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b6970706564636f756e7465642e706c7572616c", [Int64(count), folder, String(count)])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_skippedlimit(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b69707065646c696d6974", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_skippedtoggle() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b6970706564746f67676c65", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_splitgap_plural(_ count: Int, _ missing: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c69746761702e706c7572616c", [Int64(count), missing, String(count)])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_splitguidance() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c697467756964616e6365", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_splitheading_plural(_ count: Int) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c697468656164696e672e706c7572616c", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_splitunknown_plural(_ count: Int, _ parts: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c6974756e6b6e6f776e2e706c7572616c", [Int64(count), parts, String(count)])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_stopped(_ folder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73746f70706564", [folder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_stoppedmacnote() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73746f707065646d61636e6f7465", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_switchbody(_ oldfolder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e737769746368626f6479", [oldfolder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_switchconfirm() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e737769746368636f6e6669726d", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_switchheading(_ newfolder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73776974636868656164696e67", [newfolder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_switchkeep(_ oldfolder: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7377697463686b656570", [oldfolder])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_xdghome() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e786467686f6d65", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_tilediscovery_plural(_ count: Int) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e74696c65646973636f766572792e706c7572616c", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_tilediscoverya11y_plural(_ count: Int) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e74696c65646973636f76657279613131792e706c7572616c", [Int64(count), String(count)])
+    }
 }

@@ -1,0 +1,21 @@
+{
+  "description": "Accessible label for reveal in Finder button (macOS).",
+  "context": "Accessible label for reveal in Finder button (macOS).",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "ed11c90a5cf684b2fc156cd24b59a4abcb3a1fef975bc9aaecbd7417042b7272",
+  "risk": "routine",
+  "auto_merge": true
+}

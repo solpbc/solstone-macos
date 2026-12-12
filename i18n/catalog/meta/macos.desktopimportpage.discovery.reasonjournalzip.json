@@ -1,0 +1,16 @@
+{
+  "description": "Tentative listing reason for Apple Journal ZIP.",
+  "context": "Tentative listing reason for Apple Journal ZIP.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "5d054391151b626ac7f28431e4d0d2edbb7f9a25f04b0d79846e09dbcd746c5b",
+  "risk": "routine",
+  "auto_merge": true
+}

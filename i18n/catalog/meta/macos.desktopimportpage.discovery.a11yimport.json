@@ -1,0 +1,21 @@
+{
+  "description": "Accessible label for candidate import button.",
+  "context": "Accessible label for candidate import button.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "f46394ffd21741b55a0074fc4c61af6826aa3699ce085467e8e074fc2cb77ce3",
+  "risk": "routine",
+  "auto_merge": true
+}

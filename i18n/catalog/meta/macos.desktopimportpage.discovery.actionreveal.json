@@ -1,0 +1,16 @@
+{
+  "description": "Reveal candidate file in Finder (macOS).",
+  "context": "Reveal candidate file in Finder (macOS).",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "04eaf6841e88328796ea37813dbf75a6ba9a0eba368b35c8e0c51275558b2eec",
+  "risk": "routine",
+  "auto_merge": true
+}

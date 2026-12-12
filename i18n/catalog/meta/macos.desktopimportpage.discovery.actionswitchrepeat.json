@@ -1,0 +1,21 @@
+{
+  "description": "Action opening confirmation to switch repeat folder.",
+  "context": "Action opening confirmation to switch repeat folder.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "d420f3599f60cb1a0c09c733d69fcb6272f6348def596d8bb301f6c604f36239",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -337,6 +337,7 @@ private struct ImportProgressBar: View {
 struct ImportTile: View {
     var snapshot = ImportSnapshot()
     var journalOnlyReviews: [JournalDiscoveryCatalog.StagedReview] = []
+    var discoveryUnseen = 0
     var selected = false
     var compact = false
     var keyboardFocused = false
@@ -344,7 +345,11 @@ struct ImportTile: View {
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
-        let presentation = deriveImportTile(snapshot, journalOnlyReviews: journalOnlyReviews)
+        let presentation = deriveImportTile(
+            snapshot,
+            journalOnlyReviews: journalOnlyReviews,
+            discoveryUnseen: discoveryUnseen
+        )
         Button(action: action) {
             VStack(alignment: .leading, spacing: 5) {
                 HStack(spacing: 7) {
@@ -458,6 +463,9 @@ struct DesktopImportPage: View {
     let appState: AppState
     let header: AnyView
     let openScreenshots: () -> Void
+    var discoveryState: ImportDiscoveryState? = nil
+    var discoveryAction: (@MainActor (String, String?) async -> Void)? = nil
+    var openFilesSettings: @MainActor () -> Void = { ScreenshotMac.openFilesSettings() }
     var announce: @MainActor (String) -> Void = { message in
         NSAccessibility.post(
             element: NSApp as Any,
@@ -469,6 +477,8 @@ struct DesktopImportPage: View {
     @State private var confirming: ImportRow?
     @State private var changeLine: String?
     @State private var previousRowKinds: [String: ImportRowKind] = [:]
+    @State private var lastDiscoverySeenKey: String?
+    @State private var didEnterDiscoveryVisibleCycle = false
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
@@ -479,13 +489,17 @@ struct DesktopImportPage: View {
         let onDeviceRows = snapshot.onDeviceRows
         let canOpenJournal = snapshot.canOpenJournalImport
             || ((source == nil || snapshot.storeUnreadable) && appState.canOpenJournalForImport)
+        let pairingStatus: DiscoveryPairingStatus = {
+            if snapshot.waiting == .unpaired { return .unpaired }
+            if snapshot.waiting == .awaitingConfirmation || appState.needsJournalMarkConfirmation { return .markUnconfirmed }
+            if !appState.isPairedHome && !snapshot.canOpenJournalImport { return .unpaired }
+            return .ready
+        }()
 
         VStack(alignment: .leading, spacing: 14) {
             header
 
             actionsCard(snapshot: snapshot)
-
-            appleNotesCard(source: source, snapshot: snapshot)
 
             if let intake = snapshot.intake, !snapshot.storeUnreadable {
                 intakeLines(intake)
@@ -514,6 +528,24 @@ struct DesktopImportPage: View {
                 onDeviceCard(rows: onDeviceRows, snapshot: snapshot)
             }
 
+            TakeoutPhotosActiveRunSlot()
+
+            ImportDiscoveryCard(
+                state: discoveryState,
+                pairingStatus: pairingStatus,
+                confirmedMark: appState.isJournalMarkConfirmed ? appState.confirmedMark : nil,
+                onAction: { action, id in
+                    await discoveryAction?(action, id)
+                },
+                onRetryCapabilities: {
+                    appState.refreshDiscoveryCatalog(force: true)
+                },
+                openFilesSettings: openFilesSettings,
+                announce: announce
+            )
+
+            appleNotesCard(source: source, snapshot: snapshot)
+
             if !snapshot.storeUnreadable && (!snapshot.recentReceipts.isEmpty || !snapshot.hasActiveOrHeldItems || snapshot.canOpenJournalImport) {
                 recentCard(snapshot: snapshot)
             }
@@ -526,6 +558,25 @@ struct DesktopImportPage: View {
             previousRowKinds = Dictionary(uniqueKeysWithValues: snapshot.rows.map { ($0.id, $0.kind) })
             appState.importSource?.reconcile()
             appState.refreshDiscoveryCatalog(force: true)
+            notifyDiscoveryEnteredIfVisible()
+            markDiscoverySeenIfVisible()
+        }
+        .onDisappear {
+            didEnterDiscoveryVisibleCycle = false
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
+            notifyDiscoveryEnteredIfVisible()
+            markDiscoverySeenIfVisible()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didDeminiaturizeNotification)) { _ in
+            notifyDiscoveryEnteredIfVisible()
+            markDiscoverySeenIfVisible()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didMiniaturizeNotification)) { _ in
+            didEnterDiscoveryVisibleCycle = false
+        }
+        .onChange(of: discoveryState) { _, _ in
+            markDiscoverySeenIfVisible()
         }
         .onChange(of: snapshot.intake) { _, newValue in
             guard case .finished(let accepted, _) = newValue else { return }
@@ -567,6 +618,45 @@ struct DesktopImportPage: View {
     }
 
     private var screenshotsOn: Bool { appState.screenshotSource?.snapshot.switchOn ?? false }
+
+    private func notifyDiscoveryEnteredIfVisible() {
+        let win = NSApp.windows.first(where: { $0.isVisible && !$0.isMiniaturized })
+        let windowVisible = win != nil
+        let miniaturized = win?.isMiniaturized ?? false
+        guard ImportDiscoveryLogic.shouldSendEnter(
+            windowVisible: windowVisible,
+            miniaturized: miniaturized,
+            isImportPane: true,
+            alreadyEntered: didEnterDiscoveryVisibleCycle
+        ) else {
+            if !windowVisible || miniaturized {
+                didEnterDiscoveryVisibleCycle = false
+            }
+            return
+        }
+        didEnterDiscoveryVisibleCycle = true
+        Task { await discoveryAction?("enter", nil) }
+    }
+
+    private func markDiscoverySeenIfVisible() {
+        let win = NSApp.windows.first(where: { $0.isVisible && !$0.isMiniaturized })
+        let windowVisible = win != nil
+        let miniaturized = win?.isMiniaturized ?? false
+        guard let repeatId = ImportDiscoveryLogic.shouldMarkSeen(
+            windowVisible: windowVisible,
+            miniaturized: miniaturized,
+            isImportPane: true,
+            state: discoveryState,
+            lastSeenKey: lastDiscoverySeenKey
+        ) else {
+            if (discoveryState?.unseen ?? 0) == 0 {
+                lastDiscoverySeenKey = nil
+            }
+            return
+        }
+        lastDiscoverySeenKey = repeatId
+        Task { await discoveryAction?("seen", repeatId) }
+    }
 
     private func removeConfirmMessage(for row: ImportRow) -> String {
         if row.kind == .missingCopy { return ImportCopy.missingCopyRemove }

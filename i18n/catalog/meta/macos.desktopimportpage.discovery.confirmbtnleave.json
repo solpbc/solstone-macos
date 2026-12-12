@@ -1,0 +1,16 @@
+{
+  "description": "Escape button leaving candidate untouched.",
+  "context": "Escape button leaving candidate untouched.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "e198a6f8da830e41b033af211dda36e4b0d5aba3873797424e640e73e39f3a3d",
+  "risk": "routine",
+  "auto_merge": true
+}

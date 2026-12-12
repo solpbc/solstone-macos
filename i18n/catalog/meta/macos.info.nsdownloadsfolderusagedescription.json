@@ -1,0 +1,16 @@
+{
+  "description": "macOS bundle metadata: NSDownloadsFolderUsageDescription. Permission usage descriptions are consent wording.",
+  "context": "macOS bundle metadata: NSDownloadsFolderUsageDescription. Permission usage descriptions are consent wording.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "b26c87729197b9e4e397f51c520d44add8ccc7e9e6cec6c695c0ec71965da831",
+  "risk": "consent",
+  "auto_merge": false
+}

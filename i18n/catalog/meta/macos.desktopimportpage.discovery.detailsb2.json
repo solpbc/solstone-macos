@@ -1,0 +1,16 @@
+{
+  "description": "Second detail bullet for discovery scope.",
+  "context": "Second detail bullet for discovery scope.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "ced84d3f6024047f0eef6dc5d0f12a2c732342fdc7cf1d9079c1f434ce816e2e",
+  "risk": "routine",
+  "auto_merge": true
+}

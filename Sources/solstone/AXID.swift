@@ -48,9 +48,18 @@ enum AXID {
         static let importRecent = "settings.deck.import.recent"
         static let importAllHistory = "settings.deck.import.allHistory"
         static let importIntake = "settings.deck.import.intake"
+        static let importDiscovery = "settings.deck.import.discovery"
+        static let importDiscoveryCheckDefault = "settings.deck.import.discovery.checkDefault"
+        static let importDiscoveryChooseFolder = "settings.deck.import.discovery.chooseFolder"
+        static let importDiscoveryConfirm = "settings.deck.import.discovery.confirm"
+        static let importDiscoveryLeave = "settings.deck.import.discovery.leave"
+        static let importDiscoveryOpenSettings = "settings.deck.import.discovery.openSettings"
         static let importStatusRow = "settings.deck.status.import"
         /// One held import. Its id is a lowercase UUID, so the part starts with a letter.
         static func importItem(_ id: String) -> String { "settings.deck.import.item.i\(id)" }
+        static func importDiscoveryRow(_ id: String) -> String {
+            "settings.deck.import.discovery.row.\(sanitizedSegment(id, prefix: "r"))"
+        }
         static func importJournalReview(_ id: String) -> String {
             "settings.deck.import.journalReview.\(sanitizedSegment(id, prefix: "r"))"
         }

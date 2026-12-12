@@ -1,0 +1,21 @@
+{
+  "description": "Note confirming repeat checks stay on original folder.",
+  "context": "Note confirming repeat checks stay on original folder.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "repeatfolder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "21aad1c1a26d915fa4426166f48c5b35ea030080becde454544f5a3c4bbd78a1",
+  "risk": "routine",
+  "auto_merge": true
+}

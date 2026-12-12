@@ -1,0 +1,21 @@
+{
+  "description": "Inline confirmation copy for mixed Blogger ZIP with size.",
+  "context": "Inline confirmation copy for mixed Blogger ZIP with size.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "size",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "f5a686e6eaea4439a282d594c061780eb500d39c3161969bf8f4e7f6553dafb4",
+  "risk": "routine",
+  "auto_merge": true
+}

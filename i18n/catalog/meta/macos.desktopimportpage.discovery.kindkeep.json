@@ -1,0 +1,16 @@
+{
+  "description": "Tentative candidate label for Google Keep.",
+  "context": "Tentative candidate label for Google Keep.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "bf0e35aa1e85ad4fe0a9d1ea58fa3b0eb405a6c9fb74ef36cd7eaff391458fc6",
+  "risk": "routine",
+  "auto_merge": true
+}

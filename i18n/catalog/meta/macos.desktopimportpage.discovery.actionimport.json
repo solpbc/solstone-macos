@@ -1,0 +1,16 @@
+{
+  "description": "Primary action opening inline import confirmation on a candidate row.",
+  "context": "Primary action opening inline import confirmation on a candidate row.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "a39bcd9d71204d367dc4dd3415f7db9b3de8c6b627840b4e36d5f015f3262220",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -162,6 +162,70 @@
 			<string>लॉक किए हुए ⁨%2$@⁩ नोट छोड़ दिए गए।</string>
 		</dict>
 	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b6970706564636f756e7465642e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ में ⁨%3$@⁩ आइटम छोड़ा गया क्योंकि उसकी जाँच नहीं हो सकी।</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ में ⁨%3$@⁩ आइटम छोड़े गए क्योंकि उनकी जाँच नहीं हो सकी।</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c69746761702e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>भाग ⁨%2$@⁩ यहाँ नहीं है, और कुल भागों की संख्या पता नहीं है। solstone ऐप भागों को अपने आप नहीं जोड़ता।</string>
+			<key>other</key>
+			<string>भाग ⁨%2$@⁩ यहाँ नहीं हैं, और कुल भागों की संख्या पता नहीं है। solstone ऐप भागों को अपने आप नहीं जोड़ता।</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c697468656164696e672e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>संभावित विभाजित एक्सपोर्ट · ⁨%2$@⁩ भाग मिला</string>
+			<key>other</key>
+			<string>संभावित विभाजित एक्सपोर्ट · ⁨%2$@⁩ भाग मिले</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c6974756e6b6e6f776e2e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>यहाँ केवल भाग ⁨%2$@⁩ है, और कुल भागों की संख्या पता नहीं है। solstone ऐप भागों को अपने आप नहीं जोड़ता।</string>
+			<key>other</key>
+			<string>यहाँ केवल भाग ⁨%2$@⁩ हैं, और कुल भागों की संख्या पता नहीं है। solstone ऐप भागों को अपने आप नहीं जोड़ता।</string>
+		</dict>
+	</dict>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e646179732e706c7572616c</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -224,6 +288,38 @@
 			<string>⁨%2$@⁩ इंपोर्ट समीक्षा के लिए तैयार</string>
 			<key>other</key>
 			<string>⁨%2$@⁩ इंपोर्ट समीक्षा के लिए तैयार</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c65646973636f766572792e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ संभावित एक्सपोर्ट</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ संभावित एक्सपोर्ट</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c65646973636f76657279613131792e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>इंपोर्ट, ⁨%2$@⁩ संभावित एक्सपोर्ट</string>
+			<key>other</key>
+			<string>इंपोर्ट, ⁨%2$@⁩ संभावित एक्सपोर्ट</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c6566696c65732e706c7572616c</key>

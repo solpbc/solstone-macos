@@ -1,0 +1,21 @@
+{
+  "description": "Oversized row explanation when file size is omitted.",
+  "context": "Oversized row explanation when file size is omitted.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "limit",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "e9ae7157c4b82bcdf1ba9322552b0823c8de6b0ae444656fb1fbbc6fec183b7c",
+  "risk": "routine",
+  "auto_merge": true
+}

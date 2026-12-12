@@ -1,0 +1,21 @@
+{
+  "description": "Inline confirmation copy for mixed Google Keep and Blogger ZIP with size.",
+  "context": "Inline confirmation copy for mixed Google Keep and Blogger ZIP with size.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "size",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "07ccc1de3b36b809d771447ba354e2850627f7e29899738cc2027dba5ca4eddc",
+  "risk": "routine",
+  "auto_merge": true
+}

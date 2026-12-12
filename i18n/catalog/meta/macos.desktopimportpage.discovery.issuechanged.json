@@ -1,0 +1,16 @@
+{
+  "description": "Inline issue message when candidate file changed.",
+  "context": "Inline issue message when candidate file changed.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "41fddd74c676d580df1d29e436eda42e795fefb849974d1a484c8df5a39fc501",
+  "risk": "routine",
+  "auto_merge": true
+}

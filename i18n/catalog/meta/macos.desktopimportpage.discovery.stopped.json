@@ -1,0 +1,21 @@
+{
+  "description": "Confirmation line after turning off repeat checks.",
+  "context": "Confirmation line after turning off repeat checks.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "6570a320f69af51ba0d29053aabd7de5cddb0d2aa0374a42b6129065768d70b6",
+  "risk": "routine",
+  "auto_merge": true
+}

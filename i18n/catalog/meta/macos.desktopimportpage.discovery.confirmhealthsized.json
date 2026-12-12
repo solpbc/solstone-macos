@@ -1,0 +1,21 @@
+{
+  "description": "Inline confirmation copy for Apple Health ZIP with size.",
+  "context": "Inline confirmation copy for Apple Health ZIP with size.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "size",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "310536fdb8d039fdff1652df31a02a6c6fc6591bf4c469facc9f7881795afbb8",
+  "risk": "routine",
+  "auto_merge": true
+}

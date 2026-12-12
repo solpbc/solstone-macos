@@ -8,6 +8,12 @@
 	<string>solstone</string>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>the solstone app reads your notes from Apple Notes on this mac when you import them, and all of it goes into your journal.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>the solstone app takes in screenshots on Desktop when you turn screenshots on, or notes and files from folders you choose, or checks Desktop for exports when you ask, and only what you choose goes into your journal.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>the solstone app looks for exports you ask it to check in Documents, or takes in notes, screenshots, or files from folders you choose, and only what you choose goes into your journal.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>the solstone app looks for exports you ask it to check in Downloads, or takes in notes, screenshots, or files from folders you choose, and only what you choose goes into your journal.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 sol pbc. all rights reserved.</string>
 	<key>NSLocalNetworkUsageDescription</key>

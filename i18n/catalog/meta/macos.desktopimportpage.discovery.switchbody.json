@@ -1,0 +1,21 @@
+{
+  "description": "Confirmation body for switching repeat folder.",
+  "context": "Confirmation body for switching repeat folder.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "oldfolder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "68e2306f15086067c23b5d5f98db8d33c6d8a7f7980bc6db5983505f78a63c8a",
+  "risk": "routine",
+  "auto_merge": true
+}

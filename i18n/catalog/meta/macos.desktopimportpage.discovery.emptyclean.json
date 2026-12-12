@@ -1,0 +1,21 @@
+{
+  "description": "Empty clean discovery result message.",
+  "context": "Empty clean discovery result message.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "25fd65d306907d214d70e629b162c672ac2d664952a385855618528b0a976ced",
+  "risk": "routine",
+  "auto_merge": true
+}

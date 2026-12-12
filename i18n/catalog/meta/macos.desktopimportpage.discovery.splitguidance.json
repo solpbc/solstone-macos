@@ -1,0 +1,16 @@
+{
+  "description": "Guidance for incomplete split multi-part exports.",
+  "context": "Guidance for incomplete split multi-part exports.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "7370858cf9d33553bcdfbe4dd519c749f125839ee88506fed145a4b937dfd92e",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -8,6 +8,12 @@
 	<string>solstone</string>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>solstone အက်ပ်က ထည့်သွင်းသည့်အခါ ဤ mac ပေါ်ရှိ Apple Notes မှ သင့်မှတ်စုများကို ဖတ်ရှုပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>solstone အက်ပ်သည် စခရင်ရှော့ ဖွင့်ထားသည့်အခါ Desktop မှ စခရင်ရှော့များ၊ သို့မဟုတ် သင်ရွေးသည့် ဖိုင်တွဲများမှ မှတ်စုနှင့် ဖိုင်များကို လက်ခံသည်၊ သို့မဟုတ် သင်မေးသည့်အခါ Desktop တွင် ထုတ်ယူဖိုင်များ စစ်ဆေးပေးပြီး သင်ရွေးသည့်အရာသာ သင့်ဂျာနယ်ထဲ ရောက်မည်။</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>solstone အက်ပ်သည် သင်စစ်ဆေးခိုင်းသည့် Documents ထဲမှ ထုတ်ယူဖိုင်များကို ရှာပေးသည် သို့မဟုတ် သင်ရွေးသည့် ဖိုင်တွဲများမှ မှတ်စု၊ စခရင်ရှော့ သို့မဟုတ် ဖိုင်များကို လက်ခံပြီး သင်ရွေးသည့်အရာသာ သင့်ဂျာနယ်ထဲ ရောက်မည်။</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>solstone အက်ပ်သည် သင်စစ်ဆေးခိုင်းသည့် Downloads ထဲမှ ထုတ်ယူဖိုင်များကို ရှာပေးသည် သို့မဟုတ် သင်ရွေးသည့် ဖိုင်တွဲများမှ မှတ်စု၊ စခရင်ရှော့ သို့မဟုတ် ဖိုင်များကို လက်ခံပြီး သင်ရွေးသည့်အရာသာ သင့်ဂျာနယ်ထဲ ရောက်မည်။</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 sol pbc။ အခွင့်အရေးအားလုံးကို ရယူထားသည်။</string>
 	<key>NSLocalNetworkUsageDescription</key>

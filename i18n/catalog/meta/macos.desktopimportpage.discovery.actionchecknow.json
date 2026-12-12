@@ -1,0 +1,16 @@
+{
+  "description": "Run repeat check immediately.",
+  "context": "Run repeat check immediately.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "b05a174ef7667abfc07de6ca8da426907b89d7384d84fa603b8d54a79b5661d7",
+  "risk": "routine",
+  "auto_merge": true
+}

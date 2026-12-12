@@ -1,0 +1,16 @@
+{
+  "description": "Retry button on offline capability check or permission refusal.",
+  "context": "Retry button on offline capability check or permission refusal.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "792b970ee1cc04df695b3cc5b2f74194c23593ca0544074d1273612a9894e871",
+  "risk": "routine",
+  "auto_merge": true
+}

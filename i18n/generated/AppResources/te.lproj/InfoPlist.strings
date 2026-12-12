@@ -8,6 +8,12 @@
 	<string>solstone</string>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>మీరు ఇంపోర్ట్ చేసినప్పుడు solstone యాప్ ఈ mac లోని Apple Notes నుండి మీ నోట్‌లను చదువుతుంది, అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>మీరు స్క్రీన్‌షాట్‌లను ఆన్ చేసినప్పుడు solstone యాప్ Desktopలోని స్క్రీన్‌షాట్‌లను తీసుకుంటుంది, లేదా మీరు ఎంచుకున్న ఫోల్డర్‌ల నుండి నోట్స్ మరియు ఫైల్‌లను తీసుకుంటుంది, లేదా మీరు అడిగినప్పుడు Desktopలో ఎక్స్‌పోర్ట్‌లను తనిఖీ చేస్తుంది, మరియు మీరు ఎంచుకున్నవి మాత్రమే మీ జర్నల్‌లోకి వెళ్తాయి.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>మీరు అడిగినప్పుడు solstone యాప్ Documentsలో ఎక్స్‌పోర్ట్‌లను చూస్తుంది, లేదా మీరు ఎంచుకున్న ఫోల్డర్‌ల నుండి నోట్స్, స్క్రీన్‌షాట్‌లు లేదా ఫైల్‌లను తీసుకుంటుంది, మరియు మీరు ఎంచుకున్నవి మాత్రమే మీ జర్నల్‌లోకి వెళ్తాయి.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>మీరు అడిగినప్పుడు solstone యాప్ Downloadsలో ఎక్స్‌పోర్ట్‌లను చూస్తుంది, లేదా మీరు ఎంచుకున్న ఫోల్డర్‌ల నుండి నోట్స్, స్క్రీన్‌షాట్‌లు లేదా ఫైల్‌లను తీసుకుంటుంది, మరియు మీరు ఎంచుకున్నవి మాత్రమే మీ జర్నల్‌లోకి వెళ్తాయి.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 sol pbc. అన్ని హక్కులు రిజర్వ్ చేయబడ్డాయి.</string>
 	<key>NSLocalNetworkUsageDescription</key>

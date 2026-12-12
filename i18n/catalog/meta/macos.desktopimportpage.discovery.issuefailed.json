@@ -1,0 +1,16 @@
+{
+  "description": "Inline issue message when preparing item for import failed.",
+  "context": "Inline issue message when preparing item for import failed.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "d25a6ae7d82ab9834eea743dce200919bef67fe8bb69ee38753cfd93913b056a",
+  "risk": "routine",
+  "auto_merge": true
+}

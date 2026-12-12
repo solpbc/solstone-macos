@@ -1,0 +1,21 @@
+{
+  "description": "Body when repeat check folder moved or became non-local.",
+  "context": "Body when repeat check folder moved or became non-local.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "60655db46d375fc9e4ef9a402ed1a3e121cf2b54eb462fe88c5744372a0ea9c8",
+  "risk": "routine",
+  "auto_merge": true
+}

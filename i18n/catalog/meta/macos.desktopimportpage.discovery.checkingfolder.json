@@ -1,0 +1,21 @@
+{
+  "description": "In-progress discovery status line.",
+  "context": "In-progress discovery status line.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "38058505472ac38e5bb2697e6d043fee34a730f503e9c6f3f1f2d922fc737a4a",
+  "risk": "routine",
+  "auto_merge": true
+}

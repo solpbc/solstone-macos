@@ -577,6 +577,198 @@
           }
         }
       }
+    },
+    "NSDownloadsFolderUsageDescription": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die solstone-App sucht auf deine Anforderung hin in Downloads nach Exporten oder übernimmt Notizen, Bildschirmfotos oder Dateien aus Ordnern, die du wählst, und nur das, was du wählst, gelangt in dein Journal."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app looks for exports you ask it to check in Downloads, or takes in notes, screenshots, or files from folders you choose, and only what you choose goes into your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la app de solstone busca las exportaciones que le pidas revisar en Descargas, o recibe notas, capturas de pantalla o archivos de las carpetas que elijas, y solo lo que elijas va a tu diario."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l’app solstone cherche dans Téléchargements les exports que tu lui demandes de vérifier, ou reçoit des notes, captures d’écran ou fichiers des dossiers que tu choisis, et seul ce que tu choisis va dans ton journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone ऐप आपके कहने पर Downloads में एक्सपोर्ट जाँचता है, या आपके चुने फ़ोल्डरों से नोट्स, स्क्रीनशॉट या फ़ाइलें लेता है, और केवल वही आपके जर्नल में जाता है जो आप चुनते हैं।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l'app di solstone cerca in Download le esportazioni che le chiedi di controllare, oppure riceve note, schermate o file dalle cartelle che scegli, e solo ciò che scegli va nel tuo diario."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone အက်ပ်သည် သင်စစ်ဆေးခိုင်းသည့် Downloads ထဲမှ ထုတ်ယူဖိုင်များကို ရှာပေးသည် သို့မဟုတ် သင်ရွေးသည့် ဖိုင်တွဲများမှ မှတ်စု၊ စခရင်ရှော့ သို့မဟုတ် ဖိုင်များကို လက်ခံပြီး သင်ရွေးသည့်အရာသာ သင့်ဂျာနယ်ထဲ ရောက်မည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీరు అడిగినప్పుడు solstone యాప్ Downloadsలో ఎక్స్‌పోర్ట్‌లను చూస్తుంది, లేదా మీరు ఎంచుకున్న ఫోల్డర్‌ల నుండి నోట్స్, స్క్రీన్‌షాట్‌లు లేదా ఫైల్‌లను తీసుకుంటుంది, మరియు మీరు ఎంచుకున్నవి మాత్రమే మీ జర్నల్‌లోకి వెళ్తాయి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอป solstone ค้นหาไฟล์ส่งออกที่คุณขอให้ตรวจสอบใน Downloads หรือรับโน้ต ภาพหน้าจอ หรือไฟล์จากโฟลเดอร์ที่คุณเลือก และเฉพาะสิ่งที่คุณเลือกเท่านั้นที่จะเข้าสู่ journal ของคุณ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 应用会在你要求时检查“下载”中的导出，或从你选择的文件夹收下笔记、截屏或文件，且只有你选择的内容会进入你的 journal。"
+          }
+        }
+      }
+    },
+    "NSDocumentsFolderUsageDescription": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die solstone-App sucht auf deine Anforderung hin in Dokumente nach Exporten oder übernimmt Notizen, Bildschirmfotos oder Dateien aus Ordnern, die du wählst, und nur das, was du wählst, gelangt in dein Journal."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app looks for exports you ask it to check in Documents, or takes in notes, screenshots, or files from folders you choose, and only what you choose goes into your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la app de solstone busca las exportaciones que le pidas revisar en Documentos, o recibe notas, capturas de pantalla o archivos de las carpetas que elijas, y solo lo que elijas va a tu diario."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l’app solstone cherche dans Documents les exports que tu lui demandes de vérifier, ou reçoit des notes, captures d’écran ou fichiers des dossiers que tu choisis, et seul ce que tu choisis va dans ton journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone ऐप आपके कहने पर Documents में एक्सपोर्ट जाँचता है, या आपके चुने फ़ोल्डरों से नोट्स, स्क्रीनशॉट या फ़ाइलें लेता है, और केवल वही आपके जर्नल में जाता है जो आप चुनते हैं।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l'app di solstone cerca in Documenti le esportazioni che le chiedi di controllare, oppure riceve note, schermate o file dalle cartelle che scegli, e solo ciò che scegli va nel tuo diario."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone အက်ပ်သည် သင်စစ်ဆေးခိုင်းသည့် Documents ထဲမှ ထုတ်ယူဖိုင်များကို ရှာပေးသည် သို့မဟုတ် သင်ရွေးသည့် ဖိုင်တွဲများမှ မှတ်စု၊ စခရင်ရှော့ သို့မဟုတ် ဖိုင်များကို လက်ခံပြီး သင်ရွေးသည့်အရာသာ သင့်ဂျာနယ်ထဲ ရောက်မည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీరు అడిగినప్పుడు solstone యాప్ Documentsలో ఎక్స్‌పోర్ట్‌లను చూస్తుంది, లేదా మీరు ఎంచుకున్న ఫోల్డర్‌ల నుండి నోట్స్, స్క్రీన్‌షాట్‌లు లేదా ఫైల్‌లను తీసుకుంటుంది, మరియు మీరు ఎంచుకున్నవి మాత్రమే మీ జర్నల్‌లోకి వెళ్తాయి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอป solstone ค้นหาไฟล์ส่งออกที่คุณขอให้ตรวจสอบใน Documents หรือรับโน้ต ภาพหน้าจอ หรือไฟล์จากโฟลเดอร์ที่คุณเลือก และเฉพาะสิ่งที่คุณเลือกเท่านั้นที่จะเข้าสู่ journal ของคุณ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone 应用会在你要求时检查“文稿”中的导出，或从你选择的文件夹收下笔记、截屏或文件，且只有你选择的内容会进入你的 journal。"
+          }
+        }
+      }
+    },
+    "NSDesktopFolderUsageDescription": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die solstone-App übernimmt Bildschirmfotos vom Schreibtisch, wenn du Bildschirmfotos einschaltest, oder Notizen und Dateien aus Ordnern, die du wählst, oder prüft den Schreibtisch auf Anfrage nach Exporten, und nur das, was du wählst, gelangt in dein Journal."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the solstone app takes in screenshots on Desktop when you turn screenshots on, or notes and files from folders you choose, or checks Desktop for exports when you ask, and only what you choose goes into your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la app de solstone recibe capturas de pantalla del Escritorio cuando activas las capturas, o notas y archivos de las carpetas que elijas, o revisa el Escritorio en busca de exportaciones cuando se lo pides, y solo lo que elijas va a tu diario."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l’app solstone reçoit les captures d’écran du Bureau lorsque tu actives les captures, ou des notes et fichiers des dossiers que tu choisis, ou vérifie le Bureau pour des exports quand tu le demandes, et seul ce que tu choisis va dans ton journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जब आप स्क्रीनशॉट चालू करते हैं तो solstone ऐप Desktop से स्क्रीनशॉट लेता है, या आपके चुने फ़ोल्डरों से नोट्स व फ़ाइलें लेता है, या आपके कहने पर Desktop में एक्सपोर्ट जाँचता है, और केवल वही आपके जर्नल में जाता है जो आप चुनते हैं।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l'app di solstone riceve le schermate dalla Scrivania quando attivi le schermate, oppure note e file dalle cartelle che scegli, oppure controlla la Scrivania in cerca di esportazioni quando glielo chiedi, e solo ciò che scegli va nel tuo diario."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone အက်ပ်သည် စခရင်ရှော့ ဖွင့်ထားသည့်အခါ Desktop မှ စခရင်ရှော့များ၊ သို့မဟုတ် သင်ရွေးသည့် ဖိုင်တွဲများမှ မှတ်စုနှင့် ဖိုင်များကို လက်ခံသည်၊ သို့မဟုတ် သင်မေးသည့်အခါ Desktop တွင် ထုတ်ယူဖိုင်များ စစ်ဆေးပေးပြီး သင်ရွေးသည့်အရာသာ သင့်ဂျာနယ်ထဲ ရောက်မည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీరు స్క్రీన్‌షాట్‌లను ఆన్ చేసినప్పుడు solstone యాప్ Desktopలోని స్క్రీన్‌షాట్‌లను తీసుకుంటుంది, లేదా మీరు ఎంచుకున్న ఫోల్డర్‌ల నుండి నోట్స్ మరియు ఫైల్‌లను తీసుకుంటుంది, లేదా మీరు అడిగినప్పుడు Desktopలో ఎక్స్‌పోర్ట్‌లను తనిఖీ చేస్తుంది, మరియు మీరు ఎంచుకున్నవి మాత్రమే మీ జర్నల్‌లోకి వెళ్తాయి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอป solstone รับภาพหน้าจอบน Desktop เมื่อคุณเปิดภาพหน้าจอ หรือรับโน้ตและไฟล์จากโฟลเดอร์ที่คุณเลือก หรือตรวจสอบไฟล์ส่งออกใน Desktop เมื่อคุณขอ และเฉพาะสิ่งที่คุณเลือกเท่านั้นที่จะเข้าสู่ journal ของคุณ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当你开启截屏时，solstone 应用会收下“桌面”上的截屏，或从你选择的文件夹收下笔记和文件，或在你的要求下检查“桌面”中的导出，且只有你选择的内容会进入你的 journal。"
+          }
+        }
+      }
     }
   }
 }

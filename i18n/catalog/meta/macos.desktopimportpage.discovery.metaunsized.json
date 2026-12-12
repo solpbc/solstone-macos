@@ -1,0 +1,25 @@
+{
+  "description": "Candidate metadata line without size.",
+  "context": "Candidate metadata line without size.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    },
+    {
+      "name": "date",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "29741c4ac450f9a6f29c38f8c392bf03c0d298011bcc5d51e01bad09072c6492",
+  "risk": "routine",
+  "auto_merge": true
+}

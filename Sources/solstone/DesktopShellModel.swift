@@ -655,6 +655,8 @@ struct ImportTilePresentation: Equatable, Sendable {
     /// Optional override for the visible status label (e.g. `checking file` during whole-file check).
     var statusLabel: String? = nil
     var subline: String
+    /// Optional explicit accessible value when idle (e.g. quiet discovery count).
+    var idleAccessibilityValue: String? = nil
 
     var displayedWord: String? { statusLabel ?? state.word }
 
@@ -662,7 +664,7 @@ struct ImportTilePresentation: Equatable, Sendable {
         if let word = displayedWord {
             return MacStrings.macos_desktopimportpage_tilevalue(word, subline)
         }
-        return subline
+        return idleAccessibilityValue ?? subline
     }
 }
 
@@ -670,7 +672,8 @@ struct ImportTilePresentation: Equatable, Sendable {
 /// `needs attention` > `ready to review` > `sending` > `paused` > `waiting` > calm idle (`files`).
 func deriveImportTile(
     _ snapshot: ImportSnapshot,
-    journalOnlyReviews: [JournalDiscoveryCatalog.StagedReview] = []
+    journalOnlyReviews: [JournalDiscoveryCatalog.StagedReview] = [],
+    discoveryUnseen: Int = 0
 ) -> ImportTilePresentation {
     if snapshot.storeUnreadable {
         return ImportTilePresentation(state: .needsAttention, subline: ImportCopy.tileSubline)
@@ -760,6 +763,13 @@ func deriveImportTile(
             ? ImportCopy.tileWaitingForJournal
             : MacStrings.macos_desktopimportpage_tilewaiting_plural(waitingRows.count)
         return ImportTilePresentation(state: .waiting, subline: subline)
+    }
+    if discoveryUnseen > 0 {
+        return ImportTilePresentation(
+            state: .idle,
+            subline: MacStrings.macos_desktopimportpage_tilediscovery_plural(discoveryUnseen),
+            idleAccessibilityValue: MacStrings.macos_desktopimportpage_tilediscoverya11y_plural(discoveryUnseen)
+        )
     }
     return ImportTilePresentation(state: .idle, subline: ImportCopy.tileSubline)
 }

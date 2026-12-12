@@ -3060,3 +3060,290 @@ macos.addmore.local.photos = သင့် Photos ဓာတ်ပုံစုမ�
 macos.desktopshellmodel.photos.plural = { $count ->
     *[other] ဓာတ်ပုံ { $display } ပုံ
     }
+
+macos.desktopimportpage.discovery.a11ydismiss = { $name } ဖယ်ရှား
+
+macos.desktopimportpage.discovery.a11yimport = { $name } ထည့်သွင်း
+
+macos.desktopimportpage.discovery.a11yrecover = { $name } ပြန်ပြ
+
+macos.desktopimportpage.discovery.a11yreveal = { $name } ကို Finder တွင် ပြ
+
+macos.desktopimportpage.discovery.actioncancel = ပယ်ဖျက်
+
+macos.desktopimportpage.discovery.actioncheckagain = ထပ်စစ်ဆေး
+
+macos.desktopimportpage.discovery.actioncheckanother = အခြားဖိုင်တွဲ စစ်ဆေး…
+
+macos.desktopimportpage.discovery.actioncheckdefault = { $folder } စစ်ဆေး
+
+macos.desktopimportpage.discovery.actionchecknow = အခု စစ်ဆေး
+
+macos.desktopimportpage.discovery.actionchooseanother = အခြားဖိုင်တွဲ ရွေး…
+
+macos.desktopimportpage.discovery.actionchoosefolder = ဖိုင်တွဲ ရွေး…
+
+macos.desktopimportpage.discovery.actionchooselocal = စက်တွင်းဖိုင်တွဲ ရွေး…
+
+macos.desktopimportpage.discovery.actionclose = ရလဒ်များ ပိတ်
+
+macos.desktopimportpage.discovery.actiondismiss = ဖယ်ရှား
+
+macos.desktopimportpage.discovery.actionerror = ဤအဆင့် မပြီးမြောက်နိုင်ခဲ့ပါ။ ထပ်စမ်းပါ။
+
+macos.desktopimportpage.discovery.actionimport = ထည့်သွင်း…
+
+macos.desktopimportpage.discovery.actionopensystemsettings = System Settings ဖွင့်
+
+macos.desktopimportpage.discovery.actionreveal = Finder တွင် ပြ
+
+macos.desktopimportpage.discovery.actionshowagain = ပြန်ပြ
+
+macos.desktopimportpage.discovery.actionswitchrepeat = ထပ်ခါတလဲလဲ စစ်ဆေးမှုကို { $folder } သို့ ပြောင်း
+
+macos.desktopimportpage.discovery.actiontryagain = ထပ်စမ်း
+
+macos.desktopimportpage.discovery.actionturnoff = ပိတ်
+
+macos.desktopimportpage.discovery.alldismissed = ဤစစ်ဆေးမှုမှ အကြံပြုချက်အားလုံးကို ဖယ်ရှားပြီးဖြစ်သည်။
+
+macos.desktopimportpage.discovery.cancelled = စစ်ဆေးမှု ပယ်ဖျက်လိုက်သည်။
+
+macos.desktopimportpage.discovery.checkedheader = { $folder } စစ်ဆေးပြီး · { $when }
+
+macos.desktopimportpage.discovery.checkingdetail = ဖိုင်အမည်များနှင့် စက်တွင်း ZIP ဖိုင်စာရင်းများ ဖတ်နေသည်။
+
+macos.desktopimportpage.discovery.checkingfolder = { $folder } စစ်ဆေးနေသည်…
+
+macos.desktopimportpage.discovery.confirmbtnentire = ဖိုင်တစ်ခုလုံး ထည့်သွင်း
+
+macos.desktopimportpage.discovery.confirmbtnfile = ဖိုင် ထည့်သွင်း
+
+macos.desktopimportpage.discovery.confirmbtnleave = ဤနေရာတွင် ထား
+
+macos.desktopimportpage.discovery.confirmbtnpackage = ထုပ်ပိုးပြီး ထည့်သွင်း
+
+macos.desktopimportpage.discovery.confirmdestination = ဦးတည်ရာ
+
+macos.desktopimportpage.discovery.confirmhealthsized = { $size } ဖိုင်တစ်ခုလုံး ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ မည်သည့်အရာမှ မထည့်မီ အကြိုကြည့်ပြီး အတည်ပြုနိုင်ရန် သင့်ဂျာနယ်က တစ်နာရီကြာ ထိန်းသိမ်းထားပြီး လုပ်ငန်းစဉ် ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
+
+macos.desktopimportpage.discovery.confirmhealthunsized = ဖိုင်တစ်ခုလုံး ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ မည်သည့်အရာမှ မထည့်မီ အကြိုကြည့်ပြီး အတည်ပြုနိုင်ရန် သင့်ဂျာနယ်က တစ်နာရီကြာ ထိန်းသိမ်းထားပြီး လုပ်ငန်းစဉ် ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
+
+macos.desktopimportpage.discovery.confirmmacjournalfolder = ဤ Mac သည် ဤဖိုင်တွဲထဲရှိ မှတ်တမ်းများ၊ ဓာတ်ပုံများနှင့် အသံဖိုင်များကို လိုအပ်ပါက ဓာတ်ပုံပြောင်းလဲလျက် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်အတွက် ထုတ်ယူဖိုင်တစ်ခုအဖြစ် ထုပ်ပိုးပေးမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
+
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = ဤအရာသည် Apple Journal ထုတ်ယူဖိုင် ဖြစ်ပါက ဤ Mac သည် မှတ်တမ်းများ၊ ဓာတ်ပုံများနှင့် အသံဖိုင်များကို လိုအပ်ပါက ဓာတ်ပုံပြောင်းလဲလျက် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်အတွက် ထုပ်ပိုးပေးမည်၊ မဟုတ်ပါက { $size } ဖိုင်တစ်ခုလုံး ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး သင့်ဂျာနယ်တွင် ထိုဖော်မတ်အတွက် မူရင်းများ သိမ်းထား ဖွင့်မထားပါက ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
+
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = ဤအရာသည် Apple Journal ထုတ်ယူဖိုင် ဖြစ်ပါက ဤ Mac သည် မှတ်တမ်းများ၊ ဓာတ်ပုံများနှင့် အသံဖိုင်များကို လိုအပ်ပါက ဓာတ်ပုံပြောင်းလဲလျက် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်အတွက် ထုပ်ပိုးပေးမည်၊ မဟုတ်ပါက ဖိုင်တစ်ခုလုံး ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး သင့်ဂျာနယ်တွင် ထိုဖော်မတ်အတွက် မူရင်းများ သိမ်းထား ဖွင့်မထားပါက ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
+
+macos.desktopimportpage.discovery.confirmmixedbloggersized = ဤထည့်သွင်းမှုက Blogger ကိုသာ ယူသော်လည်း { $size } ဖိုင်တစ်ခုလုံး ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
+
+macos.desktopimportpage.discovery.confirmmixedbloggerunsized = ဤထည့်သွင်းမှုက Blogger ကိုသာ ယူသော်လည်း ဖိုင်တစ်ခုလုံး ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
+
+macos.desktopimportpage.discovery.confirmmixedgeminisized = ဤထည့်သွင်းမှုက Gemini လုပ်ဆောင်ချက်ကိုသာ ယူသော်လည်း { $size } ဖိုင်တစ်ခုလုံး ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး သင့်ဂျာနယ်တွင် Gemini အတွက် မူရင်းများ သိမ်းထား ဖွင့်မထားပါက ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
+
+macos.desktopimportpage.discovery.confirmmixedgeminiunsized = ဤထည့်သွင်းမှုက Gemini လုပ်ဆောင်ချက်ကိုသာ ယူသော်လည်း ဖိုင်တစ်ခုလုံး ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး သင့်ဂျာနယ်တွင် Gemini အတွက် မူရင်းများ သိမ်းထား ဖွင့်မထားပါက ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
+
+macos.desktopimportpage.discovery.confirmmixedkeepbloggersized = ဤထည့်သွင်းမှုက Google Keep နှင့် Blogger တို့ကိုသာ ယူသော်လည်း { $size } ဖိုင်တစ်ခုလုံး ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
+
+macos.desktopimportpage.discovery.confirmmixedkeepbloggerunsized = ဤထည့်သွင်းမှုက Google Keep နှင့် Blogger တို့ကိုသာ ယူသော်လည်း ဖိုင်တစ်ခုလုံး ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
+
+macos.desktopimportpage.discovery.confirmmixedkeepsized = ဤထည့်သွင်းမှုက Google Keep ကိုသာ ယူသော်လည်း { $size } ဖိုင်တစ်ခုလုံး ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
+
+macos.desktopimportpage.discovery.confirmmixedkeepunsized = ဤထည့်သွင်းမှုက Google Keep ကိုသာ ယူသော်လည်း ဖိုင်တစ်ခုလုံး ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
+
+macos.desktopimportpage.discovery.confirmregularautoremovesized = ဤ { $size } ဖိုင်သည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
+
+macos.desktopimportpage.discovery.confirmregularautoremoveunsized = ဤဖိုင်သည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
+
+macos.desktopimportpage.discovery.confirmregularkeepablesized = ဤ { $size } ဖိုင်သည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး သင့်ဂျာနယ်တွင် ဤဖော်မတ်အတွက် မူရင်းများ သိမ်းထား ဖွင့်မထားပါက ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
+
+macos.desktopimportpage.discovery.confirmregularkeepableunsized = ဤဖိုင်သည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး သင့်ဂျာနယ်တွင် ဤဖော်မတ်အတွက် မူရင်းများ သိမ်းထား ဖွင့်မထားပါက ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
+
+macos.desktopimportpage.discovery.defermark = ထုတ်ယူဖိုင်များ မစစ်ဆေးမီ သင့်ဂျာနယ်အမှတ်အသားကို အတည်ပြုပါ။ ဖိုင်များကို ကိုယ်တိုင် ဆက်ရွေးနိုင်သေးသည်။
+
+macos.desktopimportpage.discovery.deferoffline = သင့်ဂျာနယ်ကို ယခု ဆက်သွယ်၍ မရသဖြင့် မည်သည့် ထုတ်ယူဖိုင်ဖော်မတ်များ ပံ့ပိုးကြောင်း ဤအက်ပ်က အတည်မပြုနိုင်ပါ။ ဖိုင်များကို ကိုယ်တိုင် ရွေးပါ သို့မဟုတ် ချိတ်ဆက်ပြီးနောက် ထပ်စမ်းပါ။
+
+macos.desktopimportpage.discovery.deferunpaired = ဤနေရာတွင် ထုတ်ယူဖိုင်များ ရှာရန် ဂျာနယ်တစ်ခု ချိတ်ဆက်ပါ။ ပံ့ပိုးသည့် ဖော်မတ်များကို သင့်ဂျာနယ်က ဤအက်ပ်အား ပြောပြသည်။ ဖိုင်များကို ကိုယ်တိုင် ဆက်ရွေးနိုင်သေးသည်။
+
+macos.desktopimportpage.discovery.deferunsupported = ဤနေရာတွင် ပံ့ပိုးထားသော ထုတ်ယူဖိုင်များ ရှာရန် သင့်ဂျာနယ်ကို အပ်ဒိတ်လုပ်ပါ။ ဖိုင်များကို ကိုယ်တိုင် ဆက်ရွေးနိုင်သေးသည်။
+
+macos.desktopimportpage.discovery.detailsb1 = သင်ရွေးသည့် ဖိုင်တွဲအတွင်း တိုက်ရိုက်ရှိသော ဖိုင်များ၊ ဖြည်ထားသော Apple Journal ထုတ်ယူဖိုင်တွဲ (AppleJournalEntries) နှင့် ထိုနေရာရှိ စက်တွင်း ZIP ဖိုင်များအတွင်းရှိ ဖိုင်စာရင်းများကိုသာ ကြည့်သည်။
+
+macos.desktopimportpage.discovery.detailsb2 = မှတ်တမ်းအကြောင်းအရာများကို ဘယ်တော့မှ မဖတ်ပါ၊ ဖိုင်ထုပ်များကို မဖြည်ပါ၊ ဖိုင်အမည်၊ လမ်းကြောင်း သို့မဟုတ် တွေ့ရှိချက်များကို ဤကွန်ပျူတာအပြင်သို့ မပို့ပါ။
+
+macos.desktopimportpage.discovery.detailsb3 = ကလောက်ဒ်သာရှိ ဖိုင်အစားထိုးများ၊ ဒေါင်းလုဒ်ဆွဲနေဆဲဖိုင်များ၊ ဖွက်ထားသောဖိုင်များ၊ လင့်ခ်များနှင့် စာဝှက်ထားသော သို့မဟုတ် ဖတ်မရသော ဖိုင်ထုပ်များကို ကျော်သွားသည်။
+
+macos.desktopimportpage.discovery.detailsb4 = သင့် ဖိုင်တွဲများ စင့်ခ်လုပ်ခြင်းနှင့် သီးခြားဖြစ်သည်၊ စစ်ဆေးမှု ပိတ်လိုက်လျှင်လည်း ၎င်းတို့ မထိခိုက်ပါ။
+
+macos.desktopimportpage.discovery.detailstoggle = စစ်ဆေးမှု ကြည့်ရှုသည့်အရာများ
+
+macos.desktopimportpage.discovery.dismissedtoggle = ဖယ်ရှားပြီး ({ $count })
+
+macos.desktopimportpage.discovery.emptyclean = { $folder } ထဲတွင် ပံ့ပိုးထားသော ထုတ်ယူဖိုင် မတွေ့ပါ။
+
+macos.desktopimportpage.discovery.emptypartial = { $folder } ထဲတွင် ပံ့ပိုးထားသော ထုတ်ယူဖိုင် မတွေ့ပါ၊ သို့သော် အချို့အရာများကို မစစ်ဆေးနိုင်ခဲ့ပါ။
+
+macos.desktopimportpage.discovery.heading = ထုတ်ယူဖိုင်များ ရှာမည်
+
+macos.desktopimportpage.discovery.issueaccess = solstone အက်ပ်သည် ဤအရာကို မဖွင့်နိုင်ခဲ့ပါ။ ဖိုင်တွဲခွင့်ပြုချက်များ စစ်ဆေးပါ သို့မဟုတ် အခြားဖိုင်တွဲ ရွေးပါ။
+
+macos.desktopimportpage.discovery.issuechanged = နောက်ဆုံးစစ်ဆေးပြီးနောက် ဤအရာ ပြောင်းလဲသွားသည်။ အသစ်ပြင်ထားသော အချက်အလက်များကို စစ်ဆေးပြီး ထပ်ရွေးပါ။
+
+macos.desktopimportpage.discovery.issuefailed = ဤအရာကို ထည့်သွင်းရန် မပြင်ဆင်နိုင်ခဲ့ပါ။ ထပ်စစ်ဆေးပြီး နောက်တစ်ကြိမ် စမ်းပါ။
+
+macos.desktopimportpage.discovery.issuegone = ထိုအရာသည် { $folder } ထဲတွင် မရှိတော့ပါ။ စာရင်းအသစ်ပြန်ယူရန် ထပ်စစ်ဆေးပါ။
+
+macos.desktopimportpage.discovery.issueunavailable = ဤထည့်သွင်းမှုအတွက် သင့်ဂျာနယ်ကို အတည်မပြုနိုင်ခဲ့ပါ။ ဂျာနယ်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်စမ်းပါ။
+
+macos.desktopimportpage.discovery.kindblogger = ဖြစ်နိုင်ခြေ Blogger ထုတ်ယူဖိုင်
+
+macos.desktopimportpage.discovery.kindchat = ဖြစ်နိုင်ခြေ စကားပြော ထုတ်ယူဖိုင်
+
+macos.desktopimportpage.discovery.kindenex = ဖြစ်နိုင်ခြေ Evernote ထုတ်ယူဖိုင်
+
+macos.desktopimportpage.discovery.kindgemini = ဖြစ်နိုင်ခြေ Gemini လုပ်ဆောင်ချက် ထုတ်ယူဖိုင်
+
+macos.desktopimportpage.discovery.kindhealth = ဖြစ်နိုင်ခြေ Apple Health ထုတ်ယူဖိုင်
+
+macos.desktopimportpage.discovery.kindjournal = ဖြစ်နိုင်ခြေ Apple Journal ထုတ်ယူဖိုင်
+
+macos.desktopimportpage.discovery.kindkeep = ဖြစ်နိုင်ခြေ Google Keep ထုတ်ယူဖိုင်
+
+macos.desktopimportpage.discovery.kindkeepblogger = ဖြစ်နိုင်ခြေ Google Keep နှင့် Blogger ထုတ်ယူဖိုင်
+
+macos.desktopimportpage.discovery.macjournalpair = ဤနေရာတွင် ဖိုင်တွဲနှင့် ZIP နှစ်မျိုးလုံး တွေ့သည်။ ထည့်သွင်းရန် တစ်ခုကို ရွေးပါ၊ ၎င်းတို့၏ အကြောင်းအရာ တူညီခြင်း ရှိမရှိ solstone အက်ပ် မသိနိုင်ပါ။
+
+macos.desktopimportpage.discovery.metasized = { $folder } · { $size } · { $date }
+
+macos.desktopimportpage.discovery.metaunsized = { $folder } · { $date }
+
+macos.desktopimportpage.discovery.mixedcaveatgemini = ရောနှော ZIP · ဤအရာကို ရွေးလျှင် ထည့်သွင်းလုပ်ဆောင်ရန် ဖိုင်တစ်ခုလုံး သင့်ဂျာနယ်ထံ ပို့မည်၊ Gemini အတွက် မူရင်းများ သိမ်းထား ဖွင့်မထားပါက ပြီးဆုံးလျှင် တင်ထားသော မိတ္တူကို ဂျာနယ်က ဖျက်ပစ်မည်။
+
+macos.desktopimportpage.discovery.mixedcaveattakeout = ရောနှော ZIP · ဤအရာကို ရွေးလျှင် ထည့်သွင်းလုပ်ဆောင်ရန် ဖိုင်တစ်ခုလုံး သင့်ဂျာနယ်ထံ ပို့မည်၊ ပြီးဆုံးလျှင် တင်ထားသော မိတ္တူကို ဂျာနယ်က ဖျက်ပစ်မည်။
+
+macos.desktopimportpage.discovery.onetimeaccess = solstone အက်ပ်တွင် { $folder } အသုံးပြုခွင့် မရှိပါ။ System Settings › Privacy & Security › Files & Folders တွင် ခွင့်ပြုပါ သို့မဟုတ် အခြားဖိုင်တွဲ ရွေးပါ။
+
+macos.desktopimportpage.discovery.onetimecloudbody = စစ်ဆေးမှုကြောင့် ဒေါင်းလုဒ်မစတင်စေရန် solstone အက်ပ်သည် ကလောက်ဒ်၊ လမ်းကြောင်းလွှဲ သို့မဟုတ် အဝေးထိန်း ဖိုင်တွဲများကို ကျော်သွားသည်။ ယင်းအစား စက်တွင်းဖိုင်တွဲတစ်ခု ရွေးပါ။
+
+macos.desktopimportpage.discovery.onetimecloudheadline = { $folder } သည် စက်တွင်းဖိုင်တွဲ မဟုတ်ပါ
+
+macos.desktopimportpage.discovery.otherheader = တစ်ကြိမ်စစ်ဆေးမှု · { $folder }
+
+macos.desktopimportpage.discovery.othersubnote = ထပ်ခါတလဲလဲ စစ်ဆေးမှုများသည် { $repeatfolder } ပေါ်တွင် ဆက်ရှိနေမည်။
+
+macos.desktopimportpage.discovery.overlaponetime = { $folder } ကို ဖိုင်တွဲများ ထဲတွင်လည်း စင့်ခ်လုပ်နေသည်။ ဤနေရာတွင် ထုတ်ယူဖိုင် စစ်ဆေးခြင်းသည် သီးခြားဖြစ်ပြီး ဖိုင်တွဲများ စင့်ခ်လုပ်ခြင်းကို မထိခိုက်ပါ။
+
+macos.desktopimportpage.discovery.overlaprepeat = { $folder } ကို ဖိုင်တွဲများ ထဲတွင်လည်း စင့်ခ်လုပ်နေသည်။ ဤနေရာတွင် ထုတ်ယူဖိုင် စစ်ဆေးခြင်းသည် သီးခြားဖြစ်ပြီး ဤအရာကို ပိတ်လိုက်လျှင်လည်း ဖိုင်တွဲများ ထဲတွင် ဆက်လက် စင့်ခ်လုပ်နေမည်။
+
+macos.desktopimportpage.discovery.oversizechip = ကြီးလွန်းသည်
+
+macos.desktopimportpage.discovery.oversizedetailsized = { $size } · ဤဖိုင်သည် { $limit } ထည့်သွင်းကန့်သတ်ချက်ထက် ကျော်နေသည်။ ဝန်ဆောင်မှုက ပိုသေးသော ထုတ်ယူဖိုင် ပေးလျှင် ယင်းအစား တောင်းခံပါ။
+
+macos.desktopimportpage.discovery.oversizedetailunsized = ဤဖိုင်သည် { $limit } ထည့်သွင်းကန့်သတ်ချက်ထက် ကျော်နေသည်။ ဝန်ဆောင်မှုက ပိုသေးသော ထုတ်ယူဖိုင် ပေးလျှင် ယင်းအစား တောင်းခံပါ။
+
+macos.desktopimportpage.discovery.pausedaccessbody = ယခင် အကြံပြုချက်များကို ဖွက်ထားသည်။ စစ်ဆေးမှု ဆက်လုပ်ရန် ခွင့်ပြုချက် ပြန်ပေးပါ သို့မဟုတ် အခြားဖိုင်တွဲ ရွေးပါ။
+
+macos.desktopimportpage.discovery.pausedaccessheadline = စစ်ဆေးမှု ခေတ္တရပ်ထားသည် · solstone အက်ပ်သည် { $folder } ကို မဝင်ရောက်နိုင်ပါ
+
+macos.desktopimportpage.discovery.pausedcloudbody = solstone အက်ပ်သည် { $folder } ကို ၎င်း၏ မူလစက်တွင်းနေရာတွင် အတည်မပြုနိုင်ခဲ့ဘဲ စစ်ဆေးမှုကြောင့် ဒေါင်းလုဒ်မစတင်စေရန် ကလောက်ဒ်၊ လမ်းကြောင်းလွှဲ သို့မဟုတ် အဝေးထိန်း ဖိုင်တွဲများကို ကျော်သွားသည်။ ယင်းအစား စက်တွင်းဖိုင်တွဲတစ်ခု ရွေးပါ။
+
+macos.desktopimportpage.discovery.pausedcloudheadline = စစ်ဆေးမှု ခေတ္တရပ်ထားသည် · { $folder } ရွှေ့သွားသည် သို့မဟုတ် စက်တွင်းမဟုတ်ပါ
+
+macos.desktopimportpage.discovery.reasonblogger = ZIP စာရင်းသည် Blogger ထုတ်ယူဖိုင်နှင့် ကိုက်ညီသည်။
+
+macos.desktopimportpage.discovery.reasonchat = ZIP စာရင်းတွင် conversations.json ပါဝင်သည်။ ChatGPT သို့မဟုတ် Claude ဖြစ်ကြောင်း သင့်ဂျာနယ်က ခွဲခြားပေးမည်။
+
+macos.desktopimportpage.discovery.reasonenex = .enex ဖိုင်။
+
+macos.desktopimportpage.discovery.reasongemini = ZIP စာရင်းသည် Gemini လုပ်ဆောင်ချက် ထုတ်ယူဖိုင်နှင့် ကိုက်ညီသည်။
+
+macos.desktopimportpage.discovery.reasonhealth = ZIP စာရင်းသည် Apple Health ထုတ်ယူဖိုင်နှင့် ကိုက်ညီသည်။
+
+macos.desktopimportpage.discovery.reasonjournalfolder = ဖိုင်တွဲသည် Apple Journal ထုတ်ယူဖိုင် ဖွဲ့စည်းပုံနှင့် ကိုက်ညီသည်။
+
+macos.desktopimportpage.discovery.reasonjournalzip = ZIP စာရင်းသည် Apple Journal ထုတ်ယူဖိုင်နှင့် ကိုက်ညီသည်။
+
+macos.desktopimportpage.discovery.reasonkeep = ZIP စာရင်းသည် Google Keep ထုတ်ယူဖိုင်နှင့် ကိုက်ညီသည်။
+
+macos.desktopimportpage.discovery.reasonkeepblogger = ZIP စာရင်းသည် Google Keep နှင့် Blogger တို့နှင့် ကိုက်ညီသည်။
+
+macos.desktopimportpage.discovery.reasonmixedblogger = ZIP စာရင်းသည် အခြားဖိုင်များနှင့်အတူ Blogger နှင့် ကိုက်ညီသည်။
+
+macos.desktopimportpage.discovery.reasonmixedgemini = ZIP စာရင်းသည် အခြားဖိုင်များနှင့်အတူ Gemini လုပ်ဆောင်ချက်နှင့် ကိုက်ညီသည်။
+
+macos.desktopimportpage.discovery.reasonmixedkeep = ZIP စာရင်းသည် အခြားဖိုင်များနှင့်အတူ Google Keep နှင့် ကိုက်ညီသည်။
+
+macos.desktopimportpage.discovery.reasonmixedkeepblogger = ZIP စာရင်းသည် အခြားဖိုင်များနှင့်အတူ Google Keep နှင့် Blogger တို့နှင့် ကိုက်ညီသည်။
+
+macos.desktopimportpage.discovery.repeatactiveidle = { $folder } ကို အလိုအလျောက် စစ်ဆေးနေသည်
+
+macos.desktopimportpage.discovery.repeatmeta = နောက်ဆုံး စစ်ဆေးခဲ့သည် { $when }
+
+macos.desktopimportpage.discovery.repeatmetapartial = နောက်ဆုံး စစ်ဆေးခဲ့သည် { $when } · အချို့အရာများ ကျော်သွားသည်
+
+macos.desktopimportpage.discovery.repeatoptinempty = သင်တောင်းခံထားသော ထုတ်ယူဖိုင် မရောက်သေးပါက solstone အက်ပ် စတင်သည့်အခါ၊ ဤ Mac နိုးလာသည့်အခါ၊ ထည့်သွင်း ကို ဖွင့်သည့်အခါနှင့် အက်ပ်ဖွင့်ထားစဉ် ၁၅ မိနစ်ခန့်တိုင်း { $folder } ကို ထပ်မံ စစ်ဆေးပါ။ ထပ်ခါတလဲလဲ စစ်ဆေးမှုများကလည်း ဤနေရာရှိ စက်တွင်း ZIP ဖိုင်များနှင့် ဖြည်ထားသော Apple Journal ထုတ်ယူဖိုင်တွဲအတွင်းရှိ ဖိုင်စာရင်းများကို စစ်ဆေးပြီး ထုတ်ယူဖိုင်အသစ် ရောက်လာသည့်အခါ ထည့်သွင်း ပေါ်တွင် အရေအတွက် ပြမည်။
+
+macos.desktopimportpage.discovery.repeatoptinenable = { $folder } ကို ဆက်စစ်ဆေး
+
+macos.desktopimportpage.discovery.repeatoptinheading = { $folder } ကို ဆက်လက် စစ်ဆေးမလား?
+
+macos.desktopimportpage.discovery.repeatoptinmatches = solstone အက်ပ် စတင်သည့်အခါ၊ ဤ Mac နိုးလာသည့်အခါ၊ ထည့်သွင်း ကို ဖွင့်သည့်အခါနှင့် အက်ပ်ဖွင့်ထားစဉ် ၁၅ မိနစ်ခန့်တိုင်း { $folder } ကို ထပ်မံ စစ်ဆေးပါ။ ထပ်ခါတလဲလဲ စစ်ဆေးမှုများကလည်း ဤနေရာရှိ စက်တွင်း ZIP ဖိုင်များနှင့် ဖြည်ထားသော Apple Journal ထုတ်ယူဖိုင်တွဲအတွင်းရှိ ဖိုင်စာရင်းများကို စစ်ဆေးသည်။ ဤစစ်ဆေးမှုမှ ရလဒ်များက အတိုင်းပင် ကျန်နေမည်၊ နောက်မှ ရောက်လာသော ထုတ်ယူဖိုင်အသစ်များသာ ထည့်သွင်း ပေါ်တွင် အရေအတွက် ပြမည်။
+
+macos.desktopimportpage.discovery.repeatoptinnotnow = အခု မဟုတ်သေး
+
+macos.desktopimportpage.discovery.scopedefault = သင့်ဂျာနယ်ထဲ ထည့်သွင်းနိုင်မည့် ထုတ်ယူဖိုင်များအတွက် { $folder } ကို စစ်ဆေးပါ။ စစ်ဆေးရာတွင် ထိုနေရာရှိ ဖိုင်အမည်များ၊ မသက်ဆိုင်သည့် ZIP ဖိုင်များအပါအဝင် စက်တွင်း ZIP ဖိုင်များနှင့် ဖြည်ထားသော Apple Journal ထုတ်ယူဖိုင်တွဲအတွင်းရှိ ဖိုင်စာရင်းများကို ဖတ်ပါသည်၊ မှတ်တမ်းအကြောင်းအရာများကို မဖွင့်ဘဲ သင်ရွေးချယ်မှသာ ဂျာနယ်ထဲ ရောက်မည်။
+
+macos.desktopimportpage.discovery.scopemanual = သင့်ဂျာနယ်ထဲ ထည့်သွင်းနိုင်မည့် ထုတ်ယူဖိုင်များ စစ်ဆေးရန် စက်တွင်းဖိုင်တွဲတစ်ခု ရွေးပါ။ စစ်ဆေးရာတွင် ထိုနေရာရှိ ဖိုင်အမည်များ၊ မသက်ဆိုင်သည့် ZIP ဖိုင်များအပါအဝင် စက်တွင်း ZIP ဖိုင်များနှင့် ဖြည်ထားသော Apple Journal ထုတ်ယူဖိုင်တွဲအတွင်းရှိ ဖိုင်စာရင်းများကို ဖတ်ပါသည်၊ မှတ်တမ်းအကြောင်းအရာများကို မဖွင့်ဘဲ သင်ရွေးချယ်မှသာ ဂျာနယ်ထဲ ရောက်မည်။
+
+macos.desktopimportpage.discovery.skippedbody = solstone အက်ပ်သည် အလိုအလျောက် ဒေါင်းလုဒ်မဖြစ်စေရန် ကလောက်ဒ်ဖိုင်အစားထိုးများကို ကျော်သွားပြီး ဒေါင်းလုဒ်ဆွဲနေဆဲဖိုင်များ၊ လင့်ခ်များ၊ ဖွက်ထားသောအရာများ၊ စာဝှက်ထားသော သို့မဟုတ် ဖတ်မရသော ZIP ဖိုင်များ၊ စာရင်းကန့်သတ်ချက်ကျော်သော ဖိုင်ထုပ်များနှင့် အလွန်ကြီးသော ဖိုင်တွဲက စစ်ဆေးကန့်သတ်ချက်ပြည့်လျှင် ကျန်အရာများကိုပါ ကျော်သွားသည်။
+
+macos.desktopimportpage.discovery.skippedcounted.plural = { $count ->
+   *[other] { $folder } ထဲတွင် မစစ်ဆေးနိုင်သော အရာ { $count } ခုကို ကျော်သွားသည်။
+}
+
+macos.desktopimportpage.discovery.skippedlimit = { $folder } ထဲမှ အချို့အရာများကို မစစ်ဆေးနိုင်ခဲ့ပါ။
+
+macos.desktopimportpage.discovery.skippedtoggle = အချို့အရာများကို ဘာကြောင့် ကျော်သွားသလဲ
+
+macos.desktopimportpage.discovery.splitgap.plural = { $count ->
+   *[other] အပိုင်း { $missing } ဤနေရာတွင် မရှိပါ၊ စုစုပေါင်း အပိုင်းအရေအတွက်ကိုလည်း မသိပါ။ solstone အက်ပ်သည် အပိုင်းများကို အလိုအလျောက် မပေါင်းပေးပါ။
+}
+
+macos.desktopimportpage.discovery.splitguidance = သန့်ရှင်းစွာ ထည့်သွင်းရန် သင်လိုချင်သည့် ထုတ်ကုန်တစ်ခုတည်းပါသော ပိုသေးသည့် Google Takeout ထုတ်ယူဖိုင်ကို တောင်းခံပါ။
+
+macos.desktopimportpage.discovery.splitheading.plural = { $count ->
+   *[other] ဖြစ်နိုင်ခြေ ခွဲထားသော ထုတ်ယူဖိုင် · အပိုင်း { $count } ခု တွေ့သည်
+}
+
+macos.desktopimportpage.discovery.splitunknown.plural = { $count ->
+   *[other] ဤနေရာတွင် အပိုင်း { $parts } သာ ရှိသည်၊ စုစုပေါင်း အပိုင်းအရေအတွက်ကို မသိပါ။ solstone အက်ပ်သည် အပိုင်းများကို အလိုအလျောက် မပေါင်းပေးပါ။
+}
+
+macos.desktopimportpage.discovery.stopped = { $folder } စစ်ဆေးခြင်းကို ရပ်လိုက်ပြီး သိမ်းထားသော အကြံပြုချက်နှင့် ဖယ်ရှားချက်များကို ရှင်းလိုက်သည်။ သင်ရွေးပြီးသား ထည့်သွင်းမှုများ မထိခိုက်ပါ။
+
+macos.desktopimportpage.discovery.stoppedmacnote = ဤအရာက System Settings ရှိ Files & Folders ကို မပြောင်းဘဲ solstone အက်ပ်ထဲတွင်သာ ဖိုင်တွဲကို မေ့ပစ်မည်။
+
+macos.desktopimportpage.discovery.switchbody = { $oldfolder } စစ်ဆေးခြင်း ရပ်သွားပြီး သိမ်းထားသော ဖယ်ရှားချက်များ ရှင်းသွားမည်။ သင်ရွေးပြီးသား ထည့်သွင်းမှုများ မထိခိုက်ပါ။
+
+macos.desktopimportpage.discovery.switchconfirm = ဖိုင်တွဲ ပြောင်း
+
+macos.desktopimportpage.discovery.switchheading = ထပ်ခါတလဲလဲ စစ်ဆေးမှုကို { $newfolder } သို့ ပြောင်းမလား?
+
+macos.desktopimportpage.discovery.switchkeep = { $oldfolder } ထားမည်
+
+macos.desktopimportpage.discovery.xdghome = ဤကွန်ပျူတာတွင် သီးခြား Downloads ဖိုင်တွဲ မသတ်မှတ်ထားပါ။ solstone အက်ပ်သည် သင့်ပင်မဖိုင်တွဲတစ်ခုလုံးကို မစစ်ဆေးပါ၊ ယင်းအစား သတ်မှတ်ဖိုင်တွဲတစ်ခု ရွေးပါ။
+
+macos.desktopimportpage.tilediscovery.plural = { $count ->
+   *[other] ဖြစ်နိုင်ခြေ ထုတ်ယူဖိုင် { $count } ခု
+}
+
+macos.desktopimportpage.tilediscoverya11y.plural = { $count ->
+   *[other] ထည့်သွင်း၊ ဖြစ်နိုင်ခြေ ထုတ်ယူဖိုင် { $count } ခု
+}
+
+macos.info.nsdesktopfolderusagedescription = solstone အက်ပ်သည် စခရင်ရှော့ ဖွင့်ထားသည့်အခါ Desktop မှ စခရင်ရှော့များ၊ သို့မဟုတ် သင်ရွေးသည့် ဖိုင်တွဲများမှ မှတ်စုနှင့် ဖိုင်များကို လက်ခံသည်၊ သို့မဟုတ် သင်မေးသည့်အခါ Desktop တွင် ထုတ်ယူဖိုင်များ စစ်ဆေးပေးပြီး သင်ရွေးသည့်အရာသာ သင့်ဂျာနယ်ထဲ ရောက်မည်။
+
+macos.info.nsdocumentsfolderusagedescription = solstone အက်ပ်သည် သင်စစ်ဆေးခိုင်းသည့် Documents ထဲမှ ထုတ်ယူဖိုင်များကို ရှာပေးသည် သို့မဟုတ် သင်ရွေးသည့် ဖိုင်တွဲများမှ မှတ်စု၊ စခရင်ရှော့ သို့မဟုတ် ဖိုင်များကို လက်ခံပြီး သင်ရွေးသည့်အရာသာ သင့်ဂျာနယ်ထဲ ရောက်မည်။
+
+macos.info.nsdownloadsfolderusagedescription = solstone အက်ပ်သည် သင်စစ်ဆေးခိုင်းသည့် Downloads ထဲမှ ထုတ်ယူဖိုင်များကို ရှာပေးသည် သို့မဟုတ် သင်ရွေးသည့် ဖိုင်တွဲများမှ မှတ်စု၊ စခရင်ရှော့ သို့မဟုတ် ဖိုင်များကို လက်ခံပြီး သင်ရွေးသည့်အရာသာ သင့်ဂျာနယ်ထဲ ရောက်မည်။
+

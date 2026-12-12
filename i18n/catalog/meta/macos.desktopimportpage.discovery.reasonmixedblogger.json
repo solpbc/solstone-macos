@@ -1,0 +1,16 @@
+{
+  "description": "Tentative listing reason for mixed Blogger ZIP.",
+  "context": "Tentative listing reason for mixed Blogger ZIP.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "aed395c4f2053adc34636055c1520444adffdc4104b83132cbec5b102436b727",
+  "risk": "routine",
+  "auto_merge": true
+}

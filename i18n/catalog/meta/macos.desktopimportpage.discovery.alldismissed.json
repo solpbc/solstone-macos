@@ -1,0 +1,16 @@
+{
+  "description": "Result message when all candidates in a check were dismissed.",
+  "context": "Result message when all candidates in a check were dismissed.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "5b27d6e688749ca115d7cf5428279efbbbe945843c8a1b689301021e617c9767",
+  "risk": "routine",
+  "auto_merge": true
+}

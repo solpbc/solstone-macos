@@ -1,0 +1,21 @@
+{
+  "description": "Accessible label for dismiss button.",
+  "context": "Accessible label for dismiss button.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "4ce133ef0a2786c8f9460ad693838943164028f4e2ffbbeb3ff54309d9b64eb7",
+  "risk": "routine",
+  "auto_merge": true
+}

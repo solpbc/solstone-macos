@@ -1,0 +1,21 @@
+{
+  "description": "Headline when one-time check targets a cloud or remote folder.",
+  "context": "Headline when one-time check targets a cloud or remote folder.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "4cc81171ba3a049dc41126fd0e20fc25e0b7eed472905512b67dcc7d957b8a25",
+  "risk": "routine",
+  "auto_merge": true
+}

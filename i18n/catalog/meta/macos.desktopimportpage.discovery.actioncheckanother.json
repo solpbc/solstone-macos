@@ -1,0 +1,16 @@
+{
+  "description": "Run a one-time check on another folder while repeat stays active.",
+  "context": "Run a one-time check on another folder while repeat stays active.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "be3194e6894a90a93923d9d969488ed445b1f5e72fb1f8f8b26beb2920623fab",
+  "risk": "routine",
+  "auto_merge": true
+}

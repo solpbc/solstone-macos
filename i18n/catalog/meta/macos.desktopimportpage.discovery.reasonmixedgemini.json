@@ -1,0 +1,16 @@
+{
+  "description": "Tentative listing reason for mixed Gemini activity ZIP.",
+  "context": "Tentative listing reason for mixed Gemini activity ZIP.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "2221645d2cd8908b248a5590620065b1dc66d2909bdf3ae9b05ba7e994b02572",
+  "risk": "routine",
+  "auto_merge": true
+}

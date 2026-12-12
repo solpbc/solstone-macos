@@ -1,0 +1,16 @@
+{
+  "description": "Tentative listing reason for mixed Google Keep and Blogger ZIP.",
+  "context": "Tentative listing reason for mixed Google Keep and Blogger ZIP.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "75d967db6e4ab5f6423b4090f09d11f09b8625798ea8adb326ae950bd27f857e",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Tentative candidate label for Evernote.",
+  "context": "Tentative candidate label for Evernote.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "2eba91476888a2060fbecb3678c0dbfbff207b39af302b652a4537ba354fa923",
+  "risk": "routine",
+  "auto_merge": true
+}

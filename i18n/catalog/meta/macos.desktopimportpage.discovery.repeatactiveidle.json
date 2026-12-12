@@ -1,0 +1,21 @@
+{
+  "description": "Active repeat-check header status.",
+  "context": "Active repeat-check header status.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "963e0d075aae781674848316cbd5c92463a25cd7c30acac70d3234794fdb3de1",
+  "risk": "routine",
+  "auto_merge": true
+}
