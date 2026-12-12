@@ -418,7 +418,7 @@ private final class FakeImportTransport: ImportTransport, @unchecked Sendable {
         }
     }
 
-    func uploadStatus(uploadID: String, serverURL: String) async -> ImportUploadStatusOutcome {
+    func uploadStatus(uploadID: String, itemID: String, serverURL: String) async -> ImportUploadStatusOutcome {
         lock.withLock {
             statusCalls.append((uploadID, serverURL))
             if !statusQueue.isEmpty { return statusQueue.removeFirst() }
@@ -1964,6 +1964,56 @@ struct ImportEngineTests {
         ))
     }
 
+    @Test func malformedSuccessCannotAdvanceOrReleaseAnImport() async throws {
+        for word in ["8.1", "true", "0", "17"] {
+            let data = Data(#"{"upload_id":"u","next_offset":\#(word),"total_bytes":16,"complete":false}"#.utf8)
+            guard case .retry = classifyUploadChunkResponse(status: 200, expectedID: "u", body: data) else {
+                Issue.record("invalid offset accepted")
+                continue
+            }
+        }
+        let foreign = Data(#"{"upload_id":"v","next_offset":8,"total_bytes":16,"complete":false}"#.utf8)
+        guard case .retry = classifyUploadChunkResponse(status: 200, expectedID: "u", body: foreign) else {
+            Issue.record("wrong upload accepted")
+            return
+        }
+        let status = Data(#"{"status":"open","upload_id":"v","client_item_id":"other","next_offset":8,"total_bytes":16,"chunk_bytes":8}"#.utf8)
+        guard case .retry = classifyUploadStatusResponse(status: 200, expectedItem: "item", body: status) else {
+            Issue.record("wrong item accepted")
+            return
+        }
+        let duplicate = Data(#"{"status":"already_imported","reason_code":"invalid_operation_for_state","kind":"already_imported","import_id":null}"#.utf8)
+        #expect(classifyUploadCreateResponse(status: 200, body: duplicate) == .alreadyImported(importID: nil))
+        let incomplete = Data(#"{"status":"already_imported"}"#.utf8)
+        guard case .retry = classifyUploadCreateResponse(status: 200, body: incomplete) else {
+            Issue.record("missing duplicate evidence")
+            return
+        }
+
+        for (index, reply) in [
+            ImportUploadChunkOutcome.accepted(nextOffset: 8192, totalBytes: 8192, complete: true, expiresAt: nil),
+            .accepted(nextOffset: 4096, totalBytes: 16384, complete: false, expiresAt: nil),
+            .accepted(nextOffset: 4096, totalBytes: 8192, complete: true, expiresAt: nil),
+            .accepted(nextOffset: 0, totalBytes: 8192, complete: false, expiresAt: nil),
+            .offsetMismatch(nextOffset: nil)
+        ].enumerated() {
+            let dir = try tempDir("bad-receipt-\(index)")
+            let transport = FakeImportTransport()
+            transport.enableResumable(thresholdBytes: 8192, chunkBytes: 4096)
+            let engine = makeResumableEngine(dir.appendingPathComponent("store"), transport)
+            let payload = try deterministicFile(dir, "file.mov", byteCount: 8192)
+            _ = try addedID(await engine.add([payload.url]))
+            transport.answerChunk(reply)
+            transport.answerStatus(.open(uploadID: "other", nextOffset: 8192, totalBytes: 8192,
+                                         chunkBytes: 4096, phase: .sending, expiresAt: nil))
+            let snapshot = await engine.tick(facts)
+            #expect(snapshot.rows.count == 1)
+            #expect(transport.chunkCalls.map(\.offset) == [0])
+            #expect(transport.commitCalls.isEmpty)
+            #expect(transport.startCalls.isEmpty)
+        }
+    }
+
     @Test func resumableHandles409OffsetMismatchBodyless409And422ChunkChecksumMismatch() async throws {
         let dir = try tempDir("resumable-409-422")
         let root = dir.appendingPathComponent("store")
@@ -2066,6 +2116,12 @@ struct ImportEngineTests {
     @Test func slowOrPartialReceiptsHoldTheReducedChunkSize() {
         let reduced: Int64 = 512 * 1024
         var growth = ImportChunkGrowth(advertised: 4 * 1024 * 1024)
+        let boundary = Duration.seconds(1)
+        _ = growth.afterReceipt(current: reduced, sent: reduced, confirmed: reduced, elapsed: boundary)
+        let slow = growth.afterReceipt(current: reduced, sent: reduced, confirmed: reduced,
+                                       elapsed: boundary + .nanoseconds(1))
+        #expect(slow == reduced)
+        #expect(growth.fastReceipts == 0)
         for _ in 0..<6 {
             let next = growth.afterReceipt(current: reduced, sent: reduced, confirmed: reduced, elapsed: .seconds(4))
             #expect(next == reduced)

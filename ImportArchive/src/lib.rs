@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+mod transfer;
+
 use solstone_import_archive::{Error, inspect};
 use std::{ffi::c_void, fs::File, os::fd::BorrowedFd};
 

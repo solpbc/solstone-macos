@@ -4,6 +4,7 @@
 import CryptoKit
 import Darwin
 import Foundation
+import ImportArchiveBridge
 import UniformTypeIdentifiers
 
 // Import: the owner picks or drops a file, a copy is kept on this Mac, and it goes into the
@@ -170,12 +171,21 @@ func validImportID(_ value: String?) -> String? {
     isValidImportID(value) ? value : nil
 }
 
-/// Only explicit confirmation-required `import_preview_required` kinds enter `ready to review`.
-func isConfirmationRequiredKind(_ kind: String?) -> Bool {
-    guard let kind, !kind.isEmpty else { return false }
-    return kind == "body_confirmation_required"
-        || kind == "confirmation_required"
-        || kind.hasSuffix("_confirmation_required")
+/// Lend one bounded word to the import rules without relying on a NUL terminator.
+private func withImportText<T>(_ word: String?, _ read: (SolImportText) -> T) -> T {
+    guard let word, word.utf8.count <= 1024 else {
+        return read(SolImportText(data: nil, length: 0))
+    }
+    return word.withCString { read(SolImportText(data: $0, length: word.utf8.count)) }
+}
+
+private func withImportWords<T>(_ root: [String: Any],
+                                _ read: (SolImportText, SolImportText, SolImportText) -> T) -> T {
+    withImportText(root["status"] as? String) { status in
+        withImportText(root["reason_code"] as? String) { reason in
+            withImportText(root["kind"] as? String) { kind in read(status, reason, kind) }
+        }
+    }
 }
 
 /// Phase of an active or paused resumable import upload, matching the journal client contract.
@@ -214,19 +224,19 @@ struct ImportHandoffProgress: Equatable, Sendable {
 
 struct ImportChunkGrowth {
     var advertised: Int64
-    var fastReceipts = 0
+    var fastReceipts: UInt8 = 0
 
     mutating func afterReceipt(current: Int64, sent: Int64, confirmed: Int64, elapsed: Duration) -> Int64 {
-        // Two full receipts must each project the advertised size inside eight seconds.
-        guard current > 0, current < advertised, sent == current, confirmed == sent,
-              elapsed <= .milliseconds(8_000 * current / advertised) else {
+        guard sent == confirmed, elapsed >= .zero, elapsed <= .seconds(8) else {
             fastReceipts = 0
             return current
         }
-        fastReceipts += 1
-        guard fastReceipts >= 2 else { return current }
-        fastReceipts = 0
-        return min(advertised, 2 * current)
+        // Round up so one instant beyond the integral threshold is still slow.
+        let (seconds, attoseconds) = elapsed.components
+        let milliseconds = seconds * 1000 + (attoseconds + 999_999_999_999_999) / 1_000_000_000_000_000
+        let next = sol_import_growth(advertised, current, fastReceipts, sent, UInt64(milliseconds))
+        fastReceipts = next.streak
+        return next.size
     }
 }
 
@@ -379,15 +389,16 @@ func classifyImportResponse(
             return .retry(cause: "unreadable-answer")
         }
         let word = root["status"] as? String
+        let marker = withImportWords(root) { sol_import_answer(200, operation == .start, $0, $1, $2) }
         switch operation {
         case .save:
-            if word == "staged", let path = root["path"] as? String, !path.isEmpty,
+            if marker == UInt8(SolImportStaged), let path = root["path"] as? String, !path.isEmpty,
                let timestamp = root["timestamp"] as? String, !timestamp.isEmpty {
                 return .saved(path: path, timestamp: timestamp)
             }
             return .retry(cause: importUnexpectedAnswer(word, expected: "staged"))
         case .start:
-            if word == "ok", let task = root["task_id"] as? String, !task.isEmpty,
+            if marker == UInt8(SolImportStarted), let task = root["task_id"] as? String, !task.isEmpty,
                let importID = root["import_id"] as? String, !importID.isEmpty {
                 return .delivered(importID: importID)
             }
@@ -398,15 +409,12 @@ func classifyImportResponse(
     guard let root = (try? JSONSerialization.jsonObject(with: body)) as? [String: Any] else {
         return .needsAttention(error: importGenericRefusal, reasonCode: nil, kind: nil)
     }
-    if status == 400, root["reason_code"] as? String == "invalid_operation_for_state", root["kind"] as? String == "already_imported" {
+    let marker = withImportWords(root) { sol_import_answer(UInt16(clamping: status), operation == .start, $0, $1, $2) }
+    if marker == UInt8(SolImportDuplicate) {
         return .delivered(importID: validImportID(root["import_id"] as? String))
     }
-    if operation == .start,
-       status == 409,
-       let reasonCode = root["reason_code"] as? String,
-       reasonCode == "import_preview_required",
-       let kind = root["kind"] as? String,
-       isConfirmationRequiredKind(kind) {
+    if marker == UInt8(SolImportReview), let reasonCode = root["reason_code"] as? String,
+       let kind = root["kind"] as? String {
         let error = (root["error"] as? String).map { String($0.prefix(300)) } ?? ""
         return .readyToReview(
             importID: validImportID(root["import_id"] as? String),
@@ -442,15 +450,12 @@ func classifyImportInspectResponse(
     }
     let statusWord = (root["status"] as? String)?.lowercased()
     let savedStart = root["saved_start"] as? [String: Any]
-    let savedStartActive = savedStart?["active"] as? Bool == true
+    let savedStartActive = jsonBool(savedStart?["active"]) == true
     let savedStartState = (savedStart?["state"] as? String)?.lowercased()
-    let retiredStatuses: Set<String> = ["running", "success", "failed", "unconfirmed", "noted", "unavailable"]
-    if let statusWord, retiredStatuses.contains(statusWord) {
-        return .confirmed
+    let confirmed = withImportText(statusWord) { word in
+        withImportText(savedStartState) { sol_import_confirmed(word, savedStartActive, $0) }
     }
-    if savedStartActive || savedStartState == "consumed" {
-        return .confirmed
-    }
+    if confirmed { return .confirmed }
     if statusWord == "pending" {
         if savedStart == nil || savedStartState == nil || savedStartState == "eligible" || savedStartState == "unknown" {
             return .stillPending
@@ -557,14 +562,15 @@ enum ImportUploadAbortOutcome: Equatable, Sendable {
 }
 
 private func jsonInt64(_ value: Any?) -> Int64? {
-    if let i = value as? Int64 { return i }
-    if let i = value as? Int { return Int64(i) }
-    if let n = value as? NSNumber {
-        // Avoid interpreting booleans as 0/1.
-        if CFGetTypeID(n) == CFBooleanGetTypeID() { return nil }
-        return n.int64Value
-    }
-    return nil
+    guard let number = value as? NSNumber, CFGetTypeID(number) != CFBooleanGetTypeID() else { return nil }
+    // A floating point or fractional JSON value is never an integer byte count.
+    guard !["f", "d"].contains(String(cString: number.objCType)) else { return nil }
+    return Int64(number.stringValue)
+}
+
+private func jsonBool(_ value: Any?) -> Bool? {
+    guard let number = value as? NSNumber, CFGetTypeID(number) == CFBooleanGetTypeID() else { return nil }
+    return number.boolValue
 }
 
 /// Parses `capabilities` from `GET /api/system/status` for `"resumable_import_uploads"`.
@@ -643,6 +649,9 @@ func classifyUploadCreateResponse(
             }
             return .retry(cause: "answer-incomplete")
         case "already_imported":
+            let hasID = root["import_id"] is NSNull || root["import_id"] is String
+            let proven = withImportWords(root) { sol_import_duplicate(UInt16(status), $0, $1, $2, hasID) }
+            guard proven else { return .retry(cause: "answer-incomplete") }
             return .alreadyImported(importID: validImportID(root["import_id"] as? String))
         default:
             return .retry(cause: importUnexpectedAnswer(word, expected: "open"))
@@ -672,6 +681,7 @@ func classifyUploadCreateResponse(
 
 func classifyUploadChunkResponse(
     status: Int,
+    expectedID: String? = nil,
     body: Data,
     loopbackRefused: Bool = false
 ) -> ImportUploadChunkOutcome {
@@ -686,11 +696,13 @@ func classifyUploadChunkResponse(
     if status == 408 || (500...599).contains(status) { return .retry(cause: "http-\(status)") }
     if status == 200 {
         guard let root = (try? JSONSerialization.jsonObject(with: body)) as? [String: Any],
-              let nextOffset = jsonInt64(root["next_offset"]), nextOffset >= 0,
-              let totalBytes = jsonInt64(root["total_bytes"]), totalBytes > 0 else {
+              let returnedID = root["upload_id"] as? String, !returnedID.isEmpty,
+              expectedID == nil || returnedID == expectedID,
+              let nextOffset = jsonInt64(root["next_offset"]), nextOffset > 0,
+              let totalBytes = jsonInt64(root["total_bytes"]), nextOffset <= totalBytes,
+              let complete = jsonBool(root["complete"]), complete == (nextOffset == totalBytes) else {
             return .retry(cause: "unreadable-answer")
         }
-        let complete = (root["complete"] as? Bool) ?? (nextOffset >= totalBytes)
         return .accepted(
             nextOffset: nextOffset,
             totalBytes: totalBytes,
@@ -726,6 +738,7 @@ func classifyUploadChunkResponse(
 
 func classifyUploadStatusResponse(
     status: Int,
+    expectedItem: String,
     body: Data,
     loopbackRefused: Bool = false
 ) -> ImportUploadStatusOutcome {
@@ -735,6 +748,7 @@ func classifyUploadStatusResponse(
     if status == 408 || (500...599).contains(status) { return .retry(cause: "http-\(status)") }
     guard status == 200,
           let root = (try? JSONSerialization.jsonObject(with: body)) as? [String: Any],
+          root["status"] as? String == "open", root["client_item_id"] as? String == expectedItem,
           let uploadID = root["upload_id"] as? String, !uploadID.isEmpty,
           let nextOffset = jsonInt64(root["next_offset"]), nextOffset >= 0,
           let totalBytes = jsonInt64(root["total_bytes"]), totalBytes > 0,
@@ -827,19 +841,9 @@ func importRetryBackoff(attempt: Int) -> TimeInterval {
     return importRetryBackoffSchedule[index]
 }
 
-/// Contract retry ladder for resumable chunk uploads: `1s -> 2s -> 5s -> 10s -> 30s -> 60s`
-/// with `±20%` jitter, capped at 60 s and reset on every confirmed chunk or reconnect/wake.
-let importChunkRetryBackoffBaseSeconds: [TimeInterval] = [1, 2, 5, 10, 30, 60]
-
-/// `jitterUnit` is in `0.0...1.0` (`0.5` yields exact base delay; `0.0` = `-20%`, `1.0` = `+20%`).
+/// Jitter the shared base delay by up to twenty percent.
 func importChunkRetryBackoff(attempt: Int, jitterUnit: Double = Double.random(in: 0...1)) -> TimeInterval {
-    let base: TimeInterval
-    if attempt <= 1 {
-        base = importChunkRetryBackoffBaseSeconds[0]
-    } else {
-        let index = min(attempt - 1, importChunkRetryBackoffBaseSeconds.count - 1)
-        base = importChunkRetryBackoffBaseSeconds[index]
-    }
+    let base = TimeInterval(sol_import_retry_seconds(attempt <= 1 ? 0 : attempt - 1))
     let clamped = min(1.0, max(0.0, jitterUnit))
     let factor = 0.8 + (clamped * 0.4)
     return base * factor
