@@ -126,6 +126,7 @@ fn handle(v: &Value, exchange: Exchange) -> Option<Value> {
         PHOTOS.lock().ok()?.clone()
     };
     let mut result = json!({});
+    let mut stopped = false;
     match op {
         "setup" | "state" => {}
         "suspend" => {
@@ -242,7 +243,9 @@ fn handle(v: &Value, exchange: Exchange) -> Option<Value> {
                 let _ = engine.action(binding, "offline", "");
                 return Some(json!({"state":engine.state_for(binding)}));
             }
-            match engine.action(binding, action, id).unwrap_or(Effect::None) {
+            let effect = engine.action(binding, action, id);
+            stopped = action == "stop" && effect.is_ok();
+            match effect.unwrap_or(Effect::None) {
                 Effect::None => {}
                 Effect::Reveal(path) => result["reveal"] = json!(path),
                 Effect::Photos(files) => {
@@ -288,6 +291,12 @@ fn handle(v: &Value, exchange: Exchange) -> Option<Value> {
         _ => return None,
     }
     result["state"] = engine.state_for(binding);
+    if stopped
+        && result["state"]["repeat_check"].is_null()
+        && result["state"]["capability_issue"] != "offline"
+    {
+        result["state"]["stopped"] = json!(true);
+    }
     if let Some(c) = controller() {
         result["photos"] = c.state();
     }

@@ -75,7 +75,7 @@ fn baseline_arrival_rename_stop_and_relaunch() {
     act(&d, "check_now", "");
     assert_eq!(d.state()["repeat_check"]["phase"], "paused");
     assert_eq!(d.state()["repeat_check"]["rows"], json!([]));
-    act(&d, "stop", "");
+    act(&d, "stop", id(&d.state()["repeat_check"]));
     assert!(!service(&dir).subscribed());
 }
 #[test]
@@ -291,7 +291,7 @@ fn replacement_and_stop_invalidate_confirmation_before_publication() {
     let Effect::Import(choice) = act(&d, "confirm", id(&d.state()["confirmation"])) else {
         panic!()
     };
-    act(&d, "stop", "");
+    act(&d, "stop", id(&d.state()["repeat_check"]));
     assert!(!d.current(&choice));
     assert!(d.publish(&choice, || panic!("invalidated grant")).is_err());
 }
@@ -542,8 +542,11 @@ fn revoked_permissions_pause_until_explicit_check() {
     act(&d, "check_now", "");
     fs::set_permissions(root, permissions).unwrap();
     if !denied {
-        eprintln!("mode 000 readable, simulating OS grant revocation");
-        act(&d, "missing_grant", id(&d.state()["repeat_check"]));
+        eprintln!("mode 000 readable, withdrawing the test directory instead");
+        let hidden = dir.path().join("offline");
+        fs::rename(root, &hidden).unwrap();
+        act(&d, "check_now", "");
+        fs::rename(&hidden, root).unwrap();
     }
     assert_eq!(d.state()["repeat_check"]["phase"], "paused");
     assert_eq!(d.state()["repeat_check"]["rows"], json!([]));

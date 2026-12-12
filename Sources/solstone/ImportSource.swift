@@ -807,6 +807,8 @@ extension ImportSource {
         let binding = discoveryIdentity
         guard !binding.isEmpty else { return }
         if binding != discoveryPair || discoveryGeneration != discoveryStore?.pairingGeneration { synchronizePair() }
+        let authority = cachedAuthority
+        guard current(authority) else { return }
         let required = ["choose", "confirm", "prepare_photos"].contains(action)
         if required || ["enter", "tick", "wake", "retry", "check_now", "check_downloads", "check_folder"].contains(action) {
             guard await refreshCapabilities(binding, required: required) else { return }
@@ -820,7 +822,7 @@ extension ImportSource {
             guard await panel.begin() == .OK, let url = panel.url else { return }
             argument = url.path
         }
-        guard binding == discoveryIdentity, !discoveryLocked else { return }
+        guard current(authority) else { return }
         let stage = directory.appendingPathComponent("intake").appendingPathComponent(UUID().uuidString, isDirectory: true)
         if action == "confirm" {
             do {
@@ -851,7 +853,11 @@ extension ImportSource {
         }
         pollDiscovery()
         let data = await Task.detached { Self.invoke(request) }.value
-        guard binding == discoveryIdentity, !discoveryLocked, !isShutDown else { return }
+        guard current(authority) else { return }
+        if action == "stop" {
+            renderDiscovery(data)
+            return
+        }
         let reply = (try? JSONSerialization.jsonObject(with: data) as? [String: Any]) ?? [:]
         renderDiscovery(Self.invoke(message("state")))
         if let path = reply["reveal"] as? String {
