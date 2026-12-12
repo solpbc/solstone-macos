@@ -1,4 +1,4 @@
-# From solpbc/solstone-linux 0ea50598991db9dc119cf9db90f763eeda4aa1c1
+# From solpbc/solstone-linux c20a610ee33a1a17609c964ff51fb6c0a8e8b38b
 [package]
 name = "solstone-import-transfer"
 version = "0.1.0"

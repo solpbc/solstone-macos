@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+mod download;
 #[path = "../../vendor/solstone-folder-eligibility/ffi/folder.rs"]
 mod folder;
 mod transfer;
