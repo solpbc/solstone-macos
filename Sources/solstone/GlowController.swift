@@ -8,22 +8,24 @@ import os
 @Observable @MainActor
 final class GlowController {
     struct Preferences: Codable {
-        var scene: GlowScene = .stars
-        var sensitivity = 3.0
-        var micUID = ""
-        var micName = ""
+        var scene: GlowScene?
+        var sensitivity: Double?
+        var micUID: String?
+        var micName: String?
         var shortcut: PauseShortcutChord?
     }
     enum Field { case scene, sensitivity, microphone, shortcut }
-    private(set) var preferences: Preferences
+    private(set) var preferences = Preferences()
+    private(set) var preferencesUnavailable = false
     private(set) var failedField: Field?
-    var scene: GlowScene { preferences.scene }
-    var sensitivity: Double { preferences.sensitivity }
-    var micUID: String { preferences.micUID }
-    var micName: String { preferences.micName }
+    var scene: GlowScene { preferences.scene ?? .stars }
+    var sensitivity: Double { preferences.sensitivity ?? 3.0 }
+    var micUID: String { preferences.micUID ?? "" }
+    var micName: String { preferences.micName ?? "" }
 
     @discardableResult
     func change(_ field: Field, _ update: (inout Preferences) -> Void) -> Bool {
+        guard !preferencesUnavailable else { failedField = field; return false }
         var next = preferences
         update(&next)
         do {
@@ -35,6 +37,13 @@ final class GlowController {
             failedField = field
             return false
         }
+    }
+
+    // Empty means the owner uses the system default. Nil blocks entry entirely.
+    func microphoneForOpening() -> String? {
+        guard !preferencesUnavailable else { failedOpen = true; return nil }
+        failedOpen = false
+        return micUID
     }
 
     var failedOpen = false
@@ -87,10 +96,24 @@ final class GlowController {
     var available: Bool { identity != nil && identity == cache?.pairing && cache?.enabled == true }
     var bundle: GlowBundle? { available ? cache?.bundle : nil }
 
-    init(root: URL = GlowFiles.root) {
+    init(root: URL = GlowFiles.root, defaults: UserDefaults = .standard) {
         self.root = root
         let url = root.appendingPathComponent("preferences")
-        preferences = (try? JSONDecoder().decode(Preferences.self, from: Data(contentsOf: url))) ?? Preferences()
+        do {
+            preferences = try JSONDecoder().decode(Preferences.self, from: Data(contentsOf: url))
+        } catch CocoaError.fileReadNoSuchFile {
+            // Carry legacy choices forward until the first successful atomic save.
+            preferences.scene = defaults.string(forKey: "glow.scene").flatMap(GlowScene.init(rawValue:))
+            preferences.sensitivity = defaults.object(forKey: "glow.sensitivity") as? Double
+            preferences.micUID = defaults.string(forKey: "glow.mic")
+            preferences.micName = defaults.string(forKey: "glow.name")
+            preferences.shortcut = defaults.data(forKey: "glow.shortcut").flatMap {
+                try? JSONDecoder().decode(PauseShortcutChord.self, from: $0)
+            }
+        } catch {
+            // Never open the default microphone when the saved choice is unknown.
+            preferencesUnavailable = true
+        }
         if var saved = try? JSONDecoder().decode(GlowCache.self, from: Data(contentsOf: cacheURL)) {
             if let bundle = saved.bundle, (try? bundle.verified(.stars)) == nil {
                 saved.bundle = nil

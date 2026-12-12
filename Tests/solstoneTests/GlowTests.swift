@@ -26,6 +26,33 @@ struct GlowTests {
         return root.appendingPathComponent(draft.id + ".ready")
     }
 
+    @Test func namedDeviceSurvivesUpgradeAndCorruptSettingsBlockOpening() throws {
+        let suite = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { cleanup(); defaults.removePersistentDomain(forName: suite) }
+        defaults.set("named", forKey: "glow.mic")
+        let controller = GlowController(root: root, defaults: defaults)
+        #expect(controller.micUID == "named")
+        #expect(controller.change(.scene) { $0.scene = .garden })
+        defaults.removeObject(forKey: "glow.mic")
+        let url = root.appendingPathComponent("preferences")
+        let json = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        #expect(Set(json.keys) == ["scene", "micUID"])
+        #expect(GlowController(root: root, defaults: defaults).microphoneForOpening() == "named")
+        var cache = GlowCache(pairing: "one", enabled: true)
+        cache.guided = true
+        try GlowFiles.encode(cache).write(to: root.appendingPathComponent("bundle"))
+        let broken = Data("{".utf8)
+        try broken.write(to: url)
+        let loaded = GlowController(root: root, defaults: defaults)
+        loaded.update(identity: "one", route: nil)
+        #expect(!loaded.needsGuide && loaded.preferencesUnavailable)
+        #expect(loaded.microphoneForOpening() == nil)
+        #expect(loaded.failedOpen)
+        #expect(!loaded.change(.sensitivity) { $0.sensitivity = 1 })
+        #expect(try Data(contentsOf: url) == broken)
+    }
+
     @Test func failedPreferenceWriteKeepsSelectionUntilRetry() throws {
         defer { cleanup() }
         let controller = GlowController(root: root)

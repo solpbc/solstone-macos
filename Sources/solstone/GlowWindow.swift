@@ -68,7 +68,7 @@ final class GlowWindow: NSWindow {
     static func show(_ app: AppState) {
         guard let controller = app.glow, controller.bundle != nil, controller.close == nil,
               let privacy = GlowPrivacy.shared else { return }
-        controller.failedOpen = false
+        guard let microphone = controller.microphoneForOpening() else { return }
         let pointer = NSEvent.mouseLocation
         let pointed = NSScreen.screens.first { $0.frame.contains(pointer) }
         guard let screen = NSApp.keyWindow?.screen ?? pointed ?? NSScreen.main else { return }
@@ -136,7 +136,7 @@ final class GlowWindow: NSWindow {
             banner.topAnchor.constraint(equalTo: content.safeAreaLayoutGuide.topAnchor, constant: 24)
         ])
         let session = GlowOpening(app: app, controller: controller, privacy: privacy, window: window,
-                                  stage: stage, editor: editor, microphone: controller.micUID.isEmpty ? nil : controller.micUID)
+                                  stage: stage, editor: editor, microphone: microphone.isEmpty ? nil : microphone)
         session.unavailable = { [weak controller] in controller?.failedOpen = true }
         window.setAccessibilityCustomActions([
             NSAccessibilityCustomAction(name: MacStrings.macos_glow_mode_type_a11y()) { [weak session] in
@@ -196,7 +196,7 @@ final class GlowWindow: NSWindow {
         if event.type == .keyDown {
             let flags = event.modifierFlags.intersection([.command, .control, .shift, .option])
             let key = event.charactersIgnoringModifiers?.lowercased()
-            if event.keyCode == 53 || (flags == .command && key == "w") { opening?.end(); return }
+            if event.keyCode == 53 || (flags == .command && (key == "w" || key == "m")) { opening?.end(); return }
             if firstResponder === dismiss && [36, 49].contains(event.keyCode) { finishGlow(); return }
             if event.keyCode == 48, card == nil {
                 makeFirstResponder(firstResponder === dismiss ? opening?.inputResponder : dismiss)

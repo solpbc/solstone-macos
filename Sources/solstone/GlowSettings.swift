@@ -16,7 +16,9 @@ struct GlowSettings: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             Text(MacStrings.macos_glow_settings_title()).font(.title2.bold())
-            if controller.bundle == nil {
+            if controller.preferencesUnavailable {
+                Text(MacStrings.macos_glow_state_openfailed())
+            } else if controller.bundle == nil {
                 Text(MacStrings.macos_glow_state_notready())
                 if controller.canRetry { Button(MacStrings.macos_desktop_shared_copy_tryagain()) { controller.wake() } }
             }
@@ -29,6 +31,7 @@ struct GlowSettings: View {
                 }
                 error(.scene)
             }
+            .disabled(controller.preferencesUnavailable)
             VStack(alignment: .leading, spacing: 6) {
                 Text(MacStrings.macos_glow_settings_sensitivity_heading()).font(.headline)
                 HStack {
@@ -44,8 +47,11 @@ struct GlowSettings: View {
                 }
                 error(.sensitivity)
             }
+            .disabled(controller.preferencesUnavailable)
             inputs
-            if let shortcut = controller.shortcut { shortcutControl(shortcut) }
+            if let shortcut = controller.shortcut {
+                shortcutControl(shortcut).disabled(controller.preferencesUnavailable)
+            }
             Button(MacStrings.macos_glow_settings_guide_button()) { replay = true }
                 .sheet(isPresented: $replay) {
                     GlowGuide { replay = false; return true }
@@ -89,6 +95,7 @@ struct GlowSettings: View {
                         Text(MacStrings.macos_glow_settings_mic_selectedmissing(controller.micName)).tag(controller.micUID)
                     }
                 }
+                .disabled(controller.preferencesUnavailable)
             }
             error(.microphone)
             if denied {
