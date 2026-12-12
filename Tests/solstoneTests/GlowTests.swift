@@ -1,0 +1,338 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (c) 2026 sol pbc
+
+import AVFoundation
+import CryptoKit
+import Foundation
+import Testing
+import os
+@testable import solstone
+
+@MainActor
+struct GlowTests {
+    private let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    private let route = SharedSourceRoute(identity: "one", port: 6789, incarnation: 3)
+    private func cleanup() { try? FileManager.default.removeItem(at: root) }
+
+    private func freeze(_ duration: Int = 2, text: String = "thought", audio: Int = 0) throws -> URL {
+        var draft = GlowDraft(date: Date(timeIntervalSince1970: 25_199), zone: TimeZone(secondsFromGMT: -25200)!)
+        let dir = root.appendingPathComponent(draft.id + ".open")
+        try GlowFiles.directory(dir)
+        if audio > 0 { try Data(repeating: 255, count: audio * 2).write(to: dir.appendingPathComponent("audio-0")) }
+        draft.changeMode(typing: true, at: duration)
+        try draft.edit("erased", directory: dir, at: duration)
+        try draft.edit(text, directory: dir, at: duration)
+        try GlowDraft.recover(dir)
+        return root.appendingPathComponent(draft.id + ".ready")
+    }
+
+    @Test func thresholdAndFinalText() throws {
+        defer { cleanup() }
+        for (ms, audio, text, keep) in [(2999, 1, "", false), (3000, 1, "", true), (5000, 0, "", false), (0, 0, "x", true)] {
+            let url = try freeze(ms, text: text, audio: audio)
+            #expect(FileManager.default.fileExists(atPath: url.path) == keep)
+        }
+        let input = try GlowInput(root: root)
+        try input.mode(typing: true)
+        try input.edit("secret")
+        try input.mode(typing: false)
+        #expect(throws: GlowError.self) { try input.edit("forbidden") }
+        try input.mode(typing: true)
+        try input.edit("last")
+        try input.end()
+        #expect(throws: GlowError.self) { try input.edit("too late") }
+        try GlowDraft.recover(input.directory)
+        let ready = input.directory.deletingPathExtension().appendingPathExtension("ready")
+        let part = try JSONDecoder().decode(GlowEnvelope.Part.self, from: Data(contentsOf: ready.appendingPathComponent("part-0")))
+        let body = try #require(try JSONSerialization.jsonObject(with: part.items[0].data) as? [String: Any])
+        #expect(body["text"] as? String == "last")
+        #expect((body["typing_ms"] as? [[Int]])?.count == 2)
+    }
+
+    @Test func failedEditHoldsSupersededDraft() throws {
+        defer { cleanup() }
+        let input = try GlowInput(root: root)
+        try input.mode(typing: true)
+        try input.edit("old")
+        try Data().write(to: input.directory.appendingPathComponent("editing"))
+        #expect(throws: (any Error).self) { try input.edit("") }
+        #expect(throws: GlowError.self) { try GlowDraft.recover(input.directory) }
+    }
+
+    @Test func wavAndWritingBoundaries() throws {
+        defer { cleanup() }
+        let text = String(repeating: "a", count: (2 << 20) - 10) + "🌸"
+        let ready = try freeze(60_000, text: text, audio: 960_001)
+        let finish = try JSONDecoder().decode(GlowEnvelope.Finish.self, from: Data(contentsOf: ready.appendingPathComponent("finish")))
+        #expect(finish.opened_at == "1969-12-31T23:59:59.000-07:00")
+        #expect(finish.parts == 4 && finish.owner && finish.source == "glow")
+        var hashes = Data()
+        var writing = Data()
+        for i in 0..<finish.parts {
+            let bytes = try Data(contentsOf: ready.appendingPathComponent("part-\(i)"))
+            #expect(bytes.count <= 4 << 20)
+            hashes.append(contentsOf: SHA256.hash(data: bytes))
+            let item = try JSONDecoder().decode(GlowEnvelope.Part.self, from: bytes).items[0]
+            if i < 2 {
+                #expect(item.kind == "voice")
+                #expect(item.at_ms == i * 60_000)
+                #expect(item.data.count == (i == 0 ? 1_920_044 : 46))
+                #expect(item.data.prefix(4) == Data("RIFF".utf8))
+            } else {
+                #expect(item.kind == "writing" && item.at_ms == nil)
+                if i == 2 { #expect(String(data: item.data, encoding: .utf8) == nil) }
+                writing.append(item.data)
+            }
+        }
+        #expect(GlowFiles.digest(hashes) == finish.parts_sha256)
+        let body = try #require(try JSONSerialization.jsonObject(with: writing) as? [String: Any])
+        #expect(body["text"] as? String == text)
+        #expect(body["typing_ms"] as? [[Int]] == [[60_000,60_000]])
+    }
+
+    @Test func storageNoticesOnlyDescribeInputFailures() throws {
+        defer { cleanup() }
+        let controller = GlowController(root: root)
+        controller.storageUnavailable()
+        #expect(controller.storageFailure == nil)
+        controller.saveFailed(CocoaError(.fileWriteOutOfSpace))
+        #expect(controller.storageFailure == MacStrings.macos_glow_state_savefailed_storagefull())
+        controller.startedInput()
+        #expect(controller.storageFailure == nil)
+    }
+
+    @Test func audioEpochRejectsBeforeAndAfter() throws {
+        defer { cleanup() }
+        try GlowFiles.directory(root)
+        let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 48_000, channels: 1))
+        let buffer = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 480))
+        buffer.frameLength = 480
+        buffer.floatChannelData?[0].initialize(repeating: 0.25, count: 480)
+        let epoch = GlowVoice.now.rounded(.down) - 3
+        let writeFailed = OSAllocatedUnfairLock(initialState: false)
+        let unavailable = root.appendingPathComponent("missing")
+        let broken = GlowVoice(directory: unavailable, origin: epoch, earliest: epoch) { error in
+            writeFailed.withLock { $0 = error != nil }
+        }
+        broken.accept(buffer, CMTime(seconds: epoch + 1, preferredTimescale: 48_000))
+        #expect(writeFailed.withLock { $0 })
+        let voice = GlowVoice(directory: root, origin: epoch, earliest: epoch + 1, failure: { _ in Issue.record("writer") })
+        voice.accept(buffer, CMTime(seconds: epoch, preferredTimescale: 48_000))
+        voice.stopAt(epoch + 1.005)
+        voice.accept(buffer, CMTime(seconds: epoch + 1, preferredTimescale: 48_000))
+        voice.end()
+        voice.accept(buffer, CMTime(seconds: epoch + 2, preferredTimescale: 48_000))
+        #expect(try FileManager.default.contentsOfDirectory(atPath: root.path) == ["audio-1000"])
+        let bytes = try Data(contentsOf: root.appendingPathComponent("audio-1000"))
+        #expect((158...160).contains(bytes.count) && bytes.contains(where: { $0 != 0 }))
+    }
+
+    @Test func laterAutomaticScansExcludeMarkedImagesAndDocuments() throws {
+        defer { cleanup() }
+        let ledger = root.appendingPathComponent("ledger")
+        let files = root.appendingPathComponent("automatic")
+        try GlowFiles.directory(files)
+        let now = Date()
+        try GlowPrivacy(file: ledger).begin(now.addingTimeInterval(-1))
+        for name in ["image.png", "document.pdf", "ordinary.pdf"] {
+            let path = files.appendingPathComponent(name)
+            try Data("test".utf8).write(to: path)
+            if name == "ordinary.pdf" { continue }
+            let bytes = try PropertyListSerialization.data(fromPropertyList: true, format: .binary, options: 0)
+            let result = bytes.withUnsafeBytes {
+                setxattr(path.path, "com.apple.metadata:kMDItemIsScreenCapture", $0.baseAddress, bytes.count, 0, 0)
+            }
+            try #require(result == 0)
+        }
+        let end = now.addingTimeInterval(1)
+        let recovered = GlowPrivacy(file: ledger, now: end)
+        #expect(recovered.excludes(now))
+        #expect(recovered.excludes(end))
+        #expect(!recovered.excludes(now.addingTimeInterval(-3)))
+        #expect(!recovered.excludes(now.addingTimeInterval(3)))
+        let walk = FolderSourceMacReader(glowPrivacy: recovered).walk(rootPath: files.path, bookmark: nil)
+        #expect(walk.files.map(\.relativePath) == ["ordinary.pdf"])
+        #expect(walk.deferredPaths.isSuperset(of: ["image.png", "document.pdf"]))
+        let folder = ScreenshotFolder(path: files.path, name: "automatic", isDesktop: false)
+        #expect(ScreenshotMacReader(glowPrivacy: recovered).list(folder, now: end) == .files([]))
+    }
+
+    // Published typed case in client-ingest-contract/fixtures/glow.json, 608c8763.
+    @Test func journalVectorAndExpiredStage() async throws {
+        defer { cleanup() }
+        let ready = root.appendingPathComponent("db54e2b0-708d-4074-bab8-fd5578e77180.ready")
+        try GlowFiles.directory(ready)
+        let part = Data(#"{"v":1,"source":"glow","id":"db54e2b0-708d-4074-bab8-fd5578e77180","index":0,"items":[{"kind":"writing","data":"eyJ0eXBpbmdfbXMiOltbMTAsMjBdXSwidGV4dCI6ImNhZsOpIn0="}]}"#.utf8)
+        let finish = Data(#"{"v":1,"source":"glow","id":"db54e2b0-708d-4074-bab8-fd5578e77180","owner":true,"opened_at":"2026-12-12T23:59:58.000-07:00","duration_ms":20,"parts":1,"parts_sha256":"3f52141cd3c9f79460188c7f645921e11c9965fc7cfe766e9a6e9bf5978c03db"}"#.utf8)
+        try part.write(to: ready.appendingPathComponent("part-0"))
+        try finish.write(to: ready.appendingPathComponent("finish"))
+        let partAck = Data(#"{"id":"db54e2b0-708d-4074-bab8-fd5578e77180","index":0,"sha256":"d3dfe0d0d3f060921a425dcc86fe338c8b8786d4c70f12076009d88dc314a9ab"}"#.utf8)
+        let finishAck = Data(#"{"id":"db54e2b0-708d-4074-bab8-fd5578e77180","sha256":"6f88330e0e2d7cb085d615e57f77e6bea1d62b6f2b0dc502c7d25187959ded31"}"#.utf8)
+        var calls = [String]()
+        var client = GlowDelivery(route: route, current: { true })
+        client.send = { req, _ in
+            let name = try #require(req.url?.lastPathComponent)
+            calls.append(name)
+            #expect(req.httpBody == (name == "part" ? part : finish))
+            if calls.count == 2 { throw URLError(.timedOut) }
+            if calls.count == 3 {
+                return .init(status: 409, body: Data(#"{"error":"conflict","reason_code":"glow_incomplete","detail":"expired"}"#.utf8))
+            }
+            return .init(status: 200, body: name == "part" ? partAck : finishAck)
+        }
+        do { try await client.deliver(ready); Issue.record("lost reply") } catch is URLError {}
+        do { try await client.deliver(ready); Issue.record("expired stage") } catch GlowError.incomplete {}
+        try await client.deliver(ready)
+        #expect(calls == ["part", "finish", "finish", "part", "finish"])
+    }
+
+    @Test func exactReceiptsAndAmbiguousFinish() async throws {
+        defer { cleanup() }
+        let ready = try freeze()
+        let id = ready.deletingPathExtension().lastPathComponent
+        var path = [String]()
+        var client = GlowDelivery(route: route, current: { true })
+        client.send = { request, _ in
+            let url = try #require(request.url)
+            let data = try #require(request.httpBody)
+            #expect(request.httpMethod == "POST")
+            #expect(request.value(forHTTPHeaderField: "X-Solstone-Protocol-Version") == "3")
+            #expect(url.absoluteString == self.route.base + "/app/devices/ingest/glow/" + url.lastPathComponent)
+            path.append(url.lastPathComponent)
+            var receipt: [String: Any] = ["id": id, "sha256": GlowFiles.digest(data)]
+            if url.lastPathComponent == "part" { receipt["index"] = 0 }
+            else if path.count == 2 { throw URLError(.networkConnectionLost) }
+            return .init(status: 201, body: try JSONSerialization.data(withJSONObject: receipt))
+        }
+        do { try await client.deliver(ready); Issue.record("lost reply") } catch is URLError {}
+        try await client.deliver(ready)
+        #expect(path == ["part","finish","finish"])
+        #expect(!FileManager.default.fileExists(atPath: ready.path))
+    }
+
+    @Test func noAckOnLateOrWrongReply() async throws {
+        defer { cleanup() }
+        let ready = try freeze()
+        var valid = true
+        var client = GlowDelivery(route: route, current: { valid })
+        client.send = { _, _ in .init(status: 200, body: Data("{}".utf8)) }
+        do { try await client.deliver(ready); Issue.record("wrong reply") } catch {}
+        client.send = { _, _ in valid = false; return .init(status: 200, body: Data()) }
+        do { try await client.deliver(ready); Issue.record("stale") } catch is CancellationError {}
+        #expect(FileManager.default.fileExists(atPath: ready.path))
+    }
+
+    @Test func failedBundleCanRetryAndUnlinkInvalidatesCallbacks() async throws {
+        defer { cleanup() }
+        let controller = GlowController(root: root)
+        controller.currentRoute = { route }
+        controller.update(identity: route.identity, route: route)
+        let on = JournalSystemStatus(capabilities: ["glow"], sources_rev: nil)
+        var gets = 0
+        controller.transmit = { request, limit in
+            #expect(request.httpMethod == "GET")
+            #expect(request.url?.path == "/app/devices/ingest/glow/bundle")
+            #expect(limit == 524288)
+            gets += 1
+            return .init(status: 200, body: Data("{}".utf8))
+        }
+        controller.syncPaused(true)
+        controller.ingest(on, route: route)
+        await controller.finishPass()
+        #expect(gets == 0)
+        controller.syncPaused(false)
+        await controller.finishPass()
+        #expect(gets == 1)
+        #expect(controller.cache?.refreshed == nil)
+        controller.wake()
+        await controller.finishPass()
+        #expect(gets == 2)
+        controller.transmit = { [weak controller] _, _ in
+            controller?.wipe()
+            return .init(status: 404, body: Data())
+        }
+        controller.wake()
+        await controller.finishPass()
+        #expect(!controller.available && controller.cache == nil)
+        #expect(!FileManager.default.fileExists(atPath: root.appendingPathComponent("bundle").path))
+    }
+
+    @Test func conflictSurvivesRestartAndDoesNotBlockOtherSends() async throws {
+        defer { cleanup() }
+        let held = try freeze()
+        let next = try freeze()
+        let controller = GlowController(root: root)
+        controller.currentRoute = { route }
+        controller.update(identity: route.identity, route: route)
+        var conflicts = 0
+        controller.transmit = { request, _ in
+            guard let data = request.httpBody else { throw URLError(.notConnectedToInternet) }
+            let record = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+            let id = try #require(record["id"] as? String)
+            if held.lastPathComponent == id + ".ready" {
+                conflicts += 1
+                return .init(status: 409, body: Data(#"{"reason_code":"glow_conflict"}"#.utf8))
+            }
+            var ack: [String: Any] = ["sha256": GlowFiles.digest(data), "id": id]
+            ack["index"] = record["index"]
+            return .init(status: 200, body: try JSONSerialization.data(withJSONObject: ack))
+        }
+        controller.ingest(.init(capabilities: ["glow"], sources_rev: nil), route: route)
+        await controller.finishPass()
+        controller.wake()
+        await controller.finishPass()
+        #expect(controller.conflict && controller.pending == 1 && conflicts == 1)
+        #expect(!FileManager.default.fileExists(atPath: next.path))
+        let cold = GlowController(root: root)
+        cold.update(identity: route.identity, route: nil)
+        #expect(cold.conflict)
+        cold.update(identity: "other", route: nil)
+        #expect(!cold.conflict && cold.pending == 1)
+    }
+
+    @Test func newPairingReplaysFromZero() async throws {
+        defer { cleanup() }
+        let ready = try freeze()
+        let id = ready.deletingPathExtension().lastPathComponent
+        var paths = [String]()
+        let send: GlowDelivery.Send = { request, _ in
+            let url = try #require(request.url)
+            paths.append(url.lastPathComponent)
+            if url.lastPathComponent == "finish" { return .init(status: 409, body: Data(#"{"reason_code":"glow_ahead"}"#.utf8)) }
+            let digest = GlowFiles.digest(try #require(request.httpBody))
+            let body = try JSONSerialization.data(withJSONObject: ["id": id, "index": 0, "sha256": digest])
+            return .init(status: 200, body: body)
+        }
+        for target in [route, SharedSourceRoute(identity: "other", port: 9876, incarnation: 4)] {
+            let client = GlowDelivery(route: target, current: { true }, send: send)
+            do { try await client.deliver(ready); Issue.record("unexpected receipt") } catch GlowError.invalidReceipt {}
+        }
+        #expect(paths == ["part", "finish", "part", "finish"])
+        #expect(FileManager.default.fileExists(atPath: ready.path))
+    }
+
+    @Test func dailyAttemptAndReopening() async throws {
+        defer { cleanup() }
+        let now = Date()
+        var cache = GlowCache(pairing: "one", refreshed: now)
+        #expect(!cache.due(now.addingTimeInterval(86_399)))
+        #expect(cache.due(now.addingTimeInterval(86_400)))
+        #expect(throws: (any Error).self) { try cache.install(Data(#"{"v":1,"stars":"","garden":""}"#.utf8)) }
+        #expect(throws: (any Error).self) { try cache.install(Data(#"{"v":1,"stars":"","garden":"","words":[]}"#.utf8)) }
+        let controller = GlowController(root: root)
+        controller.currentRoute = { route }
+        controller.update(identity: "one", route: route)
+        controller.syncPaused(true)
+        controller.ingest(.init(capabilities: ["glow"], sources_rev: nil), route: route)
+        #expect(controller.available)
+        controller.ingest(.init(capabilities: nil, sources_rev: nil), route: route)
+        #expect(controller.available)
+        let reopened = GlowController(root: root)
+        reopened.update(identity: "one", route: nil)
+        #expect(reopened.available)
+        controller.ingest(.init(capabilities: [], sources_rev: nil), route: route)
+        #expect(!controller.available)
+        reopened.update(identity: "two", route: nil)
+        #expect(!reopened.available)
+    }
+}

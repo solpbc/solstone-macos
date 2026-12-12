@@ -1,0 +1,16 @@
+{
+  "description": "microphone is off · typing only",
+  "context": "the solstone app on macOS, in glow. glow.state.mic_denied.desktop",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 31,
+  "source_revision": "eaefe5d608b95e962bde2a5977fced47f1807682e49ec441d77434523aa80931",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "open a glow from anywhere on this computer.",
+  "context": "the solstone app on macOS, in glow. glow.settings.shortcut.help",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 43,
+  "source_revision": "4bef3c24df5d85372d76ef90938fe00ab984a08405e50099d0a89f586178ef64",
+  "risk": "routine",
+  "auto_merge": true
+}

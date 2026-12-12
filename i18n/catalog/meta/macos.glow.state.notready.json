@@ -1,0 +1,16 @@
+{
+  "description": "glow isn't ready on this device yet. it still needs to finish setting up from your journal.",
+  "context": "the solstone app on macOS, in glow. glow.state.not_ready",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 91,
+  "source_revision": "e6cf60f82ac24f5eba4c84a2d3cfc8e85ed3b2e046fceeafd31d90c1e9ea6fe8",
+  "risk": "routine",
+  "auto_merge": true
+}

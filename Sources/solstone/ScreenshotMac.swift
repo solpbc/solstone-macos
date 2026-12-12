@@ -116,6 +116,7 @@ final class ScreenshotReadCache: @unchecked Sendable {
 }
 
 struct ScreenshotMacReader: ScreenshotReading {
+    var glowPrivacy: GlowPrivacy? = .shared
     let cache = ScreenshotReadCache()
 
     func systemFolder() -> ScreenshotFolder { ScreenshotMac.systemFolder() }
@@ -143,6 +144,8 @@ struct ScreenshotMacReader: ScreenshotReading {
                     }
                     let child = URL(fileURLWithPath: entry.path)
                     let values = try? child.resourceValues(forKeys: [.creationDateKey])
+                    if let privacy = glowPrivacy,
+                       privacy.excludes(Self.spotlightDate(entry.path) ?? values?.creationDate ?? entry.modified) { return }
                     files.append(Self.read(child, entry: entry, created: values?.creationDate, now: now, cache: cache))
                 }
             }
@@ -180,7 +183,7 @@ struct ScreenshotMacReader: ScreenshotReading {
         )
     }
 
-    private static func marked(_ path: String) -> Bool {
+    static func marked(_ path: String) -> Bool {
         if xattrBool(path) { return true }
         return spotlightBool(path)
     }
@@ -284,7 +287,7 @@ struct ScreenshotMacReader: ScreenshotReading {
         } ?? false
     }
 
-    private static func spotlightDate(_ path: String) -> Date? {
+    static func spotlightDate(_ path: String) -> Date? {
         guard let item = MDItemCreate(kCFAllocatorDefault, path as CFString) else { return nil }
         return MDItemCopyAttribute(item, kMDItemContentCreationDate) as? Date
     }

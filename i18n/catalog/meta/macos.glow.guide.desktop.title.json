@@ -1,0 +1,16 @@
+{
+  "description": "how glow works",
+  "context": "the solstone app on macOS, in glow. glow.guide.desktop.title",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 14,
+  "source_revision": "6d8993f51bc9ce07459b7fb176914dcde2a7099fae545774f2ff672f8e17cdea",
+  "risk": "routine",
+  "auto_merge": true
+}

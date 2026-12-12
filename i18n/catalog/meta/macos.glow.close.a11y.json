@@ -1,0 +1,16 @@
+{
+  "description": "close glow",
+  "context": "the solstone app on macOS, in glow. glow.close.a11y",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 10,
+  "source_revision": "77ddfa001d603a1f9fa623173dd5e4a26ed628b5dfe135a930d7a929f9f5db11",
+  "risk": "routine",
+  "auto_merge": true
+}

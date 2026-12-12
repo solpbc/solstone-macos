@@ -2106,6 +2106,86 @@
 	<string>⁨%1$@⁩ · ⁨%2$@⁩ సింక్ కోసం వేచి ఉన్నాయి</string>
 	<key>m6d61636f732e666f6c646572732e77686174636f6d6573696e</key>
 	<string>స్వీకరించేవి</string>
+	<key>m6d61636f732e676c6f772e636c6f73652e61313179</key>
+	<string>close glow</string>
+	<key>m6d61636f732e676c6f772e656469746f722e706c616365686f6c6465722e61313179</key>
+	<string>typed thought</string>
+	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e626f6479</key>
+	<string>in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice.</string>
+	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e637461</key>
+	<string>got it</string>
+	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e676573747572657331</key>
+	<string>speak aloud, or start typing anywhere. typing mutes the microphone. click the edge to return to voice.</string>
+	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e6765737475726573322e666f637573656e6473</key>
+	<string>press esc or close the window to finish. switching away, minimizing, or locking your screen ends the glow too.</string>
+	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e7469746c65</key>
+	<string>how glow works</string>
+	<key>m6d61636f732e676c6f772e686f6d652e616374696f6e</key>
+	<string>glow</string>
+	<key>m6d61636f732e676c6f772e686f6d652e616374696f6e2e68696e742e6465736b746f70</key>
+	<string>opens a private space to speak or type into your journal</string>
+	<key>m6d61636f732e676c6f772e6d656e752e6974656d</key>
+	<string>open glow</string>
+	<key>m6d61636f732e676c6f772e6d6f64652e747970652e61313179</key>
+	<string>switch to typing</string>
+	<key>m6d61636f732e676c6f772e6d6f64652e766f6963652e61313179</key>
+	<string>switch to voice</string>
+	<key>m6d61636f732e676c6f772e6e616d65</key>
+	<string>glow</string>
+	<key>m6d61636f732e676c6f772e73657474696e67732e67756964652e627574746f6e</key>
+	<string>show how glow works</string>
+	<key>m6d61636f732e676c6f772e73657474696e67732e696e707574732e68656164696e67</key>
+	<string>inputs</string>
+	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e64656661756c74</key>
+	<string>system default</string>
+	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e64656e696564</key>
+	<string>microphone access is off</string>
+	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e6c6162656c</key>
+	<string>microphone</string>
+	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e6e6f6e65</key>
+	<string>no microphone found</string>
+	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e73656c65637465646d697373696e67</key>
+	<string>⁨%1$@⁩ isn't connected</string>
+	<key>m6d61636f732e676c6f772e73657474696e67732e6f70656e6f7373657474696e6773</key>
+	<string>open settings</string>
+	<key>m6d61636f732e676c6f772e73657474696e67732e7363656e652e67617264656e</key>
+	<string>garden</string>
+	<key>m6d61636f732e676c6f772e73657474696e67732e7363656e652e68656164696e67</key>
+	<string>scene</string>
+	<key>m6d61636f732e676c6f772e73657474696e67732e7363656e652e7374617273</key>
+	<string>stars</string>
+	<key>m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e68656164696e67</key>
+	<string>voice sensitivity</string>
+	<key>m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e68656c70</key>
+	<string>how strongly the scene responds to a quiet voice.</string>
+	<key>m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e7265736574</key>
+	<string>reset to 3x</string>
+	<key>m6d61636f732e676c6f772e73657474696e67732e73686f72746375742e68656164696e67</key>
+	<string>keyboard shortcut</string>
+	<key>m6d61636f732e676c6f772e73657474696e67732e73686f72746375742e68656c70</key>
+	<string>open a glow from anywhere on this computer.</string>
+	<key>m6d61636f732e676c6f772e73657474696e67732e7469746c65</key>
+	<string>glow</string>
+	<key>m6d61636f732e676c6f772e73746174652e6d696364656e6965642e6465736b746f70</key>
+	<string>microphone is off · typing only</string>
+	<key>m6d61636f732e676c6f772e73746174652e6d69636c6f7374</key>
+	<string>microphone disconnected · switched to typing</string>
+	<key>m6d61636f732e676c6f772e73746174652e6d69636d697373696e67</key>
+	<string>no microphone found · typing only</string>
+	<key>m6d61636f732e676c6f772e73746174652e6d696373656c65637465646d697373696e67</key>
+	<string>selected microphone isn't connected · typing only</string>
+	<key>m6d61636f732e676c6f772e73746174652e6d6963756e617661696c61626c65</key>
+	<string>microphone isn't available · typing only</string>
+	<key>m6d61636f732e676c6f772e73746174652e6e6f747265616479</key>
+	<string>glow isn't ready on this device yet. it still needs to finish setting up from your journal.</string>
+	<key>m6d61636f732e676c6f772e73746174652e6f70656e6661696c6564</key>
+	<string>glow couldn't open right now. try again in a moment.</string>
+	<key>m6d61636f732e676c6f772e73746174652e736176656661696c65642e67656e65726963</key>
+	<string>a glow couldn't be saved on this device. try again in a moment.</string>
+	<key>m6d61636f732e676c6f772e73746174652e736176656661696c65642e73746f7261676566756c6c</key>
+	<string>a glow couldn't be saved because storage is full. free up space on this device and try again.</string>
+	<key>m6d61636f732e676c6f772e73746174652e73656e64636f6e666c696374</key>
+	<string>a glow couldn't be added to your journal and stayed on this device.</string>
 	<key>m6d61636f732e696d706f72746c6f6769632e796f75726a6f75726e616c636f756c646e7461636365707474686973</key>
 	<string>మీ జర్నల్ దీన్ని అంగీకరించలేకపోయింది.</string>
 	<key>m6d61636f732e6a6f75726e616c696d706f7274686f73742e616c6c66696c6573</key>

@@ -1,0 +1,16 @@
+{
+  "description": "in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice.",
+  "context": "the solstone app on macOS, in glow. glow.guide.desktop.body",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 133,
+  "source_revision": "d7dcaba785294c5382b8742a0231a74811e721d5cdd12e46cb7f50c2ac7f3b4d",
+  "risk": "routine",
+  "auto_merge": true
+}

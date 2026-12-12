@@ -1,0 +1,16 @@
+{
+  "description": "a glow couldn't be saved on this device. try again in a moment.",
+  "context": "the solstone app on macOS, in glow. glow.state.save_failed.generic",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 63,
+  "source_revision": "282a7acee3b13c1ec2c19bbd6e00e7c9bb2074d3f3e9505c868a480ce753bbe7",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "a glow couldn't be saved because storage is full. free up space on this device and try again.",
+  "context": "the solstone app on macOS, in glow. glow.state.save_failed.storage_full",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 93,
+  "source_revision": "15638e3e40f5018cf4b7e491d276c67a7287fe348ae05b2182c7b4b2ea505e3a",
+  "risk": "routine",
+  "auto_merge": true
+}

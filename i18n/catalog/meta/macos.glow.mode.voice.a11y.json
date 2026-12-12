@@ -1,0 +1,16 @@
+{
+  "description": "switch to voice",
+  "context": "the solstone app on macOS, in glow. glow.mode.voice.a11y",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 15,
+  "source_revision": "0fa0e6c274758667f25654df3e0f6d8df8a059297e9b66dcab6805f61c6224a7",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "microphone access is off",
+  "context": "the solstone app on macOS, in glow. glow.settings.mic.denied",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 24,
+  "source_revision": "7b3f46a1ebd4a26d5fb56834394ebd9d5829730bb299712f5ab746b82d6465aa",
+  "risk": "routine",
+  "auto_merge": true
+}

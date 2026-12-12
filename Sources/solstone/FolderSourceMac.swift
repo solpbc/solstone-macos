@@ -307,6 +307,7 @@ enum FolderStagedFileResult: Equatable, Sendable {
 
 /// Live macOS filesystem & metadata reader built directly on `FolderSyncFiles`.
 struct FolderSourceMacReader: FolderSystemReading {
+    var glowPrivacy: GlowPrivacy? = .shared
     static let whereFromsAttribute = "com.apple.metadata:kMDItemWhereFroms"
     static let quarantineAttribute = "com.apple.quarantine"
 
@@ -368,12 +369,12 @@ struct FolderSourceMacReader: FolderSystemReading {
         let effectivePath = resolvedURL.path
         return FolderSyncFiles.withAccess(to: resolvedURL) {
             FolderSyncFiles.withoutMaterialization {
-                Self.walkUnlocked(rootPath: effectivePath)
+                Self.walkUnlocked(rootPath: effectivePath, privacy: glowPrivacy)
             } ?? FolderWalkResult(status: .unreadable, complete: false)
         }
     }
 
-    private static func walkUnlocked(rootPath: String) -> FolderWalkResult {
+    private static func walkUnlocked(rootPath: String, privacy: GlowPrivacy?) -> FolderWalkResult {
         var rootStat = stat()
         guard stat(rootPath, &rootStat) == 0 else {
             let status: FolderWalkResult.RootStatus
@@ -538,6 +539,19 @@ struct FolderSourceMacReader: FolderSystemReading {
         }
 
         descend(dirPath: canonicalRoot, relPrefix: "")
+        // Filter before classification, including PDF and metadata-only
+        // delivery. A withheld replacement is not a removal of the old file.
+        if let privacy, privacy.hasExclusions {
+            var withheld = Set<String>()
+            result.files.removeAll { file in
+                let stamp = Date(timeIntervalSince1970: Double(file.createdMs ?? file.modifiedMs) / 1000)
+                guard ScreenshotMacReader.marked(file.absolutePath),
+                      privacy.excludes(ScreenshotMacReader.spotlightDate(file.absolutePath) ?? stamp) else { return false }
+                withheld.insert(file.relativePath)
+                return true
+            }
+            result.deferredPaths.formUnion(withheld)
+        }
         return result
     }
 

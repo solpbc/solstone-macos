@@ -444,7 +444,7 @@ enum AXContract {
     static var enumerableIDs: [String] {
         var ids = staticIDs
 
-        for row in ShelfRow.allCases {
+        for row in ShelfRow.allCases.filter({ $0 != .glow || GlowRelease.enabled }) {
             ids.append(AXID.Settings.Sidebar.row(row))
             ids.append(AXID.Settings.Sidebar.rowState(row))
         }
@@ -463,12 +463,12 @@ enum AXContract {
             ParameterizedIdentifier(
                 template: "settings.sidebar.tab.{tab}",
                 key: "ShelfRow.rawValue + status",
-                expansions: ShelfRow.allCases.map(\.rawValue) + ["status"]
+                expansions: ShelfRow.allCases.filter({ $0 != .glow || GlowRelease.enabled }).map(\.rawValue) + ["status"]
             ),
             ParameterizedIdentifier(
                 template: "settings.sidebar.tab.{tab}.state",
                 key: "ShelfRow.rawValue",
-                expansions: ShelfRow.allCases.map(\.rawValue)
+                expansions: ShelfRow.allCases.filter({ $0 != .glow || GlowRelease.enabled }).map(\.rawValue)
             ),
             ParameterizedIdentifier(
                 template: "settings.microphones.priority.device.{uid}",

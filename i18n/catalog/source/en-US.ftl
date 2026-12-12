@@ -48,7 +48,6 @@ macos.app.journalconnectionerror = journal connection error
 
 macos.app.journalhealthyonthismac = journal healthy on this mac
 
-
 macos.app.mago = { $value }m ago
 
 macos.app.minago.native = { $value0 }{ $slot0 }min ago
@@ -3684,3 +3683,83 @@ macos.desktopimportpage.takeoutphotos.discovery.guarantee = scans in place. the 
 macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = other Google Takeout products in this export aren't imported here. to bring in another supported Google Takeout product, request a separate export without Google Photos.
 macos.desktopimportpage.takeoutphotos.discovery.action.scanphotos = scan photos…
 macos.desktopimportpage.takeoutphotos.discovery.a11y.scanphotos = review and scan photos from { $name }
+
+macos.glow.name = glow
+
+macos.glow.home.action = glow
+
+macos.glow.home.action.hint.desktop = opens a private space to speak or type into your journal
+
+macos.glow.menu.item = open glow
+
+macos.glow.close.a11y = close glow
+
+macos.glow.mode.type.a11y = switch to typing
+
+macos.glow.mode.voice.a11y = switch to voice
+
+macos.glow.editor.placeholder.a11y = typed thought
+
+macos.glow.guide.desktop.title = how glow works
+
+macos.glow.guide.desktop.body = in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice.
+
+macos.glow.guide.desktop.gestures1 = speak aloud, or start typing anywhere. typing mutes the microphone. click the edge to return to voice.
+
+macos.glow.guide.desktop.gestures2.focusends = press esc or close the window to finish. switching away, minimizing, or locking your screen ends the glow too.
+
+macos.glow.guide.desktop.cta = got it
+
+macos.glow.settings.title = glow
+
+macos.glow.settings.scene.heading = scene
+
+macos.glow.settings.scene.stars = stars
+
+macos.glow.settings.scene.garden = garden
+
+macos.glow.settings.sensitivity.heading = voice sensitivity
+
+macos.glow.settings.sensitivity.help = how strongly the scene responds to a quiet voice.
+
+macos.glow.settings.sensitivity.reset = reset to 3x
+
+macos.glow.settings.inputs.heading = inputs
+
+macos.glow.settings.mic.label = microphone
+
+macos.glow.settings.mic.default = system default
+
+macos.glow.settings.mic.none = no microphone found
+
+macos.glow.settings.mic.selectedmissing = { $name } isn't connected
+
+macos.glow.settings.mic.denied = microphone access is off
+
+macos.glow.settings.openossettings = open settings
+
+macos.glow.settings.shortcut.heading = keyboard shortcut
+
+macos.glow.settings.shortcut.help = open a glow from anywhere on this computer.
+
+macos.glow.settings.guide.button = show how glow works
+
+macos.glow.state.micdenied.desktop = microphone is off · typing only
+
+macos.glow.state.micmissing = no microphone found · typing only
+
+macos.glow.state.micselectedmissing = selected microphone isn't connected · typing only
+
+macos.glow.state.micunavailable = microphone isn't available · typing only
+
+macos.glow.state.miclost = microphone disconnected · switched to typing
+
+macos.glow.state.notready = glow isn't ready on this device yet. it still needs to finish setting up from your journal.
+
+macos.glow.state.openfailed = glow couldn't open right now. try again in a moment.
+
+macos.glow.state.savefailed.storagefull = a glow couldn't be saved because storage is full. free up space on this device and try again.
+
+macos.glow.state.savefailed.generic = a glow couldn't be saved on this device. try again in a moment.
+
+macos.glow.state.sendconflict = a glow couldn't be added to your journal and stayed on this device.

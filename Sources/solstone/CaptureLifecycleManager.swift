@@ -94,6 +94,11 @@ final class CaptureLifecycleManager {
     private var retryCount: Int = 0
     private let recoveryScheduler: RecoveryScheduler
     private let isScreenLockedProvider: @MainActor () -> Bool
+    var glowHeld: Bool {
+        get { executor.glowHeld }
+        set { executor.glowHeld = newValue }
+    }
+
     private let executor: CaptureExecutor
     private let workspaceCenter: NotificationCenter
 

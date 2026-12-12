@@ -63,6 +63,7 @@ public final class AppState {
     var discoveryCatalog: JournalDiscoveryCatalogStore?
     /// The tiles client: tiles on or off, the pinned list, and unpinning. The tile view reads it too.
     var tilePins: TilePins?
+    var glow: GlowController?
     /// This Mac's order for the cards on `home`, for the current pairing.
     private(set) var homeCardOrder: [String] = []
     @ObservationIgnored private var homeCardOrderScope: String?
@@ -941,6 +942,8 @@ public final class AppState {
     }
 
     internal func performQuitPreparation() async {
+        glow?.close?()
+        glow?.shortcut?.unregister()
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
         let generation = appQuitCoordinator.preparationGeneration
         await browserHostListener?.finishCommittedClose(generation: generation)
@@ -1239,6 +1242,7 @@ public final class AppState {
 #endif
         silenceMusicHolder.value = newConfig.silenceMusic
         if oldConfig.syncPaused != newConfig.syncPaused {
+            glow?.syncPaused(newConfig.syncPaused)
             obsidianSource?.nudge()
             screenshotSource?.nudge()
             photosSource?.nudge()
@@ -2405,6 +2409,7 @@ public final class AppState {
         guard !isAdoptingSameMachineHomeAutomatically else { return }
         sharedSources?.wipe()
         discoveryCatalog?.wipe()
+        glow?.wipe()
         tilePins?.wipe()
         WebTileOpener.shared.forgetJournal()
         dashboardLockPairingState = .cleared
@@ -2418,6 +2423,7 @@ public final class AppState {
     internal func clearJournalMarkConfirmation() {
         sharedSources?.wipe()
         discoveryCatalog?.wipe()
+        glow?.wipe()
         tilePins?.wipe()
         WebTileOpener.shared.forgetJournal()
         dashboardLockPairingState = .cleared
@@ -2528,8 +2534,9 @@ public final class AppState {
     ) {
         let pauseManager = PauseManager(defaults: .standard)
         let captureTarget = AppStateBridgeTarget()
+        let registrar = CarbonPauseShortcutRegistrar()
         let shortcutController = PauseShortcutController(
-            registrar: CarbonPauseShortcutRegistrar(),
+            registrar: registrar,
             pausePort: pauseManager,
             onPersistChord: { [weak captureTarget] chord in
                 guard let state = captureTarget?.state else { return }
@@ -2851,7 +2858,23 @@ public final class AppState {
                 },
                 directory: TilePins.defaultDirectory()
             )
-            shared.onStatus = { [weak tiles] route, status in
+            if GlowRelease.enabled {
+                let controller = GlowController()
+                let shortcut = PauseShortcutController(
+                    registrar: registrar, pausePort: pauseManager,
+                    onPersistChord: { chord in
+                        UserDefaults.standard.set(chord.flatMap { try? JSONEncoder().encode($0) }, forKey: "glow.shortcut")
+                    }
+                )
+                shortcut.action = { [weak self] in if let self { GlowWindow.show(self) } }
+                controller.shortcut = shortcut
+                controller.currentRoute = { [weak self] in self?.sharedSourceRoute }
+                controller.refresh = { [weak shared] route in _ = try await shared?.readStatus(for: route) }
+                controller.syncPaused(self.config.syncPaused)
+                glow = controller
+            }
+            shared.onStatus = { [weak tiles, weak self] route, status in
+                self?.glow?.ingest(status, route: route)
                 tiles?.ingest(status, route: route)
                 guard let tiles, tiles.route == route else { return }
                 switch tiles.availability {
@@ -3442,6 +3465,7 @@ public final class AppState {
         if input.wipe {
             sharedSources.wipe()
             discoveryCatalog?.wipe()
+            glow?.wipe()
             tilePins?.wipe()
             WebTileOpener.shared.forgetJournal()
         }
@@ -3449,10 +3473,12 @@ public final class AppState {
             sharedSources.revoke(identity: identity)
             discoveryCatalog?.revoke(identity: identity)
             // The pairing itself was revoked. A refused tiles request never gets here.
+            glow?.wipe()
             tilePins?.wipe()
             WebTileOpener.shared.forgetJournal()
         }
         sharedSources.update(identity: input.revision, route: input.route, sources: input.sources)
+        glow?.update(identity: admittedSharedSourceIdentity, route: input.route)
         tilePins?.update(identity: input.revision, route: input.route)
         loadHomeCardOrder(scope: input.revision)
         if let discoveryCatalog {
@@ -4027,7 +4053,12 @@ public final class AppState {
             previousEnding?(directory); source?.placeInCaptureSegment(directory)
         }
         let previousEligibility = lifecycle.onIntakeEligibilityChanged
-        lifecycle.onIntakeEligibilityChanged = { [weak source] in previousEligibility?(); source?.invalidate(); source?.sample() }
+        lifecycle.onIntakeEligibilityChanged = { [weak source, weak self, weak lifecycle] in
+            if lifecycle?.isAway == true { self?.glow?.close?() }
+            previousEligibility?()
+            source?.invalidate()
+            source?.sample()
+        }
         let previousPause = pauseManager.onPauseIntake
         // Kept on through pause, activity closes its interval at the pause and goes on at once.
         pauseManager.onPauseIntake = { [weak source] in previousPause?(); source?.invalidate(); source?.sample() }
@@ -4038,7 +4069,7 @@ public final class AppState {
 
     /// Pause and stop hold activity the way they hold audio, unless the owner keeps it on through pause.
     private var activityHeldByOwner: Bool {
-        config.activityHeld(
+        captureManager.lifecycleManager.glowHeld || config.activityHeld(
             paused: pauseManager.isPaused,
             stopped: capture.isExplicitlyStopped || capture.isUserStopped
         )

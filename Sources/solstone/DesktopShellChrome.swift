@@ -63,7 +63,7 @@ extension SettingsView {
     }
 
     var shelfRowItems: [ShelfRowItem] {
-        [
+        var rows = [
             ShelfRowItem(row: .home, title: MacStrings.macos_desktopshellviews_home2(), systemImage: "house", badge: .blank),
             // A notice that belongs to no tile badges the row it belongs to: an unknown journal on
             // your journal, a shortcut needing repair on this mac, an update on updates.
@@ -82,6 +82,10 @@ extension SettingsView {
             ),
             ShelfRowItem(row: .help, title: MacStrings.macos_desktop_shared_settings_help(), systemImage: "questionmark.circle", badge: .blank),
         ]
+        if appState.glow?.available == true {
+            rows.insert(ShelfRowItem(row: .glow, title: MacStrings.macos_glow_name(), systemImage: "sparkles", badge: .blank), at: 2)
+        }
+        return rows
     }
 
     /// Home is the deck and its pane; every other row is its body, on the sheet over the ground.

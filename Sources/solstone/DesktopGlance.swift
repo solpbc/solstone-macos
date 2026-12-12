@@ -87,6 +87,9 @@ struct ShellMenuContent: View {
         case .divider:
             Divider()
         case .openSettings:
+            if appState.glow?.bundle != nil {
+                Button(MacStrings.macos_glow_menu_item()) { GlowWindow.show(appState) }
+            }
             Button(row.title) { openSolstoneWindow(appState: appState, route: nil) }
                 .accessibilityIdentifier(AXID.Menubar.settingsButton)
         case .openJournal(let enabled):

@@ -1,0 +1,16 @@
+{
+  "description": "voice sensitivity",
+  "context": "the solstone app on macOS, in glow. glow.settings.sensitivity.heading",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 17,
+  "source_revision": "de71bc35f866635024db9952f02b52cc2907915c8d42b7523d163c49c0ffc950",
+  "risk": "routine",
+  "auto_merge": true
+}

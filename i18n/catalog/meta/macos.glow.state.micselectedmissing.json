@@ -1,0 +1,16 @@
+{
+  "description": "selected microphone isn't connected · typing only",
+  "context": "the solstone app on macOS, in glow. glow.state.mic_selected_missing",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 49,
+  "source_revision": "ef38135b1ada050d521d406bc10132cae471d8fc18478b1c68ea3d139f4db285",
+  "risk": "routine",
+  "auto_merge": true
+}

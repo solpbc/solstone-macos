@@ -10,6 +10,59 @@ import Testing
 @MainActor
 @Suite("CaptureLifecycleManager recovery")
 struct CaptureLifecycleManagerRecoveryTests {
+    @Test func glowPauseOnlyReleasesItsOwnHold() async {
+        let delegate = FakeLifecycleDelegate(state: .recording)
+        let manager = makeManager(delegate: delegate)
+        delegate.releasePause()
+        manager.glowHeld = true
+        _ = await manager.enqueue(.pause(reason: .glow, stopAudio: true))
+        #expect(delegate.lifecycleCurrentState == .paused(reasons: [.glow]))
+        #expect(delegate.pauseCalls.last?.stopAudio == true)
+        _ = await manager.enqueue(.resume(reason: .user))
+        #expect(delegate.lifecycleCurrentState == .paused(reasons: [.glow]))
+        _ = await manager.enqueue(.pause(reason: .user, stopAudio: true))
+        manager.glowHeld = false
+        _ = await manager.enqueue(.resume(reason: .glowClosed))
+        #expect(delegate.lifecycleCurrentState == .paused(reasons: [.user]))
+        _ = await manager.enqueue(.resume(reason: .user))
+        #expect(delegate.lifecycleCurrentState == .recording)
+    }
+
+    @Test func glowCloseCannotUndoLockOrSleep() async {
+        for reason in [PauseReason.lock, .sleep] {
+            let delegate = FakeLifecycleDelegate(state: .recording)
+            let manager = makeManager(delegate: delegate)
+            delegate.releasePause()
+            manager.glowHeld = true
+            _ = await manager.enqueue(.pause(reason: .glow, stopAudio: true))
+            if reason == .lock { await manager.handleScreenLocked() }
+            else { await manager.handleWillSleep() }
+            manager.glowHeld = false
+            _ = await manager.enqueue(.resume(reason: .glowClosed))
+            #expect(delegate.lifecycleCurrentState == .paused(reasons: [reason]))
+            #expect(delegate.resumeTriggers.isEmpty)
+        }
+    }
+
+    @Test func glowBlocksIdleStartsAndRestoresRecordingAfterClose() async {
+        let delegate = FakeLifecycleDelegate(state: .idle)
+        let manager = makeManager(delegate: delegate)
+        delegate.releasePause()
+        manager.glowHeld = true
+        _ = await manager.enqueue(.start(reason: .user, sources: .all, disabledMicUIDs: [], enabledMicUIDs: []))
+        #expect(delegate.lifecycleCurrentState.isIdle)
+        manager.glowHeld = false
+        _ = await manager.enqueue(.start(reason: .user, sources: .all, disabledMicUIDs: [], enabledMicUIDs: []))
+        #expect(delegate.lifecycleCurrentState.isRecording)
+        manager.glowHeld = true
+        _ = await manager.enqueue(.pause(reason: .glow, stopAudio: true))
+        _ = await manager.enqueue(.rotate(reason: .boundary))
+        #expect(delegate.lifecycleCurrentState.isPaused)
+        manager.glowHeld = false
+        _ = await manager.enqueue(.resume(reason: .glowClosed))
+        #expect(delegate.lifecycleCurrentState.isRecording)
+    }
+
     @Test func lockNotificationHoldsActivityAcrossSamplesBeforeProviderCatchesUp() async throws {
         let delegate = FakeLifecycleDelegate(state: .idle)
         let manager = makeManager(delegate: delegate, isScreenLocked: { false })

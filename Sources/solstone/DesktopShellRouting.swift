@@ -4,11 +4,12 @@
 import SolstoneCore
 import SwiftUI
 
-/// The window's sidebar: five rows. Raw values are the sidebar's accessibility ids, kept from
+/// The window's sidebar. Raw values are the sidebar's accessibility ids, kept from
 /// the panes these rows replace so automation that knew `service` and `updates` still finds them.
 enum ShelfRow: String, CaseIterable, Hashable, Sendable {
     case home = "home"
     case service = "service"
+    case glow = "glow"
     case observer = "observer"
     case updates = "updates"
     case help = "help"

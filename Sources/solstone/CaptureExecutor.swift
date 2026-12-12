@@ -10,6 +10,7 @@ enum PauseReason: Sendable, Hashable {
     case lock
     case user
     case protectedVideo
+    case glow
 
     var trigger: String {
         switch self {
@@ -17,6 +18,7 @@ enum PauseReason: Sendable, Hashable {
         case .lock: "lock"
         case .user: "user"
         case .protectedVideo: "protectedVideo"
+        case .glow: "glow"
         }
     }
 }
@@ -28,6 +30,7 @@ enum ResumeReason: Sendable, Equatable {
     case pauseDeadline
     case recovery
     case protectedVideoCleared
+    case glowClosed
 
     var trigger: String {
         switch self {
@@ -37,6 +40,7 @@ enum ResumeReason: Sendable, Equatable {
         case .pauseDeadline: "pauseDeadline"
         case .recovery: "recovery"
         case .protectedVideoCleared: "protectedVideoCleared"
+        case .glowClosed: "glowClosed"
         }
     }
 
@@ -46,7 +50,7 @@ enum ResumeReason: Sendable, Equatable {
         case .unlock: MacStrings.macos_capture_resumeunlock()
         case .user: MacStrings.macos_capture_resumeuser()
         case .pauseDeadline: MacStrings.macos_capture_resumepausedeadline()
-        case .recovery: MacStrings.macos_capture_resumerecovery()
+        case .recovery, .glowClosed: MacStrings.macos_capture_resumerecovery()
         case .protectedVideoCleared: MacStrings.macos_capture_resumeprotectedvideocleared()
         }
     }
@@ -61,6 +65,8 @@ enum ResumeReason: Sendable, Equatable {
             []
         case .protectedVideoCleared:
             [.protectedVideo]
+        case .glowClosed:
+            [.glow]
         }
     }
 }
@@ -382,7 +388,7 @@ final class CaptureExecutor {
         admission: (@MainActor @Sendable () -> Bool)?,
         continuation: CheckedContinuation<TransitionOutcome, Never>
     ) {
-        if intent.isPause {
+        if intent.isPause, intent.snapshot.kind != .pause(.glow) {
             delayedUnlockTask?.cancel()
             delayedUnlockTask = nil
             dropQueuedResumes()
@@ -406,7 +412,7 @@ final class CaptureExecutor {
     private func dropQueuedResumes() {
         var kept: [QueuedIntent] = []
         for entry in queue {
-            if entry.intent.isResume {
+            if entry.intent.isResume, entry.intent.snapshot.kind != .resume(.glowClosed) {
                 lastVetoReason = .queuedPause
                 resume(entry.waiters, with: .dropped)
             } else {
@@ -455,6 +461,8 @@ final class CaptureExecutor {
         return outcome
     }
 
+    var glowHeld = false
+
     private func runStart(
         _ reason: StartReason,
         sources: CaptureSources,
@@ -466,7 +474,7 @@ final class CaptureExecutor {
             return .dropped
         }
 
-        guard !delegate.lifecycleOwnerPauseIsHeld else {
+        guard !glowHeld, !delegate.lifecycleOwnerPauseIsHeld else {
             lastVetoReason = .ownerPause
             return .vetoed
         }
@@ -614,7 +622,8 @@ final class CaptureExecutor {
             return .dropped
         }
 
-        guard !delegate.lifecycleOwnerPauseIsHeld || reason == .wake || reason == .unlock else {
+        if glowHeld && reason == .recovery { return .vetoed }
+        guard !delegate.lifecycleOwnerPauseIsHeld || reason == .wake || reason == .unlock || reason == .glowClosed else {
             lastVetoReason = .ownerPause
             return .vetoed
         }
@@ -631,7 +640,7 @@ final class CaptureExecutor {
                 Logger.capture.info("[Executor] drop resume(\(reason.trigger, privacy: .public)) because not suspended")
                 return .dropped
             }
-        case .user, .pauseDeadline, .protectedVideoCleared:
+        case .user, .pauseDeadline, .protectedVideoCleared, .glowClosed:
             guard state.isPaused else {
                 lastVetoReason = .stateChanged
                 Logger.capture.info("[Executor] drop resume(\(reason.trigger, privacy: .public)) on \(state.label, privacy: .public)")
@@ -740,7 +749,7 @@ final class CaptureExecutor {
                 await shieldedAbort(reason.trigger, restore: restoreReasons)
                 return .vetoed
             }
-        case .user, .pauseDeadline, .protectedVideoCleared:
+        case .user, .pauseDeadline, .protectedVideoCleared, .glowClosed:
             guard delegate.lifecycleCurrentState.isPaused else {
                 lastVetoReason = .stateChanged
                 await shieldedAbort(reason.trigger, restore: restoreReasons)

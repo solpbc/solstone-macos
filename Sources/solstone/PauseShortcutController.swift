@@ -212,7 +212,10 @@ public final class PauseShortcutController {
         hasToggledForCurrentPress = false
     }
 
+    var action: (@MainActor () -> Void)?
+
     private func togglePause() {
+        if let action { action(); return }
         if pausePort.isOwnerPaused {
             pausePort.resumeOwnerPause()
         } else {

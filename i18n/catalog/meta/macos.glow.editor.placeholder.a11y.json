@@ -1,0 +1,16 @@
+{
+  "description": "typed thought",
+  "context": "the solstone app on macOS, in glow. glow.editor.placeholder.a11y",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 13,
+  "source_revision": "384eeb81f7d79a0c52868ca9c3af40b50173d33116bfaa6e713bd70537495461",
+  "risk": "routine",
+  "auto_merge": true
+}

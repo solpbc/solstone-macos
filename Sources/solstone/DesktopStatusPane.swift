@@ -27,6 +27,12 @@ extension SettingsView {
                 .accessibilityValue(pill.axToken)
 
             StatusSourceRows(appState: appState)
+            if let glow = appState.glow, glow.available, glow.pending > 0 {
+                LabeledContent(MacStrings.macos_glow_name(), value: String(glow.pending))
+                if glow.conflict {
+                    Text(MacStrings.macos_glow_state_sendconflict()).font(.callout)
+                }
+            }
 
             let imports = appState.importSource?.snapshot ?? ImportSnapshot()
             let extraReviews = appState.journalOnlyStagedReviews.count

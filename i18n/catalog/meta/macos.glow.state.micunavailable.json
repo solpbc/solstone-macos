@@ -1,0 +1,16 @@
+{
+  "description": "microphone isn't available · typing only",
+  "context": "the solstone app on macOS, in glow. glow.state.mic_unavailable",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 40,
+  "source_revision": "b572476555c4ad09ec1db59a56572e94a76881d1373e85a2b37ff62429657f6b",
+  "risk": "routine",
+  "auto_merge": true
+}

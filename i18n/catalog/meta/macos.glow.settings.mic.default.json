@@ -1,0 +1,16 @@
+{
+  "description": "system default",
+  "context": "the solstone app on macOS, in glow. glow.settings.mic.default",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 14,
+  "source_revision": "6327e7e6098050cb05754edce68161e24a155e1924997366c0f91fe57ef1e759",
+  "risk": "routine",
+  "auto_merge": true
+}

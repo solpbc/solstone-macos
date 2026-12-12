@@ -1,0 +1,38 @@
+{
+  "sha": "cC1aX3vWoxo8LaWC1ygUngVSYzCxKTfVRxigT0DWBys=",
+  "root": "AXESIEdZrwHLTSzPSb5OtilVIzy4IOpRkqwtuFUnh9l7jdQ7",
+  "assets": [
+    {
+      "path": "/",
+      "offset": 877,
+      "size": 421,
+      "cid": "AVUSIHAjO4fzuTnNmwLgEDSYlfSgchiy+I+BrDIMQm0HsosK",
+      "mime": "text/html; charset=utf-8",
+      "csp": null
+    },
+    {
+      "path": "/glow.js",
+      "offset": 1337,
+      "size": 74477,
+      "cid": "AVUSIJOYOk/MNmVxCcymMFppi6X20di+3vwxrjVF8PNkk0vH",
+      "mime": "text/javascript; charset=utf-8",
+      "csp": null
+    },
+    {
+      "path": "/icon.png",
+      "offset": 75852,
+      "size": 1717,
+      "cid": "AVUSIESJpe0FyyNvwx1izW1yniXpBh0lqJQfewSelwNEnDl8",
+      "mime": "image/png",
+      "csp": null
+    },
+    {
+      "path": "/style.css",
+      "offset": 77607,
+      "size": 363,
+      "cid": "AVUSIKNSeuwhK5wal9xOksO88VqO1tHwynf4Jp+RmfcxD7PK",
+      "mime": "text/css; charset=utf-8",
+      "csp": null
+    }
+  ]
+}

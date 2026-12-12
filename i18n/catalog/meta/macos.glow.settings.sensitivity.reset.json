@@ -1,0 +1,16 @@
+{
+  "description": "reset to 3x",
+  "context": "the solstone app on macOS, in glow. glow.settings.sensitivity.reset",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 11,
+  "source_revision": "a0c991cbd9c85b7607cc6b89b2aea492462da013872263b403fd663d2680c46f",
+  "risk": "routine",
+  "auto_merge": true
+}

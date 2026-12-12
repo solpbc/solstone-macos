@@ -1,0 +1,16 @@
+{
+  "description": "stars",
+  "context": "the solstone app on macOS, in glow. glow.settings.scene.stars",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 5,
+  "source_revision": "edeba17543565dc4fa3e49425c4ca3413df083de7f62c8cdca961f1f736be0c4",
+  "risk": "routine",
+  "auto_merge": true
+}

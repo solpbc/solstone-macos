@@ -5834,6 +5834,206 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_glow_close_a11y() -> String {
+        render("m6d61636f732e676c6f772e636c6f73652e61313179", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_editor_placeholder_a11y() -> String {
+        render("m6d61636f732e676c6f772e656469746f722e706c616365686f6c6465722e61313179", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_guide_desktop_body() -> String {
+        render("m6d61636f732e676c6f772e67756964652e6465736b746f702e626f6479", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_guide_desktop_cta() -> String {
+        render("m6d61636f732e676c6f772e67756964652e6465736b746f702e637461", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_guide_desktop_gestures1() -> String {
+        render("m6d61636f732e676c6f772e67756964652e6465736b746f702e676573747572657331", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_guide_desktop_gestures2_focusends() -> String {
+        render("m6d61636f732e676c6f772e67756964652e6465736b746f702e6765737475726573322e666f637573656e6473", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_guide_desktop_title() -> String {
+        render("m6d61636f732e676c6f772e67756964652e6465736b746f702e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_home_action() -> String {
+        render("m6d61636f732e676c6f772e686f6d652e616374696f6e", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_home_action_hint_desktop() -> String {
+        render("m6d61636f732e676c6f772e686f6d652e616374696f6e2e68696e742e6465736b746f70", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_menu_item() -> String {
+        render("m6d61636f732e676c6f772e6d656e752e6974656d", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_mode_type_a11y() -> String {
+        render("m6d61636f732e676c6f772e6d6f64652e747970652e61313179", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_mode_voice_a11y() -> String {
+        render("m6d61636f732e676c6f772e6d6f64652e766f6963652e61313179", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_name() -> String {
+        render("m6d61636f732e676c6f772e6e616d65", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_settings_guide_button() -> String {
+        render("m6d61636f732e676c6f772e73657474696e67732e67756964652e627574746f6e", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_settings_inputs_heading() -> String {
+        render("m6d61636f732e676c6f772e73657474696e67732e696e707574732e68656164696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_settings_mic_default() -> String {
+        render("m6d61636f732e676c6f772e73657474696e67732e6d69632e64656661756c74", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_settings_mic_denied() -> String {
+        render("m6d61636f732e676c6f772e73657474696e67732e6d69632e64656e696564", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_settings_mic_label() -> String {
+        render("m6d61636f732e676c6f772e73657474696e67732e6d69632e6c6162656c", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_settings_mic_none() -> String {
+        render("m6d61636f732e676c6f772e73657474696e67732e6d69632e6e6f6e65", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_settings_mic_selectedmissing(_ name: String) -> String {
+        render("m6d61636f732e676c6f772e73657474696e67732e6d69632e73656c65637465646d697373696e67", [name])
+    }
+
+    @usableFromInline
+    static func macos_glow_settings_openossettings() -> String {
+        render("m6d61636f732e676c6f772e73657474696e67732e6f70656e6f7373657474696e6773", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_settings_scene_garden() -> String {
+        render("m6d61636f732e676c6f772e73657474696e67732e7363656e652e67617264656e", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_settings_scene_heading() -> String {
+        render("m6d61636f732e676c6f772e73657474696e67732e7363656e652e68656164696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_settings_scene_stars() -> String {
+        render("m6d61636f732e676c6f772e73657474696e67732e7363656e652e7374617273", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_settings_sensitivity_heading() -> String {
+        render("m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e68656164696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_settings_sensitivity_help() -> String {
+        render("m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e68656c70", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_settings_sensitivity_reset() -> String {
+        render("m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e7265736574", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_settings_shortcut_heading() -> String {
+        render("m6d61636f732e676c6f772e73657474696e67732e73686f72746375742e68656164696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_settings_shortcut_help() -> String {
+        render("m6d61636f732e676c6f772e73657474696e67732e73686f72746375742e68656c70", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_settings_title() -> String {
+        render("m6d61636f732e676c6f772e73657474696e67732e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_state_micdenied_desktop() -> String {
+        render("m6d61636f732e676c6f772e73746174652e6d696364656e6965642e6465736b746f70", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_state_miclost() -> String {
+        render("m6d61636f732e676c6f772e73746174652e6d69636c6f7374", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_state_micmissing() -> String {
+        render("m6d61636f732e676c6f772e73746174652e6d69636d697373696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_state_micselectedmissing() -> String {
+        render("m6d61636f732e676c6f772e73746174652e6d696373656c65637465646d697373696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_state_micunavailable() -> String {
+        render("m6d61636f732e676c6f772e73746174652e6d6963756e617661696c61626c65", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_state_notready() -> String {
+        render("m6d61636f732e676c6f772e73746174652e6e6f747265616479", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_state_openfailed() -> String {
+        render("m6d61636f732e676c6f772e73746174652e6f70656e6661696c6564", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_state_savefailed_generic() -> String {
+        render("m6d61636f732e676c6f772e73746174652e736176656661696c65642e67656e65726963", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_state_savefailed_storagefull() -> String {
+        render("m6d61636f732e676c6f772e73746174652e736176656661696c65642e73746f7261676566756c6c", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_state_sendconflict() -> String {
+        render("m6d61636f732e676c6f772e73746174652e73656e64636f6e666c696374", [])
+    }
+
+    @usableFromInline
     static func macos_importlogic_yourjournalcouldntacceptthis() -> String {
         render("m6d61636f732e696d706f72746c6f6769632e796f75726a6f75726e616c636f756c646e7461636365707474686973", [])
     }

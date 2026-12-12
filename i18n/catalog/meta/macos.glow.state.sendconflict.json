@@ -1,0 +1,16 @@
+{
+  "description": "a glow couldn't be added to your journal and stayed on this device.",
+  "context": "the solstone app on macOS, in glow. glow.state.send_conflict",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 67,
+  "source_revision": "c18af220d1e7196e4a251f8d6c1531ce0a9264c500eb6278ebd61be3c1e5a3f8",
+  "risk": "routine",
+  "auto_merge": true
+}

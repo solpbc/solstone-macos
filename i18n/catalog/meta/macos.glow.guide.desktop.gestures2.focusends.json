@@ -1,0 +1,16 @@
+{
+  "description": "press esc or close the window to finish. switching away, minimizing, or locking your screen ends the glow too.",
+  "context": "the solstone app on macOS, in glow. glow.guide.desktop.gestures.2.focus_ends",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 110,
+  "source_revision": "198214eae503b478b521783dd048ddf2af932fa5a005c307b6d2d42fa3be6067",
+  "risk": "routine",
+  "auto_merge": true
+}

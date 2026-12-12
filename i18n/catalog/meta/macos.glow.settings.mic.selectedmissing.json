@@ -1,0 +1,21 @@
+{
+  "description": "{ $name } isn't connected",
+  "context": "the solstone app on macOS, in glow. glow.settings.mic.selected_missing",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 25,
+  "source_revision": "91f8d7d1ce53bc3a20e7ad9e7006d62bd1a3f6e84f31ac5e34758ee475de374c",
+  "risk": "routine",
+  "auto_merge": true
+}

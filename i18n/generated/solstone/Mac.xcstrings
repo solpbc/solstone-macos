@@ -97434,6 +97434,2566 @@
         }
       }
     },
+    "m6d61636f732e676c6f772e636c6f73652e61313179": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "close glow"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "close glow"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "close glow"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "close glow"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "close glow"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "close glow"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "close glow"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "close glow"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "close glow"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "close glow"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e656469746f722e706c616365686f6c6465722e61313179": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "typed thought"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "typed thought"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "typed thought"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "typed thought"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "typed thought"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "typed thought"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "typed thought"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "typed thought"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "typed thought"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "typed thought"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e67756964652e6465736b746f702e626f6479": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice."
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e67756964652e6465736b746f702e637461": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "got it"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "got it"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "got it"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "got it"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "got it"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "got it"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "got it"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "got it"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "got it"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "got it"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e67756964652e6465736b746f702e676573747572657331": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "speak aloud, or start typing anywhere. typing mutes the microphone. click the edge to return to voice."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "speak aloud, or start typing anywhere. typing mutes the microphone. click the edge to return to voice."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "speak aloud, or start typing anywhere. typing mutes the microphone. click the edge to return to voice."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "speak aloud, or start typing anywhere. typing mutes the microphone. click the edge to return to voice."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "speak aloud, or start typing anywhere. typing mutes the microphone. click the edge to return to voice."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "speak aloud, or start typing anywhere. typing mutes the microphone. click the edge to return to voice."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "speak aloud, or start typing anywhere. typing mutes the microphone. click the edge to return to voice."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "speak aloud, or start typing anywhere. typing mutes the microphone. click the edge to return to voice."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "speak aloud, or start typing anywhere. typing mutes the microphone. click the edge to return to voice."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "speak aloud, or start typing anywhere. typing mutes the microphone. click the edge to return to voice."
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e67756964652e6465736b746f702e6765737475726573322e666f637573656e6473": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "press esc or close the window to finish. switching away, minimizing, or locking your screen ends the glow too."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "press esc or close the window to finish. switching away, minimizing, or locking your screen ends the glow too."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "press esc or close the window to finish. switching away, minimizing, or locking your screen ends the glow too."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "press esc or close the window to finish. switching away, minimizing, or locking your screen ends the glow too."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "press esc or close the window to finish. switching away, minimizing, or locking your screen ends the glow too."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "press esc or close the window to finish. switching away, minimizing, or locking your screen ends the glow too."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "press esc or close the window to finish. switching away, minimizing, or locking your screen ends the glow too."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "press esc or close the window to finish. switching away, minimizing, or locking your screen ends the glow too."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "press esc or close the window to finish. switching away, minimizing, or locking your screen ends the glow too."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "press esc or close the window to finish. switching away, minimizing, or locking your screen ends the glow too."
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e67756964652e6465736b746f702e7469746c65": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how glow works"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how glow works"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how glow works"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how glow works"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how glow works"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how glow works"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how glow works"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how glow works"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how glow works"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how glow works"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e686f6d652e616374696f6e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e686f6d652e616374696f6e2e68696e742e6465736b746f70": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "opens a private space to speak or type into your journal"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "opens a private space to speak or type into your journal"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "opens a private space to speak or type into your journal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "opens a private space to speak or type into your journal"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "opens a private space to speak or type into your journal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "opens a private space to speak or type into your journal"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "opens a private space to speak or type into your journal"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "opens a private space to speak or type into your journal"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "opens a private space to speak or type into your journal"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "opens a private space to speak or type into your journal"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e6d656e752e6974656d": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open glow"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open glow"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open glow"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open glow"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open glow"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open glow"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open glow"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open glow"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open glow"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open glow"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e6d6f64652e747970652e61313179": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "switch to typing"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "switch to typing"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "switch to typing"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "switch to typing"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "switch to typing"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "switch to typing"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "switch to typing"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "switch to typing"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "switch to typing"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "switch to typing"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e6d6f64652e766f6963652e61313179": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "switch to voice"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "switch to voice"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "switch to voice"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "switch to voice"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "switch to voice"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "switch to voice"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "switch to voice"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "switch to voice"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "switch to voice"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "switch to voice"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e6e616d65": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73657474696e67732e67756964652e627574746f6e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show how glow works"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show how glow works"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show how glow works"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show how glow works"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show how glow works"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show how glow works"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show how glow works"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show how glow works"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show how glow works"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show how glow works"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73657474696e67732e696e707574732e68656164696e67": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "inputs"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "inputs"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "inputs"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "inputs"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "inputs"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "inputs"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "inputs"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "inputs"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "inputs"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "inputs"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73657474696e67732e6d69632e64656661756c74": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "system default"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "system default"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "system default"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "system default"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "system default"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "system default"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "system default"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "system default"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "system default"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "system default"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73657474696e67732e6d69632e64656e696564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone access is off"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73657474696e67732e6d69632e6c6162656c": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73657474696e67732e6d69632e6e6f6e65": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no microphone found"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no microphone found"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no microphone found"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no microphone found"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no microphone found"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no microphone found"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no microphone found"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no microphone found"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no microphone found"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no microphone found"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73657474696e67732e6d69632e73656c65637465646d697373696e67": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ isn't connected"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ isn't connected"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ isn't connected"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ isn't connected"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ isn't connected"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ isn't connected"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ isn't connected"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ isn't connected"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ isn't connected"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ isn't connected"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73657474696e67732e6f70656e6f7373657474696e6773": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open settings"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open settings"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open settings"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open settings"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open settings"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open settings"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open settings"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open settings"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open settings"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open settings"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73657474696e67732e7363656e652e67617264656e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "garden"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "garden"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "garden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "garden"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "garden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "garden"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "garden"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "garden"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "garden"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "garden"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73657474696e67732e7363656e652e68656164696e67": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scene"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scene"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scene"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scene"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scene"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scene"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scene"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scene"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scene"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scene"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73657474696e67732e7363656e652e7374617273": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stars"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stars"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stars"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stars"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stars"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stars"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stars"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stars"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stars"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stars"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e68656164696e67": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "voice sensitivity"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "voice sensitivity"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "voice sensitivity"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "voice sensitivity"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "voice sensitivity"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "voice sensitivity"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "voice sensitivity"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "voice sensitivity"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "voice sensitivity"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "voice sensitivity"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e68656c70": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how strongly the scene responds to a quiet voice."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how strongly the scene responds to a quiet voice."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how strongly the scene responds to a quiet voice."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how strongly the scene responds to a quiet voice."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how strongly the scene responds to a quiet voice."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how strongly the scene responds to a quiet voice."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how strongly the scene responds to a quiet voice."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how strongly the scene responds to a quiet voice."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how strongly the scene responds to a quiet voice."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how strongly the scene responds to a quiet voice."
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e7265736574": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reset to 3x"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reset to 3x"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reset to 3x"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reset to 3x"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reset to 3x"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reset to 3x"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reset to 3x"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reset to 3x"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reset to 3x"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reset to 3x"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73657474696e67732e73686f72746375742e68656164696e67": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keyboard shortcut"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keyboard shortcut"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keyboard shortcut"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keyboard shortcut"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keyboard shortcut"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keyboard shortcut"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keyboard shortcut"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keyboard shortcut"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keyboard shortcut"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keyboard shortcut"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73657474696e67732e73686f72746375742e68656c70": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open a glow from anywhere on this computer."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open a glow from anywhere on this computer."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open a glow from anywhere on this computer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open a glow from anywhere on this computer."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open a glow from anywhere on this computer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open a glow from anywhere on this computer."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open a glow from anywhere on this computer."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open a glow from anywhere on this computer."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open a glow from anywhere on this computer."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open a glow from anywhere on this computer."
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73657474696e67732e7469746c65": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73746174652e6d696364656e6965642e6465736b746f70": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone is off · typing only"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone is off · typing only"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone is off · typing only"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone is off · typing only"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone is off · typing only"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone is off · typing only"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone is off · typing only"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone is off · typing only"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone is off · typing only"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone is off · typing only"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73746174652e6d69636c6f7374": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone disconnected · switched to typing"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone disconnected · switched to typing"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone disconnected · switched to typing"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone disconnected · switched to typing"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone disconnected · switched to typing"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone disconnected · switched to typing"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone disconnected · switched to typing"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone disconnected · switched to typing"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone disconnected · switched to typing"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone disconnected · switched to typing"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73746174652e6d69636d697373696e67": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no microphone found · typing only"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no microphone found · typing only"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no microphone found · typing only"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no microphone found · typing only"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no microphone found · typing only"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no microphone found · typing only"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no microphone found · typing only"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no microphone found · typing only"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no microphone found · typing only"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no microphone found · typing only"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73746174652e6d696373656c65637465646d697373696e67": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "selected microphone isn't connected · typing only"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "selected microphone isn't connected · typing only"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "selected microphone isn't connected · typing only"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "selected microphone isn't connected · typing only"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "selected microphone isn't connected · typing only"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "selected microphone isn't connected · typing only"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "selected microphone isn't connected · typing only"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "selected microphone isn't connected · typing only"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "selected microphone isn't connected · typing only"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "selected microphone isn't connected · typing only"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73746174652e6d6963756e617661696c61626c65": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone isn't available · typing only"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone isn't available · typing only"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone isn't available · typing only"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone isn't available · typing only"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone isn't available · typing only"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone isn't available · typing only"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone isn't available · typing only"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone isn't available · typing only"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone isn't available · typing only"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "microphone isn't available · typing only"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73746174652e6e6f747265616479": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow isn't ready on this device yet. it still needs to finish setting up from your journal."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow isn't ready on this device yet. it still needs to finish setting up from your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow isn't ready on this device yet. it still needs to finish setting up from your journal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow isn't ready on this device yet. it still needs to finish setting up from your journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow isn't ready on this device yet. it still needs to finish setting up from your journal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow isn't ready on this device yet. it still needs to finish setting up from your journal."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow isn't ready on this device yet. it still needs to finish setting up from your journal."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow isn't ready on this device yet. it still needs to finish setting up from your journal."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow isn't ready on this device yet. it still needs to finish setting up from your journal."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow isn't ready on this device yet. it still needs to finish setting up from your journal."
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73746174652e6f70656e6661696c6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow couldn't open right now. try again in a moment."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow couldn't open right now. try again in a moment."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow couldn't open right now. try again in a moment."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow couldn't open right now. try again in a moment."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow couldn't open right now. try again in a moment."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow couldn't open right now. try again in a moment."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow couldn't open right now. try again in a moment."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow couldn't open right now. try again in a moment."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow couldn't open right now. try again in a moment."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "glow couldn't open right now. try again in a moment."
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73746174652e736176656661696c65642e67656e65726963": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be saved on this device. try again in a moment."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be saved on this device. try again in a moment."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be saved on this device. try again in a moment."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be saved on this device. try again in a moment."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be saved on this device. try again in a moment."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be saved on this device. try again in a moment."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be saved on this device. try again in a moment."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be saved on this device. try again in a moment."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be saved on this device. try again in a moment."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be saved on this device. try again in a moment."
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73746174652e736176656661696c65642e73746f7261676566756c6c": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be saved because storage is full. free up space on this device and try again."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be saved because storage is full. free up space on this device and try again."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be saved because storage is full. free up space on this device and try again."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be saved because storage is full. free up space on this device and try again."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be saved because storage is full. free up space on this device and try again."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be saved because storage is full. free up space on this device and try again."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be saved because storage is full. free up space on this device and try again."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be saved because storage is full. free up space on this device and try again."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be saved because storage is full. free up space on this device and try again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be saved because storage is full. free up space on this device and try again."
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73746174652e73656e64636f6e666c696374": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be added to your journal and stayed on this device."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be added to your journal and stayed on this device."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be added to your journal and stayed on this device."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be added to your journal and stayed on this device."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be added to your journal and stayed on this device."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be added to your journal and stayed on this device."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be added to your journal and stayed on this device."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be added to your journal and stayed on this device."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be added to your journal and stayed on this device."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a glow couldn't be added to your journal and stayed on this device."
+          }
+        }
+      }
+    },
     "m6d61636f732e696d706f72746c6f6769632e796f75726a6f75726e616c636f756c646e7461636365707474686973": {
       "localizations": {
         "de": {

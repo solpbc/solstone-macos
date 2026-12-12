@@ -1,0 +1,16 @@
+{
+  "description": "switch to typing",
+  "context": "the solstone app on macOS, in glow. glow.mode.type.a11y",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 16,
+  "source_revision": "1968f3bd417538073677dc7a52cdba7f7588197d13f8fef2ea01f4ec1b06dac5",
+  "risk": "routine",
+  "auto_merge": true
+}

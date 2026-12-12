@@ -1,0 +1,16 @@
+{
+  "description": "got it",
+  "context": "the solstone app on macOS, in glow. glow.guide.desktop.cta",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 6,
+  "source_revision": "fe99f44ac9f71825f4db874d3a19e584dc7e1b9ad346b319bbaf995d52c22cbf",
+  "risk": "routine",
+  "auto_merge": true
+}

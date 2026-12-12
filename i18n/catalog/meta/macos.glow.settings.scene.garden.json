@@ -1,0 +1,16 @@
+{
+  "description": "garden",
+  "context": "the solstone app on macOS, in glow. glow.settings.scene.garden",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 6,
+  "source_revision": "ec9927252b81f5cc79d86660a744850ff28c4a14a8ed5ed1f17c0e5f9815e571",
+  "risk": "routine",
+  "auto_merge": true
+}

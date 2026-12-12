@@ -79,11 +79,26 @@ extension SettingsView {
                     DeckPausedLine(appState: appState)
                 }
                 Spacer(minLength: 8)
+                if appState.glow?.bundle != nil {
+                    Button(MacStrings.macos_glow_home_action()) { GlowWindow.show(appState) }
+                        .buttonStyle(.bordered)
+                        .buttonBorderShape(.capsule)
+                        .tint(SetupChromeColor.solOrange)
+                        .keyboardShortcut("g")
+                        .accessibilityHint(MacStrings.macos_glow_home_action_hint_desktop())
+                }
                 if paused, appState.deckPauseControls.resume {
                     DeckResumeButton(appState: appState)
                 }
                 JournalPillButton(pill: appState.journalPill, selected: shellLayout != .phone && pane == .status) {
                     openPane(.status)
+                }
+            }
+            if let glow = appState.glow, glow.available {
+                if let error = glow.storageFailure {
+                    Text(error).font(.callout)
+                } else if glow.failedOpen {
+                    Text(MacStrings.macos_glow_state_openfailed()).font(.callout)
                 }
             }
             ScrollView {

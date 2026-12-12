@@ -1,0 +1,16 @@
+{
+  "description": "no microphone found · typing only",
+  "context": "the solstone app on macOS, in glow. glow.state.mic_missing",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 33,
+  "source_revision": "aeb67cbd7f764fd923f92fd4c7438ab883433650c49c6c439b5e99d4ffba53cf",
+  "risk": "routine",
+  "auto_merge": true
+}

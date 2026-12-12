@@ -1,0 +1,264 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (c) 2026 sol pbc
+
+import Foundation
+import Observation
+import os
+
+@Observable @MainActor
+final class GlowController {
+    var scene: GlowScene = GlowScene(rawValue: UserDefaults.standard.string(forKey: "glow.scene") ?? "") ?? .stars {
+        didSet { UserDefaults.standard.set(scene.rawValue, forKey: "glow.scene") }
+    }
+    var sensitivity = UserDefaults.standard.object(forKey: "glow.sensitivity") as? Double ?? 3.0 {
+        didSet { UserDefaults.standard.set(sensitivity, forKey: "glow.sensitivity") }
+    }
+    var micUID = UserDefaults.standard.string(forKey: "glow.mic") ?? "" {
+        didSet { UserDefaults.standard.set(micUID, forKey: "glow.mic") }
+    }
+    var micName = UserDefaults.standard.string(forKey: "glow.name") ?? "" {
+        didSet { UserDefaults.standard.set(micName, forKey: "glow.name") }
+    }
+    var failedOpen = false
+    var shortcut: PauseShortcutController?
+    var showGuide = false
+    var needsGuide: Bool { showGuide || cache?.guided != true }
+    func acknowledge() {
+        showGuide = false
+        guard var value = cache else { return }
+        value.guided = true
+        do { try save(value) } catch { storageUnavailable() }
+    }
+
+    private func updateShortcut() {
+        guard available, bundle != nil else {
+            if shortcut?.isCapturing == true { shortcut?.cancelCapture() }
+            shortcut?.unregister()
+            return
+        }
+        let bytes = UserDefaults.standard.data(forKey: "glow.shortcut")
+        shortcut?.apply(chord: bytes.flatMap { try? JSONDecoder().decode(PauseShortcutChord.self, from: $0) })
+    }
+
+    let root: URL
+    private var cacheURL: URL { root.appendingPathComponent("bundle") }
+    private(set) var cache: GlowCache?
+    private var identity: String?
+    private var route: SharedSourceRoute?
+    private var online = false
+    private var paused = false
+    private var generation = UUID()
+    @ObservationIgnored private var worker: Task<Void, Never>?
+    @ObservationIgnored private var retry: Task<Void, Never>?
+    private var again = false
+    private var retryDelay = 60.0
+    private(set) var storageFailure: String?
+    var canRetry: Bool { online && !paused }
+    private(set) var deliveryHeld = false
+    private(set) var pending = 0
+    private(set) var conflict = false
+    private func recount() {
+        do {
+            let ready = try entries().filter { $0.pathExtension == "ready" }
+            pending = ready.count
+            conflict = false
+            if let identity { conflict = ready.contains { GlowDelivery.conflicts($0, identity: identity) } }
+        } catch { storageUnavailable() }
+    }
+    var currentRoute: () -> SharedSourceRoute? = { nil }
+    var refresh: (SharedSourceRoute) async throws -> Void = { _ in }
+    var transmit: GlowDelivery.Send?
+    var close: (() -> Void)?
+    var available: Bool { identity != nil && identity == cache?.pairing && cache?.enabled == true }
+    var bundle: GlowBundle? { available ? cache?.bundle : nil }
+
+    init(root: URL = GlowFiles.root) {
+        self.root = root
+        if var saved = try? JSONDecoder().decode(GlowCache.self, from: Data(contentsOf: cacheURL)) {
+            if let bundle = saved.bundle, (try? bundle.verified(.stars)) == nil {
+                saved.bundle = nil
+                saved.refreshed = nil
+            }
+            cache = saved
+        }
+        do {
+            try GlowFiles.directory(root)
+            recount()
+            // Snapshot once, before accepting any new sessions.
+            for file in try entries() {
+                if file.pathExtension == "open" { freeze(file) }
+                if file.pathExtension == "retired" { try? FileManager.default.removeItem(at: file) }
+            }
+        } catch { storageUnavailable() }
+    }
+
+    func storageUnavailable() {
+        Logger.storage.error("Glow storage unavailable")
+    }
+
+    func saveFailed(_ error: Error) {
+        let failure = error as NSError
+        storageFailure = (failure.domain == NSCocoaErrorDomain && failure.code == NSFileWriteOutOfSpaceError) ||
+            (failure.domain == NSPOSIXErrorDomain && failure.code == ENOSPC)
+            ? MacStrings.macos_glow_state_savefailed_storagefull() : MacStrings.macos_glow_state_savefailed_generic()
+        Logger.storage.error("Glow storage unavailable")
+    }
+
+    func startedInput() {
+        failedOpen = false
+        storageFailure = nil
+    }
+
+    private func entries() throws -> [URL] {
+        try FileManager.default.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)
+    }
+
+    func freeze(_ file: URL) {
+        Task { [weak self] in
+            do {
+                try await Task.detached(priority: .utility) { try GlowDraft.recover(file) }.value
+                self?.recount()
+                self?.wake()
+            } catch {
+                // After the atomic rename, only cleanup can have failed.
+                if FileManager.default.fileExists(atPath: file.path) { self?.saveFailed(error) }
+                else { self?.recount(); self?.wake() }
+            }
+        }
+    }
+
+    private func invalidate() {
+        generation = UUID()
+        online = false
+        worker?.cancel()
+        worker = nil
+        retry?.cancel()
+        retry = nil
+        again = false
+    }
+
+    func wipe() {
+        invalidate()
+        close?()
+        if shortcut?.isCapturing == true { shortcut?.cancelCapture() }
+        shortcut?.unregister()
+        identity = nil
+        route = nil
+        cache = nil
+        do { try FileManager.default.removeItem(at: cacheURL) }
+        catch CocoaError.fileNoSuchFile {}
+        catch { storageUnavailable() }
+    }
+
+    func update(identity next: String?, route newRoute: SharedSourceRoute?) {
+        guard identity != next || route != newRoute else { return }
+        invalidate()
+        if next != identity { close?(); retryDelay = 60 }
+        if let next, cache?.pairing != next {
+            wipe()
+            cache = GlowCache(pairing: next)
+        }
+        identity = next
+        recount()
+        route = newRoute
+        updateShortcut()
+    }
+
+    private func save(_ value: GlowCache) throws {
+        try GlowFiles.encode(value).write(to: cacheURL, options: .atomic)
+        cache = value
+        updateShortcut()
+    }
+
+    func ingest(_ status: JournalSystemStatus, route source: SharedSourceRoute) {
+        guard route == source, currentRoute() == source, var value = cache, identity == source.identity else { return }
+        guard let capabilities = status.capabilities else { invalidate(); return }
+        let enabled = capabilities.contains("glow")
+        if !enabled {
+            invalidate()
+            close?()
+            // Keep successful refresh timestamps across temporary feature
+            // changes. Unlink and pairing changes remove the cache entirely.
+        }
+        if enabled != value.enabled {
+            value.enabled = enabled
+            do { try save(value) }
+            catch {
+                if !enabled { cache = value; try? FileManager.default.removeItem(at: cacheURL) }
+                storageUnavailable()
+                return
+            }
+        }
+        if !online && enabled { online = true; wake() }
+    }
+
+    func syncPaused(_ value: Bool) {
+        paused = value
+        if paused {
+            let confirmed = online
+            invalidate()
+            online = confirmed
+        } else { wake() }
+    }
+
+    func wake() {
+        guard online, !paused, let route, currentRoute() == route else { return }
+        guard worker == nil else { again = true; return }
+        retry?.cancel()
+        let token = generation
+        worker = Task { [weak self] in
+            guard let self, token == generation else { return }
+            await drain(route, token)
+            guard token == generation else { return }
+            worker = nil
+            if again { again = false; wake(); return }
+            let delay = deliveryHeld ? retryDelay : max(1, (cache?.refreshed?.timeIntervalSinceNow ?? 0) + 86_400)
+            retryDelay = deliveryHeld ? min(retryDelay * 2, 3600) : 60
+            retry = Task { [weak self] in
+                do { try await Task.sleep(for: .seconds(delay)) } catch { return }
+                guard let self, token == self.generation else { return }
+                if self.online { self.wake() }
+                else { try? await self.refresh(route) }
+            }
+        }
+    }
+
+    #if DEBUG || SOLSTONE_TEST_SUPPORT
+    func finishPass() async { await worker?.value }
+    #endif
+
+    private func drain(_ route: SharedSourceRoute, _ token: UUID) async {
+        var client = GlowDelivery(route: route, current: { [weak self] in
+            guard let self else { return false }
+            return token == self.generation && self.currentRoute() == route && self.online && !self.paused
+        })
+        if let transmit { client.send = transmit }
+        deliveryHeld = false
+        do {
+            if var value = cache, value.due(Date()) {
+                do {
+                    let bytes = try await client.bundle()
+                    try value.install(bytes)
+                    value.guided = cache?.guided == true
+                    value.refreshed = Date()
+                    try save(value)
+                } catch GlowError.unavailable { throw GlowError.unavailable }
+                catch { if !client.current() { return }; deliveryHeld = true }
+            }
+            for file in try entries() where file.pathExtension == "ready" {
+                do { try await client.deliver(file); recount() }
+                catch GlowError.conflict { conflict = true }
+                catch GlowError.unavailable { throw GlowError.unavailable }
+                catch {
+                    guard client.current() else { return }
+                    deliveryHeld = true
+                }
+            }
+        } catch GlowError.unavailable {
+            guard client.current() else { return }
+            online = false
+            deliveryHeld = true
+            // A positive status may wake us again. Back off first.
+        } catch { storageUnavailable(); deliveryHeld = true }
+    }
+}

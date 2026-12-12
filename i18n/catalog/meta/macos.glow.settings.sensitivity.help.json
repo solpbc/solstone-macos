@@ -1,0 +1,16 @@
+{
+  "description": "how strongly the scene responds to a quiet voice.",
+  "context": "the solstone app on macOS, in glow. glow.settings.sensitivity.help",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 49,
+  "source_revision": "c4fae29a22841cb53ebffccc439873759e2cdfc9a93b4f1c020ea131c239cc71",
+  "risk": "routine",
+  "auto_merge": true
+}

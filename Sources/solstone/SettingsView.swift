@@ -558,6 +558,12 @@ struct SettingsView: View {
     @ViewBuilder
     func detailContent(scrollProxy: ScrollViewProxy) -> some View {
         switch shelf {
+        case .glow:
+            if let glow = appState.glow, glow.available {
+                GlowSettings(app: appState, controller: glow, permissions: openMicrophoneSettings)
+            } else {
+                Color.clear.onAppear { shelf = .home }
+            }
         case .home:
             EmptyView()
         case .observer:

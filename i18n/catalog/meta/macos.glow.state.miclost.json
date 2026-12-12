@@ -1,0 +1,16 @@
+{
+  "description": "microphone disconnected · switched to typing",
+  "context": "the solstone app on macOS, in glow. glow.state.mic_lost",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 44,
+  "source_revision": "546f607fcfe07fc668608901e1e928edfaf5f23f1dfff87cf55308faf4e9912e",
+  "risk": "routine",
+  "auto_merge": true
+}
