@@ -52,7 +52,11 @@ pub fn response(status: u16, bytes: &[u8]) -> Result<Value, Error> {
 pub(super) fn digest(value: &Value) -> Result<&str, Error> {
     value
         .as_str()
-        .filter(|s| s.len() == 64 && s.bytes().all(|c| c.is_ascii_hexdigit()))
+        .filter(|s| {
+            s.len() == 64
+                && s.bytes()
+                    .all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase())
+        })
         .ok_or(Error::InvalidReply)
 }
 
@@ -100,8 +104,22 @@ impl Summary {
     }
 }
 
-fn post(host: &dyn Host, run: Option<&str>, action: Value) -> Result<Value, Error> {
-    let body = json!({"version":1,"run":run,"action":action});
+// A checkpoint without matching durable history cannot be resumed.
+fn history_error(error: Error) -> Error {
+    if error == Error::Expired {
+        Error::InvalidReply
+    } else {
+        error
+    }
+}
+
+fn post(
+    host: &dyn Host,
+    run: Option<&str>,
+    review_id: Option<&str>,
+    action: Value,
+) -> Result<Value, Error> {
+    let body = json!({"version":2,"run":run,"review_id":review_id,"action":action});
     host.request(json!({"op":"post","body":body}))
 }
 
@@ -116,7 +134,7 @@ pub(super) fn ready(host: &dyn Host) -> Result<Value, Error> {
     }
     let prepared = host.request(json!({"op":"prepare"}))?;
     let cap = &prepared["capability"];
-    if cap["mode"] != "in_place" || cap["version"] != 1 {
+    if !crate::discovery::dashboard_photos(cap) {
         return Err(Error::Unsupported);
     }
     Ok(prepared["resume"].clone())
@@ -125,6 +143,7 @@ pub(super) fn ready(host: &dyn Host) -> Result<Value, Error> {
 pub(super) struct Transfer<'a> {
     host: &'a dyn Host,
     run: String,
+    review_id: String,
     total: usize,
     summary: Summary,
     stopped: bool,
@@ -133,7 +152,12 @@ pub(super) struct Transfer<'a> {
 impl Drop for Transfer<'_> {
     fn drop(&mut self) {
         if !self.stopped {
-            let _ = post(self.host, Some(&self.run), json!({"op":"cancel"}));
+            let _ = post(
+                self.host,
+                Some(&self.run),
+                Some(&self.review_id),
+                json!({"op":"cancel"}),
+            );
         }
     }
 }
@@ -143,7 +167,7 @@ impl<'a> Transfer<'a> {
         if self.host.cancelled() {
             return Err(Error::Cancelled);
         }
-        post(self.host, Some(&self.run), body)
+        post(self.host, Some(&self.run), Some(&self.review_id), body)
     }
 
     pub(super) fn start<L>(
@@ -151,6 +175,7 @@ impl<'a> Transfer<'a> {
         inventory: &Inventory<L>,
         resume: &Value,
         fingerprint: &str,
+        archive: Option<bool>,
     ) -> Result<Self, Error> {
         let total = inventory.items.len();
         if total > 150_000 {
@@ -166,7 +191,12 @@ impl<'a> Transfer<'a> {
                 return Err(Error::Changed);
             }
             let token = digest(&resume["run"])?;
-            match post(host, Some(token), json!({"op":"cancel"})) {
+            match post(
+                host,
+                Some(token),
+                Some(digest(&resume["review_id"])?),
+                json!({"op":"cancel"}),
+            ) {
                 Err(Error::Expired) => (),
                 Ok(v) if v["cancelled"] == true => (),
                 Err(e) => return Err(e),
@@ -174,22 +204,37 @@ impl<'a> Transfer<'a> {
             }
             Some(token)
         };
+        let c = &inventory.counts;
+        let local = json!({"duplicates":c.duplicates,"unsupported":c.unsupported,"unreadable":c.unreadable,
+            "metadata_errors":c.metadata_errors,"trashed":c.trashed,"ambiguous":c.ambiguous,
+            "input_kind":if archive.is_some(){"archives"}else{"folder"},"has_tgz":archive.unwrap_or(false)});
         let start = post(
             host,
             previous,
-            json!({"op":"start","total":total,"fingerprint":fingerprint}),
-        )?;
+            None,
+            json!({"op":"start","total":total,"fingerprint":fingerprint,"local":local}),
+        )
+        .map_err(history_error)?;
         let run = digest(&start["run"])?;
-        if previous.is_some_and(|token| token != run) {
+        let review_id = digest(&start["review_id"])?;
+        if review_id == run
+            || resume["review_id"] == review_id
+            || previous.is_some_and(|token| token != run)
+        {
             return Err(Error::InvalidReply);
         }
         let mut tx = Self {
             host,
             run: run.into(),
+            review_id: review_id.into(),
             total,
             summary: Summary::default(),
             stopped: false,
         };
+        if previous.is_some() {
+            // Rotate the cleanup handle so another restart invalidates this review.
+            tx.checkpoint(fingerprint)?;
+        }
         for (n, chunk) in inventory.items.chunks(1024).enumerate() {
             let offset = n * 1024;
             let rows = chunk.iter().map(|i| &i.facts).collect::<Vec<_>>();
@@ -198,64 +243,92 @@ impl<'a> Transfer<'a> {
                 return Err(Error::InvalidReply);
             }
         }
-        let offer = Summary::parse(tx.call(json!({"op":"seal"}))?, total)?;
-        if offer.pending.len() != offer.selected
+        let offer = Summary::parse(tx.call(json!({"op":"seal"})).map_err(history_error)?, total)?;
+        if previous.is_some() {
+            if offer.selected == 0 || offer.import_id.as_ref().is_none_or(|id| id.len() != 15) {
+                return Err(Error::InvalidReply);
+            }
+        } else if offer.pending.len() != offer.selected
             || offer.import_id.is_some()
             || offer.complete != (offer.selected == 0)
         {
             return Err(Error::InvalidReply);
         }
-        tx.stopped = offer.complete;
+        tx.stopped = offer.selected == 0;
         tx.summary = offer;
         Ok(tx)
     }
 
-    pub(super) fn review(&self, counts: &Counts) -> Result<(), Error> {
+    fn checkpoint(&self, fingerprint: &str) -> Result<(), Error> {
+        self.host
+            .request(json!({"op":"checkpoint","value":{"run":self.run,
+            "review_id":self.review_id,"fingerprint":fingerprint}}))
+            .map(|_| ())
+    }
+
+    pub(super) fn review(&mut self, counts: &Counts) -> Result<(), Error> {
         let mut state = self.summary.progress(
             if self.stopped {
                 "completed"
             } else {
-                "selection_ready"
+                "ready_to_review"
             },
-            self.summary.selected,
+            self.summary.pending.len(),
         );
         state["scanned_total"] = json!(self.total);
-        state["locally_collapsed_copies"] = json!(counts.duplicates);
         state["local"] = json!(counts);
+        state["review_id"] = json!(self.review_id);
+        progress(self.host, state)?;
         if self.stopped {
-            return progress(self.host, state);
+            return Ok(());
         }
-        if self.host.cancelled()
-            || self.host.request(json!({"op":"review","state":state}))?["confirmed"] != true
-        {
-            return Err(Error::Cancelled);
+        let began = std::time::Instant::now();
+        loop {
+            let response = self.call(json!({"op":"status"}))?;
+            match response["review"].as_str() {
+                Some("waiting") if began.elapsed().as_secs() < 1800 => continue,
+                Some("waiting") => return Err(Error::Expired),
+                Some("cancelled") => return Err(Error::Cancelled),
+                Some("approved") => (),
+                _ => return Err(Error::InvalidReply),
+            }
+            let approved = Summary::parse(response, self.total)?;
+            if self.summary.import_id.is_some() {
+                if approved != self.summary {
+                    return Err(Error::InvalidReply);
+                }
+            } else if approved.selected == 0
+                || approved.pending.len() != approved.selected
+                || approved.import_id.is_some()
+                || approved.days > self.summary.days
+                || approved
+                    .pending
+                    .iter()
+                    .any(|i| self.summary.pending.binary_search(i).is_err())
+            {
+                return Err(Error::InvalidReply);
+            }
+            self.summary = approved;
+            return Ok(());
         }
-        Ok(())
     }
 
-    pub(super) fn confirm(&mut self, fingerprint: &str) -> Result<Vec<usize>, Error> {
+    pub(super) fn claim(&mut self, fingerprint: &str) -> Result<Vec<usize>, Error> {
         if self.stopped {
             return Ok(vec![]);
         }
-        let current = Summary::parse(self.call(json!({"op":"status"}))?, self.total)?;
-        if current != self.summary {
-            return Err(Error::Changed);
-        }
-        self.host.request(
-            json!({"op":"checkpoint","value":{"run":self.run,"fingerprint":fingerprint}}),
+        ready(self.host)?;
+        self.checkpoint(fingerprint)?;
+        let confirmed = Summary::parse(
+            self.call(json!({"op":"claim"})).map_err(history_error)?,
+            self.total,
         )?;
-        let confirmed = Summary::parse(self.call(json!({"op":"confirm"}))?, self.total)?;
-        if confirmed.selected != self.summary.selected
-            || confirmed.days != self.summary.days
-            || confirmed.import_id.as_ref().is_none_or(|s| s.len() != 15)
-            || confirmed
-                .pending
-                .iter()
-                .any(|i| self.summary.pending.binary_search(i).is_err())
-        {
+        if self.summary.import_id.is_none() {
+            self.summary.import_id = confirmed.import_id.clone();
+        }
+        if confirmed.import_id.as_ref().is_none_or(|s| s.len() != 15) || confirmed != self.summary {
             return Err(Error::InvalidReply);
         }
-        self.summary = confirmed;
         let pending = std::mem::take(&mut self.summary.pending);
         progress(self.host, self.summary.progress("sending", pending.len()))?;
         Ok(pending)

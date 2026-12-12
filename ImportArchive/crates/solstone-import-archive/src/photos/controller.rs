@@ -8,11 +8,10 @@ use std::{
     fs::File,
     path::Path,
     sync::{
-        Arc, Condvar, Mutex,
+        Arc, Mutex,
         atomic::{AtomicBool, AtomicU64, Ordering},
     },
     thread::{self, JoinHandle},
-    time::Duration,
 };
 use transport::Error;
 
@@ -138,7 +137,6 @@ impl Input {
 #[derive(Default)]
 struct View {
     phase: Value,
-    confirmed: bool,
     completion: Option<Value>,
     candidates: usize,
     counts: Counts,
@@ -148,7 +146,6 @@ struct Shared {
     peer: Arc<dyn Peer>,
     store: Checkpoint,
     view: Mutex<View>,
-    review: Condvar,
     stop: AtomicBool,
     closed: AtomicBool,
 }
@@ -182,7 +179,6 @@ impl Controller {
                 phase,
                 ..View::default()
             }),
-            review: Condvar::new(),
             stop: AtomicBool::new(false),
             closed: AtomicBool::new(false),
         };
@@ -287,18 +283,10 @@ impl Controller {
                         v.phase = json!({"kind":"idle"});
                     }
                 }
-                "confirm_import"
-                    if phase == "selection_ready" && v.phase["run_id"] == id && !v.confirmed =>
-                {
-                    v.confirmed = true;
-                    v.phase["can_confirm"] = json!(false);
-                    self.shared.review.notify_all();
-                }
                 "cancel_run"
-                    if matches!(phase, "scanning" | "selection_ready" | "transferring") =>
+                    if matches!(phase, "scanning" | "ready_to_review" | "transferring") =>
                 {
                     self.shared.stop.store(true, Ordering::Release);
-                    self.shared.review.notify_all();
                 }
                 "dismiss_run"
                     if matches!(
@@ -362,10 +350,6 @@ impl Controller {
         self.shared.closed.store(true, Ordering::Release);
         let mut c = self.current.lock().unwrap();
         self.shared.stop.store(true, Ordering::Release);
-        {
-            let _view = self.shared.view.lock().unwrap();
-            self.shared.review.notify_all();
-        }
         let worker = c.worker.take();
         c.input = None;
         drop(c);
@@ -413,7 +397,7 @@ struct Worker<'a> {
 }
 
 impl Worker<'_> {
-    fn present(&self, msg: &Value, review: bool) -> Result<Value, Error> {
+    fn present(&self, msg: &Value) -> Result<Value, Error> {
         let s = &msg["state"];
         let mut v = self.state.view.lock().unwrap();
         if let Some(local) = s.get("local") {
@@ -441,11 +425,11 @@ impl Worker<'_> {
                 scan["unreadable_skipped"] = json!(v.counts.unreadable);
                 scan
             }
-            Some("selection_ready") if review => json!({
-                "kind":"selection_ready","run_id":self.id,"input_kind":self.input.kind(),"has_tgz":self.input.tgz(),
-                "scanned_total":v.counts.checked(v.candidates),"selected_count":s["selected_count"],"days_count":s["days_count"],
-                "locally_collapsed_copies":v.counts.duplicates,"unreadable_items":v.counts.unreadable,
-                "unsupported_format_items":v.counts.unsupported,"can_confirm":true
+            Some("ready_to_review") => json!({
+                "kind":"ready_to_review","review_id":s["review_id"],"input_kind":self.input.kind(),
+                "has_tgz":self.input.tgz(),"can_cancel":true,"import_id":s["import_id"],
+                "received_count":s["received"],"matched_on_receipt":s["linked"],"suppressed_at_receipt":s["suppressed_at_receipt"],
+                "left_out_at_receipt":s["left_out"]
             }),
             Some(kind @ ("sending" | "completed")) => json!({
                 "kind":if kind=="sending"{"transferring"}else{"completed"},
@@ -466,28 +450,14 @@ impl Worker<'_> {
         v.phase = phase;
         drop(v);
         self.state.peer.changed();
-        if !review {
-            return Ok(Value::Null);
-        }
-        let v = self.state.view.lock().unwrap();
-        let (v, wait) = self
-            .state
-            .review
-            .wait_timeout_while(v, Duration::from_secs(25 * 60), |v| {
-                !v.confirmed && !self.state.stop.load(Ordering::Acquire)
-            })
-            .unwrap();
-        if wait.timed_out() {
-            return Err(Error::Expired);
-        }
-        Ok(json!({"confirmed":v.confirmed}))
+        Ok(Value::Null)
     }
 
     fn finish(&self, result: Result<(), Error>) {
         let mut v = self.state.view.lock().unwrap();
         let last = &v.phase;
         let stage = match last["kind"].as_str() {
-            Some("selection_ready") => "selection",
+            Some("ready_to_review") => "selection",
             Some("transferring") => "transferring",
             _ => "scanning",
         };
@@ -538,7 +508,13 @@ impl Worker<'_> {
                 "suppressed_at_receipt",
                 "left_out_at_receipt",
             ] {
-                phase[key] = v.phase.get(key).cloned().unwrap_or_else(|| json!(0));
+                phase[key] = v.phase.get(key).cloned().unwrap_or_else(|| {
+                    if matches!(self.state.store.load(), Ok(Value::Null)) {
+                        json!(0)
+                    } else {
+                        Value::Null
+                    }
+                });
             }
             phase["import_id"] = v.phase["import_id"].clone();
         }
@@ -585,8 +561,7 @@ impl Host for Worker<'_> {
                 self.state.store.save(&msg["value"])?;
                 Ok(Value::Null)
             }
-            Some("progress") => self.present(&msg, false),
-            Some("review") => self.present(&msg, true),
+            Some("progress") => self.present(&msg),
             _ => Err(Error::InvalidReply),
         }
     }
@@ -619,7 +594,7 @@ mod tests {
             id: key(),
         };
         for error in [Error::Cancelled, Error::Unavailable, Error::Limit] {
-            worker.present(&json!({"state":{"kind":"sending","selected_count":12,"received":1,"linked":2,"suppressed_at_receipt":3,"left_out":4,"pending_to_deliver":2}}),false).unwrap();
+            worker.present(&json!({"state":{"kind":"sending","selected_count":12,"received":1,"linked":2,"suppressed_at_receipt":3,"left_out":4,"pending_to_deliver":2}})).unwrap();
             worker.finish(Err(error));
             let state = controller.state();
             if error == Error::Limit {

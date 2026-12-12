@@ -348,6 +348,8 @@ mod operation {
         invalid: bool,
         mismatch: bool,
         unsupported: bool,
+        downgrade: bool,
+        forge: bool,
         changed: Option<&'a dyn Fn()>,
         on_confirm: Option<&'a dyn Fn()>,
     }
@@ -359,17 +361,13 @@ mod operation {
             let op = message["op"].as_str().unwrap();
             if op != "post" {
                 return Ok(match op {
-                    "prepare" if self.unsupported => json!({}),
-                    "prepare" => json!({"capability":{"version":1,"mode":"in_place"}}),
-                    "progress" => json!({}),
-                    "review" => {
-                        assert_eq!(message["state"]["selected_count"], 1);
-                        if let Some(change) = self.changed {
-                            change()
-                        }
-                        self.reviewed.set(true);
-                        json!({"confirmed":!self.decline})
+                    "prepare" if self.unsupported || (self.downgrade && self.reviewed.get()) => {
+                        json!({"capability":{"version":1,"mode":"in_place"}})
                     }
+                    "prepare" => {
+                        json!({"capability":{"version":2,"mode":"in_place","review":"dashboard"}})
+                    }
+                    "progress" => json!({}),
                     "checkpoint" => {
                         assert!(self.reviewed.get());
                         self.checkpoints
@@ -387,16 +385,29 @@ mod operation {
                 assert!(!message.to_string().contains("original_sha256"));
                 assert!(!message.to_string().contains("jpeg"));
             }
-            if op == "confirm"
+            assert_eq!(message["body"]["version"], 2);
+            if op != "start" {
+                assert_eq!(message["body"]["review_id"], "c".repeat(64));
+            }
+            if op == "status" {
+                if let Some(change) = self.changed {
+                    change()
+                }
+                self.reviewed.set(true);
+                if self.decline {
+                    return Ok(json!({"review":"cancelled"}));
+                }
+            }
+            if op == "claim"
                 && let Some(change) = self.on_confirm
             {
                 change();
             }
-            let complete = op == "finish";
+            let complete = op == "finish" || (op == "claim" && self.forge);
             Ok(match op {
-                "start" => json!({"run":"0".repeat(64)}),
+                "start" => json!({"review_id":"c".repeat(64),"run":"0".repeat(64)}),
                 "batch" => json!({"next":action["rows"].as_array().unwrap().len()}),
-                "seal" | "status" | "confirm" | "finish" => {
+                "seal" | "status" | "claim" | "finish" => {
                     let pending = if complete {
                         vec![]
                     } else if self.invalid {
@@ -404,9 +415,9 @@ mod operation {
                     } else {
                         vec![0]
                     };
-                    json!({"selected":1,"days":1,"pending":pending,"received":usize::from(complete),
+                    json!({"review":"approved","selected":1,"days":1,"pending":pending,"received":usize::from(complete),
                         "linked":0,"left_out":0,"suppressed":0,"complete":complete,
-                        "import_id":matches!(op,"confirm"|"finish").then_some("20260101_000000")})
+                        "import_id":matches!(op,"claim"|"finish").then_some("20260101_000000")})
                 }
                 "copy" => {
                     assert!(self.reviewed.get());
@@ -434,7 +445,7 @@ mod operation {
         );
         assert_eq!(
             *fixture.ops.borrow(),
-            ["start", "batch", "seal", "status", "confirm", "cancel"]
+            ["start", "batch", "seal", "status", "claim", "cancel"]
         );
         assert_eq!(*fixture.checkpoints.borrow(), [true, false]);
         let fixture = Fixture::default();
@@ -482,10 +493,14 @@ mod operation {
         assert_eq!(
             *fixture.ops.borrow(),
             [
-                "start", "batch", "seal", "status", "confirm", "copy", "finish"
+                "start", "batch", "seal", "status", "claim", "copy", "finish"
             ]
         );
         for fixture in [
+            Fixture {
+                downgrade: true,
+                ..Default::default()
+            },
             Fixture {
                 decline: true,
                 ..Default::default()
@@ -505,9 +520,15 @@ mod operation {
                     .ops
                     .borrow()
                     .iter()
-                    .any(|op| op == "copy" || op == "confirm")
+                    .any(|op| op == "copy" || op == "claim")
             );
         }
+        let forged = Fixture {
+            forge: true,
+            ..Default::default()
+        };
+        assert_eq!(run(&grants, &forged), Err(Error::InvalidReply));
+        assert!(!forged.ops.borrow().iter().any(|op| op == "copy"));
         let fixture = Fixture {
             mismatch: true,
             ..Default::default()
@@ -614,10 +635,11 @@ mod operation {
     }
 
     #[test]
-    fn checkpoint_has_only_the_opaque_run_and_fingerprint() {
+    fn checkpoint_has_only_opaque_tokens_and_fingerprint() {
         let dir = tempfile::tempdir().unwrap();
         let store = Checkpoint::new(dir.path());
-        let value = json!({"run":"a".repeat(64),"fingerprint":"b".repeat(64)});
+        let value =
+            json!({"review_id":"c".repeat(64),"run":"a".repeat(64),"fingerprint":"b".repeat(64)});
         assert!(store.load().unwrap().is_null());
         store.save(&value).unwrap();
         let mut corrupt = value.clone();
@@ -645,6 +667,7 @@ mod controls {
         signal: mpsc::Sender<()>,
         calls: Mutex<Vec<String>>,
         current: AtomicBool,
+        decision: Mutex<mpsc::Receiver<()>>,
     }
     impl Peer for Journal {
         fn changed(&self) {
@@ -654,20 +677,28 @@ mod controls {
             self.current.load(Ordering::Acquire)
         }
         fn capability(&self) -> Result<Value, Error> {
-            Ok(json!({"version":1,"mode":"in_place"}))
+            Ok(json!({"version":2,"mode":"in_place","review":"dashboard"}))
         }
         fn post(&self, body: &Value) -> Result<Value, Error> {
             let op = body["action"]["op"].as_str().unwrap();
             self.calls.lock().unwrap().push(op.to_string());
+            if op == "status" {
+                self.changed();
+                self.decision
+                    .lock()
+                    .unwrap()
+                    .recv_timeout(Duration::from_secs(5))
+                    .unwrap();
+            }
             Ok(match op {
-                "start" => json!({"run":"a".repeat(64)}),
+                "start" => json!({"review_id":"c".repeat(64),"run":"a".repeat(64)}),
                 "batch" => json!({"next":1}),
                 "cancel" => json!({"cancelled":true}),
                 "copy" => json!({"ordinal":0,"result":"received"}),
                 _ => {
                     let done = op == "finish";
                     let pending = if done { vec![] } else { vec![0] };
-                    json!({"selected":1,"days":1,"pending":pending,"import_id":matches!(op,"confirm"|"finish").then_some("20260101_120000"),"complete":done,"received":usize::from(done),"linked":0,"left_out":0,"suppressed":0})
+                    json!({"review":"approved","selected":1,"days":1,"pending":pending,"import_id":matches!(op,"claim"|"finish").then_some("20260101_120000"),"complete":done,"received":usize::from(done),"linked":0,"left_out":0,"suppressed":0})
                 }
             })
         }
@@ -691,12 +722,14 @@ mod controls {
     #[test]
     fn limit_on_prepare_or_add_blocks_start_and_preserves_prior_recovery() {
         let dir = tempfile::tempdir().unwrap();
-        let old = json!({"run":"a".repeat(64),"fingerprint":"b".repeat(64)});
+        let old =
+            json!({"review_id":"c".repeat(64),"run":"a".repeat(64),"fingerprint":"b".repeat(64)});
         let store = Checkpoint::new(dir.path());
         store.save(&old).unwrap();
         for add in [false, true] {
             let (signal, events) = mpsc::channel();
             let peer = Arc::new(Journal {
+                decision: Mutex::new(mpsc::channel().1),
                 signal,
                 calls: Mutex::new(vec![]),
                 current: AtomicBool::new(true),
@@ -731,7 +764,9 @@ mod controls {
         for cancel in [true, false] {
             let dir = tempfile::tempdir().unwrap();
             let (signal, events) = mpsc::channel();
+            let (approve, decision) = mpsc::channel();
             let journal = Arc::new(Journal {
+                decision: Mutex::new(decision),
                 signal,
                 calls: Mutex::new(vec![]),
                 current: AtomicBool::new(true),
@@ -757,7 +792,18 @@ mod controls {
             controller.add(vec![part(2)]).unwrap();
             assert!(journal.calls.lock().unwrap().is_empty());
             controller.action("start_scan", "").unwrap();
-            let offer = wait("selection_ready");
+            let offer = wait("ready_to_review");
+            assert!(offer.get("run_id").is_none());
+            assert_eq!(offer["review_id"], "c".repeat(64));
+            while !journal
+                .calls
+                .lock()
+                .unwrap()
+                .iter()
+                .any(|op| op == "status")
+            {
+                events.recv_timeout(Duration::from_secs(5)).unwrap();
+            }
             assert_eq!(
                 controller.action("confirm_import", "stale"),
                 Err(Error::Conflict)
@@ -765,15 +811,20 @@ mod controls {
             assert_eq!(controller.action("start_scan", ""), Err(Error::Conflict));
             if cancel {
                 controller.action("cancel_run", "").unwrap();
+                approve.send(()).unwrap();
                 wait("cancelled");
                 assert_eq!(
                     *journal.calls.lock().unwrap(),
-                    ["start", "batch", "seal", "cancel"]
+                    ["start", "batch", "seal", "status", "cancel"]
                 );
             } else {
-                controller
-                    .action("confirm_import", offer["run_id"].as_str().unwrap())
-                    .unwrap();
+                for action in ["confirm_import", "select_range"] {
+                    assert_eq!(
+                        controller.action(action, offer["review_id"].as_str().unwrap()),
+                        Err(Error::Conflict)
+                    );
+                }
+                approve.send(()).unwrap();
                 let done = wait("completed");
                 assert_eq!(done["received_count"], 1);
                 assert_eq!(done["matched_on_receipt"], 0);
@@ -781,7 +832,7 @@ mod controls {
                 assert_eq!(
                     *journal.calls.lock().unwrap(),
                     [
-                        "start", "batch", "seal", "status", "confirm", "copy", "finish"
+                        "start", "batch", "seal", "status", "claim", "copy", "finish"
                     ]
                 );
             }

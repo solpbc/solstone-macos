@@ -10,7 +10,7 @@ use transport::{Error, Transfer, progress, ready};
 
 pub trait Host {
     fn cancelled(&self) -> bool;
-    /// Only progress and review state can be forwarded to a view.
+    /// Only progress state can be forwarded to a view.
     fn request(&self, message: Value) -> Result<Value, Error>;
 }
 
@@ -79,6 +79,7 @@ pub(super) fn review<'a, L>(
     identity: [u8; 32],
     host: &'a dyn Host,
     resume: &Value,
+    archive: Option<bool>,
     verify: impl Fn() -> Result<(), Error>,
 ) -> Result<(Transfer<'a>, Vec<usize>), Error> {
     verify()?;
@@ -90,10 +91,10 @@ pub(super) fn review<'a, L>(
     hash.update(identity);
     hash.update(inventory.fingerprint());
     let fingerprint = format!("{:x}", hash.finalize());
-    let mut tx = Transfer::start(host, inventory, resume, &fingerprint)?;
+    let mut tx = Transfer::start(host, inventory, resume, &fingerprint, archive)?;
     tx.review(&inventory.counts)?;
     verify()?;
-    let selected = tx.confirm(&fingerprint)?;
+    let selected = tx.claim(&fingerprint)?;
     Ok((tx, selected))
 }
 
@@ -166,7 +167,8 @@ pub(super) fn run_with_budget(
             .map(|g| part(g.relative_name, BufReader::new(g.file)))
             .collect::<Result<_, _>>()?;
         let mut set = TgzSet::scan(parts, &cancel)?;
-        let (mut tx, pending) = review(set.inventory(), identity, host, &resume, verify)?;
+        let (mut tx, pending) =
+            review(set.inventory(), identity, host, &resume, Some(tgz), verify)?;
         let mut staged = BTreeMap::new();
         let result = set.stage(set.inventory().fingerprint(), &pending, &cancel, |i, p| {
             budget = budget
@@ -194,7 +196,8 @@ pub(super) fn run_with_budget(
             })
             .collect::<Result<_, _>>()?;
         let mut set = ZipSet::scan(parts, &cancel)?;
-        let (mut tx, pending) = review(set.inventory(), identity, host, &resume, verify)?;
+        let (mut tx, pending) =
+            review(set.inventory(), identity, host, &resume, Some(tgz), verify)?;
         let fingerprint = set.inventory().fingerprint();
         tx.deliver(pending, |i| {
             let preview = set.preview(fingerprint, i, &cancel)?;

@@ -382,7 +382,7 @@ pub fn run_directory(root: &DirectoryGrant, host: &dyn Host) -> Result<(), Error
             Err(Error::Changed)
         }
     };
-    let (mut tx, pending) = review(&inventory, identity, host, &resume, verify)?;
+    let (mut tx, pending) = review(&inventory, identity, host, &resume, None, verify)?;
     tx.deliver(pending, |i| {
         Ok(inventory.preview(
             inventory.fingerprint(),
