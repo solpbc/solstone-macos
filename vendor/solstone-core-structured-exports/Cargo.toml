@@ -1,4 +1,4 @@
-# From solpbc/solstone-journal 739fef0025c6f80e979ecfe56fb87f93d531c3aa
+# From solpbc/solstone-journal ddd04ae8861e7c212af70377b7e9613235f85fbd
 # Refresh with scripts/vendor-structured-exports.py in that checkout.
 [package]
 name = "solstone-core-structured-exports"

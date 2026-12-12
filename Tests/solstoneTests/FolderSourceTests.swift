@@ -414,11 +414,17 @@ struct FolderSourceTests {
             #expect(classify(large, transcripts: enabled) == (.other, .metadataOnly))
             #expect(classify("item\tcount\ncup\t1", transcripts: enabled) == (.documents, .content))
         }
+        #expect(classify("Speaker, \"Start Time\", \"End Time\", Sentence\nA,00:01,00:03,Hi",
+                         ext: "csv", transcripts: false) == (.other, .metadataOnly))
+        for suffix in [UInt8(0), 255] {
+            let data = Data(valid.utf8) + Data([suffix])
+            #expect(FolderSourceClassify.classifyFile(
+                extension: "tsv", sizeBytes: Int64(data.count), isScreenshot: false,
+                noteBytes: data, kinds: FolderKinds(documents: true, transcripts: false), supported: rules
+            ) == (.other, .metadataOnly))
+        }
         rules.transcriptExtensions.remove("tsv")
         #expect(classify(valid, documents: false) == (.documents, .metadataOnly))
-        for suffix in [UInt8(0), 255] {
-            #expect(FolderTranscriptLayout.detectedKind("tsv", data: Data(valid.utf8) + Data([suffix])) == nil)
-        }
         #expect(FolderTranscriptLayout.detectedKind("json", data: Data()) == nil)
     }
 
