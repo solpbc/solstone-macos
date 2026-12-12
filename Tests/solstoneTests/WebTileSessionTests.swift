@@ -175,6 +175,7 @@ private final class FakeEnvironment: WebTileOpenEnvironment {
     /// What a fresh status read finds, when it differs from what the tiles client held.
     var freshState: WebTilesState?
     var refreshes = 0
+    var refreshGate: (@MainActor () async -> Void)?
 
     var owner: String? = "pairing-made-up"
     var admitGate: (() -> Void)?
@@ -184,6 +185,7 @@ private final class FakeEnvironment: WebTileOpenEnvironment {
     func transport() -> (any WebTileTransport)? { fake }
     func refreshStatus() async {
         refreshes += 1
+        await refreshGate?()
         if let freshState { state = freshState }
     }
     func pairingIdentity() -> String? { owner }
@@ -240,15 +242,21 @@ func exerciseDelayedTile(_ admission: WebTileAdmission, shouldOpen: Bool, during
 
 /// Run the app's status poll while an older successful final read is held.
 /// The stores use different test frameworks, so return observations to each.
-enum TileStatusWindow: CaseIterable { case opening, renewal, active }
+enum TileStatusWindow: CaseIterable {
+    case opening, link, dashboard, refresh, renewal, active
+    var renewing: Bool { self == .renewal || self == .refresh }
+    var openingTile: Bool { !renewing && self != .active }
+    var entry: WebTileEntry { self == .dashboard ? .dashboard : self == .link ? .link : .card }
+}
 
 @MainActor
 func exerciseStatusPoll(_ window: TileStatusWindow, poll: (WebTileOpenFlow) async -> Void) async
-    -> (visible: Bool, presentations: Int, reads: Int, releases: Int) {
+    -> (visible: Bool, presentations: Int, reads: Int, releases: Int, result: WebTileOpenResult?, notices: [WebTileNotice]) {
     let environment = FakeEnvironment()
     let flow = flow(environment)
     let fake = environment.fake
-    if window != .opening {
+    var result: WebTileOpenResult?
+    if !window.openingTile {
         _ = await flow.open(tileId: tileA, title: "", entry: .card)
     }
     if window == .active {
@@ -259,19 +267,24 @@ func exerciseStatusPoll(_ window: TileStatusWindow, poll: (WebTileOpenFlow) asyn
         defer { resume.finish() }
         fake.dataReplies = [journalError(404, "session_not_found")]
         fake.opens = [opened("ts_late")]
-        fake.suspendStatus = { started.finish(); await resume.wait() }
-        let pending = Task {
-            if window == .renewal { _ = try? await flow.current?.relay(request) }
-            else { _ = await flow.open(tileId: tileA, title: "", entry: .card) }
+        let hold: @MainActor () async -> Void = { started.finish(); await resume.wait() }
+        if window == .refresh { environment.refreshGate = hold }
+        else { fake.suspendStatus = hold }
+        let pending = Task { @MainActor () -> WebTileOpenResult? in
+            if window.renewing {
+                _ = try? await flow.current?.relay(request)
+                return nil
+            }
+            return await flow.open(tileId: tileA, title: "", entry: window.entry)
         }
         await started.wait()
         await poll(flow)
         resume.finish()
-        await pending.value
+        result = await pending.value
         await fake.waitForCloses(window == .renewal ? 2 : 1)
     }
     return (flow.current != nil, environment.presented.count, fake.dataSessions.count,
-            fake.closed.filter { $0 == "ts_late" }.count)
+            fake.closed.filter { $0 == "ts_late" }.count, result, environment.notices)
 }
 
 @Suite("Web Tile: links, CIDs, record paths, relay")
@@ -820,6 +833,20 @@ struct WebTileOpenFlowTests {
         }
     }
 
+    @Test func dismissalOrLockSupersedesAPendingOfflineNotice() async {
+        for window in [TileStatusWindow.opening, .link, .dashboard, .renewal, .refresh] {
+            for lock in [true, false] {
+                let result = await exerciseStatusPoll(window) { flow in
+                    flow.statusUnavailable()
+                    if lock { flow.lockFired() } else { flow.close(.owner) }
+                }
+                #expect(result.notices.isEmpty)
+                #expect(!result.visible)
+                #expect(result.releases == (window == .refresh ? 0 : 1))
+            }
+        }
+    }
+
     @Test func accessLossWhileTheFinalStatusIsInFlightDiscardsEvenASuccess() async {
         for renew in [true, false] {
             let environment = FakeEnvironment()
@@ -1007,6 +1034,39 @@ struct WebTileSessionTests {
             #expect(environment.fake.closed.sorted() == (closeAll ? ["ts_one", "ts_two"] : []))
             #expect(environment.fake.dataSessions.count == (closeAll ? 2 : 3))
         }
+    }
+
+    @Test func aFailedPollDuringRenewalStopsEvenEarlierRecordReplies() async throws {
+        let environment = FakeEnvironment()
+        let (flow, session) = try await open(environment)
+        let fake = environment.fake
+        fake.opens = [opened("ts_two")]
+        fake.dataReplies = [journalError(404, "session_not_found"), WebTileHTTPReply(status: 200, body: json([
+            "tile_reply": ["id": "r1", "ok": true],
+            "host_action": ["kind": "open_record", "target_kind": "transcript", "dashboard_path": "/app/transcripts/1"],
+        ]))]
+        let reading = TestSignal()
+        let checking = TestSignal()
+        let resumeData = TestSignal()
+        let resumeStatus = TestSignal()
+        defer { resumeData.finish(); resumeStatus.finish() }
+        fake.suspendData = { reading.finish(); await resumeData.wait() }
+        let late = Task { (try? await session.relay(request)) != nil }
+        await reading.wait()
+        fake.suspendData = nil
+        fake.suspendStatus = { checking.finish(); await resumeStatus.wait() }
+        let renewal = Task { (try? await session.relay(request)) != nil }
+        await checking.wait()
+        flow.statusUnavailable()
+        resumeData.finish()
+        #expect(await late.value == false)
+        #expect(environment.records.isEmpty)
+        #expect(environment.notices.isEmpty)
+        resumeStatus.finish()
+        #expect(await renewal.value == false)
+        #expect(environment.notices == [.offline])
+        await fake.waitForCloses(2)
+        #expect(fake.closed.sorted() == ["ts_one", "ts_two"])
     }
 
     @Test func aRecordFromARetiredSessionCannotNavigate() async throws {

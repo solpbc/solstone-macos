@@ -416,10 +416,15 @@ struct TilePinsTests {
                 }
                 let refused: Bool
                 if case UploadError.serverError = error { refused = true } else { refused = false }
+                if window.openingTile, !refused {
+                    #expect(result.result == .unavailable(reason: "journal_offline"))
+                }
+                let notice = !refused && window != .dashboard && window != .active
+                #expect(result.notices == (notice ? [.offline] : []))
                 #expect(result.visible == (window == .active && !refused))
-                #expect(result.presentations == (window == .opening ? 0 : 1))
-                #expect(result.reads == (window == .renewal ? 1 : 0))
-                #expect(result.releases == (window == .active ? 0 : 1))
+                #expect(result.presentations == (window.openingTile ? 0 : 1))
+                #expect(result.reads == (window.renewing ? 1 : 0))
+                #expect(result.releases == (window == .active || window == .refresh ? 0 : 1))
                 #expect(rig.store.pins.map(\.tile_id) == [tileA])
                 #expect(rig.store.isOffline)
             }
