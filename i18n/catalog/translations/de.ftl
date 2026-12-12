@@ -3245,9 +3245,9 @@ macos.desktopimportpage.discovery.mixedcaveattakeout = gemischte ZIP-Datei · we
 
 macos.desktopimportpage.discovery.onetimeaccess = die solstone-App hat keinen Zugriff auf { $folder }. erlaube den Zugriff unter Systemeinstellungen › Datenschutz & Sicherheit › Dateien & Ordner oder wähle einen anderen Ordner.
 
-macos.desktopimportpage.discovery.onetimecloudbody = die solstone-App überspringt Cloud-, umgeleitete oder entfernte Ordner, damit die Prüfung keine Downloads auslöst. wähle stattdessen einen lokalen Ordner.
+macos.desktopimportpage.discovery.onetimecloudbody = versuch es mit einem anderen Ordner auf diesem Computer oder wähle die Exportdatei selbst aus.
 
-macos.desktopimportpage.discovery.onetimecloudheadline = { $folder } ist kein lokaler Ordner
+macos.desktopimportpage.discovery.onetimecloudheadline = die solstone-App kann { $folder } nicht prüfen
 
 macos.desktopimportpage.discovery.otherheader = einmalige Prüfung · { $folder }
 
@@ -3267,9 +3267,9 @@ macos.desktopimportpage.discovery.pausedaccessbody = frühere Vorschläge wurden
 
 macos.desktopimportpage.discovery.pausedaccessheadline = Prüfung pausiert · die solstone-App kann nicht auf { $folder } zugreifen
 
-macos.desktopimportpage.discovery.pausedcloudbody = die solstone-App konnte { $folder } nicht an seinem ursprünglichen lokalen Ort bestätigen und überspringt Cloud-, umgeleitete oder entfernte Ordner, damit die Prüfung keine Downloads auslöst. wähle stattdessen einen lokalen Ordner.
+macos.desktopimportpage.discovery.pausedcloudbody = versuch es mit einem anderen Ordner auf diesem Computer oder wähle die Exportdatei aus { $folder } selbst aus.
 
-macos.desktopimportpage.discovery.pausedcloudheadline = Prüfung pausiert · { $folder } wurde verschoben oder ist nicht lokal
+macos.desktopimportpage.discovery.pausedcloudheadline = Prüfung pausiert · die solstone-App kann { $folder } nicht prüfen
 
 macos.desktopimportpage.discovery.reasonblogger = ZIP-Liste passt zu einem Blogger-Export.
 

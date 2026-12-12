@@ -3223,9 +3223,9 @@ macos.desktopimportpage.discovery.mixedcaveattakeout = ရောနှော ZIP
 
 macos.desktopimportpage.discovery.onetimeaccess = solstone အက်ပ်တွင် { $folder } အသုံးပြုခွင့် မရှိပါ။ System Settings › Privacy & Security › Files & Folders တွင် ခွင့်ပြုပါ သို့မဟုတ် အခြားဖိုင်တွဲ ရွေးပါ။
 
-macos.desktopimportpage.discovery.onetimecloudbody = စစ်ဆေးမှုကြောင့် ဒေါင်းလုဒ်မစတင်စေရန် solstone အက်ပ်သည် ကလောက်ဒ်၊ လမ်းကြောင်းလွှဲ သို့မဟုတ် အဝေးထိန်း ဖိုင်တွဲများကို ကျော်သွားသည်။ ယင်းအစား စက်တွင်းဖိုင်တွဲတစ်ခု ရွေးပါ။
+macos.desktopimportpage.discovery.onetimecloudbody = ဤကွန်ပျူတာရှိ အခြားဖိုင်တွဲတစ်ခုကို စမ်းကြည့်ပါ သို့မဟုတ် ထုတ်ယူထားသောဖိုင်ကို ကိုယ်တိုင်ရွေးပါ။
 
-macos.desktopimportpage.discovery.onetimecloudheadline = { $folder } သည် စက်တွင်းဖိုင်တွဲ မဟုတ်ပါ
+macos.desktopimportpage.discovery.onetimecloudheadline = solstone အက်ပ်သည် { $folder } ကို မစစ်ဆေးနိုင်ပါ
 
 macos.desktopimportpage.discovery.otherheader = တစ်ကြိမ်စစ်ဆေးမှု · { $folder }
 
@@ -3245,9 +3245,9 @@ macos.desktopimportpage.discovery.pausedaccessbody = ယခင် အကြံ�
 
 macos.desktopimportpage.discovery.pausedaccessheadline = စစ်ဆေးမှု ခေတ္တရပ်ထားသည် · solstone အက်ပ်သည် { $folder } ကို မဝင်ရောက်နိုင်ပါ
 
-macos.desktopimportpage.discovery.pausedcloudbody = solstone အက်ပ်သည် { $folder } ကို ၎င်း၏ မူလစက်တွင်းနေရာတွင် အတည်မပြုနိုင်ခဲ့ဘဲ စစ်ဆေးမှုကြောင့် ဒေါင်းလုဒ်မစတင်စေရန် ကလောက်ဒ်၊ လမ်းကြောင်းလွှဲ သို့မဟုတ် အဝေးထိန်း ဖိုင်တွဲများကို ကျော်သွားသည်။ ယင်းအစား စက်တွင်းဖိုင်တွဲတစ်ခု ရွေးပါ။
+macos.desktopimportpage.discovery.pausedcloudbody = ဤကွန်ပျူတာရှိ အခြားဖိုင်တွဲတစ်ခုကို စမ်းကြည့်ပါ သို့မဟုတ် { $folder } မှ ထုတ်ယူထားသောဖိုင်ကို ကိုယ်တိုင်ရွေးပါ။
 
-macos.desktopimportpage.discovery.pausedcloudheadline = စစ်ဆေးမှု ခေတ္တရပ်ထားသည် · { $folder } ရွှေ့သွားသည် သို့မဟုတ် စက်တွင်းမဟုတ်ပါ
+macos.desktopimportpage.discovery.pausedcloudheadline = စစ်ဆေးမှု ခေတ္တရပ်ထားသည် · solstone အက်ပ်သည် { $folder } ကို မစစ်ဆေးနိုင်ပါ
 
 macos.desktopimportpage.discovery.reasonblogger = ZIP စာရင်းသည် Blogger ထုတ်ယူဖိုင်နှင့် ကိုက်ညီသည်။
 

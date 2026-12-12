@@ -106271,61 +106271,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "die solstone-App überspringt Cloud-, umgeleitete oder entfernte Ordner, damit die Prüfung keine Downloads auslöst. wähle stattdessen einen lokalen Ordner."
+            "value": "versuch es mit einem anderen Ordner auf diesem Computer oder wähle die Exportdatei selbst aus."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app skips cloud-backed, redirected, or remote folders so checking doesn't trigger downloads. choose a local folder instead."
+            "value": "try another folder on this computer, or choose the export file yourself."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "la app de solstone omite carpetas en la nube, redirigidas o remotas para que la revisión no active descargas. elige una carpeta local en su lugar."
+            "value": "prueba con otra carpeta de esta computadora o elige el archivo de exportación manualmente."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "l’app solstone ignore les dossiers cloud, redirigés ou distants pour que la vérification ne déclenche pas de téléchargements. choisis plutôt un dossier local."
+            "value": "essaie un autre dossier sur cet ordinateur ou sélectionne toi-même le fichier d’exportation."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "solstone ऐप क्लाउड-आधारित, रीडायरेक्ट या रिमोट फ़ोल्डर छोड़ देता है ताकि जाँच डाउनलोड न शुरू करे। इसके बजाय कोई लोकल फ़ोल्डर चुनें।"
+            "value": "इस कंप्यूटर पर कोई दूसरा फ़ोल्डर आज़माएँ या एक्सपोर्ट फ़ाइल ख़ुद चुनें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'app di solstone salta cartelle cloud, reindirizzate o remote così il controllo non avvia download. scegli invece una cartella locale."
+            "value": "prova un'altra cartella su questo computer o scegli manualmente il file di esportazione."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "စစ်ဆေးမှုကြောင့် ဒေါင်းလုဒ်မစတင်စေရန် solstone အက်ပ်သည် ကလောက်ဒ်၊ လမ်းကြောင်းလွှဲ သို့မဟုတ် အဝေးထိန်း ဖိုင်တွဲများကို ကျော်သွားသည်။ ယင်းအစား စက်တွင်းဖိုင်တွဲတစ်ခု ရွေးပါ။"
+            "value": "ဤကွန်ပျူတာရှိ အခြားဖိုင်တွဲတစ်ခုကို စမ်းကြည့်ပါ သို့မဟုတ် ထုတ်ယူထားသောဖိုင်ကို ကိုယ်တိုင်ရွေးပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "తనిఖీ డౌన్‌లోడ్‌లను ప్రారంభించకుండా solstone యాప్ క్లౌడ్-ఆధారిత, రీడైరెక్ట్ చేసిన లేదా రిమోట్ ఫోల్డర్‌లను దాటవేస్తుంది. బదులుగా లోకల్ ఫోల్డర్ ఎంచుకోండి."
+            "value": "ఈ కంప్యూటర్‌లోని మరో ఫోల్డర్‌ను ప్రయత్నించండి లేదా ఎగుమతి ఫైల్‌ను మీరే ఎంచుకోండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "แอป solstone ข้ามโฟลเดอร์คลาวด์ โฟลเดอร์ที่เปลี่ยนเส้นทาง หรือโฟลเดอร์ระยะไกลเพื่อไม่ให้การตรวจสอบกระตุ้นการดาวน์โหลด เลือกโฟลเดอร์ในเครื่องแทน"
+            "value": "ลองใช้โฟลเดอร์อื่นในคอมพิวเตอร์เครื่องนี้ หรือเลือกไฟล์ที่ส่งออกด้วยตัวเอง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "solstone 应用会跳过云端、重定向或远程文件夹，以免检查触发下载。请改为选择本地文件夹。"
+            "value": "请尝试这台电脑上的其他文件夹，或手动选择导出文件。"
           }
         }
       }
@@ -106335,61 +106335,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ ist kein lokaler Ordner"
+            "value": "die solstone-App kann ⁨%1$@⁩ nicht prüfen"
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ isn't a local folder"
+            "value": "the solstone app can't check %1$@"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ no es una carpeta local"
+            "value": "la app de solstone no puede revisar ⁨%1$@⁩"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ n’est pas un dossier local"
+            "value": "l’app solstone ne peut pas vérifier ⁨%1$@⁩"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ लोकल फ़ोल्डर नहीं है"
+            "value": "solstone ऐप ⁨%1$@⁩ की जाँच नहीं कर सकता"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ non è una cartella locale"
+            "value": "l'app di solstone non può controllare ⁨%1$@⁩"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ သည် စက်တွင်းဖိုင်တွဲ မဟုတ်ပါ"
+            "value": "solstone အက်ပ်သည် ⁨%1$@⁩ ကို မစစ်ဆေးနိုင်ပါ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ లోకల్ ఫోల్డర్ కాదు"
+            "value": "solstone యాప్ ⁨%1$@⁩ని తనిఖీ చేయలేదు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ ไม่ใช่โฟลเดอร์ในเครื่อง"
+            "value": "แอป solstone ตรวจสอบ ⁨%1$@⁩ ไม่ได้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ 不是本地文件夹"
+            "value": "solstone 应用无法检查 ⁨%1$@⁩"
           }
         }
       }
@@ -106975,61 +106975,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "die solstone-App konnte ⁨%1$@⁩ nicht an seinem ursprünglichen lokalen Ort bestätigen und überspringt Cloud-, umgeleitete oder entfernte Ordner, damit die Prüfung keine Downloads auslöst. wähle stattdessen einen lokalen Ordner."
+            "value": "versuch es mit einem anderen Ordner auf diesem Computer oder wähle die Exportdatei aus ⁨%1$@⁩ selbst aus."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app couldn't confirm %1$@ in its original local spot, and skips cloud-backed, redirected, or remote folders so checking doesn't trigger downloads. choose a local folder instead."
+            "value": "try another folder on this computer, or choose the export file from %1$@ yourself."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "la app de solstone no pudo confirmar ⁨%1$@⁩ en su ubicación local original y omite carpetas en la nube, redirigidas o remotas para que la revisión no active descargas. elige una carpeta local en su lugar."
+            "value": "prueba con otra carpeta de esta computadora o elige manualmente el archivo de exportación de ⁨%1$@⁩."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "l’app solstone n’a pas pu confirmer ⁨%1$@⁩ à son emplacement local d’origine et ignore les dossiers cloud, redirigés ou distants pour que la vérification ne déclenche pas de téléchargements. choisis plutôt un dossier local."
+            "value": "essaie un autre dossier sur cet ordinateur ou sélectionne toi-même le fichier d’exportation dans ⁨%1$@⁩."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "solstone ऐप ⁨%1$@⁩ की उसके मूल लोकल स्थान पर पुष्टि नहीं कर सका और क्लाउड-आधारित, रीडायरेक्ट या रिमोट फ़ोल्डर छोड़ देता है ताकि जाँच डाउनलोड न शुरू करे। इसके बजाय कोई लोकल फ़ोल्डर चुनें।"
+            "value": "इस कंप्यूटर पर कोई दूसरा फ़ोल्डर आज़माएँ या ⁨%1$@⁩ से एक्सपोर्ट फ़ाइल ख़ुद चुनें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'app di solstone non ha potuto confermare ⁨%1$@⁩ nella sua posizione locale originale e salta cartelle cloud, reindirizzate o remote così il controllo non avvia download. scegli invece una cartella locale."
+            "value": "prova un'altra cartella su questo computer o scegli manualmente il file di esportazione da ⁨%1$@⁩."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "solstone အက်ပ်သည် ⁨%1$@⁩ ကို ၎င်း၏ မူလစက်တွင်းနေရာတွင် အတည်မပြုနိုင်ခဲ့ဘဲ စစ်ဆေးမှုကြောင့် ဒေါင်းလုဒ်မစတင်စေရန် ကလောက်ဒ်၊ လမ်းကြောင်းလွှဲ သို့မဟုတ် အဝေးထိန်း ဖိုင်တွဲများကို ကျော်သွားသည်။ ယင်းအစား စက်တွင်းဖိုင်တွဲတစ်ခု ရွေးပါ။"
+            "value": "ဤကွန်ပျူတာရှိ အခြားဖိုင်တွဲတစ်ခုကို စမ်းကြည့်ပါ သို့မဟုတ် ⁨%1$@⁩ မှ ထုတ်ယူထားသောဖိုင်ကို ကိုယ်တိုင်ရွေးပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "solstone యాప్ ⁨%1$@⁩ని దాని అసలు లోకల్ స్థానంలో నిర్ధారించలేకపోయింది మరియు తనిఖీ డౌన్‌లోడ్‌లను ప్రారంభించకుండా క్లౌడ్-ఆధారిత, రీడైరెక్ట్ చేసిన లేదా రిమోట్ ఫోల్డర్‌లను దాటవేస్తుంది. బదులుగా లోకల్ ఫోల్డర్ ఎంచుకోండి."
+            "value": "ఈ కంప్యూటర్‌లోని మరో ఫోల్డర్‌ను ప్రయత్నించండి లేదా ⁨%1$@⁩ నుండి ఎగుమతి ఫైల్‌ను మీరే ఎంచుకోండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "แอป solstone ยืนยัน ⁨%1$@⁩ ในตำแหน่งในเครื่องเดิมไม่ได้ และข้ามโฟลเดอร์คลาวด์ โฟลเดอร์ที่เปลี่ยนเส้นทาง หรือโฟลเดอร์ระยะไกลเพื่อไม่ให้การตรวจสอบกระตุ้นการดาวน์โหลด เลือกโฟลเดอร์ในเครื่องแทน"
+            "value": "ลองใช้โฟลเดอร์อื่นในคอมพิวเตอร์เครื่องนี้ หรือเลือกไฟล์ที่ส่งออกจาก ⁨%1$@⁩ ด้วยตัวเอง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "solstone 应用无法在原本地位置确认 ⁨%1$@⁩，并会跳过云端、重定向或远程文件夹，以免检查触发下载。请改为选择本地文件夹。"
+            "value": "请尝试这台电脑上的其他文件夹，或手动选择 ⁨%1$@⁩ 中的导出文件。"
           }
         }
       }
@@ -107039,61 +107039,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prüfung pausiert · ⁨%1$@⁩ wurde verschoben oder ist nicht lokal"
+            "value": "Prüfung pausiert · die solstone-App kann ⁨%1$@⁩ nicht prüfen"
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "checking paused · %1$@ moved or isn't local"
+            "value": "checking paused · the solstone app can't check %1$@"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "revisión pausada · ⁨%1$@⁩ se movió o no es local"
+            "value": "revisión pausada · la app de solstone no puede revisar ⁨%1$@⁩"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "vérification en pause · ⁨%1$@⁩ a été déplacé ou n’est pas local"
+            "value": "vérification en pause · l’app solstone ne peut pas vérifier ⁨%1$@⁩"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "जाँच रुकी हुई · ⁨%1$@⁩ हट गया या लोकल नहीं है"
+            "value": "जाँच रुकी हुई · solstone ऐप ⁨%1$@⁩ की जाँच नहीं कर सकता"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "controllo in pausa · ⁨%1$@⁩ si è spostata o non è locale"
+            "value": "controllo in pausa · l'app di solstone non può controllare ⁨%1$@⁩"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "စစ်ဆေးမှု ခေတ္တရပ်ထားသည် · ⁨%1$@⁩ ရွှေ့သွားသည် သို့မဟုတ် စက်တွင်းမဟုတ်ပါ"
+            "value": "စစ်ဆေးမှု ခေတ္တရပ်ထားသည် · solstone အက်ပ်သည် ⁨%1$@⁩ ကို မစစ်ဆေးနိုင်ပါ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "తనిఖీ విరామంలో ఉంది · ⁨%1$@⁩ మారింది లేదా లోకల్ కాదు"
+            "value": "తనిఖీ విరామంలో ఉంది · solstone యాప్ ⁨%1$@⁩ని తనిఖీ చేయలేదు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "หยุดการตรวจสอบชั่วคราว · ⁨%1$@⁩ ย้ายที่หรือไม่อยู่ในเครื่อง"
+            "value": "หยุดการตรวจสอบชั่วคราว · แอป solstone ตรวจสอบ ⁨%1$@⁩ ไม่ได้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "检查已暂停 · ⁨%1$@⁩ 已移动或不是本地文件夹"
+            "value": "检查已暂停 · solstone 应用无法检查 ⁨%1$@⁩"
           }
         }
       }

@@ -1,6 +1,6 @@
 {
-  "description": "Body when one-time check targets a cloud or remote folder.",
-  "context": "Body when one-time check targets a cloud or remote folder.",
+  "description": "Recovery guidance for an unsupported one-time check location. A local drive can also be unsupported.",
+  "context": "Recovery guidance for an unsupported one-time check location. A local drive can also be unsupported.",
   "surfaces": [
     "native-app"
   ],
@@ -10,7 +10,7 @@
   "arguments": [],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "1710c020a9af7fdef7cf001525e28d8265e8e83a4b39fb1f00e6f8d69c936342",
+  "source_revision": "2ca1bd4b5d5b626998e73191a07fa0ac6f79e20e86221e4ffad084401bdfd143",
   "risk": "routine",
   "auto_merge": true
 }

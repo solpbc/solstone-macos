@@ -3153,9 +3153,9 @@ macos.desktopimportpage.discovery.mixedcaveattakeout = ZIP แบบผสม ·
 
 macos.desktopimportpage.discovery.onetimeaccess = แอป solstone ไม่มีสิทธิ์เข้าถึง { $folder } อนุญาตการเข้าถึงในการตั้งค่าระบบ › ความเป็นส่วนตัวและความปลอดภัย › ไฟล์และโฟลเดอร์ หรือเลือกโฟลเดอร์อื่น
 
-macos.desktopimportpage.discovery.onetimecloudbody = แอป solstone ข้ามโฟลเดอร์คลาวด์ โฟลเดอร์ที่เปลี่ยนเส้นทาง หรือโฟลเดอร์ระยะไกลเพื่อไม่ให้การตรวจสอบกระตุ้นการดาวน์โหลด เลือกโฟลเดอร์ในเครื่องแทน
+macos.desktopimportpage.discovery.onetimecloudbody = ลองใช้โฟลเดอร์อื่นในคอมพิวเตอร์เครื่องนี้ หรือเลือกไฟล์ที่ส่งออกด้วยตัวเอง
 
-macos.desktopimportpage.discovery.onetimecloudheadline = { $folder } ไม่ใช่โฟลเดอร์ในเครื่อง
+macos.desktopimportpage.discovery.onetimecloudheadline = แอป solstone ตรวจสอบ { $folder } ไม่ได้
 
 macos.desktopimportpage.discovery.otherheader = การตรวจสอบครั้งเดียว · { $folder }
 
@@ -3175,9 +3175,9 @@ macos.desktopimportpage.discovery.pausedaccessbody = ซ่อนคำแนะ
 
 macos.desktopimportpage.discovery.pausedaccessheadline = หยุดการตรวจสอบชั่วคราว · แอป solstone เข้าถึง { $folder } ไม่ได้
 
-macos.desktopimportpage.discovery.pausedcloudbody = แอป solstone ยืนยัน { $folder } ในตำแหน่งในเครื่องเดิมไม่ได้ และข้ามโฟลเดอร์คลาวด์ โฟลเดอร์ที่เปลี่ยนเส้นทาง หรือโฟลเดอร์ระยะไกลเพื่อไม่ให้การตรวจสอบกระตุ้นการดาวน์โหลด เลือกโฟลเดอร์ในเครื่องแทน
+macos.desktopimportpage.discovery.pausedcloudbody = ลองใช้โฟลเดอร์อื่นในคอมพิวเตอร์เครื่องนี้ หรือเลือกไฟล์ที่ส่งออกจาก { $folder } ด้วยตัวเอง
 
-macos.desktopimportpage.discovery.pausedcloudheadline = หยุดการตรวจสอบชั่วคราว · { $folder } ย้ายที่หรือไม่อยู่ในเครื่อง
+macos.desktopimportpage.discovery.pausedcloudheadline = หยุดการตรวจสอบชั่วคราว · แอป solstone ตรวจสอบ { $folder } ไม่ได้
 
 macos.desktopimportpage.discovery.reasonblogger = รายชื่อใน ZIP ตรงกับไฟล์ส่งออก Blogger
 

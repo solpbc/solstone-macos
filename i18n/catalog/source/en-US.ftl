@@ -3225,9 +3225,9 @@ macos.desktopimportpage.discovery.mixedcaveattakeout = mixed ZIP · choosing thi
 
 macos.desktopimportpage.discovery.onetimeaccess = the solstone app doesn't have access to { $folder }. allow access in System Settings › Privacy & Security › Files & Folders, or choose another folder.
 
-macos.desktopimportpage.discovery.onetimecloudbody = the solstone app skips cloud-backed, redirected, or remote folders so checking doesn't trigger downloads. choose a local folder instead.
+macos.desktopimportpage.discovery.onetimecloudbody = try another folder on this computer, or choose the export file yourself.
 
-macos.desktopimportpage.discovery.onetimecloudheadline = { $folder } isn't a local folder
+macos.desktopimportpage.discovery.onetimecloudheadline = the solstone app can't check { $folder }
 
 macos.desktopimportpage.discovery.otherheader = one-time check · { $folder }
 
@@ -3247,9 +3247,9 @@ macos.desktopimportpage.discovery.pausedaccessbody = previous suggestions were h
 
 macos.desktopimportpage.discovery.pausedaccessheadline = checking paused · the solstone app can't access { $folder }
 
-macos.desktopimportpage.discovery.pausedcloudbody = the solstone app couldn't confirm { $folder } in its original local spot, and skips cloud-backed, redirected, or remote folders so checking doesn't trigger downloads. choose a local folder instead.
+macos.desktopimportpage.discovery.pausedcloudbody = try another folder on this computer, or choose the export file from { $folder } yourself.
 
-macos.desktopimportpage.discovery.pausedcloudheadline = checking paused · { $folder } moved or isn't local
+macos.desktopimportpage.discovery.pausedcloudheadline = checking paused · the solstone app can't check { $folder }
 
 macos.desktopimportpage.discovery.reasonblogger = ZIP list matches a Blogger export.
 

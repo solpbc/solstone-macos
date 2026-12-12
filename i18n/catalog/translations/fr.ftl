@@ -3309,9 +3309,9 @@ macos.desktopimportpage.discovery.mixedcaveattakeout = ZIP mixte · choisir cet 
 
 macos.desktopimportpage.discovery.onetimeaccess = l’app solstone n’a pas accès à { $folder }. autorise l’accès dans Réglages Système › Confidentialité et sécurité › Fichiers et dossiers, ou choisis un autre dossier.
 
-macos.desktopimportpage.discovery.onetimecloudbody = l’app solstone ignore les dossiers cloud, redirigés ou distants pour que la vérification ne déclenche pas de téléchargements. choisis plutôt un dossier local.
+macos.desktopimportpage.discovery.onetimecloudbody = essaie un autre dossier sur cet ordinateur ou sélectionne toi-même le fichier d’exportation.
 
-macos.desktopimportpage.discovery.onetimecloudheadline = { $folder } n’est pas un dossier local
+macos.desktopimportpage.discovery.onetimecloudheadline = l’app solstone ne peut pas vérifier { $folder }
 
 macos.desktopimportpage.discovery.otherheader = vérification ponctuelle · { $folder }
 
@@ -3331,9 +3331,9 @@ macos.desktopimportpage.discovery.pausedaccessbody = les suggestions précédent
 
 macos.desktopimportpage.discovery.pausedaccessheadline = vérification en pause · l’app solstone ne peut pas accéder à { $folder }
 
-macos.desktopimportpage.discovery.pausedcloudbody = l’app solstone n’a pas pu confirmer { $folder } à son emplacement local d’origine et ignore les dossiers cloud, redirigés ou distants pour que la vérification ne déclenche pas de téléchargements. choisis plutôt un dossier local.
+macos.desktopimportpage.discovery.pausedcloudbody = essaie un autre dossier sur cet ordinateur ou sélectionne toi-même le fichier d’exportation dans { $folder }.
 
-macos.desktopimportpage.discovery.pausedcloudheadline = vérification en pause · { $folder } a été déplacé ou n’est pas local
+macos.desktopimportpage.discovery.pausedcloudheadline = vérification en pause · l’app solstone ne peut pas vérifier { $folder }
 
 macos.desktopimportpage.discovery.reasonblogger = la liste du ZIP correspond à un export Blogger.
 

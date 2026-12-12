@@ -1189,9 +1189,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65616363657373</key>
 	<string>l'app di solstone non ha accesso a ⁨%1$@⁩. consenti l'accesso in Impostazioni di Sistema › Privacy e sicurezza › File e cartelle, o scegli un'altra cartella.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65636c6f7564626f6479</key>
-	<string>l'app di solstone salta cartelle cloud, reindirizzate o remote così il controllo non avvia download. scegli invece una cartella locale.</string>
+	<string>prova un'altra cartella su questo computer o scegli manualmente il file di esportazione.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65636c6f7564686561646c696e65</key>
-	<string>⁨%1$@⁩ non è una cartella locale</string>
+	<string>l'app di solstone non può controllare ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f74686572686561646572</key>
 	<string>controllo singolo · ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f746865727375626e6f7465</key>
@@ -1211,9 +1211,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564616363657373686561646c696e65</key>
 	<string>controllo in pausa · l'app di solstone non può accedere a ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564636c6f7564626f6479</key>
-	<string>l'app di solstone non ha potuto confermare ⁨%1$@⁩ nella sua posizione locale originale e salta cartelle cloud, reindirizzate o remote così il controllo non avvia download. scegli invece una cartella locale.</string>
+	<string>prova un'altra cartella su questo computer o scegli manualmente il file di esportazione da ⁨%1$@⁩.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564636c6f7564686561646c696e65</key>
-	<string>controllo in pausa · ⁨%1$@⁩ si è spostata o non è locale</string>
+	<string>controllo in pausa · l'app di solstone non può controllare ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e626c6f67676572</key>
 	<string>l'elenco ZIP corrisponde a un'esportazione Blogger.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e63686174</key>

@@ -3153,9 +3153,9 @@ macos.desktopimportpage.discovery.mixedcaveattakeout = 混合 ZIP · 选择此�
 
 macos.desktopimportpage.discovery.onetimeaccess = solstone 应用没有访问 { $folder } 的权限。请在系统设置 › 隐私与安全性 › 文件和文件夹中允许访问，或选择其他文件夹。
 
-macos.desktopimportpage.discovery.onetimecloudbody = solstone 应用会跳过云端、重定向或远程文件夹，以免检查触发下载。请改为选择本地文件夹。
+macos.desktopimportpage.discovery.onetimecloudbody = 请尝试这台电脑上的其他文件夹，或手动选择导出文件。
 
-macos.desktopimportpage.discovery.onetimecloudheadline = { $folder } 不是本地文件夹
+macos.desktopimportpage.discovery.onetimecloudheadline = solstone 应用无法检查 { $folder }
 
 macos.desktopimportpage.discovery.otherheader = 单次检查 · { $folder }
 
@@ -3175,9 +3175,9 @@ macos.desktopimportpage.discovery.pausedaccessbody = 之前的建议已隐藏。
 
 macos.desktopimportpage.discovery.pausedaccessheadline = 检查已暂停 · solstone 应用无法访问 { $folder }
 
-macos.desktopimportpage.discovery.pausedcloudbody = solstone 应用无法在原本地位置确认 { $folder }，并会跳过云端、重定向或远程文件夹，以免检查触发下载。请改为选择本地文件夹。
+macos.desktopimportpage.discovery.pausedcloudbody = 请尝试这台电脑上的其他文件夹，或手动选择 { $folder } 中的导出文件。
 
-macos.desktopimportpage.discovery.pausedcloudheadline = 检查已暂停 · { $folder } 已移动或不是本地文件夹
+macos.desktopimportpage.discovery.pausedcloudheadline = 检查已暂停 · solstone 应用无法检查 { $folder }
 
 macos.desktopimportpage.discovery.reasonblogger = ZIP 列表匹配 Blogger 导出。
 

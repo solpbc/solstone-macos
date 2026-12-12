@@ -3311,9 +3311,9 @@ macos.desktopimportpage.discovery.mixedcaveattakeout = ZIP misto · scegliendo q
 
 macos.desktopimportpage.discovery.onetimeaccess = l'app di solstone non ha accesso a { $folder }. consenti l'accesso in Impostazioni di Sistema › Privacy e sicurezza › File e cartelle, o scegli un'altra cartella.
 
-macos.desktopimportpage.discovery.onetimecloudbody = l'app di solstone salta cartelle cloud, reindirizzate o remote così il controllo non avvia download. scegli invece una cartella locale.
+macos.desktopimportpage.discovery.onetimecloudbody = prova un'altra cartella su questo computer o scegli manualmente il file di esportazione.
 
-macos.desktopimportpage.discovery.onetimecloudheadline = { $folder } non è una cartella locale
+macos.desktopimportpage.discovery.onetimecloudheadline = l'app di solstone non può controllare { $folder }
 
 macos.desktopimportpage.discovery.otherheader = controllo singolo · { $folder }
 
@@ -3333,9 +3333,9 @@ macos.desktopimportpage.discovery.pausedaccessbody = i suggerimenti precedenti s
 
 macos.desktopimportpage.discovery.pausedaccessheadline = controllo in pausa · l'app di solstone non può accedere a { $folder }
 
-macos.desktopimportpage.discovery.pausedcloudbody = l'app di solstone non ha potuto confermare { $folder } nella sua posizione locale originale e salta cartelle cloud, reindirizzate o remote così il controllo non avvia download. scegli invece una cartella locale.
+macos.desktopimportpage.discovery.pausedcloudbody = prova un'altra cartella su questo computer o scegli manualmente il file di esportazione da { $folder }.
 
-macos.desktopimportpage.discovery.pausedcloudheadline = controllo in pausa · { $folder } si è spostata o non è locale
+macos.desktopimportpage.discovery.pausedcloudheadline = controllo in pausa · l'app di solstone non può controllare { $folder }
 
 macos.desktopimportpage.discovery.reasonblogger = l'elenco ZIP corrisponde a un'esportazione Blogger.
 

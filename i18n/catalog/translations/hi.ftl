@@ -3228,9 +3228,9 @@ macos.desktopimportpage.discovery.mixedcaveattakeout = मिश्रित ZIP
 
 macos.desktopimportpage.discovery.onetimeaccess = solstone ऐप के पास { $folder } का एक्सेस नहीं है। सिस्टम सेटिंग्ज़ › गोपनीयता और सुरक्षा › फ़ाइलें और फ़ोल्डर में अनुमति दें, या दूसरा फ़ोल्डर चुनें।
 
-macos.desktopimportpage.discovery.onetimecloudbody = solstone ऐप क्लाउड-आधारित, रीडायरेक्ट या रिमोट फ़ोल्डर छोड़ देता है ताकि जाँच डाउनलोड न शुरू करे। इसके बजाय कोई लोकल फ़ोल्डर चुनें।
+macos.desktopimportpage.discovery.onetimecloudbody = इस कंप्यूटर पर कोई दूसरा फ़ोल्डर आज़माएँ या एक्सपोर्ट फ़ाइल ख़ुद चुनें।
 
-macos.desktopimportpage.discovery.onetimecloudheadline = { $folder } लोकल फ़ोल्डर नहीं है
+macos.desktopimportpage.discovery.onetimecloudheadline = solstone ऐप { $folder } की जाँच नहीं कर सकता
 
 macos.desktopimportpage.discovery.otherheader = एक बार की जाँच · { $folder }
 
@@ -3250,9 +3250,9 @@ macos.desktopimportpage.discovery.pausedaccessbody = पिछले सुझ�
 
 macos.desktopimportpage.discovery.pausedaccessheadline = जाँच रुकी हुई · solstone ऐप { $folder } तक नहीं पहुँच सकता
 
-macos.desktopimportpage.discovery.pausedcloudbody = solstone ऐप { $folder } की उसके मूल लोकल स्थान पर पुष्टि नहीं कर सका और क्लाउड-आधारित, रीडायरेक्ट या रिमोट फ़ोल्डर छोड़ देता है ताकि जाँच डाउनलोड न शुरू करे। इसके बजाय कोई लोकल फ़ोल्डर चुनें।
+macos.desktopimportpage.discovery.pausedcloudbody = इस कंप्यूटर पर कोई दूसरा फ़ोल्डर आज़माएँ या { $folder } से एक्सपोर्ट फ़ाइल ख़ुद चुनें।
 
-macos.desktopimportpage.discovery.pausedcloudheadline = जाँच रुकी हुई · { $folder } हट गया या लोकल नहीं है
+macos.desktopimportpage.discovery.pausedcloudheadline = जाँच रुकी हुई · solstone ऐप { $folder } की जाँच नहीं कर सकता
 
 macos.desktopimportpage.discovery.reasonblogger = ZIP सूची Blogger एक्सपोर्ट से मेल खाती है।
 

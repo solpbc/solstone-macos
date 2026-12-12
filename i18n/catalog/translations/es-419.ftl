@@ -3301,9 +3301,9 @@ macos.desktopimportpage.discovery.mixedcaveattakeout = ZIP mixto · elegir esto 
 
 macos.desktopimportpage.discovery.onetimeaccess = la app de solstone no tiene acceso a { $folder }. permite el acceso en Configuración del Sistema › Privacidad y seguridad › Archivos y carpetas, o elige otra carpeta.
 
-macos.desktopimportpage.discovery.onetimecloudbody = la app de solstone omite carpetas en la nube, redirigidas o remotas para que la revisión no active descargas. elige una carpeta local en su lugar.
+macos.desktopimportpage.discovery.onetimecloudbody = prueba con otra carpeta de esta computadora o elige el archivo de exportación manualmente.
 
-macos.desktopimportpage.discovery.onetimecloudheadline = { $folder } no es una carpeta local
+macos.desktopimportpage.discovery.onetimecloudheadline = la app de solstone no puede revisar { $folder }
 
 macos.desktopimportpage.discovery.otherheader = revisión única · { $folder }
 
@@ -3323,9 +3323,9 @@ macos.desktopimportpage.discovery.pausedaccessbody = se ocultaron las sugerencia
 
 macos.desktopimportpage.discovery.pausedaccessheadline = revisión pausada · la app de solstone no puede acceder a { $folder }
 
-macos.desktopimportpage.discovery.pausedcloudbody = la app de solstone no pudo confirmar { $folder } en su ubicación local original y omite carpetas en la nube, redirigidas o remotas para que la revisión no active descargas. elige una carpeta local en su lugar.
+macos.desktopimportpage.discovery.pausedcloudbody = prueba con otra carpeta de esta computadora o elige manualmente el archivo de exportación de { $folder }.
 
-macos.desktopimportpage.discovery.pausedcloudheadline = revisión pausada · { $folder } se movió o no es local
+macos.desktopimportpage.discovery.pausedcloudheadline = revisión pausada · la app de solstone no puede revisar { $folder }
 
 macos.desktopimportpage.discovery.reasonblogger = la lista del ZIP coincide con una exportación de Blogger.
 
