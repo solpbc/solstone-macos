@@ -1,4 +1,4 @@
-bebecde768bfd49075143bbb66ac6e84100be3a1089d57834c4c844c978433c1  vendor/solstone-core-structured-exports/Cargo.toml
+5fa791709028ccbb75a1b5a99e68597079680a70cdf3fe0617f2dccc16c1c9e3  vendor/solstone-core-structured-exports/Cargo.toml
 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0  vendor/solstone-core-structured-exports/LICENSE
-875f081e1c3a7fd8fe8612a76c053fe29dec603c891d5b66f1657be192039faa  vendor/solstone-core-structured-exports/src/lib.rs
-fe5ba084e603828e0392754a5ccf1807d0a222c8bae0b7f1b168b3fa6579fff2  vendor/solstone-core-structured-exports/src/tests.rs
+2d9b53e7191838ca777d328bfa53090e6db98f74d315839d1e19e536a07465d2  vendor/solstone-core-structured-exports/src/lib.rs
+448b8d28713e5d68780c3683271556e8a30187c300041ffc09fd7076921003ec  vendor/solstone-core-structured-exports/src/tests.rs
