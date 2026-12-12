@@ -143,6 +143,21 @@ final class DashboardDeviceLock {
         lock()
     }
 
+    /// An unlock obtained for a tile belongs to that open until it is presented.
+    func verifyTile() async -> WebTileAdmission {
+        guard enabled, supported, !checking else { return .refused }
+        let ticket = generation
+        let context = LAContext()
+        context.touchIDAuthenticationAllowableReuseDuration = 0
+        defer { context.invalidate() }
+        guard await verify(context, MacStrings.macos_dashboardlock_unlock()) else { return .refused }
+        return .confirm { [weak self] in
+            guard let self, self.generation == ticket, self.enabled, self.supported, !self.checking else { return false }
+            if !self.admitted { self.finish(.unlock) }
+            return self.admitted
+        }
+    }
+
     func perform(_ action: Action) async {
         guard !checking else { return }
         switch action {
@@ -166,10 +181,14 @@ final class DashboardDeviceLock {
         let ok = await verify(context, reason)
         context.invalidate()
         guard generation == ticket else { return }
-        let wasCovered = covered
         checking = false
         attempt = nil
         guard ok else { refresh(); failed = true; return }
+        finish(action)
+    }
+
+    private func finish(_ action: Action) {
+        let wasCovered = covered
         let admitFromJournal = action == .enable && settingsOpenedFromJournal
         settingsOpenedFromJournal = false
         if action != .unlock {
@@ -242,6 +261,15 @@ final class DashboardDeviceLock {
         settingsOpenedFromJournal = false
         clearAdmission()
         notifyScreenLock?()
+    }
+
+    /// The tile was the last window using this admission. Its dismissal may itself
+    /// have come from closeTiles, so do not ask the tile to close a second time.
+    func tileDismissed() {
+        guard !journalWindowOpen, admitted else { return }
+        active = false
+        clearAdmission(closingTiles: false)
+        publish?()
     }
 
     func journalWindowClosed() {

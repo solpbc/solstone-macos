@@ -281,6 +281,7 @@ final class TilePins {
         var items: [TilePinItem]
     }
 
+    @ObservationIgnored var tileAccessLost: (() -> Void)?
     private(set) var availability: TilesAvailability = .unknown
     /// Passed through from status for the tile view; `home` doesn't change with it.
     private(set) var dashboardLockRevision: String?
@@ -479,6 +480,7 @@ final class TilePins {
             guard target == route else { return .failed }
             if case UploadError.serverError(let refusal) = error, refusal.statusCode == 403 {
                 availability = .unavailable
+                tileAccessLost?()
                 return .unavailable
             }
             refresh()
@@ -565,9 +567,11 @@ final class TilePins {
             // The journal has no tiles routes: tiles are off.
             clearStore()
             availability = .off
+            tileAccessLost?()
         case 403:
             // Not now, for this device. The pairing is left alone.
             availability = .unavailable
+            tileAccessLost?()
         case 503:
             // `registry_corrupt`: the journal couldn't read its registry. Keep the list.
             availability = .unreadable

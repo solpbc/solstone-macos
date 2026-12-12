@@ -62,6 +62,18 @@ private func settle() async {
 
 @MainActor
 private final class FakeTransport: WebTileTransport {
+    var status: () -> WebTilesState = { .offline }
+    var suspendStatus: (@MainActor () async -> Void)?
+    var didClose: ((String) -> Void)?
+    var didRead: (() -> Void)?
+    func freshState() async -> WebTilesState {
+        let result = status()
+        await suspendStatus?()
+        return result
+    }
+    var suspendBlob: (@MainActor () async -> Void)?
+    var suspendData: (@MainActor () async -> Void)?
+    var suspendedOpen: (@MainActor (WebTileHTTPReply) async -> WebTileHTTPReply)?
     var descriptors: [WebTileHTTPReply] = [descriptor()]
     var packageCalls = 0
     var packageGate: (() -> Void)?
@@ -86,6 +98,7 @@ private final class FakeTransport: WebTileTransport {
 
     func blob(cid: String) async throws -> Data {
         blobCalls += 1
+        await suspendBlob?()
         guard let bytes = blobs[cid] else { throw URLError(.fileDoesNotExist) }
         return bytes
     }
@@ -94,17 +107,22 @@ private final class FakeTransport: WebTileTransport {
         openCalls += 1
         let reply = opens.count > 1 ? opens.removeFirst() : opens[0]
         openGate?()
+        if let suspendedOpen { return await suspendedOpen(reply) }
         return reply
     }
 
     func data(sessionId: String, body: Data) async throws -> WebTileHTTPReply {
         dataSessions.append(sessionId)
+        didRead?()
+        await suspendData?()
         guard !dataReplies.isEmpty, let reply = dataReplies.removeFirst() else { throw URLError(.networkConnectionLost) }
         return reply
     }
 
     func closeSession(sessionId: String) async {
+        #expect(!Task.isCancelled)
         closed.append(sessionId)
+        didClose?(sessionId)
     }
 }
 
@@ -123,14 +141,20 @@ private final class FakeEnvironment: WebTileOpenEnvironment {
     var freshState: WebTilesState?
     var refreshes = 0
 
+    var owner: String? = "pairing-made-up"
+    var admitGate: (() -> Void)?
+    init() {
+        fake.status = { [weak self] in self?.freshState ?? self?.state ?? .offline }
+    }
     func transport() -> (any WebTileTransport)? { fake }
     func refreshStatus() async {
         refreshes += 1
         if let freshState { state = freshState }
     }
-    func pairingIdentity() -> String? { "pairing-made-up" }
+    func pairingIdentity() -> String? { owner }
     func tilesState(entry: WebTileEntry) async -> WebTilesState { state }
     func admit(entry: WebTileEntry, journalLockOn: Bool) async -> WebTileAdmission {
+        admitGate?()
         admits.append((entry, journalLockOn))
         return admission
     }
@@ -303,6 +327,68 @@ struct WebTileCoreTests {
 @Suite("Web Tile: the open flow")
 @MainActor
 struct WebTileOpenFlowTests {
+    @Test func anInterruptedPackageDoesNotPopulateTheCache() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let cache = WebTileBlobCache(directory: directory)
+        let transport = FakeTransport()
+        let second = Data("made up".utf8)
+        transport.descriptors = [descriptor(extra: ["resources": [
+            ["path": "/", "cid": cid(html, WebTileCID.raw), "size": html.count, "content_type": "text/html"],
+            ["path": "/two", "cid": cid(second, WebTileCID.raw), "size": second.count, "content_type": "text/plain"],
+        ]])]
+        await #expect(throws: WebTileFailure.self) {
+            _ = try await WebTilePackageLoader.load(tileId: tileA, transport: transport, cache: cache)
+        }
+        #expect(transport.blobCalls == 2)
+        #expect(cache.read(WebTileCID.blobCID(of: html)) == nil)
+        transport.blobs[cid(second, WebTileCID.raw)] = second
+        _ = try await WebTilePackageLoader.load(tileId: tileA, transport: transport, cache: cache)
+        #expect(cache.read(WebTileCID.blobCID(of: html)) == html)
+    }
+
+    @Test func aForgottenLoadCannotRepopulateOrEvictANewPairing() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let a = WebTileBlobCache(directory: directory)
+        let b = WebTileBlobCache(directory: directory)
+        let old = FakeTransport(), new = FakeTransport()
+        let other = Data("<title>new</title>".utf8)
+        new.descriptors = [descriptor(tileB, extra: ["resources": [
+            ["path": "/", "cid": cid(other, WebTileCID.raw), "size": other.count, "content_type": "text/html"],
+        ]])]
+        new.blobs = [cid(other, WebTileCID.raw): other]
+        let (started, signal) = AsyncStream<Void>.makeStream()
+        var resume: CheckedContinuation<Void, Never>?
+        old.suspendBlob = { await withCheckedContinuation { resume = $0; signal.finish() } }
+        let late = Task { try await WebTilePackageLoader.load(tileId: tileA, transport: old, cache: a) }
+        for await _ in started {}
+        b.forgetJournal()
+        _ = try await WebTilePackageLoader.load(tileId: tileB, transport: new, cache: b)
+        resume?.resume()
+        _ = try await late.value
+        #expect(a.read(WebTileCID.blobCID(of: html)) == nil)
+        #expect(b.read(WebTileCID.blobCID(of: other)) == other)
+        _ = try await WebTilePackageLoader.load(tileId: tileB, transport: new, cache: b)
+        #expect(new.blobCalls == 1)
+    }
+
+    @Test func cancellationAtLastBlobCannotSkipEviction() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let cache = WebTileBlobCache(directory: directory, budget: html.count)
+        let id = WebTileCID.blobCID(of: manifestOne)
+        cache.write(manifestOne, cid: id)
+        try FileManager.default.setAttributes([.modificationDate: Date(timeIntervalSince1970: 1)], ofItemAtPath: directory.appendingPathComponent(WebTileCID.encode(id)).path)
+        let transport = FakeTransport()
+        transport.suspendBlob = { withUnsafeCurrentTask { $0?.cancel() } }
+        _ = try await Task { try await WebTilePackageLoader.load(tileId: tileA, transport: transport, cache: cache) }.value
+        #expect(cache.read(id) == nil)
+        #expect(cache.read(WebTileCID.blobCID(of: html)) == html)
+        _ = try await WebTilePackageLoader.load(tileId: tileA, transport: transport, cache: cache)
+        #expect(transport.blobCalls == 1)
+    }
+
     @Test func aTileOpensBehindTheJournalLockState() async {
         let environment = FakeEnvironment()
         let flow = flow(environment)
@@ -313,7 +399,9 @@ struct WebTileOpenFlowTests {
 
         environment.state = .on(lockRevision: nil)
         _ = await flow.open(tileId: tileA, title: "Probe", entry: .card)
-        #expect(environment.admits.last?.lockOn == true, "a null or absent lock revision reads as locked")
+        #expect(environment.admits.count == 1)
+        #expect(flow.current == nil)
+        #expect(environment.fake.openCalls == 1)
     }
 
     @Test func offAndInvalidIdsOpenNothingAndSayNothing() async {
@@ -443,11 +531,208 @@ struct WebTileOpenFlowTests {
         #expect(environment.refreshes == 1)
         #expect(environment.fake.packageCalls == 0)
 
-        // A card trusts the tiles client's last answer.
+        // A card still checks the final status independently before presenting.
         let cards = FakeEnvironment()
         cards.freshState = .off
-        #expect(await WebTileOpenFlow(environment: cards, cache: nil).open(tileId: tileA, title: "", entry: .card) == .opened)
+        #expect(await WebTileOpenFlow(environment: cards, cache: nil).open(tileId: tileA, title: "", entry: .card) == .unavailable(reason: "not_available"))
         #expect(cards.refreshes == 0)
+    }
+
+    @Test func admissionBelongsToOnePairingAndOneOpening() async {
+        for revoke in [false, true] {
+            let environment = FakeEnvironment()
+            let flow = flow(environment)
+            var committed = false
+            environment.admission = .confirm { committed = true; return true }
+            environment.admitGate = { [weak environment] in
+                if revoke { flow.lockFired() } else { environment?.owner = "other" }
+            }
+            _ = await flow.open(tileId: tileA, title: "", entry: .card)
+            #expect(!committed)
+            #expect(environment.fake.packageCalls == 0)
+            #expect(environment.presented.isEmpty)
+        }
+    }
+
+    @Test func aLateSessionCannotReplaceTheNextOpeningOfTheSameTile() async {
+        let environment = FakeEnvironment()
+        let flow = flow(environment)
+        environment.fake.opens = [opened("ts_one"), opened("ts_two")]
+        var resume: CheckedContinuation<WebTileHTTPReply, Never>?
+        let (started, gate) = AsyncStream<Void>.makeStream()
+        environment.fake.suspendedOpen = { _ in
+            await withCheckedContinuation { c in
+                resume = c
+                gate.yield()
+                gate.finish()
+            }
+        }
+        let first = Task { await flow.open(tileId: tileA, title: "", entry: .dashboard) }
+        for await _ in started { break }
+        environment.fake.suspendedOpen = nil
+        flow.close(.owner)
+        #expect(await flow.open(tileId: tileA, title: "", entry: .card) == .opened)
+        resume?.resume(returning: opened("ts_one"))
+        _ = await first.value
+        await settle()
+        #expect(environment.fake.closed == ["ts_one"])
+        #expect(environment.presented.count == 1)
+        #expect(flow.current?.sessionId == "ts_two")
+        #expect(environment.dismissed == 0)
+    }
+
+    @Test func aLateChangeWhileLoadingNeverShowsTheRetiredTile() async {
+        for entry in [WebTileEntry.card, .link, .dashboard] {
+            for early in [true, false] {
+                for event in 0...5 {
+                    let environment = FakeEnvironment()
+                    let flow = flow(environment)
+                    var committed = false
+                    environment.admission = .confirm { committed = true; return true }
+                    let gate = {
+                        switch event {
+                        case 0: flow.lockRevisionChanged(to: "new")
+                        case 1: flow.lockRevisionChanged(to: nil)
+                        case 2: flow.close(.owner)
+                        case 3: flow.tilesOff()
+                        case 4: flow.lockFired()
+                        default: flow.lockRevisionChanged(to: "off")
+                        }
+                    }
+                    if early { environment.fake.packageGate = gate } else { environment.fake.openGate = gate }
+                    _ = await flow.open(tileId: tileA, title: "", entry: entry)
+                    await settle()
+                    #expect(committed == (event == 5))
+                    #expect(environment.presented.count == (event == 5 ? 1 : 0))
+                    #expect(environment.fake.closed == (early || event == 5 ? [] : ["ts_one"]))
+                    #expect(environment.notices.isEmpty)
+                    #expect(environment.records.isEmpty)
+                    #expect(environment.fake.dataSessions.isEmpty)
+                }
+            }
+        }
+    }
+
+    @Test func statusPredatingTheNewSessionIsInsufficient() async {
+        for latest in [WebTilesState.on(lockRevision: "v2"), .on(lockRevision: nil), .off, .offline] {
+            let environment = FakeEnvironment()
+            let flow = flow(environment)
+            var committed = false
+            environment.admission = .confirm { committed = true; return true }
+            environment.fake.status = { [weak environment] in
+                #expect(environment?.fake.openCalls == 1)
+                return latest
+            }
+            _ = await flow.open(tileId: tileA, title: "", entry: .dashboard)
+            await settle()
+            #expect(!committed)
+            #expect(environment.presented.isEmpty)
+            #expect(environment.fake.closed == ["ts_one"])
+        }
+    }
+
+    @Test func aQueuedReloadBelongsToItsOriginalPresentation() async {
+        for replace in [true, false] {
+            let environment = FakeEnvironment()
+            let flow = flow(environment)
+            environment.fake.opens = [opened("ts_one"), opened("ts_two")]
+            _ = await flow.open(tileId: tileA, title: "", entry: .card)
+            let queued = flow.queueReload(tileId: tileA, title: "")
+            if replace {
+                _ = await flow.open(tileId: tileA, title: "", entry: .card)
+            } else {
+                flow.close(.owner)
+            }
+            await queued.value
+            #expect(environment.fake.openCalls == (replace ? 2 : 1))
+            #expect(flow.current?.sessionId == (replace ? "ts_two" : nil))
+        }
+    }
+
+    @Test func aReplacementOwnsRetirementUntilDismissalOrPresentation() async {
+        for successor in 0...4 {
+            let environment = FakeEnvironment()
+            let flow = flow(environment)
+            let fake = environment.fake
+            fake.opens = [opened("ts_one"), opened("ts_two"), opened("ts_three")]
+            _ = await flow.open(tileId: tileA, title: "", entry: .card)
+            let (started, signal) = AsyncStream<Void>.makeStream()
+            let (released, closed) = AsyncStream<Void>.makeStream()
+            var resume: CheckedContinuation<Void, Never>?
+            fake.suspendStatus = { await withCheckedContinuation { resume = $0; signal.finish() } }
+            fake.didClose = { if $0 == "ts_two" { closed.finish() } }
+            let reload = flow.queueReload(tileId: tileA, title: "")
+            for await _ in started {}
+            #expect(flow.current == nil)
+            fake.suspendStatus = nil
+            switch successor {
+            case 0: environment.admission = .refused
+            case 1: environment.state = .off
+            case 2: environment.admitGate = { withUnsafeCurrentTask { $0?.cancel() } }
+            case 3: environment.admitGate = { flow.lockFired() }
+            default: break
+            }
+            _ = await flow.open(tileId: tileA, title: "", entry: .card)
+            resume?.resume()
+            await reload.value
+            for await _ in released {}
+            #expect(environment.dismissed == (successor == 4 ? 0 : 1))
+            #expect(flow.current?.sessionId == (successor == 4 ? "ts_three" : nil))
+            #expect(environment.notices.isEmpty)
+            #expect(fake.closed.filter { $0 == "ts_two" }.count == 1)
+        }
+    }
+
+    @Test func accessLossWhileTheFinalStatusIsInFlightDiscardsEvenASuccess() async {
+        for renew in [true, false] {
+            let environment = FakeEnvironment()
+            let flow = flow(environment)
+            let fake = environment.fake
+            if renew {
+                _ = await flow.open(tileId: tileA, title: "", entry: .card)
+                fake.dataReplies = [journalError(404, "session_not_found")]
+            }
+            fake.opens = [opened("ts_late")]
+            let (started, signal) = AsyncStream<Void>.makeStream()
+            let (released, closed) = AsyncStream<Void>.makeStream()
+            var resume: CheckedContinuation<Void, Never>?
+            fake.suspendStatus = { await withCheckedContinuation { resume = $0; signal.finish() } }
+            fake.didClose = { if $0 == "ts_late" { closed.finish() } }
+            let pending = Task {
+                if renew { _ = try? await flow.current?.relay(request) }
+                else { _ = await flow.open(tileId: tileA, title: "", entry: .card) }
+            }
+            for await _ in started {}
+            flow.tilesOff()
+            resume?.resume()
+            await pending.value
+            for await _ in released {}
+            #expect(flow.current == nil)
+            #expect(fake.closed.filter { $0 == "ts_late" }.count == 1)
+            #expect(environment.presented.count == (renew ? 1 : 0))
+            #expect(fake.dataSessions.count == (renew ? 1 : 0))
+            #expect(environment.records.isEmpty)
+        }
+    }
+
+    @Test func closingAPinOnlyJournalCancelsEvenAColdOpen() async {
+        for device in [false, true] {
+            let environment = FakeEnvironment()
+            let flow = flow(environment)
+            let lock = DashboardDeviceLock(enabled: device, save: { _ in }, capability: { (true, false) }, verify: { _, _ in true })
+            lock.journalWindowOpened()
+            lock.journalClosed = { [weak lock] in
+                guard let lock else { return }
+                WebTileOpener.journalWindowClosed(flow: flow, lock: lock)
+            }
+            environment.state = .on(lockRevision: "pin")
+            environment.fake.openGate = {
+                #expect(flow.current == nil)
+                lock.journalWindowClosed()
+            }
+            _ = await flow.open(tileId: tileA, title: "", entry: .dashboard)
+            #expect(environment.presented.count == (device ? 1 : 0))
+        }
     }
 
     @Test func oneTileAtATime() async throws {
@@ -532,6 +817,78 @@ struct WebTileSessionTests {
         #expect(flow.current === session)
     }
 
+    @Test func aRenewalRechecksAfterTheReplacementId() async throws {
+        for latest in [WebTilesState.on(lockRevision: "rev-2"), .offline] {
+            let environment = FakeEnvironment()
+            let (flow, session) = try await open(environment)
+            defer { withExtendedLifetime(flow) {} }
+            environment.fake.opens = [opened("ts_two")]
+            environment.fake.dataReplies = [journalError(404, "session_not_found")]
+            environment.fake.status = { [weak environment] in
+                #expect(environment?.fake.openCalls == 2)
+                return latest
+            }
+            await #expect(throws: TileHostError.sessionNotFound) { _ = try await session.relay(request) }
+            await settle()
+            #expect(environment.fake.dataSessions == ["ts_one"])
+            #expect(environment.fake.closed.sorted() == ["ts_one", "ts_two"])
+            #expect(environment.records.isEmpty)
+            #expect(!session.isOpen)
+        }
+    }
+
+    @Test func twoReadersShareARenewalAndOnlyLiveReadersRetry() async throws {
+        for closeAll in [false, true] {
+            let environment = FakeEnvironment()
+            let (flow, session) = try await open(environment)
+            defer { withExtendedLifetime(flow) {} }
+            let gone = journalError(404, "session_not_found")
+            environment.fake.dataReplies = [gone, gone, WebTileHTTPReply(status: 200, body: json(["tile_reply": ["id": "r1", "ok": true]]))]
+            var resume: CheckedContinuation<WebTileHTTPReply, Never>?
+            let (started, signal) = AsyncStream<Void>.makeStream()
+            environment.fake.suspendedOpen = { _ in await withCheckedContinuation { resume = $0; signal.finish() } }
+            let first = Task { (try? await session.relay(request)) != nil }
+            for await _ in started {}
+            let (reading, observed) = AsyncStream<Void>.makeStream()
+            environment.fake.didRead = { observed.finish() }
+            let second = Task { (try? await session.relay(request)) != nil }
+            for await _ in reading {}
+            #expect(environment.fake.dataSessions == ["ts_one", "ts_one"])
+            first.cancel()
+            if closeAll { flow.lockFired() }
+            resume?.resume(returning: opened("ts_two"))
+            #expect(await first.value == false)
+            #expect(await second.value == !closeAll)
+            await settle()
+            #expect(environment.fake.openCalls == 2)
+            #expect(environment.fake.closed.sorted() == (closeAll ? ["ts_one", "ts_two"] : []))
+            #expect(environment.fake.dataSessions.count == (closeAll ? 2 : 3))
+        }
+    }
+
+    @Test func aRecordFromARetiredSessionCannotNavigate() async throws {
+        let environment = FakeEnvironment()
+        let (flow, session) = try await open(environment)
+        defer { withExtendedLifetime(flow) {} }
+        let action = WebTileHTTPReply(status: 200, body: json([
+            "tile_reply": ["id": "r1", "ok": true],
+            "host_action": ["kind": "open_record", "target_kind": "transcript", "dashboard_path": "/app/transcripts/1"],
+        ]))
+        environment.fake.opens = [opened("ts_two")]
+        environment.fake.dataReplies = [journalError(404, "session_not_found"), action, action]
+        var resume: CheckedContinuation<Void, Never>?
+        let (started, signal) = AsyncStream<Void>.makeStream()
+        environment.fake.suspendData = { await withCheckedContinuation { resume = $0; signal.finish() } }
+        let late = Task { (try? await session.relay(request)) != nil }
+        for await _ in started {}
+        environment.fake.suspendData = nil
+        _ = try await session.relay(request)
+        #expect(environment.records.count == 1)
+        resume?.resume()
+        #expect(await late.value == false)
+        #expect(environment.records.count == 1)
+    }
+
     @Test func aSecondDropClosesTheTileWithItsLine() async throws {
         let environment = FakeEnvironment()
         let (flow, session) = try await open(environment)
@@ -545,7 +902,7 @@ struct WebTileSessionTests {
     }
 
     @Test func aDroppedSessionUnderANewLockClosesSilently() async throws {
-        for (revision, next) in [("rev-1", WebTilesState.on(lockRevision: "rev-2")), (nil, .on(lockRevision: nil)), ("rev-1", .off)] {
+        for (revision, next) in [("rev-1", WebTilesState.on(lockRevision: "rev-2")), ("rev-1", .on(lockRevision: nil)), ("rev-1", .off)] {
             let environment = FakeEnvironment()
             let (flow, session) = try await open(environment, revision: revision)
             defer { withExtendedLifetime(flow) {} }

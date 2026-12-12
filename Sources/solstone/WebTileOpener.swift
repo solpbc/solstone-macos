@@ -18,6 +18,23 @@ final class WebTileOpener: WebTileOpenEnvironment {
 
     private init() {
         flow = WebTileOpenFlow(environment: self, cache: .default())
+        // Until there is a window, its screen-lock observers cannot hear a lock.
+        let workspace = NSWorkspace.shared.notificationCenter
+        for (center, name) in [
+            (workspace, NSWorkspace.willSleepNotification),
+            (workspace, NSWorkspace.sessionDidResignActiveNotification),
+            (DistributedNotificationCenter.default() as NotificationCenter, Notification.Name("com.apple.screenIsLocked")),
+        ] {
+            _ = center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    guard let self else { return }
+                    // A dismissal removes the window observer. Retire the tile-only
+                    // admission before dismissing, even between windows on a reload.
+                    if let lock = self.appState?.dashboardLock, !lock.journalWindowOpen { lock.screenLocked() }
+                    self.flow.lockFired()
+                }
+            }
+        }
     }
 
     /// `home` cards: `tileId` is the only input relied on; `manifestCid` and `title` are hints.
@@ -55,17 +72,19 @@ final class WebTileOpener: WebTileOpenEnvironment {
     /// The journal window closed. With this Mac's own unlock on, the tile window keeps its own
     /// watch and stays. With only the journal's PIN, nothing here can time it out, so it goes.
     func journalWindowClosed() {
-        guard let lock = appState?.dashboardLock, !(lock.enabled && lock.supported),
-              let current = flow.current, WebTilesState.journalLockOn(current.lockRevision)
-        else { return }
+        guard let lock = appState?.dashboardLock else { return }
+        Self.journalWindowClosed(flow: flow, lock: lock)
+    }
+
+    static func journalWindowClosed(flow: WebTileOpenFlow, lock: DashboardDeviceLock) {
+        guard !(lock.enabled && lock.supported), flow.journalLockRequired else { return }
         flow.lockFired()
     }
 
     /// Unpaired, or paired with another journal: close the tile and empty the package cache.
     func forgetJournal() {
         flow.lockFired()
-        let cache = WebTileBlobCache.default()
-        Task.detached { cache?.wipe() }
+        WebTileBlobCache.default()?.forgetJournal()
     }
 
     // MARK: WebTileOpenEnvironment
@@ -114,11 +133,18 @@ final class WebTileOpener: WebTileOpenEnvironment {
         lock.expire()
         // The dashboard's own lock stands in front of its `open`; a covered page can't ask.
         if entry == .dashboard {
-            return lock.enabled && lock.supported && !lock.admitted ? .refused : .admitted
+            if lock.enabled && lock.supported {
+                guard lock.admitted else { return .refused }
+                return .confirm { lock.admitted }
+            }
+            guard !journalLockOn || lock.journalWindowOpen else { return .refused }
+            return .confirm {
+                !(lock.enabled && lock.supported) && (!journalLockOn || lock.journalWindowOpen)
+            }
         }
         if lock.enabled && lock.supported {
-            if !lock.admitted { await lock.perform(.unlock) }
-            return lock.admitted ? .admitted : .refused
+            if lock.admitted { return .confirm { lock.admitted } }
+            return await lock.verifyTile()
         }
         if journalLockOn {
             // This Mac has no unlock of its own turned on: the journal's PIN page is the lock.
@@ -127,7 +153,7 @@ final class WebTileOpener: WebTileOpenEnvironment {
             }
             return .handedToJournal
         }
-        return .admitted
+        return .confirm { !lock.enabled || !lock.supported }
     }
 
     private struct DescriptorOrigin: Decodable { let origin: TilePinOrigin? }
@@ -155,6 +181,7 @@ final class WebTileOpener: WebTileOpenEnvironment {
         case .busy: MacStrings.macos_webtile_busy()
         case .cantOpen: MacStrings.macos_webtile_cantopen()
         }
+        appState?.dashboardLock.tileDismissed()
         windowController().show(notice: text, tileId: tileId, title: title)
         NSApp.activate()
     }
@@ -162,6 +189,7 @@ final class WebTileOpener: WebTileOpenEnvironment {
     func dismissTile() {
         window?.dismiss()
         window = nil
+        appState?.dashboardLock.tileDismissed()
     }
 
     func openRecord(_ record: WebTileRecordPath) {
@@ -185,11 +213,11 @@ final class WebTileOpener: WebTileOpenEnvironment {
             self.flow.close(.owner)
             // Closing the last window that shows journal data locks, as closing the journal
             // window does: the next card or link asks again.
-            if let lock = self.appState?.dashboardLock, !lock.journalWindowOpen, lock.admitted { lock.lock() }
+            self.appState?.dashboardLock.tileDismissed()
         }
         controller.onLock = { [weak self] in self?.flow.lockFired() }
         controller.onReload = { [weak self] tileId, title in
-            Task { @MainActor in await self?.open(tileId: tileId, title: title, entry: .card) }
+            self?.flow.queueReload(tileId: tileId, title: title)
         }
         controller.onManage = { [weak self] in
             guard let destination = JournalWindowDestination(path: "/app/tiles/") else { return }

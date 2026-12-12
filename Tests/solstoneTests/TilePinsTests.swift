@@ -323,6 +323,8 @@ struct TilePinsTests {
         await rig.connect()
 
         rig.journal.status = JournalSystemStatus(capabilities: ["tiles"], sources_rev: nil, tilesPinsRev: .value("rev-2"))
+        var losses = 0
+        rig.store.tileAccessLost = { losses += 1 }
         rig.journal.pinsError = UploadError.serverError(.init(statusCode: 403, reasonCode: "pairing_peer"))
         rig.store.refresh()
         await rig.store.waitForPendingWork()
@@ -333,6 +335,7 @@ struct TilePinsTests {
 
         rig.journal.pinError = UploadError.serverError(.init(statusCode: 403))
         #expect(await rig.store.unpin(tileId: tileA) == .unavailable)
+        #expect(losses == 2)
         #expect(rig.store.pins.map(\.tile_id) == [tileA])
         #expect(rig.store.route == rig.route)
     }
@@ -383,9 +386,12 @@ struct TilePinsTests {
         rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [item(tileA, name: "a", at: 1)])
         await rig.connect()
         rig.journal.status = JournalSystemStatus(capabilities: ["tiles"], sources_rev: nil, tilesPinsRev: .value("rev-2"))
+        var losses = 0
+        rig.store.tileAccessLost = { losses += 1 }
         rig.journal.pinsError = UploadError.serverError(.init(statusCode: 404))
         rig.store.refresh()
         await rig.store.waitForPendingWork()
+        #expect(losses == 1)
         #expect(rig.store.availability == .off)
         #expect(rig.store.pins.isEmpty)
     }
