@@ -243,6 +243,20 @@ private final class NoOpExportImportIntake: JournalImportIntake {
 
 @MainActor
 struct JournalExportHostTests {
+    @Test func testDownloadRangeThroughBridge() throws {
+        let request = ExportDownload(total: 4_294_967_298, saved: 4_294_967_296, expected: "\"a\"")
+        func reply(_ end: Int64) throws -> HTTPURLResponse {
+            let url = try #require(URL(string: "https://example.invalid/archive"))
+            return try #require(HTTPURLResponse(url: url, statusCode: 206, httpVersion: nil,
+                headerFields: ["ETag": "\"a\"", "Content-Range": "bytes 4294967296-\(end)/4294967298"]))
+        }
+        let exact = try reply(4_294_967_297)
+        let short = try reply(4_294_967_296)
+        #expect(request.decision() == .resume)
+        #expect(request.decision(exact) == .append)
+        #expect(request.decision(short) == .badRange)
+    }
+
     private func waitForPhase(
         _ manager: JournalExportTransferManager,
         target: Set<String>,

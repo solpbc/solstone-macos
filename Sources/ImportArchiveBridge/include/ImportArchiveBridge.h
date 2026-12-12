@@ -2,6 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 #pragma once
+#include "download.h"
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
