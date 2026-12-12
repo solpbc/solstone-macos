@@ -49850,6 +49850,70 @@
         }
       }
     },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f73656172636869766573": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivteile wählen…"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choose archive parts…"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "elegir partes del archivo comprimido…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "choisir des parties d’archive…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आर्काइव के हिस्से चुनें…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scegli le parti dell'archivio compresso…"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စုစည်းဖိုင် အပိုင်းများ ရွေး…"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఆర్కైవ్ భాగాలు ఎంచుకోండి…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกส่วนของไฟล์เก็บถาวร…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择归档分卷…"
+          }
+        }
+      }
+    },
     "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f73656578706f7274": {
       "localizations": {
         "de": {
@@ -65030,6 +65094,134 @@
           "stringUnit": {
             "state": "translated",
             "value": "这里没有找到 Google Photos"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e7069636b65726c696d69742e626f6479": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "du kannst bis zu 128 Archivteile auf einmal wählen, daher wurde diese Auswahl geleert, einschließlich aller zuvor gewählten Teile. wähle alle Teile erneut in Gruppen von bis zu 128 und nutze \"weitere Teile hinzufügen…\", bevor du einen einzelnen Scan startest. diese Grenze bedeutet nicht, dass du einen neuen Export brauchst, und frühere Importe sowie jeder pausierte Import bleiben unberührt."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "you can choose up to 128 archive parts at a time, so this selection was cleared, including any parts chosen earlier. choose all parts again in batches of up to 128, using \"add more parts…\" before starting a single scan. this limit doesn't mean you need a new export, and previous imports and any paused import stay untouched."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "puedes elegir hasta 128 partes del archivo comprimido a la vez, por lo que se anuló esta selección, incluidas las partes elegidas antes. vuelve a elegir todas las partes en lotes de hasta 128, usando \"agregar más partes…\" antes de iniciar un solo escaneo. este límite no significa que necesites una exportación nueva, y las importaciones anteriores y cualquier importación en pausa permanecen intactas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tu peux choisir jusqu’à 128 parties d’archive à la fois, cette sélection a donc été vidée, y compris les parties choisies précédemment. choisis à nouveau toutes les parties par lots de 128 maximum, en utilisant \"ajouter d’autres parties…\" avant de lancer une seule analyse. cette limite ne signifie pas que tu as besoin d’une nouvelle exportation, et les importations précédentes ainsi que toute importation en pause restent intactes."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक बार में आर्काइव के ज़्यादा से ज़्यादा 128 हिस्से चुने जा सकते हैं, इसलिए यह चुनाव हटा दिया गया, जिसमें पहले चुने गए हिस्से भी शामिल हैं। एक ही स्कैन शुरू करने से पहले \"और हिस्से जोड़ें…\" का इस्तेमाल करते हुए सभी हिस्से 128 तक के बैचों में फिर चुनें। इस सीमा का मतलब यह नहीं है कि आपको नया एक्सपोर्ट चाहिए, और पिछले इंपोर्टों और रुके हुए किसी भी इंपोर्ट पर कोई असर नहीं पड़ता।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "puoi scegliere fino a 128 parti dell'archivio compresso alla volta, quindi questa selezione è stata svuotata, incluse eventuali parti scelte prima. scegli di nuovo tutte le parti in gruppi di massimo 128, usando \"aggiungi altre parti…\" prima di avviare un'unica scansione. questo limite non significa che ti serva una nuova esportazione, e le importazioni precedenti e qualsiasi importazione in pausa restano intatte."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တစ်ကြိမ်လျှင် စုစည်းဖိုင် အပိုင်း 128 ပိုင်းအထိသာ ရွေးနိုင်သောကြောင့် အစောပိုင်းက ရွေးထားသည့် အပိုင်းများအပါအဝင် ဤရွေးချယ်မှုကို ရှင်းလင်းလိုက်သည်။ \"နောက်ထပ် အပိုင်းများ ထည့်…\" ကို အသုံးပြု၍ အပိုင်းအားလုံးကို တစ်စုလျှင် 128 ပိုင်းအထိ ပြန်ရွေးပြီးမှ တစ်ကြိမ်တည်း စကင်ဖတ်ပါ။ ဤကန့်သတ်ချက်ကြောင့် ထုတ်ယူဖိုင်အသစ် လိုအပ်သည်ဟု မဆိုလိုပါ။ ယခင်ထည့်သွင်းမှုများနှင့် ခဏရပ်ထားသည့် မည်သည့်ထည့်သွင်းမှုကိုမျှ မထိခိုက်ပါ။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీరు ఒకేసారి గరిష్టంగా 128 ఆర్కైవ్ భాగాలను ఎంచుకోవచ్చు, కాబట్టి ముందుగా ఎంచుకున్న భాగాలతో సహా ఈ ఎంపిక క్లియర్ అయింది. ఒకే స్కాన్ ప్రారంభించే ముందు \"మరిన్ని భాగాలు చేర్చండి…\" వాడి, ఒక్కో బ్యాచ్‌లో గరిష్టంగా 128 భాగాలు ఉండేలా అన్ని భాగాలను మళ్ళీ ఎంచుకోండి. ఈ పరిమితి ఉన్నంత మాత్రాన మీకు కొత్త ఎక్స్‌పోర్ట్ అవసరమని కాదు; మునుపటి ఇంపోర్ట్‌లు, పాజ్ అయి ఉన్న ఏ ఇంపోర్ట్ అయినా అలాగే ఉంటాయి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกส่วนของไฟล์เก็บถาวรได้ครั้งละไม่เกิน 128 ส่วน ระบบจึงล้างรายการที่เลือกครั้งนี้แล้ว รวมถึงส่วนที่เลือกไว้ก่อนหน้านี้ด้วย เลือกใหม่ทีละชุด ชุดละไม่เกิน 128 ส่วน โดยใช้ \"เพิ่มส่วนอื่น…\" จนครบทุกส่วน แล้วจึงเริ่มสแกนทั้งหมดในครั้งเดียว ขีดจำกัดนี้ไม่ได้หมายความว่าคุณต้องขอไฟล์ส่งออกใหม่ การนำเข้าครั้งก่อน ๆ และการนำเข้าที่พักไว้จะยังคงอยู่เหมือนเดิม"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一次最多只能选择 128 个归档分卷，因此这次的选择已清空，包括此前已选的分卷。在开始单次扫描前，使用“添加更多分卷…”按每批最多 128 个重新选择全部分卷。这个上限并不意味着你需要重新导出，之前的导入和任何已暂停的导入都不会受影响。"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e7069636b65726c696d69742e68656164696e67": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zu viele Archivteile auf einmal gewählt"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "too many archive parts chosen at once"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "se eligieron demasiadas partes del archivo comprimido a la vez"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "trop de parties d’archive choisies en une fois"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक बार में आर्काइव के बहुत ज़्यादा हिस्से चुने गए"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "troppe parti dell'archivio compresso scelte in una volta"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တစ်ကြိမ်တည်းတွင် ရွေးထားသည့် စုစည်းဖိုင် အပိုင်းအရေအတွက် များလွန်းသည်"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఒకేసారి చాలా ఎక్కువ ఆర్కైవ్ భాగాలు ఎంచుకున్నారు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกส่วนของไฟล์เก็บถาวรพร้อมกันมากเกินไป"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一次选择的归档分卷过多"
           }
         }
       }

@@ -70,6 +70,7 @@ public enum TakeoutPreparingIssue: Sendable, Equatable {
     case unreadableInput
     case notPhotosExport(suggestedOrdinaryKind: String?)
     case unsupportedLocation
+    case pickerLimit
 }
 
 public enum TakeoutScanningStage: String, Sendable, Equatable {
@@ -264,8 +265,8 @@ public struct TakeoutPhotosDocument: Sendable, Equatable {
 
     public var canStartScan: Bool {
         guard serviceAvailable, availability == .ready else { return false }
-        guard case let .preparing(_, _, _, _, _, _, blockingIssue, canStart) = phase else { return false }
-        return canStart && blockingIssue == nil
+        guard case let .preparing(_, _, items, _, _, _, blockingIssue, canStart) = phase else { return false }
+        return canStart && blockingIssue == nil && !items.isEmpty
     }
 
     public var canOpenReview: Bool {
@@ -523,6 +524,8 @@ public enum TakeoutPhotosModel {
             return .notPhotosExport(suggestedOrdinaryKind: nonEmptyString(dict["suggested_ordinary_kind"]))
         case "unsupported_location":
             return .unsupportedLocation
+        case "picker_limit":
+            return .pickerLimit
         default:
             return nil
         }
@@ -558,8 +561,10 @@ public enum TakeoutPhotosModel {
                     isTgz: (entry["is_tgz"] as? Bool) == true
                 )
             }
-            let issue = decodeBlockingIssue(p["blocking_issue"])
-            let canStart = (p["can_start_scan"] as? Bool) == true && issue == nil
+            let rawBlocking = p["blocking_issue"]
+            let hasRawBlockingIssue = rawBlocking != nil && !(rawBlocking is NSNull)
+            let issue = decodeBlockingIssue(rawBlocking)
+            let canStart = (p["can_start_scan"] as? Bool) == true && !hasRawBlockingIssue && !items.isEmpty
             return .preparing(
                 source: source,
                 inputKind: inputKind,

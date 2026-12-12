@@ -1,0 +1,16 @@
+{
+  "description": "Button to choose Google Takeout ZIP or TGZ archive parts.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "3c6fdaa4e1f99a5f3d031016366f76f8e1206e325e729935a95942eaa862429a",
+  "risk": "routine",
+  "auto_merge": true
+}

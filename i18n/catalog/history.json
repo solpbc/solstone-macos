@@ -11799,6 +11799,18 @@
       "selector": null
     },
     {
+      "id": "macos.desktopimportpage.takeoutphotos.action.choosearchives",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f73656172636869766573",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.desktopimportpage.takeoutphotos.action.chooseexport",
       "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f73656578706f7274",
       "namespace": "macos.desktopimportpage.takeoutphotos.action",
@@ -14159,6 +14171,30 @@
       "id": "macos.desktopimportpage.takeoutphotos.issue.notphotos.heading",
       "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6e6f7470686f746f732e68656164696e67",
       "namespace": "macos.desktopimportpage.takeoutphotos.issue.notphotos",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.issue.pickerlimit.body",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e7069636b65726c696d69742e626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.issue.pickerlimit",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.issue.pickerlimit.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e7069636b65726c696d69742e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.issue.pickerlimit",
       "owner": "macos",
       "tombstone": false,
       "replacement": null,

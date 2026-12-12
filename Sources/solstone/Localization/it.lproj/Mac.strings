@@ -1400,6 +1400,8 @@
 	<string>scegli un'altra esportazione…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f7365616e6f74686572666f6c646572</key>
 	<string>scegli un'altra cartella…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f73656172636869766573</key>
+	<string>scegli le parti dell'archivio compresso…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f73656578706f7274</key>
 	<string>scegli un'esportazione…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f73656578706f7274746f726573756d65</key>
@@ -1626,6 +1628,10 @@
 	<string>sembra che si tratti di ⁨%1$@⁩ e non di Google Photos. usa invece "scegli i file…".</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6e6f7470686f746f732e68656164696e67</key>
 	<string>nessuna esportazione di Google Photos trovata qui</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e7069636b65726c696d69742e626f6479</key>
+	<string>puoi scegliere fino a 128 parti dell'archivio compresso alla volta, quindi questa selezione è stata svuotata, incluse eventuali parti scelte prima. scegli di nuovo tutte le parti in gruppi di massimo 128, usando "aggiungi altre parti…" prima di avviare un'unica scansione. questo limite non significa che ti serva una nuova esportazione, e le importazioni precedenti e qualsiasi importazione in pausa restano intatte.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e7069636b65726c696d69742e68656164696e67</key>
+	<string>troppe parti dell'archivio compresso scelte in una volta</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e756e7265616461626c652e626f6479</key>
 	<string>l'app di solstone non ha potuto aprire questa esportazione locale. controlla che i file siano leggibili su un'unità locale e riprova. non è stato copiato nulla.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e756e7265616461626c652e68656164696e67</key>

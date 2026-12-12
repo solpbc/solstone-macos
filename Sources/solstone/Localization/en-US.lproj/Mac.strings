@@ -1400,6 +1400,8 @@
 	<string>choose another export…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f7365616e6f74686572666f6c646572</key>
 	<string>choose another folder…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f73656172636869766573</key>
+	<string>choose archive parts…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f73656578706f7274</key>
 	<string>choose export…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f73656578706f7274746f726573756d65</key>
@@ -1626,6 +1628,10 @@
 	<string>this looks like %1$@ rather than Google Photos. choose it with "choose files…" instead.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6e6f7470686f746f732e68656164696e67</key>
 	<string>no Google Photos found here</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e7069636b65726c696d69742e626f6479</key>
+	<string>you can choose up to 128 archive parts at a time, so this selection was cleared, including any parts chosen earlier. choose all parts again in batches of up to 128, using "add more parts…" before starting a single scan. this limit doesn't mean you need a new export, and previous imports and any paused import stay untouched.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e7069636b65726c696d69742e68656164696e67</key>
+	<string>too many archive parts chosen at once</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e756e7265616461626c652e626f6479</key>
 	<string>the solstone app couldn't open this local export. check that the files are readable on a local drive and try again. nothing was copied.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e756e7265616461626c652e68656164696e67</key>

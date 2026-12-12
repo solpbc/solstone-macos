@@ -1400,6 +1400,8 @@
 	<string>anderen Export wählen…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f7365616e6f74686572666f6c646572</key>
 	<string>anderen Ordner wählen…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f73656172636869766573</key>
+	<string>Archivteile wählen…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f73656578706f7274</key>
 	<string>Export wählen…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f73656578706f7274746f726573756d65</key>
@@ -1626,6 +1628,10 @@
 	<string>das sieht eher nach ⁨%1$@⁩ als nach Google Fotos aus. wähle es stattdessen über "Dateien wählen…".</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6e6f7470686f746f732e68656164696e67</key>
 	<string>hier keine Google Fotos gefunden</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e7069636b65726c696d69742e626f6479</key>
+	<string>du kannst bis zu 128 Archivteile auf einmal wählen, daher wurde diese Auswahl geleert, einschließlich aller zuvor gewählten Teile. wähle alle Teile erneut in Gruppen von bis zu 128 und nutze "weitere Teile hinzufügen…", bevor du einen einzelnen Scan startest. diese Grenze bedeutet nicht, dass du einen neuen Export brauchst, und frühere Importe sowie jeder pausierte Import bleiben unberührt.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e7069636b65726c696d69742e68656164696e67</key>
+	<string>zu viele Archivteile auf einmal gewählt</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e756e7265616461626c652e626f6479</key>
 	<string>die solstone-App konnte diesen lokalen Export nicht öffnen. prüfe, ob die Dateien auf einem lokalen Laufwerk lesbar sind, und versuch es noch einmal. nichts wurde kopiert.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e756e7265616461626c652e68656164696e67</key>
