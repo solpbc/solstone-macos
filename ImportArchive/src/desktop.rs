@@ -396,7 +396,37 @@ mod tests {
             let selected = call("action", json!({"action":"choose","id":row["id"]}));
             selected["state"]["confirmation"]["id"].clone()
         };
+        // Simulate relaunch before the first successful capability fetch.
+        let seed = Discovery::new(&dir, dir.clone(), Some(root.clone()));
+        seed.update(
+            "pair",
+            "a b",
+            Some(&json!({"version":1,"import_discovery":{"version":1,"formats":["enex"]}})),
+            false,
+        );
+        seed.action("pair", "check_downloads", "").unwrap();
+        let first = seed.state_for("pair");
+        let check = first["one_time"]["id"].as_str().unwrap();
+        seed.set_bookmark("pair", check, "c2VlZA==").unwrap();
+        seed.action("pair", "enable_repeat", check).unwrap();
+        drop(seed);
         call("setup", json!({"private":dir,"home":dir,"downloads":root}));
+        let offline = || call("update", json!({"generation":1,"mark":"a b"}));
+        let view = offline();
+        let id = view["state"]["repeat_check"]["id"].as_str().unwrap();
+        let stop = |id: &str| call("action", json!({"action":"stop","id":id}));
+        assert!(stop("stale")["state"]["stopped"].is_null());
+        call("suspend", json!({}));
+        assert!(stop(id)["state"]["stopped"].is_null());
+        offline();
+        let grant = dir.join("import-discovery.json");
+        fs::remove_file(&grant).unwrap();
+        fs::create_dir(&grant).unwrap();
+        assert!(stop(id)["state"]["stopped"].is_null());
+        fs::remove_dir(&grant).unwrap();
+        let stopped = stop(id);
+        assert_eq!(stopped["state"]["capability_issue"], "offline");
+        assert_eq!(stopped["state"]["stopped"], true);
         update(1);
         let stale = choose();
         update(3);
