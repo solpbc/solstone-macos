@@ -2,6 +2,14 @@
 // Copyright (c) 2026 sol pbc
 
 use super::*;
+
+#[cfg(test)]
+thread_local! { static READS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) }; }
+#[cfg(test)]
+pub(super) fn listing_reads() -> usize {
+    READS.get()
+}
+
 use crate::{Listing, Source, listing};
 use solstone_folder_sync::files::sha256_hex;
 use std::time::Duration;
@@ -300,6 +308,8 @@ impl Check {
                 if budget.bytes == 0 {
                     return Err("limit");
                 }
+                #[cfg(test)]
+                READS.set(READS.get() + 1);
                 let outcome = listing::scan_bounded(
                     &Source {
                         input: &file,

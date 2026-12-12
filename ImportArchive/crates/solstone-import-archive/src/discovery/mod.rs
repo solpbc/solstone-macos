@@ -552,6 +552,9 @@ impl Discovery {
                 s.confirm = None;
             }
             "stop" => {
+                if !id.is_empty() && !s.repeat.as_ref().is_some_and(|c| c.id == id) {
+                    return Err("changed");
+                }
                 if let Some(c) = s.repeat.as_mut() {
                     c.cancel()
                 }

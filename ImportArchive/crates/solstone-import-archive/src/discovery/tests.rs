@@ -542,7 +542,8 @@ fn revoked_permissions_pause_until_explicit_check() {
     act(&d, "check_now", "");
     fs::set_permissions(root, permissions).unwrap();
     if !denied {
-        return;
+        eprintln!("mode 000 readable, simulating OS grant revocation");
+        act(&d, "missing_grant", id(&d.state()["repeat_check"]));
     }
     assert_eq!(d.state()["repeat_check"]["phase"], "paused");
     assert_eq!(d.state()["repeat_check"]["rows"], json!([]));
@@ -576,7 +577,9 @@ fn unrelated_listing_is_cached_only_in_memory_and_replacement_is_rechecked() {
     add(&path, &sample_zip("other/note.txt", b"example"));
     act(&d, "check_downloads", "");
     act(&d, "enable_repeat", id(&d.state()["one_time"]));
+    let reads = scan::listing_reads();
     act(&d, "check_now", "");
+    assert_eq!(scan::listing_reads(), reads);
     assert_eq!(d.guard().repeat.as_ref().unwrap().cache.len(), 1);
     assert!(d.guard().repeat.as_ref().unwrap().memory.known.is_empty());
     fs::remove_file(&path).unwrap();
