@@ -1,0 +1,17 @@
+[package]
+name = "solstone-import-archive"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+rust-version = "1.97.1"
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+crc32fast = "1"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+
+[dev-dependencies]
+tempfile = "3"

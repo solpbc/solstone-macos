@@ -93,6 +93,7 @@ let package = Package(
                 .swiftLanguageMode(.v6)
             ]
         ),
+        .target(name: "ImportArchiveBridge"),
         .executableTarget(
             name: "solstone",
             dependencies: [
@@ -105,6 +106,7 @@ let package = Package(
                 .product(name: "SPLTunnel", package: "spl-swift"),
                 .product(name: "SPLMark", package: "spl-swift"),
                 .target(name: "ObjCHelpers"),
+                .target(name: "ImportArchiveBridge"),
                 .target(name: "Sparkle"),
                 .product(name: "Crypto", package: "swift-crypto"),
                 .product(name: "SolstonePhotosCore", package: "solstone-photos-swift"),
@@ -129,6 +131,7 @@ let package = Package(
                 .define("SOLSTONE_BROWSER_INTAKE_PREVIEW", .when(configuration: .debug))
             ],
             linkerSettings: [
+                .linkedLibrary("solstone_import_bridge"),
                 .linkedFramework("ScreenCaptureKit"),
                 .linkedFramework("CoreMedia"),
                 .linkedFramework("AVFoundation"),

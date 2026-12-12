@@ -97,6 +97,9 @@ def _create_fake_linux_repo(base: Path) -> tuple[Path, str, bytes]:
     repo = base / "fake-solstone-linux"
     repo.mkdir()
     _git_run(repo, "init", "--initial-branch=main")
+    source = repo / "crates/solstone-import-archive/src"
+    source.mkdir(parents=True)
+    (source / "listing.rs").write_text("pub fn inspect() {}")
     term_dir = repo / "crates" / "solstone-terminal"
     term_dir.mkdir(parents=True)
     (term_dir / "Cargo.toml").write_text(
@@ -115,6 +118,13 @@ def _create_fake_macos_repo(base: Path, terminal_rev: str) -> tuple[Path, bytes,
     repo = base / "fake-solstone-macos"
     repo.mkdir()
     _git_run(repo, "init", "--initial-branch=main")
+    bridge = repo / "ImportArchive"
+    source = bridge / "crates/solstone-import-archive/src"
+    source.mkdir(parents=True)
+    (source / "listing.rs").write_text("pub fn inspect() {}")
+    (bridge / "linux.rev").write_text(terminal_rev)
+    (bridge / "Cargo.lock").write_text("version = 4\n")
+    (bridge / "Cargo.toml").write_text("[workspace]\n")
     ua_dir = repo / "vendor" / "sparkle" / "update-auth"
     ua_dir.mkdir(parents=True)
     (ua_dir / "Cargo.toml").write_text(
@@ -437,7 +447,7 @@ class AdvisoryAuditUnitTests(unittest.TestCase):
                     )
                 self.assertIn("pinned identity", str(pub_err.exception))
 
-            # 2. Full stubbed pass emits two compact 19-field JSON witnesses with zero locator leak.
+            # 2. Full stubbed pass emits three compact 19-field JSON witnesses with zero locator leak.
             stdout_buf = io.StringIO()
             stderr_buf = io.StringIO()
             with (
@@ -467,7 +477,7 @@ class AdvisoryAuditUnitTests(unittest.TestCase):
             self.assertEqual(stderr_buf.getvalue(), "")
             self.assertNotIn(SYNTHETIC_LOCATOR, stdout_buf.getvalue())
             lines = [ln for ln in stdout_buf.getvalue().splitlines() if ln.strip()]
-            self.assertEqual(len(lines), 2)
+            self.assertEqual(len(lines), 3)
             expected_keys = {
                 "schema",
                 "product",
@@ -491,6 +501,10 @@ class AdvisoryAuditUnitTests(unittest.TestCase):
             }
             w1 = json.loads(lines[0])
             w2 = json.loads(lines[1])
+            w3 = json.loads(lines[2])
+            self.assertEqual(set(w3), expected_keys)
+            self.assertEqual(w3["manifest_path"], "ImportArchive/Cargo.toml")
+            self.assertEqual(w3["cargo_lock_sha256"], hashlib.sha256(b"version = 4\n").hexdigest())
             self.assertEqual(set(w1.keys()), expected_keys)
             self.assertEqual(set(w2.keys()), expected_keys)
             self.assertEqual(w1["schema"], "solstone.advisory-audit.v1")
@@ -506,10 +520,18 @@ class AdvisoryAuditUnitTests(unittest.TestCase):
             self.assertEqual(w2["cargo_lock_sha256"], hashlib.sha256(linux_lock_bytes).hexdigest())
             self.assertEqual(w2["verdict"], "pass")
 
-            # 3. Stubbed rejection on graph 1 or graph 2 emits zero witnesses, redacts locator, cleans scratch.
+            source = macos_repo / "ImportArchive/crates/solstone-import-archive/src/listing.rs"
+            original = source.read_bytes()
+            source.write_text("pub fn changed() {}")
+            with self.assertRaisesRegex(advisory_audit.AuditError, "differs from"):
+                advisory_audit.verify_reader(macos_repo, linux_repo, Path(shutil.which("git")), base / "config", base / "templates")
+            source.write_bytes(original)
+
+            # 3. Stubbed rejection on any graph emits zero witnesses, redacts locator, cleans scratch.
             for label, substr in (
                 ("graph1_update_auth", "vendor/sparkle/update-auth/Cargo.toml"),
                 ("graph2_terminal", "crates/solstone-terminal/Cargo.toml"),
+                ("graph3_reader", "ImportArchive/Cargo.toml"),
             ):
                 with self.subTest(label=label):
                     fail_bin = _make_stub_bin_dir(

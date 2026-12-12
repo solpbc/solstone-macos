@@ -89,11 +89,11 @@ brand-sync:
 
 # Build debug version
 build:
-	swift build
+	./scripts/with-import-reader build
 
 # Build release version
 release:
-	swift build -c release
+	./scripts/with-import-reader build -c release
 
 SWIFT_BUILD_FLAGS ?=
 # Owner releases include browser intake with production host IDs only.
@@ -130,7 +130,7 @@ safari-appex:
 
 # Build universal binary (arm64 + x86_64)
 release-universal:
-	swift build -c release --arch arm64 --arch x86_64 --product solstone $(SWIFT_BUILD_FLAGS)
+	./scripts/with-import-reader build -c release --arch arm64 --arch x86_64 --product solstone $(SWIFT_BUILD_FLAGS)
 	swift build -c release --arch arm64 --arch x86_64 --product solstone-watchdog $(SWIFT_BUILD_FLAGS)
 ifeq ($(BROWSER_PREVIEW),1)
 	swift build -c release --arch arm64 --arch x86_64 --product solstone-browser-host $(SWIFT_BUILD_FLAGS)
@@ -140,7 +140,7 @@ endif
 # Debug executable with the production Developer ID signing and keychain plane.
 # This is used only by the explicit v3 live-probe bundle target below.
 debug-universal:
-	swift build -c debug --arch arm64 --arch x86_64 --product solstone $(SWIFT_BUILD_FLAGS)
+	./scripts/with-import-reader build -c debug --arch arm64 --arch x86_64 --product solstone $(SWIFT_BUILD_FLAGS)
 	swift build -c debug --arch arm64 --arch x86_64 --product solstone-watchdog $(SWIFT_BUILD_FLAGS)
 ifeq ($(BROWSER_PREVIEW),1)
 	swift build -c debug --arch arm64 --arch x86_64 --product solstone-browser-host $(SWIFT_BUILD_FLAGS)
@@ -150,7 +150,7 @@ endif
 # Local ad-hoc test builds only; never shipped; never set by any production target.
 # The bundle uses the same pinned credential backend as production; no Info.plist plane override.
 release-universal-adhoc:
-	swift build -c release --arch arm64 --arch x86_64 --product solstone $(SWIFT_BUILD_FLAGS)
+	./scripts/with-import-reader build -c release --arch arm64 --arch x86_64 --product solstone $(SWIFT_BUILD_FLAGS)
 	swift build -c release --arch arm64 --arch x86_64 --product solstone-watchdog $(SWIFT_BUILD_FLAGS)
 ifeq ($(BROWSER_PREVIEW),1)
 	swift build -c release --arch arm64 --arch x86_64 --product solstone-browser-host $(SWIFT_BUILD_FLAGS)
@@ -188,7 +188,7 @@ clean:
 
 # Run tests
 test:
-	swift test
+	./scripts/with-import-reader test
 
 ax-contract:
 	AX_CONTRACT_REGEN=1 ./scripts/run-ci.sh -c release -Xswiftc -DSOLSTONE_TEST_SUPPORT --filter AXContractTests.contractMatchesCommittedFileOrRegenerates
@@ -220,11 +220,11 @@ integration-native:
 		test -x "$${SOLSTONE_JOURNAL_INTEGRATION_FIXTURE:-}" || { echo "error: SOLSTONE_JOURNAL_INTEGRATION_FIXTURE=<built journal-integration-fixture> required"; exit 1; }; \
 		echo "integration-native: runtime $$("$$RUNTIME/bin/solstone" --version) tree-sha256=$$(cd "$$RUNTIME" && find bin lib share -type f | sort | xargs shasum -a 256 | shasum -a 256 | cut -d' ' -f1) at $$RUNTIME"; \
 		echo "integration-native: fixture $$(shasum -a 256 "$$SOLSTONE_JOURNAL_INTEGRATION_FIXTURE" | cut -d' ' -f1) at $$SOLSTONE_JOURNAL_INTEGRATION_FIXTURE"; \
-		SOLSTONE_NATIVE_INTEGRATION=1 SOLSTONE_NATIVE_RUNTIME_DIR="$$RUNTIME" swift test --no-parallel --filter NativeIntegration
+		SOLSTONE_NATIVE_INTEGRATION=1 SOLSTONE_NATIVE_RUNTIME_DIR="$$RUNTIME" ./scripts/with-import-reader test --no-parallel --filter NativeIntegration
 
 # Render view snapshots
 snapshot:
-	swift test --filter Snapshot
+	./scripts/with-import-reader test --filter Snapshot
 
 check-dev-deps:
 	@xcodebuild -version > /dev/null 2>&1 || \

@@ -151,7 +151,11 @@ run_tests() {
   echo "==> swift test"
   # Suite-level parallelism overloads short deterministic fixture deadlines.
   # Individual concurrency/race tests still drive their own competing tasks.
-  swift test --no-parallel ${CI_SWIFT_ARGUMENTS[@]+"${CI_SWIFT_ARGUMENTS[@]}"} 2>&1
+  local driver=swift
+  if [[ "$PACKAGE_ROOT" == "$(cd "$SCRIPT_DIR/.." && pwd)" ]]; then
+    driver="$SCRIPT_DIR/with-import-reader"
+  fi
+  "$driver" test --no-parallel ${CI_SWIFT_ARGUMENTS[@]+"${CI_SWIFT_ARGUMENTS[@]}"} 2>&1
   echo "==> python unittest"
   python3 -m unittest discover scripts/tests 2>&1
 }

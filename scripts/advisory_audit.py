@@ -3,7 +3,7 @@
 # Copyright (c) 2026 sol pbc
 """Authenticated, mirror-bound, offline cargo-deny audit for solstone-macos.
 
-Audits every tracked Rust lockfile in solstone-macos (vendor/sparkle/update-auth/Cargo.lock)
+Audits every tracked Rust lockfile in solstone-macos (the update verifier and import bridge)
 and the pinned solstone-terminal revision from solpbc/solstone-linux (TERMINAL_CRATE_REV in
 Makefile) against one signed RustSec advisory mirror packet, emitting one compact
 solstone.advisory-audit.v1 JSON witness per graph on stdout.
@@ -39,7 +39,9 @@ CACHE_HASH_SEED = 0xCA80DE71
 POLICY_REL_PATH = "deny.toml"
 UPDATE_AUTH_MANIFEST_REL = "vendor/sparkle/update-auth/Cargo.toml"
 UPDATE_AUTH_LOCK_REL = "vendor/sparkle/update-auth/Cargo.lock"
-EXPECTED_LOCKFILES = frozenset({UPDATE_AUTH_LOCK_REL})
+READER_MANIFEST = "ImportArchive/Cargo.toml"
+READER_LOCK = "ImportArchive/Cargo.lock"
+EXPECTED_LOCKFILES = frozenset({UPDATE_AUTH_LOCK_REL, READER_LOCK})
 TERMINAL_MANIFEST_REL = "crates/solstone-terminal/Cargo.toml"
 
 _MASK64 = (1 << 64) - 1
@@ -623,6 +625,42 @@ def run_cargo_deny_graph(
     return sha256_hex(lock_before), advisories
 
 
+def verify_reader(repo: Path, linux: Path, git: Path, config: Path, templates: Path) -> None:
+    root = repo / "ImportArchive"
+    for path in [root, root / "linux.rev", repo / READER_MANIFEST, repo / READER_LOCK, root / "crates"]:
+        if path.is_symlink() or not path.exists():
+            raise AuditError(f"missing or symlinked reader input: {path}")
+    revision = (root / "linux.rev").read_text(encoding="ascii").strip()
+    if not re.fullmatch("[0-9a-f]{40}", revision):
+        raise AuditError("invalid import reader revision")
+    for crate in ("solstone-import-archive", "solstone-folder-sync"):
+        folder = root / "crates" / crate
+        if crate == "solstone-folder-sync" and not folder.exists():
+            continue
+        paths = run_git(
+            git, linux, ["ls-tree", "-rz", f"{revision}:crates/{crate}"],
+            config, templates, "read pinned import sources",
+        ).stdout.split(b"\0")
+        expected = {}
+        for row in filter(None, paths):
+            meta, name = row.split(b"\t", 1)
+            mode, kind, digest = meta.split()
+            if mode != b"100644" or kind != b"blob":
+                raise AuditError("unsupported pinned import source")
+            expected[name.decode()] = digest.decode()
+        actual = {}
+        for path in [folder, *folder.rglob("*")]:
+            if path.is_symlink():
+                raise AuditError("symlink in vendored import sources")
+            if path.is_dir():
+                continue
+            data = path.read_bytes()
+            header = f"blob {len(data)}\0".encode()
+            actual[path.relative_to(folder).as_posix()] = hashlib.sha1(header + data).hexdigest()
+        if not expected or expected != actual:
+            raise AuditError(f"vendored {crate} differs from {revision}")
+
+
 def run_audit(
     repo: Path,
     bundle: str,
@@ -899,6 +937,12 @@ def run_audit(
             locator,
         )
 
+        verify_reader(repo, linux_repo_path, git_bin, gitconfig, template_root)
+        reader_lock_sha, reader_advisories = run_cargo_deny_graph(
+            cargo_deny_bin, repo, repo / READER_MANIFEST, READER_MANIFEST,
+            repo / READER_LOCK, config_rendered, locator,
+        )
+
         # Verify no repo or packet files mutated during audit.
         if policy_abs.read_bytes() != policy_bytes_before:
             raise AuditError(f"{POLICY_REL_PATH} changed during advisory audit")
@@ -942,7 +986,11 @@ def run_audit(
         w2["cargo_lock_sha256"] = term_lock_sha
         w2["advisories"] = term_advisories
 
-        witnesses = [w1, w2]
+        w3 = dict(base_witness)
+        w3["manifest_path"] = READER_MANIFEST
+        w3["cargo_lock_sha256"] = reader_lock_sha
+        w3["advisories"] = reader_advisories
+        witnesses = [w1, w2, w3]
     except BaseException as exc:
         audit_error = exc
     finally:

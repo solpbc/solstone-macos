@@ -1,0 +1,31 @@
+#!/bin/bash
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (c) 2026 sol pbc
+# Run SwiftPM with the matching host or universal archive, e.g. scripts/with-import-reader test.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export RUSTUP_TOOLCHAIN=1.97.1
+export MACOSX_DEPLOYMENT_TARGET=15.0
+root="$PWD/.build/import-reader"
+slices=()
+for target in aarch64-apple-darwin x86_64-apple-darwin; do
+    if [[ " $* " != *" --arch "* ]]; then
+        case "$(uname -m):$target" in
+            arm64:x86_64-*|x86_64:aarch64-*) continue ;;
+        esac
+    fi
+    cargo build --locked --release --manifest-path ImportArchive/Cargo.toml \
+        --target-dir "$root" --target "$target" -p solstone-import-bridge
+    slices+=("$root/$target/release/libsolstone_import_bridge.a")
+done
+# SwiftPM does not track the contents of a library outside the package graph.
+# Change the link command when the Rust bytes change, including on warm builds.
+key=$(shasum -a 256 "${slices[@]}" | shasum -a 256 | cut -d' ' -f1)
+dir="$root/link/$key"
+mkdir -p "$dir"
+archive="$dir/libsolstone_import_bridge.a"
+if [[ ! -f "$archive" ]]; then
+    lipo -create "${slices[@]}" -output "$archive.$$"
+    mv "$archive.$$" "$archive"
+fi
+exec swift "$@" -Xlinker "-L$dir"
