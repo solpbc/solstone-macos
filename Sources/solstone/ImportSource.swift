@@ -904,6 +904,14 @@ extension ImportSource {
 
     }
 
+    static func openCurrentReview(
+        current: () -> Bool, refresh: () async -> Bool,
+        resolve: () -> String?, open: (String) -> Void
+    ) async {
+        guard current(), await refresh(), current(), let fragment = resolve() else { return }
+        open(fragment)
+    }
+
     func takeoutPhotosAction(_ action: String, id: String? = nil) async {
         if action == "start_from_discovery" { await discoveryAction("prepare_photos", id: id); return }
         let authority = cachedAuthority
@@ -913,18 +921,24 @@ extension ImportSource {
         }
         let binding = authority.binding
         if ["confirm_import", "select_range"].contains(action) { return }
-        if ["start_scan", "open_review", "retry_run", "rescan_to_resume"].contains(action) {
+        if action == "open_review" {
+            guard let id else { return }
+            await Self.openCurrentReview(
+                current: { self.current(authority) },
+                refresh: { await self.refreshCapabilities(binding, required: true) && self.photosReady },
+                resolve: {
+                    let response = Self.invoke(self.message("review", ["id": id]))
+                    let value = try? JSONSerialization.jsonObject(with: response) as? [String: String]
+                    return value?["fragment"]
+                },
+                open: { self.openTakeoutReview?($0) }
+            )
+            return
+        }
+        if ["start_scan", "retry_run", "rescan_to_resume"].contains(action) {
             guard await refreshCapabilities(binding, required: true), photosReady else { return }
         }
         guard current(authority), photosReady || ["cancel_run", "dismiss_run", "remove_input_item"].contains(action) else { return }
-        if action == "open_review" {
-            guard let id else { return }
-            let response = Self.invoke(message("review", ["id": id]))
-            guard let value = try? JSONSerialization.jsonObject(with: response) as? [String: String],
-                  let fragment = value["fragment"] else { return }
-            openTakeoutReview?(fragment)
-            return
-        }
         var values: [String: Any] = ["action": action, "id": id ?? ""]
         if ["pick_archives", "pick_folder", "pick_export", "add_more_parts", "relocate_export"].contains(action) {
             let panel = NSOpenPanel()

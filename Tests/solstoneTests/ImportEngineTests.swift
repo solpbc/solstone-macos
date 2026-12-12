@@ -2531,7 +2531,7 @@ struct ImportEngineTests {
     }
 }
 
-@Test func discoveryRejectsPairingChangesBeforeDispatchAndDuringExchange() {
+@Test @MainActor func discoveryRejectsPairingChangesBeforeDispatchAndDuringExchange() async {
     let a = DiscoveryAuthority(binding: "first", generation: 1)
     let b = DiscoveryAuthority(binding: "second", generation: 2)
     let restored = DiscoveryAuthority(binding: "first", generation: 3)
@@ -2540,4 +2540,25 @@ struct ImportEngineTests {
     #expect(!a.matches(cached: a, live: b))
     #expect(!a.matches(cached: restored, live: restored))
     #expect(!a.matches(cached: a, live: restored))
+
+    for (before, after) in [(a, a), (b, b), (a, b), (a, restored)] {
+        var live = before
+        var refreshed = false
+        var opened = false
+        var resolved = false
+        await ImportSource.openCurrentReview(
+            current: { a.matches(cached: a, live: live) },
+            refresh: {
+                refreshed = true
+                await Task.yield()
+                live = after
+                return true
+            },
+            resolve: { resolved = true; return "review" },
+            open: { _ in opened = true }
+        )
+        #expect(refreshed == (before == a))
+        #expect(resolved == (after == a && before == a))
+        #expect(opened == resolved)
+    }
 }
