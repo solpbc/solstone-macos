@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
-#[path = "../src/eligibility.rs"]
+#[path = "../../vendor/solstone-folder-eligibility/src/eligibility.rs"]
 mod eligibility;
 use eligibility::{Delivery, delivery};
 

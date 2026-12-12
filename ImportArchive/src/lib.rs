@@ -2,7 +2,6 @@
 // Copyright (c) 2026 sol pbc
 
 mod download;
-#[path = "../../vendor/solstone-folder-eligibility/ffi/folder.rs"]
 mod folder;
 mod transfer;
 
