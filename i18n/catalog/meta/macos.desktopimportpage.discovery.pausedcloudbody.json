@@ -1,6 +1,6 @@
 {
-  "description": "Body when repeat check folder moved or became non-local.",
-  "context": "Body when repeat check folder moved or became non-local.",
+  "description": "Recovery guidance for an unsupported repeat check location. A local drive can also be unsupported.",
+  "context": "Recovery guidance for an unsupported repeat check location. A local drive can also be unsupported.",
   "surfaces": [
     "native-app"
   ],
@@ -15,7 +15,7 @@
   ],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "60655db46d375fc9e4ef9a402ed1a3e121cf2b54eb462fe88c5744372a0ea9c8",
+  "source_revision": "d924d63fa04a2e0e64cfa38ba31338494da7fdfaf17668f04fd2c1ee605ffbd4",
   "risk": "routine",
   "auto_merge": true
 }

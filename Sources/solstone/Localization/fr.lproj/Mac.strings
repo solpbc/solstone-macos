@@ -1189,9 +1189,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65616363657373</key>
 	<string>l’app solstone n’a pas accès à ⁨%1$@⁩. autorise l’accès dans Réglages Système › Confidentialité et sécurité › Fichiers et dossiers, ou choisis un autre dossier.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65636c6f7564626f6479</key>
-	<string>l’app solstone ignore les dossiers cloud, redirigés ou distants pour que la vérification ne déclenche pas de téléchargements. choisis plutôt un dossier local.</string>
+	<string>essaie un autre dossier sur cet ordinateur ou sélectionne toi-même le fichier d’exportation.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65636c6f7564686561646c696e65</key>
-	<string>⁨%1$@⁩ n’est pas un dossier local</string>
+	<string>l’app solstone ne peut pas vérifier ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f74686572686561646572</key>
 	<string>vérification ponctuelle · ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f746865727375626e6f7465</key>
@@ -1211,9 +1211,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564616363657373686561646c696e65</key>
 	<string>vérification en pause · l’app solstone ne peut pas accéder à ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564636c6f7564626f6479</key>
-	<string>l’app solstone n’a pas pu confirmer ⁨%1$@⁩ à son emplacement local d’origine et ignore les dossiers cloud, redirigés ou distants pour que la vérification ne déclenche pas de téléchargements. choisis plutôt un dossier local.</string>
+	<string>essaie un autre dossier sur cet ordinateur ou sélectionne toi-même le fichier d’exportation dans ⁨%1$@⁩.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564636c6f7564686561646c696e65</key>
-	<string>vérification en pause · ⁨%1$@⁩ a été déplacé ou n’est pas local</string>
+	<string>vérification en pause · l’app solstone ne peut pas vérifier ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e626c6f67676572</key>
 	<string>la liste du ZIP correspond à un export Blogger.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e63686174</key>

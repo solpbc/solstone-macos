@@ -1,6 +1,6 @@
 {
-  "description": "Headline when one-time check targets a cloud or remote folder.",
-  "context": "Headline when one-time check targets a cloud or remote folder.",
+  "description": "Headline for an unsupported one-time check location. A local drive can also be unsupported.",
+  "context": "Headline for an unsupported one-time check location. A local drive can also be unsupported.",
   "surfaces": [
     "native-app"
   ],
@@ -15,7 +15,7 @@
   ],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "4cc81171ba3a049dc41126fd0e20fc25e0b7eed472905512b67dcc7d957b8a25",
+  "source_revision": "667e3a1feb48fc5fc52fa0e66cb5015de2ebf362362945c52e0f25b2a4bfbfc4",
   "risk": "routine",
   "auto_merge": true
 }

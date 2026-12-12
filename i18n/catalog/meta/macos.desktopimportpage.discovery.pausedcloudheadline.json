@@ -1,6 +1,6 @@
 {
-  "description": "Headline when repeat check folder moved or became non-local.",
-  "context": "Headline when repeat check folder moved or became non-local.",
+  "description": "Headline for an unsupported repeat check location. A local drive can also be unsupported.",
+  "context": "Headline for an unsupported repeat check location. A local drive can also be unsupported.",
   "surfaces": [
     "native-app"
   ],
@@ -15,7 +15,7 @@
   ],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "3f806a850aab396a37da01476fbc70848ebbba84747715d2064ae1b10d042eff",
+  "source_revision": "0fc2c9560fc0b51524e2cafd614542d61ed133f9531418f00d7b9b43e6e4d430",
   "risk": "routine",
   "auto_merge": true
 }

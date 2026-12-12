@@ -1189,9 +1189,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65616363657373</key>
 	<string>die solstone-App hat keinen Zugriff auf ⁨%1$@⁩. erlaube den Zugriff unter Systemeinstellungen › Datenschutz &amp; Sicherheit › Dateien &amp; Ordner oder wähle einen anderen Ordner.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65636c6f7564626f6479</key>
-	<string>die solstone-App überspringt Cloud-, umgeleitete oder entfernte Ordner, damit die Prüfung keine Downloads auslöst. wähle stattdessen einen lokalen Ordner.</string>
+	<string>versuch es mit einem anderen Ordner auf diesem Computer oder wähle die Exportdatei selbst aus.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65636c6f7564686561646c696e65</key>
-	<string>⁨%1$@⁩ ist kein lokaler Ordner</string>
+	<string>die solstone-App kann ⁨%1$@⁩ nicht prüfen</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f74686572686561646572</key>
 	<string>einmalige Prüfung · ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f746865727375626e6f7465</key>
@@ -1211,9 +1211,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564616363657373686561646c696e65</key>
 	<string>Prüfung pausiert · die solstone-App kann nicht auf ⁨%1$@⁩ zugreifen</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564636c6f7564626f6479</key>
-	<string>die solstone-App konnte ⁨%1$@⁩ nicht an seinem ursprünglichen lokalen Ort bestätigen und überspringt Cloud-, umgeleitete oder entfernte Ordner, damit die Prüfung keine Downloads auslöst. wähle stattdessen einen lokalen Ordner.</string>
+	<string>versuch es mit einem anderen Ordner auf diesem Computer oder wähle die Exportdatei aus ⁨%1$@⁩ selbst aus.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564636c6f7564686561646c696e65</key>
-	<string>Prüfung pausiert · ⁨%1$@⁩ wurde verschoben oder ist nicht lokal</string>
+	<string>Prüfung pausiert · die solstone-App kann ⁨%1$@⁩ nicht prüfen</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e626c6f67676572</key>
 	<string>ZIP-Liste passt zu einem Blogger-Export.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e63686174</key>

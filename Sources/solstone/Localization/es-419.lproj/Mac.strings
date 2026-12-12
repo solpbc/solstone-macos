@@ -1189,9 +1189,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65616363657373</key>
 	<string>la app de solstone no tiene acceso a ⁨%1$@⁩. permite el acceso en Configuración del Sistema › Privacidad y seguridad › Archivos y carpetas, o elige otra carpeta.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65636c6f7564626f6479</key>
-	<string>la app de solstone omite carpetas en la nube, redirigidas o remotas para que la revisión no active descargas. elige una carpeta local en su lugar.</string>
+	<string>prueba con otra carpeta de esta computadora o elige el archivo de exportación manualmente.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65636c6f7564686561646c696e65</key>
-	<string>⁨%1$@⁩ no es una carpeta local</string>
+	<string>la app de solstone no puede revisar ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f74686572686561646572</key>
 	<string>revisión única · ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f746865727375626e6f7465</key>
@@ -1211,9 +1211,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564616363657373686561646c696e65</key>
 	<string>revisión pausada · la app de solstone no puede acceder a ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564636c6f7564626f6479</key>
-	<string>la app de solstone no pudo confirmar ⁨%1$@⁩ en su ubicación local original y omite carpetas en la nube, redirigidas o remotas para que la revisión no active descargas. elige una carpeta local en su lugar.</string>
+	<string>prueba con otra carpeta de esta computadora o elige manualmente el archivo de exportación de ⁨%1$@⁩.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564636c6f7564686561646c696e65</key>
-	<string>revisión pausada · ⁨%1$@⁩ se movió o no es local</string>
+	<string>revisión pausada · la app de solstone no puede revisar ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e626c6f67676572</key>
 	<string>la lista del ZIP coincide con una exportación de Blogger.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e63686174</key>

@@ -1189,9 +1189,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65616363657373</key>
 	<string>the solstone app doesn't have access to %1$@. allow access in System Settings › Privacy &amp; Security › Files &amp; Folders, or choose another folder.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65636c6f7564626f6479</key>
-	<string>the solstone app skips cloud-backed, redirected, or remote folders so checking doesn't trigger downloads. choose a local folder instead.</string>
+	<string>try another folder on this computer, or choose the export file yourself.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65636c6f7564686561646c696e65</key>
-	<string>%1$@ isn't a local folder</string>
+	<string>the solstone app can't check %1$@</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f74686572686561646572</key>
 	<string>one-time check · %1$@</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f746865727375626e6f7465</key>
@@ -1211,9 +1211,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564616363657373686561646c696e65</key>
 	<string>checking paused · the solstone app can't access %1$@</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564636c6f7564626f6479</key>
-	<string>the solstone app couldn't confirm %1$@ in its original local spot, and skips cloud-backed, redirected, or remote folders so checking doesn't trigger downloads. choose a local folder instead.</string>
+	<string>try another folder on this computer, or choose the export file from %1$@ yourself.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564636c6f7564686561646c696e65</key>
-	<string>checking paused · %1$@ moved or isn't local</string>
+	<string>checking paused · the solstone app can't check %1$@</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e626c6f67676572</key>
 	<string>ZIP list matches a Blogger export.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e63686174</key>

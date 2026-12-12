@@ -3263,9 +3263,9 @@ macos.desktopimportpage.discovery.mixedcaveattakeout = మిశ్రమ ZIP ·
 
 macos.desktopimportpage.discovery.onetimeaccess = solstone యాప్‌కు { $folder } యాక్సెస్ లేదు. System Settings › Privacy & Security › Files & Foldersలో యాక్సెస్ ఇవ్వండి లేదా మరో ఫోల్డర్ ఎంచుకోండి.
 
-macos.desktopimportpage.discovery.onetimecloudbody = తనిఖీ డౌన్‌లోడ్‌లను ప్రారంభించకుండా solstone యాప్ క్లౌడ్-ఆధారిత, రీడైరెక్ట్ చేసిన లేదా రిమోట్ ఫోల్డర్‌లను దాటవేస్తుంది. బదులుగా లోకల్ ఫోల్డర్ ఎంచుకోండి.
+macos.desktopimportpage.discovery.onetimecloudbody = ఈ కంప్యూటర్‌లోని మరో ఫోల్డర్‌ను ప్రయత్నించండి లేదా ఎగుమతి ఫైల్‌ను మీరే ఎంచుకోండి.
 
-macos.desktopimportpage.discovery.onetimecloudheadline = { $folder } లోకల్ ఫోల్డర్ కాదు
+macos.desktopimportpage.discovery.onetimecloudheadline = solstone యాప్ { $folder }ని తనిఖీ చేయలేదు
 
 macos.desktopimportpage.discovery.otherheader = ఒకసారి తనిఖీ · { $folder }
 
@@ -3285,9 +3285,9 @@ macos.desktopimportpage.discovery.pausedaccessbody = మునుపటి స�
 
 macos.desktopimportpage.discovery.pausedaccessheadline = తనిఖీ విరామంలో ఉంది · solstone యాప్ { $folder }ని యాక్సెస్ చేయలేదు
 
-macos.desktopimportpage.discovery.pausedcloudbody = solstone యాప్ { $folder }ని దాని అసలు లోకల్ స్థానంలో నిర్ధారించలేకపోయింది మరియు తనిఖీ డౌన్‌లోడ్‌లను ప్రారంభించకుండా క్లౌడ్-ఆధారిత, రీడైరెక్ట్ చేసిన లేదా రిమోట్ ఫోల్డర్‌లను దాటవేస్తుంది. బదులుగా లోకల్ ఫోల్డర్ ఎంచుకోండి.
+macos.desktopimportpage.discovery.pausedcloudbody = ఈ కంప్యూటర్‌లోని మరో ఫోల్డర్‌ను ప్రయత్నించండి లేదా { $folder } నుండి ఎగుమతి ఫైల్‌ను మీరే ఎంచుకోండి.
 
-macos.desktopimportpage.discovery.pausedcloudheadline = తనిఖీ విరామంలో ఉంది · { $folder } మారింది లేదా లోకల్ కాదు
+macos.desktopimportpage.discovery.pausedcloudheadline = తనిఖీ విరామంలో ఉంది · solstone యాప్ { $folder }ని తనిఖీ చేయలేదు
 
 macos.desktopimportpage.discovery.reasonblogger = ZIP జాబితా Blogger ఎక్స్‌పోర్ట్‌తో సరిపోలుతోంది.
 
