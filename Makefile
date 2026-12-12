@@ -195,6 +195,7 @@ ax-contract:
 	AX_CONTRACT_REGEN=1 ./scripts/run-ci.sh --filter AXContractTests.contractMatchesCommittedFileOrRegenerates
 
 ci: check-sparkle check-catalog
+	shasum -a 256 -c vendor/solstone-folder-eligibility.sha256
 	shasum -a 256 -c vendor/solstone-core-structured-exports.sha256
 	shasum -a 256 -c vendor/solstone-import-transfer.sha256
 	@./scripts/run-ci.sh

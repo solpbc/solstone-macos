@@ -2,6 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 #pragma once
+#include "../../../vendor/solstone-folder-eligibility/ffi/folder.h"
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>

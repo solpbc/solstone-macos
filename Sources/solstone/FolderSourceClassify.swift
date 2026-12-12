@@ -3,6 +3,7 @@
 
 import CryptoKit
 import Foundation
+import ImportArchiveBridge
 
 /// Deterministic file classification, partial-download / junk filtering, symlink
 /// confinement, bounded LCS note net-diff detection, and folder overlap checking.
@@ -188,19 +189,13 @@ enum FolderSourceClassify {
             fileKind = .other
         }
 
-        let withinSize = sizeBytes >= 0 && sizeBytes <= supported.maxContentBytes
-        let delivery: FolderDeliveryMode
-        if fileKind == .photos && sharedPhotoPath {
-            delivery = (kinds.photos || kinds.other) ? .metadataOnly : .ignore
-        } else if fileKind == .other {
-            delivery = kinds.other ? .metadataOnly : .ignore
-        } else if kinds.includes(fileKind) {
-            delivery = withinSize ? .content : .metadataOnly
-        } else if kinds.other {
-            delivery = .metadataOnly
-        } else {
-            delivery = .ignore
-        }
+        let decision = solstone_folder_delivery(
+            kinds.includes(fileKind), kinds.other,
+            sizeBytes >= 0 && sizeBytes <= supported.maxContentBytes,
+            fileKind == .other || (fileKind == .photos && sharedPhotoPath)
+        )
+        let delivery: FolderDeliveryMode = decision.included
+            ? (decision.content ? .content : .metadataOnly) : .ignore
         return (fileKind, delivery)
     }
 
