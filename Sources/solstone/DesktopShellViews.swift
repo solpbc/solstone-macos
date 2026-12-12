@@ -95,6 +95,7 @@ extension SettingsView {
                         ImportTile(
                             snapshot: appState.importSource?.snapshot ?? ImportSnapshot(),
                             journalOnlyReviews: journalOnlyReviews,
+                            discoveryUnseen: appState.importSource?.discovery.unseen ?? 0,
                             selected: shellLayout != .phone && pane == .importPage,
                             compact: shellLayout == .narrow,
                             keyboardFocused: tileFocusFromKeyboard && focusedTile == .importTile
@@ -308,7 +309,11 @@ extension SettingsView {
             DesktopImportPage(
                 appState: appState,
                 header: AnyView(paneHeader(ImportCopy.title, systemImage: "square.and.arrow.down")),
-                openScreenshots: { openPane(.source(.screenshots)) }
+                openScreenshots: { openPane(.source(.screenshots)) },
+                discoveryState: appState.importSource?.discovery,
+                discoveryAction: { action, id in
+                    await appState.importSource?.discoveryAction(action, id: id)
+                }
             )
         case .addMore:
             DesktopAddMorePane(

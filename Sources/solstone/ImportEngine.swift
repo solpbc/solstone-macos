@@ -6,6 +6,14 @@ import ImageIO
 import os
 import UniformTypeIdentifiers
 
+struct DiscoveryIntake: Sendable {
+    let file: FileHandle?
+    let length: Int64
+    let journalPackage: Bool
+    let current: @Sendable () -> Bool
+    let move: @Sendable (URL, URL) -> Bool
+}
+
 private let importEngineLog = Logger(subsystem: "app.solstone.observer", category: "import")
 
 /// Acquires an OS activity hold preventing App Nap and idle system sleep while an import upload
@@ -172,7 +180,7 @@ actor ImportEngine {
 
     /// Copies each file into the store before returning, one add at a time. A handoff from the
     /// journal window is kept with each item and sent with its save.
-    func add(_ urls: [URL], handoff: ImportHandoff? = nil) async -> ImportAddResult {
+    func add(_ urls: [URL], handoff: ImportHandoff? = nil, checked: DiscoveryIntake? = nil) async -> ImportAddResult {
         ensureStarted()
         if store.unreadable {
             return ImportAddResult(outcomes: urls.map { ($0.lastPathComponent, .refused(.noSpace)) })
@@ -183,7 +191,7 @@ actor ImportEngine {
             return await Task.detached {
                 importIntake(
                     urls, store: store, freeSpace: freeSpace, convertHEIC: convertHEIC,
-                    maxBytes: maxBytes, runningMarker: runningMarker, handoff: handoff
+                    maxBytes: maxBytes, runningMarker: runningMarker, handoff: handoff, checked: checked
                 )
             }.value
         }
@@ -670,6 +678,7 @@ func importIntake(
     maxBytes: Int64,
     runningMarker: URL,
     handoff: ImportHandoff? = nil,
+    checked: DiscoveryIntake? = nil,
     copyChunk: Int = 64 * 1024,
     spaceCheckEvery: Int64 = 4 * 1024 * 1024
 ) -> ImportAddResult {
@@ -714,7 +723,7 @@ func importIntake(
         let type = values?.contentType ?? UTType(filenameExtension: url.pathExtension)
         let decision = importIntakeDecision(type)
         if case .refuse(let reason) = decision { return .refused(reason) }
-        let reported = values?.fileSize.map(Int64.init)
+        let reported = checked?.length ?? values?.fileSize.map(Int64.init)
         if let reported, reported > maxBytes { return .refused(.tooLarge) }
         let free = freeSpace()
         if let reported, free - reported < importMinFreeBytes { return .refused(.noSpace) }
@@ -727,7 +736,10 @@ func importIntake(
         }
         switch decision {
         case .accept(let mime):
-            if (type == .zip || url.pathExtension.lowercased() == "zip"),
+            if let checked, checked.journalPackage {
+                if let refusal = copy(url, to: url) { return abandon(refusal) }
+            }
+            if checked?.journalPackage != false, (type == .zip || url.pathExtension.lowercased() == "zip"),
                AppleJournalImportPackager.looksLikeAppleJournalArchive(url) {
                 do {
                     _ = try AppleJournalImportPackager.packageArchive(url, to: payload, maxBytes: maxBytes, freeSpace: freeSpace)
@@ -740,6 +752,7 @@ func importIntake(
                 }
                 return publish(id, name: importIntakeName(url.lastPathComponent, mime: "application/zip"), mime: "application/zip", payload: payload, abandon: abandon)
             }
+            if checked?.journalPackage == true { return abandon(.unsupportedType) }
             if let refusal = copy(url, to: payload) { return abandon(refusal) }
             return publish(id, name: importIntakeName(url.lastPathComponent, mime: mime), mime: mime, payload: payload, abandon: abandon)
         case .convertToJPEG:
@@ -759,15 +772,16 @@ func importIntake(
     }
 
     func publish(_ id: String, name: String, mime: String, payload: URL, abandon: (ImportIntakeRefusal) -> ImportAddOutcome) -> ImportAddOutcome {
+        guard checked?.current() != false else { return abandon(.unreadable) }
         guard let size = (try? fm.attributesOfItem(atPath: payload.path))?[.size] as? NSNumber,
-              store.publish(id, displayName: name, mime: mime, size: size.int64Value, handoff: handoff) else { return abandon(.noSpace) }
+              store.publish(id, displayName: name, mime: mime, size: size.int64Value, handoff: handoff, checkedMove: checked?.move) else { return abandon(.noSpace) }
         return .added(id: id)
     }
 
     /// Copies `source` to `target`, stopping at the size limit or the free-space floor.
     /// Drains an autorelease pool each iteration so multi-gigabyte copies stay O(1) in RAM.
     func copy(_ source: URL, to target: URL) -> ImportIntakeRefusal? {
-        guard let input = try? FileHandle(forReadingFrom: source) else { return .unreadable }
+        guard let input = checked?.file ?? (try? FileHandle(forReadingFrom: source)) else { return .unreadable }
         defer { try? input.close() }
         guard fm.createFile(atPath: target.path, contents: nil), let output = try? FileHandle(forWritingTo: target) else { return .noSpace }
         defer { try? output.close() }
@@ -785,6 +799,7 @@ func importIntake(
                 if chunk.isEmpty { return (0, nil) }
                 if copied + Int64(chunk.count) > maxBytes { return (0, .tooLarge) }
                 if sinceCheck >= spaceCheckEvery {
+                    if checked?.current() == false { return (0, .unreadable) }
                     if freeSpace() - spaceCheckEvery < importMinFreeBytes { return (0, .noSpace) }
                     sinceCheck = 0
                 }
@@ -796,7 +811,7 @@ func importIntake(
                 return (chunk.count, nil)
             }
             if let refusal = step.refusal { return refusal }
-            if step.count == 0 { return nil }
+            if step.count == 0 { return checked.map { copied != $0.length } == true ? .unreadable : nil }
             copied += Int64(step.count)
             sinceCheck += Int64(step.count)
         }

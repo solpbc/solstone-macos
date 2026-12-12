@@ -3852,6 +3852,9 @@ public final class AppState {
     /// What import's waiting reason and gate are read from.
     var importFacts: ImportFacts {
         var facts = ImportFacts()
+        facts.discoveryBinding = currentDurablePairing.map { PairingCredentialRevision(from: $0).revision }
+        facts.discoveryFolderPaths = folderSource?.snapshot.folders.map(\.path) ?? []
+        facts.discoveryMark = confirmedMark
         facts.paired = deckHasJournal
         facts.markConfirmed = !needsJournalMarkConfirmation
         facts.syncPaused = config.syncPaused
@@ -3878,6 +3881,7 @@ public final class AppState {
             appSupportDirectory: appSupport,
             resolver: ingestBaseURLResolver,
             facts: { [weak self] in self?.importFacts ?? ImportFacts() },
+            credentialStore: credentialStore,
             sourceTotals: sourceTotals ?? openSourceTotals(appSupport: appSupport),
             reportDelivery: { [weak self] instance in
                 await MainActor.run {

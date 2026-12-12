@@ -274,6 +274,39 @@ struct AppleJournalImportPackagerTests {
         #expect(!AppleJournalImportPackager.looksLikeAppleJournalArchive(otherZip))
     }
 
+    @Test func discoveryPackageCannotFallBackToTheRawArchive() throws {
+        let tmp = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: tmp) }
+        let original = tmp.appendingPathComponent("archive.zip")
+        let writer = try AppleNotesZipWriter(url: original)
+        try writer.addEntry(path: "AppleJournalEntries/Entries/note.html", data: Data("<html>unrecognized</html>".utf8))
+        try writer.addEntry(path: "unrelated.txt", data: Data("private marker".utf8))
+        try writer.finish()
+        let store = ImportCustodyStore(root: tmp.appendingPathComponent("custody"))
+        let length = Int64(try Data(contentsOf: original).count)
+        func attempt(_ journal: Bool, _ count: Int64, _ free: Int64, _ permitted: Bool) throws -> ImportAddOutcome {
+            let target = tmp.appendingPathComponent(UUID().uuidString + ".zip")
+            let checked = DiscoveryIntake(file: try FileHandle(forReadingFrom: original), length: count,
+                journalPackage: journal, current: { true }, move: { from, to in
+                    guard permitted else { return false }
+                    return rename(from.path, to.path) == 0
+                })
+            return importIntake([target], store: store, freeSpace: { free }, convertHEIC: importConvertHEICToJPEG,
+                maxBytes: importMaxBytes, runningMarker: tmp.appendingPathComponent("running"), checked: checked).outcomes[0].outcome
+        }
+        let plenty = importMinFreeBytes * 4
+        #expect(try attempt(true, length, plenty, true) == .refused(.unsupportedType))
+        #expect(try attempt(false, length + 1, plenty, true) == .refused(.unreadable))
+        #expect(try attempt(false, length, importMinFreeBytes, true) == .refused(.noSpace))
+        #expect(try attempt(false, length, plenty, false) == .refused(.noSpace))
+        guard case .added(let id) = try attempt(false, length, plenty, true) else {
+            Issue.record("expected the checked whole-file choice to publish")
+            return
+        }
+        let item = try #require(store.item(id))
+        #expect(try Data(contentsOf: item.payloadURL) == Data(contentsOf: original))
+    }
+
     @Test func importEngineAcceptsAppleJournalFolderAndStillRefusesOrdinaryFolders() async throws {
         let tmp = try makeTempDir()
         defer { try? FileManager.default.removeItem(at: tmp) }

@@ -217,16 +217,24 @@ final class ImportCustodyStore: @unchecked Sendable {
     }
 
     /// Writes the record file; the in-memory record changes only once it is on disk.
-    private func persist(_ next: ImportCustodyFile) -> Bool {
+    private func persist(_ next: ImportCustodyFile, checkedMove: (@Sendable (URL, URL) -> Bool)? = nil) -> Bool {
         guard !unreadable, let data = try? JSONEncoder().encode(next) else { return false }
         let temporary = root.appendingPathComponent(".custody-\(UUID().uuidString).json")
         do {
             try data.write(to: temporary)
             try fsync(temporary)
-            if rename(temporary.path, recordURL.path) != 0 {
-                throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))
+            if let checkedMove {
+                guard checkedMove(temporary, recordURL) else {
+                    try? FileManager.default.removeItem(at: temporary)
+                    return false
+                }
+                // The bridge flushes the parent after rename, before remembering acceptance.
+            } else {
+                if rename(temporary.path, recordURL.path) != 0 {
+                    throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))
+                }
+                try fsync(root)
             }
-            try fsync(root)
         } catch {
             try? FileManager.default.removeItem(at: temporary)
             return false
@@ -271,7 +279,7 @@ final class ImportCustodyStore: @unchecked Sendable {
 
     /// Makes a staged add real: flush its copy and folder, move the folder into place, flush the
     /// path down to the store, then write its record. All under the lock, with nothing between.
-    func publish(_ id: String, displayName: String, mime: String, size: Int64, handoff: ImportHandoff? = nil) -> Bool {
+    func publish(_ id: String, displayName: String, mime: String, size: Int64, handoff: ImportHandoff? = nil, checkedMove: (@Sendable (URL, URL) -> Bool)? = nil) -> Bool {
         lock.withLock {
             guard !unreadable, !isUnsafeID(id), let kind = stagedKinds[id] else { return false }
             let staging = stagingRoot.appendingPathComponent(id, isDirectory: true)
@@ -301,7 +309,9 @@ final class ImportCustodyStore: @unchecked Sendable {
                 var next = file
                 next.items.append(row)
                 stagedKinds[id] = nil
-                return persist(next)
+                let published = persist(next, checkedMove: checkedMove)
+                if !published && checkedMove != nil { try? FileManager.default.removeItem(at: target) }
+                return published
             } catch {
                 if moved { stagedKinds[id] = nil }
                 return false

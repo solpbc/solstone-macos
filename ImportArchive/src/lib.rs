@@ -74,6 +74,8 @@ pub unsafe extern "C" fn sol_inspect_archive(
     .unwrap_or_else(|_| failed(1))
 }
 
+mod desktop;
+
 #[unsafe(no_mangle)]
 pub extern "C" fn sol_structured_export_max_bytes() -> usize {
     solstone_core_structured_exports::MAX_STRUCTURED_EXPORT_BYTES

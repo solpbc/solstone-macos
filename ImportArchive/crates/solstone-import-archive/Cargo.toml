@@ -10,8 +10,24 @@ publish = false
 workspace = true
 
 [dependencies]
+getrandom = "0.4"
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+jiff = { version = "1", default-features = false, features = ["std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+solstone-folder-sync = { path = "../solstone-folder-sync", version = "0.1.0" }
+tar = { version = "0.4", default-features = false }
 crc32fast = "1"
 flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
 
 [dev-dependencies]
 tempfile = "3"
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["fs"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem"] }
+winapi-util = "0.1.11"
