@@ -398,6 +398,34 @@ struct TilePinsTests {
 
     // MARK: E4: offline
 
+    @Test func aFailedStatusCheckCannotBeOverruledByAnOlderSuccess() async {
+        let failures: [any Error] = [
+            URLError(.timedOut), UploadError.invalidResponse, UploadError.serverError(.init(statusCode: 403))
+        ]
+        for window in TileStatusWindow.allCases {
+            for error in failures {
+                let rig = TilesRig()
+                defer { rig.clean() }
+                rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [item(tileA, name: "a", at: 1)])
+                await rig.connect()
+                let result = await exerciseStatusPoll(window) { flow in
+                    rig.store.tileStatusUnavailable = { flow.statusUnavailable() }
+                    rig.store.tileAccessLost = { flow.tilesOff() }
+                    rig.journal.statusError = error
+                    await rig.store.checkNow()
+                }
+                let refused: Bool
+                if case UploadError.serverError = error { refused = true } else { refused = false }
+                #expect(result.visible == (window == .active && !refused))
+                #expect(result.presentations == (window == .opening ? 0 : 1))
+                #expect(result.reads == (window == .renewal ? 1 : 0))
+                #expect(result.releases == (window == .active ? 0 : 1))
+                #expect(rig.store.pins.map(\.tile_id) == [tileA])
+                #expect(rig.store.isOffline)
+            }
+        }
+    }
+
     @Test func unreachableJournalKeepsTheCardsQuieter() async {
         let rig = TilesRig()
         defer { rig.clean() }

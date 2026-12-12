@@ -2861,6 +2861,7 @@ public final class AppState {
                 }
             }
             tiles.tileAccessLost = { WebTileOpener.shared.flow.tilesOff() }
+            tiles.tileStatusUnavailable = { WebTileOpener.shared.flow.statusUnavailable() }
             tilePins = tiles
             WebTileOpener.shared.appState = self
             dashboardLock.closeTiles = { WebTileOpener.shared.flow.lockFired() }

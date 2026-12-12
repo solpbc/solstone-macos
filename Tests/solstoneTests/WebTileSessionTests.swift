@@ -54,12 +54,6 @@ private func journalError(_ status: Int, _ reason: String) -> WebTileHTTPReply {
 
 private var request: [String: Any] { ["proto": "solstone.journal.tile", "v": 1, "id": "r1", "op": "store.get", "key": "k"] }
 
-/// Lets the best-effort `/close` tasks run.
-@MainActor
-private func settle() async {
-    for _ in 0..<20 { await Task.yield() }
-}
-
 /// A one-shot rendezvous. Fake late replies intentionally survive cancellation, but
 /// a missing event must fail the test and release the held task, never hang the suite.
 @MainActor
@@ -93,6 +87,18 @@ private final class FakeTransport: WebTileTransport {
     var status: () -> WebTilesState = { .offline }
     var suspendStatus: (@MainActor () async -> Void)?
     var didClose: ((String) -> Void)?
+    let packageStarted = TestSignal()
+
+    func waitForCloses(_ count: Int, at location: SourceLocation = #_sourceLocation) async {
+        guard closed.count < count else { return }
+        let done = TestSignal()
+        didClose = { [weak self] _ in
+            if self?.closed.count == count { done.finish() }
+        }
+        defer { didClose = nil }
+        await done.wait(at: location)
+    }
+
     var didRead: (() -> Void)?
     func freshState() async -> WebTilesState {
         let result = status()
@@ -118,6 +124,7 @@ private final class FakeTransport: WebTileTransport {
 
     func package(tileId: String) async throws -> WebTileHTTPReply {
         packageCalls += 1
+        packageStarted.finish()
         if offline { throw URLError(.cannotConnectToHost) }
         if packageHangs { try await Task.sleep(for: .seconds(30)) }
         packageGate?()
@@ -229,6 +236,42 @@ func exerciseDelayedTile(_ admission: WebTileAdmission, shouldOpen: Bool, during
         await closed.wait()
         #expect(environment.fake.closed == ["ts_one"])
     }
+}
+
+/// Run the app's status poll while an older successful final read is held.
+/// The stores use different test frameworks, so return observations to each.
+enum TileStatusWindow: CaseIterable { case opening, renewal, active }
+
+@MainActor
+func exerciseStatusPoll(_ window: TileStatusWindow, poll: (WebTileOpenFlow) async -> Void) async
+    -> (visible: Bool, presentations: Int, reads: Int, releases: Int) {
+    let environment = FakeEnvironment()
+    let flow = flow(environment)
+    let fake = environment.fake
+    if window != .opening {
+        _ = await flow.open(tileId: tileA, title: "", entry: .card)
+    }
+    if window == .active {
+        await poll(flow)
+    } else {
+        let started = TestSignal()
+        let resume = TestSignal()
+        defer { resume.finish() }
+        fake.dataReplies = [journalError(404, "session_not_found")]
+        fake.opens = [opened("ts_late")]
+        fake.suspendStatus = { started.finish(); await resume.wait() }
+        let pending = Task {
+            if window == .renewal { _ = try? await flow.current?.relay(request) }
+            else { _ = await flow.open(tileId: tileA, title: "", entry: .card) }
+        }
+        await started.wait()
+        await poll(flow)
+        resume.finish()
+        await pending.value
+        await fake.waitForCloses(window == .renewal ? 2 : 1)
+    }
+    return (flow.current != nil, environment.presented.count, fake.dataSessions.count,
+            fake.closed.filter { $0 == "ts_late" }.count)
 }
 
 @Suite("Web Tile: links, CIDs, record paths, relay")
@@ -513,13 +556,13 @@ struct WebTileOpenFlowTests {
         let flow = flow(environment)
         #expect(await flow.open(tileId: tileA, title: "", entry: .card) == .opened)
         #expect(environment.fake.packageCalls == 2)
-        await settle()
+        await environment.fake.waitForCloses(1)
         #expect(environment.fake.closed == ["ts_one"])
 
         let again = FakeEnvironment()
         again.fake.opens = [opened("ts_one", manifest: manifestTwo), opened("ts_two", manifest: manifestTwo)]
         #expect(await WebTileOpenFlow(environment: again, cache: nil).open(tileId: tileA, title: "", entry: .card) == .unavailable(reason: "not_available"))
-        await settle()
+        await again.fake.waitForCloses(2)
         #expect(Set(again.fake.closed) == ["ts_one", "ts_two"])
         #expect(again.presented.isEmpty)
         #expect(again.notices == [.cantOpen])
@@ -536,7 +579,7 @@ struct WebTileOpenFlowTests {
         environment.fake.packageGate = nil
         environment.fake.openGate = { flow.lockFired() }
         _ = await flow.open(tileId: tileA, title: "", entry: .card)
-        await settle()
+        await environment.fake.waitForCloses(1)
         #expect(environment.presented.isEmpty)
         #expect(environment.fake.closed == ["ts_one"])
         #expect(environment.notices.isEmpty)
@@ -575,7 +618,7 @@ struct WebTileOpenFlowTests {
         environment.fake.packageHangs = true
         let started = ContinuousClock.now
         let opening = Task { await flow.open(tileId: tileA, title: "", entry: .card) }
-        await settle()
+        await environment.fake.packageStarted.wait()
         #expect(environment.fake.packageCalls == 1)
         flow.lockFired()
         #expect(await opening.value == .unavailable(reason: "busy"))
@@ -634,7 +677,7 @@ struct WebTileOpenFlowTests {
         #expect(await flow.open(tileId: tileA, title: "", entry: .card) == .opened)
         resume.finish()
         _ = await first.value
-        await settle()
+        await environment.fake.waitForCloses(1)
         #expect(environment.fake.closed == ["ts_one"])
         #expect(environment.presented.count == 1)
         #expect(flow.current?.sessionId == "ts_two")
@@ -661,7 +704,7 @@ struct WebTileOpenFlowTests {
                     }
                     if early { environment.fake.packageGate = gate } else { environment.fake.openGate = gate }
                     _ = await flow.open(tileId: tileA, title: "", entry: entry)
-                    await settle()
+                    if !early && event != 5 { await environment.fake.waitForCloses(1) }
                     #expect(committed == (event == 5))
                     #expect(environment.presented.count == (event == 5 ? 1 : 0))
                     #expect(environment.fake.closed == (early || event == 5 ? [] : ["ts_one"]))
@@ -717,7 +760,7 @@ struct WebTileOpenFlowTests {
                 return latest
             }
             _ = await flow.open(tileId: tileA, title: "", entry: .dashboard)
-            await settle()
+            await environment.fake.waitForCloses(1)
             #expect(!committed)
             #expect(environment.presented.isEmpty)
             #expect(environment.fake.closed == ["ts_one"])
@@ -838,7 +881,7 @@ struct WebTileOpenFlowTests {
         _ = await flow.open(tileId: tileA, title: "", entry: .card)
         let first = try #require(environment.presented.first)
         _ = await flow.open(tileId: tileB, title: "", entry: .card)
-        await settle()
+        await environment.fake.waitForCloses(1)
         #expect(first.closeReason == .owner)
         #expect(environment.fake.closed == ["ts_one"])
         #expect(flow.current?.tileId == tileB)
@@ -924,7 +967,7 @@ struct WebTileSessionTests {
                 return latest
             }
             await #expect(throws: TileHostError.sessionNotFound) { _ = try await session.relay(request) }
-            await settle()
+            await environment.fake.waitForCloses(2)
             #expect(environment.fake.dataSessions == ["ts_one"])
             #expect(environment.fake.closed.sorted() == ["ts_one", "ts_two"])
             #expect(environment.records.isEmpty)
@@ -959,7 +1002,7 @@ struct WebTileSessionTests {
             resume.finish()
             #expect(await first.value == false)
             #expect(await second.value == !closeAll)
-            await settle()
+            if closeAll { await environment.fake.waitForCloses(2) }
             #expect(environment.fake.openCalls == 2)
             #expect(environment.fake.closed.sorted() == (closeAll ? ["ts_one", "ts_two"] : []))
             #expect(environment.fake.dataSessions.count == (closeAll ? 2 : 3))
@@ -1036,7 +1079,7 @@ struct WebTileSessionTests {
         environment.fake.dataReplies = [WebTileHTTPReply(status: 200, body: json(["tile_reply": ["id": "r1", "ok": true]]))]
         _ = try await session.relay(request)
         flow.lockFired()
-        await settle()
+        await environment.fake.waitForCloses(1)
         #expect(session.closeReason == .lock)
         #expect(environment.dismissed == 1)
         #expect(environment.fake.closed == ["ts_one"])

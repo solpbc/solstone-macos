@@ -619,6 +619,7 @@ final class WebTileSession {
     }
 
     var isOpen: Bool { closeReason == nil }
+    var isRenewing: Bool { renewal != nil }
 
     private func authorizes(_ candidate: TileScope) -> Bool {
         closeReason == nil && candidate == scope && currentGeneration() == generation
@@ -1080,6 +1081,23 @@ final class WebTileOpenFlow {
     /// The journal stopped offering tiles: the open tile goes, and so does an open in progress.
     func tilesOff() {
         lockFired()
+    }
+
+    /// A failed status poll leaves an open view alone while offline. It cannot
+    /// authorize a pending opening or a replacement for an expired session.
+    func statusUnavailable() {
+        if current?.isRenewing == true {
+            lockFired()
+        } else if openingRevision != nil {
+            // A previous view can still be open during the next unlock.
+            ticket &+= 1
+            openingRevision = nil
+            opening?.cancel()
+            if retiringRevision != nil {
+                retiringRevision = nil
+                environment?.dismissTile()
+            }
+        }
     }
 
     /// The tiles client's latest dashboard-lock revision. Any change from what the tile opened

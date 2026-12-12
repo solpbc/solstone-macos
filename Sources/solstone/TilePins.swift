@@ -282,6 +282,7 @@ final class TilePins {
     }
 
     @ObservationIgnored var tileAccessLost: (() -> Void)?
+    @ObservationIgnored var tileStatusUnavailable: (() -> Void)?
     private(set) var availability: TilesAvailability = .unknown
     /// Passed through from status for the tile view; `home` doesn't change with it.
     private(set) var dashboardLockRevision: String?
@@ -498,8 +499,13 @@ final class TilePins {
         } catch is CancellationError {
             return
         } catch {
-            guard target == route else { return }
+            guard target == route, !Task.isCancelled else { return }
             if availability != .off { availability = .unknown }
+            if case UploadError.serverError(let refusal) = error, refusal.statusCode == 403 {
+                tileAccessLost?()
+            } else {
+                tileStatusUnavailable?()
+            }
         }
     }
 
