@@ -68,7 +68,10 @@ fn baseline_arrival_rename_stop_and_relaunch() {
     assert_eq!(d.state()["one_time"]["phase"], "unavailable");
     assert!(d.state()["repeat_check"].is_object());
     d.update("pair", "a b", None, true);
-    assert_eq!(d.state(), json!({"unseen":0,"capability_issue":"offline"}));
+    assert_eq!(
+        d.state(),
+        json!({"unseen":0,"capability_issue":"offline","locked":true})
+    );
     d.update("pair", "a b", None, false);
     fs::rename(root, dir.path().join("moved")).unwrap();
     fs::create_dir(root).unwrap();
@@ -291,6 +294,8 @@ fn replacement_and_stop_invalidate_confirmation_before_publication() {
     let Effect::Import(choice) = act(&d, "confirm", id(&d.state()["confirmation"])) else {
         panic!()
     };
+    assert!(d.action("pair", "stop", "stale").is_err());
+    assert!(d.current(&choice));
     act(&d, "stop", id(&d.state()["repeat_check"]));
     assert!(!d.current(&choice));
     assert!(d.publish(&choice, || panic!("invalidated grant")).is_err());
@@ -615,4 +620,27 @@ fn dashboard_link_requires_the_live_lowercase_review_id() {
             .is_none()
         );
     }
+}
+
+#[test]
+fn offline_stop_requires_a_real_grant_and_successful_removal() {
+    let dir = temp();
+    let d = service(&dir);
+    act(&d, "check_downloads", "");
+    act(&d, "enable_repeat", id(&d.state()["one_time"]));
+    let cold = Discovery::new(&d.home, d.home.clone(), d.downloads.clone());
+    cold.update("pair", "a b", None, false);
+    let view = cold.state();
+    let grant = id(&view["repeat_check"]);
+    assert_eq!(view["capability_issue"], "offline");
+    fs::remove_file(&cold.path).unwrap();
+    fs::create_dir(&cold.path).unwrap();
+    assert!(cold.action("pair", "stop", grant).is_err());
+    assert!(cold.subscribed());
+    fs::remove_dir(&cold.path).unwrap();
+    act(&cold, "stop", grant);
+    assert_eq!(cold.state().get("repeat_check"), Some(&Value::Null));
+    assert!(!cold.subscribed());
+    cold.suspend();
+    assert!(cold.state().get("repeat_check").is_none());
 }

@@ -371,7 +371,7 @@ impl Discovery {
     pub fn state_for(&self, binding: &str) -> Value {
         let s = self.guard();
         if s.locked || s.binding.is_empty() || s.binding != binding {
-            return json!({"unseen":0,"capability_issue":"offline"});
+            return json!({"unseen":0,"capability_issue":"offline","locked":true});
         }
         let default = self
             .downloads
@@ -451,7 +451,7 @@ impl Discovery {
         let result = self.run(binding, action, id);
         if let Err(issue) = result.as_ref() {
             let mut s = self.guard();
-            if s.binding == binding && !s.locked {
+            if s.binding == binding && !s.locked && *issue != "stale_stop" {
                 s.issue = Some(match *issue {
                     "gone" | "access" | "unavailable" | "failed" => *issue,
                     _ => "changed",
@@ -465,6 +465,9 @@ impl Discovery {
         let mut s = self.guard();
         if s.locked || s.binding != binding || binding.is_empty() {
             return Err("unavailable");
+        }
+        if action == "stop" && s.repeat.as_ref().is_none_or(|c| c.id != id) {
+            return Err("stale_stop");
         }
         if !matches!(action, "tick" | "wake" | "enter" | "seen") {
             s.issue = None
@@ -552,9 +555,6 @@ impl Discovery {
                 s.confirm = None;
             }
             "stop" => {
-                if s.repeat.as_ref().is_none_or(|c| c.id != id) {
-                    return Err("changed");
-                }
                 if let Some(c) = s.repeat.as_mut() {
                     c.cancel()
                 }

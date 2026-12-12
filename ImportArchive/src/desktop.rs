@@ -172,7 +172,14 @@ fn handle(v: &Value, exchange: Exchange) -> Option<Value> {
                 && discovery::dashboard_photos(&v["catalog"]["takeout_photos"])
             {
                 let dir = Path::new(v["private"].as_str()?).join(binding);
-                fs::create_dir_all(&dir).ok()?;
+                if !fs::symlink_metadata(dir.parent()?).is_ok_and(|m| m.is_dir())
+                    || fs::create_dir_all(&dir).is_err()
+                    || !fs::symlink_metadata(&dir).is_ok_and(|m| m.is_dir())
+                {
+                    result["dashboard"] = json!(false);
+                    result["state"] = engine.state_for(binding);
+                    return Some(result);
+                }
                 let active = ACTIVE.lock().ok()?;
                 if active.0 == binding && active.1 == generation {
                     PHOTOS.lock().ok()?.get_or_insert_with(|| {
@@ -291,10 +298,7 @@ fn handle(v: &Value, exchange: Exchange) -> Option<Value> {
         _ => return None,
     }
     result["state"] = engine.state_for(binding);
-    if stopped
-        && result["state"]["repeat_check"].is_null()
-        && result["state"]["capability_issue"] != "offline"
-    {
+    if stopped && result["state"].get("repeat_check") == Some(&Value::Null) {
         result["state"]["stopped"] = json!(true);
     }
     if let Some(c) = controller() {
