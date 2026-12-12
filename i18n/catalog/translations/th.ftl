@@ -3061,9 +3061,9 @@ macos.desktopimportpage.discovery.confirmhealthunsized = ไฟล์ทั้�
 
 macos.desktopimportpage.discovery.confirmmacjournalfolder = Mac เครื่องนี้จะแพ็กเกจรายการ รูปภาพ และเสียงในโฟลเดอร์นี้เป็นไฟล์ส่งออกเดียวสำหรับ journal ของคุณเพื่อประมวลผลการนำเข้า โดยแปลงรูปภาพหากจำเป็น journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ
 
-macos.desktopimportpage.discovery.confirmmacjournalzipsized = หากนี่คือไฟล์ส่งออก Apple Journal Mac เครื่องนี้จะแพ็กเกจรายการ รูปภาพ และเสียงสำหรับ journal ของคุณเพื่อประมวลผลการนำเข้า โดยแปลงรูปภาพหากจำเป็น มิฉะนั้นไฟล์ขนาด { $size } ทั้งหมดจะส่งไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ เว้นแต่จะเปิดเก็บไฟล์ต้นฉบับสำหรับรูปแบบนั้นใน journal ของคุณ
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = Mac เครื่องนี้จะแพ็กเกจรายการ รูปภาพ และเสียงในไฟล์ขนาด { $size } นี้เป็นไฟล์ส่งออกเดียวสำหรับ journal ของคุณเพื่อประมวลผลการนำเข้า โดยแปลงรูปภาพหากจำเป็น หากไม่ใช่ไฟล์ส่งออก Apple Journal หรือไม่สามารถแพ็กเกจได้ จะไม่มีอะไรถูกส่งไปยัง journal ของคุณ journal ของคุณจะตรวจสอบไฟล์ส่งออกและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ
 
-macos.desktopimportpage.discovery.confirmmacjournalzipunsized = หากนี่คือไฟล์ส่งออก Apple Journal Mac เครื่องนี้จะแพ็กเกจรายการ รูปภาพ และเสียงสำหรับ journal ของคุณเพื่อประมวลผลการนำเข้า โดยแปลงรูปภาพหากจำเป็น มิฉะนั้นไฟล์ทั้งหมดจะส่งไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ เว้นแต่จะเปิดเก็บไฟล์ต้นฉบับสำหรับรูปแบบนั้นใน journal ของคุณ
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = Mac เครื่องนี้จะแพ็กเกจรายการ รูปภาพ และเสียงในไฟล์นี้เป็นไฟล์ส่งออกเดียวสำหรับ journal ของคุณเพื่อประมวลผลการนำเข้า โดยแปลงรูปภาพหากจำเป็น หากไม่ใช่ไฟล์ส่งออก Apple Journal หรือไม่สามารถแพ็กเกจได้ จะไม่มีอะไรถูกส่งไปยัง journal ของคุณ journal ของคุณจะตรวจสอบไฟล์ส่งออกและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ
 
 macos.desktopimportpage.discovery.confirmmixedbloggersized = ไฟล์ขนาด { $size } ทั้งหมดจะส่งไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า แม้ว่าการนำเข้านี้จะนำเข้าเฉพาะ Blogger ก็ตาม journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ
 
@@ -3119,7 +3119,7 @@ macos.desktopimportpage.discovery.issueaccess = แอป solstone เปิด�
 
 macos.desktopimportpage.discovery.issuechanged = รายการนี้เปลี่ยนไปตั้งแต่การตรวจสอบครั้งล่าสุด ตรวจดูรายละเอียดที่อัปเดตแล้วเลือกอีกครั้ง
 
-macos.desktopimportpage.discovery.issuefailed = เตรียมรายการนี้เพื่อนำเข้าไม่ได้ ตรวจสอบอีกครั้งแล้วลองอีกรอบ
+macos.desktopimportpage.discovery.issuefailed = เตรียมรายการนี้เพื่อนำเข้าไม่ได้ ไม่มีการส่งอะไรไปยัง journal ของคุณ
 
 macos.desktopimportpage.discovery.issuegone = รายการนั้นไม่ได้อยู่ใน { $folder } แล้ว ตรวจสอบอีกครั้งเพื่อรีเฟรชรายการ
 

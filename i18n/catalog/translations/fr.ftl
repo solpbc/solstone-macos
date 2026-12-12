@@ -3217,9 +3217,9 @@ macos.desktopimportpage.discovery.confirmhealthunsized = tout le fichier part ve
 
 macos.desktopimportpage.discovery.confirmmacjournalfolder = ce Mac regroupe les entrées, photos et fichiers audio de ce dossier en un seul export vers ton journal pour le traitement d’importation, en convertissant les photos si besoin. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipsized = s’il s’agit d’un export Apple Journal, ce Mac regroupe ses entrées, photos et fichiers audio vers ton journal pour le traitement d’importation, en convertissant les photos si besoin ; sinon, tout le fichier de { $size } part vers ton journal pour le traitement d’importation. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée, sauf si garder les fichiers d’origine est activé pour ce format dans ton journal.
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = ce Mac regroupe les entrées, photos et fichiers audio de ce fichier de { $size } en un seul export vers ton journal pour le traitement d’importation, en convertissant les photos si besoin. s’il ne s’agit pas d’un export Apple Journal ou qu’il ne peut pas être regroupé, rien n’est envoyé à ton journal. ton journal vérifie l’export et supprime automatiquement la copie envoyée une fois l’importation terminée.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipunsized = s’il s’agit d’un export Apple Journal, ce Mac regroupe ses entrées, photos et fichiers audio vers ton journal pour le traitement d’importation, en convertissant les photos si besoin ; sinon, tout le fichier part vers ton journal pour le traitement d’importation. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée, sauf si garder les fichiers d’origine est activé pour ce format dans ton journal.
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = ce Mac regroupe les entrées, photos et fichiers audio de ce fichier en un seul export vers ton journal pour le traitement d’importation, en convertissant les photos si besoin. s’il ne s’agit pas d’un export Apple Journal ou qu’il ne peut pas être regroupé, rien n’est envoyé à ton journal. ton journal vérifie l’export et supprime automatiquement la copie envoyée une fois l’importation terminée.
 
 macos.desktopimportpage.discovery.confirmmixedbloggersized = tout le fichier de { $size } part vers ton journal pour le traitement d’importation, même si cette importation ne reprend que Blogger. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée.
 
@@ -3275,7 +3275,7 @@ macos.desktopimportpage.discovery.issueaccess = l’app solstone n’a pas pu ou
 
 macos.desktopimportpage.discovery.issuechanged = cet élément a changé depuis la dernière vérification. vérifie les détails mis à jour puis choisis de nouveau.
 
-macos.desktopimportpage.discovery.issuefailed = impossible de préparer cet élément pour l’importation. vérifie de nouveau et réessaie.
+macos.desktopimportpage.discovery.issuefailed = impossible de préparer cet élément pour l’importation. rien n’a été envoyé à ton journal.
 
 macos.desktopimportpage.discovery.issuegone = cet élément n’est plus dans { $folder }. vérifie de nouveau pour actualiser la liste.
 

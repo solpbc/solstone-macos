@@ -1097,9 +1097,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c666f6c646572</key>
 	<string>यह Mac इस फ़ोल्डर की एंट्रियों, फ़ोटो और ऑडियो को इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल हेतु एक एक्सपोर्ट में पैकेज करता है, ज़रूरत पड़ने पर फ़ोटो रूपांतरित करते हुए। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c7a697073697a6564</key>
-	<string>यदि यह Apple Journal एक्सपोर्ट है, तो यह Mac इसकी एंट्रियों, फ़ोटो और ऑडियो को इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल हेतु पैकेज करता है, ज़रूरत पड़ने पर फ़ोटो रूपांतरित करते हुए; अन्यथा पूरी ⁨%1$@⁩ फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है, जब तक आपके जर्नल में उस फ़ॉर्मेट के लिए मूल प्रतियाँ रखें चालू न हो।</string>
+	<string>this mac packages the entries, photos, and audio in this ⁨%1$@⁩ file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c7a6970756e73697a6564</key>
-	<string>यदि यह Apple Journal एक्सपोर्ट है, तो यह Mac इसकी एंट्रियों, फ़ोटो और ऑडियो को इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल हेतु पैकेज करता है, ज़रूरत पड़ने पर फ़ोटो रूपांतरित करते हुए; अन्यथा पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है, जब तक आपके जर्नल में उस फ़ॉर्मेट के लिए मूल प्रतियाँ रखें चालू न हो।</string>
+	<string>this mac packages the entries, photos, and audio in this file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d69786564626c6f6767657273697a6564</key>
 	<string>पूरी ⁨%1$@⁩ फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, भले ही यह इंपोर्ट केवल Blogger लेता हो। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d69786564626c6f67676572756e73697a6564</key>
@@ -1155,7 +1155,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e69737375656368616e676564</key>
 	<string>पिछली जाँच के बाद यह आइटम बदल गया। अपडेट किए विवरण देखें और फिर से चुनें।</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e69737375656661696c6564</key>
-	<string>इस आइटम को इंपोर्ट के लिए तैयार नहीं किया जा सका। फिर जाँचें और एक बार और प्रयास करें।</string>
+	<string>couldn't prepare this item for import. nothing went to your journal.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565676f6e65</key>
 	<string>वह आइटम अब ⁨%1$@⁩ में नहीं है। सूची ताज़ा करने के लिए फिर जाँचें।</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565756e617661696c61626c65</key>

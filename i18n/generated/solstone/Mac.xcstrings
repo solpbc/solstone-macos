@@ -103327,61 +103327,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "wenn dies ein Apple Journal-Export ist, verpackt dieser Mac Einträge, Fotos und Audio zur Importverarbeitung für dein Journal und wandelt Fotos bei Bedarf um; sonst geht die gesamte Datei (⁨%1$@⁩) zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer Originale behalten ist für dieses Format in deinem Journal eingeschaltet."
+            "value": "this mac packages the entries, photos, and audio in this ⁨%1$@⁩ file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "if this is an Apple Journal export, this mac packages its entries, photos, and audio for your journal for import processing, converting photos if needed; otherwise the entire %1$@ file goes to your journal for import processing. your journal checks it and removes the uploaded copy automatically once import finishes, unless keep originals is turned on for that format in your journal."
+            "value": "this mac packages the entries, photos, and audio in this %1$@ file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "si es una exportación de Apple Journal, esta Mac empaqueta sus entradas, fotos y audio para tu diario para procesarla al importar, convirtiendo fotos si hace falta; de lo contrario, todo el archivo de ⁨%1$@⁩ va a tu diario para procesarlo al importar. tu diario lo revisa y elimina automáticamente la copia subida al terminar la importación, salvo que conservar originales esté activado para ese formato en tu diario."
+            "value": "this mac packages the entries, photos, and audio in this ⁨%1$@⁩ file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "s’il s’agit d’un export Apple Journal, ce Mac regroupe ses entrées, photos et fichiers audio vers ton journal pour le traitement d’importation, en convertissant les photos si besoin ; sinon, tout le fichier de ⁨%1$@⁩ part vers ton journal pour le traitement d’importation. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée, sauf si garder les fichiers d’origine est activé pour ce format dans ton journal."
+            "value": "this mac packages the entries, photos, and audio in this ⁨%1$@⁩ file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यदि यह Apple Journal एक्सपोर्ट है, तो यह Mac इसकी एंट्रियों, फ़ोटो और ऑडियो को इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल हेतु पैकेज करता है, ज़रूरत पड़ने पर फ़ोटो रूपांतरित करते हुए; अन्यथा पूरी ⁨%1$@⁩ फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है, जब तक आपके जर्नल में उस फ़ॉर्मेट के लिए मूल प्रतियाँ रखें चालू न हो।"
+            "value": "this mac packages the entries, photos, and audio in this ⁨%1$@⁩ file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "se è un'esportazione Apple Journal, questo Mac impacchetta voci, foto e audio per il tuo diario per l'elaborazione dell'importazione, convertendo le foto se serve; altrimenti l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che conserva gli originali sia attivo per quel formato nel tuo diario."
+            "value": "this mac packages the entries, photos, and audio in this ⁨%1$@⁩ file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ဤအရာသည် Apple Journal ထုတ်ယူဖိုင် ဖြစ်ပါက ဤ Mac သည် မှတ်တမ်းများ၊ ဓာတ်ပုံများနှင့် အသံဖိုင်များကို လိုအပ်ပါက ဓာတ်ပုံပြောင်းလဲလျက် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်အတွက် ထုပ်ပိုးပေးမည်၊ မဟုတ်ပါက ⁨%1$@⁩ ဖိုင်တစ်ခုလုံး ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး သင့်ဂျာနယ်တွင် ထိုဖော်မတ်အတွက် မူရင်းများ သိမ်းထား ဖွင့်မထားပါက ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။"
+            "value": "this mac packages the entries, photos, and audio in this ⁨%1$@⁩ file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఇది Apple Journal ఎక్స్‌పోర్ట్ అయితే, ఈ Mac దాని ఎంట్రీలు, ఫోటోలు మరియు ఆడియోను ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు ప్యాకేజ్ చేస్తుంది, అవసరమైతే ఫోటోలను మారుస్తుంది; లేదంటే ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మొత్తం ⁨%1$@⁩ ఫైల్ మీ జర్నల్‌కు వెళ్తుంది. మీ జర్నల్ దాన్ని తనిఖీ చేసి, మీ జర్నల్‌లో ఆ ఫార్మాట్ కోసం అసలు ప్రతులను ఉంచండి ఆన్‌లో లేకుంటే ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది."
+            "value": "this mac packages the entries, photos, and audio in this ⁨%1$@⁩ file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "หากนี่คือไฟล์ส่งออก Apple Journal Mac เครื่องนี้จะแพ็กเกจรายการ รูปภาพ และเสียงสำหรับ journal ของคุณเพื่อประมวลผลการนำเข้า โดยแปลงรูปภาพหากจำเป็น มิฉะนั้นไฟล์ขนาด ⁨%1$@⁩ ทั้งหมดจะส่งไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ เว้นแต่จะเปิดเก็บไฟล์ต้นฉบับสำหรับรูปแบบนั้นใน journal ของคุณ"
+            "value": "this mac packages the entries, photos, and audio in this ⁨%1$@⁩ file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "如果这是 Apple Journal 导出，这台 Mac 会将其条目、照片和音频打包传给你的 journal 进行导入处理，必要时会转换照片；否则整个 ⁨%1$@⁩ 文件会传到你的 journal 进行导入处理。你的 journal 会检查它，除非你的 journal 为该格式开启了保留原始文件，否则导入完成后会自动删除上传的副本。"
+            "value": "这台 Mac 会将这个 ⁨%1$@⁩ 文件中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。如果它不是 Apple Journal 导出或无法打包，则不会向你的 journal 发送任何内容。你的 journal 会检查该导出，并在导入完成后自动删除上传的副本。"
           }
         }
       }
@@ -103391,61 +103391,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "wenn dies ein Apple Journal-Export ist, verpackt dieser Mac Einträge, Fotos und Audio zur Importverarbeitung für dein Journal und wandelt Fotos bei Bedarf um; sonst geht die gesamte Datei zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer Originale behalten ist für dieses Format in deinem Journal eingeschaltet."
+            "value": "this mac packages the entries, photos, and audio in this file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "if this is an Apple Journal export, this mac packages its entries, photos, and audio for your journal for import processing, converting photos if needed; otherwise the entire file goes to your journal for import processing. your journal checks it and removes the uploaded copy automatically once import finishes, unless keep originals is turned on for that format in your journal."
+            "value": "this mac packages the entries, photos, and audio in this file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "si es una exportación de Apple Journal, esta Mac empaqueta sus entradas, fotos y audio para tu diario para procesarla al importar, convirtiendo fotos si hace falta; de lo contrario, todo el archivo va a tu diario para procesarlo al importar. tu diario lo revisa y elimina automáticamente la copia subida al terminar la importación, salvo que conservar originales esté activado para ese formato en tu diario."
+            "value": "this mac packages the entries, photos, and audio in this file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "s’il s’agit d’un export Apple Journal, ce Mac regroupe ses entrées, photos et fichiers audio vers ton journal pour le traitement d’importation, en convertissant les photos si besoin ; sinon, tout le fichier part vers ton journal pour le traitement d’importation. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée, sauf si garder les fichiers d’origine est activé pour ce format dans ton journal."
+            "value": "this mac packages the entries, photos, and audio in this file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यदि यह Apple Journal एक्सपोर्ट है, तो यह Mac इसकी एंट्रियों, फ़ोटो और ऑडियो को इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल हेतु पैकेज करता है, ज़रूरत पड़ने पर फ़ोटो रूपांतरित करते हुए; अन्यथा पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है, जब तक आपके जर्नल में उस फ़ॉर्मेट के लिए मूल प्रतियाँ रखें चालू न हो।"
+            "value": "this mac packages the entries, photos, and audio in this file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "se è un'esportazione Apple Journal, questo Mac impacchetta voci, foto e audio per il tuo diario per l'elaborazione dell'importazione, convertendo le foto se serve; altrimenti l'intero file va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che conserva gli originali sia attivo per quel formato nel tuo diario."
+            "value": "this mac packages the entries, photos, and audio in this file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ဤအရာသည် Apple Journal ထုတ်ယူဖိုင် ဖြစ်ပါက ဤ Mac သည် မှတ်တမ်းများ၊ ဓာတ်ပုံများနှင့် အသံဖိုင်များကို လိုအပ်ပါက ဓာတ်ပုံပြောင်းလဲလျက် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်အတွက် ထုပ်ပိုးပေးမည်၊ မဟုတ်ပါက ဖိုင်တစ်ခုလုံး ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး သင့်ဂျာနယ်တွင် ထိုဖော်မတ်အတွက် မူရင်းများ သိမ်းထား ဖွင့်မထားပါက ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။"
+            "value": "this mac packages the entries, photos, and audio in this file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఇది Apple Journal ఎక్స్‌పోర్ట్ అయితే, ఈ Mac దాని ఎంట్రీలు, ఫోటోలు మరియు ఆడియోను ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు ప్యాకేజ్ చేస్తుంది, అవసరమైతే ఫోటోలను మారుస్తుంది; లేదంటే ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మొత్తం ఫైల్ మీ జర్నల్‌కు వెళ్తుంది. మీ జర్నల్ దాన్ని తనిఖీ చేసి, మీ జర్నల్‌లో ఆ ఫార్మాట్ కోసం అసలు ప్రతులను ఉంచండి ఆన్‌లో లేకుంటే ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది."
+            "value": "this mac packages the entries, photos, and audio in this file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "หากนี่คือไฟล์ส่งออก Apple Journal Mac เครื่องนี้จะแพ็กเกจรายการ รูปภาพ และเสียงสำหรับ journal ของคุณเพื่อประมวลผลการนำเข้า โดยแปลงรูปภาพหากจำเป็น มิฉะนั้นไฟล์ทั้งหมดจะส่งไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ เว้นแต่จะเปิดเก็บไฟล์ต้นฉบับสำหรับรูปแบบนั้นใน journal ของคุณ"
+            "value": "this mac packages the entries, photos, and audio in this file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "如果这是 Apple Journal 导出，这台 Mac 会将其条目、照片和音频打包传给你的 journal 进行导入处理，必要时会转换照片；否则整个文件会传到你的 journal 进行导入处理。你的 journal 会检查它，除非你的 journal 为该格式开启了保留原始文件，否则导入完成后会自动删除上传的副本。"
+            "value": "这台 Mac 会将这个文件中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。如果它不是 Apple Journal 导出或无法打包，则不会向你的 journal 发送任何内容。你的 journal 会检查该导出，并在导入完成后自动删除上传的副本。"
           }
         }
       }
@@ -105183,61 +105183,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "dieses Element konnte nicht für den Import vorbereitet werden. prüfe erneut und versuche es noch einmal."
+            "value": "couldn't prepare this item for import. nothing went to your journal."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't prepare this item for import. check again and try once more."
+            "value": "couldn't prepare this item for import. nothing went to your journal."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "no se pudo preparar este elemento para importarlo. revisa de nuevo e inténtalo una vez más."
+            "value": "couldn't prepare this item for import. nothing went to your journal."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "impossible de préparer cet élément pour l’importation. vérifie de nouveau et réessaie."
+            "value": "couldn't prepare this item for import. nothing went to your journal."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इस आइटम को इंपोर्ट के लिए तैयार नहीं किया जा सका। फिर जाँचें और एक बार और प्रयास करें।"
+            "value": "couldn't prepare this item for import. nothing went to your journal."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "non è stato possibile preparare questo elemento per l'importazione. controlla di nuovo e riprova."
+            "value": "couldn't prepare this item for import. nothing went to your journal."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ဤအရာကို ထည့်သွင်းရန် မပြင်ဆင်နိုင်ခဲ့ပါ။ ထပ်စစ်ဆေးပြီး နောက်တစ်ကြိမ် စမ်းပါ။"
+            "value": "couldn't prepare this item for import. nothing went to your journal."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఈ అంశాన్ని ఇంపోర్ట్ కోసం సిద్ధం చేయలేకపోయాము. మళ్ళీ తనిఖీ చేసి మరోసారి ప్రయత్నించండి."
+            "value": "couldn't prepare this item for import. nothing went to your journal."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เตรียมรายการนี้เพื่อนำเข้าไม่ได้ ตรวจสอบอีกครั้งแล้วลองอีกรอบ"
+            "value": "couldn't prepare this item for import. nothing went to your journal."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无法为此项目做好导入准备。请再次检查后再试一次。"
+            "value": "无法为此项目做好导入准备。未向你的 journal 发送任何内容。"
           }
         }
       }

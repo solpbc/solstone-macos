@@ -3153,9 +3153,9 @@ macos.desktopimportpage.discovery.confirmhealthunsized = die gesamte Datei geht 
 
 macos.desktopimportpage.discovery.confirmmacjournalfolder = dieser Mac verpackt Einträge, Fotos und Audio in diesem Ordner zu einem Export zur Importverarbeitung für dein Journal und wandelt Fotos bei Bedarf um. dein Journal prüft ihn und entfernt die hochgeladene Kopie nach dem Import automatisch.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipsized = wenn dies ein Apple Journal-Export ist, verpackt dieser Mac Einträge, Fotos und Audio zur Importverarbeitung für dein Journal und wandelt Fotos bei Bedarf um; sonst geht die gesamte Datei ({ $size }) zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer Originale behalten ist für dieses Format in deinem Journal eingeschaltet.
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = dieser Mac verpackt Einträge, Fotos und Audio in dieser Datei ({ $size }) zu einem Export zur Importverarbeitung für dein Journal und wandelt Fotos bei Bedarf um. ist es kein Apple Journal-Export oder lässt es sich nicht verpacken, geht nichts an dein Journal. dein Journal prüft den Export und entfernt die hochgeladene Kopie nach dem Import automatisch.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipunsized = wenn dies ein Apple Journal-Export ist, verpackt dieser Mac Einträge, Fotos und Audio zur Importverarbeitung für dein Journal und wandelt Fotos bei Bedarf um; sonst geht die gesamte Datei zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer Originale behalten ist für dieses Format in deinem Journal eingeschaltet.
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = dieser Mac verpackt Einträge, Fotos und Audio in dieser Datei zu einem Export zur Importverarbeitung für dein Journal und wandelt Fotos bei Bedarf um. ist es kein Apple Journal-Export oder lässt es sich nicht verpacken, geht nichts an dein Journal. dein Journal prüft den Export und entfernt die hochgeladene Kopie nach dem Import automatisch.
 
 macos.desktopimportpage.discovery.confirmmixedbloggersized = die gesamte Datei ({ $size }) geht zur Importverarbeitung an dein Journal, auch wenn dieser Import nur Blogger übernimmt. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.
 
@@ -3211,7 +3211,7 @@ macos.desktopimportpage.discovery.issueaccess = die solstone-App konnte dieses E
 
 macos.desktopimportpage.discovery.issuechanged = dieses Element hat sich seit der letzten Prüfung geändert. prüfe die aktualisierten Angaben und wähle es erneut.
 
-macos.desktopimportpage.discovery.issuefailed = dieses Element konnte nicht für den Import vorbereitet werden. prüfe erneut und versuche es noch einmal.
+macos.desktopimportpage.discovery.issuefailed = dieses Element konnte nicht für den Import vorbereitet werden. es wurde nichts an dein Journal gesendet.
 
 macos.desktopimportpage.discovery.issuegone = dieses Element ist nicht mehr in { $folder }. prüfe erneut, um die Liste zu aktualisieren.
 

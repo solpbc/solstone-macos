@@ -238,6 +238,7 @@ struct ImportDiscoveryState: Codable, Equatable, Sendable {
     var capabilityIssue: ImportDiscoveryCapabilityIssue?
     var defaultLocation: String?
     var defaultUnavailableReason: ImportDiscoveryDefaultUnavailableReason?
+    var stopped: Bool?
 
     enum CodingKeys: String, CodingKey {
         case oneTime = "one_time"
@@ -248,6 +249,7 @@ struct ImportDiscoveryState: Codable, Equatable, Sendable {
         case capabilityIssue = "capability_issue"
         case defaultLocation = "default_location"
         case defaultUnavailableReason = "default_unavailable_reason"
+        case stopped
     }
 
     init(
@@ -258,7 +260,8 @@ struct ImportDiscoveryState: Codable, Equatable, Sendable {
         confirmation: ImportDiscoveryConfirmation? = nil,
         capabilityIssue: ImportDiscoveryCapabilityIssue? = nil,
         defaultLocation: String? = nil,
-        defaultUnavailableReason: ImportDiscoveryDefaultUnavailableReason? = nil
+        defaultUnavailableReason: ImportDiscoveryDefaultUnavailableReason? = nil,
+        stopped: Bool? = nil
     ) {
         self.oneTime = oneTime
         self.repeatCheck = repeatCheck
@@ -268,6 +271,7 @@ struct ImportDiscoveryState: Codable, Equatable, Sendable {
         self.capabilityIssue = capabilityIssue
         self.defaultLocation = defaultLocation
         self.defaultUnavailableReason = defaultUnavailableReason
+        self.stopped = stopped
     }
 
     init(from decoder: Decoder) throws {
@@ -283,6 +287,7 @@ struct ImportDiscoveryState: Codable, Equatable, Sendable {
             ImportDiscoveryDefaultUnavailableReason.self,
             forKey: .defaultUnavailableReason
         )
+        stopped = try c.decodeIfPresent(Bool.self, forKey: .stopped)
     }
 
     static func decodeWireJSON(_ data: Data) throws -> ImportDiscoveryState {
@@ -384,15 +389,19 @@ enum ImportDiscoveryLogic {
             && state.defaultUnavailableReason == nil
             && state.issue == nil
             && state.capabilityIssue == nil
+            && state.stopped != true
     }
 
     static func confirmStopCompleted(state: ImportDiscoveryState?) -> Bool {
         guard let state else { return false }
+        if state.stopped == false { return false }
+        if isStateLockedOrCleared(state) { return false }
         return state.repeatCheck == nil && state.issue == nil
     }
 
     static func confirmCancelCompleted(state: ImportDiscoveryState?) -> Bool {
         guard let state else { return false }
+        if isStateLockedOrCleared(state) { return false }
         let stillChecking = state.oneTime?.phase == .checking || state.repeatCheck?.phase == .checking
         return !stillChecking && state.issue == nil
     }
@@ -728,7 +737,7 @@ enum ImportDiscoveryLogic {
     }
 
     static func confirmationPrimaryButton(_ row: ImportDiscoveryRow) -> String {
-        if row.kind == .journalFolder {
+        if row.kind == .journalFolder || row.kind == .journal {
             return MacStrings.macos_desktopimportpage_discovery_confirmbtnpackage()
         }
         if row.mixed {
@@ -934,6 +943,7 @@ final class ImportDiscoveryCardModel {
         }
 
         let initialState = currentState()
+        let effectiveId = action == "stop" ? (id ?? initialState?.repeatCheck?.id) : id
         let prevRepeatFolder = initialState?.repeatCheck.map {
             let n = ImportDiscoveryLogic.folderDisplayName($0.location)
             return n.isEmpty ? $0.location : n
@@ -972,15 +982,19 @@ final class ImportDiscoveryCardModel {
         }
 
         do {
-            try await onAction(action, id)
+            try await onAction(action, effectiveId)
             let updated = currentState()
+            if ImportDiscoveryLogic.isStateLockedOrCleared(updated) {
+                clearTransientOnLockOrUnpair()
+                return
+            }
             if action == "stop", let pending = pendingStopFolder {
                 if ImportDiscoveryLogic.confirmStopCompleted(state: updated) {
                     pendingStopFolder = nil
                     cancelledNotice = false
                     stoppedFolder = pending
                     announce(MacStrings.macos_desktopimportpage_discovery_stopped(pending))
-                } else if updated?.repeatCheck != nil || updated?.issue != nil {
+                } else {
                     pendingStopFolder = nil
                 }
             }
@@ -1041,6 +1055,11 @@ struct ImportDiscoveryCard: View {
         }
         .onChange(of: pairingStatus) { _, next in
             if next != .ready {
+                model.clearTransientOnLockOrUnpair()
+            }
+        }
+        .onChange(of: confirmedMark) { old, next in
+            if old != next {
                 model.clearTransientOnLockOrUnpair()
             }
         }
@@ -1353,7 +1372,7 @@ struct ImportDiscoveryCard: View {
                 }
                 .disabled(busy)
                 Button(MacStrings.macos_desktopimportpage_discovery_actionturnoff()) {
-                    runAction("stop", sourceFolder: folder)
+                    runAction("stop", id: check.id, sourceFolder: folder)
                 }
                 .disabled(busy)
             }
@@ -1439,7 +1458,7 @@ struct ImportDiscoveryCard: View {
                         }
                         .disabled(busy)
                         Button(MacStrings.macos_desktopimportpage_discovery_actionturnoff()) {
-                            runAction("stop", sourceFolder: folder)
+                            runAction("stop", id: check.id, sourceFolder: folder)
                         }
                         .disabled(busy)
                     }

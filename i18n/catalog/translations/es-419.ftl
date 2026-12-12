@@ -3209,9 +3209,9 @@ macos.desktopimportpage.discovery.confirmhealthunsized = todo el archivo va a tu
 
 macos.desktopimportpage.discovery.confirmmacjournalfolder = esta Mac empaqueta las entradas, fotos y audio de esta carpeta en una sola exportación para tu diario para procesarla al importar, convirtiendo fotos si hace falta. tu diario la revisa y elimina automáticamente la copia subida al terminar la importación.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipsized = si es una exportación de Apple Journal, esta Mac empaqueta sus entradas, fotos y audio para tu diario para procesarla al importar, convirtiendo fotos si hace falta; de lo contrario, todo el archivo de { $size } va a tu diario para procesarlo al importar. tu diario lo revisa y elimina automáticamente la copia subida al terminar la importación, salvo que conservar originales esté activado para ese formato en tu diario.
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = esta Mac empaqueta las entradas, fotos y audio de este archivo de { $size } en una sola exportación para tu diario para procesarla al importar, convirtiendo fotos si hace falta. si no es una exportación de Apple Journal o no se puede empaquetar, no se envía nada a tu diario. tu diario revisa la exportación y elimina automáticamente la copia subida al terminar la importación.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipunsized = si es una exportación de Apple Journal, esta Mac empaqueta sus entradas, fotos y audio para tu diario para procesarla al importar, convirtiendo fotos si hace falta; de lo contrario, todo el archivo va a tu diario para procesarlo al importar. tu diario lo revisa y elimina automáticamente la copia subida al terminar la importación, salvo que conservar originales esté activado para ese formato en tu diario.
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = esta Mac empaqueta las entradas, fotos y audio de este archivo en una sola exportación para tu diario para procesarla al importar, convirtiendo fotos si hace falta. si no es una exportación de Apple Journal o no se puede empaquetar, no se envía nada a tu diario. tu diario revisa la exportación y elimina automáticamente la copia subida al terminar la importación.
 
 macos.desktopimportpage.discovery.confirmmixedbloggersized = todo el archivo de { $size } va a tu diario para procesarlo al importar, aunque esta importación solo trae Blogger. tu diario lo revisa y elimina automáticamente la copia subida al terminar la importación.
 
@@ -3267,7 +3267,7 @@ macos.desktopimportpage.discovery.issueaccess = la app de solstone no pudo abrir
 
 macos.desktopimportpage.discovery.issuechanged = este elemento cambió desde la última revisión. revisa los detalles actualizados y vuelve a elegir.
 
-macos.desktopimportpage.discovery.issuefailed = no se pudo preparar este elemento para importarlo. revisa de nuevo e inténtalo una vez más.
+macos.desktopimportpage.discovery.issuefailed = no se pudo preparar este elemento para importarlo. no se envió nada a tu diario.
 
 macos.desktopimportpage.discovery.issuegone = ese elemento ya no está en { $folder }. revisa de nuevo para actualizar la lista.
 
