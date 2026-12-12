@@ -956,7 +956,7 @@ struct ImportLiveTransport: ImportTransport {
         request.httpBody = json
         request.attachLoopbackCapability()
         let answer = await httpSession.send(request)
-        return Self.classify(.start, answer)
+        return Self.classify(.start, answer, expectedImport: timestamp)
     }
 
     func inspect(importID: String, serverURL: String) async -> ImportInspectOutcome {
@@ -1039,7 +1039,10 @@ struct ImportLiveTransport: ImportTransport {
         case .failed(let cause, _):
             return .retry(cause: cause)
         case .answered(let status, let loopbackRefused, let data):
-            return classifyUploadCreateResponse(status: status, body: data, loopbackRefused: status == 403 && loopbackRefused)
+            return classifyUploadCreateResponse(
+                expectedItem: body.clientItemID, expectedTotal: body.totalBytes,
+                status: status, body: data, loopbackRefused: status == 403 && loopbackRefused
+            )
         }
     }
 
@@ -1132,12 +1135,15 @@ struct ImportLiveTransport: ImportTransport {
         }
     }
 
-    private static func classify(_ operation: ImportOperation, _ answer: ImportStreamedRequest.Answer) -> ImportOutcome {
+    private static func classify(
+        _ operation: ImportOperation, _ answer: ImportStreamedRequest.Answer, expectedImport: String? = nil
+    ) -> ImportOutcome {
         switch answer {
         case .failed(let cause, _):
             return .retry(cause: cause)
         case .answered(let status, let loopbackRefused, let data):
-            return classifyImportResponse(operation, status: status, body: data, loopbackRefused: status == 403 && loopbackRefused)
+            return classifyImportResponse(operation, expectedImport: expectedImport, status: status,
+                                          body: data, loopbackRefused: status == 403 && loopbackRefused)
         }
     }
 }

@@ -378,6 +378,7 @@ let importGenericRefusal = MacStrings.macos_importlogic_yourjournalcouldntaccept
 /// (it marks its refusals) is not the journal refusing the pairing.
 func classifyImportResponse(
     _ operation: ImportOperation,
+    expectedImport: String? = nil,
     status: Int,
     body: Data,
     loopbackRefused: Bool = false
@@ -400,7 +401,7 @@ func classifyImportResponse(
             return .retry(cause: importUnexpectedAnswer(word, expected: "staged"))
         case .start:
             if marker == UInt8(SolImportStarted), let task = root["task_id"] as? String, !task.isEmpty,
-               let importID = root["import_id"] as? String, !importID.isEmpty {
+               let importID = root["import_id"] as? String, !importID.isEmpty, importID == expectedImport {
                 return .delivered(importID: importID)
             }
             return .retry(cause: importUnexpectedAnswer(word, expected: "ok"))
@@ -604,6 +605,8 @@ func parseSourcesResumableCapabilities(_ body: Data) -> ImportResumableCapabilit
 }
 
 func classifyUploadCreateResponse(
+    expectedItem: String,
+    expectedTotal: Int64,
     status: Int,
     body: Data,
     loopbackRefused: Bool = false
@@ -628,9 +631,11 @@ func classifyUploadCreateResponse(
         let word = root["status"] as? String
         switch word {
         case "open":
-            guard let uploadID = root["upload_id"] as? String, !uploadID.isEmpty,
+            guard root["client_item_id"] as? String == expectedItem,
+                  let uploadID = root["upload_id"] as? String, !uploadID.isEmpty,
                   let nextOffset = jsonInt64(root["next_offset"]), nextOffset >= 0,
                   let totalBytes = jsonInt64(root["total_bytes"]), totalBytes > 0,
+                  totalBytes == expectedTotal, nextOffset <= totalBytes,
                   let chunkBytes = jsonInt64(root["chunk_bytes"]),
                   chunkBytes > 0, chunkBytes <= ImportResumableCapabilities.maxBridgeChunkBytes else {
                 return .retry(cause: "answer-incomplete")
