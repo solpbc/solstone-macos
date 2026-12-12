@@ -5869,11 +5869,6 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_glow_home_action() -> String {
-        render("m6d61636f732e676c6f772e686f6d652e616374696f6e", [])
-    }
-
-    @usableFromInline
     static func macos_glow_home_action_hint_desktop() -> String {
         render("m6d61636f732e676c6f772e686f6d652e616374696f6e2e68696e742e6465736b746f70", [])
     }
@@ -5926,6 +5921,16 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_glow_settings_mic_none() -> String {
         render("m6d61636f732e676c6f772e73657474696e67732e6d69632e6e6f6e65", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_settings_mic_listfailed() -> String {
+        render("m6d61636f732e676c6f772e73657474696e67732e6d69632e6c6973746661696c6564", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_settings_savefailed() -> String {
+        render("m6d61636f732e676c6f772e73657474696e67732e736176656661696c6564", [])
     }
 
     @usableFromInline

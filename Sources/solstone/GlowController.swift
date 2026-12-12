@@ -7,27 +7,43 @@ import os
 
 @Observable @MainActor
 final class GlowController {
-    var scene: GlowScene = GlowScene(rawValue: UserDefaults.standard.string(forKey: "glow.scene") ?? "") ?? .stars {
-        didSet { UserDefaults.standard.set(scene.rawValue, forKey: "glow.scene") }
+    struct Preferences: Codable {
+        var scene: GlowScene = .stars
+        var sensitivity = 3.0
+        var micUID = ""
+        var micName = ""
+        var shortcut: PauseShortcutChord?
     }
-    var sensitivity = UserDefaults.standard.object(forKey: "glow.sensitivity") as? Double ?? 3.0 {
-        didSet { UserDefaults.standard.set(sensitivity, forKey: "glow.sensitivity") }
+    enum Field { case scene, sensitivity, microphone, shortcut }
+    private(set) var preferences: Preferences
+    private(set) var failedField: Field?
+    var scene: GlowScene { preferences.scene }
+    var sensitivity: Double { preferences.sensitivity }
+    var micUID: String { preferences.micUID }
+    var micName: String { preferences.micName }
+
+    @discardableResult
+    func change(_ field: Field, _ update: (inout Preferences) -> Void) -> Bool {
+        var next = preferences
+        update(&next)
+        do {
+            try GlowFiles.encode(next).write(to: root.appendingPathComponent("preferences"), options: .atomic)
+            preferences = next
+            failedField = nil
+            return true
+        } catch {
+            failedField = field
+            return false
+        }
     }
-    var micUID = UserDefaults.standard.string(forKey: "glow.mic") ?? "" {
-        didSet { UserDefaults.standard.set(micUID, forKey: "glow.mic") }
-    }
-    var micName = UserDefaults.standard.string(forKey: "glow.name") ?? "" {
-        didSet { UserDefaults.standard.set(micName, forKey: "glow.name") }
-    }
+
     var failedOpen = false
     var shortcut: PauseShortcutController?
-    var showGuide = false
-    var needsGuide: Bool { showGuide || cache?.guided != true }
-    func acknowledge() {
-        showGuide = false
-        guard var value = cache else { return }
+    var needsGuide: Bool { cache?.guided != true }
+    func acknowledge() -> Bool {
+        guard var value = cache, available else { return false }
         value.guided = true
-        do { try save(value) } catch { storageUnavailable() }
+        do { try save(value); return true } catch { storageUnavailable(); return false }
     }
 
     private func updateShortcut() {
@@ -36,8 +52,7 @@ final class GlowController {
             shortcut?.unregister()
             return
         }
-        let bytes = UserDefaults.standard.data(forKey: "glow.shortcut")
-        shortcut?.apply(chord: bytes.flatMap { try? JSONDecoder().decode(PauseShortcutChord.self, from: $0) })
+        shortcut?.apply(chord: preferences.shortcut)
     }
 
     let root: URL
@@ -74,6 +89,8 @@ final class GlowController {
 
     init(root: URL = GlowFiles.root) {
         self.root = root
+        let url = root.appendingPathComponent("preferences")
+        preferences = (try? JSONDecoder().decode(Preferences.self, from: Data(contentsOf: url))) ?? Preferences()
         if var saved = try? JSONDecoder().decode(GlowCache.self, from: Data(contentsOf: cacheURL)) {
             if let bundle = saved.bundle, (try? bundle.verified(.stars)) == nil {
                 saved.bundle = nil

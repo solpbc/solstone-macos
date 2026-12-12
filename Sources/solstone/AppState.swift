@@ -2862,8 +2862,10 @@ public final class AppState {
                 let controller = GlowController()
                 let shortcut = PauseShortcutController(
                     registrar: registrar, pausePort: pauseManager,
-                    onPersistChord: { chord in
-                        UserDefaults.standard.set(chord.flatMap { try? JSONEncoder().encode($0) }, forKey: "glow.shortcut")
+                    onPersistChord: { [weak controller] chord in
+                        guard controller?.change(.shortcut, { $0.shortcut = chord }) == true else {
+                            throw CocoaError(.fileWriteUnknown)
+                        }
                     }
                 )
                 shortcut.action = { [weak self] in if let self { GlowWindow.show(self) } }

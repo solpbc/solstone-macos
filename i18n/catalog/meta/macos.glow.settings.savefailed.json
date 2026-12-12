@@ -1,0 +1,16 @@
+{
+  "description": "couldn't save your glow settings. try again in a moment.",
+  "context": "Glow settings. Local preferences could not be saved.",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 56,
+  "source_revision": "3ef8bfb1d352880452070321c92cd68ad668abaf4bf4501d401006ff3072158f",
+  "risk": "routine",
+  "auto_merge": true
+}

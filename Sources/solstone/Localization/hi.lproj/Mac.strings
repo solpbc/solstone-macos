@@ -2120,8 +2120,6 @@
 	<string>press esc or close the window to finish. switching away, minimizing, or locking your screen ends the glow too.</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e7469746c65</key>
 	<string>how glow works</string>
-	<key>m6d61636f732e676c6f772e686f6d652e616374696f6e</key>
-	<string>glow</string>
 	<key>m6d61636f732e676c6f772e686f6d652e616374696f6e2e68696e742e6465736b746f70</key>
 	<string>opens a private space to speak or type into your journal</string>
 	<key>m6d61636f732e676c6f772e6d656e752e6974656d</key>
@@ -2142,12 +2140,16 @@
 	<string>microphone access is off</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e6c6162656c</key>
 	<string>microphone</string>
+	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e6c6973746661696c6564</key>
+	<string>couldn't list microphones</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e6e6f6e65</key>
 	<string>no microphone found</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e73656c65637465646d697373696e67</key>
 	<string>⁨%1$@⁩ isn't connected</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6f70656e6f7373657474696e6773</key>
 	<string>open settings</string>
+	<key>m6d61636f732e676c6f772e73657474696e67732e736176656661696c6564</key>
+	<string>couldn't save your glow settings. try again in a moment.</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e7363656e652e67617264656e</key>
 	<string>garden</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e7363656e652e68656164696e67</key>

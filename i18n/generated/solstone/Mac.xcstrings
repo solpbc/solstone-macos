@@ -97882,70 +97882,6 @@
         }
       }
     },
-    "m6d61636f732e676c6f772e686f6d652e616374696f6e": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "glow"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "glow"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "glow"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "glow"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "glow"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "glow"
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "glow"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "glow"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "glow"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "glow"
-          }
-        }
-      }
-    },
     "m6d61636f732e676c6f772e686f6d652e616374696f6e2e68696e742e6465736b746f70": {
       "localizations": {
         "de": {
@@ -98646,6 +98582,134 @@
           "stringUnit": {
             "state": "translated",
             "value": "no microphone found"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73657474696e67732e6d69632e6c6973746661696c6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't list microphones"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't list microphones"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't list microphones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't list microphones"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't list microphones"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't list microphones"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't list microphones"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't list microphones"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't list microphones"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't list microphones"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73657474696e67732e736176656661696c6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't save your glow settings. try again in a moment."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't save your glow settings. try again in a moment."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't save your glow settings. try again in a moment."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't save your glow settings. try again in a moment."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't save your glow settings. try again in a moment."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't save your glow settings. try again in a moment."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't save your glow settings. try again in a moment."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't save your glow settings. try again in a moment."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't save your glow settings. try again in a moment."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't save your glow settings. try again in a moment."
           }
         }
       }

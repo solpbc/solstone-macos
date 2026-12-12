@@ -1,0 +1,16 @@
+{
+  "description": "couldn't list microphones",
+  "context": "Glow settings. Audio device discovery failed.",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 44,
+  "source_revision": "eaca3300c32e56427cb23f1caeb056759d8fb38319891bacd8ed2a01f88e6e26",
+  "risk": "routine",
+  "auto_merge": true
+}

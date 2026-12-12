@@ -79,14 +79,6 @@ extension SettingsView {
                     DeckPausedLine(appState: appState)
                 }
                 Spacer(minLength: 8)
-                if appState.glow?.bundle != nil {
-                    Button(MacStrings.macos_glow_home_action()) { GlowWindow.show(appState) }
-                        .buttonStyle(.bordered)
-                        .buttonBorderShape(.capsule)
-                        .tint(SetupChromeColor.solOrange)
-                        .keyboardShortcut("g")
-                        .accessibilityHint(MacStrings.macos_glow_home_action_hint_desktop())
-                }
                 if paused, appState.deckPauseControls.resume {
                     DeckResumeButton(appState: appState)
                 }

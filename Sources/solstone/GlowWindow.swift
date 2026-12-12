@@ -3,10 +3,51 @@
 
 import AppKit
 import SwiftUI
-import SetupChrome
+private extension NSColor {
+    convenience init(glow rgb: Int) {
+        self.init(srgbRed: CGFloat(rgb >> 16) / 255, green: CGFloat(rgb >> 8 & 255) / 255,
+                  blue: CGFloat(rgb & 255) / 255, alpha: 1)
+    }
+}
+
+@MainActor
+private final class GlowClose: NSButton {
+    var night = true { didSet { needsDisplay = true } }
+    private var hover = false { didSet { needsDisplay = true } }
+    override var acceptsFirstResponder: Bool { true }
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        for area in trackingAreas where area.owner === self { removeTrackingArea(area) }
+        addTrackingArea(NSTrackingArea(rect: bounds, options: [.mouseEnteredAndExited, .activeInKeyWindow, .inVisibleRect],
+                                       owner: self, userInfo: nil))
+    }
+    override func mouseEntered(with event: NSEvent) { hover = true }
+    override func mouseExited(with event: NSEvent) { hover = false }
+    override func becomeFirstResponder() -> Bool { needsDisplay = true; return true }
+    override func resignFirstResponder() -> Bool { needsDisplay = true; return true }
+    override func draw(_ dirtyRect: NSRect) {
+        guard hover || window?.firstResponder === self else { return }
+        NSColor(glow: night ? 0x181E2A : 0xFEFCF7).setFill()
+        NSBezierPath(ovalIn: bounds.insetBy(dx: 4, dy: 4)).fill()
+        NSColor(glow: night ? 0xFCF3E4 : 0x1A1A1A).setStroke()
+        let cross = NSBezierPath()
+        for dy in [-6.0, 6.0] {
+            cross.move(to: CGPoint(x: bounds.midX - 6, y: bounds.midY - dy))
+            cross.line(to: CGPoint(x: bounds.midX + 6, y: bounds.midY + dy))
+        }
+        cross.lineWidth = 1.8
+        cross.stroke()
+    }
+}
 
 @MainActor
 final class GlowWindow: NSWindow {
+    override var canBecomeKey: Bool { true }
+    override var canBecomeMain: Bool { true }
+    private let dismiss = GlowClose()
+    func setNight(_ value: Bool) { dismiss.night = value }
+    @objc private func finishGlow() { opening?.end() }
+
     weak var opening: GlowOpening?
     private let label = NSTextField(labelWithString: "")
     private var card: NSView?
@@ -24,23 +65,20 @@ final class GlowWindow: NSWindow {
         return super.makeFirstResponder(responder)
     }
 
-    static func show(_ app: AppState, guide: Bool = false) {
+    static func show(_ app: AppState) {
         guard let controller = app.glow, controller.bundle != nil, controller.close == nil,
               let privacy = GlowPrivacy.shared else { return }
         controller.failedOpen = false
-        controller.showGuide = guide
+        let pointer = NSEvent.mouseLocation
+        let pointed = NSScreen.screens.first { $0.frame.contains(pointer) }
+        guard let screen = NSApp.keyWindow?.screen ?? pointed ?? NSScreen.main else { return }
         NSApp.activate(ignoringOtherApps: true)
-        let window = GlowWindow(contentRect: NSRect(x: 0, y: 0, width: 760, height: 540),
-                                styleMask: [.titled, .closable, .resizable, .miniaturizable, .fullSizeContentView],
-                                backing: .buffered, defer: false)
+        let window = GlowWindow(contentRect: screen.frame, styleMask: .borderless, backing: .buffered, defer: false)
         window.title = MacStrings.macos_glow_name()
-        window.titleVisibility = .hidden
-        window.titlebarAppearsTransparent = true
-        window.minSize = NSSize(width: 420, height: 340)
-        window.collectionBehavior = [.fullScreenPrimary]
-        window.standardWindowButton(.closeButton)?.setAccessibilityLabel(MacStrings.macos_glow_close_a11y())
-        window.center()
-        window.setFrameAutosaveName("Glow")
+        window.hasShadow = false
+        window.collectionBehavior = [.fullScreenAuxiliary, .moveToActiveSpace]
+        window.level = NSWindow.Level(rawValue: NSWindow.Level.mainMenu.rawValue + 1)
+        window.setFrame(screen.frame, display: false)
         guard let content = window.contentView else { return }
         let stage = GlowStage(frame: content.bounds)
         stage.autoresizingMask = [.width, .height]
@@ -63,7 +101,11 @@ final class GlowWindow: NSWindow {
             scroll.centerYAnchor.constraint(equalTo: content.centerYAnchor)
         ])
         let label = window.label
-        label.textColor = .white
+        label.textColor = NSColor(glow: 0xFCF3E4)
+        window.settings.isBordered = false
+        window.settings.contentTintColor = NSColor(glow: 0xF2A451)
+        window.settings.attributedTitle = NSAttributedString(string: window.settings.title,
+            attributes: [.foregroundColor: NSColor(glow: 0xF2A451)])
         let banner = window.banner
         window.settings.target = window
         window.settings.action = #selector(microphoneSettings)
@@ -71,14 +113,27 @@ final class GlowWindow: NSWindow {
         banner.addArrangedSubview(window.settings)
         banner.edgeInsets = NSEdgeInsets(top: 6, left: 10, bottom: 6, right: 10)
         banner.wantsLayer = true
-        banner.layer?.backgroundColor = NSColor.black.withAlphaComponent(0.7).cgColor
+        banner.layer?.backgroundColor = NSColor(glow: 0x1E1916).cgColor
+        banner.layer?.borderColor = NSColor(glow: 0x484038).cgColor
+        banner.layer?.borderWidth = 1
         banner.layer?.cornerRadius = 12
         banner.isHidden = true
         content.addSubview(banner)
         banner.translatesAutoresizingMaskIntoConstraints = false
+        let close = window.dismiss
+        close.target = window
+        close.action = #selector(finishGlow)
+        close.isBordered = false
+        close.setAccessibilityLabel(MacStrings.macos_glow_close_a11y())
+        close.translatesAutoresizingMaskIntoConstraints = false
+        content.addSubview(close)
         NSLayoutConstraint.activate([
+            close.widthAnchor.constraint(equalToConstant: 44),
+            close.heightAnchor.constraint(equalToConstant: 44),
+            close.topAnchor.constraint(equalTo: content.safeAreaLayoutGuide.topAnchor, constant: 16),
+            close.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -16),
             banner.centerXAnchor.constraint(equalTo: content.centerXAnchor),
-            banner.topAnchor.constraint(equalTo: content.topAnchor, constant: 32)
+            banner.topAnchor.constraint(equalTo: content.safeAreaLayoutGuide.topAnchor, constant: 24)
         ])
         let session = GlowOpening(app: app, controller: controller, privacy: privacy, window: window,
                                   stage: stage, editor: editor, microphone: controller.micUID.isEmpty ? nil : controller.micUID)
@@ -117,12 +172,13 @@ final class GlowWindow: NSWindow {
         label.isHidden = message == nil
     }
 
-    func guide(_ proceed: @escaping () -> Void) {
+    func guide(_ proceed: @escaping () -> Bool) {
         guard let contentView else { return }
         let view = NSHostingView(rootView: GlowGuide { [weak self] in
+            guard proceed() else { return false }
             self?.card?.removeFromSuperview()
             self?.card = nil
-            proceed()
+            return true
         })
         card = view
         view.translatesAutoresizingMaskIntoConstraints = false
@@ -141,6 +197,11 @@ final class GlowWindow: NSWindow {
             let flags = event.modifierFlags.intersection([.command, .control, .shift, .option])
             let key = event.charactersIgnoringModifiers?.lowercased()
             if event.keyCode == 53 || (flags == .command && key == "w") { opening?.end(); return }
+            if firstResponder === dismiss && [36, 49].contains(event.keyCode) { finishGlow(); return }
+            if event.keyCode == 48, card == nil {
+                makeFirstResponder(firstResponder === dismiss ? opening?.inputResponder : dismiss)
+                return
+            }
             if card == nil {
                 if flags == [.command,.shift] && key == "m" { opening?.changeMode(typing: false); return }
                 if opening?.typing == false, (flags == .command && key == "v") ||
@@ -151,32 +212,41 @@ final class GlowWindow: NSWindow {
                 }
             }
         }
-        if event.type == .leftMouseDown, card == nil, event.locationInWindow.y < frame.height - 28,
+        if event.type == .leftMouseDown, card == nil, !dismiss.frame.contains(event.locationInWindow),
            (banner.isHidden || !banner.frame.contains(event.locationInWindow)),
            opening?.point(event) == true { return }
         super.sendEvent(event)
     }
 }
 
-private struct GlowGuide: View {
-    let proceed: () -> Void
+struct GlowGuide: View {
+    @Environment(\.colorScheme) private var scheme
+    @State private var failed = false
+    var proceed: () -> Bool
+    private var dark: Bool { scheme == .dark }
+    private func ink(_ rgb: Int) -> Color { Color(nsColor: NSColor(glow: rgb)) }
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(MacStrings.macos_glow_guide_desktop_title()).font(.title2.weight(.semibold))
             Text(MacStrings.macos_glow_guide_desktop_body())
             Text(MacStrings.macos_glow_guide_desktop_gestures1())
             Text(MacStrings.macos_glow_guide_desktop_gestures2_focusends())
-            Button(MacStrings.macos_glow_guide_desktop_cta(), action: proceed)
-                .keyboardShortcut(.defaultAction)
-                .buttonStyle(.borderedProminent)
-                .tint(SetupChromeColor.solOrange)
+            if failed { Text(MacStrings.macos_glow_settings_savefailed()) }
+            Button { failed = !proceed() } label: {
+                Text(MacStrings.macos_glow_guide_desktop_cta()).fontWeight(.semibold)
+                    .foregroundStyle(ink(0x1A1A1A))
+                    .padding(.horizontal, 20).padding(.vertical, 10)
+                    .background(ink(0xE8913A), in: Capsule())
+            }
+            .keyboardShortcut(.defaultAction)
+            .buttonStyle(.plain)
         }
         .lineSpacing(2)
         .fixedSize(horizontal: false, vertical: true)
         .padding(22)
         .frame(maxWidth: 420, alignment: .leading)
-        .foregroundStyle(Color.black.opacity(0.85))
-        .background(Color(red: 1, green: 0.985, blue: 0.95), in: RoundedRectangle(cornerRadius: 18))
-        .overlay(RoundedRectangle(cornerRadius: 18).stroke(.black.opacity(0.12)))
+        .foregroundStyle(ink(dark ? 0xFCF3E4 : 0x1A1A1A))
+        .background(ink(dark ? 0x2B231C : 0xFEFCF8), in: RoundedRectangle(cornerRadius: 18))
+        .overlay(RoundedRectangle(cornerRadius: 18).stroke(ink(dark ? 0x514840 : 0xE2D7BF)))
     }
 }

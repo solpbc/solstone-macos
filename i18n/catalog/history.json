@@ -20100,7 +20100,7 @@
       "resource": "m6d61636f732e676c6f772e686f6d652e616374696f6e",
       "namespace": "macos.glow",
       "owner": "macos",
-      "tombstone": false,
+      "tombstone": true,
       "replacement": null,
       "format_intent": "text",
       "arguments": [],
@@ -20228,6 +20228,18 @@
       "selector": null
     },
     {
+      "id": "macos.glow.settings.mic.listfailed",
+      "resource": "m6d61636f732e676c6f772e73657474696e67732e6d69632e6c6973746661696c6564",
+      "namespace": "macos.glow.settings.mic",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.glow.settings.mic.none",
       "resource": "m6d61636f732e676c6f772e73657474696e67732e6d69632e6e6f6e65",
       "namespace": "macos.glow",
@@ -20250,7 +20262,10 @@
       "arguments": [
         {
           "name": "name",
-          "type": "string"
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
         }
       ],
       "protected_slots": [],
@@ -20260,6 +20275,18 @@
       "id": "macos.glow.settings.openossettings",
       "resource": "m6d61636f732e676c6f772e73657474696e67732e6f70656e6f7373657474696e6773",
       "namespace": "macos.glow",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.glow.settings.savefailed",
+      "resource": "m6d61636f732e676c6f772e73657474696e67732e736176656661696c6564",
+      "namespace": "macos.glow.settings",
       "owner": "macos",
       "tombstone": false,
       "replacement": null,

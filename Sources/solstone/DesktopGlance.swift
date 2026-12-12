@@ -89,6 +89,7 @@ struct ShellMenuContent: View {
         case .openSettings:
             if appState.glow?.bundle != nil {
                 Button(MacStrings.macos_glow_menu_item()) { GlowWindow.show(appState) }
+                    .accessibilityHint(MacStrings.macos_glow_home_action_hint_desktop())
             }
             Button(row.title) { openSolstoneWindow(appState: appState, route: nil) }
                 .accessibilityIdentifier(AXID.Menubar.settingsButton)

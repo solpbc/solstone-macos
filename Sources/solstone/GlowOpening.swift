@@ -25,6 +25,7 @@ final class GlowOpening: NSObject, NSWindowDelegate, NSTextViewDelegate {
     private var timeout: Task<Void, Never>?
     var unavailable: () -> Void = {}
     private var prompting = false
+    var inputResponder: NSResponder? { typing ? editor : window.contentView }
     var typing: Bool { input?.typing == true }
 
     init(app: AppState, controller: GlowController, privacy: GlowPrivacy,
@@ -105,15 +106,15 @@ final class GlowOpening: NSObject, NSWindowDelegate, NSTextViewDelegate {
             guard !ended, window.isVisible, window.isKeyWindow, safe else { end(); return }
             window.makeFirstResponder(window.contentView)
             if controller.needsGuide {
-                window.guide { [weak self] in self?.acknowledge() }
+                window.guide { [weak self] in self?.acknowledge() ?? false }
             } else { enter() }
         } catch { fail() }
     }
 
-    private func acknowledge() {
-        if controller.showGuide { end(); return }
-        controller.acknowledge()
+    private func acknowledge() -> Bool {
+        guard !ended, safe, window.isKeyWindow, controller.acknowledge() else { return false }
         enter()
+        return true
     }
 
     private func enter() {
@@ -156,14 +157,17 @@ final class GlowOpening: NSObject, NSWindowDelegate, NSTextViewDelegate {
         do {
             try input.startMic(uid: microphone, config: app.config)
             window.status(nil)
+            window.setNight(false)
             stage.state(typing: false)
         } catch {
             if AVCaptureDevice.authorizationStatus(for: .audio) != .authorized {
                 fallback(MacStrings.macos_glow_state_micdenied_desktop())
-            } else if let microphone, !MicrophoneMonitor.listInputDevices().contains(where: { $0.uid == microphone }) {
-                fallback(MacStrings.macos_glow_state_micselectedmissing())
-            } else if MicrophoneMonitor.listInputDevices().isEmpty {
-                fallback(MacStrings.macos_glow_state_micmissing())
+            } else if let devices = MicrophoneMonitor.queryInputDevices() {
+                if let microphone, !devices.contains(where: { $0.uid == microphone }) {
+                    fallback(MacStrings.macos_glow_state_micselectedmissing())
+                } else if devices.isEmpty {
+                    fallback(MacStrings.macos_glow_state_micmissing())
+                } else { fallback(MacStrings.macos_glow_state_micunavailable()) }
             } else { fallback(MacStrings.macos_glow_state_micunavailable()) }
         }
     }
@@ -207,7 +211,7 @@ final class GlowOpening: NSObject, NSWindowDelegate, NSTextViewDelegate {
         guard !ended, let input, input.typing != next else { return }
         do { try input.mode(typing: next) }
         catch { controller.saveFailed(error); end(); return }
-        if next { stage.state(typing: true) }
+        if next { window.setNight(true); stage.state(typing: true) }
         editor.enclosingScrollView?.isHidden = !next
         editor.isHidden = !next
         window.makeFirstResponder(next ? editor : window.contentView)

@@ -73211,13 +73211,6 @@
       "locales": []
     },
     {
-      "id": "macos.glow.home.action",
-      "source": "df38a9ae7ba79c867fdeca87e056b8c61c041e896b064ab230a5a79a85d52655",
-      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
-      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
-      "locales": []
-    },
-    {
       "id": "macos.glow.home.action.hint.desktop",
       "source": "b849a96d8d2aa93751ae71e2a39b91ec886970e1bdb7e0562fe9fb01a421a9fa",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -73288,6 +73281,13 @@
       "locales": []
     },
     {
+      "id": "macos.glow.settings.mic.listfailed",
+      "source": "eaca3300c32e56427cb23f1caeb056759d8fb38319891bacd8ed2a01f88e6e26",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.glow.settings.mic.none",
       "source": "cb78a4f01d1eb94d383ec4677024ce477e4cf366dd0c673792d58f440a7a386f",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -73304,6 +73304,13 @@
     {
       "id": "macos.glow.settings.openossettings",
       "source": "33374347f1a911a0c05f2b7613b89ffbfcf5d4ca37138429f8e5e044b9e45795",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.glow.settings.savefailed",
+      "source": "3ef8bfb1d352880452070321c92cd68ad668abaf4bf4501d401006ff3072158f",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": []

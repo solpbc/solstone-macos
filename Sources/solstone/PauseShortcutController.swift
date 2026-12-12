@@ -38,7 +38,7 @@ public final class PauseShortcutController {
 
     private let registrar: PauseShortcutRegistrar
     private let pausePort: PauseShortcutPausePort
-    private let onPersistChord: @MainActor (PauseShortcutChord?) -> Void
+    private let onPersistChord: @MainActor (PauseShortcutChord?) throws -> Void
 
     private var activeToken: PauseShortcutToken?
     private var hasToggledForCurrentPress = false
@@ -51,7 +51,7 @@ public final class PauseShortcutController {
     public init(
         registrar: PauseShortcutRegistrar,
         pausePort: PauseShortcutPausePort,
-        onPersistChord: @escaping @MainActor (PauseShortcutChord?) -> Void
+        onPersistChord: @escaping @MainActor (PauseShortcutChord?) throws -> Void
     ) {
         self.registrar = registrar
         self.pausePort = pausePort
@@ -130,9 +130,9 @@ public final class PauseShortcutController {
         isCapturing = false
         captureErrorMessage = nil
 
+        do { try onPersistChord(nil) } catch { return }
         unregister()
         state = .off
-        onPersistChord(nil)
     }
 
     public func handleApplicationDidBecomeActive() {
@@ -302,7 +302,10 @@ public final class PauseShortcutController {
         isCapturing = false
         captureErrorMessage = nil
 
-        onPersistChord(chord)
+        do { try onPersistChord(chord) } catch {
+            apply(chord: priorStateOnCaptureStart.chord)
+            return
+        }
         apply(chord: chord)
     }
 }

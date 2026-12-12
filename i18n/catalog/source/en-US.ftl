@@ -3686,8 +3686,6 @@ macos.desktopimportpage.takeoutphotos.discovery.a11y.scanphotos = review and sca
 
 macos.glow.name = glow
 
-macos.glow.home.action = glow
-
 macos.glow.home.action.hint.desktop = opens a private space to speak or type into your journal
 
 macos.glow.menu.item = open glow
@@ -3763,3 +3761,7 @@ macos.glow.state.savefailed.storagefull = a glow couldn't be saved because stora
 macos.glow.state.savefailed.generic = a glow couldn't be saved on this device. try again in a moment.
 
 macos.glow.state.sendconflict = a glow couldn't be added to your journal and stayed on this device.
+
+macos.glow.settings.savefailed = couldn't save your glow settings. try again in a moment.
+
+macos.glow.settings.mic.listfailed = couldn't list microphones

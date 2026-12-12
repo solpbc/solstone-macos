@@ -26,6 +26,23 @@ struct GlowTests {
         return root.appendingPathComponent(draft.id + ".ready")
     }
 
+    @Test func failedPreferenceWriteKeepsSelectionUntilRetry() throws {
+        defer { cleanup() }
+        let controller = GlowController(root: root)
+        #expect(controller.change(.microphone) { $0.micUID = "named" })
+        let url = root.appendingPathComponent("preferences")
+        try FileManager.default.removeItem(at: url)
+        try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false)
+        #expect(!controller.change(.microphone) { $0.micUID = "" })
+        #expect(controller.failedField == .microphone && controller.micUID == "named")
+        #expect(controller.storageFailure == nil)
+        try FileManager.default.removeItem(at: url)
+        #expect(controller.change(.scene) { $0.scene = .garden })
+        #expect(controller.failedField == nil)
+        let loaded = GlowController(root: root)
+        #expect(loaded.scene == .garden && loaded.micUID == "named")
+    }
+
     @Test func thresholdAndFinalText() throws {
         defer { cleanup() }
         for (ms, audio, text, keep) in [(2999, 1, "", false), (3000, 1, "", true), (5000, 0, "", false), (0, 0, "x", true)] {

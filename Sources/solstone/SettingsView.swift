@@ -407,6 +407,15 @@ struct SettingsView: View {
                 SetupView(model: appState.setupModel, appState: appState, journalMarkDriver: journalMarkDriver)
             } else {
                 shellChromeContent
+                    .background {
+                        if appState.glow?.bundle != nil {
+                            Button(MacStrings.macos_glow_menu_item()) { GlowWindow.show(appState) }
+                                .keyboardShortcut("g")
+                                .frame(width: 0, height: 0)
+                                .opacity(0)
+                                .accessibilityHidden(true)
+                        }
+                    }
             }
         }
         .frame(
@@ -560,7 +569,7 @@ struct SettingsView: View {
         switch shelf {
         case .glow:
             if let glow = appState.glow, glow.available {
-                GlowSettings(app: appState, controller: glow, permissions: openMicrophoneSettings)
+                GlowSettings(controller: glow, permissions: openMicrophoneSettings)
             } else {
                 Color.clear.onAppear { shelf = .home }
             }
