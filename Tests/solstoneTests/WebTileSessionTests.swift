@@ -179,6 +179,7 @@ private final class FakeEnvironment: WebTileOpenEnvironment {
 
     var owner: String? = "pairing-made-up"
     var admitGate: (() -> Void)?
+    var suspendAdmission: (@MainActor () async -> Void)?
     init() {
         fake.status = { [weak self] in self?.freshState ?? self?.state ?? .offline }
     }
@@ -192,6 +193,7 @@ private final class FakeEnvironment: WebTileOpenEnvironment {
     func tilesState(entry: WebTileEntry) async -> WebTilesState { state }
     func admit(entry: WebTileEntry, journalLockOn: Bool) async -> WebTileAdmission {
         admitGate?()
+        await suspendAdmission?()
         admits.append((entry, journalLockOn))
         return admission
     }
@@ -243,9 +245,11 @@ func exerciseDelayedTile(_ admission: WebTileAdmission, shouldOpen: Bool, during
 /// Run the app's status poll while an older successful final read is held.
 /// The stores use different test frameworks, so return observations to each.
 enum TileStatusWindow: CaseIterable {
-    case opening, link, dashboard, refresh, renewal, active
+    case opening, link, dashboard, replacement, refresh, renewal, active
     var renewing: Bool { self == .renewal || self == .refresh }
     var openingTile: Bool { !renewing && self != .active }
+    var hasPriorTile: Bool { self == .replacement || !openingTile }
+    var mintsLateID: Bool { self != .active && self != .refresh && self != .replacement }
     var entry: WebTileEntry { self == .dashboard ? .dashboard : self == .link ? .link : .card }
 }
 
@@ -256,7 +260,7 @@ func exerciseStatusPoll(_ window: TileStatusWindow, poll: (WebTileOpenFlow) asyn
     let flow = flow(environment)
     let fake = environment.fake
     var result: WebTileOpenResult?
-    if !window.openingTile {
+    if window.hasPriorTile {
         _ = await flow.open(tileId: tileA, title: "", entry: .card)
     }
     if window == .active {
@@ -268,7 +272,8 @@ func exerciseStatusPoll(_ window: TileStatusWindow, poll: (WebTileOpenFlow) asyn
         fake.dataReplies = [journalError(404, "session_not_found")]
         fake.opens = [opened("ts_late")]
         let hold: @MainActor () async -> Void = { started.finish(); await resume.wait() }
-        if window == .refresh { environment.refreshGate = hold }
+        if window == .replacement { environment.suspendAdmission = hold }
+        else if window == .refresh { environment.refreshGate = hold }
         else { fake.suspendStatus = hold }
         let pending = Task { @MainActor () -> WebTileOpenResult? in
             if window.renewing {
@@ -278,10 +283,12 @@ func exerciseStatusPoll(_ window: TileStatusWindow, poll: (WebTileOpenFlow) asyn
             return await flow.open(tileId: tileA, title: "", entry: window.entry)
         }
         await started.wait()
+        if window == .replacement { #expect(flow.current?.sessionId == "ts_one") }
         await poll(flow)
         resume.finish()
         result = await pending.value
         await fake.waitForCloses(window == .renewal ? 2 : 1)
+        if window == .replacement { #expect(fake.closed == ["ts_one"]) }
     }
     return (flow.current != nil, environment.presented.count, fake.dataSessions.count,
             fake.closed.filter { $0 == "ts_late" }.count, result, environment.notices)
@@ -833,8 +840,20 @@ struct WebTileOpenFlowTests {
         }
     }
 
+    @Test func replacementAdmissionReportsOfflineOnlyWhileItOwnsTheView() async {
+        let failed = await exerciseStatusPoll(.replacement) { $0.statusUnavailable() }
+        #expect(failed.result == .unavailable(reason: "journal_offline"))
+        #expect(failed.notices == [.offline])
+        #expect(!failed.visible)
+        let successful = await exerciseStatusPoll(.replacement) { _ in }
+        #expect(successful.result == .opened)
+        #expect(successful.presentations == 2)
+        #expect(successful.visible)
+        #expect(successful.notices.isEmpty)
+    }
+
     @Test func dismissalOrLockSupersedesAPendingOfflineNotice() async {
-        for window in [TileStatusWindow.opening, .link, .dashboard, .renewal, .refresh] {
+        for window in [TileStatusWindow.opening, .link, .dashboard, .replacement, .renewal, .refresh] {
             for lock in [true, false] {
                 let result = await exerciseStatusPoll(window) { flow in
                     flow.statusUnavailable()
@@ -842,7 +861,7 @@ struct WebTileOpenFlowTests {
                 }
                 #expect(result.notices.isEmpty)
                 #expect(!result.visible)
-                #expect(result.releases == (window == .refresh ? 0 : 1))
+                #expect(result.releases == (window.mintsLateID ? 1 : 0))
             }
         }
     }

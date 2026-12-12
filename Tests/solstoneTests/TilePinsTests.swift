@@ -422,9 +422,9 @@ struct TilePinsTests {
                 let notice = !refused && window != .dashboard && window != .active
                 #expect(result.notices == (notice ? [.offline] : []))
                 #expect(result.visible == (window == .active && !refused))
-                #expect(result.presentations == (window.openingTile ? 0 : 1))
+                #expect(result.presentations == (window.hasPriorTile ? 1 : 0))
                 #expect(result.reads == (window.renewing ? 1 : 0))
-                #expect(result.releases == (window == .active || window == .refresh ? 0 : 1))
+                #expect(result.releases == (window.mintsLateID ? 1 : 0))
                 #expect(rig.store.pins.map(\.tile_id) == [tileA])
                 #expect(rig.store.isOffline)
             }

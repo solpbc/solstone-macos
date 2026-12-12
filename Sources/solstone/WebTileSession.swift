@@ -904,9 +904,7 @@ final class WebTileOpenFlow {
             // Only the original owner reports a failed poll. A lock, owner
             // close or successor takes that right away while cleanup runs.
             if mine == ticket, offlineTicket == mine, !Task.isCancelled {
-                result = current == nil
-                    ? fail(.offline, tileId: tileId, title: title, entry: entry)
-                    : WebTileFailure.offline.result
+                result = fail(.offline, tileId: tileId, title: title, entry: entry)
             }
             offlineTicket = nil
             if retiringRevision != nil {
