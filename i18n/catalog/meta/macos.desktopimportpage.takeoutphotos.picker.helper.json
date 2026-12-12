@@ -1,0 +1,16 @@
+{
+  "description": "Helper text beneath manual Takeout photos picker buttons.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 178,
+  "source_revision": "5034e10b8b0975f80f588835fc6db71eea8d390454166159ac44eabed4597590",
+  "risk": "routine",
+  "auto_merge": true
+}

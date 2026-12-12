@@ -1,0 +1,16 @@
+{
+  "description": "Button to rescan an unchanged export in place to resume transfer.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "7ad6a5a67102656e58679b93f3728cd669efdc9c775b1b4bf351bb22c324d7d9",
+  "risk": "routine",
+  "auto_merge": true
+}

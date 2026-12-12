@@ -1,0 +1,16 @@
+{
+  "description": "Blocking heading when no Google Photos export is found.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "355527b51e6405d7a891e6c76a94bd376722fc6a070c3ea13d53c6d9696bf4b2",
+  "risk": "routine",
+  "auto_merge": true
+}

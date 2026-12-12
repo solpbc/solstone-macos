@@ -1,0 +1,16 @@
+{
+  "description": "Button to add missing numbered Google Takeout archive parts.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "f86378a9c652dcc8b55f703fff73d05ff0ed838f56665ed2195abc19bb71edb1",
+  "risk": "routine",
+  "auto_merge": true
+}

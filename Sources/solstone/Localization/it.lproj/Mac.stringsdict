@@ -326,6 +326,816 @@
 			<string>⁨%2$@⁩ importazioni pronte da rivedere</string>
 		</dict>
 	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c636f6e6669726d2e6d617463686564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di foto corrispondevano già a foto nel tuo diario e restano collegate.</string>
+			<key>one</key>
+			<string>1 foto corrispondeva già a una foto nel tuo diario e resta collegata.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ foto corrispondevano già a foto nel tuo diario e restano collegate.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c636f6e6669726d2e7265636569766564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di foto sono già arrivate nel tuo diario e restano lì; puoi rivedere questa importazione o eliminare singole foto nel tuo diario.</string>
+			<key>one</key>
+			<string>1 foto è già arrivata nel tuo diario e resta lì; puoi rivedere questa importazione o eliminare singole foto nel tuo diario.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ foto sono già arrivate nel tuo diario e restano lì; puoi rivedere questa importazione o eliminare singole foto nel tuo diario.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c636f6e6669726d2e72656d61696e696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di foto rimanenti non verranno importate.</string>
+			<key>one</key>
+			<string>1 foto rimanente non verrà importata.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ foto rimanenti non verranno importate.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c6c65642e7265636569766564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di foto già arrivate restano nel tuo diario.</string>
+			<key>one</key>
+			<string>1 foto già arrivata resta nel tuo diario.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ foto già arrivate restano nel tuo diario.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e617661696c6162696c697479</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>le foto che il tuo diario conserva compaiono nei rispettivi giorni appena il tuo diario le descrive.</string>
+			<key>one</key>
+			<string>se il tuo diario la conserva, la foto compare nel giorno corrispondente appena il tuo diario la descrive.</string>
+			<key>other</key>
+			<string>le foto che il tuo diario conserva compaiono nei rispettivi giorni appena il tuo diario le descrive.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6c6f63616c64757073</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di copie duplicate in questa esportazione sono state accorpate in locale.</string>
+			<key>one</key>
+			<string>1 copia duplicata in questa esportazione è stata accorpata in locale.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ copie duplicate in questa esportazione sono state accorpate in locale.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6d6174636865642e616c6c626f6479</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>tutte le ⁨%2$@⁩ foto scelte corrispondevano a foto già nel tuo diario e sono state collegate senza aggiungere un'altra copia.</string>
+			<key>one</key>
+			<string>l'unica foto scelta corrispondeva a una foto già nel tuo diario ed è stata collegata senza aggiungere un'altra copia.</string>
+			<key>other</key>
+			<string>tutte le ⁨%2$@⁩ foto scelte corrispondevano a foto già nel tuo diario e sono state collegate senza aggiungere un'altra copia.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6d6174636865642e7061727469616c626f6479</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di foto scelte corrispondevano a foto già nel tuo diario e sono state collegate senza aggiungere un'altra copia.</string>
+			<key>one</key>
+			<string>1 foto scelta corrispondeva a una foto già nel tuo diario ed è stata collegata senza aggiungere un'altra copia.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ foto scelte corrispondevano a foto già nel tuo diario e sono state collegate senza aggiungere un'altra copia.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6f746865726c6566746f7574</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di altre foto scelte erano già state escluse nel tuo diario e sono rimaste escluse.</string>
+			<key>one</key>
+			<string>1 altra foto scelta era già stata esclusa nel tuo diario ed è rimasta esclusa.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ altre foto scelte erano già state escluse nel tuo diario e sono rimaste escluse.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6f746865726d617463686564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di altre foto scelte corrispondevano a foto già nel tuo diario e sono state collegate senza aggiungere un'altra copia.</string>
+			<key>one</key>
+			<string>1 altra foto scelta corrispondeva a una foto già nel tuo diario ed è stata collegata senza aggiungere un'altra copia.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ altre foto scelte corrispondevano a foto già nel tuo diario e sono state collegate senza aggiungere un'altra copia.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6f7468657273757070726573736564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di altre foto scelte erano già state rimosse dal tuo diario e sono rimaste escluse.</string>
+			<key>one</key>
+			<string>1 altra foto scelta era già stata rimossa dal tuo diario ed è rimasta esclusa.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ altre foto scelte erano già state rimosse dal tuo diario e sono rimaste escluse.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e72656365697665642e706c61696e</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di foto sono arrivate nel tuo diario.</string>
+			<key>one</key>
+			<string>1 foto è arrivata nel tuo diario.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ foto sono arrivate nel tuo diario.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e72656365697665642e73696e676c65</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di foto sono arrivate nel tuo diario (⁨%3$@⁩).</string>
+			<key>one</key>
+			<string>1 foto è arrivata nel tuo diario (⁨%3$@⁩).</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ foto sono arrivate nel tuo diario (⁨%3$@⁩).</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e7374617965646f75742e616c6c6c6566746f7574</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>tutte le ⁨%2$@⁩ foto scelte erano già state escluse nel tuo diario e sono rimaste escluse.</string>
+			<key>one</key>
+			<string>l'unica foto scelta era già stata esclusa nel tuo diario ed è rimasta esclusa.</string>
+			<key>other</key>
+			<string>tutte le ⁨%2$@⁩ foto scelte erano già state escluse nel tuo diario e sono rimaste escluse.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e7374617965646f75742e616c6c73757070726573736564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>tutte le ⁨%2$@⁩ foto scelte erano già state rimosse dal tuo diario e sono rimaste escluse.</string>
+			<key>one</key>
+			<string>l'unica foto scelta era già stata rimossa dal tuo diario ed è rimasta esclusa.</string>
+			<key>other</key>
+			<string>tutte le ⁨%2$@⁩ foto scelte erano già state rimosse dal tuo diario e sono rimaste escluse.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e6c6566746f757472656365697074</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ già escluse nel tuo diario (rimaste escluse)</string>
+			<key>one</key>
+			<string>1 già esclusa nel tuo diario (rimasta esclusa)</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ già escluse nel tuo diario (rimaste escluse)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e6c696e6b6564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di foto corrispondenti a foto già presenti nel tuo diario (collegate)</string>
+			<key>one</key>
+			<string>1 foto corrispondente a una già presente nel tuo diario (collegata)</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ foto corrispondenti a foto già presenti nel tuo diario (collegate)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e6c6f63616c64757073</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di copie duplicate accorpate nell'esportazione</string>
+			<key>one</key>
+			<string>1 copia duplicata accorpata nell'esportazione</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ copie duplicate accorpate nell'esportazione</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e6f746865726c6566746f7574</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di altri elementi esclusi</string>
+			<key>one</key>
+			<string>1 altro elemento escluso</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ altri elementi esclusi</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e73757070726573736564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ già rimosse dal tuo diario (rimaste escluse)</string>
+			<key>one</key>
+			<string>1 già rimossa dal tuo diario (rimasta esclusa)</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ già rimosse dal tuo diario (rimaste escluse)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e756e7265616461626c65</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di elementi illeggibili saltati</string>
+			<key>one</key>
+			<string>1 elemento illeggibile saltato</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ elementi illeggibili saltati</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e756e737570706f72746564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di foto in formati non supportati saltate</string>
+			<key>one</key>
+			<string>1 foto in un formato non supportato saltata</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ foto in formati non supportati saltate</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e726561736f6e70686f746f7367726f7570</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>gli elenchi ZIP corrispondono a Google Photos in ⁨%2$@⁩ di parti.</string>
+			<key>one</key>
+			<string>l'elenco ZIP corrisponde a Google Photos in 1 parte.</string>
+			<key>other</key>
+			<string>gli elenchi ZIP corrispondono a Google Photos in ⁨%2$@⁩ parti.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f6d656d6f7261626c652e626f6479</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>nessuna foto memorabile trovata su ⁨%2$@⁩ di foto controllate. la tua esportazione resta intatta.</string>
+			<key>one</key>
+			<string>nessuna foto memorabile trovata su 1 foto controllata. la tua esportazione resta intatta.</string>
+			<key>other</key>
+			<string>nessuna foto memorabile trovata su ⁨%2$@⁩ foto controllate. la tua esportazione resta intatta.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e72657374617274626f6479696e706c616365</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>restano ⁨%2$@⁩ di foto da importare. riesegui la scansione della tua esportazione invariata e conferma di nuovo per importare il resto.</string>
+			<key>one</key>
+			<string>resta 1 foto da importare. riesegui la scansione della tua esportazione invariata e conferma di nuovo per importarla.</string>
+			<key>other</key>
+			<string>restano ⁨%2$@⁩ foto da importare. riesegui la scansione della tua esportazione invariata e conferma di nuovo per importare il resto.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e72657374617274626f6479726563686f6f7365</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>restano ⁨%2$@⁩ di foto da importare. scegli di nuovo la tua esportazione invariata per rieseguire la scansione e confermare l'importazione del resto.</string>
+			<key>one</key>
+			<string>resta 1 foto da importare. scegli di nuovo la tua esportazione invariata per rieseguire la scansione e confermare l'importazione della foto.</string>
+			<key>other</key>
+			<string>restano ⁨%2$@⁩ foto da importare. scegli di nuovo la tua esportazione invariata per rieseguire la scansione e confermare l'importazione del resto.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e7265737461727468656164696e67636f756e7473</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>importazione in pausa a ⁨%2$@⁩ su ⁨%3$@⁩ di foto scelte</string>
+			<key>one</key>
+			<string>importazione in pausa a ⁨%2$@⁩ su 1 foto scelta</string>
+			<key>other</key>
+			<string>importazione in pausa a ⁨%2$@⁩ su ⁨%3$@⁩ foto scelte</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e636c6f75642e68656164696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di file non scaricati su questo mac</string>
+			<key>one</key>
+			<string>1 file non scaricato su questo mac</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ file non scaricati su questo mac</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e707265706172696e672e6172636869766573</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di parti di archivio compresso selezionate (⁨%3$@⁩)</string>
+			<key>one</key>
+			<string>1 parte di archivio compresso selezionata (⁨%3$@⁩)</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ parti di archivio compresso selezionate (⁨%3$@⁩)</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e707265706172696e672e756e6b6e6f776e746f74616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>le parti ⁨%2$@⁩ sono selezionate. Google Takeout non indica quante parti compongono un'esportazione, quindi aggiungi le eventuali parti rimanenti prima della scansione.</string>
+			<key>one</key>
+			<string>la parte ⁨%2$@⁩ è selezionata. Google Takeout non indica quante parti compongono un'esportazione, quindi aggiungi le eventuali parti rimanenti prima della scansione.</string>
+			<key>other</key>
+			<string>le parti ⁨%2$@⁩ sono selezionate. Google Takeout non indica quante parti compongono un'esportazione, quindi aggiungi le eventuali parti rimanenti prima della scansione.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e72656361702e6c6566746f7574</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di foto scelte erano già state escluse nel tuo diario e sono rimaste escluse.</string>
+			<key>one</key>
+			<string>1 foto scelta era già stata esclusa nel tuo diario ed è rimasta esclusa.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ foto scelte erano già state escluse nel tuo diario e sono rimaste escluse.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e72656361702e6d617463686564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di foto scelte corrispondevano a foto già nel tuo diario e restano collegate.</string>
+			<key>one</key>
+			<string>1 foto scelta corrispondeva a una foto già nel tuo diario e resta collegata.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ foto scelte corrispondevano a foto già nel tuo diario e restano collegate.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e72656361702e7265636569766564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di foto sono già arrivate nel tuo diario e restano lì.</string>
+			<key>one</key>
+			<string>1 foto è già arrivata nel tuo diario e resta lì.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ foto sono già arrivate nel tuo diario e restano lì.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e72656361702e73757070726573736564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di foto scelte erano già state rimosse dal tuo diario e sono rimaste escluse.</string>
+			<key>one</key>
+			<string>1 foto scelta era già stata rimossa dal tuo diario ed è rimasta esclusa.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ foto scelte erano già state rimosse dal tuo diario e sono rimaste escluse.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e70686f746f73636865636b6564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di foto controllate</string>
+			<key>one</key>
+			<string>1 foto controllata</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ foto controllate</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e70686f746f73666f756e64</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di foto trovate</string>
+			<key>one</key>
+			<string>1 foto trovata</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ foto trovate</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e756e7265616461626c65736b6970706564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di elementi illeggibili saltati</string>
+			<key>one</key>
+			<string>1 elemento illeggibile saltato</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ elementi illeggibili saltati</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e756e737570706f72746564736b6970706564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di foto in formati non supportati saltate</string>
+			<key>one</key>
+			<string>1 foto in un formato non supportato saltata</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ foto in formati non supportati saltate</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e74696c652e73656e64696e67</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ di foto di Google Takeout</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ su 1 foto di Google Takeout</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ foto di Google Takeout</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e61727269766564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di foto sono arrivate nel tuo diario.</string>
+			<key>one</key>
+			<string>1 foto è arrivata nel tuo diario.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ foto sono arrivate nel tuo diario.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e6c696e6b6564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di foto corrispondevano a foto già nel tuo diario e sono state collegate senza aggiungere un'altra copia.</string>
+			<key>one</key>
+			<string>1 foto corrispondeva a una foto già nel tuo diario ed è stata collegata senza aggiungere un'altra copia.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ foto corrispondevano a foto già nel tuo diario e sono state collegate senza aggiungere un'altra copia.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e70726f677265737361727269766564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ di foto arrivate nel tuo diario</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ su 1 foto arrivata nel tuo diario</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ su ⁨%3$@⁩ foto arrivate nel tuo diario</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e70726f677265737366696e6973686564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>operazione completata per ⁨%2$@⁩ su ⁨%3$@⁩ di foto scelte</string>
+			<key>one</key>
+			<string>operazione completata per ⁨%2$@⁩ su 1 foto scelta</string>
+			<key>other</key>
+			<string>operazione completata per ⁨%2$@⁩ su ⁨%3$@⁩ foto scelte</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e756e7265616461626c65736b6970706564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di elementi illeggibili sono stati saltati durante la scansione.</string>
+			<key>one</key>
+			<string>1 elemento illeggibile è stato saltato durante la scansione.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ elementi illeggibili sono stati saltati durante la scansione.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e756e737570706f72746564736b6970706564</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ di foto in formati non supportati sono state saltate durante la scansione.</string>
+			<key>one</key>
+			<string>1 foto in un formato non supportato è stata saltata durante la scansione.</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ foto in formati non supportati sono state saltate durante la scansione.</string>
+		</dict>
+	</dict>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c65646973636f766572792e706c7572616c</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

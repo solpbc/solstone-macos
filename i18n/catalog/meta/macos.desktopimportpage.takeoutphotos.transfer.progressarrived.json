@@ -1,0 +1,34 @@
+{
+  "description": "Primary transfer progress line when only new arrivals exist.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped"
+    },
+    {
+      "name": "doneDisplay",
+      "type": "string"
+    },
+    {
+      "name": "totalDisplay",
+      "type": "string"
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 312,
+  "source_revision": "367b03079965444ff6ef4ce4837aea41f7dd99b184704e9119f3a85124f3930f",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Reason line on a single-file Google Photos discovery row.",
+  "context": "macos desktop Import, find exports Google Takeout photos row.",
+  "surfaces": [
+    "macos-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 93,
+  "source_revision": "cc61a949dd172f783b9e9d9cf8a9219d078125011181a43c891a3b273886e10f",
+  "risk": "routine",
+  "auto_merge": true
+}

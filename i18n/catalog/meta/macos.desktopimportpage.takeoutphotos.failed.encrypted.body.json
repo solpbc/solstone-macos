@@ -1,0 +1,16 @@
+{
+  "description": "Body when archive is password-protected or encrypted.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 248,
+  "source_revision": "06540f8474aa13507e4559292072e19e5e0889af9721e5ff5a21bec855324c83",
+  "risk": "routine",
+  "auto_merge": true
+}

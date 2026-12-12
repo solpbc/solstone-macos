@@ -1,0 +1,16 @@
+{
+  "description": "Main-copy reassurance and review/delete guidance when photos arrived.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 240,
+  "source_revision": "81dfa441a3a9810238644f616c656ec9c6c258043b29c6a9ff7da5adcd83e01d",
+  "risk": "routine",
+  "auto_merge": true
+}

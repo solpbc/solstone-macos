@@ -1,0 +1,16 @@
+{
+  "description": "Unreadable folder failure body with no prior receipts.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 378,
+  "source_revision": "830f33231d6e1b6c2ceddd6eff539ddfb96690e43ee52f0a1f663d5f959feda6",
+  "risk": "routine",
+  "auto_merge": true
+}

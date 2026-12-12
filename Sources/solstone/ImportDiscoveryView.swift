@@ -653,8 +653,24 @@ enum ImportDiscoveryLogic {
         case .journal, .journalFolder: return MacStrings.macos_desktopimportpage_discovery_kindjournal()
         case .enex: return MacStrings.macos_desktopimportpage_discovery_kindenex()
         case .chat: return MacStrings.macos_desktopimportpage_discovery_kindchat()
-        case .takeoutPhotos: return ""
+        case .takeoutPhotos: return MacStrings.macos_desktopimportpage_takeoutphotos_discovery_kindphotos()
         }
+    }
+
+    static func rowKindLabel(for row: ImportDiscoveryRow) -> String {
+        guard row.kind == .takeoutPhotos else { return rowKindLabel(row.kind) }
+        if row.mixed {
+            if row.groupId != nil || row.part != nil {
+                return MacStrings.macos_desktopimportpage_takeoutphotos_discovery_kindphotosmixedexport()
+            }
+            return MacStrings.macos_desktopimportpage_takeoutphotos_discovery_kindphotosmixedzip()
+        }
+        return MacStrings.macos_desktopimportpage_takeoutphotos_discovery_kindphotos()
+    }
+
+    static func rowGuaranteeText(_ row: ImportDiscoveryRow) -> String? {
+        guard row.kind == .takeoutPhotos else { return nil }
+        return MacStrings.macos_desktopimportpage_takeoutphotos_discovery_guarantee()
     }
 
     static func rowReasonText(_ row: ImportDiscoveryRow) -> String {
@@ -677,7 +693,7 @@ enum ImportDiscoveryLogic {
         case .journalFolder: return MacStrings.macos_desktopimportpage_discovery_reasonjournalfolder()
         case .enex: return MacStrings.macos_desktopimportpage_discovery_reasonenex()
         case .chat: return MacStrings.macos_desktopimportpage_discovery_reasonchat()
-        case .takeoutPhotos: return ""
+        case .takeoutPhotos: return MacStrings.macos_desktopimportpage_takeoutphotos_discovery_reasonphotos()
         }
     }
 
@@ -688,6 +704,8 @@ enum ImportDiscoveryLogic {
             return MacStrings.macos_desktopimportpage_discovery_mixedcaveatgemini()
         case .keep, .blogger, .keepBlogger:
             return MacStrings.macos_desktopimportpage_discovery_mixedcaveattakeout()
+        case .takeoutPhotos:
+            return MacStrings.macos_desktopimportpage_takeoutphotos_discovery_mixedcaveat()
         default:
             return nil
         }
@@ -817,10 +835,25 @@ struct DiscoveryFlowLayout: Layout {
     }
 }
 
-/// Reserved empty slot immediately above `find exports` for active Google Takeout Photos runs.
+/// Reserved slot immediately above `find exports` for active Google Takeout Photos runs.
 struct TakeoutPhotosActiveRunSlot: View {
+    var data: Data? = nil
+    var busy: Bool = false
+    var onAction: @MainActor (String, String?) async -> Void = { _, _ in }
+    var onOpenImport: @MainActor (String) -> Void = { _ in }
+    var onOpenUpdates: @MainActor () -> Void = {}
+    var announce: @MainActor (String) -> Void = { _ in }
+
     var body: some View {
-        EmptyView()
+        TakeoutPhotosActiveRunView(
+            data: data,
+            strings: .live,
+            busy: busy,
+            onAction: onAction,
+            onOpenImport: onOpenImport,
+            onOpenUpdates: onOpenUpdates,
+            announce: announce
+        )
     }
 }
 
@@ -1630,6 +1663,15 @@ struct ImportDiscoveryCard: View {
                     .foregroundStyle(SetupChromeColor.softInk(for: scheme))
                     .fixedSize(horizontal: false, vertical: true)
             }
+            if !group.rows.isEmpty && group.rows.allSatisfy({ $0.kind == .takeoutPhotos }) {
+                Text(MacStrings.macos_desktopimportpage_takeoutphotos_discovery_reasonphotosgroup(
+                    group.rows.count,
+                    MacStrings.number(group.rows.count)
+                ))
+                .font(.caption)
+                .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                .fixedSize(horizontal: false, vertical: true)
+            }
             Text(MacStrings.macos_desktopimportpage_discovery_splitguidance())
                 .font(.caption)
                 .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
@@ -1651,7 +1693,7 @@ struct ImportDiscoveryCard: View {
         confirmation: ImportDiscoveryConfirmation?
     ) -> some View {
         let isConfirming = ImportDiscoveryLogic.canRenderWholeFileConfirmation(row: row, confirmation: confirmation)
-        let kindLabel = ImportDiscoveryLogic.rowKindLabel(row.kind)
+        let kindLabel = ImportDiscoveryLogic.rowKindLabel(for: row)
         VStack(alignment: .leading, spacing: 4) {
             Divider()
             HStack(alignment: .top, spacing: 8) {
@@ -1699,6 +1741,12 @@ struct ImportDiscoveryCard: View {
                 let reason = ImportDiscoveryLogic.rowReasonText(row)
                 if !reason.isEmpty {
                     Text(reason)
+                        .font(.caption)
+                        .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if let guarantee = ImportDiscoveryLogic.rowGuaranteeText(row) {
+                    Text(guarantee)
                         .font(.caption)
                         .foregroundStyle(SetupChromeColor.softInk(for: scheme))
                         .fixedSize(horizontal: false, vertical: true)
@@ -1759,19 +1807,26 @@ struct ImportDiscoveryCard: View {
             } else {
                 DiscoveryFlowLayout(spacing: 8, lineSpacing: 8) {
                     if ImportDiscoveryLogic.rowCanChoose(row) {
-                        let actionName: String = {
+                        let isPhotos = {
                             if case .takeoutPhotosInPlace = ImportDiscoveryLogic.rowActionMode(row) {
-                                return "prepare_photos"
+                                return true
                             }
-                            return "choose"
+                            return false
                         }()
-                        Button(MacStrings.macos_desktopimportpage_discovery_actionimport()) {
+                        let actionName = isPhotos ? "prepare_photos" : "choose"
+                        let btnTitle = isPhotos
+                            ? MacStrings.macos_desktopimportpage_takeoutphotos_discovery_action_scanphotos()
+                            : MacStrings.macos_desktopimportpage_discovery_actionimport()
+                        let btnA11y = isPhotos
+                            ? MacStrings.macos_desktopimportpage_takeoutphotos_discovery_a11y_scanphotos(row.name)
+                            : MacStrings.macos_desktopimportpage_discovery_a11yimport(row.name)
+                        Button(btnTitle) {
                             runAction(actionName, id: row.id, sourceFolder: folder)
                         }
                         .buttonStyle(.borderedProminent)
                         .tint(SetupChromeColor.solOrange)
                         .disabled(busy)
-                        .accessibilityLabel(MacStrings.macos_desktopimportpage_discovery_a11yimport(row.name))
+                        .accessibilityLabel(btnA11y)
                     }
                     Button(MacStrings.macos_desktopimportpage_discovery_actionreveal()) {
                         runAction("reveal", id: row.id, sourceFolder: folder)

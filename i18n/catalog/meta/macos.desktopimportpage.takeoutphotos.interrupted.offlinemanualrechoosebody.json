@@ -1,0 +1,16 @@
+{
+  "description": "Offline manual-resume body when export must be re-chosen.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 282,
+  "source_revision": "d2832ae0d9574e8b8b439c7c8d34cfc33cc2b01ef064e669fe6f7b59791cca2c",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Confirm-stop button cancelling remaining photo transfer.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "03a8e4bc964387905e695b848ffef43c94485a9b530e295d8365ce5ef9cade10",
+  "risk": "routine",
+  "auto_merge": true
+}

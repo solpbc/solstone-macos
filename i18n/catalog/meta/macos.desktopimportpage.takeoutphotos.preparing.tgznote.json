@@ -1,0 +1,16 @@
+{
+  "description": "Note explaining TGZ archives are read twice locally.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 228,
+  "source_revision": "9456e7d929985125ecd3b73489f29b57a5b59efd2b742e8f396c010ef9ecf27e",
+  "risk": "routine",
+  "auto_merge": true
+}

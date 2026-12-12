@@ -1,0 +1,16 @@
+{
+  "description": "Body when paused offline with automatic resume active.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 262,
+  "source_revision": "b9344826e7e0ba8db79e97a4847e33909619b238357fde7a11261f18ab85d71a",
+  "risk": "routine",
+  "auto_merge": true
+}

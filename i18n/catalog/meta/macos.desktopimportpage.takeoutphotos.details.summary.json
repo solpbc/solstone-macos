@@ -1,0 +1,16 @@
+{
+  "description": "Summary trigger for quiet completed import details disclosure.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "d6fe50301e0362030616985e7c4da74d4246dbe289aefc9a13ebbe0aa10d7ab7",
+  "risk": "routine",
+  "auto_merge": true
+}

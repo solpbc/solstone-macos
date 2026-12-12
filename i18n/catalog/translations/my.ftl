@@ -3347,3 +3347,284 @@ macos.info.nsdocumentsfolderusagedescription = solstone အက်ပ်သည်
 
 macos.info.nsdownloadsfolderusagedescription = solstone အက်ပ်သည် သင်စစ်ဆေးခိုင်းသည့် Downloads ထဲမှ ထုတ်ယူဖိုင်များကို ရှာပေးသည် သို့မဟုတ် သင်ရွေးသည့် ဖိုင်တွဲများမှ မှတ်စု၊ စခရင်ရှော့ သို့မဟုတ် ဖိုင်များကို လက်ခံပြီး သင်ရွေးသည့်အရာသာ သင့်ဂျာနယ်ထဲ ရောက်မည်။
 
+macos.desktopimportpage.takeoutphotos.action.addmissingparts = လိုနေသည့် အပိုင်းများ ထည့်…
+macos.desktopimportpage.takeoutphotos.action.addmoreparts = နောက်ထပ် အပိုင်းများ ထည့်…
+macos.desktopimportpage.takeoutphotos.action.cancel = ပယ်ဖျက်
+macos.desktopimportpage.takeoutphotos.action.cancelimport = ထည့်သွင်းမှု ပယ်ဖျက်
+macos.desktopimportpage.takeoutphotos.action.cancelscan = စကင်ဖတ်မှု ပယ်ဖျက်
+macos.desktopimportpage.takeoutphotos.action.chooseanotherexport = အခြား ထုတ်ယူဖိုင် ရွေး…
+macos.desktopimportpage.takeoutphotos.action.chooseanotherfolder = အခြား ဖိုင်တွဲ ရွေး…
+macos.desktopimportpage.takeoutphotos.action.chooseexport = ထုတ်ယူဖိုင် ရွေး…
+macos.desktopimportpage.takeoutphotos.action.chooseexporttoresume = ဆက်လုပ်ရန် ထုတ်ယူဖိုင် ရွေး…
+macos.desktopimportpage.takeoutphotos.action.choosefolder = ဖြည်ထားသည့် ဖိုင်တွဲ ရွေး…
+macos.desktopimportpage.takeoutphotos.action.close = ပိတ်
+macos.desktopimportpage.takeoutphotos.action.dismiss = ပိတ်
+macos.desktopimportpage.takeoutphotos.action.done = ပြီးပြီ
+macos.desktopimportpage.takeoutphotos.action.locateexport = ထုတ်ယူဖိုင် နေရာရှာ…
+macos.desktopimportpage.takeoutphotos.action.openreview = သင့်ဂျာနယ်တွင် ပြန်စစ်
+macos.desktopimportpage.takeoutphotos.action.openupdates = အပ်ဒိတ်များ ဖွင့်
+macos.desktopimportpage.takeoutphotos.action.remove = ဖယ်ရှား
+macos.desktopimportpage.takeoutphotos.action.removea11y = ရွေးချယ်မှုမှ { $name } ကို ဖယ်ရှား
+macos.desktopimportpage.takeoutphotos.action.rescantoresume = ဆက်လုပ်ရန် ပြန်စကင်ဖတ်
+macos.desktopimportpage.takeoutphotos.action.scanagain = ထပ်စကင်ဖတ်
+macos.desktopimportpage.takeoutphotos.action.scanexport = ထုတ်ယူဖိုင် စကင်ဖတ်
+macos.desktopimportpage.takeoutphotos.action.startfreshscan = စကင်ဖတ်မှုအသစ် စတင်
+macos.desktopimportpage.takeoutphotos.action.stophere = ဤနေရာတွင် ရပ်
+macos.desktopimportpage.takeoutphotos.action.tryagain = ထပ်စမ်းပါ
+macos.desktopimportpage.takeoutphotos.action.viewinjournal = သင့်ဂျာနယ်တွင် ကြည့်
+macos.desktopimportpage.takeoutphotos.availability.featuredisabled = Google Takeout ဓာတ်ပုံ စကင်ဖတ်ခြင်းသည် ဤဗားရှင်းတွင် အဆင်သင့် မဖြစ်သေးပါ။ သင့်ထုတ်ယူထားသည့်ဖိုင်သည် ရှိနေသည့်နေရာတွင်ပင် ဆက်ရှိပြီး မိတ္တူမကူးပါ။
+macos.desktopimportpage.takeoutphotos.availability.markunconfirmed = Google Takeout ထုတ်ယူဖိုင်ကို စကင်မဖတ်မီ သင့်ဂျာနယ်အမှတ်အသားကို အတည်ပြုပါ။ အတည်မပြုမချင်း သင့်ဂျာနယ်သို့ မည်သည့်အရာမျှ မပို့ပါ။
+macos.desktopimportpage.takeoutphotos.availability.offline = သင့်ဂျာနယ်ကို ယခု ချိတ်ဆက်မရပါ။ solstone အက်ပ်သည် ထည့်သွင်းမည့် အမှတ်ရဖွယ် ဓာတ်ပုံများကို သင့်ဂျာနယ်က ရွေးပေးရန် လိုအပ်သည်။ ချိတ်ဆက်ပြီးသည်နှင့် ထပ်စမ်းပါ။
+macos.desktopimportpage.takeoutphotos.availability.serviceunavailable = Google Takeout ဓာတ်ပုံ စကင်ဖတ်ခြင်းကို ယခု မရနိုင်ပါ။ သင့်ထုတ်ယူထားသည့်ဖိုင်သည် ရှိနေသည့်နေရာတွင်ပင် ဆက်ရှိပြီး မိတ္တူမကူးပါ။
+macos.desktopimportpage.takeoutphotos.availability.unpaired = Google Takeout ဓာတ်ပုံများ ထည့်သွင်းရန် ဂျာနယ် ချိတ်ဆက်ပါ။ မည်သည့် အမှတ်ရဖွယ် ဓာတ်ပုံများ ထည့်သွင်းမည်ကို သင့်ဂျာနယ်က ရွေးသည်။
+macos.desktopimportpage.takeoutphotos.cancelconfirm.heading = ဓာတ်ပုံများ ထည့်သွင်းခြင်းကို ရပ်မည်လား။
+macos.desktopimportpage.takeoutphotos.cancelconfirm.keepgoing = ဆက်လုပ်
+macos.desktopimportpage.takeoutphotos.cancelconfirm.matched = { $count ->
+   *[other] ဓာတ်ပုံ { $display } ပုံသည် သင့်ဂျာနယ်ရှိ ဓာတ်ပုံများနှင့် ကိုက်ညီပြီးဖြစ်၍ ဆက်စပ်ထားသည်။
+}
+macos.desktopimportpage.takeoutphotos.cancelconfirm.received = { $count ->
+   *[other] ဓာတ်ပုံ { $display } ပုံသည် သင့်ဂျာနယ်ထဲသို့ ရောက်ရှိပြီးဖြစ်၍ ထိုနေရာတွင် ဆက်ရှိမည်။ သင့်ဂျာနယ်တွင် ဤထည့်သွင်းမှုကို ပြန်စစ်နိုင်သည် သို့မဟုတ် ဓာတ်ပုံတစ်ပုံချင်းစီကို ဖျက်နိုင်သည်။
+}
+macos.desktopimportpage.takeoutphotos.cancelconfirm.remaining = { $count ->
+   *[other] ကျန်ရှိသည့် ဓာတ်ပုံ { $display } ပုံကို ထည့်သွင်းမည်မဟုတ်ပါ။
+}
+macos.desktopimportpage.takeoutphotos.cancelconfirm.stop = ဓာတ်ပုံများ ထည့်သွင်းခြင်း ရပ်
+macos.desktopimportpage.takeoutphotos.cancelconfirm.untouched = သင့်ထုတ်ယူထားသည့်ဖိုင် မပြောင်းလဲဘဲ ဆက်ရှိမည်။
+macos.desktopimportpage.takeoutphotos.cancelled.bodynone = သင့်ဂျာနယ်ထဲသို့ မည်သည့်အရာမျှ မထည့်သွင်းခဲ့ပါ။ သင့်ထုတ်ယူထားသည့်ဖိုင်သည် ရှိနေသည့်နေရာတွင်ပင် ဆက်ရှိမည်။
+macos.desktopimportpage.takeoutphotos.cancelled.heading = ထည့်သွင်းမှု ပယ်ဖျက်ပြီး
+macos.desktopimportpage.takeoutphotos.cancelled.nomore = ဓာတ်ပုံများ ထပ်မဝင်တော့ပါ။ သင့်ထုတ်ယူထားသည့်ဖိုင်သည် ရှိနေသည့်နေရာတွင်ပင် ဆက်ရှိမည်။
+macos.desktopimportpage.takeoutphotos.cancelled.received = { $count ->
+   *[other] ရောက်ရှိပြီးသား ဓာတ်ပုံ { $display } ပုံသည် သင့်ဂျာနယ်ထဲတွင် ဆက်ရှိမည်။
+}
+macos.desktopimportpage.takeoutphotos.cancelled.stoppedheading = ထည့်သွင်းမှု ရပ်သွားသည်
+macos.desktopimportpage.takeoutphotos.completed.availability = { $count ->
+   *[other] သင့်ဂျာနယ်က သိမ်းထားသည့် ဓာတ်ပုံတစ်ပုံစီသည် ဂျာနယ်က ထိုပုံအတွက် ဖော်ပြချက် ဖန်တီးပြီးသည်နှင့် သက်ဆိုင်ရာရက်တွင် ပေါ်လာမည်။
+}
+macos.desktopimportpage.takeoutphotos.completed.localdups = { $count ->
+   *[other] ဤထုတ်ယူထားသည့်ဖိုင်အတွင်း ထပ်နေသည့် မိတ္တူ { $display } ခုကို စက်တွင်း၌ သီးခြားဓာတ်ပုံအဖြစ် မသတ်မှတ်ခဲ့ပါ။
+}
+macos.desktopimportpage.takeoutphotos.completed.maincopyplain = သင့်ထုတ်ယူထားသည့်ဖိုင်သည် သင့်အဓိကမိတ္တူအဖြစ် ရှိနေသည့်နေရာတွင်ပင် ဆက်ရှိမည်။
+macos.desktopimportpage.takeoutphotos.completed.maincopyreceived = သင့်ထုတ်ယူထားသည့်ဖိုင်သည် သင့်အဓိကမိတ္တူအဖြစ် ရှိနေသည့်နေရာတွင်ပင် ဆက်ရှိမည်။ သင့်ဂျာနယ်တွင် ဤထည့်သွင်းမှုကို ပြန်စစ်နိုင်သည် သို့မဟုတ် ဓာတ်ပုံတစ်ပုံချင်းစီကို ဖျက်နိုင်သည်။
+macos.desktopimportpage.takeoutphotos.completed.matched.allbody = { $count ->
+   *[other] ရွေးထားသမျှ ဓာတ်ပုံ { $display } ပုံသည် သင့်ဂျာနယ်တွင် ရှိပြီးသား ဓာတ်ပုံများနှင့် ကိုက်ညီသဖြင့် နောက်ထပ် မိတ္တူ မထည့်ဘဲ ဆက်စပ်လိုက်သည်။
+}
+macos.desktopimportpage.takeoutphotos.completed.matched.heading = Google Takeout ဓာတ်ပုံများ ကိုက်ညီပြီး
+macos.desktopimportpage.takeoutphotos.completed.matched.partialbody = { $count ->
+   *[other] ရွေးထားသည့် ဓာတ်ပုံ { $display } ပုံသည် သင့်ဂျာနယ်တွင် ရှိပြီးသား ဓာတ်ပုံများနှင့် ကိုက်ညီသဖြင့် နောက်ထပ် မိတ္တူ မထည့်ဘဲ ဆက်စပ်လိုက်သည်။
+}
+macos.desktopimportpage.takeoutphotos.completed.otherleftout = { $count ->
+   *[other] ရွေးထားသည့် အခြားဓာတ်ပုံ { $display } ပုံကို သင့်ဂျာနယ်တွင် ယခင်က ချန်ထားခဲ့သဖြင့် ဆက်ချန်ထားသည်။
+}
+macos.desktopimportpage.takeoutphotos.completed.othermatched = { $count ->
+   *[other] ရွေးထားသည့် အခြားဓာတ်ပုံ { $display } ပုံသည် သင့်ဂျာနယ်တွင် ရှိပြီးသား ဓာတ်ပုံများနှင့် ကိုက်ညီသဖြင့် နောက်ထပ် မိတ္တူ မထည့်ဘဲ ဆက်စပ်လိုက်သည်။
+}
+macos.desktopimportpage.takeoutphotos.completed.othersuppressed = { $count ->
+   *[other] ရွေးထားသည့် အခြားဓာတ်ပုံ { $display } ပုံကို သင့်ဂျာနယ်မှ ယခင်က ဖယ်ရှားခဲ့သဖြင့် ဆက်ချန်ထားသည်။
+}
+macos.desktopimportpage.takeoutphotos.completed.received.heading = Google Takeout ဓာတ်ပုံများ လက်ခံရရှိပြီး
+macos.desktopimportpage.takeoutphotos.completed.received.plain = { $count ->
+   *[other] ဓာတ်ပုံ { $display } ပုံ သင့်ဂျာနယ်ထဲသို့ ရောက်ရှိပြီ။
+}
+macos.desktopimportpage.takeoutphotos.completed.received.single = { $count ->
+   *[other] ဓာတ်ပုံ { $display } ပုံ သင့်ဂျာနယ်ထဲသို့ ရောက်ရှိပြီ ({ $date })။
+}
+macos.desktopimportpage.takeoutphotos.completed.received.span = ဓာတ်ပုံ { $display } ပုံ သင့်ဂျာနယ်ထဲသို့ ရောက်ရှိပြီ ({ $earliest } မှ { $latest } အထိ)။
+macos.desktopimportpage.takeoutphotos.completed.stayedout.allleftout = { $count ->
+   *[other] ရွေးထားသမျှ ဓာတ်ပုံ { $display } ပုံကို သင့်ဂျာနယ်တွင် ယခင်က ချန်ထားခဲ့သဖြင့် ဆက်ချန်ထားသည်။
+}
+macos.desktopimportpage.takeoutphotos.completed.stayedout.allsuppressed = { $count ->
+   *[other] ရွေးထားသမျှ ဓာတ်ပုံ { $display } ပုံကို သင့်ဂျာနယ်မှ ယခင်က ဖယ်ရှားခဲ့သဖြင့် ဆက်ချန်ထားသည်။
+}
+macos.desktopimportpage.takeoutphotos.completed.stayedout.heading = ဓာတ်ပုံအသစ် မထည့်သွင်းခဲ့ပါ
+macos.desktopimportpage.takeoutphotos.destination = ပို့မည့်နေရာ
+macos.desktopimportpage.takeoutphotos.details.leftoutreceipt = { $count ->
+   *[other] သင့်ဂျာနယ်တွင် ယခင်က ချန်ထားခဲ့သည့် { $display } ပုံ (ဆက်ချန်ထားသည်)
+}
+macos.desktopimportpage.takeoutphotos.details.linked = { $count ->
+   *[other] သင့်ဂျာနယ်တွင် ရှိပြီးသားနှင့် ကိုက်ညီသည့် { $display } ပုံ (ဆက်စပ်ထားသည်)
+}
+macos.desktopimportpage.takeoutphotos.details.localdups = { $count ->
+   *[other] ထုတ်ယူဖိုင်အတွင်း ထပ်နေသည့် မိတ္တူ { $display } ခုကို သီးခြားပုံအဖြစ် မသတ်မှတ်ခဲ့ပါ
+}
+macos.desktopimportpage.takeoutphotos.details.otherleftout = { $count ->
+   *[other] အခြားအရာ { $display } ခု ချန်ထားသည်
+}
+macos.desktopimportpage.takeoutphotos.details.summary = ထည့်သွင်းမှု အသေးစိတ်
+macos.desktopimportpage.takeoutphotos.details.suppressed = { $count ->
+   *[other] သင့်ဂျာနယ်မှ ယခင်က ဖယ်ရှားခဲ့သည့် { $display } ပုံ (ဆက်ချန်ထားသည်)
+}
+macos.desktopimportpage.takeoutphotos.details.unreadable = { $count ->
+   *[other] ဖတ်မရသည့် အရာ { $display } ခု ကျော်သွားသည်
+}
+macos.desktopimportpage.takeoutphotos.details.unsupported = { $count ->
+   *[other] မပံ့ပိုးသည့် ပုံစံရှိ ဓာတ်ပုံ { $display } ပုံ ကျော်သွားသည်
+}
+macos.desktopimportpage.takeoutphotos.empty.noeligible.body = ဤထုတ်ယူထားသည့်ဖိုင်တွင် စစ်ဆေးရန် သတ်မှတ်ချက်ပြည့်မီသည့် JPEG သို့မဟုတ် PNG ဓာတ်ပုံတစ်ပုံမျှ solstone အက်ပ်က မတွေ့ပါ။ သင့်ထုတ်ယူထားသည့်ဖိုင် မပြောင်းလဲဘဲ ဆက်ရှိမည်။
+macos.desktopimportpage.takeoutphotos.empty.noeligible.heading = စစ်ဆေးရန် သတ်မှတ်ချက်ပြည့်မီသည့် ဓာတ်ပုံ မရှိပါ
+macos.desktopimportpage.takeoutphotos.empty.nomemorable.body = { $count ->
+   *[other] စစ်ဆေးခဲ့သည့် ဓာတ်ပုံ { $display } ပုံအနက် အမှတ်ရဖွယ် ဓာတ်ပုံ မတွေ့ပါ။ သင့်ထုတ်ယူထားသည့်ဖိုင် မပြောင်းလဲဘဲ ဆက်ရှိမည်။
+}
+macos.desktopimportpage.takeoutphotos.empty.nomemorable.heading = ထည့်သွင်းရန် အမှတ်ရဖွယ် ဓာတ်ပုံ မရှိပါ
+macos.desktopimportpage.takeoutphotos.empty.nophotos.body = ဤထုတ်ယူထားသည့်ဖိုင်တွင် စစ်ဆေးရန် ဓာတ်ပုံဖိုင်တစ်ဖိုင်မျှ solstone အက်ပ်က မတွေ့ပါ။ သင့်ထုတ်ယူထားသည့်ဖိုင် မပြောင်းလဲဘဲ ဆက်ရှိမည်။
+macos.desktopimportpage.takeoutphotos.empty.nophotos.heading = စစ်ဆေးရန် ဓာတ်ပုံ မတွေ့ပါ
+macos.desktopimportpage.takeoutphotos.failed.archive.body = စုစည်းဖိုင်တွင် ပျက်စီးနေသည့် သို့မဟုတ် မပြည့်စုံသည့် အပိုင်း အနည်းဆုံး တစ်ပိုင်း ရှိပုံရသည်။ သက်ဆိုင်ရာ အပိုင်းကို ပြန်ဒေါင်းလုဒ်လုပ်ပါ၊ သို့မဟုတ် Google Takeout မှ ထုတ်ယူဖိုင်အသစ် တောင်းခံပါ။ ထို့နောက် ထပ်စမ်းပါ။ မည်သည့်အရာမျှ မိတ္တူမကူးခဲ့ပါ။
+macos.desktopimportpage.takeoutphotos.failed.archive.bodypartial = စုစည်းဖိုင်တွင် ပျက်စီးနေသည့် သို့မဟုတ် မပြည့်စုံသည့် အပိုင်း အနည်းဆုံး တစ်ပိုင်း ရှိပုံရသည်။ သက်ဆိုင်ရာ အပိုင်းကို ပြန်ဒေါင်းလုဒ်လုပ်ပါ၊ သို့မဟုတ် Google Takeout မှ ထုတ်ယူဖိုင်အသစ် တောင်းခံပါ။ ထို့နောက် ကျန်ရှိသည့် ဓာတ်ပုံများကို ထည့်သွင်းရန် ပြန်စကင်ဖတ်ပါ။ သင့်ထုတ်ယူထားသည့်ဖိုင်သည် ရှိနေသည့်နေရာတွင်ပင် ဆက်ရှိမည်။
+macos.desktopimportpage.takeoutphotos.failed.archive.heading = ဤစုစည်းဖိုင်ကို ဖတ်မရပါ
+macos.desktopimportpage.takeoutphotos.failed.encrypted.body = solstone အက်ပ်သည် စကားဝှက်ဖြင့် ကာကွယ်ထားသည့် စုစည်းဖိုင်ကို စကင်မဖတ်နိုင်ပါ။ ၎င်းကို ဦးစွာ ဖြည်ပြီး ယင်းအစား ဖိုင်တွဲကို ရွေးပါ။ မည်သည့်အရာမျှ မိတ္တူမကူးခဲ့ပါ။
+macos.desktopimportpage.takeoutphotos.failed.encrypted.heading = ကုဒ်ဝှက်ထားသည့် စုစည်းဖိုင်ကို ဖတ်မရပါ
+macos.desktopimportpage.takeoutphotos.failed.folder.body = solstone အက်ပ်သည် ဤဖိုင်တွဲကို အဆုံးအထိ ဖတ်၍ မရပါ။ ဖြတ်လမ်းများ၊ အမည်စားများ သို့မဟုတ် ကလောက်ဒ်တွင်သာ ရှိသည့် နေရာလွတ် အမှတ်အသားများ မပါဘဲ ဖတ်နိုင်သည့် စက်တွင်းဖိုင်များ ပါဝင်ကြောင်း စစ်ဆေးပြီး ထပ်စမ်းပါ။ မည်သည့်အရာမျှ မိတ္တူမကူးခဲ့ပါ။
+macos.desktopimportpage.takeoutphotos.failed.folder.bodypartial = solstone အက်ပ်သည် ဤဖိုင်တွဲကို အဆုံးအထိ ဖတ်၍ မရပါ။ ဖြတ်လမ်းများ၊ အမည်စားများ သို့မဟုတ် ကလောက်ဒ်တွင်သာ ရှိသည့် နေရာလွတ် အမှတ်အသားများ မပါဘဲ ဖတ်နိုင်သည့် စက်တွင်းဖိုင်များ ပါဝင်ကြောင်း စစ်ဆေးပြီး ကျန်ရှိသည့် ဓာတ်ပုံများကို ထည့်သွင်းရန် ပြန်စကင်ဖတ်ပါ။ သင့်ထုတ်ယူဖိုင်တွဲသည် ရှိနေသည့်နေရာတွင်ပင် ဆက်ရှိမည်။
+macos.desktopimportpage.takeoutphotos.failed.folder.heading = ဤထုတ်ယူဖိုင်တွဲကို ဖတ်မရပါ
+macos.desktopimportpage.takeoutphotos.failed.generic.body = ထည့်သွင်းမှု မပြီးမီ ပြဿနာတစ်ခု ဖြစ်သွားသည်။ သင့်ထုတ်ယူထားသည့်ဖိုင်သည် ရှိနေသည့်နေရာတွင်ပင် ဆက်ရှိပြီး မိတ္တူမကူးပါ။
+macos.desktopimportpage.takeoutphotos.failed.generic.bodymsg = { $errorMessage } သင့်ထုတ်ယူထားသည့်ဖိုင်သည် ရှိနေသည့်နေရာတွင်ပင် ဆက်ရှိပြီး မိတ္တူမကူးပါ။
+macos.desktopimportpage.takeoutphotos.failed.generic.bodypartial = ထည့်သွင်းမှု မပြီးမီ ပြဿနာတစ်ခု ဖြစ်သွားသည်။ သင့်ထုတ်ယူထားသည့်ဖိုင်သည် ရှိနေသည့်နေရာတွင်ပင် ဆက်ရှိမည်။
+macos.desktopimportpage.takeoutphotos.failed.generic.bodypartialmsg = { $errorMessage } သင့်ထုတ်ယူထားသည့်ဖိုင်သည် ရှိနေသည့်နေရာတွင်ပင် ဆက်ရှိမည်။
+macos.desktopimportpage.takeoutphotos.failed.generic.heading = Google Takeout ဓာတ်ပုံများ ထည့်သွင်းမှုကို အပြီးသတ်၍ မရပါ
+macos.desktopimportpage.takeoutphotos.failed.limit.body = ဤထုတ်ယူထားသည့်ဖိုင်တွင် မူလနေရာမှ မရွှေ့ဘဲ တစ်ကြိမ်တည်း ထည့်သွင်းနိုင်သည်ထက် ဖိုင်အရေအတွက် သို့မဟုတ် ဒေတာပမာဏ ပိုများနေသည်။ နံပါတ်စဉ်ပါ အပိုင်းများကို ချန်ထားမည့်အစား ပိုကျဉ်းသည့် ဒေတာအပိုင်းအခြားအတွက် Google Takeout မှ ထုတ်ယူဖိုင် အပြည့်အစုံ တောင်းခံပါ။ မည်သည့်အရာမျှ မိတ္တူမကူးခဲ့ပါ။
+macos.desktopimportpage.takeoutphotos.failed.limit.bodypartial = ဤထုတ်ယူထားသည့်ဖိုင်သည် နေရာမရွှေ့ဘဲ တစ်ကြိမ်တည်း ထည့်သွင်းမှုအတွက် ကန့်သတ်ချက်ကို ကျော်လွန်နေသည်။ နံပါတ်စဉ်ပါ အပိုင်းများကို ချန်ထားမည့်အစား ပိုကျဉ်းသည့် ဒေတာအပိုင်းအခြားအတွက် Google Takeout မှ ထုတ်ယူဖိုင် အပြည့်အစုံ တောင်းခံပါ။ သင့်ထုတ်ယူထားသည့်ဖိုင်သည် ရှိနေသည့်နေရာတွင်ပင် ဆက်ရှိမည်။
+macos.desktopimportpage.takeoutphotos.failed.limit.heading = ထုတ်ယူထားသည့်ဖိုင်သည် တစ်ကြိမ်တည်း ထည့်သွင်းရန် ကြီးလွန်းသည်
+macos.desktopimportpage.takeoutphotos.failed.limittgz.body = ဤ TGZ ထုတ်ယူဖိုင်သည် TGZ ထည့်သွင်းမှုအတွက် ကန့်သတ်ချက်ကို ကျော်လွန်နေသည်။ ၎င်းကို ဦးစွာ ဖြည်ပြီး ဖိုင်တွဲကို ရွေးပါ၊ သို့မဟုတ် Google Takeout မှ ZIP ဖိုင် သို့မဟုတ် ပိုကျဉ်းသည့် ဒေတာအပိုင်းအခြားအတွက် ထုတ်ယူဖိုင် အပြည့်အစုံ တောင်းခံပါ။ မည်သည့်အရာမျှ မိတ္တူမကူးခဲ့ပါ။
+macos.desktopimportpage.takeoutphotos.failed.limittgz.bodypartial = ဤ TGZ ထုတ်ယူဖိုင်သည် TGZ ထည့်သွင်းမှုအတွက် ကန့်သတ်ချက်ကို ကျော်လွန်နေသည်။ ကျန်ရှိသည့် ဓာတ်ပုံများကို ထည့်သွင်းရန် ၎င်းကို ဦးစွာ ဖြည်ပြီး ဖိုင်တွဲကို ရွေးပါ၊ သို့မဟုတ် Google Takeout မှ ZIP ဖိုင် သို့မဟုတ် ပိုကျဉ်းသည့် ဒေတာအပိုင်းအခြားအတွက် ထုတ်ယူဖိုင် အပြည့်အစုံ တောင်းခံပါ။ သင့်ထုတ်ယူထားသည့်ဖိုင်သည် ရှိနေသည့်နေရာတွင်ပင် ဆက်ရှိမည်။
+macos.desktopimportpage.takeoutphotos.failed.limittgz.heading = ထုတ်ယူထားသည့်ဖိုင်သည် TGZ ထည့်သွင်းမှုအတွက် ကြီးလွန်းသည်
+macos.desktopimportpage.takeoutphotos.failed.space.body = သင့်ဂျာနယ်ရှိရာတွင် နေရာလွတ်ရအောင် လုပ်ပြီးနောက် ပြန်စတင်ပါ။ သင့်ထုတ်ယူထားသည့်ဖိုင်သည် ရှိနေသည့်နေရာတွင်ပင် ဆက်ရှိမည်။
+macos.desktopimportpage.takeoutphotos.failed.space.bodypartial = သင့်ဂျာနယ်ရှိရာတွင် နေရာလွတ်ရအောင် လုပ်ပြီးနောက် ကျန်ရှိသည်များကို ထည့်သွင်းရန် မပြောင်းလဲသည့် သင့်ထုတ်ယူဖိုင်ကို ပြန်စကင်ဖတ်ပါ။ သင့်ထုတ်ယူထားသည့်ဖိုင်သည် ရှိနေသည့်နေရာတွင်ပင် ဆက်ရှိမည်။
+macos.desktopimportpage.takeoutphotos.failed.space.heading = သင့်ဂျာနယ်အတွက် နေရာလွတ် မလောက်ပါ
+macos.desktopimportpage.takeoutphotos.heading = Google Takeout ဓာတ်ပုံများ
+macos.desktopimportpage.takeoutphotos.how.b1 = solstone အက်ပ်သည် သင့် ZIP သို့မဟုတ် TGZ အပိုင်းများမှဖြစ်စေ၊ ဖြည်ထားသည့် ထုတ်ယူဖိုင်တွဲမှဖြစ်စေ ဓာတ်ပုံရက်စွဲများ၊ တည်နေရာများ၊ အကြိုက်ဆုံးများနှင့် အရာတစ်ခုသည် မျက်နှာပြင်ပုံ၊ မျှဝေထားသည့်ပုံ သို့မဟုတ် အမှိုက်ပုံးထဲရှိပုံ ဟုတ်မဟုတ်ကို စက်တွင်း၌ ဖတ်သည်။
+macos.desktopimportpage.takeoutphotos.how.b2 = သင့်ဂျာနယ်က ထိုအသေးစိတ်အချက်အလက်များကိုသာ အခြေခံ၍ တစ်ရက်ချင်းစီနှင့် သက်ဆိုင်သည့် အမှတ်ရဖွယ် ဓာတ်ပုံများကို ရွေးသည်။ ဖိုင်လမ်းကြောင်းများ၊ ဖိုင်အမည်များ၊ အယ်လ်ဘမ်အမည်များနှင့် လူစာရင်းများသည် ဤ mac တွင်ပင် ဆက်ရှိမည်။
+macos.desktopimportpage.takeoutphotos.how.b3 = အတည်မပြုမချင်း သင့်ဂျာနယ်ထဲသို့ မည်သည့်ဓာတ်ပုံ၏ ပုံရိပ်မျှ မဝင်ပါ။ အတည်ပြုပြီးနောက် ရွေးထားသည့် ဓာတ်ပုံများ၏ မိတ္တူအသေးများသာ ဝင်လာမည်။
+macos.desktopimportpage.takeoutphotos.how.b4 = သင်က အကြိုက်ဆုံးအဖြစ် အမှတ်အသား မပြုထားပါက မျှဝေထားသည့် ဓာတ်ပုံများကို ချန်ထားသည်။
+macos.desktopimportpage.takeoutphotos.how.b5 = ဤဗားရှင်းသည် JPEG နှင့် PNG ဓာတ်ပုံများကို ဖတ်သည်။ ဗီဒီယိုများကို ကျော်သွားပြီး HEIC ကဲ့သို့သော အခြားဓာတ်ပုံပုံစံများကို ကျော်သွားကာ ရေတွက်သည်။
+macos.desktopimportpage.takeoutphotos.how.b6 = အတည်ပြုပြီးနောက် TGZ စုစည်းဖိုင်များကို ရွေးထားသည့် ဓာတ်ပုံများအတွက် စက်တွင်း၌ ဒုတိယအကြိမ် ဖတ်ရန် လိုအပ်သည်။
+macos.desktopimportpage.takeoutphotos.how.b7 = ကလောက်ဒ်တွင်သာ ရှိသည့် နေရာလွတ် အမှတ်အသားများကို ဒေါင်းလုဒ်မလုပ်သည့်အပြင် Google သို့ လက်မှတ်ထိုးဝင်ခြင်း သို့မဟုတ် သင့်ထုတ်ယူထားသည့်ဖိုင်ကို အလိုအလျောက် ဆက်စစ်ဆေးခြင်း မည်သည့်အခါမျှ မလုပ်ပါ။
+macos.desktopimportpage.takeoutphotos.how.trigger = စကင်ဖတ်ပုံ
+macos.desktopimportpage.takeoutphotos.interrupted.changedheading = ခဏရပ်ထားသည် · ထုတ်ယူဖိုင် ပြောင်းသွားသည်
+macos.desktopimportpage.takeoutphotos.interrupted.changedscanbody = စကင်ဖတ်နေစဉ် ထုတ်ယူထားသည့်ဖိုင် ပြောင်းလဲသွားသဖြင့် စကင်ဖတ်မှုအသစ် စတင်ပါ။ သင့်ဂျာနယ်ထဲသို့ မည်သည့်အရာမျှ မဝင်ခဲ့ပါ။
+macos.desktopimportpage.takeoutphotos.interrupted.changedtransferbody = စကင်ဖတ်ပြီးနောက် ထုတ်ယူထားသည့်ဖိုင် ပြောင်းလဲသွားသဖြင့် ကျန်ရှိသည့် ဓာတ်ပုံများကို ထည့်သွင်းရန် စကင်ဖတ်မှုအသစ် စတင်ပါ။
+macos.desktopimportpage.takeoutphotos.interrupted.errorbodyinplace = ဤထည့်သွင်းမှု မပြီးမီ တစ်စုံတစ်ရာကြောင့် ကြားတွင် ရပ်သွားသည်။ ကျန်ရှိသည့် ဓာတ်ပုံများကို ထည့်သွင်းရန် မပြောင်းလဲသည့် သင့်ထုတ်ယူဖိုင်ကို ပြန်စကင်ဖတ်ပြီး ထပ်မံအတည်ပြုပါ။
+macos.desktopimportpage.takeoutphotos.interrupted.errorbodyinplacemsg = { $errorMessage } ကျန်ရှိသည့် ဓာတ်ပုံများကို ထည့်သွင်းရန် မပြောင်းလဲသည့် သင့်ထုတ်ယူဖိုင်ကို ပြန်စကင်ဖတ်ပြီး ထပ်မံအတည်ပြုပါ။
+macos.desktopimportpage.takeoutphotos.interrupted.errorbodyrechoose = ဤထည့်သွင်းမှု မပြီးမီ တစ်စုံတစ်ရာကြောင့် ကြားတွင် ရပ်သွားသည်။ ပြန်စကင်ဖတ်ရန်နှင့် ကျန်ရှိသည့် ဓာတ်ပုံများ ထည့်သွင်းခြင်းကို အတည်ပြုရန် မပြောင်းလဲသည့် သင့်ထုတ်ယူဖိုင်ကို ပြန်ရွေးပါ။
+macos.desktopimportpage.takeoutphotos.interrupted.errorbodyrechoosemsg = { $errorMessage } ပြန်စကင်ဖတ်ရန်နှင့် ကျန်ရှိသည့် ဓာတ်ပုံများ ထည့်သွင်းခြင်းကို အတည်ပြုရန် မပြောင်းလဲသည့် သင့်ထုတ်ယူဖိုင်ကို ပြန်ရွေးပါ။
+macos.desktopimportpage.takeoutphotos.interrupted.missingbody = ပြန်စကင်ဖတ်ပြီး ကျန်ရှိသည်များကို အပြီးသတ် ထည့်သွင်းရန် ဒရိုက်ဗ်ကို ပြန်ချိတ်ဆက်ပါ သို့မဟုတ် မပြောင်းလဲသည့် ထုတ်ယူဖိုင်၏ နေရာကို ရှာပြပါ။
+macos.desktopimportpage.takeoutphotos.interrupted.missingheading = ဆက်လုပ်မရပါ · ထုတ်ယူဖိုင် မတွေ့ပါ
+macos.desktopimportpage.takeoutphotos.interrupted.offlineautobody = ဤလုပ်ဆောင်မှု သက်တမ်းမကုန်မီ သင့်ဂျာနယ် ပြန်ချိတ်ဆက်ပါက အလိုအလျောက် ဆက်လုပ်မည်။ မဟုတ်ပါက အပြီးသတ်ရန် မပြောင်းလဲသည့် သင့်ထုတ်ယူဖိုင်ကို ပြန်စကင်ဖတ်နိုင်သည်။
+macos.desktopimportpage.takeoutphotos.interrupted.offlineautoheading = ခဏရပ်ထားသည် · သင့်ဂျာနယ်ကို စောင့်နေသည်
+macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualheading = ခဏရပ်ထားသည် · ဂျာနယ်ကို ချိတ်ဆက်မရပါ
+macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualinplacebody = သင့်ဂျာနယ်ကို ချိတ်ဆက်မရခဲ့ပါ။ ပြန်ချိတ်ဆက်ပြီးသည်နှင့် ကျန်ရှိသည့် ဓာတ်ပုံများကို ထည့်သွင်းရန် မပြောင်းလဲသည့် သင့်ထုတ်ယူဖိုင်ကို ပြန်စကင်ဖတ်ပြီး ထပ်မံအတည်ပြုပါ။
+macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualrechoosebody = သင့်ဂျာနယ်ကို ချိတ်ဆက်မရခဲ့ပါ။ ပြန်ချိတ်ဆက်ပြီးသည်နှင့် ပြန်စကင်ဖတ်ရန်နှင့် ကျန်ရှိသည့် ဓာတ်ပုံများ ထည့်သွင်းခြင်းကို အတည်ပြုရန် မပြောင်းလဲသည့် သင့်ထုတ်ယူဖိုင်ကို ပြန်ရွေးပါ။
+macos.desktopimportpage.takeoutphotos.interrupted.restartbodyinplace = { $count ->
+   *[other] ထည့်သွင်းရန် ဓာတ်ပုံ { $display } ပုံ ကျန်ရှိနေသည်။ ကျန်သမျှကို ထည့်သွင်းရန် မပြောင်းလဲသည့် သင့်ထုတ်ယူဖိုင်ကို ပြန်စကင်ဖတ်ပြီး ထပ်မံအတည်ပြုပါ။
+}
+macos.desktopimportpage.takeoutphotos.interrupted.restartbodyrechoose = { $count ->
+   *[other] ထည့်သွင်းရန် ဓာတ်ပုံ { $display } ပုံ ကျန်ရှိနေသည်။ ပြန်စကင်ဖတ်ရန်နှင့် ကျန်သမျှ ထည့်သွင်းခြင်းကို အတည်ပြုရန် မပြောင်းလဲသည့် သင့်ထုတ်ယူဖိုင်ကို ပြန်ရွေးပါ။
+}
+macos.desktopimportpage.takeoutphotos.interrupted.restartbodyunknown = သင့်ယခင် ထည့်သွင်းမှု မပြီးစီးခဲ့ပါ။ ပြန်စကင်ဖတ်ရန်နှင့် ကျန်ရှိသည့် ဓာတ်ပုံများ ထည့်သွင်းခြင်းကို အတည်ပြုရန် မပြောင်းလဲသည့် သင့်ထုတ်ယူဖိုင်ကို ပြန်ရွေးပါ။
+macos.desktopimportpage.takeoutphotos.interrupted.restartheadingcounts = { $count ->
+   *[other] ရွေးထားသည့် ဓာတ်ပုံ { $totalDisplay } ပုံအနက် { $doneDisplay } ပုံတွင် ထည့်သွင်းမှု ခဏရပ်ထားသည်
+}
+macos.desktopimportpage.takeoutphotos.interrupted.restartheadingplain = ထည့်သွင်းမှု ခဏရပ်ထားသည်
+macos.desktopimportpage.takeoutphotos.interrupted.scanbody = သင့်ဂျာနယ်ထဲသို့ မည်သည့်အရာမျှ မဝင်ခဲ့ပါ။ သင့်ထုတ်ယူထားသည့်ဖိုင်သည် ရှိနေသည့်နေရာတွင်ပင် ဆက်ရှိမည်။
+macos.desktopimportpage.takeoutphotos.interrupted.scanheading = စကင်ဖတ်မှု မပြီးစီးခဲ့ပါ
+macos.desktopimportpage.takeoutphotos.issue.cloud.body = ဒေါင်းလုဒ်များ အလိုအလျောက် မစတင်စေရန် solstone အက်ပ်သည် ကလောက်ဒ်တွင်သာ ရှိသည့် နေရာလွတ် အမှတ်အသားများကို ဖွင့်မည်မဟုတ်ပါ။ ထုတ်ယူထားသည့်ဖိုင် အပြည့်အစုံကို စက်တွင်းသို့ ဦးစွာ ဒေါင်းလုဒ်လုပ်ပြီးနောက် ပြန်ရွေးပါ။
+macos.desktopimportpage.takeoutphotos.issue.cloud.heading = { $count ->
+   *[other] ဖိုင် { $display } ဖိုင်ကို ဤ mac သို့ ဒေါင်းလုဒ်မလုပ်ရသေးပါ
+}
+macos.desktopimportpage.takeoutphotos.issue.gap.bodyplural = Google Takeout သည် ဓာတ်ပုံတစ်ပုံကို အပိုင်းတစ်ခုတွင် ထည့်ပြီး ၎င်း၏ ရက်စွဲဖိုင်ကို အခြားအပိုင်းတစ်ခုတွင် ထည့်ထားနိုင်သည်။ အပိုင်းများအကြား ဓာတ်ပုံများနှင့် ၎င်းတို့၏ ရက်စွဲဖိုင်များ ကိုက်ညီစေရန် စကင်မဖတ်မီ အပိုင်း { $missing } တို့ကို ထည့်ပါ။
+macos.desktopimportpage.takeoutphotos.issue.gap.bodysingular = Google Takeout သည် ဓာတ်ပုံတစ်ပုံကို အပိုင်းတစ်ခုတွင် ထည့်ပြီး ၎င်း၏ ရက်စွဲဖိုင်ကို အခြားအပိုင်းတစ်ခုတွင် ထည့်ထားနိုင်သည်။ အပိုင်းများအကြား ဓာတ်ပုံများနှင့် ၎င်းတို့၏ ရက်စွဲဖိုင်များ ကိုက်ညီစေရန် စကင်မဖတ်မီ အပိုင်း { $missing } ကို ထည့်ပါ။
+macos.desktopimportpage.takeoutphotos.issue.gap.headingplural = အပိုင်း { $missing } တို့ လိုနေသည်
+macos.desktopimportpage.takeoutphotos.issue.gap.headingsingular = အပိုင်း { $missing } လိုနေသည်
+macos.desktopimportpage.takeoutphotos.issue.location.body = ဖြတ်လမ်း၊ အမည်စား သို့မဟုတ် ကွန်ရက်ဖိုင်တွဲ မဟုတ်ဘဲ စက်တွင်းဒရိုက်ဗ်ပေါ်ရှိ ဖိုင်များ သို့မဟုတ် ဖိုင်တွဲကို ရွေးပါ။ မည်သည့်အရာမျှ မိတ္တူမကူးခဲ့ပါ။
+macos.desktopimportpage.takeoutphotos.issue.location.heading = ထုတ်ယူဖိုင်သိမ်းရာ နေရာကို မပံ့ပိုးပါ
+macos.desktopimportpage.takeoutphotos.issue.mixed.body = Google Takeout ထုတ်ယူမှုတစ်ခုတည်းမှ နံပါတ်စဉ်ပါသည့် ZIP သို့မဟုတ် TGZ အပိုင်းများကို မထပ်အောင် ရွေးပါ။
+macos.desktopimportpage.takeoutphotos.issue.mixed.heading = ဤအပိုင်းများကို အတူတကွ စကင်ဖတ်၍ မရပါ
+macos.desktopimportpage.takeoutphotos.issue.notphotos.body = ရွေးချယ်ထားသည့်အရာတွင် Google Photos ထုတ်ယူဖိုင်ကို solstone အက်ပ်က မတွေ့ပါ။ သင့်ဖိုင်များ မပြောင်းလဲဘဲ ဆက်ရှိမည်။
+macos.desktopimportpage.takeoutphotos.issue.notphotos.bodysuggested = ဤအရာသည် Google Photos မဟုတ်ဘဲ { $kind } ဖြစ်ပုံရသည်။ ယင်းအစား "ဖိုင်များ ရွေး…" ဖြင့် ရွေးပါ။
+macos.desktopimportpage.takeoutphotos.issue.notphotos.heading = ဤနေရာတွင် Google Photos မတွေ့ပါ
+macos.desktopimportpage.takeoutphotos.issue.unreadable.body = solstone အက်ပ်သည် စက်တွင်းရှိ ဤထုတ်ယူဖိုင်ကို ဖွင့်၍ မရပါ။ စက်တွင်းဒရိုက်ဗ်ပေါ်တွင် ဖိုင်များကို ဖတ်နိုင်ကြောင်း စစ်ဆေးပြီး ထပ်စမ်းပါ။ မည်သည့်အရာမျှ မိတ္တူမကူးခဲ့ပါ။
+macos.desktopimportpage.takeoutphotos.issue.unreadable.heading = ရွေးထားသည့်အရာကို ဖတ်မရပါ
+macos.desktopimportpage.takeoutphotos.picker.helper = ထုတ်ယူမှုတစ်ခုတည်းမှ ZIP သို့မဟုတ် TGZ အပိုင်းအားလုံးကို ရွေးပါ၊ သို့မဟုတ် ဖြည်ထားသည့် Google Takeout ဖိုင်တွဲကို ရွေးပါ။
+macos.desktopimportpage.takeoutphotos.preparing.archives = { $count ->
+   *[other] စုစည်းဖိုင် အပိုင်း { $display } ပိုင်း ရွေးထားသည် ({ $size })
+}
+macos.desktopimportpage.takeoutphotos.preparing.folder = ဖြည်ထားသည့် ထုတ်ယူဖိုင်တွဲ: { $folder }
+macos.desktopimportpage.takeoutphotos.preparing.tgznote = TGZ အပိုင်းများကို အစမှအဆုံး ဆက်တိုက်ဖတ်ရသဖြင့် စကင်ဖတ်ချိန်နှင့် ရွေးထားသည့် ဓာတ်ပုံများကို ထည့်သွင်းချိန်တွင် စုစည်းဖိုင်ကို စက်တွင်း၌ တစ်ကြိမ်စီ ဖတ်သည်။
+macos.desktopimportpage.takeoutphotos.preparing.unknowntotal = { $count ->
+   *[other] အပိုင်း { $parts } ကို ရွေးထားသည်။ ထုတ်ယူမှုတစ်ခုတွင် ပါဝင်သည့် အပိုင်းအရေအတွက်ကို Google Takeout က မဖော်ပြသဖြင့် အပိုင်းများ ကျန်ပါက စကင်မဖတ်မီ ထည့်ပါ။
+}
+macos.desktopimportpage.takeoutphotos.prescan.disclosure = သင့်ထုတ်ယူထားသည့်ဖိုင်သည် သင့်အဓိကမိတ္တူအဖြစ် မူလနေရာတွင်ပင် ဆက်ရှိမည်။ solstone အက်ပ်သည် စုစည်းဖိုင်တစ်ခုလုံးကို မည်သည့်အခါမျှ မိတ္တူမကူးပါ။ အမှတ်ရဖွယ် ဓာတ်ပုံများသာ မိတ္တူအသေးများအဖြစ် ဝင်လာသည်။ ကြီးမားသည့် ထုတ်ယူဖိုင်ကို စက်တွင်း၌ ဖတ်ရန် အချိန်အတန်ကြာနိုင်သည်။
+macos.desktopimportpage.takeoutphotos.recap.leftout = { $count ->
+   *[other] ရွေးထားသည့် ဓာတ်ပုံ { $display } ပုံကို သင့်ဂျာနယ်တွင် ယခင်က ချန်ထားခဲ့သဖြင့် ဆက်ချန်ထားသည်။
+}
+macos.desktopimportpage.takeoutphotos.recap.matched = { $count ->
+   *[other] ရွေးထားသည့် ဓာတ်ပုံ { $display } ပုံသည် သင့်ဂျာနယ်တွင် ရှိပြီးသား ဓာတ်ပုံများနှင့် ကိုက်ညီသဖြင့် ဆက်စပ်ထားသည်။
+}
+macos.desktopimportpage.takeoutphotos.recap.none = ဓာတ်ပုံအသစ် မရောက်သေးပါ။
+macos.desktopimportpage.takeoutphotos.recap.received = { $count ->
+   *[other] ဓာတ်ပုံ { $display } ပုံသည် သင့်ဂျာနယ်ထဲသို့ ရောက်ရှိပြီးဖြစ်၍ ထိုနေရာတွင် ဆက်ရှိမည်။
+}
+macos.desktopimportpage.takeoutphotos.recap.suppressed = { $count ->
+   *[other] ရွေးထားသည့် ဓာတ်ပုံ { $display } ပုံကို သင့်ဂျာနယ်မှ ယခင်က ဖယ်ရှားခဲ့သဖြင့် ဆက်ချန်ထားသည်။
+}
+macos.desktopimportpage.takeoutphotos.review.body = စကင်ဖတ်မှု ပြီးစီးပြီ။ မည်သည့်အရာမျှ မဝင်မီ ရွေးထားသည့် ဓာတ်ပုံများ၊ ရက်အပိုင်းအခြားနှင့် အသေးစိတ်အချက်အလက်များကို သင့်ဂျာနယ်တွင် ပြန်စစ်ပါ။ သင့်ထုတ်ယူထားသည့်ဖိုင်သည် ရှိနေသည့်နေရာတွင်ပင် ဆက်ရှိမည်။
+macos.desktopimportpage.takeoutphotos.review.bodyresuming = မပြောင်းလဲသည့် သင့်ထုတ်ယူဖိုင်ကို ပြန်စကင်ဖတ်မှု ပြီးစီးပြီ။ ကျန်ရှိသည့် ဓာတ်ပုံများကို ထည့်သွင်းရန် သင့်ဂျာနယ်တွင် အတည်ပြုပါ။ သင့်ထုတ်ယူထားသည့်ဖိုင်သည် ရှိနေသည့်နေရာတွင်ပင် ဆက်ရှိမည်။
+macos.desktopimportpage.takeoutphotos.review.heading = သင့်ဂျာနယ်တွင် ပြန်စစ်နိုင်ပြီ
+macos.desktopimportpage.takeoutphotos.review.headingresuming = သင့်ဂျာနယ်တွင် အတည်ပြုနိုင်ပြီ
+macos.desktopimportpage.takeoutphotos.scan.localdetail = စက်တွင်း၌ ဓာတ်ပုံအသေးစိတ်များကို ဖတ်ရှုနေပြီး ရက်စွဲများကို တိုက်ဆိုင်စစ်ဆေးနေသည်။ ဓာတ်ပုံ မထည့်သွင်းရသေးပါ။
+macos.desktopimportpage.takeoutphotos.scan.localheading = သင့်ထုတ်ယူထားသည့်ဖိုင်ကို မူလနေရာတွင်ပင် စကင်ဖတ်နေသည်…
+macos.desktopimportpage.takeoutphotos.scan.partcounter = { $total } ပိုင်းအနက် အပိုင်း { $done }
+macos.desktopimportpage.takeoutphotos.scan.photoschecked = { $count ->
+   *[other] ဓာတ်ပုံ { $display } ပုံ စစ်ဆေးပြီး
+}
+macos.desktopimportpage.takeoutphotos.scan.photosfound = { $count ->
+   *[other] ဓာတ်ပုံ { $display } ပုံ တွေ့ရှိပြီး
+}
+macos.desktopimportpage.takeoutphotos.scan.selectingdetail = သင့်ဂျာနယ်က ထိုအသေးစိတ်အချက်အလက်များကို အခြေခံ၍ တစ်ရက်ချင်းစီနှင့် သက်ဆိုင်သည့် ဓာတ်ပုံများကို ရွေးနေသည်။ ဓာတ်ပုံ မထည့်သွင်းရသေးပါ။
+macos.desktopimportpage.takeoutphotos.scan.selectingheading = သင့်ဂျာနယ်နှင့်အတူ အမှတ်ရဖွယ် ဓာတ်ပုံများ ရွေးနေသည်…
+macos.desktopimportpage.takeoutphotos.scan.unreadableskipped = { $count ->
+   *[other] ဖတ်မရသည့် အရာ { $display } ခု ကျော်သွားသည်
+}
+macos.desktopimportpage.takeoutphotos.scan.unsupportedskipped = { $count ->
+   *[other] မပံ့ပိုးသည့် ပုံစံရှိ ဓာတ်ပုံ { $display } ပုံ ကျော်သွားသည်
+}
+macos.desktopimportpage.takeoutphotos.tile.attention = Google Takeout ဓာတ်ပုံများ · အကြောင်းရင်းကြည့်ရန် ထည့်သွင်းမှုကို ဖွင့်ပါ
+macos.desktopimportpage.takeoutphotos.tile.paused = Google Takeout ဓာတ်ပုံများ
+macos.desktopimportpage.takeoutphotos.tile.review = Google Takeout ဓာတ်ပုံများ ပြန်စစ်
+macos.desktopimportpage.takeoutphotos.tile.scanning = Google Takeout ဓာတ်ပုံများ
+macos.desktopimportpage.takeoutphotos.tile.scanningword = စကင်ဖတ်နေသည်
+macos.desktopimportpage.takeoutphotos.tile.sending = { $count ->
+   *[other] Google Takeout ဓာတ်ပုံ { $totalDisplay } ပုံအနက် { $doneDisplay } ပုံ
+}
+macos.desktopimportpage.takeoutphotos.transfer.arrived = { $count ->
+   *[other] ဓာတ်ပုံ { $display } ပုံ သင့်ဂျာနယ်ထဲသို့ ရောက်ရှိပြီ။
+}
+macos.desktopimportpage.takeoutphotos.transfer.availability = သင့်ဂျာနယ်က သိမ်းထားသည့် ဓာတ်ပုံတစ်ပုံစီသည် ဂျာနယ်က ထိုပုံအတွက် ဖော်ပြချက် ဖန်တီးပြီးသည်နှင့် သက်ဆိုင်ရာရက်တွင် ပေါ်လာမည်။
+macos.desktopimportpage.takeoutphotos.transfer.heading = ရွေးထားသည့် ဓာတ်ပုံများ ထည့်သွင်းနေသည်…
+macos.desktopimportpage.takeoutphotos.transfer.linked = { $count ->
+   *[other] ဓာတ်ပုံ { $display } ပုံသည် သင့်ဂျာနယ်တွင် ရှိပြီးသား ဓာတ်ပုံများနှင့် ကိုက်ညီသဖြင့် နောက်ထပ် မိတ္တူ မထည့်ဘဲ ဆက်စပ်လိုက်သည်။
+}
+macos.desktopimportpage.takeoutphotos.transfer.progressarrived = { $count ->
+   *[other] ဓာတ်ပုံ { $totalDisplay } ပုံအနက် { $doneDisplay } ပုံ သင့်ဂျာနယ်ထဲသို့ ရောက်ရှိပြီ
+}
+macos.desktopimportpage.takeoutphotos.transfer.progressfinished = { $count ->
+   *[other] ရွေးထားသည့် ဓာတ်ပုံ { $totalDisplay } ပုံအနက် { $doneDisplay } ပုံ ပြီးပြီ
+}
+macos.desktopimportpage.takeoutphotos.transfer.tgznote = သင့် TGZ စုစည်းဖိုင်မှ ရွေးထားသည့် ဓာတ်ပုံများကို စက်တွင်း၌ ဖတ်နေသည်။
+macos.desktopimportpage.takeoutphotos.transfer.unreadableskipped = { $count ->
+   *[other] စကင်ဖတ်စဉ် ဖတ်မရသည့် အရာ { $display } ခုကို ကျော်သွားသည်။
+}
+macos.desktopimportpage.takeoutphotos.transfer.unsupportedskipped = { $count ->
+   *[other] စကင်ဖတ်စဉ် မပံ့ပိုးသည့် ပုံစံရှိ ဓာတ်ပုံ { $display } ပုံကို ကျော်သွားသည်။
+}
+macos.desktopimportpage.takeoutphotos.unsupported.body = သင့်ဂျာနယ်သည် မူလနေရာတွင်ပင် စကင်ဖတ်သည့် Google Takeout ထုတ်ယူဖိုင်မှ ဓာတ်ပုံများကို ရွေးနိုင်ရန် အပ်ဒိတ် လိုအပ်သည်။ သင့်ထုတ်ယူထားသည့်ဖိုင်သည် ရှိနေသည့်နေရာတွင်ပင် ဆက်ရှိပြီး မိတ္တူမကူးပါ။
+macos.desktopimportpage.takeoutphotos.unsupported.heading = Google Takeout ဓာတ်ပုံများ ထည့်သွင်းရန် သင့်ဂျာနယ်ကို အပ်ဒိတ်လုပ်ပါ
+macos.desktopimportpage.takeoutphotos.discovery.kindphotos = ဖြစ်နိုင်ခြေရှိသည့် Google Photos ထုတ်ယူဖိုင်
+macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedzip = ဖြစ်နိုင်ခြေရှိသည့် Google Photos ထုတ်ယူဖိုင် · ရောနှော ZIP
+macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedexport = ဖြစ်နိုင်ခြေရှိသည့် Google Photos ထုတ်ယူဖိုင် · ရောနှော ထုတ်ယူဖိုင်
+macos.desktopimportpage.takeoutphotos.discovery.reasonphotos = ZIP စာရင်းသည် Google Photos နှင့် ကိုက်ညီသည်။
+macos.desktopimportpage.takeoutphotos.discovery.reasonphotosgroup = { $count ->
+   *[other] ZIP စာရင်းသည် အပိုင်း { $display } ခုတွင် Google Photos နှင့် ကိုက်ညီသည်။
+}
+macos.desktopimportpage.takeoutphotos.discovery.guarantee = ရှိနေသည့်နေရာတွင်ပင် စကင်ဖတ်သည်။ စုစည်းဖိုင်တစ်ခုလုံးကို မကူးယူပါ၊ အမှတ်ရစရာ ဓာတ်ပုံများသာ ဝင်လာပြီး သင့်ထုတ်ယူဖိုင်သည် အဓိကမိတ္တူအဖြစ် ဆက်ရှိနေသည်။
+macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = ဤထုတ်ယူဖိုင်ရှိ အခြား Google Takeout ထုတ်ကုန်များကို ဤနေရာတွင် မထည့်သွင်းပါ။ ပံ့ပိုးသည့် အခြား Google Takeout ထုတ်ကုန်တစ်ခုကို ထည့်သွင်းရန် Google Photos မပါသည့် သီးခြား ထုတ်ယူဖိုင်ကို တောင်းခံပါ။
+macos.desktopimportpage.takeoutphotos.discovery.action.scanphotos = ဓာတ်ပုံများ စကင်ဖတ်…
+macos.desktopimportpage.takeoutphotos.discovery.a11y.scanphotos = { $name } မှ ဓာတ်ပုံများကို ပြန်စစ်ပြီး စကင်ဖတ်

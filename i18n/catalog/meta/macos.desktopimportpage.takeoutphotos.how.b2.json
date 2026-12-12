@@ -1,0 +1,16 @@
+{
+  "description": "How scanning works bullet 2 naming local metadata boundary.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 322,
+  "source_revision": "cd1be9f218ab972a891697a675155c19113a38f3bb5a11a459024a797edab125",
+  "risk": "routine",
+  "auto_merge": true
+}

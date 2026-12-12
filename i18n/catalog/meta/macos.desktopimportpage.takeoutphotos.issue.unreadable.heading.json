@@ -1,0 +1,16 @@
+{
+  "description": "Blocking heading for unreadable local input.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "c1f0dfd83805107fe1a64f0ac012d3c844f7d0019915cf3ef49bd0833c100c37",
+  "risk": "routine",
+  "auto_merge": true
+}

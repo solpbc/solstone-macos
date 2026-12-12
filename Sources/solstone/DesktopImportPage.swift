@@ -339,6 +339,7 @@ struct ImportTile: View {
     var snapshot = ImportSnapshot()
     var journalOnlyReviews: [JournalDiscoveryCatalog.StagedReview] = []
     var discoveryUnseen = 0
+    var takeoutPhotosData: Data? = nil
     var selected = false
     var compact = false
     var keyboardFocused = false
@@ -349,7 +350,8 @@ struct ImportTile: View {
         let presentation = deriveImportTile(
             snapshot,
             journalOnlyReviews: journalOnlyReviews,
-            discoveryUnseen: discoveryUnseen
+            discoveryUnseen: discoveryUnseen,
+            takeoutPhotosData: takeoutPhotosData
         )
         Button(action: action) {
             VStack(alignment: .leading, spacing: 5) {
@@ -467,6 +469,7 @@ struct DesktopImportPage: View {
     var discoveryState: ImportDiscoveryState? = nil
     var discoveryAction: (@MainActor (String, String?) async throws -> Void)? = nil
     var discoveryConfirmedMarkOverride: JournalMark? = nil
+    var openUpdates: @MainActor () -> Void = {}
     var openFilesSettings: @MainActor () -> Void = { ScreenshotMac.openFilesSettings() }
     var announce: @MainActor (String) -> Void = { message in
         NSAccessibility.post(
@@ -481,6 +484,7 @@ struct DesktopImportPage: View {
     @State private var previousRowKinds: [String: ImportRowKind] = [:]
     @State private var lastDiscoverySeenKey: String?
     @State private var didEnterDiscoveryVisibleCycle = false
+    @State private var takeoutPhotosBusy = false
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
@@ -536,7 +540,23 @@ struct DesktopImportPage: View {
                 onDeviceCard(rows: onDeviceRows, snapshot: snapshot)
             }
 
-            TakeoutPhotosActiveRunSlot()
+            let runTakeoutAction: @MainActor (String, String?) async -> Void = { action, id in
+                guard !takeoutPhotosBusy else { return }
+                takeoutPhotosBusy = true
+                defer { takeoutPhotosBusy = false }
+                await source?.takeoutPhotosAction(action, id: id)
+            }
+
+            TakeoutPhotosActiveRunSlot(
+                data: source?.takeoutPhotosData,
+                busy: takeoutPhotosBusy,
+                onAction: runTakeoutAction,
+                onOpenImport: { importID in
+                    _ = appState.openJournalImport(id: importID)
+                },
+                onOpenUpdates: openUpdates,
+                announce: announce
+            )
 
             if let discoveryState {
                 ImportDiscoveryCard(
@@ -550,6 +570,14 @@ struct DesktopImportPage: View {
                     announce: announce
                 )
             }
+
+            TakeoutPhotosIdleCardView(
+                data: source?.takeoutPhotosData,
+                strings: .live,
+                busy: takeoutPhotosBusy,
+                onAction: runTakeoutAction,
+                onOpenUpdates: openUpdates
+            )
 
             appleNotesCard(source: source, snapshot: snapshot)
 

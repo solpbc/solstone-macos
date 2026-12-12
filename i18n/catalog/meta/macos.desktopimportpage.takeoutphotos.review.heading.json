@@ -1,0 +1,16 @@
+{
+  "description": "Desktop ready_to_review heading for fresh scan.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "9c83b65d93a065a7e39e65a6f660c50e1dffc7da3cc0474760b379f1aff274dc",
+  "risk": "routine",
+  "auto_merge": true
+}

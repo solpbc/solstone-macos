@@ -1,0 +1,30 @@
+{
+  "description": "Reason line on a multi-part Google Photos discovery group.",
+  "context": "macos desktop Import, find exports Google Takeout photos row.",
+  "surfaces": [
+    "macos-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped"
+    },
+    {
+      "name": "display",
+      "type": "string"
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 402,
+  "source_revision": "0efb15206233331e37a2e7f6b5d194778313d5044f85e4fe30d82234670d7e0e",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

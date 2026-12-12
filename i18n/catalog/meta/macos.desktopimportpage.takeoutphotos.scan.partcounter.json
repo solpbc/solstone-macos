@@ -1,0 +1,25 @@
+{
+  "description": "Multi-part archive scanning counter.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "done",
+      "type": "string"
+    },
+    {
+      "name": "total",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "64e5739ec33b0ee70851272249de0a3343bb4673ff42590e638e19f8b683cd83",
+  "risk": "routine",
+  "auto_merge": true
+}

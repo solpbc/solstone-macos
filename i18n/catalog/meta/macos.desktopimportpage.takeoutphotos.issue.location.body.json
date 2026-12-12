@@ -1,0 +1,16 @@
+{
+  "description": "Blocking body when export location is a link, alias, or network root.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 208,
+  "source_revision": "479f21f9c7eed57b36e9d9e2d57fcbb5bdb08583eaf0bcfdf1f9fbf8afaabdca",
+  "risk": "routine",
+  "auto_merge": true
+}

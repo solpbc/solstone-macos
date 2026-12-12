@@ -1,0 +1,16 @@
+{
+  "description": "Non-transfer Import tile state word while scanning locally.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "15af62b53c42b17f1f6066b687b0350b39dc08d710c7ee937f680b3a5e9a4d0b",
+  "risk": "routine",
+  "auto_merge": true
+}

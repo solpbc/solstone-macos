@@ -1,0 +1,26 @@
+{
+  "description": "Separate availability note after photos arrive in the journal.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped"
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 392,
+  "source_revision": "cdb81ea5aab1d49dd67becea9d7f91acff6c4d32d263818fb24745e43ea63c23",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Desktop ready_to_review body directing owner to journal dashboard.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 284,
+  "source_revision": "90f5295803d10bc665fb8b8067c6195f8c6880056935bc347a17848e59dc9998",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Over-limit ZIP/folder failure body with no prior receipts.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 378,
+  "source_revision": "c5e01ede31e25faae39afc1f2398b1c046fca8daa9e7458499b4a9cc0adef936",
+  "risk": "routine",
+  "auto_merge": true
+}

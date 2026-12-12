@@ -1,0 +1,16 @@
+{
+  "description": "Button to re-choose an unchanged export to resume an interrupted import.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "9ba4b7a984aaf9beb42ee4f903898670a518f531aaf2cbcb7b090a4b2fffcc46",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,30 @@
+{
+  "description": "Cancel-confirmation line for remaining unsent photos.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped"
+    },
+    {
+      "name": "display",
+      "type": "string"
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 250,
+  "source_revision": "f18f59226e2c314ad6df9a2de83dc7b267a6cf439f36ce9aa87a2a83fb09b0a9",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Heading when new Google Takeout photos arrived in the journal.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "0528a3ad06aaaf858bd96fc129749f2712291229501721953f0ed46c0983b1f5",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Button ending an interrupted Takeout photos import.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "5849eb8230b91ca76f658733a7af2b4cfe51d3453c880da91f7a0e48ab8f0b61",
+  "risk": "routine",
+  "auto_merge": true
+}

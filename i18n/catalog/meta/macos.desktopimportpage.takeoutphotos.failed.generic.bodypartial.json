@@ -1,0 +1,16 @@
+{
+  "description": "Generic failure body with prior receipts and no error message.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 158,
+  "source_revision": "0f968df7905f87693f4f335febe600aad715f6a7a88e92eb5e01679de1f24502",
+  "risk": "routine",
+  "auto_merge": true
+}

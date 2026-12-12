@@ -1,0 +1,16 @@
+{
+  "description": "Button to start a fresh scan after the export changed on disk.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "308b9ada38436e75b663e33e4b6a694299b274081c531d553853f74f8eafbc58",
+  "risk": "routine",
+  "auto_merge": true
+}

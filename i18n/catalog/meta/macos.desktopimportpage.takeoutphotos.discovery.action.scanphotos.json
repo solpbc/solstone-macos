@@ -1,0 +1,16 @@
+{
+  "description": "Primary action button on a Google Photos discovery row opening pre-scan review.",
+  "context": "macos desktop Import, find exports Google Takeout photos row.",
+  "surfaces": [
+    "macos-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 80,
+  "source_revision": "aa7c8b5e5ebb684bf3e087ccde7d6f7eeda6df3cc8584ca509bfd454f6682281",
+  "risk": "routine",
+  "auto_merge": true
+}

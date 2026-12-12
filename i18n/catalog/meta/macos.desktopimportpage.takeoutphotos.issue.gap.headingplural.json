@@ -1,0 +1,21 @@
+{
+  "description": "Blocking heading when multiple archive parts are missing.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "missing",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "0987ac275fff0c381a700a0bb85cf590a3be60573a3a317362b3f2dc03608fd8",
+  "risk": "routine",
+  "auto_merge": true
+}

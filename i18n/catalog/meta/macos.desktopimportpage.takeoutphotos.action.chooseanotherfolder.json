@@ -1,0 +1,16 @@
+{
+  "description": "Button to choose a different unpacked Google Takeout folder.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "cbc1abace78383621beab28c5334813b353e427d36fca8efb33c57f3a077676f",
+  "risk": "routine",
+  "auto_merge": true
+}

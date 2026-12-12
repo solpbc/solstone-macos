@@ -1,0 +1,16 @@
+{
+  "description": "Blocking body when archive parts come from different or duplicate series.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 158,
+  "source_revision": "e4cb8ff806e40dfe268cedcbe3906e290b0ba863c4791690954e77023dda16d5",
+  "risk": "routine",
+  "auto_merge": true
+}

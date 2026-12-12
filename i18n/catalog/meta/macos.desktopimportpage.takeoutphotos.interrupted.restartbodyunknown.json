@@ -1,0 +1,16 @@
+{
+  "description": "Restart resume body when prior counts are unknown after restart.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 252,
+  "source_revision": "bda0f7d6339acfd41dd05b8b4f0bd2e2797a0db9df85bd1a2f309f744786bb9a",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Unified picker button on macOS to choose another Google Takeout export.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "46e554a9655eeeec5cabfd7c0705a922cf8b4aac11ef78aab3e71aaaedfa4aee",
+  "risk": "routine",
+  "auto_merge": true
+}

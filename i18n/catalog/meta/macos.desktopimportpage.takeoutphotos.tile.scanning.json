@@ -1,0 +1,16 @@
+{
+  "description": "Import tile sub-line while Takeout photos is scanning.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "ee5594a4d6a7b8e4ae753665ce743905c00bc366ea46db3ccd122462a8b4e97d",
+  "risk": "routine",
+  "auto_merge": true
+}

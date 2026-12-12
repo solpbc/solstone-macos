@@ -1,0 +1,16 @@
+{
+  "description": "Heading when chosen photos only linked to existing journal photos.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "a6937fff7ce031ee94c4250219efc183606dab5620bb723798ebd7ad7dfa0675",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Body when cancellation happened before any photos were received or matched.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 130,
+  "source_revision": "d45fe4ab1e25d61d08024873f0f80c4f5be2515a534a3e11f4f58760ccfce50b",
+  "risk": "routine",
+  "auto_merge": true
+}

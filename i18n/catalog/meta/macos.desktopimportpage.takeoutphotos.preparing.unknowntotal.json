@@ -1,0 +1,30 @@
+{
+  "description": "Reminder to add any remaining numbered Takeout archive parts.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped"
+    },
+    {
+      "name": "parts",
+      "type": "string"
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 606,
+  "source_revision": "f5b04113607190f96f3c28a3cff7c188852c6357727270307e0a97f862a83702",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Heading for corrupt or unreadable archive failure.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "51ce01fbe15eb186653252cd4fe142eeaa2036599d755a6ee2326222ea51d2f4",
+  "risk": "routine",
+  "auto_merge": true
+}

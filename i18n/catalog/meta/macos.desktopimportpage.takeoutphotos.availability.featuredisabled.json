@@ -1,0 +1,16 @@
+{
+  "description": "Notice when Takeout photos scanning is gated off.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 216,
+  "source_revision": "39f4cd4a12525fd251684eb68669a67c21c3cdf706014bc3723da5320e7bb068",
+  "risk": "routine",
+  "auto_merge": true
+}

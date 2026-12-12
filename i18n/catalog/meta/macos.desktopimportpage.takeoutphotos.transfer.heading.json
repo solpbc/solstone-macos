@@ -1,0 +1,16 @@
+{
+  "description": "Stage 2 transfer card heading.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "f087f298659854aa78b5a38862db8c399bc6d139ddac2ae5f7f1e4b1dab6e31c",
+  "risk": "routine",
+  "auto_merge": true
+}

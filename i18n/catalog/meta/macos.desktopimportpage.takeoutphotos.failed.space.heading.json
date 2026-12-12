@@ -1,0 +1,16 @@
+{
+  "description": "Heading for insufficient journal disk space.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "c3706d791b27cd4f6e60f94fb0bd75c4801104d5a3cc019fecd325a17e306034",
+  "risk": "routine",
+  "auto_merge": true
+}

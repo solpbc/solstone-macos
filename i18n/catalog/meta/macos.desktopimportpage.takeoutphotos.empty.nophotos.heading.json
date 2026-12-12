@@ -1,0 +1,16 @@
+{
+  "description": "Empty-selection heading when scanned_total is 0 or absent.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "fcfa0546010fa3d253b52e05b786e88a169712d5006a82ba50259e6524612099",
+  "risk": "routine",
+  "auto_merge": true
+}

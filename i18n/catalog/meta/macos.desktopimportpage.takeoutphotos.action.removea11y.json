@@ -1,0 +1,21 @@
+{
+  "description": "Accessible label for removing one selected archive part.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "64eeabafd086d36ade261936b94308ed84d265ef00d0419b87ec0e83094495b1",
+  "risk": "routine",
+  "auto_merge": true
+}

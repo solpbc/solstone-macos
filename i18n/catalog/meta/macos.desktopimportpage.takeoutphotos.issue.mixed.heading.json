@@ -1,0 +1,16 @@
+{
+  "description": "Blocking heading for mixed or duplicate archive series.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "6cfeedb2f2759550892c6a0759bbf1d3957f8ced0db4b627964c9b6d1b08e4ac",
+  "risk": "routine",
+  "auto_merge": true
+}

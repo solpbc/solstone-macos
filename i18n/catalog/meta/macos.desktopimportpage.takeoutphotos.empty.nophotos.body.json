@@ -1,0 +1,16 @@
+{
+  "description": "Empty-selection body when no photo files were found (e.g. videos-only).",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 196,
+  "source_revision": "1fdea11c929ae08cacbb1ab601bc19fb251146f955b0ec32ac8c7c213567ecf6",
+  "risk": "routine",
+  "auto_merge": true
+}

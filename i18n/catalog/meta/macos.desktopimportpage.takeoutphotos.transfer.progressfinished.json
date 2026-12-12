@@ -1,0 +1,34 @@
+{
+  "description": "Primary transfer progress line when arrivals combine with matched/suppressed/left-out receipts.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped"
+    },
+    {
+      "name": "doneDisplay",
+      "type": "string"
+    },
+    {
+      "name": "totalDisplay",
+      "type": "string"
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 280,
+  "source_revision": "870aee1b87d45361051e3bea5bf1e46598f5fc9a834c04bde67fdf7045ed3c28",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

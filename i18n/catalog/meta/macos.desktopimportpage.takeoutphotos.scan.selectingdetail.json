@@ -1,0 +1,16 @@
+{
+  "description": "Stage 1b journal selection detail line.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 206,
+  "source_revision": "37fcbbab89608e74c0deb2f43110cf1d72ed525916ce279d07e98593d46cdb34",
+  "risk": "routine",
+  "auto_merge": true
+}

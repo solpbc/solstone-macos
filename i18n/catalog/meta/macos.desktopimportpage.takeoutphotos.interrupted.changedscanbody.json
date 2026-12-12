@@ -1,0 +1,16 @@
+{
+  "description": "Body when export changed during scan.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 190,
+  "source_revision": "6cedf8421a407796e5b01a59d76581d48142425b9387f1fca3c280c6016d8595",
+  "risk": "routine",
+  "auto_merge": true
+}

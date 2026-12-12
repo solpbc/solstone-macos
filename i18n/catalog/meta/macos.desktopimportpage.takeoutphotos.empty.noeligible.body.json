@@ -1,0 +1,16 @@
+{
+  "description": "Empty-selection body when all checked photo files were skipped locally (e.g. HEIC-only).",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 228,
+  "source_revision": "04dd01869dd3af733201c1daba7c87641da2992c88ad2ec707b0fdac48f7cfd4",
+  "risk": "routine",
+  "auto_merge": true
+}

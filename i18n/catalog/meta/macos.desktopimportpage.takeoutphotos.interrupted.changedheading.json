@@ -1,0 +1,16 @@
+{
+  "description": "Heading when export changed on disk during scan or transfer.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "acbcf0dc279fd98e8b79e472a8874e814092dafbe622f6b58e3f6cd1104cee52",
+  "risk": "routine",
+  "auto_merge": true
+}

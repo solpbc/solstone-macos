@@ -1,0 +1,16 @@
+{
+  "description": "Heading when import was cancelled with zero receipts.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "2cbd54e7bd59ad47ad5006aa11082638740a44d68ede0ec6cb2f1c17d8733cf5",
+  "risk": "routine",
+  "auto_merge": true
+}

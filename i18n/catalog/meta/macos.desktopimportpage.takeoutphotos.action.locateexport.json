@@ -1,0 +1,16 @@
+{
+  "description": "Button to locate a moved export or reconnected drive.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "8caebe91ceb1971b7aca5ab7f3b7fbf3dcdeee780b6c210ee6a27a4b63205b8f",
+  "risk": "routine",
+  "auto_merge": true
+}
