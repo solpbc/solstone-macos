@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- the solstone app for mac now recognizes Whisper transcripts with extra spaces around the header row in a .tsv file.
+
 ## [2.0.95] - 2026-12-10
 
 ### Fixed

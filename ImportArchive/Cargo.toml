@@ -17,3 +17,4 @@ unsafe_code = "deny"
 
 [dependencies]
 solstone-import-archive = { path = "crates/solstone-import-archive" }
+solstone-core-structured-exports = { path = "../vendor/solstone-core-structured-exports" }

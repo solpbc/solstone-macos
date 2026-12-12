@@ -73,3 +73,47 @@ pub unsafe extern "C" fn sol_inspect_archive(
     })
     .unwrap_or_else(|_| failed(1))
 }
+
+#[unsafe(no_mangle)]
+pub extern "C" fn sol_structured_export_max_bytes() -> usize {
+    solstone_core_structured_exports::MAX_STRUCTURED_EXPORT_BYTES
+}
+
+/// # Safety
+/// Both non-null ranges must remain readable and immutable during this call.
+/// Neither pointer is retained.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn sol_structured_export_layout(
+    extension: *const std::ffi::c_char,
+    extension_len: usize,
+    bytes: *const c_void,
+    length: usize,
+) -> u8 {
+    use solstone_core_structured_exports::{Recognition, recognize};
+    // Keep the ABI independent of the Rust enum layout. Invalid calls
+    // cannot give a document fallback permission to send content.
+    const UNREADABLE: u8 = 2;
+    if extension.is_null()
+        || bytes.is_null()
+        || !(3..=4).contains(&extension_len)
+        || !(1..=sol_structured_export_max_bytes()).contains(&length)
+    {
+        return UNREADABLE;
+    }
+    std::panic::catch_unwind(|| {
+        // SAFETY: Swift borrows the UTF-8 extension and Data for this call.
+        // Both ranges are non-null and bounded above before constructing slices.
+        let (ext, data) = unsafe {
+            (
+                std::slice::from_raw_parts(extension.cast(), extension_len),
+                std::slice::from_raw_parts(bytes.cast(), length),
+            )
+        };
+        match std::str::from_utf8(ext).map(|ext| recognize(ext, data)) {
+            Ok(Recognition::NoMatch) => 0,
+            Ok(Recognition::Transcript) => 1,
+            Ok(Recognition::Unreadable) | Err(_) => UNREADABLE,
+        }
+    })
+    .unwrap_or(UNREADABLE)
+}

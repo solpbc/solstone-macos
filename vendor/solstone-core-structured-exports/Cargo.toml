@@ -1,0 +1,14 @@
+# From solpbc/solstone-journal 739fef0025c6f80e979ecfe56fb87f93d531c3aa
+# Refresh with scripts/vendor-structured-exports.py in that checkout.
+[package]
+name = "solstone-core-structured-exports"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "AGPL-3.0-only"
+publish = false
+build = false
+
+[dependencies]
+jiff = { version = "1.0.0", default-features = false, features = ["alloc"] }
+serde_json = { version = "1.0.150", features = ["float_roundtrip"] }

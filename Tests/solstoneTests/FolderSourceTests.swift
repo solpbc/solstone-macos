@@ -362,7 +362,7 @@ struct FolderSourceTests {
             ("json", #"{"text":"hi","segments":[{"speaker":"A","start":0,"end":2,"text":"hi"}]}"#),
             ("json", #"{"version":"1.0","segments":[{"startTime":0,"endTime":1,"body":"hi"}]}"#),
             ("json", #"[{"type":"message","ts":"1730000000.000123","user":"A","text":"hi"}]"#),
-            ("json", #"{"type":"personal_chat","messages":[{"type":"message","date_unixtime":"1730000000","text":"hi"}]}"#),
+            ("json", #"{"type":"personal_chat","messages":[{"type":"message","from_id":"user1","date_unixtime":"1730000000","text":"hi"}]}"#),
             ("tsv", "start\tend\ttext\n0\t120\tReady."),
             ("csv", "Speaker,Start Time,End Time,Sentence\nA,00:01,00:03,\"Hello, there\""),
             ("html", #"<div class="page_body chat_page"><div class="history"><div class="message default"><div class="text">Hi</div></div></div></div>"#),
@@ -370,18 +370,56 @@ struct FolderSourceTests {
             ("txt", "10:07:10 From Ivo : Hold it.\n10:07:12 From Pia to Everyone : Holding.")
         ]
         for (ext, item) in examples {
-            #expect(FolderTranscriptLayout.recognizes(ext, data: Data(item.utf8)))
+            #expect(FolderTranscriptLayout.detectedKind(ext, data: Data(item.utf8)) == .transcripts)
         }
-        for (ext, item) in [("json", #"{"rows":[{"text":"hi"}]}"#), ("csv", "name,items\nA,2"),
+        for (ext, item) in [("json", #"{"type":"personal_chat","messages":[{"type":"message","date_unixtime":"1730000000","text":"hi"}]}"#),
+                            ("json", #"{"rows":[{"text":"hi"}]}"#), ("csv", "name,items\nA,2"),
                             ("tsv", "start\tend\ttext\nabc\t123\tbroken"), ("html", "<p>message history text</p>"),
                             ("txt", "Unknown Speaker  0:04\nWind.\nUnknown Speaker  2:13\nBoats."),
                             ("txt", "I meant to find this later.\nTranscribed by https://otter.ai"),
                             ("txt", "Guild: Potters\nChannel: firing\n[4/7/2025 10:02 AM] lio\nReady."),
                             ("log", "Kiln maintenance notes\n00:01 <@lio> Ready.\n00:02 < val> Over here.\n00:03 <@lio> Coming."),
                             ("txt", "Groceries:\nBread\nMilk")] {
-            #expect(!FolderTranscriptLayout.recognizes(ext, data: Data(item.utf8)))
+            #expect(FolderTranscriptLayout.detectedKind(ext, data: Data(item.utf8)) != .transcripts)
         }
         #expect(parsed.convertibleImageExtensions == ["heic", "tiff"])
+    }
+
+    @Test func structuredTranscriptDeliveryRequiresNegotiationAndReadableRows() throws {
+        let wire = #"{"kinds":{"documents":{"extensions":["pdf","tsv","csv","html"]},"transcripts":{"extensions":["vtt","json","tsv","csv","html"]}}}"#
+        var rules = try #require(FolderSourceWire.parseSupportedList(Data(wire.utf8)))
+        func classify(_ text: String, ext: String = "TSV", transcripts: Bool = true, documents: Bool = true)
+            -> (FolderFileKind, FolderDeliveryMode) {
+            FolderSourceClassify.classifyFile(
+                extension: ext, sizeBytes: Int64(text.utf8.count), isScreenshot: false,
+                noteBytes: Data(text.utf8), kinds: FolderKinds(documents: documents, transcripts: transcripts),
+                supported: rules
+            )
+        }
+        let valid = " start\tend\ttext \n0\t1\tready"
+        for (ext, sample) in [
+            ("tsv", valid),
+            ("csv", "Speaker,Start Time,End Time,Sentence\nA,00:01,00:03,Hi"),
+            ("html", #"<div class="page_body chat_page"><div class="history"><div class="message default"><div class="text">Hi</div></div></div></div>"#)
+        ] {
+            #expect(classify(sample, ext: ext) == (.transcripts, .content))
+            #expect(classify(sample, ext: ext, documents: false) == (.transcripts, .content))
+            #expect(classify(sample, ext: ext, transcripts: false) == (.transcripts, .metadataOnly))
+        }
+        let row = "start\tend\ttext\n0\t1\t"
+        #expect(classify(row + "   ", transcripts: false) == (.other, .metadataOnly))
+        #expect(classify(row + String(repeating: "x", count: 8168)) == (.transcripts, .content))
+        for enabled in [false, true] {
+            let large = row + String(repeating: "x", count: 8180)
+            #expect(classify(large, transcripts: enabled) == (.other, .metadataOnly))
+            #expect(classify("item\tcount\ncup\t1", transcripts: enabled) == (.documents, .content))
+        }
+        rules.transcriptExtensions.remove("tsv")
+        #expect(classify(valid, documents: false) == (.documents, .metadataOnly))
+        for suffix in [UInt8(0), 255] {
+            #expect(FolderTranscriptLayout.detectedKind("tsv", data: Data(valid.utf8) + Data([suffix])) == nil)
+        }
+        #expect(FolderTranscriptLayout.detectedKind("json", data: Data()) == nil)
     }
 
     @Test func structuredExportLargerThanANoteKeepsItsTranscriptBytes() async throws {

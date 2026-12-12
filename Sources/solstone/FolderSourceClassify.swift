@@ -170,8 +170,8 @@ enum FolderSourceClassify {
         if isScreenshot && isImage {
             fileKind = .screenshots
         } else if supported.transcriptExtensions.contains(lowerExt),
-                  FolderTranscriptLayout.recognizes(lowerExt, data: noteBytes) {
-            fileKind = .transcripts
+                  let detected = FolderTranscriptLayout.detectedKind(lowerExt, data: noteBytes) {
+            fileKind = detected
         } else if supported.noteExtensions.contains(lowerExt) {
             if sizeBytes > supported.maxNoteBytes {
                 fileKind = .documents

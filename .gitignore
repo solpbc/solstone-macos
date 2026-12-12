@@ -60,6 +60,7 @@ vendor/*
 !vendor/*.sha256
 !vendor/contracts/
 !vendor/crates/
+!vendor/solstone-core-structured-exports/
 !vendor/safari-extension/
 !vendor/safari-extension.json
 
