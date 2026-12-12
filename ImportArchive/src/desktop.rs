@@ -13,7 +13,7 @@ use std::{
     path::{Path, PathBuf},
     sync::{Arc, Mutex, OnceLock},
 };
-type Exchange = extern "C" fn(*const c_char, *const u8, usize, *mut u8, usize) -> i32;
+type Exchange = extern "C" fn(*const c_char, u64, *const u8, usize, *mut u8, usize) -> i32;
 
 struct Client {
     binding: String,
@@ -33,6 +33,7 @@ impl Client {
         let mut reply = vec![0u8; 2 << 20];
         let size = (self.exchange)(
             binding.as_ptr(),
+            self.generation,
             request.as_ptr(),
             request.len(),
             reply.as_mut_ptr(),
@@ -328,6 +329,7 @@ mod tests {
 
     extern "C" fn no_exchange(
         _: *const c_char,
+        _: u64,
         _: *const u8,
         _: usize,
         _: *mut u8,

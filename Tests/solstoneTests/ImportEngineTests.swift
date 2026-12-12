@@ -2530,3 +2530,14 @@ struct ImportEngineTests {
         #expect(putReq.body == chunk)
     }
 }
+
+@Test func discoveryRejectsPairingChangesBeforeDispatchAndDuringExchange() {
+    let a = DiscoveryAuthority(binding: "first", generation: 1)
+    let b = DiscoveryAuthority(binding: "second", generation: 2)
+    let restored = DiscoveryAuthority(binding: "first", generation: 3)
+    #expect(a.matches(cached: a, live: a))
+    #expect(!b.matches(cached: a, live: b))
+    #expect(!a.matches(cached: a, live: b))
+    #expect(!a.matches(cached: restored, live: restored))
+    #expect(!a.matches(cached: a, live: restored))
+}

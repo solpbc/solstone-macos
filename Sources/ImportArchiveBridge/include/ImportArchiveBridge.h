@@ -16,7 +16,7 @@ SolArchiveReport sol_inspect_archive(int32_t fd, uint64_t length,
     bool (* _Nullable cancelled)(void * _Nullable), void * _Nullable context);
 
 // The app provides a process-lifetime paired transport. Called on the Photos worker only.
-typedef int32_t (*SolImportExchange)(const char * _Nonnull binding,
+typedef int32_t (*SolImportExchange)(const char * _Nonnull binding, uint64_t generation,
     const uint8_t * _Nullable request, size_t size, uint8_t * _Nonnull response, size_t capacity);
 char * _Nullable sol_discovery(const char * _Nonnull input, SolImportExchange _Nonnull exchange);
 void sol_discovery_release(char * _Nonnull result);

@@ -552,7 +552,26 @@ private final class DiscoveryReply: @unchecked Sendable {
     }
 }
 
+struct DiscoveryAuthority: Equatable, Sendable {
+    let binding: String
+    let generation: UInt64
+
+    func matches(cached: DiscoveryAuthority, live: DiscoveryAuthority) -> Bool {
+        !binding.isEmpty && self == cached && self == live
+    }
+}
+
 extension ImportSource {
+    private var cachedAuthority: DiscoveryAuthority {
+        DiscoveryAuthority(binding: discoveryPair, generation: discoveryGeneration)
+    }
+
+    private func current(_ authority: DiscoveryAuthority) -> Bool {
+        guard !discoveryLocked, !isShutDown, let store = discoveryStore else { return false }
+        return authority.matches(cached: cachedAuthority, live: DiscoveryAuthority(
+            binding: discoveryIdentity, generation: store.pairingGeneration))
+    }
+
     private var discoveryIdentity: String {
         let current = facts()
         guard current.paired, current.markConfirmed, !current.pairingRefused,
@@ -560,25 +579,26 @@ extension ImportSource {
         return current.discoveryBinding ?? ""
     }
 
-    private func exchange(_ binding: String, _ body: Data?) async -> (Int, Data) {
-        guard !binding.isEmpty, discoveryIdentity == binding,
+    private func exchange(_ authority: DiscoveryAuthority, _ body: Data?) async -> (Int, Data) {
+        guard current(authority),
               let url = await serverURL(), let port = URL(string: url)?.port.flatMap(UInt16.init(exactly:)),
               let response = try? await UploadClient().takeoutPhotosExchange(
                 port: port, body: body, isCurrent: { [weak self] in
-                    await self?.discoveryIdentity == binding
+                    await self?.current(authority) == true
                 }
               ) else { return (0, Data()) }
+        guard current(authority) else { return (0, Data()) }
         return (response.status, response.data)
     }
 
     nonisolated private static func invoke(_ request: Data) -> Data {
         guard let response = String(decoding: request, as: UTF8.self).withCString({ input in
-            sol_discovery(input) { identity, bytes, length, output, capacity in
+            sol_discovery(input) { identity, generation, bytes, length, output, capacity in
                 let binding = String(cString: identity)
                 let body = bytes.flatMap { length > 0 ? Data(bytes: $0, count: length) : nil }
                 let (status, data) = DiscoveryReply().wait {
                     guard let source = ImportSource.liveDiscovery else { return (0, Data()) }
-                    return await source.exchange(binding, body)
+                    return await source.exchange(DiscoveryAuthority(binding: binding, generation: generation), body)
                 }
                 guard status == 200 else { return -Int32(status) }
                 guard data.count <= capacity else { return -413 }
@@ -735,8 +755,10 @@ extension ImportSource {
     }
 
     private func refreshCapabilities(_ binding: String, required: Bool) async -> Bool {
-        let (status, data) = await exchange(binding, nil)
-        guard binding == discoveryIdentity, !discoveryLocked, !isShutDown else { return false }
+        let authority = cachedAuthority
+        guard authority.binding == binding, current(authority) else { return false }
+        let (status, data) = await exchange(authority, nil)
+        guard current(authority) else { return false }
         var update: [String: Any] = ["mark": facts().discoveryMark?.words.joined(separator: " · ") ?? ""]
         if status == 200, let catalog = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
             update["catalog"] = catalog
@@ -878,13 +900,17 @@ extension ImportSource {
 
     func takeoutPhotosAction(_ action: String, id: String? = nil) async {
         if action == "start_from_discovery" { await discoveryAction("prepare_photos", id: id); return }
-        let binding = discoveryIdentity
-        guard !binding.isEmpty, !discoveryLocked else { return }
+        let authority = cachedAuthority
+        guard current(authority) else {
+            if !discoveryLocked && !isShutDown { synchronizePair() }
+            return
+        }
+        let binding = authority.binding
         if ["confirm_import", "select_range"].contains(action) { return }
         if ["start_scan", "open_review", "retry_run", "rescan_to_resume"].contains(action) {
             guard await refreshCapabilities(binding, required: true), photosReady else { return }
         }
-        guard photosReady || ["cancel_run", "dismiss_run", "remove_input_item"].contains(action) else { return }
+        guard current(authority), photosReady || ["cancel_run", "dismiss_run", "remove_input_item"].contains(action) else { return }
         if action == "open_review" {
             guard let id else { return }
             let response = Self.invoke(message("review", ["id": id]))
@@ -904,10 +930,10 @@ extension ImportSource {
             if panel.urls.first?.hasDirectoryPath == true { values["action"] = "pick_folder" }
             values["paths"] = panel.urls.map(\.path)
         }
-        guard binding == discoveryIdentity, !discoveryLocked else { return }
+        guard current(authority) else { return }
         let request = message("photos", values)
         let data = await Task.detached { Self.invoke(request) }.value
-        guard !data.isEmpty, binding == discoveryIdentity else { return }
+        guard !data.isEmpty, current(authority) else { return }
         renderDiscovery(Self.invoke(message("state")))
         if photosRunning { pollDiscovery() }
     }
