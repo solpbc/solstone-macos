@@ -1097,9 +1097,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c666f6c646572</key>
 	<string>dieser Mac verpackt Einträge, Fotos und Audio in diesem Ordner zu einem Export zur Importverarbeitung für dein Journal und wandelt Fotos bei Bedarf um. dein Journal prüft ihn und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c7a697073697a6564</key>
-	<string>wenn dies ein Apple Journal-Export ist, verpackt dieser Mac Einträge, Fotos und Audio zur Importverarbeitung für dein Journal und wandelt Fotos bei Bedarf um; sonst geht die gesamte Datei (⁨%1$@⁩) zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer Originale behalten ist für dieses Format in deinem Journal eingeschaltet.</string>
+	<string>this mac packages the entries, photos, and audio in this ⁨%1$@⁩ file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c7a6970756e73697a6564</key>
-	<string>wenn dies ein Apple Journal-Export ist, verpackt dieser Mac Einträge, Fotos und Audio zur Importverarbeitung für dein Journal und wandelt Fotos bei Bedarf um; sonst geht die gesamte Datei zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer Originale behalten ist für dieses Format in deinem Journal eingeschaltet.</string>
+	<string>this mac packages the entries, photos, and audio in this file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d69786564626c6f6767657273697a6564</key>
 	<string>die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, auch wenn dieser Import nur Blogger übernimmt. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d69786564626c6f67676572756e73697a6564</key>
@@ -1155,7 +1155,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e69737375656368616e676564</key>
 	<string>dieses Element hat sich seit der letzten Prüfung geändert. prüfe die aktualisierten Angaben und wähle es erneut.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e69737375656661696c6564</key>
-	<string>dieses Element konnte nicht für den Import vorbereitet werden. prüfe erneut und versuche es noch einmal.</string>
+	<string>couldn't prepare this item for import. nothing went to your journal.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565676f6e65</key>
 	<string>dieses Element ist nicht mehr in ⁨%1$@⁩. prüfe erneut, um die Liste zu aktualisieren.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565756e617661696c61626c65</key>

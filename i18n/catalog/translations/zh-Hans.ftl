@@ -3061,9 +3061,9 @@ macos.desktopimportpage.discovery.confirmhealthunsized = 整个文件会传到�
 
 macos.desktopimportpage.discovery.confirmmacjournalfolder = 这台 Mac 会将此文件夹中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。你的 journal 会检查它，并在导入完成后自动删除上传的副本。
 
-macos.desktopimportpage.discovery.confirmmacjournalzipsized = 如果这是 Apple Journal 导出，这台 Mac 会将其条目、照片和音频打包传给你的 journal 进行导入处理，必要时会转换照片；否则整个 { $size } 文件会传到你的 journal 进行导入处理。你的 journal 会检查它，除非你的 journal 为该格式开启了保留原始文件，否则导入完成后会自动删除上传的副本。
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = 这台 Mac 会将这个 { $size } 文件中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。如果它不是 Apple Journal 导出或无法打包，则不会向你的 journal 发送任何内容。你的 journal 会检查该导出，并在导入完成后自动删除上传的副本。
 
-macos.desktopimportpage.discovery.confirmmacjournalzipunsized = 如果这是 Apple Journal 导出，这台 Mac 会将其条目、照片和音频打包传给你的 journal 进行导入处理，必要时会转换照片；否则整个文件会传到你的 journal 进行导入处理。你的 journal 会检查它，除非你的 journal 为该格式开启了保留原始文件，否则导入完成后会自动删除上传的副本。
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = 这台 Mac 会将这个文件中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。如果它不是 Apple Journal 导出或无法打包，则不会向你的 journal 发送任何内容。你的 journal 会检查该导出，并在导入完成后自动删除上传的副本。
 
 macos.desktopimportpage.discovery.confirmmixedbloggersized = 尽管本次导入只接收 Blogger，整个 { $size } 文件仍会传到你的 journal 进行导入处理。你的 journal 会检查它，并在导入完成后自动删除上传的副本。
 
@@ -3119,7 +3119,7 @@ macos.desktopimportpage.discovery.issueaccess = solstone 应用无法打开此�
 
 macos.desktopimportpage.discovery.issuechanged = 此项目自上次检查后已发生变化。请查看更新后的详情并重新选择。
 
-macos.desktopimportpage.discovery.issuefailed = 无法为此项目做好导入准备。请再次检查后再试一次。
+macos.desktopimportpage.discovery.issuefailed = 无法为此项目做好导入准备。未向你的 journal 发送任何内容。
 
 macos.desktopimportpage.discovery.issuegone = 该项目已不在 { $folder } 中。请再次检查以刷新列表。
 

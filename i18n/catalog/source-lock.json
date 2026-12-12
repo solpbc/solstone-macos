@@ -35901,7 +35901,7 @@
     },
     {
       "id": "macos.desktopimportpage.discovery.confirmmacjournalzipsized",
-      "source": "6ff7c7ff0a2a00c17afe1f58a4039cfe83898a6f66372d45a013f4566f5918ef",
+      "source": "453c20c850241ad54fee56d6494e1825f5145e9e6e363e9820b3371205f81107",
       "contract": "68fb0a44f8054f4a4d3821122aeac00f447eaee6a65b20851adc59131f0ac506",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
@@ -35955,7 +35955,7 @@
         },
         {
           "locale": "zh-Hans",
-          "source": "6ff7c7ff0a2a00c17afe1f58a4039cfe83898a6f66372d45a013f4566f5918ef",
+          "source": "453c20c850241ad54fee56d6494e1825f5145e9e6e363e9820b3371205f81107",
           "contract": "68fb0a44f8054f4a4d3821122aeac00f447eaee6a65b20851adc59131f0ac506",
           "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
         }
@@ -35963,7 +35963,7 @@
     },
     {
       "id": "macos.desktopimportpage.discovery.confirmmacjournalzipunsized",
-      "source": "f47d56b069bea05b4f822d360fbdfb11c9e2b5a280d41744769f12b3497780df",
+      "source": "b3fcfe10cf1fbfdf00cf3dd52ace12162decbea5ba0b2c9178c906d5e7ed7240",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
@@ -36017,7 +36017,7 @@
         },
         {
           "locale": "zh-Hans",
-          "source": "f47d56b069bea05b4f822d360fbdfb11c9e2b5a280d41744769f12b3497780df",
+          "source": "b3fcfe10cf1fbfdf00cf3dd52ace12162decbea5ba0b2c9178c906d5e7ed7240",
           "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
           "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
         }
@@ -37699,7 +37699,7 @@
     },
     {
       "id": "macos.desktopimportpage.discovery.issuefailed",
-      "source": "d25a6ae7d82ab9834eea743dce200919bef67fe8bb69ee38753cfd93913b056a",
+      "source": "1b006c7abe31ad8aed3ff0c147c3f012fae52e884e40badb2a323dd00e308219",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
@@ -37753,7 +37753,7 @@
         },
         {
           "locale": "zh-Hans",
-          "source": "d25a6ae7d82ab9834eea743dce200919bef67fe8bb69ee38753cfd93913b056a",
+          "source": "1b006c7abe31ad8aed3ff0c147c3f012fae52e884e40badb2a323dd00e308219",
           "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
           "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
         }

@@ -193,13 +193,25 @@ struct ImportDiscoveryViewTests {
             Issue.record("Expected Mac Apple Journal pair")
         }
 
-        // Size-absent confirmation produces no double spaces; Mac folder vs ZIP use distinct buttons.
+        // Size-absent confirmation produces no double spaces; Mac Apple Journal folder and ZIP both use package-only confirmation ahead of mixed.
         let unsizedZip = ImportDiscoveryRow(id: "jz", name: "AppleJournalEntries.zip", size: nil, kind: .journal, canChoose: true)
-        #expect(!ImportDiscoveryLogic.confirmationBodyText(unsizedZip).contains("  "))
-        #expect(ImportDiscoveryLogic.confirmationPrimaryButton(unsizedZip) == MacStrings.macos_desktopimportpage_discovery_confirmbtnfile())
+        let sizedZip = ImportDiscoveryRow(id: "jzs", name: "AppleJournalEntries.zip", size: 310_000_000, kind: .journal, canChoose: true)
+        let mixedJournalZip = ImportDiscoveryRow(id: "jzm", name: "AppleJournalEntries.zip", size: 310_000_000, kind: .journal, mixed: true, canChoose: true)
+        for zipRow in [unsizedZip, sizedZip, mixedJournalZip] {
+            let body = ImportDiscoveryLogic.confirmationBodyText(zipRow)
+            #expect(!body.contains("  "))
+            #expect(!body.localizedCaseInsensitiveContains("otherwise"))
+            #expect(!body.localizedCaseInsensitiveContains("entire"))
+            #expect(body.contains("nothing goes to your journal"))
+            #expect(ImportDiscoveryLogic.confirmationPrimaryButton(zipRow) == MacStrings.macos_desktopimportpage_discovery_confirmbtnpackage())
+        }
 
         let macDir = ImportDiscoveryRow(id: "jd", name: "AppleJournalEntries", size: nil, kind: .journalFolder, canChoose: true)
         #expect(ImportDiscoveryLogic.confirmationPrimaryButton(macDir) == MacStrings.macos_desktopimportpage_discovery_confirmbtnpackage())
+
+        let failedMsg = ImportDiscoveryLogic.issueMessage(.failed, folder: "Downloads")
+        #expect(failedMsg == MacStrings.macos_desktopimportpage_discovery_issuefailed())
+        #expect(failedMsg.contains("nothing went to your journal"))
 
         // Mark destination match check (spaced and compact middot both match)
         let sample = JournalMark.uiTestSample
@@ -241,7 +253,7 @@ struct ImportDiscoveryViewTests {
         #expect(model.switchConfirmCheckId == nil)
         #expect(dispatched.isEmpty)
 
-        // Throwing stop surfaces transportError and NEVER sets stoppedFolder or announces stopped.
+        // Throwing stop surfaces transportError, passes repeatCheck.id, and NEVER sets stoppedFolder.
         struct StubErr: Error {}
         await model.runAction(
             "stop",
@@ -253,14 +265,52 @@ struct ImportDiscoveryViewTests {
             },
             announce: { announced.append($0) }
         )
+        #expect(dispatched.last?.0 == "stop" && dispatched.last?.1 == "rep-1")
         #expect(model.transportError == MacStrings.macos_desktopimportpage_discovery_actionerror())
         #expect(model.stoppedFolder == nil)
         #expect(!announced.contains(MacStrings.macos_desktopimportpage_discovery_stopped("Downloads")))
 
-        // Non-throwing failed stop (repeatCheck stays active with issue=.failed) must NOT report stopped.
+        // Locked/empty stop reply or explicit stopped=false must NOT report stopped.
         announced.removeAll()
         await model.runAction(
             "stop",
+            id: "rep-1",
+            sourceFolder: "Downloads",
+            currentState: { currentState },
+            onAction: { _, _ in
+                currentState = ImportDiscoveryState()
+            },
+            announce: { announced.append($0) }
+        )
+        #expect(model.stoppedFolder == nil)
+        #expect(!announced.contains(MacStrings.macos_desktopimportpage_discovery_stopped("Downloads")))
+
+        currentState = ImportDiscoveryState(
+            repeatCheck: ImportDiscoveryCheck(id: "rep-1", location: "/Users/alex/Downloads", phase: .complete),
+            defaultLocation: "/Users/alex/Downloads"
+        )
+        await model.runAction(
+            "stop",
+            id: "rep-1",
+            sourceFolder: "Downloads",
+            currentState: { currentState },
+            onAction: { _, _ in
+                currentState = ImportDiscoveryState(defaultLocation: "/Users/alex/Downloads", stopped: false)
+            },
+            announce: { announced.append($0) }
+        )
+        #expect(model.stoppedFolder == nil)
+        #expect(!announced.contains(MacStrings.macos_desktopimportpage_discovery_stopped("Downloads")))
+
+        // Non-throwing failed stop (repeatCheck stays active with issue=.failed) must NOT report stopped.
+        currentState = ImportDiscoveryState(
+            repeatCheck: ImportDiscoveryCheck(id: "rep-1", location: "/Users/alex/Downloads", phase: .complete),
+            defaultLocation: "/Users/alex/Downloads"
+        )
+        announced.removeAll()
+        await model.runAction(
+            "stop",
+            id: "rep-1",
             sourceFolder: "Downloads",
             currentState: { currentState },
             onAction: { _, _ in
@@ -275,14 +325,21 @@ struct ImportDiscoveryViewTests {
         #expect(model.stoppedFolder == nil)
         #expect(!announced.contains(MacStrings.macos_desktopimportpage_discovery_stopped("Downloads")))
 
-        // Clean stop (repeatCheck cleared, issue nil) sets stoppedFolder and announces once.
+        // Explicit stopped=true wire decode works even when defaultLocation is absent.
+        let decodedStopped = try? ImportDiscoveryState.decodeWireJSON(Data(#"{"unseen":0,"stopped":true}"#.utf8))
+        #expect(decodedStopped?.stopped == true)
+        #expect(ImportDiscoveryLogic.confirmStopCompleted(state: decodedStopped))
+        #expect(!ImportDiscoveryLogic.confirmStopCompleted(state: ImportDiscoveryState()))
+
+        // Clean stop (repeatCheck cleared, issue nil, unlocked) sets stoppedFolder and announces once.
         announced.removeAll()
         await model.runAction(
             "stop",
+            id: "rep-1",
             sourceFolder: "Downloads",
             currentState: { currentState },
             onAction: { _, _ in
-                currentState = ImportDiscoveryState(defaultLocation: "/Users/alex/Downloads")
+                currentState = ImportDiscoveryState(defaultLocation: "/Users/alex/Downloads", stopped: true)
             },
             announce: { announced.append($0) }
         )
@@ -507,6 +564,12 @@ struct ImportDiscoveryViewTests {
                         ),
                     ]
                 ),
+                confirmation: ImportDiscoveryConfirmation(
+                    id: "conf-aj-zip",
+                    rowId: "aj-zip",
+                    destination: "\(JournalMark.uiTestSample.words[0]) \u{00B7} \(JournalMark.uiTestSample.words[1])",
+                    scope: .journalPackage
+                ),
                 defaultLocation: "~/Downloads"
             )
         case .discoveryRecoveryPaused:
@@ -519,6 +582,7 @@ struct ImportDiscoveryViewTests {
                     canRepeat: false,
                     rows: []
                 ),
+                issue: .failed,
                 defaultLocation: "~/Downloads"
             )
         }
@@ -545,10 +609,10 @@ struct ImportDiscoveryViewTests {
         let fixture = discoveryFixture(scene)
         let height: CGFloat = {
             switch scene {
-            case .discoveryEdgesSplitOversizePartial: return 1380
+            case .discoveryEdgesSplitOversizePartial: return 1580
             case .discoveryFindingsConfirm: return 1140
             case .discoveryRepeatAndOtherB: return 1020
-            case .discoveryIdle, .discoveryRecoveryPaused: return 860
+            case .discoveryIdle, .discoveryRecoveryPaused: return 920
             }
         }()
         for dark in [false, true] {
