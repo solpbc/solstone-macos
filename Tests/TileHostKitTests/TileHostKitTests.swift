@@ -78,6 +78,7 @@ final class TileHostKitTests: XCTestCase {
             ("/foo\\bar", .invalidResourcePath("/foo\\bar")),
             ("/%2e%2e/x", .invalidResourcePath("/%2e%2e/x")),
             ("/.well-known/web-tiles/data.js", .reservedPathCollision("/.well-known/web-tiles/data.js")),
+            ("/.well-known/web-tiles/solstone.js", .reservedPathCollision("/.well-known/web-tiles/solstone.js")),
             ("/.well-known/web-tiles/pin-store.js", .reservedPathCollision("/.well-known/web-tiles/pin-store.js")),
             ("/.well-known/web-tiles/other", .reservedPathCollision("/.well-known/web-tiles/other")),
         ]
@@ -194,6 +195,65 @@ final class TileHostKitTests: XCTestCase {
         }
         let plain = SolstoneTileHost.synthesizedHeaders(mime: "text/plain", extraCSP: nil)
         XCTAssertEqual(plain["Content-Security-Policy"], expectedCSP)
+    }
+
+    func testSolstoneMarkerDispatchAndClosedRejection() throws {
+        let htmlCID = TilePackage.cidV1(html, codec: 0x55)
+        let pkg = try TilePackage(
+            entries: [TileResource(path: "/", cid: htmlCID, mime: "text/html")],
+            manifestCID: TilePackage.cidV1(Data("marker".utf8), codec: 0x71),
+            read: { _ in self.html }
+        )
+        let oid = "11111111-2222-4333-8444-555555555555"
+        let expectedBody = "export const proto = 'solstone.journal.tile'\nexport const v = 1\n"
+        XCTAssertEqual(SolstoneTileHost.solstoneModulePath, "/.well-known/web-tiles/solstone.js")
+        XCTAssertEqual(SolstoneTileHost.solstoneModuleSource, expectedBody)
+
+        func resolve(
+            _ urlString: String,
+            closed: Bool = false,
+            isAuthorized: Bool = true,
+            method: String? = "GET",
+            pinStoreModule: (() -> String)? = nil
+        ) -> SolstoneTileHost.SchemeDecision {
+            SolstoneTileHost.resolveSchemeRequest(
+                closed: closed,
+                isAuthorized: isAuthorized,
+                method: method,
+                url: URL(string: urlString),
+                openingID: oid,
+                package: pkg,
+                dataModule: { "export function listen() {}" },
+                pinStoreModule: pinStoreModule
+            )
+        }
+
+        let markerURL = "tile://\(oid)/.well-known/web-tiles/solstone.js"
+        let expectedAsset = TilePackage.Asset(
+            data: Data(expectedBody.utf8),
+            mime: "text/javascript; charset=utf-8",
+            extraCSP: nil
+        )
+        XCTAssertEqual(resolve(markerURL), .asset(expectedAsset))
+        XCTAssertEqual(resolve(markerURL + "#frag"), .asset(expectedAsset))
+        XCTAssertEqual(
+            resolve("tile://\(oid)/.well-known/web-tiles/data.js"),
+            .asset(.init(data: Data("export function listen() {}".utf8), mime: "text/javascript; charset=utf-8", extraCSP: nil))
+        )
+        XCTAssertEqual(resolve("tile://\(oid)/.well-known/web-tiles/pin-store.js", pinStoreModule: nil), .notFound)
+        XCTAssertEqual(
+            resolve("tile://\(oid)/.well-known/web-tiles/pin-store.js", pinStoreModule: { "export const get = () => {};" }),
+            .asset(.init(data: Data("export const get = () => {};".utf8), mime: "text/javascript; charset=utf-8", extraCSP: nil))
+        )
+        XCTAssertEqual(resolve("tile://\(oid)/"), .asset(.init(data: html, mime: "text/html", extraCSP: nil)))
+        XCTAssertEqual(resolve("tile://\(oid)/.well-known/web-tiles/unknown.js"), .notFound)
+
+        // Closed, deauthorized, non-GET, wrong origin, or query-string requests never degrade to 404.
+        XCTAssertEqual(resolve(markerURL, closed: true), .unavailable)
+        XCTAssertEqual(resolve(markerURL, isAuthorized: false), .unavailable)
+        XCTAssertEqual(resolve(markerURL, method: "POST"), .unavailable)
+        XCTAssertEqual(resolve(markerURL + "?x=1"), .unavailable)
+        XCTAssertEqual(resolve("tile://other-origin/.well-known/web-tiles/solstone.js"), .unavailable)
     }
 
     func testContentRuleListJSONIsExactOriginAndCompiles() async throws {

@@ -117,7 +117,7 @@ public nonisolated struct TileScope: Hashable, Sendable {
 
 /// Immutable, integrity-verified Web Tile package ready for local serving.
 public nonisolated struct TilePackage: Sendable {
-    public nonisolated struct Asset: Sendable {
+    public nonisolated struct Asset: Sendable, Equatable {
         public let data: Data
         public let mime: String
         public let extraCSP: String?
@@ -245,6 +245,10 @@ public final class SolstoneTileHost: NSObject,
     public static let maxInFlightReads = 16
     public static let maxPrefKeyBytes = 128
     public static let maxPrefValueBytes = 8 * 1024
+
+    public static let solstoneModulePath = "/.well-known/web-tiles/solstone.js"
+    public static let solstoneModuleSource =
+        "export const proto = 'solstone.journal.tile'\nexport const v = 1\n"
 
     /// Host-enforced CSP. Allows verified packaged subresources and local data:/blob:
     /// images/media (for journal media handles delivered over tp-data), same-origin
@@ -781,45 +785,85 @@ public final class SolstoneTileHost: NSObject,
 
     // MARK: - WKURLSchemeHandler
 
-    public func webView(_ webView: WKWebView, start urlSchemeTask: WKURLSchemeTask) {
+    internal enum SchemeDecision: Equatable {
+        case unavailable
+        case notFound
+        case asset(TilePackage.Asset)
+    }
+
+    internal static func resolveSchemeRequest(
+        closed: Bool,
+        isAuthorized: Bool,
+        method: String?,
+        url: URL?,
+        openingID: String,
+        package: TilePackage?,
+        dataModule: () -> String,
+        pinStoreModule: (() -> String)?
+    ) -> SchemeDecision {
         guard !closed,
-              webView === self.webView,
               let package,
-              isAuthorized(scope),
-              urlSchemeTask.request.httpMethod == "GET",
-              let url = urlSchemeTask.request.url,
+              isAuthorized,
+              method == "GET",
+              let url,
               let comps = URLComponents(url: url, resolvingAgainstBaseURL: false),
               comps.query == nil,
               comps.scheme == "tile",
               comps.host == openingID
         else {
-            urlSchemeTask.didFailWithError(URLError(.resourceUnavailable))
-            return
+            return .unavailable
         }
         let path = comps.percentEncodedPath
         let expectedPrefix = "tile://\(openingID)"
         var noFrag = comps
         noFrag.fragment = nil
         guard noFrag.string == expectedPrefix + path else {
+            return .unavailable
+        }
+
+        switch path {
+        case "/.well-known/web-tiles/data.js":
+            return .asset(.init(data: Data(dataModule().utf8), mime: "text/javascript; charset=utf-8", extraCSP: nil))
+        case Self.solstoneModulePath:
+            return .asset(.init(data: Data(Self.solstoneModuleSource.utf8), mime: "text/javascript; charset=utf-8", extraCSP: nil))
+        case "/.well-known/web-tiles/pin-store.js":
+            if let pinStoreModule {
+                return .asset(.init(data: Data(pinStoreModule().utf8), mime: "text/javascript; charset=utf-8", extraCSP: nil))
+            }
+            return .notFound
+        default:
+            if let asset = package.assets[path] {
+                return .asset(asset)
+            }
+            return .notFound
+        }
+    }
+
+    public func webView(_ webView: WKWebView, start urlSchemeTask: WKURLSchemeTask) {
+        guard webView === self.webView,
+              let url = urlSchemeTask.request.url
+        else {
             urlSchemeTask.didFailWithError(URLError(.resourceUnavailable))
             return
         }
 
-        let asset: TilePackage.Asset?
-        switch path {
-        case "/.well-known/web-tiles/data.js":
-            asset = .init(data: Data(dataModuleSource().utf8), mime: "text/javascript; charset=utf-8", extraCSP: nil)
-        case "/.well-known/web-tiles/pin-store.js":
-            if store != nil {
-                asset = .init(data: Data(pinStoreModuleSource().utf8), mime: "text/javascript; charset=utf-8", extraCSP: nil)
-            } else {
-                asset = nil
-            }
-        default:
-            asset = package.assets[path]
-        }
+        let decision = Self.resolveSchemeRequest(
+            closed: closed,
+            isAuthorized: isAuthorized(scope),
+            method: urlSchemeTask.request.httpMethod,
+            url: url,
+            openingID: openingID,
+            package: package,
+            dataModule: { self.dataModuleSource() },
+            pinStoreModule: store != nil ? { self.pinStoreModuleSource() } : nil
+        )
 
-        guard let asset else {
+        let asset: TilePackage.Asset
+        switch decision {
+        case .unavailable:
+            urlSchemeTask.didFailWithError(URLError(.resourceUnavailable))
+            return
+        case .notFound:
             let notFound = HTTPURLResponse(
                 url: url,
                 statusCode: 404,
@@ -830,6 +874,8 @@ public final class SolstoneTileHost: NSObject,
             urlSchemeTask.didReceive(Data())
             urlSchemeTask.didFinish()
             return
+        case .asset(let resolved):
+            asset = resolved
         }
         let headers = Self.synthesizedHeaders(mime: asset.mime, extraCSP: asset.extraCSP)
         guard let response = HTTPURLResponse(
