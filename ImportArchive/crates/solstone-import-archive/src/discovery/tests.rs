@@ -189,7 +189,7 @@ fn uncertain_sibling_or_unreadable_part_prevents_ordinary_transfer() {
     }
     let mut enabled = catalog();
     enabled["takeout_photos"] = json!({"version":2,"mode":"in_place","review":"dashboard"});
-    d.update("pair", "a b", Some(&enabled), false);
+    d.update_local("pair", "a b", Some(&enabled), false, true);
     add(
         &sibling,
         &sample_zip("Takeout/Google Photos/Album/file.jpg", b"b"),
@@ -205,22 +205,99 @@ fn uncertain_sibling_or_unreadable_part_prevents_ordinary_transfer() {
     ] {
         let mut old = catalog();
         old["takeout_photos"] = invalid;
-        d.update("pair", "a b", Some(&old), false);
+        d.update_local("pair", "a b", Some(&old), false, true);
         act(&d, "check_downloads", "");
         assert_eq!(d.state()["one_time"]["rows"], json!([]));
         assert!(d.state()["capability_issue"].is_null());
     }
-    d.update("pair", "a b", Some(&enabled), false);
+    d.update_local("pair", "a b", Some(&enabled), false, true);
     act(&d, "check_downloads", "");
     let state = d.state();
     let rows = state["one_time"]["rows"].as_array().unwrap();
     assert_eq!(rows.len(), 1);
     assert_eq!(rows[0]["kind"], "takeout_photos");
     assert!(d.action("pair", "choose", id(&rows[0])).is_err());
+    let prepare = |row: &Value| {
+        use crate::photos::{Controller, OwnedGrant, Peer, transport::Error};
+        struct Offline;
+        impl Peer for Offline {
+            fn current(&self) -> bool {
+                true
+            }
+            fn capability(&self) -> std::result::Result<Value, Error> {
+                panic!("no scan before explicit start")
+            }
+            fn post(&self, _: &Value) -> std::result::Result<Value, Error> {
+                panic!("no transfer before explicit start")
+            }
+            fn changed(&self) {}
+        }
+        let Effect::Photos(files) = act(&d, "prepare_photos", id(row)) else {
+            panic!()
+        };
+        let controller = Controller::new(dir.path(), Arc::new(Offline));
+        controller
+            .prepare(
+                files
+                    .into_iter()
+                    .map(|c| OwnedGrant {
+                        relative_name: c.path.file_name().unwrap().to_str().unwrap().into(),
+                        file: c.file,
+                        length: c.length,
+                    })
+                    .collect(),
+                "discovery",
+            )
+            .unwrap();
+        controller.state()
+    };
+    let prep = prepare(&rows[0]);
+    assert_eq!(prep["kind"], "preparing");
+    assert_eq!(prep["items"].as_array().unwrap().len(), 2);
+    assert_eq!(prep["can_start_scan"], true);
+    let first = sibling.with_file_name("takeout-date-001.zip");
+    add(&first, &sample_zip("Keep/replaced.json", b"new"));
+    assert!(d.action("pair", "prepare_photos", id(&rows[0])).is_err());
+    fs::remove_file(first).unwrap();
+    act(&d, "check_downloads", "");
+    let state = d.state();
+    let prep = prepare(&state["one_time"]["rows"][0]);
+    assert_eq!(prep["can_start_scan"], false);
+    assert_eq!(prep["blocking_issue"]["missing_numbers"], json!([1]));
+    d.update_local("pair", "a b", Some(&enabled), false, false);
+    act(&d, "check_downloads", "");
+    assert_eq!(d.state()["one_time"]["rows"], json!([]));
+}
+
+#[test]
+fn small_mixed_export_requires_both_storage_and_current_dashboard_capability() {
+    let dir = temp();
+    let d = service(&dir).with_photos_slot();
+    let root = d.downloads.as_ref().unwrap();
+    add(&root.join("a.zip"), &crate::tests::mixed_photos_zip());
+    add(&root.join("b.zip"), &sample_zip("Keep/note.json", b"x"));
+    let mut enabled = catalog();
+    enabled["takeout_photos"] = json!({"version":2,"mode":"in_place","review":"dashboard"});
+    d.update_local("pair", "a b", Some(&enabled), false, true);
+    act(&d, "check_downloads", "");
+    let state = d.state();
+    let row = &state["one_time"]["rows"][0];
+    assert_eq!(row["kind"], "takeout_photos");
+    assert_eq!(row["mixed"], true);
+    assert!(d.action("pair", "choose", id(row)).is_err());
     assert!(matches!(
-        act(&d, "prepare_photos", id(&rows[0])),
+        act(&d, "prepare_photos", id(row)),
         Effect::Photos(_)
     ));
+    d.update_local("pair", "a b", Some(&catalog()), false, true);
+    assert!(d.action("pair", "prepare_photos", id(row)).is_err());
+    act(&d, "check_downloads", "");
+    let state = d.state();
+    let rows = state["one_time"]["rows"].as_array().unwrap();
+    assert_eq!(rows.len(), 1);
+    assert_eq!(rows[0]["kind"], "keep");
+    act(&d, "choose", id(&rows[0]));
+    assert!(d.state()["confirmation"].is_object());
 }
 
 #[test]

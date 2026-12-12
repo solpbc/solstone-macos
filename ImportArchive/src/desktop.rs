@@ -112,6 +112,7 @@ fn handle(v: &Value, exchange: Exchange) -> Option<Value> {
                 PathBuf::from(v["home"].as_str().unwrap()),
                 v["downloads"].as_str().map(PathBuf::from),
             )
+            .with_photos_slot()
         });
     }
     let engine = ENGINE.get()?;
@@ -135,8 +136,6 @@ fn handle(v: &Value, exchange: Exchange) -> Option<Value> {
             return Some(json!({}));
         }
         "update" => {
-            result["dashboard"] =
-                json!(discovery::dashboard_photos(&v["catalog"]["takeout_photos"]));
             let mut active = ACTIVE.lock().ok()?;
             let replaced = active.0 != binding;
             let stale = if replaced || active.1 != generation {
@@ -145,11 +144,41 @@ fn handle(v: &Value, exchange: Exchange) -> Option<Value> {
             } else {
                 None
             };
-            engine.update(
+            let mut available = false;
+            if binding.len() == 64
+                && binding.bytes().all(|b| b.is_ascii_hexdigit())
+                && discovery::dashboard_photos(&v["catalog"]["takeout_photos"])
+                && let Some(base) = v["private"].as_str().map(Path::new)
+                && fs::symlink_metadata(base).is_ok_and(|m| m.is_dir())
+            {
+                let dir = base.join(binding);
+                if fs::create_dir_all(&dir).is_ok()
+                    && fs::symlink_metadata(&dir).is_ok_and(|m| m.is_dir())
+                {
+                    let mut photos = PHOTOS.lock().ok()?;
+                    let c = photos.get_or_insert_with(|| {
+                        Arc::new(Controller::new(
+                            &dir,
+                            Arc::new(Client {
+                                binding: binding.into(),
+                                exchange,
+                                generation,
+                            }),
+                        ))
+                    });
+                    available = c.storage_ready();
+                    if !available && let Some(c) = photos.take() {
+                        std::thread::spawn(move || drop(c));
+                    }
+                }
+            }
+            result["dashboard"] = json!(available);
+            engine.update_local(
                 binding,
                 v["mark"].as_str().unwrap_or(""),
                 v.get("catalog"),
                 v["locked"] == true,
+                available,
             );
             engine.authority(binding, (generation, 0));
             drop(active);
@@ -166,34 +195,6 @@ fn handle(v: &Value, exchange: Exchange) -> Option<Value> {
                 choice.take();
             }
             drop(choice);
-            if !binding.is_empty()
-                && binding.len() == 64
-                && binding.bytes().all(|b| b.is_ascii_hexdigit())
-                && discovery::dashboard_photos(&v["catalog"]["takeout_photos"])
-            {
-                let dir = Path::new(v["private"].as_str()?).join(binding);
-                if !fs::symlink_metadata(dir.parent()?).is_ok_and(|m| m.is_dir())
-                    || fs::create_dir_all(&dir).is_err()
-                    || !fs::symlink_metadata(&dir).is_ok_and(|m| m.is_dir())
-                {
-                    result["dashboard"] = json!(false);
-                    result["state"] = engine.state_for(binding);
-                    return Some(result);
-                }
-                let active = ACTIVE.lock().ok()?;
-                if active.0 == binding && active.1 == generation {
-                    PHOTOS.lock().ok()?.get_or_insert_with(|| {
-                        Arc::new(Controller::new(
-                            &dir,
-                            Arc::new(Client {
-                                binding: binding.into(),
-                                exchange,
-                                generation,
-                            }),
-                        ))
-                    });
-                }
-            }
         }
         "due" => return Some(json!({"due":engine.due()})),
         "bookmark" => return Some(json!({"bookmark":engine.bookmark(binding)})),

@@ -539,3 +539,14 @@ fn apple_resources_and_unmatched_blogger_are_not_takeout_evidence() {
         assert_eq!(info.keep, !journal);
     }
 }
+
+pub(crate) fn mixed_photos_zip() -> Vec<u8> {
+    build(
+        &[K, "Takeout/Google Photos/Album/still.jpg"],
+        b"x",
+        false,
+        false,
+        0,
+    )
+    .bytes
+}

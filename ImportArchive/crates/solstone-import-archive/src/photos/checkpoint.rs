@@ -188,6 +188,9 @@ impl Checkpoint {
             .filter(|dir| dir.current(&self.0).unwrap_or(false))
             .ok_or(Error::Unavailable)
     }
+    pub(super) fn available(&self) -> bool {
+        self.directory().is_ok()
+    }
     pub fn load(&self) -> Result<Value, Error> {
         let dir = self.directory()?;
         let reader = match dir.reader() {

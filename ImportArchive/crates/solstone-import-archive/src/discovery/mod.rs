@@ -266,6 +266,19 @@ impl Discovery {
     }
     /// An empty binding invalidates all prior state. A missing catalog means offline.
     pub fn update(&self, binding: &str, mark: &str, catalog: Option<&Value>, locked: bool) {
+        self.update_local(binding, mark, catalog, locked, false);
+    }
+
+    /// The installed view and usable private workspace are independent of the
+    /// paired journal's capabilities. Neither alone makes a Photos row usable.
+    pub fn update_local(
+        &self,
+        binding: &str,
+        mark: &str,
+        catalog: Option<&Value>,
+        locked: bool,
+        photos_ready: bool,
+    ) {
         let mut s = self.guard();
         if s.binding != binding || binding.is_empty() {
             s.cancel();
@@ -290,7 +303,7 @@ impl Discovery {
         s.mark = mark.to_owned();
         if let Some(v) = catalog {
             let mut formats = Formats::from_catalog(v);
-            if !self.photos_slot {
+            if !self.photos_slot || !photos_ready {
                 formats.0.remove("takeout_photos");
             }
             if formats != s.formats {

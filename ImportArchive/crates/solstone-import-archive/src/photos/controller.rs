@@ -187,6 +187,9 @@ impl Controller {
             current: Mutex::new(Current::default()),
         }
     }
+    pub fn storage_ready(&self) -> bool {
+        self.shared.store.available()
+    }
     pub fn state(&self) -> Value {
         self.shared.view.lock().unwrap().phase.clone()
     }

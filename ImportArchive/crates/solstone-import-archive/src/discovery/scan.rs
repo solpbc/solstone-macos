@@ -35,6 +35,10 @@ pub(super) struct Item {
     stamp: String,
     #[serde(skip)]
     series: Option<String>,
+    // Keep the checked local part set even if a sibling cannot appear as an
+    // ordinary upload row. Never serialize sibling paths or file identities.
+    #[serde(skip)]
+    photo_parts: Arc<[(String, String)]>,
 }
 
 #[derive(Clone)]
@@ -377,6 +381,7 @@ impl Check {
             can_choose: !oversize,
             part,
             series,
+            photo_parts: Arc::default(),
             gap: false,
             group_id: None,
             key,
@@ -449,6 +454,32 @@ impl Check {
         if !self.reasons.is_empty() || !blocked.is_empty() {
             next.clone_from(&self.memory.known)
         }
+        let mut photos = BTreeMap::new();
+        for item in &self.items {
+            if item.kind == "takeout_photos"
+                && let Some(series) = &item.series
+            {
+                photos.entry(series.clone()).or_insert_with(|| {
+                    let parts: Arc<[(String, String)]> = self
+                        .items
+                        .iter()
+                        .filter(|r| {
+                            r.series.as_ref() == Some(series)
+                                && matches!(
+                                    r.kind.as_str(),
+                                    "takeout_photos"
+                                        | "keep"
+                                        | "blogger"
+                                        | "keep_blogger"
+                                        | "gemini"
+                                )
+                        })
+                        .map(|r| (r.name.clone(), r.stamp.clone()))
+                        .collect();
+                    parts
+                });
+            }
+        }
         self.items.retain_mut(|item| {
             if next.len() >= MAX_MEMORY && !next.contains_key(&item.key) {
                 self.reasons.insert("limit");
@@ -460,6 +491,9 @@ impl Check {
                     self.reasons.insert("unsupported");
                     self.skipped += 1;
                     return false;
+                }
+                if let Some(members) = photos.get(series) {
+                    item.photo_parts = members.clone();
                 }
                 let (group, parts) = &groups[series];
                 item.group_id = Some(group.clone());
@@ -520,31 +554,36 @@ impl Check {
                     && r.kind == item.kind
                     && r.mixed == item.mixed
                     && r.gap == item.gap
+                    && r.photo_parts == item.photo_parts
             })
             .ok_or("changed")?;
-        self.items
+        let single = [(fresh.name.clone(), fresh.stamp.clone())];
+        let parts = if action == "prepare_photos" && !fresh.photo_parts.is_empty() {
+            fresh.photo_parts.as_ref()
+        } else {
+            &single
+        };
+        parts
             .iter()
-            .filter(|r| {
-                r.id == fresh.id
-                    || (action == "prepare_photos"
-                        && fresh.group_id.is_some()
-                        && fresh.group_id == r.group_id
-                        && r.kind == fresh.kind)
-            })
-            .map(|r| {
-                let file = candidate(&root, &r.name)?;
-                if stamp(&file)? != r.stamp {
+            .map(|(name, before)| {
+                let file = candidate(&root, name)?;
+                if stamp(&file)? != *before {
                     return Err("changed");
                 }
+                let (length, key) = if name == &fresh.name {
+                    (fresh.size.unwrap_or(0), fresh.key.clone())
+                } else {
+                    (file.metadata().map_err(|_| "changed")?.len(), key(&file)?)
+                };
                 Ok(Choice {
                     file,
-                    path: self.memory.location.join(&r.name),
-                    length: r.size.unwrap_or(0),
-                    kind: r.kind.clone(),
+                    path: self.memory.location.join(name),
+                    length,
+                    kind: fresh.kind.clone(),
                     binding: self.memory.binding.clone(),
-                    key: r.key.clone(),
+                    key,
                     ticket: ticket.to_owned(),
-                    stamp: r.stamp.clone(),
+                    stamp: before.clone(),
                 })
             })
             .collect()
