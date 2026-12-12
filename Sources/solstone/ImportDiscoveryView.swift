@@ -239,6 +239,7 @@ struct ImportDiscoveryState: Codable, Equatable, Sendable {
     var defaultLocation: String?
     var defaultUnavailableReason: ImportDiscoveryDefaultUnavailableReason?
     var stopped: Bool?
+    var locked: Bool?
 
     enum CodingKeys: String, CodingKey {
         case oneTime = "one_time"
@@ -250,6 +251,7 @@ struct ImportDiscoveryState: Codable, Equatable, Sendable {
         case defaultLocation = "default_location"
         case defaultUnavailableReason = "default_unavailable_reason"
         case stopped
+        case locked
     }
 
     init(
@@ -261,7 +263,8 @@ struct ImportDiscoveryState: Codable, Equatable, Sendable {
         capabilityIssue: ImportDiscoveryCapabilityIssue? = nil,
         defaultLocation: String? = nil,
         defaultUnavailableReason: ImportDiscoveryDefaultUnavailableReason? = nil,
-        stopped: Bool? = nil
+        stopped: Bool? = nil,
+        locked: Bool? = nil
     ) {
         self.oneTime = oneTime
         self.repeatCheck = repeatCheck
@@ -272,6 +275,7 @@ struct ImportDiscoveryState: Codable, Equatable, Sendable {
         self.defaultLocation = defaultLocation
         self.defaultUnavailableReason = defaultUnavailableReason
         self.stopped = stopped
+        self.locked = locked
     }
 
     init(from decoder: Decoder) throws {
@@ -288,6 +292,7 @@ struct ImportDiscoveryState: Codable, Equatable, Sendable {
             forKey: .defaultUnavailableReason
         )
         stopped = try c.decodeIfPresent(Bool.self, forKey: .stopped)
+        locked = try c.decodeIfPresent(Bool.self, forKey: .locked)
     }
 
     static func decodeWireJSON(_ data: Data) throws -> ImportDiscoveryState {
@@ -383,6 +388,7 @@ enum ImportDiscoveryLogic {
 
     static func isStateLockedOrCleared(_ state: ImportDiscoveryState?) -> Bool {
         guard let state else { return true }
+        if state.locked == true { return true }
         return state.oneTime == nil
             && state.repeatCheck == nil
             && state.defaultLocation == nil
@@ -394,8 +400,7 @@ enum ImportDiscoveryLogic {
 
     static func confirmStopCompleted(state: ImportDiscoveryState?) -> Bool {
         guard let state else { return false }
-        if state.stopped == false { return false }
-        if isStateLockedOrCleared(state) { return false }
+        guard state.stopped == true, state.locked != true else { return false }
         return state.repeatCheck == nil && state.issue == nil
     }
 
@@ -838,6 +843,7 @@ final class ImportDiscoveryCardModel {
     var whatLooksAtExpanded = false
     var skippedExpandedIds: Set<String> = []
     var dismissedExpandedIds: Set<String> = []
+    private(set) var pairingGeneration: UInt64 = 0
 
     var busy: Bool { inFlightCount > 0 }
 
@@ -854,6 +860,7 @@ final class ImportDiscoveryCardModel {
     }
 
     func clearTransientOnLockOrUnpair() {
+        pairingGeneration &+= 1
         transportError = nil
         cancelledNotice = false
         stoppedFolder = nil
@@ -942,6 +949,7 @@ final class ImportDiscoveryCardModel {
             guard !busy else { return }
         }
 
+        let preGeneration = pairingGeneration
         let initialState = currentState()
         let effectiveId = action == "stop" ? (id ?? initialState?.repeatCheck?.id) : id
         let prevRepeatFolder = initialState?.repeatCheck.map {
@@ -983,6 +991,7 @@ final class ImportDiscoveryCardModel {
 
         do {
             try await onAction(action, effectiveId)
+            guard pairingGeneration == preGeneration else { return }
             let updated = currentState()
             if ImportDiscoveryLogic.isStateLockedOrCleared(updated) {
                 clearTransientOnLockOrUnpair()
@@ -1008,6 +1017,7 @@ final class ImportDiscoveryCardModel {
                 }
             }
         } catch {
+            guard pairingGeneration == preGeneration else { return }
             if action == "stop" {
                 pendingStopFolder = nil
             }
