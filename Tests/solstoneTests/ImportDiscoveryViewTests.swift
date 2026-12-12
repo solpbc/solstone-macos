@@ -325,13 +325,26 @@ struct ImportDiscoveryViewTests {
         #expect(model.stoppedFolder == nil)
         #expect(!announced.contains(MacStrings.macos_desktopimportpage_discovery_stopped("Downloads")))
 
-        // Explicit stopped=true wire decode works even when defaultLocation is absent.
+        // Explicit stopped=true and locked=true wire decode distinguish locked-offline from unlocked-offline stop.
         let decodedStopped = try? ImportDiscoveryState.decodeWireJSON(Data(#"{"unseen":0,"stopped":true}"#.utf8))
         #expect(decodedStopped?.stopped == true)
         #expect(ImportDiscoveryLogic.confirmStopCompleted(state: decodedStopped))
+        let unlockedOfflineStopped = try? ImportDiscoveryState.decodeWireJSON(
+            Data(#"{"unseen":0,"capability_issue":"offline","stopped":true}"#.utf8)
+        )
+        #expect(!ImportDiscoveryLogic.isStateLockedOrCleared(unlockedOfflineStopped))
+        #expect(ImportDiscoveryLogic.confirmStopCompleted(state: unlockedOfflineStopped))
+        let lockedOffline = try? ImportDiscoveryState.decodeWireJSON(
+            Data(#"{"unseen":0,"capability_issue":"offline","locked":true}"#.utf8)
+        )
+        #expect(lockedOffline?.locked == true)
+        #expect(ImportDiscoveryLogic.isStateLockedOrCleared(lockedOffline))
+        #expect(!ImportDiscoveryLogic.confirmStopCompleted(state: lockedOffline))
+        // State read without stopped=true never confirms stop on its own.
+        #expect(!ImportDiscoveryLogic.confirmStopCompleted(state: ImportDiscoveryState(defaultLocation: "/Users/alex/Downloads")))
         #expect(!ImportDiscoveryLogic.confirmStopCompleted(state: ImportDiscoveryState()))
 
-        // Clean stop (repeatCheck cleared, issue nil, unlocked) sets stoppedFolder and announces once.
+        // Clean stop (explicit stopped=true, unlocked, repeatCheck cleared, issue nil) sets stoppedFolder and announces once.
         announced.removeAll()
         await model.runAction(
             "stop",
@@ -345,6 +358,26 @@ struct ImportDiscoveryViewTests {
         )
         #expect(model.stoppedFolder == "Downloads")
         #expect(announced == [MacStrings.macos_desktopimportpage_discovery_stopped("Downloads")])
+
+        // Late stop completion after lock/unpair generation bump must NOT set stoppedFolder.
+        announced.removeAll()
+        currentState = ImportDiscoveryState(
+            repeatCheck: ImportDiscoveryCheck(id: "rep-2", location: "/Users/alex/Downloads", phase: .complete),
+            defaultLocation: "/Users/alex/Downloads"
+        )
+        await model.runAction(
+            "stop",
+            id: "rep-2",
+            sourceFolder: "Downloads",
+            currentState: { currentState },
+            onAction: { _, _ in
+                model.clearTransientOnLockOrUnpair()
+                currentState = ImportDiscoveryState(defaultLocation: "/Users/alex/Downloads", stopped: true)
+            },
+            announce: { announced.append($0) }
+        )
+        #expect(model.stoppedFolder == nil)
+        #expect(announced.isEmpty)
 
         // OS lock / cleared state immediately wipes stoppedFolder & cancelledNotice so no folder name leaks.
         let prev = currentState
