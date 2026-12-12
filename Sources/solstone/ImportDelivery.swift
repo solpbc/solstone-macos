@@ -2,6 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 import Foundation
+import ImportArchiveBridge
 import os
 import SolstoneCore
 
@@ -16,7 +17,7 @@ protocol ImportTransport: Sendable {
     func probeResumableCapabilities(serverURL: String) async -> ImportCapabilityProbeOutcome
     func createUpload(_ request: ImportUploadCreateRequest, serverURL: String) async -> ImportUploadCreateOutcome
     func putUploadChunk(uploadID: String, offset: Int64, data: Data, chunkSHA256: String, serverURL: String) async -> ImportUploadChunkOutcome
-    func uploadStatus(uploadID: String, serverURL: String) async -> ImportUploadStatusOutcome
+    func uploadStatus(uploadID: String, itemID: String, serverURL: String) async -> ImportUploadStatusOutcome
     func commitUpload(uploadID: String, sha256: String, serverURL: String) async -> ImportUploadCommitOutcome
     func abortUpload(uploadID: String, serverURL: String) async -> ImportUploadAbortOutcome
 }
@@ -25,7 +26,7 @@ extension ImportTransport {
     func probeResumableCapabilities(serverURL: String) async -> ImportCapabilityProbeOutcome { .unsupported }
     func createUpload(_ request: ImportUploadCreateRequest, serverURL: String) async -> ImportUploadCreateOutcome { .unsupported }
     func putUploadChunk(uploadID: String, offset: Int64, data: Data, chunkSHA256: String, serverURL: String) async -> ImportUploadChunkOutcome { .retry(cause: "unsupported") }
-    func uploadStatus(uploadID: String, serverURL: String) async -> ImportUploadStatusOutcome { .retry(cause: "unsupported") }
+    func uploadStatus(uploadID: String, itemID: String, serverURL: String) async -> ImportUploadStatusOutcome { .retry(cause: "unsupported") }
     func commitUpload(uploadID: String, sha256: String, serverURL: String) async -> ImportUploadCommitOutcome { .retry(cause: "unsupported") }
     func abortUpload(uploadID: String, serverURL: String) async -> ImportUploadAbortOutcome { .notFound }
 }
@@ -471,22 +472,21 @@ private func deliverResumable(
             return .finished(.pairingLeft)
         }
         let statusURL = await resolveServerURL()
-        let statusOutcome = await transport.uploadStatus(uploadID: existingID, serverURL: statusURL)
+        let statusOutcome = await transport.uploadStatus(uploadID: existingID, itemID: id, serverURL: statusURL)
         switch statusOutcome {
         case .open(let syncedID, let nextOffset, let totalBytes, let syncedChunkBytes, _, _):
-            guard totalBytes == descriptor.size, nextOffset >= 0, nextOffset <= descriptor.size else {
-                return surfaceUploadNotFound()
+            let resumed = sol_import_resume(syncedChunkBytes, descriptor.uploadChunkBytes ?? syncedChunkBytes,
+                                            descriptor.uploadOffset ?? -1, descriptor.interruptedChunkBytes ?? -1,
+                                            nextOffset, totalBytes)
+            guard syncedID == existingID, totalBytes == descriptor.size, resumed > 0 else {
+                return .finished(.resumableRetry(stage: "upload-status", cause: "inconsistent-answer"))
             }
             guard await stillCurrent() else {
                 store.markUploadPaused(id, instance: instance, now: now(), applyBackoff: false)
                 return .finished(.pairingLeft)
             }
             growth.advertised = syncedChunkBytes
-            chunkBytes = min(descriptor.uploadChunkBytes ?? syncedChunkBytes, syncedChunkBytes)
-            if nextOffset == descriptor.uploadOffset, let attempted = descriptor.interruptedChunkBytes {
-                let smaller = max(64 * 1024, min(512 * 1024, attempted / 2))
-                chunkBytes = min(chunkBytes, smaller)
-            }
+            chunkBytes = resumed
             let recorded = store.recordUploadOpen(id, uploadID: syncedID, nextOffset: nextOffset, chunkBytes: chunkBytes, instance: instance)
             guard recorded == .done else {
                 return recorded == .gone ? .finished(.done) : .finished(.resumableRetry(stage: "upload-status", cause: "custody-write"))
@@ -583,7 +583,10 @@ private func deliverResumable(
                     return .finished(.pairingLeft)
                 }
 
-                let want = Int(min(chunkBytes, descriptor.size - offset))
+                let want = Int(sol_import_length(chunkBytes, offset, descriptor.size))
+                guard want > 0 else {
+                    return .finished(.resumableRetry(stage: "upload-chunk", cause: "invalid-window"))
+                }
                 let prepared: (data: Data, sha256: String)? = autoreleasepool {
                     guard let chunk = readExactChunk(from: handle, offset: offset, length: want) else {
                         return nil
@@ -606,21 +609,17 @@ private func deliverResumable(
                 )
                 let elapsed = started.duration(to: .now)
                 switch chunkOutcome {
-                case .accepted(let nextOffset, _, _, _):
-                    let clamped = min(descriptor.size, max(offset, nextOffset))
-                    if clamped == offset && offset < descriptor.size {
-                        staleOffsetRetries += 1
-                        if staleOffsetRetries >= 3 {
-                            return .finished(.resumableRetry(stage: "upload-chunk", cause: "no-offset-progress"))
-                        }
-                    } else {
-                        staleOffsetRetries = 0
+                case .accepted(let nextOffset, let total, let complete, _):
+                    let sent = Int64(prepared.data.count)
+                    guard sol_import_receipt(offset, descriptor.size, sent, nextOffset, total, complete) else {
+                        return .finished(.resumableRetry(stage: "upload-chunk", cause: "inconsistent-receipt"))
                     }
+                    staleOffsetRetries = 0
                     checksumRetriesAtOffset = 0
                     chunkBytes = growth.afterReceipt(
-                        current: chunkBytes, sent: Int64(prepared.data.count), confirmed: clamped - offset, elapsed: elapsed
+                        current: chunkBytes, sent: sent, confirmed: nextOffset - offset, elapsed: elapsed
                     )
-                    offset = clamped
+                    offset = nextOffset
                     if store.recordUploadProgress(id, nextOffset: offset, instance: instance, chunkBytes: chunkBytes) == .gone {
                         return .finished(.done)
                     }
@@ -645,10 +644,11 @@ private func deliverResumable(
                     } else {
                         // Bodyless 409 from an intermediate proxy: resync offset via GET /uploads/{id}.
                         let syncURL = await resolveServerURL()
-                        switch await transport.uploadStatus(uploadID: uploadID, serverURL: syncURL) {
-                        case .open(_, let syncedOffset, let totalBytes, let syncedChunkBytes, _, _):
-                            guard totalBytes == descriptor.size, syncedOffset >= 0, syncedOffset <= descriptor.size else {
-                                return surfaceUploadNotFound()
+                        switch await transport.uploadStatus(uploadID: uploadID, itemID: id, serverURL: syncURL) {
+                        case .open(let syncedID, let syncedOffset, let totalBytes, let syncedChunkBytes, _, _):
+                            let resumed = sol_import_resume(syncedChunkBytes, chunkBytes, offset, -1, syncedOffset, totalBytes)
+                            guard syncedID == uploadID, totalBytes == descriptor.size, resumed > 0 else {
+                                return .finished(.resumableRetry(stage: "upload-status", cause: "inconsistent-answer"))
                             }
                             if syncedOffset == offset {
                                 staleOffsetRetries += 1
@@ -660,7 +660,7 @@ private func deliverResumable(
                             }
                             offset = syncedOffset
                             growth.advertised = syncedChunkBytes
-                            chunkBytes = min(chunkBytes, syncedChunkBytes)
+                            chunkBytes = resumed
                             checksumRetriesAtOffset = 0
                             if store.recordUploadProgress(id, nextOffset: offset, instance: instance) == .gone {
                                 return .finished(.done)
@@ -687,7 +687,7 @@ private func deliverResumable(
                         onProgress()
                     } else {
                         checksumRetriesAtOffset += 1
-                        if checksumRetriesAtOffset > 3 {
+                        if checksumRetriesAtOffset > Int(sol_import_checksum_retries()) {
                             return .finished(.resumableRetry(stage: "upload-chunk", cause: "chunk-checksum-mismatch"))
                         }
                     }
@@ -766,14 +766,15 @@ private func deliverResumable(
             }
             // Bodyless 409 on commit: resync offset via GET.
             let syncURL = await resolveServerURL()
-            switch await transport.uploadStatus(uploadID: uploadID, serverURL: syncURL) {
-            case .open(_, let syncedOffset, let totalBytes, let syncedChunkBytes, _, _):
-                guard totalBytes == descriptor.size, syncedOffset >= 0, syncedOffset <= descriptor.size else {
-                    return surfaceUploadNotFound()
+            switch await transport.uploadStatus(uploadID: uploadID, itemID: id, serverURL: syncURL) {
+            case .open(let syncedID, let syncedOffset, let totalBytes, let syncedChunkBytes, _, _):
+                let resumed = sol_import_resume(syncedChunkBytes, chunkBytes, offset, -1, syncedOffset, totalBytes)
+                guard syncedID == uploadID, totalBytes == descriptor.size, resumed > 0 else {
+                    return .finished(.resumableRetry(stage: "upload-status", cause: "inconsistent-answer"))
                 }
                 offset = syncedOffset
                 growth.advertised = syncedChunkBytes
-                chunkBytes = min(chunkBytes, syncedChunkBytes)
+                chunkBytes = resumed
                 if store.recordUploadProgress(id, nextOffset: offset, instance: instance) == .gone {
                     return .finished(.done)
                 }
@@ -955,7 +956,7 @@ struct ImportLiveTransport: ImportTransport {
         request.httpBody = json
         request.attachLoopbackCapability()
         let answer = await httpSession.send(request)
-        return Self.classify(.start, answer)
+        return Self.classify(.start, answer, expectedImport: timestamp)
     }
 
     func inspect(importID: String, serverURL: String) async -> ImportInspectOutcome {
@@ -1038,7 +1039,10 @@ struct ImportLiveTransport: ImportTransport {
         case .failed(let cause, _):
             return .retry(cause: cause)
         case .answered(let status, let loopbackRefused, let data):
-            return classifyUploadCreateResponse(status: status, body: data, loopbackRefused: status == 403 && loopbackRefused)
+            return classifyUploadCreateResponse(
+                expectedItem: body.clientItemID, expectedTotal: body.totalBytes,
+                status: status, body: data, loopbackRefused: status == 403 && loopbackRefused
+            )
         }
     }
 
@@ -1068,11 +1072,11 @@ struct ImportLiveTransport: ImportTransport {
         case .failed(let cause, let code):
             return .retry(cause: cause, urlError: code)
         case .answered(let status, let loopbackRefused, let responseData):
-            return classifyUploadChunkResponse(status: status, body: responseData, loopbackRefused: status == 403 && loopbackRefused)
+            return classifyUploadChunkResponse(status: status, expectedID: uploadID, body: responseData, loopbackRefused: status == 403 && loopbackRefused)
         }
     }
 
-    func uploadStatus(uploadID: String, serverURL: String) async -> ImportUploadStatusOutcome {
+    func uploadStatus(uploadID: String, itemID: String, serverURL: String) async -> ImportUploadStatusOutcome {
         guard Self.isSafeUploadID(uploadID),
               let url = URL(string: "\(serverURL)\(Self.uploadsPath)/\(uploadID)") else {
             return .retry(cause: "io-address")
@@ -1085,7 +1089,7 @@ struct ImportLiveTransport: ImportTransport {
         case .failed(let cause, _):
             return .retry(cause: cause)
         case .answered(let status, let loopbackRefused, let data):
-            let response = classifyUploadStatusResponse(status: status, body: data, loopbackRefused: status == 403 && loopbackRefused)
+            let response = classifyUploadStatusResponse(status: status, expectedItem: itemID, body: data, loopbackRefused: status == 403 && loopbackRefused)
             if case .open(let returnedID, _, _, _, _, _) = response, returnedID != uploadID {
                 return .retry(cause: "upload-id-mismatch")
             }
@@ -1131,12 +1135,15 @@ struct ImportLiveTransport: ImportTransport {
         }
     }
 
-    private static func classify(_ operation: ImportOperation, _ answer: ImportStreamedRequest.Answer) -> ImportOutcome {
+    private static func classify(
+        _ operation: ImportOperation, _ answer: ImportStreamedRequest.Answer, expectedImport: String? = nil
+    ) -> ImportOutcome {
         switch answer {
         case .failed(let cause, _):
             return .retry(cause: cause)
         case .answered(let status, let loopbackRefused, let data):
-            return classifyImportResponse(operation, status: status, body: data, loopbackRefused: status == 403 && loopbackRefused)
+            return classifyImportResponse(operation, expectedImport: expectedImport, status: status,
+                                          body: data, loopbackRefused: status == 403 && loopbackRefused)
         }
     }
 }

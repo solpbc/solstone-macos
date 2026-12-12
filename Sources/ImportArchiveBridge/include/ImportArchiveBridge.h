@@ -25,3 +25,22 @@ size_t sol_structured_export_max_bytes(void);
 // 0 = no match, 1 = transcript, 2 = unreadable (never offer as a document).
 uint8_t sol_structured_export_layout(const char * _Nullable extension, size_t extension_len,
     const void * _Nullable bytes, size_t length);
+
+// Import decisions borrow their arguments only for the duration of the call.
+typedef struct { const char * _Nullable data; size_t length; } SolImportText;
+typedef struct { int64_t size; uint8_t streak; } SolImportGrowth;
+int64_t sol_import_resume(int64_t advertised, int64_t current, int64_t previous,
+                          int64_t unanswered, int64_t offset, int64_t total);
+int64_t sol_import_length(int64_t current, int64_t offset, int64_t total);
+bool sol_import_receipt(int64_t offset, int64_t total, int64_t sent,
+                        int64_t next, int64_t reported, bool complete);
+SolImportGrowth sol_import_growth(int64_t advertised, int64_t current,
+                                 uint8_t streak, int64_t sent, uint64_t elapsed_ms);
+uint64_t sol_import_retry_seconds(size_t step);
+uint32_t sol_import_checksum_retries(void);
+enum { SolImportOther, SolImportStaged, SolImportStarted, SolImportDuplicate, SolImportReview };
+uint8_t sol_import_answer(uint16_t http, bool start, SolImportText status,
+                          SolImportText reason, SolImportText kind);
+bool sol_import_duplicate(uint16_t http, SolImportText status, SolImportText reason,
+                          SolImportText kind, bool has_nullable_id);
+bool sol_import_confirmed(SolImportText status, bool active, SolImportText saved_state);

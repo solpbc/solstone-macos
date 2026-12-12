@@ -61,6 +61,7 @@ vendor/*
 !vendor/contracts/
 !vendor/crates/
 !vendor/solstone-core-structured-exports/
+!vendor/solstone-import-transfer/
 !vendor/safari-extension/
 !vendor/safari-extension.json
 

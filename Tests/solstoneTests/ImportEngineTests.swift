@@ -418,7 +418,7 @@ private final class FakeImportTransport: ImportTransport, @unchecked Sendable {
         }
     }
 
-    func uploadStatus(uploadID: String, serverURL: String) async -> ImportUploadStatusOutcome {
+    func uploadStatus(uploadID: String, itemID: String, serverURL: String) async -> ImportUploadStatusOutcome {
         lock.withLock {
             statusCalls.append((uploadID, serverURL))
             if !statusQueue.isEmpty { return statusQueue.removeFirst() }
@@ -554,7 +554,7 @@ struct ImportEngineTests {
             let vector = try #require(vectors[name] as? [String: Any], "\(name)")
             let status = try #require(vector["status"] as? Int)
             let body = try JSONSerialization.data(withJSONObject: vector["body"] ?? [:])
-            return classifyImportResponse(operation, status: status, body: body)
+            return classifyImportResponse(operation, expectedImport: "20261019_101500", status: status, body: body)
         }
         if case .saved = try answer("save_staged_200", .save) {} else { Issue.record("save_staged_200") }
         if case .saved = try answer("save_replay_200", .save) {} else { Issue.record("save_replay_200") }
@@ -1803,20 +1803,20 @@ struct ImportEngineTests {
         #expect(parseSourcesResumableCapabilities(Data(#"{"sources":[]}"#.utf8)) == nil)
 
         // Create response classifier
-        #expect(classifyUploadCreateResponse(status: 404, body: Data()) == .unsupported)
-        #expect(classifyUploadCreateResponse(status: 405, body: Data()) == .unsupported)
-        #expect(classifyUploadCreateResponse(status: 401, body: Data()) == .authStop)
-        #expect(classifyUploadCreateResponse(status: 403, body: Data(), loopbackRefused: true) == .retry(cause: "loopback-refused"))
-        #expect(classifyUploadCreateResponse(status: 409, body: Data(#"{"reason_code":"journal_busy","error":"busy"}"#.utf8)) == .retry(cause: "http-409-busy"))
-        #expect(classifyUploadCreateResponse(
+        #expect(classifyUploadCreateResponse(expectedItem: "item", expectedTotal: 8192, status: 404, body: Data()) == .unsupported)
+        #expect(classifyUploadCreateResponse(expectedItem: "item", expectedTotal: 8192, status: 405, body: Data()) == .unsupported)
+        #expect(classifyUploadCreateResponse(expectedItem: "item", expectedTotal: 8192, status: 401, body: Data()) == .authStop)
+        #expect(classifyUploadCreateResponse(expectedItem: "item", expectedTotal: 8192, status: 403, body: Data(), loopbackRefused: true) == .retry(cause: "loopback-refused"))
+        #expect(classifyUploadCreateResponse(expectedItem: "item", expectedTotal: 8192, status: 409, body: Data(#"{"reason_code":"journal_busy","error":"busy"}"#.utf8)) == .retry(cause: "http-409-busy"))
+        #expect(classifyUploadCreateResponse(expectedItem: "item", expectedTotal: 8192,
             status: 507,
             body: Data(#"{"error":"full","reason_code":"insufficient_journal_space","required_bytes":100,"available_bytes":10}"#.utf8)
         ) == .insufficientSpace(error: "full", requiredBytes: 100, availableBytes: 10))
-        #expect(classifyUploadCreateResponse(
+        #expect(classifyUploadCreateResponse(expectedItem: "item", expectedTotal: 8192,
             status: 200,
             body: Data(#"{"status":"already_staged","replay":true,"save_response":{"path":"/p/a","timestamp":"20261125_010203"}}"#.utf8)
         ) == .alreadyStaged(path: "/p/a", timestamp: "20261125_010203"))
-        #expect(classifyUploadCreateResponse(
+        #expect(classifyUploadCreateResponse(expectedItem: "item", expectedTotal: 8192,
             status: 200,
             body: Data(#"{"status":"already_imported","import_id":"20261125_010204","reason_code":"invalid_operation_for_state","kind":"already_imported"}"#.utf8)
         ) == .alreadyImported(importID: "20261125_010204"))
@@ -1964,6 +1964,118 @@ struct ImportEngineTests {
         ))
     }
 
+    @Test func interruptedCommitAndUnprovenDuplicateKeepTheLocalCopy() async throws {
+        for scenario in ["cancel", "conflict", "duplicate", "start", "create", "lost"] {
+            let dir = try tempDir("retained-\(scenario)")
+            let store = ImportCustodyStore(root: dir.appendingPathComponent("store"), fsync: { _ in })
+            let payload = try deterministicFile(dir, "file.zip", byteCount: 8192)
+            let id = try #require(store.begin())
+            try payload.data.write(to: store.stagingPayloadURL(id))
+            #expect(store.publish(id, displayName: "file.zip", mime: "application/zip", size: 8192))
+            let transport = FakeImportTransport()
+            transport.enableResumable(thresholdBytes: 8192, chunkBytes: 4096)
+            let lock = NSLock()
+            nonisolated(unsafe) var cancelled = false
+            if scenario == "cancel" {
+                transport.setOnCommitEnter { lock.withLock { cancelled = true } }
+            } else if scenario == "conflict" {
+                transport.answerCommit(.incompleteUpload(nextOffset: nil))
+                transport.answerStatus(.open(uploadID: "foreign", nextOffset: 0, totalBytes: 8192,
+                                             chunkBytes: 4096, phase: .sending, expiresAt: nil))
+            } else if scenario == "start" {
+                transport.answerCommit(.staged(path: "/p/a", timestamp: "20261125_010203"))
+                let body = Data(#"{"status":"ok","task_id":"t","import_id":"20261125_010204"}"#.utf8)
+                transport.answerStart(classifyImportResponse(.start, expectedImport: "20261125_010203",
+                                                             status: 200, body: body))
+            } else if scenario == "create" || scenario == "lost" {
+                let body = Data(#"{"status":"open","upload_id":"u","client_item_id":"other","next_offset":0,"total_bytes":8192,"chunk_bytes":4096}"#.utf8)
+                let foreign = classifyUploadCreateResponse(expectedItem: id, expectedTotal: 8192,
+                                                           status: 200, body: body)
+                if scenario == "lost" {
+                    transport.answerCommit(.uploadNotFound)
+                    transport.setOnCommitEnter { [weak transport] in transport?.answerCreate(foreign) }
+                } else {
+                    transport.answerCreate(foreign)
+                }
+            } else {
+                let body = Data(#"{"status":"already_imported"}"#.utf8)
+                transport.answerCreate(classifyUploadCreateResponse(expectedItem: "item", expectedTotal: 8192, status: 200, body: body))
+            }
+            _ = await deliverImports(
+                transport: transport, store: store, serverURL: "http://127.0.0.1:1",
+                instance: "journal-a", journalVersion: "2.1.0", gate: .supported, stillCurrent: { true },
+                isCancelledForItem: { _ in lock.withLock { cancelled } }, now: { Date() }
+            )
+            #expect(transport.createCalls.count == (scenario == "lost" ? 2 : 1))
+            let noUpload = scenario == "duplicate" || scenario == "create"
+            if noUpload { #expect(transport.chunkCalls.isEmpty) }
+            #expect(transport.commitCalls.count == (noUpload ? 0 : 1))
+            #expect(transport.startCalls.count == (scenario == "start" ? 1 : 0))
+            #expect(transport.abortCalls.isEmpty)
+            let retained = try #require(store.item(id))
+            let bytes = try Data(contentsOf: retained.payloadURL)
+            #expect(bytes == payload.data)
+        }
+    }
+
+    @Test func malformedSuccessCannotAdvanceOrReleaseAnImport() async throws {
+        let open = Data(#"{"status":"open","upload_id":"u","client_item_id":"item","next_offset":0,"total_bytes":8192,"chunk_bytes":4096}"#.utf8)
+        #expect(classifyUploadCreateResponse(expectedItem: "item", expectedTotal: 8192, status: 201, body: open)
+            == .open(uploadID: "u", nextOffset: 0, totalBytes: 8192, chunkBytes: 4096, expiresAt: nil))
+        guard case .retry = classifyUploadCreateResponse(expectedItem: "item", expectedTotal: 16,
+                                                        status: 200, body: open) else {
+            Issue.record("foreign size accepted")
+            return
+        }
+        for word in ["8.1", "true", "0", "17"] {
+            let data = Data(#"{"upload_id":"u","next_offset":\#(word),"total_bytes":16,"complete":false}"#.utf8)
+            guard case .retry = classifyUploadChunkResponse(status: 200, expectedID: "u", body: data) else {
+                Issue.record("invalid offset accepted")
+                continue
+            }
+        }
+        let foreign = Data(#"{"upload_id":"v","next_offset":8,"total_bytes":16,"complete":false}"#.utf8)
+        guard case .retry = classifyUploadChunkResponse(status: 200, expectedID: "u", body: foreign) else {
+            Issue.record("wrong upload accepted")
+            return
+        }
+        let status = Data(#"{"status":"open","upload_id":"v","client_item_id":"other","next_offset":8,"total_bytes":16,"chunk_bytes":8}"#.utf8)
+        guard case .retry = classifyUploadStatusResponse(status: 200, expectedItem: "item", body: status) else {
+            Issue.record("wrong item accepted")
+            return
+        }
+        let duplicate = Data(#"{"status":"already_imported","reason_code":"invalid_operation_for_state","kind":"already_imported","import_id":null}"#.utf8)
+        #expect(classifyUploadCreateResponse(expectedItem: "item", expectedTotal: 8192, status: 200, body: duplicate) == .alreadyImported(importID: nil))
+        let incomplete = Data(#"{"status":"already_imported"}"#.utf8)
+        guard case .retry = classifyUploadCreateResponse(expectedItem: "item", expectedTotal: 8192, status: 200, body: incomplete) else {
+            Issue.record("missing duplicate evidence")
+            return
+        }
+
+        for (index, reply) in [
+            ImportUploadChunkOutcome.accepted(nextOffset: 8192, totalBytes: 8192, complete: true, expiresAt: nil),
+            .accepted(nextOffset: 4096, totalBytes: 16384, complete: false, expiresAt: nil),
+            .accepted(nextOffset: 4096, totalBytes: 8192, complete: true, expiresAt: nil),
+            .accepted(nextOffset: 0, totalBytes: 8192, complete: false, expiresAt: nil),
+            .offsetMismatch(nextOffset: nil)
+        ].enumerated() {
+            let dir = try tempDir("bad-receipt-\(index)")
+            let transport = FakeImportTransport()
+            transport.enableResumable(thresholdBytes: 8192, chunkBytes: 4096)
+            let engine = makeResumableEngine(dir.appendingPathComponent("store"), transport)
+            let payload = try deterministicFile(dir, "file.mov", byteCount: 8192)
+            _ = try addedID(await engine.add([payload.url]))
+            transport.answerChunk(reply)
+            transport.answerStatus(.open(uploadID: "other", nextOffset: 8192, totalBytes: 8192,
+                                         chunkBytes: 4096, phase: .sending, expiresAt: nil))
+            let snapshot = await engine.tick(facts)
+            #expect(snapshot.rows.count == 1)
+            #expect(transport.chunkCalls.map(\.offset) == [0])
+            #expect(transport.commitCalls.isEmpty)
+            #expect(transport.startCalls.isEmpty)
+        }
+    }
+
     @Test func resumableHandles409OffsetMismatchBodyless409And422ChunkChecksumMismatch() async throws {
         let dir = try tempDir("resumable-409-422")
         let root = dir.appendingPathComponent("store")
@@ -2066,6 +2178,12 @@ struct ImportEngineTests {
     @Test func slowOrPartialReceiptsHoldTheReducedChunkSize() {
         let reduced: Int64 = 512 * 1024
         var growth = ImportChunkGrowth(advertised: 4 * 1024 * 1024)
+        let boundary = Duration.seconds(1)
+        _ = growth.afterReceipt(current: reduced, sent: reduced, confirmed: reduced, elapsed: boundary)
+        let slow = growth.afterReceipt(current: reduced, sent: reduced, confirmed: reduced,
+                                       elapsed: boundary + .nanoseconds(1))
+        #expect(slow == reduced)
+        #expect(growth.fastReceipts == 0)
         for _ in 0..<6 {
             let next = growth.afterReceipt(current: reduced, sent: reduced, confirmed: reduced, elapsed: .seconds(4))
             #expect(next == reduced)

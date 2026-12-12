@@ -196,6 +196,7 @@ ax-contract:
 
 ci: check-sparkle check-catalog
 	shasum -a 256 -c vendor/solstone-core-structured-exports.sha256
+	shasum -a 256 -c vendor/solstone-import-transfer.sha256
 	@./scripts/run-ci.sh
 
 ci-release: check-sparkle check-catalog
