@@ -1964,6 +1964,41 @@ struct ImportEngineTests {
         ))
     }
 
+    @Test func interruptedCommitAndUnprovenDuplicateKeepTheLocalCopy() async throws {
+        for scenario in ["cancel", "conflict", "duplicate"] {
+            let dir = try tempDir("retained-\(scenario)")
+            let store = ImportCustodyStore(root: dir.appendingPathComponent("store"), fsync: { _ in })
+            let payload = try deterministicFile(dir, "file.zip", byteCount: 8192)
+            let id = try #require(store.begin())
+            try payload.data.write(to: store.stagingPayloadURL(id))
+            #expect(store.publish(id, displayName: "file.zip", mime: "application/zip", size: 8192))
+            let transport = FakeImportTransport()
+            transport.enableResumable(thresholdBytes: 8192, chunkBytes: 4096)
+            let lock = NSLock()
+            nonisolated(unsafe) var cancelled = false
+            if scenario == "cancel" {
+                transport.setOnCommitEnter { lock.withLock { cancelled = true } }
+            } else if scenario == "conflict" {
+                transport.answerCommit(.incompleteUpload(nextOffset: nil))
+                transport.answerStatus(.open(uploadID: "foreign", nextOffset: 0, totalBytes: 8192,
+                                             chunkBytes: 4096, phase: .sending, expiresAt: nil))
+            } else {
+                let body = Data(#"{"status":"already_imported"}"#.utf8)
+                transport.answerCreate(classifyUploadCreateResponse(status: 200, body: body))
+            }
+            _ = await deliverImports(
+                transport: transport, store: store, serverURL: "http://127.0.0.1:1",
+                instance: "journal-a", journalVersion: "2.1.0", gate: .supported, stillCurrent: { true },
+                isCancelledForItem: { _ in lock.withLock { cancelled } }, now: { Date() }
+            )
+            #expect(transport.commitCalls.count == (scenario == "duplicate" ? 0 : 1))
+            #expect(transport.startCalls.isEmpty)
+            let retained = try #require(store.item(id))
+            let bytes = try Data(contentsOf: retained.payloadURL)
+            #expect(bytes == payload.data)
+        }
+    }
+
     @Test func malformedSuccessCannotAdvanceOrReleaseAnImport() async throws {
         for word in ["8.1", "true", "0", "17"] {
             let data = Data(#"{"upload_id":"u","next_offset":\#(word),"total_bytes":16,"complete":false}"#.utf8)
