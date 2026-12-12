@@ -1,0 +1,25 @@
+{
+  "description": "One-time discovery result header.",
+  "context": "One-time discovery result header.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    },
+    {
+      "name": "when",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "0ae049ae76d90ab8809c6f03e3fe441c82089d401cffdd4e0aaf8a625ca20189",
+  "risk": "routine",
+  "auto_merge": true
+}

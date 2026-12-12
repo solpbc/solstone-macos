@@ -1,0 +1,16 @@
+{
+  "description": "Tentative candidate label for Apple Journal.",
+  "context": "Tentative candidate label for Apple Journal.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "ce3d79fcb88f8e9bdc82b91a2278c3b9a9727ed54606b9c934fc34ee920996f3",
+  "risk": "routine",
+  "auto_merge": true
+}

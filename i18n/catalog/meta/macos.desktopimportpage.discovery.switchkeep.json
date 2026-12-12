@@ -1,0 +1,21 @@
+{
+  "description": "Cancel switching repeat folder and keep existing one.",
+  "context": "Cancel switching repeat folder and keep existing one.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "oldfolder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "947d38cfde663af808a0ba4efba137c6cdd7bb97b42caeca5e96c02f0a89c84e",
+  "risk": "routine",
+  "auto_merge": true
+}

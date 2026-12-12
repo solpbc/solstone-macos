@@ -3065,3 +3065,296 @@ macos.desktopshellmodel.photos.plural = { $count ->
     [one] { $display } फ़ोटो
     *[other] { $display } फ़ोटो
     }
+
+macos.desktopimportpage.discovery.a11ydismiss = { $name } हटाएँ
+
+macos.desktopimportpage.discovery.a11yimport = { $name } इंपोर्ट करें
+
+macos.desktopimportpage.discovery.a11yrecover = { $name } फिर दिखाएँ
+
+macos.desktopimportpage.discovery.a11yreveal = { $name } को Finder में दिखाएँ
+
+macos.desktopimportpage.discovery.actioncancel = रद्द करें
+
+macos.desktopimportpage.discovery.actioncheckagain = फिर जाँचें
+
+macos.desktopimportpage.discovery.actioncheckanother = दूसरा फ़ोल्डर जाँचें…
+
+macos.desktopimportpage.discovery.actioncheckdefault = { $folder } जाँचें
+
+macos.desktopimportpage.discovery.actionchecknow = अभी जाँचें
+
+macos.desktopimportpage.discovery.actionchooseanother = दूसरा फ़ोल्डर चुनें…
+
+macos.desktopimportpage.discovery.actionchoosefolder = फ़ोल्डर चुनें…
+
+macos.desktopimportpage.discovery.actionchooselocal = लोकल फ़ोल्डर चुनें…
+
+macos.desktopimportpage.discovery.actionclose = नतीजे बंद करें
+
+macos.desktopimportpage.discovery.actiondismiss = हटाएँ
+
+macos.desktopimportpage.discovery.actionerror = यह चरण पूरा नहीं हो सका। फिर प्रयास करें।
+
+macos.desktopimportpage.discovery.actionimport = इंपोर्ट करें…
+
+macos.desktopimportpage.discovery.actionopensystemsettings = सिस्टम सेटिंग्ज़ खोलें
+
+macos.desktopimportpage.discovery.actionreveal = Finder में दिखाएँ
+
+macos.desktopimportpage.discovery.actionshowagain = फिर दिखाएँ
+
+macos.desktopimportpage.discovery.actionswitchrepeat = दोहराई जाने वाली जाँच { $folder } पर बदलें
+
+macos.desktopimportpage.discovery.actiontryagain = फिर प्रयास करें
+
+macos.desktopimportpage.discovery.actionturnoff = बंद करें
+
+macos.desktopimportpage.discovery.alldismissed = इस जाँच के सभी सुझाव हटा दिए गए हैं।
+
+macos.desktopimportpage.discovery.cancelled = जाँच रद्द की गई।
+
+macos.desktopimportpage.discovery.checkedheader = { $folder } जाँचा गया · { $when }
+
+macos.desktopimportpage.discovery.checkingdetail = फ़ाइल नाम और लोकल ZIP फ़ाइल सूचियाँ पढ़ी जा रही हैं।
+
+macos.desktopimportpage.discovery.checkingfolder = { $folder } जाँचा जा रहा है…
+
+macos.desktopimportpage.discovery.confirmbtnentire = पूरी फ़ाइल इंपोर्ट करें
+
+macos.desktopimportpage.discovery.confirmbtnfile = फ़ाइल इंपोर्ट करें
+
+macos.desktopimportpage.discovery.confirmbtnleave = यहीं रहने दें
+
+macos.desktopimportpage.discovery.confirmbtnpackage = पैकेज करें और इंपोर्ट करें
+
+macos.desktopimportpage.discovery.confirmdestination = गंतव्य
+
+macos.desktopimportpage.discovery.confirmhealthsized = पूरी { $size } फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है। आपका जर्नल इसे एक घंटे तक रखता है ताकि आप कुछ भी जोड़ने से पहले प्रीव्यू करके पुष्टि कर सकें, और प्रक्रिया समाप्त होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+
+macos.desktopimportpage.discovery.confirmhealthunsized = पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है। आपका जर्नल इसे एक घंटे तक रखता है ताकि आप कुछ भी जोड़ने से पहले प्रीव्यू करके पुष्टि कर सकें, और प्रक्रिया समाप्त होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+
+macos.desktopimportpage.discovery.confirmmacjournalfolder = यह Mac इस फ़ोल्डर की एंट्रियों, फ़ोटो और ऑडियो को इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल हेतु एक एक्सपोर्ट में पैकेज करता है, ज़रूरत पड़ने पर फ़ोटो रूपांतरित करते हुए। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = यह Mac इस { $size } फ़ाइल की एंट्रियों, फ़ोटो और ऑडियो को इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल हेतु एक एक्सपोर्ट में पैकेज करता है, ज़रूरत पड़ने पर फ़ोटो रूपांतरित करते हुए। यदि यह Apple Journal एक्सपोर्ट नहीं है या पैकेज नहीं किया जा सकता, तो आपके जर्नल में कुछ नहीं जाता। आपका जर्नल एक्सपोर्ट को जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = यह Mac इस फ़ाइल की एंट्रियों, फ़ोटो और ऑडियो को इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल हेतु एक एक्सपोर्ट में पैकेज करता है, ज़रूरत पड़ने पर फ़ोटो रूपांतरित करते हुए। यदि यह Apple Journal एक्सपोर्ट नहीं है या पैकेज नहीं किया जा सकता, तो आपके जर्नल में कुछ नहीं जाता। आपका जर्नल एक्सपोर्ट को जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+
+macos.desktopimportpage.discovery.confirmmixedbloggersized = पूरी { $size } फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, भले ही यह इंपोर्ट केवल Blogger लेता हो। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+
+macos.desktopimportpage.discovery.confirmmixedbloggerunsized = पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, भले ही यह इंपोर्ट केवल Blogger लेता हो। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+
+macos.desktopimportpage.discovery.confirmmixedgeminisized = पूरी { $size } फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, भले ही यह इंपोर्ट केवल Gemini गतिविधि लेता हो। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है, जब तक आपके जर्नल में Gemini के लिए मूल प्रतियाँ रखें चालू न हो।
+
+macos.desktopimportpage.discovery.confirmmixedgeminiunsized = पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, भले ही यह इंपोर्ट केवल Gemini गतिविधि लेता हो। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है, जब तक आपके जर्नल में Gemini के लिए मूल प्रतियाँ रखें चालू न हो।
+
+macos.desktopimportpage.discovery.confirmmixedkeepbloggersized = पूरी { $size } फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, भले ही यह इंपोर्ट केवल Google Keep और Blogger लेता हो। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+
+macos.desktopimportpage.discovery.confirmmixedkeepbloggerunsized = पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, भले ही यह इंपोर्ट केवल Google Keep और Blogger लेता हो। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+
+macos.desktopimportpage.discovery.confirmmixedkeepsized = पूरी { $size } फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, भले ही यह इंपोर्ट केवल Google Keep लेता हो। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+
+macos.desktopimportpage.discovery.confirmmixedkeepunsized = पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, भले ही यह इंपोर्ट केवल Google Keep लेता हो। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+
+macos.desktopimportpage.discovery.confirmregularautoremovesized = यह { $size } फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+
+macos.desktopimportpage.discovery.confirmregularautoremoveunsized = यह फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+
+macos.desktopimportpage.discovery.confirmregularkeepablesized = यह { $size } फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है, जब तक आपके जर्नल में इस फ़ॉर्मेट के लिए मूल प्रतियाँ रखें चालू न हो।
+
+macos.desktopimportpage.discovery.confirmregularkeepableunsized = यह फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है, जब तक आपके जर्नल में इस फ़ॉर्मेट के लिए मूल प्रतियाँ रखें चालू न हो।
+
+macos.desktopimportpage.discovery.defermark = एक्सपोर्ट जाँचने से पहले अपने जर्नल के निशान की पुष्टि करें। आप अभी भी फ़ाइलें मैन्युअल रूप से चुन सकते हैं।
+
+macos.desktopimportpage.discovery.deferoffline = आपका जर्नल अभी उपलब्ध नहीं है, इसलिए यह ऐप पुष्टि नहीं कर सकता कि वह किन एक्सपोर्ट फ़ॉर्मेट का समर्थन करता है। फ़ाइलें मैन्युअल चुनें या कनेक्ट होने पर फिर प्रयास करें।
+
+macos.desktopimportpage.discovery.deferunpaired = यहाँ एक्सपोर्ट खोजने के लिए कोई जर्नल कनेक्ट करें। आपका जर्नल इस ऐप को बताता है कि वह कौन से फ़ॉर्मेट समर्थन करता है। आप अभी भी फ़ाइलें मैन्युअल रूप से चुन सकते हैं।
+
+macos.desktopimportpage.discovery.deferunsupported = यहाँ समर्थित एक्सपोर्ट खोजने के लिए अपना जर्नल अपडेट करें। आप अभी भी फ़ाइलें मैन्युअल रूप से चुन सकते हैं।
+
+macos.desktopimportpage.discovery.detailsb1 = केवल आपके चुने फ़ोल्डर के सीधे भीतर मौजूद फ़ाइलें, किसी अनपैक Apple Journal एक्सपोर्ट फ़ोल्डर (AppleJournalEntries) और वहाँ की लोकल ZIP फ़ाइलों के भीतर की फ़ाइल सूचियाँ देखती है।
+
+macos.desktopimportpage.discovery.detailsb2 = कभी भी एंट्री की सामग्री नहीं पढ़ती, आर्काइव नहीं निकालती, और फ़ाइल नाम, पथ या मिलान इस कंप्यूटर से बाहर नहीं भेजती।
+
+macos.desktopimportpage.discovery.detailsb3 = केवल-क्लाउड प्लेसहोल्डर, चल रहे डाउनलोड, छिपी फ़ाइलें, लिंक और एन्क्रिप्ट या अपठनीय आर्काइव छोड़ देती है।
+
+macos.desktopimportpage.discovery.detailsb4 = आपके सिंक हो रहे फ़ोल्डरों से अलग रहती है; जाँच बंद करने पर उन पर कोई असर नहीं पड़ता।
+
+macos.desktopimportpage.discovery.detailstoggle = जाँच क्या देखती है
+
+macos.desktopimportpage.discovery.dismissedtoggle = हटाए गए ({ $count })
+
+macos.desktopimportpage.discovery.emptyclean = { $folder } में कोई समर्थित एक्सपोर्ट नहीं मिला।
+
+macos.desktopimportpage.discovery.emptypartial = { $folder } में कोई समर्थित एक्सपोर्ट नहीं मिला, हालाँकि कुछ आइटम जाँचे नहीं जा सके।
+
+macos.desktopimportpage.discovery.heading = एक्सपोर्ट खोजें
+
+macos.desktopimportpage.discovery.issueaccess = solstone ऐप यह आइटम नहीं खोल सका। फ़ोल्डर की अनुमतियाँ जाँचें या दूसरा फ़ोल्डर चुनें।
+
+macos.desktopimportpage.discovery.issuechanged = पिछली जाँच के बाद यह आइटम बदल गया। अपडेट किए विवरण देखें और फिर से चुनें।
+
+macos.desktopimportpage.discovery.issuefailed = इस आइटम को इंपोर्ट के लिए तैयार नहीं किया जा सका। आपके जर्नल में कुछ नहीं भेजा गया।
+
+macos.desktopimportpage.discovery.issuegone = वह आइटम अब { $folder } में नहीं है। सूची ताज़ा करने के लिए फिर जाँचें।
+
+macos.desktopimportpage.discovery.issueunavailable = इस इंपोर्ट के लिए आपके जर्नल की पुष्टि नहीं हो सकी। अपने जर्नल का कनेक्शन जाँचें और फिर प्रयास करें।
+
+macos.desktopimportpage.discovery.kindblogger = संभावित Blogger एक्सपोर्ट
+
+macos.desktopimportpage.discovery.kindchat = संभावित चैट एक्सपोर्ट
+
+macos.desktopimportpage.discovery.kindenex = संभावित Evernote एक्सपोर्ट
+
+macos.desktopimportpage.discovery.kindgemini = संभावित Gemini गतिविधि एक्सपोर्ट
+
+macos.desktopimportpage.discovery.kindhealth = संभावित Apple Health एक्सपोर्ट
+
+macos.desktopimportpage.discovery.kindjournal = संभावित Apple Journal एक्सपोर्ट
+
+macos.desktopimportpage.discovery.kindkeep = संभावित Google Keep एक्सपोर्ट
+
+macos.desktopimportpage.discovery.kindkeepblogger = संभावित Google Keep और Blogger एक्सपोर्ट
+
+macos.desktopimportpage.discovery.macjournalpair = यहाँ फ़ोल्डर और ZIP दोनों मिले। इंपोर्ट के लिए एक चुनें; solstone ऐप नहीं बता सकता कि दोनों की सामग्री एक जैसी है या नहीं।
+
+macos.desktopimportpage.discovery.metasized = { $folder } · { $size } · { $date }
+
+macos.desktopimportpage.discovery.metaunsized = { $folder } · { $date }
+
+macos.desktopimportpage.discovery.mixedcaveatgemini = मिश्रित ZIP · इसे चुनने पर पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है; जब तक Gemini के लिए मूल प्रतियाँ रखें चालू न हो, पूरा होने पर आपका जर्नल अपलोड की गई प्रति हटा देता है।
+
+macos.desktopimportpage.discovery.mixedcaveattakeout = मिश्रित ZIP · इसे चुनने पर पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है; पूरा होने पर आपका जर्नल अपलोड की गई प्रति हटा देता है।
+
+macos.desktopimportpage.discovery.onetimeaccess = solstone ऐप के पास { $folder } का एक्सेस नहीं है। सिस्टम सेटिंग्ज़ › गोपनीयता और सुरक्षा › फ़ाइलें और फ़ोल्डर में अनुमति दें, या दूसरा फ़ोल्डर चुनें।
+
+macos.desktopimportpage.discovery.onetimecloudbody = solstone ऐप क्लाउड-आधारित, रीडायरेक्ट या रिमोट फ़ोल्डर छोड़ देता है ताकि जाँच डाउनलोड न शुरू करे। इसके बजाय कोई लोकल फ़ोल्डर चुनें।
+
+macos.desktopimportpage.discovery.onetimecloudheadline = { $folder } लोकल फ़ोल्डर नहीं है
+
+macos.desktopimportpage.discovery.otherheader = एक बार की जाँच · { $folder }
+
+macos.desktopimportpage.discovery.othersubnote = दोहराई जाने वाली जाँच { $repeatfolder } पर बनी रहेगी।
+
+macos.desktopimportpage.discovery.overlaponetime = { $folder } फ़ोल्डर में भी सिंक हो रहा है। यहाँ एक्सपोर्ट जाँचना अलग है और फ़ोल्डर में सिंक को अनछुआ छोड़ता है।
+
+macos.desktopimportpage.discovery.overlaprepeat = { $folder } फ़ोल्डर में भी सिंक हो रहा है। यहाँ एक्सपोर्ट जाँचना अलग है; इसे बंद करने पर भी वह फ़ोल्डर में सिंक होता रहेगा।
+
+macos.desktopimportpage.discovery.oversizechip = बहुत बड़ा
+
+macos.desktopimportpage.discovery.oversizedetailsized = { $size } · यह फ़ाइल { $limit } की इंपोर्ट सीमा से बड़ी है। यदि सेवा छोटे एक्सपोर्ट देती है, तो छोटा एक्सपोर्ट मँगवाएँ।
+
+macos.desktopimportpage.discovery.oversizedetailunsized = यह फ़ाइल { $limit } की इंपोर्ट सीमा से बड़ी है। यदि सेवा छोटे एक्सपोर्ट देती है, तो छोटा एक्सपोर्ट मँगवाएँ।
+
+macos.desktopimportpage.discovery.pausedaccessbody = पिछले सुझाव छिपा दिए गए हैं। जाँच फिर शुरू करने के लिए अनुमति बहाल करें या दूसरा फ़ोल्डर चुनें।
+
+macos.desktopimportpage.discovery.pausedaccessheadline = जाँच रुकी हुई · solstone ऐप { $folder } तक नहीं पहुँच सकता
+
+macos.desktopimportpage.discovery.pausedcloudbody = solstone ऐप { $folder } की उसके मूल लोकल स्थान पर पुष्टि नहीं कर सका और क्लाउड-आधारित, रीडायरेक्ट या रिमोट फ़ोल्डर छोड़ देता है ताकि जाँच डाउनलोड न शुरू करे। इसके बजाय कोई लोकल फ़ोल्डर चुनें।
+
+macos.desktopimportpage.discovery.pausedcloudheadline = जाँच रुकी हुई · { $folder } हट गया या लोकल नहीं है
+
+macos.desktopimportpage.discovery.reasonblogger = ZIP सूची Blogger एक्सपोर्ट से मेल खाती है।
+
+macos.desktopimportpage.discovery.reasonchat = ZIP सूची में conversations.json है। आपका जर्नल पहचानता है कि यह ChatGPT है या Claude।
+
+macos.desktopimportpage.discovery.reasonenex = .enex फ़ाइल।
+
+macos.desktopimportpage.discovery.reasongemini = ZIP सूची Gemini गतिविधि एक्सपोर्ट से मेल खाती है।
+
+macos.desktopimportpage.discovery.reasonhealth = ZIP सूची Apple Health एक्सपोर्ट से मेल खाती है।
+
+macos.desktopimportpage.discovery.reasonjournalfolder = फ़ोल्डर Apple Journal एक्सपोर्ट की संरचना से मेल खाता है।
+
+macos.desktopimportpage.discovery.reasonjournalzip = ZIP सूची Apple Journal एक्सपोर्ट से मेल खाती है।
+
+macos.desktopimportpage.discovery.reasonkeep = ZIP सूची Google Keep एक्सपोर्ट से मेल खाती है।
+
+macos.desktopimportpage.discovery.reasonkeepblogger = ZIP सूची Google Keep और Blogger से मेल खाती है।
+
+macos.desktopimportpage.discovery.reasonmixedblogger = ZIP सूची अन्य फ़ाइलों के साथ Blogger से मेल खाती है।
+
+macos.desktopimportpage.discovery.reasonmixedgemini = ZIP सूची अन्य फ़ाइलों के साथ Gemini गतिविधि से मेल खाती है।
+
+macos.desktopimportpage.discovery.reasonmixedkeep = ZIP सूची अन्य फ़ाइलों के साथ Google Keep से मेल खाती है।
+
+macos.desktopimportpage.discovery.reasonmixedkeepblogger = ZIP सूची अन्य फ़ाइलों के साथ Google Keep और Blogger से मेल खाती है।
+
+macos.desktopimportpage.discovery.repeatactiveidle = { $folder } अपने आप जाँचा जा रहा है
+
+macos.desktopimportpage.discovery.repeatmeta = पिछली जाँच { $when }
+
+macos.desktopimportpage.discovery.repeatmetapartial = पिछली जाँच { $when } · कुछ आइटम छोड़े गए
+
+macos.desktopimportpage.discovery.repeatoptinempty = यदि आपने कोई एक्सपोर्ट मँगवाया है जो अभी नहीं आया, तो solstone ऐप शुरू होने पर, इस Mac के जागने पर, इंपोर्ट खोलने पर और ऐप चलने के दौरान लगभग हर 15 मिनट में { $folder } फिर से जाँचें। दोहराई जाने वाली जाँच यहाँ भी लोकल ZIP फ़ाइलों और किसी अनपैक Apple Journal एक्सपोर्ट फ़ोल्डर के भीतर की फ़ाइल सूचियाँ देखती है और नया एक्सपोर्ट आने पर इंपोर्ट पर गिनती दिखाती है।
+
+macos.desktopimportpage.discovery.repeatoptinenable = { $folder } की जाँच जारी रखें
+
+macos.desktopimportpage.discovery.repeatoptinheading = { $folder } की जाँच जारी रखें?
+
+macos.desktopimportpage.discovery.repeatoptinmatches = solstone ऐप शुरू होने पर, इस Mac के जागने पर, इंपोर्ट खोलने पर और ऐप चलने के दौरान लगभग हर 15 मिनट में { $folder } फिर से जाँचें। दोहराई जाने वाली जाँच यहाँ भी लोकल ZIP फ़ाइलों और किसी अनपैक Apple Journal एक्सपोर्ट फ़ोल्डर के भीतर की फ़ाइल सूचियाँ देखती है। इस जाँच के नतीजे वैसे ही रहेंगे; बाद में आने वाले नए एक्सपोर्ट ही इंपोर्ट पर गिनती दिखाएँगे।
+
+macos.desktopimportpage.discovery.repeatoptinnotnow = अभी नहीं
+
+macos.desktopimportpage.discovery.scopedefault = { $folder } में ऐसे एक्सपोर्ट जाँचें जिन्हें आपका जर्नल इंपोर्ट कर सकता है। जाँच में वहाँ की फ़ाइलों के नाम, लोकल ZIP फ़ाइलों और किसी अनपैक Apple Journal एक्सपोर्ट फ़ोल्डर के भीतर की फ़ाइल सूचियाँ पढ़ी जाती हैं, जिनमें असंबद्ध ZIP फ़ाइलें भी शामिल हैं; एंट्री की सामग्री बंद रहती है और जब तक आप कोई आइटम न चुनें, आपके जर्नल में कुछ नहीं जाता।
+
+macos.desktopimportpage.discovery.scopemanual = ऐसे एक्सपोर्ट जाँचने के लिए कोई लोकल फ़ोल्डर चुनें जिन्हें आपका जर्नल इंपोर्ट कर सकता है। जाँच में वहाँ की फ़ाइलों के नाम, लोकल ZIP फ़ाइलों और किसी अनपैक Apple Journal एक्सपोर्ट फ़ोल्डर के भीतर की फ़ाइल सूचियाँ पढ़ी जाती हैं, जिनमें असंबद्ध ZIP फ़ाइलें भी शामिल हैं; एंट्री की सामग्री बंद रहती है और जब तक आप कोई आइटम न चुनें, आपके जर्नल में कुछ नहीं जाता।
+
+macos.desktopimportpage.discovery.skippedbody = solstone ऐप क्लाउड प्लेसहोल्डर छोड़ देता है ताकि अपने आप कुछ डाउनलोड न हो, साथ ही चल रहे डाउनलोड, लिंक, छिपे आइटम, एन्क्रिप्ट या अपठनीय ZIP फ़ाइलें, सूची सीमा से बड़े आर्काइव और यदि बहुत बड़ा फ़ोल्डर जाँच सीमा तक पहुँच जाए तो बचे आइटम भी छोड़ देता है।
+
+macos.desktopimportpage.discovery.skippedcounted.plural = { $count ->
+    [one] { $folder } में { $count } आइटम छोड़ा गया क्योंकि उसकी जाँच नहीं हो सकी।
+   *[other] { $folder } में { $count } आइटम छोड़े गए क्योंकि उनकी जाँच नहीं हो सकी।
+}
+
+macos.desktopimportpage.discovery.skippedlimit = { $folder } में कुछ आइटम जाँचे नहीं जा सके।
+
+macos.desktopimportpage.discovery.skippedtoggle = कुछ आइटम क्यों छोड़े गए
+
+macos.desktopimportpage.discovery.splitgap.plural = { $count ->
+    [one] भाग { $missing } यहाँ नहीं है, और कुल भागों की संख्या पता नहीं है। solstone ऐप भागों को अपने आप नहीं जोड़ता।
+   *[other] भाग { $missing } यहाँ नहीं हैं, और कुल भागों की संख्या पता नहीं है। solstone ऐप भागों को अपने आप नहीं जोड़ता।
+}
+
+macos.desktopimportpage.discovery.splitguidance = साफ़ तरह से इंपोर्ट करने के लिए, केवल अपने ज़रूरी उत्पाद के साथ छोटा Google Takeout एक्सपोर्ट मँगवाएँ।
+
+macos.desktopimportpage.discovery.splitheading.plural = { $count ->
+    [one] संभावित विभाजित एक्सपोर्ट · { $count } भाग मिला
+   *[other] संभावित विभाजित एक्सपोर्ट · { $count } भाग मिले
+}
+
+macos.desktopimportpage.discovery.splitunknown.plural = { $count ->
+    [one] यहाँ केवल भाग { $parts } है, और कुल भागों की संख्या पता नहीं है। solstone ऐप भागों को अपने आप नहीं जोड़ता।
+   *[other] यहाँ केवल भाग { $parts } हैं, और कुल भागों की संख्या पता नहीं है। solstone ऐप भागों को अपने आप नहीं जोड़ता।
+}
+
+macos.desktopimportpage.discovery.stopped = { $folder } की जाँच बंद कर दी गई और इसके सहेजे गए सुझाव व हटाए आइटम मिटा दिए गए। आपने जो इंपोर्ट पहले ही चुन लिए हैं उन पर असर नहीं पड़ेगा।
+
+macos.desktopimportpage.discovery.stoppedmacnote = इससे solstone ऐप इस फ़ोल्डर को भूल जाता है और सिस्टम सेटिंग्ज़ में फ़ाइलें और फ़ोल्डर नहीं बदलता।
+
+macos.desktopimportpage.discovery.switchbody = { $oldfolder } की जाँच बंद हो जाएगी और उसके सहेजे गए हटाए आइटम मिट जाएँगे। आपने जो इंपोर्ट पहले ही चुन लिए हैं उन पर असर नहीं पड़ेगा।
+
+macos.desktopimportpage.discovery.switchconfirm = फ़ोल्डर बदलें
+
+macos.desktopimportpage.discovery.switchheading = दोहराई जाने वाली जाँच { $newfolder } पर बदलें?
+
+macos.desktopimportpage.discovery.switchkeep = { $oldfolder } रखें
+
+macos.desktopimportpage.discovery.xdghome = इस कंप्यूटर पर अलग Downloads फ़ोल्डर सेट नहीं है। solstone ऐप आपका पूरा होम फ़ोल्डर नहीं जाँचेगा; इसके बजाय कोई विशिष्ट फ़ोल्डर चुनें।
+
+macos.desktopimportpage.tilediscovery.plural = { $count ->
+    [one] { $count } संभावित एक्सपोर्ट
+   *[other] { $count } संभावित एक्सपोर्ट
+}
+
+macos.desktopimportpage.tilediscoverya11y.plural = { $count ->
+    [one] इंपोर्ट, { $count } संभावित एक्सपोर्ट
+   *[other] इंपोर्ट, { $count } संभावित एक्सपोर्ट
+}
+
+macos.info.nsdesktopfolderusagedescription = जब आप स्क्रीनशॉट चालू करते हैं तो solstone ऐप Desktop से स्क्रीनशॉट लेता है, या आपके चुने फ़ोल्डरों से नोट्स व फ़ाइलें लेता है, या आपके कहने पर Desktop में एक्सपोर्ट जाँचता है, और केवल वही आपके जर्नल में जाता है जो आप चुनते हैं।
+
+macos.info.nsdocumentsfolderusagedescription = solstone ऐप आपके कहने पर Documents में एक्सपोर्ट जाँचता है, या आपके चुने फ़ोल्डरों से नोट्स, स्क्रीनशॉट या फ़ाइलें लेता है, और केवल वही आपके जर्नल में जाता है जो आप चुनते हैं।
+
+macos.info.nsdownloadsfolderusagedescription = solstone ऐप आपके कहने पर Downloads में एक्सपोर्ट जाँचता है, या आपके चुने फ़ोल्डरों से नोट्स, स्क्रीनशॉट या फ़ाइलें लेता है, और केवल वही आपके जर्नल में जाता है जो आप चुनते हैं।
+

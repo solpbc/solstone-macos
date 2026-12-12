@@ -2990,3 +2990,290 @@ macos.addmore.local.photos = รูปภาพที่ journal ของคุ
 macos.desktopshellmodel.photos.plural = { $count ->
     *[other] รูปภาพ { $display } รูป
     }
+
+macos.desktopimportpage.discovery.a11ydismiss = ปิด { $name }
+
+macos.desktopimportpage.discovery.a11yimport = นำเข้า { $name }
+
+macos.desktopimportpage.discovery.a11yrecover = แสดง { $name } อีกครั้ง
+
+macos.desktopimportpage.discovery.a11yreveal = แสดง { $name } ใน Finder
+
+macos.desktopimportpage.discovery.actioncancel = ยกเลิก
+
+macos.desktopimportpage.discovery.actioncheckagain = ตรวจสอบอีกครั้ง
+
+macos.desktopimportpage.discovery.actioncheckanother = ตรวจสอบโฟลเดอร์อื่น…
+
+macos.desktopimportpage.discovery.actioncheckdefault = ตรวจสอบ { $folder }
+
+macos.desktopimportpage.discovery.actionchecknow = ตรวจสอบตอนนี้
+
+macos.desktopimportpage.discovery.actionchooseanother = เลือกโฟลเดอร์อื่น…
+
+macos.desktopimportpage.discovery.actionchoosefolder = เลือกโฟลเดอร์…
+
+macos.desktopimportpage.discovery.actionchooselocal = เลือกโฟลเดอร์ในเครื่อง…
+
+macos.desktopimportpage.discovery.actionclose = ปิดผลลัพธ์
+
+macos.desktopimportpage.discovery.actiondismiss = ปิด
+
+macos.desktopimportpage.discovery.actionerror = ขั้นตอนนี้ทำไม่สำเร็จ ลองอีกครั้ง
+
+macos.desktopimportpage.discovery.actionimport = นำเข้า…
+
+macos.desktopimportpage.discovery.actionopensystemsettings = เปิดการตั้งค่าระบบ
+
+macos.desktopimportpage.discovery.actionreveal = แสดงใน Finder
+
+macos.desktopimportpage.discovery.actionshowagain = แสดงอีกครั้ง
+
+macos.desktopimportpage.discovery.actionswitchrepeat = เปลี่ยนการตรวจสอบซ้ำไปที่ { $folder }
+
+macos.desktopimportpage.discovery.actiontryagain = ลองอีกครั้ง
+
+macos.desktopimportpage.discovery.actionturnoff = ปิด
+
+macos.desktopimportpage.discovery.alldismissed = ปิดคำแนะนำทั้งหมดจากการตรวจสอบนี้แล้ว
+
+macos.desktopimportpage.discovery.cancelled = ยกเลิกการตรวจสอบแล้ว
+
+macos.desktopimportpage.discovery.checkedheader = ตรวจสอบ { $folder } แล้ว · { $when }
+
+macos.desktopimportpage.discovery.checkingdetail = กำลังอ่านชื่อไฟล์และรายชื่อไฟล์ใน ZIP ในเครื่อง
+
+macos.desktopimportpage.discovery.checkingfolder = กำลังตรวจสอบ { $folder }…
+
+macos.desktopimportpage.discovery.confirmbtnentire = นำเข้าทั้งไฟล์
+
+macos.desktopimportpage.discovery.confirmbtnfile = นำเข้าไฟล์
+
+macos.desktopimportpage.discovery.confirmbtnleave = ปล่อยไว้ที่นี่
+
+macos.desktopimportpage.discovery.confirmbtnpackage = แพ็กเกจและนำเข้า
+
+macos.desktopimportpage.discovery.confirmdestination = ปลายทาง
+
+macos.desktopimportpage.discovery.confirmhealthsized = ไฟล์ขนาด { $size } ทั้งหมดจะส่งไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า journal ของคุณจะเก็บไว้หนึ่งชั่วโมงเพื่อให้คุณดูตัวอย่างและยืนยันก่อนเพิ่มสิ่งใด และจะลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อกระบวนการสิ้นสุด
+
+macos.desktopimportpage.discovery.confirmhealthunsized = ไฟล์ทั้งหมดจะส่งไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า journal ของคุณจะเก็บไว้หนึ่งชั่วโมงเพื่อให้คุณดูตัวอย่างและยืนยันก่อนเพิ่มสิ่งใด และจะลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อกระบวนการสิ้นสุด
+
+macos.desktopimportpage.discovery.confirmmacjournalfolder = Mac เครื่องนี้จะแพ็กเกจรายการ รูปภาพ และเสียงในโฟลเดอร์นี้เป็นไฟล์ส่งออกเดียวสำหรับ journal ของคุณเพื่อประมวลผลการนำเข้า โดยแปลงรูปภาพหากจำเป็น journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ
+
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = Mac เครื่องนี้จะแพ็กเกจรายการ รูปภาพ และเสียงในไฟล์ขนาด { $size } นี้เป็นไฟล์ส่งออกเดียวสำหรับ journal ของคุณเพื่อประมวลผลการนำเข้า โดยแปลงรูปภาพหากจำเป็น หากไม่ใช่ไฟล์ส่งออก Apple Journal หรือไม่สามารถแพ็กเกจได้ จะไม่มีอะไรถูกส่งไปยัง journal ของคุณ journal ของคุณจะตรวจสอบไฟล์ส่งออกและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ
+
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = Mac เครื่องนี้จะแพ็กเกจรายการ รูปภาพ และเสียงในไฟล์นี้เป็นไฟล์ส่งออกเดียวสำหรับ journal ของคุณเพื่อประมวลผลการนำเข้า โดยแปลงรูปภาพหากจำเป็น หากไม่ใช่ไฟล์ส่งออก Apple Journal หรือไม่สามารถแพ็กเกจได้ จะไม่มีอะไรถูกส่งไปยัง journal ของคุณ journal ของคุณจะตรวจสอบไฟล์ส่งออกและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ
+
+macos.desktopimportpage.discovery.confirmmixedbloggersized = ไฟล์ขนาด { $size } ทั้งหมดจะส่งไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า แม้ว่าการนำเข้านี้จะนำเข้าเฉพาะ Blogger ก็ตาม journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ
+
+macos.desktopimportpage.discovery.confirmmixedbloggerunsized = ไฟล์ทั้งหมดจะส่งไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า แม้ว่าการนำเข้านี้จะนำเข้าเฉพาะ Blogger ก็ตาม journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ
+
+macos.desktopimportpage.discovery.confirmmixedgeminisized = ไฟล์ขนาด { $size } ทั้งหมดจะส่งไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า แม้ว่าการนำเข้านี้จะนำเข้าเฉพาะกิจกรรม Gemini ก็ตาม journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ เว้นแต่จะเปิดเก็บไฟล์ต้นฉบับสำหรับ Gemini ใน journal ของคุณ
+
+macos.desktopimportpage.discovery.confirmmixedgeminiunsized = ไฟล์ทั้งหมดจะส่งไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า แม้ว่าการนำเข้านี้จะนำเข้าเฉพาะกิจกรรม Gemini ก็ตาม journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ เว้นแต่จะเปิดเก็บไฟล์ต้นฉบับสำหรับ Gemini ใน journal ของคุณ
+
+macos.desktopimportpage.discovery.confirmmixedkeepbloggersized = ไฟล์ขนาด { $size } ทั้งหมดจะส่งไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า แม้ว่าการนำเข้านี้จะนำเข้าเฉพาะ Google Keep และ Blogger ก็ตาม journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ
+
+macos.desktopimportpage.discovery.confirmmixedkeepbloggerunsized = ไฟล์ทั้งหมดจะส่งไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า แม้ว่าการนำเข้านี้จะนำเข้าเฉพาะ Google Keep และ Blogger ก็ตาม journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ
+
+macos.desktopimportpage.discovery.confirmmixedkeepsized = ไฟล์ขนาด { $size } ทั้งหมดจะส่งไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า แม้ว่าการนำเข้านี้จะนำเข้าเฉพาะ Google Keep ก็ตาม journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ
+
+macos.desktopimportpage.discovery.confirmmixedkeepunsized = ไฟล์ทั้งหมดจะส่งไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า แม้ว่าการนำเข้านี้จะนำเข้าเฉพาะ Google Keep ก็ตาม journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ
+
+macos.desktopimportpage.discovery.confirmregularautoremovesized = ไฟล์ขนาด { $size } นี้จะส่งไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ
+
+macos.desktopimportpage.discovery.confirmregularautoremoveunsized = ไฟล์นี้จะส่งไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ
+
+macos.desktopimportpage.discovery.confirmregularkeepablesized = ไฟล์ขนาด { $size } นี้จะส่งไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ เว้นแต่จะเปิดเก็บไฟล์ต้นฉบับสำหรับรูปแบบนี้ใน journal ของคุณ
+
+macos.desktopimportpage.discovery.confirmregularkeepableunsized = ไฟล์นี้จะส่งไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ เว้นแต่จะเปิดเก็บไฟล์ต้นฉบับสำหรับรูปแบบนี้ใน journal ของคุณ
+
+macos.desktopimportpage.discovery.defermark = ยืนยันเครื่องหมายของ journal ของคุณก่อนตรวจสอบหาไฟล์ส่งออก คุณยังเลือกไฟล์ด้วยตนเองได้
+
+macos.desktopimportpage.discovery.deferoffline = ไม่สามารถติดต่อ journal ของคุณได้ในขณะนี้ แอปนี้จึงยืนยันไม่ได้ว่ารองรับรูปแบบไฟล์ส่งออกใดบ้าง เลือกไฟล์ด้วยตนเอง หรือลองอีกครั้งเมื่อเชื่อมต่อแล้ว
+
+macos.desktopimportpage.discovery.deferunpaired = เชื่อมต่อ journal เพื่อค้นหาไฟล์ส่งออกที่นี่ journal ของคุณจะบอกแอปนี้ว่ารองรับรูปแบบใดบ้าง คุณยังเลือกไฟล์ด้วยตนเองได้
+
+macos.desktopimportpage.discovery.deferunsupported = อัปเดต journal ของคุณเพื่อค้นหาไฟล์ส่งออกที่รองรับที่นี่ คุณยังเลือกไฟล์ด้วยตนเองได้
+
+macos.desktopimportpage.discovery.detailsb1 = ดูเฉพาะไฟล์และโฟลเดอร์ส่งออก Apple Journal ที่แตกไฟล์ไว้ (AppleJournalEntries) ภายในโฟลเดอร์ที่คุณเลือกโดยตรง รวมถึงรายชื่อไฟล์ภายในไฟล์ ZIP ในเครื่องที่อยู่ที่นั่น
+
+macos.desktopimportpage.discovery.detailsb2 = ไม่อ่านเนื้อหาของรายการ ไม่แตกไฟล์บีบอัด และไม่ส่งชื่อไฟล์ เส้นทาง หรือรายการที่พบออกจากคอมพิวเตอร์เครื่องนี้
+
+macos.desktopimportpage.discovery.detailsb3 = ข้ามไฟล์ที่อยู่บนคลาวด์เท่านั้น ไฟล์ที่กำลังดาวน์โหลด ไฟล์ที่ซ่อนไว้ ลิงก์ และไฟล์บีบอัดที่เข้ารหัสหรืออ่านไม่ได้
+
+macos.desktopimportpage.discovery.detailsb4 = แยกต่างหากจากโฟลเดอร์ที่กำลังซิงก์อยู่ การปิดการตรวจสอบจะไม่กระทบโฟลเดอร์เหล่านั้น
+
+macos.desktopimportpage.discovery.detailstoggle = สิ่งที่การตรวจสอบดู
+
+macos.desktopimportpage.discovery.dismissedtoggle = ปิดไว้ ({ $count })
+
+macos.desktopimportpage.discovery.emptyclean = ไม่พบไฟล์ส่งออกที่รองรับใน { $folder }
+
+macos.desktopimportpage.discovery.emptypartial = ไม่พบไฟล์ส่งออกที่รองรับใน { $folder } แม้ว่าบางรายการจะไม่สามารถตรวจสอบได้
+
+macos.desktopimportpage.discovery.heading = ค้นหาไฟล์ส่งออก
+
+macos.desktopimportpage.discovery.issueaccess = แอป solstone เปิดรายการนี้ไม่ได้ ตรวจสอบสิทธิ์โฟลเดอร์หรือเลือกโฟลเดอร์อื่น
+
+macos.desktopimportpage.discovery.issuechanged = รายการนี้เปลี่ยนไปตั้งแต่การตรวจสอบครั้งล่าสุด ตรวจดูรายละเอียดที่อัปเดตแล้วเลือกอีกครั้ง
+
+macos.desktopimportpage.discovery.issuefailed = เตรียมรายการนี้เพื่อนำเข้าไม่ได้ ไม่มีการส่งอะไรไปยัง journal ของคุณ
+
+macos.desktopimportpage.discovery.issuegone = รายการนั้นไม่ได้อยู่ใน { $folder } แล้ว ตรวจสอบอีกครั้งเพื่อรีเฟรชรายการ
+
+macos.desktopimportpage.discovery.issueunavailable = ไม่สามารถยืนยัน journal ของคุณสำหรับการนำเข้านี้ได้ ตรวจสอบการเชื่อมต่อ journal แล้วลองอีกครั้ง
+
+macos.desktopimportpage.discovery.kindblogger = ไฟล์ส่งออก Blogger ที่เป็นไปได้
+
+macos.desktopimportpage.discovery.kindchat = ไฟล์ส่งออกแชทที่เป็นไปได้
+
+macos.desktopimportpage.discovery.kindenex = ไฟล์ส่งออก Evernote ที่เป็นไปได้
+
+macos.desktopimportpage.discovery.kindgemini = ไฟล์ส่งออกกิจกรรม Gemini ที่เป็นไปได้
+
+macos.desktopimportpage.discovery.kindhealth = ไฟล์ส่งออก Apple Health ที่เป็นไปได้
+
+macos.desktopimportpage.discovery.kindjournal = ไฟล์ส่งออก Apple Journal ที่เป็นไปได้
+
+macos.desktopimportpage.discovery.kindkeep = ไฟล์ส่งออก Google Keep ที่เป็นไปได้
+
+macos.desktopimportpage.discovery.kindkeepblogger = ไฟล์ส่งออก Google Keep และ Blogger ที่เป็นไปได้
+
+macos.desktopimportpage.discovery.macjournalpair = พบทั้งโฟลเดอร์และไฟล์ ZIP ที่นี่ เลือกอย่างใดอย่างหนึ่งเพื่อนำเข้า แอป solstone ไม่สามารถบอกได้ว่าเนื้อหาข้างในเหมือนกันหรือไม่
+
+macos.desktopimportpage.discovery.metasized = { $folder } · { $size } · { $date }
+
+macos.desktopimportpage.discovery.metaunsized = { $folder } · { $date }
+
+macos.desktopimportpage.discovery.mixedcaveatgemini = ZIP แบบผสม · การเลือกนี้จะนำไฟล์ทั้งหมดไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า และ journal ของคุณจะลบสำเนาที่อัปโหลดเมื่อเสร็จสิ้น เว้นแต่จะเปิดเก็บไฟล์ต้นฉบับไว้สำหรับ Gemini
+
+macos.desktopimportpage.discovery.mixedcaveattakeout = ZIP แบบผสม · การเลือกนี้จะนำไฟล์ทั้งหมดไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า และ journal ของคุณจะลบสำเนาที่อัปโหลดเมื่อเสร็จสิ้น
+
+macos.desktopimportpage.discovery.onetimeaccess = แอป solstone ไม่มีสิทธิ์เข้าถึง { $folder } อนุญาตการเข้าถึงในการตั้งค่าระบบ › ความเป็นส่วนตัวและความปลอดภัย › ไฟล์และโฟลเดอร์ หรือเลือกโฟลเดอร์อื่น
+
+macos.desktopimportpage.discovery.onetimecloudbody = แอป solstone ข้ามโฟลเดอร์คลาวด์ โฟลเดอร์ที่เปลี่ยนเส้นทาง หรือโฟลเดอร์ระยะไกลเพื่อไม่ให้การตรวจสอบกระตุ้นการดาวน์โหลด เลือกโฟลเดอร์ในเครื่องแทน
+
+macos.desktopimportpage.discovery.onetimecloudheadline = { $folder } ไม่ใช่โฟลเดอร์ในเครื่อง
+
+macos.desktopimportpage.discovery.otherheader = การตรวจสอบครั้งเดียว · { $folder }
+
+macos.desktopimportpage.discovery.othersubnote = การตรวจสอบซ้ำจะยังคงอยู่ที่ { $repeatfolder }
+
+macos.desktopimportpage.discovery.overlaponetime = { $folder } กำลังซิงก์อยู่ในโฟลเดอร์ด้วย การตรวจสอบไฟล์ส่งออกที่นี่แยกต่างหากและไม่กระทบการซิงก์ในโฟลเดอร์
+
+macos.desktopimportpage.discovery.overlaprepeat = { $folder } กำลังซิงก์อยู่ในโฟลเดอร์ด้วย การตรวจสอบไฟล์ส่งออกที่นี่แยกต่างหาก การปิดส่วนนี้จะปล่อยให้ซิงก์ในโฟลเดอร์ต่อไป
+
+macos.desktopimportpage.discovery.oversizechip = ใหญ่เกินไป
+
+macos.desktopimportpage.discovery.oversizedetailsized = { $size } · ไฟล์นี้เกินขีดจำกัดการนำเข้า { $limit } หากบริการมีไฟล์ส่งออกขนาดเล็กกว่า ให้ขอไฟล์ที่เล็กกว่าแทน
+
+macos.desktopimportpage.discovery.oversizedetailunsized = ไฟล์นี้เกินขีดจำกัดการนำเข้า { $limit } หากบริการมีไฟล์ส่งออกขนาดเล็กกว่า ให้ขอไฟล์ที่เล็กกว่าแทน
+
+macos.desktopimportpage.discovery.pausedaccessbody = ซ่อนคำแนะนำก่อนหน้าแล้ว กู้คืนสิทธิ์การเข้าถึงหรือเลือกโฟลเดอร์อื่นเพื่อตรวจสอบต่อ
+
+macos.desktopimportpage.discovery.pausedaccessheadline = หยุดการตรวจสอบชั่วคราว · แอป solstone เข้าถึง { $folder } ไม่ได้
+
+macos.desktopimportpage.discovery.pausedcloudbody = แอป solstone ยืนยัน { $folder } ในตำแหน่งในเครื่องเดิมไม่ได้ และข้ามโฟลเดอร์คลาวด์ โฟลเดอร์ที่เปลี่ยนเส้นทาง หรือโฟลเดอร์ระยะไกลเพื่อไม่ให้การตรวจสอบกระตุ้นการดาวน์โหลด เลือกโฟลเดอร์ในเครื่องแทน
+
+macos.desktopimportpage.discovery.pausedcloudheadline = หยุดการตรวจสอบชั่วคราว · { $folder } ย้ายที่หรือไม่อยู่ในเครื่อง
+
+macos.desktopimportpage.discovery.reasonblogger = รายชื่อใน ZIP ตรงกับไฟล์ส่งออก Blogger
+
+macos.desktopimportpage.discovery.reasonchat = รายชื่อใน ZIP มี conversations.json journal ของคุณจะระบุว่าเป็น ChatGPT หรือ Claude
+
+macos.desktopimportpage.discovery.reasonenex = ไฟล์ .enex
+
+macos.desktopimportpage.discovery.reasongemini = รายชื่อใน ZIP ตรงกับไฟล์ส่งออกกิจกรรม Gemini
+
+macos.desktopimportpage.discovery.reasonhealth = รายชื่อใน ZIP ตรงกับไฟล์ส่งออก Apple Health
+
+macos.desktopimportpage.discovery.reasonjournalfolder = โฟลเดอร์ตรงกับโครงสร้างไฟล์ส่งออก Apple Journal
+
+macos.desktopimportpage.discovery.reasonjournalzip = รายชื่อใน ZIP ตรงกับไฟล์ส่งออก Apple Journal
+
+macos.desktopimportpage.discovery.reasonkeep = รายชื่อใน ZIP ตรงกับไฟล์ส่งออก Google Keep
+
+macos.desktopimportpage.discovery.reasonkeepblogger = รายชื่อใน ZIP ตรงกับ Google Keep และ Blogger
+
+macos.desktopimportpage.discovery.reasonmixedblogger = รายชื่อใน ZIP ตรงกับ Blogger ร่วมกับไฟล์อื่น
+
+macos.desktopimportpage.discovery.reasonmixedgemini = รายชื่อใน ZIP ตรงกับกิจกรรม Gemini ร่วมกับไฟล์อื่น
+
+macos.desktopimportpage.discovery.reasonmixedkeep = รายชื่อใน ZIP ตรงกับ Google Keep ร่วมกับไฟล์อื่น
+
+macos.desktopimportpage.discovery.reasonmixedkeepblogger = รายชื่อใน ZIP ตรงกับ Google Keep และ Blogger ร่วมกับไฟล์อื่น
+
+macos.desktopimportpage.discovery.repeatactiveidle = กำลังตรวจสอบ { $folder } โดยอัตโนมัติ
+
+macos.desktopimportpage.discovery.repeatmeta = ตรวจสอบล่าสุด { $when }
+
+macos.desktopimportpage.discovery.repeatmetapartial = ตรวจสอบล่าสุด { $when } · ข้ามบางรายการ
+
+macos.desktopimportpage.discovery.repeatoptinempty = หากคุณขอไฟล์ส่งออกที่ยังมาไม่ถึง ให้ตรวจสอบ { $folder } อีกครั้งเมื่อแอป solstone เริ่มทำงาน เมื่อ Mac เครื่องนี้ตื่นขึ้น เมื่อคุณเปิดนำเข้า และประมาณทุก 15 นาทีขณะแอปทำงานอยู่ การตรวจสอบซ้ำจะดูรายชื่อไฟล์ในไฟล์ ZIP ในเครื่องและโฟลเดอร์ส่งออก Apple Journal ที่แตกไฟล์ไว้ที่นี่ด้วย และแสดงจำนวนบนนำเข้าเมื่อมีไฟล์ส่งออกใหม่เข้ามา
+
+macos.desktopimportpage.discovery.repeatoptinenable = ตรวจสอบ { $folder } ต่อเนื่อง
+
+macos.desktopimportpage.discovery.repeatoptinheading = ตรวจสอบ { $folder } ต่อเนื่องไหม?
+
+macos.desktopimportpage.discovery.repeatoptinmatches = ตรวจสอบ { $folder } อีกครั้งเมื่อแอป solstone เริ่มทำงาน เมื่อ Mac เครื่องนี้ตื่นขึ้น เมื่อคุณเปิดนำเข้า และประมาณทุก 15 นาทีขณะแอปทำงานอยู่ การตรวจสอบซ้ำจะดูรายชื่อไฟล์ในไฟล์ ZIP ในเครื่องและโฟลเดอร์ส่งออก Apple Journal ที่แตกไฟล์ไว้ที่นี่ด้วย ผลลัพธ์จากการตรวจสอบนี้จะยังอยู่เหมือนเดิม เฉพาะไฟล์ส่งออกใหม่ที่มาถึงภายหลังเท่านั้นที่จะแสดงจำนวนบนนำเข้า
+
+macos.desktopimportpage.discovery.repeatoptinnotnow = ยังไม่ใช่ตอนนี้
+
+macos.desktopimportpage.discovery.scopedefault = ตรวจสอบ { $folder } เพื่อหาไฟล์ส่งออกที่ journal ของคุณนำเข้าได้ การตรวจสอบจะอ่านชื่อไฟล์ ตลอดจนรายชื่อไฟล์ภายในไฟล์ ZIP ในเครื่องและโฟลเดอร์ส่งออก Apple Journal ที่แตกไฟล์ไว้ที่นั่น รวมถึงไฟล์ ZIP ที่ไม่เกี่ยวข้องด้วย เนื้อหาของรายการจะยังคงปิดอยู่ และไม่มีอะไรส่งไปยัง journal ของคุณจนกว่าคุณจะเลือกรายการ
+
+macos.desktopimportpage.discovery.scopemanual = เลือกโฟลเดอร์ในเครื่องเพื่อตรวจสอบหาไฟล์ส่งออกที่ journal ของคุณนำเข้าได้ การตรวจสอบจะอ่านชื่อไฟล์ ตลอดจนรายชื่อไฟล์ภายในไฟล์ ZIP ในเครื่องและโฟลเดอร์ส่งออก Apple Journal ที่แตกไฟล์ไว้ที่นั่น รวมถึงไฟล์ ZIP ที่ไม่เกี่ยวข้องด้วย เนื้อหาของรายการจะยังคงปิดอยู่ และไม่มีอะไรส่งไปยัง journal ของคุณจนกว่าคุณจะเลือกรายการ
+
+macos.desktopimportpage.discovery.skippedbody = แอป solstone ข้ามไฟล์บนคลาวด์เพื่อไม่ให้ดาวน์โหลดเอง รวมถึงไฟล์ที่กำลังดาวน์โหลด ลิงก์ รายการที่ซ่อนไว้ ไฟล์ ZIP ที่เข้ารหัสหรืออ่านไม่ได้ ไฟล์บีบอัดที่เกินขีดจำกัดรายการ และรายการที่เหลือหากโฟลเดอร์ขนาดใหญ่มากถึงขีดจำกัดการตรวจสอบ
+
+macos.desktopimportpage.discovery.skippedcounted.plural = { $count ->
+   *[other] ข้าม { $count } รายการใน { $folder } ที่ไม่สามารถตรวจสอบได้
+}
+
+macos.desktopimportpage.discovery.skippedlimit = บางรายการใน { $folder } ไม่สามารถตรวจสอบได้
+
+macos.desktopimportpage.discovery.skippedtoggle = เหตุผลที่บางรายการถูกข้าม
+
+macos.desktopimportpage.discovery.splitgap.plural = { $count ->
+   *[other] ไม่พบส่วนที่ { $missing } ที่นี่ และไม่ทราบจำนวนส่วนทั้งหมด แอป solstone ไม่รวมส่วนต่างๆ โดยอัตโนมัติ
+}
+
+macos.desktopimportpage.discovery.splitguidance = หากต้องการนำเข้าอย่างเรียบร้อย ให้ขอไฟล์ส่งออก Google Takeout ขนาดเล็กกว่าที่มีเฉพาะผลิตภัณฑ์ที่คุณต้องการ
+
+macos.desktopimportpage.discovery.splitheading.plural = { $count ->
+   *[other] ไฟล์ส่งออกแบบแบ่งส่วนที่เป็นไปได้ · พบ { $count } ส่วน
+}
+
+macos.desktopimportpage.discovery.splitunknown.plural = { $count ->
+   *[other] มีเพียงส่วนที่ { $parts } ที่นี่ และไม่ทราบจำนวนส่วนทั้งหมด แอป solstone ไม่รวมส่วนต่างๆ โดยอัตโนมัติ
+}
+
+macos.desktopimportpage.discovery.stopped = หยุดตรวจสอบ { $folder } แล้ว และล้างคำแนะนำและรายการที่ปิดไว้ที่บันทึกไว้แล้ว การนำเข้าที่คุณเลือกไปแล้วจะไม่ได้รับผลกระทบ
+
+macos.desktopimportpage.discovery.stoppedmacnote = การดำเนินการนี้จะลืมโฟลเดอร์ในแอป solstone โดยไม่เปลี่ยนไฟล์และโฟลเดอร์ในการตั้งค่าระบบ
+
+macos.desktopimportpage.discovery.switchbody = การตรวจสอบ { $oldfolder } จะหยุดลง และรายการที่ปิดไว้ที่บันทึกไว้จะถูกล้าง การนำเข้าที่คุณเลือกไปแล้วจะไม่ได้รับผลกระทบ
+
+macos.desktopimportpage.discovery.switchconfirm = เปลี่ยนโฟลเดอร์
+
+macos.desktopimportpage.discovery.switchheading = เปลี่ยนการตรวจสอบซ้ำไปที่ { $newfolder } ไหม?
+
+macos.desktopimportpage.discovery.switchkeep = ใช้ { $oldfolder } ต่อ
+
+macos.desktopimportpage.discovery.xdghome = ไม่ได้ตั้งค่าโฟลเดอร์ Downloads แยกต่างหากบนคอมพิวเตอร์เครื่องนี้ แอป solstone จะไม่ตรวจสอบโฟลเดอร์หลักทั้งหมดของคุณ เลือกโฟลเดอร์ที่ต้องการแทน
+
+macos.desktopimportpage.tilediscovery.plural = { $count ->
+   *[other] ไฟล์ส่งออกที่เป็นไปได้ { $count } รายการ
+}
+
+macos.desktopimportpage.tilediscoverya11y.plural = { $count ->
+   *[other] นำเข้า ไฟล์ส่งออกที่เป็นไปได้ { $count } รายการ
+}
+
+macos.info.nsdesktopfolderusagedescription = แอป solstone รับภาพหน้าจอบน Desktop เมื่อคุณเปิดภาพหน้าจอ หรือรับโน้ตและไฟล์จากโฟลเดอร์ที่คุณเลือก หรือตรวจสอบไฟล์ส่งออกใน Desktop เมื่อคุณขอ และเฉพาะสิ่งที่คุณเลือกเท่านั้นที่จะเข้าสู่ journal ของคุณ
+
+macos.info.nsdocumentsfolderusagedescription = แอป solstone ค้นหาไฟล์ส่งออกที่คุณขอให้ตรวจสอบใน Documents หรือรับโน้ต ภาพหน้าจอ หรือไฟล์จากโฟลเดอร์ที่คุณเลือก และเฉพาะสิ่งที่คุณเลือกเท่านั้นที่จะเข้าสู่ journal ของคุณ
+
+macos.info.nsdownloadsfolderusagedescription = แอป solstone ค้นหาไฟล์ส่งออกที่คุณขอให้ตรวจสอบใน Downloads หรือรับโน้ต ภาพหน้าจอ หรือไฟล์จากโฟลเดอร์ที่คุณเลือก และเฉพาะสิ่งที่คุณเลือกเท่านั้นที่จะเข้าสู่ journal ของคุณ
+

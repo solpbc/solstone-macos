@@ -1,0 +1,21 @@
+{
+  "description": "Repeat opt-in body when check was clean empty (macOS).",
+  "context": "Repeat opt-in body when check was clean empty (macOS).",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "19e4af1564e068a37b1e8da66ed6780f15eb2531466c5bcb042eb83d4cf22eeb",
+  "risk": "routine",
+  "auto_merge": true
+}

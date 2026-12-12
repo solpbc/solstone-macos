@@ -670,7 +670,8 @@ struct ImportTilePresentation: Equatable, Sendable {
 /// `needs attention` > `ready to review` > `sending` > `paused` > `waiting` > calm idle (`files`).
 func deriveImportTile(
     _ snapshot: ImportSnapshot,
-    journalOnlyReviews: [JournalDiscoveryCatalog.StagedReview] = []
+    journalOnlyReviews: [JournalDiscoveryCatalog.StagedReview] = [],
+    discoveryUnseen: Int = 0
 ) -> ImportTilePresentation {
     if snapshot.storeUnreadable {
         return ImportTilePresentation(state: .needsAttention, subline: ImportCopy.tileSubline)
@@ -760,6 +761,12 @@ func deriveImportTile(
             ? ImportCopy.tileWaitingForJournal
             : MacStrings.macos_desktopimportpage_tilewaiting_plural(waitingRows.count)
         return ImportTilePresentation(state: .waiting, subline: subline)
+    }
+    if discoveryUnseen > 0 {
+        return ImportTilePresentation(
+            state: .idle,
+            subline: MacStrings.macos_desktopimportpage_tilediscovery_plural(discoveryUnseen)
+        )
     }
     return ImportTilePresentation(state: .idle, subline: ImportCopy.tileSubline)
 }

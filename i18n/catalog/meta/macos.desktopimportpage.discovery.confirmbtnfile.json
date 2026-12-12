@@ -1,0 +1,16 @@
+{
+  "description": "Object-named confirm button for single-format file.",
+  "context": "Object-named confirm button for single-format file.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "cbb0ed071568ddad8452bebe0e873ecc10cfa04d1c8895173eeea7295f10f287",
+  "risk": "routine",
+  "auto_merge": true
+}

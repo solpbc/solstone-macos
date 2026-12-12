@@ -1,0 +1,16 @@
+{
+  "description": "Confirm switching repeat folder.",
+  "context": "Confirm switching repeat folder.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "7883cab373bf1aaf3cba591b670d538b065ebc4486a8e2d71402ae1cf0649af5",
+  "risk": "routine",
+  "auto_merge": true
+}

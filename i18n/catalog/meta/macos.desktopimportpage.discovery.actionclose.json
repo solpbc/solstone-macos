@@ -1,0 +1,16 @@
+{
+  "description": "Close one-time discovery results.",
+  "context": "Close one-time discovery results.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "b1169c61a67005f76963a986c857d4408461ad64e78ad6d1889524df410a6c0c",
+  "risk": "routine",
+  "auto_merge": true
+}

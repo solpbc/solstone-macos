@@ -1,0 +1,16 @@
+{
+  "description": "Inline confirmation copy for keep-originals-capable file without size.",
+  "context": "Inline confirmation copy for keep-originals-capable file without size.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "45511861506146f12327f3265f9d5ade770cc4d1803ccdaa8868bd86eda79936",
+  "risk": "routine",
+  "auto_merge": true
+}

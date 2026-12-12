@@ -3146,3 +3146,302 @@ macos.desktopshellmodel.photos.plural = { $count ->
     [many] { $display } de photos
     *[other] { $display } photos
     }
+
+macos.desktopimportpage.discovery.a11ydismiss = masquer { $name }
+
+macos.desktopimportpage.discovery.a11yimport = importer { $name }
+
+macos.desktopimportpage.discovery.a11yrecover = afficher de nouveau { $name }
+
+macos.desktopimportpage.discovery.a11yreveal = afficher { $name } dans le Finder
+
+macos.desktopimportpage.discovery.actioncancel = annuler
+
+macos.desktopimportpage.discovery.actioncheckagain = vérifier de nouveau
+
+macos.desktopimportpage.discovery.actioncheckanother = vérifier un autre dossier…
+
+macos.desktopimportpage.discovery.actioncheckdefault = vérifier { $folder }
+
+macos.desktopimportpage.discovery.actionchecknow = vérifier maintenant
+
+macos.desktopimportpage.discovery.actionchooseanother = choisir un autre dossier…
+
+macos.desktopimportpage.discovery.actionchoosefolder = choisir un dossier…
+
+macos.desktopimportpage.discovery.actionchooselocal = choisir un dossier local…
+
+macos.desktopimportpage.discovery.actionclose = fermer les résultats
+
+macos.desktopimportpage.discovery.actiondismiss = masquer
+
+macos.desktopimportpage.discovery.actionerror = cette étape n’a pas pu aboutir. réessaie.
+
+macos.desktopimportpage.discovery.actionimport = importer…
+
+macos.desktopimportpage.discovery.actionopensystemsettings = ouvrir Réglages Système
+
+macos.desktopimportpage.discovery.actionreveal = afficher dans le Finder
+
+macos.desktopimportpage.discovery.actionshowagain = afficher de nouveau
+
+macos.desktopimportpage.discovery.actionswitchrepeat = passer les vérifications répétées sur { $folder }
+
+macos.desktopimportpage.discovery.actiontryagain = réessayer
+
+macos.desktopimportpage.discovery.actionturnoff = désactiver
+
+macos.desktopimportpage.discovery.alldismissed = toutes les suggestions de cette vérification sont masquées.
+
+macos.desktopimportpage.discovery.cancelled = vérification annulée.
+
+macos.desktopimportpage.discovery.checkedheader = { $folder } vérifié · { $when }
+
+macos.desktopimportpage.discovery.checkingdetail = lecture des noms de fichiers et des listes de fichiers ZIP locaux.
+
+macos.desktopimportpage.discovery.checkingfolder = vérification de { $folder }…
+
+macos.desktopimportpage.discovery.confirmbtnentire = importer tout le fichier
+
+macos.desktopimportpage.discovery.confirmbtnfile = importer le fichier
+
+macos.desktopimportpage.discovery.confirmbtnleave = laisser ici
+
+macos.desktopimportpage.discovery.confirmbtnpackage = préparer et importer
+
+macos.desktopimportpage.discovery.confirmdestination = destination
+
+macos.desktopimportpage.discovery.confirmhealthsized = tout le fichier de { $size } part vers ton journal pour le traitement d’importation. ton journal le conserve une heure pour te laisser prévisualiser et confirmer avant d’ajouter quoi que ce soit, puis supprime automatiquement la copie envoyée dès la fin du traitement.
+
+macos.desktopimportpage.discovery.confirmhealthunsized = tout le fichier part vers ton journal pour le traitement d’importation. ton journal le conserve une heure pour te laisser prévisualiser et confirmer avant d’ajouter quoi que ce soit, puis supprime automatiquement la copie envoyée dès la fin du traitement.
+
+macos.desktopimportpage.discovery.confirmmacjournalfolder = ce Mac regroupe les entrées, photos et fichiers audio de ce dossier en un seul export vers ton journal pour le traitement d’importation, en convertissant les photos si besoin. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée.
+
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = ce Mac regroupe les entrées, photos et fichiers audio de ce fichier de { $size } en un seul export vers ton journal pour le traitement d’importation, en convertissant les photos si besoin. s’il ne s’agit pas d’un export Apple Journal ou qu’il ne peut pas être regroupé, rien n’est envoyé à ton journal. ton journal vérifie l’export et supprime automatiquement la copie envoyée une fois l’importation terminée.
+
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = ce Mac regroupe les entrées, photos et fichiers audio de ce fichier en un seul export vers ton journal pour le traitement d’importation, en convertissant les photos si besoin. s’il ne s’agit pas d’un export Apple Journal ou qu’il ne peut pas être regroupé, rien n’est envoyé à ton journal. ton journal vérifie l’export et supprime automatiquement la copie envoyée une fois l’importation terminée.
+
+macos.desktopimportpage.discovery.confirmmixedbloggersized = tout le fichier de { $size } part vers ton journal pour le traitement d’importation, même si cette importation ne reprend que Blogger. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée.
+
+macos.desktopimportpage.discovery.confirmmixedbloggerunsized = tout le fichier part vers ton journal pour le traitement d’importation, même si cette importation ne reprend que Blogger. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée.
+
+macos.desktopimportpage.discovery.confirmmixedgeminisized = tout le fichier de { $size } part vers ton journal pour le traitement d’importation, même si cette importation ne reprend que l’activité Gemini. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée, sauf si garder les fichiers d’origine est activé pour Gemini dans ton journal.
+
+macos.desktopimportpage.discovery.confirmmixedgeminiunsized = tout le fichier part vers ton journal pour le traitement d’importation, même si cette importation ne reprend que l’activité Gemini. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée, sauf si garder les fichiers d’origine est activé pour Gemini dans ton journal.
+
+macos.desktopimportpage.discovery.confirmmixedkeepbloggersized = tout le fichier de { $size } part vers ton journal pour le traitement d’importation, même si cette importation ne reprend que Google Keep et Blogger. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée.
+
+macos.desktopimportpage.discovery.confirmmixedkeepbloggerunsized = tout le fichier part vers ton journal pour le traitement d’importation, même si cette importation ne reprend que Google Keep et Blogger. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée.
+
+macos.desktopimportpage.discovery.confirmmixedkeepsized = tout le fichier de { $size } part vers ton journal pour le traitement d’importation, même si cette importation ne reprend que Google Keep. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée.
+
+macos.desktopimportpage.discovery.confirmmixedkeepunsized = tout le fichier part vers ton journal pour le traitement d’importation, même si cette importation ne reprend que Google Keep. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée.
+
+macos.desktopimportpage.discovery.confirmregularautoremovesized = ce fichier de { $size } part vers ton journal pour le traitement d’importation. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée.
+
+macos.desktopimportpage.discovery.confirmregularautoremoveunsized = ce fichier part vers ton journal pour le traitement d’importation. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée.
+
+macos.desktopimportpage.discovery.confirmregularkeepablesized = ce fichier de { $size } part vers ton journal pour le traitement d’importation. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée, sauf si garder les fichiers d’origine est activé pour ce format dans ton journal.
+
+macos.desktopimportpage.discovery.confirmregularkeepableunsized = ce fichier part vers ton journal pour le traitement d’importation. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée, sauf si garder les fichiers d’origine est activé pour ce format dans ton journal.
+
+macos.desktopimportpage.discovery.defermark = confirme la marque de ton journal avant de chercher des exports. tu peux toujours choisir des fichiers manuellement.
+
+macos.desktopimportpage.discovery.deferoffline = ton journal est injoignable pour l’instant, cette app ne peut donc pas confirmer quels formats d’export il prend en charge. choisis des fichiers manuellement ou réessaie une fois connecté.
+
+macos.desktopimportpage.discovery.deferunpaired = connecte un journal pour trouver des exports ici. ton journal indique à cette app les formats qu’il prend en charge. tu peux toujours choisir des fichiers manuellement.
+
+macos.desktopimportpage.discovery.deferunsupported = mets à jour ton journal pour trouver des exports pris en charge ici. tu peux toujours choisir des fichiers manuellement.
+
+macos.desktopimportpage.discovery.detailsb1 = regarde uniquement les fichiers et tout dossier d’export Apple Journal décompressé (AppleJournalEntries) directement dans le dossier choisi, ainsi que les listes de fichiers dans les ZIP locaux présents.
+
+macos.desktopimportpage.discovery.detailsb2 = ne lit jamais le contenu des entrées, ne décompresse aucune archive et n’envoie ni noms de fichiers, ni chemins, ni résultats hors de cet ordinateur.
+
+macos.desktopimportpage.discovery.detailsb3 = ignore les fichiers présents uniquement dans le cloud, les téléchargements en cours, les fichiers cachés, les liens et les archives chiffrées ou illisibles.
+
+macos.desktopimportpage.discovery.detailsb4 = reste séparée de tes dossiers synchronisés ; désactiver la vérification les laisse intacts.
+
+macos.desktopimportpage.discovery.detailstoggle = ce que regarde la vérification
+
+macos.desktopimportpage.discovery.dismissedtoggle = masqués ({ $count })
+
+macos.desktopimportpage.discovery.emptyclean = aucun export pris en charge trouvé dans { $folder }.
+
+macos.desktopimportpage.discovery.emptypartial = aucun export pris en charge trouvé dans { $folder }, mais certains éléments n’ont pas pu être vérifiés.
+
+macos.desktopimportpage.discovery.heading = trouver des exports
+
+macos.desktopimportpage.discovery.issueaccess = l’app solstone n’a pas pu ouvrir cet élément. vérifie les autorisations du dossier ou choisis un autre dossier.
+
+macos.desktopimportpage.discovery.issuechanged = cet élément a changé depuis la dernière vérification. vérifie les détails mis à jour puis choisis de nouveau.
+
+macos.desktopimportpage.discovery.issuefailed = impossible de préparer cet élément pour l’importation. rien n’a été envoyé à ton journal.
+
+macos.desktopimportpage.discovery.issuegone = cet élément n’est plus dans { $folder }. vérifie de nouveau pour actualiser la liste.
+
+macos.desktopimportpage.discovery.issueunavailable = impossible de confirmer ton journal pour cette importation. vérifie la connexion avec ton journal et réessaie.
+
+macos.desktopimportpage.discovery.kindblogger = export Blogger possible
+
+macos.desktopimportpage.discovery.kindchat = export de discussion possible
+
+macos.desktopimportpage.discovery.kindenex = export Evernote possible
+
+macos.desktopimportpage.discovery.kindgemini = export d’activité Gemini possible
+
+macos.desktopimportpage.discovery.kindhealth = export Apple Health possible
+
+macos.desktopimportpage.discovery.kindjournal = export Apple Journal possible
+
+macos.desktopimportpage.discovery.kindkeep = export Google Keep possible
+
+macos.desktopimportpage.discovery.kindkeepblogger = export Google Keep et Blogger possible
+
+macos.desktopimportpage.discovery.macjournalpair = un dossier et un fichier ZIP ont tous deux été trouvés ici. choisis-en un à importer ; l’app solstone ne peut pas savoir si leur contenu est identique.
+
+macos.desktopimportpage.discovery.metasized = { $folder } · { $size } · { $date }
+
+macos.desktopimportpage.discovery.metaunsized = { $folder } · { $date }
+
+macos.desktopimportpage.discovery.mixedcaveatgemini = ZIP mixte · choisir cet élément envoie tout le fichier vers ton journal pour le traitement d’importation ; ton journal supprime la copie envoyée une fois terminé, sauf si garder les fichiers d’origine est activé pour Gemini.
+
+macos.desktopimportpage.discovery.mixedcaveattakeout = ZIP mixte · choisir cet élément envoie tout le fichier vers ton journal pour le traitement d’importation ; ton journal supprime la copie envoyée une fois terminé.
+
+macos.desktopimportpage.discovery.onetimeaccess = l’app solstone n’a pas accès à { $folder }. autorise l’accès dans Réglages Système › Confidentialité et sécurité › Fichiers et dossiers, ou choisis un autre dossier.
+
+macos.desktopimportpage.discovery.onetimecloudbody = l’app solstone ignore les dossiers cloud, redirigés ou distants pour que la vérification ne déclenche pas de téléchargements. choisis plutôt un dossier local.
+
+macos.desktopimportpage.discovery.onetimecloudheadline = { $folder } n’est pas un dossier local
+
+macos.desktopimportpage.discovery.otherheader = vérification ponctuelle · { $folder }
+
+macos.desktopimportpage.discovery.othersubnote = les vérifications répétées restent sur { $repeatfolder }.
+
+macos.desktopimportpage.discovery.overlaponetime = { $folder } est aussi synchronisé dans dossiers. la recherche d’exports ici est séparée et laisse la synchronisation dans dossiers intacte.
+
+macos.desktopimportpage.discovery.overlaprepeat = { $folder } est aussi synchronisé dans dossiers. la recherche d’exports ici est séparée ; désactiver cette option le laisse synchronisé dans dossiers.
+
+macos.desktopimportpage.discovery.oversizechip = trop volumineux
+
+macos.desktopimportpage.discovery.oversizedetailsized = { $size } · ce fichier dépasse la limite d’importation de { $limit }. si le service propose des exports plus petits, demande plutôt un export plus petit.
+
+macos.desktopimportpage.discovery.oversizedetailunsized = ce fichier dépasse la limite d’importation de { $limit }. si le service propose des exports plus petits, demande plutôt un export plus petit.
+
+macos.desktopimportpage.discovery.pausedaccessbody = les suggestions précédentes ont été masquées. rétablis l’accès ou choisis un autre dossier pour reprendre la vérification.
+
+macos.desktopimportpage.discovery.pausedaccessheadline = vérification en pause · l’app solstone ne peut pas accéder à { $folder }
+
+macos.desktopimportpage.discovery.pausedcloudbody = l’app solstone n’a pas pu confirmer { $folder } à son emplacement local d’origine et ignore les dossiers cloud, redirigés ou distants pour que la vérification ne déclenche pas de téléchargements. choisis plutôt un dossier local.
+
+macos.desktopimportpage.discovery.pausedcloudheadline = vérification en pause · { $folder } a été déplacé ou n’est pas local
+
+macos.desktopimportpage.discovery.reasonblogger = la liste du ZIP correspond à un export Blogger.
+
+macos.desktopimportpage.discovery.reasonchat = la liste du ZIP inclut conversations.json. ton journal détermine s’il s’agit de ChatGPT ou de Claude.
+
+macos.desktopimportpage.discovery.reasonenex = fichier .enex.
+
+macos.desktopimportpage.discovery.reasongemini = la liste du ZIP correspond à un export d’activité Gemini.
+
+macos.desktopimportpage.discovery.reasonhealth = la liste du ZIP correspond à un export Apple Health.
+
+macos.desktopimportpage.discovery.reasonjournalfolder = le dossier correspond à la structure d’un export Apple Journal.
+
+macos.desktopimportpage.discovery.reasonjournalzip = la liste du ZIP correspond à un export Apple Journal.
+
+macos.desktopimportpage.discovery.reasonkeep = la liste du ZIP correspond à un export Google Keep.
+
+macos.desktopimportpage.discovery.reasonkeepblogger = la liste du ZIP correspond à Google Keep et Blogger.
+
+macos.desktopimportpage.discovery.reasonmixedblogger = la liste du ZIP correspond à Blogger avec d’autres fichiers.
+
+macos.desktopimportpage.discovery.reasonmixedgemini = la liste du ZIP correspond à une activité Gemini avec d’autres fichiers.
+
+macos.desktopimportpage.discovery.reasonmixedkeep = la liste du ZIP correspond à Google Keep avec d’autres fichiers.
+
+macos.desktopimportpage.discovery.reasonmixedkeepblogger = la liste du ZIP correspond à Google Keep et Blogger avec d’autres fichiers.
+
+macos.desktopimportpage.discovery.repeatactiveidle = vérification automatique de { $folder }
+
+macos.desktopimportpage.discovery.repeatmeta = dernière vérification { $when }
+
+macos.desktopimportpage.discovery.repeatmetapartial = dernière vérification { $when } · certains éléments ignorés
+
+macos.desktopimportpage.discovery.repeatoptinempty = si tu as demandé un export qui n’est pas encore arrivé, vérifie de nouveau { $folder } au démarrage de l’app solstone, au réveil de ce Mac, à l’ouverture d’importation et environ toutes les 15 minutes pendant que l’app tourne. les vérifications répétées inspectent aussi les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé ici et affichent un nombre sur importation dès qu’un nouvel export arrive.
+
+macos.desktopimportpage.discovery.repeatoptinenable = continuer à vérifier { $folder }
+
+macos.desktopimportpage.discovery.repeatoptinheading = continuer à vérifier { $folder } ?
+
+macos.desktopimportpage.discovery.repeatoptinmatches = vérifie de nouveau { $folder } au démarrage de l’app solstone, au réveil de ce Mac, à l’ouverture d’importation et environ toutes les 15 minutes pendant que l’app tourne. les vérifications répétées inspectent aussi les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé ici. les résultats de cette vérification restent tels quels ; seuls les nouveaux exports qui arrivent ensuite affichent un nombre sur importation.
+
+macos.desktopimportpage.discovery.repeatoptinnotnow = pas maintenant
+
+macos.desktopimportpage.discovery.scopedefault = vérifie { $folder } pour trouver des exports que ton journal peut importer. la vérification lit les noms de fichiers, ainsi que les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé présent, y compris les ZIP sans rapport ; le contenu des entrées reste fermé, et rien ne part vers ton journal tant que tu ne choisis pas un élément.
+
+macos.desktopimportpage.discovery.scopemanual = choisis un dossier local à vérifier pour trouver des exports que ton journal peut importer. la vérification lit les noms de fichiers, ainsi que les listes de fichiers dans les ZIP locaux et tout dossier d’export Apple Journal décompressé présent, y compris les ZIP sans rapport ; le contenu des entrées reste fermé, et rien ne part vers ton journal tant que tu ne choisis pas un élément.
+
+macos.desktopimportpage.discovery.skippedbody = l’app solstone ignore les fichiers cloud pour qu’aucun téléchargement ne se déclenche tout seul, ainsi que les téléchargements en cours, les liens, les éléments cachés, les fichiers ZIP chiffrés ou illisibles, les archives dépassant la limite de liste et les éléments restants si un très grand dossier atteint la limite de vérification.
+
+macos.desktopimportpage.discovery.skippedcounted.plural = { $count ->
+    [one] { $count } élément ignoré dans { $folder } car il n’a pas pu être vérifié.
+    [many] { $count } éléments ignorés dans { $folder } car ils n’ont pas pu être vérifiés.
+   *[other] { $count } éléments ignorés dans { $folder } car ils n’ont pas pu être vérifiés.
+}
+
+macos.desktopimportpage.discovery.skippedlimit = certains éléments dans { $folder } n’ont pas pu être vérifiés.
+
+macos.desktopimportpage.discovery.skippedtoggle = pourquoi certains éléments ont été ignorés
+
+macos.desktopimportpage.discovery.splitgap.plural = { $count ->
+    [one] la partie { $missing } manque ici, et le nombre total de parties est inconnu. l’app solstone ne combine pas les parties automatiquement.
+    [many] les parties { $missing } manquent ici, et le nombre total de parties est inconnu. l’app solstone ne combine pas les parties automatiquement.
+   *[other] les parties { $missing } manquent ici, et le nombre total de parties est inconnu. l’app solstone ne combine pas les parties automatiquement.
+}
+
+macos.desktopimportpage.discovery.splitguidance = pour importer proprement, demande un export Google Takeout plus petit contenant uniquement le produit voulu.
+
+macos.desktopimportpage.discovery.splitheading.plural = { $count ->
+    [one] export fractionné possible · { $count } partie trouvée
+    [many] export fractionné possible · { $count } parties trouvées
+   *[other] export fractionné possible · { $count } parties trouvées
+}
+
+macos.desktopimportpage.discovery.splitunknown.plural = { $count ->
+    [one] seule la partie { $parts } est présente ici, et le nombre total de parties est inconnu. l’app solstone ne combine pas les parties automatiquement.
+    [many] seules les parties { $parts } sont présentes ici, et le nombre total de parties est inconnu. l’app solstone ne combine pas les parties automatiquement.
+   *[other] seules les parties { $parts } sont présentes ici, et le nombre total de parties est inconnu. l’app solstone ne combine pas les parties automatiquement.
+}
+
+macos.desktopimportpage.discovery.stopped = vérification de { $folder } arrêtée ; ses suggestions et éléments masqués enregistrés ont été effacés. les importations déjà choisies ne sont pas touchées.
+
+macos.desktopimportpage.discovery.stoppedmacnote = cela oublie le dossier dans l’app solstone sans modifier Fichiers et dossiers dans Réglages Système.
+
+macos.desktopimportpage.discovery.switchbody = la vérification de { $oldfolder } s’arrêtera et ses éléments masqués enregistrés seront effacés. les importations déjà choisies ne sont pas touchées.
+
+macos.desktopimportpage.discovery.switchconfirm = changer de dossier
+
+macos.desktopimportpage.discovery.switchheading = passer les vérifications répétées sur { $newfolder } ?
+
+macos.desktopimportpage.discovery.switchkeep = garder { $oldfolder }
+
+macos.desktopimportpage.discovery.xdghome = aucun dossier Téléchargements séparé n’est défini sur cet ordinateur. l’app solstone ne vérifiera pas tout ton dossier personnel ; choisis plutôt un dossier précis.
+
+macos.desktopimportpage.tilediscovery.plural = { $count ->
+    [one] { $count } export possible
+    [many] { $count } exports possibles
+   *[other] { $count } exports possibles
+}
+
+macos.desktopimportpage.tilediscoverya11y.plural = { $count ->
+    [one] importation, { $count } export possible
+    [many] importation, { $count } exports possibles
+   *[other] importation, { $count } exports possibles
+}
+
+macos.info.nsdesktopfolderusagedescription = l’app solstone reçoit les captures d’écran du Bureau lorsque tu actives les captures, ou des notes et fichiers des dossiers que tu choisis, ou vérifie le Bureau pour des exports quand tu le demandes, et seul ce que tu choisis va dans ton journal.
+
+macos.info.nsdocumentsfolderusagedescription = l’app solstone cherche dans Documents les exports que tu lui demandes de vérifier, ou reçoit des notes, captures d’écran ou fichiers des dossiers que tu choisis, et seul ce que tu choisis va dans ton journal.
+
+macos.info.nsdownloadsfolderusagedescription = l’app solstone cherche dans Téléchargements les exports que tu lui demandes de vérifier, ou reçoit des notes, captures d’écran ou fichiers des dossiers que tu choisis, et seul ce que tu choisis va dans ton journal.
+

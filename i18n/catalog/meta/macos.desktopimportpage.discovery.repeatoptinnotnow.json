@@ -1,0 +1,16 @@
+{
+  "description": "Dismiss repeat-check opt-in card.",
+  "context": "Dismiss repeat-check opt-in card.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "13ce3043ce9102483422d8a3979481f6c06cc4cbd2a2430cfae05f13a1e7fc32",
+  "risk": "routine",
+  "auto_merge": true
+}

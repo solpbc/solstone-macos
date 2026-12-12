@@ -1,0 +1,16 @@
+{
+  "description": "Inline confirmation copy for auto-removed file without size.",
+  "context": "Inline confirmation copy for auto-removed file without size.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "adbb91e0181ca50f823da5db35f56839f973639de5d93e9e35f5543430e4f263",
+  "risk": "routine",
+  "auto_merge": true
+}

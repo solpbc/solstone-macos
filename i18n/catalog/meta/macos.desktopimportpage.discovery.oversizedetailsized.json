@@ -1,0 +1,25 @@
+{
+  "description": "Oversized row explanation when file size is known.",
+  "context": "Oversized row explanation when file size is known.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "size",
+      "type": "string"
+    },
+    {
+      "name": "limit",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "e1cda2e73a92dfc71b272ac9b0f8476510086cf24871118e6dcd1d2e6a0fa92b",
+  "risk": "routine",
+  "auto_merge": true
+}

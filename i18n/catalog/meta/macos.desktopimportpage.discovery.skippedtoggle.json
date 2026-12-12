@@ -1,0 +1,16 @@
+{
+  "description": "Disclosure button explaining skipped discovery items.",
+  "context": "Disclosure button explaining skipped discovery items.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "7a40f0dc62f8f453bdaa2e079dfdd9cfb9c72df3ecbf614b3291cbba583d7191",
+  "risk": "routine",
+  "auto_merge": true
+}

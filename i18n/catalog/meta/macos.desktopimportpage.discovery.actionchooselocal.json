@@ -1,0 +1,16 @@
+{
+  "description": "Action choosing a local folder after cloud or remote refusal.",
+  "context": "Action choosing a local folder after cloud or remote refusal.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "4056055986d232cb54adfd06e8e60bf2f43186fd3f32ebd283d698fb730ada14",
+  "risk": "routine",
+  "auto_merge": true
+}

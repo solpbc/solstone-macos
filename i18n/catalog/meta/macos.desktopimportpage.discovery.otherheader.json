@@ -1,0 +1,21 @@
+{
+  "description": "Header for one-time check shown alongside active repeat check.",
+  "context": "Header for one-time check shown alongside active repeat check.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "899e1748d436eaf9e67129a65c08a0e9d9c1c36af1a31fc9bb0097a543320b4a",
+  "risk": "routine",
+  "auto_merge": true
+}

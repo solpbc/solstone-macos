@@ -1026,6 +1026,262 @@
 	<string>scegli i file…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e636f756c646e7472656164696d706f7274736f6e746869736465766963656e6f7468696e676861736265656e72</key>
 	<string>non è stato possibile leggere le importazioni su questo dispositivo. non è stato rimosso niente. riavvia l'app di solstone per riprovare.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e613131796469736d697373</key>
+	<string>ignora ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e61313179696d706f7274</key>
+	<string>importa ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e613131797265636f766572</key>
+	<string>mostra di nuovo ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6131317972657665616c</key>
+	<string>mostra ⁨%1$@⁩ nel Finder</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e63616e63656c</key>
+	<string>annulla</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e636865636b616761696e</key>
+	<string>controlla di nuovo</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e636865636b616e6f74686572</key>
+	<string>controlla un'altra cartella…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e636865636b64656661756c74</key>
+	<string>controlla ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e636865636b6e6f77</key>
+	<string>controlla ora</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e63686f6f7365616e6f74686572</key>
+	<string>scegli un'altra cartella…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e63686f6f7365666f6c646572</key>
+	<string>scegli una cartella…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e63686f6f73656c6f63616c</key>
+	<string>scegli una cartella locale…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e636c6f7365</key>
+	<string>chiudi risultati</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e6469736d697373</key>
+	<string>ignora</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e6572726f72</key>
+	<string>questo passaggio non è riuscito. riprova.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e696d706f7274</key>
+	<string>importa…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e6f70656e73797374656d73657474696e6773</key>
+	<string>apri Impostazioni di Sistema</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e72657665616c</key>
+	<string>mostra nel Finder</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e73686f77616761696e</key>
+	<string>mostra di nuovo</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e737769746368726570656174</key>
+	<string>passa i controlli ripetuti a ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e747279616761696e</key>
+	<string>riprova</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e7475726e6f6666</key>
+	<string>disattiva</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616c6c6469736d6973736564</key>
+	<string>tutti i suggerimenti di questo controllo sono stati ignorati.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e63616e63656c6c6564</key>
+	<string>controllo annullato.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636865636b6564686561646572</key>
+	<string>controllata ⁨%1$@⁩ · ⁨%2$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636865636b696e6764657461696c</key>
+	<string>lettura dei nomi dei file e degli elenchi nei file ZIP locali.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636865636b696e67666f6c646572</key>
+	<string>controllo di ⁨%1$@⁩…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d62746e656e74697265</key>
+	<string>importa intero file</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d62746e66696c65</key>
+	<string>importa file</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d62746e6c65617665</key>
+	<string>lascia qui</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d62746e7061636b616765</key>
+	<string>impacchetta e importa</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d64657374696e6174696f6e</key>
+	<string>destinazione</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6865616c746873697a6564</key>
+	<string>l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo tiene per un'ora così puoi vedere l'anteprima e confermare prima di aggiungere qualcosa, e rimuove automaticamente la copia caricata quando il processo termina.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6865616c7468756e73697a6564</key>
+	<string>l'intero file va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo tiene per un'ora così puoi vedere l'anteprima e confermare prima di aggiungere qualcosa, e rimuove automaticamente la copia caricata quando il processo termina.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c666f6c646572</key>
+	<string>questo Mac impacchetta le voci, le foto e l'audio di questa cartella in un'unica esportazione per il tuo diario per l'elaborazione dell'importazione, convertendo le foto se serve. il tuo diario la controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c7a697073697a6564</key>
+	<string>this mac packages the entries, photos, and audio in this ⁨%1$@⁩ file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c7a6970756e73697a6564</key>
+	<string>this mac packages the entries, photos, and audio in this file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d69786564626c6f6767657273697a6564</key>
+	<string>l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo Blogger. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d69786564626c6f67676572756e73697a6564</key>
+	<string>l'intero file va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo Blogger. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d6978656467656d696e6973697a6564</key>
+	<string>l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo l'attività Gemini. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che conserva gli originali sia attivo per Gemini nel tuo diario.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d6978656467656d696e69756e73697a6564</key>
+	<string>l'intero file va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo l'attività Gemini. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che conserva gli originali sia attivo per Gemini nel tuo diario.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d697865646b656570626c6f6767657273697a6564</key>
+	<string>l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo Google Keep e Blogger. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d697865646b656570626c6f67676572756e73697a6564</key>
+	<string>l'intero file va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo Google Keep e Blogger. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d697865646b65657073697a6564</key>
+	<string>l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo Google Keep. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d697865646b656570756e73697a6564</key>
+	<string>l'intero file va nel tuo diario per l'elaborazione dell'importazione, anche se questa importazione prende solo Google Keep. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d726567756c61726175746f72656d6f766573697a6564</key>
+	<string>questo file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d726567756c61726175746f72656d6f7665756e73697a6564</key>
+	<string>questo file va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d726567756c61726b65657061626c6573697a6564</key>
+	<string>questo file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che conserva gli originali sia attivo per questo formato nel tuo diario.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d726567756c61726b65657061626c65756e73697a6564</key>
+	<string>questo file va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che conserva gli originali sia attivo per questo formato nel tuo diario.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64656665726d61726b</key>
+	<string>conferma la marca del tuo diario prima di cercare esportazioni. puoi comunque scegliere i file manualmente.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64656665726f66666c696e65</key>
+	<string>il tuo diario non è raggiungibile ora, quindi questa app non può confermare quali formati di esportazione supporta. scegli i file manualmente o riprova quando sei connesso.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6465666572756e706169726564</key>
+	<string>connetti un diario per trovare esportazioni qui. il tuo diario indica a questa app quali formati supporta. puoi comunque scegliere i file manualmente.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6465666572756e737570706f72746564</key>
+	<string>aggiorna il tuo diario per trovare esportazioni supportate qui. puoi comunque scegliere i file manualmente.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c736231</key>
+	<string>guarda solo i file ed eventuali cartelle estratte di Apple Journal (AppleJournalEntries) direttamente nella cartella scelta, oltre agli elenchi di file nei file ZIP locali presenti.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c736232</key>
+	<string>non legge mai il contenuto delle voci, non estrae archivi e non invia nomi di file, percorsi o corrispondenze fuori da questo computer.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c736233</key>
+	<string>salta i segnaposto solo cloud, i download attivi, i file nascosti, i collegamenti e gli archivi crittografati o illeggibili.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c736234</key>
+	<string>resta separato dalle cartelle in sincronizzazione; disattivare il controllo le lascia intatte.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c73746f67676c65</key>
+	<string>che cosa guarda il controllo</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6469736d6973736564746f67676c65</key>
+	<string>ignorati (⁨%1$@⁩)</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e656d707479636c65616e</key>
+	<string>nessuna esportazione supportata trovata in ⁨%1$@⁩.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e656d7074797061727469616c</key>
+	<string>nessuna esportazione supportata trovata in ⁨%1$@⁩, ma alcuni elementi non sono stati controllati.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e68656164696e67</key>
+	<string>trova esportazioni</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565616363657373</key>
+	<string>l'app di solstone non è riuscita ad aprire questo elemento. controlla i permessi della cartella o scegli un'altra cartella.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e69737375656368616e676564</key>
+	<string>questo elemento è cambiato dall'ultimo controllo. rivedi i dettagli aggiornati e scegli di nuovo.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e69737375656661696c6564</key>
+	<string>couldn't prepare this item for import. nothing went to your journal.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565676f6e65</key>
+	<string>quell'elemento non è più in ⁨%1$@⁩. controlla di nuovo per aggiornare l'elenco.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565756e617661696c61626c65</key>
+	<string>non è stato possibile confermare il tuo diario per questa importazione. controlla la connessione con il diario e riprova.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e64626c6f67676572</key>
+	<string>possibile esportazione Blogger</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e6463686174</key>
+	<string>possibile esportazione chat</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e64656e6578</key>
+	<string>possibile esportazione Evernote</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e6467656d696e69</key>
+	<string>possibile esportazione attività Gemini</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e646865616c7468</key>
+	<string>possibile esportazione Apple Health</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e646a6f75726e616c</key>
+	<string>possibile esportazione Apple Journal</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e646b656570</key>
+	<string>possibile esportazione Google Keep</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e646b656570626c6f67676572</key>
+	<string>possibile esportazione Google Keep e Blogger</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d61636a6f75726e616c70616972</key>
+	<string>qui sono stati trovati sia una cartella sia un file ZIP. scegline uno da importare; l'app di solstone non può sapere se il contenuto è identico.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d65746173697a6564</key>
+	<string>⁨%1$@⁩ · ⁨%2$@⁩ · ⁨%3$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d657461756e73697a6564</key>
+	<string>⁨%1$@⁩ · ⁨%2$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617467656d696e69</key>
+	<string>ZIP misto · scegliendo questo l'intero file va al tuo diario per l'elaborazione dell'importazione; il tuo diario rimuove la copia caricata al termine, salvo che conserva gli originali sia attivo per Gemini.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617474616b656f7574</key>
+	<string>ZIP misto · scegliendo questo l'intero file va al tuo diario per l'elaborazione dell'importazione; il tuo diario rimuove la copia caricata al termine.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65616363657373</key>
+	<string>l'app di solstone non ha accesso a ⁨%1$@⁩. consenti l'accesso in Impostazioni di Sistema › Privacy e sicurezza › File e cartelle, o scegli un'altra cartella.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65636c6f7564626f6479</key>
+	<string>l'app di solstone salta cartelle cloud, reindirizzate o remote così il controllo non avvia download. scegli invece una cartella locale.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65636c6f7564686561646c696e65</key>
+	<string>⁨%1$@⁩ non è una cartella locale</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f74686572686561646572</key>
+	<string>controllo singolo · ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f746865727375626e6f7465</key>
+	<string>i controlli ripetuti restano su ⁨%1$@⁩.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f7665726c61706f6e6574696d65</key>
+	<string>⁨%1$@⁩ è anche in sincronizzazione in cartelle. cercare esportazioni qui è separato e lascia intatta la sincronizzazione in cartelle.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f7665726c6170726570656174</key>
+	<string>⁨%1$@⁩ è anche in sincronizzazione in cartelle. cercare esportazioni qui è separato; disattivarlo lascia la sincronizzazione attiva in cartelle.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f76657273697a6563686970</key>
+	<string>troppo grande</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f76657273697a6564657461696c73697a6564</key>
+	<string>⁨%1$@⁩ · questo file supera il limite di importazione di ⁨%2$@⁩. se il servizio offre esportazioni più piccole, richiedine una più piccola.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f76657273697a6564657461696c756e73697a6564</key>
+	<string>questo file supera il limite di importazione di ⁨%1$@⁩. se il servizio offre esportazioni più piccole, richiedine una più piccola.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564616363657373626f6479</key>
+	<string>i suggerimenti precedenti sono stati nascosti. ripristina l'accesso o scegli un'altra cartella per riprendere il controllo.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564616363657373686561646c696e65</key>
+	<string>controllo in pausa · l'app di solstone non può accedere a ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564636c6f7564626f6479</key>
+	<string>l'app di solstone non ha potuto confermare ⁨%1$@⁩ nella sua posizione locale originale e salta cartelle cloud, reindirizzate o remote così il controllo non avvia download. scegli invece una cartella locale.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564636c6f7564686561646c696e65</key>
+	<string>controllo in pausa · ⁨%1$@⁩ si è spostata o non è locale</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e626c6f67676572</key>
+	<string>l'elenco ZIP corrisponde a un'esportazione Blogger.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e63686174</key>
+	<string>l'elenco ZIP include conversations.json. il tuo diario capisce se è ChatGPT o Claude.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e656e6578</key>
+	<string>file .enex.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e67656d696e69</key>
+	<string>l'elenco ZIP corrisponde a un'esportazione attività Gemini.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6865616c7468</key>
+	<string>l'elenco ZIP corrisponde a un'esportazione Apple Health.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6a6f75726e616c666f6c646572</key>
+	<string>la cartella corrisponde alla struttura di un'esportazione Apple Journal.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6a6f75726e616c7a6970</key>
+	<string>l'elenco ZIP corrisponde a un'esportazione Apple Journal.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6b656570</key>
+	<string>l'elenco ZIP corrisponde a un'esportazione Google Keep.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6b656570626c6f67676572</key>
+	<string>l'elenco ZIP corrisponde a Google Keep e Blogger.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6d69786564626c6f67676572</key>
+	<string>l'elenco ZIP corrisponde a Blogger insieme ad altri file.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6d6978656467656d696e69</key>
+	<string>l'elenco ZIP corrisponde ad attività Gemini insieme ad altri file.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6d697865646b656570</key>
+	<string>l'elenco ZIP corrisponde a Google Keep insieme ad altri file.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6d697865646b656570626c6f67676572</key>
+	<string>l'elenco ZIP corrisponde a Google Keep e Blogger insieme ad altri file.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e72657065617461637469766569646c65</key>
+	<string>controllo automatico di ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746d657461</key>
+	<string>ultimo controllo ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746d6574617061727469616c</key>
+	<string>ultimo controllo ⁨%1$@⁩ · alcuni elementi saltati</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e656d707479</key>
+	<string>se hai richiesto un'esportazione che non è ancora arrivata, ricontrolla ⁨%1$@⁩ all'avvio dell'app di solstone, al risveglio di questo Mac, quando apri importazione e circa ogni 15 minuti mentre l'app è in esecuzione. i controlli ripetuti leggono anche qui gli elenchi di file nei file ZIP locali e in eventuali cartelle estratte di Apple Journal e mostrano un conteggio su importazione quando arriva una nuova esportazione.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e656e61626c65</key>
+	<string>continua a controllare ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e68656164696e67</key>
+	<string>continuare a controllare ⁨%1$@⁩?</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e6d617463686573</key>
+	<string>ricontrolla ⁨%1$@⁩ all'avvio dell'app di solstone, al risveglio di questo Mac, quando apri importazione e circa ogni 15 minuti mentre l'app è in esecuzione. i controlli ripetuti leggono anche qui gli elenchi di file nei file ZIP locali e in eventuali cartelle estratte di Apple Journal. i risultati di questo controllo restano così come sono; solo le nuove esportazioni che arrivano dopo mostrano un conteggio su importazione.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e6e6f746e6f77</key>
+	<string>non ora</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73636f706564656661756c74</key>
+	<string>controlla ⁨%1$@⁩ per cercare esportazioni che il tuo diario può importare. il controllo legge i nomi dei file e gli elenchi di file nei file ZIP locali e in eventuali cartelle estratte di Apple Journal presenti, inclusi ZIP non correlati; il contenuto delle voci resta chiuso e nulla va nel tuo diario finché non scegli un elemento.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73636f70656d616e75616c</key>
+	<string>scegli una cartella locale da controllare per esportazioni che il tuo diario può importare. il controllo legge i nomi dei file e gli elenchi di file nei file ZIP locali e in eventuali cartelle estratte di Apple Journal presenti, inclusi ZIP non correlati; il contenuto delle voci resta chiuso e nulla va nel tuo diario finché non scegli un elemento.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b6970706564626f6479</key>
+	<string>l'app di solstone salta i segnaposto cloud così nulla si scarica da solo, insieme a download attivi, collegamenti, elementi nascosti, file ZIP crittografati o illeggibili, archivi oltre il limite di elenco e gli elementi restanti se una cartella molto grande raggiunge il limite di controllo.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b69707065646c696d6974</key>
+	<string>alcuni elementi in ⁨%1$@⁩ non sono stati controllati.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b6970706564746f67676c65</key>
+	<string>perché alcuni elementi sono stati saltati</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c697467756964616e6365</key>
+	<string>per importare in modo pulito, richiedi un'esportazione Google Takeout più piccola con il solo prodotto che vuoi.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73746f70706564</key>
+	<string>controllo di ⁨%1$@⁩ interrotto e suggerimenti ed elementi ignorati salvati cancellati. le importazioni già scelte non cambiano.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73746f707065646d61636e6f7465</key>
+	<string>questo dimentica la cartella nell'app di solstone senza cambiare File e cartelle in Impostazioni di Sistema.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e737769746368626f6479</key>
+	<string>il controllo di ⁨%1$@⁩ si fermerà e gli elementi ignorati salvati verranno cancellati. le importazioni già scelte non cambiano.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e737769746368636f6e6669726d</key>
+	<string>cambia cartella</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73776974636868656164696e67</key>
+	<string>passare i controlli ripetuti a ⁨%1$@⁩?</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7377697463686b656570</key>
+	<string>tieni ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e786467686f6d65</key>
+	<string>su questo computer non è impostata una cartella Download separata. l'app di solstone non controlla l'intera cartella personale; scegli invece una cartella specifica.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e65787069726564</key>
 	<string>scaduta</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e66696c6573</key>

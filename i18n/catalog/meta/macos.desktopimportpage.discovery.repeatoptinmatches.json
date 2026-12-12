@@ -1,0 +1,21 @@
+{
+  "description": "Repeat opt-in body when check found matches (macOS).",
+  "context": "Repeat opt-in body when check found matches (macOS).",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "676e4c1a3ab283dc6c043fe11655de7a14bd90ba42349a6e23cc6a12e2b07403",
+  "risk": "routine",
+  "auto_merge": true
+}

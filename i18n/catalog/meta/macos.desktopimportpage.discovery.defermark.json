@@ -1,0 +1,16 @@
+{
+  "description": "Discovery card guidance when journal mark is unconfirmed.",
+  "context": "Discovery card guidance when journal mark is unconfirmed.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "de91ea296a4ad11673b9bf003384763c192bfa37a732fbd56524c67a15e6ee13",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Tentative listing reason for Blogger ZIP.",
+  "context": "Tentative listing reason for Blogger ZIP.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "fdb631fb317cda25f1f10b3e209d7a7bcfa99a6bc7db3f40e2430ab71af64e2a",
+  "risk": "routine",
+  "auto_merge": true
+}

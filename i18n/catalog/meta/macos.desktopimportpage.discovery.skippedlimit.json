@@ -1,0 +1,21 @@
+{
+  "description": "Uncounted skipped-items summary when folder or time limit stopped check early.",
+  "context": "Uncounted skipped-items summary when folder or time limit stopped check early.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "ba19216e0de5048e9ad633a3851055ea76a9583ded9896bd8c22162b3f954bb3",
+  "risk": "routine",
+  "auto_merge": true
+}

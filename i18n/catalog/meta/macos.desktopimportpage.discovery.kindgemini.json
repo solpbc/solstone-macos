@@ -1,0 +1,16 @@
+{
+  "description": "Tentative candidate label for Gemini activity.",
+  "context": "Tentative candidate label for Gemini activity.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "e540592e027cfaca25d168d446326e6754105e60222f16fc10190cd4c0e7dd7f",
+  "risk": "routine",
+  "auto_merge": true
+}

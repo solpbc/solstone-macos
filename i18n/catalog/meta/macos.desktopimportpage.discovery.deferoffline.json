@@ -1,0 +1,16 @@
+{
+  "description": "Discovery card guidance when journal capabilities cannot be confirmed offline.",
+  "context": "Discovery card guidance when journal capabilities cannot be confirmed offline.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "139f3733057f7a955878bdaf29b9e19da45fd2d37f85a960ac01be2e25991932",
+  "risk": "routine",
+  "auto_merge": true
+}

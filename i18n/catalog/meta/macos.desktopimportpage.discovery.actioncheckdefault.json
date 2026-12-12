@@ -1,0 +1,21 @@
+{
+  "description": "Primary action checking default Downloads folder.",
+  "context": "Primary action checking default Downloads folder.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "44d88008675d5a0e32c77a0ab0a34c5c8b82b72c2ae69724cd84429c7ef5d70b",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Recover a dismissed discovery candidate.",
+  "context": "Recover a dismissed discovery candidate.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "435878ae9be3c9200fb43e230cbb5ee5d3f7d48a18191e93edb617f7e74c4ddb",
+  "risk": "routine",
+  "auto_merge": true
+}

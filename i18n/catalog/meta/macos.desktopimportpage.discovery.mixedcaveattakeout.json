@@ -1,0 +1,16 @@
+{
+  "description": "Inline mixed-ZIP caveat for Google Keep or Blogger.",
+  "context": "Inline mixed-ZIP caveat for Google Keep or Blogger.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "45a53b719b505daa51dd3fa377ff3b7d46c685da78ef9aee6d0e0c7b975f6346",
+  "risk": "routine",
+  "auto_merge": true
+}

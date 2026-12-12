@@ -1026,6 +1026,262 @@
 	<string>choose files…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e636f756c646e7472656164696d706f7274736f6e746869736465766963656e6f7468696e676861736265656e72</key>
 	<string>couldn't read imports on this device. nothing has been removed. restart the solstone app to try again.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e613131796469736d697373</key>
+	<string>dismiss %1$@</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e61313179696d706f7274</key>
+	<string>import %1$@</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e613131797265636f766572</key>
+	<string>show %1$@ again</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6131317972657665616c</key>
+	<string>reveal %1$@ in Finder</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e63616e63656c</key>
+	<string>cancel</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e636865636b616761696e</key>
+	<string>check again</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e636865636b616e6f74686572</key>
+	<string>check another folder…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e636865636b64656661756c74</key>
+	<string>check %1$@</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e636865636b6e6f77</key>
+	<string>check now</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e63686f6f7365616e6f74686572</key>
+	<string>choose another folder…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e63686f6f7365666f6c646572</key>
+	<string>choose a folder…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e63686f6f73656c6f63616c</key>
+	<string>choose a local folder…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e636c6f7365</key>
+	<string>close results</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e6469736d697373</key>
+	<string>dismiss</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e6572726f72</key>
+	<string>this step couldn't finish. try again.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e696d706f7274</key>
+	<string>import…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e6f70656e73797374656d73657474696e6773</key>
+	<string>open System Settings</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e72657665616c</key>
+	<string>reveal in Finder</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e73686f77616761696e</key>
+	<string>show again</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e737769746368726570656174</key>
+	<string>switch repeat checks to %1$@</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e747279616761696e</key>
+	<string>try again</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e7475726e6f6666</key>
+	<string>turn off</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616c6c6469736d6973736564</key>
+	<string>all suggestions from this check are dismissed.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e63616e63656c6c6564</key>
+	<string>check cancelled.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636865636b6564686561646572</key>
+	<string>checked %1$@ · %2$@</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636865636b696e6764657461696c</key>
+	<string>reading file names and local ZIP file lists.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636865636b696e67666f6c646572</key>
+	<string>checking %1$@…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d62746e656e74697265</key>
+	<string>import entire file</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d62746e66696c65</key>
+	<string>import file</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d62746e6c65617665</key>
+	<string>leave it here</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d62746e7061636b616765</key>
+	<string>package and import</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d64657374696e6174696f6e</key>
+	<string>destination</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6865616c746873697a6564</key>
+	<string>the entire %1$@ file goes to your journal for import processing. your journal holds it for an hour so you can preview and confirm before adding anything, and removes the uploaded copy automatically once the run ends.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6865616c7468756e73697a6564</key>
+	<string>the entire file goes to your journal for import processing. your journal holds it for an hour so you can preview and confirm before adding anything, and removes the uploaded copy automatically once the run ends.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c666f6c646572</key>
+	<string>this mac packages the entries, photos, and audio in this folder into one export for your journal for import processing, converting photos if needed. your journal checks it and removes the uploaded copy automatically once import finishes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c7a697073697a6564</key>
+	<string>this mac packages the entries, photos, and audio in this %1$@ file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c7a6970756e73697a6564</key>
+	<string>this mac packages the entries, photos, and audio in this file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d69786564626c6f6767657273697a6564</key>
+	<string>the entire %1$@ file goes to your journal for import processing, even though this import only brings in Blogger. your journal checks it and removes the uploaded copy automatically once import finishes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d69786564626c6f67676572756e73697a6564</key>
+	<string>the entire file goes to your journal for import processing, even though this import only brings in Blogger. your journal checks it and removes the uploaded copy automatically once import finishes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d6978656467656d696e6973697a6564</key>
+	<string>the entire %1$@ file goes to your journal for import processing, even though this import only brings in Gemini activity. your journal checks it and removes the uploaded copy automatically once import finishes, unless keep originals is turned on for Gemini in your journal.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d6978656467656d696e69756e73697a6564</key>
+	<string>the entire file goes to your journal for import processing, even though this import only brings in Gemini activity. your journal checks it and removes the uploaded copy automatically once import finishes, unless keep originals is turned on for Gemini in your journal.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d697865646b656570626c6f6767657273697a6564</key>
+	<string>the entire %1$@ file goes to your journal for import processing, even though this import only brings in Google Keep and Blogger. your journal checks it and removes the uploaded copy automatically once import finishes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d697865646b656570626c6f67676572756e73697a6564</key>
+	<string>the entire file goes to your journal for import processing, even though this import only brings in Google Keep and Blogger. your journal checks it and removes the uploaded copy automatically once import finishes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d697865646b65657073697a6564</key>
+	<string>the entire %1$@ file goes to your journal for import processing, even though this import only brings in Google Keep. your journal checks it and removes the uploaded copy automatically once import finishes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d697865646b656570756e73697a6564</key>
+	<string>the entire file goes to your journal for import processing, even though this import only brings in Google Keep. your journal checks it and removes the uploaded copy automatically once import finishes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d726567756c61726175746f72656d6f766573697a6564</key>
+	<string>this %1$@ file goes to your journal for import processing. your journal checks it and removes the uploaded copy automatically once import finishes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d726567756c61726175746f72656d6f7665756e73697a6564</key>
+	<string>this file goes to your journal for import processing. your journal checks it and removes the uploaded copy automatically once import finishes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d726567756c61726b65657061626c6573697a6564</key>
+	<string>this %1$@ file goes to your journal for import processing. your journal checks it and removes the uploaded copy automatically once import finishes, unless keep originals is turned on for this format in your journal.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d726567756c61726b65657061626c65756e73697a6564</key>
+	<string>this file goes to your journal for import processing. your journal checks it and removes the uploaded copy automatically once import finishes, unless keep originals is turned on for this format in your journal.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64656665726d61726b</key>
+	<string>confirm your journal's mark before checking for exports. you can still choose files manually.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64656665726f66666c696e65</key>
+	<string>your journal isn't reachable right now, so this app can't confirm which export formats it supports. choose files manually, or try again once connected.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6465666572756e706169726564</key>
+	<string>connect a journal to find exports here. your journal tells this app which formats it supports. you can still choose files manually.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6465666572756e737570706f72746564</key>
+	<string>update your journal to find supported exports here. you can still choose files manually.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c736231</key>
+	<string>looks only at files and any unpacked Apple Journal export folder (AppleJournalEntries) directly inside the folder you choose, plus the file lists inside local ZIP files there.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c736232</key>
+	<string>never reads entry contents, extracts archives, or sends file names, paths, or matches off this computer.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c736233</key>
+	<string>skips cloud-only placeholders, active downloads, hidden files, links, and encrypted or unreadable archives.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c736234</key>
+	<string>stays separate from your syncing folders; turning checking off leaves them untouched.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64657461696c73746f67676c65</key>
+	<string>what checking looks at</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6469736d6973736564746f67676c65</key>
+	<string>dismissed (%1$@)</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e656d707479636c65616e</key>
+	<string>no supported exports found in %1$@.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e656d7074797061727469616c</key>
+	<string>no supported exports found in %1$@, though some items couldn't be checked.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e68656164696e67</key>
+	<string>find exports</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565616363657373</key>
+	<string>the solstone app couldn't open this item. check folder permissions or choose another folder.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e69737375656368616e676564</key>
+	<string>this item changed since the last check. review the updated details and choose again.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e69737375656661696c6564</key>
+	<string>couldn't prepare this item for import. nothing went to your journal.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565676f6e65</key>
+	<string>that item is no longer in %1$@. check again to refresh the list.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565756e617661696c61626c65</key>
+	<string>your journal couldn't be confirmed for this import. check your journal connection and try again.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e64626c6f67676572</key>
+	<string>possible Blogger export</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e6463686174</key>
+	<string>possible chat export</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e64656e6578</key>
+	<string>possible Evernote export</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e6467656d696e69</key>
+	<string>possible Gemini activity export</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e646865616c7468</key>
+	<string>possible Apple Health export</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e646a6f75726e616c</key>
+	<string>possible Apple Journal export</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e646b656570</key>
+	<string>possible Google Keep export</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6b696e646b656570626c6f67676572</key>
+	<string>possible Google Keep and Blogger export</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d61636a6f75726e616c70616972</key>
+	<string>found both a folder and a ZIP here. choose one to import; the solstone app can't tell whether their contents are identical.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d65746173697a6564</key>
+	<string>%1$@ · %2$@ · %3$@</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d657461756e73697a6564</key>
+	<string>%1$@ · %2$@</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617467656d696e69</key>
+	<string>mixed ZIP · choosing this brings the entire file to your journal for import processing; your journal removes the uploaded copy once done unless keep originals is turned on for Gemini.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617474616b656f7574</key>
+	<string>mixed ZIP · choosing this brings the entire file to your journal for import processing; your journal removes the uploaded copy once done.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65616363657373</key>
+	<string>the solstone app doesn't have access to %1$@. allow access in System Settings › Privacy &amp; Security › Files &amp; Folders, or choose another folder.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65636c6f7564626f6479</key>
+	<string>the solstone app skips cloud-backed, redirected, or remote folders so checking doesn't trigger downloads. choose a local folder instead.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65636c6f7564686561646c696e65</key>
+	<string>%1$@ isn't a local folder</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f74686572686561646572</key>
+	<string>one-time check · %1$@</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f746865727375626e6f7465</key>
+	<string>repeat checks stay on %1$@.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f7665726c61706f6e6574696d65</key>
+	<string>%1$@ is also syncing in folders. checking for exports here is separate and leaves syncing in folders untouched.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f7665726c6170726570656174</key>
+	<string>%1$@ is also syncing in folders. checking for exports here is separate; turning this off leaves it syncing in folders.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f76657273697a6563686970</key>
+	<string>too large</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f76657273697a6564657461696c73697a6564</key>
+	<string>%1$@ · this file is over the %2$@ import limit. if the service offers smaller exports, request one instead.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f76657273697a6564657461696c756e73697a6564</key>
+	<string>this file is over the %1$@ import limit. if the service offers smaller exports, request one instead.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564616363657373626f6479</key>
+	<string>previous suggestions were hidden. restore access or choose another folder to resume checking.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564616363657373686561646c696e65</key>
+	<string>checking paused · the solstone app can't access %1$@</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564636c6f7564626f6479</key>
+	<string>the solstone app couldn't confirm %1$@ in its original local spot, and skips cloud-backed, redirected, or remote folders so checking doesn't trigger downloads. choose a local folder instead.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564636c6f7564686561646c696e65</key>
+	<string>checking paused · %1$@ moved or isn't local</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e626c6f67676572</key>
+	<string>ZIP list matches a Blogger export.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e63686174</key>
+	<string>ZIP list includes conversations.json. your journal works out whether it's ChatGPT or Claude.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e656e6578</key>
+	<string>.enex file.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e67656d696e69</key>
+	<string>ZIP list matches a Gemini activity export.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6865616c7468</key>
+	<string>ZIP list matches an Apple Health export.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6a6f75726e616c666f6c646572</key>
+	<string>folder matches an Apple Journal export layout.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6a6f75726e616c7a6970</key>
+	<string>ZIP list matches an Apple Journal export.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6b656570</key>
+	<string>ZIP list matches a Google Keep export.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6b656570626c6f67676572</key>
+	<string>ZIP list matches Google Keep and Blogger.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6d69786564626c6f67676572</key>
+	<string>ZIP list matches Blogger alongside other files.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6d6978656467656d696e69</key>
+	<string>ZIP list matches Gemini activity alongside other files.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6d697865646b656570</key>
+	<string>ZIP list matches Google Keep alongside other files.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6d697865646b656570626c6f67676572</key>
+	<string>ZIP list matches Google Keep and Blogger alongside other files.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e72657065617461637469766569646c65</key>
+	<string>checking %1$@ automatically</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746d657461</key>
+	<string>last checked %1$@</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746d6574617061727469616c</key>
+	<string>last checked %1$@ · some items skipped</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e656d707479</key>
+	<string>if you requested an export that hasn't arrived yet, check %1$@ again when the solstone app starts, when this mac wakes, when you open import, and about every 15 minutes while the app is running. repeat checks inspect file lists inside local ZIP files and any unpacked Apple Journal export folder here too, and show a count on import when a new export lands.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e656e61626c65</key>
+	<string>keep checking %1$@</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e68656164696e67</key>
+	<string>keep checking %1$@?</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e6d617463686573</key>
+	<string>check %1$@ again when the solstone app starts, when this mac wakes, when you open import, and about every 15 minutes while the app is running. repeat checks inspect file lists inside local ZIP files and any unpacked Apple Journal export folder here too. the results from this check stay as they are; only new exports arriving later show a count on import.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746f7074696e6e6f746e6f77</key>
+	<string>not now</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73636f706564656661756c74</key>
+	<string>check %1$@ for exports your journal can import. checking reads file names, and the file lists inside local ZIP files and any unpacked Apple Journal export folder there, including unrelated ZIP files; entry contents stay closed, and nothing goes to your journal until you choose an item.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73636f70656d616e75616c</key>
+	<string>choose a local folder to check for exports your journal can import. checking reads file names, and the file lists inside local ZIP files and any unpacked Apple Journal export folder there, including unrelated ZIP files; entry contents stay closed, and nothing goes to your journal until you choose an item.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b6970706564626f6479</key>
+	<string>the solstone app skips cloud placeholders so nothing downloads on its own, along with active downloads, links, hidden items, encrypted or unreadable ZIP files, archives past the listing limit, and remaining items if a very large folder hits the check limit.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b69707065646c696d6974</key>
+	<string>some items in %1$@ couldn't be checked.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b6970706564746f67676c65</key>
+	<string>why some items were skipped</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c697467756964616e6365</key>
+	<string>to import cleanly, request a smaller Google Takeout export with just the product you want.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73746f70706564</key>
+	<string>stopped checking %1$@ and cleared its saved suggestions and dismissals. imports you already chose aren't affected.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73746f707065646d61636e6f7465</key>
+	<string>this forgets the folder in the solstone app without changing Files &amp; Folders in System Settings.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e737769746368626f6479</key>
+	<string>checking %1$@ will stop, and its saved dismissals will clear. imports you already chose aren't affected.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e737769746368636f6e6669726d</key>
+	<string>switch folder</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73776974636868656164696e67</key>
+	<string>switch repeat checks to %1$@?</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7377697463686b656570</key>
+	<string>keep %1$@</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e786467686f6d65</key>
+	<string>no separate Downloads folder is set on this computer. the solstone app won't check your whole home folder; choose a specific folder instead.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e65787069726564</key>
 	<string>expired</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e66696c6573</key>

@@ -1,0 +1,21 @@
+{
+  "description": "Primary action enabling repeat checks on folder.",
+  "context": "Primary action enabling repeat checks on folder.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "a9cd175cf0651d74de66e178e55f6e7e1ad6c7c8206d482b1fd495a1480920b9",
+  "risk": "routine",
+  "auto_merge": true
+}

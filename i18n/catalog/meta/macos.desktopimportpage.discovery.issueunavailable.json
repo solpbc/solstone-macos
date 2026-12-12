@@ -1,0 +1,16 @@
+{
+  "description": "Inline issue message when journal cannot be confirmed.",
+  "context": "Inline issue message when journal cannot be confirmed.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "e44657ef8b6f8a32837bd8cb711c469b5714d8325f8b14c9ebeeaa2be44d9053",
+  "risk": "routine",
+  "auto_merge": true
+}

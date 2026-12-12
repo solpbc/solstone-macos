@@ -1,0 +1,16 @@
+{
+  "description": "Disclosure button toggling what discovery checking reads.",
+  "context": "Disclosure button toggling what discovery checking reads.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "8447049aeee1d0eaa1bcf07cae41421622b6293ceeb3a244dfd44a7dfab49a34",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Inline notice after cancelling a discovery check.",
+  "context": "Inline notice after cancelling a discovery check.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "277c3130a44c00759a5215555967718535ba6df0284af8ddfde4b892986b902a",
+  "risk": "routine",
+  "auto_merge": true
+}

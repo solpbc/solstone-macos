@@ -100,5 +100,11 @@
 	<string>the solstone app reads your notes from Apple Notes on this mac when you import them, and all of it goes into your journal.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>the solstone app reads the details of the photos in your library and takes in small copies of only the photos your journal picks, adding them to your journal. nothing in your library is changed, and hidden photos are never read.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>the solstone app looks for exports you ask it to check in Downloads, or takes in notes, screenshots, or files from folders you choose, and only what you choose goes into your journal.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>the solstone app looks for exports you ask it to check in Documents, or takes in notes, screenshots, or files from folders you choose, and only what you choose goes into your journal.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>the solstone app takes in screenshots on Desktop when you turn screenshots on, or notes and files from folders you choose, or checks Desktop for exports when you ask, and only what you choose goes into your journal.</string>
 </dict>
 </plist>

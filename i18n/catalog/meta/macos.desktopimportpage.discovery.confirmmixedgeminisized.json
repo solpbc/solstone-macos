@@ -1,0 +1,21 @@
+{
+  "description": "Inline confirmation copy for mixed Gemini activity ZIP with size.",
+  "context": "Inline confirmation copy for mixed Gemini activity ZIP with size.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "size",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "10e08b919a87f42673e3de10726db7c013e8f3c9160fee39512c572333ac47cb",
+  "risk": "routine",
+  "auto_merge": true
+}

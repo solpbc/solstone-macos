@@ -1,0 +1,16 @@
+{
+  "description": "macOS bundle metadata: NSDesktopFolderUsageDescription. Permission usage descriptions are consent wording.",
+  "context": "macOS bundle metadata: NSDesktopFolderUsageDescription. Permission usage descriptions are consent wording.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "44c076334f6e75df8705c89a68520a394ecc8f64e10634cc7d7e24216edf8886",
+  "risk": "consent",
+  "auto_merge": false
+}

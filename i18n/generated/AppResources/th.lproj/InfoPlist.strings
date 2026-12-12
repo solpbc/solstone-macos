@@ -8,6 +8,12 @@
 	<string>solstone</string>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>แอป solstone อ่านโน้ตของคุณจาก Apple Notes บน mac เครื่องนี้เมื่อคุณนำเข้า และทั้งหมดจะเข้า journal ของคุณ</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>แอป solstone รับภาพหน้าจอบน Desktop เมื่อคุณเปิดภาพหน้าจอ หรือรับโน้ตและไฟล์จากโฟลเดอร์ที่คุณเลือก หรือตรวจสอบไฟล์ส่งออกใน Desktop เมื่อคุณขอ และเฉพาะสิ่งที่คุณเลือกเท่านั้นที่จะเข้าสู่ journal ของคุณ</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>แอป solstone ค้นหาไฟล์ส่งออกที่คุณขอให้ตรวจสอบใน Documents หรือรับโน้ต ภาพหน้าจอ หรือไฟล์จากโฟลเดอร์ที่คุณเลือก และเฉพาะสิ่งที่คุณเลือกเท่านั้นที่จะเข้าสู่ journal ของคุณ</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>แอป solstone ค้นหาไฟล์ส่งออกที่คุณขอให้ตรวจสอบใน Downloads หรือรับโน้ต ภาพหน้าจอ หรือไฟล์จากโฟลเดอร์ที่คุณเลือก และเฉพาะสิ่งที่คุณเลือกเท่านั้นที่จะเข้าสู่ journal ของคุณ</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 sol pbc สงวนลิขสิทธิ์</string>
 	<key>NSLocalNetworkUsageDescription</key>

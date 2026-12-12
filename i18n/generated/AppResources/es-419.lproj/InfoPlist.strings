@@ -8,6 +8,12 @@
 	<string>solstone</string>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>la app de solstone lee tus notas de Apple Notes en esta mac cuando las importas, y todo va a tu diario.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>la app de solstone recibe capturas de pantalla del Escritorio cuando activas las capturas, o notas y archivos de las carpetas que elijas, o revisa el Escritorio en busca de exportaciones cuando se lo pides, y solo lo que elijas va a tu diario.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>la app de solstone busca las exportaciones que le pidas revisar en Documentos, o recibe notas, capturas de pantalla o archivos de las carpetas que elijas, y solo lo que elijas va a tu diario.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>la app de solstone busca las exportaciones que le pidas revisar en Descargas, o recibe notas, capturas de pantalla o archivos de las carpetas que elijas, y solo lo que elijas va a tu diario.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 sol pbc. todos los derechos reservados.</string>
 	<key>NSLocalNetworkUsageDescription</key>

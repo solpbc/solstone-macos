@@ -1,0 +1,21 @@
+{
+  "description": "Headline when repeat checks pause due to lost folder access.",
+  "context": "Headline when repeat checks pause due to lost folder access.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "466b022677cc4061594d94993211f5c9384bb764f5e8b378438a220016dbd0f7",
+  "risk": "routine",
+  "auto_merge": true
+}

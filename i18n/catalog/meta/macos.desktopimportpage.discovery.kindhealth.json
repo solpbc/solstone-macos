@@ -1,0 +1,16 @@
+{
+  "description": "Tentative candidate label for Apple Health.",
+  "context": "Tentative candidate label for Apple Health.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "c2540a717a28046a8eee2c0290f6aa0afd766d480e4770397a8b50ac51b21c2c",
+  "risk": "routine",
+  "auto_merge": true
+}

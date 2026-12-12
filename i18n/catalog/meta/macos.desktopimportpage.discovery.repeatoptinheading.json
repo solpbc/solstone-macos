@@ -1,0 +1,21 @@
+{
+  "description": "Heading for separate repeat-check opt-in card.",
+  "context": "Heading for separate repeat-check opt-in card.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "1867e1c99e02329670ebc18863ab25579eb661147e2f20b58b11a3a5922221e3",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Inline issue message when candidate item cannot be opened.",
+  "context": "Inline issue message when candidate item cannot be opened.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "fb2d13133fc79505ecdafac66b5dfbfa2c4ef21675f4cf07854e3952f43211a7",
+  "risk": "routine",
+  "auto_merge": true
+}

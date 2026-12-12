@@ -1,0 +1,16 @@
+{
+  "description": "Discovery card guidance when journal needs an update for discovery.",
+  "context": "Discovery card guidance when journal needs an update for discovery.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "21aae32be57fc5de4794fb04e8ddef6a7e67feb35c0fcd98fa76dac8f4c3b2f1",
+  "risk": "routine",
+  "auto_merge": true
+}

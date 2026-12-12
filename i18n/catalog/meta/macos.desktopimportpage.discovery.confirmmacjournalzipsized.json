@@ -1,0 +1,21 @@
+{
+  "description": "Inline confirmation copy for Apple Journal ZIP on Mac with size.",
+  "context": "Inline confirmation copy for Apple Journal ZIP on Mac with size.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "size",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "453c20c850241ad54fee56d6494e1825f5145e9e6e363e9820b3371205f81107",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Explanation of skipped discovery items.",
+  "context": "Explanation of skipped discovery items.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "8deb7956324b232a4531d184a7872c6ea248c23c1b8fd900669b68d519ac1109",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Discovery entry scope when no default Downloads folder is usable (macOS).",
+  "context": "Discovery entry scope when no default Downloads folder is usable (macOS).",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "36f784e33456d0038a910e810d4de936acdcf74b80631d5522b06d2792b8edfc",
+  "risk": "routine",
+  "auto_merge": true
+}

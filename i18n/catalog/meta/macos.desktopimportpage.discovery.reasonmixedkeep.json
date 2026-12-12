@@ -1,0 +1,16 @@
+{
+  "description": "Tentative listing reason for mixed Google Keep ZIP.",
+  "context": "Tentative listing reason for mixed Google Keep ZIP.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "51db3b3cd1d7cd5e169dfe52b8b14e0a9b1bd3d2e16c40996e228d553410e7be",
+  "risk": "routine",
+  "auto_merge": true
+}

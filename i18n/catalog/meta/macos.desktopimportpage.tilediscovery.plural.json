@@ -1,0 +1,26 @@
+{
+  "description": "Home import tile quiet sub-line when repeat discovery has unseen matches.",
+  "context": "Home import tile quiet sub-line when repeat discovery has unseen matches.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped"
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 1000,
+  "source_revision": "e6306c75f14c6756778c404653b67513381cdad0345ed41b7ae1e3f4b02da52b",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

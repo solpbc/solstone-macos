@@ -1,0 +1,21 @@
+{
+  "description": "Collapsed disclosure toggle for dismissed candidates.",
+  "context": "Collapsed disclosure toggle for dismissed candidates.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "f4387fb17f0675096e498817c7ee85f95461a7d44cdde394a6520b44f1afebd8",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,21 @@
+{
+  "description": "Repeat-check last checked line when some items were skipped.",
+  "context": "Repeat-check last checked line when some items were skipped.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "when",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "13c0f9f14ffd842daf6cb72891b93086255bfbeb8b8c7577d94520c0f149ccc0",
+  "risk": "routine",
+  "auto_merge": true
+}

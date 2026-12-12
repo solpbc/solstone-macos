@@ -182,6 +182,78 @@
 			<string>⁨%2$@⁩ note bloccate sono rimaste fuori.</string>
 		</dict>
 	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e736b6970706564636f756e7465642e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>saltati ⁨%3$@⁩ elementi in ⁨%2$@⁩ che non è stato possibile controllare.</string>
+			<key>one</key>
+			<string>saltato ⁨%3$@⁩ elemento in ⁨%2$@⁩ che non è stato possibile controllare.</string>
+			<key>other</key>
+			<string>saltati ⁨%3$@⁩ elementi in ⁨%2$@⁩ che non è stato possibile controllare.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c69746761702e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>mancano le parti ⁨%2$@⁩ qui e il numero totale di parti non è noto. l'app di solstone non unisce le parti automaticamente.</string>
+			<key>one</key>
+			<string>manca la parte ⁨%2$@⁩ qui e il numero totale di parti non è noto. l'app di solstone non unisce le parti automaticamente.</string>
+			<key>other</key>
+			<string>mancano le parti ⁨%2$@⁩ qui e il numero totale di parti non è noto. l'app di solstone non unisce le parti automaticamente.</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c697468656164696e672e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>possibile esportazione divisa · ⁨%2$@⁩ parti trovate</string>
+			<key>one</key>
+			<string>possibile esportazione divisa · ⁨%2$@⁩ parte trovata</string>
+			<key>other</key>
+			<string>possibile esportazione divisa · ⁨%2$@⁩ parti trovate</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e73706c6974756e6b6e6f776e2e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>sono presenti solo le parti ⁨%2$@⁩ qui e il numero totale di parti non è noto. l'app di solstone non unisce le parti automaticamente.</string>
+			<key>one</key>
+			<string>è presente solo la parte ⁨%2$@⁩ qui e il numero totale di parti non è noto. l'app di solstone non unisce le parti automaticamente.</string>
+			<key>other</key>
+			<string>sono presenti solo le parti ⁨%2$@⁩ qui e il numero totale di parti non è noto. l'app di solstone non unisce le parti automaticamente.</string>
+		</dict>
+	</dict>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6a6f75726e616c7265766965772e646179732e706c7572616c</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -252,6 +324,42 @@
 			<string>1 importazione pronta da rivedere</string>
 			<key>other</key>
 			<string>⁨%2$@⁩ importazioni pronte da rivedere</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c65646973636f766572792e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ possibili esportazioni</string>
+			<key>one</key>
+			<string>⁨%2$@⁩ possibile esportazione</string>
+			<key>other</key>
+			<string>⁨%2$@⁩ possibili esportazioni</string>
+		</dict>
+	</dict>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c65646973636f76657279613131792e706c7572616c</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@quantity@</string>
+		<key>quantity</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>importazione, ⁨%2$@⁩ possibili esportazioni</string>
+			<key>one</key>
+			<string>importazione, ⁨%2$@⁩ possibile esportazione</string>
+			<key>other</key>
+			<string>importazione, ⁨%2$@⁩ possibili esportazioni</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74696c6566696c65732e706c7572616c</key>

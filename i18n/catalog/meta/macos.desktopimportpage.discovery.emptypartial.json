@@ -1,0 +1,21 @@
+{
+  "description": "Empty partial discovery result message.",
+  "context": "Empty partial discovery result message.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "ee56c0c85f3c94c8687b1cb4b21a04e30840aaa2ea7bde900f14cfa28bed1a6c",
+  "risk": "routine",
+  "auto_merge": true
+}

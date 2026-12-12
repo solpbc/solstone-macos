@@ -3100,3 +3100,296 @@ macos.desktopshellmodel.photos.plural = { $count ->
     [one] 1 ఫోటో
     *[other] { $display } ఫోటోలు
     }
+
+macos.desktopimportpage.discovery.a11ydismiss = { $name } తీసివేయండి
+
+macos.desktopimportpage.discovery.a11yimport = { $name } ఇంపోర్ట్ చేయండి
+
+macos.desktopimportpage.discovery.a11yrecover = { $name } మళ్ళీ చూపండి
+
+macos.desktopimportpage.discovery.a11yreveal = Finderలో { $name } చూపండి
+
+macos.desktopimportpage.discovery.actioncancel = రద్దు చేయండి
+
+macos.desktopimportpage.discovery.actioncheckagain = మళ్ళీ తనిఖీ చేయండి
+
+macos.desktopimportpage.discovery.actioncheckanother = మరో ఫోల్డర్ తనిఖీ చేయండి…
+
+macos.desktopimportpage.discovery.actioncheckdefault = { $folder }ని తనిఖీ చేయండి
+
+macos.desktopimportpage.discovery.actionchecknow = ఇప్పుడే తనిఖీ చేయండి
+
+macos.desktopimportpage.discovery.actionchooseanother = మరో ఫోల్డర్ ఎంచుకోండి…
+
+macos.desktopimportpage.discovery.actionchoosefolder = ఫోల్డర్ ఎంచుకోండి…
+
+macos.desktopimportpage.discovery.actionchooselocal = లోకల్ ఫోల్డర్ ఎంచుకోండి…
+
+macos.desktopimportpage.discovery.actionclose = ఫలితాలు మూసివేయండి
+
+macos.desktopimportpage.discovery.actiondismiss = తీసివేయండి
+
+macos.desktopimportpage.discovery.actionerror = ఈ దశ పూర్తి కాలేదు. మళ్ళీ ప్రయత్నించండి.
+
+macos.desktopimportpage.discovery.actionimport = ఇంపోర్ట్ చేయండి…
+
+macos.desktopimportpage.discovery.actionopensystemsettings = System Settings తెరవండి
+
+macos.desktopimportpage.discovery.actionreveal = Finderలో చూపండి
+
+macos.desktopimportpage.discovery.actionshowagain = మళ్ళీ చూపండి
+
+macos.desktopimportpage.discovery.actionswitchrepeat = పునరావృత తనిఖీలను { $folder }కి మార్చండి
+
+macos.desktopimportpage.discovery.actiontryagain = మళ్ళీ ప్రయత్నించండి
+
+macos.desktopimportpage.discovery.actionturnoff = ఆఫ్ చేయండి
+
+macos.desktopimportpage.discovery.alldismissed = ఈ తనిఖీలోని అన్ని సూచనలు తీసివేయబడ్డాయి.
+
+macos.desktopimportpage.discovery.cancelled = తనిఖీ రద్దు చేయబడింది.
+
+macos.desktopimportpage.discovery.checkedheader = { $folder } తనిఖీ చేయబడింది · { $when }
+
+macos.desktopimportpage.discovery.checkingdetail = ఫైల్ పేర్లు మరియు లోకల్ ZIP ఫైల్ జాబితాలను చదువుతోంది.
+
+macos.desktopimportpage.discovery.checkingfolder = { $folder } తనిఖీ అవుతోంది…
+
+macos.desktopimportpage.discovery.confirmbtnentire = మొత్తం ఫైల్ ఇంపోర్ట్ చేయండి
+
+macos.desktopimportpage.discovery.confirmbtnfile = ఫైల్ ఇంపోర్ట్ చేయండి
+
+macos.desktopimportpage.discovery.confirmbtnleave = ఇక్కడే ఉంచండి
+
+macos.desktopimportpage.discovery.confirmbtnpackage = ప్యాకేజ్ చేసి ఇంపోర్ట్ చేయండి
+
+macos.desktopimportpage.discovery.confirmdestination = గమ్యం
+
+macos.desktopimportpage.discovery.confirmhealthsized = ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మొత్తం { $size } ఫైల్ మీ జర్నల్‌కు వెళ్తుంది. ఏదైనా చేర్చే ముందు మీరు ప్రివ్యూ చేసి నిర్ధారించడానికి మీ జర్నల్ దాన్ని ఒక గంట పాటు ఉంచి, ప్రక్రియ ముగిసిన తర్వాత అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+
+macos.desktopimportpage.discovery.confirmhealthunsized = ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మొత్తం ఫైల్ మీ జర్నల్‌కు వెళ్తుంది. ఏదైనా చేర్చే ముందు మీరు ప్రివ్యూ చేసి నిర్ధారించడానికి మీ జర్నల్ దాన్ని ఒక గంట పాటు ఉంచి, ప్రక్రియ ముగిసిన తర్వాత అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+
+macos.desktopimportpage.discovery.confirmmacjournalfolder = ఈ Mac ఈ ఫోల్డర్‌లోని ఎంట్రీలు, ఫోటోలు మరియు ఆడియోను ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు ఒక ఎక్స్‌పోర్ట్‌గా ప్యాకేజ్ చేస్తుంది, అవసరమైతే ఫోటోలను మారుస్తుంది. మీ జర్నల్ దాన్ని తనిఖీ చేసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = ఈ Mac ఈ { $size } ఫైల్‌లోని ఎంట్రీలు, ఫోటోలు మరియు ఆడియోను ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు ఒక ఎక్స్‌పోర్ట్‌గా ప్యాకేజ్ చేస్తుంది, అవసరమైతే ఫోటోలను మారుస్తుంది. ఇది Apple Journal ఎక్స్‌పోర్ట్ కాకపోతే లేదా ప్యాకేజ్ చేయలేకపోతే, మీ జర్నల్‌కు ఏమీ వెళ్ళదు. మీ జర్నల్ ఆ ఎక్స్‌పోర్ట్‌ను తనిఖీ చేసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = ఈ Mac ఈ ఫైల్‌లోని ఎంట్రీలు, ఫోటోలు మరియు ఆడియోను ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు ఒక ఎక్స్‌పోర్ట్‌గా ప్యాకేజ్ చేస్తుంది, అవసరమైతే ఫోటోలను మారుస్తుంది. ఇది Apple Journal ఎక్స్‌పోర్ట్ కాకపోతే లేదా ప్యాకేజ్ చేయలేకపోతే, మీ జర్నల్‌కు ఏమీ వెళ్ళదు. మీ జర్నల్ ఆ ఎక్స్‌పోర్ట్‌ను తనిఖీ చేసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+
+macos.desktopimportpage.discovery.confirmmixedbloggersized = ఈ ఇంపోర్ట్ Bloggerని మాత్రమే తెచ్చినా, ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మొత్తం { $size } ఫైల్ మీ జర్నల్‌కు వెళ్తుంది. మీ జర్నల్ దాన్ని తనిఖీ చేసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+
+macos.desktopimportpage.discovery.confirmmixedbloggerunsized = ఈ ఇంపోర్ట్ Bloggerని మాత్రమే తెచ్చినా, ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మొత్తం ఫైల్ మీ జర్నల్‌కు వెళ్తుంది. మీ జర్నల్ దాన్ని తనిఖీ చేసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+
+macos.desktopimportpage.discovery.confirmmixedgeminisized = ఈ ఇంపోర్ట్ Gemini యాక్టివిటీని మాత్రమే తెచ్చినా, ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మొత్తం { $size } ఫైల్ మీ జర్నల్‌కు వెళ్తుంది. మీ జర్నల్ దాన్ని తనిఖీ చేసి, మీ జర్నల్‌లో Gemini కోసం అసలు ప్రతులను ఉంచండి ఆన్‌లో లేకుంటే ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+
+macos.desktopimportpage.discovery.confirmmixedgeminiunsized = ఈ ఇంపోర్ట్ Gemini యాక్టివిటీని మాత్రమే తెచ్చినా, ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మొత్తం ఫైల్ మీ జర్నల్‌కు వెళ్తుంది. మీ జర్నల్ దాన్ని తనిఖీ చేసి, మీ జర్నల్‌లో Gemini కోసం అసలు ప్రతులను ఉంచండి ఆన్‌లో లేకుంటే ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+
+macos.desktopimportpage.discovery.confirmmixedkeepbloggersized = ఈ ఇంపోర్ట్ Google Keep మరియు Bloggerని మాత్రమే తెచ్చినా, ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మొత్తం { $size } ఫైల్ మీ జర్నల్‌కు వెళ్తుంది. మీ జర్నల్ దాన్ని తనిఖీ చేసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+
+macos.desktopimportpage.discovery.confirmmixedkeepbloggerunsized = ఈ ఇంపోర్ట్ Google Keep మరియు Bloggerని మాత్రమే తెచ్చినా, ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మొత్తం ఫైల్ మీ జర్నల్‌కు వెళ్తుంది. మీ జర్నల్ దాన్ని తనిఖీ చేసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+
+macos.desktopimportpage.discovery.confirmmixedkeepsized = ఈ ఇంపోర్ట్ Google Keepని మాత్రమే తెచ్చినా, ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మొత్తం { $size } ఫైల్ మీ జర్నల్‌కు వెళ్తుంది. మీ జర్నల్ దాన్ని తనిఖీ చేసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+
+macos.desktopimportpage.discovery.confirmmixedkeepunsized = ఈ ఇంపోర్ట్ Google Keepని మాత్రమే తెచ్చినా, ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మొత్తం ఫైల్ మీ జర్నల్‌కు వెళ్తుంది. మీ జర్నల్ దాన్ని తనిఖీ చేసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+
+macos.desktopimportpage.discovery.confirmregularautoremovesized = ఈ { $size } ఫైల్ ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. మీ జర్నల్ దాన్ని తనిఖీ చేసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+
+macos.desktopimportpage.discovery.confirmregularautoremoveunsized = ఈ ఫైల్ ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. మీ జర్నల్ దాన్ని తనిఖీ చేసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+
+macos.desktopimportpage.discovery.confirmregularkeepablesized = ఈ { $size } ఫైల్ ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. మీ జర్నల్ దాన్ని తనిఖీ చేసి, మీ జర్నల్‌లో ఈ ఫార్మాట్ కోసం అసలు ప్రతులను ఉంచండి ఆన్‌లో లేకుంటే ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+
+macos.desktopimportpage.discovery.confirmregularkeepableunsized = ఈ ఫైల్ ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. మీ జర్నల్ దాన్ని తనిఖీ చేసి, మీ జర్నల్‌లో ఈ ఫార్మాట్ కోసం అసలు ప్రతులను ఉంచండి ఆన్‌లో లేకుంటే ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+
+macos.desktopimportpage.discovery.defermark = ఎక్స్‌పోర్ట్‌లను తనిఖీ చేసే ముందు మీ జర్నల్ మార్క్‌ను నిర్ధారించండి. మీరు ఇప్పటికీ ఫైల్‌లను మాన్యువల్‌గా ఎంచుకోవచ్చు.
+
+macos.desktopimportpage.discovery.deferoffline = మీ జర్నల్ ప్రస్తుతం అందుబాటులో లేదు, కాబట్టి ఏ ఎక్స్‌పోర్ట్ ఫార్మాట్‌లకు మద్దతు ఉందో ఈ యాప్ నిర్ధారించలేదు. ఫైల్‌లను మాన్యువల్‌గా ఎంచుకోండి లేదా కనెక్ట్ అయిన తర్వాత మళ్ళీ ప్రయత్నించండి.
+
+macos.desktopimportpage.discovery.deferunpaired = ఇక్కడ ఎక్స్‌పోర్ట్‌లను కనుగొనడానికి జర్నల్‌ను కనెక్ట్ చేయండి. ఏ ఫార్మాట్‌లకు మద్దతు ఉందో మీ జర్నల్ ఈ యాప్‌కు చెబుతుంది. మీరు ఇప్పటికీ ఫైల్‌లను మాన్యువల్‌గా ఎంచుకోవచ్చు.
+
+macos.desktopimportpage.discovery.deferunsupported = ఇక్కడ మద్దతు ఉన్న ఎక్స్‌పోర్ట్‌లను కనుగొనడానికి మీ జర్నల్‌ను అప్‌డేట్ చేయండి. మీరు ఇప్పటికీ ఫైల్‌లను మాన్యువల్‌గా ఎంచుకోవచ్చు.
+
+macos.desktopimportpage.discovery.detailsb1 = మీరు ఎంచుకున్న ఫోల్డర్‌లో నేరుగా ఉన్న ఫైల్‌లు, అన్‌ప్యాక్ చేసిన Apple Journal ఎక్స్‌పోర్ట్ ఫోల్డర్ (AppleJournalEntries) మరియు అక్కడి లోకల్ ZIP ఫైల్‌లలోని ఫైల్ జాబితాలను మాత్రమే చూస్తుంది.
+
+macos.desktopimportpage.discovery.detailsb2 = ఎంట్రీల కంటెంట్‌ను ఎప్పుడూ చదవదు, ఆర్కైవ్‌లను ఎక్స్‌ట్రాక్ట్ చేయదు మరియు ఫైల్ పేర్లు, పాత్‌లు లేదా సరిపోలికలను ఈ కంప్యూటర్ బయటకు పంపదు.
+
+macos.desktopimportpage.discovery.detailsb3 = క్లౌడ్-మాత్రమే ప్లేస్‌హోల్డర్‌లు, కొనసాగుతున్న డౌన్‌లోడ్‌లు, దాచిన ఫైల్‌లు, లింక్‌లు మరియు ఎన్‌క్రిప్ట్ లేదా చదవలేని ఆర్కైవ్‌లను దాటవేస్తుంది.
+
+macos.desktopimportpage.discovery.detailsb4 = మీ సింక్ అవుతున్న ఫోల్డర్‌లకు వేరుగా ఉంటుంది; తనిఖీని ఆఫ్ చేసినా అవి అలాగే ఉంటాయి.
+
+macos.desktopimportpage.discovery.detailstoggle = తనిఖీ ఏమి చూస్తుంది
+
+macos.desktopimportpage.discovery.dismissedtoggle = తీసివేసినవి ({ $count })
+
+macos.desktopimportpage.discovery.emptyclean = { $folder }లో మద్దతు ఉన్న ఎక్స్‌పోర్ట్‌లు ఏవీ కనబడలేదు.
+
+macos.desktopimportpage.discovery.emptypartial = { $folder }లో మద్దతు ఉన్న ఎక్స్‌పోర్ట్‌లు కనబడలేదు, కానీ కొన్ని అంశాలను తనిఖీ చేయలేకపోయాము.
+
+macos.desktopimportpage.discovery.heading = ఎక్స్‌పోర్ట్‌లను కనుగొనండి
+
+macos.desktopimportpage.discovery.issueaccess = solstone యాప్ ఈ అంశాన్ని తెరవలేకపోయింది. ఫోల్డర్ అనుమతులను తనిఖీ చేయండి లేదా మరో ఫోల్డర్ ఎంచుకోండి.
+
+macos.desktopimportpage.discovery.issuechanged = చివరి తనిఖీ తర్వాత ఈ అంశం మారింది. అప్‌డేట్ చేసిన వివరాలను చూసి మళ్ళీ ఎంచుకోండి.
+
+macos.desktopimportpage.discovery.issuefailed = ఈ అంశాన్ని ఇంపోర్ట్ కోసం సిద్ధం చేయలేకపోయాము. మీ జర్నల్‌కు ఏమీ పంపబడలేదు.
+
+macos.desktopimportpage.discovery.issuegone = ఆ అంశం ఇక { $folder }లో లేదు. జాబితాను రిఫ్రెష్ చేయడానికి మళ్ళీ తనిఖీ చేయండి.
+
+macos.desktopimportpage.discovery.issueunavailable = ఈ ఇంపోర్ట్ కోసం మీ జర్నల్‌ను నిర్ధారించలేకపోయాము. మీ జర్నల్ కనెక్షన్ తనిఖీ చేసి మళ్ళీ ప్రయత్నించండి.
+
+macos.desktopimportpage.discovery.kindblogger = సంభావ్య Blogger ఎక్స్‌పోర్ట్
+
+macos.desktopimportpage.discovery.kindchat = సంభావ్య చాట్ ఎక్స్‌పోర్ట్
+
+macos.desktopimportpage.discovery.kindenex = సంభావ్య Evernote ఎక్స్‌పోర్ట్
+
+macos.desktopimportpage.discovery.kindgemini = సంభావ్య Gemini యాక్టివిటీ ఎక్స్‌పోర్ట్
+
+macos.desktopimportpage.discovery.kindhealth = సంభావ్య Apple Health ఎక్స్‌పోర్ట్
+
+macos.desktopimportpage.discovery.kindjournal = సంభావ్య Apple Journal ఎక్స్‌పోర్ట్
+
+macos.desktopimportpage.discovery.kindkeep = సంభావ్య Google Keep ఎక్స్‌పోర్ట్
+
+macos.desktopimportpage.discovery.kindkeepblogger = సంభావ్య Google Keep మరియు Blogger ఎక్స్‌పోర్ట్
+
+macos.desktopimportpage.discovery.macjournalpair = ఇక్కడ ఫోల్డర్ మరియు ZIP రెండూ కనబడ్డాయి. ఇంపోర్ట్ చేయడానికి ఒకదాన్ని ఎంచుకోండి; వాటి కంటెంట్ ఒకటేనా కాదా solstone యాప్ చెప్పలేదు.
+
+macos.desktopimportpage.discovery.metasized = { $folder } · { $size } · { $date }
+
+macos.desktopimportpage.discovery.metaunsized = { $folder } · { $date }
+
+macos.desktopimportpage.discovery.mixedcaveatgemini = మిశ్రమ ZIP · దీన్ని ఎంచుకుంటే ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మొత్తం ఫైల్ మీ జర్నల్‌కు వెళ్తుంది; Gemini కోసం అసలు ప్రతులను ఉంచండి ఆన్‌లో లేకుంటే పూర్తయ్యాక మీ జర్నల్ అప్‌లోడ్ చేసిన కాపీని తొలగిస్తుంది.
+
+macos.desktopimportpage.discovery.mixedcaveattakeout = మిశ్రమ ZIP · దీన్ని ఎంచుకుంటే ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మొత్తం ఫైల్ మీ జర్నల్‌కు వెళ్తుంది; పూర్తయ్యాక మీ జర్నల్ అప్‌లోడ్ చేసిన కాపీని తొలగిస్తుంది.
+
+macos.desktopimportpage.discovery.onetimeaccess = solstone యాప్‌కు { $folder } యాక్సెస్ లేదు. System Settings › Privacy & Security › Files & Foldersలో యాక్సెస్ ఇవ్వండి లేదా మరో ఫోల్డర్ ఎంచుకోండి.
+
+macos.desktopimportpage.discovery.onetimecloudbody = తనిఖీ డౌన్‌లోడ్‌లను ప్రారంభించకుండా solstone యాప్ క్లౌడ్-ఆధారిత, రీడైరెక్ట్ చేసిన లేదా రిమోట్ ఫోల్డర్‌లను దాటవేస్తుంది. బదులుగా లోకల్ ఫోల్డర్ ఎంచుకోండి.
+
+macos.desktopimportpage.discovery.onetimecloudheadline = { $folder } లోకల్ ఫోల్డర్ కాదు
+
+macos.desktopimportpage.discovery.otherheader = ఒకసారి తనిఖీ · { $folder }
+
+macos.desktopimportpage.discovery.othersubnote = పునరావృత తనిఖీలు { $repeatfolder }లోనే ఉంటాయి.
+
+macos.desktopimportpage.discovery.overlaponetime = { $folder } ఫోల్డర్‌లులో కూడా సింక్ అవుతోంది. ఇక్కడ ఎక్స్‌పోర్ట్‌లను తనిఖీ చేయడం వేరుగా ఉంటుంది మరియు ఫోల్డర్‌లులో సింక్‌ను మార్చదు.
+
+macos.desktopimportpage.discovery.overlaprepeat = { $folder } ఫోల్డర్‌లులో కూడా సింక్ అవుతోంది. ఇక్కడ ఎక్స్‌పోర్ట్‌లను తనిఖీ చేయడం వేరుగా ఉంటుంది; దీన్ని ఆఫ్ చేసినా అది ఫోల్డర్‌లులో సింక్ అవుతూనే ఉంటుంది.
+
+macos.desktopimportpage.discovery.oversizechip = చాలా పెద్దది
+
+macos.desktopimportpage.discovery.oversizedetailsized = { $size } · ఈ ఫైల్ { $limit } ఇంపోర్ట్ పరిమితిని మించి ఉంది. ఆ సేవ చిన్న ఎక్స్‌పోర్ట్‌లను ఇస్తే, బదులుగా చిన్నదాన్ని అభ్యర్థించండి.
+
+macos.desktopimportpage.discovery.oversizedetailunsized = ఈ ఫైల్ { $limit } ఇంపోర్ట్ పరిమితిని మించి ఉంది. ఆ సేవ చిన్న ఎక్స్‌పోర్ట్‌లను ఇస్తే, బదులుగా చిన్నదాన్ని అభ్యర్థించండి.
+
+macos.desktopimportpage.discovery.pausedaccessbody = మునుపటి సూచనలు దాచబడ్డాయి. తనిఖీని మళ్ళీ ప్రారంభించడానికి యాక్సెస్ పునరుద్ధరించండి లేదా మరో ఫోల్డర్ ఎంచుకోండి.
+
+macos.desktopimportpage.discovery.pausedaccessheadline = తనిఖీ విరామంలో ఉంది · solstone యాప్ { $folder }ని యాక్సెస్ చేయలేదు
+
+macos.desktopimportpage.discovery.pausedcloudbody = solstone యాప్ { $folder }ని దాని అసలు లోకల్ స్థానంలో నిర్ధారించలేకపోయింది మరియు తనిఖీ డౌన్‌లోడ్‌లను ప్రారంభించకుండా క్లౌడ్-ఆధారిత, రీడైరెక్ట్ చేసిన లేదా రిమోట్ ఫోల్డర్‌లను దాటవేస్తుంది. బదులుగా లోకల్ ఫోల్డర్ ఎంచుకోండి.
+
+macos.desktopimportpage.discovery.pausedcloudheadline = తనిఖీ విరామంలో ఉంది · { $folder } మారింది లేదా లోకల్ కాదు
+
+macos.desktopimportpage.discovery.reasonblogger = ZIP జాబితా Blogger ఎక్స్‌పోర్ట్‌తో సరిపోలుతోంది.
+
+macos.desktopimportpage.discovery.reasonchat = ZIP జాబితాలో conversations.json ఉంది. అది ChatGPT లేదా Claude అనేది మీ జర్నల్ గుర్తిస్తుంది.
+
+macos.desktopimportpage.discovery.reasonenex = .enex ఫైల్.
+
+macos.desktopimportpage.discovery.reasongemini = ZIP జాబితా Gemini యాక్టివిటీ ఎక్స్‌పోర్ట్‌తో సరిపోలుతోంది.
+
+macos.desktopimportpage.discovery.reasonhealth = ZIP జాబితా Apple Health ఎక్స్‌పోర్ట్‌తో సరిపోలుతోంది.
+
+macos.desktopimportpage.discovery.reasonjournalfolder = ఫోల్డర్ Apple Journal ఎక్స్‌పోర్ట్ నిర్మాణంతో సరిపోలుతోంది.
+
+macos.desktopimportpage.discovery.reasonjournalzip = ZIP జాబితా Apple Journal ఎక్స్‌పోర్ట్‌తో సరిపోలుతోంది.
+
+macos.desktopimportpage.discovery.reasonkeep = ZIP జాబితా Google Keep ఎక్స్‌పోర్ట్‌తో సరిపోలుతోంది.
+
+macos.desktopimportpage.discovery.reasonkeepblogger = ZIP జాబితా Google Keep మరియు Bloggerతో సరిపోలుతోంది.
+
+macos.desktopimportpage.discovery.reasonmixedblogger = ZIP జాబితా ఇతర ఫైల్‌లతో పాటు Bloggerతో సరిపోలుతోంది.
+
+macos.desktopimportpage.discovery.reasonmixedgemini = ZIP జాబితా ఇతర ఫైల్‌లతో పాటు Gemini యాక్టివిటీతో సరిపోలుతోంది.
+
+macos.desktopimportpage.discovery.reasonmixedkeep = ZIP జాబితా ఇతర ఫైల్‌లతో పాటు Google Keepతో సరిపోలుతోంది.
+
+macos.desktopimportpage.discovery.reasonmixedkeepblogger = ZIP జాబితా ఇతర ఫైల్‌లతో పాటు Google Keep మరియు Bloggerతో సరిపోలుతోంది.
+
+macos.desktopimportpage.discovery.repeatactiveidle = { $folder } ఆటోమేటిక్‌గా తనిఖీ అవుతోంది
+
+macos.desktopimportpage.discovery.repeatmeta = చివరి తనిఖీ { $when }
+
+macos.desktopimportpage.discovery.repeatmetapartial = చివరి తనిఖీ { $when } · కొన్ని అంశాలు దాటవేయబడ్డాయి
+
+macos.desktopimportpage.discovery.repeatoptinempty = మీరు ఇంకా రాని ఎక్స్‌పోర్ట్‌ను అభ్యర్థించి ఉంటే, solstone యాప్ ప్రారంభమైనప్పుడు, ఈ Mac మేల్కొన్నప్పుడు, మీరు ఇంపోర్ట్ తెరిచినప్పుడు మరియు యాప్ నడుస్తున్నప్పుడు సుమారు ప్రతి 15 నిమిషాలకు { $folder }ని మళ్ళీ తనిఖీ చేయండి. పునరావృత తనిఖీలు ఇక్కడి లోకల్ ZIP ఫైల్‌లు మరియు అన్‌ప్యాక్ చేసిన Apple Journal ఎక్స్‌పోర్ట్ ఫోల్డర్‌లోని ఫైల్ జాబితాలను కూడా పరిశీలిస్తాయి మరియు కొత్త ఎక్స్‌పోర్ట్ వచ్చినప్పుడు ఇంపోర్ట్‌పై సంఖ్యను చూపుతాయి.
+
+macos.desktopimportpage.discovery.repeatoptinenable = { $folder }ని తనిఖీ చేస్తూ ఉండండి
+
+macos.desktopimportpage.discovery.repeatoptinheading = { $folder }ని తనిఖీ చేస్తూ ఉండాలా?
+
+macos.desktopimportpage.discovery.repeatoptinmatches = solstone యాప్ ప్రారంభమైనప్పుడు, ఈ Mac మేల్కొన్నప్పుడు, మీరు ఇంపోర్ట్ తెరిచినప్పుడు మరియు యాప్ నడుస్తున్నప్పుడు సుమారు ప్రతి 15 నిమిషాలకు { $folder }ని మళ్ళీ తనిఖీ చేయండి. పునరావృత తనిఖీలు ఇక్కడి లోకల్ ZIP ఫైల్‌లు మరియు అన్‌ప్యాక్ చేసిన Apple Journal ఎక్స్‌పోర్ట్ ఫోల్డర్‌లోని ఫైల్ జాబితాలను కూడా పరిశీలిస్తాయి. ఈ తనిఖీ ఫలితాలు అలాగే ఉంటాయి; తర్వాత వచ్చే కొత్త ఎక్స్‌పోర్ట్‌లు మాత్రమే ఇంపోర్ట్‌పై సంఖ్యను చూపుతాయి.
+
+macos.desktopimportpage.discovery.repeatoptinnotnow = ఇప్పుడు కాదు
+
+macos.desktopimportpage.discovery.scopedefault = మీ జర్నల్ ఇంపోర్ట్ చేయగల ఎక్స్‌పోర్ట్‌ల కోసం { $folder }ని తనిఖీ చేయండి. తనిఖీ అక్కడి ఫైల్ పేర్లను, సంబంధితం కాని ZIP ఫైల్‌లతో సహా లోకల్ ZIP ఫైల్‌లు మరియు అన్‌ప్యాక్ చేసిన Apple Journal ఎక్స్‌పోర్ట్ ఫోల్డర్‌లోని ఫైల్ జాబితాలను చదువుతుంది; ఎంట్రీల కంటెంట్ మూసే ఉంటుంది మరియు మీరు అంశాన్ని ఎంచుకునే వరకు ఏదీ మీ జర్నల్‌కు వెళ్ళదు.
+
+macos.desktopimportpage.discovery.scopemanual = మీ జర్నల్ ఇంపోర్ట్ చేయగల ఎక్స్‌పోర్ట్‌లను తనిఖీ చేయడానికి లోకల్ ఫోల్డర్‌ను ఎంచుకోండి. తనిఖీ అక్కడి ఫైల్ పేర్లను, సంబంధితం కాని ZIP ఫైల్‌లతో సహా లోకల్ ZIP ఫైల్‌లు మరియు అన్‌ప్యాక్ చేసిన Apple Journal ఎక్స్‌పోర్ట్ ఫోల్డర్‌లోని ఫైల్ జాబితాలను చదువుతుంది; ఎంట్రీల కంటెంట్ మూసే ఉంటుంది మరియు మీరు అంశాన్ని ఎంచుకునే వరకు ఏదీ మీ జర్నల్‌కు వెళ్ళదు.
+
+macos.desktopimportpage.discovery.skippedbody = ఏదీ దానంతట అదే డౌన్‌లోడ్ కాకుండా solstone యాప్ క్లౌడ్ ప్లేస్‌హోల్డర్‌లను దాటవేస్తుంది; అలాగే కొనసాగుతున్న డౌన్‌లోడ్‌లు, లింక్‌లు, దాచిన అంశాలు, ఎన్‌క్రిప్ట్ లేదా చదవలేని ZIP ఫైల్‌లు, జాబితా పరిమితికి మించిన ఆర్కైవ్‌లు మరియు చాలా పెద్ద ఫోల్డర్ తనిఖీ పరిమితికి చేరితే మిగిలిన అంశాలను దాటవేస్తుంది.
+
+macos.desktopimportpage.discovery.skippedcounted.plural = { $count ->
+    [one] తనిఖీ చేయలేని { $count } అంశం { $folder }లో దాటవేయబడింది.
+   *[other] తనిఖీ చేయలేని { $count } అంశాలు { $folder }లో దాటవేయబడ్డాయి.
+}
+
+macos.desktopimportpage.discovery.skippedlimit = { $folder }లోని కొన్ని అంశాలను తనిఖీ చేయలేకపోయాము.
+
+macos.desktopimportpage.discovery.skippedtoggle = కొన్ని అంశాలు ఎందుకు దాటవేయబడ్డాయి
+
+macos.desktopimportpage.discovery.splitgap.plural = { $count ->
+    [one] భాగం { $missing } ఇక్కడ లేదు, మొత్తం భాగాల సంఖ్య తెలియదు. solstone యాప్ భాగాలను దానంతట అదే కలపదు.
+   *[other] భాగాలు { $missing } ఇక్కడ లేవు, మొత్తం భాగాల సంఖ్య తెలియదు. solstone యాప్ భాగాలను దానంతట అదే కలపదు.
+}
+
+macos.desktopimportpage.discovery.splitguidance = సజావుగా ఇంపోర్ట్ చేయడానికి, మీకు కావలసిన ఉత్పత్తితో మాత్రమే చిన్న Google Takeout ఎక్స్‌పోర్ట్‌ను అభ్యర్థించండి.
+
+macos.desktopimportpage.discovery.splitheading.plural = { $count ->
+    [one] సంభావ్య విభజించిన ఎక్స్‌పోర్ట్ · { $count } భాగం కనబడింది
+   *[other] సంభావ్య విభజించిన ఎక్స్‌పోర్ట్ · { $count } భాగాలు కనబడ్డాయి
+}
+
+macos.desktopimportpage.discovery.splitunknown.plural = { $count ->
+    [one] ఇక్కడ భాగం { $parts } మాత్రమే ఉంది, మొత్తం భాగాల సంఖ్య తెలియదు. solstone యాప్ భాగాలను దానంతట అదే కలపదు.
+   *[other] ఇక్కడ భాగాలు { $parts } మాత్రమే ఉన్నాయి, మొత్తం భాగాల సంఖ్య తెలియదు. solstone యాప్ భాగాలను దానంతట అదే కలపదు.
+}
+
+macos.desktopimportpage.discovery.stopped = { $folder } తనిఖీ ఆపివేయబడింది మరియు దాని సేవ్ చేసిన సూచనలు, తీసివేతలు తొలగించబడ్డాయి. మీరు ఇప్పటికే ఎంచుకున్న ఇంపోర్ట్‌లపై ప్రభావం ఉండదు.
+
+macos.desktopimportpage.discovery.stoppedmacnote = ఇది System Settingsలోని Files & Foldersని మార్చకుండా solstone యాప్‌లో ఫోల్డర్‌ను మరచిపోతుంది.
+
+macos.desktopimportpage.discovery.switchbody = { $oldfolder } తనిఖీ ఆగిపోతుంది మరియు సేవ్ చేసిన తీసివేతలు తొలగించబడతాయి. మీరు ఇప్పటికే ఎంచుకున్న ఇంపోర్ట్‌లపై ప్రభావం ఉండదు.
+
+macos.desktopimportpage.discovery.switchconfirm = ఫోల్డర్ మార్చండి
+
+macos.desktopimportpage.discovery.switchheading = పునరావృత తనిఖీలను { $newfolder }కి మార్చాలా?
+
+macos.desktopimportpage.discovery.switchkeep = { $oldfolder }నే ఉంచండి
+
+macos.desktopimportpage.discovery.xdghome = ఈ కంప్యూటర్‌లో ప్రత్యేక Downloads ఫోల్డర్ సెట్ చేయలేదు. solstone యాప్ మీ మొత్తం హోమ్ ఫోల్డర్‌ను తనిఖీ చేయదు; బదులుగా నిర్దిష్ట ఫోల్డర్ ఎంచుకోండి.
+
+macos.desktopimportpage.tilediscovery.plural = { $count ->
+    [one] { $count } సంభావ్య ఎక్స్‌పోర్ట్
+   *[other] { $count } సంభావ్య ఎక్స్‌పోర్ట్‌లు
+}
+
+macos.desktopimportpage.tilediscoverya11y.plural = { $count ->
+    [one] ఇంపోర్ట్, { $count } సంభావ్య ఎక్స్‌పోర్ట్
+   *[other] ఇంపోర్ట్, { $count } సంభావ్య ఎక్స్‌పోర్ట్‌లు
+}
+
+macos.info.nsdesktopfolderusagedescription = మీరు స్క్రీన్‌షాట్‌లను ఆన్ చేసినప్పుడు solstone యాప్ Desktopలోని స్క్రీన్‌షాట్‌లను తీసుకుంటుంది, లేదా మీరు ఎంచుకున్న ఫోల్డర్‌ల నుండి నోట్స్ మరియు ఫైల్‌లను తీసుకుంటుంది, లేదా మీరు అడిగినప్పుడు Desktopలో ఎక్స్‌పోర్ట్‌లను తనిఖీ చేస్తుంది, మరియు మీరు ఎంచుకున్నవి మాత్రమే మీ జర్నల్‌లోకి వెళ్తాయి.
+
+macos.info.nsdocumentsfolderusagedescription = మీరు అడిగినప్పుడు solstone యాప్ Documentsలో ఎక్స్‌పోర్ట్‌లను చూస్తుంది, లేదా మీరు ఎంచుకున్న ఫోల్డర్‌ల నుండి నోట్స్, స్క్రీన్‌షాట్‌లు లేదా ఫైల్‌లను తీసుకుంటుంది, మరియు మీరు ఎంచుకున్నవి మాత్రమే మీ జర్నల్‌లోకి వెళ్తాయి.
+
+macos.info.nsdownloadsfolderusagedescription = మీరు అడిగినప్పుడు solstone యాప్ Downloadsలో ఎక్స్‌పోర్ట్‌లను చూస్తుంది, లేదా మీరు ఎంచుకున్న ఫోల్డర్‌ల నుండి నోట్స్, స్క్రీన్‌షాట్‌లు లేదా ఫైల్‌లను తీసుకుంటుంది, మరియు మీరు ఎంచుకున్నవి మాత్రమే మీ జర్నల్‌లోకి వెళ్తాయి.
+

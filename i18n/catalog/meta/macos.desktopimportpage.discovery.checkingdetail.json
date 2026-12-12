@@ -1,0 +1,16 @@
+{
+  "description": "In-progress discovery detail line.",
+  "context": "In-progress discovery detail line.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "1b583d6342001ff4628997d67185d8b40e5eefdeafcccc5c36f34521a201e998",
+  "risk": "routine",
+  "auto_merge": true
+}

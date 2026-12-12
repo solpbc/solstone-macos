@@ -1,0 +1,16 @@
+{
+  "description": "Status chip on an oversized candidate row.",
+  "context": "Status chip on an oversized candidate row.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "6c2d0dbbe2e09dcacbc5f0baff2f9dd033c01a51e1de2596e7d847a11520ca7b",
+  "risk": "routine",
+  "auto_merge": true
+}

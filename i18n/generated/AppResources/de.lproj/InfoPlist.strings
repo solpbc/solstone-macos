@@ -8,6 +8,12 @@
 	<string>solstone</string>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>die solstone-App liest deine Notizen aus Apple Notizen auf diesem Mac, wenn du sie importierst, und alles davon geht in dein Journal.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>die solstone-App übernimmt Bildschirmfotos vom Schreibtisch, wenn du Bildschirmfotos einschaltest, oder Notizen und Dateien aus Ordnern, die du wählst, oder prüft den Schreibtisch auf Anfrage nach Exporten, und nur das, was du wählst, gelangt in dein Journal.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>die solstone-App sucht auf deine Anforderung hin in Dokumente nach Exporten oder übernimmt Notizen, Bildschirmfotos oder Dateien aus Ordnern, die du wählst, und nur das, was du wählst, gelangt in dein Journal.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>die solstone-App sucht auf deine Anforderung hin in Downloads nach Exporten oder übernimmt Notizen, Bildschirmfotos oder Dateien aus Ordnern, die du wählst, und nur das, was du wählst, gelangt in dein Journal.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 sol pbc. alle Rechte vorbehalten.</string>
 	<key>NSLocalNetworkUsageDescription</key>

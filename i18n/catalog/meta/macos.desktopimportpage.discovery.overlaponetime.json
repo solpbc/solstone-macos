@@ -1,0 +1,21 @@
+{
+  "description": "Overlap note when one-time discovery checks a folder already syncing in folders.",
+  "context": "Overlap note when one-time discovery checks a folder already syncing in folders.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "8a2cd331714e7fbab18f3641f2abe4d2c60203d76f44d58c1b37ef4b4975d783",
+  "risk": "routine",
+  "auto_merge": true
+}

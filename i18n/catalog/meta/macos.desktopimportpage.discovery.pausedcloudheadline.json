@@ -1,0 +1,21 @@
+{
+  "description": "Headline when repeat check folder moved or became non-local.",
+  "context": "Headline when repeat check folder moved or became non-local.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "3f806a850aab396a37da01476fbc70848ebbba84747715d2064ae1b10d042eff",
+  "risk": "routine",
+  "auto_merge": true
+}
