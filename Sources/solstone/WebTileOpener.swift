@@ -19,6 +19,15 @@ final class WebTileOpener: WebTileOpenEnvironment {
     private init() {
         flow = WebTileOpenFlow(environment: self, cache: .default())
         // Until there is a window, its screen-lock observers cannot hear a lock.
+        _ = NotificationCenter.default.addObserver(
+            forName: NSApplication.willResignActiveNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self, self.window == nil, let lock = self.appState?.dashboardLock,
+                      !lock.journalWindowOpen else { return }
+                lock.appResignedActive()
+            }
+        }
         let workspace = NSWorkspace.shared.notificationCenter
         for (center, name) in [
             (workspace, NSWorkspace.willSleepNotification),
@@ -135,7 +144,7 @@ final class WebTileOpener: WebTileOpenEnvironment {
         if entry == .dashboard {
             if lock.enabled && lock.supported {
                 guard lock.admitted else { return .refused }
-                return .confirm { lock.admitted }
+                return .confirm { lock.expire(); return lock.admitted }
             }
             guard !journalLockOn || lock.journalWindowOpen else { return .refused }
             return .confirm {
@@ -143,7 +152,7 @@ final class WebTileOpener: WebTileOpenEnvironment {
             }
         }
         if lock.enabled && lock.supported {
-            if lock.admitted { return .confirm { lock.admitted } }
+            if lock.admitted { return .confirm { lock.expire(); return lock.admitted } }
             return await lock.verifyTile()
         }
         if journalLockOn {

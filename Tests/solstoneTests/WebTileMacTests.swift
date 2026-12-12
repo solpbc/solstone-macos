@@ -113,6 +113,42 @@ struct WebTileMacTests {
         #expect(lock.admitted)
     }
 
+    @Test func aSlowFirstPackageCannotRestartTheDeviceDeadline() async {
+        enum Event { case grace, idle, focusLoss, appSwitch, withinGrace, withinIdle, independentJournal }
+        for event in [Event.grace, .idle, .focusLoss, .appSwitch, .withinGrace, .withinIdle, .independentJournal] {
+            var now = Date(timeIntervalSince1970: 1000)
+            let lock = DashboardDeviceLock(enabled: true, save: { _ in }, now: { now },
+                capability: { (true, false) }, verify: { _, _ in true })
+            lock.policy(pinEnabled: true, seconds: event == .focusLoss ? 0 : 60)
+            lock.setActive(event == .idle || event == .focusLoss || event == .withinIdle || event == .independentJournal)
+            let proof = await lock.verifyTile()
+            let shouldOpen = event == .withinGrace || event == .withinIdle
+            if event == .independentJournal {
+                now.addTimeInterval(40)
+                await lock.perform(.unlock)
+            }
+            await exerciseDelayedTile(proof, shouldOpen: shouldOpen) {
+                switch event {
+                case .grace:
+                    now.addTimeInterval(DashboardDeviceLock.focusReturnGrace)
+                    lock.expire()
+                case .idle: now.addTimeInterval(60)
+                case .focusLoss: lock.setActive(false)
+                case .appSwitch: lock.appResignedActive()
+                case .withinGrace: now.addTimeInterval(DashboardDeviceLock.focusReturnGrace - 1)
+                case .withinIdle: now.addTimeInterval(59)
+                case .independentJournal: now.addTimeInterval(20)
+                }
+            }
+            #expect(lock.admitted == (shouldOpen || event == .independentJournal))
+            if shouldOpen {
+                now.addTimeInterval(1)
+                lock.expire()
+                #expect(!lock.admitted)
+            }
+        }
+    }
+
     @Test func tileOnlyAdmissionEndsRegardlessOfScreenLockObserverOrder() async {
         for screenFirst in [false, true] {
             var challenges = 0

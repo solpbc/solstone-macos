@@ -199,6 +199,34 @@ private func flow(_ environment: FakeEnvironment) -> WebTileOpenFlow {
     WebTileOpenFlow(environment: environment, cache: nil)
 }
 
+/// Hold the first package read after the device challenge, before any window or
+/// cover can forward lifecycle events. Even a late successful session must retire.
+@MainActor
+func exerciseDelayedTile(_ admission: WebTileAdmission, shouldOpen: Bool, duringLoad: () -> Void) async {
+    let environment = FakeEnvironment()
+    environment.admission = admission
+    let flow = flow(environment)
+    let started = TestSignal()
+    let resume = TestSignal()
+    let closed = TestSignal()
+    defer { resume.finish() }
+    environment.fake.suspendBlob = { started.finish(); await resume.wait() }
+    environment.fake.didClose = { _ in closed.finish() }
+    let opening = Task { await flow.open(tileId: tileA, title: "Probe", entry: .card) }
+    await started.wait()
+    #expect(environment.presented.isEmpty)
+    duringLoad()
+    resume.finish()
+    let result = await opening.value
+    #expect((result == .opened) == shouldOpen)
+    #expect(environment.presented.count == (shouldOpen ? 1 : 0))
+    #expect(environment.notices.isEmpty)
+    if !shouldOpen {
+        await closed.wait()
+        #expect(environment.fake.closed == ["ts_one"])
+    }
+}
+
 @Suite("Web Tile: links, CIDs, record paths, relay")
 struct WebTileCoreTests {
     @Test func tileLinksAreExactlyTheJournalTileId() {
