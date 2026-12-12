@@ -655,8 +655,6 @@ struct ImportTilePresentation: Equatable, Sendable {
     /// Optional override for the visible status label (e.g. `checking file` during whole-file check).
     var statusLabel: String? = nil
     var subline: String
-    /// Optional explicit accessible value when idle (e.g. quiet discovery count).
-    var idleAccessibilityValue: String? = nil
 
     var displayedWord: String? { statusLabel ?? state.word }
 
@@ -664,7 +662,7 @@ struct ImportTilePresentation: Equatable, Sendable {
         if let word = displayedWord {
             return MacStrings.macos_desktopimportpage_tilevalue(word, subline)
         }
-        return idleAccessibilityValue ?? subline
+        return subline
     }
 }
 
@@ -767,8 +765,7 @@ func deriveImportTile(
     if discoveryUnseen > 0 {
         return ImportTilePresentation(
             state: .idle,
-            subline: MacStrings.macos_desktopimportpage_tilediscovery_plural(discoveryUnseen),
-            idleAccessibilityValue: MacStrings.macos_desktopimportpage_tilediscoverya11y_plural(discoveryUnseen)
+            subline: MacStrings.macos_desktopimportpage_tilediscovery_plural(discoveryUnseen)
         )
     }
     return ImportTilePresentation(state: .idle, subline: ImportCopy.tileSubline)

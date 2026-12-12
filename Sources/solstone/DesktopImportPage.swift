@@ -2,6 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 import AppKit
+import JournalMarkKit
 import SetupChrome
 import SolstoneCore
 import SwiftUI
@@ -464,7 +465,8 @@ struct DesktopImportPage: View {
     let header: AnyView
     let openScreenshots: () -> Void
     var discoveryState: ImportDiscoveryState? = nil
-    var discoveryAction: (@MainActor (String, String?) async -> Void)? = nil
+    var discoveryAction: (@MainActor (String, String?) async throws -> Void)? = nil
+    var discoveryConfirmedMarkOverride: JournalMark? = nil
     var openFilesSettings: @MainActor () -> Void = { ScreenshotMac.openFilesSettings() }
     var announce: @MainActor (String) -> Void = { message in
         NSAccessibility.post(
@@ -490,9 +492,15 @@ struct DesktopImportPage: View {
         let canOpenJournal = snapshot.canOpenJournalImport
             || ((source == nil || snapshot.storeUnreadable) && appState.canOpenJournalForImport)
         let pairingStatus: DiscoveryPairingStatus = {
-            if snapshot.waiting == .unpaired { return .unpaired }
-            if snapshot.waiting == .awaitingConfirmation || appState.needsJournalMarkConfirmation { return .markUnconfirmed }
-            if !appState.isPairedHome && !snapshot.canOpenJournalImport { return .unpaired }
+            if snapshot.waiting == .unpaired || snapshot.waiting == .pairingRefused || appState.isPairingRefusedForImport {
+                return .unpaired
+            }
+            if snapshot.waiting == .awaitingConfirmation || appState.needsJournalMarkConfirmation {
+                return .markUnconfirmed
+            }
+            if !appState.deckHasJournal && !snapshot.canOpenJournalImport {
+                return .unpaired
+            }
             return .ready
         }()
 
@@ -530,19 +538,18 @@ struct DesktopImportPage: View {
 
             TakeoutPhotosActiveRunSlot()
 
-            ImportDiscoveryCard(
-                state: discoveryState,
-                pairingStatus: pairingStatus,
-                confirmedMark: appState.isJournalMarkConfirmed ? appState.confirmedMark : nil,
-                onAction: { action, id in
-                    await discoveryAction?(action, id)
-                },
-                onRetryCapabilities: {
-                    appState.refreshDiscoveryCatalog(force: true)
-                },
-                openFilesSettings: openFilesSettings,
-                announce: announce
-            )
+            if let discoveryState {
+                ImportDiscoveryCard(
+                    state: discoveryState,
+                    pairingStatus: pairingStatus,
+                    confirmedMark: discoveryConfirmedMarkOverride ?? (appState.isJournalMarkConfirmed ? appState.confirmedMark : nil),
+                    onAction: { action, id in
+                        try await discoveryAction?(action, id)
+                    },
+                    openFilesSettings: openFilesSettings,
+                    announce: announce
+                )
+            }
 
             appleNotesCard(source: source, snapshot: snapshot)
 
@@ -564,16 +571,29 @@ struct DesktopImportPage: View {
         .onDisappear {
             didEnterDiscoveryVisibleCycle = false
         }
-        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { note in
+            guard isSettingsNotification(note) else { return }
             notifyDiscoveryEnteredIfVisible()
             markDiscoverySeenIfVisible()
         }
-        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didDeminiaturizeNotification)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didDeminiaturizeNotification)) { note in
+            guard isSettingsNotification(note) else { return }
             notifyDiscoveryEnteredIfVisible()
             markDiscoverySeenIfVisible()
         }
-        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didMiniaturizeNotification)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didMiniaturizeNotification)) { note in
+            guard isSettingsNotification(note) else { return }
             didEnterDiscoveryVisibleCycle = false
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didHideNotification)) { _ in
+            didEnterDiscoveryVisibleCycle = false
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)) { _ in
+            didEnterDiscoveryVisibleCycle = false
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            notifyDiscoveryEnteredIfVisible()
+            markDiscoverySeenIfVisible()
         }
         .onChange(of: discoveryState) { _, _ in
             markDiscoverySeenIfVisible()
@@ -619,32 +639,45 @@ struct DesktopImportPage: View {
 
     private var screenshotsOn: Bool { appState.screenshotSource?.snapshot.switchOn ?? false }
 
+    private func isSettingsNotification(_ note: Notification) -> Bool {
+        guard let window = note.object as? NSWindow, window.sheetParent == nil else { return false }
+        return SolstoneSceneID.settings.matches(windowIdentifier: window.identifier?.rawValue)
+    }
+
+    private func isSettingsWindowCurrentlyVisible() -> Bool {
+        let snapshots = NSApp.windows.map {
+            ImportDiscoveryWindowSnapshot(
+                isSettings: SolstoneSceneID.settings.matches(windowIdentifier: $0.identifier?.rawValue),
+                isSheet: $0.sheetParent != nil,
+                isVisible: $0.isVisible,
+                isMiniaturized: $0.isMiniaturized
+            )
+        }
+        return ImportDiscoveryLogic.isSettingsWindowVisible(appHidden: NSApp.isHidden, windows: snapshots)
+    }
+
     private func notifyDiscoveryEnteredIfVisible() {
-        let win = NSApp.windows.first(where: { $0.isVisible && !$0.isMiniaturized })
-        let windowVisible = win != nil
-        let miniaturized = win?.isMiniaturized ?? false
+        let visible = isSettingsWindowCurrentlyVisible()
         guard ImportDiscoveryLogic.shouldSendEnter(
-            windowVisible: windowVisible,
-            miniaturized: miniaturized,
+            windowVisible: visible,
+            miniaturized: false,
             isImportPane: true,
             alreadyEntered: didEnterDiscoveryVisibleCycle
         ) else {
-            if !windowVisible || miniaturized {
+            if !visible {
                 didEnterDiscoveryVisibleCycle = false
             }
             return
         }
         didEnterDiscoveryVisibleCycle = true
-        Task { await discoveryAction?("enter", nil) }
+        Task { try? await discoveryAction?("enter", nil) }
     }
 
     private func markDiscoverySeenIfVisible() {
-        let win = NSApp.windows.first(where: { $0.isVisible && !$0.isMiniaturized })
-        let windowVisible = win != nil
-        let miniaturized = win?.isMiniaturized ?? false
-        guard let repeatId = ImportDiscoveryLogic.shouldMarkSeen(
-            windowVisible: windowVisible,
-            miniaturized: miniaturized,
+        let visible = isSettingsWindowCurrentlyVisible()
+        guard let decision = ImportDiscoveryLogic.shouldMarkSeenDecision(
+            windowVisible: visible,
+            miniaturized: false,
             isImportPane: true,
             state: discoveryState,
             lastSeenKey: lastDiscoverySeenKey
@@ -654,8 +687,8 @@ struct DesktopImportPage: View {
             }
             return
         }
-        lastDiscoverySeenKey = repeatId
-        Task { await discoveryAction?("seen", repeatId) }
+        lastDiscoverySeenKey = decision.dedupKey
+        Task { try? await discoveryAction?("seen", decision.repeatCheckId) }
     }
 
     private func removeConfirmMessage(for row: ImportRow) -> String {

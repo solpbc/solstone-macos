@@ -81,7 +81,7 @@ struct ImportDiscoveryViewTests {
         #expect(unseen1.state == .idle)
         #expect(unseen1.displayedWord == nil)
         #expect(unseen1.subline == MacStrings.macos_desktopimportpage_tilediscovery_plural(1))
-        #expect(unseen1.accessibilityValue == MacStrings.macos_desktopimportpage_tilediscoverya11y_plural(1))
+        #expect(unseen1.accessibilityValue == MacStrings.macos_desktopimportpage_tilediscovery_plural(1))
 
         let zero = deriveImportTile(idleSnap, discoveryUnseen: 0)
         #expect(zero.subline == ImportCopy.tileSubline)
@@ -103,9 +103,58 @@ struct ImportDiscoveryViewTests {
         #expect(ImportDiscoveryLogic.shouldMarkSeen(windowVisible: false, miniaturized: false, isImportPane: true, state: state, lastSeenKey: nil) == nil)
         #expect(ImportDiscoveryLogic.shouldMarkSeen(windowVisible: true, miniaturized: true, isImportPane: true, state: state, lastSeenKey: nil) == nil)
         #expect(ImportDiscoveryLogic.shouldMarkSeen(windowVisible: true, miniaturized: false, isImportPane: false, state: state, lastSeenKey: nil) == nil)
-        let firstKey = ImportDiscoveryLogic.shouldMarkSeen(windowVisible: true, miniaturized: false, isImportPane: true, state: state, lastSeenKey: nil)
-        #expect(firstKey == "rep-1")
-        #expect(ImportDiscoveryLogic.shouldMarkSeen(windowVisible: true, miniaturized: false, isImportPane: true, state: state, lastSeenKey: firstKey) == nil)
+        let firstDecision = ImportDiscoveryLogic.shouldMarkSeenDecision(
+            windowVisible: true,
+            miniaturized: false,
+            isImportPane: true,
+            state: state,
+            lastSeenKey: nil
+        )
+        #expect(firstDecision?.repeatCheckId == "rep-1")
+        #expect(ImportDiscoveryLogic.shouldMarkSeenDecision(
+            windowVisible: true,
+            miniaturized: false,
+            isImportPane: true,
+            state: state,
+            lastSeenKey: firstDecision?.dedupKey
+        ) == nil)
+        // Advancing lastSuccess or unseen with same repeatCheck.id re-dispatches seen(rep-1).
+        let advancedState = ImportDiscoveryState(
+            repeatCheck: ImportDiscoveryCheck(id: "rep-1", location: "/Users/alex/Downloads", phase: .complete, lastSuccess: 1_765_400_900),
+            unseen: 3
+        )
+        let secondDecision = ImportDiscoveryLogic.shouldMarkSeenDecision(
+            windowVisible: true,
+            miniaturized: false,
+            isImportPane: true,
+            state: advancedState,
+            lastSeenKey: firstDecision?.dedupKey
+        )
+        #expect(secondDecision?.repeatCheckId == "rep-1")
+        // Zero unseen never dispatches seen.
+        let zeroUnseen = ImportDiscoveryState(
+            repeatCheck: ImportDiscoveryCheck(id: "rep-1", location: "/Users/alex/Downloads", phase: .complete, lastSuccess: 1_765_400_900),
+            unseen: 0
+        )
+        #expect(ImportDiscoveryLogic.shouldMarkSeenDecision(
+            windowVisible: true,
+            miniaturized: false,
+            isImportPane: true,
+            state: zeroUnseen,
+            lastSeenKey: nil
+        ) == nil)
+        // Settings window visibility must ignore menubar/status windows, sheets, hidden app, and miniaturized Settings.
+        let statusBarOnly = [ImportDiscoveryWindowSnapshot(isSettings: false, isSheet: false, isVisible: true, isMiniaturized: false)]
+        #expect(!ImportDiscoveryLogic.isSettingsWindowVisible(appHidden: false, windows: statusBarOnly))
+        let miniaturizedSettingsWithStatusBar = statusBarOnly + [
+            ImportDiscoveryWindowSnapshot(isSettings: true, isSheet: false, isVisible: true, isMiniaturized: true)
+        ]
+        #expect(!ImportDiscoveryLogic.isSettingsWindowVisible(appHidden: false, windows: miniaturizedSettingsWithStatusBar))
+        let visibleSettings = statusBarOnly + [
+            ImportDiscoveryWindowSnapshot(isSettings: true, isSheet: false, isVisible: true, isMiniaturized: false)
+        ]
+        #expect(!ImportDiscoveryLogic.isSettingsWindowVisible(appHidden: true, windows: visibleSettings))
+        #expect(ImportDiscoveryLogic.isSettingsWindowVisible(appHidden: false, windows: visibleSettings))
         // Passive enter fires once per visible entry even when unseen == 0.
         #expect(ImportDiscoveryLogic.shouldSendEnter(windowVisible: true, miniaturized: false, isImportPane: true, alreadyEntered: false))
         #expect(!ImportDiscoveryLogic.shouldSendEnter(windowVisible: true, miniaturized: false, isImportPane: true, alreadyEntered: true))
@@ -152,11 +201,143 @@ struct ImportDiscoveryViewTests {
         let macDir = ImportDiscoveryRow(id: "jd", name: "AppleJournalEntries", size: nil, kind: .journalFolder, canChoose: true)
         #expect(ImportDiscoveryLogic.confirmationPrimaryButton(macDir) == MacStrings.macos_desktopimportpage_discovery_confirmbtnpackage())
 
-        // Mark destination match check
+        // Mark destination match check (spaced and compact middot both match)
         let sample = JournalMark.uiTestSample
         let matched = "\(sample.words[0]) · \(sample.words[1])"
+        let compact = "\(sample.words[0])·\(sample.words[1])"
         #expect(ImportDiscoveryLogic.markMatchesDestination(mark: sample, destination: matched))
+        #expect(ImportDiscoveryLogic.markMatchesDestination(mark: sample, destination: compact))
         #expect(!ImportDiscoveryLogic.markMatchesDestination(mark: sample, destination: "other · journal"))
+
+        // rowCanChoose & whole-file confirmation boundaries
+        let notChoosable = ImportDiscoveryRow(id: "nc", name: "a.zip", kind: .keep, canChoose: false)
+        #expect(!ImportDiscoveryLogic.rowCanChoose(notChoosable))
+        let oversizeChoosable = ImportDiscoveryRow(id: "ov", name: "big.enex", kind: .enex, oversize: true, canChoose: true)
+        #expect(!ImportDiscoveryLogic.rowCanChoose(oversizeChoosable))
+        let photosRow = ImportDiscoveryRow(id: "tp", name: "takeout-photos.zip", kind: .takeoutPhotos, mixed: true, canChoose: true)
+        #expect(ImportDiscoveryLogic.rowCanChoose(photosRow))
+        #expect(ImportDiscoveryLogic.rowMixedCaveat(photosRow) == nil)
+        #expect(ImportDiscoveryLogic.rowKindLabel(.takeoutPhotos).isEmpty)
+        let cfm = ImportDiscoveryConfirmation(id: "c1", rowId: "tp", destination: matched, scope: .wholeFile)
+        #expect(!ImportDiscoveryLogic.canRenderWholeFileConfirmation(row: photosRow, confirmation: cfm))
+        let cfmOversize = ImportDiscoveryConfirmation(id: "c2", rowId: "ov", destination: matched, scope: .wholeFile)
+        #expect(!ImportDiscoveryLogic.canRenderWholeFileConfirmation(row: oversizeChoosable, confirmation: cfmOversize))
+    }
+
+    @Test func actionModelStopCancelLockAndIssueBoundaries() async {
+        let model = ImportDiscoveryCardModel()
+        var announced: [String] = []
+        var dispatched: [(String, String?)] = []
+        var currentState: ImportDiscoveryState? = ImportDiscoveryState(
+            repeatCheck: ImportDiscoveryCheck(id: "rep-1", location: "/Users/alex/Downloads", phase: .complete),
+            defaultLocation: "/Users/alex/Downloads"
+        )
+
+        // Two-step repeat switch: opening/keeping dispatches nothing; confirm dispatches enable_repeat(checkId).
+        model.beginSwitchConfirm(checkId: "one-b")
+        #expect(model.switchConfirmCheckId == "one-b")
+        #expect(dispatched.isEmpty)
+        model.keepExistingRepeatFolder()
+        #expect(model.switchConfirmCheckId == nil)
+        #expect(dispatched.isEmpty)
+
+        // Throwing stop surfaces transportError and NEVER sets stoppedFolder or announces stopped.
+        struct StubErr: Error {}
+        await model.runAction(
+            "stop",
+            sourceFolder: "Downloads",
+            currentState: { currentState },
+            onAction: { action, id in
+                dispatched.append((action, id))
+                throw StubErr()
+            },
+            announce: { announced.append($0) }
+        )
+        #expect(model.transportError == MacStrings.macos_desktopimportpage_discovery_actionerror())
+        #expect(model.stoppedFolder == nil)
+        #expect(!announced.contains(MacStrings.macos_desktopimportpage_discovery_stopped("Downloads")))
+
+        // Non-throwing failed stop (repeatCheck stays active with issue=.failed) must NOT report stopped.
+        announced.removeAll()
+        await model.runAction(
+            "stop",
+            sourceFolder: "Downloads",
+            currentState: { currentState },
+            onAction: { _, _ in
+                currentState = ImportDiscoveryState(
+                    repeatCheck: ImportDiscoveryCheck(id: "rep-1", location: "/Users/alex/Downloads", phase: .complete),
+                    issue: .failed,
+                    defaultLocation: "/Users/alex/Downloads"
+                )
+            },
+            announce: { announced.append($0) }
+        )
+        #expect(model.stoppedFolder == nil)
+        #expect(!announced.contains(MacStrings.macos_desktopimportpage_discovery_stopped("Downloads")))
+
+        // Clean stop (repeatCheck cleared, issue nil) sets stoppedFolder and announces once.
+        announced.removeAll()
+        await model.runAction(
+            "stop",
+            sourceFolder: "Downloads",
+            currentState: { currentState },
+            onAction: { _, _ in
+                currentState = ImportDiscoveryState(defaultLocation: "/Users/alex/Downloads")
+            },
+            announce: { announced.append($0) }
+        )
+        #expect(model.stoppedFolder == "Downloads")
+        #expect(announced == [MacStrings.macos_desktopimportpage_discovery_stopped("Downloads")])
+
+        // OS lock / cleared state immediately wipes stoppedFolder & cancelledNotice so no folder name leaks.
+        let prev = currentState
+        currentState = ImportDiscoveryState()
+        model.reconcile(old: prev, next: currentState, pairingStatus: .ready, announce: { announced.append($0) })
+        #expect(model.stoppedFolder == nil)
+        #expect(!model.cancelledNotice)
+
+        // Cancel is allowed while a scan action is busy; offline try again dispatches "enter".
+        var releaseScan: CheckedContinuation<Void, Never>?
+        currentState = ImportDiscoveryState(
+            oneTime: ImportDiscoveryCheck(id: "chk-live", location: "/Users/alex/Downloads", phase: .checking),
+            defaultLocation: "/Users/alex/Downloads"
+        )
+        let scanTask = Task { @MainActor in
+            await model.runAction(
+                "check_downloads",
+                sourceFolder: "Downloads",
+                currentState: { currentState },
+                onAction: { action, id in
+                    dispatched.append((action, id))
+                    await withCheckedContinuation { cont in releaseScan = cont }
+                },
+                announce: { announced.append($0) }
+            )
+        }
+        await Task.yield()
+        #expect(model.busy)
+        await model.runAction(
+            "cancel",
+            id: "chk-live",
+            sourceFolder: "Downloads",
+            currentState: { currentState },
+            onAction: { action, id in
+                dispatched.append((action, id))
+                currentState = ImportDiscoveryState(defaultLocation: "/Users/alex/Downloads")
+            },
+            announce: { announced.append($0) }
+        )
+        #expect(dispatched.contains(where: { $0.0 == "cancel" && $0.1 == "chk-live" }))
+        #expect(model.cancelledNotice)
+        releaseScan?.resume()
+        await scanTask.value
+
+        // Issue announcement deduplicates when old.issue == next.issue.
+        announced.removeAll()
+        let withIssue = ImportDiscoveryState(issue: .changed, defaultLocation: "/Users/alex/Downloads")
+        model.reconcile(old: currentState, next: withIssue, pairingStatus: .ready, announce: { announced.append($0) })
+        model.reconcile(old: withIssue, next: withIssue, pairingStatus: .ready, announce: { announced.append($0) })
+        #expect(announced.count == 1)
     }
 
     @Test func emptyAndPartialCheckKinds() {
@@ -362,19 +543,28 @@ struct ImportDiscoveryViewTests {
         appState.importSource = source
 
         let fixture = discoveryFixture(scene)
+        let height: CGFloat = {
+            switch scene {
+            case .discoveryEdgesSplitOversizePartial: return 1380
+            case .discoveryFindingsConfirm: return 1140
+            case .discoveryRepeatAndOtherB: return 1020
+            case .discoveryIdle, .discoveryRecoveryPaused: return 860
+            }
+        }()
         for dark in [false, true] {
             let page = DesktopImportPage(
                 appState: appState,
                 header: AnyView(Text(ImportCopy.title).font(DeckStyle.name(20))),
                 openScreenshots: {},
-                discoveryState: fixture
+                discoveryState: fixture,
+                discoveryConfirmedMarkOverride: JournalMark.uiTestSample
             )
             .padding(20)
-            .frame(width: 440, height: scene == .discoveryEdgesSplitOversizePartial ? 1040 : 860, alignment: .topLeading)
+            .frame(width: 440, height: height, alignment: .topLeading)
             .background(DeckPaneGround())
             try render(
                 page,
-                size: CGSize(width: 440, height: scene == .discoveryEdgesSplitOversizePartial ? 1040 : 860),
+                size: CGSize(width: 440, height: height),
                 to: scene.rawValue,
                 dark: dark
             )

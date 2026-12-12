@@ -344,7 +344,59 @@ enum DiscoveryGroupedItem: Equatable, Identifiable, Sendable {
     }
 }
 
+struct ImportDiscoveryWindowSnapshot: Equatable, Sendable {
+    let isSettings: Bool
+    let isSheet: Bool
+    let isVisible: Bool
+    let isMiniaturized: Bool
+}
+
+struct ImportDiscoverySeenDecision: Equatable, Sendable {
+    let repeatCheckId: String
+    let dedupKey: String
+}
+
 enum ImportDiscoveryLogic {
+    static func isSettingsWindowVisible(appHidden: Bool, windows: [ImportDiscoveryWindowSnapshot]) -> Bool {
+        guard !appHidden else { return false }
+        guard let settings = windows.first(where: { $0.isSettings && !$0.isSheet }) else { return false }
+        return settings.isVisible && !settings.isMiniaturized
+    }
+
+    static func canRenderWholeFileConfirmation(
+        row: ImportDiscoveryRow,
+        confirmation: ImportDiscoveryConfirmation?
+    ) -> Bool {
+        guard let confirmation, confirmation.rowId == row.id, rowCanChoose(row) else { return false }
+        switch rowActionMode(row) {
+        case .wholeFileConfirm, .macAppleJournalPackage:
+            return true
+        case .oversizeManual, .takeoutPhotosInPlace:
+            return false
+        }
+    }
+
+    static func isStateLockedOrCleared(_ state: ImportDiscoveryState?) -> Bool {
+        guard let state else { return true }
+        return state.oneTime == nil
+            && state.repeatCheck == nil
+            && state.defaultLocation == nil
+            && state.defaultUnavailableReason == nil
+            && state.issue == nil
+            && state.capabilityIssue == nil
+    }
+
+    static func confirmStopCompleted(state: ImportDiscoveryState?) -> Bool {
+        guard let state else { return false }
+        return state.repeatCheck == nil && state.issue == nil
+    }
+
+    static func confirmCancelCompleted(state: ImportDiscoveryState?) -> Bool {
+        guard let state else { return false }
+        let stillChecking = state.oneTime?.phase == .checking || state.repeatCheck?.phase == .checking
+        return !stillChecking && state.issue == nil
+    }
+
     static func folderDisplayName(_ location: String) -> String {
         let trimmed = location.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return "" }
@@ -422,8 +474,12 @@ enum ImportDiscoveryLogic {
         return repId
     }
 
+    /// Deduplication key spanning `(repeatCheck.id, lastSuccess, unseen)` so repeat refreshes
+    /// that advance `lastSuccess` or `unseen` before `unseen` clears still re-dispatch `seen`.
     static func seenKey(_ state: ImportDiscoveryState?) -> String? {
-        seenCheckId(state)
+        guard let state, let repId = seenCheckId(state) else { return nil }
+        let last = state.repeatCheck?.lastSuccess.map(String.init) ?? ""
+        return "\(repId)|\(last)|\(state.unseen)"
     }
 
     static func shouldSendEnter(
@@ -435,6 +491,22 @@ enum ImportDiscoveryLogic {
         windowVisible && !miniaturized && isImportPane && !alreadyEntered
     }
 
+    static func shouldMarkSeenDecision(
+        windowVisible: Bool,
+        miniaturized: Bool,
+        isImportPane: Bool,
+        state: ImportDiscoveryState?,
+        lastSeenKey: String?
+    ) -> ImportDiscoverySeenDecision? {
+        guard windowVisible, !miniaturized, isImportPane,
+              let repeatId = seenCheckId(state),
+              let dedupKey = seenKey(state),
+              dedupKey != lastSeenKey else {
+            return nil
+        }
+        return ImportDiscoverySeenDecision(repeatCheckId: repeatId, dedupKey: dedupKey)
+    }
+
     static func shouldMarkSeen(
         windowVisible: Bool,
         miniaturized: Bool,
@@ -442,10 +514,13 @@ enum ImportDiscoveryLogic {
         state: ImportDiscoveryState?,
         lastSeenKey: String?
     ) -> String? {
-        guard windowVisible, !miniaturized, isImportPane, let repeatId = seenCheckId(state), repeatId != lastSeenKey else {
-            return nil
-        }
-        return repeatId
+        shouldMarkSeenDecision(
+            windowVisible: windowVisible,
+            miniaturized: miniaturized,
+            isImportPane: isImportPane,
+            state: state,
+            lastSeenKey: lastSeenKey
+        )?.repeatCheckId
     }
 
     static func checkEmptyKind(_ check: ImportDiscoveryCheck) -> DiscoveryEmptyKind {
@@ -497,7 +572,7 @@ enum ImportDiscoveryLogic {
                     var maxPart = 0
                     var anyGap = false
                     for r in allGroup {
-                        if let p = r.part {
+                        if let p = r.part, p >= 1, p <= maxImportDiscoverySplitPartNumber {
                             presentAll.insert(p)
                             if p > maxPart { maxPart = p }
                         }
@@ -505,7 +580,7 @@ enum ImportDiscoveryLogic {
                     }
                     let cappedMax = min(maxPart, maxImportDiscoverySplitPartNumber)
                     let missing = cappedMax > 0 ? (1...cappedMax).filter { !presentAll.contains($0) } : []
-                    let present = Array(Set(activeGroup.compactMap(\.part))).sorted()
+                    let present = presentAll.sorted()
                     active.append(.split(DiscoverySplitGroup(
                         id: "group:\(gid)",
                         rows: activeGroup,
@@ -514,12 +589,12 @@ enum ImportDiscoveryLogic {
                         hasGap: anyGap && !missing.isEmpty
                     )))
                 } else {
-                    let cappedPart = min(part, maxImportDiscoverySplitPartNumber)
+                    let cappedPart = min(max(part, 1), maxImportDiscoverySplitPartNumber)
                     let missing = cappedPart > 1 ? Array(1..<cappedPart) : []
                     active.append(.split(DiscoverySplitGroup(
                         id: "row:\(row.id)",
                         rows: [row],
-                        presentParts: [part],
+                        presentParts: [cappedPart],
                         missingParts: missing,
                         hasGap: row.gap && !missing.isEmpty
                     )))
@@ -564,7 +639,7 @@ enum ImportDiscoveryLogic {
         case .journal, .journalFolder: return MacStrings.macos_desktopimportpage_discovery_kindjournal()
         case .enex: return MacStrings.macos_desktopimportpage_discovery_kindenex()
         case .chat: return MacStrings.macos_desktopimportpage_discovery_kindchat()
-        case .takeoutPhotos: return MacStrings.macos_desktopimportpage_discovery_heading()
+        case .takeoutPhotos: return ""
         }
     }
 
@@ -594,10 +669,14 @@ enum ImportDiscoveryLogic {
 
     static func rowMixedCaveat(_ row: ImportDiscoveryRow) -> String? {
         guard row.mixed, !row.oversize else { return nil }
-        if row.kind == .gemini {
+        switch row.kind {
+        case .gemini:
             return MacStrings.macos_desktopimportpage_discovery_mixedcaveatgemini()
+        case .keep, .blogger, .keepBlogger:
+            return MacStrings.macos_desktopimportpage_discovery_mixedcaveattakeout()
+        default:
+            return nil
         }
-        return MacStrings.macos_desktopimportpage_discovery_mixedcaveattakeout()
     }
 
     static func confirmationBodyText(_ row: ImportDiscoveryRow) -> String {
@@ -670,10 +749,57 @@ enum ImportDiscoveryLogic {
 
     static func markMatchesDestination(mark: JournalMark?, destination: String) -> Bool {
         guard let mark, mark.words.count == 2 else { return false }
-        let norm: (String) -> String = {
-            $0.split(whereSeparator: \.isWhitespace).joined(separator: " ").lowercased()
+        let norm: (String) -> String = { value in
+            value
+                .lowercased()
+                .replacingOccurrences(of: "\u{00B7}", with: " \u{00B7} ")
+                .split(whereSeparator: \.isWhitespace)
+                .joined(separator: " ")
         }
-        return norm("\(mark.words[0]) · \(mark.words[1])") == norm(destination)
+        return norm("\(mark.words[0]) \u{00B7} \(mark.words[1])") == norm(destination)
+    }
+}
+
+/// Wrapping flow layout so action button rows never truncate labels in narrow panes or long locales.
+struct DiscoveryFlowLayout: Layout {
+    var spacing: CGFloat = 8
+    var lineSpacing: CGFloat = 8
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let maxWidth = proposal.width ?? .infinity
+        var x: CGFloat = 0
+        var y: CGFloat = 0
+        var rowHeight: CGFloat = 0
+        var usedWidth: CGFloat = 0
+        for view in subviews {
+            let sz = view.sizeThatFits(.unspecified)
+            if x > 0 && x + sz.width > maxWidth {
+                x = 0
+                y += rowHeight + lineSpacing
+                rowHeight = 0
+            }
+            usedWidth = max(usedWidth, x + sz.width)
+            rowHeight = max(rowHeight, sz.height)
+            x += sz.width + spacing
+        }
+        return CGSize(width: min(usedWidth, maxWidth), height: y + rowHeight)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var x = bounds.minX
+        var y = bounds.minY
+        var rowHeight: CGFloat = 0
+        for view in subviews {
+            let sz = view.sizeThatFits(.unspecified)
+            if x > bounds.minX && x + sz.width > bounds.maxX {
+                x = bounds.minX
+                y += rowHeight + lineSpacing
+                rowHeight = 0
+            }
+            view.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(sz))
+            rowHeight = max(rowHeight, sz.height)
+            x += sz.width + spacing
+        }
     }
 }
 
@@ -684,25 +810,214 @@ struct TakeoutPhotosActiveRunSlot: View {
     }
 }
 
+/// Action/state-machine model for `ImportDiscoveryCard`. Holds transient view state
+/// (busy/cancel, non-optimistic stop/cancel notices, two-step repeat switch confirmation,
+/// and OS-lock/unpair clearing) so both SwiftUI and unit tests exercise the exact same chokepoint.
+@MainActor
+@Observable
+final class ImportDiscoveryCardModel {
+    var inFlightCount = 0
+    var cancelling = false
+    var transportError: String?
+    var cancelledNotice = false
+    var stoppedFolder: String?
+    var pendingStopFolder: String?
+    var pendingCancelId: String?
+    var lastActionFolder: String?
+    var switchConfirmCheckId: String?
+    var optInDismissedCheckId: String?
+    var whatLooksAtExpanded = false
+    var skippedExpandedIds: Set<String> = []
+    var dismissedExpandedIds: Set<String> = []
+
+    var busy: Bool { inFlightCount > 0 }
+
+    func beginSwitchConfirm(checkId: String) {
+        switchConfirmCheckId = checkId
+    }
+
+    func keepExistingRepeatFolder() {
+        switchConfirmCheckId = nil
+    }
+
+    func dismissOptIn(checkId: String) {
+        optInDismissedCheckId = checkId
+    }
+
+    func clearTransientOnLockOrUnpair() {
+        transportError = nil
+        cancelledNotice = false
+        stoppedFolder = nil
+        pendingStopFolder = nil
+        pendingCancelId = nil
+        lastActionFolder = nil
+        switchConfirmCheckId = nil
+        optInDismissedCheckId = nil
+        skippedExpandedIds.removeAll()
+        dismissedExpandedIds.removeAll()
+    }
+
+    func issueFolderName(for state: ImportDiscoveryState?) -> String {
+        if let lastActionFolder, !lastActionFolder.isEmpty {
+            return lastActionFolder
+        }
+        let loc = state?.oneTime?.location ?? state?.repeatCheck?.location ?? state?.defaultLocation ?? ""
+        let name = ImportDiscoveryLogic.folderDisplayName(loc)
+        return name.isEmpty ? MacStrings.macos_desktopimportpage_import() : name
+    }
+
+    func reconcile(
+        old: ImportDiscoveryState?,
+        next: ImportDiscoveryState?,
+        pairingStatus: DiscoveryPairingStatus,
+        announce: @MainActor (String) -> Void
+    ) {
+        if pairingStatus != .ready || ImportDiscoveryLogic.isStateLockedOrCleared(next) {
+            clearTransientOnLockOrUnpair()
+            return
+        }
+
+        let liveIds = Set([next?.oneTime?.id, next?.repeatCheck?.id].compactMap { $0 })
+        skippedExpandedIds = skippedExpandedIds.intersection(liveIds)
+        dismissedExpandedIds = dismissedExpandedIds.intersection(liveIds)
+
+        let oneId = next?.oneTime?.id
+        if oneId == nil || next?.repeatCheck == nil || switchConfirmCheckId != oneId {
+            switchConfirmCheckId = nil
+        }
+        if oneId == nil || optInDismissedCheckId != oneId {
+            optInDismissedCheckId = nil
+        }
+        if next?.repeatCheck != nil {
+            stoppedFolder = nil
+        }
+
+        if let pendingStop = pendingStopFolder {
+            if ImportDiscoveryLogic.confirmStopCompleted(state: next) {
+                pendingStopFolder = nil
+                cancelledNotice = false
+                stoppedFolder = pendingStop
+                announce(MacStrings.macos_desktopimportpage_discovery_stopped(pendingStop))
+            } else if next?.issue != nil {
+                pendingStopFolder = nil
+            }
+        }
+
+        if pendingCancelId != nil {
+            if ImportDiscoveryLogic.confirmCancelCompleted(state: next) {
+                pendingCancelId = nil
+                cancelledNotice = true
+                announce(MacStrings.macos_desktopimportpage_discovery_cancelled())
+            } else if next?.issue != nil {
+                pendingCancelId = nil
+            }
+        }
+
+        if let issue = next?.issue, old?.issue != issue {
+            announce(ImportDiscoveryLogic.issueMessage(issue, folder: issueFolderName(for: next)))
+        }
+    }
+
+    func runAction(
+        _ action: String,
+        id: String? = nil,
+        sourceFolder: String? = nil,
+        currentState: @escaping @MainActor () -> ImportDiscoveryState?,
+        onAction: @escaping @MainActor (String, String?) async throws -> Void,
+        announce: @escaping @MainActor (String) -> Void
+    ) async {
+        let isCancel = action == "cancel"
+        if isCancel {
+            guard !cancelling else { return }
+        } else {
+            guard !busy else { return }
+        }
+
+        let initialState = currentState()
+        let prevRepeatFolder = initialState?.repeatCheck.map {
+            let n = ImportDiscoveryLogic.folderDisplayName($0.location)
+            return n.isEmpty ? $0.location : n
+        }
+        if let sourceFolder, !sourceFolder.isEmpty {
+            lastActionFolder = sourceFolder
+        }
+
+        if isCancel {
+            cancelling = true
+            pendingCancelId = id ?? "active"
+        } else {
+            inFlightCount += 1
+        }
+        transportError = nil
+
+        if action == "stop", let prev = prevRepeatFolder {
+            pendingStopFolder = prev
+        }
+        if action == "check_downloads" || action == "check_folder" || action == "check_now" || action == "retry" || action == "close" {
+            cancelledNotice = false
+            stoppedFolder = nil
+            pendingStopFolder = nil
+            pendingCancelId = nil
+        }
+        if action == "enable_repeat" {
+            switchConfirmCheckId = nil
+        }
+
+        defer {
+            if isCancel {
+                cancelling = false
+            } else {
+                inFlightCount = max(0, inFlightCount - 1)
+            }
+        }
+
+        do {
+            try await onAction(action, id)
+            let updated = currentState()
+            if action == "stop", let pending = pendingStopFolder {
+                if ImportDiscoveryLogic.confirmStopCompleted(state: updated) {
+                    pendingStopFolder = nil
+                    cancelledNotice = false
+                    stoppedFolder = pending
+                    announce(MacStrings.macos_desktopimportpage_discovery_stopped(pending))
+                } else if updated?.repeatCheck != nil || updated?.issue != nil {
+                    pendingStopFolder = nil
+                }
+            }
+            if isCancel, pendingCancelId != nil {
+                if ImportDiscoveryLogic.confirmCancelCompleted(state: updated) {
+                    pendingCancelId = nil
+                    cancelledNotice = true
+                    announce(MacStrings.macos_desktopimportpage_discovery_cancelled())
+                } else if updated?.issue != nil {
+                    pendingCancelId = nil
+                }
+            }
+        } catch {
+            if action == "stop" {
+                pendingStopFolder = nil
+            }
+            if isCancel {
+                pendingCancelId = nil
+            }
+            transportError = MacStrings.macos_desktopimportpage_discovery_actionerror()
+            announce(MacStrings.macos_desktopimportpage_discovery_actionerror())
+        }
+    }
+}
+
 struct ImportDiscoveryCard: View {
     let state: ImportDiscoveryState?
     let pairingStatus: DiscoveryPairingStatus
     let confirmedMark: JournalMark?
-    let onAction: @MainActor (String, String?) async -> Void
-    let onRetryCapabilities: @MainActor () -> Void
+    let onAction: @MainActor (String, String?) async throws -> Void
     var openFilesSettings: @MainActor () -> Void = { ScreenshotMac.openFilesSettings() }
     var announce: @MainActor (String) -> Void = { _ in }
 
-    @State private var busy = false
-    @State private var transportError: String?
-    @State private var cancelledNotice = false
-    @State private var stoppedFolder: String?
-    @State private var switchConfirmCheckId: String?
-    @State private var optInDismissedCheckId: String?
-    @State private var whatLooksAtExpanded = false
-    @State private var skippedExpandedIds: Set<String> = []
-    @State private var dismissedExpandedIds: Set<String> = []
+    @State private var model = ImportDiscoveryCardModel()
     @Environment(\.colorScheme) private var scheme
+
+    private var busy: Bool { model.busy }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -721,53 +1036,41 @@ struct ImportDiscoveryCard: View {
         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(SetupChromeColor.hairline(for: scheme), lineWidth: 1))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(AXID.Deck.importDiscovery)
-        .onChange(of: state) { _, next in
-            // Discard view-local transient state immediately on OS lock / check close / stop.
-            let oneId = next?.oneTime?.id
-            if oneId == nil || next?.repeatCheck == nil || switchConfirmCheckId != oneId {
-                switchConfirmCheckId = nil
-            }
-            if oneId == nil || optInDismissedCheckId != oneId {
-                optInDismissedCheckId = nil
-            }
-            if next?.repeatCheck != nil {
-                stoppedFolder = nil
-            }
-            if let issue = next?.issue {
-                announce(ImportDiscoveryLogic.issueMessage(issue, folder: issueFolderName))
+        .onChange(of: state) { old, next in
+            model.reconcile(old: old, next: next, pairingStatus: pairingStatus, announce: announce)
+        }
+        .onChange(of: pairingStatus) { _, next in
+            if next != .ready {
+                model.clearTransientOnLockOrUnpair()
             }
         }
-    }
-
-    private var issueFolderName: String {
-        let loc = state?.oneTime?.location ?? state?.repeatCheck?.location ?? state?.defaultLocation ?? ""
-        let name = ImportDiscoveryLogic.folderDisplayName(loc)
-        return name.isEmpty ? MacStrings.macos_desktopimportpage_import() : name
     }
 
     @ViewBuilder
     private var bannersView: some View {
-        if cancelledNotice {
+        if pairingStatus == .ready, model.cancelledNotice {
             bannerBox(MacStrings.macos_desktopimportpage_discovery_cancelled(), attention: false)
         }
-        if let stoppedFolder, state?.repeatCheck == nil {
+        if pairingStatus == .ready, let stoppedFolder = model.stoppedFolder, state?.repeatCheck == nil {
             VStack(alignment: .leading, spacing: 3) {
                 Text(MacStrings.macos_desktopimportpage_discovery_stopped(stoppedFolder))
                     .font(.callout)
                     .foregroundStyle(SetupChromeColor.ink(for: scheme))
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(MacStrings.macos_desktopimportpage_discovery_stoppedmacnote())
                     .font(.caption)
                     .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .padding(10)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(SetupChromeColor.hairline(for: scheme).opacity(0.28)))
             .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(SetupChromeColor.hairline(for: scheme), lineWidth: 1))
         }
-        if let issue = state?.issue {
-            bannerBox(ImportDiscoveryLogic.issueMessage(issue, folder: issueFolderName), attention: true)
+        if pairingStatus == .ready, let issue = state?.issue {
+            bannerBox(ImportDiscoveryLogic.issueMessage(issue, folder: model.issueFolderName(for: state)), attention: true)
         }
-        if let transportError {
+        if pairingStatus == .ready, let transportError = model.transportError {
             bannerBox(transportError, attention: true)
         }
     }
@@ -776,6 +1079,7 @@ struct ImportDiscoveryCard: View {
         Text(text)
             .font(.callout)
             .foregroundStyle(attention ? SetupChromeColor.solOrange : SetupChromeColor.ink(for: scheme))
+            .fixedSize(horizontal: false, vertical: true)
             .padding(10)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(SetupChromeColor.hairline(for: scheme).opacity(0.28)))
@@ -790,22 +1094,26 @@ struct ImportDiscoveryCard: View {
             Text(MacStrings.macos_desktopimportpage_discovery_deferunpaired())
                 .font(.callout)
                 .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                .fixedSize(horizontal: false, vertical: true)
         case .markUnconfirmed:
             Text(MacStrings.macos_desktopimportpage_discovery_defermark())
                 .font(.callout)
                 .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                .fixedSize(horizontal: false, vertical: true)
         case .ready:
             if !hasChecks, state?.capabilityIssue == .unsupported {
                 Text(MacStrings.macos_desktopimportpage_discovery_deferunsupported())
                     .font(.callout)
                     .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                    .fixedSize(horizontal: false, vertical: true)
             } else if !hasChecks, state?.capabilityIssue == .offline {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(MacStrings.macos_desktopimportpage_discovery_deferoffline())
                         .font(.callout)
                         .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                        .fixedSize(horizontal: false, vertical: true)
                     Button(MacStrings.macos_desktopimportpage_discovery_actiontryagain()) {
-                        onRetryCapabilities()
+                        runAction("enter")
                     }
                     .disabled(busy)
                 }
@@ -848,12 +1156,14 @@ struct ImportDiscoveryCard: View {
                 Text(MacStrings.macos_desktopimportpage_discovery_scopedefault(labelFolder))
                     .font(.callout)
                     .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(loc)
                     .font(.system(.caption, design: .monospaced))
                     .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
-                HStack(spacing: 8) {
+                    .fixedSize(horizontal: false, vertical: true)
+                DiscoveryFlowLayout(spacing: 8, lineSpacing: 8) {
                     Button(MacStrings.macos_desktopimportpage_discovery_actioncheckdefault(labelFolder)) {
-                        runAction("check_downloads")
+                        runAction("check_downloads", sourceFolder: labelFolder)
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(SetupChromeColor.solOrange)
@@ -872,8 +1182,9 @@ struct ImportDiscoveryCard: View {
                         ? MacStrings.macos_desktopimportpage_discovery_xdghome()
                         : MacStrings.macos_desktopimportpage_discovery_scopemanual()
                 )
-                    .font(.callout)
-                    .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                .font(.callout)
+                .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                .fixedSize(horizontal: false, vertical: true)
                 Button(MacStrings.macos_desktopimportpage_discovery_actionchoosefolder()) {
                     runAction("check_folder")
                 }
@@ -885,7 +1196,10 @@ struct ImportDiscoveryCard: View {
 
             DisclosureGroup(
                 MacStrings.macos_desktopimportpage_discovery_detailstoggle(),
-                isExpanded: $whatLooksAtExpanded
+                isExpanded: Binding(
+                    get: { model.whatLooksAtExpanded },
+                    set: { model.whatLooksAtExpanded = $0 }
+                )
             ) {
                 VStack(alignment: .leading, spacing: 4) {
                     ForEach(
@@ -900,6 +1214,7 @@ struct ImportDiscoveryCard: View {
                         Text("• \(line)")
                             .font(.caption)
                             .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .padding(.top, 4)
@@ -928,18 +1243,20 @@ struct ImportDiscoveryCard: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(MacStrings.macos_desktopimportpage_discovery_checkingfolder(folder))
                             .font(.callout.weight(.semibold))
+                            .fixedSize(horizontal: false, vertical: true)
                         Text(MacStrings.macos_desktopimportpage_discovery_checkingdetail())
                             .font(.caption)
                             .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer(minLength: 8)
                     Button(MacStrings.macos_desktopimportpage_discovery_actioncancel()) {
-                        runAction("cancel", id: check.id)
+                        runAction("cancel", id: check.id, sourceFolder: folder)
                     }
-                    .disabled(busy)
+                    .disabled(model.cancelling)
                 }
             } else if check.phase == .paused || check.phase == .unavailable {
-                recoveryBlock(check, folder: folder, isRepeat: isRepeat)
+                recoveryBlock(check, folder: folder, isRepeat: isRepeat, hasRepeatSibling: hasRepeatSibling)
             } else {
                 checkHeader(
                     check,
@@ -950,7 +1267,7 @@ struct ImportDiscoveryCard: View {
                 )
 
                 if !isRepeat, hasRepeatSibling, let oldFolder = repeatFolderName,
-                   check.canRepeat, switchConfirmCheckId == check.id {
+                   check.canRepeat, model.switchConfirmCheckId == check.id {
                     switchConfirmView(checkId: check.id, newFolder: folder, oldFolder: oldFolder)
                 }
 
@@ -962,6 +1279,7 @@ struct ImportDiscoveryCard: View {
                     )
                     .font(.caption)
                     .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                    .fixedSize(horizontal: false, vertical: true)
                 }
 
                 checkRowsAndEmpty(check, folder: folder, isRepeat: isRepeat, confirmation: confirmation)
@@ -972,10 +1290,10 @@ struct ImportDiscoveryCard: View {
 
                 let dismissed = check.rows.filter(\.dismissed)
                 if !dismissed.isEmpty {
-                    dismissedView(checkId: check.id, rows: dismissed)
+                    dismissedView(checkId: check.id, folder: folder, rows: dismissed)
                 }
 
-                if !isRepeat, !hasRepeatSibling, check.canRepeat, optInDismissedCheckId != check.id {
+                if !isRepeat, !hasRepeatSibling, check.canRepeat, model.optInDismissedCheckId != check.id {
                     optInCard(check: check, folder: folder)
                 }
             }
@@ -993,7 +1311,12 @@ struct ImportDiscoveryCard: View {
     }
 
     @ViewBuilder
-    private func recoveryBlock(_ check: ImportDiscoveryCheck, folder: String, isRepeat: Bool) -> some View {
+    private func recoveryBlock(
+        _ check: ImportDiscoveryCheck,
+        folder: String,
+        isRepeat: Bool,
+        hasRepeatSibling: Bool
+    ) -> some View {
         let isCloud = check.reasons.contains("cloud")
         if isRepeat {
             Text(
@@ -1003,6 +1326,7 @@ struct ImportDiscoveryCard: View {
             )
             .font(.callout.weight(.semibold))
             .foregroundStyle(SetupChromeColor.solOrange)
+            .fixedSize(horizontal: false, vertical: true)
             Text(
                 isCloud
                     ? MacStrings.macos_desktopimportpage_discovery_pausedcloudbody(folder)
@@ -1010,7 +1334,8 @@ struct ImportDiscoveryCard: View {
             )
             .font(.callout)
             .foregroundStyle(SetupChromeColor.softInk(for: scheme))
-            HStack(spacing: 8) {
+            .fixedSize(horizontal: false, vertical: true)
+            DiscoveryFlowLayout(spacing: 8, lineSpacing: 8) {
                 if !isCloud {
                     Button(MacStrings.macos_desktopimportpage_discovery_actionopensystemsettings()) {
                         openFilesSettings()
@@ -1024,29 +1349,31 @@ struct ImportDiscoveryCard: View {
                         ? MacStrings.macos_desktopimportpage_discovery_actionchooselocal()
                         : MacStrings.macos_desktopimportpage_discovery_actionchooseanother()
                 ) {
-                    runAction("check_folder")
+                    runAction("check_folder", sourceFolder: folder)
                 }
                 .disabled(busy)
                 Button(MacStrings.macos_desktopimportpage_discovery_actionturnoff()) {
-                    runAction("stop")
+                    runAction("stop", sourceFolder: folder)
                 }
                 .disabled(busy)
             }
         } else if isCloud {
             Text(MacStrings.macos_desktopimportpage_discovery_onetimecloudheadline(folder))
                 .font(.callout.weight(.semibold))
+                .fixedSize(horizontal: false, vertical: true)
             Text(MacStrings.macos_desktopimportpage_discovery_onetimecloudbody())
                 .font(.callout)
                 .foregroundStyle(SetupChromeColor.softInk(for: scheme))
-            HStack(spacing: 8) {
+                .fixedSize(horizontal: false, vertical: true)
+            DiscoveryFlowLayout(spacing: 8, lineSpacing: 8) {
                 Button(MacStrings.macos_desktopimportpage_discovery_actionchooselocal()) {
-                    runAction("check_folder")
+                    runAction("check_folder", sourceFolder: folder)
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(SetupChromeColor.solOrange)
                 .disabled(busy)
                 Button(MacStrings.macos_desktopimportpage_discovery_actionclose()) {
-                    runAction("close", id: check.id)
+                    runAction("close", id: check.id, sourceFolder: folder)
                 }
                 .disabled(busy)
             }
@@ -1054,19 +1381,24 @@ struct ImportDiscoveryCard: View {
             Text(MacStrings.macos_desktopimportpage_discovery_onetimeaccess(folder))
                 .font(.callout)
                 .foregroundStyle(SetupChromeColor.softInk(for: scheme))
-            HStack(spacing: 8) {
-                Button(MacStrings.macos_desktopimportpage_discovery_actionopensystemsettings()) {
+                .fixedSize(horizontal: false, vertical: true)
+            DiscoveryFlowLayout(spacing: 8, lineSpacing: 8) {
+                let openBtn = Button(MacStrings.macos_desktopimportpage_discovery_actionopensystemsettings()) {
                     openFilesSettings()
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(SetupChromeColor.solOrange)
-                .accessibilityIdentifier(AXID.Deck.importDiscoveryOpenSettings)
+                if hasRepeatSibling {
+                    openBtn
+                } else {
+                    openBtn.accessibilityIdentifier(AXID.Deck.importDiscoveryOpenSettings)
+                }
                 Button(MacStrings.macos_desktopimportpage_discovery_actionchooseanother()) {
-                    runAction("check_folder")
+                    runAction("check_folder", sourceFolder: folder)
                 }
                 .disabled(busy)
                 Button(MacStrings.macos_desktopimportpage_discovery_actionclose()) {
-                    runAction("close", id: check.id)
+                    runAction("close", id: check.id, sourceFolder: folder)
                 }
                 .disabled(busy)
             }
@@ -1081,67 +1413,74 @@ struct ImportDiscoveryCard: View {
         hasRepeatSibling: Bool,
         repeatFolderName: String?
     ) -> some View {
-        let when = check.lastSuccess.map { ImportDiscoveryLogic.formatRelative($0) }
-            ?? MacStrings.macos_desktop_shared_app_justnow()
-        if isRepeat {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(MacStrings.macos_desktopimportpage_discovery_repeatactiveidle(folder))
-                    .font(.callout.weight(.semibold))
-                Text(
-                    check.phase == .partial
-                        ? MacStrings.macos_desktopimportpage_discovery_repeatmetapartial(when)
-                        : MacStrings.macos_desktopimportpage_discovery_repeatmeta(when)
-                )
-                .font(.caption)
-                .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
-                HStack(spacing: 8) {
-                    Button(MacStrings.macos_desktopimportpage_discovery_actionchecknow()) {
-                        runAction("check_now")
-                    }
-                    .disabled(busy)
-                    Button(MacStrings.macos_desktopimportpage_discovery_actioncheckanother()) {
-                        runAction("check_folder")
-                    }
-                    .disabled(busy)
-                    Button(MacStrings.macos_desktopimportpage_discovery_actionturnoff()) {
-                        runAction("stop")
-                    }
-                    .disabled(busy)
-                }
-            }
-        } else if hasRepeatSibling, let repFolder = repeatFolderName {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(MacStrings.macos_desktopimportpage_discovery_otherheader(folder))
-                    .font(.callout.weight(.semibold))
-                Text(MacStrings.macos_desktopimportpage_discovery_othersubnote(repFolder))
+        TimelineView(.periodic(from: .now, by: 30)) { context in
+            let when = check.lastSuccess.map { ImportDiscoveryLogic.formatRelative($0, now: context.date) }
+                ?? MacStrings.macos_desktop_shared_app_justnow()
+            if isRepeat {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(MacStrings.macos_desktopimportpage_discovery_repeatactiveidle(folder))
+                        .font(.callout.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(
+                        check.phase == .partial
+                            ? MacStrings.macos_desktopimportpage_discovery_repeatmetapartial(when)
+                            : MacStrings.macos_desktopimportpage_discovery_repeatmeta(when)
+                    )
                     .font(.caption)
                     .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
-                HStack(spacing: 8) {
-                    if check.canRepeat, switchConfirmCheckId != check.id {
-                        Button(MacStrings.macos_desktopimportpage_discovery_actionswitchrepeat(folder)) {
-                            switchConfirmCheckId = check.id
+                    .fixedSize(horizontal: false, vertical: true)
+                    DiscoveryFlowLayout(spacing: 8, lineSpacing: 8) {
+                        Button(MacStrings.macos_desktopimportpage_discovery_actionchecknow()) {
+                            runAction("check_now", sourceFolder: folder)
+                        }
+                        .disabled(busy)
+                        Button(MacStrings.macos_desktopimportpage_discovery_actioncheckanother()) {
+                            runAction("check_folder", sourceFolder: folder)
+                        }
+                        .disabled(busy)
+                        Button(MacStrings.macos_desktopimportpage_discovery_actionturnoff()) {
+                            runAction("stop", sourceFolder: folder)
                         }
                         .disabled(busy)
                     }
-                    Button(MacStrings.macos_desktopimportpage_discovery_actionclose()) {
-                        runAction("close", id: check.id)
-                    }
-                    .disabled(busy)
                 }
-            }
-        } else {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(MacStrings.macos_desktopimportpage_discovery_checkedheader(folder, when))
-                    .font(.callout.weight(.semibold))
-                HStack(spacing: 8) {
-                    Button(MacStrings.macos_desktopimportpage_discovery_actionchooseanother()) {
-                        runAction("check_folder")
+            } else if hasRepeatSibling, let repFolder = repeatFolderName {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(MacStrings.macos_desktopimportpage_discovery_otherheader(folder))
+                        .font(.callout.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(MacStrings.macos_desktopimportpage_discovery_othersubnote(repFolder))
+                        .font(.caption)
+                        .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                        .fixedSize(horizontal: false, vertical: true)
+                    DiscoveryFlowLayout(spacing: 8, lineSpacing: 8) {
+                        if check.canRepeat, model.switchConfirmCheckId != check.id {
+                            Button(MacStrings.macos_desktopimportpage_discovery_actionswitchrepeat(folder)) {
+                                model.beginSwitchConfirm(checkId: check.id)
+                            }
+                            .disabled(busy)
+                        }
+                        Button(MacStrings.macos_desktopimportpage_discovery_actionclose()) {
+                            runAction("close", id: check.id, sourceFolder: folder)
+                        }
+                        .disabled(busy)
                     }
-                    .disabled(busy)
-                    Button(MacStrings.macos_desktopimportpage_discovery_actionclose()) {
-                        runAction("close", id: check.id)
+                }
+            } else {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(MacStrings.macos_desktopimportpage_discovery_checkedheader(folder, when))
+                        .font(.callout.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                    DiscoveryFlowLayout(spacing: 8, lineSpacing: 8) {
+                        Button(MacStrings.macos_desktopimportpage_discovery_actionchooseanother()) {
+                            runAction("check_folder", sourceFolder: folder)
+                        }
+                        .disabled(busy)
+                        Button(MacStrings.macos_desktopimportpage_discovery_actionclose()) {
+                            runAction("close", id: check.id, sourceFolder: folder)
+                        }
+                        .disabled(busy)
                     }
-                    .disabled(busy)
                 }
             }
         }
@@ -1151,19 +1490,20 @@ struct ImportDiscoveryCard: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(MacStrings.macos_desktopimportpage_discovery_switchheading(newFolder))
                 .font(.callout.weight(.semibold))
+                .fixedSize(horizontal: false, vertical: true)
             Text(MacStrings.macos_desktopimportpage_discovery_switchbody(oldFolder))
                 .font(.callout)
                 .foregroundStyle(SetupChromeColor.softInk(for: scheme))
-            HStack(spacing: 8) {
+                .fixedSize(horizontal: false, vertical: true)
+            DiscoveryFlowLayout(spacing: 8, lineSpacing: 8) {
                 Button(MacStrings.macos_desktopimportpage_discovery_switchconfirm()) {
-                    switchConfirmCheckId = nil
-                    runAction("enable_repeat", id: checkId)
+                    runAction("enable_repeat", id: checkId, sourceFolder: newFolder)
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(SetupChromeColor.solOrange)
                 .disabled(busy)
                 Button(MacStrings.macos_desktopimportpage_discovery_switchkeep(oldFolder)) {
-                    switchConfirmCheckId = nil
+                    model.keepExistingRepeatFolder()
                 }
                 .disabled(busy)
             }
@@ -1197,6 +1537,7 @@ struct ImportDiscoveryCard: View {
                             Text(MacStrings.macos_desktopimportpage_discovery_macjournalpair())
                                 .font(.caption)
                                 .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                                .fixedSize(horizontal: false, vertical: true)
                             ForEach(pair.rows) { row in
                                 candidateRow(row, folder: folder, confirmation: confirmation)
                             }
@@ -1212,16 +1553,18 @@ struct ImportDiscoveryCard: View {
             Text(MacStrings.macos_desktopimportpage_discovery_alldismissed())
                 .font(.callout)
                 .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                .fixedSize(horizontal: false, vertical: true)
         case .emptyPartial:
             VStack(alignment: .leading, spacing: 6) {
                 Text(MacStrings.macos_desktopimportpage_discovery_emptypartial(folder))
                     .font(.callout)
                     .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                    .fixedSize(horizontal: false, vertical: true)
                 Button(MacStrings.macos_desktopimportpage_discovery_actioncheckagain()) {
                     if isRepeat {
-                        runAction("check_now")
+                        runAction("check_now", sourceFolder: folder)
                     } else {
-                        runAction("retry", id: check.id)
+                        runAction("retry", id: check.id, sourceFolder: folder)
                     }
                 }
                 .disabled(busy)
@@ -1230,6 +1573,7 @@ struct ImportDiscoveryCard: View {
             Text(MacStrings.macos_desktopimportpage_discovery_emptyclean(folder))
                 .font(.callout)
                 .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                .fixedSize(horizontal: false, vertical: true)
         case .other:
             EmptyView()
         }
@@ -1243,20 +1587,24 @@ struct ImportDiscoveryCard: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(MacStrings.macos_desktopimportpage_discovery_splitheading_plural(group.rows.count))
                 .font(.callout.weight(.semibold))
+                .fixedSize(horizontal: false, vertical: true)
             if group.hasGap {
                 let missingText = ImportDiscoveryLogic.formatConjunctionList(group.missingParts.map { MacStrings.number($0) })
                 Text(MacStrings.macos_desktopimportpage_discovery_splitgap_plural(group.missingParts.count, missingText))
                     .font(.caption)
                     .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                    .fixedSize(horizontal: false, vertical: true)
             } else {
                 let partsText = ImportDiscoveryLogic.formatConjunctionList(group.presentParts.map { MacStrings.number($0) })
                 Text(MacStrings.macos_desktopimportpage_discovery_splitunknown_plural(group.presentParts.count, partsText))
                     .font(.caption)
                     .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Text(MacStrings.macos_desktopimportpage_discovery_splitguidance())
                 .font(.caption)
                 .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                .fixedSize(horizontal: false, vertical: true)
             ForEach(group.rows) { row in
                 candidateRow(row, folder: folder, confirmation: confirmation)
             }
@@ -1273,14 +1621,18 @@ struct ImportDiscoveryCard: View {
         folder: String,
         confirmation: ImportDiscoveryConfirmation?
     ) -> some View {
-        let isConfirming = confirmation?.rowId == row.id
+        let isConfirming = ImportDiscoveryLogic.canRenderWholeFileConfirmation(row: row, confirmation: confirmation)
+        let kindLabel = ImportDiscoveryLogic.rowKindLabel(row.kind)
         VStack(alignment: .leading, spacing: 4) {
             Divider()
             HStack(alignment: .top, spacing: 8) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(ImportDiscoveryLogic.rowKindLabel(row.kind))
-                        .font(.caption)
-                        .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                    if !kindLabel.isEmpty {
+                        Text(kindLabel)
+                            .font(.caption)
+                            .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                     Text(row.name)
                         .font(.callout.weight(.semibold))
                         .fixedSize(horizontal: false, vertical: true)
@@ -1299,6 +1651,7 @@ struct ImportDiscoveryCard: View {
             Text(metaLine(for: row, folder: folder))
                 .font(.caption)
                 .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                .fixedSize(horizontal: false, vertical: true)
 
             if row.oversize {
                 let limit = ImportDiscoveryLogic.formatBinarySize(row.sizeLimit ?? defaultImportDiscoveryTransferLimitBytes)
@@ -1312,18 +1665,24 @@ struct ImportDiscoveryCard: View {
                 )
                 .font(.caption)
                 .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                .fixedSize(horizontal: false, vertical: true)
             } else {
-                Text(ImportDiscoveryLogic.rowReasonText(row))
-                    .font(.caption)
-                    .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                let reason = ImportDiscoveryLogic.rowReasonText(row)
+                if !reason.isEmpty {
+                    Text(reason)
+                        .font(.caption)
+                        .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 if !isConfirming, let caveat = ImportDiscoveryLogic.rowMixedCaveat(row) {
                     Text(caveat)
                         .font(.caption)
                         .foregroundStyle(SetupChromeColor.ink(for: scheme))
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
 
-            if let confirm = confirmation, confirm.rowId == row.id {
+            if isConfirming, let confirm = confirmation {
                 VStack(alignment: .leading, spacing: 8) {
                     HStack(spacing: 8) {
                         Text(MacStrings.macos_desktopimportpage_discovery_confirmdestination())
@@ -1346,9 +1705,10 @@ struct ImportDiscoveryCard: View {
                     Text(ImportDiscoveryLogic.confirmationBodyText(row))
                         .font(.callout)
                         .foregroundStyle(SetupChromeColor.ink(for: scheme))
-                    HStack(spacing: 8) {
+                        .fixedSize(horizontal: false, vertical: true)
+                    DiscoveryFlowLayout(spacing: 8, lineSpacing: 8) {
                         Button(ImportDiscoveryLogic.confirmationPrimaryButton(row)) {
-                            runAction("confirm", id: confirm.id)
+                            runAction("confirm", id: confirm.id, sourceFolder: folder)
                         }
                         .buttonStyle(.borderedProminent)
                         .tint(SetupChromeColor.solOrange)
@@ -1356,7 +1716,7 @@ struct ImportDiscoveryCard: View {
                         .accessibilityIdentifier(AXID.Deck.importDiscoveryConfirm)
 
                         Button(MacStrings.macos_desktopimportpage_discovery_confirmbtnleave()) {
-                            runAction("leave")
+                            runAction("leave", sourceFolder: folder)
                         }
                         .disabled(busy)
                         .accessibilityIdentifier(AXID.Deck.importDiscoveryLeave)
@@ -1368,7 +1728,7 @@ struct ImportDiscoveryCard: View {
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(SetupChromeColor.solOrange.opacity(0.45), lineWidth: 1))
                 .padding(.top, 4)
             } else {
-                HStack(spacing: 8) {
+                DiscoveryFlowLayout(spacing: 8, lineSpacing: 8) {
                     if ImportDiscoveryLogic.rowCanChoose(row) {
                         let actionName: String = {
                             if case .takeoutPhotosInPlace = ImportDiscoveryLogic.rowActionMode(row) {
@@ -1377,7 +1737,7 @@ struct ImportDiscoveryCard: View {
                             return "choose"
                         }()
                         Button(MacStrings.macos_desktopimportpage_discovery_actionimport()) {
-                            runAction(actionName, id: row.id)
+                            runAction(actionName, id: row.id, sourceFolder: folder)
                         }
                         .buttonStyle(.borderedProminent)
                         .tint(SetupChromeColor.solOrange)
@@ -1385,12 +1745,12 @@ struct ImportDiscoveryCard: View {
                         .accessibilityLabel(MacStrings.macos_desktopimportpage_discovery_a11yimport(row.name))
                     }
                     Button(MacStrings.macos_desktopimportpage_discovery_actionreveal()) {
-                        runAction("reveal", id: row.id)
+                        runAction("reveal", id: row.id, sourceFolder: folder)
                     }
                     .disabled(busy)
                     .accessibilityLabel(MacStrings.macos_desktopimportpage_discovery_a11yreveal(row.name))
                     Button(MacStrings.macos_desktopimportpage_discovery_actiondismiss()) {
-                        runAction("dismiss", id: row.id)
+                        runAction("dismiss", id: row.id, sourceFolder: folder)
                     }
                     .disabled(busy)
                     .accessibilityLabel(MacStrings.macos_desktopimportpage_discovery_a11ydismiss(row.name))
@@ -1422,8 +1782,8 @@ struct ImportDiscoveryCard: View {
 
     private func skippedView(check: ImportDiscoveryCheck, folder: String, summary: DiscoverySkippedSummary) -> some View {
         let expandedBinding = Binding<Bool>(
-            get: { skippedExpandedIds.contains(check.id) },
-            set: { if $0 { skippedExpandedIds.insert(check.id) } else { skippedExpandedIds.remove(check.id) } }
+            get: { model.skippedExpandedIds.contains(check.id) },
+            set: { if $0 { model.skippedExpandedIds.insert(check.id) } else { model.skippedExpandedIds.remove(check.id) } }
         )
         return VStack(alignment: .leading, spacing: 4) {
             Divider()
@@ -1439,10 +1799,12 @@ struct ImportDiscoveryCard: View {
             )
             .font(.caption)
             .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+            .fixedSize(horizontal: false, vertical: true)
             DisclosureGroup(MacStrings.macos_desktopimportpage_discovery_skippedtoggle(), isExpanded: expandedBinding) {
                 Text(MacStrings.macos_desktopimportpage_discovery_skippedbody())
                     .font(.caption)
                     .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                    .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 4)
             }
             .font(.caption)
@@ -1450,10 +1812,10 @@ struct ImportDiscoveryCard: View {
         }
     }
 
-    private func dismissedView(checkId: String, rows: [ImportDiscoveryRow]) -> some View {
+    private func dismissedView(checkId: String, folder: String, rows: [ImportDiscoveryRow]) -> some View {
         let expandedBinding = Binding<Bool>(
-            get: { dismissedExpandedIds.contains(checkId) },
-            set: { if $0 { dismissedExpandedIds.insert(checkId) } else { dismissedExpandedIds.remove(checkId) } }
+            get: { model.dismissedExpandedIds.contains(checkId) },
+            set: { if $0 { model.dismissedExpandedIds.insert(checkId) } else { model.dismissedExpandedIds.remove(checkId) } }
         )
         return DisclosureGroup(
             MacStrings.macos_desktopimportpage_discovery_dismissedtoggle(MacStrings.number(rows.count)),
@@ -1463,20 +1825,24 @@ struct ImportDiscoveryCard: View {
                 ForEach(rows) { row in
                     HStack(alignment: .center, spacing: 8) {
                         VStack(alignment: .leading, spacing: 1) {
-                            Text(ImportDiscoveryLogic.rowKindLabel(row.kind))
-                                .font(.caption2)
-                                .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                            let label = ImportDiscoveryLogic.rowKindLabel(row.kind)
+                            if !label.isEmpty {
+                                Text(label)
+                                    .font(.caption2)
+                                    .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                            }
                             Text(row.name)
                                 .font(.caption.weight(.semibold))
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                         Spacer(minLength: 8)
                         Button(MacStrings.macos_desktopimportpage_discovery_actionshowagain()) {
-                            runAction("recover", id: row.id)
+                            runAction("recover", id: row.id, sourceFolder: folder)
                         }
                         .disabled(busy)
                         .accessibilityLabel(MacStrings.macos_desktopimportpage_discovery_a11yrecover(row.name))
                         Button(MacStrings.macos_desktopimportpage_discovery_actionreveal()) {
-                            runAction("reveal", id: row.id)
+                            runAction("reveal", id: row.id, sourceFolder: folder)
                         }
                         .disabled(busy)
                         .accessibilityLabel(MacStrings.macos_desktopimportpage_discovery_a11yreveal(row.name))
@@ -1490,24 +1856,27 @@ struct ImportDiscoveryCard: View {
     }
 
     private func optInCard(check: ImportDiscoveryCheck, folder: String) -> some View {
-        let isCleanEmpty = ImportDiscoveryLogic.checkEmptyKind(check) == .emptyClean
+        let emptyKind = ImportDiscoveryLogic.checkEmptyKind(check)
+        let isEmptyResult = emptyKind == .emptyClean || emptyKind == .emptyPartial
         return VStack(alignment: .leading, spacing: 6) {
             Text(MacStrings.macos_desktopimportpage_discovery_repeatoptinheading(folder))
                 .font(.callout.weight(.semibold))
+                .fixedSize(horizontal: false, vertical: true)
             Text(
-                isCleanEmpty
+                isEmptyResult
                     ? MacStrings.macos_desktopimportpage_discovery_repeatoptinempty(folder)
                     : MacStrings.macos_desktopimportpage_discovery_repeatoptinmatches(folder)
             )
             .font(.caption)
             .foregroundStyle(SetupChromeColor.softInk(for: scheme))
-            HStack(spacing: 8) {
+            .fixedSize(horizontal: false, vertical: true)
+            DiscoveryFlowLayout(spacing: 8, lineSpacing: 8) {
                 Button(MacStrings.macos_desktopimportpage_discovery_repeatoptinenable(folder)) {
-                    runAction("enable_repeat", id: check.id)
+                    runAction("enable_repeat", id: check.id, sourceFolder: folder)
                 }
                 .disabled(busy)
                 Button(MacStrings.macos_desktopimportpage_discovery_repeatoptinnotnow()) {
-                    optInDismissedCheckId = check.id
+                    model.dismissOptIn(checkId: check.id)
                 }
                 .disabled(busy)
             }
@@ -1518,28 +1887,16 @@ struct ImportDiscoveryCard: View {
         .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(SetupChromeColor.hairline(for: scheme), lineWidth: 1))
     }
 
-    private func runAction(_ action: String, id: String? = nil) {
-        guard !busy else { return }
-        let prevRepeatFolder = state?.repeatCheck.map {
-            let n = ImportDiscoveryLogic.folderDisplayName($0.location)
-            return n.isEmpty ? $0.location : n
-        }
-        busy = true
-        transportError = nil
-        if action == "check_downloads" || action == "check_folder" || action == "check_now" || action == "retry" || action == "close" {
-            cancelledNotice = false
-            stoppedFolder = nil
-        }
+    private func runAction(_ action: String, id: String? = nil, sourceFolder: String? = nil) {
         Task { @MainActor in
-            await onAction(action, id)
-            if action == "cancel" {
-                cancelledNotice = true
-                announce(MacStrings.macos_desktopimportpage_discovery_cancelled())
-            } else if action == "stop", let prev = prevRepeatFolder {
-                stoppedFolder = prev
-                announce(MacStrings.macos_desktopimportpage_discovery_stopped(prev))
-            }
-            busy = false
+            await model.runAction(
+                action,
+                id: id,
+                sourceFolder: sourceFolder,
+                currentState: { state },
+                onAction: onAction,
+                announce: announce
+            )
         }
     }
 }
