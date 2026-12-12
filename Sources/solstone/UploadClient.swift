@@ -846,3 +846,38 @@ private final class BrowserLeaseUploadDelegate: NSObject, URLSessionDataDelegate
     }
 }
 #endif
+
+extension UploadClient {
+    /// A nil body reads the paired journal's catalog before the local scan.
+    /// The import controller checks its captured pairing and mark on each call.
+    func takeoutPhotosExchange(
+        port: UInt16,
+        body: Data?,
+        isCurrent: @Sendable () async -> Bool,
+        connection: URLSession = BoundedLoopbackClient.sharedSession
+    ) async throws -> (status: Int, data: Data) {
+        try Task.checkCancellation()
+        guard port != 0, (body?.count ?? 0) <= 4 * 1024 * 1024,
+              await isCurrent() else { throw UploadError.invalidURL }
+        let path = body == nil ? "/app/sources/api/catalog" : "/app/devices/takeout-photos"
+        guard let url = URL(string: "http://127.0.0.1:\(port)\(path)") else {
+            throw UploadError.invalidURL
+        }
+        var request = URLRequest(url: url)
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        if let body {
+            request.httpMethod = "POST"
+            request.setValue(IngestProtocolV3.headerValue, forHTTPHeaderField: IngestProtocolV3.headerName)
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            request.httpBody = body
+        }
+        request.attachLoopbackCapability()
+        let (data, response) = try await BoundedLoopbackClient.execute(
+            request: request, session: connection, deadline: .seconds(120), maxBytes: 2 * 1024 * 1024
+        )
+        try Task.checkCancellation()
+        guard response.url == url, await isCurrent() else { throw UploadError.invalidResponse }
+        return (response.statusCode, data)
+    }
+}
