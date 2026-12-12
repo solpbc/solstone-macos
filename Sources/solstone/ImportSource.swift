@@ -951,7 +951,11 @@ extension ImportSource {
             panel.allowedContentTypes = [.zip, .gzip, .folder]
             guard await panel.begin() == .OK, !panel.urls.isEmpty else { return }
             if panel.urls.first?.hasDirectoryPath == true { values["action"] = "pick_folder" }
-            values["paths"] = panel.urls.map(\.path)
+            if panel.urls.count > 128 {
+                values["picker_limit"] = true
+            } else {
+                values["paths"] = panel.urls.map(\.path)
+            }
         }
         guard current(authority) else { return }
         let request = message("photos", values)

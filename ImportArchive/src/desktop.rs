@@ -74,35 +74,6 @@ static ACTIVE: Mutex<(String, u64)> = Mutex::new((String::new(), 0));
 static PHOTOS: Mutex<Option<Arc<Controller>>> = Mutex::new(None);
 static CHOICE: Mutex<Option<(String, Arc<Choice>)>> = Mutex::new(None);
 
-fn prepare(c: &Controller, action: &str, paths: &Value) -> Option<()> {
-    let paths: Vec<PathBuf> = serde_json::from_value(paths.clone()).ok()?;
-    if paths.is_empty() || paths.len() > 128 {
-        return None;
-    }
-    if action == "pick_folder" {
-        let root = paths.first()?;
-        if std::env::home_dir()?.starts_with(root) {
-            return None;
-        }
-        let grant = discovery::DirectoryGrant::open(root).ok()?;
-        return c.prepare_directory(grant, "manual").ok();
-    }
-    let mut files = vec![];
-    for path in paths {
-        let file = discovery::open_archive(&path).ok()?;
-        files.push(OwnedGrant {
-            length: file.metadata().ok()?.len(),
-            file,
-            relative_name: path.file_name()?.to_str()?.into(),
-        });
-    }
-    if action == "add_more_parts" {
-        c.add(files).ok()
-    } else {
-        c.prepare(files, "manual").ok()
-    }
-}
-
 fn handle(v: &Value, exchange: Exchange) -> Option<Value> {
     let op = v["op"].as_str()?;
     if op == "setup" {
@@ -235,8 +206,14 @@ fn handle(v: &Value, exchange: Exchange) -> Option<Value> {
             if matches!(action, "confirm_import" | "select_range") {
                 return None;
             }
-            if v["paths"].is_array() {
-                prepare(&c, action, &v["paths"])?;
+            if v["picker_limit"] == true {
+                c.reject_pick(action, true).ok()?;
+            } else if v["paths"].is_array() {
+                match serde_json::from_value::<Vec<PathBuf>>(v["paths"].clone()) {
+                    Ok(paths) => c.pick(action, &paths),
+                    Err(_) => c.reject_pick(action, false),
+                }
+                .ok()?;
             } else {
                 c.action(action, id).ok()?;
             }

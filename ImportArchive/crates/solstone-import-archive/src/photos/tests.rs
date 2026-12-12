@@ -720,6 +720,116 @@ mod controls {
     }
 
     #[test]
+    fn manual_picker_rejects_entire_choice_and_retries_complete_batches() {
+        #[cfg(target_os = "macos")]
+        let dir = tempfile::tempdir_in("/private/tmp").unwrap();
+        #[cfg(windows)]
+        let dir = tempfile::tempdir_in(std::env::current_dir().unwrap()).unwrap();
+        #[cfg(target_os = "linux")]
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        let old =
+            json!({"review_id":"c".repeat(64),"run":"a".repeat(64),"fingerprint":"b".repeat(64)});
+        Checkpoint::new(root).save(&old).unwrap();
+        let (signal, events) = mpsc::channel();
+        let (approve, decision) = mpsc::channel();
+        let peer = Arc::new(Journal {
+            signal,
+            calls: Mutex::new(vec![]),
+            current: AtomicBool::new(true),
+            decision: Mutex::new(decision),
+        });
+        let paths: Vec<_> = (1..=129)
+            .map(|n| {
+                let path = root.join(format!("takeout-{n:03}.zip"));
+                let data = match n {
+                    1 => sample_zip(IMAGE, &picture(19)),
+                    129 => sample_zip(JSON, SIDE),
+                    _ => sample_zip("Takeout/Keep/note.json", b"{}"),
+                };
+                std::fs::write(&path, data).unwrap();
+                path
+            })
+            .collect();
+        let bad = root.join("wrong.txt");
+        std::fs::write(&bad, b"other").unwrap();
+        let missing = root.join("missing.zip");
+        let folder = root.join("local");
+        std::fs::create_dir(&folder).unwrap();
+        let ctrl = Controller::new(root, peer.clone());
+        for (action, choice, reason) in [
+            ("pick_archives", paths.clone(), "picker_limit"),
+            ("add_more_parts", paths.clone(), "picker_limit"),
+            ("add_more_parts", vec![bad], "unreadable_input"),
+            (
+                "relocate_export",
+                vec![paths[0].clone(), missing.clone()],
+                "unreadable_input",
+            ),
+            ("pick_folder", vec![missing], "unsupported_location"),
+            (
+                "pick_folder",
+                vec![folder.clone(), paths[0].clone()],
+                "unsupported_location",
+            ),
+            (
+                "pick_export",
+                vec![paths[0].clone(), folder.clone()],
+                "unreadable_input",
+            ),
+        ] {
+            ctrl.pick("pick_archives", &paths[..1]).unwrap();
+            let prior = ctrl.state();
+            assert_eq!(prior["can_start_scan"], true);
+            ctrl.pick(action, &[]).unwrap();
+            assert_eq!(ctrl.state(), prior);
+            ctrl.pick(action, &choice).unwrap();
+            let state = ctrl.state();
+            assert_eq!(state["blocking_issue"]["kind"], reason);
+            assert_eq!(state["items"], json!([]));
+            assert_eq!(state["can_start_scan"], false);
+            for op in ["start_scan", "rescan_to_resume", "retry_run"] {
+                assert_eq!(ctrl.action(op, ""), Err(Error::Conflict));
+            }
+            ctrl.action("dismiss_run", "").unwrap();
+            assert_eq!(Checkpoint::new(root).load().unwrap(), old);
+        }
+        drop(ctrl);
+        let ctrl = Controller::new(root, peer.clone());
+        assert_eq!(ctrl.state()["reason"], "app_restarted");
+        // Explicitly abandon the old recovery before testing a new scan.
+        ctrl.action("dismiss_run", "").unwrap();
+        ctrl.pick("pick_folder", &[folder]).unwrap();
+        assert_eq!(ctrl.state()["can_start_scan"], true);
+        ctrl.pick("pick_archives", &paths[..128]).unwrap();
+        ctrl.pick("add_more_parts", &paths[128..]).unwrap();
+        let state = ctrl.state();
+        assert_eq!(state["items"].as_array().unwrap().len(), 129);
+        assert_eq!(state["can_start_scan"], true);
+        assert!(peer.calls.lock().unwrap().is_empty());
+        ctrl.action("start_scan", "").unwrap();
+        while ctrl.state()["kind"] == "scanning" {
+            events.recv_timeout(Duration::from_secs(10)).unwrap();
+        }
+        assert_eq!(ctrl.state()["kind"], "ready_to_review");
+        assert_eq!(ctrl.pick("pick_archives", &paths), Err(Error::Conflict));
+        approve.send(()).unwrap();
+        while matches!(
+            ctrl.state()["kind"].as_str(),
+            Some("ready_to_review" | "transferring")
+        ) {
+            events.recv_timeout(Duration::from_secs(10)).unwrap();
+        }
+        assert_eq!(ctrl.state()["received_count"], 1);
+        assert_eq!(
+            *peer.calls.lock().unwrap(),
+            [
+                "start", "batch", "seal", "status", "claim", "copy", "finish"
+            ]
+        );
+    }
+
+    #[test]
     fn limit_on_prepare_or_add_blocks_start_and_preserves_prior_recovery() {
         let dir = tempfile::tempdir().unwrap();
         let old =

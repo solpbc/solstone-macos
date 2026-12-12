@@ -6,7 +6,7 @@ use serde_json::{Value, json};
 use std::{
     collections::BTreeSet,
     fs::File,
-    path::Path,
+    path::{Path, PathBuf},
     sync::{
         Arc, Mutex,
         atomic::{AtomicBool, AtomicU64, Ordering},
@@ -226,6 +226,90 @@ impl Controller {
             Ok(())
         })
     }
+    /// A refused choice invalidates the entire unconfirmed set, including
+    /// parts from an earlier successful picker. A cancelled dialog never calls this.
+    pub fn reject_pick(&self, action: &str, over_limit: bool) -> Result<(), Error> {
+        let (kind, issue) = match action {
+            "pick_folder" => ("folder", "unsupported_location"),
+            "pick_archives" | "pick_export" | "add_more_parts" | "relocate_export" => (
+                "archives",
+                if over_limit {
+                    "picker_limit"
+                } else {
+                    "unreadable_input"
+                },
+            ),
+            _ => return Err(Error::InvalidReply),
+        };
+        self.update(|c, v| {
+            c.idle()?;
+            c.input = None;
+            *v = View {
+                phase: json!({"kind":"preparing","source":"manual","input_kind":kind,
+                    "items":[],"total_bytes":null,"has_tgz":false,"unknown_total_parts":false,
+                    "blocking_issue":{"kind":issue},"can_start_scan":false}),
+                ..View::default()
+            };
+            Ok(())
+        })
+    }
+
+    /// Prepare exactly one native picker result without starting a scan.
+    pub fn pick(&self, action: &str, paths: &[PathBuf]) -> Result<(), Error> {
+        if paths.is_empty() {
+            return Ok(());
+        }
+        if paths.len() > 128 {
+            return self.reject_pick(action, true);
+        }
+        if action == "pick_folder" {
+            let [path] = paths else {
+                return self.reject_pick(action, false);
+            };
+            if std::env::home_dir().is_none_or(|home| home.starts_with(path)) {
+                return self.reject_pick(action, false);
+            }
+            let Ok(grant) = crate::discovery::DirectoryGrant::open(path) else {
+                return self.reject_pick(action, false);
+            };
+            return match self.prepare_directory(grant, "manual") {
+                Err(Error::Changed | Error::Unsupported) => self.reject_pick(action, false),
+                result => result,
+            };
+        }
+        if !matches!(
+            action,
+            "pick_archives" | "pick_export" | "add_more_parts" | "relocate_export"
+        ) {
+            return Err(Error::InvalidReply);
+        }
+        let mut files = Vec::with_capacity(paths.len());
+        for path in paths {
+            let Some(name) = path.file_name().and_then(|n| n.to_str()) else {
+                return self.reject_pick(action, false);
+            };
+            let Ok(file) = crate::discovery::open_archive(path) else {
+                return self.reject_pick(action, false);
+            };
+            let Ok(meta) = file.metadata() else {
+                return self.reject_pick(action, false);
+            };
+            files.push(OwnedGrant {
+                file,
+                length: meta.len(),
+                relative_name: name.into(),
+            });
+        }
+        let result = if action == "add_more_parts" {
+            self.add(files)
+        } else {
+            self.prepare(files, "manual")
+        };
+        match result {
+            Err(Error::Unsupported | Error::Scan(_)) => self.reject_pick(action, false),
+            other => other,
+        }
+    }
     pub fn prepare(&self, files: Vec<OwnedGrant>, source: &str) -> Result<(), Error> {
         self.replace(Input::Files(files), source)
     }
@@ -299,7 +383,8 @@ impl Controller {
                 {
                     c.idle()?;
                     // A preparation/scan failure may concern a different export.
-                    if v.phase["reason"] != "limit" {
+                    if v.phase["reason"] != "limit" && !(phase == "preparing" && c.input.is_none())
+                    {
                         self.shared.store.clear()?;
                     }
                     c.input = None;
