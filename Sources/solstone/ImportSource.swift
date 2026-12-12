@@ -49,6 +49,7 @@ final class ImportSource {
     @ObservationIgnored private var photosRunning = false
     @ObservationIgnored var openTakeoutReview: (@MainActor (String) -> Void)?
     @ObservationIgnored private var photosReady = false
+    @ObservationIgnored private var photosUnavailable = "service_unavailable"
     private static weak var liveDiscovery: ImportSource?
     private(set) var appleNotesState = AppleNotesImportState.idle
 
@@ -653,8 +654,8 @@ extension ImportSource {
         photosRunning = ["scanning", "ready_to_review", "transferring"].contains(phase) || (phase == "selection_ready" && (reply["photos"] as? [String: Any])?["can_confirm"] as? Bool == false)
         if !photosRunning && discoveryJobs == 0 { discoveryPoll?.cancel(); discoveryPoll = nil }
         let photos: [String: Any] = [
-            "destination_mark": mark, "service_available": photosReady,
-            "availability": photosReady ? "ready" : "service_unavailable",
+            "destination_mark": mark, "service_available": photosReady || photosUnavailable != "service_unavailable",
+            "availability": photosReady ? "ready" : photosUnavailable,
             "phase": reply["photos"] ?? ["kind": "idle"]
         ]
         if let data = try? JSONSerialization.data(withJSONObject: photos, options: [.sortedKeys]), data != takeoutPhotosData {
@@ -731,6 +732,7 @@ extension ImportSource {
         discoveryPair = discoveryIdentity
         discoveryGeneration = discoveryStore?.pairingGeneration ?? 0
         photosReady = false
+        photosUnavailable = "service_unavailable"
         discovery = ImportDiscoveryState()
         takeoutPhotosData = Data()
         // A temporarily unavailable mark is not an unpair. Keep the grant inaccessible
@@ -760,6 +762,7 @@ extension ImportSource {
         let (status, data) = await exchange(authority, nil)
         guard current(authority) else { return false }
         var update: [String: Any] = ["mark": facts().discoveryMark?.words.joined(separator: " · ") ?? ""]
+        photosUnavailable = status == 0 ? "journal_offline" : "journal_unsupported"
         if status == 200, let catalog = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
             update["catalog"] = catalog
             // Rust validates the exact dashboard capability for both listing and scan.
