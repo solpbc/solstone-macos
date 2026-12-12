@@ -1988,14 +1988,15 @@ struct ImportEngineTests {
                 transport.answerStart(classifyImportResponse(.start, expectedImport: "20261125_010203",
                                                              status: 200, body: body))
             } else if scenario == "create" || scenario == "lost" {
-                if scenario == "lost" {
-                    transport.answerCreate(.open(uploadID: "original", nextOffset: 0, totalBytes: 8192,
-                                                 chunkBytes: 4096, expiresAt: nil))
-                    transport.answerCommit(.uploadNotFound)
-                }
                 let body = Data(#"{"status":"open","upload_id":"u","client_item_id":"other","next_offset":0,"total_bytes":8192,"chunk_bytes":4096}"#.utf8)
-                transport.answerCreate(classifyUploadCreateResponse(expectedItem: id, expectedTotal: 8192,
-                                                                    status: 200, body: body))
+                let foreign = classifyUploadCreateResponse(expectedItem: id, expectedTotal: 8192,
+                                                           status: 200, body: body)
+                if scenario == "lost" {
+                    transport.answerCommit(.uploadNotFound)
+                    transport.setOnCommitEnter { [weak transport] in transport?.answerCreate(foreign) }
+                } else {
+                    transport.answerCreate(foreign)
+                }
             } else {
                 let body = Data(#"{"status":"already_imported"}"#.utf8)
                 transport.answerCreate(classifyUploadCreateResponse(expectedItem: "item", expectedTotal: 8192, status: 200, body: body))
@@ -2005,6 +2006,7 @@ struct ImportEngineTests {
                 instance: "journal-a", journalVersion: "2.1.0", gate: .supported, stillCurrent: { true },
                 isCancelledForItem: { _ in lock.withLock { cancelled } }, now: { Date() }
             )
+            #expect(transport.createCalls.count == (scenario == "lost" ? 2 : 1))
             let noUpload = scenario == "duplicate" || scenario == "create"
             if noUpload { #expect(transport.chunkCalls.isEmpty) }
             #expect(transport.commitCalls.count == (noUpload ? 0 : 1))
