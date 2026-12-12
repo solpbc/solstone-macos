@@ -29,7 +29,7 @@ fn failed(status: u32) -> Report {
 pub unsafe extern "C" fn sol_inspect_archive(
     fd: i32,
     length: u64,
-    cancelled: extern "C" fn(*mut c_void) -> bool,
+    cancelled: Option<extern "C" fn(*mut c_void) -> bool>,
     context: *mut c_void,
 ) -> Report {
     if fd < 0 {
@@ -41,7 +41,9 @@ pub unsafe extern "C" fn sol_inspect_archive(
         let Ok(owned) = borrowed.try_clone_to_owned() else {
             return failed(1);
         };
-        match inspect(&File::from(owned), length, &|| cancelled(context)) {
+        match inspect(&File::from(owned), length, &|| {
+            cancelled.is_some_and(|f| f(context))
+        }) {
             Ok(f) => Report {
                 status: 0,
                 flags: [

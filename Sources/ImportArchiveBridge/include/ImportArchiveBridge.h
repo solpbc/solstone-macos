@@ -11,4 +11,4 @@ typedef struct {
 } SolArchiveReport;
 
 SolArchiveReport sol_inspect_archive(int32_t fd, uint64_t length,
-    bool (* _Nonnull cancelled)(void * _Nullable), void * _Nullable context);
+    bool (* _Nullable cancelled)(void * _Nullable), void * _Nullable context);

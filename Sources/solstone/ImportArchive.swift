@@ -10,7 +10,10 @@ enum ImportArchive {
         init(_ check: @escaping () -> Bool) { self.check = check }
     }
 
-    static func inspect(_ file: FileHandle, length: UInt64, cancelled: @escaping () -> Bool) -> SolArchiveReport {
+    static func inspect(_ file: FileHandle, length: UInt64, cancelled: (() -> Bool)? = nil) -> SolArchiveReport {
+        guard let cancelled else {
+            return withExtendedLifetime(file) { sol_inspect_archive(file.fileDescriptor, length, nil, nil) }
+        }
         let token = Cancellation(cancelled)
         return withExtendedLifetime((file, token)) {
             sol_inspect_archive(file.fileDescriptor, length, { context in

@@ -64,7 +64,7 @@ struct ImportArchiveTests {
         let names = (0..<1200).map { "Takeout/Keep/\($0).json" } + ["Takeout/Google Photos/x.jpg"]
         let archive = sample(names)
         try withFile(archive) { file, length in
-            let report = ImportArchive.inspect(file, length: length) { false }
+            let report = ImportArchive.inspect(file, length: length)
             #expect(report.status == 0)
             #expect(report.flags == 65)
             #expect(report.keep_bytes == 1200)
