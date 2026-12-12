@@ -94,10 +94,43 @@ struct TakeoutPhotosImportTests {
             preparingJSON(availability: "service_unavailable"),
             preparingJSON(canStart: false),
             preparingJSON(blockingIssue: #"{"kind":"missing_parts","missing_numbers":[2]}"#),
+            preparingJSON(blockingIssue: #"{"kind":"picker_limit"}"#),
+            preparingJSON(blockingIssue: #"{"kind":"future_issue"}"#),
+            Data("""
+            {
+              "service_available": true,
+              "availability": "ready",
+              "phase": {
+                "kind": "preparing",
+                "source": "manual",
+                "input_kind": "archives",
+                "items": [],
+                "total_bytes": null,
+                "has_tgz": false,
+                "unknown_total_parts": false,
+                "blocking_issue": null,
+                "can_start_scan": true
+              }
+            }
+            """.utf8),
         ]
         for raw in negativeData {
             let doc = TakeoutPhotosModel.decode(raw)
             #expect(doc.canStartScan == false)
+            if case let .preparing(_, _, items, _, _, _, blockingIssue, phaseCanStart) = doc.phase {
+                if items.isEmpty || blockingIssue != nil {
+                    #expect(phaseCanStart == false)
+                }
+            }
+        }
+
+        // Unrecognized non-null blocking_issue also forces stored phase canStartScan == false
+        let unknownIssueDoc = TakeoutPhotosModel.decode(preparingJSON(blockingIssue: #"{"kind":"future_issue"}"#))
+        if case let .preparing(_, _, _, _, _, _, blockingIssue, phaseCanStart) = unknownIssueDoc.phase {
+            #expect(blockingIssue == nil)
+            #expect(phaseCanStart == false)
+        } else {
+            Issue.record("Expected preparing phase")
         }
     }
 
@@ -268,6 +301,16 @@ struct TakeoutPhotosImportTests {
         #expect(idleHost.fittingSize.height > 0)
 
         let phases: [TakeoutPhotosPhase] = [
+            .preparing(
+                source: .manual,
+                inputKind: .archives,
+                items: [],
+                totalBytes: nil,
+                hasTgz: false,
+                unknownTotalParts: false,
+                blockingIssue: .pickerLimit,
+                canStartScan: false
+            ),
             .readyToReview(reviewID: Self.validReviewID, inputKind: .archives, hasTgz: false, canCancel: true, resuming: false),
             .completed(
                 importID: nil,
@@ -326,6 +369,154 @@ struct TakeoutPhotosImportTests {
         let failedData = Data(#"{"service_available":true,"availability":"ready","phase":{"kind":"failed","input_kind":"archives","has_tgz":false,"reason":"limit","can_retry":false}}"#.utf8)
         let failedTile = deriveImportTile(ImportSnapshot(), takeoutPhotosData: failedData)
         #expect(failedTile.state == .needsAttention)
+    }
+
+    @Test func handlesPickerLimitZeroItemSummariesAnnouncementsAndLiveStrings() {
+        let pickerLimitRaw = Data("""
+        {
+          "service_available": true,
+          "availability": "ready",
+          "phase": {
+            "kind": "preparing",
+            "source": "manual",
+            "input_kind": "archives",
+            "items": [],
+            "total_bytes": null,
+            "has_tgz": true,
+            "unknown_total_parts": false,
+            "blocking_issue": {"kind": "picker_limit"},
+            "can_start_scan": true
+          }
+        }
+        """.utf8)
+        let doc = TakeoutPhotosModel.decode(pickerLimitRaw)
+        #expect(doc.canStartScan == false)
+        #expect(TakeoutPhotosModel.tileSignal(for: doc) == nil)
+        guard case let .preparing(_, inputKind, items, totalBytes, hasTgz, _, blockingIssue, phaseCanStart) = doc.phase else {
+            Issue.record("Expected preparing phase for picker_limit")
+            return
+        }
+        #expect(inputKind == .archives)
+        #expect(items.isEmpty)
+        #expect(totalBytes == nil)
+        #expect(blockingIssue == .pickerLimit)
+        #expect(phaseCanStart == false)
+
+        // Exact 2-button presentation on Mac: pick_archives (not pick_export) + dismiss_run (close)
+        let issuePresentation = TakeoutPhotosActiveRunView.blockingIssuePresentation(for: .pickerLimit, strings: Self.echoStrings)
+        #expect(issuePresentation.heading == "[macos.desktopimportpage.takeoutphotos.issue.pickerlimit.heading]")
+        #expect(issuePresentation.body == "[macos.desktopimportpage.takeoutphotos.issue.pickerlimit.body]")
+        #expect(issuePresentation.buttons.count == 2)
+        #expect(issuePresentation.buttons[0].action == "pick_archives")
+        #expect(issuePresentation.buttons[0].titleKey == "macos.desktopimportpage.takeoutphotos.action.choosearchives")
+        #expect(issuePresentation.buttons[0].variant == .secondary)
+        #expect(issuePresentation.buttons[1].action == "dismiss_run")
+        #expect(issuePresentation.buttons[1].titleKey == "macos.desktopimportpage.takeoutphotos.action.close")
+        #expect(issuePresentation.buttons[1].variant == .quiet)
+
+        // Zero-item preparing summary & TGZ note guards (both totalBytes: nil and 0, archives and folder)
+        let zeroNullArchives = TakeoutPhotosActiveRunView.preparingSummaryPresentation(
+            inputKind: .archives,
+            items: [],
+            totalBytes: nil,
+            hasTgz: hasTgz,
+            strings: Self.echoStrings
+        )
+        #expect(zeroNullArchives.summaryLine == nil)
+        #expect(zeroNullArchives.showTgzNote == false)
+
+        let zeroZeroArchives = TakeoutPhotosActiveRunView.preparingSummaryPresentation(
+            inputKind: .archives,
+            items: [],
+            totalBytes: 0,
+            hasTgz: true,
+            strings: Self.echoStrings
+        )
+        #expect(zeroZeroArchives.summaryLine == nil)
+        #expect(zeroZeroArchives.showTgzNote == false)
+
+        let zeroFolder = TakeoutPhotosActiveRunView.preparingSummaryPresentation(
+            inputKind: .folder,
+            items: [],
+            totalBytes: nil,
+            hasTgz: true,
+            strings: Self.echoStrings
+        )
+        #expect(zeroFolder.summaryLine == nil)
+        #expect(zeroFolder.showTgzNote == false)
+
+        // Positive twins: non-empty archive & non-empty folder render summaries + TGZ note
+        let archiveItem = TakeoutInputItem(id: "1", displayName: "takeout-001.tgz", sizeBytes: 2048, partNumber: 1, isTgz: true)
+        let positiveArchive = TakeoutPhotosActiveRunView.preparingSummaryPresentation(
+            inputKind: .archives,
+            items: [archiveItem],
+            totalBytes: 2048,
+            hasTgz: true,
+            strings: Self.echoStrings
+        )
+        #expect(positiveArchive.summaryLine?.contains("macos.desktopimportpage.takeoutphotos.preparing.archives") == true)
+        #expect(positiveArchive.showTgzNote == true)
+
+        let folderItem = TakeoutInputItem(id: "f1", displayName: "Takeout", sizeBytes: nil, partNumber: nil, isTgz: false)
+        let positiveFolder = TakeoutPhotosActiveRunView.preparingSummaryPresentation(
+            inputKind: .folder,
+            items: [folderItem],
+            totalBytes: nil,
+            hasTgz: false,
+            strings: Self.echoStrings
+        )
+        #expect(positiveFolder.summaryLine?.contains("macos.desktopimportpage.takeoutphotos.preparing.folder") == true)
+        #expect(positiveFolder.summaryLine?.contains("Takeout") == true)
+        #expect(positiveFolder.showTgzNote == false)
+
+        // VoiceOver announcements on both initial mount (idle -> picker_limit) and transition (preparing -> picker_limit)
+        let pickerPhase = doc.phase
+        #expect(
+            TakeoutPhotosActiveRunView.initialMountAnnouncement(for: pickerPhase, strings: Self.echoStrings)
+                == "[macos.desktopimportpage.takeoutphotos.issue.pickerlimit.heading]"
+        )
+        #expect(
+            TakeoutPhotosActiveRunView.phaseAnnouncement(for: pickerPhase, strings: Self.echoStrings)
+                == "[macos.desktopimportpage.takeoutphotos.issue.pickerlimit.heading]"
+        )
+        let cleanPreparing = TakeoutPhotosPhase.preparing(
+            source: .manual,
+            inputKind: .archives,
+            items: [archiveItem],
+            totalBytes: 2048,
+            hasTgz: false,
+            unknownTotalParts: false,
+            blockingIssue: nil,
+            canStartScan: true
+        )
+        #expect(TakeoutPhotosActiveRunView.initialMountAnnouncement(for: cleanPreparing, strings: Self.echoStrings) == nil)
+        #expect(TakeoutPhotosActiveRunView.phaseAnnouncement(for: cleanPreparing, strings: Self.echoStrings) == nil)
+
+        let failedPhase = TakeoutPhotosPhase.failed(
+            inputKind: .archives,
+            hasTgz: false,
+            reason: .other,
+            errorMessage: nil,
+            receipts: TakeoutReceiptCounts(),
+            importID: nil,
+            canRetry: false
+        )
+        #expect(TakeoutPhotosActiveRunView.initialMountAnnouncement(for: failedPhase, strings: Self.echoStrings) == nil)
+        #expect(
+            TakeoutPhotosActiveRunView.phaseAnnouncement(for: failedPhase, strings: Self.echoStrings)
+                == "[macos.desktopimportpage.takeoutphotos.failed.generic.heading]"
+        )
+
+        // Live MacStrings resolution for all 3 newly wired keys
+        for key in [
+            "macos.desktopimportpage.takeoutphotos.action.choosearchives",
+            "macos.desktopimportpage.takeoutphotos.issue.pickerlimit.heading",
+            "macos.desktopimportpage.takeoutphotos.issue.pickerlimit.body",
+        ] {
+            let resolved = TakeoutPhotosStrings.live.text(key)
+            #expect(!resolved.isEmpty)
+            #expect(resolved != key)
+        }
     }
 
 }

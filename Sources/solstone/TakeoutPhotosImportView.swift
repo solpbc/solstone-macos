@@ -246,20 +246,215 @@ public struct TakeoutPhotosActiveRunView: View {
             .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(cardStroke, lineWidth: 1))
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier(TakeoutPhotosAXID.activeCard)
+            .onAppear {
+                if let message = Self.initialMountAnnouncement(for: document.phase, strings: strings) {
+                    announce(message)
+                }
+            }
             .onChange(of: document.phase) { _, next in
                 if case .transferring = next {
                     // keep cancel confirmation only while transferring
                 } else {
                     confirmingCancel = false
                 }
-                if case .readyToReview = next {
-                    announce(strings.text("macos.desktopimportpage.takeoutphotos.review.heading"))
-                } else if case .completed = next {
-                    announce(strings.text("macos.desktopimportpage.takeoutphotos.completed.received.heading"))
-                } else if case .failed = next {
-                    announce(strings.text("macos.desktopimportpage.takeoutphotos.failed.generic.heading"))
+                if let message = Self.phaseAnnouncement(for: next, strings: strings) {
+                    announce(message)
                 }
             }
+        }
+    }
+
+    nonisolated static func initialMountAnnouncement(for phase: TakeoutPhotosPhase, strings: TakeoutPhotosStrings) -> String? {
+        if case let .preparing(_, _, _, _, _, _, blockingIssue, _) = phase, blockingIssue == .pickerLimit {
+            return strings.text("macos.desktopimportpage.takeoutphotos.issue.pickerlimit.heading")
+        }
+        return nil
+    }
+
+    nonisolated static func phaseAnnouncement(for phase: TakeoutPhotosPhase, strings: TakeoutPhotosStrings) -> String? {
+        switch phase {
+        case let .preparing(_, _, _, _, _, _, blockingIssue, _) where blockingIssue == .pickerLimit:
+            return strings.text("macos.desktopimportpage.takeoutphotos.issue.pickerlimit.heading")
+        case .readyToReview:
+            return strings.text("macos.desktopimportpage.takeoutphotos.review.heading")
+        case .completed:
+            return strings.text("macos.desktopimportpage.takeoutphotos.completed.received.heading")
+        case .failed:
+            return strings.text("macos.desktopimportpage.takeoutphotos.failed.generic.heading")
+        default:
+            return nil
+        }
+    }
+
+    nonisolated static func preparingSummaryPresentation(
+        inputKind: TakeoutInputKind,
+        items: [TakeoutInputItem],
+        totalBytes: Int64?,
+        hasTgz: Bool,
+        strings: TakeoutPhotosStrings
+    ) -> TakeoutPreparingSummaryPresentation {
+        let summaryLine: String?
+        if inputKind == .folder {
+            let folderName = items.first?.displayName.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            summaryLine = folderName.isEmpty
+                ? nil
+                : strings.text("macos.desktopimportpage.takeoutphotos.preparing.folder", ["folder": folderName])
+        } else if !items.isEmpty, let bytes = totalBytes {
+            summaryLine = strings.plural(
+                "macos.desktopimportpage.takeoutphotos.preparing.archives",
+                count: items.count,
+                extra: ["size": TakeoutPhotosModel.formatByteSize(bytes)]
+            )
+        } else {
+            summaryLine = nil
+        }
+        return TakeoutPreparingSummaryPresentation(
+            summaryLine: summaryLine,
+            showTgzNote: hasTgz && !items.isEmpty
+        )
+    }
+
+    nonisolated static func blockingIssuePresentation(
+        for issue: TakeoutPreparingIssue,
+        strings: TakeoutPhotosStrings
+    ) -> TakeoutBlockingIssuePresentation {
+        switch issue {
+        case let .missingParts(numbers):
+            let list = numbers.map(String.init).joined(separator: ", ")
+            let singular = numbers.count == 1
+            return TakeoutBlockingIssuePresentation(
+                heading: strings.text(singular ? "macos.desktopimportpage.takeoutphotos.issue.gap.headingsingular" : "macos.desktopimportpage.takeoutphotos.issue.gap.headingplural", ["missing": list]),
+                body: strings.text(singular ? "macos.desktopimportpage.takeoutphotos.issue.gap.bodysingular" : "macos.desktopimportpage.takeoutphotos.issue.gap.bodyplural", ["missing": list]),
+                buttons: [
+                    TakeoutActionPresentation(
+                        titleKey: "macos.desktopimportpage.takeoutphotos.action.addmissingparts",
+                        title: strings.text("macos.desktopimportpage.takeoutphotos.action.addmissingparts"),
+                        variant: .secondary,
+                        action: "add_more_parts"
+                    ),
+                    TakeoutActionPresentation(
+                        titleKey: "macos.desktopimportpage.takeoutphotos.action.cancel",
+                        title: strings.text("macos.desktopimportpage.takeoutphotos.action.cancel"),
+                        variant: .quiet,
+                        action: "dismiss_run"
+                    ),
+                ]
+            )
+        case .mixedSeries:
+            return TakeoutBlockingIssuePresentation(
+                heading: strings.text("macos.desktopimportpage.takeoutphotos.issue.mixed.heading"),
+                body: strings.text("macos.desktopimportpage.takeoutphotos.issue.mixed.body"),
+                buttons: [
+                    TakeoutActionPresentation(
+                        titleKey: "macos.desktopimportpage.takeoutphotos.action.chooseexport",
+                        title: strings.text("macos.desktopimportpage.takeoutphotos.action.chooseexport"),
+                        variant: .secondary,
+                        action: "pick_export"
+                    ),
+                    TakeoutActionPresentation(
+                        titleKey: "macos.desktopimportpage.takeoutphotos.action.cancel",
+                        title: strings.text("macos.desktopimportpage.takeoutphotos.action.cancel"),
+                        variant: .quiet,
+                        action: "dismiss_run"
+                    ),
+                ]
+            )
+        case let .cloudPlaceholder(count):
+            return TakeoutBlockingIssuePresentation(
+                heading: strings.plural("macos.desktopimportpage.takeoutphotos.issue.cloud.heading", count: count),
+                body: strings.text("macos.desktopimportpage.takeoutphotos.issue.cloud.body"),
+                buttons: [
+                    TakeoutActionPresentation(
+                        titleKey: "macos.desktopimportpage.takeoutphotos.action.chooseanotherexport",
+                        title: strings.text("macos.desktopimportpage.takeoutphotos.action.chooseanotherexport"),
+                        variant: .secondary,
+                        action: "pick_export"
+                    ),
+                    TakeoutActionPresentation(
+                        titleKey: "macos.desktopimportpage.takeoutphotos.action.cancel",
+                        title: strings.text("macos.desktopimportpage.takeoutphotos.action.cancel"),
+                        variant: .quiet,
+                        action: "dismiss_run"
+                    ),
+                ]
+            )
+        case let .notPhotosExport(suggested):
+            return TakeoutBlockingIssuePresentation(
+                heading: strings.text("macos.desktopimportpage.takeoutphotos.issue.notphotos.heading"),
+                body: suggested.map { strings.text("macos.desktopimportpage.takeoutphotos.issue.notphotos.bodysuggested", ["kind": $0]) }
+                    ?? strings.text("macos.desktopimportpage.takeoutphotos.issue.notphotos.body"),
+                buttons: [
+                    TakeoutActionPresentation(
+                        titleKey: "macos.desktopimportpage.takeoutphotos.action.chooseanotherexport",
+                        title: strings.text("macos.desktopimportpage.takeoutphotos.action.chooseanotherexport"),
+                        variant: .secondary,
+                        action: "pick_export"
+                    ),
+                    TakeoutActionPresentation(
+                        titleKey: "macos.desktopimportpage.takeoutphotos.action.close",
+                        title: strings.text("macos.desktopimportpage.takeoutphotos.action.close"),
+                        variant: .quiet,
+                        action: "dismiss_run"
+                    ),
+                ]
+            )
+        case .unsupportedLocation:
+            return TakeoutBlockingIssuePresentation(
+                heading: strings.text("macos.desktopimportpage.takeoutphotos.issue.location.heading"),
+                body: strings.text("macos.desktopimportpage.takeoutphotos.issue.location.body"),
+                buttons: [
+                    TakeoutActionPresentation(
+                        titleKey: "macos.desktopimportpage.takeoutphotos.action.chooseanotherexport",
+                        title: strings.text("macos.desktopimportpage.takeoutphotos.action.chooseanotherexport"),
+                        variant: .secondary,
+                        action: "pick_export"
+                    ),
+                    TakeoutActionPresentation(
+                        titleKey: "macos.desktopimportpage.takeoutphotos.action.close",
+                        title: strings.text("macos.desktopimportpage.takeoutphotos.action.close"),
+                        variant: .quiet,
+                        action: "dismiss_run"
+                    ),
+                ]
+            )
+        case .unreadableInput:
+            return TakeoutBlockingIssuePresentation(
+                heading: strings.text("macos.desktopimportpage.takeoutphotos.issue.unreadable.heading"),
+                body: strings.text("macos.desktopimportpage.takeoutphotos.issue.unreadable.body"),
+                buttons: [
+                    TakeoutActionPresentation(
+                        titleKey: "macos.desktopimportpage.takeoutphotos.action.chooseanotherexport",
+                        title: strings.text("macos.desktopimportpage.takeoutphotos.action.chooseanotherexport"),
+                        variant: .secondary,
+                        action: "pick_export"
+                    ),
+                    TakeoutActionPresentation(
+                        titleKey: "macos.desktopimportpage.takeoutphotos.action.close",
+                        title: strings.text("macos.desktopimportpage.takeoutphotos.action.close"),
+                        variant: .quiet,
+                        action: "dismiss_run"
+                    ),
+                ]
+            )
+        case .pickerLimit:
+            return TakeoutBlockingIssuePresentation(
+                heading: strings.text("macos.desktopimportpage.takeoutphotos.issue.pickerlimit.heading"),
+                body: strings.text("macos.desktopimportpage.takeoutphotos.issue.pickerlimit.body"),
+                buttons: [
+                    TakeoutActionPresentation(
+                        titleKey: "macos.desktopimportpage.takeoutphotos.action.choosearchives",
+                        title: strings.text("macos.desktopimportpage.takeoutphotos.action.choosearchives"),
+                        variant: .secondary,
+                        action: "pick_archives"
+                    ),
+                    TakeoutActionPresentation(
+                        titleKey: "macos.desktopimportpage.takeoutphotos.action.close",
+                        title: strings.text("macos.desktopimportpage.takeoutphotos.action.close"),
+                        variant: .quiet,
+                        action: "dismiss_run"
+                    ),
+                ]
+            )
         }
     }
 
@@ -394,14 +589,15 @@ public struct TakeoutPhotosActiveRunView: View {
             .foregroundStyle(SetupChromeColor.softInk(for: scheme))
             .fixedSize(horizontal: false, vertical: true)
 
-        if inputKind == .folder {
-            Text(strings.text("macos.desktopimportpage.takeoutphotos.preparing.folder", ["folder": items.first?.displayName ?? ""]))
-                .font(.callout.weight(.medium))
-                .foregroundStyle(SetupChromeColor.ink(for: scheme))
-                .fixedSize(horizontal: false, vertical: true)
-        } else {
-            let sizeText = totalBytes.map(TakeoutPhotosModel.formatByteSize) ?? ""
-            Text(strings.plural("macos.desktopimportpage.takeoutphotos.preparing.archives", count: items.count, extra: ["size": sizeText]))
+        let summary = Self.preparingSummaryPresentation(
+            inputKind: inputKind,
+            items: items,
+            totalBytes: totalBytes,
+            hasTgz: hasTgz,
+            strings: strings
+        )
+        if let summaryLine = summary.summaryLine {
+            Text(summaryLine)
                 .font(.callout.weight(.medium))
                 .foregroundStyle(SetupChromeColor.ink(for: scheme))
                 .fixedSize(horizontal: false, vertical: true)
@@ -440,7 +636,7 @@ public struct TakeoutPhotosActiveRunView: View {
             }
         }
 
-        if hasTgz {
+        if summary.showTgzNote {
             Text(strings.text("macos.desktopimportpage.takeoutphotos.preparing.tgznote"))
                 .font(.caption)
                 .foregroundStyle(SetupChromeColor.softInk(for: scheme))
@@ -515,107 +711,19 @@ public struct TakeoutPhotosActiveRunView: View {
 
     @ViewBuilder
     private func blockingIssueView(_ issue: TakeoutPreparingIssue) -> some View {
+        let presentation = Self.blockingIssuePresentation(for: issue, strings: strings)
         VStack(alignment: .leading, spacing: 8) {
-            switch issue {
-            case let .missingParts(numbers):
-                let list = numbers.map(String.init).joined(separator: ", ")
-                let singular = numbers.count == 1
-                Text(strings.text(singular ? "macos.desktopimportpage.takeoutphotos.issue.gap.headingsingular" : "macos.desktopimportpage.takeoutphotos.issue.gap.headingplural", ["missing": list]))
-                    .font(.callout.weight(.semibold))
-                    .foregroundStyle(DeckStyle.attentionInk)
-                Text(strings.text(singular ? "macos.desktopimportpage.takeoutphotos.issue.gap.bodysingular" : "macos.desktopimportpage.takeoutphotos.issue.gap.bodyplural", ["missing": list]))
-                    .font(.caption)
-                    .foregroundStyle(SetupChromeColor.softInk(for: scheme))
-                    .fixedSize(horizontal: false, vertical: true)
-                TakeoutPhotosFlowLayout(spacing: 8) {
-                    TakeoutPhotosButton(title: strings.text("macos.desktopimportpage.takeoutphotos.action.addmissingparts"), variant: .secondary, disabled: busy) {
-                        Task { await onAction("add_more_parts", nil) }
-                    }
-                    TakeoutPhotosButton(title: strings.text("macos.desktopimportpage.takeoutphotos.action.cancel"), variant: .quiet, disabled: busy) {
-                        Task { await onAction("dismiss_run", nil) }
-                    }
-                }
-            case .mixedSeries:
-                Text(strings.text("macos.desktopimportpage.takeoutphotos.issue.mixed.heading"))
-                    .font(.callout.weight(.semibold))
-                    .foregroundStyle(DeckStyle.attentionInk)
-                Text(strings.text("macos.desktopimportpage.takeoutphotos.issue.mixed.body"))
-                    .font(.caption)
-                    .foregroundStyle(SetupChromeColor.softInk(for: scheme))
-                    .fixedSize(horizontal: false, vertical: true)
-                TakeoutPhotosFlowLayout(spacing: 8) {
-                    TakeoutPhotosButton(title: strings.text("macos.desktopimportpage.takeoutphotos.action.chooseexport"), variant: .secondary, disabled: busy) {
-                        Task { await onAction("pick_export", nil) }
-                    }
-                    TakeoutPhotosButton(title: strings.text("macos.desktopimportpage.takeoutphotos.action.cancel"), variant: .quiet, disabled: busy) {
-                        Task { await onAction("dismiss_run", nil) }
-                    }
-                }
-            case let .cloudPlaceholder(count):
-                Text(strings.plural("macos.desktopimportpage.takeoutphotos.issue.cloud.heading", count: count))
-                    .font(.callout.weight(.semibold))
-                    .foregroundStyle(DeckStyle.attentionInk)
-                Text(strings.text("macos.desktopimportpage.takeoutphotos.issue.cloud.body"))
-                    .font(.caption)
-                    .foregroundStyle(SetupChromeColor.softInk(for: scheme))
-                    .fixedSize(horizontal: false, vertical: true)
-                TakeoutPhotosFlowLayout(spacing: 8) {
-                    TakeoutPhotosButton(title: strings.text("macos.desktopimportpage.takeoutphotos.action.chooseanotherexport"), variant: .secondary, disabled: busy) {
-                        Task { await onAction("pick_export", nil) }
-                    }
-                    TakeoutPhotosButton(title: strings.text("macos.desktopimportpage.takeoutphotos.action.cancel"), variant: .quiet, disabled: busy) {
-                        Task { await onAction("dismiss_run", nil) }
-                    }
-                }
-            case let .notPhotosExport(suggested):
-                Text(strings.text("macos.desktopimportpage.takeoutphotos.issue.notphotos.heading"))
-                    .font(.callout.weight(.semibold))
-                    .foregroundStyle(DeckStyle.attentionInk)
-                Text(
-                    suggested.map { strings.text("macos.desktopimportpage.takeoutphotos.issue.notphotos.bodysuggested", ["kind": $0]) }
-                        ?? strings.text("macos.desktopimportpage.takeoutphotos.issue.notphotos.body")
-                )
-                    .font(.caption)
-                    .foregroundStyle(SetupChromeColor.softInk(for: scheme))
-                    .fixedSize(horizontal: false, vertical: true)
-                TakeoutPhotosFlowLayout(spacing: 8) {
-                    TakeoutPhotosButton(title: strings.text("macos.desktopimportpage.takeoutphotos.action.chooseanotherexport"), variant: .secondary, disabled: busy) {
-                        Task { await onAction("pick_export", nil) }
-                    }
-                    TakeoutPhotosButton(title: strings.text("macos.desktopimportpage.takeoutphotos.action.close"), variant: .quiet, disabled: busy) {
-                        Task { await onAction("dismiss_run", nil) }
-                    }
-                }
-            case .unsupportedLocation:
-                Text(strings.text("macos.desktopimportpage.takeoutphotos.issue.location.heading"))
-                    .font(.callout.weight(.semibold))
-                    .foregroundStyle(DeckStyle.attentionInk)
-                Text(strings.text("macos.desktopimportpage.takeoutphotos.issue.location.body"))
-                    .font(.caption)
-                    .foregroundStyle(SetupChromeColor.softInk(for: scheme))
-                    .fixedSize(horizontal: false, vertical: true)
-                TakeoutPhotosFlowLayout(spacing: 8) {
-                    TakeoutPhotosButton(title: strings.text("macos.desktopimportpage.takeoutphotos.action.chooseanotherexport"), variant: .secondary, disabled: busy) {
-                        Task { await onAction("pick_export", nil) }
-                    }
-                    TakeoutPhotosButton(title: strings.text("macos.desktopimportpage.takeoutphotos.action.close"), variant: .quiet, disabled: busy) {
-                        Task { await onAction("dismiss_run", nil) }
-                    }
-                }
-            case .unreadableInput:
-                Text(strings.text("macos.desktopimportpage.takeoutphotos.issue.unreadable.heading"))
-                    .font(.callout.weight(.semibold))
-                    .foregroundStyle(DeckStyle.attentionInk)
-                Text(strings.text("macos.desktopimportpage.takeoutphotos.issue.unreadable.body"))
-                    .font(.caption)
-                    .foregroundStyle(SetupChromeColor.softInk(for: scheme))
-                    .fixedSize(horizontal: false, vertical: true)
-                TakeoutPhotosFlowLayout(spacing: 8) {
-                    TakeoutPhotosButton(title: strings.text("macos.desktopimportpage.takeoutphotos.action.chooseanotherexport"), variant: .secondary, disabled: busy) {
-                        Task { await onAction("pick_export", nil) }
-                    }
-                    TakeoutPhotosButton(title: strings.text("macos.desktopimportpage.takeoutphotos.action.close"), variant: .quiet, disabled: busy) {
-                        Task { await onAction("dismiss_run", nil) }
+            Text(presentation.heading)
+                .font(.callout.weight(.semibold))
+                .foregroundStyle(DeckStyle.attentionInk)
+            Text(presentation.body)
+                .font(.caption)
+                .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                .fixedSize(horizontal: false, vertical: true)
+            TakeoutPhotosFlowLayout(spacing: 8) {
+                ForEach(presentation.buttons) { button in
+                    TakeoutPhotosButton(title: button.title, variant: button.variant, disabled: busy) {
+                        Task { await onAction(button.action, nil) }
                     }
                 }
             }
@@ -1647,11 +1755,31 @@ private struct TakeoutPhotosAvailabilityBox: View {
     }
 }
 
-private enum TakeoutPhotosButtonVariant {
+enum TakeoutPhotosButtonVariant: Sendable, Equatable {
     case primary
     case secondary
     case quiet
     case danger
+}
+
+struct TakeoutActionPresentation: Identifiable, Sendable, Equatable {
+    let titleKey: String
+    let title: String
+    let variant: TakeoutPhotosButtonVariant
+    let action: String
+
+    var id: String { "\(action):\(titleKey)" }
+}
+
+struct TakeoutBlockingIssuePresentation: Sendable, Equatable {
+    let heading: String
+    let body: String
+    let buttons: [TakeoutActionPresentation]
+}
+
+struct TakeoutPreparingSummaryPresentation: Sendable, Equatable {
+    let summaryLine: String?
+    let showTgzNote: Bool
 }
 
 private struct TakeoutPhotosButton: View {

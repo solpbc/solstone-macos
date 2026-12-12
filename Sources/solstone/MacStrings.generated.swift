@@ -3629,6 +3629,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_desktopimportpage_takeoutphotos_action_choosearchives() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f73656172636869766573", [])
+    }
+
+    @usableFromInline
     static func macos_desktopimportpage_takeoutphotos_action_chooseexport() -> String {
         render("m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f73656578706f7274", [])
     }
@@ -4331,6 +4336,16 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_desktopimportpage_takeoutphotos_issue_notphotos_heading() -> String {
         render("m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6e6f7470686f746f732e68656164696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_takeoutphotos_issue_pickerlimit_body() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e7069636b65726c696d69742e626f6479", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_takeoutphotos_issue_pickerlimit_heading() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e7069636b65726c696d69742e68656164696e67", [])
     }
 
     @usableFromInline

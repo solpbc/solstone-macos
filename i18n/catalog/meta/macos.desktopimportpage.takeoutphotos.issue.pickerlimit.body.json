@@ -1,0 +1,16 @@
+{
+  "description": "Blocking body explaining the 128-part picker batch limit, that this selection was cleared, how to choose parts in batches using add more parts before one scan, and that prior and paused imports stay untouched.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 420,
+  "source_revision": "7ea3db4e92ee5668d34e1c1d14d8d0e1d221f6db24c1aa36942966b3a372583a",
+  "risk": "routine",
+  "auto_merge": true
+}

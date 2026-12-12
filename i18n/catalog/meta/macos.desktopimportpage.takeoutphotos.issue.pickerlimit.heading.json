@@ -1,0 +1,16 @@
+{
+  "description": "Blocking heading when more than 128 archive parts are chosen in one picker dialog.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "a960e2992995399f0927b14b829fa409ddccf2bd8a447c811da218226af2a88b",
+  "risk": "routine",
+  "auto_merge": true
+}
