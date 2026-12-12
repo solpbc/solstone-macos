@@ -186,7 +186,11 @@ private final class FakeEnvironment: WebTileOpenEnvironment {
         admits.append((entry, journalLockOn))
         return admission
     }
-    func origin(tileId: String, descriptor: Data) -> String? { nil }
+    var originGate: (() -> Void)?
+    func origin(tileId: String, descriptor: Data) -> String? {
+        originGate?()
+        return nil
+    }
     func present(_ session: WebTileSession) { presented.append(session) }
     func present(notice: WebTileNotice, tileId: String, title: String) { notices.append(notice) }
     func dismissTile() { dismissed += 1 }
@@ -666,6 +670,39 @@ struct WebTileOpenFlowTests {
                     #expect(environment.fake.dataSessions.isEmpty)
                 }
             }
+        }
+    }
+
+    @Test func cancellationDuringHostSetupCannotCommitAColdUnlock() async {
+        for cancel in [true, false] {
+            let environment = FakeEnvironment()
+            let flow = flow(environment)
+            let closed = TestSignal()
+            var challenges = 0
+            var admitted = false
+            environment.admitGate = { [weak environment] in
+                guard !admitted else { environment?.admission = .admitted; return }
+                challenges += 1
+                environment?.admission = .confirm { admitted = true; return true }
+            }
+            environment.fake.opens = [opened("ts_one"), opened("ts_two")]
+            environment.fake.didClose = { if $0 == "ts_one" { closed.finish() } }
+            environment.originGate = {
+                if cancel { withUnsafeCurrentTask { $0?.cancel() } }
+                else { flow.close(.owner) }
+            }
+            _ = await flow.open(tileId: tileA, title: "", entry: .card)
+            await closed.wait()
+            #expect(!admitted)
+            #expect(flow.current == nil)
+            #expect(environment.presented.isEmpty)
+            #expect(environment.notices.isEmpty)
+            environment.originGate = nil
+            #expect(await flow.open(tileId: tileA, title: "", entry: .card) == .opened)
+            #expect(challenges == 2)
+            #expect(admitted)
+            #expect(flow.current?.sessionId == "ts_two")
+            #expect(environment.fake.closed == ["ts_one"])
         }
     }
 

@@ -994,12 +994,20 @@ final class WebTileOpenFlow {
                 generation: generation,
                 currentGeneration: { [weak self] in self?.generation ?? 0 }
             )
-            guard confirm(), mine == ticket, !Task.isCancelled else {
-                release()
+            // The constructed session now owns the id. Check cancellation after
+            // host setup, immediately before committing the device admission.
+            // From that point through presentation there is no suspension or
+            // further cancellation check that could strand a committed unlock.
+            pending = nil
+            guard mine == ticket, !Task.isCancelled else {
+                session.close(.owner)
+                return superseded
+            }
+            guard confirm() else {
+                session.close(.owner)
                 if mine == ticket { lockFired() }
                 return superseded
             }
-            pending = nil
             openingRevision = nil
             retiringRevision = nil
             session.onRecord = { [weak environment] record in environment?.openRecord(record) }
