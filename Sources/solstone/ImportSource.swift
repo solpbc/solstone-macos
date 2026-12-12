@@ -47,7 +47,7 @@ final class ImportSource {
     @ObservationIgnored private var discoveryStore: PairingCredentialStore?
     @ObservationIgnored private var discoveryJobs = 0
     @ObservationIgnored private var photosRunning = false
-    @ObservationIgnored var openTakeoutReview: (@MainActor () -> Void)?
+    @ObservationIgnored var openTakeoutReview: (@MainActor (String) -> Void)?
     @ObservationIgnored private var photosReady = false
     private static weak var liveDiscovery: ImportSource?
     private(set) var appleNotesState = AppleNotesImportState.idle
@@ -886,10 +886,11 @@ extension ImportSource {
         }
         guard photosReady || ["cancel_run", "dismiss_run", "remove_input_item"].contains(action) else { return }
         if action == "open_review" {
-            guard let view = try? JSONSerialization.jsonObject(with: takeoutPhotosData) as? [String: Any],
-                  let phase = view["phase"] as? [String: Any],
-                  phase["kind"] as? String == "ready_to_review" else { return }
-            openTakeoutReview?()
+            guard let id else { return }
+            let response = Self.invoke(message("review", ["id": id]))
+            guard let value = try? JSONSerialization.jsonObject(with: response) as? [String: String],
+                  let fragment = value["fragment"] else { return }
+            openTakeoutReview?(fragment)
             return
         }
         var values: [String: Any] = ["action": action, "id": id ?? ""]

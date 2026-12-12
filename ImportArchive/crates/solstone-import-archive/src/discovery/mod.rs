@@ -50,6 +50,17 @@ pub fn dashboard_photos(value: &Value) -> bool {
     value == &json!({"version":2,"mode":"in_place","review":"dashboard"})
 }
 
+/// Build only the current review destination, never an arbitrary path from the UI.
+pub fn photos_review_path(phase: &Value, id: &str) -> Option<String> {
+    (phase["kind"] == "ready_to_review"
+        && id.len() == 64
+        && id
+            .bytes()
+            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+        && phase["review_id"].as_str() == Some(id))
+    .then(|| format!("/app/import/#takeout-photos/{id}"))
+}
+
 #[derive(Default, Clone, PartialEq, Eq)]
 struct Formats(BTreeSet<String>);
 impl Formats {

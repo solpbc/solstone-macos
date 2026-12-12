@@ -215,6 +215,10 @@ fn handle(v: &Value, exchange: Exchange) -> Option<Value> {
                 let _ = engine.finish(&choice, v["accepted"] == true);
             }
         }
+        "review" => {
+            let path = discovery::photos_review_path(&controller()?.state(), id)?;
+            return Some(json!({"fragment":path.strip_prefix("/app/import/#")?}));
+        }
         "photos" => {
             let c = controller()?;
             let action = v["action"].as_str()?;

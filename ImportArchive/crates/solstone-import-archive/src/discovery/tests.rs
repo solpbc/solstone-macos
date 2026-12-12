@@ -584,3 +584,29 @@ fn unrelated_listing_is_cached_only_in_memory_and_replacement_is_rechecked() {
     act(&d, "check_now", "");
     assert_eq!(d.state()["unseen"], 1);
 }
+
+#[test]
+fn dashboard_link_requires_the_live_lowercase_review_id() {
+    let id = "ab01".repeat(16);
+    let phase = json!({"kind":"ready_to_review","review_id":id});
+    assert_eq!(
+        photos_review_path(&phase, &id),
+        Some(format!("/app/import/#takeout-photos/{id}"))
+    );
+    assert!(photos_review_path(&phase, &"a".repeat(64)).is_none());
+    assert!(photos_review_path(&json!({"kind":"idle","review_id":id}), &id).is_none());
+    for invalid in [
+        String::new(),
+        id.to_uppercase(),
+        id[..63].into(),
+        "../.".repeat(16),
+    ] {
+        assert!(
+            photos_review_path(
+                &json!({"kind":"ready_to_review","review_id":invalid}),
+                &invalid
+            )
+            .is_none()
+        );
+    }
+}

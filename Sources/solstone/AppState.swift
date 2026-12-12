@@ -3892,8 +3892,8 @@ public final class AppState {
                 await self?.reevaluateTunnelPairing()
             }
         )
-        source.openTakeoutReview = { [weak self] in
-            guard let destination = JournalWindowDestination(path: "/app/import/", fragment: "takeout-photos") else { return }
+        source.openTakeoutReview = { [weak self] fragment in
+            guard let destination = JournalWindowDestination(path: "/app/import/", fragment: fragment) else { return }
             self?.openJournalDestinationDirectly(destination)
         }
         importSource = source
