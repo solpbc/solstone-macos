@@ -323,6 +323,8 @@ struct TilePinsTests {
         await rig.connect()
 
         rig.journal.status = JournalSystemStatus(capabilities: ["tiles"], sources_rev: nil, tilesPinsRev: .value("rev-2"))
+        var losses = 0
+        rig.store.tileAccessLost = { losses += 1 }
         rig.journal.pinsError = UploadError.serverError(.init(statusCode: 403, reasonCode: "pairing_peer"))
         rig.store.refresh()
         await rig.store.waitForPendingWork()
@@ -333,6 +335,7 @@ struct TilePinsTests {
 
         rig.journal.pinError = UploadError.serverError(.init(statusCode: 403))
         #expect(await rig.store.unpin(tileId: tileA) == .unavailable)
+        #expect(losses == 2)
         #expect(rig.store.pins.map(\.tile_id) == [tileA])
         #expect(rig.store.route == rig.route)
     }
@@ -383,14 +386,50 @@ struct TilePinsTests {
         rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [item(tileA, name: "a", at: 1)])
         await rig.connect()
         rig.journal.status = JournalSystemStatus(capabilities: ["tiles"], sources_rev: nil, tilesPinsRev: .value("rev-2"))
+        var losses = 0
+        rig.store.tileAccessLost = { losses += 1 }
         rig.journal.pinsError = UploadError.serverError(.init(statusCode: 404))
         rig.store.refresh()
         await rig.store.waitForPendingWork()
+        #expect(losses == 1)
         #expect(rig.store.availability == .off)
         #expect(rig.store.pins.isEmpty)
     }
 
     // MARK: E4: offline
+
+    @Test func aFailedStatusCheckCannotBeOverruledByAnOlderSuccess() async {
+        let failures: [any Error] = [
+            URLError(.timedOut), UploadError.invalidResponse, UploadError.serverError(.init(statusCode: 403))
+        ]
+        for window in TileStatusWindow.allCases {
+            for error in failures {
+                let rig = TilesRig()
+                defer { rig.clean() }
+                rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [item(tileA, name: "a", at: 1)])
+                await rig.connect()
+                let result = await exerciseStatusPoll(window) { flow in
+                    rig.store.tileStatusUnavailable = { flow.statusUnavailable() }
+                    rig.store.tileAccessLost = { flow.tilesOff() }
+                    rig.journal.statusError = error
+                    await rig.store.checkNow()
+                }
+                let refused: Bool
+                if case UploadError.serverError = error { refused = true } else { refused = false }
+                if window.openingTile, !refused {
+                    #expect(result.result == .unavailable(reason: "journal_offline"))
+                }
+                let notice = !refused && window != .dashboard && window != .active
+                #expect(result.notices == (notice ? [.offline] : []))
+                #expect(result.visible == (window == .active && !refused))
+                #expect(result.presentations == (window.hasPriorTile ? 1 : 0))
+                #expect(result.reads == (window.renewing ? 1 : 0))
+                #expect(result.releases == (window.mintsLateID ? 1 : 0))
+                #expect(rig.store.pins.map(\.tile_id) == [tileA])
+                #expect(rig.store.isOffline)
+            }
+        }
+    }
 
     @Test func unreachableJournalKeepsTheCardsQuieter() async {
         let rig = TilesRig()

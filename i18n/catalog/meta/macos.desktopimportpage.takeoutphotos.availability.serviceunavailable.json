@@ -1,0 +1,16 @@
+{
+  "description": "Notice when Takeout photos runtime service is unavailable.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 208,
+  "source_revision": "da78f45084a04ab71283a9e04bc9ea4d7e23bc6ee97aa60cca120f1490d2a4a6",
+  "risk": "routine",
+  "auto_merge": true
+}

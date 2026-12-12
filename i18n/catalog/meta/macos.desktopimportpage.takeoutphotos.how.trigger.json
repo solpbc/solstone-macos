@@ -1,0 +1,16 @@
+{
+  "description": "Disclosure trigger explaining how in-place Takeout scanning works.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "139e5e3434fe1d206213dc13d306cb25fc33ca39ef3b45749ffd9b5958a5d2b1",
+  "risk": "routine",
+  "auto_merge": true
+}

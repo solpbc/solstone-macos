@@ -1,0 +1,16 @@
+{
+  "description": "Body when connected journal predates Takeout photos v2 support.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 262,
+  "source_revision": "2010d74554c552f2b75fba55691cb5e7099e85f99f408bdd3c41f39fba829f70",
+  "risk": "routine",
+  "auto_merge": true
+}

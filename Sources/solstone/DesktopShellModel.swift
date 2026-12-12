@@ -667,12 +667,17 @@ struct ImportTilePresentation: Equatable, Sendable {
 }
 
 /// Worst-signal-wins derivation for the home `import` tile:
-/// `needs attention` > `ready to review` > `sending` > `paused` > `waiting` > calm idle (`files`).
+/// `needs attention` > `ready to review` > `sending` > `scanning` > `paused` > `waiting` > calm idle (`files`).
 func deriveImportTile(
     _ snapshot: ImportSnapshot,
     journalOnlyReviews: [JournalDiscoveryCatalog.StagedReview] = [],
-    discoveryUnseen: Int = 0
+    discoveryUnseen: Int = 0,
+    takeoutPhotosData: Data? = nil
 ) -> ImportTilePresentation {
+    let tpSignal = takeoutPhotosData.flatMap { data -> TakeoutPhotosTileSignal? in
+        guard !data.isEmpty else { return nil }
+        return TakeoutPhotosModel.tileSignal(for: TakeoutPhotosModel.decode(data), formatCount: TakeoutPhotosStrings.live.formatCount)
+    }
     if snapshot.storeUnreadable {
         return ImportTilePresentation(state: .needsAttention, subline: ImportCopy.tileSubline)
     }
@@ -694,6 +699,12 @@ func deriveImportTile(
             : MacStrings.macos_desktopimportpage_tileitems_plural(snapshot.rows.count)
         return ImportTilePresentation(state: .needsAttention, subline: subline)
     }
+    if let tp = tpSignal, tp.priority == .needsAttention {
+        return ImportTilePresentation(
+            state: .needsAttention,
+            subline: TakeoutPhotosStrings.live.text(tp.sublineKey, tp.sublineArgs)
+        )
+    }
     let mergedReviews = mergeStagedReviews(localRows: snapshot.reviewRows, catalogReviews: journalOnlyReviews)
     if mergedReviews.totalCount > 0 {
         let subline: String
@@ -710,6 +721,12 @@ func deriveImportTile(
             subline = MacStrings.macos_desktopimportpage_tileready_plural(mergedReviews.totalCount)
         }
         return ImportTilePresentation(state: .readyToReview, subline: subline)
+    }
+    if let tp = tpSignal, tp.priority == .readyToReview {
+        return ImportTilePresentation(
+            state: .readyToReview,
+            subline: TakeoutPhotosStrings.live.text(tp.sublineKey, tp.sublineArgs)
+        )
     }
     let sendingRows = snapshot.rows.filter { $0.kind == .sending }
     if !sendingRows.isEmpty {
@@ -736,6 +753,19 @@ func deriveImportTile(
             : MacStrings.macos_desktopimportpage_tilefiles_plural(sendingRows.count)
         return ImportTilePresentation(state: .sending, subline: subline)
     }
+    if let tp = tpSignal, tp.priority == .sending {
+        return ImportTilePresentation(
+            state: .sending,
+            subline: TakeoutPhotosStrings.live.text(tp.sublineKey, tp.sublineArgs)
+        )
+    }
+    if let tp = tpSignal, tp.priority == .scanning {
+        return ImportTilePresentation(
+            state: .waiting,
+            statusLabel: MacStrings.macos_desktopimportpage_takeoutphotos_tile_scanningword(),
+            subline: TakeoutPhotosStrings.live.text(tp.sublineKey, tp.sublineArgs)
+        )
+    }
     let pausedRows = snapshot.rows.filter { $0.kind == .paused }
     if !pausedRows.isEmpty {
         if let first = pausedRows.first(where: { $0.progress != nil }),
@@ -750,6 +780,12 @@ func deriveImportTile(
             return ImportTilePresentation(state: .paused, subline: subline)
         }
         return ImportTilePresentation(state: .paused, subline: pausedRows[0].name)
+    }
+    if let tp = tpSignal, tp.priority == .paused {
+        return ImportTilePresentation(
+            state: .paused,
+            subline: TakeoutPhotosStrings.live.text(tp.sublineKey, tp.sublineArgs)
+        )
     }
     let waitingRows = snapshot.rows.filter { $0.kind == .waiting || $0.kind == .goingAgain }
     if !waitingRows.isEmpty {

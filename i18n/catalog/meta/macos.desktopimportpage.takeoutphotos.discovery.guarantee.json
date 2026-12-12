@@ -1,0 +1,16 @@
+{
+  "description": "Inline in-place guarantee line shown on a Google Photos discovery row.",
+  "context": "macos desktop Import, find exports Google Takeout photos row.",
+  "surfaces": [
+    "macos-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 345,
+  "source_revision": "0942a068d6b9d6ed68d83ac2eb83cf5fb79b3592e82d039cab82a893d9ee021b",
+  "risk": "routine",
+  "auto_merge": true
+}

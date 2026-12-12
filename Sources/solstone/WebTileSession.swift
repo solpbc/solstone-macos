@@ -306,6 +306,8 @@ nonisolated struct WebTileHTTPReply: Sendable {
 /// an HTTP error comes back as a reply.
 @MainActor
 protocol WebTileTransport: AnyObject {
+    /// A separate read started now. A shared poll could predate this session.
+    func freshState() async -> WebTilesState
     func package(tileId: String) async throws -> WebTileHTTPReply
     func blob(cid: String) async throws -> Data
     func openSession(tileId: String) async throws -> WebTileHTTPReply
@@ -317,6 +319,40 @@ protocol WebTileTransport: AnyObject {
 /// every read, so a bad file is a miss. Nothing else is ever stored.
 nonisolated struct WebTileBlobCache: Sendable {
     let directory: URL
+    let budget: Int
+
+    init(directory: URL, budget: Int = Self.maxBytes) {
+        self.directory = directory
+        self.budget = budget
+    }
+
+    // A pairing change and its replacement can use different handles for one directory.
+    // Invalidate pending loads immediately and order all disk work behind the wipe.
+    private static let disk = DispatchQueue(label: "WebTileBlobCache")
+    @MainActor private static var generations: [URL: UInt64] = [:]
+    @MainActor var generation: UInt64 { Self.generations[directory, default: 0] }
+
+    @MainActor func forgetJournal() {
+        Self.generations[directory, default: 0] &+= 1
+        Self.disk.async { wipe() }
+    }
+
+    @MainActor func lookup(_ cid: Data) async -> Data? {
+        await withCheckedContinuation { continuation in
+            Self.disk.async { continuation.resume(returning: read(cid)) }
+        }
+    }
+
+    @MainActor func commit(_ misses: [Data: Data], generation: UInt64) async {
+        guard self.generation == generation else { return }
+        await withCheckedContinuation { continuation in
+            Self.disk.async {
+                for (cid, bytes) in misses { write(bytes, cid: cid) }
+                trim(maxBytes: budget)
+                continuation.resume()
+            }
+        }
+    }
 
     static func `default`() -> WebTileBlobCache? {
         FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first.map {
@@ -377,6 +413,7 @@ nonisolated struct WebTileLoadedPackage: Sendable {
 enum WebTilePackageLoader {
     /// The descriptor, fresh, then each blob cache-first, every byte checked against its CID.
     static func load(tileId: String, transport: any WebTileTransport, cache: WebTileBlobCache?) async throws -> WebTileLoadedPackage {
+        let generation = cache?.generation
         let reply: WebTileHTTPReply
         do { reply = try await transport.package(tileId: tileId) } catch is CancellationError { throw CancellationError() } catch { throw WebTileFailure.from(transport: error) }
         guard reply.status == 200 else { throw WebTileFailure.from(status: reply.status, body: reply.body) }
@@ -387,11 +424,12 @@ enum WebTilePackageLoader {
         let entries: [TileResource]
         do { entries = try descriptor.entries() } catch { throw WebTileFailure.broken }
         var blobs: [Data: Data] = [:]
+        var misses: [Data: Data] = [:]
         // What the descriptor declares is checked in `entries()`; this caps what actually arrives.
         var total = 0
         for entry in entries where blobs[entry.cid] == nil {
             try Task.checkCancellation()
-            if let hit = await cachedRead(cache, entry.cid) {
+            if let hit = await cache?.lookup(entry.cid) {
                 total += hit.count
                 guard total <= Int(WebTileDescriptor.maxTotalBytes) else { throw WebTileFailure.broken }
                 blobs[entry.cid] = hit
@@ -413,23 +451,18 @@ enum WebTilePackageLoader {
                   WebTileCID.blobCID(of: bytes) == entry.cid
             else { throw WebTileFailure.broken }
             blobs[entry.cid] = bytes
-            if let cache { await Task.detached { cache.write(bytes, cid: entry.cid) }.value }
+            if cache != nil { misses[entry.cid] = bytes }
         }
-        if let cache { await Task.detached { cache.trim() }.value }
         do {
             let package = try TilePackage(entries: entries, manifestCID: manifestCID) { cid in
                 guard let bytes = blobs[cid] else { throw TileHostError.resourceCIDMismatch("") }
                 return bytes
             }
+            if let cache, let generation { await cache.commit(misses, generation: generation) }
             return WebTileLoadedPackage(descriptor: descriptor, descriptorBody: reply.body, package: package)
         } catch {
             throw WebTileFailure.broken
         }
-    }
-
-    private static func cachedRead(_ cache: WebTileBlobCache?, _ cid: Data) async -> Data? {
-        guard let cache else { return nil }
-        return await Task.detached { cache.read(cid) }.value
     }
 }
 
@@ -529,6 +562,7 @@ final class WebTileSession {
     private(set) var closeReason: WebTileCloseReason?
     private let transport: any WebTileTransport
     private let ready: [String: Any]
+    let owner: String
     private let scope: TileScope
     private let generation: UInt64
     private let currentGeneration: @MainActor () -> UInt64
@@ -537,6 +571,7 @@ final class WebTileSession {
     /// Asks the journal for a fresh session after it dropped this one (idle expiry, restart).
     var renew: (@MainActor () async -> WebTileRenewal)?
     private var renewal: Task<WebTileRenewal, Never>?
+    private var renewalLostStatus = false
 
     init(
         tileId: String,
@@ -562,6 +597,7 @@ final class WebTileSession {
         self.ready = ready
         self.generation = generation
         self.currentGeneration = currentGeneration
+        self.owner = owner
         self.scope = TileScope(
             owner: Self.uuid(from: "owner:" + owner),
             pin: Self.uuid(from: "tile:" + tileId),
@@ -585,8 +621,16 @@ final class WebTileSession {
 
     var isOpen: Bool { closeReason == nil }
 
+    /// Block further traffic immediately, including replies to parallel reads.
+    /// The renewal reports the offline notice only if this view still owns it.
+    func cancelRenewalForMissingStatus() {
+        guard let renewal else { return }
+        renewalLostStatus = true
+        renewal.cancel()
+    }
+
     private func authorizes(_ candidate: TileScope) -> Bool {
-        closeReason == nil && candidate == scope && currentGeneration() == generation
+        isOpen && !renewalLostStatus && candidate == scope && currentGeneration() == generation
     }
 
     private func sendReady() {
@@ -605,7 +649,7 @@ final class WebTileSession {
     /// One `tp-data` round trip through the journal. Only `tile_reply` reaches the tile. A
     /// dropped session is renewed once and the read retried once; otherwise the view closes.
     func relay(_ payload: [String: Any]) async throws -> [String: Any] {
-        guard isOpen else { throw TileHostError.unauthorized }
+        guard isOpen, !renewalLostStatus else { throw TileHostError.unauthorized }
         let body = try JSONSerialization.data(withJSONObject: payload)
         var retried = false
         while true {
@@ -619,9 +663,10 @@ final class WebTileSession {
                 reply = nil
             }
             try Task.checkCancellation()
-            guard isOpen else { throw TileHostError.unauthorized }
+            guard isOpen, !renewalLostStatus else { throw TileHostError.unauthorized }
             switch try WebTileRelay.outcome(for: reply, request: payload) {
             case .reply(let split):
+                guard used == sessionId else { throw TileHostError.unauthorized }
                 // Act only on a reply the host will deliver: one it would refuse opens nothing.
                 if let record = split.record, Self.deliverable(split.tileReply) { onRecord?(record) }
                 return split.tileReply
@@ -637,6 +682,7 @@ final class WebTileSession {
                 guard isOpen else { throw TileHostError.unauthorized }
                 switch outcome {
                 case .renewed:
+                    try Task.checkCancellation()
                     continue
                 case .lockChanged:
                     close(.lock)
@@ -654,26 +700,30 @@ final class WebTileSession {
     private func renewed() async -> WebTileRenewal {
         if let renewal { return await renewal.value }
         guard let renew else { return .failed(.sessionGone) }
-        let task = Task { @MainActor in await renew() }
-        renewal = task
-        let outcome = await task.value
-        renewal = nil
-        if case .renewed(let id) = outcome {
-            if isOpen {
-                sessionId = id
-            } else {
-                // Closed while renewing: the new session is nobody's.
-                let transport = self.transport
-                Task { @MainActor in await transport.closeSession(sessionId: id) }
+        // Commit before waking any waiter, regardless of which reader resumes first.
+        let task = Task { @MainActor in
+            let outcome = await renew()
+            if case .renewed(let id) = outcome {
+                if self.isOpen && !Task.isCancelled {
+                    self.sessionId = id
+                } else {
+                    let transport = self.transport
+                    Task { @MainActor in await transport.closeSession(sessionId: id) }
+                }
             }
+            self.renewal = nil
+            if self.renewalLostStatus { return WebTileRenewal.failed(.offline) }
+            return outcome
         }
-        return outcome
+        renewal = task
+        return await task.value
     }
 
     /// Tears the view down, cancels every read in flight, then tells the journal, best effort.
     func close(_ reason: WebTileCloseReason) {
         guard closeReason == nil else { return }
         closeReason = reason
+        renewal?.cancel()
         let host = self.host
         self.host = nil
         host?.onClosed = nil
@@ -752,7 +802,9 @@ final class WebTileIdleWatch {
     }
 }
 
-nonisolated enum WebTileAdmission: Equatable, Sendable {
+enum WebTileAdmission {
+    /// Commit a new device unlock only after the open is known to be current.
+    case confirm(@MainActor () -> Bool)
     case admitted
     case refused
     /// The journal's own lock page has it: the owner unlocks there and opens the tile from it.
@@ -803,7 +855,17 @@ final class WebTileOpenFlow {
     private(set) var current: WebTileSession?
     /// Bumped by every open, lock and close-from-outside: an open in progress that sees it move
     /// stops, closes any journal session it opened, and shows nothing.
-    private var ticket: UInt64 = 0
+    private(set) var ticket: UInt64 = 0
+    private var openingRevision: String?
+    private var offlineTicket: UInt64?
+    // A replacement may close the host before its successor is ready. Keep ownership of
+    // the old presentation across intervening tickets until a replacement takes it over.
+    private var retiringRevision: String?
+
+    var journalLockRequired: Bool {
+        [current?.lockRevision, openingRevision, retiringRevision]
+            .compactMap { $0 }.contains { WebTilesState.journalLockOn($0) }
+    }
     /// Bumped on every lock, so a scope minted before it no longer authorizes anything.
     private(set) var generation: UInt64 = 1
     init(environment: any WebTileOpenEnvironment, cache: WebTileBlobCache?) {
@@ -815,18 +877,41 @@ final class WebTileOpenFlow {
     /// its requests keep running.
     private var opening: Task<WebTileOpenResult, Never>?
 
+    @discardableResult
+    func queueReload(tileId: String, title: String) -> Task<Void, Never> {
+        let requested = ticket
+        return Task { @MainActor in
+            guard self.ticket == requested else { return }
+            _ = await self.open(tileId: tileId, title: title, entry: .card)
+        }
+    }
+
     func open(tileId: String, title: String, entry: WebTileEntry) async -> WebTileOpenResult {
-        guard environment != nil else { return .unavailable(reason: "not_available") }
+        guard !Task.isCancelled, environment != nil else { return .unavailable(reason: "not_available") }
         // The gate: the deployment target is the floor on every Apple platform, so there is
         // nothing to refuse at run time.
         guard WebTileID.isValid(tileId) else { return .unavailable(reason: "not_available") }
         ticket &+= 1
         let mine = ticket
+        openingRevision = nil
         opening?.cancel()
         let task = Task { @MainActor in await self.run(tileId: tileId, title: title, entry: entry, mine: mine) }
         opening = task
-        let result = await withTaskCancellationHandler { await task.value } onCancel: { task.cancel() }
-        if opening == task { opening = nil }
+        var result = await withTaskCancellationHandler { await task.value } onCancel: { task.cancel() }
+        if opening == task {
+            opening = nil
+            openingRevision = nil
+            // Only the original owner reports a failed poll. A lock, owner
+            // close or successor takes that right away while cleanup runs.
+            if mine == ticket, offlineTicket == mine, !Task.isCancelled {
+                result = fail(.offline, tileId: tileId, title: title, entry: entry)
+            }
+            offlineTicket = nil
+            if retiringRevision != nil {
+                retiringRevision = nil
+                environment?.dismissTile()
+            }
+        }
         return result
     }
 
@@ -834,15 +919,15 @@ final class WebTileOpenFlow {
         guard let environment else { return .unavailable(reason: "not_available") }
         let superseded: WebTileOpenResult = .unavailable(reason: "busy")
         var state = await environment.tilesState(entry: entry)
-        guard mine == ticket else { return superseded }
+        guard mine == ticket, !Task.isCancelled else { return superseded }
         if entry == .link, case .on = state {
             // A link may arrive long after the last status read: read it again before trusting it.
             await environment.refreshStatus()
-            guard mine == ticket else { return superseded }
+            guard mine == ticket, !Task.isCancelled else { return superseded }
             state = await environment.tilesState(entry: entry)
-            guard mine == ticket else { return superseded }
+            guard mine == ticket, !Task.isCancelled else { return superseded }
         }
-        let lockRevision: String?
+        let lockRevision: String
         switch state {
         case .off:
             return .unsupported(reason: "not_available")
@@ -851,14 +936,31 @@ final class WebTileOpenFlow {
         case .offline:
             return fail(.offline, tileId: tileId, title: title, entry: entry)
         case .on(let revision):
+            guard let revision, !revision.isEmpty else {
+                lockFired()
+                return .unavailable(reason: "not_available")
+            }
             lockRevision = revision
         }
+        guard let owner = environment.pairingIdentity() else {
+            return fail(.offline, tileId: tileId, title: title, entry: entry)
+        }
+        openingRevision = lockRevision
+        defer { if ticket == mine { openingRevision = nil } }
         let admission = await environment.admit(entry: entry, journalLockOn: WebTilesState.journalLockOn(lockRevision))
-        guard mine == ticket else { return superseded }
-        guard admission == .admitted else { return .unavailable(reason: "not_available") }
-
-        close(.owner)
-        guard let transport = environment.transport(), let owner = environment.pairingIdentity() else {
+        guard mine == ticket, !Task.isCancelled else { return superseded }
+        let confirm: @MainActor () -> Bool
+        switch admission {
+        case .admitted: confirm = { true }
+        case .confirm(let check): confirm = check
+        case .refused, .handedToJournal: return .unavailable(reason: "not_available")
+        }
+        guard owner == environment.pairingIdentity() else { return superseded }
+        if let current {
+            retiringRevision = current.lockRevision
+            current.close(.owner)
+        }
+        guard let transport = environment.transport() else {
             return fail(.offline, tileId: tileId, title: title, entry: entry)
         }
         // A journal session opened here and not yet handed to a view: every way out closes it.
@@ -870,20 +972,30 @@ final class WebTileOpenFlow {
         }
         do {
             var loaded = try await WebTilePackageLoader.load(tileId: tileId, transport: transport, cache: cache)
-            guard mine == ticket else { return superseded }
+            guard mine == ticket, !Task.isCancelled else { return superseded }
             var opened = try await openSession(tileId: tileId, transport: transport)
             pending = opened.sessionId
             if opened.manifestCID != loaded.descriptor.manifest_cid {
                 // The tile was updated while it opened: read the package again, once.
                 release()
-                guard mine == ticket else { return superseded }
+                guard mine == ticket, !Task.isCancelled else { return superseded }
                 loaded = try await WebTilePackageLoader.load(tileId: tileId, transport: transport, cache: cache)
-                guard mine == ticket else { return superseded }
+                guard mine == ticket, !Task.isCancelled else { return superseded }
                 opened = try await openSession(tileId: tileId, transport: transport)
                 pending = opened.sessionId
                 guard opened.manifestCID == loaded.descriptor.manifest_cid else { throw WebTileFailure.broken }
             }
-            guard mine == ticket else { release(); return superseded }
+            guard mine == ticket, !Task.isCancelled else { release(); return superseded }
+            let latest = await transport.freshState()
+            guard mine == ticket, !Task.isCancelled else { release(); return superseded }
+            guard environment.pairingIdentity() == owner, latest == .on(lockRevision: lockRevision) else {
+                release()
+                if latest == .offline, owner == environment.pairingIdentity() {
+                    return fail(.offline, tileId: tileId, title: title, entry: entry)
+                }
+                lockFired()
+                return .unavailable(reason: "not_available")
+            }
             let origin = environment.origin(tileId: tileId, descriptor: loaded.descriptorBody)
                 .map(WebTileBarText.line).flatMap { $0.isEmpty ? nil : $0 }
             let session = try WebTileSession(
@@ -900,7 +1012,22 @@ final class WebTileOpenFlow {
                 generation: generation,
                 currentGeneration: { [weak self] in self?.generation ?? 0 }
             )
+            // The constructed session now owns the id. Check cancellation after
+            // host setup, immediately before committing the device admission.
+            // From that point through presentation there is no suspension or
+            // further cancellation check that could strand a committed unlock.
             pending = nil
+            guard mine == ticket, !Task.isCancelled else {
+                session.close(.owner)
+                return superseded
+            }
+            guard confirm() else {
+                session.close(.owner)
+                if mine == ticket { lockFired() }
+                return superseded
+            }
+            openingRevision = nil
+            retiringRevision = nil
             session.onRecord = { [weak environment] record in environment?.openRecord(record) }
             session.onClosed = { [weak self, weak session] reason in
                 guard let self, let session else { return }
@@ -916,11 +1043,11 @@ final class WebTileOpenFlow {
             return .opened
         } catch let failure as WebTileFailure {
             release()
-            guard mine == ticket else { return superseded }
+            guard mine == ticket, !Task.isCancelled else { return superseded }
             return fail(failure, tileId: tileId, title: title, entry: entry)
         } catch {
             release()
-            guard mine == ticket else { return superseded }
+            guard mine == ticket, !Task.isCancelled else { return superseded }
             return fail(.broken, tileId: tileId, title: title, entry: entry)
         }
     }
@@ -943,6 +1070,8 @@ final class WebTileOpenFlow {
     /// A card or a link always shows what happened; the dashboard shows its own.
     private func fail(_ failure: WebTileFailure, tileId: String, title: String, entry: WebTileEntry) -> WebTileOpenResult {
         if entry != .dashboard {
+            current?.close(.owner)
+            retiringRevision = nil
             environment?.present(notice: failure.notice, tileId: tileId, title: title)
         }
         return failure.result
@@ -950,30 +1079,42 @@ final class WebTileOpenFlow {
 
     /// The open tile, closed by its owner: the bar, the window, or another tile replacing it.
     func close(_ reason: WebTileCloseReason) {
+        ticket &+= 1
+        openingRevision = nil
+        retiringRevision = nil
+        opening?.cancel()
         current?.close(reason)
     }
 
     /// A lock fired: the open tile closes, its reads are cancelled, an open in progress stops, and
     /// nothing minted before now authorizes again.
     func lockFired() {
-        ticket &+= 1
         generation &+= 1
-        opening?.cancel()
-        current?.close(.lock)
+        let dismiss = retiringRevision != nil
+        close(.lock)
+        if dismiss { environment?.dismissTile() }
     }
 
     /// The journal stopped offering tiles: the open tile goes, and so does an open in progress.
     func tilesOff() {
-        ticket &+= 1
+        lockFired()
+    }
+
+    /// A failed status poll leaves an open view alone while offline. It cannot
+    /// authorize a pending opening or a replacement for an expired session.
+    func statusUnavailable() {
+        current?.cancelRenewalForMissingStatus()
+        guard openingRevision != nil else { return }
+        offlineTicket = ticket
         opening?.cancel()
-        current?.close(.lock)
     }
 
     /// The tiles client's latest dashboard-lock revision. Any change from what the tile opened
     /// under closes it, `null` included.
     func lockRevisionChanged(to revision: String?) {
-        guard let current, current.isOpen, current.lockRevision != revision else { return }
-        lockFired()
+        if let retiringRevision, retiringRevision != revision { lockFired(); return }
+        if let openingRevision, openingRevision != revision { lockFired(); return }
+        if let current, current.isOpen, current.lockRevision != revision { lockFired() }
     }
 
     private func closed(_ session: WebTileSession, reason: WebTileCloseReason) {
@@ -996,19 +1137,19 @@ final class WebTileOpenFlow {
     }
 
     /// The journal dropped the session (an idle expiry, a restart, a lock-policy change, an
-    /// update). One fresh status read and one descriptor read decide: tiles on, the same
+    /// update). Check status again after creating the replacement: tiles on, the same
     /// non-null lock revision and the same manifest get a new session; anything else closes.
     func renew(_ session: WebTileSession) async -> WebTileRenewal {
         guard let environment else { return .failed(.sessionGone) }
         // Fresh, not the tiles client's last answer: a lock-policy change must not renew through.
         await environment.refreshStatus()
-        guard session.isOpen, current === session else { return .failed(.sessionGone) }
+        guard !Task.isCancelled, session.isOpen, current === session else { return .failed(.sessionGone) }
         let state = await environment.tilesState(entry: .card)
         guard case .on(let revision) = state, let revision, revision == session.lockRevision else {
             if case .offline = state { return .failed(.offline) }
             return .lockChanged
         }
-        guard session.isOpen, current === session, let transport = environment.transport() else {
+        guard !Task.isCancelled, session.isOpen, current === session, session.owner == environment.pairingIdentity(), let transport = environment.transport() else {
             return .failed(.offline)
         }
         do {
@@ -1021,12 +1162,22 @@ final class WebTileOpenFlow {
                   descriptor.tile_id == session.tileId
             else { return .failed(.broken) }
             guard descriptor.manifest_cid == session.descriptor.manifest_cid else { return .changed }
-            guard session.isOpen else { return .failed(.sessionGone) }
+            guard session.isOpen, !Task.isCancelled else { return .failed(.sessionGone) }
             let opened = try await openSession(tileId: session.tileId, transport: transport)
-            guard opened.manifestCID == session.descriptor.manifest_cid else {
-                Task { @MainActor in await transport.closeSession(sessionId: opened.sessionId) }
-                return .changed
+            var adopted = false
+            defer {
+                if !adopted {
+                    Task { @MainActor in await transport.closeSession(sessionId: opened.sessionId) }
+                }
             }
+            guard opened.manifestCID == session.descriptor.manifest_cid else { return .changed }
+            guard session.isOpen, !Task.isCancelled else { return .failed(.sessionGone) }
+            let latest = await transport.freshState()
+            guard session.isOpen, current === session, !Task.isCancelled else { return .failed(.sessionGone) }
+            guard session.owner == environment.pairingIdentity(), latest == .on(lockRevision: revision) else {
+                return latest == .offline ? .failed(.offline) : .lockChanged
+            }
+            adopted = true
             return .renewed(opened.sessionId)
         } catch let failure as WebTileFailure {
             return failure == .notAvailable ? .changed : .failed(failure)

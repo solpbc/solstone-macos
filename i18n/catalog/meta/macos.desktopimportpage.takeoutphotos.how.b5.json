@@ -1,0 +1,16 @@
+{
+  "description": "How scanning works bullet 5.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 242,
+  "source_revision": "c4b68f758cc83c90637b1edd1ab35ce840468f6c932bfbc52d6e6677b6d37f0b",
+  "risk": "routine",
+  "auto_merge": true
+}

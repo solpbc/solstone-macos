@@ -1,0 +1,16 @@
+{
+  "description": "Stage 1a scanning heading.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "0d50429d8e4e8b069e1396bf98eb4de28a92f7b2f457d5d635cb91e8f06ab626",
+  "risk": "routine",
+  "auto_merge": true
+}

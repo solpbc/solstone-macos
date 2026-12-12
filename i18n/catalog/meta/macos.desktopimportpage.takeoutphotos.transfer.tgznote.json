@@ -1,0 +1,16 @@
+{
+  "description": "Transfer note when reading chosen photos from TGZ archive.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "1bda22345b27d166ab6c3bf9d0a6f7a8109454b292338e807160ea73b08bc122",
+  "risk": "routine",
+  "auto_merge": true
+}

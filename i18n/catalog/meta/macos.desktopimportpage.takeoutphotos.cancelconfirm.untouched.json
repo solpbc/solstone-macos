@@ -1,0 +1,16 @@
+{
+  "description": "Main-copy reassurance in cancel confirmation.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "f435bcccc0887570fc093c0becc32c2d514e3aa7384b952507341d02ba9aeb8a",
+  "risk": "routine",
+  "auto_merge": true
+}

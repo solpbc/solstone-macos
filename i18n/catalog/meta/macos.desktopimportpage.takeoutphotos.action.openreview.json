@@ -1,0 +1,16 @@
+{
+  "description": "Primary handoff button opening the journal dashboard review page.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "c2bebf641190076c985e116ddc61bb39a58fc0b45d52c225afd1728a61634f73",
+  "risk": "routine",
+  "auto_merge": true
+}

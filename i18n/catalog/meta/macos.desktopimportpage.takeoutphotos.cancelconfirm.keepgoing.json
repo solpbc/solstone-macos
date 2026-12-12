@@ -1,0 +1,16 @@
+{
+  "description": "Button dismissing stop confirmation and continuing transfer.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "569c0c3359e350b5744a40aa159c358bfe2cfa5a3b424f7fc8d03e3f4dda3cb9",
+  "risk": "routine",
+  "auto_merge": true
+}

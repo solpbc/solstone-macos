@@ -3355,3 +3355,329 @@ macos.info.nsdocumentsfolderusagedescription = the solstone app looks for export
 
 macos.info.nsdownloadsfolderusagedescription = the solstone app looks for exports you ask it to check in Downloads, or takes in notes, screenshots, or files from folders you choose, and only what you choose goes into your journal.
 
+macos.desktopimportpage.takeoutphotos.action.addmissingparts = add missing parts…
+macos.desktopimportpage.takeoutphotos.action.addmoreparts = add more parts…
+macos.desktopimportpage.takeoutphotos.action.cancel = cancel
+macos.desktopimportpage.takeoutphotos.action.cancelimport = cancel import
+macos.desktopimportpage.takeoutphotos.action.cancelscan = cancel scan
+macos.desktopimportpage.takeoutphotos.action.chooseanotherexport = choose another export…
+macos.desktopimportpage.takeoutphotos.action.chooseanotherfolder = choose another folder…
+macos.desktopimportpage.takeoutphotos.action.chooseexport = choose export…
+macos.desktopimportpage.takeoutphotos.action.chooseexporttoresume = choose export to resume…
+macos.desktopimportpage.takeoutphotos.action.choosefolder = choose unpacked folder…
+macos.desktopimportpage.takeoutphotos.action.close = close
+macos.desktopimportpage.takeoutphotos.action.dismiss = dismiss
+macos.desktopimportpage.takeoutphotos.action.done = done
+macos.desktopimportpage.takeoutphotos.action.locateexport = locate export…
+macos.desktopimportpage.takeoutphotos.action.openreview = review in your journal
+macos.desktopimportpage.takeoutphotos.action.openupdates = open updates
+macos.desktopimportpage.takeoutphotos.action.remove = remove
+macos.desktopimportpage.takeoutphotos.action.removea11y = remove { $name } from selection
+macos.desktopimportpage.takeoutphotos.action.rescantoresume = rescan to resume
+macos.desktopimportpage.takeoutphotos.action.scanagain = scan again
+macos.desktopimportpage.takeoutphotos.action.scanexport = scan export
+macos.desktopimportpage.takeoutphotos.action.startfreshscan = start fresh scan
+macos.desktopimportpage.takeoutphotos.action.stophere = stop here
+macos.desktopimportpage.takeoutphotos.action.tryagain = try again
+macos.desktopimportpage.takeoutphotos.action.viewinjournal = view in your journal
+macos.desktopimportpage.takeoutphotos.availability.featuredisabled = Google Takeout photo scanning isn't ready in this build yet. your export stays where it is and isn't copied.
+macos.desktopimportpage.takeoutphotos.availability.markunconfirmed = confirm your journal's mark before scanning a Google Takeout export. nothing goes to your journal until you do.
+macos.desktopimportpage.takeoutphotos.availability.offline = your journal isn't reachable right now. the solstone app needs your journal to choose which memorable photos to bring in. try again once connected.
+macos.desktopimportpage.takeoutphotos.availability.serviceunavailable = Google Takeout photo scanning isn't available right now. your export stays where it is and isn't copied.
+macos.desktopimportpage.takeoutphotos.availability.unpaired = connect a journal to import Google Takeout photos. your journal chooses which memorable photos to bring in.
+macos.desktopimportpage.takeoutphotos.cancelconfirm.heading = stop bringing in photos?
+macos.desktopimportpage.takeoutphotos.cancelconfirm.keepgoing = keep going
+macos.desktopimportpage.takeoutphotos.cancelconfirm.matched = { $count ->
+    [one] 1 photo already matched a photo in your journal and stays linked.
+   *[other] { $display } photos already matched photos in your journal and stay linked.
+}
+macos.desktopimportpage.takeoutphotos.cancelconfirm.received = { $count ->
+    [one] 1 photo already arrived in your journal and stays there; you can review this import or delete individual photos in your journal.
+   *[other] { $display } photos already arrived in your journal and stay there; you can review this import or delete individual photos in your journal.
+}
+macos.desktopimportpage.takeoutphotos.cancelconfirm.remaining = { $count ->
+    [one] 1 remaining photo won't be brought in.
+   *[other] { $display } remaining photos won't be brought in.
+}
+macos.desktopimportpage.takeoutphotos.cancelconfirm.stop = stop bringing in photos
+macos.desktopimportpage.takeoutphotos.cancelconfirm.untouched = your export stays untouched.
+macos.desktopimportpage.takeoutphotos.cancelled.bodynone = nothing was added to your journal. your export stays where it is.
+macos.desktopimportpage.takeoutphotos.cancelled.heading = import cancelled
+macos.desktopimportpage.takeoutphotos.cancelled.nomore = no more photos will come in. your export stays where it is.
+macos.desktopimportpage.takeoutphotos.cancelled.received = { $count ->
+    [one] 1 photo that already arrived stays in your journal.
+   *[other] { $display } photos that already arrived stay in your journal.
+}
+macos.desktopimportpage.takeoutphotos.cancelled.stoppedheading = import stopped
+macos.desktopimportpage.takeoutphotos.completed.availability = { $count ->
+    [one] if your journal keeps it, it appears on its day once your journal describes it.
+   *[other] photos your journal keeps appear on their days once your journal describes them.
+}
+macos.desktopimportpage.takeoutphotos.completed.localdups = { $count ->
+    [one] 1 duplicate copy inside this export was collapsed locally.
+   *[other] { $display } duplicate copies inside this export were collapsed locally.
+}
+macos.desktopimportpage.takeoutphotos.completed.maincopyplain = your export stays where it is as your main copy.
+macos.desktopimportpage.takeoutphotos.completed.maincopyreceived = your export stays where it is as your main copy. you can review this import or delete individual photos in your journal.
+macos.desktopimportpage.takeoutphotos.completed.matched.allbody = { $count ->
+    [one] the 1 chosen photo matched a photo already in your journal and was linked without adding another copy.
+   *[other] all { $display } chosen photos matched photos already in your journal and were linked without adding another copy.
+}
+macos.desktopimportpage.takeoutphotos.completed.matched.heading = Google Takeout photos matched
+macos.desktopimportpage.takeoutphotos.completed.matched.partialbody = { $count ->
+    [one] 1 chosen photo matched a photo already in your journal and was linked without adding another copy.
+   *[other] { $display } chosen photos matched photos already in your journal and were linked without adding another copy.
+}
+macos.desktopimportpage.takeoutphotos.completed.otherleftout = { $count ->
+    [one] 1 other chosen photo was previously left out in your journal and stayed out.
+   *[other] { $display } other chosen photos were previously left out in your journal and stayed out.
+}
+macos.desktopimportpage.takeoutphotos.completed.othermatched = { $count ->
+    [one] 1 other chosen photo matched a photo already in your journal and was linked without adding another copy.
+   *[other] { $display } other chosen photos matched photos already in your journal and were linked without adding another copy.
+}
+macos.desktopimportpage.takeoutphotos.completed.othersuppressed = { $count ->
+    [one] 1 other chosen photo was previously removed from your journal and stayed out.
+   *[other] { $display } other chosen photos were previously removed from your journal and stayed out.
+}
+macos.desktopimportpage.takeoutphotos.completed.received.heading = Google Takeout photos received
+macos.desktopimportpage.takeoutphotos.completed.received.plain = { $count ->
+    [one] 1 photo arrived in your journal.
+   *[other] { $display } photos arrived in your journal.
+}
+macos.desktopimportpage.takeoutphotos.completed.received.single = { $count ->
+    [one] 1 photo arrived in your journal ({ $date }).
+   *[other] { $display } photos arrived in your journal ({ $date }).
+}
+macos.desktopimportpage.takeoutphotos.completed.received.span = { $display } photos arrived in your journal ({ $earliest } to { $latest }).
+macos.desktopimportpage.takeoutphotos.completed.stayedout.allleftout = { $count ->
+    [one] the 1 chosen photo was previously left out in your journal and stayed out.
+   *[other] all { $display } chosen photos were previously left out in your journal and stayed out.
+}
+macos.desktopimportpage.takeoutphotos.completed.stayedout.allsuppressed = { $count ->
+    [one] the 1 chosen photo was previously removed from your journal and stayed out.
+   *[other] all { $display } chosen photos were previously removed from your journal and stayed out.
+}
+macos.desktopimportpage.takeoutphotos.completed.stayedout.heading = no new photos added
+macos.desktopimportpage.takeoutphotos.destination = destination
+macos.desktopimportpage.takeoutphotos.details.leftoutreceipt = { $count ->
+    [one] 1 previously left out in your journal (stayed out)
+   *[other] { $display } previously left out in your journal (stayed out)
+}
+macos.desktopimportpage.takeoutphotos.details.linked = { $count ->
+    [one] 1 matched already in your journal (linked)
+   *[other] { $display } matched already in your journal (linked)
+}
+macos.desktopimportpage.takeoutphotos.details.localdups = { $count ->
+    [one] 1 duplicate copy collapsed in export
+   *[other] { $display } duplicate copies collapsed in export
+}
+macos.desktopimportpage.takeoutphotos.details.otherleftout = { $count ->
+    [one] 1 other item left out
+   *[other] { $display } other items left out
+}
+macos.desktopimportpage.takeoutphotos.details.summary = import details
+macos.desktopimportpage.takeoutphotos.details.suppressed = { $count ->
+    [one] 1 previously removed from your journal (stayed out)
+   *[other] { $display } previously removed from your journal (stayed out)
+}
+macos.desktopimportpage.takeoutphotos.details.unreadable = { $count ->
+    [one] 1 unreadable item skipped
+   *[other] { $display } unreadable items skipped
+}
+macos.desktopimportpage.takeoutphotos.details.unsupported = { $count ->
+    [one] 1 photo in an unsupported format skipped
+   *[other] { $display } photos in unsupported formats skipped
+}
+macos.desktopimportpage.takeoutphotos.empty.noeligible.body = the solstone app didn't find any eligible JPEG or PNG photos to check in this export. your export stays untouched.
+macos.desktopimportpage.takeoutphotos.empty.noeligible.heading = no eligible photos to check
+macos.desktopimportpage.takeoutphotos.empty.nomemorable.body = { $count ->
+    [one] no memorable photos came out of the 1 photo checked. your export stays untouched.
+   *[other] no memorable photos came out of the { $display } photos checked. your export stays untouched.
+}
+macos.desktopimportpage.takeoutphotos.empty.nomemorable.heading = no memorable photos to bring in
+macos.desktopimportpage.takeoutphotos.empty.nophotos.body = the solstone app didn't find any photo files to check in this export. your export stays untouched.
+macos.desktopimportpage.takeoutphotos.empty.nophotos.heading = no photos found to check
+macos.desktopimportpage.takeoutphotos.failed.archive.body = one or more archive parts look damaged or incomplete. re-download the affected part or request a fresh export from Google Takeout, then try again. nothing was copied.
+macos.desktopimportpage.takeoutphotos.failed.archive.bodypartial = one or more archive parts look damaged or incomplete. re-download the affected part or request a fresh export from Google Takeout, then rescan to bring in any remaining photos. your export stays where it is.
+macos.desktopimportpage.takeoutphotos.failed.archive.heading = couldn't read this archive
+macos.desktopimportpage.takeoutphotos.failed.encrypted.body = the solstone app can't scan a password-protected archive. unpack it first and choose the folder instead. nothing was copied.
+macos.desktopimportpage.takeoutphotos.failed.encrypted.heading = couldn't read encrypted archive
+macos.desktopimportpage.takeoutphotos.failed.folder.body = the solstone app couldn't finish reading this folder. check that it contains readable local files with no shortcuts, aliases, or cloud-only placeholders, then try again. nothing was copied.
+macos.desktopimportpage.takeoutphotos.failed.folder.bodypartial = the solstone app couldn't finish reading this folder. check that it contains readable local files with no shortcuts, aliases, or cloud-only placeholders, then rescan to bring in any remaining photos. your export stays where it is.
+macos.desktopimportpage.takeoutphotos.failed.folder.heading = couldn't read this export folder
+macos.desktopimportpage.takeoutphotos.failed.generic.body = something went wrong before the import finished. your export stays where it is and isn't copied.
+macos.desktopimportpage.takeoutphotos.failed.generic.bodymsg = { $errorMessage } your export stays where it is and isn't copied.
+macos.desktopimportpage.takeoutphotos.failed.generic.bodypartial = something went wrong before the import finished. your export stays where it is.
+macos.desktopimportpage.takeoutphotos.failed.generic.bodypartialmsg = { $errorMessage } your export stays where it is.
+macos.desktopimportpage.takeoutphotos.failed.generic.heading = couldn't finish Google Takeout photos import
+macos.desktopimportpage.takeoutphotos.failed.limit.body = this export has more files or data than a single in-place import can hold. request a narrower complete export from Google Takeout rather than leaving out numbered parts. nothing was copied.
+macos.desktopimportpage.takeoutphotos.failed.limit.bodypartial = this export passed the limit for a single in-place import. request a narrower complete export from Google Takeout rather than leaving out numbered parts. your export stays where it is.
+macos.desktopimportpage.takeoutphotos.failed.limit.heading = export is too large to import at once
+macos.desktopimportpage.takeoutphotos.failed.limittgz.body = this TGZ export passed the limit for a TGZ import. unpack it first and choose the folder, or request a ZIP or narrower complete export from Google Takeout. nothing was copied.
+macos.desktopimportpage.takeoutphotos.failed.limittgz.bodypartial = this TGZ export passed the limit for a TGZ import. unpack it first and choose the folder, or request a ZIP or narrower complete export from Google Takeout to bring in any remaining photos. your export stays where it is.
+macos.desktopimportpage.takeoutphotos.failed.limittgz.heading = export is too large for a TGZ import
+macos.desktopimportpage.takeoutphotos.failed.space.body = free up space where your journal lives, then start again. your export stays where it is.
+macos.desktopimportpage.takeoutphotos.failed.space.bodypartial = free up space where your journal lives, then rescan your unchanged export to bring in the rest. your export stays where it is.
+macos.desktopimportpage.takeoutphotos.failed.space.heading = not enough space for your journal
+macos.desktopimportpage.takeoutphotos.heading = Google Takeout photos
+macos.desktopimportpage.takeoutphotos.how.b1 = the solstone app locally reads photo dates, locations, favorites, and whether an item is a screenshot, shared, or in trash from your ZIP or TGZ parts or an unpacked export folder.
+macos.desktopimportpage.takeoutphotos.how.b2 = your journal chooses which memorable photos belong to your days from those details alone; file paths, file names, album names, and people lists stay on this mac.
+macos.desktopimportpage.takeoutphotos.how.b3 = no photo images go into your journal until you confirm, and then only small copies of the chosen photos come in.
+macos.desktopimportpage.takeoutphotos.how.b4 = shared photos stay out unless you marked them as favorites.
+macos.desktopimportpage.takeoutphotos.how.b5 = this version reads JPEG and PNG photos; videos are skipped, and other photo formats such as HEIC are skipped and counted.
+macos.desktopimportpage.takeoutphotos.how.b6 = TGZ archives need a second local read pass for the chosen photos after you confirm.
+macos.desktopimportpage.takeoutphotos.how.b7 = cloud-only placeholders aren't downloaded, and this never signs in to Google or keeps checking your export on its own.
+macos.desktopimportpage.takeoutphotos.how.trigger = how scanning works
+macos.desktopimportpage.takeoutphotos.interrupted.changedheading = paused · export changed
+macos.desktopimportpage.takeoutphotos.interrupted.changedscanbody = because the export changed during the scan, start a fresh scan. nothing went into your journal.
+macos.desktopimportpage.takeoutphotos.interrupted.changedtransferbody = because the export changed since scanning, start a fresh scan to bring in any remaining photos.
+macos.desktopimportpage.takeoutphotos.interrupted.errorbodyinplace = something interrupted this import before it finished. rescan your unchanged export and confirm again to bring in any remaining photos.
+macos.desktopimportpage.takeoutphotos.interrupted.errorbodyinplacemsg = { $errorMessage } rescan your unchanged export and confirm again to bring in any remaining photos.
+macos.desktopimportpage.takeoutphotos.interrupted.errorbodyrechoose = something interrupted this import before it finished. choose your unchanged export again to rescan and confirm bringing in any remaining photos.
+macos.desktopimportpage.takeoutphotos.interrupted.errorbodyrechoosemsg = { $errorMessage } choose your unchanged export again to rescan and confirm bringing in any remaining photos.
+macos.desktopimportpage.takeoutphotos.interrupted.missingbody = reconnect the drive or locate the unchanged export to rescan and finish bringing in the rest.
+macos.desktopimportpage.takeoutphotos.interrupted.missingheading = couldn't resume · export not found
+macos.desktopimportpage.takeoutphotos.interrupted.offlineautobody = resumes automatically if your journal reconnects before this run expires; otherwise you can rescan your unchanged export to finish.
+macos.desktopimportpage.takeoutphotos.interrupted.offlineautoheading = paused · waiting for your journal
+macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualheading = paused · journal unreachable
+macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualinplacebody = your journal wasn't reachable. once it reconnects, rescan your unchanged export and confirm again to bring in any remaining photos.
+macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualrechoosebody = your journal wasn't reachable. once it reconnects, choose your unchanged export again to rescan and confirm bringing in any remaining photos.
+macos.desktopimportpage.takeoutphotos.interrupted.restartbodyinplace = { $count ->
+    [one] 1 photo is left to bring in. rescan your unchanged export and confirm again to bring it in.
+   *[other] { $display } photos are left to bring in. rescan your unchanged export and confirm again to bring in the rest.
+}
+macos.desktopimportpage.takeoutphotos.interrupted.restartbodyrechoose = { $count ->
+    [one] 1 photo is left to bring in. choose your unchanged export again to rescan and confirm bringing it in.
+   *[other] { $display } photos are left to bring in. choose your unchanged export again to rescan and confirm bringing in the rest.
+}
+macos.desktopimportpage.takeoutphotos.interrupted.restartbodyunknown = your previous import didn't finish. choose your unchanged export again to rescan and confirm bringing in any remaining photos.
+macos.desktopimportpage.takeoutphotos.interrupted.restartheadingcounts = { $count ->
+    [one] import paused at { $doneDisplay } of 1 chosen photo
+   *[other] import paused at { $doneDisplay } of { $totalDisplay } chosen photos
+}
+macos.desktopimportpage.takeoutphotos.interrupted.restartheadingplain = import paused
+macos.desktopimportpage.takeoutphotos.interrupted.scanbody = nothing went into your journal. your export stays where it is.
+macos.desktopimportpage.takeoutphotos.interrupted.scanheading = scan didn't finish
+macos.desktopimportpage.takeoutphotos.issue.cloud.body = the solstone app won't open cloud-only placeholders so it doesn't trigger downloads. download the full export locally first, then choose it again.
+macos.desktopimportpage.takeoutphotos.issue.cloud.heading = { $count ->
+    [one] 1 file isn't downloaded to this mac
+   *[other] { $display } files aren't downloaded to this mac
+}
+macos.desktopimportpage.takeoutphotos.issue.gap.bodyplural = Google Takeout can put a photo in one part and its date file in another. add parts { $missing } before scanning so photos match their date files across parts.
+macos.desktopimportpage.takeoutphotos.issue.gap.bodysingular = Google Takeout can put a photo in one part and its date file in another. add part { $missing } before scanning so photos match their date files across parts.
+macos.desktopimportpage.takeoutphotos.issue.gap.headingplural = parts { $missing } are missing
+macos.desktopimportpage.takeoutphotos.issue.gap.headingsingular = part { $missing } is missing
+macos.desktopimportpage.takeoutphotos.issue.location.body = choose files or a folder on a local drive, not a shortcut, alias, or network folder. nothing was copied.
+macos.desktopimportpage.takeoutphotos.issue.location.heading = unsupported export location
+macos.desktopimportpage.takeoutphotos.issue.mixed.body = choose distinct, numbered ZIP or TGZ parts from a single Google Takeout export.
+macos.desktopimportpage.takeoutphotos.issue.mixed.heading = these parts can't be scanned together
+macos.desktopimportpage.takeoutphotos.issue.notphotos.body = the solstone app didn't find a Google Photos export in what you chose. your files stay untouched.
+macos.desktopimportpage.takeoutphotos.issue.notphotos.bodysuggested = this looks like { $kind } rather than Google Photos. choose it with "choose files…" instead.
+macos.desktopimportpage.takeoutphotos.issue.notphotos.heading = no Google Photos found here
+macos.desktopimportpage.takeoutphotos.issue.unreadable.body = the solstone app couldn't open this local export. check that the files are readable on a local drive and try again. nothing was copied.
+macos.desktopimportpage.takeoutphotos.issue.unreadable.heading = couldn't read what you chose
+macos.desktopimportpage.takeoutphotos.picker.helper = select all ZIP or TGZ parts from one export, or choose an unpacked Google Takeout folder.
+macos.desktopimportpage.takeoutphotos.preparing.archives = { $count ->
+    [one] 1 archive part selected ({ $size })
+   *[other] { $display } archive parts selected ({ $size })
+}
+macos.desktopimportpage.takeoutphotos.preparing.folder = unpacked export folder: { $folder }
+macos.desktopimportpage.takeoutphotos.preparing.tgznote = TGZ parts are read straight through, so scanning and bringing in chosen photos each read the archive once locally.
+macos.desktopimportpage.takeoutphotos.preparing.unknowntotal = { $count ->
+    [one] part { $parts } is selected. Google Takeout doesn't say how many parts are in an export, so add any remaining parts before scanning.
+   *[other] parts { $parts } are selected. Google Takeout doesn't say how many parts are in an export, so add any remaining parts before scanning.
+}
+macos.desktopimportpage.takeoutphotos.prescan.disclosure = your export stays right where it is and remains your main copy. the solstone app never copies the whole archive, and only memorable photos come in as small copies. a large export can take a while to read locally.
+macos.desktopimportpage.takeoutphotos.recap.leftout = { $count ->
+    [one] 1 chosen photo was previously left out in your journal and stayed out.
+   *[other] { $display } chosen photos were previously left out in your journal and stayed out.
+}
+macos.desktopimportpage.takeoutphotos.recap.matched = { $count ->
+    [one] 1 chosen photo matched a photo already in your journal and stays linked.
+   *[other] { $display } chosen photos matched photos already in your journal and stay linked.
+}
+macos.desktopimportpage.takeoutphotos.recap.none = no new photos arrived yet.
+macos.desktopimportpage.takeoutphotos.recap.received = { $count ->
+    [one] 1 photo already arrived in your journal and stays there.
+   *[other] { $display } photos already arrived in your journal and stay there.
+}
+macos.desktopimportpage.takeoutphotos.recap.suppressed = { $count ->
+    [one] 1 chosen photo was previously removed from your journal and stayed out.
+   *[other] { $display } chosen photos were previously removed from your journal and stayed out.
+}
+macos.desktopimportpage.takeoutphotos.review.body = your scan finished. review the chosen photos, date range, and details in your journal before anything comes in. your export stays where it is.
+macos.desktopimportpage.takeoutphotos.review.bodyresuming = your unchanged export finished rescanning. confirm in your journal to bring in any remaining photos. your export stays where it is.
+macos.desktopimportpage.takeoutphotos.review.heading = ready to review in your journal
+macos.desktopimportpage.takeoutphotos.review.headingresuming = ready to confirm in your journal
+macos.desktopimportpage.takeoutphotos.scan.localdetail = reading photo details and matching dates locally. no photos brought in yet.
+macos.desktopimportpage.takeoutphotos.scan.localheading = scanning your export in place…
+macos.desktopimportpage.takeoutphotos.scan.partcounter = part { $done } of { $total }
+macos.desktopimportpage.takeoutphotos.scan.photoschecked = { $count ->
+    [one] 1 photo checked
+   *[other] { $display } photos checked
+}
+macos.desktopimportpage.takeoutphotos.scan.photosfound = { $count ->
+    [one] 1 photo found
+   *[other] { $display } photos found
+}
+macos.desktopimportpage.takeoutphotos.scan.selectingdetail = your journal is choosing which photos belong to your days from those details. no photos brought in yet.
+macos.desktopimportpage.takeoutphotos.scan.selectingheading = choosing memorable photos with your journal…
+macos.desktopimportpage.takeoutphotos.scan.unreadableskipped = { $count ->
+    [one] 1 unreadable item skipped
+   *[other] { $display } unreadable items skipped
+}
+macos.desktopimportpage.takeoutphotos.scan.unsupportedskipped = { $count ->
+    [one] 1 photo in an unsupported format skipped
+   *[other] { $display } photos in unsupported formats skipped
+}
+macos.desktopimportpage.takeoutphotos.tile.attention = Google Takeout photos · open import to see why
+macos.desktopimportpage.takeoutphotos.tile.paused = Google Takeout photos
+macos.desktopimportpage.takeoutphotos.tile.review = review Google Takeout photos
+macos.desktopimportpage.takeoutphotos.tile.scanning = Google Takeout photos
+macos.desktopimportpage.takeoutphotos.tile.scanningword = scanning
+macos.desktopimportpage.takeoutphotos.tile.sending = { $count ->
+    [one] { $doneDisplay } of 1 Google Takeout photo
+   *[other] { $doneDisplay } of { $totalDisplay } Google Takeout photos
+}
+macos.desktopimportpage.takeoutphotos.transfer.arrived = { $count ->
+    [one] 1 photo arrived in your journal.
+   *[other] { $display } photos arrived in your journal.
+}
+macos.desktopimportpage.takeoutphotos.transfer.availability = photos your journal keeps appear on their days once your journal describes them.
+macos.desktopimportpage.takeoutphotos.transfer.heading = bringing in chosen photos…
+macos.desktopimportpage.takeoutphotos.transfer.linked = { $count ->
+    [one] 1 photo matched a photo already in your journal and was linked without adding another copy.
+   *[other] { $display } photos matched photos already in your journal and were linked without adding another copy.
+}
+macos.desktopimportpage.takeoutphotos.transfer.progressarrived = { $count ->
+    [one] { $doneDisplay } of 1 photo arrived in your journal
+   *[other] { $doneDisplay } of { $totalDisplay } photos arrived in your journal
+}
+macos.desktopimportpage.takeoutphotos.transfer.progressfinished = { $count ->
+    [one] { $doneDisplay } of 1 chosen photo finished
+   *[other] { $doneDisplay } of { $totalDisplay } chosen photos finished
+}
+macos.desktopimportpage.takeoutphotos.transfer.tgznote = reading chosen photos from your TGZ archive locally.
+macos.desktopimportpage.takeoutphotos.transfer.unreadableskipped = { $count ->
+    [one] 1 unreadable item was skipped during the scan.
+   *[other] { $display } unreadable items were skipped during the scan.
+}
+macos.desktopimportpage.takeoutphotos.transfer.unsupportedskipped = { $count ->
+    [one] 1 photo in an unsupported format was skipped during the scan.
+   *[other] { $display } photos in unsupported formats were skipped during the scan.
+}
+macos.desktopimportpage.takeoutphotos.unsupported.body = your journal needs an update to choose photos from an in-place Google Takeout scan. your export stays where it is and isn't copied.
+macos.desktopimportpage.takeoutphotos.unsupported.heading = update your journal to import Google Takeout photos
+macos.desktopimportpage.takeoutphotos.discovery.kindphotos = possible Google Photos export
+macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedzip = possible Google Photos export · mixed ZIP
+macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedexport = possible Google Photos export · mixed export
+macos.desktopimportpage.takeoutphotos.discovery.reasonphotos = ZIP list matches Google Photos.
+macos.desktopimportpage.takeoutphotos.discovery.reasonphotosgroup = { $count ->
+    [one] ZIP list matches Google Photos in 1 part.
+   *[other] ZIP lists match Google Photos across { $display } parts.
+}
+macos.desktopimportpage.takeoutphotos.discovery.guarantee = scans in place. the whole archive isn't copied, only memorable photos come in, and your export stays the main copy.
+macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = other Google Takeout products in this export aren't imported here. to bring in another supported Google Takeout product, request a separate export without Google Photos.
+macos.desktopimportpage.takeoutphotos.discovery.action.scanphotos = scan photos…
+macos.desktopimportpage.takeoutphotos.discovery.a11y.scanphotos = review and scan photos from { $name }

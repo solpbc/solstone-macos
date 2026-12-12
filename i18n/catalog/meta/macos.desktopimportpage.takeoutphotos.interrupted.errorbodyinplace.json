@@ -1,0 +1,16 @@
+{
+  "description": "Interrupted error body when export can be rescanned in place.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 268,
+  "source_revision": "62b2f7581bd76575b773fec17c4edb49ec47990430f40c4286aaa960751d668b",
+  "risk": "routine",
+  "auto_merge": true
+}

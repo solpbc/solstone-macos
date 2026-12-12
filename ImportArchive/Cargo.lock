@@ -456,7 +456,12 @@ dependencies = [
  "serde_json",
  "solstone-core-structured-exports",
  "solstone-import-archive",
+ "solstone-import-transfer",
 ]
+
+[[package]]
+name = "solstone-import-transfer"
+version = "0.1.0"
 
 [[package]]
 name = "syn"

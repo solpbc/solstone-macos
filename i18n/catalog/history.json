@@ -11715,6 +11715,3366 @@
       }
     },
     {
+      "id": "macos.desktopimportpage.takeoutphotos.action.addmissingparts",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e6164646d697373696e677061727473",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.addmoreparts",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e6164646d6f72657061727473",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.cancel",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63616e63656c",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.cancelimport",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63616e63656c696d706f7274",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.cancelscan",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63616e63656c7363616e",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.chooseanotherexport",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f7365616e6f746865726578706f7274",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.chooseanotherfolder",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f7365616e6f74686572666f6c646572",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.chooseexport",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f73656578706f7274",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.chooseexporttoresume",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f73656578706f7274746f726573756d65",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.choosefolder",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f7365666f6c646572",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.close",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e636c6f7365",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.dismiss",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e6469736d697373",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.done",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e646f6e65",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.locateexport",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e6c6f636174656578706f7274",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.openreview",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e6f70656e726576696577",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.openupdates",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e6f70656e75706461746573",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.remove",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e72656d6f7665",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.removea11y",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e72656d6f766561313179",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.rescantoresume",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e72657363616e746f726573756d65",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.scanagain",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e7363616e616761696e",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.scanexport",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e7363616e6578706f7274",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.startfreshscan",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e737461727466726573687363616e",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.stophere",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e73746f7068657265",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.tryagain",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e747279616761696e",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.action.viewinjournal",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e76696577696e6a6f75726e616c",
+      "namespace": "macos.desktopimportpage.takeoutphotos.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.availability.featuredisabled",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e617661696c6162696c6974792e6665617475726564697361626c6564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.availability",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.availability.markunconfirmed",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e617661696c6162696c6974792e6d61726b756e636f6e6669726d6564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.availability",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.availability.offline",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e617661696c6162696c6974792e6f66666c696e65",
+      "namespace": "macos.desktopimportpage.takeoutphotos.availability",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.availability.serviceunavailable",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e617661696c6162696c6974792e73657276696365756e617661696c61626c65",
+      "namespace": "macos.desktopimportpage.takeoutphotos.availability",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.availability.unpaired",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e617661696c6162696c6974792e756e706169726564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.availability",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.cancelconfirm.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c636f6e6669726d2e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.cancelconfirm",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.cancelconfirm.keepgoing",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c636f6e6669726d2e6b656570676f696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.cancelconfirm",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.cancelconfirm.matched",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c636f6e6669726d2e6d617463686564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.cancelconfirm",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.cancelconfirm.received",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c636f6e6669726d2e7265636569766564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.cancelconfirm",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.cancelconfirm.remaining",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c636f6e6669726d2e72656d61696e696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.cancelconfirm",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.cancelconfirm.stop",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c636f6e6669726d2e73746f70",
+      "namespace": "macos.desktopimportpage.takeoutphotos.cancelconfirm",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.cancelconfirm.untouched",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c636f6e6669726d2e756e746f7563686564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.cancelconfirm",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.cancelled.bodynone",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c6c65642e626f64796e6f6e65",
+      "namespace": "macos.desktopimportpage.takeoutphotos.cancelled",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.cancelled.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c6c65642e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.cancelled",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.cancelled.nomore",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c6c65642e6e6f6d6f7265",
+      "namespace": "macos.desktopimportpage.takeoutphotos.cancelled",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.cancelled.received",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c6c65642e7265636569766564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.cancelled",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.cancelled.stoppedheading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c6c65642e73746f7070656468656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.cancelled",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.completed.availability",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e617661696c6162696c697479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.completed",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.completed.localdups",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6c6f63616c64757073",
+      "namespace": "macos.desktopimportpage.takeoutphotos.completed",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.completed.maincopyplain",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6d61696e636f7079706c61696e",
+      "namespace": "macos.desktopimportpage.takeoutphotos.completed",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.completed.maincopyreceived",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6d61696e636f70797265636569766564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.completed",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.completed.matched.allbody",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6d6174636865642e616c6c626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.completed.matched",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.completed.matched.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6d6174636865642e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.completed.matched",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.completed.matched.partialbody",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6d6174636865642e7061727469616c626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.completed.matched",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.completed.otherleftout",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6f746865726c6566746f7574",
+      "namespace": "macos.desktopimportpage.takeoutphotos.completed",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.completed.othermatched",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6f746865726d617463686564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.completed",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.completed.othersuppressed",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6f7468657273757070726573736564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.completed",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.completed.received.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e72656365697665642e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.completed.received",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.completed.received.plain",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e72656365697665642e706c61696e",
+      "namespace": "macos.desktopimportpage.takeoutphotos.completed.received",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.completed.received.single",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e72656365697665642e73696e676c65",
+      "namespace": "macos.desktopimportpage.takeoutphotos.completed.received",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "date",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.completed.received.span",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e72656365697665642e7370616e",
+      "namespace": "macos.desktopimportpage.takeoutphotos.completed.received",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "earliest",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "latest",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.completed.stayedout.allleftout",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e7374617965646f75742e616c6c6c6566746f7574",
+      "namespace": "macos.desktopimportpage.takeoutphotos.completed.stayedout",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.completed.stayedout.allsuppressed",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e7374617965646f75742e616c6c73757070726573736564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.completed.stayedout",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.completed.stayedout.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e7374617965646f75742e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.completed.stayedout",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.destination",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657374696e6174696f6e",
+      "namespace": "macos.desktopimportpage.takeoutphotos",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.details.leftoutreceipt",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e6c6566746f757472656365697074",
+      "namespace": "macos.desktopimportpage.takeoutphotos.details",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.details.linked",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e6c696e6b6564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.details",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.details.localdups",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e6c6f63616c64757073",
+      "namespace": "macos.desktopimportpage.takeoutphotos.details",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.details.otherleftout",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e6f746865726c6566746f7574",
+      "namespace": "macos.desktopimportpage.takeoutphotos.details",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.details.summary",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e73756d6d617279",
+      "namespace": "macos.desktopimportpage.takeoutphotos.details",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.details.suppressed",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e73757070726573736564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.details",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.details.unreadable",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e756e7265616461626c65",
+      "namespace": "macos.desktopimportpage.takeoutphotos.details",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.details.unsupported",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e756e737570706f72746564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.details",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.discovery.a11y.scanphotos",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e613131792e7363616e70686f746f73",
+      "namespace": "macos.desktopimportpage.takeoutphotos.discovery.a11y",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.discovery.action.scanphotos",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e616374696f6e2e7363616e70686f746f73",
+      "namespace": "macos.desktopimportpage.takeoutphotos.discovery.action",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.discovery.guarantee",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e67756172616e746565",
+      "namespace": "macos.desktopimportpage.takeoutphotos.discovery",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.discovery.kindphotos",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e6b696e6470686f746f73",
+      "namespace": "macos.desktopimportpage.takeoutphotos.discovery",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedexport",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e6b696e6470686f746f736d697865646578706f7274",
+      "namespace": "macos.desktopimportpage.takeoutphotos.discovery",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedzip",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e6b696e6470686f746f736d697865647a6970",
+      "namespace": "macos.desktopimportpage.takeoutphotos.discovery",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e6d69786564636176656174",
+      "namespace": "macos.desktopimportpage.takeoutphotos.discovery",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.discovery.reasonphotos",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e726561736f6e70686f746f73",
+      "namespace": "macos.desktopimportpage.takeoutphotos.discovery",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.discovery.reasonphotosgroup",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e726561736f6e70686f746f7367726f7570",
+      "namespace": "macos.desktopimportpage.takeoutphotos.discovery",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.empty.noeligible.body",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f656c696769626c652e626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.empty.noeligible",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.empty.noeligible.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f656c696769626c652e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.empty.noeligible",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.empty.nomemorable.body",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f6d656d6f7261626c652e626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.empty.nomemorable",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.empty.nomemorable.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f6d656d6f7261626c652e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.empty.nomemorable",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.empty.nophotos.body",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f70686f746f732e626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.empty.nophotos",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.empty.nophotos.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f70686f746f732e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.empty.nophotos",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.archive.body",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e617263686976652e626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.archive",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.archive.bodypartial",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e617263686976652e626f64797061727469616c",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.archive",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.archive.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e617263686976652e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.archive",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.encrypted.body",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e656e637279707465642e626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.encrypted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.encrypted.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e656e637279707465642e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.encrypted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.folder.body",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e666f6c6465722e626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.folder",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.folder.bodypartial",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e666f6c6465722e626f64797061727469616c",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.folder",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.folder.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e666f6c6465722e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.folder",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.generic.body",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e67656e657269632e626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.generic",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.generic.bodymsg",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e67656e657269632e626f64796d7367",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.generic",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "errorMessage",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.generic.bodypartial",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e67656e657269632e626f64797061727469616c",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.generic",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.generic.bodypartialmsg",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e67656e657269632e626f64797061727469616c6d7367",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.generic",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "errorMessage",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.generic.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e67656e657269632e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.generic",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.limit.body",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e6c696d69742e626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.limit",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.limit.bodypartial",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e6c696d69742e626f64797061727469616c",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.limit",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.limit.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e6c696d69742e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.limit",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.limittgz.body",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e6c696d697474677a2e626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.limittgz",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.limittgz.bodypartial",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e6c696d697474677a2e626f64797061727469616c",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.limittgz",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.limittgz.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e6c696d697474677a2e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.limittgz",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.space.body",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e73706163652e626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.space",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.space.bodypartial",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e73706163652e626f64797061727469616c",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.space",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.failed.space.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e73706163652e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.failed.space",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.how.b1",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e686f772e6231",
+      "namespace": "macos.desktopimportpage.takeoutphotos.how",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.how.b2",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e686f772e6232",
+      "namespace": "macos.desktopimportpage.takeoutphotos.how",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.how.b3",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e686f772e6233",
+      "namespace": "macos.desktopimportpage.takeoutphotos.how",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.how.b4",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e686f772e6234",
+      "namespace": "macos.desktopimportpage.takeoutphotos.how",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.how.b5",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e686f772e6235",
+      "namespace": "macos.desktopimportpage.takeoutphotos.how",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.how.b6",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e686f772e6236",
+      "namespace": "macos.desktopimportpage.takeoutphotos.how",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.how.b7",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e686f772e6237",
+      "namespace": "macos.desktopimportpage.takeoutphotos.how",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.how.trigger",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e686f772e74726967676572",
+      "namespace": "macos.desktopimportpage.takeoutphotos.how",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.changedheading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6368616e67656468656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.changedscanbody",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6368616e6765647363616e626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.changedtransferbody",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6368616e6765647472616e73666572626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.errorbodyinplace",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6572726f72626f6479696e706c616365",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.errorbodyinplacemsg",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6572726f72626f6479696e706c6163656d7367",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "errorMessage",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.errorbodyrechoose",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6572726f72626f6479726563686f6f7365",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.errorbodyrechoosemsg",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6572726f72626f6479726563686f6f73656d7367",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "errorMessage",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.missingbody",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6d697373696e67626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.missingheading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6d697373696e6768656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.offlineautobody",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6f66666c696e656175746f626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.offlineautoheading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6f66666c696e656175746f68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualheading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6f66666c696e656d616e75616c68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualinplacebody",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6f66666c696e656d616e75616c696e706c616365626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualrechoosebody",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6f66666c696e656d616e75616c726563686f6f7365626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.restartbodyinplace",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e72657374617274626f6479696e706c616365",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.restartbodyrechoose",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e72657374617274626f6479726563686f6f7365",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.restartbodyunknown",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e72657374617274626f6479756e6b6e6f776e",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.restartheadingcounts",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e7265737461727468656164696e67636f756e7473",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "doneDisplay",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "totalDisplay",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.restartheadingplain",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e7265737461727468656164696e67706c61696e",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.scanbody",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e7363616e626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.interrupted.scanheading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e7363616e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.interrupted",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.issue.cloud.body",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e636c6f75642e626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.issue.cloud",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.issue.cloud.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e636c6f75642e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.issue.cloud",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.issue.gap.bodyplural",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6761702e626f6479706c7572616c",
+      "namespace": "macos.desktopimportpage.takeoutphotos.issue.gap",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "missing",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.issue.gap.bodysingular",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6761702e626f647973696e67756c6172",
+      "namespace": "macos.desktopimportpage.takeoutphotos.issue.gap",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "missing",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.issue.gap.headingplural",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6761702e68656164696e67706c7572616c",
+      "namespace": "macos.desktopimportpage.takeoutphotos.issue.gap",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "missing",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.issue.gap.headingsingular",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6761702e68656164696e6773696e67756c6172",
+      "namespace": "macos.desktopimportpage.takeoutphotos.issue.gap",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "missing",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.issue.location.body",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6c6f636174696f6e2e626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.issue.location",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.issue.location.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6c6f636174696f6e2e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.issue.location",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.issue.mixed.body",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6d697865642e626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.issue.mixed",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.issue.mixed.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6d697865642e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.issue.mixed",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.issue.notphotos.body",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6e6f7470686f746f732e626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.issue.notphotos",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.issue.notphotos.bodysuggested",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6e6f7470686f746f732e626f6479737567676573746564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.issue.notphotos",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "kind",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.issue.notphotos.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6e6f7470686f746f732e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.issue.notphotos",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.issue.unreadable.body",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e756e7265616461626c652e626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.issue.unreadable",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.issue.unreadable.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e756e7265616461626c652e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.issue.unreadable",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.picker.helper",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7069636b65722e68656c706572",
+      "namespace": "macos.desktopimportpage.takeoutphotos.picker",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.preparing.archives",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e707265706172696e672e6172636869766573",
+      "namespace": "macos.desktopimportpage.takeoutphotos.preparing",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.preparing.folder",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e707265706172696e672e666f6c646572",
+      "namespace": "macos.desktopimportpage.takeoutphotos.preparing",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "folder",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.preparing.tgznote",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e707265706172696e672e74677a6e6f7465",
+      "namespace": "macos.desktopimportpage.takeoutphotos.preparing",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.preparing.unknowntotal",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e707265706172696e672e756e6b6e6f776e746f74616c",
+      "namespace": "macos.desktopimportpage.takeoutphotos.preparing",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "parts",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.prescan.disclosure",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7072657363616e2e646973636c6f73757265",
+      "namespace": "macos.desktopimportpage.takeoutphotos.prescan",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.recap.leftout",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e72656361702e6c6566746f7574",
+      "namespace": "macos.desktopimportpage.takeoutphotos.recap",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.recap.matched",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e72656361702e6d617463686564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.recap",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.recap.none",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e72656361702e6e6f6e65",
+      "namespace": "macos.desktopimportpage.takeoutphotos.recap",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.recap.received",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e72656361702e7265636569766564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.recap",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.recap.suppressed",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e72656361702e73757070726573736564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.recap",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.review.body",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7265766965772e626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.review",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.review.bodyresuming",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7265766965772e626f6479726573756d696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.review",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.review.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7265766965772e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.review",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.review.headingresuming",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7265766965772e68656164696e67726573756d696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.review",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.scan.localdetail",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e6c6f63616c64657461696c",
+      "namespace": "macos.desktopimportpage.takeoutphotos.scan",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.scan.localheading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e6c6f63616c68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.scan",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.scan.partcounter",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e70617274636f756e746572",
+      "namespace": "macos.desktopimportpage.takeoutphotos.scan",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "done",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "total",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.scan.photoschecked",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e70686f746f73636865636b6564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.scan",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.scan.photosfound",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e70686f746f73666f756e64",
+      "namespace": "macos.desktopimportpage.takeoutphotos.scan",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.scan.selectingdetail",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e73656c656374696e6764657461696c",
+      "namespace": "macos.desktopimportpage.takeoutphotos.scan",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.scan.selectingheading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e73656c656374696e6768656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.scan",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.scan.unreadableskipped",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e756e7265616461626c65736b6970706564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.scan",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.scan.unsupportedskipped",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e756e737570706f72746564736b6970706564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.scan",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.tile.attention",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e74696c652e617474656e74696f6e",
+      "namespace": "macos.desktopimportpage.takeoutphotos.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.tile.paused",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e74696c652e706175736564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.tile.review",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e74696c652e726576696577",
+      "namespace": "macos.desktopimportpage.takeoutphotos.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.tile.scanning",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e74696c652e7363616e6e696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.tile.scanningword",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e74696c652e7363616e6e696e67776f7264",
+      "namespace": "macos.desktopimportpage.takeoutphotos.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.tile.sending",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e74696c652e73656e64696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.tile",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "doneDisplay",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "totalDisplay",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.transfer.arrived",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e61727269766564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.transfer",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.transfer.availability",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e617661696c6162696c697479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.transfer",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.transfer.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.transfer",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.transfer.linked",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e6c696e6b6564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.transfer",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.transfer.progressarrived",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e70726f677265737361727269766564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.transfer",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "doneDisplay",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "totalDisplay",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.transfer.progressfinished",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e70726f677265737366696e6973686564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.transfer",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "doneDisplay",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "totalDisplay",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.transfer.tgznote",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e74677a6e6f7465",
+      "namespace": "macos.desktopimportpage.takeoutphotos.transfer",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.transfer.unreadableskipped",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e756e7265616461626c65736b6970706564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.transfer",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.transfer.unsupportedskipped",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e756e737570706f72746564736b6970706564",
+      "namespace": "macos.desktopimportpage.takeoutphotos.transfer",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "display",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.unsupported.body",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e756e737570706f727465642e626f6479",
+      "namespace": "macos.desktopimportpage.takeoutphotos.unsupported",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.takeoutphotos.unsupported.heading",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e756e737570706f727465642e68656164696e67",
+      "namespace": "macos.desktopimportpage.takeoutphotos.unsupported",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.desktopimportpage.thecopyisalreadygonesothisonlyclearsitfromher",
       "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e746865636f70796973616c7265616479676f6e65736f746869736f6e6c79636c65617273697466726f6d686572",
       "namespace": "macos.desktopimportpage",

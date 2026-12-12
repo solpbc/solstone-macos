@@ -1,0 +1,16 @@
+{
+  "description": "Empty-selection heading when no JPEG or PNG photos were eligible.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "c0060bbf933ae5a4ab92ba9051369ac7fd7c94e2f6a9e2815b124670fa141527",
+  "risk": "routine",
+  "auto_merge": true
+}

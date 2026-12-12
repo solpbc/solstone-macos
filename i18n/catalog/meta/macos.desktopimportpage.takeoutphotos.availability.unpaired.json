@@ -1,0 +1,16 @@
+{
+  "description": "Notice when no journal is paired.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 214,
+  "source_revision": "9994b7245afc7a2e914cbb33f7f9872389f80c63a82132b1fad41d075ebff1c8",
+  "risk": "routine",
+  "auto_merge": true
+}

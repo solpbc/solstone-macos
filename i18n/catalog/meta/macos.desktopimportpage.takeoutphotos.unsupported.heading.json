@@ -1,0 +1,16 @@
+{
+  "description": "Heading when connected journal predates Takeout photos v2 support.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "ccd818eeb8dc664307442451c162e4cc0685ecd72f849da6e7919ead5117289e",
+  "risk": "routine",
+  "auto_merge": true
+}

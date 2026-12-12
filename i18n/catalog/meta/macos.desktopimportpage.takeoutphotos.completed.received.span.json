@@ -1,0 +1,29 @@
+{
+  "description": "Completed received count spanning earliest to latest dates.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "display",
+      "type": "string"
+    },
+    {
+      "name": "earliest",
+      "type": "string"
+    },
+    {
+      "name": "latest",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 150,
+  "source_revision": "13440f800bb2b1cc9dcb0a91815b7e0ffea8eca69662f01b1232fb3b922267e1",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Over-limit TGZ failure body with prior receipts.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 438,
+  "source_revision": "70296bdfb05e90449897b49f7656ea8c905a8abc0410b310c85588267b2aa8e2",
+  "risk": "routine",
+  "auto_merge": true
+}

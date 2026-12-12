@@ -1,0 +1,16 @@
+{
+  "description": "Main-copy reassurance when zero new photos were added.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "017fd356754a5e48b257ea4c35541dda30cf6ce1e245869bbeb8fee573676390",
+  "risk": "routine",
+  "auto_merge": true
+}

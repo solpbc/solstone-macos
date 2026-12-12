@@ -1,0 +1,16 @@
+{
+  "description": "Blocking body when local input cannot be opened or read.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 270,
+  "source_revision": "6af2dd14c3f7cf0d54881a79230cbc4cbe7973682a8476d900071eb4bbd0e30d",
+  "risk": "routine",
+  "auto_merge": true
+}

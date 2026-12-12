@@ -1,0 +1,16 @@
+{
+  "description": "Button opening the desktop updates pane when the journal needs an update.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "112842499f1857e03fd4998f1ea572ad72caf993a2890f301ede393279007c1d",
+  "risk": "routine",
+  "auto_merge": true
+}

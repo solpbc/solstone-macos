@@ -1,0 +1,16 @@
+{
+  "description": "Heading for over-limit ZIP or unpacked folder export.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "56f7b1b73f6366ed00d80b67d9d9770e5dfa280e906d98521766a7880dc500f6",
+  "risk": "routine",
+  "auto_merge": true
+}

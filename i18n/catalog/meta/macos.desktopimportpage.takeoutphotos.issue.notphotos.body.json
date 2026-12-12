@@ -1,0 +1,16 @@
+{
+  "description": "Blocking body when chosen input does not contain a Google Photos export.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 194,
+  "source_revision": "31000d2a0018042bc8d5a00441cb33ce6db9c1b4cb020b17e45ab08627416291",
+  "risk": "routine",
+  "auto_merge": true
+}

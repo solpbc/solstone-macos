@@ -1,0 +1,16 @@
+{
+  "description": "Blocking heading for unsupported export location.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "498f34a1e79688411fa3a000a64ac90d6d4dfdf71a9feb52b634eff384ed31f8",
+  "risk": "routine",
+  "auto_merge": true
+}

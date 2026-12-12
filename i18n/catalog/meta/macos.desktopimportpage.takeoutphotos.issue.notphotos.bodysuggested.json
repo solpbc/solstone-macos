@@ -1,0 +1,21 @@
+{
+  "description": "Blocking body when chosen input looks like another supported Takeout product.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "kind",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 184,
+  "source_revision": "ec01d0e1d7c421702fd2999f552fd1f0ad7c04c17974a3fdfae2a716552023d6",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,21 @@
+{
+  "description": "Blocking body when multiple numbered archive parts are missing.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "missing",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 316,
+  "source_revision": "391e166677645f5ab7f75b02dc1a545fc5610a5c8b0e4a1ae637ce3485cf5fed",
+  "risk": "routine",
+  "auto_merge": true
+}

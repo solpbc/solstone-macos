@@ -1,0 +1,16 @@
+{
+  "description": "Heading for unreadable export folder failure.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "0c7aaf2d15d053912c7a7b9ae6a933fbb2c7a256f98636f30690bb30e8094530",
+  "risk": "routine",
+  "auto_merge": true
+}

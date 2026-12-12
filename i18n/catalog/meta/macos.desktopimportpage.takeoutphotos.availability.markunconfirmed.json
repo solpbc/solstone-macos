@@ -1,0 +1,16 @@
+{
+  "description": "Notice when journal pairing mark is not yet confirmed.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 222,
+  "source_revision": "2ffb35f7f7de8bfa9bd99d4a064dec1844f52553026b85df279eb1ac745ec415",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Heading when transfer stopped mid-way with prior receipts.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "0e27c42c3cbb14749ed0e850f6821bb556251c7538b7410f805712170be201ec",
+  "risk": "routine",
+  "auto_merge": true
+}

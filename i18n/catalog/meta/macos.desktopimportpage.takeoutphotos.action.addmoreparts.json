@@ -1,0 +1,16 @@
+{
+  "description": "Button to add more Google Takeout archive parts while preparing.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "e820ed0dcee00365008cebb36b1661f581386b341c5fd2557e6f4e4030d53553",
+  "risk": "routine",
+  "auto_merge": true
+}

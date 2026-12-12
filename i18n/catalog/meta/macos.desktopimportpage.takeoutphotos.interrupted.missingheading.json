@@ -1,0 +1,16 @@
+{
+  "description": "Heading when export cannot be found to resume.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "4ae3e973c4f042c82ee3acbd10839d911a760bdc830385343ad7ee8245e3ae67",
+  "risk": "routine",
+  "auto_merge": true
+}

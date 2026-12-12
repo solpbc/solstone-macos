@@ -1,0 +1,16 @@
+{
+  "description": "Transfer availability note.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 160,
+  "source_revision": "7b3c86d5d1ab6e9cf71c360f2487607472ec27898cfdce984808157d53f1e5e7",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Button opening the Takeout photos import record in the journal.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "6000a51c6379498061d5b7892cb459b730eddd2d42bc6ed0073172f75d962dbf",
+  "risk": "routine",
+  "auto_merge": true
+}

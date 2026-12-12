@@ -1,0 +1,16 @@
+{
+  "description": "Heading when paused offline and requiring manual resume.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "588182376da132bc6721e9d385c1ffd1f6d9d86081f270ee597b40433700ed6f",
+  "risk": "routine",
+  "auto_merge": true
+}

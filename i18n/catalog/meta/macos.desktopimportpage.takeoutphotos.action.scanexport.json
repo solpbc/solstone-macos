@@ -1,0 +1,16 @@
+{
+  "description": "Primary button starting local in-place scan after preparation.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "dd9b883f0f662463efd9a2e8546eb78ddc97115c6ac2494da107b0e9337cefe9",
+  "risk": "routine",
+  "auto_merge": true
+}

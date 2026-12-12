@@ -1,0 +1,16 @@
+{
+  "description": "Heading when local scan or selection was interrupted.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "b1de76e33f379c4b062497b5ffbff72cb357a6396978ba50c53f02740d7de110",
+  "risk": "routine",
+  "auto_merge": true
+}

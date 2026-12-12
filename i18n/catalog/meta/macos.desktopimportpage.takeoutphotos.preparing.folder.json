@@ -1,0 +1,21 @@
+{
+  "description": "Summary naming the selected unpacked export folder.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "folder",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "58022f8761877f16822ff2f0637da71608623c4e18cde3392600a5255fa7bce7",
+  "risk": "routine",
+  "auto_merge": true
+}

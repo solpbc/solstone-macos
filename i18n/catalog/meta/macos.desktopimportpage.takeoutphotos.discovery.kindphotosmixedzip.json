@@ -1,0 +1,16 @@
+{
+  "description": "Tentative kind label on a single mixed ZIP discovery row containing Google Photos and other products.",
+  "context": "macos desktop Import, find exports Google Takeout photos row.",
+  "surfaces": [
+    "macos-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 123,
+  "source_revision": "85ff97025309a12c54aa6f03d973a0e8b530c3904611e7bf515639ec9e0060e5",
+  "risk": "routine",
+  "auto_merge": true
+}

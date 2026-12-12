@@ -1,0 +1,16 @@
+{
+  "description": "Heading when all chosen photos stayed out on receipt.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "52a5762e54d6f3b5cbbaa307dc1e2db6b757b84be2d02b1235e4baf73b258070",
+  "risk": "routine",
+  "auto_merge": true
+}

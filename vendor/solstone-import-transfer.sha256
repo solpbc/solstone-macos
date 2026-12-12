@@ -1,0 +1,4 @@
+db9e56ae74bcd226f7f0a803ec557ef57200f0a60c84f3d0683fc91f1fa7bfc9  vendor/solstone-import-transfer/Cargo.toml
+0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0  vendor/solstone-import-transfer/LICENSE
+28cde3a574dd3c93da12d5c7597ecacc61a40d73099052b4ac21a1cc33cdbcd1  vendor/solstone-import-transfer/src/lib.rs
+8d1a8611108f940365f82ea3db28f9f829c1cbe06f15a4787ea458b246fd57d5  vendor/solstone-import-transfer/src/tests.rs

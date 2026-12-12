@@ -1,0 +1,16 @@
+{
+  "description": "Modular receipt recap line when counts are known and all zero.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "6319183b67a3f50a96c55f5da938ef669ab897b5a71a3a28e80e5f11ce298f21",
+  "risk": "routine",
+  "auto_merge": true
+}

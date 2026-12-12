@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+import AppKit
 import Foundation
 import Testing
 @testable import solstone
@@ -87,6 +88,84 @@ struct WebTileMacTests {
         host.tileCovered = { covered += 1 }
         _ = await host.handle(body: json(["type": "tile.covered"]), from: top)
         #expect(covered == 1)
+    }
+
+    @Test func coldOpenerHearsTheWorkspaceBeforeThereIsAWindow() {
+        let opener = WebTileOpener.shared
+        #expect(!opener.hasTileWindow)
+        for name in [NSWorkspace.willSleepNotification, NSWorkspace.sessionDidResignActiveNotification] {
+            let before = opener.flow.ticket
+            NSWorkspace.shared.notificationCenter.post(name: name, object: nil)
+            #expect(opener.flow.ticket != before)
+        }
+    }
+
+    @Test func tileAuthenticationIsProvisionalUntilPresentation() async {
+        let lock = DashboardDeviceLock(enabled: true, save: { _ in }, capability: { (true, false) }, verify: { _, _ in true })
+        lock.refresh()
+        guard case .confirm(let first) = await lock.verifyTile() else { Issue.record("authentication refused"); return }
+        #expect(!lock.admitted)
+        lock.screenLocked()
+        #expect(!first())
+        guard case .confirm(let second) = await lock.verifyTile() else { Issue.record("authentication refused"); return }
+        #expect(second())
+        #expect(!first())
+        #expect(lock.admitted)
+    }
+
+    @Test func aSlowFirstPackageCannotRestartTheDeviceDeadline() async {
+        enum Event { case grace, idle, focusLoss, appSwitch, withinGrace, withinIdle, independentJournal }
+        for event in [Event.grace, .idle, .focusLoss, .appSwitch, .withinGrace, .withinIdle, .independentJournal] {
+            var now = Date(timeIntervalSince1970: 1000)
+            let lock = DashboardDeviceLock(enabled: true, save: { _ in }, now: { now },
+                capability: { (true, false) }, verify: { _, _ in true })
+            lock.policy(pinEnabled: true, seconds: event == .focusLoss ? 0 : 60)
+            lock.setActive(event == .idle || event == .focusLoss || event == .withinIdle || event == .independentJournal)
+            let proof = await lock.verifyTile()
+            let shouldOpen = event == .withinGrace || event == .withinIdle
+            if event == .independentJournal {
+                now.addTimeInterval(40)
+                await lock.perform(.unlock)
+            }
+            await exerciseDelayedTile(proof, shouldOpen: shouldOpen) {
+                switch event {
+                case .grace:
+                    now.addTimeInterval(DashboardDeviceLock.focusReturnGrace)
+                    lock.expire()
+                case .idle: now.addTimeInterval(60)
+                case .focusLoss: lock.setActive(false)
+                case .appSwitch: lock.appResignedActive()
+                case .withinGrace: now.addTimeInterval(DashboardDeviceLock.focusReturnGrace - 1)
+                case .withinIdle: now.addTimeInterval(59)
+                case .independentJournal: now.addTimeInterval(20)
+                }
+            }
+            #expect(lock.admitted == (shouldOpen || event == .independentJournal))
+            if shouldOpen {
+                now.addTimeInterval(1)
+                lock.expire()
+                #expect(!lock.admitted)
+            }
+        }
+    }
+
+    @Test func tileOnlyAdmissionEndsRegardlessOfScreenLockObserverOrder() async {
+        for screenFirst in [false, true] {
+            var challenges = 0
+            let lock = DashboardDeviceLock(enabled: true, save: { _ in }, capability: { (true, false) }, verify: { _, _ in challenges += 1; return true })
+            await lock.perform(.unlock)
+            #expect(lock.admitted)
+            lock.closeTiles = { [weak lock] in lock?.tileDismissed() }
+            if screenFirst { lock.screenLocked() }
+            lock.tileDismissed()
+            #expect(!lock.admitted)
+            guard case .confirm(let next) = await lock.verifyTile() else { Issue.record("refused"); return }
+            #expect(next())
+            #expect(challenges == 2)
+            lock.journalWindowOpened()
+            lock.tileDismissed()
+            #expect(lock.admitted)
+        }
     }
 
     @Test func tileLinksParse() {

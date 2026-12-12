@@ -1,0 +1,16 @@
+{
+  "description": "Heading for paused import when counts are absent or generic error occurred.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "86ff1397d8e56a5ded752ac4f341cb6103c11e8792dc5491fb30034ea468294f",
+  "risk": "routine",
+  "auto_merge": true
+}

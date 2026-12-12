@@ -1,0 +1,16 @@
+{
+  "description": "Label beside the paired journal mark chip during preparation.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "fae0516cf9ac0c1c1da53310a622c3ae3a1d94166c27644128681196d02e4e11",
+  "risk": "routine",
+  "auto_merge": true
+}

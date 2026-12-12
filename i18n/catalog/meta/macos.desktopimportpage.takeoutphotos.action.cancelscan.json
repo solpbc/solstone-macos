@@ -1,0 +1,16 @@
+{
+  "description": "Cancel button during Takeout photos local scan or selection.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "b651b26a91898d6edbded5cddd23ac8ee5677724cfd924bbc28ae92bac02047a",
+  "risk": "routine",
+  "auto_merge": true
+}

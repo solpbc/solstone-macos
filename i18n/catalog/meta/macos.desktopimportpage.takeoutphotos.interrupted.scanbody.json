@@ -1,0 +1,16 @@
+{
+  "description": "Body when scan was interrupted before any transfer.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 124,
+  "source_revision": "1ba6bf59dd76725d42118617af4568387e6be966dea9825734fbd1aef289a812",
+  "risk": "routine",
+  "auto_merge": true
+}

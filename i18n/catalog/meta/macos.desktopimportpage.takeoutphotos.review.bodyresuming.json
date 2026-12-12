@@ -1,0 +1,16 @@
+{
+  "description": "Desktop ready_to_review body when resuming an interrupted import.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 262,
+  "source_revision": "5bb892217af3ebac27ab50a5be24049a65a1eb337e75991f81a0868a306ab637",
+  "risk": "routine",
+  "auto_merge": true
+}

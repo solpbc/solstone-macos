@@ -1,0 +1,16 @@
+{
+  "description": "Blocking body when cloud-only placeholder files are selected.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 292,
+  "source_revision": "b2d273aec5990fc2bf52dc5906f5153647a359b56b756ec96e75b45f27877cf0",
+  "risk": "routine",
+  "auto_merge": true
+}

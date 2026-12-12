@@ -1,0 +1,21 @@
+{
+  "description": "Interrupted error body with message when export must be re-chosen.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "errorMessage",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 216,
+  "source_revision": "1026238d95f0afe050e510651c59c9a5f9f6641619ce4aca668962bfa6636660",
+  "risk": "routine",
+  "auto_merge": true
+}

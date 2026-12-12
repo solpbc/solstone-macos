@@ -37,6 +37,13 @@ final class DashboardDeviceLock {
     private var awaitingFocusReturnUntil: Date?
     private var generation = 0
     private var attempt: LAContext?
+    // Only a live open holds this proof. It follows the same deadlines as the
+    // journal, but an abandoned open can neither admit nor lock the journal.
+    private final class TileProof {
+        var lastUse: Date?
+        var focusDeadline: Date?
+    }
+    @ObservationIgnored private weak var pendingTile: TileProof?
     static let focusReturnGrace: TimeInterval = 30
     @ObservationIgnored var publish: (() -> Void)?
     /// Tells the open journal page that its owner is using this journal, from the tile window.
@@ -143,6 +150,35 @@ final class DashboardDeviceLock {
         lock()
     }
 
+    /// An unlock obtained for a tile belongs to that open until it is presented.
+    func verifyTile() async -> WebTileAdmission {
+        guard enabled, supported, !checking else { return .refused }
+        let proof = TileProof()
+        pendingTile = proof
+        let context = LAContext()
+        context.touchIDAuthenticationAllowableReuseDuration = 0
+        defer { context.invalidate() }
+        guard await verify(context, MacStrings.macos_dashboardlock_unlock()), pendingTile === proof else { return .refused }
+        let date = now()
+        proof.lastUse = date
+        if !active { proof.focusDeadline = date.addingTimeInterval(Self.focusReturnGrace) }
+        return .confirm { [weak self] in
+            guard let self, self.pendingTile === proof else { return false }
+            self.expire()
+            guard self.pendingTile === proof, self.enabled, self.supported, !self.checking else { return false }
+            self.pendingTile = nil
+            if !self.admitted { self.finish(.unlock, proof: proof) }
+            return self.admitted
+        }
+    }
+
+    private func expireTile() {
+        guard let proof = pendingTile, let lastUse = proof.lastUse else { return }
+        let date = now()
+        if let deadline = proof.focusDeadline, date >= deadline { pendingTile = nil }
+        if interval > 0, date.timeIntervalSince(lastUse) >= interval { pendingTile = nil }
+    }
+
     func perform(_ action: Action) async {
         guard !checking else { return }
         switch action {
@@ -166,10 +202,14 @@ final class DashboardDeviceLock {
         let ok = await verify(context, reason)
         context.invalidate()
         guard generation == ticket else { return }
-        let wasCovered = covered
         checking = false
         attempt = nil
         guard ok else { refresh(); failed = true; return }
+        finish(action)
+    }
+
+    private func finish(_ action: Action, proof: TileProof? = nil) {
+        let wasCovered = covered
         let admitFromJournal = action == .enable && settingsOpenedFromJournal
         settingsOpenedFromJournal = false
         if action != .unlock {
@@ -180,7 +220,10 @@ final class DashboardDeviceLock {
         // after arriving from the journal window's own Settings button does.
         admitted = action == .unlock || admitFromJournal
         pinHandoffPending = false
-        if admitted {
+        if admitted, let proof {
+            lastUse = proof.lastUse
+            awaitingFocusReturnUntil = proof.focusDeadline
+        } else if admitted {
             lastUse = now()
             awaitingFocusReturnUntil = active ? nil : now().addingTimeInterval(Self.focusReturnGrace)
         } else {
@@ -221,6 +264,7 @@ final class DashboardDeviceLock {
     private func clearAdmission(pinHandoff: Bool = false, closingTiles: Bool = true) {
         if closingTiles { closeTiles?() }
         generation += 1
+        pendingTile = nil
         endRevealHold()
         attempt?.invalidate()
         attempt = nil
@@ -244,6 +288,15 @@ final class DashboardDeviceLock {
         notifyScreenLock?()
     }
 
+    /// The tile was the last window using this admission. Its dismissal may itself
+    /// have come from closeTiles, so do not ask the tile to close a second time.
+    func tileDismissed() {
+        guard !journalWindowOpen, admitted else { return }
+        active = false
+        clearAdmission(closingTiles: false)
+        publish?()
+    }
+
     func journalWindowClosed() {
         journalWindowOpen = false
         active = false
@@ -254,6 +307,7 @@ final class DashboardDeviceLock {
     }
 
     func appResignedActive() {
+        if pendingTile?.focusDeadline != nil { pendingTile = nil }
         if !checking && awaitingFocusReturnUntil != nil {
             lock()
         }
@@ -264,6 +318,11 @@ final class DashboardDeviceLock {
         let wasCovered = covered
         defer { settleReveal(wasCovered: wasCovered) }
         if value {
+            expireTile()
+            if let proof = pendingTile, proof.focusDeadline != nil {
+                proof.focusDeadline = nil
+                proof.lastUse = now()
+            }
             if !checking { settingsOpenedFromJournal = false }
             if let deadline = awaitingFocusReturnUntil {
                 awaitingFocusReturnUntil = nil
@@ -278,6 +337,7 @@ final class DashboardDeviceLock {
         }
         guard active != value else { return }
         active = value
+        if !value, interval == 0, pendingTile?.lastUse != nil { pendingTile = nil }
         if !value, interval == 0, admitted { lock() }
     }
 
@@ -297,6 +357,7 @@ final class DashboardDeviceLock {
     }
 
     func expire() {
+        expireTile()
         if let deadline = awaitingFocusReturnUntil, now() >= deadline {
             lock()
             return
@@ -310,6 +371,7 @@ final class DashboardDeviceLock {
         self.pinEnabled = pinEnabled
         interval = pinEnabled ? Double(seconds) : 300
         expire()
+        if interval == 0, !active, pendingTile?.focusDeadline == nil, pendingTile?.lastUse != nil { pendingTile = nil }
         if interval == 0 && !active && admitted && awaitingFocusReturnUntil == nil { lock() }
         if !pinEnabled { pinHandoffPending = false }
     }

@@ -1,0 +1,16 @@
+{
+  "description": "Insufficient journal disk space body with no prior receipts.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 176,
+  "source_revision": "54c61e8d3c0c2b9e34ba5b666d37563c5fd5d0d13dd416053f6b8200e7c9b94f",
+  "risk": "routine",
+  "auto_merge": true
+}

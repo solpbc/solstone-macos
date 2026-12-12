@@ -1,0 +1,16 @@
+{
+  "description": "Unified picker button on macOS to choose Google Takeout archive parts or folder.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "55749ec01cd78ba4c13722589cb0aa2858991d7c79ed5511921d6433788f1af7",
+  "risk": "routine",
+  "auto_merge": true
+}

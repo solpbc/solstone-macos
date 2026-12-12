@@ -1,0 +1,16 @@
+{
+  "description": "Caveat shown on a mixed Google Takeout discovery row containing Google Photos.",
+  "context": "macos desktop Import, find exports Google Takeout photos row.",
+  "surfaces": [
+    "macos-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 507,
+  "source_revision": "7dd0efcd32dbebcaa5b20d55a6c05aa8272c1bc290d2414772da685448450ee7",
+  "risk": "routine",
+  "auto_merge": true
+}

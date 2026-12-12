@@ -1,0 +1,16 @@
+{
+  "description": "Import tile sub-line when Takeout photos needs attention.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "3a11052d65db8bd4ef2caad35ee577a4f65499d96519536e673f1ac8cce97d39",
+  "risk": "routine",
+  "auto_merge": true
+}

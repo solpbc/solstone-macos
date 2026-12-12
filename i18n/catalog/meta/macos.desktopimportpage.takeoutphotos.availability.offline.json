@@ -1,0 +1,16 @@
+{
+  "description": "Notice when journal is offline before scanning.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 294,
+  "source_revision": "e8a6c0b67cf84fe0a3f161e14986539f1e1510e39a90741dc264745d75527e46",
+  "risk": "routine",
+  "auto_merge": true
+}

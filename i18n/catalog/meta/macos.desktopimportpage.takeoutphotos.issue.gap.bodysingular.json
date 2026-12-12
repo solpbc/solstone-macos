@@ -1,0 +1,21 @@
+{
+  "description": "Blocking body when one numbered archive part is missing.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "missing",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 314,
+  "source_revision": "a09590c2f3545e8b37ef706c67866759c219e2fe7b9909122b6fba3f56eb9017",
+  "risk": "routine",
+  "auto_merge": true
+}

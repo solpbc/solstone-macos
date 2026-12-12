@@ -61,6 +61,15 @@ final class WebTileClient: WebTileTransport {
         }
     }
 
+    func freshState() async -> WebTilesState {
+        guard let reply = try? await run(request("/api/system/status", method: "GET"), maxBytes: Self.maxDescriptorBytes, deadline: .seconds(5)),
+              reply.status == 200, let status = try? JSONDecoder().decode(JournalSystemStatus.self, from: reply.body) else { return .offline }
+        switch decodeTilesAvailability(status) {
+        case .on, .unreadable: return .on(lockRevision: status.dashboardLockRevision)
+        default: return .off
+        }
+    }
+
     func package(tileId: String) async throws -> WebTileHTTPReply {
         guard WebTileID.isValid(tileId) else { throw URLError(.badURL) }
         return try await run(request("/app/tiles/api/tiles/\(tileId)/package", method: "GET"), maxBytes: Self.maxDescriptorBytes)

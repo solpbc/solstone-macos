@@ -16,6 +16,7 @@ resolver = "3"
 unsafe_code = "deny"
 
 [dependencies]
+solstone-import-transfer = { version = "0.1.0", path = "../vendor/solstone-import-transfer" }
 solstone-import-archive = { path = "crates/solstone-import-archive" }
 serde_json = "1"
 solstone-core-structured-exports = { path = "../vendor/solstone-core-structured-exports" }

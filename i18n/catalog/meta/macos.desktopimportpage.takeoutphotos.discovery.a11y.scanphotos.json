@@ -1,0 +1,21 @@
+{
+  "description": "Accessible label for the primary scan photos action on a discovery row.",
+  "context": "macos desktop Import, find exports Google Takeout photos row.",
+  "surfaces": [
+    "macos-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 111,
+  "source_revision": "441125ab56352af5cd767d9c62ebb90526fc235cbe94f6a73b6572ca7dc86491",
+  "risk": "routine",
+  "auto_merge": true
+}

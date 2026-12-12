@@ -1386,6 +1386,298 @@
 	<string>algo que estabas agregando no terminó de guardarse. agrégalo de nuevo.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e7374617465616e6e6f756e63656d656e74</key>
 	<string>⁨%1$@⁩, ⁨%2$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e6164646d697373696e677061727473</key>
+	<string>agregar partes faltantes…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e6164646d6f72657061727473</key>
+	<string>agregar más partes…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63616e63656c</key>
+	<string>cancelar</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63616e63656c696d706f7274</key>
+	<string>cancelar importación</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63616e63656c7363616e</key>
+	<string>cancelar escaneo</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f7365616e6f746865726578706f7274</key>
+	<string>elegir otra exportación…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f7365616e6f74686572666f6c646572</key>
+	<string>elegir otra carpeta…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f73656578706f7274</key>
+	<string>elegir exportación…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f73656578706f7274746f726573756d65</key>
+	<string>elegir exportación para reanudar…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e63686f6f7365666f6c646572</key>
+	<string>elegir carpeta descomprimida…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e636c6f7365</key>
+	<string>cerrar</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e6469736d697373</key>
+	<string>descartar</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e646f6e65</key>
+	<string>listo</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e6c6f636174656578706f7274</key>
+	<string>ubicar exportación…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e6f70656e726576696577</key>
+	<string>revisar en tu diario</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e6f70656e75706461746573</key>
+	<string>abrir actualizaciones</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e72656d6f7665</key>
+	<string>quitar</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e72656d6f766561313179</key>
+	<string>quitar ⁨%1$@⁩ de la selección</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e72657363616e746f726573756d65</key>
+	<string>reescanear para reanudar</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e7363616e616761696e</key>
+	<string>escanear de nuevo</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e7363616e6578706f7274</key>
+	<string>escanear exportación</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e737461727466726573687363616e</key>
+	<string>iniciar escaneo nuevo</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e73746f7068657265</key>
+	<string>detener aquí</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e747279616761696e</key>
+	<string>reintentar</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e76696577696e6a6f75726e616c</key>
+	<string>ver en tu diario</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e617661696c6162696c6974792e6665617475726564697361626c6564</key>
+	<string>el escaneo de fotos de Google Takeout todavía no está listo en esta versión. tu exportación se queda donde está y no se copia.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e617661696c6162696c6974792e6d61726b756e636f6e6669726d6564</key>
+	<string>confirma la marca de tu diario antes de escanear una exportación de Google Takeout. no va nada a tu diario hasta que lo hagas.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e617661696c6162696c6974792e6f66666c696e65</key>
+	<string>no se puede conectar con tu diario en este momento. la app de solstone necesita que tu diario elija qué fotos memorables se traerán. vuelve a intentarlo cuando haya conexión.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e617661696c6162696c6974792e73657276696365756e617661696c61626c65</key>
+	<string>el escaneo de fotos de Google Takeout no está disponible en este momento. tu exportación se queda donde está y no se copia.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e617661696c6162696c6974792e756e706169726564</key>
+	<string>conecta un diario para importar fotos de Google Takeout. tu diario elige qué fotos memorables traer.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c636f6e6669726d2e68656164696e67</key>
+	<string>¿dejar de traer fotos?</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c636f6e6669726d2e6b656570676f696e67</key>
+	<string>continuar</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c636f6e6669726d2e73746f70</key>
+	<string>dejar de traer fotos</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c636f6e6669726d2e756e746f7563686564</key>
+	<string>tu exportación queda intacta.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c6c65642e626f64796e6f6e65</key>
+	<string>no se agregó nada a tu diario. tu exportación se queda donde está.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c6c65642e68656164696e67</key>
+	<string>importación cancelada</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c6c65642e6e6f6d6f7265</key>
+	<string>no entrarán más fotos. tu exportación se queda donde está.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e63616e63656c6c65642e73746f7070656468656164696e67</key>
+	<string>importación detenida</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6d61696e636f7079706c61696e</key>
+	<string>tu exportación se queda donde está como tu copia principal.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6d61696e636f70797265636569766564</key>
+	<string>tu exportación se queda donde está como tu copia principal. puedes revisar esta importación o eliminar fotos individuales en tu diario.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e6d6174636865642e68656164696e67</key>
+	<string>fotos de Google Takeout coincidentes</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e72656365697665642e68656164696e67</key>
+	<string>fotos de Google Takeout recibidas</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e72656365697665642e7370616e</key>
+	<string>⁨%1$@⁩ fotos llegaron a tu diario (de ⁨%2$@⁩ a ⁨%3$@⁩).</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e7374617965646f75742e68656164696e67</key>
+	<string>no se agregaron fotos nuevas</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657374696e6174696f6e</key>
+	<string>destino</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657461696c732e73756d6d617279</key>
+	<string>detalles de la importación</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e613131792e7363616e70686f746f73</key>
+	<string>revisar y examinar fotos de ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e616374696f6e2e7363616e70686f746f73</key>
+	<string>examinar fotos…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e67756172616e746565</key>
+	<string>se examina donde está. no se copia todo el archivo comprimido, solo entran fotos memorables y tu exportación sigue siendo la copia principal.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e6b696e6470686f746f73</key>
+	<string>posible exportación de Google Photos</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e6b696e6470686f746f736d697865646578706f7274</key>
+	<string>posible exportación de Google Photos · exportación mixta</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e6b696e6470686f746f736d697865647a6970</key>
+	<string>posible exportación de Google Photos · ZIP mixto</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e6d69786564636176656174</key>
+	<string>otros productos de Google Takeout en esta exportación no se importan aquí. para importar otro producto compatible de Google Takeout, solicita una exportación por separado sin Google Photos.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e726561736f6e70686f746f73</key>
+	<string>la lista del ZIP coincide con Google Photos.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f656c696769626c652e626f6479</key>
+	<string>la app de solstone no encontró fotos JPEG o PNG elegibles para revisar en esta exportación. tu exportación queda intacta.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f656c696769626c652e68656164696e67</key>
+	<string>no hay fotos elegibles para revisar</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f6d656d6f7261626c652e68656164696e67</key>
+	<string>no hay fotos memorables para traer</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f70686f746f732e626f6479</key>
+	<string>la app de solstone no encontró archivos de fotos para revisar en esta exportación. tu exportación queda intacta.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f70686f746f732e68656164696e67</key>
+	<string>no se encontraron fotos para revisar</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e617263686976652e626f6479</key>
+	<string>una o más partes del archivo comprimido parecen dañadas o incompletas. descarga de nuevo la parte afectada o solicita una exportación nueva en Google Takeout y vuelve a intentarlo. no se copió nada.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e617263686976652e626f64797061727469616c</key>
+	<string>una o más partes del archivo comprimido parecen dañadas o incompletas. descarga de nuevo la parte afectada o solicita una exportación nueva en Google Takeout y luego vuelve a escanear para traer las fotos restantes. tu exportación se queda donde está.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e617263686976652e68656164696e67</key>
+	<string>no se pudo leer este archivo comprimido</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e656e637279707465642e626f6479</key>
+	<string>la app de solstone no puede escanear un archivo comprimido protegido con contraseña. descomprímelo primero y elige la carpeta en su lugar. no se copió nada.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e656e637279707465642e68656164696e67</key>
+	<string>no se pudo leer el archivo comprimido cifrado</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e666f6c6465722e626f6479</key>
+	<string>la app de solstone no pudo terminar de leer esta carpeta. revisa que contenga archivos locales legibles, sin atajos, alias ni marcadores de posición de archivos que solo estén en la nube, y vuelve a intentarlo. no se copió nada.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e666f6c6465722e626f64797061727469616c</key>
+	<string>la app de solstone no pudo terminar de leer esta carpeta. revisa que contenga archivos locales legibles, sin atajos, alias ni marcadores de posición de archivos que solo estén en la nube, y luego vuelve a escanear para traer las fotos restantes. tu exportación se queda donde está.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e666f6c6465722e68656164696e67</key>
+	<string>no se pudo leer esta carpeta de exportación</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e67656e657269632e626f6479</key>
+	<string>algo salió mal antes de que terminara la importación. tu exportación se queda donde está y no se copia.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e67656e657269632e626f64796d7367</key>
+	<string>⁨%1$@⁩ tu exportación se queda donde está y no se copia.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e67656e657269632e626f64797061727469616c</key>
+	<string>algo salió mal antes de que terminara la importación. tu exportación se queda donde está.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e67656e657269632e626f64797061727469616c6d7367</key>
+	<string>⁨%1$@⁩ tu exportación se queda donde está.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e67656e657269632e68656164696e67</key>
+	<string>no se pudo terminar la importación de fotos de Google Takeout</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e6c696d69742e626f6479</key>
+	<string>esta exportación tiene más archivos o datos de los que se pueden importar de una sola vez desde su ubicación actual. solicita una exportación completa más acotada en Google Takeout en lugar de dejar fuera partes numeradas. no se copió nada.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e6c696d69742e626f64797061727469616c</key>
+	<string>esta exportación superó el límite para importarla de una sola vez desde su ubicación actual. solicita una exportación completa más acotada en Google Takeout en lugar de dejar fuera partes numeradas. tu exportación se queda donde está.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e6c696d69742e68656164696e67</key>
+	<string>la exportación es demasiado grande para importarla de una vez</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e6c696d697474677a2e626f6479</key>
+	<string>esta exportación TGZ superó el límite para una importación TGZ. descomprímela primero y elige la carpeta, o solicita una exportación ZIP o una exportación completa más acotada en Google Takeout. no se copió nada.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e6c696d697474677a2e626f64797061727469616c</key>
+	<string>esta exportación TGZ superó el límite para una importación TGZ. descomprímela primero y elige la carpeta, o solicita una exportación ZIP o una exportación completa más acotada en Google Takeout para traer las fotos restantes. tu exportación se queda donde está.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e6c696d697474677a2e68656164696e67</key>
+	<string>la exportación es demasiado grande para una importación TGZ</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e73706163652e626f6479</key>
+	<string>libera espacio donde está tu diario y vuelve a empezar. tu exportación se queda donde está.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e73706163652e626f64797061727469616c</key>
+	<string>libera espacio donde está tu diario y luego vuelve a escanear tu exportación sin cambios para traer el resto. tu exportación se queda donde está.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e73706163652e68656164696e67</key>
+	<string>no hay suficiente espacio para tu diario</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e68656164696e67</key>
+	<string>fotos de Google Takeout</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e686f772e6231</key>
+	<string>la app de solstone lee de forma local las fechas y ubicaciones de las fotos, cuáles están marcadas como favoritas y si un elemento es una captura de pantalla, está compartido o está en la papelera. estos datos provienen de las partes ZIP o TGZ de tu exportación o de una carpeta de exportación descomprimida.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e686f772e6232</key>
+	<string>tu diario elige qué fotos memorables corresponden a tus días solo a partir de esos detalles; las rutas de archivos, los nombres de archivos, los nombres de álbumes y las listas de personas se quedan en esta mac.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e686f772e6233</key>
+	<string>hasta que confirmes, no llega a tu diario el contenido visual de ninguna foto. después solo entran copias pequeñas de las fotos elegidas.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e686f772e6234</key>
+	<string>las fotos compartidas quedan fuera a menos que las hayas marcado como favoritas.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e686f772e6235</key>
+	<string>esta versión lee fotos JPEG y PNG; los videos se omiten, y otros formatos de foto como HEIC se omiten y se cuentan.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e686f772e6236</key>
+	<string>los archivos comprimidos TGZ necesitan una segunda lectura local para las fotos elegidas después de que confirmes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e686f772e6237</key>
+	<string>no se descargan los marcadores de posición de los archivos que solo están en la nube. esta función de escaneo nunca inicia sesión en Google ni sigue revisando tu exportación por su cuenta.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e686f772e74726967676572</key>
+	<string>cómo funciona el escaneo</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6368616e67656468656164696e67</key>
+	<string>en pausa · la exportación cambió</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6368616e6765647363616e626f6479</key>
+	<string>como la exportación cambió durante el escaneo, inicia un escaneo nuevo. no entró nada a tu diario.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6368616e6765647472616e73666572626f6479</key>
+	<string>como la exportación cambió desde el escaneo, inicia un escaneo nuevo para traer las fotos restantes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6572726f72626f6479696e706c616365</key>
+	<string>algo interrumpió esta importación antes de que terminara. vuelve a escanear tu exportación sin cambios y confirma de nuevo para traer las fotos restantes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6572726f72626f6479696e706c6163656d7367</key>
+	<string>⁨%1$@⁩ vuelve a escanear tu exportación sin cambios y confirma de nuevo para traer las fotos restantes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6572726f72626f6479726563686f6f7365</key>
+	<string>algo interrumpió esta importación antes de que terminara. elige de nuevo tu exportación sin cambios para volver a escanearla y confirmar que se traigan las fotos restantes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6572726f72626f6479726563686f6f73656d7367</key>
+	<string>⁨%1$@⁩ elige de nuevo tu exportación sin cambios para volver a escanearla y confirmar que se traigan las fotos restantes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6d697373696e67626f6479</key>
+	<string>reconecta la unidad o ubica la exportación sin cambios para volver a escanearla y terminar de traer el resto.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6d697373696e6768656164696e67</key>
+	<string>no se pudo reanudar · no se encontró la exportación</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6f66666c696e656175746f626f6479</key>
+	<string>se reanuda automáticamente si tu diario se reconecta antes de que venza esta ejecución; si no, puedes volver a escanear tu exportación sin cambios para terminar.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6f66666c696e656175746f68656164696e67</key>
+	<string>en pausa · en espera de tu diario</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6f66666c696e656d616e75616c68656164696e67</key>
+	<string>en pausa · diario inaccesible</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6f66666c696e656d616e75616c696e706c616365626f6479</key>
+	<string>no se pudo conectar con tu diario. cuando se reconecte, vuelve a escanear tu exportación sin cambios y confirma de nuevo para traer las fotos restantes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e6f66666c696e656d616e75616c726563686f6f7365626f6479</key>
+	<string>no se pudo conectar con tu diario. cuando se reconecte, elige de nuevo tu exportación sin cambios para volver a escanearla y confirmar que se traigan las fotos restantes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e72657374617274626f6479756e6b6e6f776e</key>
+	<string>tu importación anterior no terminó. elige de nuevo tu exportación sin cambios para volver a escanearla y confirmar que se traigan las fotos restantes.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e7265737461727468656164696e67706c61696e</key>
+	<string>importación en pausa</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e7363616e626f6479</key>
+	<string>no entró nada a tu diario. tu exportación se queda donde está.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e696e7465727275707465642e7363616e68656164696e67</key>
+	<string>el escaneo no terminó</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e636c6f75642e626f6479</key>
+	<string>para no iniciar descargas, la app de solstone no abre los marcadores de posición de los archivos que solo están en la nube. descarga primero la exportación completa de forma local y vuelve a elegirla.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6761702e626f6479706c7572616c</key>
+	<string>Google Takeout puede poner una foto en una parte y el archivo con su fecha en otra. agrega las partes ⁨%1$@⁩ antes de escanear para que se pueda asociar cada foto con el archivo correspondiente aunque estén en partes distintas.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6761702e626f647973696e67756c6172</key>
+	<string>Google Takeout puede poner una foto en una parte y el archivo con su fecha en otra. agrega la parte ⁨%1$@⁩ antes de escanear para que se pueda asociar cada foto con el archivo correspondiente aunque estén en partes distintas.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6761702e68656164696e67706c7572616c</key>
+	<string>faltan las partes ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6761702e68656164696e6773696e67756c6172</key>
+	<string>falta la parte ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6c6f636174696f6e2e626f6479</key>
+	<string>elige archivos o una carpeta en una unidad local, no un atajo, un alias ni una carpeta de red. no se copió nada.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6c6f636174696f6e2e68656164696e67</key>
+	<string>ubicación de exportación no compatible</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6d697865642e626f6479</key>
+	<string>elige partes ZIP o TGZ distintas y numeradas de una sola exportación de Google Takeout.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6d697865642e68656164696e67</key>
+	<string>estas partes no se pueden escanear juntas</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6e6f7470686f746f732e626f6479</key>
+	<string>la app de solstone no encontró una exportación de Google Photos en lo que elegiste. tus archivos quedan intactos.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6e6f7470686f746f732e626f6479737567676573746564</key>
+	<string>esto parece ⁨%1$@⁩ y no Google Photos. elígelo con "elegir archivos…" en su lugar.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6e6f7470686f746f732e68656164696e67</key>
+	<string>no se encontró Google Photos aquí</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e756e7265616461626c652e626f6479</key>
+	<string>la app de solstone no pudo abrir esta exportación local. revisa que los archivos sean legibles en una unidad local y vuelve a intentarlo. no se copió nada.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e756e7265616461626c652e68656164696e67</key>
+	<string>no se pudo leer lo que elegiste</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7069636b65722e68656c706572</key>
+	<string>selecciona todas las partes ZIP o TGZ de una misma exportación, o elige una carpeta descomprimida de Google Takeout.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e707265706172696e672e666f6c646572</key>
+	<string>carpeta de exportación descomprimida: ⁨%1$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e707265706172696e672e74677a6e6f7465</key>
+	<string>las partes TGZ se leen de corrido, así que tanto al escanear como al traer las fotos elegidas se lee el archivo comprimido una vez de forma local.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7072657363616e2e646973636c6f73757265</key>
+	<string>tu exportación se queda justo donde está y sigue siendo tu copia principal. la app de solstone nunca copia todo el archivo comprimido, y solo entran las fotos memorables como copias pequeñas. una exportación grande puede tardar un rato en leerse de forma local.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e72656361702e6e6f6e65</key>
+	<string>todavía no llegó ninguna foto nueva.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7265766965772e626f6479</key>
+	<string>terminó tu escaneo. revisa las fotos elegidas, el rango de fechas y los detalles en tu diario antes de que entre algo. tu exportación se queda donde está.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7265766965772e626f6479726573756d696e67</key>
+	<string>terminó el nuevo escaneo de tu exportación sin cambios. confirma en tu diario para traer las fotos restantes. tu exportación se queda donde está.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7265766965772e68656164696e67</key>
+	<string>listo para revisar en tu diario</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7265766965772e68656164696e67726573756d696e67</key>
+	<string>listo para confirmar en tu diario</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e6c6f63616c64657461696c</key>
+	<string>leyendo detalles de fotos y asociando fechas de forma local. todavía no se trajo ninguna foto.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e6c6f63616c68656164696e67</key>
+	<string>escaneando tu exportación en su ubicación…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e70617274636f756e746572</key>
+	<string>parte ⁨%1$@⁩ de ⁨%2$@⁩</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e73656c656374696e6764657461696c</key>
+	<string>tu diario está eligiendo qué fotos corresponden a tus días a partir de esos detalles. todavía no se trajo ninguna foto.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7363616e2e73656c656374696e6768656164696e67</key>
+	<string>eligiendo fotos memorables con tu diario…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e74696c652e617474656e74696f6e</key>
+	<string>fotos de Google Takeout · abre importación para ver por qué</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e74696c652e706175736564</key>
+	<string>fotos de Google Takeout</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e74696c652e726576696577</key>
+	<string>revisar fotos de Google Takeout</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e74696c652e7363616e6e696e67</key>
+	<string>fotos de Google Takeout</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e74696c652e7363616e6e696e67776f7264</key>
+	<string>escaneando</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e617661696c6162696c697479</key>
+	<string>las fotos que tu diario conserva aparecen en los días correspondientes en cuanto tu diario las describe.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e68656164696e67</key>
+	<string>trayendo las fotos elegidas…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e7472616e736665722e74677a6e6f7465</key>
+	<string>leyendo las fotos elegidas desde tu archivo comprimido TGZ de forma local.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e756e737570706f727465642e626f6479</key>
+	<string>tu diario necesita una actualización para elegir fotos a partir de un escaneo de tu exportación de Google Takeout en su ubicación actual. tu exportación se queda donde está y no se copia.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e756e737570706f727465642e68656164696e67</key>
+	<string>actualiza tu diario para importar fotos de Google Takeout</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e746865636f70796973616c7265616479676f6e65736f746869736f6e6c79636c65617273697466726f6d686572</key>
 	<string>la copia ya no está, así que esto solo la quita de aquí.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e746865636f70796f6e7468697364657669636569736d697373696e67</key>

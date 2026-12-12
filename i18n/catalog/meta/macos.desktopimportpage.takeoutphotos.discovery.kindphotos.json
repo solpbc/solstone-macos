@@ -1,0 +1,16 @@
+{
+  "description": "Tentative kind label on a find-exports discovery row containing Google Photos.",
+  "context": "macos desktop Import, find exports Google Takeout photos row.",
+  "surfaces": [
+    "macos-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 87,
+  "source_revision": "8c0999e1ea0e9b07cdcae363945332f00aa82d6b9cb2aec71507465f954e2ae1",
+  "risk": "routine",
+  "auto_merge": true
+}

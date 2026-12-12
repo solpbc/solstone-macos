@@ -1,0 +1,16 @@
+{
+  "description": "Button to restart an interrupted scan.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "b2880b64551b10beb48b967ead5949ca9626ad3cb5ca2f0bf5eaab9728904122",
+  "risk": "routine",
+  "auto_merge": true
+}

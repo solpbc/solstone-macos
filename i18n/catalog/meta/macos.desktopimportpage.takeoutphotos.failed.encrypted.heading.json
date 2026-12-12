@@ -1,0 +1,16 @@
+{
+  "description": "Heading for encrypted archive failure.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "7054204bdc647e09ca906d2314bdc404482a4b15ef41c16b2f269de10e5d926a",
+  "risk": "routine",
+  "auto_merge": true
+}

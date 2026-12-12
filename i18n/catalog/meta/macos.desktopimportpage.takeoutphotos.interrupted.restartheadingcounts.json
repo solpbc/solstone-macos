@@ -1,0 +1,34 @@
+{
+  "description": "Heading for paused import after restart when counts are known.",
+  "context": "macos desktop Import, Google Takeout photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped"
+    },
+    {
+      "name": "doneDisplay",
+      "type": "string"
+    },
+    {
+      "name": "totalDisplay",
+      "type": "string"
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 312,
+  "source_revision": "dea30d42711499fc8fc6832b0c925be8b2ee773438297f5db8672d7fddde17b2",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}
