@@ -428,6 +428,50 @@ struct FolderSourceTests {
         #expect(FolderTranscriptLayout.detectedKind("json", data: Data()) == nil)
     }
 
+    @Test func onlyOrdinaryTableIsEstimatedAndStagedWithTranscriptsOff() async throws {
+        let base = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let folder = base.appendingPathComponent("Exports", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let now = Date(timeIntervalSince1970: 1_795_700_000)
+        let table = Data("id\tname\n0\tHi".utf8)
+        for (name, data) in [
+            ("table.tsv", table),
+            ("valid.tsv", Data(" start\tend\ttext \n0\t1\tHi".utf8)),
+            ("damaged.tsv", Data(" start\tend\ttext \nx\t1\tHi".utf8)),
+            ("unfinished.tsv.part", table)
+        ] {
+            try writeFile(folder.appendingPathComponent(name), data: data, modified: now.addingTimeInterval(-600))
+        }
+        var rules = FolderSupportedList.defaults
+        rules.transcriptExtensions.insert("tsv")
+        rules.documentExtensions.insert("tsv")
+        let engine = FolderSourceEngine(directory: base.appendingPathComponent("state"))
+        await engine.setSupportedList(rules)
+        guard case .added(let id) = await engine.checkAndAddFolder(rawPath: folder.path, overlapContext: .init()) else {
+            Issue.record("folder selection failed")
+            return
+        }
+        _ = await engine.selectSpan(id: id, span: .allOfIt)
+        _ = await engine.updateKinds(id: id, kinds: FolderKinds(transcripts: false, other: false))
+        let preview = try #require(await engine.computePreview(id: id, now: now))
+        #expect(preview.estimateItems.map(\.path) == ["table.tsv"])
+        let estimate = try #require(preview.estimateItems.first)
+        let hash = SHA256.hash(data: table).map { String(format: "%02x", $0) }.joined()
+        #expect(estimate.hasContent && estimate.kindHint == "documents")
+        #expect(estimate.contentHash == hash)
+        #expect(await engine.nextDelivery(now: now, ownerPaused: false) == nil)
+        #expect(await engine.confirmFolder(id: id, now: now))
+        _ = await engine.scanAll(now: now)
+        let batch = try #require(await engine.nextDelivery(now: now, ownerPaused: false))
+        #expect(batch.items.map(\.path) == ["table.tsv"])
+        let item = try #require(batch.items.first)
+        #expect(item.expectedSHA256 == hash)
+        let path = try #require(item.sourcePath)
+        let bytes = try Data(contentsOf: URL(fileURLWithPath: path))
+        #expect(bytes == table)
+    }
+
     @Test func structuredExportLargerThanANoteKeepsItsTranscriptBytes() async throws {
         let base = try makeTempDir()
         defer { try? FileManager.default.removeItem(at: base) }
