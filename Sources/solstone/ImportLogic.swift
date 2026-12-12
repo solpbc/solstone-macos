@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+import JournalMarkKit
 import CryptoKit
 import Darwin
 import Foundation
@@ -858,6 +859,9 @@ enum ImportWaitingReason: Equatable, Sendable {
 
 /// The facts the waiting reason is read from.
 struct ImportFacts: Equatable, Sendable {
+    var discoveryBinding: String?
+    var discoveryFolderPaths: [String] = []
+    var discoveryMark: JournalMarkKit.JournalMark?
     var paired = false
     var markConfirmed = false
     var syncPaused = false

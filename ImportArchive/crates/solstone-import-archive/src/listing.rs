@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
-use crate::{Result, Source, check, directory::directory};
+use crate::{Result, Source, check, directory::listing};
 use std::fs::File;
 
 #[derive(Default, Debug, PartialEq, Eq, Clone, Copy)]
 pub struct Listing {
+    pub entries: u64,
+    pub directory_bytes: u64,
     pub keep: bool,
     pub blogger: bool,
     pub gemini: bool,
@@ -79,11 +81,18 @@ fn possible_media(path: &str) -> bool {
 }
 
 pub(super) fn scan(src: &Source<'_>) -> Result<Listing> {
+    scan_bounded(src, u64::MAX)
+}
+
+pub(super) fn scan_bounded(src: &Source<'_>, budget: u64) -> Result<Listing> {
+    let (records, directory_bytes) = listing(src, false, budget)?;
     let mut facts = Listing {
+        directory_bytes,
+        entries: records.len() as u64,
         archive_bytes: src.len,
         ..Default::default()
     };
-    for r in directory(src, false)? {
+    for r in records {
         check(src.cancel)?;
         let path = r.name.as_str();
         let clean = path.strip_prefix("Takeout/").unwrap_or(path);
@@ -128,12 +137,21 @@ pub(super) fn scan(src: &Source<'_>) -> Result<Listing> {
             {
                 facts.journal = true
             }
+            _ if path.starts_with("AppleJournalEntries/Resources/") => {}
             _ if is_photos_root(root) => {}
             _ => {
                 facts.other = true;
                 facts.possible_photos |= possible_media(relative);
             }
         }
+    }
+    if !facts.keep {
+        facts.other |= facts.keep_bytes != 0;
+        facts.keep_bytes = 0;
+    }
+    if !facts.blogger {
+        facts.other |= facts.blogger_bytes != 0;
+        facts.blogger_bytes = 0;
     }
     src.verify()?;
     Ok(facts)

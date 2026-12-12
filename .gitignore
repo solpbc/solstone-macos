@@ -87,3 +87,5 @@ scripts/**/__pycache__/
 # The patched updater framework is pinned with its source and build receipt.
 !vendor/sparkle/
 !vendor/sparkle/**
+
+/ImportArchive/target/

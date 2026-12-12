@@ -161,8 +161,15 @@ fn record(data: &mut &[u8]) -> Result<Record> {
 }
 
 pub(super) fn directory(src: &Source<'_>, chosen: bool) -> Result<Vec<Record>> {
+    listing(src, chosen, u64::MAX).map(|(items, _)| items)
+}
+
+pub(super) fn listing(src: &Source<'_>, chosen: bool, budget: u64) -> Result<(Vec<Record>, u64)> {
     src.verify()?;
     let (start, size, count) = bounds(src)?;
+    if size > budget {
+        return Err(Error::Limit);
+    }
     let (max_entries, max_bytes) = if chosen {
         (1_000_000, 128 << 20)
     } else {
@@ -238,5 +245,5 @@ pub(super) fn directory(src: &Source<'_>, chosen: bool) -> Result<Vec<Record>> {
         end = r.offset;
     }
     src.verify()?;
-    Ok(records)
+    Ok((records, size))
 }

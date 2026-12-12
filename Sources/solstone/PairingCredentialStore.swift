@@ -133,6 +133,16 @@ public final class PairingCredentialStore: @unchecked Sendable {
         lock.withLock { storedPairingGeneration == pairing && storedAccessGeneration == access }
     }
 
+    /// Serialize only the last local rename with credential replacement.
+    func commitDiscoveredImport(generation: UInt64, binding: String, move: () -> Bool) -> Bool {
+        lock.withLock {
+            guard generation == storedPairingGeneration, let pairing = cachedPairing,
+                  PairingCredentialRevision(from: pairing).revision == binding,
+                  admission(for: pairing) == .ready else { return false }
+            return move()
+        }
+    }
+
     public func currentPairing() -> StoredPairing? {
         lock.withLock { cachedPairing }
     }

@@ -5,6 +5,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export RUSTUP_TOOLCHAIN=1.97.1
+# Keep build-host proc macros loadable by dyld. Target artifacts retain their normal profile.
+export CARGO_PROFILE_RELEASE_BUILD_OVERRIDE_STRIP=false
 export MACOSX_DEPLOYMENT_TARGET=15.0
 root="$PWD/.build/import-reader"
 slices=()
