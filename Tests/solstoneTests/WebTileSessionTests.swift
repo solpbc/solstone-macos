@@ -60,6 +60,34 @@ private func settle() async {
     for _ in 0..<20 { await Task.yield() }
 }
 
+/// A one-shot rendezvous. Fake late replies intentionally survive cancellation, but
+/// a missing event must fail the test and release the held task, never hang the suite.
+@MainActor
+private final class TestSignal {
+    private var waiter: CheckedContinuation<Void, Never>?
+    private var finished = false
+
+    func finish() {
+        finished = true
+        let waiting = waiter
+        waiter = nil
+        waiting?.resume()
+    }
+
+    func wait(at location: SourceLocation = #_sourceLocation) async {
+        guard !finished else { return }
+        guard waiter == nil else { Issue.record("duplicate waiter", sourceLocation: location); return }
+        let deadline = Task { @MainActor in
+            try await Task.sleep(for: .seconds(5))
+            guard !finished else { return }
+            Issue.record("timed out waiting for tile event", sourceLocation: location)
+            finish()
+        }
+        defer { deadline.cancel() }
+        await withCheckedContinuation { waiter = $0 }
+    }
+}
+
 @MainActor
 private final class FakeTransport: WebTileTransport {
     var status: () -> WebTilesState = { .offline }
@@ -358,14 +386,15 @@ struct WebTileOpenFlowTests {
             ["path": "/", "cid": cid(other, WebTileCID.raw), "size": other.count, "content_type": "text/html"],
         ]])]
         new.blobs = [cid(other, WebTileCID.raw): other]
-        let (started, signal) = AsyncStream<Void>.makeStream()
-        var resume: CheckedContinuation<Void, Never>?
-        old.suspendBlob = { await withCheckedContinuation { resume = $0; signal.finish() } }
+        let started = TestSignal()
+        let resume = TestSignal()
+        defer { resume.finish() }
+        old.suspendBlob = { started.finish(); await resume.wait() }
         let late = Task { try await WebTilePackageLoader.load(tileId: tileA, transport: old, cache: a) }
-        for await _ in started {}
+        await started.wait()
         b.forgetJournal()
         _ = try await WebTilePackageLoader.load(tileId: tileB, transport: new, cache: b)
-        resume?.resume()
+        resume.finish()
         _ = try await late.value
         #expect(a.read(WebTileCID.blobCID(of: html)) == nil)
         #expect(b.read(WebTileCID.blobCID(of: other)) == other)
@@ -558,21 +587,20 @@ struct WebTileOpenFlowTests {
         let environment = FakeEnvironment()
         let flow = flow(environment)
         environment.fake.opens = [opened("ts_one"), opened("ts_two")]
-        var resume: CheckedContinuation<WebTileHTTPReply, Never>?
-        let (started, gate) = AsyncStream<Void>.makeStream()
-        environment.fake.suspendedOpen = { _ in
-            await withCheckedContinuation { c in
-                resume = c
-                gate.yield()
-                gate.finish()
-            }
+        let resume = TestSignal()
+        defer { resume.finish() }
+        let started = TestSignal()
+        environment.fake.suspendedOpen = { reply in
+            started.finish()
+            await resume.wait()
+            return reply
         }
         let first = Task { await flow.open(tileId: tileA, title: "", entry: .dashboard) }
-        for await _ in started { break }
+        await started.wait()
         environment.fake.suspendedOpen = nil
         flow.close(.owner)
         #expect(await flow.open(tileId: tileA, title: "", entry: .card) == .opened)
-        resume?.resume(returning: opened("ts_one"))
+        resume.finish()
         _ = await first.value
         await settle()
         #expect(environment.fake.closed == ["ts_one"])
@@ -656,13 +684,14 @@ struct WebTileOpenFlowTests {
             let fake = environment.fake
             fake.opens = [opened("ts_one"), opened("ts_two"), opened("ts_three")]
             _ = await flow.open(tileId: tileA, title: "", entry: .card)
-            let (started, signal) = AsyncStream<Void>.makeStream()
-            let (released, closed) = AsyncStream<Void>.makeStream()
-            var resume: CheckedContinuation<Void, Never>?
-            fake.suspendStatus = { await withCheckedContinuation { resume = $0; signal.finish() } }
-            fake.didClose = { if $0 == "ts_two" { closed.finish() } }
+            let started = TestSignal()
+            let released = TestSignal()
+            let resume = TestSignal()
+            defer { resume.finish() }
+            fake.suspendStatus = { started.finish(); await resume.wait() }
+            fake.didClose = { if $0 == "ts_two" { released.finish() } }
             let reload = flow.queueReload(tileId: tileA, title: "")
-            for await _ in started {}
+            await started.wait()
             #expect(flow.current == nil)
             fake.suspendStatus = nil
             switch successor {
@@ -673,9 +702,9 @@ struct WebTileOpenFlowTests {
             default: break
             }
             _ = await flow.open(tileId: tileA, title: "", entry: .card)
-            resume?.resume()
+            resume.finish()
             await reload.value
-            for await _ in released {}
+            await released.wait()
             #expect(environment.dismissed == (successor == 4 ? 0 : 1))
             #expect(flow.current?.sessionId == (successor == 4 ? "ts_three" : nil))
             #expect(environment.notices.isEmpty)
@@ -693,20 +722,21 @@ struct WebTileOpenFlowTests {
                 fake.dataReplies = [journalError(404, "session_not_found")]
             }
             fake.opens = [opened("ts_late")]
-            let (started, signal) = AsyncStream<Void>.makeStream()
-            let (released, closed) = AsyncStream<Void>.makeStream()
-            var resume: CheckedContinuation<Void, Never>?
-            fake.suspendStatus = { await withCheckedContinuation { resume = $0; signal.finish() } }
-            fake.didClose = { if $0 == "ts_late" { closed.finish() } }
+            let started = TestSignal()
+            let released = TestSignal()
+            let resume = TestSignal()
+            defer { resume.finish() }
+            fake.suspendStatus = { started.finish(); await resume.wait() }
+            fake.didClose = { if $0 == "ts_late" { released.finish() } }
             let pending = Task {
                 if renew { _ = try? await flow.current?.relay(request) }
                 else { _ = await flow.open(tileId: tileA, title: "", entry: .card) }
             }
-            for await _ in started {}
+            await started.wait()
             flow.tilesOff()
-            resume?.resume()
+            resume.finish()
             await pending.value
-            for await _ in released {}
+            await released.wait()
             #expect(flow.current == nil)
             #expect(fake.closed.filter { $0 == "ts_late" }.count == 1)
             #expect(environment.presented.count == (renew ? 1 : 0))
@@ -844,19 +874,24 @@ struct WebTileSessionTests {
             defer { withExtendedLifetime(flow) {} }
             let gone = journalError(404, "session_not_found")
             environment.fake.dataReplies = [gone, gone, WebTileHTTPReply(status: 200, body: json(["tile_reply": ["id": "r1", "ok": true]]))]
-            var resume: CheckedContinuation<WebTileHTTPReply, Never>?
-            let (started, signal) = AsyncStream<Void>.makeStream()
-            environment.fake.suspendedOpen = { _ in await withCheckedContinuation { resume = $0; signal.finish() } }
+            let resume = TestSignal()
+            defer { resume.finish() }
+            let started = TestSignal()
+            environment.fake.suspendedOpen = { _ in
+                started.finish()
+                await resume.wait()
+                return opened("ts_two")
+            }
             let first = Task { (try? await session.relay(request)) != nil }
-            for await _ in started {}
-            let (reading, observed) = AsyncStream<Void>.makeStream()
-            environment.fake.didRead = { observed.finish() }
+            await started.wait()
+            let reading = TestSignal()
+            environment.fake.didRead = { reading.finish() }
             let second = Task { (try? await session.relay(request)) != nil }
-            for await _ in reading {}
+            await reading.wait()
             #expect(environment.fake.dataSessions == ["ts_one", "ts_one"])
             first.cancel()
             if closeAll { flow.lockFired() }
-            resume?.resume(returning: opened("ts_two"))
+            resume.finish()
             #expect(await first.value == false)
             #expect(await second.value == !closeAll)
             await settle()
@@ -876,15 +911,16 @@ struct WebTileSessionTests {
         ]))
         environment.fake.opens = [opened("ts_two")]
         environment.fake.dataReplies = [journalError(404, "session_not_found"), action, action]
-        var resume: CheckedContinuation<Void, Never>?
-        let (started, signal) = AsyncStream<Void>.makeStream()
-        environment.fake.suspendData = { await withCheckedContinuation { resume = $0; signal.finish() } }
+        let resume = TestSignal()
+        defer { resume.finish() }
+        let started = TestSignal()
+        environment.fake.suspendData = { started.finish(); await resume.wait() }
         let late = Task { (try? await session.relay(request)) != nil }
-        for await _ in started {}
+        await started.wait()
         environment.fake.suspendData = nil
         _ = try await session.relay(request)
         #expect(environment.records.count == 1)
-        resume?.resume()
+        resume.finish()
         #expect(await late.value == false)
         #expect(environment.records.count == 1)
     }
