@@ -1345,9 +1345,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e696e746567726974796d69736d61746368</key>
 	<string>ไฟล์ที่ได้รับไม่สมบูรณ์ ลองส่งอีกครั้ง</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e696e796f75726a6f75726e616c</key>
-	<string>reached your journal.</string>
+	<string>ส่งถึง journal ของคุณแล้ว</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e696e796f75726a6f75726e616c72656c6174697665</key>
-	<string>reached your journal · ⁨%1$@⁩</string>
+	<string>ส่งถึง journal ของคุณแล้ว · ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e697473616c7265616479676f6e6566726f6d74686973646576696365</key>
 	<string>รายการนี้ไม่อยู่บนอุปกรณ์นี้แล้ว</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e697473616c7265616479696e796f75726a6f75726e616c</key>
@@ -1391,21 +1391,21 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e726563656e74</key>
 	<string>ล่าสุด</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e726563656e74636f6d706c657465</key>
-	<string>import complete · ⁨%1$@⁩</string>
+	<string>นำเข้าเสร็จแล้ว · ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e726563656e74636f6d706c65746561313179</key>
-	<string>⁨%1$@⁩, import complete, ⁨%2$@⁩. open in your journal.</string>
+	<string>⁨%1$@⁩ นำเข้าเสร็จแล้ว ⁨%2$@⁩ เปิดใน journal ของคุณ</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e726563656e74636f6d706c657465706c61696e61313179</key>
-	<string>⁨%1$@⁩, import complete, ⁨%2$@⁩.</string>
+	<string>⁨%1$@⁩ นำเข้าเสร็จแล้ว ⁨%2$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e726563656e746661696c6564</key>
-	<string>import failed · ⁨%1$@⁩</string>
+	<string>นำเข้าไม่สำเร็จ · ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e726563656e746661696c656461313179</key>
-	<string>⁨%1$@⁩, import failed, ⁨%2$@⁩. open in your journal.</string>
+	<string>⁨%1$@⁩ นำเข้าไม่สำเร็จ ⁨%2$@⁩ เปิดใน journal ของคุณ</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e726563656e746661696c6564706c61696e61313179</key>
-	<string>⁨%1$@⁩, import failed, ⁨%2$@⁩.</string>
+	<string>⁨%1$@⁩ นำเข้าไม่สำเร็จ ⁨%2$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e726563656e74726f7761313179</key>
-	<string>⁨%1$@⁩, reached your journal, ⁨%2$@⁩. open in your journal.</string>
+	<string>⁨%1$@⁩ ส่งถึง journal ของคุณแล้ว ⁨%2$@⁩ เปิดใน journal ของคุณ</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e726563656e74726f77706c61696e61313179</key>
-	<string>⁨%1$@⁩, reached your journal, ⁨%2$@⁩.</string>
+	<string>⁨%1$@⁩ ส่งถึง journal ของคุณแล้ว ⁨%2$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e72656d6f7665</key>
 	<string>นำออก</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e72656d6f766532</key>
@@ -1427,7 +1427,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e736176696e676f6e746869736465766963656f66</key>
 	<string>กำลังบันทึกบนอุปกรณ์นี้: ⁨%1$@⁩ จาก ⁨%2$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e73637265656e73686f7473636f6d65696e6f6e74686569726f776e</key>
-	<string>screenshots you take</string>
+	<string>ภาพหน้าจอที่คุณถ่าย</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e73656e64616761696e746f726576696577</key>
 	<string>ส่งอีกครั้งเพื่อตรวจทาน</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e73656e64696e67</key>

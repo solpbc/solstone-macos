@@ -852,7 +852,7 @@ macos.desktopimportpage.importswaituntilyouconfirmyourjournalsmark = ဂျာ�
 
 macos.desktopimportpage.importswaituntilyourjournalisupdated = ဂျာနယ်ကို အပ်ဒိတ်မလုပ်မချင်း ထည့်သွင်းမည့်အရာများ စောင့်နေသည်။
 
-macos.desktopimportpage.inyourjournal = သင့်ဂျာနယ်ထဲတွင် ရှိသည်။
+macos.desktopimportpage.inyourjournal = သင့်ဂျာနယ်သို့ ရောက်ပြီ။
 
 macos.desktopimportpage.itsalreadygonefromthisdevice = ဤစက်ပေါ်တွင် မရှိတော့ပါ။
 
@@ -884,7 +884,7 @@ macos.desktopimportpage.savedonthisdevice = ဤစက်တွင် သိမ�
 
 macos.desktopimportpage.savingonthisdeviceof = ဤစက်တွင် သိမ်းနေသည်:{ $slot0 }{ $value1 }{ $slot1 }အနက်{ $slot2 }{ $value0 }
 
-macos.desktopimportpage.screenshotscomeinontheirown = မျက်နှာပြင်ပုံများ အလိုအလျောက် ဝင်လာသည်။
+macos.desktopimportpage.screenshotscomeinontheirown = ရိုက်သည့် မျက်နှာပြင်ပုံများ
 
 macos.desktopimportpage.sending = ပို့နေသည်
 
@@ -2298,11 +2298,11 @@ macos.desktopimportpage.reviewiteminyourjournal = { $name } ကို ဂျာ�
 
 macos.desktopimportpage.senditemagaintoreview = ပြန်စစ်ရန် { $name } ကို ထပ်ပို့
 
-macos.desktopimportpage.inyourjournalrelative = သင့်ဂျာနယ်ထဲတွင် ရှိသည် · { $relative }
+macos.desktopimportpage.inyourjournalrelative = သင့်ဂျာနယ်သို့ ရောက်ပြီ · { $relative }
 
-macos.desktopimportpage.recentrowa11y = { $name }၊ သင့်ဂျာနယ်ထဲတွင် ရှိသည်၊ { $relative }။ ဂျာနယ်ထဲတွင် ဖွင့်ပါ။
+macos.desktopimportpage.recentrowa11y = { $name }၊ သင့်ဂျာနယ်သို့ ရောက်ပြီ၊ { $relative }။ ဂျာနယ်ထဲတွင် ဖွင့်ပါ။
 
-macos.desktopimportpage.recentrowplaina11y = { $name }၊ သင့်ဂျာနယ်ထဲတွင် ရှိသည်၊ { $relative }။
+macos.desktopimportpage.recentrowplaina11y = { $name }၊ သင့်ဂျာနယ်သို့ ရောက်ပြီ၊ { $relative }။
 
 macos.desktopimportpage.tilevalue = { $state }။ { $subline }။
 
@@ -3653,3 +3653,9 @@ macos.desktopimportpage.takeoutphotos.discovery.guarantee = ရှိနေသ�
 macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = ဤထုတ်ယူဖိုင်ရှိ အခြား Google Takeout ထုတ်ကုန်များကို ဤနေရာတွင် မထည့်သွင်းပါ။ ပံ့ပိုးသည့် အခြား Google Takeout ထုတ်ကုန်တစ်ခုကို ထည့်သွင်းရန် Google Photos မပါသည့် သီးခြား ထုတ်ယူဖိုင်ကို တောင်းခံပါ။
 macos.desktopimportpage.takeoutphotos.discovery.action.scanphotos = ဓာတ်ပုံများ စကင်ဖတ်…
 macos.desktopimportpage.takeoutphotos.discovery.a11y.scanphotos = { $name } မှ ဓာတ်ပုံများကို ပြန်စစ်ပြီး စကင်ဖတ်
+macos.desktopimportpage.recentcomplete = ထည့်သွင်းပြီးပါပြီ · { $relative }
+macos.desktopimportpage.recentfailed = ထည့်သွင်းမှု မအောင်မြင်ပါ · { $relative }
+macos.desktopimportpage.recentcompletea11y = { $name }၊ ထည့်သွင်းပြီးပါပြီ၊ { $relative }။ ဂျာနယ်ထဲတွင် ဖွင့်ပါ။
+macos.desktopimportpage.recentcompleteplaina11y = { $name }၊ ထည့်သွင်းပြီးပါပြီ၊ { $relative }။
+macos.desktopimportpage.recentfaileda11y = { $name }၊ ထည့်သွင်းမှု မအောင်မြင်ပါ၊ { $relative }။ ဂျာနယ်ထဲတွင် ဖွင့်ပါ။
+macos.desktopimportpage.recentfailedplaina11y = { $name }၊ ထည့်သွင်းမှု မအောင်မြင်ပါ၊ { $relative }။

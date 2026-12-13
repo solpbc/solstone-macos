@@ -852,7 +852,7 @@ macos.desktopimportpage.importswaituntilyouconfirmyourjournalsmark = आपक�
 
 macos.desktopimportpage.importswaituntilyourjournalisupdated = आपका जर्नल अपडेट होने तक इंपोर्ट इंतज़ार में रहेंगे।
 
-macos.desktopimportpage.inyourjournal = आपके जर्नल में।
+macos.desktopimportpage.inyourjournal = आपके जर्नल तक पहुँचा।
 
 macos.desktopimportpage.itsalreadygonefromthisdevice = यह पहले ही इस डिवाइस से हट चुका है।
 
@@ -884,7 +884,7 @@ macos.desktopimportpage.savedonthisdevice = इस डिवाइस पर स
 
 macos.desktopimportpage.savingonthisdeviceof = इस डिवाइस पर सहेजे जा रहे हैं:{ $slot0 }{ $value1 }{ $slot1 }में से{ $slot2 }{ $value0 }
 
-macos.desktopimportpage.screenshotscomeinontheirown = स्क्रीनशॉट अपने आप आते हैं।
+macos.desktopimportpage.screenshotscomeinontheirown = आप जो स्क्रीनशॉट लेते हैं
 
 macos.desktopimportpage.sending = भेजा जा रहा है
 
@@ -2298,11 +2298,11 @@ macos.desktopimportpage.reviewiteminyourjournal = अपने जर्नल �
 
 macos.desktopimportpage.senditemagaintoreview = { $name } को समीक्षा के लिए फिर भेजें
 
-macos.desktopimportpage.inyourjournalrelative = आपके जर्नल में · { $relative }
+macos.desktopimportpage.inyourjournalrelative = आपके जर्नल तक पहुँचा · { $relative }
 
-macos.desktopimportpage.recentrowa11y = { $name }, आपके जर्नल में, { $relative }। अपने जर्नल में खोलें।
+macos.desktopimportpage.recentrowa11y = { $name }, आपके जर्नल तक पहुँचा, { $relative }। अपने जर्नल में खोलें।
 
-macos.desktopimportpage.recentrowplaina11y = { $name }, आपके जर्नल में, { $relative }।
+macos.desktopimportpage.recentrowplaina11y = { $name }, आपके जर्नल तक पहुँचा, { $relative }।
 
 macos.desktopimportpage.tilevalue = { $state }। { $subline }।
 
@@ -3709,3 +3709,9 @@ macos.desktopimportpage.takeoutphotos.discovery.guarantee = मौजूदा �
 macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = इस एक्सपोर्ट के अन्य Google Takeout उत्पाद यहाँ इंपोर्ट नहीं किए जाते। किसी अन्य समर्थित Google Takeout उत्पाद को यहाँ लाने के लिए, Google Photos के बिना अलग एक्सपोर्ट मँगवाएँ।
 macos.desktopimportpage.takeoutphotos.discovery.action.scanphotos = फ़ोटो स्कैन करें…
 macos.desktopimportpage.takeoutphotos.discovery.a11y.scanphotos = { $name } से फ़ोटो की समीक्षा करें और उन्हें स्कैन करें
+macos.desktopimportpage.recentcomplete = इंपोर्ट पूरा हुआ · { $relative }
+macos.desktopimportpage.recentfailed = इंपोर्ट विफल · { $relative }
+macos.desktopimportpage.recentcompletea11y = { $name }, इंपोर्ट पूरा हुआ, { $relative }। अपने जर्नल में खोलें।
+macos.desktopimportpage.recentcompleteplaina11y = { $name }, इंपोर्ट पूरा हुआ, { $relative }।
+macos.desktopimportpage.recentfaileda11y = { $name }, इंपोर्ट विफल, { $relative }। अपने जर्नल में खोलें।
+macos.desktopimportpage.recentfailedplaina11y = { $name }, इंपोर्ट विफल, { $relative }।

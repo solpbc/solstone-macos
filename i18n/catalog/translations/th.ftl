@@ -1105,9 +1105,9 @@ macos.desktopimportpage.insufficientspace = ที่เก็บ journal ขอ
 
 macos.desktopimportpage.integritymismatch = ไฟล์ที่ได้รับไม่สมบูรณ์ ลองส่งอีกครั้ง
 
-macos.desktopimportpage.inyourjournal = อยู่ใน journal ของคุณ
+macos.desktopimportpage.inyourjournal = ส่งถึง journal ของคุณแล้ว
 
-macos.desktopimportpage.inyourjournalrelative = อยู่ใน journal ของคุณ · { $relative }
+macos.desktopimportpage.inyourjournalrelative = ส่งถึง journal ของคุณแล้ว · { $relative }
 
 macos.desktopimportpage.itsalreadygonefromthisdevice = รายการนี้ไม่อยู่บนอุปกรณ์นี้แล้ว
 
@@ -1165,9 +1165,9 @@ macos.desktopimportpage.readytoreview = พร้อมให้ตรวจท�
 
 macos.desktopimportpage.recent = ล่าสุด
 
-macos.desktopimportpage.recentrowa11y = { $name } อยู่ใน journal ของคุณ { $relative } เปิดใน journal ของคุณ
+macos.desktopimportpage.recentrowa11y = { $name } ส่งถึง journal ของคุณแล้ว { $relative } เปิดใน journal ของคุณ
 
-macos.desktopimportpage.recentrowplaina11y = { $name } อยู่ใน journal ของคุณ { $relative }
+macos.desktopimportpage.recentrowplaina11y = { $name } ส่งถึง journal ของคุณแล้ว { $relative }
 
 macos.desktopimportpage.remove = นำออก
 
@@ -1189,7 +1189,7 @@ macos.desktopimportpage.savedonthisdevice = บันทึกบนอุปก
 
 macos.desktopimportpage.savingonthisdeviceof = กำลังบันทึกบนอุปกรณ์นี้:{ $slot0 }{ $value0 }{ $slot1 }จาก{ $slot2 }{ $value1 }
 
-macos.desktopimportpage.screenshotscomeinontheirown = ระบบรับภาพหน้าจอเข้ามาเอง
+macos.desktopimportpage.screenshotscomeinontheirown = ภาพหน้าจอที่คุณถ่าย
 
 macos.desktopimportpage.sendagaintoreview = ส่งอีกครั้งเพื่อตรวจทาน
 
@@ -3583,3 +3583,9 @@ macos.desktopimportpage.takeoutphotos.discovery.guarantee = สแกนใน�
 macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = ที่นี่จะไม่นำเข้าผลิตภัณฑ์อื่นของ Google Takeout ในไฟล์ส่งออกนี้ หากต้องการนำเข้าผลิตภัณฑ์อื่นของ Google Takeout ที่รองรับ ให้ขอไฟล์ส่งออกแยกต่างหากที่ไม่มี Google Photos
 macos.desktopimportpage.takeoutphotos.discovery.action.scanphotos = สแกนรูปภาพ…
 macos.desktopimportpage.takeoutphotos.discovery.a11y.scanphotos = ตรวจทานและสแกนรูปภาพจาก { $name }
+macos.desktopimportpage.recentcomplete = นำเข้าเสร็จแล้ว · { $relative }
+macos.desktopimportpage.recentfailed = นำเข้าไม่สำเร็จ · { $relative }
+macos.desktopimportpage.recentcompletea11y = { $name } นำเข้าเสร็จแล้ว { $relative } เปิดใน journal ของคุณ
+macos.desktopimportpage.recentcompleteplaina11y = { $name } นำเข้าเสร็จแล้ว { $relative }
+macos.desktopimportpage.recentfaileda11y = { $name } นำเข้าไม่สำเร็จ { $relative } เปิดใน journal ของคุณ
+macos.desktopimportpage.recentfailedplaina11y = { $name } นำเข้าไม่สำเร็จ { $relative }

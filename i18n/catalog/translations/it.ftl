@@ -948,9 +948,9 @@ macos.desktopimportpage.importswaituntilyouconfirmyourjournalsmark = le importaz
 
 macos.desktopimportpage.importswaituntilyourjournalisupdated = le importazioni restano in attesa finché il tuo diario non è aggiornato.
 
-macos.desktopimportpage.inyourjournal = nel tuo diario.
+macos.desktopimportpage.inyourjournal = arrivato nel tuo diario.
 
-macos.desktopimportpage.inyourjournalrelative = nel tuo diario · { $relative }
+macos.desktopimportpage.inyourjournalrelative = arrivato nel tuo diario · { $relative }
 
 macos.desktopimportpage.itsalreadygonefromthisdevice = non c'è più su questo dispositivo.
 
@@ -988,9 +988,9 @@ macos.desktopimportpage.readytoreview = pronta da rivedere
 
 macos.desktopimportpage.recent = recenti
 
-macos.desktopimportpage.recentrowa11y = { $name }, nel tuo diario, { $relative }. apri nel tuo diario.
+macos.desktopimportpage.recentrowa11y = { $name }, arrivato nel tuo diario, { $relative }. apri nel tuo diario.
 
-macos.desktopimportpage.recentrowplaina11y = { $name }, nel tuo diario, { $relative }.
+macos.desktopimportpage.recentrowplaina11y = { $name }, arrivato nel tuo diario, { $relative }.
 
 macos.desktopimportpage.remove = rimuovi
 
@@ -1010,7 +1010,7 @@ macos.desktopimportpage.savedonthisdevice = salvato su questo dispositivo:{ $slo
 
 macos.desktopimportpage.savingonthisdeviceof = salvataggio su questo dispositivo:{ $slot0 }{ $value0 }{ $slot1 }di{ $slot2 }{ $value1 }
 
-macos.desktopimportpage.screenshotscomeinontheirown = gli screenshot arrivano da soli.
+macos.desktopimportpage.screenshotscomeinontheirown = screenshot che fai
 
 macos.desktopimportpage.sendagaintoreview = invia di nuovo per rivedere
 
@@ -3843,3 +3843,9 @@ macos.desktopimportpage.takeoutphotos.discovery.guarantee = la scansione avviene
 macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = gli altri prodotti Google Takeout in questa esportazione non vengono importati qui. per importare un altro prodotto Google Takeout supportato, richiedi un'esportazione separata senza Google Photos.
 macos.desktopimportpage.takeoutphotos.discovery.action.scanphotos = scansiona foto…
 macos.desktopimportpage.takeoutphotos.discovery.a11y.scanphotos = rivedi e scansiona le foto da { $name }
+macos.desktopimportpage.recentcomplete = importazione completata · { $relative }
+macos.desktopimportpage.recentfailed = importazione non riuscita · { $relative }
+macos.desktopimportpage.recentcompletea11y = { $name }, importazione completata, { $relative }. apri nel tuo diario.
+macos.desktopimportpage.recentcompleteplaina11y = { $name }, importazione completata, { $relative }.
+macos.desktopimportpage.recentfaileda11y = { $name }, importazione non riuscita, { $relative }. apri nel tuo diario.
+macos.desktopimportpage.recentfailedplaina11y = { $name }, importazione non riuscita, { $relative }.

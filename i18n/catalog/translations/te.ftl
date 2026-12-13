@@ -852,7 +852,7 @@ macos.desktopimportpage.importswaituntilyouconfirmyourjournalsmark = మీర�
 
 macos.desktopimportpage.importswaituntilyourjournalisupdated = మీ జర్నల్ అప్‌డేట్ అయే వరకు ఇంపోర్ట్‌లు వేచి ఉంటాయి.
 
-macos.desktopimportpage.inyourjournal = మీ జర్నల్‌లో.
+macos.desktopimportpage.inyourjournal = జర్నల్‌కు చేరింది.
 
 macos.desktopimportpage.itsalreadygonefromthisdevice = అది ఈ పరికరం నుండి ఇప్పటికే పోయింది.
 
@@ -884,7 +884,7 @@ macos.desktopimportpage.savedonthisdevice = ఈ పరికరంలో సే�
 
 macos.desktopimportpage.savingonthisdeviceof = ఈ పరికరంలో సేవ్ అవుతోంది:{ $slot0 }{ $value0 }{ $slot1 }/{ $slot2 }{ $value1 }
 
-macos.desktopimportpage.screenshotscomeinontheirown = స్క్రీన్‌షాట్‌లు తమంతట తామే వస్తాయి.
+macos.desktopimportpage.screenshotscomeinontheirown = మీరు తీసే స్క్రీన్‌షాట్‌లు
 
 macos.desktopimportpage.sending = పంపిస్తోంది
 
@@ -2298,11 +2298,11 @@ macos.desktopimportpage.reviewiteminyourjournal = మీ జర్నల్‌�
 
 macos.desktopimportpage.senditemagaintoreview = సమీక్షకు { $name } మళ్ళీ పంపండి
 
-macos.desktopimportpage.inyourjournalrelative = మీ జర్నల్‌లో · { $relative }
+macos.desktopimportpage.inyourjournalrelative = జర్నల్‌కు చేరింది · { $relative }
 
-macos.desktopimportpage.recentrowa11y = { $name }, మీ జర్నల్‌లో, { $relative }. మీ జర్నల్‌లో తెరవండి.
+macos.desktopimportpage.recentrowa11y = { $name }, జర్నల్‌కు చేరింది, { $relative }. మీ జర్నల్‌లో తెరవండి.
 
-macos.desktopimportpage.recentrowplaina11y = { $name }, మీ జర్నల్‌లో, { $relative }.
+macos.desktopimportpage.recentrowplaina11y = { $name }, జర్నల్‌కు చేరింది, { $relative }.
 
 macos.desktopimportpage.tilevalue = { $state }. { $subline }.
 
@@ -3744,3 +3744,9 @@ macos.desktopimportpage.takeoutphotos.discovery.guarantee = ఉన్న చో�
 macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = ఈ ఎక్స్‌పోర్ట్‌లోని ఇతర Google Takeout ఉత్పత్తులు ఇక్కడ ఇంపోర్ట్ కావు. మద్దతు ఉన్న మరో Google Takeout ఉత్పత్తిని తీసుకురావడానికి, Google Photos లేకుండా వేరే ఎక్స్‌పోర్ట్ కోరండి.
 macos.desktopimportpage.takeoutphotos.discovery.action.scanphotos = ఫోటోలు స్కాన్ చేయండి…
 macos.desktopimportpage.takeoutphotos.discovery.a11y.scanphotos = { $name } నుండి ఫోటోలను సమీక్షించి స్కాన్ చేయండి
+macos.desktopimportpage.recentcomplete = ఇంపోర్ట్ పూర్తయింది · { $relative }
+macos.desktopimportpage.recentfailed = ఇంపోర్ట్ విఫలమైంది · { $relative }
+macos.desktopimportpage.recentcompletea11y = { $name }, ఇంపోర్ట్ పూర్తయింది, { $relative }. మీ జర్నల్‌లో తెరవండి.
+macos.desktopimportpage.recentcompleteplaina11y = { $name }, ఇంపోర్ట్ పూర్తయింది, { $relative }.
+macos.desktopimportpage.recentfaileda11y = { $name }, ఇంపోర్ట్ విఫలమైంది, { $relative }. మీ జర్నల్‌లో తెరవండి.
+macos.desktopimportpage.recentfailedplaina11y = { $name }, ఇంపోర్ట్ విఫలమైంది, { $relative }.

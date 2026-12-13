@@ -46927,7 +46927,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "reached your journal."
+            "value": "hat dein Journal erreicht."
           }
         },
         "en-US": {
@@ -46939,49 +46939,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "reached your journal."
+            "value": "llegó a tu diario."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "reached your journal."
+            "value": "arrivé dans ton journal."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "reached your journal."
+            "value": "आपके जर्नल तक पहुँचा।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "reached your journal."
+            "value": "arrivato nel tuo diario."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "reached your journal."
+            "value": "သင့်ဂျာနယ်သို့ ရောက်ပြီ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "reached your journal."
+            "value": "జర్నల్‌కు చేరింది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "reached your journal."
+            "value": "ส่งถึง journal ของคุณแล้ว"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "reached your journal."
+            "value": "已送到你的 journal。"
           }
         }
       }
@@ -46991,7 +46991,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "reached your journal · ⁨%1$@⁩"
+            "value": "hat dein Journal erreicht · ⁨%1$@⁩"
           }
         },
         "en-US": {
@@ -47003,49 +47003,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "reached your journal · ⁨%1$@⁩"
+            "value": "llegó a tu diario · ⁨%1$@⁩"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "reached your journal · ⁨%1$@⁩"
+            "value": "arrivé dans ton journal · ⁨%1$@⁩"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "reached your journal · ⁨%1$@⁩"
+            "value": "आपके जर्नल तक पहुँचा · ⁨%1$@⁩"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "reached your journal · ⁨%1$@⁩"
+            "value": "arrivato nel tuo diario · ⁨%1$@⁩"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "reached your journal · ⁨%1$@⁩"
+            "value": "သင့်ဂျာနယ်သို့ ရောက်ပြီ · ⁨%1$@⁩"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "reached your journal · ⁨%1$@⁩"
+            "value": "జర్నల్‌కు చేరింది · ⁨%1$@⁩"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "reached your journal · ⁨%1$@⁩"
+            "value": "ส่งถึง journal ของคุณแล้ว · ⁨%1$@⁩"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "reached your journal · ⁨%1$@⁩"
+            "value": "已送到你的 journal · ⁨%1$@⁩"
           }
         }
       }
@@ -49251,7 +49251,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "import complete · ⁨%1$@⁩"
+            "value": "Import abgeschlossen · ⁨%1$@⁩"
           }
         },
         "en-US": {
@@ -49263,49 +49263,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "import complete · ⁨%1$@⁩"
+            "value": "importación completa · ⁨%1$@⁩"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "import complete · ⁨%1$@⁩"
+            "value": "importation terminée · ⁨%1$@⁩"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "import complete · ⁨%1$@⁩"
+            "value": "इंपोर्ट पूरा हुआ · ⁨%1$@⁩"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "import complete · ⁨%1$@⁩"
+            "value": "importazione completata · ⁨%1$@⁩"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "import complete · ⁨%1$@⁩"
+            "value": "ထည့်သွင်းပြီးပါပြီ · ⁨%1$@⁩"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "import complete · ⁨%1$@⁩"
+            "value": "ఇంపోర్ట్ పూర్తయింది · ⁨%1$@⁩"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "import complete · ⁨%1$@⁩"
+            "value": "นำเข้าเสร็จแล้ว · ⁨%1$@⁩"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "import complete · ⁨%1$@⁩"
+            "value": "导入已完成 · ⁨%1$@⁩"
           }
         }
       }
@@ -49315,7 +49315,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩, Import abgeschlossen, ⁨%2$@⁩. in deinem Journal öffnen."
           }
         },
         "en-US": {
@@ -49327,49 +49327,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩, importación completa, ⁨%2$@⁩. abrir en tu diario."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩, importation terminée, ⁨%2$@⁩. ouvrir dans ton journal."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩, इंपोर्ट पूरा हुआ, ⁨%2$@⁩। अपने जर्नल में खोलें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩, importazione completata, ⁨%2$@⁩. apri nel tuo diario."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩၊ ထည့်သွင်းပြီးပါပြီ၊ ⁨%2$@⁩။ ဂျာနယ်ထဲတွင် ဖွင့်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩, ఇంపోర్ట్ పూర్తయింది, ⁨%2$@⁩. మీ జర్నల్‌లో తెరవండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩ นำเข้าเสร็จแล้ว ⁨%2$@⁩ เปิดใน journal ของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩，导入已完成，⁨%2$@⁩。在你的 journal 里打开。"
           }
         }
       }
@@ -49379,7 +49379,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, Import abgeschlossen, ⁨%2$@⁩."
           }
         },
         "en-US": {
@@ -49391,49 +49391,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, importación completa, ⁨%2$@⁩."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, importation terminée, ⁨%2$@⁩."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, इंपोर्ट पूरा हुआ, ⁨%2$@⁩।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, importazione completata, ⁨%2$@⁩."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩၊ ထည့်သွင်းပြီးပါပြီ၊ ⁨%2$@⁩။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, ఇంపోర్ట్ పూర్తయింది, ⁨%2$@⁩."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩ นำเข้าเสร็จแล้ว ⁨%2$@⁩"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩，导入已完成，⁨%2$@⁩。"
           }
         }
       }
@@ -49443,7 +49443,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "import failed · ⁨%1$@⁩"
+            "value": "Import fehlgeschlagen · ⁨%1$@⁩"
           }
         },
         "en-US": {
@@ -49455,49 +49455,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "import failed · ⁨%1$@⁩"
+            "value": "no se pudo importar · ⁨%1$@⁩"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "import failed · ⁨%1$@⁩"
+            "value": "échec de l’importation · ⁨%1$@⁩"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "import failed · ⁨%1$@⁩"
+            "value": "इंपोर्ट विफल · ⁨%1$@⁩"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "import failed · ⁨%1$@⁩"
+            "value": "importazione non riuscita · ⁨%1$@⁩"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "import failed · ⁨%1$@⁩"
+            "value": "ထည့်သွင်းမှု မအောင်မြင်ပါ · ⁨%1$@⁩"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "import failed · ⁨%1$@⁩"
+            "value": "ఇంపోర్ట్ విఫలమైంది · ⁨%1$@⁩"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "import failed · ⁨%1$@⁩"
+            "value": "นำเข้าไม่สำเร็จ · ⁨%1$@⁩"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "import failed · ⁨%1$@⁩"
+            "value": "导入失败 · ⁨%1$@⁩"
           }
         }
       }
@@ -49507,7 +49507,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩, Import fehlgeschlagen, ⁨%2$@⁩. in deinem Journal öffnen."
           }
         },
         "en-US": {
@@ -49519,49 +49519,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩, no se pudo importar, ⁨%2$@⁩. abrir en tu diario."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩, échec de l’importation, ⁨%2$@⁩. ouvrir dans ton journal."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩, इंपोर्ट विफल, ⁨%2$@⁩। अपने जर्नल में खोलें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩, importazione non riuscita, ⁨%2$@⁩. apri nel tuo diario."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩၊ ထည့်သွင်းမှု မအောင်မြင်ပါ၊ ⁨%2$@⁩။ ဂျာနယ်ထဲတွင် ဖွင့်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩, ఇంపోర్ట్ విఫలమైంది, ⁨%2$@⁩. మీ జర్నల్‌లో తెరవండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩ นำเข้าไม่สำเร็จ ⁨%2$@⁩ เปิดใน journal ของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩，导入失败，⁨%2$@⁩。在你的 journal 里打开。"
           }
         }
       }
@@ -49571,7 +49571,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, Import fehlgeschlagen, ⁨%2$@⁩."
           }
         },
         "en-US": {
@@ -49583,49 +49583,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, no se pudo importar, ⁨%2$@⁩."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, échec de l’importation, ⁨%2$@⁩."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, इंपोर्ट विफल, ⁨%2$@⁩।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, importazione non riuscita, ⁨%2$@⁩."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩၊ ထည့်သွင်းမှု မအောင်မြင်ပါ၊ ⁨%2$@⁩။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, ఇంపోర్ట్ విఫలమైంది, ⁨%2$@⁩."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩ นำเข้าไม่สำเร็จ ⁨%2$@⁩"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩，导入失败，⁨%2$@⁩。"
           }
         }
       }
@@ -49635,7 +49635,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩, hat dein Journal erreicht, ⁨%2$@⁩. in deinem Journal öffnen."
           }
         },
         "en-US": {
@@ -49647,49 +49647,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩, llegó a tu diario, ⁨%2$@⁩. abrir en tu diario."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩, arrivé dans ton journal, ⁨%2$@⁩. ouvrir dans ton journal."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩, आपके जर्नल तक पहुँचा, ⁨%2$@⁩। अपने जर्नल में खोलें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩, arrivato nel tuo diario, ⁨%2$@⁩. apri nel tuo diario."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩၊ သင့်ဂျာနယ်သို့ ရောက်ပြီ၊ ⁨%2$@⁩။ ဂျာနယ်ထဲတွင် ဖွင့်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩, జర్నల్‌కు చేరింది, ⁨%2$@⁩. మీ జర్నల్‌లో తెరవండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩ ส่งถึง journal ของคุณแล้ว ⁨%2$@⁩ เปิดใน journal ของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩. open in your journal."
+            "value": "⁨%1$@⁩，已送到你的 journal，⁨%2$@⁩。在你的 journal 里打开。"
           }
         }
       }
@@ -49699,7 +49699,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, hat dein Journal erreicht, ⁨%2$@⁩."
           }
         },
         "en-US": {
@@ -49711,49 +49711,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, llegó a tu diario, ⁨%2$@⁩."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, arrivé dans ton journal, ⁨%2$@⁩."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, आपके जर्नल तक पहुँचा, ⁨%2$@⁩।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, arrivato nel tuo diario, ⁨%2$@⁩."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩၊ သင့်ဂျာနယ်သို့ ရောက်ပြီ၊ ⁨%2$@⁩။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, జర్నల్‌కు చేరింది, ⁨%2$@⁩."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩ ส่งถึง journal ของคุณแล้ว ⁨%2$@⁩"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩，已送到你的 journal，⁨%2$@⁩。"
           }
         }
       }
@@ -50403,7 +50403,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "screenshots you take"
+            "value": "Bildschirmfotos, die du machst"
           }
         },
         "en-US": {
@@ -50415,49 +50415,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "screenshots you take"
+            "value": "capturas de pantalla que tomas"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "screenshots you take"
+            "value": "captures d’écran que tu prends"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "screenshots you take"
+            "value": "आप जो स्क्रीनशॉट लेते हैं"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "screenshots you take"
+            "value": "screenshot che fai"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "screenshots you take"
+            "value": "ရိုက်သည့် မျက်နှာပြင်ပုံများ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "screenshots you take"
+            "value": "మీరు తీసే స్క్రీన్‌షాట్‌లు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "screenshots you take"
+            "value": "ภาพหน้าจอที่คุณถ่าย"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "screenshots you take"
+            "value": "你截取的截图"
           }
         }
       }
