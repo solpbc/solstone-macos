@@ -3,10 +3,92 @@
 
 import AppKit
 import SwiftUI
-private extension NSColor {
-    convenience init(glow rgb: Int) {
-        self.init(srgbRed: CGFloat(rgb >> 16) / 255, green: CGFloat(rgb >> 8 & 255) / 255,
-                  blue: CGFloat(rgb & 255) / 255, alpha: 1)
+enum GlowPalette {
+    static func nsColor(_ rgb: Int) -> NSColor {
+        NSColor(srgbRed: CGFloat(rgb >> 16) / 255, green: CGFloat(rgb >> 8 & 255) / 255,
+                blue: CGFloat(rgb & 255) / 255, alpha: 1)
+    }
+    static func color(_ rgb: Int) -> Color { Color(nsColor: nsColor(rgb)) }
+    static func orangeInk(dark: Bool) -> Color { color(dark ? 0xF2A451 : 0xB06A1A) }
+    static func danger(dark: Bool) -> Color { color(dark ? 0xD7998C : 0x9F2D2D) }
+}
+
+enum GlowTypingLayout {
+    static let maxWidth: CGFloat = 540
+    static let minWidth: CGFloat = 56
+    static let minHeight: CGFloat = 54
+
+    static func edgeInset(for stageSize: CGSize) -> CGFloat {
+        guard stageSize.width > 0, stageSize.height > 0 else { return 0 }
+        let edge = min(96, max(48, min(stageSize.width, stageSize.height) * 0.16)).rounded()
+        return edge + 4
+    }
+
+    static func stageFrame(stageSize: CGSize, measuredSize: CGSize, anchor: CGPoint?) -> CGRect {
+        guard stageSize.width > 0, stageSize.height > 0 else { return .zero }
+        let rawInset = edgeInset(for: stageSize)
+        let insetX = min(rawInset, stageSize.width / 2)
+        let insetY = min(rawInset, stageSize.height / 2)
+        let limit = min(maxWidth, max(0, stageSize.width - 2 * insetX))
+        let available = max(0, stageSize.height - 2 * insetY)
+        guard limit > 0, available > 0 else {
+            return CGRect(x: stageSize.width / 2, y: stageSize.height / 2, width: 0, height: 0)
+        }
+        let floorW = min(minWidth, limit)
+        let floorH = min(minHeight, available)
+        let rawW = measuredSize.width.isFinite ? max(0, measuredSize.width) : 0
+        let rawH = measuredSize.height.isFinite ? max(0, measuredSize.height) : 0
+        let width = min(limit, max(floorW, ceil(rawW)))
+        let height = min(available, max(floorH, ceil(rawH)))
+        let targetX = anchor.map { $0.x * stageSize.width } ?? stageSize.width / 2
+        let targetY = anchor.map { $0.y * stageSize.height } ?? (insetY + available / 2)
+        let maxX = stageSize.width - insetX - width
+        let maxY = stageSize.height - insetY - height
+        let x = min(maxX, max(insetX, targetX - width / 2))
+        let y = min(maxY, max(insetY, targetY - min(height / 2, 24)))
+        return CGRect(x: x, y: y, width: width, height: height)
+    }
+
+    static func unflippedFrame(from stageRect: CGRect, containerHeight: CGFloat) -> CGRect {
+        CGRect(x: stageRect.minX, y: containerHeight - stageRect.maxY,
+               width: stageRect.width, height: stageRect.height)
+    }
+
+    static func measuredSize(
+        text: String,
+        font: NSFont,
+        maxWidth: CGFloat,
+        containerInset: NSSize,
+        lineFragmentPadding: CGFloat
+    ) -> CGSize {
+        guard !text.isEmpty, maxWidth > 0 else { return .zero }
+        let extraX = 2 * (containerInset.width + lineFragmentPadding) + 12
+        let extraY = 2 * containerInset.height + 8
+        let textLimit = max(1, maxWidth - extraX)
+        let paragraph = NSMutableParagraphStyle()
+        paragraph.alignment = .center
+        let attrs: [NSAttributedString.Key: Any] = [.font: font, .paragraphStyle: paragraph]
+        let bounds = (text as NSString).boundingRect(
+            with: NSSize(width: textLimit, height: .greatestFiniteMagnitude),
+            options: [.usesLineFragmentOrigin, .usesFontLeading],
+            attributes: attrs
+        )
+        let lineHeight = ceil(font.ascender - font.descender + font.leading)
+        let trailingLine: CGFloat = text.hasSuffix("\n") ? lineHeight : 0
+        return CGSize(
+            width: ceil(bounds.width) + extraX,
+            height: ceil(bounds.height + trailingLine) + extraY
+        )
+    }
+
+    static func resolvedCaret(from localRect: CGRect, stageBounds: CGRect, fallbackZone: CGRect) -> CGPoint {
+        let validNumbers = localRect.origin.x.isFinite && localRect.origin.y.isFinite &&
+            localRect.size.width.isFinite && localRect.size.height.isFinite
+        if validNumbers, localRect.size.width >= 0, localRect.size.height > 0 {
+            let point = CGPoint(x: localRect.midX, y: localRect.midY)
+            if stageBounds.contains(point) { return point }
+        }
+        return CGPoint(x: fallbackZone.midX, y: fallbackZone.midY)
     }
 }
 
@@ -14,6 +96,12 @@ private extension NSColor {
 private final class GlowClose: NSButton {
     var night = true { didSet { needsDisplay = true } }
     private var hover = false { didSet { needsDisplay = true } }
+    override init(frame frameRect: NSRect) {
+        super.init(frame: frameRect)
+        focusRingType = .none
+    }
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError() }
     override var acceptsFirstResponder: Bool { true }
     override func updateTrackingAreas() {
         super.updateTrackingAreas()
@@ -26,10 +114,17 @@ private final class GlowClose: NSButton {
     override func becomeFirstResponder() -> Bool { needsDisplay = true; return true }
     override func resignFirstResponder() -> Bool { needsDisplay = true; return true }
     override func draw(_ dirtyRect: NSRect) {
-        guard hover || window?.firstResponder === self else { return }
-        NSColor(glow: night ? 0x181E2A : 0xFEFCF7).setFill()
+        let focused = window?.firstResponder === self
+        guard hover || focused else { return }
+        GlowPalette.nsColor(night ? 0x181E2A : 0xFEFCF7).setFill()
         NSBezierPath(ovalIn: bounds.insetBy(dx: 4, dy: 4)).fill()
-        NSColor(glow: night ? 0xFCF3E4 : 0x1A1A1A).setStroke()
+        if focused {
+            GlowPalette.nsColor(night ? 0xF2A451 : 0xB06A1A).setStroke()
+            let ring = NSBezierPath(ovalIn: bounds.insetBy(dx: 2, dy: 2))
+            ring.lineWidth = 2
+            ring.stroke()
+        }
+        GlowPalette.nsColor(night ? 0xFCF3E4 : 0x1A1A1A).setStroke()
         let cross = NSBezierPath()
         for dy in [-6.0, 6.0] {
             cross.move(to: CGPoint(x: bounds.midX - 6, y: bounds.midY - dy))
@@ -85,27 +180,32 @@ final class GlowWindow: NSWindow {
         content.addSubview(stage)
         let scroll = NSTextView.scrollableTextView()
         let editor = scroll.documentView as! NSTextView
+        let editorFont = NSFont.systemFont(ofSize: 22)
+        let paragraph = NSMutableParagraphStyle()
+        paragraph.alignment = .center
         scroll.drawsBackground = false
         scroll.hasVerticalScroller = false
+        scroll.translatesAutoresizingMaskIntoConstraints = true
+        scroll.contentView.postsBoundsChangedNotifications = true
         editor.drawsBackground = false
-        editor.font = .systemFont(ofSize: 22)
+        editor.font = editorFont
         editor.textColor = .white
         editor.insertionPointColor = .white
+        editor.alignment = .center
+        editor.defaultParagraphStyle = paragraph
+        editor.typingAttributes = [.font: editorFont, .foregroundColor: NSColor.white, .paragraphStyle: paragraph]
+        editor.textContainerInset = NSSize(width: 8, height: 10)
+        editor.isHorizontallyResizable = false
+        editor.isVerticallyResizable = true
+        editor.textContainer?.widthTracksTextView = true
         editor.setAccessibilityLabel(MacStrings.macos_glow_editor_placeholder_a11y())
         content.addSubview(scroll)
-        scroll.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            scroll.widthAnchor.constraint(equalTo: content.widthAnchor, multiplier: 0.68),
-            scroll.heightAnchor.constraint(equalTo: content.heightAnchor, multiplier: 0.68),
-            scroll.centerXAnchor.constraint(equalTo: content.centerXAnchor),
-            scroll.centerYAnchor.constraint(equalTo: content.centerYAnchor)
-        ])
         let label = window.label
-        label.textColor = NSColor(glow: 0xFCF3E4)
+        label.textColor = GlowPalette.nsColor(0xFCF3E4)
         window.settings.isBordered = false
-        window.settings.contentTintColor = NSColor(glow: 0xF2A451)
+        window.settings.contentTintColor = GlowPalette.nsColor(0xF2A451)
         window.settings.attributedTitle = NSAttributedString(string: window.settings.title,
-            attributes: [.foregroundColor: NSColor(glow: 0xF2A451)])
+            attributes: [.foregroundColor: GlowPalette.nsColor(0xF2A451)])
         let banner = window.banner
         window.settings.target = window
         window.settings.action = #selector(microphoneSettings)
@@ -113,8 +213,8 @@ final class GlowWindow: NSWindow {
         banner.addArrangedSubview(window.settings)
         banner.edgeInsets = NSEdgeInsets(top: 6, left: 10, bottom: 6, right: 10)
         banner.wantsLayer = true
-        banner.layer?.backgroundColor = NSColor(glow: 0x1E1916).cgColor
-        banner.layer?.borderColor = NSColor(glow: 0x484038).cgColor
+        banner.layer?.backgroundColor = GlowPalette.nsColor(0x1E1916).cgColor
+        banner.layer?.borderColor = GlowPalette.nsColor(0x484038).cgColor
         banner.layer?.borderWidth = 1
         banner.layer?.cornerRadius = 12
         banner.isHidden = true
@@ -224,14 +324,17 @@ struct GlowGuide: View {
     @State private var failed = false
     var proceed: () -> Bool
     private var dark: Bool { scheme == .dark }
-    private func ink(_ rgb: Int) -> Color { Color(nsColor: NSColor(glow: rgb)) }
+    private func ink(_ rgb: Int) -> Color { GlowPalette.color(rgb) }
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(MacStrings.macos_glow_guide_desktop_title()).font(.title2.weight(.semibold))
             Text(MacStrings.macos_glow_guide_desktop_body())
             Text(MacStrings.macos_glow_guide_desktop_gestures1())
             Text(MacStrings.macos_glow_guide_desktop_gestures2_focusends())
-            if failed { Text(MacStrings.macos_glow_settings_savefailed()) }
+            if failed {
+                Text(MacStrings.macos_glow_settings_savefailed())
+                    .foregroundStyle(GlowPalette.danger(dark: dark))
+            }
             Button { failed = !proceed() } label: {
                 Text(MacStrings.macos_glow_guide_desktop_cta()).fontWeight(.semibold)
                     .foregroundStyle(ink(0x1A1A1A))

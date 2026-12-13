@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+import AppKit
 import AVFoundation
 import CryptoKit
 import Foundation
@@ -378,5 +379,113 @@ struct GlowTests {
         #expect(!controller.available)
         reopened.update(identity: "two", route: nil)
         #expect(!reopened.available)
+    }
+
+    @Test func typingLayoutSizingAnchorUnflipAndNarrowClamps() {
+        let stage = CGSize(width: 1280, height: 800)
+        let font = NSFont.systemFont(ofSize: 22)
+        let inset = NSSize(width: 8, height: 10)
+        let linePad: CGFloat = 5
+        // On 1280x800: edge = min(96, max(48, 800 * 0.16)) = 96, edgeInset = 100.
+        let edgeInset = GlowTypingLayout.edgeInset(for: stage)
+        #expect(edgeInset == 100)
+        let maxW: CGFloat = 540
+
+        // Empty text produces a compact centered 56 x 54 band instead of spanning the viewport.
+        let emptyMeasured = GlowTypingLayout.measuredSize(
+            text: "", font: font, maxWidth: maxW, containerInset: inset, lineFragmentPadding: linePad
+        )
+        #expect(emptyMeasured == .zero)
+        let emptyZone = GlowTypingLayout.stageFrame(stageSize: stage, measuredSize: emptyMeasured, anchor: nil)
+        #expect(emptyZone.width == 56)
+        #expect(emptyZone.height == 54)
+        #expect(abs(emptyZone.midX - 640) <= 1)
+        #expect(abs(emptyZone.midY - 400) <= 4)
+
+        // A phrase wider than 56pt includes container-inset + lineFragmentPadding slack so it does not wrap prematurely.
+        let phrase = "quiet morning light"
+        let rawBounds = (phrase as NSString).boundingRect(
+            with: NSSize(width: maxW, height: .greatestFiniteMagnitude),
+            options: [.usesLineFragmentOrigin, .usesFontLeading],
+            attributes: [.font: font]
+        )
+        let phraseMeasured = GlowTypingLayout.measuredSize(
+            text: phrase, font: font, maxWidth: maxW, containerInset: inset, lineFragmentPadding: linePad
+        )
+        let phraseZone = GlowTypingLayout.stageFrame(stageSize: stage, measuredSize: phraseMeasured, anchor: nil)
+        #expect(phraseZone.width >= ceil(rawBounds.width) + 2 * (inset.width + linePad))
+        #expect(phraseZone.width < 540)
+        #expect(phraseZone.height == 54)
+        #expect(abs(phraseZone.midX - 640) <= 1)
+
+        // Trailing newline adds an extra line height; shortening back to empty returns to 56 x 54.
+        let trailingNewline = GlowTypingLayout.measuredSize(
+            text: phrase + "\n", font: font, maxWidth: maxW, containerInset: inset, lineFragmentPadding: linePad
+        )
+        #expect(trailingNewline.height > phraseMeasured.height)
+        let afterClear = GlowTypingLayout.stageFrame(
+            stageSize: stage,
+            measuredSize: GlowTypingLayout.measuredSize(
+                text: "", font: font, maxWidth: maxW, containerInset: inset, lineFragmentPadding: linePad
+            ),
+            anchor: nil
+        )
+        #expect(afterClear.size == CGSize(width: 56, height: 54))
+
+        // Long text caps width at 540pt and height at available interior height (800 - 200 = 600).
+        let longText = Array(repeating: "quiet thoughts under a wide night sky", count: 60).joined(separator: " ")
+        let longMeasured = GlowTypingLayout.measuredSize(
+            text: longText, font: font, maxWidth: maxW, containerInset: inset, lineFragmentPadding: linePad
+        )
+        let longZone = GlowTypingLayout.stageFrame(stageSize: stage, measuredSize: longMeasured, anchor: nil)
+        #expect(longZone.width > 400 && longZone.width <= 540)
+        #expect(longZone.height == 600)
+        let cappedZone = GlowTypingLayout.stageFrame(
+            stageSize: stage, measuredSize: CGSize(width: 900, height: 1200), anchor: nil
+        )
+        #expect(cappedZone.width == 540)
+        #expect(cappedZone.height == 600)
+
+        // Edge-adjacent anchors clamp strictly against all four edgeInset boundaries (100..1180, 100..700).
+        let topLeft = GlowTypingLayout.stageFrame(stageSize: stage, measuredSize: phraseMeasured, anchor: CGPoint(x: 0.02, y: 0.02))
+        #expect(topLeft.minX == 100 && topLeft.minY == 100)
+        let bottomRight = GlowTypingLayout.stageFrame(stageSize: stage, measuredSize: phraseMeasured, anchor: CGPoint(x: 0.98, y: 0.98))
+        #expect(bottomRight.maxX == 1180 && bottomRight.maxY == 700)
+
+        // Asymmetric click anchor converts cleanly to AppKit unflipped contentView coordinates.
+        let anchor = CGPoint(x: 180.0 / 1280.0, y: 140.0 / 800.0)
+        let anchoredZone = GlowTypingLayout.stageFrame(stageSize: stage, measuredSize: phraseMeasured, anchor: anchor)
+        #expect(anchoredZone.minX >= 100 && anchoredZone.minY >= 100)
+        #expect(anchoredZone.midX < 640 && anchoredZone.midY < 400)
+        let unflipped = GlowTypingLayout.unflippedFrame(from: anchoredZone, containerHeight: 800)
+        #expect(unflipped.minX == anchoredZone.minX)
+        #expect(unflipped.minY == 800 - anchoredZone.maxY)
+        #expect(unflipped.size == anchoredZone.size)
+
+        // Zero, tight (120x120 -> edgeInset 52, interior 16x16), and sub-2*inset (80x80 -> limit 0) viewports never invert clamps.
+        #expect(GlowTypingLayout.stageFrame(stageSize: .zero, measuredSize: phraseMeasured, anchor: nil) == .zero)
+        let tight = CGSize(width: 120, height: 120)
+        let tightZone = GlowTypingLayout.stageFrame(stageSize: tight, measuredSize: longMeasured, anchor: CGPoint(x: 0.1, y: 0.1))
+        #expect(tightZone == CGRect(x: 52, y: 52, width: 16, height: 16))
+        let tiny = CGSize(width: 80, height: 80)
+        let tinyZone = GlowTypingLayout.stageFrame(stageSize: tiny, measuredSize: longMeasured, anchor: CGPoint(x: 0.1, y: 0.1))
+        #expect(tinyZone == CGRect(x: 40, y: 40, width: 0, height: 0))
+    }
+
+    @Test func typingCaretValidationPreservesZeroWidthAndFallsBack() {
+        let stage = CGRect(x: 0, y: 0, width: 1280, height: 800)
+        let zone = CGRect(x: 600, y: 370, width: 80, height: 54)
+        let fallback = CGPoint(x: zone.midX, y: zone.midY)
+
+        // Valid collapsed caret from AppKit has width == 0 and positive height.
+        let collapsed = CGRect(x: 625, y: 382, width: 0, height: 26)
+        let resolved = GlowTypingLayout.resolvedCaret(from: collapsed, stageBounds: stage, fallbackZone: zone)
+        #expect(resolved == CGPoint(x: 625, y: 395))
+
+        // Invalid rects fall back cleanly to zone midpoint.
+        #expect(GlowTypingLayout.resolvedCaret(from: .zero, stageBounds: stage, fallbackZone: zone) == fallback)
+        #expect(GlowTypingLayout.resolvedCaret(from: CGRect(x: 625, y: 382, width: 0, height: 0), stageBounds: stage, fallbackZone: zone) == fallback)
+        #expect(GlowTypingLayout.resolvedCaret(from: CGRect(x: CGFloat.nan, y: 382, width: 0, height: 26), stageBounds: stage, fallbackZone: zone) == fallback)
+        #expect(GlowTypingLayout.resolvedCaret(from: CGRect(x: 1500, y: 382, width: 2, height: 26), stageBounds: stage, fallbackZone: zone) == fallback)
     }
 }

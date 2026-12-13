@@ -21,6 +21,8 @@ final class GlowOpening: NSObject, NSWindowDelegate, NSTextViewDelegate {
     private var timer: Timer?
     private var checkpointAt: Double = 0
     private var lastPoint: CGPoint?
+    private var draftAnchor: CGPoint?
+    private var layingOut = false
     private var loading: Task<Void, Never>?
     private var timeout: Task<Void, Never>?
     var unavailable: () -> Void = {}
@@ -65,8 +67,17 @@ final class GlowOpening: NSObject, NSWindowDelegate, NSTextViewDelegate {
         editor.isHidden = true
         editor.enclosingScrollView?.isHidden = true
         stage.theme = { [weak editor] text, caret in
-            editor?.textColor = text
-            editor?.insertionPointColor = caret
+            guard let editor else { return }
+            editor.textColor = text
+            editor.insertionPointColor = caret
+            var attrs = editor.typingAttributes
+            attrs[.foregroundColor] = text
+            if attrs[.paragraphStyle] == nil {
+                let paragraph = NSMutableParagraphStyle()
+                paragraph.alignment = .center
+                attrs[.paragraphStyle] = paragraph
+            }
+            editor.typingAttributes = attrs
         }
         stage.loaded = { [weak self] in self?.reveal() }
         stage.lost = { [weak self] in self?.fail() }
@@ -74,6 +85,9 @@ final class GlowOpening: NSObject, NSWindowDelegate, NSTextViewDelegate {
         for name in [NSApplication.willResignActiveNotification, NSApplication.willHideNotification,
                      NSApplication.willTerminateNotification] {
             center.addObserver(self, selector: #selector(away(_:)), name: name, object: nil)
+        }
+        if let clip = editor.enclosingScrollView?.contentView {
+            center.addObserver(self, selector: #selector(editorScrolled(_:)), name: NSView.boundsDidChangeNotification, object: clip)
         }
         loading = Task { [weak self] in
             _ = await lifecycle.enqueue(.pause(reason: .glow, stopAudio: true))
@@ -183,7 +197,15 @@ final class GlowOpening: NSObject, NSWindowDelegate, NSTextViewDelegate {
         stage.pointer(point, active: true, tap: true)
         let edge = min(96, max(48, min(stage.bounds.width, stage.bounds.height) * 0.16)).rounded()
         if stage.bounds.insetBy(dx: edge, dy: edge).contains(point) {
-            changeMode(typing: true)
+            if editor.string.isEmpty, stage.bounds.width > 0, stage.bounds.height > 0 {
+                draftAnchor = CGPoint(x: point.x / stage.bounds.width, y: point.y / stage.bounds.height)
+            }
+            if !typing {
+                changeMode(typing: true)
+            } else {
+                window.makeFirstResponder(editor)
+                caret(key: false)
+            }
             return false
         }
         if typing { changeMode(typing: false) }
@@ -235,14 +257,65 @@ final class GlowOpening: NSObject, NSWindowDelegate, NSTextViewDelegate {
     func textDidChange(_ notification: Notification) { window.status(nil); caret(key: true) }
     func textViewDidChangeSelection(_ notification: Notification) { caret(key: false) }
 
-    private func caret(key: Bool) {
-        guard typing, !ended else { return }
-        let rect = editor.firstRect(forCharacterRange: editor.selectedRange(), actualRange: nil)
-        let local = stage.convert(window.convertFromScreen(rect), from: nil)
-        let zone = stage.convert(editor.visibleRect, from: editor)
-        stage.typing(caret: CGPoint(x: local.midX, y: local.midY), zone: zone, hasText: !editor.string.isEmpty, key: key)
+    private func layoutEditor() -> CGRect {
+        guard let content = window.contentView, let scroll = editor.enclosingScrollView else { return .zero }
+        layingOut = true
+        defer { layingOut = false }
+        let stageSize = stage.bounds.size
+        let inset = GlowTypingLayout.edgeInset(for: stageSize)
+        let maxW = min(GlowTypingLayout.maxWidth, max(0, stageSize.width - 2 * inset))
+        let font = editor.font ?? NSFont.systemFont(ofSize: 22)
+        let pad = editor.textContainer?.lineFragmentPadding ?? 5
+        let measured = GlowTypingLayout.measuredSize(
+            text: editor.string,
+            font: font,
+            maxWidth: maxW,
+            containerInset: editor.textContainerInset,
+            lineFragmentPadding: pad
+        )
+        let zone = GlowTypingLayout.stageFrame(stageSize: stageSize, measuredSize: measured, anchor: draftAnchor)
+        scroll.frame = GlowTypingLayout.unflippedFrame(from: zone, containerHeight: content.bounds.height)
+        scroll.layoutSubtreeIfNeeded()
+        let contentSize = scroll.contentSize
+        editor.minSize = NSSize(width: contentSize.width, height: contentSize.height)
+        editor.maxSize = NSSize(width: contentSize.width, height: .greatestFiniteMagnitude)
+        editor.textContainer?.containerSize = NSSize(
+            width: max(1, contentSize.width - 2 * editor.textContainerInset.width),
+            height: .greatestFiniteMagnitude
+        )
+        let docHeight = max(contentSize.height, measured.height)
+        editor.frame = NSRect(x: 0, y: 0, width: contentSize.width, height: docHeight)
+        let maxScrollY = max(0, docHeight - contentSize.height)
+        let origin = scroll.contentView.bounds.origin
+        let clampedOrigin = NSPoint(x: 0, y: min(max(0, origin.y), maxScrollY))
+        if origin != clampedOrigin {
+            scroll.contentView.scroll(to: clampedOrigin)
+            scroll.reflectScrolledClipView(scroll.contentView)
+        }
+        scroll.layoutSubtreeIfNeeded()
+        return zone
     }
 
+    private func emitCaret(zone: CGRect, key: Bool) {
+        let rect = editor.firstRect(forCharacterRange: editor.selectedRange(), actualRange: nil)
+        let local = rect == .zero ? .zero : stage.convert(window.convertFromScreen(rect), from: nil)
+        let point = GlowTypingLayout.resolvedCaret(from: local, stageBounds: stage.bounds, fallbackZone: zone)
+        stage.typing(caret: point, zone: zone, hasText: !editor.string.isEmpty, key: key)
+    }
+
+    private func caret(key: Bool) {
+        guard typing, !ended else { return }
+        let zone = layoutEditor()
+        emitCaret(zone: zone, key: key)
+    }
+
+    @objc private func editorScrolled(_ notification: Notification) {
+        guard typing, !ended, !layingOut, let content = window.contentView, let scroll = editor.enclosingScrollView else { return }
+        let zone = stage.convert(scroll.frame, from: content)
+        emitCaret(zone: zone, key: false)
+    }
+
+    func windowDidResize(_ notification: Notification) { if typing { caret(key: false) } }
     func windowWillClose(_ notification: Notification) { end() }
     func windowWillMiniaturize(_ notification: Notification) { end() }
     func windowDidResignKey(_ notification: Notification) { if !prompting { end() } }
@@ -259,6 +332,7 @@ final class GlowOpening: NSObject, NSWindowDelegate, NSTextViewDelegate {
     func end() {
         guard !ended else { return }
         ended = true
+        draftAnchor = nil
         NotificationCenter.default.removeObserver(self)
         loading?.cancel()
         timeout?.cancel()

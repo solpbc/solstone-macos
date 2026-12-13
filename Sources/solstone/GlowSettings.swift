@@ -3,21 +3,32 @@
 
 import AVFoundation
 import SetupChrome
+import SolstoneCore
 import SwiftUI
 
 struct GlowSettings: View {
+    @Environment(\.colorScheme) private var scheme
     @State private var replay = false
     @State private var listFailed = false
     @Bindable var controller: GlowController
     let permissions: () -> Void
+    var queryDevices: () -> [AudioInputDevice]? = { MicrophoneMonitor.queryInputDevices() }
+    var isMicrophoneDenied: () -> Bool = { [.denied, .restricted].contains(AVCaptureDevice.authorizationStatus(for: .audio)) }
     @State private var mics = [AudioInputDevice]()
     @State private var denied = false
+
+    private var dark: Bool { scheme == .dark }
+    private var orangeInk: Color { GlowPalette.orangeInk(dark: dark) }
+    private var danger: Color { GlowPalette.danger(dark: dark) }
+    private var sensitivityLabel: String {
+        controller.sensitivity.formatted(.number.precision(.fractionLength(0...1))) + "×"
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             Text(MacStrings.macos_glow_settings_title()).font(.title2.bold())
             if controller.preferencesUnavailable {
-                Text(MacStrings.macos_glow_state_openfailed())
+                Text(MacStrings.macos_glow_state_openfailed()).foregroundStyle(danger)
             } else if controller.bundle == nil {
                 Text(MacStrings.macos_glow_state_notready())
                 if controller.canRetry { Button(MacStrings.macos_desktop_shared_copy_tryagain()) { controller.wake() } }
@@ -39,7 +50,8 @@ struct GlowSettings: View {
                         controller.change(.sensitivity) { $0.sensitivity = value }
                     }), in: 0.5...8, step: 0.5)
                         .accessibilityLabel(MacStrings.macos_glow_settings_sensitivity_heading())
-                    Text(controller.sensitivity, format: .number).monospacedDigit()
+                        .accessibilityValue(sensitivityLabel)
+                    Text(sensitivityLabel).monospacedDigit()
                 }
                 Text(MacStrings.macos_glow_settings_sensitivity_help()).foregroundStyle(.secondary)
                 if controller.sensitivity != 3 {
@@ -55,6 +67,7 @@ struct GlowSettings: View {
             Button(MacStrings.macos_glow_settings_guide_button()) { replay = true }
                 .sheet(isPresented: $replay) {
                     GlowGuide { replay = false; return true }
+                        .allowsAppQuitWhilePresented()
                         .presentationBackground(.clear)
                 }
         }
@@ -66,22 +79,22 @@ struct GlowSettings: View {
 
     @ViewBuilder private func error(_ field: GlowController.Field) -> some View {
         if controller.failedField == field {
-            Text(MacStrings.macos_glow_settings_savefailed()).foregroundStyle(.red)
+            Text(MacStrings.macos_glow_settings_savefailed()).foregroundStyle(danger)
         }
     }
 
     private func refresh() {
-        let devices = MicrophoneMonitor.queryInputDevices()
+        let devices = queryDevices()
         listFailed = devices == nil
         mics = devices ?? []
-        denied = [.denied, .restricted].contains(AVCaptureDevice.authorizationStatus(for: .audio))
+        denied = isMicrophoneDenied()
     }
 
     private var inputs: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(MacStrings.macos_glow_settings_inputs_heading()).font(.headline)
             if listFailed {
-                Text(MacStrings.macos_glow_settings_mic_listfailed())
+                Text(MacStrings.macos_glow_settings_mic_listfailed()).foregroundStyle(danger)
             } else {
                 Picker(MacStrings.macos_glow_settings_mic_label(), selection: Binding(get: { controller.micUID }, set: { id in
                     controller.change(.microphone) {
@@ -122,9 +135,9 @@ struct GlowSettings: View {
                 }
             }
             error(.shortcut)
-            if let error = shortcut.captureErrorMessage { Text(error) }
-            else if case .conflict = shortcut.state { Text(UICopy.SHORTCUT_ERROR_CONFLICT) }
-            else if case .unavailable = shortcut.state { Text(UICopy.SHORTCUT_ERROR_UNAVAILABLE) }
+            if let error = shortcut.captureErrorMessage { Text(error).foregroundStyle(danger) }
+            else if case .conflict = shortcut.state { Text(UICopy.SHORTCUT_ERROR_CONFLICT).foregroundStyle(danger) }
+            else if case .unavailable = shortcut.state { Text(UICopy.SHORTCUT_ERROR_UNAVAILABLE).foregroundStyle(danger) }
         }
     }
 
@@ -136,11 +149,14 @@ struct GlowSettings: View {
                 HStack {
                     Text(scene == .stars ? MacStrings.macos_glow_settings_scene_stars() : MacStrings.macos_glow_settings_scene_garden())
                     Spacer()
-                    if selected { Image(systemName: "checkmark").foregroundStyle(SetupChromeColor.solOrange) }
+                    if selected { Image(systemName: "checkmark").foregroundStyle(orangeInk) }
                 }
             }
             .padding(8)
-            .overlay(RoundedRectangle(cornerRadius: 12).stroke(selected ? SetupChromeColor.solOrange : .clear, lineWidth: 2))
+            .overlay(
+                RoundedRectangle(cornerRadius: 12)
+                    .stroke(selected ? orangeInk : SetupChromeColor.hairline2(for: scheme), lineWidth: selected ? 2 : 1)
+            )
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])
