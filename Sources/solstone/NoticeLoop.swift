@@ -397,10 +397,16 @@ final class NoticeLoop {
             engine.noteSnapshotFailure(NoticeJSON.support(for: result))
             return false
         }
-        if document.reset || mismatchedGeneration(document) {
+        if mismatchedGeneration(document) {
             let generation = engine.generation
             let commit = engine.applyReset(ticket: ticket, epoch: epoch)
             withdraw(commit.remove, generation: generation)
+            engine.syncVisibility()
+            hostPublisher?()
+            return false
+        }
+        if document.reset {
+            engine.noteSameGenerationGap(ticket: ticket, epoch: epoch)
             engine.syncVisibility()
             hostPublisher?()
             return false
@@ -419,7 +425,7 @@ final class NoticeLoop {
                 continue
             case .gone:
                 continue
-            case .row(let detail):
+            case .row(let detail, _):
                 guard detail.id == change.id else { continue }
                 guard engine.accepts(ticket: ticket, epoch: epoch) else { return holdCursor }
                 let pairing = engine.pairing
@@ -456,9 +462,9 @@ final class NoticeLoop {
                 continue
             case .gone:
                 clearReconciled(id, ticket: ticket, epoch: epoch, generation: generation)
-            case .row(let row):
+            case .row(let row, let envelope):
                 guard row.id == id, engine.accepts(ticket: ticket, epoch: epoch), engine.generation == generation else { continue }
-                let commit = engine.commit(engine.planSnapshot(row), posted: false)
+                let commit = engine.commit(engine.planSnapshot(row, envelope: envelope), posted: false)
                 withdraw(commit.remove, generation: generation)
             }
         }
@@ -476,7 +482,7 @@ final class NoticeLoop {
     }
 
     private enum DetailResult {
-        case row(NoticeRow)
+        case row(NoticeRow, envelope: UInt64)
         case gone
         case retry
     }
@@ -495,7 +501,7 @@ final class NoticeLoop {
               let document = NoticeJSON.document(result.body),
               let row = document.rows.first, row.id == id else { return .retry }
         if let documentGeneration = document.generation, documentGeneration != generation { return .gone }
-        return .row(row)
+        return .row(row, envelope: document.revision ?? row.revision)
     }
 
     private func fetch(base: String?, path: String, ticket: UInt64, epoch: UInt64) async -> NoticeHTTPResult? {

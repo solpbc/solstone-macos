@@ -326,7 +326,7 @@ struct NoticeEngine: Equatable {
         var commit = NoticeCommit()
         for row in rows {
             if !row.title.isEmpty { titles[row.id] = row.title }
-            commit = merge(commit, self.commit(planSnapshot(row), posted: false))
+            commit = merge(commit, self.commit(planSnapshot(row, envelope: revision), posted: false))
         }
         if cursor == nil || revision >= (cursor ?? 0) { cursor = revision }
         support = .ready
@@ -342,6 +342,12 @@ struct NoticeEngine: Equatable {
         for row in rows where !row.title.isEmpty { titles[row.id] = row.title }
         support = .apiOnly
         needsSnapshot = false
+    }
+
+    /// A gap in the current generation. The next probe reconciles in place.
+    mutating func noteSameGenerationGap(ticket: UInt64, epoch: UInt64) {
+        guard accepts(ticket: ticket, epoch: epoch) else { return }
+        needsSnapshot = true
     }
 
     mutating func applyReset(ticket: UInt64, epoch: UInt64) -> NoticeCommit {
@@ -382,16 +388,30 @@ struct NoticeEngine: Equatable {
         if support != .ready { support = .unknown }
     }
 
-    func planSnapshot(_ row: NoticeRow) -> NoticeIntent {
-        plan(
+    /// `envelope` is the collection or detail document revision. It orders the
+    /// row when the item's own revision is from an older sequence. The stored
+    /// revision stays the item revision. The envelope does not move the cursor.
+    func planSnapshot(_ row: NoticeRow, envelope: UInt64) -> NoticeIntent {
+        let stored = memory[row.id]?.revision
+        let ordering = Self.orderingRevision(stored: stored, item: row.revision, envelope: envelope)
+        var intent = plan(
             id: row.id,
-            revision: row.revision,
+            revision: ordering,
             arrival: .catchUp,
             disposition: NoticeDecision.disposition(row.state),
             alert: row.alert,
             read: row.read,
             outstanding: memory[row.id]?.outstanding ?? false
         )
+        if ordering != row.revision, intent.accept {
+            intent.revision = row.revision
+        }
+        return intent
+    }
+
+    static func orderingRevision(stored: UInt64?, item: UInt64, envelope: UInt64) -> UInt64 {
+        guard let stored, item < stored, envelope > stored else { return item }
+        return envelope
     }
 
     func planLive(id: String, revision: UInt64, alert: Bool, detail: NoticeRow) -> NoticeIntent {

@@ -248,6 +248,98 @@ struct NoticePresentationTests {
         #expect(h.sink.attempts.isEmpty)
     }
 
+    @Test func reviewSameGenerationResetKeepsTheOtherNoticeAndTheTap() async {
+        let h = NoticeHarness()
+        h.store.set(true, pairing: pairingA)
+        let update = UpdateNotificationIdentifier.make(version: "1.0.0")
+        h.sink.delivered = [noticeID(itemA), noticeID(itemB), update]
+        h.sink.pending = [noticeID(itemA), noticeID(itemB), update]
+        h.serveList([
+            noticeRow(itemA, revision: 12),
+            noticeRow(itemB, revision: 12),
+        ], revision: 12)
+        await h.loop.step(sleep: false)
+        h.loop.openItem(itemA)
+        #expect(h.opened == ["/app/notifications/\(itemA)"])
+        h.serveChanges([], revision: 20, generation: "g1", reset: true)
+        await h.loop.step(sleep: false)
+        #expect(h.loop.engine.needsSnapshot)
+        #expect(h.loop.engine.generation == "g1")
+        #expect(h.loop.engine.cursor == 12)
+        #expect(h.loop.engine.memory[itemA]?.revision == 12)
+        #expect(h.loop.engine.memory[itemB]?.revision == 12)
+        #expect(h.loop.engine.memory[itemB]?.outstanding == true)
+        #expect(h.sink.delivered.contains(noticeID(itemB)))
+        #expect(h.sink.pending.contains(noticeID(itemB)))
+        #expect(h.sink.delivered.contains(noticeID(itemA)))
+        #expect(h.sink.delivered.contains(update))
+        #expect(h.loop.engine.pendingOpen?.id == itemA)
+        #expect(h.loop.engine.host.intent != nil)
+        #expect(h.opened.count == 1)
+        #expect(h.sink.attempts.isEmpty)
+        let calls = h.transport.calls.count
+        h.serveList([noticeRow(itemB, revision: 12)], revision: 13)
+        await h.loop.step(sleep: false)
+        #expect(h.transport.calls.dropFirst(calls).first == "/api/notifications")
+        #expect(h.sink.delivered.contains(noticeID(itemB)))
+        #expect(h.loop.engine.pendingOpen?.id == itemA)
+        #expect(h.opened.count == 1)
+        #expect(h.loop.engine.cursor == 13)
+        #expect(h.sink.attempts.isEmpty)
+    }
+
+    @Test func reviewEnvelopeOrdersAReadAheadOfTheItemRevision() async {
+        #expect(NoticeEngine.orderingRevision(stored: 12, item: 1, envelope: 13) == 13)
+        #expect(NoticeEngine.orderingRevision(stored: 12, item: 1, envelope: 12) == 1)
+        #expect(NoticeEngine.orderingRevision(stored: 12, item: 14, envelope: 13) == 14)
+        #expect(NoticeEngine.orderingRevision(stored: nil, item: 1, envelope: 13) == 1)
+
+        let read = await deliveredAtFeedRevision(12)
+        read.serveChanges([], revision: 20, generation: "g1", reset: true)
+        await read.loop.step(sleep: false)
+        #expect(read.loop.engine.memory[itemA]?.revision == 12)
+        #expect(read.loop.engine.memory[itemB]?.revision == 12)
+        read.serveList([noticeRow(itemA, revision: 1, read: true)], revision: 13)
+        read.transport.routes["/api/notifications/\(itemB)"] = detailDocument(
+            itemB, documentRevision: 40, itemRevision: 1, read: true
+        )
+        await read.loop.step(sleep: false)
+        #expect(!read.sink.delivered.contains(noticeID(itemA)))
+        #expect(!read.sink.pending.contains(noticeID(itemA)))
+        #expect(!read.sink.delivered.contains(noticeID(itemB)))
+        #expect(!read.sink.pending.contains(noticeID(itemB)))
+        #expect(read.loop.engine.memory[itemA]?.outstanding != true)
+        #expect(read.loop.engine.memory[itemB]?.outstanding != true)
+        #expect(read.loop.engine.memory[itemA]?.revision == 1)
+        #expect(read.loop.engine.memory[itemB]?.revision == 1)
+        #expect(read.loop.engine.cursor == 13)
+        #expect(read.sink.attempts.isEmpty)
+
+        let unread = await deliveredAtFeedRevision(12)
+        unread.serveChanges([], revision: 20, generation: "g1", reset: true)
+        await unread.loop.step(sleep: false)
+        unread.serveList([noticeRow(itemA, revision: 1, read: true)], revision: 13)
+        unread.transport.routes["/api/notifications/\(itemB)"] = detailDocument(
+            itemB, documentRevision: 40, itemRevision: 1, alert: true, read: false
+        )
+        await unread.loop.step(sleep: false)
+        #expect(!unread.sink.delivered.contains(noticeID(itemA)))
+        #expect(unread.sink.delivered.contains(noticeID(itemB)))
+        #expect(unread.sink.pending.contains(noticeID(itemB)))
+        #expect(unread.loop.engine.memory[itemB]?.outstanding == true)
+        #expect(unread.loop.engine.cursor == 13)
+        #expect(unread.sink.attempts.isEmpty)
+
+        let stale = await deliveredAtFeedRevision(12)
+        stale.loop.engine.needsSnapshot = true
+        stale.serveList([noticeRow(itemA, revision: 1, read: true)], revision: 12)
+        await stale.loop.step(sleep: false)
+        #expect(stale.sink.delivered.contains(noticeID(itemA)))
+        #expect(stale.loop.engine.memory[itemA]?.outstanding == true)
+        #expect(stale.loop.engine.memory[itemA]?.revision == 12)
+        #expect(stale.loop.engine.cursor == 12)
+    }
+
     @Test func sharedVectorsMatchTheBinding() throws {
         let url = URL(filePath: #filePath)
             .deletingLastPathComponent()
@@ -1331,6 +1423,20 @@ struct NoticePresentationTests {
         #expect(moved.loop.engine.memory[itemB]?.outstanding == true)
         #expect(moved.loop.engine.memory[itemB]?.revision == nil)
     }
+}
+
+@MainActor
+private func deliveredAtFeedRevision(_ revision: Int) async -> NoticeHarness {
+    let harness = NoticeHarness()
+    harness.store.set(true, pairing: pairingA)
+    harness.sink.pending = [noticeID(itemA), noticeID(itemB)]
+    harness.sink.delivered = harness.sink.pending
+    harness.serveList([
+        noticeRow(itemA, revision: revision),
+        noticeRow(itemB, revision: revision),
+    ], revision: revision)
+    await harness.loop.step(sleep: false)
+    return harness
 }
 
 @MainActor
