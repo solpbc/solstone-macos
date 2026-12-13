@@ -1,0 +1,16 @@
+{
+  "description": "Row action button for explicit Google Keep and Blogger whole-ZIP import on a mixed archive containing Google Photos.",
+  "context": "Row action button for explicit Google Keep and Blogger whole-ZIP import on a mixed archive containing Google Photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "88e71d8ce007fcced60e3a806e3a904a39eda7e77dda039b58bd91bba0445efa",
+  "risk": "routine",
+  "auto_merge": true
+}

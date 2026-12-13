@@ -1,0 +1,21 @@
+{
+  "description": "Accessible label for explicit Google Keep import button naming the candidate file.",
+  "context": "Accessible label for explicit Google Keep import button naming the candidate file.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "39ce26302020c0a236408ef4207a22e32b2cbc5becbec6298429eea50a5a28f1",
+  "risk": "routine",
+  "auto_merge": true
+}

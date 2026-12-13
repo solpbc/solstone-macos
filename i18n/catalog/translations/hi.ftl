@@ -3225,6 +3225,28 @@ macos.desktopimportpage.discovery.metaunsized = { $folder } · { $date }
 macos.desktopimportpage.discovery.mixedcaveatgemini = मिश्रित ZIP · इसे चुनने पर पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है; जब तक Gemini के लिए मूल प्रतियाँ रखें चालू न हो, पूरा होने पर आपका जर्नल अपलोड की गई प्रति हटा देता है।
 
 macos.desktopimportpage.discovery.mixedcaveattakeout = मिश्रित ZIP · इसे चुनने पर पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है; पूरा होने पर आपका जर्नल अपलोड की गई प्रति हटा देता है।
+macos.desktopimportpage.discovery.actionimportkeep = Google Keep इंपोर्ट करें…
+macos.desktopimportpage.discovery.actionimportblogger = Blogger इंपोर्ट करें…
+macos.desktopimportpage.discovery.actionimportkeepblogger = Google Keep और Blogger इंपोर्ट करें…
+macos.desktopimportpage.discovery.a11yimportkeep = { $name } से Google Keep इंपोर्ट करें
+macos.desktopimportpage.discovery.a11yimportblogger = { $name } से Blogger इंपोर्ट करें
+macos.desktopimportpage.discovery.a11yimportkeepblogger = { $name } से Google Keep और Blogger इंपोर्ट करें
+macos.desktopimportpage.discovery.reasonphotoskeep = ZIP सूची Google Photos और Google Keep से मेल खाती है।
+macos.desktopimportpage.discovery.reasonphotosblogger = ZIP सूची Google Photos और Blogger से मेल खाती है।
+macos.desktopimportpage.discovery.reasonphotoskeepblogger = ZIP सूची Google Photos, Google Keep और Blogger से मेल खाती है।
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = फ़ोटो स्कैन करने पर पूरी फ़ाइल कॉपी किए बिना मौजूदा जगह पर ही काम होता है, और सिर्फ़ यादगार फ़ोटो आती हैं। Google Keep इंपोर्ट करने के लिए, पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है, और सिर्फ़ Google Keep आता है।
+macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = फ़ोटो स्कैन करने पर पूरी फ़ाइल कॉपी किए बिना मौजूदा जगह पर ही काम होता है, और सिर्फ़ यादगार फ़ोटो आती हैं। Blogger इंपोर्ट करने के लिए, पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है, और सिर्फ़ Blogger आता है।
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = फ़ोटो स्कैन करने पर पूरी फ़ाइल कॉपी किए बिना मौजूदा जगह पर ही काम होता है, और सिर्फ़ यादगार फ़ोटो आती हैं। Google Keep और Blogger इंपोर्ट करने के लिए, पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है, और सिर्फ़ Google Keep और Blogger आते हैं।
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = मिश्रित ZIP · इसे चुनने पर पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Google Keep लेता है, Google Photos कभी नहीं, और पूरा होने पर आपका जर्नल अपलोड की गई प्रति हटा देता है।
+macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = मिश्रित ZIP · इसे चुनने पर पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Blogger लेता है, Google Photos कभी नहीं, और पूरा होने पर आपका जर्नल अपलोड की गई प्रति हटा देता है।
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = मिश्रित ZIP · इसे चुनने पर पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Google Keep और Blogger लेता है, Google Photos कभी नहीं, और पूरा होने पर आपका जर्नल अपलोड की गई प्रति हटा देता है।
+macos.desktopimportpage.discovery.confirmwithphotoskeepsized = पूरी { $size } फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Google Keep लेता है, Google Photos कभी नहीं। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Google Keep लेता है, Google Photos कभी नहीं। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+macos.desktopimportpage.discovery.confirmwithphotosbloggersized = पूरी { $size } फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Blogger लेता है, Google Photos कभी नहीं। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+macos.desktopimportpage.discovery.confirmwithphotosbloggerunsized = पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Blogger लेता है, Google Photos कभी नहीं। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = पूरी { $size } फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Google Keep और Blogger लेता है, Google Photos कभी नहीं। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Google Keep और Blogger लेता है, Google Photos कभी नहीं। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+macos.desktopimportpage.discovery.confirmbtnsendentire = पूरी फ़ाइल भेजें
 
 macos.desktopimportpage.discovery.onetimeaccess = solstone ऐप के पास { $folder } का एक्सेस नहीं है। सिस्टम सेटिंग्ज़ › गोपनीयता और सुरक्षा › फ़ाइलें और फ़ोल्डर में अनुमति दें, या दूसरा फ़ोल्डर चुनें।
 

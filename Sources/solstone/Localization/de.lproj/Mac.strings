@@ -1030,6 +1030,12 @@
 	<string>⁨%1$@⁩ verwerfen</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e61313179696d706f7274</key>
 	<string>⁨%1$@⁩ importieren</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e61313179696d706f7274626c6f67676572</key>
+	<string>Blogger aus ⁨%1$@⁩ importieren</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e61313179696d706f72746b656570</key>
+	<string>Google Keep aus ⁨%1$@⁩ importieren</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e61313179696d706f72746b656570626c6f67676572</key>
+	<string>Google Keep und Blogger aus ⁨%1$@⁩ importieren</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e613131797265636f766572</key>
 	<string>⁨%1$@⁩ wieder anzeigen</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6131317972657665616c</key>
@@ -1058,6 +1064,12 @@
 	<string>dieser Schritt konnte nicht abgeschlossen werden. versuche es erneut.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e696d706f7274</key>
 	<string>importieren…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e696d706f7274626c6f67676572</key>
+	<string>Blogger importieren…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e696d706f72746b656570</key>
+	<string>Google Keep importieren…</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e696d706f72746b656570626c6f67676572</key>
+	<string>Google Keep und Blogger importieren…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e6f70656e73797374656d73657474696e6773</key>
 	<string>Systemeinstellungen öffnen</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e72657665616c</key>
@@ -1088,6 +1100,8 @@
 	<string>hier lassen</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d62746e7061636b616765</key>
 	<string>verpacken und importieren</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d62746e73656e64656e74697265</key>
+	<string>gesamte Datei senden</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d64657374696e6174696f6e</key>
 	<string>Ziel</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6865616c746873697a6564</key>
@@ -1124,6 +1138,18 @@
 	<string>diese Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer Originale behalten ist für dieses Format in deinem Journal eingeschaltet.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d726567756c61726b65657061626c65756e73697a6564</key>
 	<string>diese Datei geht zur Importverarbeitung an dein Journal. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch, außer Originale behalten ist für dieses Format in deinem Journal eingeschaltet.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f73626c6f6767657273697a6564</key>
+	<string>die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f73626c6f67676572756e73697a6564</key>
+	<string>die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f736b656570626c6f6767657273697a6564</key>
+	<string>die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f736b656570626c6f67676572756e73697a6564</key>
+	<string>die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f736b65657073697a6564</key>
+	<string>die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f736b656570756e73697a6564</key>
+	<string>die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64656665726d61726b</key>
 	<string>bestätige die mark deines Journals, bevor du nach Exporten suchst. du kannst Dateien weiterhin manuell wählen.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64656665726f66666c696e65</key>
@@ -1184,6 +1210,18 @@
 	<string>⁨%1$@⁩ · ⁨%2$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617467656d696e69</key>
 	<string>gemischte ZIP-Datei · wenn du diese wählst, wird die gesamte Datei zur Importverarbeitung an dein Journal übertragen; dein Journal entfernt die hochgeladene Kopie danach wieder, außer Originale behalten ist für Gemini eingeschaltet.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736475616c626c6f67676572</key>
+	<string>das Scannen von Fotos arbeitet direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. um Blogger zu importieren, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos, und nur Blogger wird übernommen.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736475616c6b656570</key>
+	<string>das Scannen von Fotos arbeitet direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. um Google Keep zu importieren, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos, und nur Google Keep wird übernommen.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736475616c6b656570626c6f67676572</key>
+	<string>das Scannen von Fotos arbeitet direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. um Google Keep und Blogger zu importieren, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos, und nur Google Keep und Blogger werden übernommen.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736e6f746573626c6f67676572</key>
+	<string>gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Blogger, niemals Google Photos, und dein Journal entfernt die hochgeladene Kopie danach wieder.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736e6f7465736b656570</key>
+	<string>gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep, niemals Google Photos, und dein Journal entfernt die hochgeladene Kopie danach wieder.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736e6f7465736b656570626c6f67676572</key>
+	<string>gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Photos, und dein Journal entfernt die hochgeladene Kopie danach wieder.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617474616b656f7574</key>
 	<string>gemischte ZIP-Datei · wenn du diese wählst, wird die gesamte Datei zur Importverarbeitung an dein Journal übertragen; dein Journal entfernt die hochgeladene Kopie danach wieder.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65616363657373</key>
@@ -1240,6 +1278,12 @@
 	<string>ZIP-Liste passt zu Google Keep zusammen mit weiteren Dateien.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6d697865646b656570626c6f67676572</key>
 	<string>ZIP-Liste passt zu Google Keep und Blogger zusammen mit weiteren Dateien.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e70686f746f73626c6f67676572</key>
+	<string>ZIP-Liste passt zu Google Photos und Blogger.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e70686f746f736b656570</key>
+	<string>ZIP-Liste passt zu Google Photos und Google Keep.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e70686f746f736b656570626c6f67676572</key>
+	<string>ZIP-Liste passt zu Google Photos, Google Keep und Blogger.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e72657065617461637469766569646c65</key>
 	<string>⁨%1$@⁩ wird automatisch geprüft</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746d657461</key>

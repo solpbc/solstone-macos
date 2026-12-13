@@ -1,0 +1,16 @@
+{
+  "description": "Discovery match reason for a qualifying mixed ZIP containing Google Photos and Google Keep.",
+  "context": "Discovery match reason for a qualifying mixed ZIP containing Google Photos and Google Keep.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "f608c7b133ebc82add28986587e6b5bfc595f7f7064470441336c1d65cde7742",
+  "risk": "routine",
+  "auto_merge": true
+}

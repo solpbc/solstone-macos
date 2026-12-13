@@ -449,11 +449,227 @@ struct ImportDiscoveryViewTests {
         #expect(ImportDiscoveryLogic.checkEmptyKind(allDismissed) == .allDismissed)
     }
 
+    @Test func smallMixedTakeoutWithPhotosModelAndFailClosedGating() throws {
+        let json = Data(#"""
+        {
+          "unseen": 0,
+          "default_location": "/Users/alex/Downloads",
+          "one_time": {
+            "id": "chk-sm",
+            "location": "/Users/alex/Downloads",
+            "phase": "complete",
+            "rows": [
+              {
+                "id": "dual-keep",
+                "name": "takeout-small-keep.zip",
+                "size": 18874368,
+                "kind": "takeout_photos",
+                "mixed": true,
+                "can_choose": true,
+                "includes_photos": true,
+                "whole_zip_notes_kind": "keep"
+              },
+              {
+                "id": "bad-kind",
+                "name": "takeout-bad.zip",
+                "kind": "takeout_photos",
+                "mixed": true,
+                "can_choose": true,
+                "includes_photos": true,
+                "whole_zip_notes_kind": "gemini"
+              },
+              {
+                "id": "single-numbered-001",
+                "name": "takeout-20261212T000000Z-001.zip",
+                "kind": "takeout_photos",
+                "mixed": true,
+                "can_choose": true,
+                "part": 1,
+                "gap": false,
+                "group_id": "g-single",
+                "includes_photos": true,
+                "whole_zip_notes_kind": "keep"
+              },
+              {
+                "id": "split-part-2",
+                "name": "takeout-20261212T000000Z-002.zip",
+                "kind": "takeout_photos",
+                "mixed": true,
+                "can_choose": true,
+                "part": 2,
+                "gap": false,
+                "group_id": "g-2",
+                "includes_photos": true,
+                "whole_zip_notes_kind": "keep"
+              },
+              {
+                "id": "gap-part-1",
+                "name": "takeout-20261212T000000Z-001.zip",
+                "kind": "takeout_photos",
+                "mixed": true,
+                "can_choose": true,
+                "part": 1,
+                "gap": true,
+                "group_id": "g-gap",
+                "includes_photos": true,
+                "whole_zip_notes_kind": "keep"
+              },
+              {
+                "id": "part-zero",
+                "name": "takeout-000.zip",
+                "kind": "takeout_photos",
+                "mixed": true,
+                "can_choose": true,
+                "part": 0,
+                "gap": false,
+                "includes_photos": true,
+                "whole_zip_notes_kind": "keep"
+              },
+              {
+                "id": "part-overflow",
+                "name": "takeout-1000.zip",
+                "kind": "takeout_photos",
+                "mixed": true,
+                "can_choose": true,
+                "part": 1000,
+                "gap": false,
+                "includes_photos": true,
+                "whole_zip_notes_kind": "keep"
+              },
+              {
+                "id": "case-b-kb",
+                "name": "takeout-kb.zip",
+                "size": 22000000,
+                "kind": "keep_blogger",
+                "mixed": false,
+                "can_choose": true,
+                "includes_photos": true,
+                "whole_zip_notes_kind": "keep_blogger"
+              },
+              {
+                "id": "case-b-part-zero",
+                "name": "takeout-kb-000.zip",
+                "kind": "keep",
+                "mixed": true,
+                "can_choose": true,
+                "part": 0,
+                "gap": false,
+                "includes_photos": true
+              },
+              {
+                "id": "case-b-part-overflow",
+                "name": "takeout-kb-1000.zip",
+                "kind": "keep",
+                "mixed": true,
+                "can_choose": true,
+                "part": 1000,
+                "gap": false,
+                "includes_photos": true
+              }
+            ]
+          },
+          "confirmation": {
+            "id": "cfm-sm",
+            "row_id": "dual-keep",
+            "destination": "amber · pine",
+            "scope": "whole_file_with_photos"
+          }
+        }
+        """#.utf8)
+        let decoded = try ImportDiscoveryState.decodeWireJSON(json)
+        let rows = try #require(decoded.oneTime?.rows)
+        #expect(rows.count == 10)
+        #expect(rows[0].includesPhotos == true)
+        #expect(rows[0].wholeZipNotesKind == .keep)
+        #expect(rows[1].wholeZipNotesKind == nil)
+        #expect(rows[2].wholeZipNotesKind == .keep)
+        #expect(ImportDiscoveryLogic.effectivePhotosNotesKind(rows[2]) == .keep)
+        #expect(ImportDiscoveryLogic.canRenderWholeFileConfirmation(
+            row: rows[2],
+            confirmation: ImportDiscoveryConfirmation(id: "c-001", rowId: rows[2].id, destination: "amber · pine", scope: .wholeFileWithPhotos)
+        ))
+        #expect(rows[3].wholeZipNotesKind == nil)
+        #expect(rows[4].wholeZipNotesKind == nil)
+        #expect(rows[5].wholeZipNotesKind == nil)
+        #expect(rows[6].wholeZipNotesKind == nil)
+        #expect(rows[7].includesPhotos == true)
+        #expect(rows[7].wholeZipNotesKind == nil)
+        #expect(!ImportDiscoveryLogic.rowCanChoose(rows[8]))
+        #expect(ImportDiscoveryLogic.rowMixedCaveat(rows[8]) == nil)
+        #expect(!ImportDiscoveryLogic.rowCanChoose(rows[9]))
+        #expect(ImportDiscoveryLogic.rowMixedCaveat(rows[9]) == nil)
+        #expect(decoded.confirmation?.scope == .wholeFileWithPhotos)
+
+        let dualKeep = rows[0]
+        let caseB = rows[7]
+        var postAccepted = dualKeep
+        postAccepted.wholeZipNotesKind = nil
+        let plainKeep = ImportDiscoveryRow(id: "plain-keep", name: "keep.zip", kind: .keep, mixed: true, canChoose: true)
+        let geminiPhotos = ImportDiscoveryRow(id: "gem-p", name: "gem.zip", kind: .gemini, mixed: true, canChoose: true, includesPhotos: true)
+
+        // Fail-closed confirmation gating matrix.
+        #expect(ImportDiscoveryLogic.canRenderWholeFileConfirmation(row: dualKeep, confirmation: decoded.confirmation))
+        #expect(!ImportDiscoveryLogic.canRenderWholeFileConfirmation(
+            row: dualKeep,
+            confirmation: ImportDiscoveryConfirmation(id: "c1", rowId: dualKeep.id, destination: "amber · pine", scope: .wholeFile)
+        ))
+        #expect(!ImportDiscoveryLogic.canRenderWholeFileConfirmation(row: postAccepted, confirmation: decoded.confirmation))
+        #expect(ImportDiscoveryLogic.canRenderWholeFileConfirmation(
+            row: caseB,
+            confirmation: ImportDiscoveryConfirmation(id: "c2", rowId: caseB.id, destination: "amber · pine", scope: .wholeFileWithPhotos)
+        ))
+        #expect(!ImportDiscoveryLogic.canRenderWholeFileConfirmation(
+            row: caseB,
+            confirmation: ImportDiscoveryConfirmation(id: "c3", rowId: caseB.id, destination: "amber · pine", scope: .wholeFile)
+        ))
+        #expect(!ImportDiscoveryLogic.canRenderWholeFileConfirmation(
+            row: plainKeep,
+            confirmation: ImportDiscoveryConfirmation(id: "c4", rowId: plainKeep.id, destination: "amber · pine", scope: .wholeFileWithPhotos)
+        ))
+        #expect(ImportDiscoveryLogic.canRenderWholeFileConfirmation(
+            row: plainKeep,
+            confirmation: ImportDiscoveryConfirmation(id: "c5", rowId: plainKeep.id, destination: "amber · pine", scope: .wholeFile)
+        ))
+        #expect(!ImportDiscoveryLogic.rowCanChoose(geminiPhotos))
+        #expect(ImportDiscoveryLogic.rowMixedCaveat(geminiPhotos) == nil)
+        var caseBGap = caseB
+        caseBGap.part = 1
+        caseBGap.gap = true
+        #expect(ImportDiscoveryLogic.effectivePhotosNotesKind(caseBGap) == nil)
+        #expect(!ImportDiscoveryLogic.rowCanChoose(caseBGap))
+        #expect(ImportDiscoveryLogic.rowMixedCaveat(caseBGap) == nil)
+        #expect(!ImportDiscoveryLogic.canRenderWholeFileConfirmation(
+            row: geminiPhotos,
+            confirmation: ImportDiscoveryConfirmation(id: "c6", rowId: geminiPhotos.id, destination: "amber · pine", scope: .wholeFileWithPhotos)
+        ))
+        #expect(!ImportDiscoveryLogic.canRenderWholeFileConfirmation(
+            row: plainKeep,
+            confirmation: ImportDiscoveryConfirmation(id: "c7", rowId: plainKeep.id, destination: "amber · pine", scope: .unknown)
+        ))
+
+        // Copy routing: dual-action, post-accepted_notes, and Case-B notes.
+        #expect(ImportDiscoveryLogic.rowGuaranteeText(dualKeep) == nil)
+        #expect(ImportDiscoveryLogic.rowReasonText(dualKeep) == MacStrings.macos_desktopimportpage_discovery_reasonphotoskeep())
+        #expect(ImportDiscoveryLogic.rowMixedCaveat(dualKeep) == MacStrings.macos_desktopimportpage_discovery_mixedcaveatphotosdualkeep())
+        #expect(ImportDiscoveryLogic.confirmationPrimaryButton(dualKeep) == MacStrings.macos_desktopimportpage_discovery_confirmbtnsendentire())
+        #expect(!ImportDiscoveryLogic.confirmationBodyText(dualKeep).contains("  "))
+
+        #expect(ImportDiscoveryLogic.rowGuaranteeText(postAccepted) == MacStrings.macos_desktopimportpage_takeoutphotos_discovery_guarantee())
+        #expect(ImportDiscoveryLogic.rowReasonText(postAccepted) == MacStrings.macos_desktopimportpage_takeoutphotos_discovery_reasonphotos())
+        #expect(ImportDiscoveryLogic.rowMixedCaveat(postAccepted) == MacStrings.macos_desktopimportpage_takeoutphotos_discovery_mixedcaveat())
+
+        #expect(ImportDiscoveryLogic.rowMixedCaveat(caseB) == MacStrings.macos_desktopimportpage_discovery_mixedcaveatphotosnoteskeepblogger())
+        #expect(ImportDiscoveryLogic.confirmationPrimaryButton(caseB) == MacStrings.macos_desktopimportpage_discovery_confirmbtnsendentire())
+        #expect(!ImportDiscoveryLogic.explicitNotesActionTitle(.keep).isEmpty)
+        #expect(!ImportDiscoveryLogic.explicitNotesA11yLabel(.keepBlogger, name: "takeout.zip").isEmpty)
+    }
+
     // MARK: - Rendered visual proof snapshots (light + dark)
 
     enum DiscoveryScene: String, CaseIterable {
         case discoveryIdle = "discovery-idle"
         case discoveryFindingsConfirm = "discovery-findings-confirm"
+        case discoverySmallMixedPhotos = "discovery-small-mixed-photos"
         case discoveryRepeatAndOtherB = "discovery-repeat-and-other-b"
         case discoveryEdgesSplitOversizePartial = "discovery-edges-split-oversize-partial"
         case discoveryRecoveryPaused = "discovery-recovery-paused"
@@ -622,6 +838,47 @@ struct ImportDiscoveryViewTests {
                 issue: .failed,
                 defaultLocation: "~/Downloads"
             )
+        case .discoverySmallMixedPhotos:
+            return ImportDiscoveryState(
+                oneTime: ImportDiscoveryCheck(
+                    id: "chk-small-mixed",
+                    location: "~/Downloads",
+                    phase: .complete,
+                    lastSuccess: Int64(Date().timeIntervalSince1970) - 45,
+                    canRepeat: false,
+                    rows: [
+                        ImportDiscoveryRow(
+                            id: "dual-rest",
+                            name: "takeout-20261212T101500Z-001.zip",
+                            size: 18_874_368,
+                            modified: 1_765_534_500,
+                            kind: .takeoutPhotos,
+                            mixed: true,
+                            canChoose: true,
+                            includesPhotos: true,
+                            wholeZipNotesKind: .keepBlogger
+                        ),
+                        ImportDiscoveryRow(
+                            id: "dual-confirm",
+                            name: "takeout-20261212T102000Z-001.zip",
+                            size: 14_680_064,
+                            modified: 1_765_534_800,
+                            kind: .takeoutPhotos,
+                            mixed: true,
+                            canChoose: true,
+                            includesPhotos: true,
+                            wholeZipNotesKind: .keep
+                        ),
+                    ]
+                ),
+                confirmation: ImportDiscoveryConfirmation(
+                    id: "conf-small-mixed",
+                    rowId: "dual-confirm",
+                    destination: markWords,
+                    scope: .wholeFileWithPhotos
+                ),
+                defaultLocation: "~/Downloads"
+            )
         }
     }
 
@@ -647,6 +904,7 @@ struct ImportDiscoveryViewTests {
         let height: CGFloat = {
             switch scene {
             case .discoveryEdgesSplitOversizePartial: return 1580
+            case .discoverySmallMixedPhotos: return 1320
             case .discoveryFindingsConfirm: return 1140
             case .discoveryRepeatAndOtherB: return 1020
             case .discoveryIdle, .discoveryRecoveryPaused: return 920

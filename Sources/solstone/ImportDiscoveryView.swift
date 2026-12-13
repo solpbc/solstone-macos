@@ -51,9 +51,17 @@ enum ImportDiscoveryRowKind: String, Codable, Equatable, Sendable {
     case takeoutPhotos = "takeout_photos"
 }
 
+enum ImportDiscoveryWholeZipNotesKind: String, Codable, Equatable, Sendable {
+    case keep
+    case blogger
+    case keepBlogger = "keep_blogger"
+}
+
 enum ImportDiscoveryConfirmationScope: String, Codable, Equatable, Sendable {
     case wholeFile = "whole_file"
+    case wholeFileWithPhotos = "whole_file_with_photos"
     case journalPackage = "journal_package"
+    case unknown
 }
 
 struct ImportDiscoveryRow: Codable, Equatable, Identifiable, Sendable {
@@ -70,6 +78,8 @@ struct ImportDiscoveryRow: Codable, Equatable, Identifiable, Sendable {
     var part: Int?
     var gap: Bool = false
     var groupId: String?
+    var includesPhotos: Bool = false
+    var wholeZipNotesKind: ImportDiscoveryWholeZipNotesKind? = nil
 
     enum CodingKeys: String, CodingKey {
         case id
@@ -85,6 +95,8 @@ struct ImportDiscoveryRow: Codable, Equatable, Identifiable, Sendable {
         case part
         case gap
         case groupId = "group_id"
+        case includesPhotos = "includes_photos"
+        case wholeZipNotesKind = "whole_zip_notes_kind"
     }
 
     init(
@@ -100,7 +112,9 @@ struct ImportDiscoveryRow: Codable, Equatable, Identifiable, Sendable {
         canChoose: Bool = false,
         part: Int? = nil,
         gap: Bool = false,
-        groupId: String? = nil
+        groupId: String? = nil,
+        includesPhotos: Bool = false,
+        wholeZipNotesKind: ImportDiscoveryWholeZipNotesKind? = nil
     ) {
         self.id = id
         self.name = name
@@ -115,6 +129,8 @@ struct ImportDiscoveryRow: Codable, Equatable, Identifiable, Sendable {
         self.part = part
         self.gap = gap
         self.groupId = groupId
+        self.includesPhotos = includesPhotos
+        self.wholeZipNotesKind = wholeZipNotesKind
     }
 
     init(from decoder: Decoder) throws {
@@ -128,11 +144,17 @@ struct ImportDiscoveryRow: Codable, Equatable, Identifiable, Sendable {
         oversize = kind == .takeoutPhotos ? false : (try c.decodeIfPresent(Bool.self, forKey: .oversize) ?? false)
         sizeLimit = try c.decodeIfPresent(Int64.self, forKey: .sizeLimit)
         dismissed = try c.decodeIfPresent(Bool.self, forKey: .dismissed) ?? false
-        canChoose = try c.decodeIfPresent(Bool.self, forKey: .canChoose) ?? false
+        let rawCanChoose = try c.decodeIfPresent(Bool.self, forKey: .canChoose) ?? false
         let rawPart = try c.decodeIfPresent(Int.self, forKey: .part)
         part = rawPart.flatMap { ($0 > 0 && $0 <= maxImportDiscoverySplitPartNumber) ? $0 : nil }
         gap = try c.decodeIfPresent(Bool.self, forKey: .gap) ?? false
         groupId = try c.decodeIfPresent(String.self, forKey: .groupId)
+        includesPhotos = try c.decodeIfPresent(Bool.self, forKey: .includesPhotos) ?? false
+        let rawNotesKind = try c.decodeIfPresent(String.self, forKey: .wholeZipNotesKind)
+        let parsedNotesKind = rawNotesKind.flatMap(ImportDiscoveryWholeZipNotesKind.init(rawValue:))
+        let ineligiblePart = gap || (rawPart.map { $0 != 1 } ?? false)
+        wholeZipNotesKind = (kind == .takeoutPhotos && !ineligiblePart) ? parsedNotesKind : nil
+        canChoose = (includesPhotos && kind != .takeoutPhotos && ineligiblePart) ? false : rawCanChoose
     }
 }
 
@@ -225,7 +247,11 @@ struct ImportDiscoveryConfirmation: Codable, Equatable, Identifiable, Sendable {
         id = try c.decode(String.self, forKey: .id)
         rowId = try c.decode(String.self, forKey: .rowId)
         destination = try c.decode(String.self, forKey: .destination)
-        scope = try c.decodeIfPresent(ImportDiscoveryConfirmationScope.self, forKey: .scope) ?? .wholeFile
+        if let rawScope = try c.decodeIfPresent(String.self, forKey: .scope) {
+            scope = ImportDiscoveryConfirmationScope(rawValue: rawScope) ?? .unknown
+        } else {
+            scope = .wholeFile
+        }
     }
 }
 
@@ -373,16 +399,63 @@ enum ImportDiscoveryLogic {
         return settings.isVisible && !settings.isMiniaturized
     }
 
+    static func effectivePhotosNotesKind(_ row: ImportDiscoveryRow) -> ImportDiscoveryWholeZipNotesKind? {
+        guard !row.oversize, !row.gap, !(row.part.map { $0 != 1 } ?? false) else { return nil }
+        if row.kind == .takeoutPhotos {
+            return row.wholeZipNotesKind
+        }
+        guard row.includesPhotos else { return nil }
+        switch row.kind {
+        case .keep: return .keep
+        case .blogger: return .blogger
+        case .keepBlogger: return .keepBlogger
+        default: return nil
+        }
+    }
+
     static func canRenderWholeFileConfirmation(
         row: ImportDiscoveryRow,
         confirmation: ImportDiscoveryConfirmation?
     ) -> Bool {
-        guard let confirmation, confirmation.rowId == row.id, rowCanChoose(row) else { return false }
-        switch rowActionMode(row) {
-        case .wholeFileConfirm, .macAppleJournalPackage:
-            return true
-        case .oversizeManual, .takeoutPhotosInPlace:
+        guard let confirmation,
+              confirmation.rowId == row.id,
+              !row.dismissed,
+              !row.oversize,
+              rowCanChoose(row)
+        else { return false }
+        let isPhotosBearing = row.includesPhotos || row.kind == .takeoutPhotos
+        if isPhotosBearing {
+            return confirmation.scope == .wholeFileWithPhotos
+                && effectivePhotosNotesKind(row) != nil
+        }
+        switch confirmation.scope {
+        case .wholeFile:
+            switch rowActionMode(row) {
+            case .wholeFileConfirm, .macAppleJournalPackage:
+                return true
+            case .oversizeManual, .takeoutPhotosInPlace:
+                return false
+            }
+        case .journalPackage:
+            return row.kind == .journal || row.kind == .journalFolder
+        case .wholeFileWithPhotos, .unknown:
             return false
+        }
+    }
+
+    static func explicitNotesActionTitle(_ notesKind: ImportDiscoveryWholeZipNotesKind) -> String {
+        switch notesKind {
+        case .keep: return MacStrings.macos_desktopimportpage_discovery_actionimportkeep()
+        case .blogger: return MacStrings.macos_desktopimportpage_discovery_actionimportblogger()
+        case .keepBlogger: return MacStrings.macos_desktopimportpage_discovery_actionimportkeepblogger()
+        }
+    }
+
+    static func explicitNotesA11yLabel(_ notesKind: ImportDiscoveryWholeZipNotesKind, name: String) -> String {
+        switch notesKind {
+        case .keep: return MacStrings.macos_desktopimportpage_discovery_a11yimportkeep(name)
+        case .blogger: return MacStrings.macos_desktopimportpage_discovery_a11yimportblogger(name)
+        case .keepBlogger: return MacStrings.macos_desktopimportpage_discovery_a11yimportkeepblogger(name)
         }
     }
 
@@ -477,6 +550,7 @@ enum ImportDiscoveryLogic {
 
     static func rowCanChoose(_ row: ImportDiscoveryRow) -> Bool {
         if row.kind == .takeoutPhotos { return row.canChoose }
+        if row.includesPhotos && effectivePhotosNotesKind(row) == nil { return false }
         return row.canChoose && !row.oversize
     }
 
@@ -669,11 +743,19 @@ enum ImportDiscoveryLogic {
     }
 
     static func rowGuaranteeText(_ row: ImportDiscoveryRow) -> String? {
-        guard row.kind == .takeoutPhotos else { return nil }
+        guard row.kind == .takeoutPhotos, effectivePhotosNotesKind(row) == nil else { return nil }
         return MacStrings.macos_desktopimportpage_takeoutphotos_discovery_guarantee()
     }
 
     static func rowReasonText(_ row: ImportDiscoveryRow) -> String {
+        if row.kind == .takeoutPhotos {
+            switch effectivePhotosNotesKind(row) {
+            case .keep: return MacStrings.macos_desktopimportpage_discovery_reasonphotoskeep()
+            case .blogger: return MacStrings.macos_desktopimportpage_discovery_reasonphotosblogger()
+            case .keepBlogger: return MacStrings.macos_desktopimportpage_discovery_reasonphotoskeepblogger()
+            case nil: return MacStrings.macos_desktopimportpage_takeoutphotos_discovery_reasonphotos()
+            }
+        }
         if row.mixed {
             switch row.kind {
             case .keep: return MacStrings.macos_desktopimportpage_discovery_reasonmixedkeep()
@@ -698,20 +780,53 @@ enum ImportDiscoveryLogic {
     }
 
     static func rowMixedCaveat(_ row: ImportDiscoveryRow) -> String? {
-        guard row.mixed, !row.oversize else { return nil }
+        guard !row.oversize else { return nil }
+        let photosNotes = effectivePhotosNotesKind(row)
+        if row.kind == .takeoutPhotos {
+            switch photosNotes {
+            case .keep: return MacStrings.macos_desktopimportpage_discovery_mixedcaveatphotosdualkeep()
+            case .blogger: return MacStrings.macos_desktopimportpage_discovery_mixedcaveatphotosdualblogger()
+            case .keepBlogger: return MacStrings.macos_desktopimportpage_discovery_mixedcaveatphotosdualkeepblogger()
+            case nil:
+                return row.mixed ? MacStrings.macos_desktopimportpage_takeoutphotos_discovery_mixedcaveat() : nil
+            }
+        }
+        if let photosNotes {
+            guard row.canChoose else { return nil }
+            switch photosNotes {
+            case .keep: return MacStrings.macos_desktopimportpage_discovery_mixedcaveatphotosnoteskeep()
+            case .blogger: return MacStrings.macos_desktopimportpage_discovery_mixedcaveatphotosnotesblogger()
+            case .keepBlogger: return MacStrings.macos_desktopimportpage_discovery_mixedcaveatphotosnoteskeepblogger()
+            }
+        }
+        guard !row.includesPhotos, row.mixed else { return nil }
         switch row.kind {
         case .gemini:
             return MacStrings.macos_desktopimportpage_discovery_mixedcaveatgemini()
         case .keep, .blogger, .keepBlogger:
             return MacStrings.macos_desktopimportpage_discovery_mixedcaveattakeout()
-        case .takeoutPhotos:
-            return MacStrings.macos_desktopimportpage_takeoutphotos_discovery_mixedcaveat()
         default:
             return nil
         }
     }
 
     static func confirmationBodyText(_ row: ImportDiscoveryRow) -> String {
+        if let photosNotes = effectivePhotosNotesKind(row) {
+            if let size = row.size {
+                let sz = formatBinarySize(size)
+                switch photosNotes {
+                case .keep: return MacStrings.macos_desktopimportpage_discovery_confirmwithphotoskeepsized(sz)
+                case .blogger: return MacStrings.macos_desktopimportpage_discovery_confirmwithphotosbloggersized(sz)
+                case .keepBlogger: return MacStrings.macos_desktopimportpage_discovery_confirmwithphotoskeepbloggersized(sz)
+                }
+            } else {
+                switch photosNotes {
+                case .keep: return MacStrings.macos_desktopimportpage_discovery_confirmwithphotoskeepunsized()
+                case .blogger: return MacStrings.macos_desktopimportpage_discovery_confirmwithphotosbloggerunsized()
+                case .keepBlogger: return MacStrings.macos_desktopimportpage_discovery_confirmwithphotoskeepbloggerunsized()
+                }
+            }
+        }
         if row.kind == .journalFolder {
             return MacStrings.macos_desktopimportpage_discovery_confirmmacjournalfolder()
         }
@@ -760,6 +875,9 @@ enum ImportDiscoveryLogic {
     }
 
     static func confirmationPrimaryButton(_ row: ImportDiscoveryRow) -> String {
+        if effectivePhotosNotesKind(row) != nil {
+            return MacStrings.macos_desktopimportpage_discovery_confirmbtnsendentire()
+        }
         if row.kind == .journalFolder || row.kind == .journal {
             return MacStrings.macos_desktopimportpage_discovery_confirmbtnpackage()
         }
@@ -1813,13 +1931,16 @@ struct ImportDiscoveryCard: View {
                             }
                             return false
                         }()
+                        let caseBNotes = isPhotos ? nil : ImportDiscoveryLogic.effectivePhotosNotesKind(row)
                         let actionName = isPhotos ? "prepare_photos" : "choose"
                         let btnTitle = isPhotos
                             ? MacStrings.macos_desktopimportpage_takeoutphotos_discovery_action_scanphotos()
-                            : MacStrings.macos_desktopimportpage_discovery_actionimport()
+                            : (caseBNotes.map(ImportDiscoveryLogic.explicitNotesActionTitle)
+                                ?? MacStrings.macos_desktopimportpage_discovery_actionimport())
                         let btnA11y = isPhotos
                             ? MacStrings.macos_desktopimportpage_takeoutphotos_discovery_a11y_scanphotos(row.name)
-                            : MacStrings.macos_desktopimportpage_discovery_a11yimport(row.name)
+                            : (caseBNotes.map { ImportDiscoveryLogic.explicitNotesA11yLabel($0, name: row.name) }
+                                ?? MacStrings.macos_desktopimportpage_discovery_a11yimport(row.name))
                         Button(btnTitle) {
                             runAction(actionName, id: row.id, sourceFolder: folder)
                         }
@@ -1827,6 +1948,14 @@ struct ImportDiscoveryCard: View {
                         .tint(SetupChromeColor.solOrange)
                         .disabled(busy)
                         .accessibilityLabel(btnA11y)
+
+                        if isPhotos, let dualNotes = ImportDiscoveryLogic.effectivePhotosNotesKind(row) {
+                            Button(ImportDiscoveryLogic.explicitNotesActionTitle(dualNotes)) {
+                                runAction("choose", id: row.id, sourceFolder: folder)
+                            }
+                            .disabled(busy)
+                            .accessibilityLabel(ImportDiscoveryLogic.explicitNotesA11yLabel(dualNotes, name: row.name))
+                        }
                     }
                     Button(MacStrings.macos_desktopimportpage_discovery_actionreveal()) {
                         runAction("reveal", id: row.id, sourceFolder: folder)

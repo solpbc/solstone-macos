@@ -3150,6 +3150,28 @@ macos.desktopimportpage.discovery.metaunsized = { $folder } · { $date }
 macos.desktopimportpage.discovery.mixedcaveatgemini = 混合 ZIP · 选择此项会将整个文件传到你的 journal 进行导入处理；除非已为 Gemini 开启保留原始文件，否则完成后你的 journal 会删除上传的副本。
 
 macos.desktopimportpage.discovery.mixedcaveattakeout = 混合 ZIP · 选择此项会将整个文件传到你的 journal 进行导入处理；完成后你的 journal 会删除上传的副本。
+macos.desktopimportpage.discovery.actionimportkeep = 导入 Google Keep…
+macos.desktopimportpage.discovery.actionimportblogger = 导入 Blogger…
+macos.desktopimportpage.discovery.actionimportkeepblogger = 导入 Google Keep 和 Blogger…
+macos.desktopimportpage.discovery.a11yimportkeep = 从 { $name } 导入 Google Keep
+macos.desktopimportpage.discovery.a11yimportblogger = 从 { $name } 导入 Blogger
+macos.desktopimportpage.discovery.a11yimportkeepblogger = 从 { $name } 导入 Google Keep 和 Blogger
+macos.desktopimportpage.discovery.reasonphotoskeep = ZIP 列表匹配 Google Photos 和 Google Keep。
+macos.desktopimportpage.discovery.reasonphotosblogger = ZIP 列表匹配 Google Photos 和 Blogger。
+macos.desktopimportpage.discovery.reasonphotoskeepblogger = ZIP 列表匹配 Google Photos、Google Keep 和 Blogger。
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = 扫描照片会就地处理，不复制整个文件，且只会导入值得记住的照片。要导入 Google Keep，整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理，且只会导入 Google Keep。
+macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = 扫描照片会就地处理，不复制整个文件，且只会导入值得记住的照片。要导入 Blogger，整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理，且只会导入 Blogger。
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = 扫描照片会就地处理，不复制整个文件，且只会导入值得记住的照片。要导入 Google Keep 和 Blogger，整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理，且只会导入 Google Keep 和 Blogger。
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = 混合 ZIP · 如果选择此项，整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Google Keep，绝不导入 Google Photos，完成后你的 journal 会删除上传的副本。
+macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = 混合 ZIP · 如果选择此项，整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Blogger，绝不导入 Google Photos，完成后你的 journal 会删除上传的副本。
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = 混合 ZIP · 如果选择此项，整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Google Keep 和 Blogger，绝不导入 Google Photos，完成后你的 journal 会删除上传的副本。
+macos.desktopimportpage.discovery.confirmwithphotoskeepsized = 整个 { $size } 文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Google Keep，绝不导入 Google Photos。你的 journal 会检查它，并在导入完成后自动删除上传的副本。
+macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = 整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Google Keep，绝不导入 Google Photos。你的 journal 会检查它，并在导入完成后自动删除上传的副本。
+macos.desktopimportpage.discovery.confirmwithphotosbloggersized = 整个 { $size } 文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Blogger，绝不导入 Google Photos。你的 journal 会检查它，并在导入完成后自动删除上传的副本。
+macos.desktopimportpage.discovery.confirmwithphotosbloggerunsized = 整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Blogger，绝不导入 Google Photos。你的 journal 会检查它，并在导入完成后自动删除上传的副本。
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = 整个 { $size } 文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Google Keep 和 Blogger，绝不导入 Google Photos。你的 journal 会检查它，并在导入完成后自动删除上传的副本。
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = 整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Google Keep 和 Blogger，绝不导入 Google Photos。你的 journal 会检查它，并在导入完成后自动删除上传的副本。
+macos.desktopimportpage.discovery.confirmbtnsendentire = 发送整个文件
 
 macos.desktopimportpage.discovery.onetimeaccess = solstone 应用没有访问 { $folder } 的权限。请在系统设置 › 隐私与安全性 › 文件和文件夹中允许访问，或选择其他文件夹。
 

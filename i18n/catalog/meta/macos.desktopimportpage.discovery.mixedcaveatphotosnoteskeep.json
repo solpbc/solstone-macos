@@ -1,0 +1,16 @@
+{
+  "description": "Row caveat on a Photos-bearing Google Keep ZIP when in-place photo scanning is unavailable.",
+  "context": "Row caveat on a Photos-bearing Google Keep ZIP when in-place photo scanning is unavailable.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "48693d4c0d826763fe62db8e17e4d660e507e60afc087a530d0918a0be033352",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -3298,6 +3298,28 @@ macos.desktopimportpage.discovery.metaunsized = { $folder } · { $date }
 macos.desktopimportpage.discovery.mixedcaveatgemini = ZIP mixto · elegir esto lleva todo el archivo a tu diario para procesarlo al importar; tu diario elimina la copia subida al terminar, salvo que conservar originales esté activado para Gemini.
 
 macos.desktopimportpage.discovery.mixedcaveattakeout = ZIP mixto · elegir esto lleva todo el archivo a tu diario para procesarlo al importar; tu diario elimina la copia subida al terminar.
+macos.desktopimportpage.discovery.actionimportkeep = importar Google Keep…
+macos.desktopimportpage.discovery.actionimportblogger = importar Blogger…
+macos.desktopimportpage.discovery.actionimportkeepblogger = importar Google Keep y Blogger…
+macos.desktopimportpage.discovery.a11yimportkeep = importar Google Keep desde { $name }
+macos.desktopimportpage.discovery.a11yimportblogger = importar Blogger desde { $name }
+macos.desktopimportpage.discovery.a11yimportkeepblogger = importar Google Keep y Blogger desde { $name }
+macos.desktopimportpage.discovery.reasonphotoskeep = la lista del ZIP coincide con Google Photos y Google Keep.
+macos.desktopimportpage.discovery.reasonphotosblogger = la lista del ZIP coincide con Google Photos y Blogger.
+macos.desktopimportpage.discovery.reasonphotoskeepblogger = la lista del ZIP coincide con Google Photos, Google Keep y Blogger.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = las fotos se examinan donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Google Keep, todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos, y solo entra Google Keep.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = las fotos se examinan donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Blogger, todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos, y solo entra Blogger.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = las fotos se examinan donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Google Keep y Blogger, todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos, y solo entran Google Keep y Blogger.
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = ZIP mixto · si eliges esto, todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep, nunca Google Photos, y tu diario elimina la copia subida al terminar.
+macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = ZIP mixto · si eliges esto, todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Blogger, nunca Google Photos, y tu diario elimina la copia subida al terminar.
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = ZIP mixto · si eliges esto, todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep y Blogger, nunca Google Photos, y tu diario elimina la copia subida al terminar.
+macos.desktopimportpage.discovery.confirmwithphotoskeepsized = todo el archivo de { $size } va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación.
+macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación.
+macos.desktopimportpage.discovery.confirmwithphotosbloggersized = todo el archivo de { $size } va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Blogger, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación.
+macos.desktopimportpage.discovery.confirmwithphotosbloggerunsized = todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Blogger, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación.
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = todo el archivo de { $size } va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep y Blogger, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación.
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep y Blogger, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación.
+macos.desktopimportpage.discovery.confirmbtnsendentire = enviar archivo completo
 
 macos.desktopimportpage.discovery.onetimeaccess = la app de solstone no tiene acceso a { $folder }. permite el acceso en Configuración del Sistema › Privacidad y seguridad › Archivos y carpetas, o elige otra carpeta.
 

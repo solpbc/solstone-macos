@@ -1,0 +1,16 @@
+{
+  "description": "Object-named confirm button for sending an entire mixed ZIP that includes Google Photos.",
+  "context": "Object-named confirm button for sending an entire mixed ZIP that includes Google Photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "fda50cc0097a9e932c1540b30726cfec14ae51311f0ff71a8c1bb9a319d6c272",
+  "risk": "routine",
+  "auto_merge": true
+}

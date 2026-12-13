@@ -1,0 +1,21 @@
+{
+  "description": "Inline confirmation copy for sending a sized mixed Google Keep ZIP that also contains Google Photos.",
+  "context": "Inline confirmation copy for sending a sized mixed Google Keep ZIP that also contains Google Photos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "size",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "8e663b5318975b5624f7c1b267840a2b388cd253ad9dc01228e008d87dcd8b45",
+  "risk": "routine",
+  "auto_merge": true
+}

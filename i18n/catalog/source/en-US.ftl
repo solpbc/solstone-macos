@@ -3221,6 +3221,28 @@ macos.desktopimportpage.discovery.metaunsized = { $folder } · { $date }
 macos.desktopimportpage.discovery.mixedcaveatgemini = mixed ZIP · choosing this brings the entire file to your journal for import processing; your journal removes the uploaded copy once done unless keep originals is turned on for Gemini.
 
 macos.desktopimportpage.discovery.mixedcaveattakeout = mixed ZIP · choosing this brings the entire file to your journal for import processing; your journal removes the uploaded copy once done.
+macos.desktopimportpage.discovery.actionimportkeep = import Google Keep…
+macos.desktopimportpage.discovery.actionimportblogger = import Blogger…
+macos.desktopimportpage.discovery.actionimportkeepblogger = import Google Keep and Blogger…
+macos.desktopimportpage.discovery.a11yimportkeep = import Google Keep from { $name }
+macos.desktopimportpage.discovery.a11yimportblogger = import Blogger from { $name }
+macos.desktopimportpage.discovery.a11yimportkeepblogger = import Google Keep and Blogger from { $name }
+macos.desktopimportpage.discovery.reasonphotoskeep = ZIP list matches Google Photos and Google Keep.
+macos.desktopimportpage.discovery.reasonphotosblogger = ZIP list matches Google Photos and Blogger.
+macos.desktopimportpage.discovery.reasonphotoskeepblogger = ZIP list matches Google Photos, Google Keep, and Blogger.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = scanning photos works in place without copying the whole file, and only memorable photos come in. to import Google Keep, the entire file goes to your journal for import processing, Google Photos included, and only Google Keep comes in.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = scanning photos works in place without copying the whole file, and only memorable photos come in. to import Blogger, the entire file goes to your journal for import processing, Google Photos included, and only Blogger comes in.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = scanning photos works in place without copying the whole file, and only memorable photos come in. to import Google Keep and Blogger, the entire file goes to your journal for import processing, Google Photos included, and only Google Keep and Blogger come in.
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = mixed ZIP · if you choose this, the entire file goes to your journal for import processing, Google Photos included. this import only brings in Google Keep, never Google Photos, and your journal removes the uploaded copy once done.
+macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = mixed ZIP · if you choose this, the entire file goes to your journal for import processing, Google Photos included. this import only brings in Blogger, never Google Photos, and your journal removes the uploaded copy once done.
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = mixed ZIP · if you choose this, the entire file goes to your journal for import processing, Google Photos included. this import only brings in Google Keep and Blogger, never Google Photos, and your journal removes the uploaded copy once done.
+macos.desktopimportpage.discovery.confirmwithphotoskeepsized = the entire { $size } file goes to your journal for import processing, Google Photos included. this import only brings in Google Keep, never Google Photos. your journal checks it and removes the uploaded copy automatically once import finishes.
+macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = the entire file goes to your journal for import processing, Google Photos included. this import only brings in Google Keep, never Google Photos. your journal checks it and removes the uploaded copy automatically once import finishes.
+macos.desktopimportpage.discovery.confirmwithphotosbloggersized = the entire { $size } file goes to your journal for import processing, Google Photos included. this import only brings in Blogger, never Google Photos. your journal checks it and removes the uploaded copy automatically once import finishes.
+macos.desktopimportpage.discovery.confirmwithphotosbloggerunsized = the entire file goes to your journal for import processing, Google Photos included. this import only brings in Blogger, never Google Photos. your journal checks it and removes the uploaded copy automatically once import finishes.
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = the entire { $size } file goes to your journal for import processing, Google Photos included. this import only brings in Google Keep and Blogger, never Google Photos. your journal checks it and removes the uploaded copy automatically once import finishes.
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = the entire file goes to your journal for import processing, Google Photos included. this import only brings in Google Keep and Blogger, never Google Photos. your journal checks it and removes the uploaded copy automatically once import finishes.
+macos.desktopimportpage.discovery.confirmbtnsendentire = send entire file
 
 macos.desktopimportpage.discovery.onetimeaccess = the solstone app doesn't have access to { $folder }. allow access in System Settings › Privacy & Security › Files & Folders, or choose another folder.
 

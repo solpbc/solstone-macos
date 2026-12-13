@@ -677,7 +677,7 @@ extension ImportSource {
         let staging = directory.appendingPathComponent("intake", isDirectory: true)
         if fm.fileExists(atPath: staging.path) { try? fm.removeItem(at: staging) }
         Self.liveDiscovery = self
-        var setup: [String: Any] = ["home": fm.homeDirectoryForCurrentUser.path]
+        var setup: [String: Any] = ["home": fm.homeDirectoryForCurrentUser.path, "small_mixed_notes": true]
         setup["downloads"] = fm.urls(for: .downloadsDirectory, in: .userDomainMask).first?.path
         _ = Self.invoke(message("setup", setup))
         let distributed = DistributedNotificationCenter.default() as NotificationCenter

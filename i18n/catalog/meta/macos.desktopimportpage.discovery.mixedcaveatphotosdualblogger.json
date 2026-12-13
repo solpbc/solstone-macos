@@ -1,0 +1,16 @@
+{
+  "description": "Row caveat on a dual-action Google Photos and Blogger ZIP explaining both paths before opening confirmation.",
+  "context": "Row caveat on a dual-action Google Photos and Blogger ZIP explaining both paths before opening confirmation.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "892c79d82b63e50e1dded7119b4890fca800f9c01fee4fc34c6743a536e2ba1c",
+  "risk": "routine",
+  "auto_merge": true
+}

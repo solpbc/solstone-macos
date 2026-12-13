@@ -3150,6 +3150,28 @@ macos.desktopimportpage.discovery.metaunsized = { $folder } · { $date }
 macos.desktopimportpage.discovery.mixedcaveatgemini = ZIP แบบผสม · การเลือกนี้จะนำไฟล์ทั้งหมดไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า และ journal ของคุณจะลบสำเนาที่อัปโหลดเมื่อเสร็จสิ้น เว้นแต่จะเปิดเก็บไฟล์ต้นฉบับไว้สำหรับ Gemini
 
 macos.desktopimportpage.discovery.mixedcaveattakeout = ZIP แบบผสม · การเลือกนี้จะนำไฟล์ทั้งหมดไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า และ journal ของคุณจะลบสำเนาที่อัปโหลดเมื่อเสร็จสิ้น
+macos.desktopimportpage.discovery.actionimportkeep = นำเข้า Google Keep…
+macos.desktopimportpage.discovery.actionimportblogger = นำเข้า Blogger…
+macos.desktopimportpage.discovery.actionimportkeepblogger = นำเข้า Google Keep และ Blogger…
+macos.desktopimportpage.discovery.a11yimportkeep = นำเข้า Google Keep จาก { $name }
+macos.desktopimportpage.discovery.a11yimportblogger = นำเข้า Blogger จาก { $name }
+macos.desktopimportpage.discovery.a11yimportkeepblogger = นำเข้า Google Keep และ Blogger จาก { $name }
+macos.desktopimportpage.discovery.reasonphotoskeep = รายชื่อใน ZIP ตรงกับ Google Photos และ Google Keep
+macos.desktopimportpage.discovery.reasonphotosblogger = รายชื่อใน ZIP ตรงกับ Google Photos และ Blogger
+macos.desktopimportpage.discovery.reasonphotoskeepblogger = รายชื่อใน ZIP ตรงกับ Google Photos, Google Keep และ Blogger
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = การสแกนรูปภาพทำงานในตำแหน่งเดิมโดยไม่คัดลอกทั้งไฟล์ และนำเข้าเฉพาะรูปภาพที่น่าจดจำ หากต้องการนำเข้า Google Keep จะส่งทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า และจะนำเข้าเฉพาะ Google Keep
+macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = การสแกนรูปภาพทำงานในตำแหน่งเดิมโดยไม่คัดลอกทั้งไฟล์ และนำเข้าเฉพาะรูปภาพที่น่าจดจำ หากต้องการนำเข้า Blogger จะส่งทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า และจะนำเข้าเฉพาะ Blogger
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = การสแกนรูปภาพทำงานในตำแหน่งเดิมโดยไม่คัดลอกทั้งไฟล์ และนำเข้าเฉพาะรูปภาพที่น่าจดจำ หากต้องการนำเข้า Google Keep และ Blogger จะส่งทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า และจะนำเข้าเฉพาะ Google Keep และ Blogger
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = ZIP แบบผสม · หากคุณเลือกตัวเลือกนี้ จะส่งทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Google Keep โดยไม่นำเข้า Google Photos เลย และ journal ของคุณจะนำสำเนาที่อัปโหลดออกเมื่อเสร็จสิ้น
+macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = ZIP แบบผสม · หากคุณเลือกตัวเลือกนี้ จะส่งทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Blogger โดยไม่นำเข้า Google Photos เลย และ journal ของคุณจะนำสำเนาที่อัปโหลดออกเมื่อเสร็จสิ้น
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = ZIP แบบผสม · หากคุณเลือกตัวเลือกนี้ จะส่งทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Google Keep และ Blogger โดยไม่นำเข้า Google Photos เลย และ journal ของคุณจะนำสำเนาที่อัปโหลดออกเมื่อเสร็จสิ้น
+macos.desktopimportpage.discovery.confirmwithphotoskeepsized = จะส่งไฟล์ขนาด { $size } ทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Google Keep โดยไม่นำเข้า Google Photos เลย journal ของคุณจะตรวจสอบไฟล์ และเมื่อนำเข้าเสร็จจะนำสำเนาที่อัปโหลดออกโดยอัตโนมัติ
+macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = จะส่งทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Google Keep โดยไม่นำเข้า Google Photos เลย journal ของคุณจะตรวจสอบไฟล์ และเมื่อนำเข้าเสร็จจะนำสำเนาที่อัปโหลดออกโดยอัตโนมัติ
+macos.desktopimportpage.discovery.confirmwithphotosbloggersized = จะส่งไฟล์ขนาด { $size } ทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Blogger โดยไม่นำเข้า Google Photos เลย journal ของคุณจะตรวจสอบไฟล์ และเมื่อนำเข้าเสร็จจะนำสำเนาที่อัปโหลดออกโดยอัตโนมัติ
+macos.desktopimportpage.discovery.confirmwithphotosbloggerunsized = จะส่งทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Blogger โดยไม่นำเข้า Google Photos เลย journal ของคุณจะตรวจสอบไฟล์ และเมื่อนำเข้าเสร็จจะนำสำเนาที่อัปโหลดออกโดยอัตโนมัติ
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = จะส่งไฟล์ขนาด { $size } ทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Google Keep และ Blogger โดยไม่นำเข้า Google Photos เลย journal ของคุณจะตรวจสอบไฟล์ และเมื่อนำเข้าเสร็จจะนำสำเนาที่อัปโหลดออกโดยอัตโนมัติ
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = จะส่งทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Google Keep และ Blogger โดยไม่นำเข้า Google Photos เลย journal ของคุณจะตรวจสอบไฟล์ และเมื่อนำเข้าเสร็จจะนำสำเนาที่อัปโหลดออกโดยอัตโนมัติ
+macos.desktopimportpage.discovery.confirmbtnsendentire = ส่งทั้งไฟล์
 
 macos.desktopimportpage.discovery.onetimeaccess = แอป solstone ไม่มีสิทธิ์เข้าถึง { $folder } อนุญาตการเข้าถึงในการตั้งค่าระบบ › ความเป็นส่วนตัวและความปลอดภัย › ไฟล์และโฟลเดอร์ หรือเลือกโฟลเดอร์อื่น
 

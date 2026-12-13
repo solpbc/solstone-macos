@@ -3220,6 +3220,28 @@ macos.desktopimportpage.discovery.metaunsized = { $folder } · { $date }
 macos.desktopimportpage.discovery.mixedcaveatgemini = ရောနှော ZIP · ဤအရာကို ရွေးလျှင် ထည့်သွင်းလုပ်ဆောင်ရန် ဖိုင်တစ်ခုလုံး သင့်ဂျာနယ်ထံ ပို့မည်၊ Gemini အတွက် မူရင်းများ သိမ်းထား ဖွင့်မထားပါက ပြီးဆုံးလျှင် တင်ထားသော မိတ္တူကို ဂျာနယ်က ဖျက်ပစ်မည်။
 
 macos.desktopimportpage.discovery.mixedcaveattakeout = ရောနှော ZIP · ဤအရာကို ရွေးလျှင် ထည့်သွင်းလုပ်ဆောင်ရန် ဖိုင်တစ်ခုလုံး သင့်ဂျာနယ်ထံ ပို့မည်၊ ပြီးဆုံးလျှင် တင်ထားသော မိတ္တူကို ဂျာနယ်က ဖျက်ပစ်မည်။
+macos.desktopimportpage.discovery.actionimportkeep = Google Keep ထည့်သွင်း…
+macos.desktopimportpage.discovery.actionimportblogger = Blogger ထည့်သွင်း…
+macos.desktopimportpage.discovery.actionimportkeepblogger = Google Keep နှင့် Blogger ထည့်သွင်း…
+macos.desktopimportpage.discovery.a11yimportkeep = { $name } မှ Google Keep ထည့်သွင်း
+macos.desktopimportpage.discovery.a11yimportblogger = { $name } မှ Blogger ထည့်သွင်း
+macos.desktopimportpage.discovery.a11yimportkeepblogger = { $name } မှ Google Keep နှင့် Blogger ထည့်သွင်း
+macos.desktopimportpage.discovery.reasonphotoskeep = ZIP စာရင်းသည် Google Photos နှင့် Google Keep တို့နှင့် ကိုက်ညီသည်။
+macos.desktopimportpage.discovery.reasonphotosblogger = ZIP စာရင်းသည် Google Photos နှင့် Blogger တို့နှင့် ကိုက်ညီသည်။
+macos.desktopimportpage.discovery.reasonphotoskeepblogger = ZIP စာရင်းသည် Google Photos၊ Google Keep နှင့် Blogger တို့နှင့် ကိုက်ညီသည်။
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = ဓာတ်ပုံများ စကင်ဖတ်ခြင်းသည် ဖိုင်တစ်ခုလုံးကို မကူးယူဘဲ ရှိနေသည့်နေရာတွင်ပင် လုပ်ဆောင်ပြီး အမှတ်ရစရာ ဓာတ်ပုံများသာ ဝင်လာသည်။ Google Keep ထည့်သွင်းရန် Google Photos အပါအဝင် ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်ဖြစ်ပြီး Google Keep သာ ဝင်လာသည်။
+macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = ဓာတ်ပုံများ စကင်ဖတ်ခြင်းသည် ဖိုင်တစ်ခုလုံးကို မကူးယူဘဲ ရှိနေသည့်နေရာတွင်ပင် လုပ်ဆောင်ပြီး အမှတ်ရစရာ ဓာတ်ပုံများသာ ဝင်လာသည်။ Blogger ထည့်သွင်းရန် Google Photos အပါအဝင် ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်ဖြစ်ပြီး Blogger သာ ဝင်လာသည်။
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = ဓာတ်ပုံများ စကင်ဖတ်ခြင်းသည် ဖိုင်တစ်ခုလုံးကို မကူးယူဘဲ ရှိနေသည့်နေရာတွင်ပင် လုပ်ဆောင်ပြီး အမှတ်ရစရာ ဓာတ်ပုံများသာ ဝင်လာသည်။ Google Keep နှင့် Blogger ထည့်သွင်းရန် Google Photos အပါအဝင် ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်ဖြစ်ပြီး Google Keep နှင့် Blogger တို့သာ ဝင်လာသည်။
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = ရောနှော ZIP · ဤအရာကို ရွေးလျှင် Google Photos အပါအဝင် ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Google Keep ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ၊ ပြီးဆုံးလျှင် တင်ထားသော မိတ္တူကို သင့်ဂျာနယ်က ဖယ်ရှားမည်။
+macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = ရောနှော ZIP · ဤအရာကို ရွေးလျှင် Google Photos အပါအဝင် ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Blogger ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ၊ ပြီးဆုံးလျှင် တင်ထားသော မိတ္တူကို သင့်ဂျာနယ်က ဖယ်ရှားမည်။
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = ရောနှော ZIP · ဤအရာကို ရွေးလျှင် Google Photos အပါအဝင် ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Google Keep နှင့် Blogger တို့ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ၊ ပြီးဆုံးလျှင် တင်ထားသော မိတ္တူကို သင့်ဂျာနယ်က ဖယ်ရှားမည်။
+macos.desktopimportpage.discovery.confirmwithphotoskeepsized = Google Photos အပါအဝင် { $size } ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Google Keep ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။
+macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = Google Photos အပါအဝင် ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Google Keep ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။
+macos.desktopimportpage.discovery.confirmwithphotosbloggersized = Google Photos အပါအဝင် { $size } ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Blogger ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။
+macos.desktopimportpage.discovery.confirmwithphotosbloggerunsized = Google Photos အပါအဝင် ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Blogger ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = Google Photos အပါအဝင် { $size } ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Google Keep နှင့် Blogger တို့ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = Google Photos အပါအဝင် ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Google Keep နှင့် Blogger တို့ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။
+macos.desktopimportpage.discovery.confirmbtnsendentire = ဖိုင်တစ်ခုလုံး ပို့
 
 macos.desktopimportpage.discovery.onetimeaccess = solstone အက်ပ်တွင် { $folder } အသုံးပြုခွင့် မရှိပါ။ System Settings › Privacy & Security › Files & Folders တွင် ခွင့်ပြုပါ သို့မဟုတ် အခြားဖိုင်တွဲ ရွေးပါ။
 
