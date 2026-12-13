@@ -1,6 +1,6 @@
 {
-  "description": "{ $name }, in your journal, { $relative }.",
-  "context": "Accessible label for a recent delivered import row without a journal link.",
+  "description": "{ $name }, reached your journal, { $relative }.",
+  "context": "Accessible label for a recent import row that reached the journal without a journal link.",
   "surfaces": [
     "native-app"
   ],
@@ -19,7 +19,7 @@
   ],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "61741b59672800d4d5bc652ad885fac7cfb828066a1ea0a482287cdb9e31caee",
+  "source_revision": "b9022e5635b76a8676b87ab540a27e706dc4132817f3adfcb6b1671ba8554d20",
   "risk": "routine",
   "auto_merge": true
 }

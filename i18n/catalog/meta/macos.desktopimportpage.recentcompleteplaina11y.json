@@ -1,0 +1,25 @@
+{
+  "description": "{ $name }, import complete, { $relative }.",
+  "context": "Accessible label for a recent completed import row without a journal link.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "type": "string"
+    },
+    {
+      "name": "relative",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "d68acb3ba3a772a153f049084487827de43f398a86872f65fdf3da318203d607",
+  "risk": "routine",
+  "auto_merge": true
+}

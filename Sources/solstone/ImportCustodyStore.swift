@@ -1262,6 +1262,46 @@ final class ImportCustodyStore: @unchecked Sendable {
         }
     }
 
+    /// Up to 5 visible 24h recent receipts for `instance` carrying a valid journal `importID`
+    /// eligible for `GET /app/import/api/<id>` outcome reconciliation.
+    func recentReceiptCandidates(instance: String, now: Date? = nil) -> [ImportRecentReceipt] {
+        lock.withLock {
+            guard !unreadable else { return [] }
+            let reference = now ?? clock()
+            let pruned = Self.prunedRecentReceipts(file.recentReceipts ?? [], now: reference)
+            return pruned.filter { $0.instanceID == instance && validImportID($0.importID) != nil }
+        }
+    }
+
+    /// Updates the journal-confirmed outcome on a persisted recent receipt matching
+    /// `(id, importID, instanceID)`. Stores `nil` for `.arrived` and persists atomically
+    /// only when the effective outcome changes.
+    @discardableResult
+    func updateRecentReceiptOutcome(
+        id: String,
+        importID: String,
+        instanceID: String,
+        outcome: ImportRecentReceiptOutcome
+    ) -> Bool {
+        lock.withLock {
+            guard !unreadable,
+                  let expectedImportID = validImportID(importID),
+                  var receipts = file.recentReceipts,
+                  let index = receipts.firstIndex(where: {
+                      $0.id == id && validImportID($0.importID) == expectedImportID && $0.instanceID == instanceID
+                  }) else {
+                return false
+            }
+            guard receipts[index].effectiveOutcome != outcome else {
+                return false
+            }
+            receipts[index].outcome = outcome == .arrived ? nil : outcome
+            var next = file
+            next.recentReceipts = receipts
+            return persist(next)
+        }
+    }
+
     func lastDeliveredInstance() -> String? { lock.withLock { file.lastDeliveredInstance } }
     func lastDeliveredAt() -> Date? { lock.withLock { file.lastDeliveredAt } }
 

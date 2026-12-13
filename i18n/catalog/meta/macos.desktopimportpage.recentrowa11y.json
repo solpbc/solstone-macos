@@ -1,6 +1,6 @@
 {
-  "description": "{ $name }, in your journal, { $relative }. open in your journal.",
-  "context": "Accessible label for a recent delivered import row that opens the import in the journal.",
+  "description": "{ $name }, reached your journal, { $relative }. open in your journal.",
+  "context": "Accessible label for a recent import row that reached the journal and opens in the journal.",
   "surfaces": [
     "native-app"
   ],
@@ -19,7 +19,7 @@
   ],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "e4277ee17270df29b6d7d5053bc2733bd955ce44884468232a49529dfb85a890",
+  "source_revision": "f8cd0d4bf92acbbc7149f2dc02648e4f1dd22c0a8925f5a5e471a96d93df4822",
   "risk": "routine",
   "auto_merge": true
 }

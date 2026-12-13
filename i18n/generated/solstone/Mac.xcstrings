@@ -46927,61 +46927,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "in deinem Journal."
+            "value": "reached your journal."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "in your journal."
+            "value": "reached your journal."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "en tu diario."
+            "value": "reached your journal."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "dans ton journal."
+            "value": "reached your journal."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपके जर्नल में।"
+            "value": "reached your journal."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "nel tuo diario."
+            "value": "reached your journal."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "သင့်ဂျာနယ်ထဲတွင် ရှိသည်။"
+            "value": "reached your journal."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మీ జర్నల్‌లో."
+            "value": "reached your journal."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "อยู่ใน journal ของคุณ"
+            "value": "reached your journal."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在你的 journal 里。"
+            "value": "reached your journal."
           }
         }
       }
@@ -46991,61 +46991,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "in deinem Journal · ⁨%1$@⁩"
+            "value": "reached your journal · ⁨%1$@⁩"
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "in your journal · %1$@"
+            "value": "reached your journal · %1$@"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "en tu diario · ⁨%1$@⁩"
+            "value": "reached your journal · ⁨%1$@⁩"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "dans ton journal · ⁨%1$@⁩"
+            "value": "reached your journal · ⁨%1$@⁩"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपके जर्नल में · ⁨%1$@⁩"
+            "value": "reached your journal · ⁨%1$@⁩"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "nel tuo diario · ⁨%1$@⁩"
+            "value": "reached your journal · ⁨%1$@⁩"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "သင့်ဂျာနယ်ထဲတွင် ရှိသည် · ⁨%1$@⁩"
+            "value": "reached your journal · ⁨%1$@⁩"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మీ జర్నల్‌లో · ⁨%1$@⁩"
+            "value": "reached your journal · ⁨%1$@⁩"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "อยู่ใน journal ของคุณ · ⁨%1$@⁩"
+            "value": "reached your journal · ⁨%1$@⁩"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在你的 journal 里 · ⁨%1$@⁩"
+            "value": "reached your journal · ⁨%1$@⁩"
           }
         }
       }
@@ -49246,66 +49246,450 @@
         }
       }
     },
-    "m6d61636f732e6465736b746f70696d706f7274706167652e726563656e74726f7761313179": {
+    "m6d61636f732e6465736b746f70696d706f7274706167652e726563656e74636f6d706c657465": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, in deinem Journal, ⁨%2$@⁩. in deinem Journal öffnen."
+            "value": "import complete · ⁨%1$@⁩"
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@, in your journal, %2$@. open in your journal."
+            "value": "import complete · %1$@"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, en tu diario, ⁨%2$@⁩. abrir en tu diario."
+            "value": "import complete · ⁨%1$@⁩"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, dans ton journal, ⁨%2$@⁩. ouvrir dans ton journal."
+            "value": "import complete · ⁨%1$@⁩"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, आपके जर्नल में, ⁨%2$@⁩। अपने जर्नल में खोलें।"
+            "value": "import complete · ⁨%1$@⁩"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, nel tuo diario, ⁨%2$@⁩. apri nel tuo diario."
+            "value": "import complete · ⁨%1$@⁩"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩၊ သင့်ဂျာနယ်ထဲတွင် ရှိသည်၊ ⁨%2$@⁩။ ဂျာနယ်ထဲတွင် ဖွင့်ပါ။"
+            "value": "import complete · ⁨%1$@⁩"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, మీ జర్నల్‌లో, ⁨%2$@⁩. మీ జర్నల్‌లో తెరవండి."
+            "value": "import complete · ⁨%1$@⁩"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ อยู่ใน journal ของคุณ ⁨%2$@⁩ เปิดใน journal ของคุณ"
+            "value": "import complete · ⁨%1$@⁩"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩，在你的 journal 里，⁨%2$@⁩。在你的 journal 里打开。"
+            "value": "import complete · ⁨%1$@⁩"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e726563656e74636f6d706c65746561313179": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, import complete, %2$@. open in your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩. open in your journal."
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e726563656e74636f6d706c657465706c61696e61313179": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, import complete, %2$@."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import complete, ⁨%2$@⁩."
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e726563656e746661696c6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "import failed · ⁨%1$@⁩"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "import failed · %1$@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "import failed · ⁨%1$@⁩"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "import failed · ⁨%1$@⁩"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "import failed · ⁨%1$@⁩"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "import failed · ⁨%1$@⁩"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "import failed · ⁨%1$@⁩"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "import failed · ⁨%1$@⁩"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "import failed · ⁨%1$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "import failed · ⁨%1$@⁩"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e726563656e746661696c656461313179": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, import failed, %2$@. open in your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩. open in your journal."
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e726563656e746661696c6564706c61696e61313179": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, import failed, %2$@."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, import failed, ⁨%2$@⁩."
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e726563656e74726f7761313179": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, reached your journal, %2$@. open in your journal."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩. open in your journal."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩. open in your journal."
           }
         }
       }
@@ -49315,61 +49699,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, in deinem Journal, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@, in your journal, %2$@."
+            "value": "%1$@, reached your journal, %2$@."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, en tu diario, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, dans ton journal, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, आपके जर्नल में, ⁨%2$@⁩।"
+            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, nel tuo diario, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩၊ သင့်ဂျာနယ်ထဲတွင် ရှိသည်၊ ⁨%2$@⁩။"
+            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩, మీ జర్నల్‌లో, ⁨%2$@⁩."
+            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ อยู่ใน journal ของคุณ ⁨%2$@⁩"
+            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩，在你的 journal 里，⁨%2$@⁩。"
+            "value": "⁨%1$@⁩, reached your journal, ⁨%2$@⁩."
           }
         }
       }
@@ -50019,61 +50403,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bildschirmfotos kommen von selbst."
+            "value": "screenshots you take"
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "screenshots come in on their own."
+            "value": "screenshots you take"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "las capturas de pantalla llegan automáticamente."
+            "value": "screenshots you take"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "les captures d’écran arrivent automatiquement."
+            "value": "screenshots you take"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "स्क्रीनशॉट अपने आप आते हैं।"
+            "value": "screenshots you take"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "gli screenshot arrivano da soli."
+            "value": "screenshots you take"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "မျက်နှာပြင်ပုံများ အလိုအလျောက် ဝင်လာသည်။"
+            "value": "screenshots you take"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "స్క్రీన్‌షాట్‌లు తమంతట తామే వస్తాయి."
+            "value": "screenshots you take"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ระบบรับภาพหน้าจอเข้ามาเอง"
+            "value": "screenshots you take"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "截图会自动导入。"
+            "value": "screenshots you take"
           }
         }
       }

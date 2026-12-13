@@ -1,6 +1,6 @@
 {
-  "description": "in your journal · { $relative }",
-  "context": "Delivered receipt sub-line with relative time since delivery.",
+  "description": "reached your journal · { $relative }",
+  "context": "Recent import receipt sub-line with relative time after the file reached the journal and before confirmation.",
   "surfaces": [
     "native-app"
   ],
@@ -15,7 +15,7 @@
   ],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "7a8b88a1e8ada60dc2f5f68b5889ed722bdf46662a6d4ec128047e2863b3d9bc",
+  "source_revision": "ed4ea147780882916e747ada6b3a5b7bc9d03971dce389161b70b66df6832c36",
   "risk": "routine",
   "auto_merge": true
 }

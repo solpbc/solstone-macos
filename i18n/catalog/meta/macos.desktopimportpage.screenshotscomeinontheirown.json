@@ -1,5 +1,5 @@
 {
-  "description": "screenshots come in on their own.",
+  "description": "screenshots you take",
   "context": "Shown by Sources/solstone/DesktopImportPage.swift. Arguments preserve the existing presentation values.",
   "surfaces": [
     "native-app"
@@ -10,7 +10,7 @@
   "arguments": [],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "5255eb31d2c15888c901f94863f4b6e6296cd0e6741bc0a79700bf9e37965b93",
+  "source_revision": "52f36cb90db4f164614f2ac799396bf54b0ce725bccf2a242fe702e85adf1ed3",
   "risk": "routine",
   "auto_merge": true
 }

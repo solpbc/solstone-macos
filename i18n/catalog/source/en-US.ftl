@@ -851,7 +851,7 @@ macos.desktopimportpage.importswaituntilyouconfirmyourjournalsmark = imports wai
 
 macos.desktopimportpage.importswaituntilyourjournalisupdated = imports wait until your journal is updated.
 
-macos.desktopimportpage.inyourjournal = in your journal.
+macos.desktopimportpage.inyourjournal = reached your journal.
 
 macos.desktopimportpage.itsalreadygonefromthisdevice = it's already gone from this device.
 
@@ -883,7 +883,7 @@ macos.desktopimportpage.savedonthisdevice = saved on this device:{ $slot0 }{ $va
 
 macos.desktopimportpage.savingonthisdeviceof = saving on this device:{ $slot0 }{ $value0 }{ $slot1 }of{ $slot2 }{ $value1 }
 
-macos.desktopimportpage.screenshotscomeinontheirown = screenshots come in on their own.
+macos.desktopimportpage.screenshotscomeinontheirown = screenshots you take
 
 macos.desktopimportpage.sending = sending
 
@@ -2296,11 +2296,23 @@ macos.desktopimportpage.reviewiteminyourjournal = review { $name } in your journ
 
 macos.desktopimportpage.senditemagaintoreview = send { $name } again to review
 
-macos.desktopimportpage.inyourjournalrelative = in your journal · { $relative }
+macos.desktopimportpage.inyourjournalrelative = reached your journal · { $relative }
 
-macos.desktopimportpage.recentrowa11y = { $name }, in your journal, { $relative }. open in your journal.
+macos.desktopimportpage.recentcomplete = import complete · { $relative }
 
-macos.desktopimportpage.recentrowplaina11y = { $name }, in your journal, { $relative }.
+macos.desktopimportpage.recentfailed = import failed · { $relative }
+
+macos.desktopimportpage.recentrowa11y = { $name }, reached your journal, { $relative }. open in your journal.
+
+macos.desktopimportpage.recentrowplaina11y = { $name }, reached your journal, { $relative }.
+
+macos.desktopimportpage.recentcompletea11y = { $name }, import complete, { $relative }. open in your journal.
+
+macos.desktopimportpage.recentcompleteplaina11y = { $name }, import complete, { $relative }.
+
+macos.desktopimportpage.recentfaileda11y = { $name }, import failed, { $relative }. open in your journal.
+
+macos.desktopimportpage.recentfailedplaina11y = { $name }, import failed, { $relative }.
 
 macos.desktopimportpage.tilevalue = { $state }. { $subline }.
 

@@ -1,5 +1,5 @@
 {
-  "description": "in your journal.",
+  "description": "reached your journal.",
   "context": "Shown by Sources/solstone/DesktopImportPage.swift. Arguments preserve the existing presentation values.",
   "surfaces": [
     "native-app"
@@ -10,7 +10,7 @@
   "arguments": [],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "5207c25de2fae7ad0229a409681c7a3e02853cbbe3ca8b079b5472d38a34fa90",
+  "source_revision": "642beaa91a0fdd0596d57fad3a44619b7e5f62d4b434744c5ae17e087e0e107c",
   "risk": "routine",
   "auto_merge": true
 }

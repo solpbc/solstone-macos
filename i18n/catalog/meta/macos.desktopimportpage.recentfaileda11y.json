@@ -1,0 +1,25 @@
+{
+  "description": "{ $name }, import failed, { $relative }. open in your journal.",
+  "context": "Accessible label for a recent failed import row that opens the import in the journal.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "type": "string"
+    },
+    {
+      "name": "relative",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "4a247bc58e7bf9b6356c8c14723e5477b4c3be853f86d47f4a257f4d6addfe08",
+  "risk": "routine",
+  "auto_merge": true
+}

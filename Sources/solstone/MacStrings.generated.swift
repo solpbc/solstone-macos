@@ -3599,6 +3599,36 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_desktopimportpage_recentcomplete(_ relative: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e726563656e74636f6d706c657465", [relative])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_recentcompletea11y(_ name: String, _ relative: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e726563656e74636f6d706c65746561313179", [name, relative])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_recentcompleteplaina11y(_ name: String, _ relative: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e726563656e74636f6d706c657465706c61696e61313179", [name, relative])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_recentfailed(_ relative: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e726563656e746661696c6564", [relative])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_recentfaileda11y(_ name: String, _ relative: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e726563656e746661696c656461313179", [name, relative])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_recentfailedplaina11y(_ name: String, _ relative: String) -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e726563656e746661696c6564706c61696e61313179", [name, relative])
+    }
+
+    @usableFromInline
     static func macos_desktopimportpage_recentrowa11y(_ name: String, _ relative: String) -> String {
         render("m6d61636f732e6465736b746f70696d706f7274706167652e726563656e74726f7761313179", [name, relative])
     }

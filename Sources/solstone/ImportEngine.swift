@@ -425,12 +425,16 @@ actor ImportEngine {
         canReconcile(latest)?.instance == instance
     }
 
-    /// Reconciles `ready to review` items via `GET /app/import/api/<id>` even when `waiting == 0`.
+    /// Reconciles `ready to review` items and visible 24h recent receipts via `GET /app/import/api/<id>`
+    /// even when `waiting == 0`.
     func reconcile(_ facts: ImportFacts) async -> ImportSnapshot {
         ensureStarted()
         noteFacts(facts)
         guard !reconciling, !store.unreadable, let target = canReconcile(facts) else { return snapshot(facts) }
-        guard !store.reviewCandidates(instance: target.instance).isEmpty else { return snapshot(facts) }
+        guard !store.reviewCandidates(instance: target.instance).isEmpty
+            || !store.recentReceiptCandidates(instance: target.instance).isEmpty else {
+            return snapshot(facts)
+        }
         reconciling = true
         let before = store.lastDeliveredAt()
         let result = await reconcileReviewImports(

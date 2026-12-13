@@ -127,14 +127,40 @@ enum ImportCopy {
         }
     }
     static func inYourJournalRelative(_ relative: String) -> String { MacStrings.macos_desktopimportpage_inyourjournalrelative(relative) }
+    static func recentSubtitle(outcome: ImportRecentReceiptOutcome, relative: String) -> String {
+        switch outcome {
+        case .arrived:
+            return MacStrings.macos_desktopimportpage_inyourjournalrelative(relative)
+        case .completed:
+            return MacStrings.macos_desktopimportpage_recentcomplete(relative)
+        case .failed:
+            return MacStrings.macos_desktopimportpage_recentfailed(relative)
+        }
+    }
     static func pillReady(_ count: Int) -> String { MacStrings.macos_desktopimportpage_pillready_plural(count) }
     static func statusReadyHeadline(_ count: Int) -> String { MacStrings.macos_desktopimportpage_statusreadyheadline_plural(count) }
     static func stateAnnouncement(name: String, state: String) -> String { MacStrings.macos_desktopimportpage_stateannouncement(name, state) }
 
-    static func recentRowA11y(name: String, relative: String, linkable: Bool) -> String {
-        linkable
-            ? MacStrings.macos_desktopimportpage_recentrowa11y(name, relative)
-            : MacStrings.macos_desktopimportpage_recentrowplaina11y(name, relative)
+    static func recentRowA11y(
+        name: String,
+        outcome: ImportRecentReceiptOutcome = .arrived,
+        relative: String,
+        linkable: Bool
+    ) -> String {
+        switch outcome {
+        case .arrived:
+            return linkable
+                ? MacStrings.macos_desktopimportpage_recentrowa11y(name, relative)
+                : MacStrings.macos_desktopimportpage_recentrowplaina11y(name, relative)
+        case .completed:
+            return linkable
+                ? MacStrings.macos_desktopimportpage_recentcompletea11y(name, relative)
+                : MacStrings.macos_desktopimportpage_recentcompleteplaina11y(name, relative)
+        case .failed:
+            return linkable
+                ? MacStrings.macos_desktopimportpage_recentfaileda11y(name, relative)
+                : MacStrings.macos_desktopimportpage_recentfailedplaina11y(name, relative)
+        }
     }
 
     static func reviewDetailLine(for row: ImportRow) -> String {
@@ -233,14 +259,23 @@ enum ImportCopy {
 }
 
 /// Distinct shape + color markers for every import state (never color alone).
-enum ImportMarkerKind: Equatable {
+enum ImportMarkerKind: Equatable, Sendable {
     case waiting
     case paused
     case sending
     case readyToReview
     case expired
     case needsAttention
+    case arrived
     case delivered
+
+    static func forRecentOutcome(_ outcome: ImportRecentReceiptOutcome) -> ImportMarkerKind {
+        switch outcome {
+        case .arrived: return .arrived
+        case .completed: return .delivered
+        case .failed: return .needsAttention
+        }
+    }
 }
 
 struct ImportStateMarker: View {
@@ -293,6 +328,10 @@ struct ImportStateMarker: View {
                     .fill(DeckStyle.attentionInk)
                     .frame(width: 6.5, height: 6.5)
                     .rotationEffect(.degrees(45))
+            case .arrived:
+                RoundedRectangle(cornerRadius: 2)
+                    .stroke(SetupChromeColor.softInk(for: scheme), lineWidth: 1.5)
+                    .frame(width: 8, height: 8)
             case .delivered:
                 ZStack {
                     Circle()
@@ -1399,9 +1438,17 @@ struct DesktopImportPage: View {
 
     @ViewBuilder
     private func recentReceiptRow(_ receipt: ImportRecentReceipt, now: Date, canOpenJournal: Bool) -> some View {
+        let outcome = receipt.effectiveOutcome
         let relative = relativeWords(receipt.deliveredAt, now: now)
         let validID = validImportID(receipt.importID)
         let linkable = canOpenJournal && validID != nil
+        let markerKind = ImportMarkerKind.forRecentOutcome(outcome)
+        let subtitle = ImportCopy.recentSubtitle(outcome: outcome, relative: relative)
+        let subtitleInk: Color = switch outcome {
+        case .arrived: SetupChromeColor.softInk(for: scheme)
+        case .completed: SetupChromeColor.successInk(for: scheme)
+        case .failed: DeckStyle.attentionInk
+        }
         let content = HStack(alignment: .center, spacing: 8) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(receipt.filename)
@@ -1410,10 +1457,10 @@ struct DesktopImportPage: View {
                     .lineLimit(1)
                     .truncationMode(.middle)
                 HStack(spacing: 5) {
-                    ImportStateMarker(kind: .delivered)
-                    Text(ImportCopy.inYourJournalRelative(relative))
+                    ImportStateMarker(kind: markerKind)
+                    Text(subtitle)
                         .font(.caption)
-                        .foregroundStyle(SetupChromeColor.successInk(for: scheme))
+                        .foregroundStyle(subtitleInk)
                         .lineLimit(1)
                 }
             }
@@ -1435,11 +1482,11 @@ struct DesktopImportPage: View {
                 content
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(ImportCopy.recentRowA11y(name: receipt.filename, relative: relative, linkable: true))
+            .accessibilityLabel(ImportCopy.recentRowA11y(name: receipt.filename, outcome: outcome, relative: relative, linkable: true))
         } else {
             content
                 .accessibilityElement(children: .combine)
-                .accessibilityLabel(ImportCopy.recentRowA11y(name: receipt.filename, relative: relative, linkable: false))
+                .accessibilityLabel(ImportCopy.recentRowA11y(name: receipt.filename, outcome: outcome, relative: relative, linkable: false))
         }
     }
 

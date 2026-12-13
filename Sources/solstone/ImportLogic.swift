@@ -370,6 +370,21 @@ enum ImportInspectOutcome: Equatable, Sendable {
     case unchanged
 }
 
+enum ImportRecentInspectOutcome: Equatable, Sendable {
+    /// Journal confirmed the import completed cleanly.
+    case completed
+    /// Journal confirmed the import failed.
+    case failed
+    /// Journal reports the import is still in progress or non-terminal.
+    case arrived
+    /// 404: import row is gone; clear any cached terminal outcome back to arrived.
+    case cleared
+    /// 401/403 (non-loopback): halt batch and record pairing refusal.
+    case authStop
+    /// Loopback 403, 400/429/5xx, transport failure, or malformed/mismatched payload: leave untouched.
+    case unchanged
+}
+
 enum ImportOperation: Sendable { case save, start }
 
 let importGenericRefusal = MacStrings.macos_importlogic_yourjournalcouldntacceptthis()
@@ -464,6 +479,65 @@ func classifyImportInspectResponse(
         }
     }
     return .unchanged
+}
+
+/// Classifies `GET /app/import/api/<id>` for recent import receipt reconciliation.
+/// Preserves the local loopback-proxy 403 guard so local capability rotation never triggers
+/// pairing refusal, validates `timestamp` and optional `import_id`, and evaluates `body_state`
+/// before `status`.
+func classifyRecentReceiptInspectResponse(
+    status: Int,
+    body: Data,
+    expectedID: String,
+    loopbackRefused: Bool = false
+) -> ImportRecentInspectOutcome {
+    if status == 403 && loopbackRefused { return .unchanged }
+    if status == 401 || status == 403 { return .authStop }
+    if status == 404 { return .cleared }
+    guard status == 200 else { return .unchanged }
+    guard !expectedID.isEmpty,
+          let root = (try? JSONSerialization.jsonObject(with: body)) as? [String: Any],
+          let timestamp = root["timestamp"] as? String,
+          timestamp == expectedID else {
+        return .unchanged
+    }
+    if let rawImportID = root["import_id"], !(rawImportID is NSNull) {
+        guard let importID = rawImportID as? String, importID == expectedID else {
+            return .unchanged
+        }
+    }
+    guard let statusWord = root["status"] as? String, !statusWord.isEmpty else {
+        return .unchanged
+    }
+    let bodyState: String?
+    if let rawBodyState = root["body_state"], !(rawBodyState is NSNull) {
+        guard let parsedBodyState = rawBodyState as? String else {
+            return .unchanged
+        }
+        bodyState = parsedBodyState
+    } else {
+        bodyState = nil
+    }
+    if let bodyState {
+        switch bodyState {
+        case "saved":
+            return statusWord == "success" ? .completed : .arrived
+        case "failed":
+            return .failed
+        default:
+            return .arrived
+        }
+    }
+    switch statusWord {
+    case "success":
+        return .completed
+    case "failed":
+        return .failed
+    case "pending", "running", "unconfirmed", "noted", "unavailable":
+        return .arrived
+    default:
+        return .unchanged
+    }
 }
 
 private func importUnexpectedAnswer(_ word: String?, expected: String) -> String {
@@ -892,6 +966,13 @@ func importWaitingReason(_ facts: ImportFacts, gate: ImportVersionGate, sending:
     }
 }
 
+/// Journal-confirmed status for a delivered recent import receipt.
+enum ImportRecentReceiptOutcome: String, Codable, Equatable, Sendable {
+    case arrived
+    case completed
+    case failed
+}
+
 /// Persisted lightweight UI receipt for a delivered or confirmed import (24h, cap 5, per-instance).
 struct ImportRecentReceipt: Codable, Equatable, Sendable, Identifiable {
     var id: String
@@ -899,6 +980,12 @@ struct ImportRecentReceipt: Codable, Equatable, Sendable, Identifiable {
     var importID: String?
     var instanceID: String
     var deliveredAt: Date
+    /// Optional confirmed journal outcome (nil in pre-existing persisted JSON defaults to `.arrived`).
+    var outcome: ImportRecentReceiptOutcome? = nil
+
+    var effectiveOutcome: ImportRecentReceiptOutcome {
+        outcome ?? .arrived
+    }
 }
 
 enum ImportRowKind: Equatable, Sendable {

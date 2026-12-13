@@ -118,6 +118,7 @@ private final class FakeImportTransport: ImportTransport, @unchecked Sendable {
     private var saves: [String: [ImportOutcome]] = [:]
     private var starts: [ImportOutcome] = []
     private var inspects: [String: [ImportInspectOutcome]] = [:]
+    private var recentInspects: [String: [ImportRecentInspectOutcome]] = [:]
     private var probeQueue: [ImportCapabilityProbeOutcome] = []
     private var createQueue: [ImportUploadCreateOutcome] = []
     private var chunkQueue: [ImportUploadChunkOutcome] = []
@@ -134,6 +135,7 @@ private final class FakeImportTransport: ImportTransport, @unchecked Sendable {
     private(set) var saveCalls: [String] = []
     private(set) var startCalls: [String] = []
     private(set) var inspectCalls: [String] = []
+    private(set) var recentInspectCalls: [String] = []
     private(set) var probeCalls: [String] = []
     private(set) var createCalls: [(request: ImportUploadCreateRequest, serverURL: String)] = []
     private(set) var chunkCalls: [RecordedChunkCall] = []
@@ -144,16 +146,19 @@ private final class FakeImportTransport: ImportTransport, @unchecked Sendable {
     var defaultSave: ImportOutcome = .saved(path: "/journal/imports/x/p", timestamp: "20261111_120000")
     var defaultStart: ImportOutcome = .delivered(importID: "20261111_120000")
     var defaultInspect: ImportInspectOutcome = .stillPending
+    var defaultRecentInspect: ImportRecentInspectOutcome = .unchanged
     private var hold: CheckedContinuation<Void, Never>?
     private var holdNext = false
     private var holdNextCancellableFlag = false
     private var holdNextInspectFlag = false
+    private var holdNextRecentInspectFlag = false
     private var heldStarted: CheckedContinuation<Void, Never>?
     private var onSaveEnter: (@Sendable () -> Void)?
 
     func answerSave(_ id: String, _ outcomes: ImportOutcome...) { lock.withLock { saves[id, default: []] += outcomes } }
     func answerStart(_ outcomes: ImportOutcome...) { lock.withLock { starts += outcomes } }
     func answerInspect(_ importID: String, _ outcomes: ImportInspectOutcome...) { lock.withLock { inspects[importID, default: []] += outcomes } }
+    func answerRecentInspect(_ importID: String, _ outcomes: ImportRecentInspectOutcome...) { lock.withLock { recentInspects[importID, default: []] += outcomes } }
     func enableResumable(thresholdBytes: Int64 = 8 * 1024, chunkBytes: Int64 = 4 * 1024, maxFileBytes: Int64 = importMaxBytes) {
         lock.withLock {
             defaultProbe = .supported(ImportResumableCapabilities(
@@ -186,6 +191,7 @@ private final class FakeImportTransport: ImportTransport, @unchecked Sendable {
     func holdNextSave() { lock.withLock { holdNext = true; holdNextCancellableFlag = false } }
     func holdNextSaveCancellable() { lock.withLock { holdNext = true; holdNextCancellableFlag = true } }
     func holdNextInspect() { lock.withLock { holdNextInspectFlag = true } }
+    func holdNextRecentInspect() { lock.withLock { holdNextRecentInspectFlag = true } }
     func waitUntilHeld() async {
         await withCheckedContinuation { c in
             let already: Bool = lock.withLock {
@@ -291,6 +297,33 @@ private final class FakeImportTransport: ImportTransport, @unchecked Sendable {
                 return next
             }
             return defaultInspect
+        }
+    }
+
+    func inspectRecentOutcome(importID: String, serverURL: String) async -> ImportRecentInspectOutcome {
+        let shouldHold: Bool = lock.withLock {
+            recentInspectCalls.append(importID)
+            defer { holdNextRecentInspectFlag = false }
+            return holdNextRecentInspectFlag
+        }
+        if shouldHold {
+            await withCheckedContinuation { c in
+                let started: CheckedContinuation<Void, Never>? = lock.withLock {
+                    hold = c
+                    let s = heldStarted
+                    heldStarted = nil
+                    return s
+                }
+                started?.resume()
+            }
+        }
+        return lock.withLock {
+            if var queued = recentInspects[importID], !queued.isEmpty {
+                let next = queued.removeFirst()
+                recentInspects[importID] = queued
+                return next
+            }
+            return defaultRecentInspect
         }
     }
 
@@ -1412,6 +1445,267 @@ struct ImportEngineTests {
         #expect(list[0].importID == nil)
         #expect(!list[0].reviewExpired)
         #expect(store.recentReceipts(forInstance: "j").isEmpty)
+    }
+
+    @Test func classifyRecentReceiptInspectResponseCoversCanonicalVectors() {
+        let expected = "20261213_100001"
+        func check(_ status: Int, _ json: String, expectedID: String = expected, loopback: Bool = false) -> ImportRecentInspectOutcome {
+            classifyRecentReceiptInspectResponse(
+                status: status,
+                body: Data(json.utf8),
+                expectedID: expectedID,
+                loopbackRefused: loopback
+            )
+        }
+
+        // Loopback 403 stays unchanged (never authStop); journal 401/403 triggers authStop.
+        #expect(check(403, #"{}"#, loopback: true) == .unchanged)
+        #expect(check(403, #"{}"#, loopback: false) == .authStop)
+        #expect(check(401, #"{}"#, loopback: false) == .authStop)
+        #expect(check(401, #"{}"#, loopback: true) == .authStop)
+
+        // 404 clears cached terminal outcome; non-200 / malformed JSON stays unchanged.
+        #expect(check(404, #"{}"#) == .cleared)
+        #expect(check(400, #"{}"#) == .unchanged)
+        #expect(check(429, #"{}"#) == .unchanged)
+        #expect(check(500, #"{}"#) == .unchanged)
+        #expect(check(503, #"{}"#) == .unchanged)
+        #expect(check(204, #"{"timestamp":"20261213_100001","status":"success"}"#) == .unchanged)
+        #expect(check(200, "not-json") == .unchanged)
+        #expect(check(200, #"[]"#) == .unchanged)
+
+        // Identity validation: timestamp must equal expectedID; non-null import_id must equal expectedID.
+        #expect(check(200, #"{"status":"success"}"#) == .unchanged)
+        #expect(check(200, #"{"timestamp":"20261213_999999","status":"success"}"#) == .unchanged)
+        #expect(check(200, #"{"timestamp":123,"status":"success"}"#) == .unchanged)
+        #expect(check(200, #"{"timestamp":"20261213_100001","import_id":"20261213_999999","status":"success"}"#) == .unchanged)
+        #expect(check(200, #"{"timestamp":"20261213_100001","import_id":42,"status":"success"}"#) == .unchanged)
+        #expect(check(200, #"{"timestamp":"20261213_100001","import_id":null,"status":"success"}"#) == .completed)
+        #expect(check(200, #"{"timestamp":"20261213_100001","import_id":"20261213_100001","status":"success"}"#) == .completed)
+        #expect(check(200, #"{"timestamp":"","status":"success"}"#, expectedID: "") == .unchanged)
+
+        // Status and body_state validation (including explicit JSON null / NSNull and bad types).
+        #expect(check(200, #"{"timestamp":"20261213_100001","status":""}"#) == .unchanged)
+        #expect(check(200, #"{"timestamp":"20261213_100001"}"#) == .unchanged)
+        #expect(check(200, #"{"timestamp":"20261213_100001","status":"success","body_state":42}"#) == .unchanged)
+        #expect(check(200, #"{"timestamp":"20261213_100001","status":"success","body_state":true}"#) == .unchanged)
+
+        // body_state takes precedence over status.
+        #expect(check(200, #"{"timestamp":"20261213_100001","status":"failed","body_state":"didnt_start"}"#) == .arrived)
+        #expect(check(200, #"{"timestamp":"20261213_100001","status":"failed","body_state":null}"#) == .failed)
+        #expect(check(200, #"{"timestamp":"20261213_100001","status":"noted","body_state":"failed"}"#) == .failed)
+        #expect(check(200, #"{"timestamp":"20261213_100001","status":"success","body_state":"saved"}"#) == .completed)
+        #expect(check(200, #"{"timestamp":"20261213_100001","status":"running","body_state":"saved"}"#) == .arrived)
+        #expect(check(200, #"{"timestamp":"20261213_100001","status":"success","body_state":"partly_saved"}"#) == .arrived)
+        #expect(check(200, #"{"timestamp":"20261213_100001","status":"failed","body_state":"stopped"}"#) == .arrived)
+
+        // Standard non-body statuses.
+        #expect(check(200, #"{"timestamp":"20261213_100001","status":"success"}"#) == .completed)
+        #expect(check(200, #"{"timestamp":"20261213_100001","status":"failed"}"#) == .failed)
+        for nonTerminal in ["pending", "running", "unconfirmed", "noted", "unavailable"] {
+            #expect(check(200, #"{"timestamp":"20261213_100001","status":"\#(nonTerminal)"}"#) == .arrived, "\(nonTerminal)")
+        }
+        #expect(check(200, #"{"timestamp":"20261213_100001","status":"unknown_future_state"}"#) == .unchanged)
+    }
+
+    @Test func legacyRecentReceiptJSONWithoutOutcomeDecodesToArrivedAndUpdatesAtomically() throws {
+        let dir = try tempDir("legacy-recent-receipt")
+        let delivered = 800_000_000.0
+        let now = Date(timeIntervalSinceReferenceDate: delivered + 60)
+        let legacyJSON = """
+        {
+          "version": 1,
+          "items": [],
+          "recentReceipts": [
+            {
+              "id": "rcpt-1",
+              "filename": "notes.pdf",
+              "importID": "20261213_100100",
+              "instanceID": "journal-a",
+              "deliveredAt": 800000000
+            }
+          ]
+        }
+        """
+        try Data(legacyJSON.utf8).write(to: dir.appendingPathComponent("custody.json"))
+
+        let store = ImportCustodyStore(root: dir, clock: { now }, fsync: { _ in })
+        #expect(!store.unreadable)
+        let loaded = store.recentReceipts(forInstance: "journal-a", now: now)
+        #expect(loaded.count == 1)
+        #expect(loaded[0].outcome == nil)
+        #expect(loaded[0].effectiveOutcome == .arrived)
+
+        // No-op when setting arrived on an already-arrived receipt; identity mismatch refused.
+        #expect(!store.updateRecentReceiptOutcome(id: "rcpt-1", importID: "20261213_100100", instanceID: "journal-a", outcome: .arrived))
+        #expect(!store.updateRecentReceiptOutcome(id: "rcpt-1", importID: "20261213_999999", instanceID: "journal-a", outcome: .completed))
+        #expect(!store.updateRecentReceiptOutcome(id: "rcpt-1", importID: "20261213_100100", instanceID: "journal-b", outcome: .completed))
+
+        // Persist completed and verify across reload; duplicate update is a no-op.
+        #expect(store.updateRecentReceiptOutcome(id: "rcpt-1", importID: "20261213_100100", instanceID: "journal-a", outcome: .completed))
+        #expect(!store.updateRecentReceiptOutcome(id: "rcpt-1", importID: "20261213_100100", instanceID: "journal-a", outcome: .completed))
+        let reloaded = ImportCustodyStore(root: dir, clock: { now }, fsync: { _ in })
+        let persisted = reloaded.recentReceipts(forInstance: "journal-a", now: now)
+        #expect(persisted.count == 1)
+        #expect(persisted[0].outcome == .completed)
+        #expect(persisted[0].effectiveOutcome == .completed)
+
+        // Resetting back to arrived clears stored outcome back to nil and persists.
+        #expect(reloaded.updateRecentReceiptOutcome(id: "rcpt-1", importID: "20261213_100100", instanceID: "journal-a", outcome: .arrived))
+        let cleared = ImportCustodyStore(root: dir, clock: { now }, fsync: { _ in })
+        #expect(cleared.recentReceipts(forInstance: "journal-a", now: now).first?.outcome == nil)
+        #expect(cleared.recentReceipts(forInstance: "journal-a", now: now).first?.effectiveOutcome == .arrived)
+    }
+
+    @Test func reconcileWithZeroReviewCandidatesUpdatesRecentReceiptsAndHandlesClearAndTransient() async throws {
+        let dir = try tempDir("reconcile-recent")
+        let root = dir.appendingPathComponent("store")
+        let transport = FakeImportTransport()
+        let clock = ImportTestClock()
+        let engine = makeEngine(root, transport, clock: clock)
+
+        let id1 = try addedID(await engine.add([try file(dir, "alpha.pdf", "aaa")]))
+        clock.advance(5)
+        let id2 = try addedID(await engine.add([try file(dir, "beta.pdf", "bbb")]))
+        transport.answerSave(id1, .saved(path: "/p/1", timestamp: "20261213_110001"))
+        transport.answerSave(id2, .saved(path: "/p/2", timestamp: "20261213_110002"))
+        transport.answerStart(.delivered(importID: "20261213_110001"), .delivered(importID: "20261213_110002"))
+        var snap = await engine.tick(facts)
+        #expect(snap.rows.isEmpty)
+        #expect(snap.recentReceipts.count == 2)
+        #expect(snap.recentReceipts.allSatisfy { $0.effectiveOutcome == .arrived })
+
+        // Zero review candidates: reconcile still queries recent receipts and persists terminal outcomes.
+        transport.answerRecentInspect("20261213_110002", .completed)
+        transport.answerRecentInspect("20261213_110001", .failed)
+        snap = await engine.reconcile(facts)
+        #expect(snap.rows.isEmpty)
+        #expect(snap.recentReceipts.first { $0.importID == "20261213_110002" }?.effectiveOutcome == .completed)
+        #expect(snap.recentReceipts.first { $0.importID == "20261213_110001" }?.effectiveOutcome == .failed)
+
+        // Outcomes persist across engine reload.
+        let reloaded = makeEngine(root, transport, clock: clock)
+        let reloadedSnap = await reloaded.snapshot(facts)
+        #expect(reloadedSnap.recentReceipts.first { $0.importID == "20261213_110002" }?.effectiveOutcome == .completed)
+        #expect(reloadedSnap.recentReceipts.first { $0.importID == "20261213_110001" }?.effectiveOutcome == .failed)
+
+        // 404 (.cleared) resets completed back to arrived; transient (.unchanged) preserves failed.
+        transport.answerRecentInspect("20261213_110002", .cleared)
+        transport.answerRecentInspect("20261213_110001", .unchanged)
+        snap = await reloaded.reconcile(facts)
+        #expect(snap.recentReceipts.first { $0.importID == "20261213_110002" }?.outcome == nil)
+        #expect(snap.recentReceipts.first { $0.importID == "20261213_110002" }?.effectiveOutcome == .arrived)
+        #expect(snap.recentReceipts.first { $0.importID == "20261213_110001" }?.effectiveOutcome == .failed)
+
+        // Pairing to Journal B never queries Journal A's import IDs.
+        var journalB = facts
+        journalB.instance = "journal-b"
+        let recentCallsBeforeSwitch = transport.recentInspectCalls.count
+        let snapB = await reloaded.reconcile(journalB)
+        #expect(transport.recentInspectCalls.count == recentCallsBeforeSwitch)
+        #expect(snapB.recentReceipts.isEmpty)
+    }
+
+    @Test func reconcileRecentReceiptsDiscardsPostAwaitResponseWhenPairingChangesInFlight() async throws {
+        let dir = try tempDir("reconcile-recent-pair-race")
+        let root = dir.appendingPathComponent("store")
+        let transport = FakeImportTransport()
+        let clock = ImportTestClock()
+        let engine = makeEngine(root, transport, clock: clock)
+
+        let id = try addedID(await engine.add([try file(dir, "inflight.pdf", "bytes")]))
+        transport.answerSave(id, .saved(path: "/p/i", timestamp: "20261213_120001"))
+        transport.answerStart(.delivered(importID: "20261213_120001"))
+        _ = await engine.tick(facts)
+
+        transport.holdNextRecentInspect()
+        transport.answerRecentInspect("20261213_120001", .completed)
+        let reconcileTask = Task { await engine.reconcile(facts) }
+        await transport.waitUntilHeld()
+
+        // Switch pairing to Journal B while GET is in flight.
+        var journalB = facts
+        journalB.instance = "journal-b"
+        _ = await engine.snapshot(journalB)
+
+        transport.release()
+        _ = await reconcileTask.value
+
+        // Switch back and confirm the stale post-await .completed answer was discarded.
+        let snapA = await engine.snapshot(facts)
+        #expect(snapA.recentReceipts.count == 1)
+        #expect(snapA.recentReceipts[0].outcome == nil)
+        #expect(snapA.recentReceipts[0].effectiveOutcome == .arrived)
+    }
+
+    @Test func reconcileRecentReceiptsHaltsBatchOnAuthStopBeforeQueryingSecondReceipt() async throws {
+        final class RefusalRecorder: @unchecked Sendable {
+            private let lock = NSLock()
+            private var instances: [String] = []
+            func record(_ instance: String) { lock.withLock { instances.append(instance) } }
+            func all() -> [String] { lock.withLock { instances } }
+        }
+
+        let dir = try tempDir("reconcile-recent-auth-halt")
+        let root = dir.appendingPathComponent("store")
+        let transport = FakeImportTransport()
+        let clock = ImportTestClock()
+        let refusals = RefusalRecorder()
+        let engine = ImportEngine(
+            directory: root,
+            transport: transport,
+            clock: { clock.now() },
+            freeSpace: { 100 * 1024 * 1024 * 1024 },
+            storeFsync: { _ in },
+            onPairingRefused: { refusals.record($0) }
+        )
+
+        let id1 = try addedID(await engine.add([try file(dir, "first.pdf", "111")]))
+        clock.advance(5)
+        let id2 = try addedID(await engine.add([try file(dir, "second.pdf", "222")]))
+        transport.answerSave(id1, .saved(path: "/p/1", timestamp: "20261213_130001"))
+        transport.answerSave(id2, .saved(path: "/p/2", timestamp: "20261213_130002"))
+        transport.answerStart(.delivered(importID: "20261213_130001"), .delivered(importID: "20261213_130002"))
+        _ = await engine.tick(facts)
+
+        // Newest receipt (20261213_130002) returns authStop; second receipt MUST NOT be queried or mutated.
+        transport.answerRecentInspect("20261213_130002", .authStop)
+        transport.answerRecentInspect("20261213_130001", .completed)
+        let snap = await engine.reconcile(facts)
+        #expect(transport.recentInspectCalls == ["20261213_130002"])
+        #expect(refusals.all() == ["journal-a"])
+        #expect(snap.waiting == .pairingRefused)
+
+        let persisted = ImportCustodyStore(root: root, clock: { clock.now() }, fsync: { _ in })
+            .recentReceipts(forInstance: "journal-a", now: clock.now())
+        #expect(persisted.count == 2)
+        #expect(persisted.allSatisfy { $0.effectiveOutcome == .arrived })
+    }
+
+    @Test func recentReceiptPresentationMapsDistinctMarkersAndCatalogKeys() {
+        let arrivedMarker = ImportMarkerKind.forRecentOutcome(.arrived)
+        let completedMarker = ImportMarkerKind.forRecentOutcome(.completed)
+        let failedMarker = ImportMarkerKind.forRecentOutcome(.failed)
+        #expect(arrivedMarker == .arrived)
+        #expect(completedMarker == .delivered)
+        #expect(failedMarker == .needsAttention)
+        #expect(arrivedMarker != .waiting)
+        #expect(arrivedMarker != completedMarker)
+        #expect(arrivedMarker != failedMarker)
+        #expect(completedMarker != failedMarker)
+
+        let rel = "2m ago"
+        let name = "report.pdf"
+        #expect(ImportCopy.recentSubtitle(outcome: .arrived, relative: rel) == MacStrings.macos_desktopimportpage_inyourjournalrelative(rel))
+        #expect(ImportCopy.recentSubtitle(outcome: .completed, relative: rel) == MacStrings.macos_desktopimportpage_recentcomplete(rel))
+        #expect(ImportCopy.recentSubtitle(outcome: .failed, relative: rel) == MacStrings.macos_desktopimportpage_recentfailed(rel))
+
+        #expect(ImportCopy.recentRowA11y(name: name, outcome: .arrived, relative: rel, linkable: true) == MacStrings.macos_desktopimportpage_recentrowa11y(name, rel))
+        #expect(ImportCopy.recentRowA11y(name: name, outcome: .arrived, relative: rel, linkable: false) == MacStrings.macos_desktopimportpage_recentrowplaina11y(name, rel))
+        #expect(ImportCopy.recentRowA11y(name: name, outcome: .completed, relative: rel, linkable: true) == MacStrings.macos_desktopimportpage_recentcompletea11y(name, rel))
+        #expect(ImportCopy.recentRowA11y(name: name, outcome: .completed, relative: rel, linkable: false) == MacStrings.macos_desktopimportpage_recentcompleteplaina11y(name, rel))
+        #expect(ImportCopy.recentRowA11y(name: name, outcome: .failed, relative: rel, linkable: true) == MacStrings.macos_desktopimportpage_recentfaileda11y(name, rel))
+        #expect(ImportCopy.recentRowA11y(name: name, outcome: .failed, relative: rel, linkable: false) == MacStrings.macos_desktopimportpage_recentfailedplaina11y(name, rel))
     }
 
     @Test func sourceTotalsIncrementsOncePerIntakeAndNeverDoubleCountsOnSendAgain() async throws {

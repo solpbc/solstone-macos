@@ -14,6 +14,7 @@ protocol ImportTransport: Sendable {
     func save(_ item: ImportItemDescriptor, serverURL: String) async -> ImportOutcome
     func start(path: String, timestamp: String, serverURL: String) async -> ImportOutcome
     func inspect(importID: String, serverURL: String) async -> ImportInspectOutcome
+    func inspectRecentOutcome(importID: String, serverURL: String) async -> ImportRecentInspectOutcome
     func probeResumableCapabilities(serverURL: String) async -> ImportCapabilityProbeOutcome
     func createUpload(_ request: ImportUploadCreateRequest, serverURL: String) async -> ImportUploadCreateOutcome
     func putUploadChunk(uploadID: String, offset: Int64, data: Data, chunkSHA256: String, serverURL: String) async -> ImportUploadChunkOutcome
@@ -23,6 +24,7 @@ protocol ImportTransport: Sendable {
 }
 
 extension ImportTransport {
+    func inspectRecentOutcome(importID: String, serverURL: String) async -> ImportRecentInspectOutcome { .unchanged }
     func probeResumableCapabilities(serverURL: String) async -> ImportCapabilityProbeOutcome { .unsupported }
     func createUpload(_ request: ImportUploadCreateRequest, serverURL: String) async -> ImportUploadCreateOutcome { .unsupported }
     func putUploadChunk(uploadID: String, offset: Int64, data: Data, chunkSHA256: String, serverURL: String) async -> ImportUploadChunkOutcome { .retry(cause: "unsupported") }
@@ -851,10 +853,12 @@ private func settle(
     }
 }
 
-/// Safely reconciles `ready to review` items against `GET /app/import/api/<id>`.
-/// Re-verifies `(id, saved_import_id, saved_instance_id)` under the store lock before mutating,
-/// persists any 24h recent receipt durably before deleting local bytes, preserves bytes on
-/// `pending + eligible/unknown/absent`, marks `404` as `reviewExpired` keeping local bytes,
+/// Safely reconciles `ready to review` items and visible 24h recent receipts against
+/// `GET /app/import/api/<id>`.
+/// Re-verifies `stillCurrent()` before and after every awaited call and re-verifies item/receipt
+/// identity under the store lock before mutating, persists any 24h recent receipt durably before
+/// deleting local bytes, preserves bytes on `pending + eligible/unknown/absent`, marks `404`
+/// reviews as `reviewExpired` keeping local bytes, clears `404` recent receipts back to `.arrived`,
 /// halts immediately on `401`/`403`, and ignores transient/malformed errors per item.
 func reconcileReviewImports(
     transport: any ImportTransport,
@@ -867,6 +871,7 @@ func reconcileReviewImports(
     for candidate in store.reviewCandidates(instance: instance) {
         guard await stillCurrent() else { return .pairingLeft }
         let outcome = await transport.inspect(importID: candidate.importID, serverURL: serverURL)
+        guard await stillCurrent() else { return .pairingLeft }
         switch outcome {
         case .confirmed:
             _ = store.reconcileConfirmed(
@@ -881,6 +886,39 @@ func reconcileReviewImports(
                 expectedInstanceID: candidate.instanceID
             )
         case .stillPending, .unchanged:
+            break
+        case .authStop:
+            return .authStop
+        }
+    }
+    for receipt in store.recentReceiptCandidates(instance: instance) {
+        guard let importID = validImportID(receipt.importID) else { continue }
+        guard await stillCurrent() else { return .pairingLeft }
+        let outcome = await transport.inspectRecentOutcome(importID: importID, serverURL: serverURL)
+        guard await stillCurrent() else { return .pairingLeft }
+        switch outcome {
+        case .completed:
+            _ = store.updateRecentReceiptOutcome(
+                id: receipt.id,
+                importID: importID,
+                instanceID: receipt.instanceID,
+                outcome: .completed
+            )
+        case .failed:
+            _ = store.updateRecentReceiptOutcome(
+                id: receipt.id,
+                importID: importID,
+                instanceID: receipt.instanceID,
+                outcome: .failed
+            )
+        case .arrived, .cleared:
+            _ = store.updateRecentReceiptOutcome(
+                id: receipt.id,
+                importID: importID,
+                instanceID: receipt.instanceID,
+                outcome: .arrived
+            )
+        case .unchanged:
             break
         case .authStop:
             return .authStop
@@ -974,6 +1012,29 @@ struct ImportLiveTransport: ImportTransport {
             return .unchanged
         case .answered(let status, let loopbackRefused, let data):
             return classifyImportInspectResponse(status: status, body: data, loopbackRefused: status == 403 && loopbackRefused)
+        }
+    }
+
+    func inspectRecentOutcome(importID: String, serverURL: String) async -> ImportRecentInspectOutcome {
+        guard isValidImportID(importID),
+              let url = URL(string: serverURL + Self.inspectPrefix + importID) else {
+            return .unchanged
+        }
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.attachLoopbackCapability()
+        let answer = await httpSession.send(request)
+        switch answer {
+        case .failed:
+            return .unchanged
+        case .answered(let status, let loopbackRefused, let data):
+            return classifyRecentReceiptInspectResponse(
+                status: status,
+                body: data,
+                expectedID: importID,
+                loopbackRefused: status == 403 && loopbackRefused
+            )
         }
     }
 

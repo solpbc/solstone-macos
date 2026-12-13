@@ -1,0 +1,21 @@
+{
+  "description": "import complete · { $relative }",
+  "context": "Recent import receipt sub-line with relative time once the journal confirms the import completed.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "relative",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "808f67e05de062f13281df9d706198594669b9601f35061396074853aa5fef90",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,25 @@
+{
+  "description": "{ $name }, import complete, { $relative }. open in your journal.",
+  "context": "Accessible label for a recent completed import row that opens the import in the journal.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "type": "string"
+    },
+    {
+      "name": "relative",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "d12df19a0b222ce0e222ab9042c9feb361414660e12f1f5e8c679ea61a876c26",
+  "risk": "routine",
+  "auto_merge": true
+}
