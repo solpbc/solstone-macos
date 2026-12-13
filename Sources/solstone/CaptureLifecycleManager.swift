@@ -437,17 +437,29 @@ final class CaptureLifecycleManager {
             return
         }
 
+        if glowHeld {
+            Logger.capture.info("[Recovery] Glow is open, deferring recovery")
+            startRecoveryTimer()
+            return
+        }
+
         let attempt = retryCount + 1
         Logger.capture.info("[Recovery] Attempting recovery \(attempt, privacy: .public)/\(self.maxRetryCount, privacy: .public)")
 
-        let outcome = await executor.enqueue(.resume(reason: .recovery))
-        switch outcome {
+        let result = await executor.enqueueWithResult(.resume(reason: .recovery))
+        switch result.outcome {
         case .committed:
             stopRecoveryTimer()
             Logger.capture.info("[Recovery] Successfully recovered on attempt \(attempt, privacy: .public)")
         case .vetoed:
-            stopRecoveryTimer()
-            Logger.capture.info("[Recovery] Recovery resume vetoed on attempt \(attempt, privacy: .public)")
+            if (glowHeld || result.vetoReason == .glow),
+               delegate?.lifecycleCurrentState.isError == true {
+                Logger.capture.info("[Recovery] Recovery resume deferred while glow is open")
+                startRecoveryTimer()
+            } else {
+                stopRecoveryTimer()
+                Logger.capture.info("[Recovery] Recovery resume vetoed on attempt \(attempt, privacy: .public)")
+            }
         case .dropped:
             stopRecoveryTimer()
             Logger.capture.info("[Recovery] Recovery resume dropped on attempt \(attempt, privacy: .public)")

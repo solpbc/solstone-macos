@@ -3800,7 +3800,8 @@ public final class AppState {
                     guard let self, case .identified(let fingerprint) = self.currentJournalIdentity() else { return }
                     self.uploadCoordinator.noteBrowserDelivery(captured: fingerprint)
                 }
-            }
+            },
+            glowPrivacy: .shared
         )
         screenshotSource = source
         let previousPause = pauseManager.onPauseIntake
@@ -3869,7 +3870,8 @@ public final class AppState {
                     guard let self, case .identified(let fingerprint) = self.currentJournalIdentity() else { return }
                     self.uploadCoordinator.noteBrowserDelivery(captured: fingerprint)
                 }
-            }
+            },
+            glowPrivacy: .shared
         )
         folderSource = source
         let previousPause = pauseManager.onPauseIntake

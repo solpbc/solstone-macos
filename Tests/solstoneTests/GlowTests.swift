@@ -488,4 +488,164 @@ struct GlowTests {
         #expect(GlowTypingLayout.resolvedCaret(from: CGRect(x: CGFloat.nan, y: 382, width: 0, height: 26), stageBounds: stage, fallbackZone: zone) == fallback)
         #expect(GlowTypingLayout.resolvedCaret(from: CGRect(x: 1500, y: 382, width: 2, height: 26), stageBounds: stage, fallbackZone: zone) == fallback)
     }
+
+    @Test func activationWaitsForDeferredFocusAndHandlesTimeoutAndCancellation() async throws {
+        let center = NotificationCenter()
+
+        // Already active: returns immediately without calling activate.
+        var activateCount = 0
+        let alreadyActive = GlowActivation(
+            isActive: { true },
+            activate: { activateCount += 1 },
+            notifications: center,
+            timeout: .milliseconds(200)
+        )
+        #expect(await alreadyActive.waitUntilActive())
+        #expect(activateCount == 0)
+
+        // Deferred activation: ignores spurious notifications while inactive, resumes once active.
+        var isActive = false
+        let deferred = GlowActivation(
+            isActive: { isActive },
+            activate: {
+                activateCount += 1
+                Task { @MainActor in
+                    center.post(name: NSApplication.didBecomeActiveNotification, object: nil)
+                    try? await Task.sleep(for: .milliseconds(25))
+                    isActive = true
+                    center.post(name: NSApplication.didBecomeActiveNotification, object: nil)
+                }
+            },
+            notifications: center,
+            timeout: .seconds(5)
+        )
+        #expect(await deferred.waitUntilActive())
+        #expect(isActive)
+        #expect(activateCount == 1)
+
+        // Bounded timeout returns false cleanly when the app never becomes active.
+        let timedOut = GlowActivation(
+            isActive: { false },
+            activate: { activateCount += 1 },
+            notifications: center,
+            timeout: .milliseconds(40)
+        )
+        #expect(await !timedOut.waitUntilActive())
+        #expect(activateCount == 2)
+
+        // Task cancellation unwinds immediately without waiting for timeout.
+        var activateStartedContinuation: CheckedContinuation<Void, Never>?
+        var activateStarted = false
+        let cancelled = GlowActivation(
+            isActive: { false },
+            activate: {
+                activateCount += 1
+                activateStarted = true
+                activateStartedContinuation?.resume()
+                activateStartedContinuation = nil
+            },
+            notifications: center,
+            timeout: .seconds(10)
+        )
+        let waitTask = Task { @MainActor in
+            await cancelled.waitUntilActive()
+        }
+        if !activateStarted {
+            await withCheckedContinuation { continuation in
+                if activateStarted {
+                    continuation.resume()
+                } else {
+                    activateStartedContinuation = continuation
+                }
+            }
+        }
+        let clock = ContinuousClock()
+        let cancelStart = clock.now
+        waitTask.cancel()
+        #expect(await !waitTask.value)
+        #expect(clock.now - cancelStart < .seconds(2))
+        #expect(activateCount == 3)
+    }
+
+    @Test func reactivateAfterPromptRecoversDeferredFocusAfterPermissionSheet() async {
+        let center = NotificationCenter()
+        var isActive = true
+        var reactivateCalls = 0
+        let activation = GlowActivation(
+            isActive: { isActive },
+            activate: {
+                reactivateCalls += 1
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(25))
+                    isActive = true
+                    center.post(name: NSApplication.didBecomeActiveNotification, object: nil)
+                }
+            },
+            notifications: center,
+            timeout: .seconds(5)
+        )
+        let recovered = await GlowOpening.reactivateAfterPrompt(activation: activation) {
+            isActive = false
+            return true
+        }
+        #expect(recovered)
+        #expect(isActive)
+        #expect(reactivateCalls == 1)
+
+        let lost = GlowActivation(
+            isActive: { false },
+            activate: {},
+            notifications: center,
+            timeout: .milliseconds(40)
+        )
+        let failed = await GlowOpening.reactivateAfterPrompt(activation: lost) { true }
+        #expect(!failed)
+    }
+
+    @Test func captureOpeningPermitsIdleErrorAndGlowPauseOnlyWithoutOpenSegment() {
+        #expect(GlowOpening.canOpenCapture(state: .idle, glowHeld: true, isAway: false, hasOpenSegment: false))
+        #expect(GlowOpening.canOpenCapture(state: .error("no display"), glowHeld: true, isAway: false, hasOpenSegment: false))
+        #expect(GlowOpening.canOpenCapture(state: .paused(reasons: [.glow]), glowHeld: true, isAway: false, hasOpenSegment: false))
+        #expect(!GlowOpening.canOpenCapture(state: .recording, glowHeld: true, isAway: false, hasOpenSegment: false))
+        #expect(!GlowOpening.canOpenCapture(state: .paused(reasons: [.user]), glowHeld: true, isAway: false, hasOpenSegment: false))
+        #expect(!GlowOpening.canOpenCapture(state: .error("no display"), glowHeld: true, isAway: false, hasOpenSegment: true))
+        #expect(!GlowOpening.canOpenCapture(state: .error("no display"), glowHeld: true, isAway: true, hasOpenSegment: false))
+        #expect(!GlowOpening.canOpenCapture(state: .error("no display"), glowHeld: false, isAway: false, hasOpenSegment: false))
+    }
+
+    @Test func macReadersDoNotImplicitlyTouchSharedGlowLedgerByDefault() throws {
+        defer { cleanup() }
+        #expect(GlowRelease.enabled)
+        #expect(FolderSourceMacReader().glowPrivacy == nil)
+        #expect(ScreenshotMacReader().glowPrivacy == nil)
+
+        let ledger = try #require(GlowPrivacy.makeDefault(file: root.appendingPathComponent("exclusions.json")))
+        let resolver = HomeBaseURLResolver { .held }
+        let folders = FolderSource.make(
+            appSupportDirectory: root,
+            resolver: resolver,
+            ownerPaused: { false },
+            paired: { false },
+            syncPaused: { true },
+            overlapContext: { .init() },
+            glowPrivacy: ledger,
+            runsLoop: false
+        )
+        let folderReader = try #require(folders.readerForTesting as? FolderSourceMacReader)
+        let engineReader = try #require(folders.engineReaderForTesting as? FolderSourceMacReader)
+        #expect(folderReader.glowPrivacy === ledger)
+        #expect(engineReader.glowPrivacy === ledger)
+
+        let screenshots = ScreenshotSource.make(
+            appSupportDirectory: root,
+            resolver: resolver,
+            pauseFact: { .running },
+            paired: { false },
+            syncPaused: { true },
+            glowPrivacy: ledger,
+            runsLoop: false
+        )
+        let screenshotReader = try #require(screenshots.readerForTesting as? ScreenshotMacReader)
+        #expect(screenshotReader.glowPrivacy === ledger)
+    }
 }

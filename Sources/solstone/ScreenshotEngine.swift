@@ -113,6 +113,7 @@ struct ScreenshotCandidateRecord: Codable, Equatable, Sendable {
 actor ScreenshotEngine {
     private let directory: URL
     private let reader: any ScreenshotReading
+    nonisolated internal var readerForTesting: any ScreenshotReading { reader }
     private let transport: any ScreenshotTransport
     private let totals: SourceTotals?
     private let timeZone: @Sendable () -> TimeZone

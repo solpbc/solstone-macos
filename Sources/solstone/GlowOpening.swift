@@ -4,6 +4,78 @@
 import AppKit
 import AVFoundation
 
+@MainActor
+struct GlowActivation {
+    var isActive: @MainActor @Sendable () -> Bool = { NSApp.isActive }
+    var activate: @MainActor @Sendable () -> Void = { NSApp.activate(ignoringOtherApps: true) }
+    var notifications: NotificationCenter = .default
+    var timeout: Duration = .seconds(2)
+
+    @MainActor
+    private final class Gate {
+        let center: NotificationCenter
+        var resumed = false
+        var observer: NSObjectProtocol?
+        var timer: Task<Void, Never>?
+        var continuation: CheckedContinuation<Bool, Never>?
+
+        init(center: NotificationCenter) {
+            self.center = center
+        }
+
+        func finish(_ active: Bool) {
+            guard !resumed else { return }
+            resumed = true
+            if let observer { center.removeObserver(observer) }
+            observer = nil
+            timer?.cancel()
+            timer = nil
+            let cont = continuation
+            continuation = nil
+            cont?.resume(returning: active)
+        }
+    }
+
+    func waitUntilActive() async -> Bool {
+        if Task.isCancelled { return false }
+        if isActive() { return true }
+        let gate = Gate(center: notifications)
+        let checkActive = isActive
+        let triggerActivate = activate
+        let limit = timeout
+        return await withTaskCancellationHandler {
+            await withCheckedContinuation { continuation in
+                if gate.resumed || Task.isCancelled {
+                    gate.resumed = true
+                    continuation.resume(returning: false)
+                    return
+                }
+                gate.continuation = continuation
+                gate.observer = gate.center.addObserver(
+                    forName: NSApplication.didBecomeActiveNotification,
+                    object: nil,
+                    queue: .main
+                ) { _ in
+                    MainActor.assumeIsolated {
+                        if checkActive() { gate.finish(true) }
+                    }
+                }
+                triggerActivate()
+                if gate.resumed || checkActive() {
+                    gate.finish(true)
+                    return
+                }
+                gate.timer = Task { @MainActor in
+                    do { try await Task.sleep(for: limit) } catch { return }
+                    gate.finish(checkActive())
+                }
+            }
+        } onCancel: {
+            Task { @MainActor in gate.finish(false) }
+        }
+    }
+}
+
 // One opening owns one hold, one isolated host, and (only while visible)
 // one native input. No teardown waits on WebKit, packaging or the network.
 @MainActor
@@ -15,6 +87,7 @@ final class GlowOpening: NSObject, NSWindowDelegate, NSTextViewDelegate {
     private let stage: GlowStage
     private let editor: NSTextView
     private let microphone: String?
+    private let activation: GlowActivation
     private var input: GlowInput?
     private var ended = false
     private var protected = false
@@ -24,14 +97,17 @@ final class GlowOpening: NSObject, NSWindowDelegate, NSTextViewDelegate {
     private var draftAnchor: CGPoint?
     private var layingOut = false
     private var loading: Task<Void, Never>?
+    private var promptTask: Task<Void, Never>?
     private var timeout: Task<Void, Never>?
     var unavailable: () -> Void = {}
+    private var activating = false
     private var prompting = false
     var inputResponder: NSResponder? { typing ? editor : window.contentView }
     var typing: Bool { input?.typing == true }
 
     init(app: AppState, controller: GlowController, privacy: GlowPrivacy,
-         window: GlowWindow, stage: GlowStage, editor: NSTextView, microphone: String?) {
+         window: GlowWindow, stage: GlowStage, editor: NSTextView, microphone: String?,
+         activation: GlowActivation = .init()) {
         self.app = app
         self.controller = controller
         self.privacy = privacy
@@ -39,16 +115,40 @@ final class GlowOpening: NSObject, NSWindowDelegate, NSTextViewDelegate {
         self.stage = stage
         self.editor = editor
         self.microphone = microphone
+        self.activation = activation
         super.init()
+    }
+
+    static func canOpenCapture(
+        state: CaptureManager.State,
+        glowHeld: Bool,
+        isAway: Bool,
+        hasOpenSegment: Bool
+    ) -> Bool {
+        glowHeld && !isAway &&
+            (state.isIdle || state.isError || state.pausedReasons.contains(.glow)) &&
+            !hasOpenSegment
+    }
+
+    static func reactivateAfterPrompt(
+        activation: GlowActivation,
+        requestAccess: @MainActor @Sendable () async -> Bool
+    ) async -> Bool {
+        _ = await requestAccess()
+        guard !Task.isCancelled else { return false }
+        let active = await activation.waitUntilActive()
+        guard !Task.isCancelled else { return false }
+        return active && activation.isActive()
     }
 
     func open(_ scene: GlowScene) {
         guard let app, let bundle = controller.bundle, !ended, !window.isVisible,
-              controller.close == nil, !app.isTerminating, NSApp.isActive else { unavailable(); return }
+              controller.close == nil, !app.isTerminating else { unavailable(); return }
         let manager = app.captureManager
         let lifecycle = manager.lifecycleManager
         guard !lifecycle.isAway, !lifecycle.glowHeld else { unavailable(); return }
         lifecycle.glowHeld = true
+        activating = true
         app.activitySource?.invalidate()
         controller.close = { [self] in end() }
         window.opening = self
@@ -90,8 +190,13 @@ final class GlowOpening: NSObject, NSWindowDelegate, NSTextViewDelegate {
             center.addObserver(self, selector: #selector(editorScrolled(_:)), name: NSView.boundsDidChangeNotification, object: clip)
         }
         loading = Task { [weak self] in
+            guard let self else { return }
+            let active = await activation.waitUntilActive()
+            guard !ended else { return }
+            activating = false
+            guard active, activation.isActive() else { fail(); return }
             _ = await lifecycle.enqueue(.pause(reason: .glow, stopAudio: true))
-            guard let self, !ended else { return }
+            guard !ended else { return }
             guard safe else { fail(); return }
             timeout = Task { [weak self] in
                 do { try await Task.sleep(for: .seconds(15)) } catch { return }
@@ -103,10 +208,14 @@ final class GlowOpening: NSObject, NSWindowDelegate, NSTextViewDelegate {
     }
 
     private var safe: Bool {
-        guard let app, !app.isTerminating, controller.available, NSApp.isActive else { return false }
+        guard let app, !app.isTerminating, controller.available, activation.isActive() else { return false }
         let manager = app.captureManager
-        return manager.lifecycleManager.glowHeld && !manager.lifecycleManager.isAway &&
-            (manager.state.isIdle || manager.state.pausedReasons.contains(.glow)) && !manager.hasOpenSegment
+        return Self.canOpenCapture(
+            state: manager.state,
+            glowHeld: manager.lifecycleManager.glowHeld,
+            isAway: manager.lifecycleManager.isAway,
+            hasOpenSegment: manager.hasOpenSegment
+        )
     }
 
     private func reveal() {
@@ -134,10 +243,14 @@ final class GlowOpening: NSObject, NSWindowDelegate, NSTextViewDelegate {
     private func enter() {
         if AVCaptureDevice.authorizationStatus(for: .audio) == .notDetermined {
             prompting = true
-            Task { @MainActor [weak self] in
-                _ = await AVCaptureDevice.requestAccess(for: .audio)
-                guard let self, !ended else { return }
-                NSApp.activate(ignoringOtherApps: true)
+            promptTask = Task { @MainActor [weak self] in
+                guard let self else { return }
+                let active = await Self.reactivateAfterPrompt(
+                    activation: activation,
+                    requestAccess: { await AVCaptureDevice.requestAccess(for: .audio) }
+                )
+                guard !ended else { return }
+                guard active else { end(); return }
                 window.makeKeyAndOrderFront(nil)
                 prompting = false
                 begin()
@@ -318,9 +431,9 @@ final class GlowOpening: NSObject, NSWindowDelegate, NSTextViewDelegate {
     func windowDidResize(_ notification: Notification) { if typing { caret(key: false) } }
     func windowWillClose(_ notification: Notification) { end() }
     func windowWillMiniaturize(_ notification: Notification) { end() }
-    func windowDidResignKey(_ notification: Notification) { if !prompting { end() } }
+    func windowDidResignKey(_ notification: Notification) { if !(prompting || activating) { end() } }
     @objc private func away(_ notification: Notification) {
-        if !prompting || notification.name != NSApplication.willResignActiveNotification { end() }
+        if !(prompting || activating) || notification.name != NSApplication.willResignActiveNotification { end() }
     }
 
     private func fail() {
@@ -332,10 +445,16 @@ final class GlowOpening: NSObject, NSWindowDelegate, NSTextViewDelegate {
     func end() {
         guard !ended else { return }
         ended = true
+        activating = false
+        prompting = false
         draftAnchor = nil
         NotificationCenter.default.removeObserver(self)
         loading?.cancel()
+        loading = nil
+        promptTask?.cancel()
+        promptTask = nil
         timeout?.cancel()
+        timeout = nil
         timer?.invalidate()
         if let input {
             do { try input.end(); controller.freeze(input.directory) }

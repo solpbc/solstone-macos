@@ -63,6 +63,530 @@ struct CaptureLifecycleManagerRecoveryTests {
         #expect(delegate.lifecycleCurrentState.isRecording)
     }
 
+    @Test func glowDefersErrorRecoveryWithoutStoppingRecoveryTimer() async {
+        let scheduler = FakeRecoveryScheduler()
+        let delegate = FakeLifecycleDelegate(state: .error("all displays disconnected"))
+        delegate.resumeBehavior = .succeed
+        let manager = makeManager(scheduler: scheduler, delegate: delegate)
+
+        manager.startRecoveryIfNeeded(error: CaptureManager.CaptureError.noDisplaysAvailable)
+        #expect(scheduler.hasActiveToken)
+        #expect(scheduler.scheduledDelays == [5])
+
+        manager.glowHeld = true
+        let directVeto = await manager.enqueue(.resume(reason: .recovery))
+        guard case .vetoed = directVeto else {
+            Issue.record("expected recovery resume while glow is held to be vetoed")
+            return
+        }
+        #expect(manager.lastVetoReasonForTesting == .glow)
+        await scheduler.fireNext()
+
+        #expect(delegate.resumeTriggers.isEmpty)
+        #expect(delegate.lifecycleCurrentState.isError)
+        #expect(manager.isRecoveryScheduled)
+        #expect(scheduler.hasActiveToken)
+        #expect(manager.retryCountForTesting == 0)
+
+        manager.glowHeld = false
+        await scheduler.fireNext()
+
+        #expect(delegate.resumeTriggers == ["recovery"])
+        #expect(delegate.lifecycleCurrentState.isRecording)
+        #expect(!manager.isRecoveryScheduled)
+    }
+
+    @Test func glowOpeningDuringInFlightRecoveryDoesNotWedgeInLockPause() async throws {
+        let scheduler = FakeRecoveryScheduler()
+        let delegate = FakeLifecycleDelegate(state: .error("all displays disconnected"))
+        delegate.resumeBehavior = .succeed
+        delegate.releasePause()
+        let manager = makeManager(scheduler: scheduler, delegate: delegate)
+
+        delegate.armResumeGate()
+        let recoveryTask = Task { @MainActor in
+            await manager.attemptRecovery()
+        }
+        await delegate.waitForEvent(.resumeStarted("recovery"))
+
+        manager.glowHeld = true
+        let pauseTask = Task { @MainActor in
+            await manager.enqueue(.pause(reason: .glow, stopAudio: true))
+        }
+        try await waitUntilMain(timeout: .seconds(5)) {
+            manager.queuedIntentSnapshotForTesting.contains(IntentSnapshot(kind: .pause(.glow), stopAudio: true))
+        }
+
+        delegate.releaseResume()
+        await delegate.waitForEvent(.resumeAborted("recovery"))
+        await recoveryTask.value
+        _ = await pauseTask.value
+
+        #expect(manager.lastVetoReasonForTesting == .glow)
+        #expect(!manager.suspendedForRecovery)
+        #expect(delegate.lifecycleCurrentState == .paused(reasons: [.glow]))
+        #expect(!delegate.events.contains(.resumeCompleted("recovery")))
+
+        manager.glowHeld = false
+        let closeOutcome = await manager.enqueue(.resume(reason: .glowClosed))
+        guard case .committed = closeOutcome else {
+            Issue.record("expected glowClosed resume to restore recording")
+            return
+        }
+        #expect(delegate.lifecycleCurrentState.isRecording)
+        #expect(!manager.suspendedForRecovery)
+    }
+
+    @Test func glowHeldWithoutQueuedPauseVetoesInFlightRecoveryAndRecoversOnClose() async {
+        let scheduler = FakeRecoveryScheduler()
+        let delegate = FakeLifecycleDelegate(state: .error("all displays disconnected"))
+        delegate.resumeBehavior = .succeed
+        let manager = makeManager(scheduler: scheduler, delegate: delegate)
+
+        delegate.armResumeGate()
+        let recoveryTask = Task { @MainActor in
+            await manager.attemptRecovery()
+        }
+        await delegate.waitForEvent(.resumeStarted("recovery"))
+
+        manager.glowHeld = true
+        delegate.releaseResume()
+        await delegate.waitForEvent(.resumeAborted("recovery"))
+        await recoveryTask.value
+
+        #expect(manager.lastVetoReasonForTesting == .glow)
+        #expect(!manager.suspendedForRecovery)
+        #expect(delegate.lifecycleCurrentState == .paused(reasons: [.glow]))
+        #expect(!delegate.events.contains(.resumeCompleted("recovery")))
+
+        manager.glowHeld = false
+        let closeOutcome = await manager.enqueue(.resume(reason: .glowClosed))
+        guard case .committed = closeOutcome else {
+            Issue.record("expected glowClosed resume to restore recording")
+            return
+        }
+        #expect(delegate.lifecycleCurrentState.isRecording)
+    }
+
+    @Test func staleGlowClosedIsVetoedWhileNewGlowHoldsCaptureWithoutStartingSegment() async {
+        let delegate = FakeLifecycleDelegate(state: .paused(reasons: [.glow]))
+        delegate.protectedVideoOnScreen = true
+        let manager = makeManager(delegate: delegate)
+        manager.glowHeld = true
+
+        let outcome = await manager.enqueue(.resume(reason: .glowClosed))
+        guard case .vetoed = outcome else {
+            Issue.record("expected stale glowClosed to be vetoed while glowHeld is true")
+            return
+        }
+        #expect(manager.lastVetoReasonForTesting == .glow)
+        #expect(delegate.lifecycleCurrentState == .paused(reasons: [.glow]))
+        #expect(delegate.resumeTriggers.isEmpty)
+        #expect(!delegate.events.contains(.resumeStarted("glowClosed")))
+    }
+
+    @Test func unlockResumeDuringGlowActivationWindowTransitionsToGlowPauseWithoutPreparingSegment() async throws {
+        let delegate = FakeLifecycleDelegate(state: .recording)
+        let manager = makeManager(delegate: delegate, unlockResumeDelay: {})
+        await pauseForLock(manager: manager, delegate: delegate)
+
+        manager.glowHeld = true
+        await manager.handleScreenUnlocked()
+        await delegate.waitForEvent(.resumeAborted("unlock"))
+        try await waitUntilMain(timeout: .seconds(5)) {
+            !manager.suspendedForRecovery && delegate.lifecycleCurrentState == .paused(reasons: [.glow])
+        }
+
+        #expect(manager.lastVetoReasonForTesting == .glow)
+        #expect(!manager.suspendedForRecovery)
+        #expect(delegate.lifecycleCurrentState == .paused(reasons: [.glow]))
+        #expect(delegate.resumeTriggers.isEmpty)
+        #expect(!delegate.events.contains(.resumeStarted("unlock")))
+
+        manager.glowHeld = false
+        let closeOutcome = await manager.enqueue(.resume(reason: .glowClosed))
+        guard case .committed = closeOutcome else {
+            Issue.record("expected glowClosed resume to restore recording")
+            return
+        }
+        #expect(delegate.lifecycleCurrentState.isRecording)
+    }
+
+    @Test func queuedRecoveryVetoedByGlowKeepsRecoveryTimerArmedWhileInError() async throws {
+        let scheduler = FakeRecoveryScheduler()
+        let delegate = FakeLifecycleDelegate(state: .error("all displays disconnected"))
+        delegate.resumeBehavior = .succeed
+        let manager = makeManager(scheduler: scheduler, delegate: delegate)
+
+        delegate.armStartGate()
+        delegate.startFailure = TransitionFailure(message: "still broken", isPermissionError: false)
+        let startTask = Task { @MainActor in
+            await manager.enqueue(.start(reason: .user, sources: .all, disabledMicUIDs: [], enabledMicUIDs: []))
+        }
+        await delegate.waitForEvent(.startStarted("user"))
+
+        let recoveryTask = Task { @MainActor in
+            await manager.attemptRecovery()
+        }
+        try await waitUntilMain(timeout: .seconds(5)) {
+            manager.queuedIntentSnapshotForTesting.contains(IntentSnapshot(kind: .resume(.recovery), stopAudio: false))
+        }
+
+        manager.glowHeld = true
+        delegate.releaseStart()
+        _ = await startTask.value
+        await recoveryTask.value
+
+        #expect(delegate.lifecycleCurrentState.isError)
+        #expect(manager.lastVetoReasonForTesting == .glow)
+        #expect(delegate.resumeTriggers.isEmpty)
+        #expect(manager.isRecoveryScheduled)
+        #expect(scheduler.hasActiveToken)
+
+        manager.glowHeld = false
+        await scheduler.fireNext()
+
+        #expect(delegate.resumeTriggers == ["recovery"])
+        #expect(delegate.lifecycleCurrentState.isRecording)
+        #expect(!manager.isRecoveryScheduled)
+    }
+
+    @Test func screenLockDuringGlowAbortPreservesSuspendedForRecoveryAndUnlocksCleanly() async throws {
+        let delegate = FakeLifecycleDelegate(state: .recording)
+        let manager = makeManager(delegate: delegate, unlockResumeDelay: {})
+        await pauseForLock(manager: manager, delegate: delegate)
+
+        var lockTask: Task<Void, Never>?
+        delegate.onAbortStarted = { @MainActor in
+            delegate.onAbortStarted = nil
+            lockTask = Task { @MainActor in
+                await manager.handleScreenLocked()
+            }
+            try? await waitUntilMain(timeout: .seconds(5)) {
+                manager.suspendedForRecovery
+                    && manager.queuedIntentSnapshotForTesting.contains(IntentSnapshot(kind: .pause(.lock), stopAudio: true))
+            }
+        }
+
+        manager.glowHeld = true
+        await manager.handleScreenUnlocked()
+        await delegate.waitForEvent(.resumeAborted("unlock"))
+        try await waitUntilMain(timeout: .seconds(5)) {
+            delegate.count(.pauseCompleted("lock")) >= 2
+        }
+        await lockTask?.value
+
+        #expect(manager.suspendedForRecovery)
+        #expect(delegate.lifecycleCurrentState == .paused(reasons: [.glow, .lock]))
+
+        manager.glowHeld = false
+        _ = await manager.enqueue(.resume(reason: .glowClosed))
+        #expect(delegate.lifecycleCurrentState == .paused(reasons: [.lock]))
+        #expect(manager.suspendedForRecovery)
+
+        await manager.handleScreenUnlocked()
+        await delegate.waitForEvent(.resumeCompleted("unlock"))
+        #expect(delegate.lifecycleCurrentState.isRecording)
+        #expect(!manager.suspendedForRecovery)
+    }
+
+    @Test func glowClosedVetoedByOwnerPauseReplacesGlowReasonSoUserResumeRecovers() async throws {
+        // Case 1: ownerPauseIsHeld is already true before lifecyclePrepareResume runs.
+        let preDelegate = FakeLifecycleDelegate(state: .paused(reasons: [.glow]))
+        preDelegate.ownerPauseHeld = true
+        preDelegate.releasePause()
+        let preManager = makeManager(delegate: preDelegate)
+
+        let preOutcome = await preManager.enqueue(.resume(reason: .glowClosed))
+        guard case .vetoed = preOutcome else {
+            Issue.record("expected glowClosed to be vetoed when ownerPauseIsHeld is true")
+            return
+        }
+        #expect(preManager.lastVetoReasonForTesting == .ownerPause)
+        #expect(preDelegate.lifecycleCurrentState == .paused(reasons: [.user]))
+        #expect(preDelegate.resumeTriggers.isEmpty)
+
+        _ = await preManager.enqueue(.pause(reason: .user, stopAudio: true))
+        #expect(preDelegate.lifecycleCurrentState == .paused(reasons: [.user]))
+        preDelegate.ownerPauseHeld = false
+        let preResumed = await preManager.enqueue(.resume(reason: .user))
+        guard case .committed = preResumed else {
+            Issue.record("expected user resume to restore recording after owner-pause veto")
+            return
+        }
+        #expect(preDelegate.lifecycleCurrentState.isRecording)
+
+        // Case 2: owner pause arrives while lifecyclePrepareResume("glowClosed") is in flight.
+        let inFlightDelegate = FakeLifecycleDelegate(state: .paused(reasons: [.glow]))
+        inFlightDelegate.releasePause()
+        let inFlightManager = makeManager(delegate: inFlightDelegate)
+        inFlightDelegate.armResumeGate()
+
+        let glowCloseTask = Task { @MainActor in
+            await inFlightManager.enqueue(.resume(reason: .glowClosed))
+        }
+        await inFlightDelegate.waitForEvent(.resumeStarted("glowClosed"))
+
+        inFlightDelegate.ownerPauseHeld = true
+        let userPauseTask = Task { @MainActor in
+            await inFlightManager.enqueue(.pause(reason: .user, stopAudio: true))
+        }
+        try await waitUntilMain(timeout: .seconds(5)) {
+            inFlightManager.queuedIntentSnapshotForTesting.contains(IntentSnapshot(kind: .pause(.user), stopAudio: true))
+        }
+
+        inFlightDelegate.releaseResume()
+        _ = await glowCloseTask.value
+        _ = await userPauseTask.value
+
+        #expect(inFlightDelegate.lifecycleCurrentState == .paused(reasons: [.user]))
+        inFlightDelegate.ownerPauseHeld = false
+        let inFlightResumed = await inFlightManager.enqueue(.resume(reason: .user))
+        guard case .committed = inFlightResumed else {
+            Issue.record("expected user resume to restore recording after in-flight glowClosed veto")
+            return
+        }
+        #expect(inFlightDelegate.lifecycleCurrentState.isRecording)
+    }
+
+    @Test func glowClosedVetoedByLockReplacesGlowReasonSoUnlockRecovers() async throws {
+        // Case 1: queued screen lock while lifecyclePrepareResume("glowClosed") is in flight.
+        let queuedDelegate = FakeLifecycleDelegate(state: .paused(reasons: [.glow]))
+        queuedDelegate.releasePause()
+        let queuedManager = makeManager(delegate: queuedDelegate, unlockResumeDelay: {})
+        queuedDelegate.armResumeGate()
+
+        let glowCloseTask = Task { @MainActor in
+            await queuedManager.enqueue(.resume(reason: .glowClosed))
+        }
+        await queuedDelegate.waitForEvent(.resumeStarted("glowClosed"))
+
+        let lockTask = Task { @MainActor in
+            await queuedManager.handleScreenLocked()
+        }
+        try await waitUntilMain(timeout: .seconds(5)) {
+            queuedManager.queuedIntentSnapshotForTesting.contains(IntentSnapshot(kind: .pause(.lock), stopAudio: true))
+        }
+
+        queuedDelegate.releaseResume()
+        _ = await glowCloseTask.value
+        await lockTask.value
+
+        #expect(queuedManager.lastVetoReasonForTesting == .queuedPause)
+        #expect(queuedManager.suspendedForRecovery)
+        #expect(queuedDelegate.lifecycleCurrentState == .paused(reasons: [.lock]))
+
+        await queuedManager.handleScreenUnlocked()
+        await queuedDelegate.waitForEvent(.resumeCompleted("unlock"))
+        #expect(queuedDelegate.lifecycleCurrentState.isRecording)
+        #expect(!queuedManager.suspendedForRecovery)
+
+        // Case 2: live screen lock check without a queued pause intent.
+        let locked = LockedValue<Bool>()
+        locked.set(false)
+        let liveDelegate = FakeLifecycleDelegate(state: .paused(reasons: [.glow]))
+        let liveManager = makeManager(
+            delegate: liveDelegate,
+            isScreenLocked: { locked.current ?? false },
+            unlockResumeDelay: {}
+        )
+        liveDelegate.armResumeGate()
+
+        let liveCloseTask = Task { @MainActor in
+            await liveManager.enqueue(.resume(reason: .glowClosed))
+        }
+        await liveDelegate.waitForEvent(.resumeStarted("glowClosed"))
+
+        locked.set(true)
+        liveDelegate.releaseResume()
+        _ = await liveCloseTask.value
+
+        #expect(liveManager.lastVetoReasonForTesting == .screenLocked)
+        #expect(liveManager.suspendedForRecovery)
+        #expect(liveDelegate.lifecycleCurrentState == .paused(reasons: [.lock]))
+
+        locked.set(false)
+        await liveManager.handleScreenUnlocked()
+        await liveDelegate.waitForEvent(.resumeCompleted("unlock"))
+        #expect(liveDelegate.lifecycleCurrentState.isRecording)
+        #expect(!liveManager.suspendedForRecovery)
+    }
+
+    @Test func glowClosedTimeoutWithLiveScreenLockSetsSuspendedAndUnlocksCleanly() async {
+        let locked = LockedValue<Bool>()
+        locked.set(false)
+        let delegate = FakeLifecycleDelegate(state: .paused(reasons: [.glow]))
+        let manager = makeManager(
+            delegate: delegate,
+            isScreenLocked: { locked.current ?? false },
+            unlockResumeDelay: {},
+            transitionTimeoutSeconds: 0.2
+        )
+        delegate.armResumeGate()
+
+        let closeTask = Task { @MainActor in
+            await manager.enqueue(.resume(reason: .glowClosed))
+        }
+        await delegate.waitForEvent(.resumeStarted("glowClosed"))
+
+        locked.set(true)
+        await delegate.waitForEvent(.resumeAborted("glowClosed"))
+        _ = await closeTask.value
+
+        #expect(manager.lastVetoReasonForTesting == .timedOut)
+        #expect(manager.suspendedForRecovery)
+        #expect(delegate.lifecycleCurrentState == .paused(reasons: [.lock]))
+
+        delegate.releaseResume()
+        locked.set(false)
+        await manager.handleScreenUnlocked()
+        await delegate.waitForEvent(.resumeCompleted("unlock"))
+        #expect(delegate.lifecycleCurrentState.isRecording)
+        #expect(!manager.suspendedForRecovery)
+    }
+
+    @Test func glowClosedTimeoutWithoutSupersedingPauseTransitionsToErrorAndRecovers() async {
+        let scheduler = FakeRecoveryScheduler()
+        let delegate = FakeLifecycleDelegate(state: .paused(reasons: [.glow]))
+        delegate.resumeBehavior = .succeed
+        let manager = makeManager(
+            scheduler: scheduler,
+            delegate: delegate,
+            transitionTimeoutSeconds: 0.2
+        )
+        delegate.armResumeGate()
+
+        let closeTask = Task { @MainActor in
+            await manager.enqueue(.resume(reason: .glowClosed))
+        }
+        await delegate.waitForEvent(.resumeStarted("glowClosed"))
+        await delegate.waitForEvent(.transitionToError("glowClosed_timeout"))
+        _ = await closeTask.value
+
+        #expect(delegate.lifecycleCurrentState.isError)
+        #expect(delegate.lifecycleCurrentState.pausedReasons.isEmpty)
+
+        delegate.releaseResume()
+        await manager.attemptRecovery()
+        #expect(delegate.lifecycleCurrentState.isRecording)
+    }
+
+    @Test func glowClosedOwnerPauseCancellationErrorReplacesGlowReasonSoUserResumeRecovers() async throws {
+        let delegate = FakeLifecycleDelegate(state: .paused(reasons: [.glow]))
+        delegate.releasePause()
+        let manager = makeManager(delegate: delegate)
+        delegate.armResumeGate()
+
+        let closeTask = Task { @MainActor in
+            await manager.enqueue(.resume(reason: .glowClosed))
+        }
+        await delegate.waitForEvent(.resumeStarted("glowClosed"))
+
+        // Mirror production CaptureManager.startNewSegment throwing CancellationError
+        // when ownerPauseIsHeld flips true mid-prepare.
+        delegate.ownerPauseHeld = true
+        delegate.resumePrepareShouldCancel = true
+        let pauseTask = Task { @MainActor in
+            await manager.enqueue(.pause(reason: .user, stopAudio: true))
+        }
+        try await waitUntilMain(timeout: .seconds(5)) {
+            manager.queuedIntentSnapshotForTesting.contains(IntentSnapshot(kind: .pause(.user), stopAudio: true))
+        }
+
+        delegate.releaseResume()
+        _ = await closeTask.value
+        _ = await pauseTask.value
+
+        #expect(manager.lastVetoReasonForTesting == .queuedPause)
+        #expect(delegate.lifecycleCurrentState == .paused(reasons: [.user]))
+
+        delegate.ownerPauseHeld = false
+        delegate.resumePrepareShouldCancel = false
+        let resumed = await manager.enqueue(.resume(reason: .user))
+        guard case .committed = resumed else {
+            Issue.record("expected user resume to restore recording after owner-pause CancellationError")
+            return
+        }
+        #expect(delegate.lifecycleCurrentState.isRecording)
+    }
+
+    @Test func glowClosedTransientCancellationWithoutSupersedingPauseTransitionsToErrorAndRecovers() async {
+        let scheduler = FakeRecoveryScheduler()
+        let delegate = FakeLifecycleDelegate(state: .paused(reasons: [.glow]))
+        delegate.resumeBehavior = .succeed
+        let manager = makeManager(scheduler: scheduler, delegate: delegate)
+        delegate.armResumeGate()
+
+        let closeTask = Task { @MainActor in
+            await manager.enqueue(.resume(reason: .glowClosed))
+        }
+        await delegate.waitForEvent(.resumeStarted("glowClosed"))
+
+        delegate.resumePrepareShouldCancel = true
+        delegate.releaseResume()
+        await delegate.waitForEvent(.transitionToError("glowClosed_cancelled"))
+        _ = await closeTask.value
+
+        #expect(delegate.lifecycleCurrentState.isError)
+        #expect(delegate.lifecycleCurrentState.pausedReasons.isEmpty)
+
+        delegate.resumePrepareShouldCancel = false
+        await manager.attemptRecovery()
+        #expect(delegate.lifecycleCurrentState.isRecording)
+    }
+
+    @Test func recoveryVetoedByGlowKeepsTimerArmedEvenWhenGlowClosedOverwritesLastVetoReason() async throws {
+        let scheduler = FakeRecoveryScheduler()
+        let delegate = FakeLifecycleDelegate(state: .error("all displays disconnected"))
+        delegate.resumeBehavior = .succeed
+        let manager = makeManager(scheduler: scheduler, delegate: delegate)
+
+        delegate.armStartGate()
+        delegate.startFailure = TransitionFailure(message: "still broken", isPermissionError: false)
+        let startTask = Task { @MainActor in
+            await manager.enqueue(.start(reason: .user, sources: .all, disabledMicUIDs: [], enabledMicUIDs: []))
+        }
+        await delegate.waitForEvent(.startStarted("user"))
+
+        let recoveryTask = Task { @MainActor in
+            await manager.attemptRecovery()
+        }
+        try await waitUntilMain(timeout: .seconds(5)) {
+            manager.queuedIntentSnapshotForTesting.contains(IntentSnapshot(kind: .resume(.recovery), stopAudio: false))
+        }
+
+        let glowClosedTask = Task { @MainActor in
+            await manager.enqueue(.resume(reason: .glowClosed), admission: {
+                manager.glowHeld = false
+                return true
+            })
+        }
+        try await waitUntilMain(timeout: .seconds(5)) {
+            manager.queuedIntentSnapshotForTesting.contains(IntentSnapshot(kind: .resume(.glowClosed), stopAudio: false))
+        }
+
+        manager.glowHeld = true
+        delegate.releaseStart()
+        _ = await startTask.value
+        let closeOutcome = await glowClosedTask.value
+        await recoveryTask.value
+
+        guard case .dropped = closeOutcome else {
+            Issue.record("expected glowClosed on .error to drop")
+            return
+        }
+        #expect(!manager.glowHeld)
+        #expect(manager.lastVetoReasonForTesting == .stateChanged)
+        #expect(delegate.lifecycleCurrentState.isError)
+        #expect(manager.isRecoveryScheduled)
+        #expect(scheduler.hasActiveToken)
+
+        await scheduler.fireNext()
+        #expect(delegate.resumeTriggers == ["recovery"])
+        #expect(delegate.lifecycleCurrentState.isRecording)
+        #expect(!manager.isRecoveryScheduled)
+    }
+
     @Test func lockNotificationHoldsActivityAcrossSamplesBeforeProviderCatchesUp() async throws {
         let delegate = FakeLifecycleDelegate(state: .idle)
         let manager = makeManager(delegate: delegate, isScreenLocked: { false })
@@ -1131,6 +1655,7 @@ private final class FakeLifecycleDelegate: CaptureLifecycleDelegate {
     var lifecycleCurrentState: CaptureManager.State
     var resumeBehavior: ResumeBehavior = .succeed
     var resumePrepareShouldThrow = false
+    var resumePrepareShouldCancel = false
     var startFailure: TransitionFailure?
     var startResult: StartResult = .committed
     var rotationResult: RotationResult = .committed
@@ -1221,14 +1746,19 @@ private final class FakeLifecycleDelegate: CaptureLifecycleDelegate {
         return .stayedPaused
     }
 
-    var lifecycleOwnerPauseIsHeld: Bool { false }
+    var ownerPauseHeld = false
+    var lifecycleOwnerPauseIsHeld: Bool { ownerPauseHeld }
     var protectedVideoOnScreen = false
     var onHoldForProtectedVideo: (() -> Void)?
+    var onAbortStarted: (() async -> Void)?
 
     func lifecyclePrepareResume(trigger: String, writeProtectedVideoNote: Bool) async throws {
         appendEvent(.resumeStarted(trigger))
         resumeTriggers.append(trigger)
         await waitForResumeRelease()
+        if resumePrepareShouldCancel {
+            throw CancellationError()
+        }
         if resumePrepareShouldThrow {
             throw SyntheticLifecycleRecoveryError()
         }
@@ -1254,6 +1784,9 @@ private final class FakeLifecycleDelegate: CaptureLifecycleDelegate {
     }
 
     func lifecycleAbortPreparedResume(restore: Set<PauseReason>?, trigger: String) async {
+        if let onAbortStarted {
+            await onAbortStarted()
+        }
         let reasons = restore?.isEmpty == false ? restore! : Set<PauseReason>([.lock])
         lifecycleCurrentState = .paused(reasons: reasons)
         appendEvent(.resumeAborted(trigger))

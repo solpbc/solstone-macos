@@ -296,6 +296,7 @@ actor FolderSourceEngine {
     private let ledgerURL: URL
     private let photosDirectoryURL: URL
     private let reader: any FolderSystemReading
+    nonisolated internal var readerForTesting: any FolderSystemReading { reader }
     private let totals: SourceTotals?
     private let timeZone: @Sendable () -> TimeZone
     private let onDelivered: @Sendable () async -> Void

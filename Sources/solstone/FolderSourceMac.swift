@@ -307,7 +307,7 @@ enum FolderStagedFileResult: Equatable, Sendable {
 
 /// Live macOS filesystem & metadata reader built directly on `FolderSyncFiles`.
 struct FolderSourceMacReader: FolderSystemReading {
-    var glowPrivacy: GlowPrivacy? = .shared
+    var glowPrivacy: GlowPrivacy? = nil
     static let whereFromsAttribute = "com.apple.metadata:kMDItemWhereFroms"
     static let quarantineAttribute = "com.apple.quarantine"
 
