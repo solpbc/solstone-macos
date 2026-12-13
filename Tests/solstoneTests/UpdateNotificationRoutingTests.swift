@@ -19,7 +19,7 @@ struct UpdateNotificationRoutingTests {
             for: UpdateNotificationIdentifier.make(version: "1.3.9")
         ) == [.list])
         #expect(userNotificationPresentationOptions(
-            for: NoticeIdentifier.make(pairing: "pairing", id: String(repeating: "a", count: 32))
+            for: NoticeIdentifier.make(pairing: "pairing", generation: "g1", id: String(repeating: "a", count: 32))
         ) == [.banner, .list])
         #expect(userNotificationPresentationOptions(for: "req-1") == [])
     }

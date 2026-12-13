@@ -1,0 +1,16 @@
+{
+  "description": "history",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/NoticeCopy.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 7,
+  "source_revision": "62366739ccb9a0b1e575e8c6e07db7277f9d2a1561df3f55cd090a5c7e2e1dac",
+  "risk": "routine",
+  "auto_merge": true
+}

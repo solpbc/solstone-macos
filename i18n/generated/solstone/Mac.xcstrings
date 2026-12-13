@@ -113182,6 +113182,134 @@
         }
       }
     },
+    "m6d61636f732e73657474696e67732e616c657274736172656f6666686973746f7279737461797368657265": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alerts are off. history stays here."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alerts are off. history stays here."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alerts are off. history stays here."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alerts are off. history stays here."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alerts are off. history stays here."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alerts are off. history stays here."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alerts are off. history stays here."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alerts are off. history stays here."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alerts are off. history stays here."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alerts are off. history stays here."
+          }
+        }
+      }
+    },
+    "m6d61636f732e73657474696e67732e616c65727473666f726e65776e6f746573": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alerts for new notes"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alerts for new notes"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alerts for new notes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alerts for new notes"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alerts for new notes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alerts for new notes"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alerts for new notes"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alerts for new notes"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alerts for new notes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alerts for new notes"
+          }
+        }
+      }
+    },
     "m6d61636f732e73657474696e67732e616c7265616479616c6c6f77656472656f70656e736f6c73746f6e65": {
       "localizations": {
         "de": {
@@ -113886,6 +114014,70 @@
         }
       }
     },
+    "m6d61636f732e73657474696e67732e636f6e6e656374616a6f75726e616c746f6f70656e686973746f7279": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal to open history."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal to open history."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal to open history."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal to open history."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal to open history."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal to open history."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal to open history."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal to open history."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal to open history."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connect a journal to open history."
+          }
+        }
+      }
+    },
     "m6d61636f732e73657474696e67732e63757272656e746c796f70656e61707073": {
       "localizations": {
         "de": {
@@ -114586,6 +114778,134 @@
           "stringUnit": {
             "state": "translated",
             "value": "授予访问权限以查看已打开的应用"
+          }
+        }
+      }
+    },
+    "m6d61636f732e73657474696e67732e686973746f7279": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history"
+          }
+        }
+      }
+    },
+    "m6d61636f732e73657474696e67732e686973746f727969736e747265616479696e746869736a6f75726e616c796574": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history isn't ready in this journal yet."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history isn't ready in this journal yet."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history isn't ready in this journal yet."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history isn't ready in this journal yet."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history isn't ready in this journal yet."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history isn't ready in this journal yet."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history isn't ready in this journal yet."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history isn't ready in this journal yet."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history isn't ready in this journal yet."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "history isn't ready in this journal yet."
           }
         }
       }
@@ -115482,6 +115802,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在这台 mac 上查找你的 journal"
+          }
+        }
+      }
+    },
+    "m6d61636f732e73657474696e67732e6d61636f736973626c6f636b696e67616c65727473686973746f7279737461797368657265": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macos is blocking alerts. history stays here."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macos is blocking alerts. history stays here."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macos is blocking alerts. history stays here."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macos is blocking alerts. history stays here."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macos is blocking alerts. history stays here."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macos is blocking alerts. history stays here."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macos is blocking alerts. history stays here."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macos is blocking alerts. history stays here."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macos is blocking alerts. history stays here."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macos is blocking alerts. history stays here."
           }
         }
       }
@@ -118942,6 +119326,70 @@
         }
       }
     },
+    "m6d61636f732e73657474696e67732e746869736a6f75726e616c646f65736e7468617665686973746f7279796574": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this journal doesn't have history yet."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this journal doesn't have history yet."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this journal doesn't have history yet."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this journal doesn't have history yet."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this journal doesn't have history yet."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this journal doesn't have history yet."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this journal doesn't have history yet."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this journal doesn't have history yet."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this journal doesn't have history yet."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this journal doesn't have history yet."
+          }
+        }
+      }
+    },
     "m6d61636f732e73657474696e67732e746869736c696e6b6973666f7261646966666572656e746a6f75726e616c": {
       "localizations": {
         "de": {
@@ -119134,6 +119582,70 @@
         }
       }
     },
+    "m6d61636f732e73657474696e67732e747279616761696e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "try again"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "try again"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "try again"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "try again"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "try again"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "try again"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "try again"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "try again"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "try again"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "try again"
+          }
+        }
+      }
+    },
     "m6d61636f732e73657474696e67732e7475726e6f6e62616e6e657273": {
       "localizations": {
         "de": {
@@ -119194,6 +119706,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "打开横幅"
+          }
+        }
+      }
+    },
+    "m6d61636f732e73657474696e67732e756e6c6f636b746869736d6163746f6f70656e6974": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unlock this mac to open it."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unlock this mac to open it."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unlock this mac to open it."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unlock this mac to open it."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unlock this mac to open it."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unlock this mac to open it."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unlock this mac to open it."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unlock this mac to open it."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unlock this mac to open it."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unlock this mac to open it."
           }
         }
       }

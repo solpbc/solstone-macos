@@ -62,8 +62,11 @@ private final class UserNotificationCompletion: @unchecked Sendable {
 }
 
 final class UserNotificationCenterDelegate: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable {
-    func presentationOptions(for identifier: String) -> UNNotificationPresentationOptions {
-        userNotificationPresentationOptions(for: identifier)
+    func presentationOptions(
+        for identifier: String,
+        authorization: UNAuthorizationStatus = .authorized
+    ) -> UNNotificationPresentationOptions {
+        userNotificationPresentationOptions(for: identifier, authorization: authorization)
     }
 
     func clickRoute(for identifier: String) -> UserNotificationClickRoute {
@@ -87,8 +90,8 @@ final class UserNotificationCenterDelegate: NSObject, UNUserNotificationCenterDe
                     Logger.general.error("AppState.shared nil in update notification click")
                 }
                 NotificationCenter.default.post(name: .openSettingsWindow, object: nil)
-            case .notice(let noticeID):
-                AppState.shared?.openNotice(noticeID)
+            case .notice(let click):
+                AppState.shared?.openNotice(click)
             case .ignored:
                 break
             }
@@ -101,6 +104,12 @@ final class UserNotificationCenterDelegate: NSObject, UNUserNotificationCenterDe
         willPresent notification: UNNotification,
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
     ) {
-        completionHandler(presentationOptions(for: notification.request.identifier))
+        let identifier = notification.request.identifier
+        center.getNotificationSettings { settings in
+            completionHandler(userNotificationPresentationOptions(
+                for: identifier,
+                authorization: settings.authorizationStatus
+            ))
+        }
     }
 }

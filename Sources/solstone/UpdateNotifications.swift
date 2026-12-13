@@ -16,11 +16,14 @@ enum UpdateNotificationIdentifier {
     }
 }
 
-func userNotificationPresentationOptions(for identifier: String) -> UNNotificationPresentationOptions {
+func userNotificationPresentationOptions(
+    for identifier: String,
+    authorization: UNAuthorizationStatus = .authorized
+) -> UNNotificationPresentationOptions {
     if UpdateNotificationIdentifier.isUpdateNotification(identifier) {
         [.list]
     } else if NoticeIdentifier.isNotice(identifier) {
-        [.banner, .list]
+        authorization == .provisional ? [.list] : [.banner, .list]
     } else {
         []
     }

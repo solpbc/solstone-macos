@@ -1,0 +1,16 @@
+{
+  "description": "macos is blocking alerts. history stays here.",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/NoticeCopy.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 45,
+  "source_revision": "d4e365df9d0c0162187b0840ced8d3dfb4630915a8661c7558b83c6bd338c18f",
+  "risk": "routine",
+  "auto_merge": true
+}

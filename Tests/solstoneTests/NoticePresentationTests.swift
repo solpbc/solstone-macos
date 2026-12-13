@@ -34,6 +34,10 @@ private final class NoticeSink {
             },
             removeDelivered: { [weak self] identifiers in
                 self?.delivered.removeAll { identifiers.contains($0) }
+            },
+            ownIdentifiers: { [weak self] in
+                guard let self else { return [] }
+                return (self.pending + self.delivered).filter(NoticeIdentifier.isOwn)
             }
         )
     }
@@ -121,8 +125,8 @@ private func jsonResult(_ object: [String: Any], status: Int = 200) -> NoticeHTT
     NoticeHTTPResult(status: status, body: try! JSONSerialization.data(withJSONObject: object), failed: false)
 }
 
-private func noticeID(_ id: String, pairing: String = pairingA) -> String {
-    NoticeIdentifier.make(pairing: pairing, id: id)
+private func noticeID(_ id: String, pairing: String = pairingA, generation: String = "g1") -> String {
+    NoticeIdentifier.make(pairing: pairing, generation: generation, id: id)
 }
 
 private func source(_ name: String) throws -> String {
@@ -243,16 +247,151 @@ struct NoticePresentationTests {
         #expect(harness.sink.pending == [noticeID(itemA)])
         #expect(harness.loop.engine.memory[itemA]?.outstanding == true)
         #expect(harness.loop.engine.cursor == 4)
-        harness.view = NoticeViewState(open: true, visible: true, covered: false)
+        harness.view = NoticeViewState(open: true, visible: true, covered: false, path: "/app/notifications/\(itemB)")
         harness.serveChanges([["id": itemB, "revision": 5, "op": "upsert", "alert": true]], revision: 5)
         harness.serveDetail(itemB, revision: 5, title: "two")
         let published = harness.published
         await harness.loop.step(sleep: false)
         #expect(harness.sink.attempts.count == 1)
-        #expect(harness.loop.engine.host.id == itemB)
-        #expect(NoticeID.isItem(harness.loop.engine.host.intent ?? ""))
+        #expect(harness.loop.engine.host.visible)
+        #expect(harness.loop.engine.presents(itemB))
+        #expect(harness.loop.engine.host.id == nil)
+        #expect(harness.loop.engine.host.intent == nil)
         #expect(harness.published == published + 1)
         #expect(harness.loop.engine.lastEffect == .inline)
+    }
+
+    @Test func unrelatedPageStillPostsTheAlert() async {
+        let harness = NoticeHarness()
+        harness.store.set(true, pairing: pairingA)
+        harness.serveList([noticeRow(itemA, revision: 1)])
+        await harness.loop.step(sleep: false)
+        harness.serveChanges([["id": itemA, "revision": 4, "op": "upsert", "alert": true]], revision: 4)
+        harness.serveDetail(itemA, revision: 4, title: "one")
+        await harness.loop.step(sleep: false)
+        harness.view = NoticeViewState(open: true, visible: true, covered: false, path: "/app/home/")
+        harness.serveChanges([["id": itemB, "revision": 5, "op": "upsert", "alert": true]], revision: 5)
+        harness.serveDetail(itemB, revision: 5, title: "two")
+        await harness.loop.step(sleep: false)
+        #expect(harness.sink.attempts.count == 2)
+        #expect(harness.sink.attempts.last?.0 == noticeID(itemB))
+        #expect(harness.loop.engine.host.visible)
+        #expect(!harness.loop.engine.presents(itemB))
+        #expect(harness.loop.engine.presentedID == nil)
+        #expect(harness.loop.engine.host.intent == nil)
+        #expect(harness.loop.engine.lastEffect == .local)
+    }
+
+    @Test func coldClickWaitsUntilTheSnapshotAgrees() async {
+        let click = NoticeIdentifier.Click(
+            scope: NoticeIdentifier.scope(for: pairingA), generation: "g1", id: itemA
+        )
+        let before = NoticeHarness()
+        before.loop.openClicked(click)
+        #expect(before.opened.isEmpty)
+        #expect(before.loop.engine.pendingOpen == nil)
+        #expect(before.loop.engine.host.intent == nil)
+
+        let harness = NoticeHarness()
+        await harness.loop.step(sleep: false)
+        #expect(harness.loop.engine.pairing == pairingA)
+        #expect(harness.loop.engine.generation == nil)
+        harness.loop.openClicked(click)
+        #expect(harness.opened.isEmpty)
+        #expect(harness.loop.engine.host.intent == nil)
+        #expect(harness.loop.engine.pendingOpen?.generation == "g1")
+        #expect(harness.loop.engine.pendingOpen?.id == itemA)
+        harness.serveList([noticeRow(itemA, revision: 1)], generation: "g1")
+        harness.loop.retry()
+        await harness.loop.step(sleep: false)
+        #expect(harness.opened == ["/app/notifications/\(itemA)"])
+        #expect(harness.loop.engine.host.intent != nil)
+        #expect(harness.loop.engine.pendingOpen?.id == itemA)
+        harness.loop.deliverPending()
+        #expect(harness.opened.count == 2)
+        #expect(harness.loop.engine.pendingOpen?.id == itemA)
+        harness.loop.engine.windowOpen = true
+        harness.loop.engine.windowVisible = true
+        harness.loop.engine.syncVisibility()
+        let intent = harness.loop.engine.host.intent
+        let consumed = harness.loop.engine.consumeSelection(intent: intent, id: itemA)
+        #expect(consumed)
+        #expect(harness.loop.engine.pendingOpen == nil)
+        harness.loop.deliverPending()
+        #expect(harness.opened.count == 2)
+
+        let stale = NoticeHarness()
+        await stale.loop.step(sleep: false)
+        stale.loop.openClicked(NoticeIdentifier.Click(
+            scope: NoticeIdentifier.scope(for: pairingA), generation: "g9", id: itemA
+        ))
+        stale.serveList([noticeRow(itemA, revision: 1)], generation: "g1")
+        stale.loop.retry()
+        await stale.loop.step(sleep: false)
+        #expect(stale.opened.isEmpty)
+        #expect(stale.loop.engine.pendingOpen == nil)
+        #expect(stale.loop.engine.host.intent == nil)
+    }
+
+    @Test func deletedDetailAdvancesAndAWrongBodyDoesNotPost() async {
+        let deleted = NoticeHarness()
+        deleted.store.set(true, pairing: pairingA)
+        deleted.serveList([
+            noticeRow(itemA, revision: 1),
+            noticeRow(itemB, revision: 2),
+        ], revision: 3)
+        await deleted.loop.step(sleep: false)
+        deleted.serveChanges([
+            ["id": itemA, "revision": 4, "op": "upsert", "alert": true],
+            ["id": itemB, "revision": 5, "op": "upsert", "alert": true],
+        ], revision: 5)
+        deleted.transport.routes["/api/notifications/\(itemA)"] = NoticeHTTPResult(status: 404, body: Data(), failed: false)
+        deleted.serveDetail(itemB, revision: 5, title: "two")
+        await deleted.loop.step(sleep: false)
+        #expect(deleted.sink.attempts.count == 1)
+        #expect(deleted.sink.pending == [noticeID(itemB)])
+        #expect(deleted.loop.engine.cursor == 5)
+        #expect(deleted.loop.engine.memory[itemA]?.revision == 1)
+        #expect(deleted.loop.engine.memory[itemB]?.revision == 5)
+
+        let gone = NoticeHarness()
+        gone.store.set(true, pairing: pairingA)
+        gone.serveList([noticeRow(itemA, revision: 1)], revision: 3)
+        await gone.loop.step(sleep: false)
+        gone.serveChanges([["id": itemA, "revision": 4, "op": "upsert", "alert": true]], revision: 4)
+        gone.transport.routes["/api/notifications/\(itemA)"] = NoticeHTTPResult(status: 410, body: Data(), failed: false)
+        await gone.loop.step(sleep: false)
+        #expect(gone.sink.attempts.isEmpty)
+        #expect(gone.loop.engine.cursor == 4)
+
+        let mismatch = NoticeHarness()
+        mismatch.store.set(true, pairing: pairingA)
+        mismatch.serveList([noticeRow(itemA, revision: 1)], revision: 3)
+        await mismatch.loop.step(sleep: false)
+        mismatch.serveChanges([["id": itemA, "revision": 4, "op": "upsert", "alert": true]], revision: 4)
+        mismatch.transport.routes["/api/notifications/\(itemA)"] = jsonResult([
+            "protocol_version": 1,
+            "generation": "g1",
+            "item": noticeRow(itemB, revision: 4, title: "other"),
+        ])
+        await mismatch.loop.step(sleep: false)
+        #expect(mismatch.sink.attempts.isEmpty)
+        #expect(mismatch.loop.engine.cursor == 3)
+        #expect(mismatch.loop.engine.memory[itemA]?.revision == 1)
+
+        let otherGeneration = NoticeHarness()
+        otherGeneration.store.set(true, pairing: pairingA)
+        otherGeneration.serveList([noticeRow(itemA, revision: 1)], revision: 3)
+        await otherGeneration.loop.step(sleep: false)
+        otherGeneration.serveChanges([["id": itemA, "revision": 4, "op": "upsert", "alert": true]], revision: 4)
+        otherGeneration.transport.routes["/api/notifications/\(itemA)"] = jsonResult([
+            "protocol_version": 1,
+            "generation": "g9",
+            "item": noticeRow(itemA, revision: 4, title: "one"),
+        ])
+        await otherGeneration.loop.step(sleep: false)
+        #expect(otherGeneration.sink.attempts.isEmpty)
+        #expect(otherGeneration.loop.engine.cursor == 4)
     }
 
     @Test func rejectedPostIsAskedAgainAndHistoryRemains() async {
@@ -487,6 +626,51 @@ struct NoticePresentationTests {
         #expect(!denied.transport.calls.contains("/api/notifications/changes"))
     }
 
+    @Test func landedListWithoutReadyPageStaysApiOnly() async {
+        let harness = NoticeHarness()
+        harness.store.set(true, pairing: pairingA)
+        harness.transport.routes["/api/notifications"] = jsonResult([
+            "protocol_version": 1,
+            "items": [[
+                "id": itemA,
+                "kind": "episode",
+                "title": "weekly",
+                "body": "",
+                "created_at": "2026-12-13T00:00:00Z",
+                "target": "/app/week/",
+                "state": "active",
+                "read": false,
+                "viewed_at": NSNull(),
+                "revision": 1,
+                "attention_revision": 1,
+            ]],
+            "total": 1,
+            "cursor": NSNull(),
+            "unread_total": 1,
+            "generation": "g1",
+            "revision": 4,
+        ])
+        harness.transport.routes["/app/notifications/ready.json"] = NoticeHTTPResult(
+            status: 404,
+            body: Data("<!doctype html><title>not found</title>".utf8),
+            failed: false
+        )
+        await harness.loop.step(sleep: false)
+        await harness.loop.step(sleep: false)
+        #expect(harness.loop.engine.support == .apiOnly)
+        #expect(harness.loop.engine.history == [itemA])
+        #expect(harness.loop.engine.titles[itemA] == "weekly")
+        #expect(harness.loop.engine.generation == nil)
+        let door = harness.loop.door(connected: true)
+        #expect(door.status == NoticeCopy.notReady)
+        #expect(door.showsRetry)
+        #expect(door.historyVisible)
+        harness.loop.openItem(itemA)
+        harness.loop.openList()
+        #expect(harness.opened.isEmpty)
+        #expect(harness.transport.calls == ["/api/notifications", "/app/notifications/ready.json"])
+    }
+
     @Test func failedListDoesNotClearOrAdvance() async {
         let harness = NoticeHarness()
         harness.store.set(true, pairing: pairingA)
@@ -598,6 +782,58 @@ struct NoticePresentationTests {
         #expect(covered.opened == ["/app/notifications/\(itemA)"])
     }
 
+    @Test func lockedClickIsScopedAgainAfterUnlock() async {
+        let current = NoticeIdentifier.Click(
+            scope: NoticeIdentifier.scope(for: pairingA), generation: "g1", id: itemA
+        )
+        let foreign = NoticeIdentifier.Click(
+            scope: NoticeIdentifier.scope(for: pairingB), generation: "g1", id: itemA
+        )
+        let harness = NoticeHarness()
+        harness.store.set(true, pairing: pairingA)
+        harness.serveList([noticeRow(itemA, revision: 1)])
+        await harness.loop.step(sleep: false)
+        harness.loop.setScreenLocked(true)
+        harness.loop.openClicked(foreign)
+        #expect(harness.opened.isEmpty)
+        #expect(harness.loop.engine.pendingOpen == nil)
+        #expect(harness.loop.engine.host.intent == nil)
+        harness.loop.openClicked(current)
+        #expect(harness.opened.isEmpty)
+        #expect(harness.loop.engine.pendingOpen?.pairing == pairingA)
+        #expect(harness.loop.engine.pendingOpen?.generation == "g1")
+        #expect(harness.loop.engine.pendingOpen?.id == itemA)
+        harness.pairing = pairingB
+        await harness.loop.step(sleep: false)
+        harness.loop.setScreenLocked(false)
+        #expect(harness.opened.isEmpty)
+        #expect(harness.loop.engine.pendingOpen == nil)
+        #expect(harness.loop.engine.host.intent == nil)
+
+        let restored = NoticeHarness()
+        restored.store.set(true, pairing: pairingA)
+        restored.serveList([noticeRow(itemA, revision: 1)])
+        await restored.loop.step(sleep: false)
+        restored.loop.setScreenLocked(true)
+        restored.loop.openClicked(current)
+        restored.serveChanges([], revision: 4, generation: "g2", reset: true)
+        await restored.loop.step(sleep: false)
+        restored.loop.setScreenLocked(false)
+        #expect(restored.opened.isEmpty)
+        #expect(restored.loop.engine.host.intent == nil)
+
+        let kept = NoticeHarness()
+        kept.store.set(true, pairing: pairingA)
+        kept.serveList([noticeRow(itemA, revision: 1)])
+        await kept.loop.step(sleep: false)
+        kept.loop.setScreenLocked(true)
+        kept.loop.openClicked(current)
+        kept.loop.setScreenLocked(false)
+        #expect(kept.opened == ["/app/notifications/\(itemA)"])
+        #expect(kept.loop.engine.host.intent != nil)
+        #expect(kept.loop.engine.host.id == itemA)
+    }
+
     @Test func foregroundRequiresAnOpenVisibleUncoveredWindow() {
         var engine = NoticeEngine()
         #expect(!engine.foreground)
@@ -610,6 +846,25 @@ struct NoticePresentationTests {
         engine.covered = false
         engine.screenLocked = true
         #expect(!engine.foreground)
+        engine.screenLocked = false
+        #expect(NoticeEngine.noticeID(on: "/app/notifications/\(itemA)") == itemA)
+        #expect(NoticeEngine.noticeID(on: "/app/notifications/\(itemA)/") == itemA)
+        #expect(NoticeEngine.noticeID(on: "/app/notifications/\(itemA)?x=1") == itemA)
+        #expect(NoticeEngine.noticeID(on: "/app/notifications/") == nil)
+        #expect(NoticeEngine.noticeID(on: "/app/home/") == nil)
+        #expect(NoticeEngine.noticeID(on: "/app/notifications/ready.json") == nil)
+        #expect(NoticeEngine.noticeID(on: nil) == nil)
+        engine.presentedID = itemA
+        #expect(engine.presents(itemA))
+        #expect(!engine.presents(itemB))
+        engine.presentedID = nil
+        #expect(!engine.presents(itemA))
+        #expect(NoticeSelectionReadback.limit == 4)
+        #expect(NoticeSelectionReadback.shouldRetry(matched: false, intentPending: true, remaining: 4))
+        #expect(!NoticeSelectionReadback.shouldRetry(matched: true, intentPending: true, remaining: 4))
+        #expect(!NoticeSelectionReadback.shouldRetry(matched: false, intentPending: false, remaining: 4))
+        #expect(!NoticeSelectionReadback.shouldRetry(matched: false, intentPending: true, remaining: 1))
+        #expect(!NoticeSelectionReadback.shouldRetry(matched: false, intentPending: true, remaining: 0))
     }
 
     @Test func unpreparedAndLateRepliesStoreNothing() async {
@@ -667,6 +922,11 @@ struct NoticePresentationTests {
         #expect(NoticeHostScript.assignment(NoticeHostState(visible: true, intent: "nope", id: nil)) == nil)
         var engine = NoticeEngine()
         engine.host = host
+        engine.host.visible = false
+        let hidden = engine.consumeSelection(intent: itemA, id: itemB)
+        #expect(!hidden)
+        #expect(engine.host.intent == itemA)
+        engine.host.visible = true
         let wrongIntent = engine.consumeSelection(intent: itemB, id: itemB)
         #expect(!wrongIntent)
         #expect(engine.host.intent == itemA)
@@ -683,14 +943,23 @@ struct NoticePresentationTests {
         let notice = noticeID(itemA)
         #expect(delegate.presentationOptions(for: update) == [.list])
         #expect(delegate.presentationOptions(for: notice) == [.banner, .list])
+        #expect(delegate.presentationOptions(for: notice, authorization: .provisional) == [.list])
         #expect(delegate.presentationOptions(for: "req-1") == [])
         #expect(delegate.clickRoute(for: update) == .updates)
-        #expect(delegate.clickRoute(for: notice) == .notice(itemA))
+        #expect(delegate.clickRoute(for: notice) == .notice(NoticeIdentifier.Click(
+            scope: NoticeIdentifier.scope(for: pairingA), generation: "g1", id: itemA
+        )))
         #expect(delegate.clickRoute(for: "req-1") == .ignored)
+        #expect(delegate.clickRoute(for: NoticeIdentifier.prefix + "alphafinger." + itemA) == .ignored)
+        let loopSource = try source("NoticeLoop.swift")
+        #expect(!loopSource.contains("requestAuthorization"))
+        #expect(!loopSource.contains("var requests"))
         let app = try source("SolstoneCaptureApp.swift")
         #expect(app.contains("UNUserNotificationCenter.current().delegate = delegate"))
         #expect(app.contains("state.startNoticeLoop()"))
         let state = try source("AppState.swift")
+        #expect(state.contains("NoticeSelectionReadback.limit"))
+        #expect(state.contains("state.path = self.noticeWebView?.url?.path"))
         let stop = try #require(state.range(of: "func stopTunnelLifecycleOwner()"))
         let next = try #require(state.range(of: "private func startTunnelLifecycleObservation()"))
         #expect(state[stop.lowerBound..<next.lowerBound].contains("stopNoticeLoop()"))
@@ -706,9 +975,134 @@ struct NoticePresentationTests {
         let update = UpdateNotificationIdentifier.make(version: "1.0.0")
         sink.pending = [update, noticeID(itemA), noticeID(itemB)]
         sink.delivered = sink.pending
-        presenter.remove(pairing: pairingA, ids: [itemA])
+        presenter.remove(pairing: pairingA, generation: "g1", ids: [itemA])
         #expect(sink.pending == [update, noticeID(itemB)])
         #expect(sink.delivered == [update, noticeID(itemB)])
+    }
+
+    @Test func visibilityPublishesWithoutATap() async {
+        let harness = NoticeHarness()
+        harness.store.set(true, pairing: pairingA)
+        harness.serveList([noticeRow(itemA, revision: 1)])
+        await harness.loop.step(sleep: false)
+        #expect(!harness.loop.engine.host.visible)
+        #expect(harness.loop.engine.host.intent == nil)
+        #expect(harness.loop.engine.host.id == nil)
+        harness.view = NoticeViewState(open: true, visible: true, covered: false)
+        harness.serveChanges([], revision: 3)
+        let published = harness.published
+        await harness.loop.step(sleep: false)
+        #expect(harness.loop.engine.host.visible)
+        #expect(harness.loop.engine.host.intent == nil)
+        #expect(harness.loop.engine.host.id == nil)
+        #expect(harness.published == published + 1)
+        let intent = harness.loop.engine.host.intent
+        harness.loop.openItem(itemA)
+        #expect(harness.loop.engine.host.intent != nil)
+        #expect(harness.loop.engine.host.intent != intent)
+        #expect(harness.loop.engine.host.id == itemA)
+        #expect(harness.loop.engine.host.visible)
+        #expect(harness.loop.engine.pendingOpen?.id == itemA)
+        harness.view = NoticeViewState()
+        await harness.loop.step(sleep: false)
+        #expect(!harness.loop.engine.host.visible)
+        #expect(harness.loop.engine.host.id == itemA)
+        #expect(harness.loop.engine.pendingOpen?.id == itemA)
+        let kept = harness.loop.engine.host.intent
+        let hidden = harness.loop.engine.consumeSelection(intent: kept, id: itemA)
+        #expect(!hidden)
+        #expect(harness.loop.engine.host.intent == kept)
+        harness.view = NoticeViewState(open: true, visible: true, covered: false, path: "/app/notifications/\(itemA)")
+        await harness.loop.step(sleep: false)
+        #expect(harness.loop.engine.host.visible)
+        let consumed = harness.loop.engine.consumeSelection(intent: kept, id: itemA)
+        #expect(consumed)
+        #expect(harness.loop.engine.host.intent == nil)
+        #expect(harness.loop.engine.host.id == nil)
+        #expect(harness.loop.engine.pendingOpen == nil)
+    }
+
+    @Test func pairedClickRejectsRePairAndRestore() async throws {
+        let harness = NoticeHarness()
+        harness.serveList([
+            noticeRow(itemA, revision: 1),
+            noticeRow(itemB, revision: 2),
+        ], generation: "g1")
+        await harness.loop.step(sleep: false)
+        let current = try #require(NoticeIdentifier.parse(noticeID(itemA)))
+        #expect(current.generation == "g1")
+        #expect(current.scope == NoticeIdentifier.scope(for: pairingA))
+        #expect(current.scope != NoticeIdentifier.scope(for: "alphafinger"))
+        #expect(NoticeIdentifier.parse(NoticeIdentifier.prefix + "alphafinger." + itemA) == nil)
+        harness.loop.openClicked(current)
+        #expect(harness.opened == ["/app/notifications/\(itemA)"])
+        let intent = try #require(harness.loop.engine.host.intent)
+        #expect(harness.loop.engine.host.id == itemA)
+        #expect(harness.loop.engine.pendingOpen?.id == itemA)
+        harness.loop.engine.windowOpen = true
+        harness.loop.engine.windowVisible = true
+        harness.loop.engine.syncVisibility()
+        let consumed = harness.loop.engine.consumeSelection(intent: intent, id: itemA)
+        #expect(consumed)
+        #expect(harness.loop.engine.host.intent == nil)
+        #expect(harness.loop.engine.pendingOpen == nil)
+        let other = try #require(NoticeIdentifier.parse(noticeID(itemB, pairing: pairingB)))
+        harness.loop.openClicked(other)
+        #expect(harness.opened.count == 1)
+        #expect(harness.loop.engine.host.id == nil)
+
+        harness.pairing = pairingB
+        await harness.loop.step(sleep: false)
+        harness.loop.openClicked(current)
+        #expect(harness.opened.count == 1)
+        #expect(harness.loop.engine.pendingOpen == nil)
+
+        harness.pairing = pairingA
+        harness.serveList([noticeRow(itemA, revision: 1)], generation: "g1")
+        await harness.loop.step(sleep: false)
+        harness.serveChanges([], revision: 4, generation: "g2", reset: true)
+        await harness.loop.step(sleep: false)
+        harness.loop.openClicked(current)
+        #expect(harness.opened.count == 1)
+        harness.serveList([noticeRow(itemA, revision: 1)], revision: 4, generation: "g2")
+        await harness.loop.step(sleep: false)
+        harness.loop.openClicked(current)
+        #expect(harness.opened.count == 1)
+        let restored = try #require(NoticeIdentifier.parse(noticeID(itemA, generation: "g2")))
+        harness.loop.openClicked(restored)
+        #expect(harness.opened.count == 2)
+        #expect(harness.opened.last == "/app/notifications/\(itemA)")
+    }
+
+    @Test func restartReconcilesDeliveredNotices() async {
+        let harness = NoticeHarness()
+        harness.store.set(true, pairing: pairingA)
+        let readID = String(repeating: "c", count: 32)
+        let current = noticeID(itemA)
+        let read = noticeID(readID)
+        let restored = noticeID(itemB, generation: "g0")
+        let other = noticeID(itemB, pairing: pairingB)
+        let legacy = NoticeIdentifier.prefix + "alphafinger." + itemA
+        let update = UpdateNotificationIdentifier.make(version: "1.0.0")
+        harness.sink.pending = [current, read, restored, other, legacy, update]
+        harness.sink.delivered = harness.sink.pending
+        harness.serveList([
+            noticeRow(itemA, revision: 1),
+            noticeRow(readID, revision: 2, read: true),
+            noticeRow(itemB, revision: 3),
+        ], generation: "g1")
+        await harness.loop.step(sleep: false)
+        #expect(harness.sink.delivered.contains(current))
+        #expect(harness.sink.pending.contains(current))
+        #expect(!harness.sink.delivered.contains(read))
+        #expect(!harness.sink.pending.contains(read))
+        #expect(!harness.sink.delivered.contains(restored))
+        #expect(!harness.sink.delivered.contains(other))
+        #expect(!harness.sink.delivered.contains(legacy))
+        #expect(harness.sink.delivered.contains(update))
+        #expect(harness.sink.pending.contains(update))
+        #expect(harness.loop.engine.memory[itemA]?.outstanding == true)
+        #expect(harness.loop.engine.memory[readID]?.outstanding != true)
     }
 }
 

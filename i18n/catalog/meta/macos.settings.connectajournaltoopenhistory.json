@@ -1,0 +1,16 @@
+{
+  "description": "connect a journal to open history.",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/NoticeCopy.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 34,
+  "source_revision": "13bf417f289c4b676c27051b72c6ed04baa45bfd9603a0901d1496d1ce9620a5",
+  "risk": "routine",
+  "auto_merge": true
+}

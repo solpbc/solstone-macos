@@ -1287,6 +1287,10 @@ macos.settings.advanced = advanced
 
 macos.settings.agentinstructions = agent instructions
 
+macos.settings.alertsareoffhistorystayshere = alerts are off. history stays here.
+
+macos.settings.alertsfornewnotes = alerts for new notes
+
 macos.settings.alreadyallowedreopensolstone = already allowed? reopen solstone
 
 macos.settings.alreadypaired = already paired ✓
@@ -1309,6 +1313,8 @@ macos.settings.chooseanopenapp = choose an open app…
 
 macos.settings.connect = connect
 
+macos.settings.connectajournaltoopenhistory = connect a journal to open history.
+
 macos.settings.currentlyopenapps = currently open apps
 
 macos.settings.currentlyusing = currently using
@@ -1330,6 +1336,10 @@ macos.settings.gain = gain
 macos.settings.general = general
 
 macos.settings.grantaccesstoseeopenapps = grant access to see open apps
+
+macos.settings.history = history
+
+macos.settings.historyisntreadyinthisjournalyet = history isn't ready in this journal yet.
 
 macos.settings.hidewindowswhosetitlecontainsthesekeywords = hide windows whose title contains these keywords.
 
@@ -1358,6 +1368,8 @@ macos.settings.leaveout = leave out
 macos.settings.localaddressnameportorhttps = local address, name:port, or https://...
 
 macos.settings.lookingforyourjournalonthismac = looking for your journal on this mac
+
+macos.settings.macosisblockingalertshistorystayshere = macos is blocking alerts. history stays here.
 
 macos.settings.macosisblockingtheseyoucanturn = macOS is blocking these. you can turn them back on anytime.
 
@@ -1467,13 +1479,19 @@ macos.settings.theirprivatewindowsreachyourjournal = their private windows reach
 
 macos.settings.thisissolstoneformacosthesolstone = this is solstone for macos.{ $ws }the solstone app takes in what you share with it, and all of it goes into your journal.{ $ws }installed at: { $value }{ $ws }files: { $path }{ $ws }logs: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }your journal's address: { $value3 }{ $ws2 }if intake isn't running, check settings → permissions.{ $ws }if it's not syncing, check settings → journal.{ $ws }source: { $url }
 
+macos.settings.thisjournaldoesnthavehistoryyet = this journal doesn't have history yet.
+
 macos.settings.thislinkisforadifferentjournal = this link is for a different journal. switch to it?
 
 macos.settings.thisreadsthewindowtitleandkeeps = this reads the window title and keeps Firefox private windows out of your journal. a new Firefox window is kept out of your journal for a moment while it is checked.
 
 macos.settings.titlepatterns = title patterns
 
+macos.settings.tryagain = try again
+
 macos.settings.turnonbanners = turn on banners
+
+macos.settings.unlockthismactoopenit = unlock this mac to open it.
 
 macos.settings.unsyncedsegmentsareneverdeleted = unsynced segments are never deleted.
 

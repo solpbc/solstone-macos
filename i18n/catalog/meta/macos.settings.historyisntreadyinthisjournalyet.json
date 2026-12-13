@@ -1,0 +1,16 @@
+{
+  "description": "history isn't ready in this journal yet.",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/NoticeCopy.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 40,
+  "source_revision": "160eff0a352ccc8d112689bddcf1a393d5726574ecc388715804b7fcecd7e725",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -6944,6 +6944,16 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_settings_alertsareoffhistorystayshere() -> String {
+        render("m6d61636f732e73657474696e67732e616c657274736172656f6666686973746f7279737461797368657265", [])
+    }
+
+    @usableFromInline
+    static func macos_settings_alertsfornewnotes() -> String {
+        render("m6d61636f732e73657474696e67732e616c65727473666f726e65776e6f746573", [])
+    }
+
+    @usableFromInline
     static func macos_settings_alreadyallowedreopensolstone() -> String {
         render("m6d61636f732e73657474696e67732e616c7265616479616c6c6f77656472656f70656e736f6c73746f6e65", [])
     }
@@ -6999,6 +7009,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_settings_connectajournaltoopenhistory() -> String {
+        render("m6d61636f732e73657474696e67732e636f6e6e656374616a6f75726e616c746f6f70656e686973746f7279", [])
+    }
+
+    @usableFromInline
     static func macos_settings_currentlyopenapps() -> String {
         render("m6d61636f732e73657474696e67732e63757272656e746c796f70656e61707073", [])
     }
@@ -7051,6 +7066,16 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_settings_grantaccesstoseeopenapps() -> String {
         render("m6d61636f732e73657474696e67732e6772616e74616363657373746f7365656f70656e61707073", [])
+    }
+
+    @usableFromInline
+    static func macos_settings_history() -> String {
+        render("m6d61636f732e73657474696e67732e686973746f7279", [])
+    }
+
+    @usableFromInline
+    static func macos_settings_historyisntreadyinthisjournalyet() -> String {
+        render("m6d61636f732e73657474696e67732e686973746f727969736e747265616479696e746869736a6f75726e616c796574", [])
     }
 
     @usableFromInline
@@ -7121,6 +7146,11 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_settings_lookingforyourjournalonthismac() -> String {
         render("m6d61636f732e73657474696e67732e6c6f6f6b696e67666f72796f75726a6f75726e616c6f6e746869736d6163", [])
+    }
+
+    @usableFromInline
+    static func macos_settings_macosisblockingalertshistorystayshere() -> String {
+        render("m6d61636f732e73657474696e67732e6d61636f736973626c6f636b696e67616c65727473686973746f7279737461797368657265", [])
     }
 
     @usableFromInline
@@ -7394,6 +7424,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_settings_thisjournaldoesnthavehistoryyet() -> String {
+        render("m6d61636f732e73657474696e67732e746869736a6f75726e616c646f65736e7468617665686973746f7279796574", [])
+    }
+
+    @usableFromInline
     static func macos_settings_thislinkisforadifferentjournal() -> String {
         render("m6d61636f732e73657474696e67732e746869736c696e6b6973666f7261646966666572656e746a6f75726e616c", [])
     }
@@ -7409,8 +7444,18 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_settings_tryagain() -> String {
+        render("m6d61636f732e73657474696e67732e747279616761696e", [])
+    }
+
+    @usableFromInline
     static func macos_settings_turnonbanners() -> String {
         render("m6d61636f732e73657474696e67732e7475726e6f6e62616e6e657273", [])
+    }
+
+    @usableFromInline
+    static func macos_settings_unlockthismactoopenit() -> String {
+        render("m6d61636f732e73657474696e67732e756e6c6f636b746869736d6163746f6f70656e6974", [])
     }
 
     @usableFromInline

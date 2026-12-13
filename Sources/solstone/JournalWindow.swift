@@ -871,6 +871,14 @@ struct JournalWebView: NSViewRepresentable {
                 logJournalWindowLoad(command.url)
                 self.importHost?.ensureExportEmitterAttached()
                 self.importHost?.install(on: webView.configuration.userContentController, for: command.baseURL)
+                if let source = NoticeHostScript.assignment(AppState.shared?.noticeLoop?.engine.host ?? .empty) {
+                    webView.configuration.userContentController.addUserScript(WKUserScript(
+                        source: source,
+                        injectionTime: .atDocumentStart,
+                        forMainFrameOnly: true,
+                        in: .page
+                    ))
+                }
                 let navigation = webView.load(URLRequest(url: command.url))
                 self.seam.registerAppInitiatedLoad(navigation: navigation, generation: command.generation, command: command)
             }
@@ -952,6 +960,7 @@ struct JournalWebView: NSViewRepresentable {
             }
             importHost?.mainFrameCommitted()
             seam.didCommit(navigation: navigation, committedDocumentURL: webView.url)
+            AppState.shared?.publishNoticeHost()
         }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {

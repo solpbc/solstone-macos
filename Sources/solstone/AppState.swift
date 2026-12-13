@@ -3696,6 +3696,10 @@ public final class AppState {
         noticeLoop?.openItem(id)
     }
 
+    func openNotice(_ click: NoticeIdentifier.Click) {
+        noticeLoop?.openClicked(click)
+    }
+
     func openNoticeHistory() {
         noticeLoop?.openList()
     }
@@ -3732,6 +3736,7 @@ public final class AppState {
         loop.engine.windowVisible = visible
         loop.engine.covered = covered
         loop.engine.syncVisibility()
+        publishNoticeHost()
         if open && visible && !covered && !loop.engine.screenLocked {
             loop.deliverPending()
         }
@@ -3745,6 +3750,7 @@ public final class AppState {
         noticeView.visible = false
         noticeLoop?.engine.windowVisible = false
         noticeLoop?.engine.syncVisibility()
+        publishNoticeHost()
     }
 
     func publishNoticeHost() {
@@ -3752,14 +3758,34 @@ public final class AppState {
         guard let script = NoticeHostScript.assignment(loop.engine.host) else { return }
         noticeHostGeneration &+= 1
         let generation = noticeHostGeneration
-        webView.evaluateJavaScript(script, in: nil, in: .page) { _ in }
+        let identity = ObjectIdentifier(webView)
+        webView.evaluateJavaScript(script, in: nil, in: .page) { _ in
+            Task { @MainActor in
+                guard let state = AppState.shared, state.noticeHostGeneration == generation else { return }
+                guard let webView = state.noticeWebView, ObjectIdentifier(webView) == identity else { return }
+                state.readNoticeSelection(webView: webView, generation: generation, remaining: NoticeSelectionReadback.limit)
+            }
+        }
+    }
+
+    /// The page echoes a tap after the host assignment. Read that echo a
+    /// bounded number of times, and retire the click only on a visible match.
+    private func readNoticeSelection(webView: WKWebView, generation: UInt64, remaining: Int) {
+        guard remaining > 0, noticeWebView === webView, noticeHostGeneration == generation else { return }
+        let identity = ObjectIdentifier(webView)
         webView.evaluateJavaScript("window.__solstoneNoticeSelection", in: nil, in: .page) { result in
             let object = (try? result.get()) as? [String: Any]
             let intent = object?["intent"] as? String
             let id = object?["id"] as? String
             Task { @MainActor in
-                guard let state = AppState.shared, state.noticeHostGeneration == generation else { return }
-                _ = state.noticeLoop?.engine.consumeSelection(intent: intent, id: id)
+                guard let state = AppState.shared,
+                      state.noticeHostGeneration == generation,
+                      let webView = state.noticeWebView,
+                      ObjectIdentifier(webView) == identity else { return }
+                let matched = state.noticeLoop?.engine.consumeSelection(intent: intent, id: id) ?? false
+                let intentPending = state.noticeLoop?.engine.host.intent != nil
+                guard NoticeSelectionReadback.shouldRetry(matched: matched, intentPending: intentPending, remaining: remaining) else { return }
+                state.readNoticeSelection(webView: webView, generation: generation, remaining: remaining - 1)
             }
         }
     }
@@ -3775,7 +3801,11 @@ public final class AppState {
         }
         loop.view = { [weak self] in
             guard let self else { return NoticeViewState() }
-            if self.noticeWebView != nil { return self.noticeView }
+            if self.noticeWebView != nil {
+                var state = self.noticeView
+                state.path = self.noticeWebView?.url?.path
+                return state
+            }
             let open = self.openSceneIds.contains(.journal)
             let covered = self.dashboardLock.covered
             return NoticeViewState(open: open, visible: open && !covered, covered: covered)

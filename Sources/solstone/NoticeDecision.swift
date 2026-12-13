@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+import CryptoKit
 import Foundation
 import ImportArchiveBridge
 
@@ -131,41 +132,77 @@ enum NoticeID {
 enum NoticeIdentifier {
     static let prefix = "app.solstone.observer.notice."
 
-    static func make(pairing: String, id: String) -> String {
-        prefix + token(pairing) + "." + id
+    struct Click: Equatable {
+        var scope: String
+        var generation: String
+        var id: String
     }
 
-    static func token(_ pairing: String) -> String {
-        let bytes = pairing.utf8.filter { byte in
-            (byte >= 0x30 && byte <= 0x39)
-                || (byte >= 0x61 && byte <= 0x7a)
-                || (byte >= 0x41 && byte <= 0x5a)
-        }
-        let text = String(bytes: bytes, encoding: .utf8) ?? ""
-        return text.isEmpty ? "pairing" : text
+    /// SHA-256 of the pairing. The notification id does not carry the pairing itself.
+    static func scope(for pairing: String) -> String {
+        SHA256.hash(data: Data(pairing.utf8)).map { String(format: "%02x", $0) }.joined()
     }
 
-    static func noticeID(_ identifier: String) -> String? {
-        guard identifier.hasPrefix(prefix), let dot = identifier.lastIndex(of: ".") else { return nil }
-        let id = String(identifier[identifier.index(after: dot)...])
-        return NoticeID.isItem(id) ? id : nil
+    static func make(pairing: String, generation: String, id: String) -> String {
+        prefix + scope(for: pairing) + "." + hex(generation) + "." + id
+    }
+
+    static func parse(_ identifier: String) -> Click? {
+        guard identifier.hasPrefix(prefix) else { return nil }
+        let rest = identifier.dropFirst(prefix.count)
+        let parts = rest.split(separator: ".", omittingEmptySubsequences: false).map(String.init)
+        guard parts.count == 3, parts[0].count == 64, isHex(parts[0]), NoticeID.isItem(parts[2]) else { return nil }
+        guard let generation = unhex(parts[1]), !generation.isEmpty else { return nil }
+        return Click(scope: parts[0], generation: generation, id: parts[2])
+    }
+
+    static func matches(_ click: Click, pairing: String, generation: String?) -> Bool {
+        guard let generation, !pairing.isEmpty else { return false }
+        return click.scope == scope(for: pairing) && click.generation == generation && NoticeID.isItem(click.id)
+    }
+
+    static func isOwn(_ identifier: String) -> Bool {
+        identifier.hasPrefix(prefix)
     }
 
     static func isNotice(_ identifier: String) -> Bool {
-        noticeID(identifier) != nil
+        parse(identifier) != nil
+    }
+
+    private static func isHex(_ text: String) -> Bool {
+        text.utf8.allSatisfy { byte in
+            (byte >= 0x30 && byte <= 0x39) || (byte >= 0x61 && byte <= 0x66)
+        }
+    }
+
+    private static func hex(_ text: String) -> String {
+        text.utf8.map { String(format: "%02x", $0) }.joined()
+    }
+
+    private static func unhex(_ text: String) -> String? {
+        guard !text.isEmpty, text.count.isMultiple(of: 2), isHex(text) else { return nil }
+        var bytes: [UInt8] = []
+        var index = text.startIndex
+        while index < text.endIndex {
+            let next = text.index(index, offsetBy: 2)
+            guard let byte = UInt8(text[index..<next], radix: 16) else { return nil }
+            bytes.append(byte)
+            index = next
+        }
+        return String(bytes: bytes, encoding: .utf8)
     }
 }
 
 enum UserNotificationClickRoute: Equatable {
     case updates
-    case notice(String)
+    case notice(NoticeIdentifier.Click)
     case ignored
 }
 
 enum UserNotificationClick {
     static func route(_ identifier: String) -> UserNotificationClickRoute {
         if UpdateNotificationIdentifier.isUpdateNotification(identifier) { return .updates }
-        if let id = NoticeIdentifier.noticeID(identifier) { return .notice(id) }
+        if let click = NoticeIdentifier.parse(identifier) { return .notice(click) }
         return .ignored
     }
 }

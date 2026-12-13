@@ -11,6 +11,7 @@ struct NoticePresenter {
     var add: (String, String) async -> Bool
     var removePending: ([String]) -> Void
     var removeDelivered: ([String]) -> Void
+    var ownIdentifiers: () async -> [String]
 
     static func live() -> NoticePresenter {
         NoticePresenter(
@@ -31,22 +32,35 @@ struct NoticePresenter {
             },
             removeDelivered: { identifiers in
                 UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: identifiers)
+            },
+            ownIdentifiers: {
+                let center = UNUserNotificationCenter.current()
+                let delivered = await center.deliveredNotifications()
+                let pending = await center.pendingNotificationRequests()
+                return (delivered.map(\.request.identifier) + pending.map(\.identifier)).filter(NoticeIdentifier.isOwn)
             }
         )
     }
 
-    func post(pairing: String, id: String, title: String) async -> Bool {
-        let identifier = NoticeIdentifier.make(pairing: pairing, id: id)
+    func post(pairing: String, generation: String, id: String, title: String) async -> Bool {
+        guard !generation.isEmpty else { return false }
+        let identifier = NoticeIdentifier.make(pairing: pairing, generation: generation, id: id)
         guard NoticeIdentifier.isNotice(identifier) else { return false }
         return await add(identifier, title.isEmpty ? NoticeCopy.history : title)
     }
 
-    func remove(pairing: String, ids: [String]) {
+    func remove(pairing: String, generation: String, ids: [String]) {
+        guard !generation.isEmpty else { return }
         let identifiers = ids
-            .map { NoticeIdentifier.make(pairing: pairing, id: $0) }
+            .map { NoticeIdentifier.make(pairing: pairing, generation: generation, id: $0) }
             .filter(NoticeIdentifier.isNotice)
-        guard !identifiers.isEmpty else { return }
-        removePending(identifiers)
-        removeDelivered(identifiers)
+        removeRaw(identifiers)
+    }
+
+    func removeRaw(_ identifiers: [String]) {
+        let own = Array(Set(identifiers.filter(NoticeIdentifier.isOwn)))
+        guard !own.isEmpty else { return }
+        removePending(own)
+        removeDelivered(own)
     }
 }

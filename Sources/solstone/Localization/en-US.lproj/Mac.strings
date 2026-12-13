@@ -2536,6 +2536,10 @@
 	<string>advanced</string>
 	<key>m6d61636f732e73657474696e67732e6167656e74696e737472756374696f6e73</key>
 	<string>agent instructions</string>
+	<key>m6d61636f732e73657474696e67732e616c657274736172656f6666686973746f7279737461797368657265</key>
+	<string>alerts are off. history stays here.</string>
+	<key>m6d61636f732e73657474696e67732e616c65727473666f726e65776e6f746573</key>
+	<string>alerts for new notes</string>
 	<key>m6d61636f732e73657474696e67732e616c7265616479616c6c6f77656472656f70656e736f6c73746f6e65</key>
 	<string>already allowed? reopen solstone</string>
 	<key>m6d61636f732e73657474696e67732e616c7265616479706169726564</key>
@@ -2558,6 +2562,8 @@
 	<string>choose an open app…</string>
 	<key>m6d61636f732e73657474696e67732e636f6e6e656374</key>
 	<string>connect</string>
+	<key>m6d61636f732e73657474696e67732e636f6e6e656374616a6f75726e616c746f6f70656e686973746f7279</key>
+	<string>connect a journal to open history.</string>
 	<key>m6d61636f732e73657474696e67732e63757272656e746c796f70656e61707073</key>
 	<string>currently open apps</string>
 	<key>m6d61636f732e73657474696e67732e63757272656e746c797573696e67</key>
@@ -2582,6 +2588,10 @@
 	<string>grant access to see open apps</string>
 	<key>m6d61636f732e73657474696e67732e6869646577696e646f777377686f73657469746c65636f6e7461696e7374686573656b6579776f726473</key>
 	<string>hide windows whose title contains these keywords.</string>
+	<key>m6d61636f732e73657474696e67732e686973746f7279</key>
+	<string>history</string>
+	<key>m6d61636f732e73657474696e67732e686973746f727969736e747265616479696e746869736a6f75726e616c796574</key>
+	<string>history isn't ready in this journal yet.</string>
 	<key>m6d61636f732e73657474696e67732e68747470736c696e6b736f6c73746f6e65617070</key>
 	<string>https://link.solstone.app</string>
 	<key>m6d61636f732e73657474696e67732e69636f6e737461746573</key>
@@ -2608,6 +2618,8 @@
 	<string>local address, name:port, or https://...</string>
 	<key>m6d61636f732e73657474696e67732e6c6f6f6b696e67666f72796f75726a6f75726e616c6f6e746869736d6163</key>
 	<string>looking for your journal on this mac</string>
+	<key>m6d61636f732e73657474696e67732e6d61636f736973626c6f636b696e67616c65727473686973746f7279737461797368657265</key>
+	<string>macos is blocking alerts. history stays here.</string>
 	<key>m6d61636f732e73657474696e67732e6d61636f736973626c6f636b696e677468657365796f7563616e7475726e</key>
 	<string>macOS is blocking these. you can turn them back on anytime.</string>
 	<key>m6d61636f732e73657474696e67732e6d62</key>
@@ -2725,14 +2737,20 @@ your journal's address: %3$@
 if intake isn't running, check settings → permissions.
 if it's not syncing, check settings → journal.
 source: https://github.com/solpbc/solstone-macos</string>
+	<key>m6d61636f732e73657474696e67732e746869736a6f75726e616c646f65736e7468617665686973746f7279796574</key>
+	<string>this journal doesn't have history yet.</string>
 	<key>m6d61636f732e73657474696e67732e746869736c696e6b6973666f7261646966666572656e746a6f75726e616c</key>
 	<string>this link is for a different journal. switch to it?</string>
 	<key>m6d61636f732e73657474696e67732e74686973726561647374686577696e646f777469746c65616e646b65657073</key>
 	<string>this reads the window title and keeps Firefox private windows out of your journal. a new Firefox window is kept out of your journal for a moment while it is checked.</string>
 	<key>m6d61636f732e73657474696e67732e7469746c657061747465726e73</key>
 	<string>title patterns</string>
+	<key>m6d61636f732e73657474696e67732e747279616761696e</key>
+	<string>try again</string>
 	<key>m6d61636f732e73657474696e67732e7475726e6f6e62616e6e657273</key>
 	<string>turn on banners</string>
+	<key>m6d61636f732e73657474696e67732e756e6c6f636b746869736d6163746f6f70656e6974</key>
+	<string>unlock this mac to open it.</string>
 	<key>m6d61636f732e73657474696e67732e756e73796e6365647365676d656e74736172656e6576657264656c65746564</key>
 	<string>unsynced segments are never deleted.</string>
 	<key>m6d61636f732e73657474696e67732e757365316d696e7574657365676d656e7473696e73746561646f6635</key>

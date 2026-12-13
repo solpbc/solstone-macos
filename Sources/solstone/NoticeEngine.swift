@@ -44,6 +44,7 @@ struct NoticeViewState: Equatable {
     var open = false
     var visible = false
     var covered = false
+    var path: String?
 }
 
 struct NoticeRow: Equatable {
@@ -91,13 +92,12 @@ struct NoticeIntent: Equatable {
     var remember: Bool
     var markRead: Bool
     var title: String
-    var nonce: String?
     var apply: Bool
 
     static func skipped(id: String) -> NoticeIntent {
         NoticeIntent(
             id: id, revision: nil, effect: .ignore, accept: false, remember: false,
-            markRead: false, title: "", nonce: nil, apply: false
+            markRead: false, title: "", apply: false
         )
     }
 }
@@ -105,6 +105,11 @@ struct NoticeIntent: Equatable {
 struct NoticeCommit: Equatable {
     var post: [String] = []
     var remove: [String] = []
+}
+
+struct NoticeSnapshotApplied: Equatable {
+    var commit = NoticeCommit()
+    var drop: [String] = []
 }
 
 struct NoticeDoor: Equatable {
@@ -181,6 +186,7 @@ struct NoticeEngine: Equatable {
     var windowVisible = false
     var covered = false
     var screenLocked = false
+    var presentedID: String?
     var backoff = false
     var needsSnapshot = true
     var pendingOpen: NoticePendingOpen?
@@ -188,6 +194,22 @@ struct NoticeEngine: Equatable {
     var lastEffect: NoticeEffect = .ignore
 
     var foreground: Bool { windowOpen && windowVisible && !covered && !screenLocked }
+
+    /// The notice id in `/app/notifications/{id}`. A list or any other page presents nothing.
+    static func noticeID(on path: String?) -> String? {
+        guard var path else { return nil }
+        if let query = path.firstIndex(of: "?") { path = String(path[..<query]) }
+        let prefix = "/app/notifications/"
+        guard path.hasPrefix(prefix) else { return nil }
+        var id = String(path.dropFirst(prefix.count))
+        if id.hasSuffix("/") { id.removeLast() }
+        guard !id.isEmpty, !id.contains("/"), NoticeID.isItem(id) else { return nil }
+        return id
+    }
+
+    func presents(_ id: String) -> Bool {
+        foreground && presentedID == id
+    }
 
     var wantsChanges: Bool {
         support == .ready && !needsSnapshot && !backoff && generation != nil && cursor != nil
@@ -210,8 +232,9 @@ struct NoticeEngine: Equatable {
         self.ticket == ticket && self.epoch == epoch
     }
 
-    mutating func replacePairing(_ pairing: String) -> (old: String, ids: [String]) {
+    mutating func replacePairing(_ pairing: String) -> (old: String, generation: String?, ids: [String]) {
         let old = self.pairing
+        let previousGeneration = generation
         let ids = outstandingIDs()
         self.pairing = pairing
         epoch &+= 1
@@ -226,7 +249,7 @@ struct NoticeEngine: Equatable {
         host = .empty
         backoff = false
         lastEffect = .reset
-        return (old, ids)
+        return (old, previousGeneration, ids)
     }
 
     mutating func setPreference(_ on: Bool) -> [NoticeIntent] {
@@ -251,12 +274,42 @@ struct NoticeEngine: Equatable {
         }
     }
 
-    mutating func applySnapshot(rows: [NoticeRow], generation: String, revision: UInt64, ticket: UInt64, epoch: UInt64) -> NoticeCommit {
-        guard accepts(ticket: ticket, epoch: epoch) else { return NoticeCommit() }
+    mutating func applySnapshot(
+        rows: [NoticeRow],
+        generation: String,
+        revision: UInt64,
+        ticket: UInt64,
+        epoch: UInt64,
+        delivered: [String] = []
+    ) -> NoticeSnapshotApplied {
+        guard accepts(ticket: ticket, epoch: epoch) else { return NoticeSnapshotApplied() }
+        if let current = self.generation, current != generation {
+            pendingOpen = nil
+            host.intent = nil
+            host.id = nil
+        }
         self.generation = generation
         history = rows.map(\.id)
+        let seen = Set(history)
+        var drop: [String] = []
+        let scope = NoticeIdentifier.scope(for: pairing)
+        for identifier in delivered where NoticeIdentifier.isOwn(identifier) {
+            guard let click = NoticeIdentifier.parse(identifier),
+                  click.scope == scope,
+                  click.generation == generation,
+                  seen.contains(click.id) else {
+                drop.append(identifier)
+                continue
+            }
+            if memory[click.id]?.outstanding == false {
+                drop.append(identifier)
+                continue
+            }
+            if memory[click.id] == nil {
+                memory[click.id] = NoticeMemory(outstanding: true)
+            }
+        }
         var commit = NoticeCommit()
-        let seen = Set(rows.map(\.id))
         for row in rows {
             if !row.title.isEmpty { titles[row.id] = row.title }
             commit = merge(commit, self.commit(planSnapshot(row), posted: false))
@@ -268,7 +321,8 @@ struct NoticeEngine: Equatable {
         support = .ready
         needsSnapshot = false
         backoff = false
-        return commit
+        dropStalePending()
+        return NoticeSnapshotApplied(commit: commit, drop: drop)
     }
 
     mutating func applyAPIOnly(rows: [NoticeRow], ticket: UInt64, epoch: UInt64) {
@@ -283,8 +337,10 @@ struct NoticeEngine: Equatable {
         guard accepts(ticket: ticket, epoch: epoch) else { return NoticeCommit() }
         let remove = outstandingIDs()
         memory = [:]
+        generation = nil
         cursor = nil
         needsSnapshot = true
+        pendingOpen = nil
         host = .empty
         lastEffect = .reset
         return NoticeCommit(remove: remove)
@@ -374,18 +430,19 @@ struct NoticeEngine: Equatable {
         if arm && posted { mem.outstanding = true }
         memory[intent.id] = mem
         if !intent.title.isEmpty { titles[intent.id] = intent.title }
-        if intent.effect == .inline, let nonce = intent.nonce {
-            host = NoticeHostState(visible: true, intent: nonce, id: intent.id)
-        }
         var commit = NoticeCommit()
         if intent.effect == .clear { commit.remove = [intent.id] }
         if arm && posted { commit.post = [intent.id] }
         return commit
     }
 
-    mutating func noteClick(_ id: String) {
-        guard NoticeID.isItem(id) else { return }
-        pendingOpen = NoticePendingOpen(pairing: pairing, generation: generation, id: id)
+    @discardableResult
+    mutating func noteClick(_ click: NoticeIdentifier.Click) -> Bool {
+        guard !pairing.isEmpty, NoticeIdentifier.scope(for: pairing) == click.scope, !click.generation.isEmpty, NoticeID.isItem(click.id) else { return false }
+        if let generation, generation != click.generation { return false }
+        pendingOpen = NoticePendingOpen(pairing: pairing, generation: click.generation, id: click.id)
+        if support == .ready, generation == click.generation { armPendingIntent() }
+        return true
     }
 
     func destination(for id: String) -> JournalWindowDestination? {
@@ -393,15 +450,40 @@ struct NoticeEngine: Equatable {
         return JournalWindowDestination(path: "/app/notifications/\(id)")
     }
 
-    mutating func takePendingDestination() -> JournalWindowDestination? {
-        guard let pending = pendingOpen else { return nil }
-        guard pending.pairing == pairing, pending.generation == generation else {
-            pendingOpen = nil
-            return nil
+    /// A click waits out a cold start. It drops once pairing or generation disagrees.
+    mutating func dropStalePending() {
+        guard let pending = pendingOpen else { return }
+        guard let pendingGeneration = pending.generation, !pendingGeneration.isEmpty, pending.pairing == pairing, NoticeID.isItem(pending.id) else {
+            clearPendingIntent()
+            return
         }
-        guard let destination = destination(for: pending.id) else { return nil }
-        pendingOpen = nil
+        if let generation, generation != pendingGeneration {
+            clearPendingIntent()
+        }
+    }
+
+    mutating func armPendingIntent() {
+        guard let pending = pendingOpen else { return }
+        if host.intent == nil { host.intent = NoticeID.nonce() }
+        host.id = pending.id
+    }
+
+    mutating func takePendingDestination() -> JournalWindowDestination? {
+        dropStalePending()
+        guard let pending = pendingOpen,
+              let pendingGeneration = pending.generation,
+              let generation,
+              generation == pendingGeneration,
+              let destination = destination(for: pending.id) else { return nil }
+        armPendingIntent()
         return destination
+    }
+
+    private mutating func clearPendingIntent() {
+        guard pendingOpen != nil || host.intent != nil || host.id != nil else { return }
+        pendingOpen = nil
+        host.intent = nil
+        host.id = nil
     }
 
     func listDestination() -> JournalWindowDestination? {
@@ -410,23 +492,16 @@ struct NoticeEngine: Equatable {
     }
 
     mutating func syncVisibility() {
-        if foreground, host.id != nil {
-            host.visible = true
-            return
-        }
-        host.visible = false
-        if pendingOpen == nil {
-            host.intent = nil
-            host.id = nil
-        }
+        host.visible = foreground
     }
 
-    /// The page echoed this tap. A different intent is stale and leaves the current one in place.
+    /// Retire only while the journal is visible and the page echoed this tap.
     @discardableResult
     mutating func consumeSelection(intent: String?, id: String?) -> Bool {
-        guard NoticeHostScript.matches(selectionIntent: intent, selectionID: id, host: host) else { return false }
+        guard host.visible, NoticeHostScript.matches(selectionIntent: intent, selectionID: id, host: host) else { return false }
         host.intent = nil
         host.id = nil
+        pendingOpen = nil
         return true
     }
 
@@ -454,10 +529,9 @@ struct NoticeEngine: Equatable {
             outstanding: outstanding,
             permission: permission.allowsPost,
             preference: preference,
-            foreground: foreground
+            foreground: presents(id)
         )
         let decision = NoticeDecision.decide(fact)
-        let nonce = decision.effect == .inline ? NoticeID.nonce() : nil
         return NoticeIntent(
             id: id,
             revision: revision,
@@ -466,13 +540,20 @@ struct NoticeEngine: Equatable {
             remember: decision.remember,
             markRead: read || mem.sawRead,
             title: "",
-            nonce: nonce,
             apply: true
         )
     }
 
     private func merge(_ left: NoticeCommit, _ right: NoticeCommit) -> NoticeCommit {
         NoticeCommit(post: left.post + right.post, remove: left.remove + right.remove)
+    }
+}
+
+enum NoticeSelectionReadback {
+    static let limit = 4
+
+    static func shouldRetry(matched: Bool, intentPending: Bool, remaining: Int) -> Bool {
+        !matched && intentPending && remaining > 1
     }
 }
 
