@@ -14,6 +14,8 @@ use crate::{Listing, Source, listing};
 use solstone_folder_sync::files::sha256_hex;
 use std::time::Duration;
 
+const SMALL_MIXED_PHOTOS_MAX_BYTES: u64 = 100 << 20;
+
 #[derive(Clone, Serialize, PartialEq, Eq)]
 pub(super) struct Item {
     pub id: String,
@@ -22,6 +24,8 @@ pub(super) struct Item {
     modified: u64,
     pub kind: String,
     mixed: bool,
+    pub includes_photos: bool,
+    pub whole_zip_notes_kind: Option<String>,
     pub oversize: bool,
     size_limit: u64,
     pub dismissed: bool,
@@ -35,6 +39,8 @@ pub(super) struct Item {
     stamp: String,
     #[serde(skip)]
     series: Option<String>,
+    #[serde(skip)]
+    has_takeout_series: bool,
     // Keep the checked local part set even if a sibling cannot appear as an
     // ordinary upload row. Never serialize sibling paths or file identities.
     #[serde(skip)]
@@ -66,17 +72,105 @@ fn split(name: &str) -> Option<(String, u32)> {
     (part > 0).then(|| (prefix.to_owned(), part))
 }
 
-fn classify(f: Listing, formats: &Formats) -> Result<Option<(&'static str, bool)>> {
-    let has = |id: &str| formats.0.contains(id);
+fn split_series(name: &str) -> Option<(String, Option<u32>)> {
+    let lower = name.to_ascii_lowercase();
+    let base = [".crdownload", ".part", ".download", ".tmp"]
+        .into_iter()
+        .find_map(|ext| lower.strip_suffix(ext))
+        .unwrap_or(lower.as_str());
+    let stem = [".tar.gz", ".zip", ".tgz"]
+        .into_iter()
+        .find_map(|ext| base.strip_suffix(ext))?;
+    let (stem, has_copy_suffix) = stem
+        .strip_suffix(')')
+        .and_then(|before_close| before_close.rsplit_once('('))
+        .filter(|(_, digits)| !digits.is_empty() && digits.bytes().all(|b| b.is_ascii_digit()))
+        .map_or((stem, false), |(before_open, _)| {
+            (before_open.trim_end_matches(' '), true)
+        });
+    let (prefix, number) = stem.rsplit_once('-')?;
+    if !(prefix == "takeout" || prefix.starts_with("takeout-"))
+        || number.len() < 3
+        || !number.bytes().all(|b| b.is_ascii_digit())
+    {
+        return None;
+    }
+    let valid_part = (!has_copy_suffix && (prefix == "takeout" || prefix.len() > 8))
+        .then(|| number.parse::<u32>().ok().filter(|&n| n > 0))
+        .flatten();
+    Some((prefix.to_owned(), valid_part))
+}
+
+struct Classification {
+    kind: &'static str,
+    mixed: bool,
+    includes_photos: bool,
+    whole_zip_notes_kind: Option<&'static str>,
+}
+
+fn small_mixed_notes(f: Listing, formats: &Formats) -> Option<&'static str> {
+    if !formats.small_mixed_notes
+        || !f.photos
+        || f.possible_photos
+        || f.health
+        || f.journal
+        || f.chat
+        || f.archive_bytes == 0
+        || f.archive_bytes > SMALL_MIXED_PHOTOS_MAX_BYTES
+    {
+        return None;
+    }
+    let keep = f.keep && formats.has("keep");
+    let blogger = f.blogger && formats.has("blogger");
+    if !keep && !blogger {
+        return None;
+    }
+    let matched = (if keep { f.keep_bytes } else { 0 }).checked_add(if blogger {
+        f.blogger_bytes
+    } else {
+        0
+    })?;
+    if matched > f.archive_bytes || u128::from(matched) * 5 < u128::from(f.archive_bytes) * 4 {
+        return None;
+    }
+    Some(if keep && blogger {
+        "keep_blogger"
+    } else if keep {
+        "keep"
+    } else {
+        "blogger"
+    })
+}
+
+fn classify(
+    f: Listing,
+    formats: &Formats,
+    single_file_candidate: bool,
+) -> Result<Option<Classification>> {
+    let has = |id: &str| formats.has(id);
     let keep = f.keep && has("keep");
     let blogger = f.blogger && has("blogger");
     let bulk = keep || blogger;
     if f.photos {
+        let notes = if single_file_candidate {
+            small_mixed_notes(f, formats)
+        } else {
+            None
+        };
         return if has("takeout_photos") {
-            Ok(Some((
-                "takeout_photos",
-                f.keep || f.blogger || f.gemini || f.other,
-            )))
+            Ok(Some(Classification {
+                kind: "takeout_photos",
+                mixed: f.keep || f.blogger || f.gemini || f.other,
+                includes_photos: true,
+                whole_zip_notes_kind: notes,
+            }))
+        } else if let Some(notes_kind) = notes {
+            Ok(Some(Classification {
+                kind: notes_kind,
+                mixed: true,
+                includes_photos: true,
+                whole_zip_notes_kind: None,
+            }))
         } else {
             Err("unsupported")
         };
@@ -92,9 +186,17 @@ fn classify(f: Listing, formats: &Formats) -> Result<Option<(&'static str, bool)
     {
         return Err("unsupported");
     }
+    let plain = |kind: &'static str, mixed: bool| {
+        Ok(Some(Classification {
+            kind,
+            mixed,
+            includes_photos: false,
+            whole_zip_notes_kind: None,
+        }))
+    };
     if bulk {
         let mixed = f.other || f.gemini || keep != f.keep || blogger != f.blogger;
-        return Ok(Some((
+        return plain(
             if keep && blogger {
                 "keep_blogger"
             } else if keep {
@@ -103,22 +205,22 @@ fn classify(f: Listing, formats: &Formats) -> Result<Option<(&'static str, bool)
                 "blogger"
             },
             mixed,
-        )));
+        );
     }
     if f.gemini && has("gemini") {
-        return Ok(Some(("gemini", f.other || f.keep || f.blogger)));
+        return plain("gemini", f.other || f.keep || f.blogger);
     }
     if f.health && has("health") {
         if f.entries > 10000 || f.directory_bytes > 16 << 20 {
             return Err("limit");
         }
-        return Ok(Some(("health", false)));
+        return plain("health", false);
     }
     if f.journal && has("journal") {
-        return Ok(Some(("journal", false)));
+        return plain("journal", false);
     }
     if f.chat && has("chat") {
-        return Ok(Some(("chat", false)));
+        return plain("chat", false);
     }
     Ok(None)
 }
@@ -267,14 +369,14 @@ impl Check {
         root: &Root,
         name: &str,
         formats: &Formats,
+        series_entries: &BTreeMap<String, usize>,
         budget: &mut Budget<'_>,
         cache: &mut BTreeMap<String, Listing>,
     ) -> Result<Option<Item>> {
         let lower = name.to_ascii_lowercase();
-        let folder = cfg!(target_os = "macos")
-            && name == "AppleJournalEntries"
-            && formats.0.contains("journal");
-        let enex = lower.ends_with(".enex") && formats.0.contains("enex");
+        let folder =
+            cfg!(target_os = "macos") && name == "AppleJournalEntries" && formats.has("journal");
+        let enex = lower.ends_with(".enex") && formats.has("enex");
         if (!folder && !enex && !lower.ends_with(".zip"))
             || lower.starts_with('~')
             || lower.starts_with("unconfirmed ")
@@ -288,6 +390,13 @@ impl Check {
             return Err("limit");
         }
         budget.files -= 1;
+        let series_match = split_series(name);
+        let has_takeout_series = series_match.is_some();
+        let single_file_candidate = match series_match {
+            None => true,
+            Some((series, Some(1))) => series_entries.get(&series) == Some(&1),
+            Some(_) => false,
+        };
         let file = candidate(root, name)?;
         let m = file.metadata().map_err(|_| "unreadable")?;
         let modified = modified(&m)?.as_secs();
@@ -297,14 +406,24 @@ impl Check {
         let before = stamp(&file)?;
         let key = key(&file)?;
 
-        let (kind, mixed) = if enex {
-            ("enex", false)
+        let class = if enex {
+            Classification {
+                kind: "enex",
+                mixed: false,
+                includes_photos: false,
+                whole_zip_notes_kind: None,
+            }
         } else if folder {
             #[cfg(target_os = "macos")]
             {
                 let _ = journal_folder(&file, &|| budget.done())?;
             }
-            ("journal_folder", false)
+            Classification {
+                kind: "journal_folder",
+                mixed: false,
+                includes_photos: false,
+                whole_zip_notes_kind: None,
+            }
         } else {
             let facts = if let Some(f) = self.cache.get(&before) {
                 *f
@@ -345,10 +464,10 @@ impl Check {
                 return Err("busy");
             }
             cache.insert(before.clone(), facts);
-            let Some(pair) = classify(facts, formats)? else {
+            let Some(found) = classify(facts, formats, single_file_candidate)? else {
                 return Ok(None);
             };
-            pair
+            found
         };
         if stamp(&file)? != before {
             return Err("busy");
@@ -362,25 +481,28 @@ impl Check {
         let (series, part) = split(name)
             .map(|(a, b)| (Some(a), Some(b)))
             .unwrap_or_default();
-        let size_limit = if matches!(kind, "journal" | "enex") {
+        let size_limit = if matches!(class.kind, "journal" | "enex") {
             2u64 << 30
         } else {
             4u64 << 30
         };
-        let oversize = !folder && kind != "takeout_photos" && m.len() > size_limit;
+        let oversize = !folder && class.kind != "takeout_photos" && m.len() > size_limit;
         Ok(Some(Item {
             id: token(),
             name: name.to_owned(),
             size: (!folder).then_some(m.len()),
             modified,
-            kind: kind.into(),
-            mixed,
+            kind: class.kind.into(),
+            mixed: class.mixed,
+            includes_photos: class.includes_photos,
+            whole_zip_notes_kind: class.whole_zip_notes_kind.map(str::to_owned),
             oversize,
             size_limit,
             dismissed: false,
             can_choose: !oversize,
             part,
             series,
+            has_takeout_series,
             photo_parts: Arc::default(),
             gap: false,
             group_id: None,
@@ -405,6 +527,12 @@ impl Check {
         self.memory.root = identity;
         let (mut names, mut partial) = root.names(&|| budget.done())?;
         names.sort();
+        let mut series_entries: BTreeMap<String, usize> = BTreeMap::new();
+        for name in &names {
+            if let Some((series, _)) = split_series(name) {
+                *series_entries.entry(series).or_insert(0) += 1;
+            }
+        }
         let mut blocked = BTreeSet::new();
         let mut seen = BTreeSet::new();
         let mut next = BTreeMap::new();
@@ -418,7 +546,14 @@ impl Check {
                 partial = true;
                 break;
             }
-            match self.assess(&root, &name, formats, &mut budget, &mut cache) {
+            match self.assess(
+                &root,
+                &name,
+                formats,
+                &series_entries,
+                &mut budget,
+                &mut cache,
+            ) {
                 Ok(Some(item)) => {
                     if let (Some(series), Some(n)) = (&item.series, item.part) {
                         let group = groups
@@ -486,6 +621,15 @@ impl Check {
                 self.skipped += 1;
                 return false;
             }
+            if partial && item.has_takeout_series {
+                if item.kind == "takeout_photos" {
+                    item.whole_zip_notes_kind = None;
+                } else {
+                    self.reasons.insert("unsupported");
+                    self.skipped += 1;
+                    return false;
+                }
+            }
             if let Some(series) = &item.series {
                 if (partial || blocked.contains(series)) && item.kind != "takeout_photos" {
                     self.reasons.insert("unsupported");
@@ -513,8 +657,13 @@ impl Check {
                     "seen"
                 });
             next.insert(item.key.clone(), status.to_owned());
-            item.dismissed = status == "dismissed";
-            status != "accepted"
+            item.dismissed = matches!(status, "dismissed" | "accepted_notes_dismissed");
+            if matches!(status, "accepted_notes" | "accepted_notes_dismissed") {
+                item.whole_zip_notes_kind = None;
+                item.kind == "takeout_photos"
+            } else {
+                status != "accepted"
+            }
         });
         self.cache = cache;
         self.memory.known = next;
@@ -553,10 +702,22 @@ impl Check {
                     && r.stamp == item.stamp
                     && r.kind == item.kind
                     && r.mixed == item.mixed
+                    && r.includes_photos == item.includes_photos
+                    && r.whole_zip_notes_kind == item.whole_zip_notes_kind
                     && r.gap == item.gap
                     && r.photo_parts == item.photo_parts
             })
             .ok_or("changed")?;
+        let choice_kind =
+            if !matches!(action, "prepare_photos" | "reveal") && fresh.kind == "takeout_photos" {
+                fresh
+                    .whole_zip_notes_kind
+                    .as_deref()
+                    .ok_or("changed")?
+                    .to_owned()
+            } else {
+                fresh.kind.clone()
+            };
         let single = [(fresh.name.clone(), fresh.stamp.clone())];
         let parts = if action == "prepare_photos" && !fresh.photo_parts.is_empty() {
             fresh.photo_parts.as_ref()
@@ -579,7 +740,8 @@ impl Check {
                     file,
                     path: self.memory.location.join(name),
                     length,
-                    kind: fresh.kind.clone(),
+                    kind: choice_kind.clone(),
+                    includes_photos: fresh.includes_photos,
                     binding: self.memory.binding.clone(),
                     key,
                     ticket: ticket.to_owned(),

@@ -550,3 +550,76 @@ pub(crate) fn mixed_photos_zip() -> Vec<u8> {
     )
     .bytes
 }
+
+pub(crate) fn zip_entries(entries: &[(&str, &[u8])]) -> Vec<u8> {
+    let mut bytes = vec![];
+    let mut directory = vec![];
+    for &(name, data) in entries {
+        let off = bytes.len() as u64;
+        let crc = crc32fast::hash(data);
+        let mut h = [0; 30];
+        d(&mut h, 0, 0x04034b50);
+        w(&mut h, 4, 20);
+        d(&mut h, 14, crc);
+        d(&mut h, 18, data.len() as u32);
+        d(&mut h, 22, data.len() as u32);
+        w(&mut h, 26, name.len() as u16);
+        let mut c = [0; 46];
+        d(&mut c, 0, 0x02014b50);
+        put(&mut c, 6, &h[4..28]);
+        d(&mut c, 42, off as u32);
+        directory.extend_from_slice(&c);
+        directory.extend_from_slice(name.as_bytes());
+        bytes.extend_from_slice(&h);
+        bytes.extend_from_slice(name.as_bytes());
+        bytes.extend_from_slice(data);
+    }
+    let start = bytes.len();
+    bytes.extend_from_slice(&directory);
+    let mut end = [0; 22];
+    d(&mut end, 0, 0x06054b50);
+    w(&mut end, 8, entries.len() as u16);
+    w(&mut end, 10, entries.len() as u16);
+    d(&mut end, 12, directory.len() as u32);
+    d(&mut end, 16, start as u32);
+    bytes.extend_from_slice(&end);
+    bytes
+}
+
+pub(crate) fn write_sparse_stored_zip(path: &std::path::Path, entries: &[(&str, u64)]) -> u64 {
+    use std::io::{Seek, SeekFrom};
+    let mut file = std::fs::File::create(path).unwrap();
+    let mut offset = 0u64;
+    let mut directory = vec![];
+    for &(name, len) in entries {
+        let mut h = [0; 30];
+        d(&mut h, 0, 0x04034b50);
+        w(&mut h, 4, 20);
+        d(&mut h, 18, u32::try_from(len).unwrap());
+        d(&mut h, 22, u32::try_from(len).unwrap());
+        w(&mut h, 26, name.len() as u16);
+        let mut c = [0; 46];
+        d(&mut c, 0, 0x02014b50);
+        put(&mut c, 6, &h[4..28]);
+        d(&mut c, 42, u32::try_from(offset).unwrap());
+        directory.extend_from_slice(&c);
+        directory.extend_from_slice(name.as_bytes());
+        file.seek(SeekFrom::Start(offset)).unwrap();
+        file.write_all(&h).unwrap();
+        file.write_all(name.as_bytes()).unwrap();
+        offset += 30 + name.len() as u64 + len;
+    }
+    let start = offset;
+    file.seek(SeekFrom::Start(start)).unwrap();
+    file.write_all(&directory).unwrap();
+    let mut end = [0; 22];
+    d(&mut end, 0, 0x06054b50);
+    w(&mut end, 8, entries.len() as u16);
+    w(&mut end, 10, entries.len() as u16);
+    d(&mut end, 12, directory.len() as u32);
+    d(&mut end, 16, u32::try_from(start).unwrap());
+    file.write_all(&end).unwrap();
+    let total = start + directory.len() as u64 + 22;
+    assert_eq!(file.metadata().unwrap().len(), total);
+    total
+}

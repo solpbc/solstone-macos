@@ -74,17 +74,24 @@ static ACTIVE: Mutex<(String, u64)> = Mutex::new((String::new(), 0));
 static PHOTOS: Mutex<Option<Arc<Controller>>> = Mutex::new(None);
 static CHOICE: Mutex<Option<(String, Arc<Choice>)>> = Mutex::new(None);
 
+fn build_engine(v: &Value) -> Discovery {
+    let engine = Discovery::new(
+        Path::new(v["private"].as_str().unwrap()),
+        PathBuf::from(v["home"].as_str().unwrap()),
+        v["downloads"].as_str().map(PathBuf::from),
+    )
+    .with_photos_slot();
+    if v["small_mixed_notes"].as_bool() == Some(true) {
+        engine.with_small_mixed_notes_slot()
+    } else {
+        engine
+    }
+}
+
 fn handle(v: &Value, exchange: Exchange) -> Option<Value> {
     let op = v["op"].as_str()?;
     if op == "setup" {
-        ENGINE.get_or_init(|| {
-            Discovery::new(
-                Path::new(v["private"].as_str().unwrap()),
-                PathBuf::from(v["home"].as_str().unwrap()),
-                v["downloads"].as_str().map(PathBuf::from),
-            )
-            .with_photos_slot()
-        });
+        ENGINE.get_or_init(|| build_engine(v));
     }
     let engine = ENGINE.get()?;
     let binding = v["binding"].as_str().unwrap_or("");
@@ -388,7 +395,10 @@ mod tests {
         seed.set_bookmark("pair", check, "c2VlZA==").unwrap();
         seed.action("pair", "enable_repeat", check).unwrap();
         drop(seed);
-        call("setup", json!({"private":dir,"home":dir,"downloads":root}));
+        call(
+            "setup",
+            json!({"private":dir,"home":dir,"downloads":root,"small_mixed_notes":true}),
+        );
         let offline = || call("update", json!({"generation":1,"mark":"a b"}));
         let view = offline();
         let id = view["state"]["repeat_check"]["id"].as_str().unwrap();
@@ -429,6 +439,207 @@ mod tests {
                 assert!(finished["state"]["issue"].is_null());
             }
             update(3);
+        }
+
+        // Serialized small mixed Takeout with Photos bridge verification (64-hex binding + real private dir).
+        let hex64 = "0123456789abcdef".repeat(4);
+        let call_hex = |op: &str, mut value: Value| {
+            value["binding"] = json!(hex64);
+            value["op"] = json!(op);
+            value["stage"] = json!(dir);
+            value["private"] = json!(dir);
+            let bytes = CString::new(value.to_string()).unwrap();
+            // SAFETY: the request remains live until return, and this test releases the result exactly once.
+            unsafe {
+                let response = sol_discovery(bytes.as_ptr(), no_exchange);
+                if response.is_null() {
+                    return Value::Null;
+                }
+                let result = serde_json::from_slice(CStr::from_ptr(response).to_bytes());
+                sol_discovery_release(response);
+                result.unwrap()
+            }
+        };
+        let qualifying_zip = stored_zip(&[
+            ("Takeout/Keep/note.json", &[b'k'; 9000]),
+            ("Takeout/Google Photos/Album/a.jpg", &[b'p'; 500]),
+        ]);
+        let under_80_zip = stored_zip(&[
+            ("Takeout/Keep/note.json", &[b'k'; 100]),
+            ("Takeout/Google Photos/Album/a.jpg", &[b'p'; 5000]),
+        ]);
+        let write_settled = |name: &str, bytes: &[u8]| {
+            let p = root.join(name);
+            fs::write(&p, bytes).unwrap();
+            fs::File::options()
+                .write(true)
+                .open(&p)
+                .unwrap()
+                .set_modified(SystemTime::now() - Duration::from_secs(30))
+                .unwrap();
+        };
+        write_settled("takeout-20261212T000000Z-001.zip", &qualifying_zip);
+        write_settled("mostly-photos.zip", &under_80_zip);
+        write_settled("takeout-20261212T111111Z-001.zip", &qualifying_zip);
+        write_settled(
+            "takeout-20261212T111111Z-002.zip",
+            &stored_zip(&[("Takeout/Keep/p2.json", b"{}")]),
+        );
+        let updated = call_hex(
+            "update",
+            json!({
+                "generation": 4,
+                "mark": "a b",
+                "catalog": {
+                    "version": 1,
+                    "import_discovery": {"version": 1, "formats": ["keep", "blogger"]},
+                    "takeout_photos": {"version": 2, "mode": "in_place", "review": "dashboard"},
+                },
+            }),
+        );
+        assert_eq!(updated["dashboard"], true, "{updated}");
+        let checked = call_hex("action", json!({"action": "check_downloads"}));
+        let rows = checked["state"]["one_time"]["rows"]
+            .as_array()
+            .unwrap()
+            .clone();
+        let find = |name: &str| rows.iter().find(|r| r["name"] == name).unwrap().clone();
+
+        let single = find("takeout-20261212T000000Z-001.zip");
+        assert_eq!(single["kind"], "takeout_photos");
+        assert_eq!(single["includes_photos"], true);
+        assert_eq!(single["whole_zip_notes_kind"], "keep");
+
+        let under = find("mostly-photos.zip");
+        assert!(under["whole_zip_notes_kind"].is_null());
+        assert!(
+            call_hex("action", json!({"action": "choose", "id": under["id"]}))["state"]
+                ["confirmation"]
+                .is_null()
+        );
+        let multi = find("takeout-20261212T111111Z-001.zip");
+        assert!(multi["whole_zip_notes_kind"].is_null());
+        assert!(
+            call_hex("action", json!({"action": "choose", "id": multi["id"]}))["state"]
+                ["confirmation"]
+                .is_null()
+        );
+
+        let chosen = call_hex("action", json!({"action": "choose", "id": single["id"]}));
+        let confirm = chosen["state"]["confirmation"].clone();
+        assert_eq!(confirm["scope"], "whole_file_with_photos", "{chosen}");
+        let cid = confirm["id"].as_str().unwrap();
+        let confirmed = call_hex("action", json!({"action": "confirm", "id": cid}));
+        assert_eq!(confirmed["kind"], "keep", "{confirmed}");
+        assert!(confirmed["source"].is_string(), "{confirmed}");
+        let desc = call_hex("descriptor", json!({"id": cid}));
+        let fd = desc["fd"].as_i64().unwrap() as i32;
+        assert!(fd >= 0);
+        // SAFETY: sol_discovery transferred ownership of a fresh duplicated descriptor.
+        drop(unsafe { <fs::File as std::os::fd::FromRawFd>::from_raw_fd(fd) });
+        let notes_staging = dir.join("notes.tmp");
+        let notes_record = dir.join("notes-custody.json");
+        fs::write(&notes_staging, b"record").unwrap();
+        let committed = call_hex(
+            "commit",
+            json!({"id": cid, "from": notes_staging, "to": notes_record}),
+        );
+        assert_eq!(committed["valid"], true, "{committed}");
+        let finished = call_hex("finish", json!({"id": cid, "accepted": true}));
+        let after = finished["state"]["one_time"]["rows"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|r| r["name"] == "takeout-20261212T000000Z-001.zip")
+            .unwrap()
+            .clone();
+        assert_eq!(after["kind"], "takeout_photos");
+        assert!(after["whole_zip_notes_kind"].is_null());
+
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    fn stored_zip(entries: &[(&str, &[u8])]) -> Vec<u8> {
+        let mut bytes = Vec::new();
+        let mut cd = Vec::new();
+        for (name, data) in entries {
+            let off = bytes.len() as u32;
+            let n = name.len() as u16;
+            let len = data.len() as u32;
+            let mut lh = [0u8; 30];
+            lh[0..4].copy_from_slice(&0x04034b50u32.to_le_bytes());
+            lh[4..6].copy_from_slice(&20u16.to_le_bytes());
+            lh[18..22].copy_from_slice(&len.to_le_bytes());
+            lh[22..26].copy_from_slice(&len.to_le_bytes());
+            lh[26..28].copy_from_slice(&n.to_le_bytes());
+            let mut ch = [0u8; 46];
+            ch[0..4].copy_from_slice(&0x02014b50u32.to_le_bytes());
+            ch[6..30].copy_from_slice(&lh[4..28]);
+            ch[42..46].copy_from_slice(&off.to_le_bytes());
+            cd.extend_from_slice(&ch);
+            cd.extend_from_slice(name.as_bytes());
+            bytes.extend_from_slice(&lh);
+            bytes.extend_from_slice(name.as_bytes());
+            bytes.extend_from_slice(data);
+        }
+        let cd_start = bytes.len() as u32;
+        let cd_len = cd.len() as u32;
+        bytes.extend_from_slice(&cd);
+        let mut eocd = [0u8; 22];
+        eocd[0..4].copy_from_slice(&0x06054b50u32.to_le_bytes());
+        eocd[8..10].copy_from_slice(&(entries.len() as u16).to_le_bytes());
+        eocd[10..12].copy_from_slice(&(entries.len() as u16).to_le_bytes());
+        eocd[12..16].copy_from_slice(&cd_len.to_le_bytes());
+        eocd[16..20].copy_from_slice(&cd_start.to_le_bytes());
+        bytes.extend_from_slice(&eocd);
+        bytes
+    }
+
+    #[test]
+    fn build_engine_defaults_small_mixed_notes_off_unless_explicitly_boolean_true() {
+        let dir = PathBuf::from(format!(
+            "/private/tmp/solstone-import-default-off-{}",
+            std::process::id()
+        ));
+        let root = dir.join("local");
+        fs::create_dir_all(&root).unwrap();
+        let zip_path = root.join("takeout-20261212T000000Z-001.zip");
+        fs::write(
+            &zip_path,
+            stored_zip(&[
+                ("Takeout/Keep/note.json", &[b'k'; 9000]),
+                ("Takeout/Google Photos/Album/a.jpg", &[b'p'; 500]),
+            ]),
+        )
+        .unwrap();
+        fs::File::options()
+            .write(true)
+            .open(&zip_path)
+            .unwrap()
+            .set_modified(SystemTime::now() - Duration::from_secs(30))
+            .unwrap();
+        let cat = json!({
+            "version": 1,
+            "import_discovery": {"version": 1, "formats": ["keep", "blogger"]},
+            "takeout_photos": {"version": 2, "mode": "in_place", "review": "dashboard"},
+        });
+        for setup in [
+            json!({"private": dir, "home": dir, "downloads": root}),
+            json!({"private": dir, "home": dir, "downloads": root, "small_mixed_notes": false}),
+            json!({"private": dir, "home": dir, "downloads": root, "small_mixed_notes": "true"}),
+        ] {
+            let engine = build_engine(&setup);
+            engine.update_local("pair", "a b", Some(&cat), false, true);
+            engine.action("pair", "check_downloads", "").unwrap();
+            let row = &engine.state_for("pair")["one_time"]["rows"][0];
+            assert_eq!(row["kind"], "takeout_photos");
+            assert!(row["whole_zip_notes_kind"].is_null());
+            assert_eq!(
+                engine
+                    .action("pair", "choose", row["id"].as_str().unwrap())
+                    .err(),
+                Some("unavailable")
+            );
         }
         fs::remove_dir_all(dir).unwrap();
     }

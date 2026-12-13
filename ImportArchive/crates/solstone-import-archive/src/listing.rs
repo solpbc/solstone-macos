@@ -105,12 +105,18 @@ pub(super) fn scan_bounded(src: &Source<'_>, budget: u64) -> Result<Listing> {
         }
         match root {
             "Keep" if !relative.is_empty() => {
-                facts.keep_bytes += r.packed;
+                facts.keep_bytes = facts
+                    .keep_bytes
+                    .checked_add(r.packed)
+                    .ok_or(crate::Error::Invalid)?;
                 facts.keep |=
                     !relative.contains('/') && relative.to_ascii_lowercase().ends_with(".json");
             }
             "Blogger" if !relative.is_empty() => {
-                facts.blogger_bytes += r.packed;
+                facts.blogger_bytes = facts
+                    .blogger_bytes
+                    .checked_add(r.packed)
+                    .ok_or(crate::Error::Invalid)?;
                 facts.blogger |= relative
                     .strip_prefix("Blogs/")
                     .and_then(|p| p.strip_suffix("/feed.atom"))
@@ -123,7 +129,10 @@ pub(super) fn scan_bounded(src: &Source<'_>, budget: u64) -> Result<Listing> {
                 ) =>
             {
                 facts.gemini = true;
-                facts.gemini_bytes += r.packed;
+                facts.gemini_bytes = facts
+                    .gemini_bytes
+                    .checked_add(r.packed)
+                    .ok_or(crate::Error::Invalid)?;
             }
             _ if path == "conversations.json" => facts.chat = true,
             _ if path == "apple_health_export/export.xml"

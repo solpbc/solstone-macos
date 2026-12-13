@@ -62,27 +62,50 @@ pub fn photos_review_path(phase: &Value, id: &str) -> Option<String> {
 }
 
 #[derive(Default, Clone, PartialEq, Eq)]
-struct Formats(BTreeSet<String>);
+struct Formats {
+    ids: BTreeSet<String>,
+    small_mixed_notes: bool,
+}
 impl Formats {
     fn from_catalog(catalog: &Value) -> Self {
         let d = &catalog["import_discovery"];
         if catalog["version"].as_u64() != Some(1) || d["version"].as_u64() != Some(1) {
             return Self::default();
         }
-        let Ok(mut formats) = serde_json::from_value::<BTreeSet<String>>(d["formats"].clone())
-        else {
+        let Ok(mut ids) = serde_json::from_value::<BTreeSet<String>>(d["formats"].clone()) else {
             return Self::default();
         };
-        formats.retain(|s| {
+        ids.retain(|s| {
             matches!(
                 s.as_str(),
                 "keep" | "blogger" | "gemini" | "chat" | "enex" | "journal" | "health"
             )
         });
         if dashboard_photos(&catalog["takeout_photos"]) {
-            formats.insert("takeout_photos".into());
+            ids.insert("takeout_photos".into());
         }
-        Self(formats)
+        Self {
+            ids,
+            small_mixed_notes: false,
+        }
+    }
+    fn has(&self, id: &str) -> bool {
+        self.ids.contains(id)
+    }
+    fn is_empty(&self) -> bool {
+        self.ids.is_empty()
+    }
+}
+
+fn confirmation_scope(item: &Item) -> &'static str {
+    if item.includes_photos {
+        "whole_file_with_photos"
+    } else if cfg!(target_os = "macos")
+        && matches!(item.kind.as_str(), "journal" | "journal_folder")
+    {
+        "journal_package"
+    } else {
+        "whole_file"
     }
 }
 
@@ -178,6 +201,7 @@ impl State {
 /// Per-app instance. Execute actions on blocking workers, never on the UI thread.
 pub struct Discovery {
     photos_slot: bool,
+    small_mixed_notes_slot: bool,
     state: Mutex<State>,
     path: PathBuf,
     home: PathBuf,
@@ -194,6 +218,7 @@ pub struct Choice {
     pub path: PathBuf,
     pub length: u64,
     pub kind: String,
+    includes_photos: bool,
     binding: String,
     key: String,
     ticket: String,
@@ -214,6 +239,7 @@ impl Discovery {
     pub fn new(private: &Path, home: PathBuf, downloads: Option<PathBuf>) -> Self {
         Self {
             photos_slot: false,
+            small_mixed_notes_slot: false,
             path: private.join("import-discovery.json"),
             home,
             downloads,
@@ -224,6 +250,12 @@ impl Discovery {
     #[must_use]
     pub fn with_photos_slot(mut self) -> Self {
         self.photos_slot = true;
+        self
+    }
+    /// Only an app that renders the Photos-inclusive whole-file disclosure may offer this action.
+    #[must_use]
+    pub fn with_small_mixed_notes_slot(mut self) -> Self {
+        self.small_mixed_notes_slot = true;
         self
     }
     fn guard(&self) -> std::sync::MutexGuard<'_, State> {
@@ -304,8 +336,9 @@ impl Discovery {
         if let Some(v) = catalog {
             let mut formats = Formats::from_catalog(v);
             if !self.photos_slot || !photos_ready {
-                formats.0.remove("takeout_photos");
+                formats.ids.remove("takeout_photos");
             }
+            formats.small_mixed_notes = self.small_mixed_notes_slot;
             if formats != s.formats {
                 s.cancel();
                 s.once = None;
@@ -316,7 +349,7 @@ impl Discovery {
                 }
                 s.last_run = None;
             }
-            s.capability_issue = formats.0.is_empty().then_some("unsupported");
+            s.capability_issue = formats.is_empty().then_some("unsupported");
             s.formats = formats;
         }
     }
@@ -424,7 +457,7 @@ impl Discovery {
                 return Ok(None);
             }
         }
-        if s.formats.0.is_empty() {
+        if s.formats.is_empty() {
             return Err("unavailable");
         }
         if !repeat && action != "retry" {
@@ -601,23 +634,27 @@ impl Discovery {
             "leave" => s.confirm = None,
             "dismiss" | "recover" => {
                 let key = s.find(id)?.1.key.clone();
+                let notes_accepted = s.once.iter().chain(&s.repeat).any(|c| {
+                    matches!(
+                        c.memory.known.get(&key).map(String::as_str),
+                        Some("accepted_notes" | "accepted_notes_dismissed")
+                    )
+                });
+                let next_status = match (action, notes_accepted) {
+                    ("dismiss", true) => "accepted_notes_dismissed",
+                    ("dismiss", false) => "dismissed",
+                    (_, true) => "accepted_notes",
+                    (_, false) => "seen",
+                };
                 s.confirm = None;
-                Self::remember(
-                    &mut s,
-                    &key,
-                    if action == "dismiss" {
-                        "dismissed"
-                    } else {
-                        "seen"
-                    },
-                    &self.path,
-                )?;
+                Self::remember(&mut s, &key, next_status, &self.path)?;
             }
             "choose" | "confirm" | "reveal" | "prepare_photos" => {
                 if s.pending.is_some() {
                     return Err("changed");
                 }
                 let mut row = id.to_owned();
+                let mut confirm_scope = None;
                 if action == "confirm" {
                     let confirm = s
                         .confirm
@@ -625,17 +662,30 @@ impl Discovery {
                         .filter(|c| c["id"] == id && c["destination"] == s.mark)
                         .ok_or("changed")?;
                     row = confirm["row_id"].as_str().ok_or("changed")?.to_owned();
+                    confirm_scope = Some(confirm["scope"].as_str().ok_or("changed")?.to_owned());
                 }
                 let (c, item) = s.find(&row)?;
-                if action != "reveal"
-                    && (item.oversize
-                        || item.dismissed
-                        || (action == "prepare_photos") != (item.kind == "takeout_photos"))
+                if action != "reveal" {
+                    if item.oversize || item.dismissed {
+                        return Err("unavailable");
+                    }
+                    if action == "prepare_photos" {
+                        if item.kind != "takeout_photos" {
+                            return Err("unavailable");
+                        }
+                    } else if item.kind == "takeout_photos" && item.whole_zip_notes_kind.is_none() {
+                        return Err("unavailable");
+                    }
+                }
+                if action == "confirm" && confirm_scope.as_deref() != Some(confirmation_scope(item))
                 {
-                    return Err("unavailable");
+                    return Err("changed");
                 }
                 let item = item.clone();
                 let mut checked = c.clone();
+                if matches!(action, "choose" | "prepare_photos") {
+                    s.confirm = None;
+                }
                 let ticket = token();
                 let mark = s.mark.clone();
                 checked.stop = Some(Arc::new(AtomicBool::new(false)));
@@ -676,13 +726,7 @@ impl Discovery {
                         return Ok(Effect::Import(choices.remove(0)));
                     }
                     _ => {
-                        let scope = if cfg!(target_os = "macos")
-                            && matches!(item.kind.as_str(), "journal" | "journal_folder")
-                        {
-                            "journal_package"
-                        } else {
-                            "whole_file"
-                        };
+                        let scope = confirmation_scope(&item);
                         s.confirm = Some(
                             json!({"id":ticket,"row_id":row,"destination":mark,"scope":scope}),
                         );
@@ -700,10 +744,24 @@ impl Discovery {
                 c.memory.known.insert(key.into(), value.into());
                 if value == "accepted" {
                     c.items.retain(|r| r.key != key)
-                }
-                for r in &mut c.items {
-                    if r.key == key {
-                        r.dismissed = value == "dismissed"
+                } else if matches!(value, "accepted_notes" | "accepted_notes_dismissed") {
+                    c.items.retain_mut(|r| {
+                        if r.key != key {
+                            return true;
+                        }
+                        if r.kind == "takeout_photos" {
+                            r.whole_zip_notes_kind = None;
+                            r.dismissed = value == "accepted_notes_dismissed";
+                            true
+                        } else {
+                            false
+                        }
+                    });
+                } else {
+                    for r in &mut c.items {
+                        if r.key == key {
+                            r.dismissed = value == "dismissed"
+                        }
                     }
                 }
             }
@@ -760,7 +818,18 @@ impl Discovery {
                 check.items.retain(|r| r.key != choice.key);
             }
             s.issue = Some("failed");
-        } else if Self::remember(&mut s, &choice.key, "accepted", &self.path).is_err() {
+        } else if Self::remember(
+            &mut s,
+            &choice.key,
+            if choice.includes_photos {
+                "accepted_notes"
+            } else {
+                "accepted"
+            },
+            &self.path,
+        )
+        .is_err()
+        {
             s.issue = Some("failed");
         }
         Ok(())
@@ -780,8 +849,17 @@ impl Discovery {
         }
         s.pending = None;
         if accepted {
-            Self::remember(&mut s, &choice.key, "accepted", &self.path)
-                .inspect_err(|_| s.issue = Some("failed"))
+            Self::remember(
+                &mut s,
+                &choice.key,
+                if choice.includes_photos {
+                    "accepted_notes"
+                } else {
+                    "accepted"
+                },
+                &self.path,
+            )
+            .inspect_err(|_| s.issue = Some("failed"))
         } else {
             s.issue = Some("failed");
             Ok(())
