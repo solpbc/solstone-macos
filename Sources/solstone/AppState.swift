@@ -270,6 +270,10 @@ public final class AppState {
     public internal(set) var journalHandoffActive = false
     internal private(set) var confirmedMark: JournalMark?
     public private(set) var notificationAuthorizationStatus: UNAuthorizationStatus = .notDetermined
+    var noticeLoop: NoticeLoop?
+    @ObservationIgnored var noticeWebView: WKWebView?
+    @ObservationIgnored var noticeView = NoticeViewState()
+    @ObservationIgnored var noticeHostGeneration: UInt64 = 0
 
     /// Screen recording permission — polled periodically via SCShareableContent.
     public var screenRecordingGranted: Bool { capture.screenRecordingGranted }
@@ -3650,6 +3654,145 @@ public final class AppState {
         return tilePins?.isOffline ?? false
     }
 
+    func noticePairingKey() -> String? {
+        guard let identity = tunnelLifecycleOwner.cachedPairingIdentity else { return nil }
+        return "\(identity.instanceID):\(identity.fingerprint)"
+    }
+
+    var noticeDoor: NoticeDoor {
+        let connected = noticePairingKey() != nil
+        if let noticeLoop {
+            return noticeLoop.door(connected: connected)
+        }
+        return NoticeDoor(
+            authorization: NoticePermission(status: notificationAuthorizationStatus),
+            preferenceOn: false,
+            support: .unknown,
+            history: [],
+            connected: connected,
+            screenLocked: false
+        )
+    }
+
+    var noticeAlertsOn: Bool {
+        guard let pairing = noticePairingKey() else { return false }
+        if let noticeLoop, noticeLoop.engine.pairing == pairing {
+            return noticeLoop.engine.preference
+        }
+        return noticeLoop?.preferences.isOn(pairing: pairing) ?? false
+    }
+
+    func noticeTitle(_ id: String) -> String {
+        let title = noticeLoop?.engine.titles[id] ?? ""
+        return title.isEmpty ? NoticeCopy.history : title
+    }
+
+    func setNoticeAlerts(_ on: Bool) {
+        guard let pairing = noticePairingKey() else { return }
+        noticeLoop?.setPreference(on, pairing: pairing)
+    }
+
+    func openNotice(_ id: String) {
+        noticeLoop?.openItem(id)
+    }
+
+    func openNoticeHistory() {
+        noticeLoop?.openList()
+    }
+
+    func retryNotices() {
+        noticeLoop?.retry()
+    }
+
+    /// Starts the paired notice subscriber. Idempotent, and not part of tunnel start:
+    /// tests construct this state and start the tunnel without a notice loop.
+    func startNoticeLoop() {
+        if noticeLoop == nil {
+            noticeLoop = makeNoticeLoop()
+        }
+        noticeLoop?.start()
+    }
+
+    func stopNoticeLoop() {
+        noticeLoop?.stop()
+    }
+
+    func attachNoticeWebView(_ webView: WKWebView) {
+        noticeWebView = webView
+    }
+
+    func detachNoticeWebView(_ webView: WKWebView) {
+        if noticeWebView === webView { noticeWebView = nil }
+    }
+
+    func noteNoticeView(open: Bool, visible: Bool, covered: Bool) {
+        noticeView = NoticeViewState(open: open, visible: visible, covered: covered)
+        guard let loop = noticeLoop else { return }
+        loop.engine.windowOpen = open
+        loop.engine.windowVisible = visible
+        loop.engine.covered = covered
+        loop.engine.syncVisibility()
+        if open && visible && !covered && !loop.engine.screenLocked {
+            loop.deliverPending()
+        }
+    }
+
+    func noteNoticeWindowClosed() {
+        noteNoticeView(open: false, visible: false, covered: false)
+    }
+
+    func noteNoticeNavigationAway() {
+        noticeView.visible = false
+        noticeLoop?.engine.windowVisible = false
+        noticeLoop?.engine.syncVisibility()
+    }
+
+    func publishNoticeHost() {
+        guard let webView = noticeWebView, let loop = noticeLoop else { return }
+        guard let script = NoticeHostScript.assignment(loop.engine.host) else { return }
+        noticeHostGeneration &+= 1
+        let generation = noticeHostGeneration
+        webView.evaluateJavaScript(script, in: nil, in: .page) { _ in }
+        webView.evaluateJavaScript("window.__solstoneNoticeSelection", in: nil, in: .page) { result in
+            let object = (try? result.get()) as? [String: Any]
+            let intent = object?["intent"] as? String
+            let id = object?["id"] as? String
+            Task { @MainActor in
+                guard let state = AppState.shared, state.noticeHostGeneration == generation else { return }
+                _ = state.noticeLoop?.engine.consumeSelection(intent: intent, id: id)
+            }
+        }
+    }
+
+    private func makeNoticeLoop() -> NoticeLoop {
+        let loop = NoticeLoop()
+        loop.port = { [weak self] in self?.tunnelLifecycleOwner.localPort }
+        loop.pairing = { [weak self] in self?.noticePairingKey() }
+        loop.carrier = { [weak self] in
+            guard let self else { return .direct }
+            if case .connected(_, via: .relay) = self.tunnelLifecycleOwner.state { return .relay }
+            return .direct
+        }
+        loop.view = { [weak self] in
+            guard let self else { return NoticeViewState() }
+            if self.noticeWebView != nil { return self.noticeView }
+            let open = self.openSceneIds.contains(.journal)
+            let covered = self.dashboardLock.covered
+            return NoticeViewState(open: open, visible: open && !covered, covered: covered)
+        }
+        loop.authorization = { [weak self] in
+            guard let self else { return .notDetermined }
+            return NoticePermission(status: await self.notifier.currentAuthorizationStatus())
+        }
+        loop.open = { [weak self] destination in
+            self?.openJournalWindowDirectly(destination)
+        }
+        loop.hostPublisher = { [weak self] in
+            self?.publishNoticeHost()
+        }
+        return loop
+    }
+
     internal func startTunnelLifecycleOwner() {
         _ = pairingCoordinator.refreshPendingActions(markConfirmed: isJournalMarkConfirmed)
         tunnelLifecycleOwner.onNetworkPathChange = { [weak self] in
@@ -3663,6 +3806,7 @@ public final class AppState {
     }
 
     internal func stopTunnelLifecycleOwner() {
+        stopNoticeLoop()
         tunnelLifecycleObservationEnabled = false
         previousTunnelLifecycleState = nil
         Task { [tunnelLifecycleOwner] in

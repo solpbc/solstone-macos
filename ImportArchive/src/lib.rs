@@ -3,6 +3,7 @@
 
 mod download;
 mod folder;
+mod notice;
 mod transfer;
 
 use solstone_import_archive::{Error, inspect};

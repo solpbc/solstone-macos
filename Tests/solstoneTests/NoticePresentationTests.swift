@@ -1,0 +1,801 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (c) 2026 sol pbc
+
+import Foundation
+import Testing
+import UserNotifications
+@testable import solstone
+
+private let itemA = String(repeating: "a", count: 32)
+private let itemB = String(repeating: "b", count: 32)
+private let pairingA = "alpha:finger"
+private let pairingB = "beta:finger"
+
+@MainActor
+private final class NoticeSink {
+    var attempts: [(id: String, title: String)] = []
+    var pending: [String] = []
+    var delivered: [String] = []
+    var accept = true
+    var reject: Set<String> = []
+
+    func presenter() -> NoticePresenter {
+        NoticePresenter(
+            add: { [weak self] identifier, title in
+                guard let self else { return false }
+                self.attempts.append((identifier, title))
+                guard self.accept, !self.reject.contains(identifier) else { return false }
+                self.pending.append(identifier)
+                self.delivered.append(identifier)
+                return true
+            },
+            removePending: { [weak self] identifiers in
+                self?.pending.removeAll { identifiers.contains($0) }
+            },
+            removeDelivered: { [weak self] identifiers in
+                self?.delivered.removeAll { identifiers.contains($0) }
+            }
+        )
+    }
+}
+
+@MainActor
+private final class ScriptedNoticeTransport: NoticeTransport {
+    var routes: [String: NoticeHTTPResult] = [:]
+    var calls: [String] = []
+
+    func get(_ request: URLRequest) async -> NoticeHTTPResult {
+        let path = request.url?.path ?? ""
+        calls.append(path)
+        return routes[path] ?? NoticeHTTPResult(status: 500, body: Data(), failed: false)
+    }
+}
+
+@MainActor
+private final class NoticeHarness {
+    let store = InMemoryNoticePreferenceStore()
+    let sink = NoticeSink()
+    let transport = ScriptedNoticeTransport()
+    let loop: NoticeLoop
+    var opened: [String] = []
+    var published = 0
+    var pairing = pairingA
+    var port: Int? = 9
+    var permission = NoticePermission.authorized
+    var carrier = NoticeCarrier.direct
+    var view = NoticeViewState()
+
+    init() {
+        loop = NoticeLoop(preferences: store, presenter: sink.presenter(), transport: transport)
+        loop.port = { [weak self] in self?.port ?? nil }
+        loop.pairing = { [weak self] in self?.pairing }
+        loop.carrier = { [weak self] in self?.carrier ?? .direct }
+        loop.view = { [weak self] in self?.view ?? NoticeViewState() }
+        loop.authorization = { [weak self] in self?.permission ?? .notDetermined }
+        loop.open = { [weak self] destination in self?.opened.append(destination.path) }
+        loop.hostPublisher = { [weak self] in self?.published += 1 }
+    }
+
+    func serveList(_ rows: [[String: Any]], revision: Int = 3, generation: String = "g1") {
+        transport.routes["/api/notifications"] = jsonResult([
+            "protocol_version": 1,
+            "generation": generation,
+            "revision": revision,
+            "items": rows,
+        ])
+        transport.routes["/app/notifications/ready.json"] = jsonResult(["protocol_version": 1])
+    }
+
+    func serveChanges(_ items: [[String: Any]], revision: Int, generation: String = "g1", reset: Bool = false) {
+        transport.routes["/api/notifications/changes"] = jsonResult([
+            "protocol_version": 1,
+            "generation": generation,
+            "revision": revision,
+            "reset": reset,
+            "items": items,
+        ])
+    }
+
+    func serveDetail(_ id: String, revision: Int, read: Bool = false, title: String = "note", state: String = "event") {
+        transport.routes["/api/notifications/\(id)"] = jsonResult([
+            "protocol_version": 1,
+            "generation": "g1",
+            "revision": revision,
+            "item": noticeRow(id, revision: revision, read: read, title: title, state: state),
+        ])
+    }
+}
+
+private func noticeRow(
+    _ id: String,
+    revision: Int,
+    alert: Bool = false,
+    read: Bool = false,
+    title: String = "note",
+    state: String = "event"
+) -> [String: Any] {
+    ["id": id, "revision": revision, "state": state, "read": read, "alert": alert, "title": title]
+}
+
+private func jsonResult(_ object: [String: Any], status: Int = 200) -> NoticeHTTPResult {
+    NoticeHTTPResult(status: status, body: try! JSONSerialization.data(withJSONObject: object), failed: false)
+}
+
+private func noticeID(_ id: String, pairing: String = pairingA) -> String {
+    NoticeIdentifier.make(pairing: pairing, id: id)
+}
+
+private func source(_ name: String) throws -> String {
+    let url = URL(filePath: #filePath)
+        .deletingLastPathComponent()
+        .deletingLastPathComponent()
+        .deletingLastPathComponent()
+        .appendingPathComponent("Sources/solstone/\(name)")
+    return try String(contentsOf: url, encoding: .utf8)
+}
+
+@MainActor
+@Suite("Notice presentation")
+struct NoticePresentationTests {
+    @Test func sharedVectorsMatchTheBinding() throws {
+        let url = URL(filePath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("vendor/solstone-notice-presentation/vectors/presentation.tsv")
+        let text = try String(contentsOf: url, encoding: .utf8)
+        var count = 0
+        var seen = Set<String>()
+        let named: Set<String> = [
+            "snapshot_alert", "live_background", "live_foreground",
+            "preference_off_outstanding", "selective_clear", "explicit_unread",
+        ]
+        for line in text.split(separator: "\n") {
+            if line.hasPrefix("#") || line.hasPrefix("case") { continue }
+            let fields = line.split(whereSeparator: \.isWhitespace).map(String.init)
+            #expect(fields.count == 17, "\(line)")
+            guard fields.count == 17 else { continue }
+            let fact = try fact(fields)
+            let raw = NoticeDecision.packed(fact)
+            let effect = try code(fields[14], effect: true)
+            let accept = try bit(fields[15])
+            let remember = try bit(fields[16])
+            let expected = UInt32(effect) | (UInt32(accept) << 8) | (UInt32(remember) << 16)
+            #expect(raw == expected, "\(fields[0])")
+            if named.contains(fields[0]) { seen.insert(fields[0]) }
+            count += 1
+        }
+        #expect(count == 44)
+        #expect(seen == named)
+        #expect(NoticeDecision.decideUnknownCode() == .closed)
+        let unlisted = NoticeFact(
+            revision: .newer, arrival: .live, disposition: .active, alert: true,
+            permission: true, preference: true, foreground: true
+        )
+        #expect(NoticeDecision.decide(unlisted).effect == .inline)
+    }
+
+    @Test func historyStaysReachableWithAlertsOff() async {
+        let harness = NoticeHarness()
+        harness.serveList([
+            noticeRow(itemA, revision: 1, alert: true, title: "one"),
+            noticeRow(itemB, revision: 2, alert: true, title: "two"),
+        ])
+        await harness.loop.step(sleep: false)
+        #expect(harness.loop.engine.history == [itemA, itemB])
+        #expect(harness.sink.attempts.isEmpty)
+        #expect(harness.loop.engine.memory[itemA]?.revision == 1)
+        #expect(harness.loop.engine.memory[itemA]?.settled == false)
+        #expect(!harness.store.isStored(pairing: pairingA))
+        let door = harness.loop.door(connected: true)
+        #expect(door.historyVisible)
+        #expect(door.history == [itemA, itemB])
+        #expect(door.status == NoticeCopy.alertsOff)
+        harness.loop.openItem(itemA)
+        #expect(harness.opened == ["/app/notifications/\(itemA)"])
+        #expect(JournalWindowDestination(catalogHref: "/app/notifications/\(itemA)") == nil)
+        #expect(harness.transport.calls.allSatisfy(allowedPath))
+    }
+
+    @Test func doorStaysForEveryAuthorization() {
+        for authorization in [NoticePermission.authorized, .provisional, .denied] {
+            for on in [false, true] {
+                let door = NoticeDoor(
+                    authorization: authorization, preferenceOn: on, support: .ready,
+                    history: [itemA, itemB], connected: true, screenLocked: false
+                )
+                #expect(door.historyVisible)
+                #expect(door.history == [itemA, itemB])
+            }
+        }
+        #expect(NoticeDoor(
+            authorization: .provisional, preferenceOn: false, support: .ready,
+            history: [], connected: true, screenLocked: false
+        ).showsBannerControl)
+        #expect(!NoticeDoor(
+            authorization: .authorized, preferenceOn: true, support: .ready,
+            history: [], connected: true, screenLocked: false
+        ).showsBannerControl)
+        let denied = NoticeDoor(
+            authorization: .denied, preferenceOn: false, support: .ready,
+            history: [itemA], connected: true, screenLocked: false
+        )
+        #expect(denied.historyVisible)
+        #expect(denied.status == NoticeCopy.macosBlocking)
+        #expect(NoticeSettingsOrder.sections == ["history", "authorization"])
+        let offline = NoticeDoor(
+            authorization: .authorized, preferenceOn: false, support: .offline,
+            history: [], connected: true, screenLocked: false
+        )
+        #expect(offline.status == MacStrings.macos_app_cantreachyourjournalrightnow())
+        #expect(offline.showsRetry)
+    }
+
+    @Test func closedWindowPostsOneAlertAndForegroundDoesNot() async {
+        let harness = NoticeHarness()
+        harness.store.set(true, pairing: pairingA)
+        harness.serveList([noticeRow(itemA, revision: 1)])
+        await harness.loop.step(sleep: false)
+        harness.serveChanges([["id": itemA, "revision": 4, "op": "upsert", "alert": true]], revision: 4)
+        harness.serveDetail(itemA, revision: 4, title: "one")
+        await harness.loop.step(sleep: false)
+        #expect(harness.sink.attempts.count == 1)
+        #expect(harness.sink.pending == [noticeID(itemA)])
+        #expect(harness.loop.engine.memory[itemA]?.outstanding == true)
+        #expect(harness.loop.engine.cursor == 4)
+        harness.view = NoticeViewState(open: true, visible: true, covered: false)
+        harness.serveChanges([["id": itemB, "revision": 5, "op": "upsert", "alert": true]], revision: 5)
+        harness.serveDetail(itemB, revision: 5, title: "two")
+        let published = harness.published
+        await harness.loop.step(sleep: false)
+        #expect(harness.sink.attempts.count == 1)
+        #expect(harness.loop.engine.host.id == itemB)
+        #expect(NoticeID.isItem(harness.loop.engine.host.intent ?? ""))
+        #expect(harness.published == published + 1)
+        #expect(harness.loop.engine.lastEffect == .inline)
+    }
+
+    @Test func rejectedPostIsAskedAgainAndHistoryRemains() async {
+        let harness = NoticeHarness()
+        harness.store.set(true, pairing: pairingA)
+        harness.sink.accept = false
+        harness.serveList([noticeRow(itemA, revision: 1, title: "one")], revision: 3)
+        await harness.loop.step(sleep: false)
+        harness.serveChanges([["id": itemA, "revision": 4, "op": "upsert", "alert": true]], revision: 8)
+        harness.serveDetail(itemA, revision: 4, title: "one")
+        await harness.loop.step(sleep: false)
+        #expect(harness.sink.attempts.count == 1)
+        #expect(harness.sink.pending.isEmpty)
+        #expect(harness.loop.engine.memory[itemA]?.revision == 1)
+        #expect(harness.loop.engine.memory[itemA]?.settled == false)
+        #expect(harness.loop.engine.memory[itemA]?.outstanding != true)
+        #expect(harness.loop.engine.cursor == 3)
+        #expect(harness.loop.engine.history == [itemA])
+        harness.sink.accept = true
+        await harness.loop.step(sleep: false)
+        #expect(harness.sink.attempts.count == 2)
+        #expect(harness.loop.engine.memory[itemA]?.revision == 4)
+        #expect(harness.loop.engine.lastEffect == .local)
+        #expect(harness.sink.pending == [noticeID(itemA)])
+    }
+
+    @Test func rejectedPostDoesNotStallTheNextItemOrSpin() async {
+        let harness = NoticeHarness()
+        harness.store.set(true, pairing: pairingA)
+        harness.serveList([
+            noticeRow(itemA, revision: 1),
+            noticeRow(itemB, revision: 2),
+        ], revision: 3)
+        await harness.loop.step(sleep: false)
+        harness.sink.reject = [noticeID(itemA)]
+        harness.serveChanges([
+            ["id": itemA, "revision": 4, "op": "upsert", "alert": true],
+            ["id": itemB, "revision": 5, "op": "upsert", "alert": true],
+        ], revision: 5)
+        harness.serveDetail(itemA, revision: 4, title: "one")
+        harness.serveDetail(itemB, revision: 5, title: "two")
+        let clock = ContinuousClock()
+        let start = clock.now
+        await harness.loop.step(sleep: true)
+        #expect(clock.now - start >= .seconds(5))
+        #expect(harness.sink.pending == [noticeID(itemB)])
+        #expect(harness.loop.engine.memory[itemA]?.revision == 1)
+        #expect(harness.loop.engine.memory[itemB]?.revision == 5)
+        #expect(harness.loop.engine.cursor == 3)
+        let attempts = harness.sink.attempts.count
+        harness.sink.reject = []
+        await harness.loop.step(sleep: false)
+        #expect(harness.sink.attempts.count == attempts + 1)
+        #expect(harness.sink.attempts.last?.0 == noticeID(itemA))
+        #expect(harness.loop.engine.memory[itemA]?.revision == 4)
+        #expect(harness.loop.engine.cursor == 5)
+        #expect(harness.sink.pending.contains(noticeID(itemB)))
+    }
+
+    @Test func alertFalseAndFailedDetailDoNotPost() async {
+        let harness = NoticeHarness()
+        harness.store.set(true, pairing: pairingA)
+        harness.serveList([noticeRow(itemA, revision: 1)], revision: 3)
+        await harness.loop.step(sleep: false)
+        harness.serveChanges([["id": itemA, "revision": 4, "op": "upsert", "alert": false]], revision: 4)
+        harness.serveDetail(itemA, revision: 4)
+        await harness.loop.step(sleep: false)
+        #expect(harness.sink.attempts.isEmpty)
+        #expect(harness.loop.engine.memory[itemA]?.revision == 4)
+        #expect(harness.loop.engine.memory[itemA]?.settled == false)
+        harness.serveChanges([["id": itemB, "revision": 6, "op": "upsert", "alert": true]], revision: 6)
+        harness.transport.routes["/api/notifications/\(itemB)"] = NoticeHTTPResult(status: 500, body: Data(), failed: false)
+        await harness.loop.step(sleep: false)
+        #expect(harness.sink.attempts.isEmpty)
+        #expect(harness.loop.engine.memory[itemB] == nil)
+        #expect(harness.loop.engine.cursor == 4)
+    }
+
+    @Test func cancelClearsOnlyThatIdentifier() async {
+        let harness = NoticeHarness()
+        harness.store.set(true, pairing: pairingA)
+        harness.serveList([
+            noticeRow(itemA, revision: 1, title: "one"),
+            noticeRow(itemB, revision: 2, title: "two"),
+        ])
+        await harness.loop.step(sleep: false)
+        harness.serveChanges([
+            ["id": itemA, "revision": 4, "op": "upsert", "alert": true],
+            ["id": itemB, "revision": 5, "op": "upsert", "alert": true],
+        ], revision: 5)
+        harness.serveDetail(itemA, revision: 4, title: "one")
+        harness.serveDetail(itemB, revision: 5, title: "two")
+        await harness.loop.step(sleep: false)
+        let update = UpdateNotificationIdentifier.make(version: "9.9.9")
+        harness.sink.pending.append(update)
+        harness.sink.delivered.append(update)
+        harness.serveChanges([["id": itemA, "revision": 6, "op": "cancel"]], revision: 6)
+        let before = harness.transport.calls.count
+        await harness.loop.step(sleep: false)
+        #expect(harness.loop.engine.history == [itemA, itemB])
+        #expect(harness.loop.engine.outstandingIDs() == [itemB])
+        #expect(!harness.sink.pending.contains(noticeID(itemA)))
+        #expect(!harness.sink.delivered.contains(noticeID(itemA)))
+        #expect(harness.sink.pending.contains(noticeID(itemB)))
+        #expect(harness.sink.delivered.contains(noticeID(itemB)))
+        #expect(harness.sink.pending.contains(update))
+        #expect(harness.sink.delivered.contains(update))
+        #expect(!harness.transport.calls.dropFirst(before).contains("/api/notifications/\(itemA)"))
+    }
+
+    @Test func olderCancelDoesNotClear() async {
+        let harness = NoticeHarness()
+        harness.store.set(true, pairing: pairingA)
+        harness.serveList([noticeRow(itemA, revision: 1)])
+        await harness.loop.step(sleep: false)
+        harness.serveChanges([["id": itemA, "revision": 8, "op": "upsert", "alert": true]], revision: 8)
+        harness.serveDetail(itemA, revision: 8)
+        await harness.loop.step(sleep: false)
+        harness.serveChanges([["id": itemA, "revision": 3, "op": "cancel"]], revision: 9)
+        await harness.loop.step(sleep: false)
+        #expect(harness.loop.engine.memory[itemA]?.outstanding == true)
+        #expect(harness.sink.pending.contains(noticeID(itemA)))
+        #expect(harness.loop.engine.cursor == 9)
+    }
+
+    @Test func preferenceOffLeavesRoomForALaterNote() async {
+        let harness = NoticeHarness()
+        harness.serveList([noticeRow(itemA, revision: 1)])
+        await harness.loop.step(sleep: false)
+        harness.loop.engine.memory[itemA] = NoticeMemory(revision: 4, settled: false, outstanding: true, sawRead: false)
+        harness.sink.pending = [noticeID(itemA)]
+        harness.sink.delivered = [noticeID(itemA)]
+        harness.loop.setPreference(false, pairing: pairingA)
+        #expect(harness.loop.engine.memory[itemA]?.settled == false)
+        #expect(harness.loop.engine.memory[itemA]?.outstanding == false)
+        #expect(harness.sink.pending.isEmpty)
+        #expect(harness.store.isOn(pairing: pairingA) == false)
+        harness.loop.setPreference(true, pairing: pairingA)
+        harness.serveChanges([["id": itemA, "revision": 5, "op": "upsert", "alert": true]], revision: 5)
+        harness.serveDetail(itemA, revision: 5)
+        await harness.loop.step(sleep: false)
+        #expect(harness.sink.attempts.count == 1)
+        #expect(harness.loop.engine.lastEffect == .local)
+    }
+
+    @Test func pairingOnDoesNotTurnAnotherPairingOn() async {
+        let harness = NoticeHarness()
+        harness.store.set(true, pairing: pairingA)
+        harness.serveList([noticeRow(itemA, revision: 1, alert: true)])
+        await harness.loop.step(sleep: false)
+        #expect(harness.loop.engine.preference)
+        #expect(harness.sink.attempts.isEmpty)
+        harness.pairing = pairingB
+        await harness.loop.step(sleep: false)
+        #expect(!harness.loop.engine.preference)
+        #expect(!harness.store.isStored(pairing: pairingB))
+        #expect(harness.store.isOn(pairing: pairingA))
+        #expect(harness.loop.engine.pendingOpen == nil)
+        #expect(harness.sink.attempts.isEmpty)
+    }
+
+    @Test func readThenUnreadDoesNotPostAgain() async {
+        let harness = NoticeHarness()
+        harness.store.set(true, pairing: pairingA)
+        harness.serveList([noticeRow(itemA, revision: 1)])
+        await harness.loop.step(sleep: false)
+        var remembered = harness.loop.engine.memory[itemA] ?? NoticeMemory()
+        remembered.sawRead = true
+        remembered.outstanding = true
+        harness.loop.engine.memory[itemA] = remembered
+        harness.serveChanges([["id": itemA, "revision": 5, "op": "upsert", "alert": true]], revision: 5)
+        harness.serveDetail(itemA, revision: 5, read: false)
+        await harness.loop.step(sleep: false)
+        #expect(harness.sink.attempts.isEmpty)
+        #expect(harness.loop.engine.memory[itemA]?.settled == true)
+        #expect(harness.loop.engine.memory[itemA]?.outstanding == true)
+        #expect(harness.loop.engine.memory[itemA]?.revision == 5)
+    }
+
+    @Test func deniedAndUndecidedDoNotPost() async {
+        for permission in [NoticePermission.denied, .notDetermined] {
+            let harness = NoticeHarness()
+            harness.permission = permission
+            harness.store.set(true, pairing: pairingA)
+            harness.serveList([noticeRow(itemA, revision: 1)])
+            await harness.loop.step(sleep: false)
+            harness.serveChanges([["id": itemA, "revision": 4, "op": "upsert", "alert": true]], revision: 4)
+            harness.serveDetail(itemA, revision: 4)
+            await harness.loop.step(sleep: false)
+            #expect(harness.sink.attempts.isEmpty)
+            #expect(harness.loop.engine.lastEffect != .local)
+        }
+    }
+
+    @Test func unsupportedJournalsDoNotWaitOrOpen() async {
+        let missing = NoticeHarness()
+        missing.transport.routes["/api/notifications"] = jsonResult(["protocol_version": 2])
+        await missing.loop.step(sleep: false)
+        missing.loop.openItem(itemA)
+        await missing.loop.step(sleep: false)
+        #expect(missing.loop.engine.support == .unsupported)
+        #expect(missing.opened.isEmpty)
+        #expect(!missing.transport.calls.contains("/api/notifications/changes"))
+
+        let apiOnly = NoticeHarness()
+        apiOnly.transport.routes["/api/notifications"] = jsonResult([
+            "protocol_version": 1, "generation": "g1", "revision": 2,
+            "items": [noticeRow(itemA, revision: 1)],
+        ])
+        apiOnly.transport.routes["/app/notifications/ready.json"] = NoticeHTTPResult(status: 404, body: Data(), failed: false)
+        await apiOnly.loop.step(sleep: false)
+        apiOnly.loop.openItem(itemA)
+        await apiOnly.loop.step(sleep: false)
+        #expect(apiOnly.loop.engine.support == .apiOnly)
+        #expect(apiOnly.loop.engine.history == [itemA])
+        #expect(apiOnly.opened.isEmpty)
+        #expect(!apiOnly.transport.calls.contains("/api/notifications/changes"))
+
+        let locked = NoticeHarness()
+        locked.transport.routes["/api/notifications"] = NoticeHTTPResult(status: 401, body: Data(), failed: false)
+        await locked.loop.step(sleep: false)
+        locked.loop.openItem(itemA)
+        await locked.loop.step(sleep: false)
+        #expect(locked.loop.engine.support == .locked)
+        #expect(locked.opened.isEmpty)
+        #expect(locked.transport.calls == ["/api/notifications"])
+
+        let denied = NoticeHarness()
+        denied.transport.routes["/api/notifications"] = NoticeHTTPResult(status: 403, body: Data(), failed: false)
+        await denied.loop.step(sleep: false)
+        #expect(denied.loop.engine.support == .journalDenied)
+        #expect(!denied.transport.calls.contains("/api/notifications/changes"))
+    }
+
+    @Test func failedListDoesNotClearOrAdvance() async {
+        let harness = NoticeHarness()
+        harness.store.set(true, pairing: pairingA)
+        harness.serveList([noticeRow(itemA, revision: 1)], revision: 7)
+        await harness.loop.step(sleep: false)
+        harness.serveChanges([["id": itemA, "revision": 8, "op": "upsert", "alert": true]], revision: 8)
+        harness.serveDetail(itemA, revision: 8)
+        await harness.loop.step(sleep: false)
+        #expect(harness.loop.engine.outstandingIDs() == [itemA])
+        harness.transport.routes["/api/notifications/changes"] = NoticeHTTPResult(status: 500, body: Data(), failed: false)
+        let calls = harness.transport.calls.count
+        await harness.loop.step(sleep: false)
+        await harness.loop.step(sleep: false)
+        #expect(harness.transport.calls.count == calls + 1)
+        #expect(harness.loop.engine.cursor == 8)
+        #expect(harness.loop.engine.outstandingIDs() == [itemA])
+        #expect(harness.loop.engine.history == [itemA])
+    }
+
+    @Test func resetDropsTheBodyAndSnapshotsNext() async {
+        let harness = NoticeHarness()
+        harness.store.set(true, pairing: pairingA)
+        harness.serveList([noticeRow(itemA, revision: 1)], revision: 3)
+        await harness.loop.step(sleep: false)
+        harness.serveChanges([["id": itemA, "revision": 4, "op": "upsert", "alert": true]], revision: 4)
+        harness.serveDetail(itemA, revision: 4)
+        await harness.loop.step(sleep: false)
+        harness.serveChanges(
+            [["id": itemA, "revision": 9, "op": "upsert", "alert": true]],
+            revision: 9, generation: "g2", reset: true
+        )
+        let before = harness.transport.calls.count
+        await harness.loop.step(sleep: false)
+        #expect(harness.loop.engine.memory.isEmpty)
+        #expect(harness.loop.engine.cursor == nil)
+        #expect(harness.loop.engine.needsSnapshot)
+        #expect(harness.sink.attempts.count == 1)
+        #expect(!harness.transport.calls.dropFirst(before).contains("/api/notifications/\(itemA)"))
+        await harness.loop.step(sleep: false)
+        #expect(harness.transport.calls.dropFirst(before + 1).first == "/api/notifications")
+    }
+
+    @Test func olderCollectionRevisionDoesNotMoveBackward() async {
+        let harness = NoticeHarness()
+        harness.serveList([noticeRow(itemA, revision: 1)], revision: 10)
+        await harness.loop.step(sleep: false)
+        harness.serveChanges([], revision: 4)
+        await harness.loop.step(sleep: false)
+        #expect(harness.loop.engine.cursor == 10)
+    }
+
+    @Test func transportFailureWaitsForBackoff() async {
+        let harness = NoticeHarness()
+        harness.serveList([noticeRow(itemA, revision: 1)])
+        await harness.loop.step(sleep: false)
+        harness.transport.routes["/api/notifications/changes"] = NoticeHTTPResult(status: 0, body: Data(), failed: true)
+        await harness.loop.step(sleep: false)
+        let calls = harness.transport.calls.count
+        let paused = await harness.loop.step(sleep: false)
+        #expect(!paused)
+        #expect(harness.transport.calls.count == calls)
+        #expect(harness.loop.engine.backoff)
+    }
+
+    @Test func pairingChangeDropsNoticesAndKeepsTheUpdate() async {
+        let harness = NoticeHarness()
+        harness.store.set(true, pairing: pairingA)
+        harness.serveList([noticeRow(itemA, revision: 1, title: "one")])
+        await harness.loop.step(sleep: false)
+        harness.serveChanges([["id": itemA, "revision": 4, "op": "upsert", "alert": true]], revision: 4)
+        harness.serveDetail(itemA, revision: 4, title: "one")
+        await harness.loop.step(sleep: false)
+        harness.loop.engine.covered = true
+        harness.loop.openItem(itemA)
+        #expect(harness.loop.engine.pendingOpen?.id == itemA)
+        let update = UpdateNotificationIdentifier.make(version: "1.2.3")
+        harness.sink.pending.append(update)
+        harness.sink.delivered.append(update)
+        harness.pairing = pairingB
+        await harness.loop.step(sleep: false)
+        #expect(harness.loop.engine.pendingOpen == nil)
+        #expect(!harness.sink.pending.contains(noticeID(itemA)))
+        #expect(!harness.sink.delivered.contains(noticeID(itemA)))
+        #expect(harness.sink.pending.contains(update))
+        #expect(harness.sink.delivered.contains(update))
+        #expect(!harness.store.isStored(pairing: pairingB))
+    }
+
+    @Test func lockAndCoverHoldTheOpen() async {
+        let harness = NoticeHarness()
+        harness.serveList([noticeRow(itemA, revision: 1)])
+        await harness.loop.step(sleep: false)
+        harness.loop.setScreenLocked(true)
+        harness.loop.openItem(itemA)
+        #expect(harness.opened.isEmpty)
+        #expect(harness.loop.engine.pendingOpen?.id == itemA)
+        harness.loop.setScreenLocked(false)
+        #expect(harness.opened == ["/app/notifications/\(itemA)"])
+
+        let covered = NoticeHarness()
+        covered.serveList([noticeRow(itemA, revision: 1)])
+        await covered.loop.step(sleep: false)
+        covered.loop.engine.covered = true
+        covered.loop.openItem(itemA)
+        #expect(covered.opened.isEmpty)
+        #expect(covered.loop.engine.pendingOpen?.id == itemA)
+        covered.loop.engine.covered = false
+        covered.loop.deliverPending()
+        #expect(covered.opened == ["/app/notifications/\(itemA)"])
+    }
+
+    @Test func foregroundRequiresAnOpenVisibleUncoveredWindow() {
+        var engine = NoticeEngine()
+        #expect(!engine.foreground)
+        engine.windowOpen = true
+        #expect(!engine.foreground)
+        engine.windowVisible = true
+        #expect(engine.foreground)
+        engine.covered = true
+        #expect(!engine.foreground)
+        engine.covered = false
+        engine.screenLocked = true
+        #expect(!engine.foreground)
+    }
+
+    @Test func unpreparedAndLateRepliesStoreNothing() async {
+        let harness = NoticeHarness()
+        harness.loop.engine.pairing = pairingA
+        var bare = URLRequest(url: URL(string: "http://127.0.0.1:9/api/notifications")!)
+        bare.httpMethod = "GET"
+        let stamp = harness.loop.engine.beginRequest()
+        let list = jsonResult([
+            "protocol_version": 1, "generation": "g1", "revision": 2,
+            "items": [noticeRow(itemA, revision: 1)],
+        ])
+        await harness.loop.ingest(request: bare, result: list, kind: .list, ticket: stamp.ticket, epoch: stamp.epoch)
+        #expect(harness.loop.engine.history.isEmpty)
+        #expect(harness.sink.attempts.isEmpty)
+
+        let prepared = NoticeRequestBuilder.get(base: "http://127.0.0.1:9", path: "/api/notifications")
+        #expect(prepared != nil)
+        #expect(NoticeRequestBuilder.isPrepared(prepared!))
+        let late = harness.loop.engine.beginRequest()
+        _ = harness.loop.engine.beginRequest()
+        await harness.loop.ingest(request: prepared!, result: list, kind: .list, ticket: late.ticket, epoch: late.epoch)
+        #expect(harness.loop.engine.history.isEmpty)
+        let current = harness.loop.engine.beginRequest()
+        _ = harness.loop.engine.replacePairing(pairingB)
+        await harness.loop.ingest(request: prepared!, result: list, kind: .list, ticket: current.ticket, epoch: current.epoch)
+        #expect(harness.loop.engine.history.isEmpty)
+    }
+
+    @Test func reservedPortAndDirectRelayAreRecorded() async {
+        #expect(tunnelIdentityBase(localPort: nil) == nil)
+        #expect(tunnelIdentityBase(localPort: 0) == nil)
+        #expect(tunnelIdentityBase(localPort: 5015) == nil)
+        #expect(tunnelIdentityBase(localPort: 9) == "http://127.0.0.1:9")
+        let reserved = NoticeHarness()
+        reserved.port = 5015
+        reserved.serveList([noticeRow(itemA, revision: 1)])
+        await reserved.loop.step(sleep: false)
+        #expect(reserved.transport.calls.isEmpty)
+        let relay = NoticeHarness()
+        relay.carrier = .relay
+        relay.serveList([noticeRow(itemA, revision: 1)])
+        await relay.loop.step(sleep: false)
+        #expect(relay.loop.engine.carrier == .relay)
+        relay.carrier = .direct
+        await relay.loop.step(sleep: false)
+        #expect(relay.loop.engine.carrier == .direct)
+    }
+
+    @Test func hostConsumesOnlyTheMatchingTap() {
+        let host = NoticeHostState(visible: true, intent: itemA, id: itemB)
+        let script = NoticeHostScript.assignment(host)
+        #expect(script?.contains("window.__solstoneNoticeHost") == true)
+        #expect(script?.contains("solstone:notice-host") == true)
+        #expect(NoticeHostScript.assignment(NoticeHostState(visible: true, intent: "nope", id: nil)) == nil)
+        var engine = NoticeEngine()
+        engine.host = host
+        let wrongIntent = engine.consumeSelection(intent: itemB, id: itemB)
+        #expect(!wrongIntent)
+        #expect(engine.host.intent == itemA)
+        let matched = engine.consumeSelection(intent: itemA, id: itemB)
+        #expect(matched)
+        #expect(engine.host.intent == nil)
+        let again = engine.consumeSelection(intent: itemA, id: itemB)
+        #expect(!again)
+    }
+
+    @Test func assignedDelegateRoutesNoticesAndLeavesOtherIdentifiersQuiet() throws {
+        let delegate = UserNotificationCenterDelegate()
+        let update = UpdateNotificationIdentifier.make(version: "1.3.9")
+        let notice = noticeID(itemA)
+        #expect(delegate.presentationOptions(for: update) == [.list])
+        #expect(delegate.presentationOptions(for: notice) == [.banner, .list])
+        #expect(delegate.presentationOptions(for: "req-1") == [])
+        #expect(delegate.clickRoute(for: update) == .updates)
+        #expect(delegate.clickRoute(for: notice) == .notice(itemA))
+        #expect(delegate.clickRoute(for: "req-1") == .ignored)
+        let app = try source("SolstoneCaptureApp.swift")
+        #expect(app.contains("UNUserNotificationCenter.current().delegate = delegate"))
+        #expect(app.contains("state.startNoticeLoop()"))
+        let state = try source("AppState.swift")
+        let stop = try #require(state.range(of: "func stopTunnelLifecycleOwner()"))
+        let next = try #require(state.range(of: "private func startTunnelLifecycleObservation()"))
+        #expect(state[stop.lowerBound..<next.lowerBound].contains("stopNoticeLoop()"))
+        let settings = try source("SettingsView.swift")
+        let history = try #require(settings.range(of: "noticeHistorySection"))
+        let authorization = try #require(settings.range(of: "notificationAuthorizationDetails"))
+        #expect(history.lowerBound < authorization.lowerBound)
+    }
+
+    @Test func presenterRemovesOnlyItsOwnIdentifier() {
+        let sink = NoticeSink()
+        let presenter = sink.presenter()
+        let update = UpdateNotificationIdentifier.make(version: "1.0.0")
+        sink.pending = [update, noticeID(itemA), noticeID(itemB)]
+        sink.delivered = sink.pending
+        presenter.remove(pairing: pairingA, ids: [itemA])
+        #expect(sink.pending == [update, noticeID(itemB)])
+        #expect(sink.delivered == [update, noticeID(itemB)])
+    }
+}
+
+private func allowedPath(_ path: String) -> Bool {
+    if path == "/api/notifications" || path == "/api/notifications/changes" || path == "/app/notifications/ready.json" {
+        return true
+    }
+    return path == "/api/notifications/\(itemA)" || path == "/api/notifications/\(itemB)"
+}
+
+private func bit(_ value: String) throws -> UInt8 {
+    if value == "0" { return 0 }
+    if value == "1" { return 1 }
+    throw NoticeVectorError.bad
+}
+
+private func code(_ value: String, effect: Bool) throws -> UInt8 {
+    if effect {
+        switch value {
+        case "ignore": return 0
+        case "reset": return 1
+        case "clear": return 2
+        case "inline": return 3
+        case "local": return 4
+        case "sealed": return 5
+        default: throw NoticeVectorError.bad
+        }
+    }
+    switch value {
+    case "absent": return 0
+    case "older": return 1
+    case "same": return 2
+    case "newer": return 3
+    case "live": return 0
+    case "catch_up": return 1
+    case "repeat": return 2
+    case "sealed": return 3
+    case "none": return 0
+    case "event": return 1
+    case "active": return 2
+    case "resolved": return 3
+    case "withdrawn": return 4
+    default: throw NoticeVectorError.bad
+    }
+}
+
+private func fact(_ fields: [String]) throws -> NoticeFact {
+    func flag(_ value: String) throws -> Bool { try bit(value) == 1 }
+    let disposition: NoticeDisposition? = switch fields[5] {
+    case "none": nil
+    case "event": .event
+    case "active": .active
+    case "resolved": .resolved
+    case "withdrawn": .withdrawn
+    default: throw NoticeVectorError.bad
+    }
+    let revision: NoticeRevision = switch fields[3] {
+    case "absent": .absent
+    case "older": .older
+    case "same": .same
+    case "newer": .newer
+    default: throw NoticeVectorError.bad
+    }
+    let arrival: NoticeArrival = switch fields[4] {
+    case "live": .live
+    case "catch_up": .catchUp
+    case "repeat": .repeated
+    case "sealed": .sealed
+    default: throw NoticeVectorError.bad
+    }
+    return NoticeFact(
+        scopeChanged: try flag(fields[1]),
+        sameScope: try flag(fields[2]),
+        revision: revision,
+        arrival: arrival,
+        disposition: disposition,
+        alert: try flag(fields[6]),
+        read: try flag(fields[7]),
+        explicitUnread: try flag(fields[8]),
+        settled: try flag(fields[9]),
+        outstanding: try flag(fields[10]),
+        permission: try flag(fields[11]),
+        preference: try flag(fields[12]),
+        foreground: try flag(fields[13])
+    )
+}
+
+private enum NoticeVectorError: Error {
+    case bad
+}

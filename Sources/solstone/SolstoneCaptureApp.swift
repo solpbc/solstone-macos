@@ -256,6 +256,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let delegate = UserNotificationCenterDelegate()
             userNotificationDelegate = delegate
             UNUserNotificationCenter.current().delegate = delegate
+            state.startNoticeLoop()
             state.startObservingActivation()
             Task { @MainActor in
                 await state.bootstrapNotificationAuthorization()

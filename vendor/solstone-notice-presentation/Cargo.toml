@@ -1,0 +1,11 @@
+# From solpbc/solstone-linux de876f10c58085344916845e0b024457b12df145
+[package]
+name = "solstone-notice-presentation"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+rust-version = "1.97.1"
+publish = false
+
+[lints.rust]
+unsafe_code = "forbid"

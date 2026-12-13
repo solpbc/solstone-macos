@@ -62,21 +62,35 @@ private final class UserNotificationCompletion: @unchecked Sendable {
 }
 
 final class UserNotificationCenterDelegate: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable {
+    func presentationOptions(for identifier: String) -> UNNotificationPresentationOptions {
+        userNotificationPresentationOptions(for: identifier)
+    }
+
+    func clickRoute(for identifier: String) -> UserNotificationClickRoute {
+        UserNotificationClick.route(identifier)
+    }
+
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse,
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
         let id = response.notification.request.identifier
+        let route = clickRoute(for: id)
         let completion = UserNotificationCompletion(completionHandler)
         Task { @MainActor in
-            if UpdateNotificationIdentifier.isUpdateNotification(id) {
+            switch route {
+            case .updates:
                 if let state = AppState.shared {
                     state.pendingSettingsTab = "updates"
                 } else {
                     Logger.general.error("AppState.shared nil in update notification click")
                 }
                 NotificationCenter.default.post(name: .openSettingsWindow, object: nil)
+            case .notice(let noticeID):
+                AppState.shared?.openNotice(noticeID)
+            case .ignored:
+                break
             }
             completion.call()
         }
@@ -87,6 +101,6 @@ final class UserNotificationCenterDelegate: NSObject, UNUserNotificationCenterDe
         willPresent notification: UNNotification,
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
     ) {
-        completionHandler(userNotificationPresentationOptions(for: notification.request.identifier))
+        completionHandler(presentationOptions(for: notification.request.identifier))
     }
 }

@@ -19,6 +19,8 @@ enum UpdateNotificationIdentifier {
 func userNotificationPresentationOptions(for identifier: String) -> UNNotificationPresentationOptions {
     if UpdateNotificationIdentifier.isUpdateNotification(identifier) {
         [.list]
+    } else if NoticeIdentifier.isNotice(identifier) {
+        [.banner, .list]
     } else {
         []
     }

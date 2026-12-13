@@ -1,0 +1,4 @@
+1322f6ad49f1a37fe2bca864d4d61c0089c1c87fc46f66c0a227378fc5575a87  vendor/solstone-notice-presentation/Cargo.toml
+0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0  vendor/solstone-notice-presentation/LICENSE
+4c473db448c5d6041caa019ff0ade493d18610ba6fbfc1357097e7ee1d7379a2  vendor/solstone-notice-presentation/src/lib.rs
+360c5bb882aa60591a5b740aa9df05814b8e31828f80f7f92606f409ad13df32  vendor/solstone-notice-presentation/vectors/presentation.tsv

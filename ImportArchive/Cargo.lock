@@ -457,10 +457,15 @@ dependencies = [
  "solstone-core-structured-exports",
  "solstone-import-archive",
  "solstone-import-transfer",
+ "solstone-notice-presentation",
 ]
 
 [[package]]
 name = "solstone-import-transfer"
+version = "0.1.0"
+
+[[package]]
+name = "solstone-notice-presentation"
 version = "0.1.0"
 
 [[package]]

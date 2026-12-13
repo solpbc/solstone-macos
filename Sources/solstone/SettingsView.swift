@@ -1371,6 +1371,8 @@ struct SettingsView: View {
 
             GroupBox(MacStrings.macos_settings_notifications()) {
                 VStack(alignment: .leading, spacing: 6) {
+                    noticeHistorySection
+                    Divider()
                     notificationAuthorizationDetails
                 }
                 .padding(.vertical, 4)
@@ -1451,6 +1453,43 @@ struct SettingsView: View {
         .padding(.vertical, 4)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(AXID.Settings.Observer.shortcut)
+    }
+
+    var noticeHistorySection: some View {
+        let door = appState.noticeDoor
+        return VStack(alignment: .leading, spacing: 6) {
+            Button(NoticeCopy.history) {
+                appState.openNoticeHistory()
+            }
+            .font(.subheadline)
+            .fontWeight(.medium)
+            .buttonStyle(.link)
+            if !door.status.isEmpty {
+                Text(door.status)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            if door.connected && !door.screenLocked {
+                Toggle(NoticeCopy.alertsForNewNotes, isOn: Binding(
+                    get: { appState.noticeAlertsOn },
+                    set: { appState.setNoticeAlerts($0) }
+                ))
+            }
+            ForEach(door.history, id: \.self) { id in
+                Button(appState.noticeTitle(id)) {
+                    appState.openNotice(id)
+                }
+                .font(.caption)
+                .buttonStyle(.link)
+            }
+            if door.showsRetry {
+                Button(NoticeCopy.tryAgain) {
+                    appState.retryNotices()
+                }
+                .font(.caption)
+                .buttonStyle(.link)
+            }
+        }
     }
 
     @ViewBuilder

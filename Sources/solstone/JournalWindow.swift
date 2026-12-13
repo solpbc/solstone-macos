@@ -716,14 +716,21 @@ struct JournalWebView: NSViewRepresentable {
         // Keep Web Inspector unavailable in release builds.
         webView.isInspectable = false
         #endif
-        _ = Self.applyCoverState(Self.webViewHidden(isCovered: isCovered, lock: dashboardLock), to: webView)
+        let hidden = Self.webViewHidden(isCovered: isCovered, lock: dashboardLock)
+        _ = Self.applyCoverState(hidden, to: webView)
+        AppState.shared?.attachNoticeWebView(webView)
+        AppState.shared?.noteNoticeView(open: true, visible: !hidden, covered: hidden)
         return webView
     }
 
     func updateNSView(_ webView: WKWebView, context: Context) {
-        if Self.applyCoverState(Self.webViewHidden(isCovered: isCovered, lock: dashboardLock), to: webView) {
+        let hidden = Self.webViewHidden(isCovered: isCovered, lock: dashboardLock)
+        if Self.applyCoverState(hidden, to: webView) {
             dashboardLock?.publish?()
         }
+        AppState.shared?.attachNoticeWebView(webView)
+        AppState.shared?.noteNoticeView(open: true, visible: !hidden, covered: hidden)
+        AppState.shared?.publishNoticeHost()
         context.coordinator.seam.update(session: session, openExternalURL: openExternalURL)
         guard let loadCommand = context.coordinator.seam.prepareLoadCommandForUpdate(loadCommand) else { return }
 
@@ -731,6 +738,8 @@ struct JournalWebView: NSViewRepresentable {
     }
 
     static func dismantleNSView(_ webView: WKWebView, coordinator: Coordinator) {
+        AppState.shared?.detachNoticeWebView(webView)
+        AppState.shared?.noteNoticeWindowClosed()
         webView.stopLoading()
         webView.navigationDelegate = nil
         webView.uiDelegate = nil
@@ -934,6 +943,7 @@ struct JournalWebView: NSViewRepresentable {
         func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
             importHost?.dashboardNavigationStarted()
             seam.didStartProvisionalNavigation(navigation)
+            AppState.shared?.noteNoticeNavigationAway()
         }
 
         func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
@@ -946,6 +956,9 @@ struct JournalWebView: NSViewRepresentable {
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             seam.didFinish(navigation: navigation)
+            let hidden = webView.isHidden
+            AppState.shared?.noteNoticeView(open: true, visible: !hidden, covered: hidden)
+            AppState.shared?.publishNoticeHost()
         }
 
         func webView(

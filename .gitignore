@@ -63,6 +63,7 @@ vendor/*
 !vendor/solstone-core-structured-exports/
 !vendor/solstone-folder-eligibility/
 !vendor/solstone-import-transfer/
+!vendor/solstone-notice-presentation/
 !vendor/safari-extension/
 !vendor/safari-extension.json
 
