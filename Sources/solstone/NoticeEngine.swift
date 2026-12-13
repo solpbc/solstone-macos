@@ -80,8 +80,11 @@ struct NoticeHostState: Equatable {
 
 struct NoticePendingOpen: Equatable {
     var pairing: String
+    var scope: String
     var generation: String?
     var id: String
+    /// The destination was already handed out for this tap.
+    var routed = false
 }
 
 struct NoticeIntent: Equatable {
@@ -110,6 +113,8 @@ struct NoticeCommit: Equatable {
 struct NoticeSnapshotApplied: Equatable {
     var commit = NoticeCommit()
     var drop: [String] = []
+    /// Same-scope delivered ids missing from this page. Absence is not removal.
+    var reconcile: [String] = []
 }
 
 struct NoticeDoor: Equatable {
@@ -245,10 +250,16 @@ struct NoticeEngine: Equatable {
         titles = [:]
         support = .unknown
         needsSnapshot = true
+        let kept = pendingOpen
         pendingOpen = nil
         host = .empty
         backoff = false
         lastEffect = .reset
+        if !pairing.isEmpty, let kept, kept.scope == NoticeIdentifier.scope(for: pairing) {
+            pendingOpen = NoticePendingOpen(
+                pairing: pairing, scope: kept.scope, generation: kept.generation, id: kept.id
+            )
+        }
         return (old, previousGeneration, ids)
     }
 
@@ -292,12 +303,12 @@ struct NoticeEngine: Equatable {
         history = rows.map(\.id)
         let seen = Set(history)
         var drop: [String] = []
+        var reconcile: [String] = []
         let scope = NoticeIdentifier.scope(for: pairing)
         for identifier in delivered where NoticeIdentifier.isOwn(identifier) {
             guard let click = NoticeIdentifier.parse(identifier),
                   click.scope == scope,
-                  click.generation == generation,
-                  seen.contains(click.id) else {
+                  click.generation == generation else {
                 drop.append(identifier)
                 continue
             }
@@ -308,21 +319,21 @@ struct NoticeEngine: Equatable {
             if memory[click.id] == nil {
                 memory[click.id] = NoticeMemory(outstanding: true)
             }
+            if !seen.contains(click.id), !reconcile.contains(click.id) {
+                reconcile.append(click.id)
+            }
         }
         var commit = NoticeCommit()
         for row in rows {
             if !row.title.isEmpty { titles[row.id] = row.title }
             commit = merge(commit, self.commit(planSnapshot(row), posted: false))
         }
-        for id in outstandingIDs() where !seen.contains(id) {
-            commit = merge(commit, self.commit(planCancel(id: id, revision: (memory[id]?.revision ?? 0) + 1), posted: false))
-        }
         if cursor == nil || revision >= (cursor ?? 0) { cursor = revision }
         support = .ready
         needsSnapshot = false
         backoff = false
         dropStalePending()
-        return NoticeSnapshotApplied(commit: commit, drop: drop)
+        return NoticeSnapshotApplied(commit: commit, drop: drop, reconcile: reconcile)
     }
 
     mutating func applyAPIOnly(rows: [NoticeRow], ticket: UInt64, epoch: UInt64) {
@@ -436,12 +447,21 @@ struct NoticeEngine: Equatable {
         return commit
     }
 
+    /// A tap can arrive before the first pairing lookup. Keep the latest scoped
+    /// reference, and drop it once a known pairing or generation disagrees.
     @discardableResult
     mutating func noteClick(_ click: NoticeIdentifier.Click) -> Bool {
-        guard !pairing.isEmpty, NoticeIdentifier.scope(for: pairing) == click.scope, !click.generation.isEmpty, NoticeID.isItem(click.id) else { return false }
+        guard !click.scope.isEmpty, !click.generation.isEmpty, NoticeID.isItem(click.id) else { return false }
+        if !pairing.isEmpty, NoticeIdentifier.scope(for: pairing) != click.scope { return false }
         if let generation, generation != click.generation { return false }
-        pendingOpen = NoticePendingOpen(pairing: pairing, generation: click.generation, id: click.id)
-        if support == .ready, generation == click.generation { armPendingIntent() }
+        host.intent = nil
+        host.id = nil
+        pendingOpen = NoticePendingOpen(
+            pairing: pairing, scope: click.scope, generation: click.generation, id: click.id
+        )
+        if support == .ready, let generation, generation == click.generation, !pairing.isEmpty {
+            armPendingIntent()
+        }
         return true
     }
 
@@ -450,13 +470,20 @@ struct NoticeEngine: Equatable {
         return JournalWindowDestination(path: "/app/notifications/\(id)")
     }
 
-    /// A click waits out a cold start. It drops once pairing or generation disagrees.
+    /// A click waits out a cold start. An unknown pairing keeps it. A known
+    /// pairing or generation that disagrees drops it.
     mutating func dropStalePending() {
         guard let pending = pendingOpen else { return }
-        guard let pendingGeneration = pending.generation, !pendingGeneration.isEmpty, pending.pairing == pairing, NoticeID.isItem(pending.id) else {
+        guard let pendingGeneration = pending.generation, !pendingGeneration.isEmpty, !pending.scope.isEmpty, NoticeID.isItem(pending.id) else {
             clearPendingIntent()
             return
         }
+        if pairing.isEmpty { return }
+        guard pending.scope == NoticeIdentifier.scope(for: pairing) else {
+            clearPendingIntent()
+            return
+        }
+        if pending.pairing != pairing { pendingOpen?.pairing = pairing }
         if let generation, generation != pendingGeneration {
             clearPendingIntent()
         }
@@ -470,13 +497,24 @@ struct NoticeEngine: Equatable {
 
     mutating func takePendingDestination() -> JournalWindowDestination? {
         dropStalePending()
-        guard let pending = pendingOpen,
-              let pendingGeneration = pending.generation,
+        guard var pending = pendingOpen, !pending.routed else { return nil }
+        guard let pendingGeneration = pending.generation,
               let generation,
               generation == pendingGeneration,
+              !pairing.isEmpty,
+              pending.scope == NoticeIdentifier.scope(for: pairing),
               let destination = destination(for: pending.id) else { return nil }
+        pending.routed = true
+        pending.pairing = pairing
+        pendingOpen = pending
         armPendingIntent()
         return destination
+    }
+
+    /// A failed navigation may try the same tap again. A second delivery while
+    /// the first route is still waiting does not.
+    mutating func releaseRoute() {
+        pendingOpen?.routed = false
     }
 
     private mutating func clearPendingIntent() {
@@ -551,6 +589,8 @@ struct NoticeEngine: Equatable {
 
 enum NoticeSelectionReadback {
     static let limit = 4
+    /// Gap between readbacks so four WebKit calls cannot finish before a slow page.
+    static let spacing: Duration = .seconds(1)
 
     static func shouldRetry(matched: Bool, intentPending: Bool, remaining: Int) -> Bool {
         !matched && intentPending && remaining > 1

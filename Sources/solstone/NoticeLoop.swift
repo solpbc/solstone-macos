@@ -221,9 +221,21 @@ final class NoticeLoop {
 
     @discardableResult
     func deliverPending() -> Bool {
+        guard providerMatches(engine.pairing) else { return false }
         guard let destination = engine.takePendingDestination() else { return false }
         hostPublisher?()
         open(destination)
+        return true
+    }
+
+    func releaseRoute() {
+        engine.releaseRoute()
+    }
+
+    /// The pairing closure is the live provider. The engine's cached value can
+    /// still name the journal that was current when a request was parked.
+    private func providerMatches(_ expected: String) -> Bool {
+        guard !expected.isEmpty, let current = pairing(), current == expected else { return false }
         return true
     }
 
@@ -249,13 +261,24 @@ final class NoticeLoop {
         publishVisibility()
         engine.carrier = carrier()
         engine.permission = await authorization()
-        if let pairing = pairing(), pairing != engine.pairing {
-            let previous = engine.replacePairing(pairing)
+        guard let provided = pairing(), !provided.isEmpty else {
+            if !engine.pairing.isEmpty {
+                let previous = engine.replacePairing("")
+                if !previous.old.isEmpty {
+                    withdraw(previous.ids, generation: previous.generation, pairing: previous.old)
+                }
+                engine.syncVisibility()
+                hostPublisher?()
+            }
+            return false
+        }
+        if provided != engine.pairing {
+            let previous = engine.replacePairing(provided)
             // A first pairing has no previous scope. Delivered notices stay for the snapshot to reconcile.
             if !previous.old.isEmpty {
                 withdraw(previous.ids, generation: previous.generation, pairing: previous.old)
                 let own = await presenter.ownIdentifiers()
-                if engine.pairing == pairing {
+                if engine.pairing == provided {
                     presenter.removeRaw(own)
                 }
             }
@@ -333,6 +356,7 @@ final class NoticeLoop {
         )
         withdraw(applied.commit.remove, generation: generation)
         presenter.removeRaw(applied.drop)
+        await reconcile(applied.reconcile, ticket: ticket, epoch: epoch)
         engine.syncVisibility()
         hostPublisher?()
         _ = deliverPending()
@@ -358,6 +382,7 @@ final class NoticeLoop {
         )
         withdraw(applied.commit.remove, generation: generation)
         presenter.removeRaw(applied.drop)
+        await reconcile(applied.reconcile, ticket: ticket, epoch: epoch)
         _ = deliverPending()
     }
 
@@ -399,10 +424,14 @@ final class NoticeLoop {
                 guard engine.accepts(ticket: ticket, epoch: epoch) else { return holdCursor }
                 let pairing = engine.pairing
                 let generation = engine.generation
+                guard providerMatches(pairing) else { return holdCursor }
                 let intent = engine.planLive(id: change.id, revision: change.revision, alert: change.alert, detail: detail)
                 let armed = intent.effect == .local || intent.effect == .sealed
                 let posted = armed ? await presenter.post(pairing: pairing, generation: generation ?? "", id: change.id, title: detail.title) : false
-                guard engine.accepts(ticket: ticket, epoch: epoch), engine.pairing == pairing, engine.generation == generation else { return holdCursor }
+                guard engine.accepts(ticket: ticket, epoch: epoch), providerMatches(pairing), engine.pairing == pairing, engine.generation == generation else {
+                    if posted { withdraw([change.id], generation: generation, pairing: pairing) }
+                    return holdCursor
+                }
                 // A rejected post stores nothing, so the same revision has to be asked again.
                 if armed && !posted { holdCursor = true }
                 let commit = engine.commit(intent, posted: posted)
@@ -413,6 +442,32 @@ final class NoticeLoop {
             engine.noteChangesRevision(revision, ticket: ticket, epoch: epoch)
         }
         return holdCursor
+    }
+
+    /// Ask detail for delivered ids the first page did not include. A confirmed
+    /// deletion, read, or withdrawal clears that notice. A failure leaves it.
+    /// Detail revisions do not move the collection cursor.
+    private func reconcile(_ ids: [String], ticket: UInt64, epoch: UInt64) async {
+        let generation = engine.generation
+        for id in ids {
+            guard engine.accepts(ticket: ticket, epoch: epoch), engine.generation == generation else { return }
+            switch await detail(id: id, ticket: ticket, epoch: epoch) {
+            case .retry:
+                continue
+            case .gone:
+                clearReconciled(id, ticket: ticket, epoch: epoch, generation: generation)
+            case .row(let row):
+                guard row.id == id, engine.accepts(ticket: ticket, epoch: epoch), engine.generation == generation else { continue }
+                let commit = engine.commit(engine.planSnapshot(row), posted: false)
+                withdraw(commit.remove, generation: generation)
+            }
+        }
+    }
+
+    private func clearReconciled(_ id: String, ticket: UInt64, epoch: UInt64, generation: String?) {
+        guard engine.accepts(ticket: ticket, epoch: epoch), engine.generation == generation else { return }
+        let commit = engine.commit(engine.planCancel(id: id, revision: (engine.memory[id]?.revision ?? 0) + 1), posted: false)
+        withdraw(commit.remove, generation: generation)
     }
 
     private func mismatchedGeneration(_ document: NoticeDocument) -> Bool {
@@ -427,14 +482,14 @@ final class NoticeLoop {
     }
 
     /// A missing detail is gone and the cursor moves on. Transport and a body
-    /// that is not this id are asked again. Pairing and generation are the
-    /// ones captured before the fetch.
+    /// that is not this id are asked again. The live pairing provider is
+    /// checked after the fetch, not only the value cached before it.
     private func detail(id: String, ticket: UInt64, epoch: UInt64) async -> DetailResult {
         guard NoticeID.isItem(id) else { return .gone }
         let pairing = engine.pairing
         let generation = engine.generation
         guard let result = await fetch(base: tunnelIdentityBase(localPort: port()), path: "/api/notifications/\(id)", ticket: ticket, epoch: epoch) else { return .retry }
-        guard engine.pairing == pairing, engine.generation == generation, engine.accepts(ticket: ticket, epoch: epoch) else { return .retry }
+        guard providerMatches(pairing), engine.pairing == pairing, engine.generation == generation, engine.accepts(ticket: ticket, epoch: epoch) else { return .retry }
         if result.status == 404 || result.status == 410 { return .gone }
         guard !result.failed, NoticeJSON.support(for: result) == .ready,
               let document = NoticeJSON.document(result.body),

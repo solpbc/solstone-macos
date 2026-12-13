@@ -3753,6 +3753,10 @@ public final class AppState {
         publishNoticeHost()
     }
 
+    func noteNoticeNavigationFailed() {
+        noticeLoop?.releaseRoute()
+    }
+
     func publishNoticeHost() {
         guard let webView = noticeWebView, let loop = noticeLoop else { return }
         guard let script = NoticeHostScript.assignment(loop.engine.host) else { return }
@@ -3772,6 +3776,7 @@ public final class AppState {
     /// bounded number of times, and retire the click only on a visible match.
     private func readNoticeSelection(webView: WKWebView, generation: UInt64, remaining: Int) {
         guard remaining > 0, noticeWebView === webView, noticeHostGeneration == generation else { return }
+        guard noticeLoop?.engine.covered != true, noticeLoop?.engine.screenLocked != true else { return }
         let identity = ObjectIdentifier(webView)
         webView.evaluateJavaScript("window.__solstoneNoticeSelection", in: nil, in: .page) { result in
             let object = (try? result.get()) as? [String: Any]
@@ -3780,12 +3785,19 @@ public final class AppState {
             Task { @MainActor in
                 guard let state = AppState.shared,
                       state.noticeHostGeneration == generation,
-                      let webView = state.noticeWebView,
-                      ObjectIdentifier(webView) == identity else { return }
+                      let current = state.noticeWebView,
+                      ObjectIdentifier(current) == identity else { return }
                 let matched = state.noticeLoop?.engine.consumeSelection(intent: intent, id: id) ?? false
                 let intentPending = state.noticeLoop?.engine.host.intent != nil
                 guard NoticeSelectionReadback.shouldRetry(matched: matched, intentPending: intentPending, remaining: remaining) else { return }
-                state.readNoticeSelection(webView: webView, generation: generation, remaining: remaining - 1)
+                try? await Task.sleep(for: NoticeSelectionReadback.spacing)
+                guard let resumed = AppState.shared,
+                      resumed.noticeHostGeneration == generation,
+                      let webView = resumed.noticeWebView,
+                      ObjectIdentifier(webView) == identity,
+                      resumed.noticeLoop?.engine.covered != true,
+                      resumed.noticeLoop?.engine.screenLocked != true else { return }
+                resumed.readNoticeSelection(webView: webView, generation: generation, remaining: remaining - 1)
             }
         }
     }

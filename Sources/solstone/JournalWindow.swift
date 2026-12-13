@@ -976,10 +976,12 @@ struct JournalWebView: NSViewRepresentable {
             withError error: Error
         ) {
             seam.didFail(navigation: navigation, error: error)
+            AppState.shared?.noteNoticeNavigationFailed()
         }
 
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
             seam.didFail(navigation: navigation, error: error)
+            AppState.shared?.noteNoticeNavigationFailed()
         }
 
         func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
