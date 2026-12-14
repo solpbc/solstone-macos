@@ -3,6 +3,8 @@
 
 import AppKit
 import Foundation
+import Observation
+import os
 import Testing
 import UserNotifications
 import WebKit
@@ -3002,6 +3004,103 @@ struct NoticePresentationTests {
         #expect(rotated.loop.engine.memory[itemB]?.revision == 1)
         #expect(rotated.loop.engine.lastEffect == .local)
         #expect(rotated.sink.delivered == [alertG2])
+    }
+
+    @Test func noOpNoticeViewUpdateDoesNotNotifyObservationAndPreservesPendingTap() throws {
+        let app = AppState.forSnapshot(
+            notificationStatus: .authorized,
+            initialTunnelPairing: pairing()
+        )
+        let currentKey = try #require(app.noticePairingKey())
+        let sink = NoticeSink()
+        let loop = NoticeLoop(preferences: InMemoryNoticePreferenceStore(), presenter: sink.presenter(), transport: ScriptedNoticeTransport())
+        loop.pairing = { currentKey }
+        loop.engine.pairing = currentKey
+        loop.engine.generation = "g1"
+        loop.engine.support = .ready
+        var opened: [String] = []
+        loop.open = { opened.append($0.path) }
+        app.noticeLoop = loop
+
+        let webView = WKWebView(frame: NSRect(x: 0, y: 0, width: 400, height: 300), configuration: JournalWebView.makeConfiguration(dataStore: .nonPersistent()))
+        app.attachNoticeWebView(webView)
+
+        func observeUpdate(_ body: () -> Void) -> Bool {
+            let notified = OSAllocatedUnfairLock(initialState: false)
+            withObservationTracking {
+                _ = app.noticeLoop
+                _ = app.noticeView
+                _ = loop.engine
+            } onChange: {
+                notified.withLock { $0 = true }
+            }
+            body()
+            return notified.withLock { $0 }
+        }
+
+        // 1. Simulated SwiftUI tracked updateNSView loop settles within 2 passes instead of spinning forever.
+        var passes = 0
+        var invalidated = true
+        while invalidated && passes < 10 {
+            passes += 1
+            invalidated = observeUpdate {
+                JournalWebView.syncNoticeView(
+                    appState: app,
+                    webView: webView,
+                    covered: false,
+                    sessionState: .loaded,
+                    appActive: true,
+                    appHidden: false
+                )
+            }
+        }
+        #expect(passes <= 2)
+        #expect(!invalidated)
+
+        // 2. Direct real transition notifies once; identical repeat notifies zero times and does not republish.
+        let becameForeground = observeUpdate {
+            _ = app.noteNoticeView(open: true, visible: true, covered: false)
+        }
+        #expect(becameForeground)
+        #expect(loop.engine.windowOpen)
+        #expect(loop.engine.windowVisible)
+        #expect(!loop.engine.covered)
+
+        let noOpRepeat = observeUpdate {
+            let published = app.noteNoticeView(open: true, visible: true, covered: false)
+            #expect(!published)
+        }
+        #expect(!noOpRepeat)
+
+        // 3. Pending tap held while covered stays held across no-op covered updates, then delivers once on uncover.
+        let coveredChanged = observeUpdate {
+            _ = app.noteNoticeView(open: true, visible: false, covered: true)
+        }
+        #expect(coveredChanged)
+        loop.openItem(itemA)
+        #expect(opened.isEmpty)
+        #expect(loop.engine.pendingOpen?.id == itemA)
+
+        let noOpCovered = observeUpdate {
+            let published = app.noteNoticeView(open: true, visible: false, covered: true)
+            #expect(!published)
+        }
+        #expect(!noOpCovered)
+        #expect(opened.isEmpty)
+
+        let uncoveredChanged = observeUpdate {
+            _ = app.noteNoticeView(open: true, visible: true, covered: false)
+        }
+        #expect(uncoveredChanged)
+        #expect(opened == ["/app/notifications/\(itemA)"])
+        #expect(loop.engine.pendingOpen?.routed == true)
+
+        let noOpAfterUncover = observeUpdate {
+            let published = app.noteNoticeView(open: true, visible: true, covered: false)
+            #expect(!published)
+        }
+        #expect(!noOpAfterUncover)
+        #expect(opened == ["/app/notifications/\(itemA)"])
     }
 }
 
