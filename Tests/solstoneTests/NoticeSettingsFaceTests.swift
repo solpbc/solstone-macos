@@ -94,23 +94,23 @@ extension SettingsViewTests {
             let opened = attachNoticeFaceLoop(app, face)
             let window = hostNoticeFace(app, opened: opened)
             defer { window.close() }
-            let nodes = await noticeFaceNodes(window, until: face.body.isEmpty ? NoticeCopy.historyTitle : face.body)
+            let nodes = noticeFaceNodes(window, until: face.body.isEmpty ? NoticeCopy.historyTitle : face.body)
             let labels = noticeFaceTexts(nodes)
             #expect(!labels.isEmpty, "\(face.name) accessibility tree")
-            #expect(labels.contains(NoticeCopy.historyTitle), face.name)
-            #expect(labels.contains(NoticeCopy.sectionTitle), face.name)
-            #expect(labels.contains(NoticeCopy.openHistory), face.name)
-            #expect(labels.contains(NoticeCopy.mirroring), face.name)
+            #expect(labels.contains(NoticeCopy.historyTitle), "\(face.name)")
+            #expect(labels.contains(NoticeCopy.sectionTitle), "\(face.name)")
+            #expect(labels.contains(NoticeCopy.openHistory), "\(face.name)")
+            #expect(labels.contains(NoticeCopy.mirroring), "\(face.name)")
             if face.body.isEmpty {
-                #expect(!labels.contains(NoticeCopy.readyBody), face.name)
-                #expect(!labels.contains(NoticeCopy.offline), face.name)
-                #expect(!labels.contains(NoticeCopy.unlock), face.name)
-                #expect(!labels.contains(NoticeCopy.unpaired), face.name)
-                #expect(!labels.contains(NoticeCopy.olderJournal), face.name)
-                #expect(!labels.contains(NoticeCopy.apiOnly), face.name)
-                #expect(!labels.contains(NoticeCopy.notReady), face.name)
+                #expect(!labels.contains(NoticeCopy.readyBody), "\(face.name)")
+                #expect(!labels.contains(NoticeCopy.offline), "\(face.name)")
+                #expect(!labels.contains(NoticeCopy.unlock), "\(face.name)")
+                #expect(!labels.contains(NoticeCopy.unpaired), "\(face.name)")
+                #expect(!labels.contains(NoticeCopy.olderJournal), "\(face.name)")
+                #expect(!labels.contains(NoticeCopy.apiOnly), "\(face.name)")
+                #expect(!labels.contains(NoticeCopy.notReady), "\(face.name)")
             } else {
-                #expect(labels.contains(face.body), face.name)
+                #expect(labels.contains(face.body), "\(face.name)")
             }
             for text in face.extra {
                 #expect(labels.contains(text), "\(face.name) missing hosted label")
@@ -124,12 +124,12 @@ extension SettingsViewTests {
             } else {
                 #expect(toggles.isEmpty, "\(face.name) switch hidden")
             }
-            #expect(labels.contains(NoticeCopy.authorized) == face.showsAuthorized, face.name)
-            #expect(labels.contains(NoticeCopy.testAction) == face.showsTest, face.name)
-            #expect(labels.contains(NoticeCopy.tryAgain) == face.showsTryAgain, face.name)
+            #expect(labels.contains(NoticeCopy.authorized) == face.showsAuthorized, "\(face.name)")
+            #expect(labels.contains(NoticeCopy.testAction) == face.showsTest, "\(face.name)")
+            #expect(labels.contains(NoticeCopy.tryAgain) == face.showsTryAgain, "\(face.name)")
             #expect(
                 nodes.contains { $0.identifier == AXID.Settings.Observer.notificationDeniedState } == face.denied,
-                face.name
+                "\(face.name)"
             )
             if face.screenshot {
                 let png = noticeFacePNG(window)
@@ -142,21 +142,21 @@ extension SettingsViewTests {
                 }
             }
             let opens = nodes.filter { $0.label == NoticeCopy.openHistory || $0.title == NoticeCopy.openHistory }
-            #expect(!opens.isEmpty, face.name)
+            #expect(!opens.isEmpty, "\(face.name)")
             if face.openEnabled {
-                #expect(opens.contains { $0.enabled == true }, face.name)
+                #expect(opens.contains { $0.enabled == true }, "\(face.name)")
                 noticeFacePress(opens)
-                #expect(opened.paths == ["/app/notifications/"], face.name)
+                #expect(opened.paths == ["/app/notifications/"], "\(face.name)")
             } else {
-                #expect(opens.allSatisfy { $0.enabled != true }, face.name)
+                #expect(opens.allSatisfy { $0.enabled != true }, "\(face.name)")
                 noticeFacePress(opens)
-                #expect(opened.paths.isEmpty, face.name)
+                #expect(opened.paths.isEmpty, "\(face.name)")
             }
             if face.denied {
                 let before = labels
                 noticeFacePress(nodes.filter { $0.label == NoticeCopy.deniedAction || $0.title == NoticeCopy.deniedAction })
-                #expect(opened.urls.map(\.absoluteString) == [noticeSettingsURL], face.name)
-                #expect(noticeFaceTexts(collectNoticeFaceNodes(window)) == before, face.name)
+                #expect(opened.urls.map(\.absoluteString) == [noticeSettingsURL], "\(face.name)")
+                #expect(noticeFaceTexts(collectNoticeFaceNodes(window)) == before, "\(face.name)")
             }
             if face.name == "ready-on" {
                 noticeFacePress(nodes.filter { $0.label == NoticeCopy.testAction || $0.title == NoticeCopy.testAction })
@@ -168,7 +168,7 @@ extension SettingsViewTests {
                 #expect(posts.first?.body == "")
                 #expect(posts.first?.sound == true)
                 #expect(await notifier.requested.isEmpty)
-                let sent = await noticeFaceNodes(window, until: NoticeCopy.testSent)
+                let sent = noticeFaceNodes(window, until: NoticeCopy.testSent)
                 #expect(noticeFaceTexts(sent).contains(NoticeCopy.testSent))
             }
         }
@@ -375,7 +375,7 @@ private func hostNoticeFace(_ app: AppState, opened: NoticeFaceOpened) -> NSWind
 }
 
 @MainActor
-private func noticeFaceNodes(_ window: NSWindow, until needle: String) async -> [NoticeFaceNode] {
+private func noticeFaceNodes(_ window: NSWindow, until needle: String) -> [NoticeFaceNode] {
     var nodes = collectNoticeFaceNodes(window)
     for _ in 0..<20 where !noticeFaceTexts(nodes).contains(needle) {
         RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05))
