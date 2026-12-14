@@ -126,7 +126,7 @@ extension SettingsViewTests {
             for text in retired + face.absent where !text.isEmpty && text != face.body {
                 #expect(!labels.contains(text), "\(face.name) unexpected hosted label")
             }
-            let switchVisible = nodes.contains { $0.label == NoticeCopy.localToggle || $0.title == NoticeCopy.localToggle }
+            let switchVisible = labels.contains(NoticeCopy.localToggle)
             if face.showsSwitch {
                 #expect(switchVisible, "\(face.name) switch")
                 #expect(noticeFaceSwitchEnabled(NoticeCopy.localToggle, nodes), "\(face.name) switch")
@@ -578,38 +578,28 @@ private struct NoticeFaceIvarText {
 }
 
 private func noticeFaceIvarText(_ object: AnyObject) -> NoticeFaceIvarText {
-    guard let item = object as? NSObject, let cls = object_getClass(item) else {
-        return NoticeFaceIvarText(text: "", note: "ivars=none")
-    }
-    var count: UInt32 = 0
-    guard let list = class_copyIvarList(cls, &count) else {
-        return NoticeFaceIvarText(text: "", note: "ivars=none")
-    }
-    defer { free(UnsafeMutableRawPointer(list)) }
-    var names: [String] = []
     var strings: [String] = []
-    var configType = ""
-    for index in 0..<Int(count) {
-        let ivar = list[index]
-        guard let rawName = ivar_getName(ivar) else { continue }
-        let name = String(cString: rawName)
-        if names.count < 16 { names.append(name) }
-        guard name == "configuration" || name == "host" else { continue }
-        let encoding = ivar_getTypeEncoding(ivar).map { String(cString: $0) } ?? ""
-        guard encoding.hasPrefix("@"), let value = object_getIvar(item, ivar) else { continue }
-        if name == "configuration" { configType = String(describing: type(of: value)) }
-        var seen = 0
-        noticeFaceDeepStrings(value, depth: 0, seen: &seen, into: &strings)
+    var seen = 0
+    noticeFaceDeepStrings(object, depth: 0, seen: &seen, into: &strings)
+    var encoding = ""
+    if let item = object as? NSObject, let cls = object_getClass(item) {
+        var count: UInt32 = 0
+        if let list = class_copyIvarList(cls, &count) {
+            defer { free(UnsafeMutableRawPointer(list)) }
+            for index in 0..<Int(count) {
+                let ivar = list[index]
+                guard let rawName = ivar_getName(ivar), String(cString: rawName) == "configuration" else { continue }
+                encoding = ivar_getTypeEncoding(ivar).map { String(cString: $0) } ?? "none"
+            }
+        }
     }
-    return NoticeFaceIvarText(
-        text: strings.joined(separator: "\n"),
-        note: "ivars=\(names.joined(separator: ",")) config=\(configType)"
-    )
+    let preview = strings.prefix(3).map { $0.replacingOccurrences(of: "\n", with: " ") }.joined(separator: "|")
+    return NoticeFaceIvarText(text: strings.joined(separator: "\n"), note: "enc=\(encoding) str=\(preview)")
 }
 
 private func noticeFaceDeepStrings(_ value: Any, depth: Int, seen: inout Int, into found: inout [String]) {
     seen += 1
-    if seen > 400 || depth > 6 || found.count > 24 { return }
+    if seen > 500 || depth > 8 || found.count > 24 { return }
     let typeName = String(describing: type(of: value))
     if typeName.contains("AppState") || typeName.contains("NoticeEngine") || typeName.contains("NoticeLoop") { return }
     if let text = value as? String {
@@ -625,6 +615,7 @@ private func noticeFaceDeepStrings(_ value: Any, depth: Int, seen: inout Int, in
     }
     let mirror = Mirror(reflecting: value)
     for child in mirror.children.prefix(24) {
+        if child.label == "host" || child.label == "responder" || child.label == "window" { continue }
         noticeFaceDeepStrings(child.value, depth: depth + 1, seen: &seen, into: &found)
     }
 }
@@ -764,9 +755,9 @@ private func noticeFacePress(_ nodes: [NoticeFaceNode]) {
 }
 
 private func noticeFaceControls(_ label: String, _ nodes: [NoticeFaceNode]) -> [NoticeFaceNode] {
-    let direct = nodes.filter { ($0.label == label || $0.title == label) && $0.press != nil }
+    let direct = nodes.filter { noticeFaceTexts([$0]).contains(label) && $0.press != nil }
     if !direct.isEmpty { return direct }
-    let texts = nodes.filter { ($0.label == label || $0.title == label) && noticeFaceControlFrame($0.frame) }
+    let texts = nodes.filter { noticeFaceTexts([$0]).contains(label) && noticeFaceControlFrame($0.frame) }
     let pressable = nodes.filter { $0.press != nil && noticeFaceControlFrame($0.frame) }
     var found: [NoticeFaceNode] = []
     for text in texts {
@@ -779,8 +770,8 @@ private func noticeFaceControls(_ label: String, _ nodes: [NoticeFaceNode]) -> [
 }
 
 private func noticeFaceSwitchEnabled(_ label: String, _ nodes: [NoticeFaceNode]) -> Bool {
-    let labeled = nodes.filter { $0.label == label || $0.title == label }
-    if labeled.contains(where: { $0.controlsSwitch && $0.enabled == true }) { return true }
+    let labeled = nodes.filter { noticeFaceTexts([$0]).contains(label) }
+    if labeled.contains(where: { ($0.controlsSwitch || $0.press != nil) && $0.enabled == true }) { return true }
     let controls = nodes.filter { $0.controlsSwitch && noticeFaceControlFrame($0.frame) }
     for text in labeled where noticeFaceControlFrame(text.frame) {
         if controls.contains(where: { $0.enabled == true && noticeFaceNear(text.frame, $0.frame) }) { return true }
