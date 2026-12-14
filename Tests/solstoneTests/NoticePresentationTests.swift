@@ -80,6 +80,7 @@ private final class NoticeHarness {
     var permission = NoticePermission.authorized
     var carrier = NoticeCarrier.direct
     var view = NoticeViewState()
+    var visibleNoticeID: String?
 
     init() {
         loop = NoticeLoop(preferences: store, presenter: sink.presenter(), transport: transport)
@@ -90,6 +91,7 @@ private final class NoticeHarness {
         loop.authorization = { [weak self] in self?.permission ?? .notDetermined }
         loop.open = { [weak self] destination in self?.opened.append(destination.path) }
         loop.hostPublisher = { [weak self] in self?.published += 1 }
+        loop.visibleNoticeID = { [weak self] in self?.visibleNoticeID }
     }
 
     func serveList(_ rows: [[String: Any]], revision: Int = 3, generation: String = "g1") {
@@ -155,6 +157,20 @@ private func openHistoryThenItem(_ id: String) async -> NoticeHarness {
     harness.loop.engine.windowOpen = true
     harness.loop.engine.windowVisible = true
     harness.loop.engine.syncVisibility()
+    return harness
+}
+
+@MainActor
+private func foregroundArrival(_ id: String, path: String, visible: String?) async -> NoticeHarness {
+    let harness = NoticeHarness()
+    harness.store.set(true, pairing: pairingA)
+    harness.serveList([noticeRow(id, revision: 1)])
+    await harness.loop.step(sleep: false)
+    harness.view = NoticeViewState(open: true, visible: true, covered: false, path: path)
+    harness.visibleNoticeID = visible
+    harness.serveChanges([["id": id, "revision": 4, "op": "upsert", "alert": true]], revision: 4)
+    harness.serveDetail(id, revision: 4, title: "note")
+    await harness.loop.step(sleep: false)
     return harness
 }
 
@@ -584,13 +600,15 @@ struct NoticePresentationTests {
         #expect(harness.loop.engine.memory[itemA]?.outstanding == true)
         #expect(harness.loop.engine.cursor == 4)
         harness.view = NoticeViewState(open: true, visible: true, covered: false, path: "/app/notifications/\(itemB)")
+        harness.visibleNoticeID = itemB
         harness.serveChanges([["id": itemB, "revision": 5, "op": "upsert", "alert": true]], revision: 5)
         harness.serveDetail(itemB, revision: 5, title: "two")
         let published = harness.published
         await harness.loop.step(sleep: false)
         #expect(harness.sink.attempts.count == 1)
         #expect(harness.loop.engine.host.visible)
-        #expect(harness.loop.engine.presents(itemB))
+        #expect(!harness.loop.engine.presents(itemB))
+        #expect(harness.loop.engine.presentedID == nil)
         #expect(harness.loop.engine.host.id == nil)
         #expect(harness.loop.engine.host.intent == nil)
         #expect(harness.published == published + 1)
@@ -616,6 +634,32 @@ struct NoticePresentationTests {
         #expect(harness.loop.engine.presentedID == nil)
         #expect(harness.loop.engine.host.intent == nil)
         #expect(harness.loop.engine.lastEffect == .local)
+    }
+
+    @Test func renderedDetailSuppressesOnlyThatArrival() async {
+        let failed = await foregroundArrival(itemA, path: "/app/notifications/\(itemA)", visible: nil)
+        #expect(failed.sink.attempts.count == 1)
+        #expect(failed.loop.engine.lastEffect == .local)
+        #expect(failed.loop.engine.presentedID == nil)
+
+        let rendered = await foregroundArrival(itemA, path: "/app/notifications/\(itemA)", visible: itemA)
+        #expect(rendered.sink.attempts.isEmpty)
+        #expect(rendered.loop.engine.lastEffect == .inline)
+        #expect(!rendered.loop.engine.presents(itemA))
+
+        let back = await foregroundArrival(itemA, path: "/app/notifications/", visible: nil)
+        #expect(back.sink.attempts.count == 1)
+        #expect(back.loop.engine.lastEffect == .local)
+
+        let other = await foregroundArrival(itemB, path: "/app/notifications/\(itemA)", visible: itemA)
+        #expect(other.sink.attempts.count == 1)
+        #expect(other.sink.attempts.last?.0 == noticeID(itemB))
+        #expect(other.loop.engine.lastEffect == .local)
+
+        let unknown = await foregroundArrival(itemA, path: "/app/notifications/\(itemA)", visible: "not-an-item")
+        #expect(unknown.sink.attempts.count == 1)
+        #expect(unknown.loop.engine.lastEffect == .local)
+        #expect(unknown.loop.engine.presentedID == nil)
     }
 
     @Test func coldClickWaitsUntilTheSnapshotAgrees() async {
@@ -1273,7 +1317,7 @@ struct NoticePresentationTests {
         let coverIntent = try #require(covered.loop.engine.host.intent)
         let held = walkNoticeReadback(covered, intent: coverIntent, id: itemA, beforeRead: { second in
             if second == 2 { covered.loop.engine.covered = true }
-        }) { _ in true }
+        }) { _ in false }
         #expect(held.reads == [0, 1])
         #expect(held.consumes == 0)
         #expect(covered.loop.engine.host.intent == coverIntent)
@@ -1286,7 +1330,7 @@ struct NoticePresentationTests {
                 left.loop.engine.host.intent = nil
                 left.loop.engine.host.id = nil
             }
-        }) { _ in true }
+        }) { _ in false }
         #expect(departed.reads == Array(0...3))
         #expect(departed.consumes == 0)
         #expect(left.opened.count == 2)
@@ -1391,10 +1435,13 @@ struct NoticePresentationTests {
         #expect(!loopSource.contains("localTestPath"))
         #expect(!loopSource.contains("/api/notifications/test"))
         #expect(!loopSource.contains("/api/push/test"))
+        #expect(!loopSource.contains("noticeID(on:"))
         let app = try source("SolstoneCaptureApp.swift")
         #expect(app.contains("UNUserNotificationCenter.current().delegate = delegate"))
         #expect(app.contains("state.startNoticeLoop()"))
         let state = try source("AppState.swift")
+        #expect(state.contains("window.__solstoneVisibleNoticeId()"))
+        #expect(state.contains("contentWorld: .page"))
         #expect(state.contains("NoticeSelectionReadback.limit"))
         #expect(state.contains("Task.sleep(for: NoticeSelectionReadback.spacing)"))
         let readback = try #require(state.range(of: "private func readNoticeSelection"))

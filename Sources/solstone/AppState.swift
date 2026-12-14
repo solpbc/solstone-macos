@@ -3869,6 +3869,29 @@ public final class AppState {
         loop.hostPublisher = { [weak self] in
             self?.publishNoticeHost()
         }
+        loop.visibleNoticeID = { [weak self] in
+            guard let self, let webView = self.noticeWebView, self.noticeLoop?.engine.foreground == true else { return nil }
+            // One second is the whole sample. A page that does not answer leaves the arrival eligible.
+            let read = Task { @MainActor () -> String? in
+                let value = try await webView.callAsyncJavaScript(
+                    "return window.__solstoneVisibleNoticeId()",
+                    arguments: [:],
+                    in: nil,
+                    contentWorld: .page
+                )
+                return value as? String
+            }
+            let sampled: String?
+            do {
+                sampled = try await withTimeout(seconds: 1) { @MainActor in
+                    try await read.value
+                }
+            } catch {
+                sampled = nil
+            }
+            read.cancel()
+            return sampled
+        }
         return loop
     }
 

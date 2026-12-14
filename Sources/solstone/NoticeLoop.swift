@@ -154,6 +154,8 @@ final class NoticeLoop {
     var authorization: () async -> NoticePermission = { .notDetermined }
     var open: (JournalWindowDestination) -> Void = { _ in }
     var hostPublisher: (() -> Void)?
+    /// One read of the rendered detail. Nil, or a value that is not an item id, is not evidence.
+    var visibleNoticeID: (() async -> String?)?
 
     private var task: Task<Void, Never>?
     private var observers: [NSObjectProtocol] = []
@@ -273,7 +275,7 @@ final class NoticeLoop {
         engine.windowOpen = view.open
         engine.windowVisible = view.visible
         engine.covered = view.covered
-        engine.presentedID = NoticeEngine.noticeID(on: view.path)
+        engine.presentedID = nil
         publishVisibility()
         engine.carrier = carrier()
         engine.permission = await authorization()
@@ -447,7 +449,20 @@ final class NoticeLoop {
                 let pairing = engine.pairing
                 let generation = engine.generation
                 guard providerMatches(pairing) else { return holdCursor }
-                let intent = engine.planLive(id: change.id, revision: change.revision, alert: change.alert, detail: detail)
+                engine.presentedID = nil
+                var intent = engine.planLive(id: change.id, revision: change.revision, alert: change.alert, detail: detail)
+                if intent.effect == .local || intent.effect == .sealed, engine.foreground {
+                    let visible = await sampledVisibleID()
+                    guard engine.accepts(ticket: ticket, epoch: epoch),
+                          providerMatches(pairing),
+                          engine.pairing == pairing,
+                          engine.generation == generation else { return holdCursor }
+                    if visible == change.id {
+                        engine.presentedID = visible
+                        intent = engine.planLive(id: change.id, revision: change.revision, alert: change.alert, detail: detail)
+                        engine.presentedID = nil
+                    }
+                }
                 let armed = intent.effect == .local || intent.effect == .sealed
                 let posted = armed ? await presenter.post(pairing: pairing, generation: generation ?? "", id: change.id, title: detail.title) : false
                 guard engine.accepts(ticket: ticket, epoch: epoch), providerMatches(pairing), engine.pairing == pairing, engine.generation == generation else {
@@ -527,6 +542,13 @@ final class NoticeLoop {
         guard !Task.isCancelled, engine.accepts(ticket: ticket, epoch: epoch) else { return nil }
         guard NoticeRequestBuilder.isPrepared(request) else { return nil }
         return result
+    }
+
+    /// Ask the page once. A missing page, a thrown read, a page that left the front, or any other result does not suppress.
+    private func sampledVisibleID() async -> String? {
+        guard engine.foreground, let visibleNoticeID else { return nil }
+        guard let visible = await visibleNoticeID(), engine.foreground, NoticeID.isItem(visible) else { return nil }
+        return visible
     }
 
     private func publishVisibility() {

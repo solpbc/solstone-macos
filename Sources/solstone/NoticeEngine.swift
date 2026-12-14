@@ -208,7 +208,7 @@ struct NoticeEngine: Equatable {
 
     var foreground: Bool { windowOpen && windowVisible && !covered && !screenLocked }
 
-    /// The notice id in `/app/notifications/{id}`. A list or any other page presents nothing.
+    /// The notice id in `/app/notifications/{id}`. A list or any other address presents nothing.
     static func noticeID(on path: String?) -> String? {
         guard var path else { return nil }
         if let query = path.firstIndex(of: "?") { path = String(path[..<query]) }
@@ -220,6 +220,7 @@ struct NoticeEngine: Equatable {
         return id
     }
 
+    /// True only when this id was sampled from the rendered page.
     func presents(_ id: String) -> Bool {
         foreground && presentedID == id
     }
