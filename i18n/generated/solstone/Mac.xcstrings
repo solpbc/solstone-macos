@@ -80722,6 +80722,70 @@
         }
       }
     },
+    "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e676c696e676572": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "syncing"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "syncing"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "syncing"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "syncing"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "syncing"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "syncing"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "syncing"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "syncing"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "syncing"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "syncing"
+          }
+        }
+      }
+    },
     "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e6370617573656477616974696e67": {
       "localizations": {
         "de": {
@@ -83150,6 +83214,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "等待同步"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f7073746174757370616e652e77686174697377616974696e67": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what is waiting"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what is waiting"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what is waiting"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what is waiting"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what is waiting"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what is waiting"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what is waiting"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what is waiting"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what is waiting"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "what is waiting"
           }
         }
       }

@@ -210,6 +210,7 @@ struct SettingsView: View {
 
     // Help diagnostics are read only after the owner opens the disclosure.
     @State var diagnosticsExpanded = false
+    @State var technicalDetailsExpanded = false
     @State var diagnosticsLoading = false
     @State var diagnosticLoadGeneration: UInt = 0
     @State var diagnosticReport: DiagnosticReport?

@@ -53,6 +53,8 @@ final class TerminalSource {
     private(set) var state: State = .off
     /// Segments that could not be made ready to send, for the Terminal row.
     private(set) var unsendableCount = 0
+    /// Finished sealed terminal segments genuinely queued to sync (excluding refused/unsendable).
+    private(set) var waitingCount = 0
 
     @ObservationIgnored private let helperURL: URL
     @ObservationIgnored private let spool: URL
@@ -98,6 +100,7 @@ final class TerminalSource {
     }
 
     func start() {
+        Task { await planner.refreshWaitingCount() }
         cadence = Task { [weak self] in
             while !Task.isCancelled {
                 await self?.advanceTakeover()
@@ -259,6 +262,10 @@ final class TerminalSource {
 
     func setUnsendableCount(_ count: Int) {
         unsendableCount = count
+    }
+
+    func setWaitingCount(_ count: Int) {
+        waitingCount = count
     }
 
     func setUploading(_ working: Bool) {

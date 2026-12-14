@@ -946,6 +946,7 @@ struct ImportLiveTransport: ImportTransport {
     static let chunkSize = 64 * 1024
 
     private let httpSession: ImportHTTPSession
+    private let transferActivity: TransferActivityTracker?
 
     static func defaultChunkSessionConfiguration() -> URLSessionConfiguration {
         let config = URLSessionConfiguration.default
@@ -956,8 +957,12 @@ struct ImportLiveTransport: ImportTransport {
         return config
     }
 
-    init(sessionConfiguration: URLSessionConfiguration? = nil) {
+    init(
+        sessionConfiguration: URLSessionConfiguration? = nil,
+        transferActivity: TransferActivityTracker? = nil
+    ) {
         self.httpSession = ImportHTTPSession(configuration: sessionConfiguration ?? Self.defaultChunkSessionConfiguration())
+        self.transferActivity = transferActivity
     }
 
     private static func isSafeUploadID(_ uploadID: String) -> Bool {
@@ -978,8 +983,23 @@ struct ImportLiveTransport: ImportTransport {
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         request.setValue(String(body.contentLength), forHTTPHeaderField: "Content-Length")
         request.attachLoopbackCapability()
-        let answer = await ImportStreamedRequest.send(request, body: body)
-        return Self.classify(.save, answer)
+        let sendWork: () async -> ImportStreamedRequest.Answer = {
+            await ImportStreamedRequest.send(request, body: body)
+        }
+        let answer: ImportStreamedRequest.Answer
+        if let tracker = transferActivity {
+            answer = await tracker.withTransfer(sendWork)
+        } else {
+            answer = await sendWork()
+        }
+        let outcome = Self.classify(.save, answer)
+        switch outcome {
+        case .saved, .delivered, .readyToReview:
+            transferActivity?.recordTransferredBytes(body.contentLength)
+        case .authStop, .retry, .needsAttention:
+            break
+        }
+        return outcome
     }
 
     func start(path: String, timestamp: String, serverURL: String) async -> ImportOutcome {
@@ -1129,11 +1149,23 @@ struct ImportLiveTransport: ImportTransport {
         request.setValue(chunkSHA256, forHTTPHeaderField: "X-Chunk-Sha256")
         request.httpBody = nil
         request.attachLoopbackCapability()
-        switch await httpSession.send(request, uploadBody: data) {
+        let chunkAnswer: ImportStreamedRequest.Answer
+        if let tracker = transferActivity {
+            chunkAnswer = await tracker.withTransfer {
+                await httpSession.send(request, uploadBody: data)
+            }
+        } else {
+            chunkAnswer = await httpSession.send(request, uploadBody: data)
+        }
+        switch chunkAnswer {
         case .failed(let cause, let code):
             return .retry(cause: cause, urlError: code)
         case .answered(let status, let loopbackRefused, let responseData):
-            return classifyUploadChunkResponse(status: status, expectedID: uploadID, body: responseData, loopbackRefused: status == 403 && loopbackRefused)
+            let outcome = classifyUploadChunkResponse(status: status, expectedID: uploadID, body: responseData, loopbackRefused: status == 403 && loopbackRefused)
+            if case .accepted = outcome {
+                transferActivity?.recordTransferredBytes(Int64(data.count))
+            }
+            return outcome
         }
     }
 

@@ -61,6 +61,7 @@ final class ImportSource {
     private let appleNotesBackend: any AppleNotesBackend
     private let appleNotesCursorStore: AppleNotesCursorStore
     private let appleNotesStagingDirectory: URL
+    private let transferActivity: TransferActivityTracker?
     private var appleNotesTask: Task<Void, Never>?
     private var appleNotesCancelFlag: AppleNotesCancelFlag?
     private var activeAppleNotesRunID: UUID?
@@ -85,7 +86,8 @@ final class ImportSource {
         retrySleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
         workspaceCenter: NotificationCenter = NSWorkspace.shared.notificationCenter,
         appleNotesBackend: any AppleNotesBackend = LiveAppleNotesBackend(),
-        appleNotesDirectory: URL? = nil
+        appleNotesDirectory: URL? = nil,
+        transferActivity: TransferActivityTracker? = nil
     ) {
         self.engine = engine
         self.facts = facts
@@ -98,6 +100,7 @@ final class ImportSource {
             .appendingPathComponent("solstone-apple-notes-\(UUID().uuidString)", isDirectory: true)
         self.appleNotesCursorStore = AppleNotesCursorStore(directory: baseDir)
         self.appleNotesStagingDirectory = baseDir.appendingPathComponent("staging", isDirectory: true)
+        self.transferActivity = transferActivity
     }
 
     static func make(
@@ -107,13 +110,14 @@ final class ImportSource {
         credentialStore: PairingCredentialStore? = nil,
         sourceTotals: SourceTotals? = nil,
         reportDelivery: @escaping @Sendable (String) async -> Void = { _ in },
-        reportPairingRefused: @escaping @Sendable (String) async -> Void = { _ in }
+        reportPairingRefused: @escaping @Sendable (String) async -> Void = { _ in },
+        transferActivity: TransferActivityTracker? = nil
     ) -> ImportSource {
         let importDir = appSupportDirectory.appendingPathComponent("Solstone/import", isDirectory: true)
         let source = ImportSource(
             engine: ImportEngine(
                 directory: importDir,
-                transport: ImportLiveTransport(),
+                transport: ImportLiveTransport(transferActivity: transferActivity),
                 sourceTotals: sourceTotals,
                 onDelivered: reportDelivery,
                 onPairingRefused: reportPairingRefused
@@ -123,7 +127,8 @@ final class ImportSource {
                 guard case .url(let url) = await resolver.resolve() else { return nil }
                 return url
             },
-            appleNotesDirectory: importDir
+            appleNotesDirectory: importDir,
+            transferActivity: transferActivity
         )
         source.discoveryStore = credentialStore
         source.discoveryDirectory = appSupportDirectory.appendingPathComponent("Solstone/local-import", isDirectory: true)
@@ -594,7 +599,7 @@ extension ImportSource {
     private func exchange(_ authority: DiscoveryAuthority, _ body: Data?) async -> (Int, Data) {
         guard current(authority),
               let url = await serverURL(), let port = URL(string: url)?.port.flatMap(UInt16.init(exactly:)),
-              let response = try? await UploadClient().takeoutPhotosExchange(
+              let response = try? await UploadClient(transferActivity: transferActivity).takeoutPhotosExchange(
                 port: port, body: body, isCurrent: { [weak self] in
                     await self?.current(authority) == true
                 }

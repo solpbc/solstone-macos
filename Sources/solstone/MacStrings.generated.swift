@@ -5044,6 +5044,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_desktopshellmodel_syncinglinger() -> String {
+        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e676c696e676572", [])
+    }
+
+    @usableFromInline
     static func macos_desktopshellmodel_syncpausedwaiting(_ value0: String) -> String {
         render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e6370617573656477616974696e67", [value0])
     }
@@ -5231,6 +5236,11 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_desktopstatuspane_waitingtosync() -> String {
         render("m6d61636f732e6465736b746f7073746174757370616e652e77616974696e67746f73796e63", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopstatuspane_whatiswaiting() -> String {
+        render("m6d61636f732e6465736b746f7073746174757370616e652e77686174697377616974696e67", [])
     }
 
     @usableFromInline

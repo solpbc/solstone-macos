@@ -256,7 +256,8 @@ struct DesktopShellModelTests {
             JournalPillInputs(connection: .offline),
             JournalPillInputs(connection: .blocked),
             JournalPillInputs(upload: .starting),
-            JournalPillInputs(upload: .sending),
+            JournalPillInputs(pending: 3, activelyTransferring: true),
+            JournalPillInputs(syncingLingers: true),
             JournalPillInputs(pending: 3),
         ]
         for inputs in cases {
@@ -295,35 +296,40 @@ struct DesktopShellModelTests {
 
     @Test func pillCountsWhatIsWaiting() {
         #expect(deriveJournalPill(JournalPillInputs(connection: .offline, pending: 12)) == .offline(waiting: 12))
-        #expect(deriveJournalPill(JournalPillInputs(upload: .sending, pending: 4)) == .syncing(4))
-        #expect(deriveJournalPill(JournalPillInputs(upload: .sending)) == .waitingToSync)
+        #expect(deriveJournalPill(JournalPillInputs(pending: 4, activelyTransferring: true)) == .syncing(4))
+        #expect(deriveJournalPill(JournalPillInputs(syncingLingers: true)) == .syncing(0))
+        #expect(deriveJournalPill(JournalPillInputs(upload: .sending, pending: 4)) == .waiting(4))
     }
 
     @Test func aFinishedPassWithSegmentsLeftReadsWaitingNotSyncing() {
         #expect(deriveJournalPill(JournalPillInputs(pending: 3)) == .waiting(3))
         #expect(JournalPill.waiting(3).waiting == 3)
         #expect(!JournalPill.waiting(3).isCaughtUp)
+        #expect(!JournalPill.waiting(3).shouldPulse)
+        #expect(JournalPill.syncing(3).shouldPulse)
+        #expect(JournalPill.syncing(0).shouldPulse)
     }
 
     @Test func somethingHeldForTheOwnerNeverReadsCaughtUp() {
-        #expect(deriveJournalPill(JournalPillInputs(held: .segmentsNotWritten)) == .connectedHeld(.segmentsNotWritten))
+        #expect(deriveJournalPill(JournalPillInputs(held: .importsNeedYou)) == .connectedHeld(.importsNeedYou))
         #expect(deriveJournalPill(JournalPillInputs()) == .connected)
-        #expect(!JournalPill.connectedHeld(.segmentsNotWritten).isCaughtUp)
-        #expect(JournalPill.connectedHeld(.segmentsNotWritten).axToken != JournalPill.connected.axToken)
+        #expect(!JournalPill.connectedHeld(.importsNeedYou).isCaughtUp)
+        #expect(JournalPill.connectedHeld(.importsNeedYou).axToken != JournalPill.connected.axToken)
         // Every earlier state wins over held.
-        #expect(deriveJournalPill(JournalPillInputs(markHeld: true, held: .segmentsNotWritten)) == .confirmMark(waiting: 0))
-        #expect(deriveJournalPill(JournalPillInputs(syncPaused: true, held: .segmentsNotWritten)) == .syncPaused(waiting: 0))
-        #expect(deriveJournalPill(JournalPillInputs(pairingRefused: true, held: .segmentsNotWritten)) == .pairAgain(waiting: 0))
-        #expect(deriveJournalPill(JournalPillInputs(connection: .offline, held: .segmentsNotWritten)) == .offline(waiting: 0))
-        #expect(deriveJournalPill(JournalPillInputs(connection: .waiting, held: .segmentsNotWritten)) == .connecting)
-        #expect(deriveJournalPill(JournalPillInputs(pending: 2, held: .segmentsNotWritten)) == .waiting(2))
+        #expect(deriveJournalPill(JournalPillInputs(markHeld: true, held: .importsNeedYou)) == .confirmMark(waiting: 0))
+        #expect(deriveJournalPill(JournalPillInputs(syncPaused: true, held: .importsNeedYou)) == .syncPaused(waiting: 0))
+        #expect(deriveJournalPill(JournalPillInputs(pairingRefused: true, held: .importsNeedYou)) == .pairAgain(waiting: 0))
+        #expect(deriveJournalPill(JournalPillInputs(connection: .offline, held: .importsNeedYou)) == .offline(waiting: 0))
+        #expect(deriveJournalPill(JournalPillInputs(connection: .waiting, held: .importsNeedYou)) == .connecting)
+        #expect(deriveJournalPill(JournalPillInputs(pending: 2, held: .importsNeedYou)) == .waiting(2))
+        #expect(deriveJournalPill(JournalPillInputs(syncingLingers: true, held: .importsNeedYou)) == .syncing(0))
     }
 
     @Test func everyPillTokenIsInTheAXContract() throws {
         let pills: [JournalPill] = [
             .needsNewLink, .notPaired, .confirmMark(waiting: 1), .syncPaused(waiting: 1), .pairAgain(waiting: 1),
-            .offline(waiting: 1), .connecting, .syncing(1), .waiting(1), .waitingToSync, .readyToReview(1), .connected,
-            .connectedHeld(.segmentsNotWritten),
+            .offline(waiting: 1), .connecting, .syncing(1), .syncing(0), .waiting(1), .readyToReview(1), .connected,
+            .connectedHeld(.importsNeedYou),
         ]
         let listed = try #require(AXContract.vocabularies["JournalPill"])
         for pill in pills { #expect(listed.contains(pill.axToken), "\(pill.axToken)") }
@@ -381,7 +387,9 @@ struct DesktopShellModelTests {
         #expect(menuStatusLine(.waiting(3)).hasSuffix(JournalPill.waiting(3).text))
         #expect(menuStatusLine(.waiting(3)) != JournalPill.waiting(3).text)
         #expect(menuStatusLine(.waiting(3)).hasPrefix(JournalPill.connected.text))
-        #expect(menuStatusLine(.connectedHeld(.segmentsNotWritten)) != menuStatusLine(.connected))
+        #expect(menuStatusLine(.connectedHeld(.importsNeedYou)) != menuStatusLine(.connected))
+        #expect(!menuStatusLine(.syncing(0)).isEmpty)
+        #expect(menuStatusLine(.syncing(0)) != menuStatusLine(.connected))
     }
 
     @Test func statusRowsCarryTheTotalAloneOrNothingYetAcross() throws {

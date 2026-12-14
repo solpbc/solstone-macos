@@ -512,4 +512,68 @@ struct DesktopShellSnapshotTests {
             try render(view, size: CGSize(width: 1160, height: 900), to: "add-more-offline-fallback", dark: dark)
         }
     }
+
+    @Test func syncStatusUnificationStates() throws {
+        // Active syncing (pulsing orange pill + status lead without "waiting to sync" + "what is waiting")
+        let syncingApp = state(.good)
+        var syncingPill = Self.inputs(.good).1
+        syncingPill.pending = 3
+        syncingPill.activelyTransferring = true
+        syncingPill.waitingSources = [.screen, .audio, .obsidian]
+        syncingApp.snapshotJournalPillInputs = syncingPill
+
+        // Calm waiting (neutral non-pulsing pill + status lead with "waiting to sync" + calm "connected" + "what is waiting")
+        let waitingApp = state(.good)
+        var waitingPill = Self.inputs(.good).1
+        waitingPill.pending = 3
+        waitingPill.activelyTransferring = false
+        waitingPill.waitingSources = [.screen, .audio, .obsidian]
+        waitingApp.snapshotJournalPillInputs = waitingPill
+
+        // Unwritten segments kept quiet on owner surfaces, inspectable/removable inside expanded technical details
+        let unwrittenApp = state(.good)
+        unwrittenApp.uploadCoordinator.handleProgressEvent(.syncComplete(
+            context: nil,
+            remaining: 0,
+            unwritten: [UnwrittenSegment(day: "20261213", segment: "143000_300")]
+        ))
+
+        for dark in [false, true] {
+            let deckSyncing = SettingsView(
+                appState: syncingApp, updateController: updateController(), selectedTab: .home, initialStorageUsedMB: 42
+            )
+            try render(deckSyncing, size: windowSize, to: "deck-syncing", dark: dark)
+
+            let deckWaiting = SettingsView(
+                appState: waitingApp, updateController: updateController(), selectedTab: .home, initialStorageUsedMB: 42
+            )
+            try render(deckWaiting, size: windowSize, to: "deck-waiting", dark: dark)
+
+            let paneSyncing = SettingsView(
+                appState: syncingApp, updateController: updateController(), selectedTab: .home,
+                initialHomePane: .status, initialStorageUsedMB: 42
+            )
+            try render(paneSyncing, size: CGSize(width: 1160, height: 900), to: "pane-status-syncing", dark: dark)
+
+            let paneWaiting = SettingsView(
+                appState: waitingApp, updateController: updateController(), selectedTab: .home,
+                initialHomePane: .status, initialStorageUsedMB: 42
+            )
+            try render(paneWaiting, size: CGSize(width: 1160, height: 900), to: "pane-status-waiting", dark: dark)
+
+            unwrittenApp.snapshotTechnicalDetailsExpanded = false
+            let paneUnwrittenCollapsed = SettingsView(
+                appState: unwrittenApp, updateController: updateController(), selectedTab: .home,
+                initialHomePane: .status, initialStorageUsedMB: 42
+            )
+            try render(paneUnwrittenCollapsed, size: CGSize(width: 1160, height: 900), to: "pane-status-unwritten-collapsed", dark: dark)
+
+            unwrittenApp.snapshotTechnicalDetailsExpanded = true
+            let paneUnwrittenExpanded = SettingsView(
+                appState: unwrittenApp, updateController: updateController(), selectedTab: .home,
+                initialHomePane: .status, initialStorageUsedMB: 42
+            )
+            try render(paneUnwrittenExpanded, size: CGSize(width: 1160, height: 900), to: "pane-status-unwritten-expanded", dark: dark)
+        }
+    }
 }

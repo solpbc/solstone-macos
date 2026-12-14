@@ -6,6 +6,41 @@ import Foundation
 import os
 import SolstoneCore
 
+/// Primary owner-recognized origin source for a multi-source capture segment.
+/// Precedence: screen video (`*_screen.mp4`) > audio (`*_audio.m4a`) > standalone
+/// desktop activity / protected video metadata (attributed under `screen`).
+public enum SegmentPrimarySource: String, CaseIterable, Hashable, Sendable {
+    case screen
+    case audio
+
+    public static func primary(forMediaURLs media: [URL]) -> SegmentPrimarySource? {
+        guard !media.isEmpty else { return nil }
+        let names = media.map(\.lastPathComponent)
+        if names.contains(where: { $0.hasSuffix("_screen.mp4") }) {
+            return .screen
+        }
+        if names.contains(where: { $0.hasSuffix("_audio.m4a") }) {
+            return .audio
+        }
+        if names.contains(where: { $0.hasSuffix("_desktop_activity.jsonl") || $0.hasSuffix("_protected_video.jsonl") }) {
+            return .screen
+        }
+        return nil
+    }
+}
+
+/// Sealed queued segment count and per-primary-source counts for owner status surfaces.
+/// Invariant: `primaryCounts.values.reduce(0, +) == total`.
+public struct SegmentWaitingSnapshot: Equatable, Sendable {
+    public var total: Int
+    public var primaryCounts: [SegmentPrimarySource: Int]
+
+    public init(total: Int = 0, primaryCounts: [SegmentPrimarySource: Int] = [:]) {
+        self.total = total
+        self.primaryCounts = primaryCounts
+    }
+}
+
 /// A segment the journal received and answered it would not write. It stays on this mac
 /// until the owner removes it or the journal answers it differently.
 public struct UnwrittenSegment: Equatable, Hashable, Sendable {
@@ -58,6 +93,8 @@ public actor SyncService {
         /// changed metadata after media offload, or unreadable metadata. Independent
         /// segments can still sync.
         case segmentUnprovable(segment: String)
+        /// Authoritative sealed queued segment count and primary-source breakdown.
+        case waitingSnapshot(SegmentWaitingSnapshot)
     }
 
     struct ProgressEnvelope: Sendable {
@@ -156,7 +193,10 @@ public actor SyncService {
     }
 
     private enum SegmentBoundKind: Sendable, Equatable {
+        /// Non-retryable refusal from the journal (excluded from waiting counts across pacing cycles).
         case deterministic(status: Int, reasonCode: String?)
+        /// Transient retryable answer from the journal (`bodyStatus == "retryable"` — stays in waiting counts).
+        case retryable(status: Int, reasonCode: String?)
         case receivedNotWritten
     }
 
@@ -195,6 +235,8 @@ public actor SyncService {
 
     private var deviceQuietUntil: Date?
     private var segmentBounds: [SegmentAddress: SegmentBound] = [:]
+    /// Segments that failed local upload preparation or exceeded protocol limits under the current context.
+    private var blockedSegments: Set<SegmentAddress> = []
 
     // MARK: - State
 
@@ -307,6 +349,7 @@ public actor SyncService {
         if newContext != self.journalContext {
             self.deviceQuietUntil = nil
             self.segmentBounds.removeAll()
+            self.blockedSegments.removeAll()
         }
         // A declined segment belongs to the journal that declined it. Only another journal
         // clears the list: a context that goes away and comes back to the same journal, or a
@@ -358,6 +401,83 @@ public actor SyncService {
     ) throws -> T? {
         guard let pairingCredentialStore else { return try operation() }
         return try pairingCredentialStore.withOrdinarySyncAdmission(context, operation: operation)
+    }
+
+    /// Read-only waiting snapshot of sealed segments genuinely queued to sync.
+    public func scanWaitingSnapshot() -> SegmentWaitingSnapshot {
+        let snapshot = discover()
+        guard snapshot.failure == nil else {
+            return SegmentWaitingSnapshot()
+        }
+        return computeWaitingSnapshot(
+            candidatesByDay: snapshot.candidatesByDay,
+            settledKeys: [],
+            unprovableKeys: [],
+            context: journalContext
+        )
+    }
+
+    private func isNonRetryableRefusalBound(for address: SegmentAddress) -> Bool {
+        guard let bound = segmentBounds[address] else { return false }
+        switch bound.kind {
+        case .deterministic, .receivedNotWritten:
+            return true
+        case .retryable:
+            return false
+        }
+    }
+
+    private func makeWaitingSnapshot(from queued: [UnwrittenSegment: SegmentPrimarySource]) -> SegmentWaitingSnapshot {
+        var primaryCounts: [SegmentPrimarySource: Int] = [:]
+        for primary in queued.values {
+            primaryCounts[primary, default: 0] += 1
+        }
+        return SegmentWaitingSnapshot(total: queued.count, primaryCounts: primaryCounts)
+    }
+
+    private func computeWaitingSnapshot(
+        candidatesByDay: [String: [DiscoveredCandidate]],
+        settledKeys: Set<UnwrittenSegment>,
+        unprovableKeys: Set<UnwrittenSegment>,
+        context: JournalUploadContext?
+    ) -> SegmentWaitingSnapshot {
+        var total = 0
+        var primaryCounts: [SegmentPrimarySource: Int] = [:]
+        for (day, candidates) in candidatesByDay {
+            for candidate in candidates {
+                let segment = convertSegmentPath(candidate.segmentURL).segment
+                let key = UnwrittenSegment(day: day, segment: segment)
+                guard !settledKeys.contains(key),
+                      !unprovableKeys.contains(key),
+                      held[key] == nil else {
+                    continue
+                }
+                guard let primary = SegmentPrimarySource.primary(forMediaURLs: candidate.media) else {
+                    continue
+                }
+                let metadata = readSegmentMetadata(segmentURL: candidate.segmentURL, segment: segment)
+                guard metadata != .unreadable else { continue }
+                if let context {
+                    let address = SegmentAddress(fingerprint: context.fingerprint.value, day: day, segment: segment)
+                    if blockedSegments.contains(address) || isNonRetryableRefusalBound(for: address) {
+                        continue
+                    }
+                    if !segmentNeedsUpload(
+                        segmentURL: candidate.segmentURL,
+                        day: day,
+                        segment: segment,
+                        filesToUpload: candidate.media,
+                        metadataState: metadata,
+                        context: context
+                    ) {
+                        continue
+                    }
+                }
+                total += 1
+                primaryCounts[primary, default: 0] += 1
+            }
+        }
+        return SegmentWaitingSnapshot(total: total, primaryCounts: primaryCounts)
     }
 
     /// Check if sync has a coherent journal upload context
@@ -621,15 +741,19 @@ public actor SyncService {
             }
         }
 
-        // Declined segments that discovery no longer finds have left this mac.
+        // Declined and blocked segments that discovery no longer finds have left this mac.
         if snapshot.failure == nil {
             var present = Set<UnwrittenSegment>()
+            var presentAddresses = Set<SegmentAddress>()
             for (day, candidates) in candidatesByDay {
                 for candidate in candidates {
-                    present.insert(UnwrittenSegment(day: day, segment: convertSegmentPath(candidate.segmentURL).segment))
+                    let segment = convertSegmentPath(candidate.segmentURL).segment
+                    present.insert(UnwrittenSegment(day: day, segment: segment))
+                    presentAddresses.insert(SegmentAddress(fingerprint: context.fingerprint.value, day: day, segment: segment))
                 }
             }
             held = held.filter { present.contains($0.key) }
+            blockedSegments = blockedSegments.filter { presentAddresses.contains($0) }
         }
         // Decided once, at one instant: declined segments still inside their bound are not
         // walked, so they never count as syncing.
@@ -646,6 +770,42 @@ public actor SyncService {
                 }
             }
         }
+        struct PassCandidatePrep {
+            let metadata: SegmentMetadataState
+            let needsUpload: Bool
+        }
+        var passPrep: [UnwrittenSegment: PassCandidatePrep] = [:]
+        var queuedPrimaryByKey: [UnwrittenSegment: SegmentPrimarySource] = [:]
+        for (day, candidates) in candidatesByDay {
+            for candidate in candidates {
+                let segment = convertSegmentPath(candidate.segmentURL).segment
+                let key = UnwrittenSegment(day: day, segment: segment)
+                let metadata = readSegmentMetadata(segmentURL: candidate.segmentURL, segment: segment)
+                let needsUpload: Bool
+                if candidate.media.isEmpty || metadata == .unreadable {
+                    needsUpload = false
+                } else {
+                    needsUpload = segmentNeedsUpload(
+                        segmentURL: candidate.segmentURL,
+                        day: day,
+                        segment: segment,
+                        filesToUpload: candidate.media,
+                        metadataState: metadata,
+                        context: context
+                    )
+                }
+                passPrep[key] = PassCandidatePrep(metadata: metadata, needsUpload: needsUpload)
+                let address = SegmentAddress(fingerprint: context.fingerprint.value, day: day, segment: segment)
+                if needsUpload,
+                   held[key] == nil,
+                   !blockedSegments.contains(address),
+                   !isNonRetryableRefusalBound(for: address),
+                   let primary = SegmentPrimarySource.primary(forMediaURLs: candidate.media) {
+                    queuedPrimaryByKey[key] = primary
+                }
+            }
+        }
+        emitProgress(.waitingSnapshot(makeWaitingSnapshot(from: queuedPrimaryByKey)))
         let totalSegments = candidatesByDay.values.reduce(0) { $0 + $1.count } - skipHeld.count
 
         if let failure = snapshot.failure, totalSegments == 0 {
@@ -688,14 +848,9 @@ public actor SyncService {
             switch probeResult {
             case .success:
                 emitProgress(.journalContactSucceeded(context: context))
-                // The quiet window skips the upload walk, so every segment found is still
-                // here; the declined ones wait on the owner instead.
-                let waiting = candidatesByDay.reduce(0) { count, entry in
-                    count + entry.value.filter { candidate in
-                        held[UnwrittenSegment(day: entry.key, segment: convertSegmentPath(candidate.segmentURL).segment)] == nil
-                    }.count
-                }
-                emitProgress(.syncComplete(context: context, remaining: waiting, unwritten: unwrittenList()))
+                let waiting = makeWaitingSnapshot(from: queuedPrimaryByKey)
+                emitProgress(.waitingSnapshot(waiting))
+                emitProgress(.syncComplete(context: context, remaining: waiting.total, unwritten: unwrittenList()))
             case .failure(let classification):
                 handleProbeFailure(classification: classification, day: today)
             }
@@ -706,7 +861,6 @@ public actor SyncService {
         // Segments this pass settled: delivered, already acknowledged, or removed by the
         // journal. Every other outcome leaves the segment waiting on this mac.
         var settled = 0
-        var settledKeys = Set<UnwrittenSegment>()
         var didPOST = false
         var hasYieldedContact = false
 
@@ -720,26 +874,31 @@ public actor SyncService {
                 let heldKey = UnwrittenSegment(day: day, segment: segment)
                 if skipHeld.contains(heldKey) { continue }
                 let address = SegmentAddress(fingerprint: context.fingerprint.value, day: day, segment: segment)
-                let metaState = readSegmentMetadata(segmentURL: segmentURL, segment: segment)
+                let prep = passPrep[heldKey]
+                let metaState = prep?.metadata ?? readSegmentMetadata(segmentURL: segmentURL, segment: segment)
                 let filesToUpload = candidate.media
 
                 if filesToUpload.isEmpty {
                     Logger.upload.info("Segment \(segment, privacy: .public): no files available to establish a hold")
+                    queuedPrimaryByKey.removeValue(forKey: heldKey)
                     emitProgress(.segmentUnprovable(segment: segment))
                     checked += 1
+                    emitProgress(.waitingSnapshot(makeWaitingSnapshot(from: queuedPrimaryByKey)))
                     emitProgress(.syncProgress(checked: checked, total: totalSegments))
                     continue
                 }
 
                 if metaState == .unreadable {
                     Logger.upload.info("Segment \(segment, privacy: .public): unreadable metadata, marking unprovable")
+                    queuedPrimaryByKey.removeValue(forKey: heldKey)
                     emitProgress(.segmentUnprovable(segment: segment))
                     checked += 1
+                    emitProgress(.waitingSnapshot(makeWaitingSnapshot(from: queuedPrimaryByKey)))
                     emitProgress(.syncProgress(checked: checked, total: totalSegments))
                     continue
                 }
 
-                let needsUpload = segmentNeedsUpload(
+                let needsUpload = prep?.needsUpload ?? segmentNeedsUpload(
                     segmentURL: segmentURL,
                     day: day,
                     segment: segment,
@@ -750,14 +909,16 @@ public actor SyncService {
 
                 if !needsUpload {
                     settled += 1
-                    settledKeys.insert(heldKey)
+                    queuedPrimaryByKey.removeValue(forKey: heldKey)
                     held.removeValue(forKey: heldKey)
+                    blockedSegments.remove(address)
                 }
 
                 if needsUpload {
                     if let bound = self.segmentBounds[address], bound.quietUntil > self.now() {
                         Logger.upload.info("Segment \(segment, privacy: .public): skipped (bound active)")
                         checked += 1
+                        emitProgress(.waitingSnapshot(makeWaitingSnapshot(from: queuedPrimaryByKey)))
                         emitProgress(.syncProgress(checked: checked, total: totalSegments))
                         continue
                     }
@@ -777,6 +938,8 @@ public actor SyncService {
                     switch outcome {
                     case .blocked(let error):
                         blockedUploads += 1
+                        blockedSegments.insert(address)
+                        queuedPrimaryByKey.removeValue(forKey: heldKey)
                         if error as? UploadError == .invalidRequest {
                             uploadBlockReason = .invalidRequest
                         } else if uploadBlockReason == nil {
@@ -784,8 +947,10 @@ public actor SyncService {
                         }
                     case .succeeded:
                         settled += 1
-                        settledKeys.insert(heldKey)
+                        queuedPrimaryByKey.removeValue(forKey: heldKey)
                         held.removeValue(forKey: heldKey)
+                        blockedSegments.remove(address)
+                        self.segmentBounds.removeValue(forKey: address)
                         emitProgress(.journalContactSucceeded(context: context))
                         hasYieldedContact = true
                         let ackURL = IngestAcknowledgmentStore.acknowledgmentURL(segmentDirectory: segmentURL, segment: segment)
@@ -803,6 +968,7 @@ public actor SyncService {
                         }
 
                     case .held:
+                        emitProgress(.waitingSnapshot(makeWaitingSnapshot(from: queuedPrimaryByKey)))
                         emitProgress(.awaitingTunnel)
                         return
 
@@ -828,6 +994,7 @@ public actor SyncService {
                         } else {
                             self.deviceQuietUntil = self.now().addingTimeInterval(3600)
                         }
+                        emitProgress(.waitingSnapshot(makeWaitingSnapshot(from: queuedPrimaryByKey)))
                         emitProgress(.offline(
                             error: error.localizedDescription,
                             healthReason: healthReason,
@@ -842,8 +1009,10 @@ public actor SyncService {
                         switch scope {
                         case .segmentRemoved:
                             settled += 1
-                            settledKeys.insert(heldKey)
+                            queuedPrimaryByKey.removeValue(forKey: heldKey)
                             held.removeValue(forKey: heldKey)
+                            blockedSegments.remove(address)
+                            self.segmentBounds.removeValue(forKey: address)
                             Logger.upload.notice("Segment \(segment, privacy: .public) day=\(day, privacy: .public): segment_removed")
                             let unreadableIDs: [String] = {
                                 if case .present(let m) = metaState,
@@ -869,6 +1038,7 @@ public actor SyncService {
 
                         case .receivedNotWritten:
                             held[heldKey] = segmentURL
+                            queuedPrimaryByKey.removeValue(forKey: heldKey)
                             self.segmentBounds[address] = SegmentBound(
                                 kind: .receivedNotWritten,
                                 consecutive: 1,
@@ -879,10 +1049,17 @@ public actor SyncService {
                         case .deterministic(let status, let reasonCode):
                             held.removeValue(forKey: heldKey)
                             if let uploadErr = error as? UploadError, case .serverError(let s) = uploadErr, s.bodyStatus == "retryable" {
-                                let currentConsecutive = self.segmentBounds[address]?.consecutive ?? 0
+                                let existing = self.segmentBounds[address]
+                                // If previously non-retryable refused, keep refusal latched across retryable answers.
+                                let kind: SegmentBoundKind
+                                if let existing, case .deterministic = existing.kind {
+                                    kind = existing.kind
+                                } else {
+                                    kind = .retryable(status: status, reasonCode: reasonCode)
+                                }
                                 self.segmentBounds[address] = SegmentBound(
-                                    kind: .deterministic(status: status, reasonCode: reasonCode),
-                                    consecutive: currentConsecutive,
+                                    kind: kind,
+                                    consecutive: existing?.consecutive ?? 0,
                                     quietUntil: nowTime.addingTimeInterval(3600)
                                 )
                             } else {
@@ -896,6 +1073,11 @@ public actor SyncService {
                                     consecutive: consecutive,
                                     quietUntil: nowTime.addingTimeInterval(windowSecs)
                                 )
+                            }
+                            if isNonRetryableRefusalBound(for: address) {
+                                queuedPrimaryByKey.removeValue(forKey: heldKey)
+                            } else if let primary = SegmentPrimarySource.primary(forMediaURLs: filesToUpload) {
+                                queuedPrimaryByKey[heldKey] = primary
                             }
                             let token = reasonCode.map { "http_\(status)_\($0)" } ?? "http_\(status)"
                             Logger.upload.info("Segment \(segment, privacy: .public) day=\(day, privacy: .public): \(token, privacy: .public)")
@@ -911,6 +1093,7 @@ public actor SyncService {
                                 hasYieldedContact = true
                             }
                         case .failure(let classification):
+                            emitProgress(.waitingSnapshot(makeWaitingSnapshot(from: queuedPrimaryByKey)))
                             handleProbeFailure(classification: classification, day: today, fallbackError: error)
                             return
                         }
@@ -918,6 +1101,7 @@ public actor SyncService {
                 }
 
                 checked += 1
+                emitProgress(.waitingSnapshot(makeWaitingSnapshot(from: queuedPrimaryByKey)))
                 emitProgress(.syncProgress(checked: checked, total: totalSegments))
             }
         }
@@ -930,10 +1114,14 @@ public actor SyncService {
             case .success:
                 emitProgress(.journalContactSucceeded(context: context))
             case .failure(let classification):
+                emitProgress(.waitingSnapshot(makeWaitingSnapshot(from: queuedPrimaryByKey)))
                 handleProbeFailure(classification: classification, day: today)
                 return
             }
         }
+
+        let finalWaiting = makeWaitingSnapshot(from: queuedPrimaryByKey)
+        emitProgress(.waitingSnapshot(finalWaiting))
 
         // Discovery failure after walk
         if let failure = snapshot.failure {
@@ -948,17 +1136,10 @@ public actor SyncService {
 
         if blockedUploads > 0 {
             emitProgress(.syncBlocked(pendingCount: blockedUploads, reason: uploadBlockReason ?? .preparationFailed))
-            return
         }
         guard syncContextIsCurrent(context, epoch: epoch) else { return }
-        let remaining = candidatesByDay.reduce(0) { count, entry in
-            count + entry.value.filter { candidate in
-                let key = UnwrittenSegment(day: entry.key, segment: convertSegmentPath(candidate.segmentURL).segment)
-                return !settledKeys.contains(key) && held[key] == nil
-            }.count
-        }
-        emitProgress(.syncComplete(context: context, remaining: remaining, unwritten: unwrittenList()))
-        Logger.upload.info("Sync complete, \(remaining, privacy: .public) still on this mac")
+        emitProgress(.syncComplete(context: context, remaining: finalWaiting.total, unwritten: unwrittenList()))
+        Logger.upload.info("Sync complete, \(finalWaiting.total, privacy: .public) still on this mac")
     }
 
     private func handleProbeFailure(
@@ -1118,14 +1299,10 @@ public actor SyncService {
                 bodyURL: tempBodyURL
             )
         } catch {
-            let healthReason = observerHealthFailureReason(from: error)
-            emitProgress(.uploadFailed(
-                segment: segment,
-                error: error.localizedDescription,
-                healthReason: healthReason,
-                requestedPath: IngestProtocolV3.uploadPath,
-                context: context
-            ))
+            // Segment-local preparation/size failures stay silent on owner surfaces:
+            // preserve the file on disk and report diagnostic evidence without colliding
+            // with device-level upload errors.
+            Logger.upload.info("Segment \(segment, privacy: .public) locally blocked during preparation: \(error.localizedDescription, privacy: .public)")
             return .blocked(error)
         }
 

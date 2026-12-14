@@ -548,7 +548,7 @@ enum AXContract {
             "ImportTileState": ImportTileState.allCases.map(\.axToken),
             "JournalPill": [
                 "needs_new_link", "not_paired", "confirm_mark", "sync_paused", "pair_again",
-                "offline", "connecting", "syncing", "waiting", "waiting_to_sync", "ready_to_review",
+                "offline", "connecting", "syncing", "waiting", "ready_to_review",
                 "connected", "connected_held",
             ],
             "UploadCoordinator.Status": UploadCoordinator.Status.axTokens,

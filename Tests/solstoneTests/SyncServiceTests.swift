@@ -47,13 +47,11 @@ struct SyncServiceTests {
         let listen = Task { for await event in await service.progressStream { progress.append(event) } }
         defer { listen.cancel() }
         await service.sync()
-        for _ in 0..<100 {
-            if progress.allEvents.contains(where: { if case .syncBlocked = $0 { return true }; return false }) { break }
-            try await Task.sleep(for: .milliseconds(10))
-        }
+        await progress.waitForSyncComplete()
         #expect(progress.containsUploadSucceeded)
-        #expect(!progress.containsSyncComplete)
+        #expect(progress.containsSyncComplete)
         #expect(progress.allEvents.contains { if case .syncBlocked(1, _) = $0 { return true }; return false })
+        #expect(progress.allEvents.contains { if case .syncComplete(_, 0, _) = $0 { return true }; return false })
         #expect(try sha256(of: large) == before)
         #expect(!FileManager.default.fileExists(atPath: eligible.url.path))
         let inventory = await service.readDiagnosticBacklog()
@@ -3418,7 +3416,7 @@ struct SyncServiceTests {
         #expect(lastSyncComplete(progress)?.unwritten.count == 1)
         #expect(lastSyncComplete(progress)?.remaining == 0)
 
-        // A deterministic refusal is another answer: it leaves the held list and waits as before.
+        // A deterministic refusal is another answer: it leaves the held list and stays silent out of waiting counts.
         store.reset()
         store.registerBodyRoute(path: IngestProtocolV3.uploadPath, bodyContains: "120000_300_audio.m4a", statusCode: 422,
                                 body: "{\"status\":\"failed\",\"error\":\"nope\",\"reason_code\":\"invalid_segment\"}")
@@ -3428,7 +3426,7 @@ struct SyncServiceTests {
         listen.cancel()
         let third = try #require(lastSyncComplete(progress))
         #expect(third.unwritten.isEmpty)
-        #expect(third.remaining == 1)
+        #expect(third.remaining == 0)
     }
 
     @Test
@@ -4643,7 +4641,7 @@ struct SyncServiceTests {
         #expect(remaining == 1)
     }
 
-    @Test func refusedUploadPassCountsTheSegmentAsStillOnThisMac() async throws {
+    @Test func refusedUploadPassExcludesRefusedSegmentFromWaitingWhilePreservingFile() async throws {
         store.reset()
         let root = try makeTempDirectory("sync-refused-remaining")
         let seg = try makeSegment(root: root, segmentName: "120000_300")
@@ -4662,7 +4660,7 @@ struct SyncServiceTests {
 
         #expect(FileManager.default.fileExists(atPath: seg.url.appendingPathComponent("120000_300_audio.m4a").path))
         let remaining = try await waitForSyncCompleteRemaining(collector)
-        #expect(remaining == 1)
+        #expect(remaining == 0)
     }
 
     @Test func upgradeNoMediaFolderWithUnreadableAckIsRemovedWithoutNetwork() async throws {

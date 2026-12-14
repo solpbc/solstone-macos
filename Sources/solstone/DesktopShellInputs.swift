@@ -221,6 +221,82 @@ extension AppState {
         return SourceTotalsInstall.currentStore()?.view()
     }
 
+    /// Per-source sealed waiting counts across every waiting-capable source on this Mac.
+    var waitingCountsBySource: [StatusWaitingSource: Int] {
+        var counts: [StatusWaitingSource: Int] = [:]
+
+        // 1-2. Media segments (primary-origin attributed; sum == uploadCoordinator.pendingCount)
+        let primary = uploadCoordinator.waitingPrimaryCounts
+        if !primary.isEmpty {
+            let screenCount = primary[.screen] ?? 0
+            let audioCount = primary[.audio] ?? 0
+            if screenCount > 0 { counts[.screen] = screenCount }
+            if audioCount > 0 { counts[.audio] = audioCount }
+            let residual = uploadCoordinator.pendingCount - (screenCount + audioCount)
+            if residual > 0 {
+                counts[.screen, default: 0] += residual
+            }
+        } else if uploadCoordinator.pendingCount > 0 {
+            counts[.screen] = uploadCoordinator.pendingCount
+        }
+
+        // 3. Terminal (sealed finished spool + legacy minus refused/unsendable)
+        if let terminalWaiting = terminalSource?.waitingCount, terminalWaiting > 0 {
+            counts[.terminal] = terminalWaiting
+        }
+
+        // 4. Browsers (finalized non-empty periods, excluding open & refused/failed states)
+#if SOLSTONE_BROWSER_INTAKE_PREVIEW
+        let browserWaiting = browserHostSnapshot.value.finalizedWaitingCount
+        if browserWaiting > 0 {
+            counts[.browsers] = browserWaiting
+        }
+#endif
+
+        // 5. Obsidian (sealed outbox files only; 0 when off / confirming / waiting for journal update)
+        if let obsidianSource,
+           obsidianSource.isOn,
+           obsidianSource.phase != .needsConfirmation,
+           obsidianSource.phase != .waitingForJournalUpdate,
+           obsidianSource.snapshot.sealedOutboxFiles > 0 {
+            counts[.obsidian] = obsidianSource.snapshot.sealedOutboxFiles
+        }
+
+        // 6. Screenshots (already gated inside `presentScreenshots` on enabled/confirmed/access/capability)
+        if let screenshotWaiting = screenshotSource?.snapshot.waiting, screenshotWaiting > 0 {
+            counts[.screenshots] = screenshotWaiting
+        }
+
+        // 7. Folders + folder photos (closed windows + pendingWanted, gated on active folders & capability)
+        if let folderWaiting = folderSource?.snapshot.sealedWaiting, folderWaiting > 0 {
+            counts[.folders] = folderWaiting
+        }
+
+        // 8. Mac Photos (outbox non-refused copies, gated inside `MacPhotosSnapshot.resolve`)
+        if let photosWaiting = photosSource?.snapshot.photosWaiting, photosWaiting > 0 {
+            counts[.photos] = photosWaiting
+        }
+
+        // 9. Imports + Google Takeout Photos
+        let imports = importSource?.snapshot
+        let ordinaryImportWaiting = imports?.countsAsWaiting ?? 0
+        let takeoutWaiting: Int = {
+            guard let data = importSource?.takeoutPhotosData, !data.isEmpty else { return 0 }
+            return TakeoutPhotosModel.decode(data).waitingCount
+        }()
+        let totalImportWaiting = ordinaryImportWaiting + takeoutWaiting
+        if totalImportWaiting > 0 {
+            counts[.import] = totalImportWaiting
+        }
+
+        // 10. Glow (non-conflicted ready glows, only when glow is available for this pairing)
+        if let glow, glow.available, glow.pending > 0 {
+            counts[.glow] = glow.pending
+        }
+
+        return counts
+    }
+
     var journalPillInputs: JournalPillInputs {
 #if DEBUG || SOLSTONE_TEST_SUPPORT
         if let snapshotJournalPillInputs { return snapshotJournalPillInputs }
@@ -241,13 +317,15 @@ extension AppState {
             lastHealthReason: uploadCoordinator.lastHealthReason
         ))
         i.upload = deckUploadPhase(uploadCoordinator.status)
+        let bySource = waitingCountsBySource
+        i.waitingSources = StatusWaitingSource.allCases.filter { (bySource[$0] ?? 0) > 0 }
+        i.pending = bySource.values.reduce(0, +)
+        i.activelyTransferring = syncPresentationActivelyTransferring
+        i.syncingLingers = syncPresentationLingers
         let imports = importSource?.snapshot
-        i.pending = uploadCoordinator.pendingCount + (imports?.countsAsWaiting ?? 0) + (glow?.available == true ? glow?.pending ?? 0 : 0)
         i.readyToReview = deckHasJournal ? ((imports?.readyToReviewCount ?? 0) + journalOnlyStagedReviews.count) : 0
         if deckHasJournal, importHasFault {
             i.held = .importsNeedYou
-        } else if deckHasJournal, !uploadCoordinator.unwrittenSegments.isEmpty {
-            i.held = .segmentsNotWritten
         }
         return i
     }

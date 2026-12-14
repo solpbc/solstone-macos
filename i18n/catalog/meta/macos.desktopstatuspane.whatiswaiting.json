@@ -1,0 +1,16 @@
+{
+  "description": "what is waiting",
+  "context": "the solstone app on macOS, section heading in Sources/solstone/DesktopStatusPane.swift listing sources with queued items waiting to sync.",
+  "surfaces": [
+    "status"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 40,
+  "source_revision": "e4de227150260b4e4b12c0d27270f873988145ae3f374521f55cce8be6e8f69b",
+  "risk": "routine",
+  "auto_merge": true
+}

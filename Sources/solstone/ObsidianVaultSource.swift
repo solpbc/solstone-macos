@@ -449,9 +449,11 @@ final class ObsidianVaultSource {
             switch answer {
             case .delivered:
                 await engine.markDelivered(file)
+                snapshot = await engine.snapshot()
                 backoff.reset()
             case .invalid:
                 await engine.setAside(file)
+                snapshot = await engine.snapshot()
             case .ahead, .retry:
                 if deliveryIsCurrent(generation) { backoff.deferUntilRetry(from: clock()) }
                 return

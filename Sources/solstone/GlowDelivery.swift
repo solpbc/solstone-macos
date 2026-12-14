@@ -8,6 +8,7 @@ struct GlowDelivery {
     typealias Send = @MainActor (URLRequest, Int) async throws -> WebTileHTTPReply
     let route: SharedSourceRoute
     let current: () -> Bool
+    var transferActivity: TransferActivityTracker? = nil
     var send: Send = { request, limit in
         let (data, response) = try await BoundedLoopbackClient.execute(
             request: request, session: WebTileClient.sharedSession, deadline: .seconds(60), maxBytes: limit
@@ -47,7 +48,15 @@ struct GlowDelivery {
     }
 
     private func post(_ body: Data, id: String, index: Int? = nil) async throws {
-        let reply = try await request(index == nil ? "finish" : "part", body: body)
+        let doPost: () async throws -> WebTileHTTPReply = {
+            try await request(index == nil ? "finish" : "part", body: body)
+        }
+        let reply: WebTileHTTPReply
+        if let tracker = transferActivity {
+            reply = try await tracker.withTransfer(doPost)
+        } else {
+            reply = try await doPost()
+        }
         if reply.status == 409,
            let json = try? JSONSerialization.jsonObject(with: reply.body) as? [String: Any] {
             switch json["reason_code"] as? String {
@@ -60,6 +69,7 @@ struct GlowDelivery {
               let receipt = try? JSONDecoder().decode(Receipt.self, from: reply.body),
               receipt.id == id, receipt.index == index, receipt.sha256 == GlowFiles.digest(body)
         else { throw GlowError.invalidReceipt }
+        transferActivity?.recordTransferredBytes(Int64(body.count))
     }
 
     static func conflicts(_ directory: URL, identity: String) -> Bool {

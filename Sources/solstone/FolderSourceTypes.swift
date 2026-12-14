@@ -519,6 +519,8 @@ struct FolderSummary: Identifiable, Equatable, Sendable {
     var backfillDone: Int
     var backfillTotal: Int?
     var waiting: Int
+    /// Sealed closed-window events + local folder-photo queue genuinely deliverable for this folder.
+    var sealedWaiting: Int = 0
     var deliveredTotal: Int
     var lastAddedAt: Date?
     var lastCheckedAt: Date?
@@ -551,6 +553,7 @@ struct FoldersSnapshot: Equatable, Sendable {
     var state: DeckStateWord = .readyToSetUp
     var subline: String? = nil
     var waiting: Int = 0
+    var sealedWaiting: Int = 0
     var paired: Bool = true
     var ownerPaused: Bool = false
     var journalNeedsUpdate: Bool = false
@@ -616,12 +619,14 @@ struct FoldersSnapshot: Equatable, Sendable {
         busy: Bool
     ) -> FoldersSnapshot {
         let waiting = folders.reduce(0) { $0 + $1.waiting }
+        let sealedWaiting = folders.reduce(0) { $0 + $1.sealedWaiting }
         guard !folders.isEmpty else {
             return FoldersSnapshot(
                 folders: [],
                 state: .readyToSetUp,
                 subline: nil,
                 waiting: 0,
+                sealedWaiting: 0,
                 paired: paired,
                 ownerPaused: ownerPaused,
                 journalNeedsUpdate: journalNeedsUpdate,
@@ -700,6 +705,7 @@ struct FoldersSnapshot: Equatable, Sendable {
             state: tileState,
             subline: subline,
             waiting: waiting,
+            sealedWaiting: sealedWaiting,
             paired: paired,
             ownerPaused: ownerPaused,
             journalNeedsUpdate: journalNeedsUpdate,

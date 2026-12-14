@@ -874,12 +874,60 @@ func deriveImportTile(
 
 // MARK: - the journal pill
 
+/// Every source that can appear in Status's `"what is waiting"` list, in canonical order.
+enum StatusWaitingSource: String, CaseIterable, Hashable, Sendable {
+    case screen
+    case audio
+    case terminal
+#if SOLSTONE_BROWSER_INTAKE_PREVIEW
+    case browsers
+#endif
+    case obsidian
+    case screenshots
+    case folders
+    case photos
+    case `import`
+    case glow
+
+    var deckSource: DeckSource? {
+        switch self {
+        case .screen: return .screen
+        case .audio: return .audio
+        case .terminal: return .terminal
+#if SOLSTONE_BROWSER_INTAKE_PREVIEW
+        case .browsers: return .browsers
+#endif
+        case .obsidian: return .obsidian
+        case .screenshots: return .screenshots
+        case .folders: return .folders
+        case .photos: return .photos
+        case .import, .glow: return nil
+        }
+    }
+
+    var label: String {
+        if let deckSource { return deckSource.label }
+        switch self {
+        case .import: return ImportCopy.title
+        case .glow: return MacStrings.macos_glow_name()
+        default: return rawValue
+        }
+    }
+
+    var systemImage: String {
+        if let deckSource { return deckSource.systemImage }
+        switch self {
+        case .import: return "square.and.arrow.down"
+        case .glow: return "sparkles"
+        default: return "circle"
+        }
+    }
+}
+
 /// Why everything left on this Mac waits on the owner rather than on a sync.
 enum JournalHeld: Equatable, Sendable {
     /// Imports here that won't go on their own: each one needs the owner, or the journal needs an update.
     case importsNeedYou
-    /// Segments the journal answered it would not write.
-    case segmentsNotWritten
 }
 
 enum JournalPill: Equatable, Sendable {
@@ -890,10 +938,10 @@ enum JournalPill: Equatable, Sendable {
     case pairAgain(waiting: Int)
     case offline(waiting: Int)
     case connecting
+    /// Actively transferring items (`n > 0`) or lingering briefly after an active transfer drained (`n == 0`).
     case syncing(Int)
-    /// A finished pass left segments that will go on their own later.
+    /// Connected with sealed items queued between transfers (calm, non-pulsing).
     case waiting(Int)
-    case waitingToSync
     /// Connected, with nothing waiting to sync and 0 faults, while 1+ imports await owner review.
     case readyToReview(Int)
     case connected
@@ -909,9 +957,8 @@ enum JournalPill: Equatable, Sendable {
         case .pairAgain(let n): return n > 0 ? MacStrings.macos_desktopshellmodel_pairagainwaiting("\(n)") : MacStrings.macos_desktopshellmodel_pairagain()
         case .offline(let n): return MacStrings.macos_desktopshellmodel_offlinewaiting("\(n)")
         case .connecting: return MacStrings.macos_desktopstatuspane_connecting()
-        case .syncing(let n): return MacStrings.macos_desktopshellmodel_syncing("\(n)")
+        case .syncing(let n): return n > 0 ? MacStrings.macos_desktopshellmodel_syncing("\(n)") : MacStrings.macos_desktopshellmodel_syncinglinger()
         case .waiting(let n): return MacStrings.macos_desktopshellmodel_waiting("\(n)")
-        case .waitingToSync: return MacStrings.macos_desktopstatuspane_waitingtosync()
         case .readyToReview(let n): return MacStrings.macos_desktopimportpage_pillready_plural(n)
         case .connected, .connectedHeld: return MacStrings.macos_desktopshellmodel_connected()
         }
@@ -920,10 +967,16 @@ enum JournalPill: Equatable, Sendable {
     /// Green only when the last sync pass said everything reached the journal.
     var isCaughtUp: Bool { self == .connected }
 
+    /// Pulsing orange indicator applies only while actively syncing or lingering after active transfer.
+    var shouldPulse: Bool {
+        if case .syncing = self { return true }
+        return false
+    }
+
     var waiting: Int {
         switch self {
-        case .confirmMark(let n), .syncPaused(let n), .pairAgain(let n), .offline(let n), .syncing(let n), .waiting(let n): return n
-        case .needsNewLink, .notPaired, .connecting, .waitingToSync, .readyToReview, .connected, .connectedHeld: return 0
+        case .confirmMark(let n), .syncPaused(let n), .pairAgain(let n), .offline(let n), .syncing(let n), .waiting(let n): return max(0, n)
+        case .needsNewLink, .notPaired, .connecting, .readyToReview, .connected, .connectedHeld: return 0
         }
     }
 
@@ -938,7 +991,6 @@ enum JournalPill: Equatable, Sendable {
         case .connecting: return "connecting"
         case .syncing: return "syncing"
         case .waiting: return "waiting"
-        case .waitingToSync: return "waiting_to_sync"
         case .readyToReview: return "ready_to_review"
         case .connected: return "connected"
         case .connectedHeld: return "connected_held"
@@ -966,6 +1018,12 @@ struct JournalPillInputs: Equatable, Sendable {
     var connection: DeckConnection = .reachable
     var upload: DeckUploadPhase = .synced
     var pending = 0
+    /// True only while an upload is actively in flight or within the 15 s rolling byte window.
+    var activelyTransferring = false
+    /// True for 1.5 s immediately after an active transfer drains to zero.
+    var syncingLingers = false
+    /// Canonical ordered sources with sealed queued items waiting to sync.
+    var waitingSources: [StatusWaitingSource] = []
     /// Set when something on this Mac waits on the owner, so the pill never reads caught up.
     var held: JournalHeld?
     /// Imports awaiting owner preview & confirmation in the journal (non-fault).
@@ -983,15 +1041,18 @@ func deriveJournalPill(_ i: JournalPillInputs) -> JournalPill {
     case .offline, .blocked: return .offline(waiting: i.pending)
     case .reachable: break
     }
-    switch i.upload {
-    case .starting: return .connecting
-    case .sending: return i.pending > 0 ? .syncing(i.pending) : .waitingToSync
-    case .synced:
-        if i.pending > 0 { return .waiting(i.pending) }
-        if let held = i.held { return .connectedHeld(held) }
-        if i.readyToReview > 0 { return .readyToReview(i.readyToReview) }
-        return .connected
+    if i.pending > 0 {
+        return i.activelyTransferring ? .syncing(i.pending) : .waiting(i.pending)
     }
+    if i.syncingLingers {
+        return .syncing(0)
+    }
+    if i.upload == .starting {
+        return .connecting
+    }
+    if let held = i.held { return .connectedHeld(held) }
+    if i.readyToReview > 0 { return .readyToReview(i.readyToReview) }
+    return .connected
 }
 
 /// The status pane's `connection` fact. Offline says it in the words every computer uses; any other
@@ -1014,8 +1075,8 @@ func deckConnection(_ row: MenubarStatusRowState) -> DeckConnection {
 func deckUploadPhase(_ status: UploadCoordinator.Status) -> DeckUploadPhase {
     switch status {
     case .notSynced, .awaitingTunnel: return .starting
-    case .syncing, .uploading, .retrying, .offline, .blocked: return .sending
-    case .synced: return .synced
+    case .uploading: return .sending
+    case .syncing, .retrying, .offline, .blocked, .synced: return .synced
     }
 }
 

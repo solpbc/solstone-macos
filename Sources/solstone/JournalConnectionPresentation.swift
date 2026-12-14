@@ -193,9 +193,9 @@ struct SyncingPresenter: Sendable, Equatable {
 
     static func isInProgress(_ status: UploadCoordinator.Status) -> Bool {
         switch status {
-        case .syncing, .uploading, .retrying:
+        case .uploading:
             return true
-        case .notSynced, .synced, .offline, .awaitingTunnel, .blocked:
+        case .notSynced, .syncing, .retrying, .synced, .offline, .awaitingTunnel, .blocked:
             return false
         }
     }

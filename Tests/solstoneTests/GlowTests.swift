@@ -326,11 +326,11 @@ struct GlowTests {
         await controller.finishPass()
         controller.wake()
         await controller.finishPass()
-        #expect(controller.conflict && controller.pending == 1 && conflicts == 1)
+        #expect(controller.conflict && controller.pending == 0 && conflicts == 1)
         #expect(!FileManager.default.fileExists(atPath: next.path))
         let cold = GlowController(root: root)
         cold.update(identity: route.identity, route: nil)
-        #expect(cold.conflict)
+        #expect(cold.conflict && cold.pending == 0)
         cold.update(identity: "other", route: nil)
         #expect(!cold.conflict && cold.pending == 1)
     }

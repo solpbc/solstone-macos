@@ -173,6 +173,34 @@ struct DeckStateLine: View {
     }
 }
 
+/// Pulsing sol-orange dot for active syncing (static filled orange under Reduce Motion).
+struct SyncingPulseDot: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var dimmed = false
+
+    var body: some View {
+        Circle()
+            .fill(SetupChromeColor.solOrange)
+            .frame(width: 7, height: 7)
+            .opacity(reduceMotion ? 1.0 : (dimmed ? 0.35 : 1.0))
+            .onAppear {
+                guard !reduceMotion else { return }
+                withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) {
+                    dimmed = true
+                }
+            }
+            .onChange(of: reduceMotion) { _, reduced in
+                if reduced {
+                    withAnimation(nil) { dimmed = false }
+                } else {
+                    withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) {
+                        dimmed = true
+                    }
+                }
+            }
+    }
+}
+
 /// The status pill: whether what was taken in reached the journal. Never a source's state.
 struct JournalPillButton: View {
     let pill: JournalPill
@@ -185,6 +213,8 @@ struct JournalPillButton: View {
             HStack(spacing: 6) {
                 if pill.isCaughtUp {
                     Circle().fill(SetupChromeColor.successDot(for: scheme)).frame(width: 7, height: 7)
+                } else if pill.shouldPulse {
+                    SyncingPulseDot()
                 } else if case .readyToReview = pill {
                     ZStack {
                         Circle()

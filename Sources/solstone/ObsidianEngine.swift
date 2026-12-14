@@ -80,6 +80,8 @@ struct ObsidianEngineSnapshot: Equatable, Sendable {
     var vaultUnreadable = false
     var partUnreadable = false
     var waiting = 0
+    /// Count of sealed delivery files in `outboxRoot` (excludes unclosed 5-min pending windows and `setAside`).
+    var sealedOutboxFiles = 0
     var notOnDevice = 0
     var tooLarge = 0
     var setAside = 0
@@ -190,7 +192,7 @@ actor ObsidianEngine {
     func snapshot() -> ObsidianEngineSnapshot {
         ObsidianEngineSnapshot(
             state: state, lastCheckedMs: lastCheckedMs, lastWalkSeconds: lastWalkSeconds, vaultUnreadable: vaultUnreadable, partUnreadable: partUnreadable,
-            waiting: pendingCount + outboxLines, notOnDevice: notOnDevice,
+            waiting: pendingCount + outboxLines, sealedOutboxFiles: outboxFiles().count, notOnDevice: notOnDevice,
             tooLarge: tooLarge, setAside: setAsideCount
         )
     }

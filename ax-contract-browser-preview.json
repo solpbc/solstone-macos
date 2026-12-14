@@ -958,7 +958,6 @@
       "connecting",
       "syncing",
       "waiting",
-      "waiting_to_sync",
       "ready_to_review",
       "connected",
       "connected_held"

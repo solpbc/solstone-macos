@@ -83,15 +83,21 @@ final class GlowController {
     private(set) var conflict = false
     private func recount() {
         do {
-            let ready = try entries().filter { $0.pathExtension == "ready" }
-            pending = ready.count
-            conflict = false
-            if let identity { conflict = ready.contains { GlowDelivery.conflicts($0, identity: identity) } }
+            let allReady = try entries().filter { $0.pathExtension == "ready" }
+            if let identity {
+                let conflicted = allReady.filter { GlowDelivery.conflicts($0, identity: identity) }
+                conflict = !conflicted.isEmpty
+                pending = allReady.count - conflicted.count
+            } else {
+                conflict = false
+                pending = allReady.count
+            }
         } catch { storageUnavailable() }
     }
     var currentRoute: () -> SharedSourceRoute? = { nil }
     var refresh: (SharedSourceRoute) async throws -> Void = { _ in }
     var transmit: GlowDelivery.Send?
+    var transferActivity: TransferActivityTracker?
     var close: (() -> Void)?
     var available: Bool { identity != nil && identity == cache?.pairing && cache?.enabled == true }
     var bundle: GlowBundle? { available ? cache?.bundle : nil }
@@ -271,7 +277,7 @@ final class GlowController {
         var client = GlowDelivery(route: route, current: { [weak self] in
             guard let self else { return false }
             return token == self.generation && self.currentRoute() == route && self.online && !self.paused
-        })
+        }, transferActivity: transferActivity)
         if let transmit { client.send = transmit }
         deliveryHeld = false
         do {
@@ -287,7 +293,7 @@ final class GlowController {
             }
             for file in try entries() where file.pathExtension == "ready" {
                 do { try await client.deliver(file); recount() }
-                catch GlowError.conflict { conflict = true }
+                catch GlowError.conflict { conflict = true; recount() }
                 catch GlowError.unavailable { throw GlowError.unavailable }
                 catch {
                     guard client.current() else { return }

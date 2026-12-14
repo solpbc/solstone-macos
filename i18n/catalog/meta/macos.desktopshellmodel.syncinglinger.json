@@ -1,0 +1,16 @@
+{
+  "description": "syncing",
+  "context": "the solstone app on macOS, pill label in Sources/solstone/DesktopShellModel.swift during brief post-drain linger right after an active transfer finishes.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 20,
+  "source_revision": "d768e8c72ed45a3c76fbe689db4178483bc674da29966cea3b8af8a98cc7678e",
+  "risk": "routine",
+  "auto_merge": true
+}

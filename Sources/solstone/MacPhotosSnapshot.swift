@@ -30,6 +30,8 @@ struct MacPhotosSnapshot: Equatable, Sendable {
     var configuredForDeclaration: Bool
     /// True while scanning or transferring so `FolderSyncWorker` polls on a shorter cadence.
     var busy: Bool
+    /// Sealed non-refused local photo copies genuinely queued to sync (0 when source inactive/unpaired/unsupported).
+    var photosWaiting: Int = 0
 
     static let notSetUp = MacPhotosSnapshot(
         state: .readyToSetUp,
@@ -42,7 +44,8 @@ struct MacPhotosSnapshot: Equatable, Sendable {
         runningForMacPause: false,
         pausedForMac: false,
         configuredForDeclaration: false,
-        busy: false
+        busy: false,
+        photosWaiting: 0
     )
 
     static func resolve(
@@ -59,6 +62,7 @@ struct MacPhotosSnapshot: Equatable, Sendable {
         lastPromptResult: PhotosAccessState?,
         ownerPaused: Bool,
         switchingLibraryGuard: Bool = false,
+        outboxWaitingCount: Int = 0,
         vocabulary: any PhotosLibraryVocabulary = MacPhotosCopy.shared,
         locale: Locale = .current,
         now: Date = Date(),
@@ -263,6 +267,13 @@ struct MacPhotosSnapshot: Equatable, Sendable {
             && (state == .on || state == .paused || state == .needsAttention)
         let runningForMacPause = document.enabled && !turnedOffInJournal && (state == .on || state == .settingUp)
 
+        let deliverable = paired
+            && !journalTooOld
+            && document.enabled
+            && !turnedOffInJournal
+            && access == .full
+            && availability == .available
+            && journal?.isAlbumCheckHold != true
         let resolved = MacPhotosSnapshot(
             state: state,
             subline: subline,
@@ -274,7 +285,8 @@ struct MacPhotosSnapshot: Equatable, Sendable {
             runningForMacPause: runningForMacPause,
             pausedForMac: false,
             configuredForDeclaration: configuredForDeclaration,
-            busy: busy && state != .paused && state != .off && state != .readyToSetUp
+            busy: busy && state != .paused && state != .off && state != .readyToSetUp,
+            photosWaiting: deliverable ? max(0, outboxWaitingCount) : 0
         )
         return applyWholeComputerPause(resolved, ownerPaused: ownerPaused)
     }

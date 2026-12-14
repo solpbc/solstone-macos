@@ -1442,6 +1442,26 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         return destinationGeneration
     }
 
+    /// Count of finalized non-empty periods queued to deliver (excluding open periods and
+    /// non-deliverable/refused failure states). Fail-closed `0` on store/SQLite errors.
+    public func finalizedWaitingCount() -> Int {
+        lock.lock()
+        defer { lock.unlock() }
+        guard !isStoreFailed, !deliveryStopped else { return 0 }
+        if let failure = deliveryFailure,
+           ["journal_rejected", "age_policy", "local_io", "unaccepted_lost"].contains(failure) {
+            return 0
+        }
+        do {
+            return try query("SELECT COUNT(*) FROM periods WHERE state = 'finalized' AND committed_length > 0") { stmt in
+                guard try stepChecked(stmt) == SQLITE_ROW else { return 0 }
+                return Int(sqlite3_column_int64(stmt, 0))
+            }
+        } catch {
+            return 0
+        }
+    }
+
     public func getDestinationGeneration() -> String? {
         lock.withLock { destinationGeneration }
     }

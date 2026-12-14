@@ -1850,6 +1850,8 @@
 	<string>⁨%1$@⁩, da ⁨%2$@⁩</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e67</key>
 	<string>⁨%1$@⁩ in sincronizzazione</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e676c696e676572</key>
+	<string>syncing</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e6370617573656477616974696e67</key>
 	<string>sincronizzazione in pausa · ⁨%1$@⁩ in attesa</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e656564736d6963726f70686f6e65616363657373</key>
@@ -1926,6 +1928,8 @@
 	<string>questa azione rimuove la copia dal dispositivo. ciò che il tuo diario non ha preso non ci arriverà più.</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e77616974696e67746f73796e63</key>
 	<string>in attesa di sincronizzazione</string>
+	<key>m6d61636f732e6465736b746f7073746174757370616e652e77686174697377616974696e67</key>
+	<string>what is waiting</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e796f75726a6f75726e616c636f756c646e7474616b65616c6c6f6674686973</key>
 	<string>il tuo diario non è riuscito a prendere tutto.</string>
 	<key>m6d61636f732e646961676e6f73746963732e6261636b6c6f67</key>

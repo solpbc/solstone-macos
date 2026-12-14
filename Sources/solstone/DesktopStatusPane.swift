@@ -2,12 +2,105 @@
 // Copyright (c) 2026 sol pbc
 
 import AppKit
+import SetupChrome
 import SolstoneCore
 import SwiftUI
 
-// The status pane: the status and its line, one row per source with what it has taken in, then the
-// journal's own facts and the technical details. A source row never says the source's state or
-// fault: its tile beside the pane says that.
+/// Structural status-lead presentation derived from `JournalPill`, separated from view rendering
+/// so unit tests can assert behavioral invariants without pinning localized copy strings.
+struct DesktopStatusLeadPresentation: Equatable, Sendable {
+    var showsCount: Bool = false
+    var count: Int = 0
+    var showsWaitingCaption: Bool = false
+    var showsConnectedLine: Bool = false
+    var pulses: Bool = false
+
+    static func resolve(_ pill: JournalPill) -> DesktopStatusLeadPresentation {
+        switch pill {
+        case .syncing(let n):
+            return DesktopStatusLeadPresentation(
+                showsCount: n > 0,
+                count: max(0, n),
+                showsWaitingCaption: false,
+                showsConnectedLine: false,
+                pulses: true
+            )
+        case .waiting(let n):
+            return DesktopStatusLeadPresentation(
+                showsCount: n > 0,
+                count: max(0, n),
+                showsWaitingCaption: true,
+                showsConnectedLine: true,
+                pulses: false
+            )
+        case .syncPaused(let n), .confirmMark(let n), .pairAgain(let n):
+            return DesktopStatusLeadPresentation(
+                showsCount: n > 0,
+                count: max(0, n),
+                showsWaitingCaption: false,
+                showsConnectedLine: false,
+                pulses: false
+            )
+        default:
+            return DesktopStatusLeadPresentation()
+        }
+    }
+}
+
+/// Filters `what is waiting` rows and resolves single-import-row deduplication against
+/// `AXID.Deck.importStatusRow` when imports need review or owner action.
+struct DesktopStatusWaitingPresentation: Equatable, Sendable {
+    var visibleWaitingSources: [StatusWaitingSource]
+    var showsActionableImportRow: Bool
+
+    static func resolve(
+        hasJournal: Bool,
+        waitingSources: [StatusWaitingSource],
+        readyToReviewCount: Int,
+        importHasFault: Bool
+    ) -> DesktopStatusWaitingPresentation {
+        let actionableImport = hasJournal && (readyToReviewCount > 0 || importHasFault)
+        guard hasJournal else {
+            return DesktopStatusWaitingPresentation(visibleWaitingSources: [], showsActionableImportRow: false)
+        }
+        let filtered = waitingSources.filter { source in
+            if source == .import && actionableImport { return false }
+            return true
+        }
+        return DesktopStatusWaitingPresentation(
+            visibleWaitingSources: filtered,
+            showsActionableImportRow: actionableImport
+        )
+    }
+}
+
+/// Adaptive-color status line for `.syncing` and `.waiting` leads.
+private struct DesktopStatusActiveLine: View {
+    let syncing: Bool
+    let headlineSize: Bool
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        HStack(spacing: 6) {
+            if syncing {
+                SyncingPulseDot()
+                Text(MacStrings.macos_app_syncingtoyourjournal2())
+                    .font(headlineSize ? DeckStyle.name(22) : .body)
+                    .foregroundStyle(SetupChromeColor.orangeText(for: scheme))
+            } else {
+                Circle()
+                    .stroke(SetupChromeColor.softInk(for: scheme), lineWidth: 1.2)
+                    .frame(width: 7, height: 7)
+                Text(MacStrings.macos_desktopshellmodel_connected())
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
+// The status pane: the status and its line, what is waiting (when any), one row per source with
+// what it has taken in, then the journal's own facts and the technical details. A source row never
+// says the source's state or fault: its tile beside the pane says that.
 extension SettingsView {
     var snapshotJournalFacts: [[String]]? {
 #if DEBUG || SOLSTONE_TEST_SUPPORT
@@ -17,8 +110,29 @@ extension SettingsView {
 #endif
     }
 
+    private var effectiveTechnicalDetailsExpanded: Binding<Bool> {
+        Binding(
+            get: {
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+                if appState.snapshotTechnicalDetailsExpanded { return true }
+#endif
+                return technicalDetailsExpanded
+            },
+            set: { technicalDetailsExpanded = $0 }
+        )
+    }
+
     var statusPane: some View {
-        let pill = appState.journalPill
+        let pillInputs = appState.journalPillInputs
+        let pill = deriveJournalPill(pillInputs)
+        let imports = appState.importSource?.snapshot ?? ImportSnapshot()
+        let extraReviews = appState.journalOnlyStagedReviews.count
+        let waitingPresentation = DesktopStatusWaitingPresentation.resolve(
+            hasJournal: pillInputs.hasJournal,
+            waitingSources: pillInputs.waitingSources,
+            readyToReviewCount: imports.readyToReviewCount + extraReviews,
+            importHasFault: appState.importHasFault
+        )
         return VStack(alignment: .leading, spacing: 16) {
             paneHeader("status", closable: false)
             statusLead(pill)
@@ -26,18 +140,34 @@ extension SettingsView {
                 .accessibilityIdentifier(AXID.Deck.statusLead)
                 .accessibilityValue(pill.axToken)
 
-            StatusSourceRows(appState: appState)
-            if let glow = appState.glow, glow.available, glow.pending > 0 {
-                LabeledContent(MacStrings.macos_glow_name(), value: String(glow.pending))
-                if glow.conflict {
-                    Text(MacStrings.macos_glow_state_sendconflict()).font(.callout)
+            if !waitingPresentation.visibleWaitingSources.isEmpty {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(MacStrings.macos_desktopstatuspane_whatiswaiting())
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(.secondary)
+                    ForEach(waitingPresentation.visibleWaitingSources, id: \.self) { source in
+                        Button { openWaitingSource(source) } label: {
+                            HStack(spacing: 8) {
+                                Image(systemName: source.systemImage)
+                                    .font(.system(size: 12))
+                                    .frame(width: 18)
+                                    .accessibilityHidden(true)
+                                Text(source.label)
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(.secondary)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .font(.callout)
+                    }
                 }
             }
 
-            let imports = appState.importSource?.snapshot ?? ImportSnapshot()
-            let extraReviews = appState.journalOnlyStagedReviews.count
-            if imports.hasActiveOrHeldItems || extraReviews > 0 || appState.importHasFault {
-                // Active, awaiting-review, or faulted imports get one row opening the import pane.
+            if waitingPresentation.showsActionableImportRow {
+                // Actionable awaiting-review or faulted imports get one row opening the import pane.
                 Button { openPane(.importPage) } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
@@ -58,6 +188,8 @@ extension SettingsView {
                 .accessibilityIdentifier(AXID.Deck.importStatusRow)
             }
 
+            StatusSourceRows(appState: appState)
+
             VStack(alignment: .leading, spacing: 8) {
                 Text(MacStrings.macos_desktop_shared_copy_setupjournalcardheading())
                     .font(.system(size: 11, weight: .semibold))
@@ -71,9 +203,6 @@ extension SettingsView {
                         pill, connectionLine: appState.tunnelLifecycleOwner.connectionVerdict.message
                     ))
                     statusLastDeliveryRow
-                    if !appState.uploadCoordinator.unwrittenSegments.isEmpty {
-                        UnwrittenSegmentRows(appState: appState)
-                    }
                 }
                 if resolvedServiceMode(for: appState.config) == .external {
                     StatusFactRow(label: MacStrings.macos_settings_keptonthismac(), value: storageGlanceText)
@@ -81,8 +210,11 @@ extension SettingsView {
             }
             .font(.callout)
 
-            DisclosureGroup(MacStrings.macos_desktop_shared_copy_technicaldetails()) {
+            DisclosureGroup(MacStrings.macos_desktop_shared_copy_technicaldetails(), isExpanded: effectiveTechnicalDetailsExpanded) {
                 VStack(alignment: .leading, spacing: 12) {
+                    if !appState.uploadCoordinator.unwrittenSegments.isEmpty {
+                        UnwrittenSegmentRows(appState: appState)
+                    }
                     statusSetupRows
                     #if DEBUG
                     Toggle(MacStrings.macos_settings_n1minutesegments(), isOn: debugSegmentsBinding)
@@ -112,27 +244,45 @@ extension SettingsView {
         .accessibilityIdentifier(AXID.Deck.statusPane)
     }
 
+    private func openWaitingSource(_ source: StatusWaitingSource) {
+        if let deckSource = source.deckSource {
+            openPane(.source(deckSource))
+            return
+        }
+        switch source {
+        case .import:
+            openPane(.importPage)
+        case .glow:
+            shelf = .glow
+        default:
+            break
+        }
+    }
+
     @ViewBuilder
     private func statusLead(_ pill: JournalPill) -> some View {
+        let lead = DesktopStatusLeadPresentation.resolve(pill)
         VStack(alignment: .leading, spacing: 4) {
+            if lead.showsCount {
+                Text("\(lead.count)").font(DeckStyle.name(34))
+            }
             switch pill {
             case .connected:
                 Text(MacStrings.macos_desktopstatuspane_allcaughtup()).font(DeckStyle.name(26))
                 Text(MacStrings.macos_desktopstatuspane_everythingisinyour()).foregroundStyle(.secondary)
-            case .syncing(let n):
-                Text("\(n)").font(DeckStyle.name(34))
-                Text(MacStrings.macos_app_syncingtoyourjournal2()).foregroundStyle(.secondary)
-            case .waiting(let n):
-                Text("\(n)").font(DeckStyle.name(34))
-                Text(DeckCopy.onThisDevice).foregroundStyle(.secondary)
-            case .waitingToSync:
-                Text(MacStrings.macos_desktopstatuspane_waitingtosync()).font(DeckStyle.name(22))
-                Text(MacStrings.macos_desktopstatuspane_onthisdevice()).foregroundStyle(.secondary)
+            case .syncing:
+                DesktopStatusActiveLine(syncing: lead.pulses, headlineSize: !lead.showsCount)
+            case .waiting:
+                if lead.showsWaitingCaption {
+                    Text(MacStrings.macos_desktopstatuspane_waitingtosync()).foregroundStyle(.secondary)
+                }
+                if lead.showsConnectedLine {
+                    DesktopStatusActiveLine(syncing: lead.pulses, headlineSize: false)
+                        .padding(.top, 4)
+                }
             case .readyToReview(let n):
                 Text(ImportCopy.statusReadyHeadline(n)).font(DeckStyle.name(22))
                 Text(ImportCopy.openImportToReview).foregroundStyle(.secondary)
-            case .connectedHeld(.segmentsNotWritten):
-                Text(MacStrings.macos_desktopstatuspane_nothingwaitingtosync()).font(DeckStyle.name(22))
             case .connectedHeld(.importsNeedYou):
                 Text(ImportCopy.importsNeedYou).font(DeckStyle.name(22))
                 Text(ImportCopy.openImportToSeeWhy).foregroundStyle(.secondary)
@@ -142,23 +292,24 @@ extension SettingsView {
                 // The pill's own words, as every computer says them, then where the waiting items are.
                 Text(pill.text).font(DeckStyle.name(22))
                 Text(DeckCopy.onThisDevice).foregroundStyle(.secondary)
-            case .syncPaused(let n):
-                if n > 0 { Text("\(n)").font(DeckStyle.name(34)) }
-                Text(MacStrings.macos_app_syncpaused()).font(n > 0 ? .body : DeckStyle.name(22)).foregroundStyle(n > 0 ? .secondary : .primary)
-                if n > 0 { Text(MacStrings.macos_desktopstatuspane_onthisdevice()).foregroundStyle(.secondary) }
+            case .syncPaused:
+                Text(MacStrings.macos_app_syncpaused())
+                    .font(lead.showsCount ? .body : DeckStyle.name(22))
+                    .foregroundStyle(lead.showsCount ? .secondary : .primary)
+                if lead.showsCount {
+                    Text(MacStrings.macos_desktopstatuspane_onthisdevice()).foregroundStyle(.secondary)
+                }
                 Button(MacStrings.macos_desktop_shared_copy_setupjournalcardheading()) { navigate(.service) }.buttonStyle(.link)
             case .notPaired:
                 Text(MacStrings.macos_desktop_shared_app_notpaired()).font(DeckStyle.name(22))
                 Button(MacStrings.macos_desktopstatuspane_connectajournal()) { navigate(.service) }
-            case .confirmMark(let n):
-                if n > 0 { Text("\(n)").font(DeckStyle.name(34)) }
+            case .confirmMark:
                 Text(MacStrings.macos_copy_journalmarkheld())
                 Text(MacStrings.macos_copy_journalmarkheldcaption()).foregroundStyle(.secondary)
                 Button(MacStrings.macos_desktopstatuspane_confirmthemark()) {
                     NotificationCenter.default.post(name: .reaskJournalMark, object: nil)
                 }
-            case .pairAgain(let n):
-                if n > 0 { Text("\(n)").font(DeckStyle.name(34)) }
+            case .pairAgain:
                 Text(appState.tunnelLifecycleOwner.connectionVerdict.message)
                 configuredJournalRecoveryRow(for: appState.tunnelLifecycleOwner.connectionVerdict.failureCause)
             case .needsNewLink:

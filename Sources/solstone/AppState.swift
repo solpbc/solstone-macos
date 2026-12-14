@@ -70,6 +70,15 @@ public final class AppState {
     private static let obsidianLocalDiscoveryDismissedKey = "solstone.discovery.obsidianDismissed"
     @ObservationIgnored private var discoveryDefaults: UserDefaults?
     var obsidianLocalDiscoveryDismissed = false
+    /// Shared rolling transfer-activity tracker across all upload transports.
+    let transferActivity = TransferActivityTracker()
+    /// Observed active-transfer and post-drain linger flags updated by `observeSyncPresentation()`.
+    var syncPresentationActivelyTransferring = false
+    var syncPresentationLingers = false
+    @ObservationIgnored private var desktopSyncLinger = DesktopSyncLingerPresenter()
+    @ObservationIgnored private var syncPresentationTimerTask: Task<Void, Never>?
+    @ObservationIgnored private var syncPresentationStarted = false
+    @ObservationIgnored var syncPresentationNowProvider: @MainActor () -> Date = { Date() }
     private var folderSourceClient = UploadClient()
     var obsidianSource: ObsidianVaultSource?
     var screenshotSource: ScreenshotSource?
@@ -103,6 +112,8 @@ public final class AppState {
     var snapshotTilePins: [TilePinItem]?
     var snapshotTileIcons: [String: Data] = [:]
     var snapshotTilesOffline = false
+    /// Expand `technical details` in snapshot renders when testing disclosed rows.
+    var snapshotTechnicalDetailsExpanded = false
 #endif
     public let audioDeviceMonitor: AudioDeviceMonitor
     public var captureManager: CaptureManager { capture.captureManager }
@@ -2812,6 +2823,7 @@ public final class AppState {
         uploadCoordinator = UploadCoordinator(
             storageManager: storageManager,
             config: config,
+            client: UploadClient(transferActivity: transferActivity),
             resolver: ingestBaseURLResolver,
             pairedIngestIdentity: nil,
             automaticSyncEnabled: automaticObservationPipelineEnabled,
@@ -2912,6 +2924,7 @@ public final class AppState {
                 controller.shortcut = shortcut
                 controller.currentRoute = { [weak self] in self?.sharedSourceRoute }
                 controller.refresh = { [weak shared] route in _ = try await shared?.readStatus(for: route) }
+                controller.transferActivity = transferActivity
                 controller.syncPaused(self.config.syncPaused)
                 glow = controller
             }
@@ -2931,7 +2944,7 @@ public final class AppState {
             WebTileOpener.shared.appState = self
             dashboardLock.closeTiles = { WebTileOpener.shared.flow.lockFired() }
             dashboardLock.journalClosed = { WebTileOpener.shared.journalWindowClosed() }
-            folderSourceClient = UploadClient { url in try await shared.folderCapabilities(serverURL: url) }
+            folderSourceClient = UploadClient(transferActivity: transferActivity) { url in try await shared.folderCapabilities(serverURL: url) }
         }
         self.discoveryDefaults = .standard
         self.obsidianLocalDiscoveryDismissed = UserDefaults.standard.bool(forKey: Self.obsidianLocalDiscoveryDismissedKey)
@@ -2942,6 +2955,7 @@ public final class AppState {
         configureImportSource()
         configureTerminalSource()
         observeSharedSourceInputs()
+        startSyncPresentationObservation()
         observeDashboardLockPairing()
         syncMicrophonePriorityList()
 
@@ -2979,6 +2993,7 @@ public final class AppState {
 #endif
             privateWindowAccessibilityMonitor.stop()
             notificationRequestTask?.cancel()
+            syncPresentationTimerTask?.cancel()
             if let activationObserver {
                 NotificationCenter.default.removeObserver(activationObserver)
             }
@@ -3485,6 +3500,97 @@ public final class AppState {
             break
         case .untracked, .cleared:
             dashboardLockPairingState = .paired(revision)
+        }
+    }
+
+    func startSyncPresentationObservation() {
+        guard !syncPresentationStarted else { return }
+        syncPresentationStarted = true
+        transferActivity.setOnChange { [weak self] in
+            Task { @MainActor in self?.refreshSyncPresentation() }
+        }
+        observeSyncPresentation()
+    }
+
+    private func observeSyncPresentation() {
+        withObservationTracking {
+            _ = deckHasJournal
+            _ = config.serviceMode
+            _ = isPairedIngestReady
+            _ = needsJournalMarkConfirmation
+            _ = config.syncPaused
+            _ = tunnelLifecycleOwner.presentedConnection
+            _ = tunnelLifecycleOwner.connectionVerdict.failureCause
+            _ = uploadCoordinator.status
+            _ = uploadCoordinator.lastHealthReason
+            _ = uploadCoordinator.pendingCount
+            _ = uploadCoordinator.waitingPrimaryCounts
+            _ = terminalSource?.waitingCount
+#if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            _ = browserHostSnapshot.value.finalizedWaitingCount
+#endif
+            _ = obsidianSource?.isOn
+            _ = obsidianSource?.phase
+            _ = obsidianSource?.snapshot.sealedOutboxFiles
+            _ = screenshotSource?.snapshot.waiting
+            _ = folderSource?.snapshot.sealedWaiting
+            _ = photosSource?.snapshot.photosWaiting
+            _ = importSource?.snapshot.countsAsWaiting
+            _ = importSource?.takeoutPhotosData
+            _ = glow?.available
+            _ = glow?.pending
+        } onChange: { [weak self] in
+            Task { @MainActor in self?.observeSyncPresentation() }
+        }
+        refreshSyncPresentation()
+    }
+
+    func refreshSyncPresentation() {
+        let now = syncPresentationNowProvider()
+        let connection = deckConnection(classifyJournalConnection(
+            isPairedIngestReady: isPairedIngestReady,
+            presentedConnection: tunnelLifecycleOwner.presentedConnection,
+            uploadStatus: uploadCoordinator.status,
+            lastHealthReason: uploadCoordinator.lastHealthReason
+        ))
+        let pairingRefused: Bool = {
+            switch tunnelLifecycleOwner.connectionVerdict.failureCause {
+            case .revoked, .mismatch, .notEntitled: return true
+            default: return false
+            }
+        }()
+        let connected = config.serviceMode != .bundled
+            && deckHasJournal
+            && !needsJournalMarkConfirmation
+            && !config.syncPaused
+            && !pairingRefused
+            && connection == .reachable
+        let pending = waitingCountsBySource.values.reduce(0, +)
+        let active = transferActivity.isActivelyTransferring(at: now)
+        let lingers = desktopSyncLinger.update(
+            connected: connected,
+            pending: pending,
+            activelyTransferring: active,
+            at: now
+        )
+        if syncPresentationActivelyTransferring != active {
+            syncPresentationActivelyTransferring = active
+        }
+        if syncPresentationLingers != lingers {
+            syncPresentationLingers = lingers
+        }
+        syncPresentationTimerTask?.cancel()
+        syncPresentationTimerTask = nil
+        let deadlines = [
+            transferActivity.nextDecayDate(at: now),
+            desktopSyncLinger.nextChange(after: now)
+        ].compactMap { $0 }.filter { $0 > now }
+        guard let nextDeadline = deadlines.min() else { return }
+        let delayMs = max(1, Int((nextDeadline.timeIntervalSince(now) * 1_000).rounded(.up)))
+        syncPresentationTimerTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(delayMs))
+            guard !Task.isCancelled, let self else { return }
+            self.refreshSyncPresentation()
         }
     }
 
@@ -4460,7 +4566,8 @@ public final class AppState {
             },
             reportPairingRefused: { [weak self] _ in
                 await self?.reevaluateTunnelPairing()
-            }
+            },
+            transferActivity: transferActivity
         )
         source.openTakeoutReview = { [weak self] fragment in
             guard let destination = JournalWindowDestination(path: "/app/import/", fragment: fragment) else { return }
@@ -4482,7 +4589,7 @@ public final class AppState {
         terminalTakeoverStore = store
         let planner = TerminalUploadPlanner(
             root: spool,
-            transport: UploadClient(),
+            transport: UploadClient(transferActivity: transferActivity),
             serverURL: {
                 guard case .url(let url) = await resolver.resolve() else { return nil }
                 return url
@@ -4506,6 +4613,9 @@ public final class AppState {
             listLegacy: { TerminalLegacyRunner.run(helper: helperURL, root: host.root) },
             reportUnsendable: { [weak self] count in
                 await MainActor.run { self?.terminalSource?.setUnsendableCount(count) }
+            },
+            reportWaiting: { [weak self] count in
+                await MainActor.run { self?.terminalSource?.setWaitingCount(count) }
             },
             sourceTotals: sourceTotals ?? openSourceTotals(appSupport: appSupport)
         )
@@ -5307,7 +5417,8 @@ public final class AppState {
         let snapshot = browserHostSnapshot
         let state = self
         let totals = sourceTotals
-        Task.detached(priority: .utility) { [weak state, credentialStore, bridge] in
+        let tracker = transferActivity
+        Task.detached(priority: .utility) { [weak state, credentialStore, bridge, tracker] in
             guard let vendorURL = BrowserContractProjection.vendorRootURL(bundleURL: bundleURL),
                   let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
                 Logger.storage.error("Browser intake left off: contract or spool path unavailable")
@@ -5341,6 +5452,7 @@ public final class AppState {
                     spoolRoot: appSupport.appendingPathComponent("Solstone/browser-intake"),
                     projection: projection,
                     credentialSnapshot: BrowserCredentialSnapshot(identityToken: pairing.map { PairingCredentialStore.identityToken(for: $0) }),
+                    transport: UploadClient(transferActivity: tracker),
                     routeResolver: routeResolver,
                     syncPaused: { [bridge] in await MainActor.run { bridge.state?.config.syncPaused ?? false } },
                     routeState: routeState,

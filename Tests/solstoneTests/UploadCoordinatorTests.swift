@@ -12,15 +12,18 @@ import SolstoneCore
 struct UploadCoordinatorTests {
     private let store = ObserverURLProtocolStore()
 
-    @Test func completedPassRetainsLocalBlockerAfterSuccessfulContact() throws {
-        let coordinator = try makeCoordinator(now: Date(timeIntervalSince1970: 1_700_000_000))
-        coordinator.handleProgressEvent(.uploadFailed(segment: "s", error: "limits", healthReason: .uploadFailed, requestedPath: IngestProtocolV3.uploadPath))
+    @Test func localBlockerRecordsEvidenceWithoutMarkingOwnerBlockedOrInflatingWaiting() async throws {
+        let harness = DiagnosticEvidenceHarness()
+        let coordinator = try makeCoordinator(now: Date(timeIntervalSince1970: 1_700_000_000), recorder: harness.recorder)
         coordinator.handleProgressEvent(.journalContactSucceeded(context: nil))
         coordinator.handleProgressEvent(.syncBlocked(pendingCount: 1, reason: .invalidRequest))
-        #expect(coordinator.status == .blocked("upload exceeds journal limits"))
-        #expect(coordinator.pendingCount == 1)
-        #expect(coordinator.lastErrorReason == "capture.upload_exceeds_limits")
+        coordinator.handleProgressEvent(.syncComplete(context: nil, remaining: 0))
+        #expect(coordinator.status == .synced)
+        #expect(coordinator.pendingCount == 0)
+        #expect(coordinator.lastErrorReason == nil)
         #expect(coordinator.lastSyncedAt != nil)
+        let entries = await harness.entries()
+        #expect(evidenceCodes(entries).contains(.syncUploadExceedsLimits))
     }
 
     @Test func syncCompleteDoesNotUpdateLastSyncedAt() throws {

@@ -94,6 +94,8 @@ public struct BrowserHostSnapshotValue: Sendable, Equatable {
     public var quiescence: Bool
     /// Newest page time written per browser since the app started, in milliseconds.
     public var lastPageMs: [BrowserBrand: UInt64] = [:]
+    /// Sealed finalized non-empty periods queued to sync.
+    public var finalizedWaitingCount: Int = 0
 
     public init(
         intakeEnabled: Bool = true,
@@ -107,7 +109,8 @@ public struct BrowserHostSnapshotValue: Sendable, Equatable {
         registration: [BrowserBrand: BrowserHostRegistrationSummary] = [:],
         listener: BrowserHostListenerState = .unavailable,
         shutdown: Bool = false,
-        quiescence: Bool = false
+        quiescence: Bool = false,
+        finalizedWaitingCount: Int = 0
     ) {
         self.intakeEnabled = intakeEnabled
         self.capture = capture
@@ -121,6 +124,7 @@ public struct BrowserHostSnapshotValue: Sendable, Equatable {
         self.listener = listener
         self.shutdown = shutdown
         self.quiescence = quiescence
+        self.finalizedWaitingCount = finalizedWaitingCount
     }
 }
 
@@ -134,8 +138,9 @@ public struct BrowserHostOwnerFacts: Sendable {
     public var custodyPresent: Bool
     public var destinationGeneration: String?
     public var periodId: String?
+    public var finalizedWaitingCount: Int
 
-    public init(status: [String: Any], intakeEnabled: Bool) {
+    public init(status: [String: Any], intakeEnabled: Bool, finalizedWaitingCount: Int = 0) {
         let custody = status["custody"] as? [String: Any]
         self.intakeEnabled = intakeEnabled
         capture = status["capture"] as? String ?? "unavailable"
@@ -146,6 +151,7 @@ public struct BrowserHostOwnerFacts: Sendable {
         custodyPresent = custody != nil
         destinationGeneration = status["destination_generation"] as? String
         periodId = status["period_id"] as? String
+        self.finalizedWaitingCount = finalizedWaitingCount
     }
 }
 

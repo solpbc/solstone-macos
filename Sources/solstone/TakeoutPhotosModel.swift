@@ -246,6 +246,31 @@ public struct TakeoutPhotosDocument: Sendable, Equatable {
         self.phase = phase
     }
 
+    /// Sealed remaining items genuinely queued to deliver for an active or auto-resumable
+    /// Takeout Photos transfer. Returns 0 when service/availability is not ready, during
+    /// scanning/selection, or when interrupted during scanning or manual-only pause.
+    public var waitingCount: Int {
+        guard serviceAvailable, availability == .ready else { return 0 }
+        switch phase {
+        case .transferring(_, _, _, let chosenTotal, let receipts, let pendingToDeliver, _, _, _):
+            if let pendingToDeliver {
+                return max(0, pendingToDeliver)
+            }
+            return max(0, chosenTotal - receipts.doneTotal)
+        case .interrupted(_, _, _, let stage, _, _, let chosenTotal, let receipts, let remainingCount, let autoResumes, _, _):
+            guard stage == .transferring, autoResumes else { return 0 }
+            if let remainingCount {
+                return max(0, remainingCount)
+            }
+            if let chosenTotal {
+                return max(0, chosenTotal - receipts.doneTotal)
+            }
+            return 0
+        case .idle, .preparing, .scanning, .readyToReview, .cancelled, .completed, .failed:
+            return 0
+        }
+    }
+
     public static let failClosed = TakeoutPhotosDocument(
         serviceAvailable: false,
         availability: .serviceUnavailable,

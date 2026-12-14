@@ -63,6 +63,7 @@ public enum UploadError: Error, LocalizedError, Equatable {
 public struct UploadClient: Sendable, SharedSourceTransport, JournalDiscoveryCatalogTransport, TilePinsTransport {
     private let capabilityRead: (@Sendable (String) async throws -> [String])?
     private let session: URLSession
+    internal let transferActivity: TransferActivityTracker?
 
     /// Ingest runs long requests, so it keeps its own pool rather than sharing
     /// the bounded loopback one — but it declares its share of the door's
@@ -76,14 +77,22 @@ public struct UploadClient: Sendable, SharedSourceTransport, JournalDiscoveryCat
         return config
     }
 
-    public init(sessionConfiguration: URLSessionConfiguration? = nil) {
+    public init(
+        sessionConfiguration: URLSessionConfiguration? = nil,
+        transferActivity: TransferActivityTracker? = nil
+    ) {
         capabilityRead = nil
         self.session = URLSession(configuration: sessionConfiguration ?? Self.defaultSessionConfiguration())
+        self.transferActivity = transferActivity
     }
 
-    init(capabilityRead: @escaping @Sendable (String) async throws -> [String]) {
+    init(
+        transferActivity: TransferActivityTracker? = nil,
+        capabilityRead: @escaping @Sendable (String) async throws -> [String]
+    ) {
         self.capabilityRead = capabilityRead
-        session = URLSession(configuration: Self.defaultSessionConfiguration())
+        self.session = URLSession(configuration: Self.defaultSessionConfiguration())
+        self.transferActivity = transferActivity
     }
 
     static func isLocalNetworkHost(_ host: String) -> Bool {
@@ -434,8 +443,20 @@ public struct UploadClient: Sendable, SharedSourceTransport, JournalDiscoveryCat
                 metadata: metadata, source: source, bodyURL: bodyURL
             )
             guard !Task.isCancelled, await isCurrent() else { return retryAnswer }
-            let (data, response) = try await session.upload(for: prepared.request, fromFile: prepared.bodyURL)
+            let bodyBytes = Self.fileSize(at: prepared.bodyURL)
+            let uploadWork: () async throws -> (Data, URLResponse) = {
+                try await session.upload(for: prepared.request, fromFile: prepared.bodyURL)
+            }
+            let (data, response): (Data, URLResponse)
+            if let tracker = transferActivity {
+                (data, response) = try await tracker.withTransfer(uploadWork)
+            } else {
+                (data, response) = try await uploadWork()
+            }
             guard let httpResponse = response as? HTTPURLResponse else { return retryAnswer }
+            if (200...299).contains(httpResponse.statusCode) {
+                transferActivity?.recordTransferredBytes(bodyBytes)
+            }
             return classify(httpResponse.statusCode, data)
         } catch {
             Logger.upload.info("Folder source upload failed: \(error.localizedDescription, privacy: .public)")
@@ -557,8 +578,20 @@ public struct UploadClient: Sendable, SharedSourceTransport, JournalDiscoveryCat
                 bodyURL: bodyURL
             )
             guard !Task.isCancelled, await isCurrent() else { return nil }
-            let (data, response) = try await session.upload(for: prepared.request, fromFile: prepared.bodyURL)
+            let bodyBytes = Self.fileSize(at: prepared.bodyURL)
+            let uploadWork: () async throws -> (Data, URLResponse) = {
+                try await session.upload(for: prepared.request, fromFile: prepared.bodyURL)
+            }
+            let (data, response): (Data, URLResponse)
+            if let tracker = transferActivity {
+                (data, response) = try await tracker.withTransfer(uploadWork)
+            } else {
+                (data, response) = try await uploadWork()
+            }
             guard let httpResponse = response as? HTTPURLResponse else { return nil }
+            if (200...299).contains(httpResponse.statusCode) {
+                transferActivity?.recordTransferredBytes(bodyBytes)
+            }
             return (data, httpResponse.statusCode, httpResponse.value(forHTTPHeaderField: "Retry-After"))
         } catch {
             Logger.upload.info("Folder photo upload failed: \(error.localizedDescription, privacy: .public)")
@@ -623,7 +656,16 @@ public struct UploadClient: Sendable, SharedSourceTransport, JournalDiscoveryCat
         prepared: PreparedIngestV3Upload
     ) async -> UploadResult {
         do {
-            let (data, response) = try await session.upload(for: prepared.request, fromFile: prepared.bodyURL)
+            let bodyBytes = Self.fileSize(at: prepared.bodyURL)
+            let uploadWork: () async throws -> (Data, URLResponse) = {
+                try await session.upload(for: prepared.request, fromFile: prepared.bodyURL)
+            }
+            let (data, response): (Data, URLResponse)
+            if let tracker = transferActivity {
+                (data, response) = try await tracker.withTransfer(uploadWork)
+            } else {
+                (data, response) = try await uploadWork()
+            }
 
             guard let httpResponse = response as? HTTPURLResponse else {
                 return .failure(UploadError.invalidResponse)
@@ -653,6 +695,7 @@ public struct UploadClient: Sendable, SharedSourceTransport, JournalDiscoveryCat
                         failedDisposition: failedDisp
                     )))
                 }
+                transferActivity?.recordTransferredBytes(bodyBytes)
                 return .success(UploadSuccessInfo(response: parsed))
             } else {
                 let (status, reasonCode) = parseIngestErrorBody(data)
@@ -676,28 +719,36 @@ public struct UploadClient: Sendable, SharedSourceTransport, JournalDiscoveryCat
             return .failure(UploadError.invalidRequest)
         }
         request.setValue(bodySize.stringValue, forHTTPHeaderField: "Content-Length")
-        let result: (Data, URLResponse?, Error?) = await withCheckedContinuation { continuation in
-            let delegate = BrowserLeaseUploadDelegate { data, response, error in
-                continuation.resume(returning: (data, response, error))
+        let runLeasedUpload: () async -> (Data, URLResponse?, Error?) = {
+            await withCheckedContinuation { continuation in
+                let delegate = BrowserLeaseUploadDelegate { data, response, error in
+                    continuation.resume(returning: (data, response, error))
+                }
+                let leasedSession = URLSession(
+                    configuration: session.configuration,
+                    delegate: delegate,
+                    delegateQueue: OperationQueue()
+                )
+                delegate.attach(session: leasedSession)
+                // Let Foundation stream the finalized staging file. A custom
+                // InputStream subclass does not implement CFNetwork's native stream
+                // callbacks. The request/session remain pinned to this lease's route;
+                // route changes block new leases, while an explicit owner stop cancels this task.
+                let task = leasedSession.uploadTask(with: request, fromFile: prepared.bodyURL)
+                lease.onInvalidate { task.cancel() }
+                if !lease.mayStart() { task.cancel() }
+                #if SOLSTONE_BROWSER_DEVELOPMENT_HOST
+                BrowserUploadDispatchTestBarrier.resume(task, lease: lease)
+                #else
+                task.resume()
+                #endif
             }
-            let leasedSession = URLSession(
-                configuration: session.configuration,
-                delegate: delegate,
-                delegateQueue: OperationQueue()
-            )
-            delegate.attach(session: leasedSession)
-            // Let Foundation stream the finalized staging file. A custom
-            // InputStream subclass does not implement CFNetwork's native stream
-            // callbacks. The request/session remain pinned to this lease's route;
-            // route changes block new leases, while an explicit owner stop cancels this task.
-            let task = leasedSession.uploadTask(with: request, fromFile: prepared.bodyURL)
-            lease.onInvalidate { task.cancel() }
-            if !lease.mayStart() { task.cancel() }
-            #if SOLSTONE_BROWSER_DEVELOPMENT_HOST
-            BrowserUploadDispatchTestBarrier.resume(task, lease: lease)
-            #else
-            task.resume()
-            #endif
+        }
+        let result: (Data, URLResponse?, Error?)
+        if let tracker = transferActivity {
+            result = await tracker.withTransfer(runLeasedUpload)
+        } else {
+            result = await runLeasedUpload()
         }
 
         let (data, response, error) = result
@@ -714,6 +765,7 @@ public struct UploadClient: Sendable, SharedSourceTransport, JournalDiscoveryCat
                   ) else {
                 return .failure(UploadError.invalidResponse)
             }
+            transferActivity?.recordTransferredBytes(bodySize.int64Value)
             return .success(UploadSuccessInfo(response: parsed))
         }
         let (status, reasonCode) = parseIngestErrorBody(data)
@@ -873,11 +925,40 @@ extension UploadClient {
             request.httpBody = body
         }
         request.attachLoopbackCapability()
-        let (data, response) = try await BoundedLoopbackClient.execute(
-            request: request, session: connection, deadline: .seconds(120), maxBytes: 2 * 1024 * 1024
-        )
+        let isDataUpload = Self.isTakeoutUploadBody(body)
+        let executeWork: () async throws -> (Data, HTTPURLResponse) = {
+            try await BoundedLoopbackClient.execute(
+                request: request, session: connection, deadline: .seconds(120), maxBytes: 2 * 1024 * 1024
+            )
+        }
+        let (data, response): (Data, HTTPURLResponse)
+        if isDataUpload, let tracker = transferActivity {
+            (data, response) = try await tracker.withTransfer(executeWork)
+        } else {
+            (data, response) = try await executeWork()
+        }
         try Task.checkCancellation()
         guard response.url == url, await isCurrent() else { throw UploadError.invalidResponse }
+        if isDataUpload, let body, (200...299).contains(response.statusCode) {
+            transferActivity?.recordTransferredBytes(Int64(body.count))
+        }
         return (response.statusCode, data)
+    }
+
+    static func fileSize(at url: URL) -> Int64 {
+        (try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? NSNumber)?.int64Value ?? 0
+    }
+
+    /// True only when a Takeout Photos POST carries a data-transfer `copy` op
+    /// (excluding read-only catalog GETs, status polls, starts, seals, claims, and cancels).
+    static func isTakeoutUploadBody(_ body: Data?) -> Bool {
+        guard let body,
+              let json = try? JSONSerialization.jsonObject(with: body) as? [String: Any] else {
+            return false
+        }
+        if let action = json["action"] as? [String: Any], (action["op"] as? String) == "copy" {
+            return true
+        }
+        return (json["op"] as? String) == "copy"
     }
 }

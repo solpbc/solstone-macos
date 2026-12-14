@@ -841,7 +841,8 @@ final class FolderSource {
             journalNeedsUpdate: journalNeedsUpdate,
             facets: facets,
             facetsState: facetsState,
-            cloudHoldReason: holdReason
+            cloudHoldReason: holdReason,
+            now: now()
         )
     }
 }

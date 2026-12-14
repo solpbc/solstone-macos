@@ -2906,8 +2906,10 @@ actor FolderSourceEngine {
         journalNeedsUpdate: Bool,
         facets: [FolderFacet],
         facetsState: FolderFacetsState,
-        cloudHoldReason: FolderCloudHoldReason? = nil
+        cloudHoldReason: FolderCloudHoldReason? = nil,
+        now: Date? = nil
     ) -> FoldersSnapshot {
+        let nowMs = Self.ms(now ?? Date())
         let home = reader.homePath()
         let summaries: [FolderSummary] = ledger.folders.map { f in
             let state: DeckStateWord
@@ -2929,6 +2931,16 @@ actor FolderSourceEngine {
             let preview = previews[f.id] ?? FolderPreviewSummary(span: f.span)
             let effectiveHold: FolderCloudHoldReason? = (activeCloudWaiting > 0 && !ownerPaused) ? cloudHoldReason : nil
             let pState = f.photoPathOptedIn ? loadPhotoSyncState(folderID: f.id) : nil
+            let folderDeliverable = f.mode == .on
+                && f.attention == nil
+                && !journalNeedsUpdate
+                && !reader.isPackageDirectory(path: FolderSourceClassify.canonicalPath(f.path), bookmark: f.bookmark)
+            let sealedPending = folderDeliverable
+                ? f.pending.count(where: { $0.windowEndMs <= nowMs })
+                : 0
+            let sealedPhotoWaiting = (folderDeliverable && folderPhotosCapabilityListed == true)
+                ? (pState?.pendingWanted.count ?? 0)
+                : 0
             return FolderSummary(
                 id: f.id,
                 name: f.name,
@@ -2947,6 +2959,7 @@ actor FolderSourceEngine {
                 backfillDone: backfillRemaining > 0 ? f.backfillDone : 0,
                 backfillTotal: backfillRemaining > 0 ? f.backfillDone + backfillRemaining : nil,
                 waiting: f.pending.count,
+                sealedWaiting: sealedPending + sealedPhotoWaiting,
                 deliveredTotal: f.deliveredTotal,
                 lastAddedAt: f.lastAddedMs.map { Date(timeIntervalSince1970: Double($0) / 1000.0) },
                 lastCheckedAt: f.lastCheckedMs.map { Date(timeIntervalSince1970: Double($0) / 1000.0) },

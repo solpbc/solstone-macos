@@ -112,6 +112,7 @@ func menuStatusLine(_ pill: JournalPill) -> String {
     switch pill {
     case .connected: return MacStrings.macos_desktopglance_connectedallcaughtup()
     case .waiting, .readyToReview: return MacStrings.macos_desktopglance_connected("\(pill.text)")
+    case .syncing(0): return MacStrings.macos_app_syncingtoyourjournal2()
     default: return pill.text
     }
 }

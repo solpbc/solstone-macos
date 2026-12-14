@@ -17046,6 +17046,18 @@
       "selector": null
     },
     {
+      "id": "macos.desktopshellmodel.syncinglinger",
+      "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e676c696e676572",
+      "namespace": "macos.desktopshellmodel",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.desktopshellmodel.syncpausedwaiting",
       "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e6370617573656477616974696e67",
       "namespace": "macos.desktopshellmodel",
@@ -17559,6 +17571,18 @@
     {
       "id": "macos.desktopstatuspane.waitingtosync",
       "resource": "m6d61636f732e6465736b746f7073746174757370616e652e77616974696e67746f73796e63",
+      "namespace": "macos.desktopstatuspane",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopstatuspane.whatiswaiting",
+      "resource": "m6d61636f732e6465736b746f7073746174757370616e652e77686174697377616974696e67",
       "namespace": "macos.desktopstatuspane",
       "owner": "macos",
       "tombstone": false,

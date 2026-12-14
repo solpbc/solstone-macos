@@ -104,6 +104,8 @@ public final class UploadCoordinator {
     /// for a moment after the queue drains.
     internal private(set) var presentedStatus: Status = .notSynced
     public internal(set) var pendingCount: Int = 0
+    /// Primary-origin counts for sealed segments genuinely queued to sync.
+    public internal(set) var waitingPrimaryCounts: [SegmentPrimarySource: Int] = [:]
     /// Segments the journal answered it would not write. They wait on the owner, so they
     /// are not in `pendingCount`.
     public internal(set) var unwrittenSegments: [UnwrittenSegment] = []
@@ -157,6 +159,7 @@ public final class UploadCoordinator {
     private let automaticSyncEnabled: Bool
     private var eventTask: Task<Void, Never>?
     private var configurationTask: Task<Void, Never>?
+    private var configGeneration: UInt64 = 0
 
     // MARK: - Initialization
 
@@ -200,15 +203,15 @@ public final class UploadCoordinator {
         self.pushedJournalFingerprint = initialFingerprint
         self.unwrittenJournalFingerprint = initialFingerprint?.value
 
-        // Configure sync service with initial settings
-        configurationTask = Task {
-            await syncService.configure(
-                pairingIdentity: pairedIngestIdentity,
-                journalFingerprint: initialFingerprint,
-                syncPaused: config.syncPaused,
-            preserveSyncedSegments: config.preserveSyncedSegments
-            )
-        }
+        // Configure sync service with initial settings and load initial waiting counts from disk.
+        scheduleConfigureAndScan(
+            pairingIdentity: pairedIngestIdentity,
+            journalFingerprint: initialFingerprint,
+            syncPaused: config.syncPaused,
+            preserveSyncedSegments: config.preserveSyncedSegments,
+            rescanWaiting: true,
+            triggerSyncAfter: false
+        )
 
         // Start listening to sync events
         refreshLastSuccessfulJournalContact()
@@ -258,26 +261,24 @@ public final class UploadCoordinator {
     /// Update configuration (called when settings change)
     public func updateConfig(_ newConfig: AppConfig) {
         let wasPaused = config.syncPaused
+        let preserveChanged = config.preserveSyncedSegments != newConfig.preserveSyncedSegments
         if newConfig.serverURL != config.serverURL {
             lastSyncedAt = nil
         }
         self.config = newConfig
 
+        let previousFingerprint = pushedJournalFingerprint
         let fingerprint = journalIdentityProvider().fingerprint
         pushedJournalFingerprint = fingerprint
-        Task {
-            await syncService.configure(
-                pairingIdentity: pairedIngestIdentity,
-                journalFingerprint: fingerprint,
-                syncPaused: newConfig.syncPaused,
-                preserveSyncedSegments: newConfig.preserveSyncedSegments
-            )
-
-            // If sync was re-enabled, trigger a sync
-            if automaticSyncEnabled, wasPaused && !newConfig.syncPaused {
-                await syncService.triggerSync()
-            }
-        }
+        let shouldRescan = previousFingerprint != fingerprint || preserveChanged
+        scheduleConfigureAndScan(
+            pairingIdentity: pairedIngestIdentity,
+            journalFingerprint: fingerprint,
+            syncPaused: newConfig.syncPaused,
+            preserveSyncedSegments: newConfig.preserveSyncedSegments,
+            rescanWaiting: shouldRescan,
+            triggerSyncAfter: automaticSyncEnabled && wasPaused && !newConfig.syncPaused
+        )
         refreshLastSuccessfulJournalContact()
         refreshLastJournalDelivery()
     }
@@ -295,13 +296,56 @@ public final class UploadCoordinator {
         }
         pairedIngestIdentity = identity
         pushedJournalFingerprint = fingerprint
-        Task {
-            await syncService.configure(
-                pairingIdentity: identity,
-                journalFingerprint: fingerprint,
-                syncPaused: config.syncPaused,
-            preserveSyncedSegments: config.preserveSyncedSegments
+        scheduleConfigureAndScan(
+            pairingIdentity: identity,
+            journalFingerprint: fingerprint,
+            syncPaused: config.syncPaused,
+            preserveSyncedSegments: config.preserveSyncedSegments,
+            rescanWaiting: true,
+            triggerSyncAfter: false
+        )
+    }
+
+    private var isActivelySyncing: Bool {
+        switch status {
+        case .syncing, .uploading, .retrying:
+            return true
+        default:
+            return false
+        }
+    }
+
+    private func scheduleConfigureAndScan(
+        pairingIdentity: TunnelPairingIdentity?,
+        journalFingerprint: JournalConnectionFingerprint?,
+        syncPaused: Bool,
+        preserveSyncedSegments: Bool,
+        rescanWaiting: Bool,
+        triggerSyncAfter: Bool
+    ) {
+        let previousTask = configurationTask
+        configGeneration &+= 1
+        let generation = configGeneration
+        let service = syncService
+        configurationTask = Task { [weak self] in
+            await previousTask?.value
+            await service.configure(
+                pairingIdentity: pairingIdentity,
+                journalFingerprint: journalFingerprint,
+                syncPaused: syncPaused,
+                preserveSyncedSegments: preserveSyncedSegments
             )
+            if rescanWaiting {
+                let snapshot = await service.scanWaitingSnapshot()
+                await MainActor.run { [weak self] in
+                    guard let self, self.configGeneration == generation, !self.isActivelySyncing else { return }
+                    self.pendingCount = snapshot.total
+                    self.waitingPrimaryCounts = snapshot.primaryCounts
+                }
+            }
+            if triggerSyncAfter {
+                await service.triggerSync()
+            }
         }
     }
 
@@ -309,11 +353,22 @@ public final class UploadCoordinator {
     /// paired, those segments wait again, for it.
     private func noteJournalFingerprintPush() {
         guard let value = pushedJournalFingerprint?.value else { return }
-        if let previous = unwrittenJournalFingerprint, previous != value, !unwrittenSegments.isEmpty {
+        let changed = unwrittenJournalFingerprint != nil && unwrittenJournalFingerprint != value
+        if changed, !unwrittenSegments.isEmpty {
             pendingCount += unwrittenSegments.count
             unwrittenSegments = []
+            waitingPrimaryCounts = [:]
         }
         unwrittenJournalFingerprint = value
+    }
+
+    func refreshWaitingSnapshotFromDisk() async {
+        let pendingConfig = configurationTask
+        await pendingConfig?.value
+        let snapshot = await syncService.scanWaitingSnapshot()
+        guard !isActivelySyncing else { return }
+        pendingCount = snapshot.total
+        waitingPrimaryCounts = snapshot.primaryCounts
     }
 
     /// Removes a declined segment from this mac, at the owner's request.
@@ -464,8 +519,12 @@ public final class UploadCoordinator {
             status = .syncing(checked: 0, total: 0)
 
         case .syncProgress(let checked, let total):
-            pendingCount = total - checked
             status = .syncing(checked: checked, total: total)
+
+        case .waitingSnapshot(let waiting):
+            configGeneration &+= 1
+            pendingCount = waiting.total
+            waitingPrimaryCounts = waiting.primaryCounts
 
         case .uploadStarted(let segment):
             status = .uploading(segment: segment)
@@ -502,19 +561,21 @@ public final class UploadCoordinator {
 
         case .syncComplete(let context, let remaining, let unwritten):
             guard ordinaryProgressIsCurrent(context) else { return }
+            configGeneration &+= 1
             offlineRetries = 0
             status = .synced
             pendingCount = remaining
+            if remaining == 0 {
+                waitingPrimaryCounts = [:]
+            }
             unwrittenSegments = unwritten
             recentErrorCount = 0
             clearIngestFailure()
 
-        case .syncBlocked(let count, let reason):
-            pendingCount = count
-            let message = reason.localizedDescription
-            status = .blocked(message)
-            lastError = message
-            lastErrorReason = reason == .invalidRequest ? "capture.upload_exceeds_limits" : "capture.upload_preparation_failed"
+        case .syncBlocked(_, let reason):
+            // Local segment preparation/size failures stay silent on owner surfaces:
+            // preserve the files on disk and record diagnostic telemetry without
+            // turning the app blocked/offline or inflating waiting counts.
             recorder.enqueue(reason == .invalidRequest ? .syncUploadExceedsLimits : .syncUploadPreparationFailed)
 
         case .offline(_, let healthReason, let requestedPath):

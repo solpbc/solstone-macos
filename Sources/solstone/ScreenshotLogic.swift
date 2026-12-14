@@ -455,7 +455,12 @@ func presentScreenshots(_ facts: ScreenshotFacts) -> ScreenshotSnapshot {
     // before access is given too.
     snapshot.folderPath = facts.folderPath
     snapshot.lastChecked = facts.consented ? facts.lastChecked : nil
-    snapshot.waiting = facts.waiting
+    let screenshotDeliverable = facts.enabled
+        && facts.confirmed
+        && facts.access == .ok
+        && !facts.waitingForJournal
+        && !facts.folderUnreadable
+    snapshot.waiting = screenshotDeliverable ? facts.waiting : 0
     snapshot.showReturnNote = facts.showReturnNote && !facts.confirmed
     snapshot.refusedLine = facts.confirmed ? ScreenshotCopy.refusedLine(facts.refused) : nil
     snapshot.unreadableLine = facts.confirmed ? ScreenshotCopy.unreadableLine(facts.unreadable) : nil

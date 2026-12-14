@@ -85,7 +85,17 @@ final class MacPhotosLibraryTransport: PhotosLibraryTransport, Sendable {
     }
 
     func postCopy(_ payload: PhotosCopyUploadPayload) async throws -> PhotosCopyReceipt {
-        let data = try await postJSON(path: "/app/devices/photos-library/copy", payload: payload)
+        let data: Data
+        if let encodedJPEG = payload.jpegBase64, !encodedJPEG.isEmpty, let tracker = journal.transferActivity {
+            let byteCount = Int64(encodedJPEG.utf8.count)
+            data = try await tracker.withTransfer {
+                let response = try await postJSON(path: "/app/devices/photos-library/copy", payload: payload)
+                tracker.recordTransferredBytes(byteCount)
+                return response
+            }
+        } else {
+            data = try await postJSON(path: "/app/devices/photos-library/copy", payload: payload)
+        }
         return try PhotosCopyReceipt.decode(data, submittedStatus: payload.status)
     }
 
@@ -656,6 +666,7 @@ actor MacPhotosOutbox: PhotosOutbox {
     private let now: @Sendable () -> Date
     private let onOutcome: @MainActor @Sendable (String, PhotosOutboxDeliveryOutcome) -> Void
     private let onAttention: @MainActor @Sendable () -> Void
+    private var onWaitingChanged: (@MainActor @Sendable (Int) -> Void)?
 
     private var entries: [UUID: QueuedEntry] = [:]
     private var loaded = false
@@ -677,7 +688,8 @@ actor MacPhotosOutbox: PhotosOutbox {
         capabilityCheck: @escaping @Sendable () async -> [String]?,
         now: @escaping @Sendable () -> Date = Date.init,
         onOutcome: @escaping @MainActor @Sendable (String, PhotosOutboxDeliveryOutcome) -> Void,
-        onAttention: @escaping @MainActor @Sendable () -> Void
+        onAttention: @escaping @MainActor @Sendable () -> Void,
+        onWaitingChanged: (@MainActor @Sendable (Int) -> Void)? = nil
     ) {
         self.directory = directory
         self.journal = journal
@@ -687,6 +699,20 @@ actor MacPhotosOutbox: PhotosOutbox {
         self.now = now
         self.onOutcome = onOutcome
         self.onAttention = onAttention
+        self.onWaitingChanged = onWaitingChanged
+    }
+
+    func setOnWaitingChanged(_ handler: (@MainActor @Sendable (Int) -> Void)?) {
+        self.onWaitingChanged = handler
+        if loaded {
+            notifyWaitingChanged()
+        }
+    }
+
+    private func notifyWaitingChanged() {
+        guard let onWaitingChanged else { return }
+        let count = entries.values.filter { !$0.refusalPaced }.count
+        Task { @MainActor in onWaitingChanged(count) }
     }
 
     func loadFromDisk() {
@@ -717,6 +743,7 @@ actor MacPhotosOutbox: PhotosOutbox {
                 continue
             }
         }
+        notifyWaitingChanged()
     }
 
     func clearAll() {
@@ -732,6 +759,7 @@ actor MacPhotosOutbox: PhotosOutbox {
                 try? FileManager.default.removeItem(at: url)
             }
         }
+        notifyWaitingChanged()
     }
 
     func awaitSpoolLoaded() async -> Bool {
@@ -771,6 +799,7 @@ actor MacPhotosOutbox: PhotosOutbox {
         try encoded.write(to: metaURL(for: id), options: .atomic)
         entries[id] = entry
         lastUpdatedAt = current
+        notifyWaitingChanged()
     }
 
     func ingestCapability() async -> PhotosIngestCapability {
@@ -938,12 +967,14 @@ actor MacPhotosOutbox: PhotosOutbox {
         if let data = try? JSONEncoder().encode(entry) {
             try? data.write(to: metaURL(for: id), options: .atomic)
         }
+        notifyWaitingChanged()
     }
 
     private func removeEntry(_ id: UUID) {
         entries.removeValue(forKey: id)
         try? FileManager.default.removeItem(at: metaURL(for: id))
         try? FileManager.default.removeItem(at: jpegURL(for: id))
+        notifyWaitingChanged()
     }
 
     private func metaURL(for id: UUID) -> URL {
@@ -1013,6 +1044,7 @@ final class MacPhotosLibrarySource {
 
     private(set) var snapshot = MacPhotosSnapshot.notSetUp
     private(set) var availability: PhotosLibraryAvailabilityState = .available
+    private var outboxWaitingCount: Int = 0
 
     private let engine: PhotosLibraryEngine
     private let media: MacPhotosMediaAdapter
@@ -1176,7 +1208,15 @@ final class MacPhotosLibrarySource {
         }
         installWorkspaceObservers()
         startEngineObservation()
-        await outbox?.loadFromDisk()
+        if let outbox {
+            _ = await outbox.awaitSpoolLoaded()
+            outboxWaitingCount = await outbox.depth()
+            await outbox.setOnWaitingChanged { [weak self] count in
+                guard let self, self.outboxWaitingCount != count else { return }
+                self.outboxWaitingCount = count
+                self.publishSnapshot()
+            }
+        }
         publishSnapshot()
 
         guard runsLoop, !shuttingDown else { return }
@@ -1553,7 +1593,8 @@ final class MacPhotosLibrarySource {
             journal: engine.journalSummary,
             lastPromptResult: engine.lastPromptResult,
             ownerPaused: ownerPaused(),
-            switchingLibraryGuard: media.isSwitchGuardActive
+            switchingLibraryGuard: media.isSwitchGuardActive,
+            outboxWaitingCount: outboxWaitingCount
         )
         if next != snapshot {
             snapshot = next

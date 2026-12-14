@@ -236,8 +236,12 @@ public func browserPresentsLocalReceiptAsDelivered(_ delivery: String) -> Bool {
     delivery == "delivered"
 }
 
-public func browserShowsDeliveryLine(_ delivery: String) -> Bool {
-    delivery == "failed"
+public func browserShowsDeliveryLine(_ delivery: String, failureCode: String? = nil) -> Bool {
+    guard delivery == "failed" else { return false }
+    if failureCode == "journal_rejected" || failureCode == "age_policy" {
+        return false
+    }
+    return true
 }
 
 public func statusPrimaryDelivery<Outcome: Equatable>(media: Outcome, browserDelivery: String) -> Outcome {
@@ -280,7 +284,7 @@ public func browserOwnerVerdict(
             lead: .draining,
             fullSecondary: snapshot.custodyPresent && snapshot.custodyFull,
             stale: snapshot.custodyStale,
-            showsDeliveryLine: browserShowsDeliveryLine(snapshot.delivery)
+            showsDeliveryLine: browserShowsDeliveryLine(snapshot.delivery, failureCode: snapshot.failureCode)
         )
     }
 
@@ -290,7 +294,7 @@ public func browserOwnerVerdict(
         snapshot.capture == "permitted" || snapshot.capture == "intake_off"
     )
     let fullSecondary = full && !fullPrimary
-    let deliveryLine = browserShowsDeliveryLine(snapshot.delivery)
+    let deliveryLine = browserShowsDeliveryLine(snapshot.delivery, failureCode: snapshot.failureCode)
 
     if snapshot.shutdown || snapshot.quiescence {
         return BrowserOwnerVerdict(lead: .shutdown, fullSecondary: fullSecondary, stale: snapshot.custodyStale, showsDeliveryLine: deliveryLine)
