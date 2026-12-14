@@ -426,9 +426,8 @@ private func collectNoticeFaceTree(_ window: NSWindow, probe: Bool) -> NoticeFac
         } else if let element = object as? NSAccessibilityElement {
             if let more = element.accessibilityChildren() { kids.append(contentsOf: more) }
             if let more = element.accessibilityChildrenInNavigationOrder() { kids.append(contentsOf: more.map { $0 as Any }) }
-        } else if let ax = object as? (any NSAccessibilityElementProtocol) {
-            if let more = ax.accessibilityChildren?() { kids.append(contentsOf: more) }
-            if let more = ax.accessibilityChildrenInNavigationOrder?() { kids.append(contentsOf: more.map { $0 as Any }) }
+        } else if let more = noticeFaceInvoke(object, "accessibilityChildren") as? [Any] {
+            kids.append(contentsOf: more)
         }
         return kids
     }
@@ -469,7 +468,7 @@ private func collectNoticeFaceTree(_ window: NSWindow, probe: Bool) -> NoticeFac
             } else if button.attributedTitle.length > 0 {
                 title = button.attributedTitle.string
             }
-            if button.buttonType == .switch || button.buttonType == .onOff {
+            if let cell = button.cell as? NSButtonCell, (cell.buttonType == .switch || cell.buttonType == .onOff) {
                 controlsSwitch = true
             }
             enabled = button.isEnabled
@@ -480,34 +479,30 @@ private func collectNoticeFaceTree(_ window: NSWindow, probe: Bool) -> NoticeFac
             if title.isEmpty { title = element.accessibilityTitle() ?? "" }
             if value.isEmpty { value = noticeFaceString(element.accessibilityValue()) }
             if identifier.isEmpty { identifier = element.accessibilityIdentifier() ?? "" }
-            if label.isEmpty { label = element.accessibilityAttributedString(for: .label)?.string ?? "" }
         } else if let view = object as? NSView {
             if label.isEmpty { label = view.accessibilityLabel() ?? "" }
             if title.isEmpty { title = view.accessibilityTitle() ?? "" }
             if value.isEmpty { value = noticeFaceString(view.accessibilityValue()) }
             if identifier.isEmpty { identifier = view.accessibilityIdentifier() }
-            if label.isEmpty { label = view.accessibilityAttributedString(for: .label)?.string ?? "" }
         }
-        if let ax = object as? (any NSAccessibilityElementProtocol) {
-            let role = ax.accessibilityRole?()?.rawValue ?? ""
-            if label.isEmpty { label = ax.accessibilityLabel?() ?? "" }
-            if title.isEmpty { title = ax.accessibilityTitle?() ?? "" }
-            if value.isEmpty { value = noticeFaceString(ax.accessibilityValue?()) }
-            if identifier.isEmpty { identifier = ax.accessibilityIdentifier?() ?? "" }
-            if value.isEmpty, role == "AXStaticText" || role == "AXTextArea" {
-                value = ax.accessibilityValueDescription?() ?? ""
-            }
-            if role == "AXCheckBox" || role == "AXSwitch" || role == "AXToggle" {
-                controlsSwitch = true
-            }
-            let actionable = role == "AXButton" || role == "AXLink" || controlsSwitch
-            if press == nil, actionable {
-                let target = ax
-                press = { _ = target.accessibilityPerformPress?() }
-            }
-            if enabled == nil, (press != nil || controlsSwitch) {
-                enabled = ax.isAccessibilityEnabled?()
-            }
+        if label.isEmpty { label = noticeFaceInvoke(object, "accessibilityLabel") as? String ?? "" }
+        if title.isEmpty { title = noticeFaceInvoke(object, "accessibilityTitle") as? String ?? "" }
+        if value.isEmpty { value = noticeFaceString(noticeFaceInvoke(object, "accessibilityValue")) }
+        if identifier.isEmpty { identifier = noticeFaceInvoke(object, "accessibilityIdentifier") as? String ?? "" }
+        let role = noticeFaceInvoke(object, "accessibilityRole") as? String ?? ""
+        if value.isEmpty, role == "AXStaticText" || role == "AXTextArea" {
+            value = noticeFaceInvoke(object, "accessibilityValueDescription") as? String ?? ""
+        }
+        if role == "AXCheckBox" || role == "AXSwitch" || role == "AXToggle" {
+            controlsSwitch = true
+        }
+        let actionable = role == "AXButton" || role == "AXLink" || controlsSwitch
+        if press == nil, actionable {
+            let target = object
+            press = { _ = noticeFaceInvokeBool(target, "accessibilityPerformPress") }
+        }
+        if enabled == nil, (press != nil || controlsSwitch) {
+            enabled = noticeFaceInvokeBool(object, "isAccessibilityEnabled")
         }
 
         let frame = noticeFaceFrame(object)
@@ -649,10 +644,26 @@ private func noticeFaceFrame(_ object: AnyObject) -> NSRect {
         if frame.width > 1 || frame.height > 1 { return frame }
     }
     if let ax = object as? (any NSAccessibilityElementProtocol) {
-        let frame = ax.accessibilityFrame?() ?? .zero
+        let frame = ax.accessibilityFrame()
         if frame.width > 1 || frame.height > 1 { return frame }
     }
     return .zero
+}
+
+private func noticeFaceInvoke(_ object: AnyObject, _ name: String) -> Any? {
+    guard let item = object as? NSObject else { return nil }
+    let sel = NSSelectorFromString(name)
+    guard item.responds(to: sel) else { return nil }
+    return item.perform(sel)?.takeUnretainedValue()
+}
+
+private func noticeFaceInvokeBool(_ object: AnyObject, _ name: String) -> Bool? {
+    guard let item = object as? NSObject else { return nil }
+    let sel = NSSelectorFromString(name)
+    guard item.responds(to: sel) else { return nil }
+    typealias Fn = @convention(c) (AnyObject, Selector) -> Bool
+    let fn = unsafeBitCast(item.method(for: sel), to: Fn.self)
+    return fn(item, sel)
 }
 
 private struct NoticeFaceBitmap {
