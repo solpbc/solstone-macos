@@ -421,10 +421,9 @@ private func collectNoticeFaceTree(_ window: NSWindow, probe: Bool) -> NoticeFac
         var kids: [Any] = []
         if let view = object as? NSView {
             kids.append(contentsOf: view.subviews)
-            if let more = view.accessibilityChildren() { kids.append(contentsOf: more) }
-        } else if let element = object as? NSAccessibilityElement {
-            if let more = element.accessibilityChildren() { kids.append(contentsOf: more) }
-        } else if let array = noticeFaceInvoke(object, "accessibilityChildren") as? NSArray {
+        }
+        for name in ["accessibilityChildren", "accessibilityChildrenInNavigationOrder", "accessibilityVisibleChildren"] {
+            guard let array = noticeFaceInvoke(object, name) as? NSArray else { continue }
             for index in 0..<array.count {
                 kids.append(array.object(at: index))
             }
@@ -436,7 +435,7 @@ private func collectNoticeFaceTree(_ window: NSWindow, probe: Bool) -> NoticeFac
         let identity = ObjectIdentifier(object)
         if visited.contains(identity) { return }
         visited.insert(identity)
-        if kinds.count < 24 {
+        if kinds.count < 48 {
             let name = String(describing: type(of: object))
             if !kinds.contains(name) { kinds.append(name) }
         }
@@ -454,9 +453,6 @@ private func collectNoticeFaceTree(_ window: NSWindow, probe: Bool) -> NoticeFac
         }
         if let box = object as? NSBox, title.isEmpty {
             title = box.title
-        }
-        if title.isEmpty, let text = (object as? NSControl)?.stringValue, !text.isEmpty {
-            title = text
         }
         if let toggle = object as? NSSwitch {
             controlsSwitch = true
@@ -482,9 +478,10 @@ private func collectNoticeFaceTree(_ window: NSWindow, probe: Bool) -> NoticeFac
             if value.isEmpty { value = noticeFaceString(view.accessibilityValue()) }
             if identifier.isEmpty { identifier = view.accessibilityIdentifier() }
         }
-        if label.isEmpty { label = noticeFaceInvoke(object, "accessibilityLabel") as? String ?? "" }
-        if title.isEmpty { title = noticeFaceInvoke(object, "accessibilityTitle") as? String ?? "" }
+        if label.isEmpty { label = noticeFaceString(noticeFaceInvoke(object, "accessibilityLabel")) }
+        if title.isEmpty { title = noticeFaceString(noticeFaceInvoke(object, "accessibilityTitle")) }
         if value.isEmpty { value = noticeFaceString(noticeFaceInvoke(object, "accessibilityValue")) }
+        if label.isEmpty { label = noticeFaceString(noticeFaceInvoke(object, "accessibilityAttributedLabel")) }
         if identifier.isEmpty { identifier = noticeFaceInvoke(object, "accessibilityIdentifier") as? String ?? "" }
         let role = noticeFaceInvoke(object, "accessibilityRole") as? String ?? ""
         if value.isEmpty, role == "AXStaticText" || role == "AXTextArea" {
@@ -546,10 +543,15 @@ private func collectNoticeFaceTree(_ window: NSWindow, probe: Bool) -> NoticeFac
         if flat.count <= 60 { return flat }
         return String(flat.prefix(60))
     }
-    let preview = nodes.prefix(8).map { node in
-        "\(node.kind)[\(clip(node.label))|\(clip(node.title))|\(clip(node.identifier))]"
+    let interesting = nodes.filter { node in
+        let text = node.label + node.title + node.value
+        return !text.isEmpty && text != "0"
+    }
+    let shown = interesting.isEmpty ? Array(nodes.prefix(8)) : Array(interesting.prefix(8))
+    let preview = shown.map { node in
+        "\(node.kind)[\(clip(node.label))|\(clip(node.title))|\(clip(node.value))]"
     }.joined(separator: " · ")
-    let sample = "n=\(nodes.count) \(preview) kinds=\(kinds.prefix(12).joined(separator: ","))"
+    let sample = "n=\(nodes.count) text=\(interesting.count) \(preview) kinds=\(kinds.prefix(20).joined(separator: ","))"
     return NoticeFaceCollection(nodes: nodes, sample: sample, probed: probe)
 }
 
