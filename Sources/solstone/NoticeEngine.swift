@@ -616,8 +616,9 @@ struct NoticeEngine: Equatable {
 }
 
 enum NoticeSelectionReadback {
-    static let limit = 4
-    /// Gap between readbacks so four WebKit calls cannot finish before a slow page.
+    /// The first read is immediate. Each later read waits one second.
+    /// The last read is thirty seconds after publish, and only while the tap is still waiting.
+    static let limit = 31
     static let spacing: Duration = .seconds(1)
 
     static func shouldRetry(matched: Bool, intentPending: Bool, remaining: Int) -> Bool {
