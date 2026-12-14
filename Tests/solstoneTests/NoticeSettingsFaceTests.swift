@@ -2,7 +2,9 @@
 // Copyright (c) 2026 sol pbc
 
 import AppKit
+import ApplicationServices
 import Foundation
+import ObjectiveC
 import SwiftUI
 import Testing
 import UpdateKit
@@ -395,6 +397,14 @@ private func noticeFaceNodes(_ window: NSWindow, until needle: String) -> [Notic
     if !noticeFaceTexts(found.nodes).contains(needle) {
         found = collectNoticeFaceTree(window, probe: true)
     }
+    if !noticeFaceTexts(found.nodes).contains(needle) {
+        let ax = noticeFaceAXCollect()
+        found = NoticeFaceCollection(
+            nodes: found.nodes + ax.nodes,
+            sample: found.sample + " " + ax.sample,
+            probed: true
+        )
+    }
     noticeFaceLastSample = found.sample
     noticeFaceLastProbe = found.probed
     return found.nodes
@@ -402,7 +412,7 @@ private func noticeFaceNodes(_ window: NSWindow, until needle: String) -> [Notic
 
 @MainActor
 private func noticeFaceRead(_ window: NSWindow) -> [NoticeFaceNode] {
-    collectNoticeFaceTree(window, probe: noticeFaceLastProbe).nodes
+    noticeFaceNodes(window, until: NoticeCopy.historyTitle)
 }
 
 private struct NoticeFaceCollection {
@@ -415,6 +425,7 @@ private struct NoticeFaceCollection {
 private func collectNoticeFaceTree(_ window: NSWindow, probe: Bool) -> NoticeFaceCollection {
     var nodes: [NoticeFaceNode] = []
     var kinds: [String] = []
+    var ivarNote = ""
     var visited = Set<ObjectIdentifier>()
 
     func children(of object: AnyObject) -> [Any] {
@@ -498,6 +509,12 @@ private func collectNoticeFaceTree(_ window: NSWindow, probe: Bool) -> NoticeFac
         if enabled == nil, (press != nil || controlsSwitch) {
             enabled = noticeFaceInvokeBool(object, "isAccessibilityEnabled")
         }
+        let kindName = String(describing: type(of: object))
+        if label.isEmpty, kindName.contains("SwiftUIAppKitButton") || kindName.contains("ContentViewHost") {
+            let harvested = noticeFaceIvarText(object)
+            if ivarNote.isEmpty { ivarNote = harvested.note }
+            if !harvested.text.isEmpty { label = harvested.text }
+        }
 
         let frame = noticeFaceFrame(object)
         if !label.isEmpty || !title.isEmpty || !value.isEmpty || !identifier.isEmpty || press != nil || controlsSwitch {
@@ -551,8 +568,121 @@ private func collectNoticeFaceTree(_ window: NSWindow, probe: Bool) -> NoticeFac
     let preview = shown.map { node in
         "\(node.kind)[\(clip(node.label))|\(clip(node.title))|\(clip(node.value))]"
     }.joined(separator: " · ")
-    let sample = "n=\(nodes.count) text=\(interesting.count) \(preview) kinds=\(kinds.prefix(20).joined(separator: ","))"
+    let sample = "n=\(nodes.count) text=\(interesting.count) \(preview) \(ivarNote) kinds=\(kinds.prefix(20).joined(separator: ","))"
     return NoticeFaceCollection(nodes: nodes, sample: sample, probed: probe)
+}
+
+private struct NoticeFaceIvarText {
+    var text: String
+    var note: String
+}
+
+private func noticeFaceIvarText(_ object: AnyObject) -> NoticeFaceIvarText {
+    guard let item = object as? NSObject, let cls = object_getClass(item) else {
+        return NoticeFaceIvarText(text: "", note: "ivars=none")
+    }
+    var count: UInt32 = 0
+    guard let list = class_copyIvarList(cls, &count) else {
+        return NoticeFaceIvarText(text: "", note: "ivars=none")
+    }
+    defer { free(UnsafeMutableRawPointer(list)) }
+    var names: [String] = []
+    var strings: [String] = []
+    for index in 0..<Int(count) {
+        if names.count >= 16 && strings.count >= 8 { break }
+        let ivar = list[index]
+        guard let rawName = ivar_getName(ivar) else { continue }
+        let name = String(cString: rawName)
+        if names.count < 16 { names.append(name) }
+        let encoding = ivar_getTypeEncoding(ivar).map { String(cString: $0) } ?? ""
+        guard encoding.hasPrefix("@"), strings.count < 8 else { continue }
+        let text = noticeFaceString(object_getIvar(item, ivar))
+        guard text.count > 1, text.count < 180, text != noticeFixtureTitle, text != noticeFixtureID else { continue }
+        strings.append(text)
+    }
+    return NoticeFaceIvarText(text: strings.joined(separator: "\n"), note: "ivars=\(names.joined(separator: ","))")
+}
+
+@MainActor
+private func noticeFaceAXCollect() -> NoticeFaceCollection {
+    NSApp.activate(ignoringOtherApps: true)
+    let trusted = AXIsProcessTrusted()
+    var ref: CFTypeRef?
+    let app = AXUIElementCreateApplication(ProcessInfo.processInfo.processIdentifier)
+    let status = AXUIElementCopyAttributeValue(app, kAXWindowsAttribute as CFString, &ref)
+    var nodes: [NoticeFaceNode] = []
+    func walk(_ element: AXUIElement, _ depth: Int) {
+        if nodes.count >= 400 || depth > 12 { return }
+        let role = noticeFaceAXString(element, kAXRoleAttribute as String)
+        let title = noticeFaceAXString(element, kAXTitleAttribute as String)
+        let desc = noticeFaceAXString(element, kAXDescriptionAttribute as String)
+        let value = noticeFaceAXString(element, kAXValueAttribute as String)
+        let identifier = noticeFaceAXString(element, kAXIdentifierAttribute as String)
+        let controlsSwitch = role == "AXCheckBox" || role == "AXSwitch" || role == "AXToggle"
+        var press: (() -> Void)?
+        if role == "AXButton" || role == "AXLink" || controlsSwitch {
+            let target = element
+            press = { AXUIElementPerformAction(target, kAXPressAction as CFString) }
+        }
+        if !title.isEmpty || !desc.isEmpty || !value.isEmpty || !identifier.isEmpty || press != nil {
+            nodes.append(NoticeFaceNode(
+                label: desc.isEmpty ? title : desc,
+                title: title,
+                value: value,
+                identifier: identifier,
+                enabled: noticeFaceAXEnabled(element),
+                controlsSwitch: controlsSwitch,
+                frame: .zero,
+                kind: "AX",
+                press: press
+            ))
+        }
+        for child in noticeFaceAXList(element, kAXChildrenAttribute as String) {
+            walk(child, depth + 1)
+        }
+    }
+    if status == .success {
+        for window in noticeFaceAXListValue(ref) {
+            walk(window, 0)
+        }
+    }
+    let interesting = nodes.prefix(6).map { node in
+        let text = node.label.isEmpty ? node.title : node.label
+        return text.replacingOccurrences(of: "\n", with: " ")
+    }.joined(separator: " · ")
+    let sample = "axTrust=\(trusted) axErr=\(String(describing: status)) axN=\(nodes.count) \(interesting)"
+    return NoticeFaceCollection(nodes: nodes, sample: sample, probed: true)
+}
+
+private func noticeFaceAXString(_ element: AXUIElement, _ attribute: String) -> String {
+    var ref: CFTypeRef?
+    guard AXUIElementCopyAttributeValue(element, attribute as CFString, &ref) == .success else { return "" }
+    guard let ref, CFGetTypeID(ref) == CFStringGetTypeID() else { return "" }
+    return ref as! String
+}
+
+private func noticeFaceAXEnabled(_ element: AXUIElement) -> Bool? {
+    var ref: CFTypeRef?
+    guard AXUIElementCopyAttributeValue(element, kAXEnabledAttribute as CFString, &ref) == .success else { return nil }
+    guard let ref, CFGetTypeID(ref) == CFBooleanGetTypeID() else { return nil }
+    return CFBooleanGetValue(ref as! CFBoolean)
+}
+
+private func noticeFaceAXList(_ element: AXUIElement, _ attribute: String) -> [AXUIElement] {
+    var ref: CFTypeRef?
+    guard AXUIElementCopyAttributeValue(element, attribute as CFString, &ref) == .success else { return [] }
+    return noticeFaceAXListValue(ref)
+}
+
+private func noticeFaceAXListValue(_ ref: CFTypeRef?) -> [AXUIElement] {
+    guard let ref, CFGetTypeID(ref) == CFArrayGetTypeID() else { return [] }
+    let array = ref as! CFArray
+    var result: [AXUIElement] = []
+    for index in 0..<CFArrayGetCount(array) {
+        guard let pointer = CFArrayGetValueAtIndex(array, index) else { continue }
+        result.append(Unmanaged<AXUIElement>.fromOpaque(pointer).takeUnretainedValue())
+    }
+    return result
 }
 
 private func noticeFaceString(_ value: Any?) -> String {
