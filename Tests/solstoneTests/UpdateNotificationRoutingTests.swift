@@ -14,7 +14,7 @@ struct UpdateNotificationRoutingTests {
         #expect(!UpdateNotificationIdentifier.isUpdateNotification("req-1"))
     }
 
-    @Test func willPresentOptionsRouteUpdateAndOtherIdentifiers() {
+    @Test func willPresentOptionsRouteUpdateAndOtherIdentifiers() throws {
         let notice = NoticeIdentifier.make(pairing: "pairing", generation: "g1", id: String(repeating: "a", count: 32))
         let testID = NoticeTestIdentifier.value
         #expect(userNotificationPresentationOptions(
@@ -26,7 +26,8 @@ struct UpdateNotificationRoutingTests {
         #expect(userNotificationPresentationOptions(for: testID, authorization: .provisional) == [.list])
         #expect(userNotificationPresentationOptions(for: testID, authorization: .denied) == [])
         #expect(userNotificationPresentationOptions(for: testID, authorization: .notDetermined) == [])
-        #expect(userNotificationPresentationOptions(for: testID, authorization: .ephemeral) == [])
+        let other = try #require(UNAuthorizationStatus(rawValue: 4))
+        #expect(userNotificationPresentationOptions(for: testID, authorization: other) == [])
         #expect(userNotificationPresentationOptions(for: "req-1") == [])
         #expect(userNotificationPresentationOptions(for: "req-1", authorization: .provisional) == [])
         #expect(!NoticeIdentifier.isOwn(testID))

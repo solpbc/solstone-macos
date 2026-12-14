@@ -174,7 +174,7 @@ extension SettingsViewTests {
         }
     }
 
-    @Test @MainActor func noticeTestPostFollowsAuthorization() async {
+    @Test @MainActor func noticeTestPostFollowsAuthorization() async throws {
         let posted = await noticeTestPost(status: .authorized, support: .ready, preference: true, connected: true)
         #expect(posted.requested)
         #expect(posted.posts.count == 1)
@@ -187,7 +187,8 @@ extension SettingsViewTests {
         #expect(quiet.requested)
         #expect(quiet.posts.first?.sound == false)
 
-        for status in [UNAuthorizationStatus.denied, .notDetermined, .ephemeral] {
+        let other = try #require(UNAuthorizationStatus(rawValue: 4))
+        for status in [UNAuthorizationStatus.denied, .notDetermined, other] {
             let skipped = await noticeTestPost(status: status, support: .ready, preference: true, connected: true)
             #expect(!skipped.requested)
             #expect(skipped.posts.isEmpty)
