@@ -588,29 +588,53 @@ private func noticeFaceIvarText(_ object: AnyObject) -> NoticeFaceIvarText {
     defer { free(UnsafeMutableRawPointer(list)) }
     var names: [String] = []
     var strings: [String] = []
+    var configType = ""
     for index in 0..<Int(count) {
-        if names.count >= 16 && strings.count >= 8 { break }
         let ivar = list[index]
         guard let rawName = ivar_getName(ivar) else { continue }
         let name = String(cString: rawName)
         if names.count < 16 { names.append(name) }
+        guard name == "configuration" || name == "host" else { continue }
         let encoding = ivar_getTypeEncoding(ivar).map { String(cString: $0) } ?? ""
-        guard encoding.hasPrefix("@"), strings.count < 8 else { continue }
-        let text = noticeFaceString(object_getIvar(item, ivar))
-        guard text.count > 1, text.count < 180, text != noticeFixtureTitle, text != noticeFixtureID else { continue }
-        strings.append(text)
+        guard encoding.hasPrefix("@"), let value = object_getIvar(item, ivar) else { continue }
+        if name == "configuration" { configType = String(describing: type(of: value)) }
+        var seen = 0
+        noticeFaceDeepStrings(value, depth: 0, seen: &seen, into: &strings)
     }
-    return NoticeFaceIvarText(text: strings.joined(separator: "\n"), note: "ivars=\(names.joined(separator: ","))")
+    return NoticeFaceIvarText(
+        text: strings.joined(separator: "\n"),
+        note: "ivars=\(names.joined(separator: ",")) config=\(configType)"
+    )
+}
+
+private func noticeFaceDeepStrings(_ value: Any, depth: Int, seen: inout Int, into found: inout [String]) {
+    seen += 1
+    if seen > 400 || depth > 6 || found.count > 24 { return }
+    let typeName = String(describing: type(of: value))
+    if typeName.contains("AppState") || typeName.contains("NoticeEngine") || typeName.contains("NoticeLoop") { return }
+    if let text = value as? String {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.count > 1, trimmed.count < 180, trimmed != noticeFixtureTitle, trimmed != noticeFixtureID, !found.contains(trimmed) {
+            found.append(trimmed)
+        }
+        return
+    }
+    if let text = value as? NSAttributedString {
+        noticeFaceDeepStrings(text.string, depth: depth + 1, seen: &seen, into: &found)
+        return
+    }
+    let mirror = Mirror(reflecting: value)
+    for child in mirror.children.prefix(24) {
+        noticeFaceDeepStrings(child.value, depth: depth + 1, seen: &seen, into: &found)
+    }
 }
 
 @MainActor
 private func noticeFaceAXCollect() -> NoticeFaceCollection {
-    NSApp.activate(ignoringOtherApps: true)
     let trusted = AXIsProcessTrusted()
-    var ref: CFTypeRef?
     let app = AXUIElementCreateApplication(ProcessInfo.processInfo.processIdentifier)
-    let status = AXUIElementCopyAttributeValue(app, kAXWindowsAttribute as CFString, &ref)
     var nodes: [NoticeFaceNode] = []
+    var errors: [String] = []
     func walk(_ element: AXUIElement, _ depth: Int) {
         if nodes.count >= 400 || depth > 12 { return }
         let role = noticeFaceAXString(element, kAXRoleAttribute as String)
@@ -641,16 +665,26 @@ private func noticeFaceAXCollect() -> NoticeFaceCollection {
             walk(child, depth + 1)
         }
     }
-    if status == .success {
-        for window in noticeFaceAXListValue(ref) {
-            walk(window, 0)
+    func take(_ attribute: String, _ many: Bool) {
+        var ref: CFTypeRef?
+        let status = AXUIElementCopyAttributeValue(app, attribute as CFString, &ref)
+        errors.append("\(attribute)=\(status.rawValue)")
+        guard status == .success else { return }
+        if many {
+            for element in noticeFaceAXListValue(ref) { walk(element, 0) }
+        } else if let element = noticeFaceAXElement(ref) {
+            walk(element, 0)
         }
     }
+    take(kAXWindowsAttribute as String, true)
+    if nodes.isEmpty { take(kAXChildrenAttribute as String, true) }
+    if nodes.isEmpty { take(kAXMainWindowAttribute as String, false) }
+    if nodes.isEmpty { take(kAXFocusedUIElementAttribute as String, false) }
     let interesting = nodes.prefix(6).map { node in
         let text = node.label.isEmpty ? node.title : node.label
         return text.replacingOccurrences(of: "\n", with: " ")
     }.joined(separator: " · ")
-    let sample = "axTrust=\(trusted) axErr=\(String(describing: status)) axN=\(nodes.count) \(interesting)"
+    let sample = "axTrust=\(trusted) \(errors.joined(separator: ",")) axN=\(nodes.count) \(interesting)"
     return NoticeFaceCollection(nodes: nodes, sample: sample, probed: true)
 }
 
@@ -672,6 +706,11 @@ private func noticeFaceAXList(_ element: AXUIElement, _ attribute: String) -> [A
     var ref: CFTypeRef?
     guard AXUIElementCopyAttributeValue(element, attribute as CFString, &ref) == .success else { return [] }
     return noticeFaceAXListValue(ref)
+}
+
+private func noticeFaceAXElement(_ ref: CFTypeRef?) -> AXUIElement? {
+    guard let ref, CFGetTypeID(ref) == AXUIElementGetTypeID() else { return nil }
+    return Unmanaged<AXUIElement>.fromOpaque(UnsafeRawPointer(Unmanaged.passUnretained(ref as AnyObject).toOpaque())).takeUnretainedValue()
 }
 
 private func noticeFaceAXListValue(_ ref: CFTypeRef?) -> [AXUIElement] {
