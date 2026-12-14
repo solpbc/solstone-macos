@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+import AppKit
 import Foundation
 import Testing
 import UserNotifications
+import WebKit
 @testable import solstone
 
 private let itemA = String(repeating: "a", count: 32)
@@ -174,40 +176,48 @@ private func foregroundArrival(_ id: String, path: String, visible: String?) asy
     return harness
 }
 
-/// The host read schedule without waiting. Cover and lock stop before that second's read.
-/// A match or a departed tap stops after its read.
+/// Runs the production readback schedule with synthetic time in milliseconds.
+/// Cover, lock, departure, or replacement stop before the next read.
 @MainActor
 private func walkNoticeReadback(
     _ harness: NoticeHarness,
     intent: String?,
     id: String,
-    beforeRead: (Int) -> Void = { (_: Int) in },
-    visible: (Int) -> Bool
-) -> (reads: [Int], consumes: Int) {
-    var reads: [Int] = []
+    canContinue: (@MainActor (Int) -> Bool)? = nil,
+    beforeRead: (@MainActor (Int) -> Void)? = nil,
+    visible: @MainActor (Int) -> Bool
+) async -> (timesMs: [Int], consumes: Int) {
+    var timesMs: [Int] = []
     var consumes = 0
-    var remaining = NoticeSelectionReadback.limit
-    while remaining > 0 {
-        let second = NoticeSelectionReadback.limit - remaining
-        beforeRead(second)
-        if harness.loop.engine.covered || harness.loop.engine.screenLocked { break }
-        reads.append(second)
-        let matched = harness.loop.engine.consumeSelection(
-            intent: visible(second) ? intent : nil,
-            id: visible(second) ? id : nil
-        )
-        if matched { consumes += 1 }
-        let intentPending = harness.loop.engine.host.intent != nil
-        if !NoticeSelectionReadback.shouldRetry(
-            matched: matched,
-            intentPending: intentPending,
-            remaining: remaining
-        ) {
-            break
+    var elapsedMs = 0
+    await NoticeSelectionReadback.run(
+        canContinue: {
+            beforeRead?(elapsedMs)
+            if let canContinue, !canContinue(elapsedMs) { return false }
+            return !harness.loop.engine.covered && !harness.loop.engine.screenLocked
+        },
+        read: {
+            timesMs.append(elapsedMs)
+            if visible(elapsedMs) {
+                return (intent, id)
+            }
+            return (nil, nil)
+        },
+        consume: { readIntent, readID in
+            let matched = harness.loop.engine.consumeSelection(intent: readIntent, id: readID)
+            if matched { consumes += 1 }
+            return matched
+        },
+        intentPending: {
+            harness.loop.engine.host.intent != nil
+        },
+        sleep: { delay in
+            let ms = Int(delay.components.seconds) * 1000
+                + Int(delay.components.attoseconds / 1_000_000_000_000_000)
+            elapsedMs += ms
         }
-        remaining -= 1
-    }
-    return (reads, consumes)
+    )
+    return (timesMs, consumes)
 }
 
 private func source(_ name: String) throws -> String {
@@ -574,7 +584,8 @@ struct NoticePresentationTests {
             authorization: .authorized, preferenceOn: true, support: .locked,
             history: [], connected: true, screenLocked: false
         )
-        #expect(locked.historyBody == "")
+        #expect(locked.historyBody == NoticeCopy.journalLocked)
+        #expect(NoticeCopy.journalLocked == MacStrings.macos_dashboardlock_locked())
         #expect(locked.showsRetry)
         #expect(locked.switchShown)
         #expect(!locked.historyOpenEnabled)
@@ -1243,31 +1254,41 @@ struct NoticePresentationTests {
         #expect(!engine.presents(itemB))
         engine.presentedID = nil
         #expect(!engine.presents(itemA))
-        #expect(NoticeSelectionReadback.limit - 1 == 30)
-        #expect(NoticeSelectionReadback.spacing == .seconds(1))
+        let totalDelayMs = NoticeSelectionReadback.retryDelays.reduce(0) { sum, delay in
+            sum + Int(delay.components.seconds) * 1000 + Int(delay.components.attoseconds / 1_000_000_000_000_000)
+        }
+        #expect(totalDelayMs == 40_000)
+        #expect(NoticeSelectionReadback.retryDelays.prefix(3) == [.milliseconds(250), .milliseconds(250), .milliseconds(500)])
+        #expect(NoticeSelectionReadback.limit == NoticeSelectionReadback.retryDelays.count + 1)
+        #expect(NoticeSelectionReadback.shouldRetry(matched: false, intentPending: true, attempt: 0))
+        #expect(!NoticeSelectionReadback.shouldRetry(matched: true, intentPending: true, attempt: 0))
+        #expect(!NoticeSelectionReadback.shouldRetry(matched: false, intentPending: false, attempt: 0))
         #expect(NoticeSelectionReadback.shouldRetry(
-            matched: false, intentPending: true, remaining: NoticeSelectionReadback.limit
+            matched: false, intentPending: true, attempt: NoticeSelectionReadback.retryDelays.count - 1
         ))
         #expect(!NoticeSelectionReadback.shouldRetry(
-            matched: true, intentPending: true, remaining: NoticeSelectionReadback.limit
+            matched: false, intentPending: true, attempt: NoticeSelectionReadback.retryDelays.count
         ))
-        #expect(!NoticeSelectionReadback.shouldRetry(
-            matched: false, intentPending: false, remaining: NoticeSelectionReadback.limit
-        ))
-        #expect(NoticeSelectionReadback.shouldRetry(matched: false, intentPending: true, remaining: 2))
-        #expect(!NoticeSelectionReadback.shouldRetry(matched: false, intentPending: true, remaining: 1))
-        #expect(!NoticeSelectionReadback.shouldRetry(matched: false, intentPending: true, remaining: 0))
     }
 
     @Test func slowSelectionConsumesOnceAndLeavesHistoryOpen() async throws {
+        let fast = await openHistoryThenItem(itemA)
+        let fastIntent = try #require(fast.loop.engine.host.intent)
+        let fastRun = await walkNoticeReadback(fast, intent: fastIntent, id: itemA) { ms in
+            ms >= 250
+        }
+        #expect(fastRun.timesMs == [0, 250])
+        #expect(fastRun.consumes == 1)
+        #expect(fast.loop.engine.pendingOpen == nil)
+
         let six = await openHistoryThenItem(itemA)
         #expect(six.opened == ["/app/notifications/", "/app/notifications/\(itemA)"])
         #expect(six.loop.engine.host.visible)
         let intent = try #require(six.loop.engine.host.intent)
-        let walked = walkNoticeReadback(six, intent: intent, id: itemA) { second in
-            second >= 6 && second <= 10
+        let walked = await walkNoticeReadback(six, intent: intent, id: itemA) { ms in
+            ms >= 6_000 && ms <= 10_000
         }
-        #expect(walked.reads == Array(0...6))
+        #expect(walked.timesMs == [0, 250, 500, 1_000, 2_000, 3_000, 4_000, 5_000, 6_000])
         #expect(walked.consumes == 1)
         #expect(six.loop.engine.host.intent == nil)
         #expect(six.loop.engine.pendingOpen == nil)
@@ -1282,10 +1303,10 @@ struct NoticePresentationTests {
 
         let four = await openHistoryThenItem(itemA)
         let early = try #require(four.loop.engine.host.intent)
-        let lateStart = walkNoticeReadback(four, intent: early, id: itemA) { second in
-            second >= 4 && second <= 10
+        let lateStart = await walkNoticeReadback(four, intent: early, id: itemA) { ms in
+            ms >= 4_000 && ms <= 10_000
         }
-        #expect(lateStart.reads == Array(0...4))
+        #expect(lateStart.timesMs == [0, 250, 500, 1_000, 2_000, 3_000, 4_000])
         #expect(lateStart.consumes == 1)
         #expect(four.loop.engine.pendingOpen == nil)
         #expect(four.opened.count == 2)
@@ -1294,19 +1315,22 @@ struct NoticePresentationTests {
 
         let tail = await openHistoryThenItem(itemA)
         let tailIntent = try #require(tail.loop.engine.host.intent)
-        let atBound = walkNoticeReadback(tail, intent: tailIntent, id: itemA) { second in
-            second == 30
+        let atBound = await walkNoticeReadback(tail, intent: tailIntent, id: itemA) { ms in
+            ms == 40_000
         }
-        #expect(atBound.reads == Array(0...30))
+        #expect(atBound.timesMs.first == 0)
+        #expect(atBound.timesMs.last == 40_000)
+        #expect(atBound.timesMs.count == NoticeSelectionReadback.limit)
         #expect(atBound.consumes == 1)
         #expect(tail.opened.count == 2)
 
         let missed = await openHistoryThenItem(itemA)
         let missedIntent = try #require(missed.loop.engine.host.intent)
-        let afterBound = walkNoticeReadback(missed, intent: missedIntent, id: itemA) { second in
-            second == 31
+        let afterBound = await walkNoticeReadback(missed, intent: missedIntent, id: itemA) { ms in
+            ms == 41_000
         }
-        #expect(afterBound.reads == Array(0...30))
+        #expect(afterBound.timesMs.last == 40_000)
+        #expect(afterBound.timesMs.count == NoticeSelectionReadback.limit)
         #expect(afterBound.consumes == 0)
         #expect(missed.loop.engine.host.intent == missedIntent)
         #expect(missed.loop.engine.pendingOpen?.id == itemA)
@@ -1315,25 +1339,252 @@ struct NoticePresentationTests {
 
         let covered = await openHistoryThenItem(itemA)
         let coverIntent = try #require(covered.loop.engine.host.intent)
-        let held = walkNoticeReadback(covered, intent: coverIntent, id: itemA, beforeRead: { second in
-            if second == 2 { covered.loop.engine.covered = true }
+        let held = await walkNoticeReadback(covered, intent: coverIntent, id: itemA, beforeRead: { ms in
+            if ms == 2_000 { covered.loop.engine.covered = true }
         }) { _ in false }
-        #expect(held.reads == [0, 1])
+        #expect(held.timesMs == [0, 250, 500, 1_000])
         #expect(held.consumes == 0)
         #expect(covered.loop.engine.host.intent == coverIntent)
         #expect(covered.opened.count == 2)
 
         let left = await openHistoryThenItem(itemA)
         let leftIntent = try #require(left.loop.engine.host.intent)
-        let departed = walkNoticeReadback(left, intent: leftIntent, id: itemA, beforeRead: { second in
-            if second == 3 {
+        let departed = await walkNoticeReadback(left, intent: leftIntent, id: itemA, beforeRead: { ms in
+            if ms == 3_000 {
                 left.loop.engine.host.intent = nil
                 left.loop.engine.host.id = nil
             }
         }) { _ in false }
-        #expect(departed.reads == Array(0...3))
+        #expect(departed.timesMs == [0, 250, 500, 1_000, 2_000])
         #expect(departed.consumes == 0)
         #expect(left.opened.count == 2)
+
+        let replaced = await openHistoryThenItem(itemA)
+        let replacedIntent = try #require(replaced.loop.engine.host.intent)
+        let superseded = await walkNoticeReadback(
+            replaced, intent: replacedIntent, id: itemA,
+            canContinue: { ms in ms < 2_000 }
+        ) { _ in false }
+        #expect(superseded.timesMs == [0, 250, 500, 1_000])
+        #expect(superseded.consumes == 0)
+
+        let noIntent = await openHistoryThenItem(itemA)
+        noIntent.loop.engine.host.intent = nil
+        noIntent.loop.engine.host.id = nil
+        let idle = await walkNoticeReadback(noIntent, intent: nil, id: itemA) { _ in true }
+        #expect(idle.timesMs.isEmpty)
+        #expect(idle.consumes == 0)
+    }
+
+    @Test func noticeJSONRejectsMisTypedBooleansAndNumbers() throws {
+        let boolVersion = NoticeHTTPResult(
+            status: 200,
+            body: Data(#"{"protocol_version":true,"generation":"g1","revision":1,"items":[]}"#.utf8),
+            failed: false
+        )
+        #expect(NoticeJSON.support(for: boolVersion) == .unsupported)
+        #expect(!NoticeJSON.ready(boolVersion))
+
+        let floatVersion = NoticeHTTPResult(
+            status: 200,
+            body: Data(#"{"protocol_version":1.0,"generation":"g1","revision":1,"items":[]}"#.utf8),
+            failed: false
+        )
+        #expect(NoticeJSON.support(for: floatVersion) == .unsupported)
+        #expect(!NoticeJSON.ready(floatVersion))
+
+        let numericFlags = Data(
+            #"{"protocol_version":1,"generation":"g1","revision":4,"reset":1,"items":[{"id":"\#(itemA)","revision":4,"op":"upsert","alert":1}]}"#.utf8
+        )
+        let parsedChanges = try #require(NoticeJSON.document(numericFlags))
+        #expect(parsedChanges.version == 1)
+        #expect(parsedChanges.revision == 4)
+        #expect(parsedChanges.reset == false)
+        #expect(parsedChanges.changes.first?.alert == false)
+
+        let boolRevision = Data(
+            #"{"protocol_version":1,"generation":"g1","revision":true,"items":[{"id":"\#(itemA)","revision":1,"state":"event","read":1,"alert":1,"title":"t"}]}"#.utf8
+        )
+        let parsedRows = try #require(NoticeJSON.document(boolRevision))
+        #expect(parsedRows.revision == nil)
+        #expect(parsedRows.rows.first?.read == false)
+        #expect(parsedRows.rows.first?.alert == false)
+    }
+
+    @Test func realWebViewBridgeSamplesVisibleDetailAndConsumesSelection() async throws {
+        let itemC = String(repeating: "c", count: 32)
+        let store = InMemoryNoticePreferenceStore()
+        let sink = NoticeSink()
+        let transport = ScriptedNoticeTransport()
+        let app = AppState.forSnapshot()
+        let loop = NoticeLoop(preferences: store, presenter: sink.presenter(), transport: transport)
+        app.noticeLoop = loop
+        app.wireNoticeLoop(loop)
+        loop.pairing = { pairingA }
+        loop.port = { 9 }
+        loop.authorization = { .authorized }
+        var opened: [String] = []
+        loop.open = { destination in opened.append(destination.path) }
+        store.set(true, pairing: pairingA)
+
+        transport.routes["/api/notifications"] = jsonResult([
+            "protocol_version": 1, "generation": "g1", "revision": 3,
+            "items": [noticeRow(itemA, revision: 1)],
+        ])
+        transport.routes["/app/notifications/ready.json"] = jsonResult(["protocol_version": 1])
+        await loop.step(sleep: false)
+        #expect(loop.engine.support == .ready)
+
+        let config = JournalWebView.makeConfiguration(dataStore: .nonPersistent())
+        let webView = WKWebView(frame: NSRect(x: 0, y: 0, width: 640, height: 480), configuration: config)
+        let window = NSWindow(
+            contentRect: webView.frame,
+            styleMask: [.titled],
+            backing: .buffered,
+            defer: false
+        )
+        window.isReleasedWhenClosed = false
+        window.contentView = webView
+        defer {
+            app.detachNoticeWebView(webView)
+            app.noteNoticeWindowClosed()
+            window.contentView = nil
+            window.orderOut(nil)
+            window.close()
+        }
+
+        let html = """
+        <!doctype html><html><body><script>
+        window.__testVisible = null;
+        window.__testDelaySelection = false;
+        window.addEventListener('solstone:notice-host', function () {
+          var h = window.__solstoneNoticeHost;
+          if (!h || !h.visible || !h.intent || !h.id) {
+            window.__solstoneNoticeSelection = null;
+            return;
+          }
+          if (window.__testDelaySelection) {
+            setTimeout(function () {
+              window.__solstoneNoticeSelection = { v: 1, intent: h.intent, id: h.id };
+            }, 150);
+          }
+        });
+        </script></body></html>
+        """
+        webView.loadHTMLString(html, baseURL: URL(string: "http://127.0.0.1:9/app/notifications/\(itemA)"))
+        var loaded = false
+        for _ in 0..<50 {
+            if let ready = try? await webView.callAsyncJavaScript(
+                "return document.readyState;", arguments: [:], in: nil, contentWorld: .page
+            ) as? String, ready == "complete" {
+                loaded = true
+                break
+            }
+            try? await Task.sleep(for: .milliseconds(50))
+        }
+        #expect(loaded)
+
+        app.attachNoticeWebView(webView)
+        app.noteNoticeView(open: true, visible: true, covered: false)
+
+        // 1. Missing getter (failed / non-notification page on A's URL) does not suppress A.
+        transport.routes["/api/notifications/changes"] = jsonResult([
+            "protocol_version": 1, "generation": "g1", "revision": 4, "reset": false,
+            "items": [["id": itemA, "revision": 4, "op": "upsert", "alert": true]],
+        ])
+        transport.routes["/api/notifications/\(itemA)"] = jsonResult([
+            "protocol_version": 1, "generation": "g1", "revision": 4,
+            "item": noticeRow(itemA, revision: 4, title: "first"),
+        ])
+        await loop.step(sleep: false)
+        #expect(sink.attempts.count == 1)
+        #expect(loop.engine.lastEffect == .local)
+
+        // 2. Rendered A opened manually (no host intent) suppresses A, not unrelated B.
+        _ = try await webView.callAsyncJavaScript(
+            "window.__solstoneVisibleNoticeId = function () { return window.__testVisible; }; window.__testVisible = '\(itemA)';",
+            arguments: [:], in: nil, contentWorld: .page
+        )
+        let itemD = String(repeating: "d", count: 32)
+        _ = try await webView.callAsyncJavaScript(
+            "window.__testVisible = '\(itemD)';",
+            arguments: [:], in: nil, contentWorld: .page
+        )
+        transport.routes["/api/notifications/changes"] = jsonResult([
+            "protocol_version": 1, "generation": "g1", "revision": 5, "reset": false,
+            "items": [
+                ["id": itemD, "revision": 5, "op": "upsert", "alert": true],
+                ["id": itemB, "revision": 5, "op": "upsert", "alert": true],
+            ],
+        ])
+        transport.routes["/api/notifications/\(itemD)"] = jsonResult([
+            "protocol_version": 1, "generation": "g1", "revision": 5,
+            "item": noticeRow(itemD, revision: 5, title: "rendered"),
+        ])
+        transport.routes["/api/notifications/\(itemB)"] = jsonResult([
+            "protocol_version": 1, "generation": "g1", "revision": 5,
+            "item": noticeRow(itemB, revision: 5, title: "other"),
+        ])
+        await loop.step(sleep: false)
+        #expect(sink.attempts.count == 2)
+        #expect(sink.attempts.last?.id == noticeID(itemB))
+        #expect(loop.engine.memory[itemD]?.settled == true)
+        #expect(loop.engine.memory[itemD]?.outstanding == false)
+
+        // 3. After Back (getter returns null), live arrival for C alerts normally.
+        _ = try await webView.callAsyncJavaScript(
+            "window.__testVisible = null;",
+            arguments: [:], in: nil, contentWorld: .page
+        )
+        transport.routes["/api/notifications/changes"] = jsonResult([
+            "protocol_version": 1, "generation": "g1", "revision": 6, "reset": false,
+            "items": [["id": itemC, "revision": 6, "op": "upsert", "alert": true]],
+        ])
+        transport.routes["/api/notifications/\(itemC)"] = jsonResult([
+            "protocol_version": 1, "generation": "g1", "revision": 6,
+            "item": noticeRow(itemC, revision: 6, title: "after-back"),
+        ])
+        await loop.step(sleep: false)
+        #expect(sink.attempts.count == 3)
+        #expect(sink.attempts.last?.id == noticeID(itemC))
+
+        // 4. Delayed selection echoed after host publish is consumed once on fast-start readback.
+        _ = try await webView.callAsyncJavaScript(
+            "window.__testDelaySelection = true;",
+            arguments: [:], in: nil, contentWorld: .page
+        )
+        loop.openItem(itemA)
+        #expect(opened == ["/app/notifications/\(itemA)"])
+        #expect(loop.engine.pendingOpen?.id == itemA)
+        var consumed = false
+        for _ in 0..<40 {
+            if loop.engine.pendingOpen == nil && loop.engine.host.intent == nil {
+                consumed = true
+                break
+            }
+            try? await Task.sleep(for: .milliseconds(50))
+        }
+        #expect(consumed)
+        #expect(opened == ["/app/notifications/\(itemA)"])
+
+        // 5. Covering the journal prevents suppression even when the getter still returns the id.
+        let itemE = String(repeating: "e", count: 32)
+        _ = try await webView.callAsyncJavaScript(
+            "window.__testVisible = '\(itemE)';",
+            arguments: [:], in: nil, contentWorld: .page
+        )
+        app.noteNoticeView(open: true, visible: false, covered: true)
+        transport.routes["/api/notifications/changes"] = jsonResult([
+            "protocol_version": 1, "generation": "g1", "revision": 7, "reset": false,
+            "items": [["id": itemE, "revision": 7, "op": "upsert", "alert": true]],
+        ])
+        transport.routes["/api/notifications/\(itemE)"] = jsonResult([
+            "protocol_version": 1, "generation": "g1", "revision": 7,
+            "item": noticeRow(itemE, revision: 7, title: "covered"),
+        ])
+        await loop.step(sleep: false)
+        #expect(sink.attempts.count == 4)
+        #expect(sink.attempts.last?.id == noticeID(itemE))
     }
 
     @Test func unpreparedAndLateRepliesStoreNothing() async {
@@ -1442,13 +1693,13 @@ struct NoticePresentationTests {
         let state = try source("AppState.swift")
         #expect(state.contains("window.__solstoneVisibleNoticeId()"))
         #expect(state.contains("contentWorld: .page"))
-        #expect(state.contains("NoticeSelectionReadback.limit"))
-        #expect(state.contains("Task.sleep(for: NoticeSelectionReadback.spacing)"))
+        #expect(state.contains("NoticeSelectionReadback.run("))
+        #expect(state.contains("Task.sleep(for: duration)"))
         let readback = try #require(state.range(of: "private func readNoticeSelection"))
-        let following = try #require(state.range(of: "private func makeNoticeLoop"))
+        let following = try #require(state.range(of: "internal func wireNoticeLoop"))
         let read = state[readback.lowerBound..<following.lowerBound]
         #expect(read.contains("window.__solstoneNoticeSelection"))
-        #expect(read.contains("NoticeSelectionReadback.shouldRetry"))
+        #expect(read.contains("NoticeSelectionReadback.run"))
         #expect(read.contains("engine.covered != true"))
         #expect(read.contains("engine.screenLocked != true"))
         #expect(read.contains("noticeHostGeneration == generation"))

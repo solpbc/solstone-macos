@@ -121,22 +121,36 @@ enum NoticeJSON {
     }
 
     private static func int(_ value: Any?) -> Int? {
-        if let number = value as? Int { return number }
-        if let number = value as? NSNumber { return number.intValue }
-        return nil
+        guard let number = value as? NSNumber else { return nil }
+        guard CFGetTypeID(number as CFTypeRef) != CFBooleanGetTypeID() else { return nil }
+        switch String(cString: number.objCType) {
+        case "d", "f":
+            return nil
+        case "C", "S", "I", "L", "Q":
+            return Int(exactly: number.uint64Value)
+        default:
+            return Int(exactly: number.int64Value)
+        }
     }
 
     private static func uint(_ value: Any?) -> UInt64? {
-        if let number = value as? UInt64 { return number }
-        if let number = value as? Int, number >= 0 { return UInt64(number) }
-        if let number = value as? NSNumber, number.int64Value >= 0 { return number.uint64Value }
-        return nil
+        guard let number = value as? NSNumber else { return nil }
+        guard CFGetTypeID(number as CFTypeRef) != CFBooleanGetTypeID() else { return nil }
+        switch String(cString: number.objCType) {
+        case "d", "f":
+            return nil
+        case "C", "S", "I", "L", "Q":
+            return number.uint64Value
+        default:
+            guard number.int64Value >= 0 else { return nil }
+            return UInt64(number.int64Value)
+        }
     }
 
     private static func bool(_ value: Any?) -> Bool? {
-        if let flag = value as? Bool { return flag }
-        if let number = value as? NSNumber { return number.boolValue }
-        return nil
+        guard let number = value as? NSNumber else { return nil }
+        guard CFGetTypeID(number as CFTypeRef) == CFBooleanGetTypeID() else { return nil }
+        return number.boolValue
     }
 }
 
@@ -154,6 +168,8 @@ final class NoticeLoop {
     var authorization: () async -> NoticePermission = { .notDetermined }
     var open: (JournalWindowDestination) -> Void = { _ in }
     var hostPublisher: (() -> Void)?
+    /// Called when the active pairing changes so callers can clear pairing-scoped UI feedback.
+    var onPairingChanged: (() -> Void)?
     /// One read of the rendered detail. Nil, or a value that is not an item id, is not evidence.
     var visibleNoticeID: (() async -> String?)?
 
@@ -286,6 +302,7 @@ final class NoticeLoop {
                     withdraw(previous.ids, generation: previous.generation, pairing: previous.old)
                 }
                 engine.syncVisibility()
+                onPairingChanged?()
                 hostPublisher?()
             }
             return false
@@ -301,6 +318,7 @@ final class NoticeLoop {
                 }
             }
             engine.syncVisibility()
+            onPairingChanged?()
             hostPublisher?()
         }
         if !engine.pairing.isEmpty {

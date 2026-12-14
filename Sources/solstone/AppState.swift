@@ -285,6 +285,8 @@ public final class AppState {
     @ObservationIgnored var noticeWebView: WKWebView?
     @ObservationIgnored var noticeView = NoticeViewState()
     @ObservationIgnored var noticeHostGeneration: UInt64 = 0
+    @ObservationIgnored private var noticeSelectionTask: Task<Void, Never>?
+    @ObservationIgnored private var noticeTestInFlight = false
 
     /// Screen recording permission — polled periodically via SCShareableContent.
     public var screenRecordingGranted: Bool { capture.screenRecordingGranted }
@@ -3723,12 +3725,14 @@ public final class AppState {
     }
 
     func sendNoticeTest() {
-        guard let context = noticeTestContext() else { return }
+        guard !noticeTestInFlight, let context = noticeTestContext() else { return }
+        noticeTestInFlight = true
         let pairing = context.pairing
         let generation = context.generation
         let title = NoticeCopy.sectionTitle
         Task { @MainActor [weak self] in
             guard let self else { return }
+            defer { self.noticeTestInFlight = false }
             guard let request = NoticeRequestBuilder.post(
                 base: tunnelIdentityBase(localPort: self.noticeLoop?.port()),
                 path: NoticeRequestBuilder.localTestPath,
@@ -3795,23 +3799,33 @@ public final class AppState {
     }
 
     func noteNoticeView(open: Bool, visible: Bool, covered: Bool) {
-        noticeView = NoticeViewState(open: open, visible: visible, covered: covered)
+        let next = NoticeViewState(open: open, visible: visible, covered: covered)
+        let changed = noticeView != next
+        noticeView = next
         guard let loop = noticeLoop else { return }
+        let hadVisible = loop.engine.host.visible
         loop.engine.windowOpen = open
         loop.engine.windowVisible = visible
         loop.engine.covered = covered
         loop.engine.syncVisibility()
-        publishNoticeHost()
+        if !loop.engine.foreground {
+            cancelNoticeSelectionReadback()
+        }
+        if changed || loop.engine.host.visible != hadVisible {
+            publishNoticeHost()
+        }
         if open && visible && !covered && !loop.engine.screenLocked {
             loop.deliverPending()
         }
     }
 
     func noteNoticeWindowClosed() {
+        cancelNoticeSelectionReadback()
         noteNoticeView(open: false, visible: false, covered: false)
     }
 
     func noteNoticeNavigationAway() {
+        cancelNoticeSelectionReadback()
         noticeView.visible = false
         noticeLoop?.engine.windowVisible = false
         noticeLoop?.engine.syncVisibility()
@@ -3822,53 +3836,88 @@ public final class AppState {
         noticeLoop?.releaseRoute()
     }
 
+    private func cancelNoticeSelectionReadback() {
+        noticeSelectionTask?.cancel()
+        noticeSelectionTask = nil
+    }
+
     func publishNoticeHost() {
+        cancelNoticeSelectionReadback()
         guard let webView = noticeWebView, let loop = noticeLoop else { return }
         guard let script = NoticeHostScript.assignment(loop.engine.host) else { return }
         noticeHostGeneration &+= 1
         let generation = noticeHostGeneration
         let identity = ObjectIdentifier(webView)
-        webView.evaluateJavaScript(script, in: nil, in: .page) { _ in
-            Task { @MainActor in
-                guard let state = AppState.shared, state.noticeHostGeneration == generation else { return }
-                guard let webView = state.noticeWebView, ObjectIdentifier(webView) == identity else { return }
-                state.readNoticeSelection(webView: webView, generation: generation, remaining: NoticeSelectionReadback.limit)
+        webView.evaluateJavaScript(script, in: nil, in: .page) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                guard let self, self.noticeHostGeneration == generation else { return }
+                guard let webView = self.noticeWebView, ObjectIdentifier(webView) == identity else { return }
+                guard self.noticeLoop?.engine.host.intent != nil else { return }
+                self.readNoticeSelection(webView: webView, generation: generation)
             }
         }
     }
 
-    /// The page echoes a tap after the host assignment. Read that echo a
-    /// bounded number of times, and retire the click only on a visible match.
-    private func readNoticeSelection(webView: WKWebView, generation: UInt64, remaining: Int) {
-        guard remaining > 0, noticeWebView === webView, noticeHostGeneration == generation else { return }
+    /// The page echoes a tap after the host assignment. Read that echo on the
+    /// bounded schedule, and retire the click only on a visible match.
+    private func readNoticeSelection(webView: WKWebView, generation: UInt64) {
+        cancelNoticeSelectionReadback()
+        guard noticeWebView === webView, noticeHostGeneration == generation else { return }
+        guard noticeLoop?.engine.host.intent != nil else { return }
         guard noticeLoop?.engine.covered != true, noticeLoop?.engine.screenLocked != true else { return }
         let identity = ObjectIdentifier(webView)
-        webView.evaluateJavaScript("window.__solstoneNoticeSelection", in: nil, in: .page) { result in
-            let object = (try? result.get()) as? [String: Any]
-            let intent = object?["intent"] as? String
-            let id = object?["id"] as? String
-            Task { @MainActor in
-                guard let state = AppState.shared,
-                      state.noticeHostGeneration == generation,
-                      let current = state.noticeWebView,
-                      ObjectIdentifier(current) == identity else { return }
-                let matched = state.noticeLoop?.engine.consumeSelection(intent: intent, id: id) ?? false
-                let intentPending = state.noticeLoop?.engine.host.intent != nil
-                guard NoticeSelectionReadback.shouldRetry(matched: matched, intentPending: intentPending, remaining: remaining) else { return }
-                try? await Task.sleep(for: NoticeSelectionReadback.spacing)
-                guard let resumed = AppState.shared,
-                      resumed.noticeHostGeneration == generation,
-                      let webView = resumed.noticeWebView,
-                      ObjectIdentifier(webView) == identity,
-                      resumed.noticeLoop?.engine.covered != true,
-                      resumed.noticeLoop?.engine.screenLocked != true else { return }
-                resumed.readNoticeSelection(webView: webView, generation: generation, remaining: remaining - 1)
+        noticeSelectionTask = Task { @MainActor [weak self, weak webView] in
+            await NoticeSelectionReadback.run(
+                canContinue: { [weak self, weak webView] in
+                    guard let self, webView != nil,
+                          self.noticeHostGeneration == generation,
+                          let current = self.noticeWebView,
+                          ObjectIdentifier(current) == identity,
+                          self.noticeLoop?.engine.covered != true,
+                          self.noticeLoop?.engine.screenLocked != true,
+                          self.noticeLoop?.engine.foreground == true else { return false }
+                    return true
+                },
+                read: { [weak webView] in
+                    guard let webView else { return (nil, nil) }
+                    let read = Task { @MainActor () -> (String?, String?) in
+                        let value = try await webView.callAsyncJavaScript(
+                            "return window.__solstoneNoticeSelection ?? null;",
+                            arguments: [:],
+                            in: nil,
+                            contentWorld: .page
+                        )
+                        let object = value as? [String: Any]
+                        return (object?["intent"] as? String, object?["id"] as? String)
+                    }
+                    let selection: (String?, String?)
+                    do {
+                        selection = try await withTimeout(seconds: 1) { @MainActor in
+                            try await read.value
+                        }
+                    } catch {
+                        selection = (nil, nil)
+                    }
+                    read.cancel()
+                    return selection
+                },
+                consume: { [weak self] intent, id in
+                    self?.noticeLoop?.engine.consumeSelection(intent: intent, id: id) ?? false
+                },
+                intentPending: { [weak self] in
+                    self?.noticeLoop?.engine.host.intent != nil
+                },
+                sleep: { duration in
+                    try? await Task.sleep(for: duration)
+                }
+            )
+            if let self, self.noticeHostGeneration == generation {
+                self.noticeSelectionTask = nil
             }
         }
     }
 
-    private func makeNoticeLoop() -> NoticeLoop {
-        let loop = NoticeLoop()
+    internal func wireNoticeLoop(_ loop: NoticeLoop) {
         loop.port = { [weak self] in self?.tunnelLifecycleOwner.localPort }
         loop.pairing = { [weak self] in self?.noticePairingKey() }
         loop.carrier = { [weak self] in
@@ -3897,12 +3946,15 @@ public final class AppState {
         loop.hostPublisher = { [weak self] in
             self?.publishNoticeHost()
         }
+        loop.onPairingChanged = { [weak self] in
+            self?.noticeTestRequested = false
+        }
         loop.visibleNoticeID = { [weak self] in
-            guard let self, let webView = self.noticeWebView, self.noticeLoop?.engine.foreground == true else { return nil }
+            guard let self, let webView = self.noticeWebView, !webView.isHidden, self.noticeLoop?.engine.foreground == true else { return nil }
             // One second is the whole sample. A page that does not answer leaves the arrival eligible.
             let read = Task { @MainActor () -> String? in
                 let value = try await webView.callAsyncJavaScript(
-                    "return window.__solstoneVisibleNoticeId()",
+                    "return typeof window.__solstoneVisibleNoticeId === 'function' ? window.__solstoneVisibleNoticeId() : null;",
                     arguments: [:],
                     in: nil,
                     contentWorld: .page
@@ -3920,6 +3972,11 @@ public final class AppState {
             read.cancel()
             return sampled
         }
+    }
+
+    private func makeNoticeLoop() -> NoticeLoop {
+        let loop = NoticeLoop()
+        wireNoticeLoop(loop)
         return loop
     }
 

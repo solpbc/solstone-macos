@@ -730,7 +730,6 @@ struct JournalWebView: NSViewRepresentable {
         }
         AppState.shared?.attachNoticeWebView(webView)
         AppState.shared?.noteNoticeView(open: true, visible: !hidden, covered: hidden)
-        AppState.shared?.publishNoticeHost()
         context.coordinator.seam.update(session: session, openExternalURL: openExternalURL)
         guard let loadCommand = context.coordinator.seam.prepareLoadCommandForUpdate(loadCommand) else { return }
 

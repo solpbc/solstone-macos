@@ -52,6 +52,8 @@ private final class NoticeFaceTransport: NoticeTransport {
     var sent: [URLRequest] = []
     var gets: [String] = []
     var onPost: (() -> Void)?
+    var gate: CheckedContinuation<Void, Never>?
+    var parkPost = false
 
     func get(_ request: URLRequest) async -> NoticeHTTPResult {
         gets.append(request.url?.path ?? "")
@@ -61,7 +63,18 @@ private final class NoticeFaceTransport: NoticeTransport {
     func post(_ request: URLRequest) async -> NoticeHTTPResult {
         sent.append(request)
         onPost?()
+        if parkPost {
+            await withCheckedContinuation { continuation in
+                gate = continuation
+            }
+        }
         return result
+    }
+
+    func releasePost() {
+        let pending = gate
+        gate = nil
+        pending?.resume()
     }
 }
 
@@ -123,7 +136,11 @@ extension SettingsViewTests {
             )
             let opened = attachNoticeFaceLoop(app, face)
             let window = hostNoticeFace(app, opened: opened)
-            defer { window.close() }
+            defer {
+                window.contentView = nil
+                window.orderOut(nil)
+                window.close()
+            }
             let nodes = noticeFaceNodes(window, until: face.body.isEmpty ? NoticeCopy.historyTitle : face.body)
             let labels = noticeFaceTexts(nodes)
             #expect(!labels.isEmpty, "\(face.name) \(noticeFaceLastSample)")
@@ -138,6 +155,7 @@ extension SettingsViewTests {
                 #expect(!labels.contains(NoticeCopy.unpaired), "\(face.name)")
                 #expect(!labels.contains(NoticeCopy.olderJournal), "\(face.name)")
                 #expect(!labels.contains(NoticeCopy.apiOnly), "\(face.name)")
+                #expect(!labels.contains(NoticeCopy.journalLocked), "\(face.name)")
                 #expect(!labels.contains(NoticeCopy.notReady), "\(face.name)")
             } else {
                 #expect(labels.contains(face.body), "\(face.name)")
@@ -332,6 +350,33 @@ extension SettingsViewTests {
         let quietClick = try #require(NoticeIdentifier.parse(quiet.posts.first?.identifier ?? ""))
         #expect(quietClick.id == noticeTestID)
         #expect(userNotificationPresentationOptions(for: quiet.posts.first?.identifier ?? "", authorization: .provisional) == [.list])
+
+        // Double click while the local POST is in flight sends only one request and one local post.
+        let doubleNotifier = NoticeFaceNotifier(status: .authorized)
+        let doubleApp = AppState.forSnapshot(
+            notificationStatus: .authorized,
+            notifier: doubleNotifier,
+            initialTunnelPairing: pairing()
+        )
+        let doubleFace = NoticeFaceSpec(
+            name: "double", connected: true, support: .ready, preference: true, status: .authorized,
+            body: NoticeCopy.readyBody, showsSwitch: true, openEnabled: true, showsTryAgain: false,
+            showsTest: true, showsAuthorized: true, screenshot: false
+        )
+        _ = attachNoticeFaceLoop(doubleApp, doubleFace)
+        let doubleTransport = try #require(doubleApp.noticeLoop?.transport as? NoticeFaceTransport)
+        doubleTransport.parkPost = true
+        doubleApp.sendNoticeTest()
+        doubleApp.sendNoticeTest()
+        for _ in 0..<20 where doubleTransport.gate == nil {
+            try? await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(doubleTransport.sent.count == 1)
+        doubleTransport.releasePost()
+        await noticeTestSettle(doubleApp, doubleNotifier)
+        #expect(doubleTransport.sent.count == 1)
+        #expect(await doubleNotifier.posts.count == 1)
+        #expect(doubleApp.noticeTestRequested)
     }
 }
 
@@ -346,6 +391,7 @@ private func noticeFaceSpecs() -> [NoticeFaceSpec] {
         NoticeCopy.unpaired,
         NoticeCopy.olderJournal,
         NoticeCopy.apiOnly,
+        NoticeCopy.journalLocked,
         NoticeCopy.notReady,
     ]
     return [
@@ -400,10 +446,10 @@ private func noticeFaceSpecs() -> [NoticeFaceSpec] {
         ),
         NoticeFaceSpec(
             name: "journal-lock", connected: true, support: .locked, preference: true, status: .authorized,
-            body: "", showsSwitch: true, openEnabled: false, showsTryAgain: true, showsTest: false,
+            body: NoticeCopy.journalLocked, showsSwitch: true, openEnabled: false, showsTryAgain: true, showsTest: false,
             showsAuthorized: true, screenshot: true,
-            extra: [NoticeCopy.tryAgain],
-            absent: commonAbsent + [ready]
+            extra: [NoticeCopy.journalLocked, NoticeCopy.tryAgain],
+            absent: commonAbsent.filter { $0 != NoticeCopy.journalLocked } + [ready]
         ),
         NoticeFaceSpec(
             name: "covered", connected: true, support: .ready, preference: true, status: .authorized,
@@ -481,6 +527,11 @@ private func hostNoticeFace(_ app: AppState, opened: NoticeFaceOpened) -> NSWind
         appState: app,
         updateController: controller,
         selectedTab: .observer,
+        initialStorageUsedMB: 0,
+        initialLocalDiscoveryCompleted: true,
+        freshFlow: FreshJournalFlow(dependencies: .inert()),
+        localIdentityFetch: { _ in .absent },
+        onDiskJournalDiscovery: { .none },
         openURL: { url in
             opened.urls.append(url)
             return false
@@ -496,8 +547,6 @@ private func hostNoticeFace(_ app: AppState, opened: NoticeFaceOpened) -> NSWind
     )
     window.isReleasedWhenClosed = false
     window.contentView = hosting
-    window.makeKeyAndOrderFront(nil)
-    window.orderFrontRegardless()
     hosting.layoutSubtreeIfNeeded()
     window.displayIfNeeded()
     if let rep = hosting.bitmapImageRepForCachingDisplay(in: hosting.bounds) {
@@ -880,10 +929,11 @@ private func noticeFaceClick(_ window: NSWindow, _ point: NSPoint) {
             pressure: 1
         )
     }
-    window.makeKeyAndOrderFront(nil)
+    window.orderBack(nil)
     if let down = event(.leftMouseDown) { window.sendEvent(down) }
     if let up = event(.leftMouseUp) { window.sendEvent(up) }
     RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05))
+    window.orderOut(nil)
 }
 
 private func noticeFaceControlFrame(_ frame: NSRect) -> Bool {

@@ -138,7 +138,7 @@ struct NoticeDoor: Equatable {
         case .offline: return NoticeCopy.offline
         case .unsupported: return NoticeCopy.olderJournal
         case .apiOnly: return NoticeCopy.apiOnly
-        case .locked: return ""
+        case .locked: return NoticeCopy.journalLocked
         case .journalDenied: return NoticeCopy.notReady
         case .unknown: return ""
         case .ready: return NoticeCopy.readyBody
@@ -617,13 +617,44 @@ struct NoticeEngine: Equatable {
 }
 
 enum NoticeSelectionReadback {
-    /// The first read is immediate. Each later read waits one second.
-    /// The last read is thirty seconds after publish, and only while the tap is still waiting.
-    static let limit = 31
-    static let spacing: Duration = .seconds(1)
+    /// Immediate first read, short fast start through the first second, then one read per second
+    /// up to 40 seconds while a matching item tap remains visible and pending.
+    static let retryDelays: [Duration] = [
+        .milliseconds(250),
+        .milliseconds(250),
+        .milliseconds(500),
+    ] + Array(repeating: .seconds(1), count: 39)
+    static var limit: Int { retryDelays.count + 1 }
 
-    static func shouldRetry(matched: Bool, intentPending: Bool, remaining: Int) -> Bool {
-        !matched && intentPending && remaining > 1
+    static func delay(afterAttempt attempt: Int) -> Duration? {
+        guard attempt >= 0, attempt < retryDelays.count else { return nil }
+        return retryDelays[attempt]
+    }
+
+    static func shouldRetry(matched: Bool, intentPending: Bool, attempt: Int) -> Bool {
+        !matched && intentPending && delay(afterAttempt: attempt) != nil
+    }
+
+    /// Runs the bounded readback schedule until the selection matches, the tap is no longer
+    /// visible and pending, the caller supersedes this pass, or the schedule expires.
+    @MainActor
+    static func run(
+        canContinue: @MainActor () -> Bool,
+        read: @MainActor () async -> (intent: String?, id: String?),
+        consume: @MainActor (String?, String?) -> Bool,
+        intentPending: @MainActor () -> Bool,
+        sleep: @MainActor (Duration) async -> Void
+    ) async {
+        var attempt = 0
+        while !Task.isCancelled && canContinue() && intentPending() {
+            let selection = await read()
+            guard !Task.isCancelled && canContinue() else { return }
+            let matched = consume(selection.intent, selection.id)
+            guard shouldRetry(matched: matched, intentPending: intentPending(), attempt: attempt),
+                  let delay = delay(afterAttempt: attempt) else { return }
+            await sleep(delay)
+            attempt += 1
+        }
     }
 }
 

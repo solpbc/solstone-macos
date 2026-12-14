@@ -23,6 +23,7 @@ enum NoticeCopy {
     static var unpaired: String { MacStrings.macos_settings_pairajournalfirsttoreadnotificationhistory() }
     static var olderJournal: String { MacStrings.macos_settings_updateyourjournaltoreadnotificationhistory() }
     static var apiOnly: String { MacStrings.macos_settings_notificationhistoryisntreadyinyourjournalyetupdateyourjournaltoopenithere() }
+    static var journalLocked: String { MacStrings.macos_dashboardlock_locked() }
     static var notReady: String { MacStrings.macos_settings_historyisntreadyinthisjournalyet() }
     static var unlock: String { MacStrings.macos_settings_unlockthismactoopenit() }
     static var tryAgain: String { MacStrings.macos_settings_tryagain() }
