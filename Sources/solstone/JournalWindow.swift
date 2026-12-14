@@ -1071,7 +1071,7 @@ struct JournalWebView: NSViewRepresentable {
             if !JournalWindowPolicy.isSelfInflictedCancellation(error) {
                 AppState.shared?.noteNoticeNavigationFailed()
             }
-            AppState.shared?.refreshNoticeWindowVisibility()
+            AppState.shared?.refreshNoticeWindowVisibility(deliverPending: false)
         }
 
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
@@ -1079,7 +1079,7 @@ struct JournalWebView: NSViewRepresentable {
             if !JournalWindowPolicy.isSelfInflictedCancellation(error) {
                 AppState.shared?.noteNoticeNavigationFailed()
             }
-            AppState.shared?.refreshNoticeWindowVisibility()
+            AppState.shared?.refreshNoticeWindowVisibility(deliverPending: false)
         }
 
         func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {

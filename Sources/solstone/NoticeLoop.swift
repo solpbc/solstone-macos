@@ -555,8 +555,15 @@ final class NoticeLoop {
     private func applyList(_ result: NoticeHTTPResult, ticket: UInt64, epoch: UInt64) async {
         guard engine.accepts(ticket: ticket, epoch: epoch), providerMatches(engine.pairing) else { return }
         let kind = NoticeJSON.support(for: result)
-        guard kind == .ready, let document = NoticeJSON.document(result.body), let generation = document.generation, let revision = document.revision else {
-            if result.failed || kind == .offline { engine.noteTransportFailure() } else { engine.noteSnapshotFailure(kind) }
+        guard kind == .ready,
+              let document = NoticeJSON.document(result.body),
+              let generation = document.generation, !generation.isEmpty,
+              let revision = document.revision else {
+            if result.failed || kind == .offline {
+                engine.noteTransportFailure()
+            } else {
+                engine.noteSnapshotFailure(kind == .ready ? .unsupported : kind)
+            }
             return
         }
         let delivered = await presenter.ownIdentifiers()
@@ -574,18 +581,23 @@ final class NoticeLoop {
     @discardableResult
     private func applyChanges(_ result: NoticeHTTPResult, ticket: UInt64, epoch: UInt64) async -> (held: Bool, empty: Bool) {
         guard engine.accepts(ticket: ticket, epoch: epoch), providerMatches(engine.pairing) else { return (false, false) }
-        if result.failed || NoticeJSON.support(for: result) == .offline {
+        let supportKind = NoticeJSON.support(for: result)
+        if result.failed || supportKind == .offline {
             engine.noteTransportFailure()
             return (false, false)
         }
-        guard NoticeJSON.support(for: result) == .ready, let document = NoticeJSON.document(result.body) else {
-            engine.noteSnapshotFailure(NoticeJSON.support(for: result))
+        guard supportKind == .ready,
+              let document = NoticeJSON.document(result.body),
+              let documentGeneration = document.generation, !documentGeneration.isEmpty else {
+            engine.noteSnapshotFailure(supportKind == .ready ? .unsupported : supportKind)
             return (false, false)
         }
-        if mismatchedGeneration(document) {
-            let generation = engine.generation
+        guard let currentGeneration = engine.generation, !currentGeneration.isEmpty else {
+            return (false, false)
+        }
+        if documentGeneration != currentGeneration {
             let commit = engine.applyReset(ticket: ticket, epoch: epoch)
-            withdraw(commit.remove, generation: generation)
+            withdraw(commit.remove, generation: currentGeneration)
             engine.syncVisibility()
             hostPublisher?()
             return (false, false)
@@ -695,31 +707,27 @@ final class NoticeLoop {
         withdraw(commit.remove, generation: generation)
     }
 
-    private func mismatchedGeneration(_ document: NoticeDocument) -> Bool {
-        guard let generation = document.generation, let current = engine.generation else { return false }
-        return generation != current
-    }
-
     private enum DetailResult {
         case row(NoticeRow, envelope: UInt64)
         case gone
         case retry
     }
 
-    /// A missing detail is gone and the cursor moves on. Transport and a body
-    /// that is not this id are asked again. The live pairing provider is
-    /// checked after the fetch, not only the value cached before it.
+    /// A missing detail is gone and the cursor moves on. Transport, a missing
+    /// generation, or a body that is not this id is asked again. The live pairing
+    /// provider is checked after the fetch, not only the value cached before it.
     private func detail(id: String, ticket: UInt64, epoch: UInt64) async -> DetailResult {
         guard NoticeID.isItem(id) else { return .gone }
         let pairing = engine.pairing
-        let generation = engine.generation
+        guard let generation = engine.generation, !generation.isEmpty else { return .retry }
         guard let result = await fetch(base: tunnelIdentityBase(localPort: port()), path: "/api/notifications/\(id)", ticket: ticket, epoch: epoch) else { return .retry }
         guard providerMatches(pairing), engine.pairing == pairing, engine.generation == generation, engine.accepts(ticket: ticket, epoch: epoch) else { return .retry }
         if result.status == 404 || result.status == 410 { return .gone }
         guard !result.failed, NoticeJSON.support(for: result) == .ready,
               let document = NoticeJSON.document(result.body),
               let row = document.rows.first, row.id == id else { return .retry }
-        if let documentGeneration = document.generation, documentGeneration != generation { return .gone }
+        guard let documentGeneration = document.generation, !documentGeneration.isEmpty else { return .retry }
+        if documentGeneration != generation { return .gone }
         return .row(row, envelope: document.revision ?? row.revision)
     }
 

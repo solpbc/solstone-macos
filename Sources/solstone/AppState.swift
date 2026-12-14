@@ -3860,7 +3860,7 @@ public final class AppState {
     }
 
     @discardableResult
-    func noteNoticeView(open: Bool, visible: Bool, covered: Bool) -> Bool {
+    func noteNoticeView(open: Bool, visible: Bool, covered: Bool, deliverPending: Bool = true) -> Bool {
         let next = NoticeViewState(open: open, visible: visible, covered: covered)
         let changed = noticeView != next
         noticeView = next
@@ -3878,14 +3878,14 @@ public final class AppState {
             publishNoticeHost()
             published = true
         }
-        if open && visible && !covered && !loop.engine.screenLocked {
+        if deliverPending && open && visible && !covered && !loop.engine.screenLocked {
             loop.deliverPending()
         }
         return published
     }
 
     @discardableResult
-    func refreshNoticeWindowVisibility() -> Bool {
+    func refreshNoticeWindowVisibility(deliverPending: Bool = true) -> Bool {
         guard let webView = noticeWebView else { return false }
         let covered = webView.isHidden || dashboardLock.covered
         let visible = JournalWebView.isWindowForeground(
@@ -3894,7 +3894,7 @@ public final class AppState {
             appHidden: NSApp?.isHidden ?? false,
             covered: covered
         )
-        return noteNoticeView(open: true, visible: visible, covered: covered)
+        return noteNoticeView(open: true, visible: visible, covered: covered, deliverPending: deliverPending)
     }
 
     func noteNoticeWindowClosed() {
@@ -3907,6 +3907,7 @@ public final class AppState {
     }
 
     func noteNoticeNavigationFailed() {
+        cancelNoticeSelectionReadback()
         noticeLoop?.releaseRoute()
     }
 

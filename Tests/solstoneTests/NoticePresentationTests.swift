@@ -2649,6 +2649,120 @@ struct NoticePresentationTests {
         #expect(emptyGen.loop.engine.support == .unsupported)
         #expect(emptyGen.loop.engine.generation == nil)
     }
+
+    @Test func changesAndDetailRequireNonEmptyGeneration() async {
+        // 1. /changes missing or empty generation never applies cancellation or advances cursor.
+        for badBody in [
+            jsonResult([
+                "protocol_version": 1,
+                "revision": 5,
+                "reset": false,
+                "items": [["id": itemA, "revision": 5, "op": "cancel"]],
+            ]),
+            jsonResult([
+                "protocol_version": 1,
+                "generation": "",
+                "revision": 5,
+                "reset": false,
+                "items": [["id": itemA, "revision": 5, "op": "cancel"]],
+            ]),
+        ] {
+            let harness = NoticeHarness()
+            harness.store.set(true, pairing: pairingA)
+            harness.sink.pending = [noticeID(itemA)]
+            harness.sink.delivered = [noticeID(itemA)]
+            harness.serveList([noticeRow(itemA, revision: 1, alert: true)], revision: 1)
+            await harness.loop.step(sleep: false)
+            #expect(harness.loop.engine.memory[itemA]?.outstanding == true)
+            #expect(harness.sink.delivered == [noticeID(itemA)])
+
+            harness.transport.routes["/api/notifications/changes"] = badBody
+            await harness.loop.step(sleep: false)
+            #expect(harness.loop.engine.support == .unsupported)
+            #expect(harness.loop.engine.cursor == 1)
+            #expect(harness.loop.engine.memory[itemA]?.outstanding == true)
+            #expect(harness.sink.delivered == [noticeID(itemA)])
+        }
+
+        // 2. Detail missing or empty generation retries (holds cursor and does not post).
+        for badDetail in [
+            jsonResult([
+                "protocol_version": 1,
+                "revision": 2,
+                "item": noticeRow(itemB, revision: 2, title: "missing gen"),
+            ]),
+            jsonResult([
+                "protocol_version": 1,
+                "generation": "",
+                "revision": 2,
+                "item": noticeRow(itemB, revision: 2, title: "empty gen"),
+            ]),
+        ] {
+            let harness = NoticeHarness()
+            harness.store.set(true, pairing: pairingA)
+            harness.serveList([noticeRow(itemA, revision: 1)], revision: 1)
+            await harness.loop.step(sleep: false)
+            harness.serveChanges([["id": itemB, "revision": 2, "op": "upsert", "alert": true]], revision: 2)
+            harness.transport.routes["/api/notifications/\(itemB)"] = badDetail
+            var slept: [Duration] = []
+            harness.loop.wait = { slept.append($0) }
+            await harness.loop.step(sleep: true)
+            #expect(harness.sink.attempts.isEmpty)
+            #expect(harness.loop.engine.cursor == 1)
+            #expect(slept == [.seconds(5)])
+
+            harness.serveDetail(itemB, revision: 2, title: "valid gen")
+            await harness.loop.step(sleep: false)
+            #expect(harness.sink.attempts.count == 1)
+            #expect(harness.sink.attempts.last?.id == noticeID(itemB))
+            #expect(harness.loop.engine.cursor == 2)
+        }
+    }
+
+    @Test func failedNavigationReleasesRouteWithoutImmediateRedeliveryLoop() async throws {
+        let app = AppState.forSnapshot(
+            notificationStatus: .authorized,
+            initialTunnelPairing: pairing()
+        )
+        let currentKey = try #require(app.noticePairingKey())
+        let sink = NoticeSink()
+        let loop = NoticeLoop(preferences: InMemoryNoticePreferenceStore(), presenter: sink.presenter(), transport: ScriptedNoticeTransport())
+        loop.pairing = { currentKey }
+        loop.engine.pairing = currentKey
+        loop.engine.generation = "g1"
+        loop.engine.support = .ready
+        var opened: [String] = []
+        loop.open = { opened.append($0.path) }
+        app.noticeLoop = loop
+
+        let webView = WKWebView(frame: NSRect(x: 0, y: 0, width: 400, height: 300), configuration: JournalWebView.makeConfiguration(dataStore: .nonPersistent()))
+        app.attachNoticeWebView(webView)
+        app.noteNoticeView(open: true, visible: true, covered: false)
+
+        // Tap opens itemA once.
+        loop.openItem(itemA)
+        #expect(opened == ["/app/notifications/\(itemA)"])
+        #expect(loop.engine.pendingOpen?.id == itemA)
+        #expect(loop.engine.pendingOpen?.routed == true)
+
+        // Failure callback releases route and refreshes visibility with deliverPending: false -> no loop.
+        app.noteNoticeNavigationFailed()
+        app.noteNoticeView(open: true, visible: true, covered: false, deliverPending: false)
+        _ = app.refreshNoticeWindowVisibility(deliverPending: false)
+        #expect(opened == ["/app/notifications/\(itemA)"])
+        #expect(loop.engine.pendingOpen?.id == itemA)
+        #expect(loop.engine.pendingOpen?.routed == false)
+
+        // A later retry/recovery delivers the held tap once.
+        #expect(loop.deliverPending())
+        #expect(opened == ["/app/notifications/\(itemA)", "/app/notifications/\(itemA)"])
+        #expect(loop.engine.pendingOpen?.routed == true)
+
+        // Both failure callbacks in JournalWindow pass deliverPending: false.
+        let windowSource = try source("JournalWindow.swift")
+        let matches = windowSource.components(separatedBy: "refreshNoticeWindowVisibility(deliverPending: false)").count - 1
+        #expect(matches == 2)
+    }
 }
 
 @MainActor
