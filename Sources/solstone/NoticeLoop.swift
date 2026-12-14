@@ -604,42 +604,61 @@ final class NoticeLoop {
             hostPublisher?()
             return (false, false)
         }
+        let activePairing = engine.pairing
         var holdCursor = false
         for change in document.changes {
+            guard !Task.isCancelled,
+                  engine.accepts(ticket: ticket, epoch: epoch),
+                  providerMatches(activePairing),
+                  engine.pairing == activePairing,
+                  engine.generation == currentGeneration else { return (holdCursor, false) }
             if change.op == "cancel" {
                 let commit = engine.commit(engine.planCancel(id: change.id, revision: change.revision), posted: false)
-                withdraw(commit.remove)
+                withdraw(commit.remove, generation: currentGeneration, pairing: activePairing)
                 continue
             }
             switch await detail(id: change.id, ticket: ticket, epoch: epoch) {
             case .retry:
+                guard !Task.isCancelled,
+                      engine.accepts(ticket: ticket, epoch: epoch),
+                      providerMatches(activePairing),
+                      engine.pairing == activePairing,
+                      engine.generation == currentGeneration else { return (holdCursor, false) }
                 _ = engine.commit(.skipped(id: change.id), posted: false)
                 holdCursor = true
                 continue
             case .gone:
+                guard !Task.isCancelled,
+                      engine.accepts(ticket: ticket, epoch: epoch),
+                      providerMatches(activePairing),
+                      engine.pairing == activePairing,
+                      engine.generation == currentGeneration else { return (holdCursor, false) }
                 continue
             case .row(let detail, _):
                 guard detail.id == change.id else { continue }
-                guard engine.accepts(ticket: ticket, epoch: epoch) else { return (holdCursor, false) }
-                let pairing = engine.pairing
-                let generation = engine.generation
-                guard providerMatches(pairing) else { return (holdCursor, false) }
+                guard !Task.isCancelled,
+                      engine.accepts(ticket: ticket, epoch: epoch),
+                      providerMatches(activePairing),
+                      engine.pairing == activePairing,
+                      engine.generation == currentGeneration else { return (holdCursor, false) }
                 // Refresh live authorization after the long-poll and detail fetch so
                 // permission revoked mid-wait stops posting.
                 let livePermission = await authorization()
-                guard engine.accepts(ticket: ticket, epoch: epoch),
-                      providerMatches(pairing),
-                      engine.pairing == pairing,
-                      engine.generation == generation else { return (holdCursor, false) }
+                guard !Task.isCancelled,
+                      engine.accepts(ticket: ticket, epoch: epoch),
+                      providerMatches(activePairing),
+                      engine.pairing == activePairing,
+                      engine.generation == currentGeneration else { return (holdCursor, false) }
                 engine.permission = livePermission
                 engine.presentedID = nil
                 var intent = engine.planLive(id: change.id, revision: change.revision, alert: change.alert, detail: detail)
                 if intent.effect == .local || intent.effect == .sealed, engine.foreground {
                     let visible = await sampledVisibleID()
-                    guard engine.accepts(ticket: ticket, epoch: epoch),
-                          providerMatches(pairing),
-                          engine.pairing == pairing,
-                          engine.generation == generation else { return (holdCursor, false) }
+                    guard !Task.isCancelled,
+                          engine.accepts(ticket: ticket, epoch: epoch),
+                          providerMatches(activePairing),
+                          engine.pairing == activePairing,
+                          engine.generation == currentGeneration else { return (holdCursor, false) }
                     engine.presentedID = visible == change.id ? visible : nil
                     intent = engine.planLive(id: change.id, revision: change.revision, alert: change.alert, detail: detail)
                     engine.presentedID = nil
@@ -648,29 +667,38 @@ final class NoticeLoop {
                     && engine.preference
                     && engine.permission.allowsPost
                 let posted = armed ? await presenter.post(
-                    pairing: pairing,
-                    generation: generation ?? "",
+                    pairing: activePairing,
+                    generation: currentGeneration,
                     id: change.id,
                     title: detail.title,
                     sound: engine.permission == .authorized
                 ) : false
-                guard engine.accepts(ticket: ticket, epoch: epoch), providerMatches(pairing), engine.pairing == pairing, engine.generation == generation else {
-                    if posted { withdraw([change.id], generation: generation, pairing: pairing) }
+                guard !Task.isCancelled,
+                      engine.accepts(ticket: ticket, epoch: epoch),
+                      providerMatches(activePairing),
+                      engine.pairing == activePairing,
+                      engine.generation == currentGeneration else {
+                    if posted { withdraw([change.id], generation: currentGeneration, pairing: activePairing) }
                     return (holdCursor, false)
                 }
                 if posted && (!engine.preference || !engine.permission.allowsPost) {
-                    withdraw([change.id], generation: generation, pairing: pairing)
+                    withdraw([change.id], generation: currentGeneration, pairing: activePairing)
                     let refreshed = engine.planLive(id: change.id, revision: change.revision, alert: change.alert, detail: detail)
                     let commit = engine.commit(refreshed, posted: false)
-                    withdraw(commit.remove)
+                    withdraw(commit.remove, generation: currentGeneration, pairing: activePairing)
                     continue
                 }
                 // A rejected post stores nothing, so the same revision has to be asked again.
                 if armed && !posted { holdCursor = true }
                 let commit = engine.commit(intent, posted: posted)
-                withdraw(commit.remove)
+                withdraw(commit.remove, generation: currentGeneration, pairing: activePairing)
             }
         }
+        guard !Task.isCancelled,
+              engine.accepts(ticket: ticket, epoch: epoch),
+              providerMatches(activePairing),
+              engine.pairing == activePairing,
+              engine.generation == currentGeneration else { return (holdCursor, false) }
         if !holdCursor, let revision = document.revision {
             engine.noteChangesRevision(revision, ticket: ticket, epoch: epoch)
         }
@@ -681,18 +709,31 @@ final class NoticeLoop {
     /// deletion, read, or withdrawal clears that notice. A failure leaves it.
     /// Detail revisions do not move the collection cursor.
     private func reconcile(_ ids: [String], ticket: UInt64, epoch: UInt64) async {
+        let activePairing = engine.pairing
         let generation = engine.generation
         for id in ids {
-            guard engine.accepts(ticket: ticket, epoch: epoch), engine.generation == generation else { return }
+            guard !Task.isCancelled,
+                  engine.accepts(ticket: ticket, epoch: epoch),
+                  providerMatches(activePairing),
+                  engine.pairing == activePairing,
+                  engine.generation == generation else { return }
             switch await detail(id: id, ticket: ticket, epoch: epoch) {
             case .retry:
                 continue
             case .gone:
+                guard !Task.isCancelled,
+                      providerMatches(activePairing),
+                      engine.pairing == activePairing else { return }
                 clearReconciled(id, ticket: ticket, epoch: epoch, generation: generation)
             case .row(let row, let envelope):
-                guard row.id == id, engine.accepts(ticket: ticket, epoch: epoch), engine.generation == generation else { continue }
+                guard row.id == id,
+                      !Task.isCancelled,
+                      engine.accepts(ticket: ticket, epoch: epoch),
+                      providerMatches(activePairing),
+                      engine.pairing == activePairing,
+                      engine.generation == generation else { return }
                 let commit = engine.commit(engine.planSnapshot(row, envelope: envelope), posted: false)
-                withdraw(commit.remove, generation: generation)
+                withdraw(commit.remove, generation: generation, pairing: activePairing)
             }
         }
     }

@@ -3866,6 +3866,7 @@ public final class AppState {
         noticeView = next
         guard let loop = noticeLoop else { return false }
         let hadVisible = loop.engine.host.visible
+        let wasCovered = loop.engine.covered
         loop.engine.windowOpen = open
         loop.engine.windowVisible = visible
         loop.engine.covered = covered
@@ -3878,7 +3879,7 @@ public final class AppState {
             publishNoticeHost()
             published = true
         }
-        if deliverPending && open && visible && !covered && !loop.engine.screenLocked {
+        if deliverPending && wasCovered && !covered && open && visible && !loop.engine.screenLocked {
             loop.deliverPending()
         }
         return published

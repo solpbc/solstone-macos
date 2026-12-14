@@ -499,7 +499,9 @@ private struct JournalWindowView: View {
                         .font(.headline)
                     Button(UICopy.JOURNAL_WINDOW_RETRY) {
                         Task {
-                            await session.retry()
+                            if AppState.shared?.noticeLoop?.deliverPending() != true {
+                                await session.retry()
+                            }
                         }
                     }
                     .accessibilityIdentifier(AXID.Journal.Browser.retry)
@@ -764,14 +766,7 @@ struct JournalWebView: NSViewRepresentable {
         #endif
         let hidden = Self.webViewHidden(isCovered: isCovered, lock: dashboardLock)
         _ = Self.applyCoverState(hidden, to: webView)
-        AppState.shared?.attachNoticeWebView(webView)
-        let visible = Self.isWindowForeground(
-            window: webView.window,
-            appActive: NSApp?.isActive ?? false,
-            appHidden: NSApp?.isHidden ?? false,
-            covered: hidden
-        )
-        AppState.shared?.noteNoticeView(open: true, visible: visible, covered: hidden)
+        Self.syncNoticeView(appState: AppState.shared, webView: webView, covered: hidden, sessionState: session.state)
         return webView
     }
 
@@ -780,18 +775,36 @@ struct JournalWebView: NSViewRepresentable {
         if Self.applyCoverState(hidden, to: webView) {
             dashboardLock?.publish?()
         }
-        AppState.shared?.attachNoticeWebView(webView)
-        let visible = Self.isWindowForeground(
-            window: webView.window,
-            appActive: NSApp?.isActive ?? false,
-            appHidden: NSApp?.isHidden ?? false,
-            covered: hidden
-        )
-        AppState.shared?.noteNoticeView(open: true, visible: visible, covered: hidden)
+        Self.syncNoticeView(appState: AppState.shared, webView: webView, covered: hidden, sessionState: session.state)
         context.coordinator.seam.update(session: session, openExternalURL: openExternalURL)
         guard let loadCommand = context.coordinator.seam.prepareLoadCommandForUpdate(loadCommand) else { return }
 
         context.coordinator.loadAfterCapabilityCookie(loadCommand, webView: webView)
+    }
+
+    @MainActor
+    static func syncNoticeView(
+        appState: AppState?,
+        webView: WKWebView,
+        covered: Bool,
+        sessionState: JournalWindowAXState,
+        appActive: Bool = NSApp?.isActive ?? false,
+        appHidden: Bool = NSApp?.isHidden ?? false
+    ) {
+        guard let appState else { return }
+        appState.attachNoticeWebView(webView)
+        let visible = isWindowForeground(
+            window: webView.window,
+            appActive: appActive,
+            appHidden: appHidden,
+            covered: covered
+        )
+        appState.noteNoticeView(
+            open: true,
+            visible: visible,
+            covered: covered,
+            deliverPending: sessionState != .error
+        )
     }
 
     static func isWindowForegroundState(
@@ -1086,6 +1099,7 @@ struct JournalWebView: NSViewRepresentable {
             importHost?.handleProcessTerminated()
             downloads.cancelActive()
             seam.contentProcessTerminated()
+            AppState.shared?.noteNoticeNavigationFailed()
         }
 
         func webView(

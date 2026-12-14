@@ -2755,23 +2755,41 @@ struct NoticePresentationTests {
         #expect(loop.engine.pendingOpen?.id == itemA)
         #expect(loop.engine.pendingOpen?.routed == true)
 
-        // Failure callback releases route and refreshes visibility with deliverPending: false -> no loop.
+        // Failure callback releases route, then error-state SwiftUI updateNSView and visibility refreshes run -> no loop.
         app.noteNoticeNavigationFailed()
-        app.noteNoticeView(open: true, visible: true, covered: false, deliverPending: false)
+        JournalWebView.syncNoticeView(
+            appState: app, webView: webView, covered: false, sessionState: .error, appActive: true, appHidden: false
+        )
+        app.noteNoticeView(open: true, visible: true, covered: false)
         _ = app.refreshNoticeWindowVisibility(deliverPending: false)
+        // Even uncovering while still in .error does not auto-reopen.
+        app.noteNoticeView(open: true, visible: false, covered: true, deliverPending: false)
+        JournalWebView.syncNoticeView(
+            appState: app, webView: webView, covered: false, sessionState: .error, appActive: true, appHidden: false
+        )
+        app.noteNoticeView(open: true, visible: true, covered: false, deliverPending: false)
         #expect(opened == ["/app/notifications/\(itemA)"])
         #expect(loop.engine.pendingOpen?.id == itemA)
         #expect(loop.engine.pendingOpen?.routed == false)
 
-        // A later retry/recovery delivers the held tap once.
+        // A later intentional retry delivers the held tap once.
         #expect(loop.deliverPending())
         #expect(opened == ["/app/notifications/\(itemA)", "/app/notifications/\(itemA)"])
         #expect(loop.engine.pendingOpen?.routed == true)
 
-        // Both failure callbacks in JournalWindow pass deliverPending: false.
+        // A tap held behind dashboard lock still delivers when uncovered in a non-error state.
+        app.noteNoticeView(open: true, visible: false, covered: true)
+        loop.openItem(itemB)
+        #expect(opened.count == 2)
+        app.noteNoticeView(open: true, visible: true, covered: false)
+        #expect(opened == ["/app/notifications/\(itemA)", "/app/notifications/\(itemA)", "/app/notifications/\(itemB)"])
+
+        // Failure callbacks, updateNSView, and Retry wiring stay intact in JournalWindow.swift.
         let windowSource = try source("JournalWindow.swift")
-        let matches = windowSource.components(separatedBy: "refreshNoticeWindowVisibility(deliverPending: false)").count - 1
-        #expect(matches == 2)
+        let failMatches = windowSource.components(separatedBy: "refreshNoticeWindowVisibility(deliverPending: false)").count - 1
+        #expect(failMatches == 2)
+        #expect(windowSource.contains("Self.syncNoticeView(appState: AppState.shared, webView: webView, covered: hidden, sessionState: session.state)"))
+        #expect(windowSource.contains("if AppState.shared?.noticeLoop?.deliverPending() != true"))
     }
 
     @Test func snapshotGenerationChangeResetsStaleCursorAndMemory() async {
@@ -2919,6 +2937,71 @@ struct NoticePresentationTests {
         let liveRow = NoticeRow(id: itemA, revision: 6, state: "event", read: false, alert: true, title: "fresh")
         let liveIntent = engine.planLive(id: itemA, revision: 6, alert: true, detail: liveRow)
         #expect(liveIntent.effect == .local)
+    }
+
+    @Test func staleChangesBatchCannotCancelReplacementScope() async {
+        // 1. Pairing switches mid-detail fetch in [upsert(itemA), cancel(itemB)]:
+        //    detail returns .retry, and the following cancel must not clear or mutate pairingB's itemB.
+        let switched = NoticeHarness()
+        switched.store.set(true, pairing: pairingA)
+        switched.store.set(true, pairing: pairingB)
+        switched.serveList([noticeRow(itemA, revision: 1)], revision: 1, generation: "g1")
+        await switched.loop.step(sleep: false)
+        switched.serveChanges([
+            ["id": itemA, "revision": 2, "op": "upsert", "alert": true],
+            ["id": itemB, "revision": 3, "op": "cancel"],
+        ], revision: 3, generation: "g1")
+        switched.serveDetail(itemA, revision: 2, title: "stale")
+        let alertB = noticeID(itemB, pairing: pairingB, generation: "g1")
+        switched.transport.onRequest = { path in
+            if path == "/api/notifications/\(itemA)" {
+                switched.pairing = pairingB
+                _ = switched.loop.engine.replacePairing(pairingB)
+                switched.loop.engine.generation = "g1"
+                switched.loop.engine.support = .ready
+                switched.loop.engine.preference = true
+                switched.loop.engine.memory[itemB] = NoticeMemory(revision: 1, settled: false, outstanding: true)
+                switched.loop.engine.lastEffect = .local
+                switched.sink.pending = [alertB]
+                switched.sink.delivered = [alertB]
+            }
+        }
+        await switched.loop.step(sleep: false)
+        #expect(switched.loop.engine.pairing == pairingB)
+        #expect(switched.loop.engine.memory[itemB]?.outstanding == true)
+        #expect(switched.loop.engine.memory[itemB]?.settled == false)
+        #expect(switched.loop.engine.memory[itemB]?.revision == 1)
+        #expect(switched.loop.engine.lastEffect == .local)
+        #expect(switched.sink.delivered == [alertB])
+
+        // 2. Generation switches mid-detail fetch in [upsert(itemA), cancel(itemB)]:
+        //    the following cancel from g1 must not clear or mutate g2's itemB.
+        let rotated = NoticeHarness()
+        rotated.store.set(true, pairing: pairingA)
+        rotated.serveList([noticeRow(itemA, revision: 1)], revision: 1, generation: "g1")
+        await rotated.loop.step(sleep: false)
+        rotated.serveChanges([
+            ["id": itemA, "revision": 2, "op": "upsert", "alert": true],
+            ["id": itemB, "revision": 3, "op": "cancel"],
+        ], revision: 3, generation: "g1")
+        rotated.serveDetail(itemA, revision: 2, title: "stale")
+        let alertG2 = noticeID(itemB, pairing: pairingA, generation: "g2")
+        rotated.transport.onRequest = { path in
+            if path == "/api/notifications/\(itemA)" {
+                rotated.loop.engine.generation = "g2"
+                rotated.loop.engine.memory = [itemB: NoticeMemory(revision: 1, settled: false, outstanding: true)]
+                rotated.loop.engine.lastEffect = .local
+                rotated.sink.pending = [alertG2]
+                rotated.sink.delivered = [alertG2]
+            }
+        }
+        await rotated.loop.step(sleep: false)
+        #expect(rotated.loop.engine.generation == "g2")
+        #expect(rotated.loop.engine.memory[itemB]?.outstanding == true)
+        #expect(rotated.loop.engine.memory[itemB]?.settled == false)
+        #expect(rotated.loop.engine.memory[itemB]?.revision == 1)
+        #expect(rotated.loop.engine.lastEffect == .local)
+        #expect(rotated.sink.delivered == [alertG2])
     }
 }
 
