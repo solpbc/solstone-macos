@@ -1,0 +1,16 @@
+{
+  "description": "pair a journal first to read notification history.",
+  "context": "the solstone app on macOS, Settings, this mac, notifications. source: Sources/solstone/NoticeCopy.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 50,
+  "source_revision": "5e08b2b3149e0c5581fff9a45eae99987fa480e528e0718853791a76b059ba62",
+  "risk": "routine",
+  "auto_merge": true
+}

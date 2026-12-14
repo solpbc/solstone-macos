@@ -1,0 +1,16 @@
+{
+  "description": "open your journal to read past and unread notifications.",
+  "context": "the solstone app on macOS, Settings, this mac, notifications. source: Sources/solstone/NoticeCopy.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 56,
+  "source_revision": "ebcd0e00c8c825ab56784fc6edcdd37657dbc4555c4294c245afa7d95b9a1b75",
+  "risk": "routine",
+  "auto_merge": true
+}

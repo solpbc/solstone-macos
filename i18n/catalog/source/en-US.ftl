@@ -1321,6 +1321,7 @@ macos.settings.currentlyusing = currently using
 
 macos.settings.debug = debug
 
+macos.settings.deliveredquietlytonotificationcenterturnonbannersandsoundifyouwantthemonscreen = delivered quietly to Notification Center. turn on banners and sound if you want them on screen.
 macos.settings.details = details
 
 macos.settings.disconnect = disconnect
@@ -1347,6 +1348,7 @@ macos.settings.httpslinksolstoneapp = { $url }
 
 macos.settings.iconstates = icon states
 
+macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = if iPhone Mirroring is on, macos may also mirror alerts from your iphone.
 macos.settings.ifitconnectsagainitcomesback = if it connects again, it comes back at its default setting. to keep it off, turn it off instead.
 
 macos.settings.ifsolstoneisoninsystemsettings = if solstone is on in System Settings and reopening doesn't help, remove solstone from that list with the minus button, then turn this option off and on again.
@@ -1397,20 +1399,29 @@ macos.settings.nothingavailablerightnow = nothing available right now
 
 macos.settings.nothingmovedyourjournalwasalwayshere = nothing moved. your journal was always here. you know it by its mark.
 
+macos.settings.notificationhistory = notification history
+macos.settings.notificationhistoryisntreadyinyourjournalyetupdateyourjournaltoopenithere = notification history isn't ready in your journal yet. update your journal to open it here.
 macos.settings.notifications = notifications
 
+macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = notifications are off in macos system settings. open System Settings > Notifications > solstone to allow them.
+macos.settings.notificationsareonforthismac = notifications are on for this mac.
 macos.settings.notificationsareturnedoffforsolstone = notifications are turned off for solstone
 
+macos.settings.notificationsonthismac = notifications on this mac
 macos.settings.nowebsitesleftout = no websites left out
 
 macos.settings.onsolstonecanreadthesebrowserswindow = on: solstone can read these browsers' window titles, so their private windows are kept out of your journal.
 
 macos.settings.openinfinder = open in Finder
 
+macos.settings.openmacossystemsettings = open macos system settings
+macos.settings.opennotificationhistory = open notification history
 macos.settings.opennotificationsettings = open notification settings
 
 macos.settings.opensystemsettings = open System Settings
 
+macos.settings.openyourjournaltoreadpastandunreadnotifications = open your journal to read past and unread notifications.
+macos.settings.pairajournalfirsttoreadnotificationhistory = pair a journal first to read notification history.
 macos.settings.paired = paired ✓
 
 macos.settings.pairing = pairing
@@ -1447,6 +1458,7 @@ macos.settings.safari = Safari
 
 macos.settings.segmentsarekeptonthismacuntil = segments are kept on this mac until your journal is back
 
+macos.settings.sendtestnotification = send test notification
 macos.settings.setupguidesolstoneappinstall = setup guide: solstone.app/install
 
 macos.settings.setupthepaidplan = set up the paid plan ↗
@@ -1475,6 +1487,7 @@ macos.settings.systemsettingsnotificationssolstone = System Settings → Notific
 
 macos.settings.testconnection = test connection
 
+macos.settings.testrequestedforthismac = test requested for this mac.
 macos.settings.theirprivatewindowsreachyourjournal = their private windows reach your journal.
 
 macos.settings.thisissolstoneformacosthesolstone = this is solstone for macos.{ $ws }the solstone app takes in what you share with it, and all of it goes into your journal.{ $ws }installed at: { $value }{ $ws }files: { $path }{ $ws }logs: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }your journal's address: { $value3 }{ $ws2 }if intake isn't running, check settings → permissions.{ $ws }if it's not syncing, check settings → journal.{ $ws }source: { $url }
@@ -1491,10 +1504,12 @@ macos.settings.tryagain = try again
 
 macos.settings.turnonbanners = turn on banners
 
+macos.settings.turnonbannersandsound = turn on banners and sound
 macos.settings.unlockthismactoopenit = unlock this mac to open it.
 
 macos.settings.unsyncedsegmentsareneverdeleted = unsynced segments are never deleted.
 
+macos.settings.updateyourjournaltoreadnotificationhistory = update your journal to read notification history.
 macos.settings.use1minutesegmentsinsteadof5 = use 1-minute segments instead of 5-minute for testing
 
 macos.settings.viewstatus = view status →
@@ -1519,6 +1534,7 @@ macos.settings.youcanrevieworrevoketheseanytime = you can review or revoke these
 
 macos.settings.yourjournalisgettingitsownapp = your journal is getting its own app
 
+macos.settings.yourjournalisntreachablerightnowyourlocalalertpreferencebelowisstillsaved = your journal isn't reachable right now. your local alert preference below is still saved.
 macos.settings.yourmemoriesaresentonlytoyour = your memories are sent only to your configured journal. nothing else, nowhere else.
 
 macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = activity keeps going when you pause, and when screen and computer sound are off.

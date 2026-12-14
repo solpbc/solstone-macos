@@ -1,0 +1,16 @@
+{
+  "description": "delivered quietly to Notification Center. turn on banners and sound if you want them on screen.",
+  "context": "the solstone app on macOS, Settings, this mac, notifications. source: Sources/solstone/NoticeCopy.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 95,
+  "source_revision": "7db27a5c322ea645f27fe5a5ed5861d8eb33d55e1d18785aaad976e3ca793655",
+  "risk": "routine",
+  "auto_merge": true
+}

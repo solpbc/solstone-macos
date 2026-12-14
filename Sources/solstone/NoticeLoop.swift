@@ -246,7 +246,8 @@ final class NoticeLoop {
             support: engine.support,
             history: engine.history,
             connected: connected,
-            screenLocked: engine.screenLocked
+            screenLocked: engine.screenLocked,
+            covered: engine.covered
         )
     }
 

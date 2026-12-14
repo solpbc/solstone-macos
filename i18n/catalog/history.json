@@ -24331,6 +24331,18 @@
       "selector": null
     },
     {
+      "id": "macos.settings.deliveredquietlytonotificationcenterturnonbannersandsoundifyouwantthemonscreen",
+      "resource": "m6d61636f732e73657474696e67732e64656c69766572656471756965746c79746f6e6f74696669636174696f6e63656e7465727475726e6f6e62616e6e657273616e64736f756e646966796f7577616e747468656d6f6e73637265656e",
+      "namespace": "macos.settings",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.settings.details",
       "resource": "m6d61636f732e73657474696e67732e64657461696c73",
       "namespace": "macos.settings",
@@ -24543,6 +24555,18 @@
     {
       "id": "macos.settings.iconstates",
       "resource": "m6d61636f732e73657474696e67732e69636f6e737461746573",
+      "namespace": "macos.settings",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone",
+      "resource": "m6d61636f732e73657474696e67732e69666970686f6e656d6972726f72696e6769736f6e6d61636f736d6179616c736f6d6972726f72616c6572747366726f6d796f75726970686f6e65",
       "namespace": "macos.settings",
       "owner": "macos",
       "tombstone": false,
@@ -24893,6 +24917,30 @@
       "selector": null
     },
     {
+      "id": "macos.settings.notificationhistory",
+      "resource": "m6d61636f732e73657474696e67732e6e6f74696669636174696f6e686973746f7279",
+      "namespace": "macos.settings",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.settings.notificationhistoryisntreadyinyourjournalyetupdateyourjournaltoopenithere",
+      "resource": "m6d61636f732e73657474696e67732e6e6f74696669636174696f6e686973746f727969736e747265616479696e796f75726a6f75726e616c796574757064617465796f75726a6f75726e616c746f6f70656e697468657265",
+      "namespace": "macos.settings",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.settings.notifications",
       "resource": "m6d61636f732e73657474696e67732e6e6f74696669636174696f6e73",
       "namespace": "macos.settings",
@@ -24905,8 +24953,44 @@
       "selector": null
     },
     {
+      "id": "macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem",
+      "resource": "m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172656f6666696e6d61636f7373797374656d73657474696e67736f70656e73797374656d73657474696e67736e6f74696669636174696f6e73736f6c73746f6e65746f616c6c6f777468656d",
+      "namespace": "macos.settings",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.settings.notificationsareonforthismac",
+      "resource": "m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172656f6e666f72746869736d6163",
+      "namespace": "macos.settings",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.settings.notificationsareturnedoffforsolstone",
       "resource": "m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172657475726e65646f6666666f72736f6c73746f6e65",
+      "namespace": "macos.settings",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.settings.notificationsonthismac",
+      "resource": "m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736f6e746869736d6163",
       "namespace": "macos.settings",
       "owner": "macos",
       "tombstone": false,
@@ -24981,6 +25065,30 @@
       "selector": null
     },
     {
+      "id": "macos.settings.openmacossystemsettings",
+      "resource": "m6d61636f732e73657474696e67732e6f70656e6d61636f7373797374656d73657474696e6773",
+      "namespace": "macos.settings",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.settings.opennotificationhistory",
+      "resource": "m6d61636f732e73657474696e67732e6f70656e6e6f74696669636174696f6e686973746f7279",
+      "namespace": "macos.settings",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.settings.opennotificationsettings",
       "resource": "m6d61636f732e73657474696e67732e6f70656e6e6f74696669636174696f6e73657474696e6773",
       "namespace": "macos.settings",
@@ -24995,6 +25103,30 @@
     {
       "id": "macos.settings.opensystemsettings",
       "resource": "m6d61636f732e73657474696e67732e6f70656e73797374656d73657474696e6773",
+      "namespace": "macos.settings",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.settings.openyourjournaltoreadpastandunreadnotifications",
+      "resource": "m6d61636f732e73657474696e67732e6f70656e796f75726a6f75726e616c746f7265616470617374616e64756e726561646e6f74696669636174696f6e73",
+      "namespace": "macos.settings",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.settings.pairajournalfirsttoreadnotificationhistory",
+      "resource": "m6d61636f732e73657474696e67732e70616972616a6f75726e616c6669727374746f726561646e6f74696669636174696f6e686973746f7279",
       "namespace": "macos.settings",
       "owner": "macos",
       "tombstone": false,
@@ -25245,6 +25377,18 @@
       "selector": null
     },
     {
+      "id": "macos.settings.sendtestnotification",
+      "resource": "m6d61636f732e73657474696e67732e73656e64746573746e6f74696669636174696f6e",
+      "namespace": "macos.settings",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.settings.setupguidesolstoneappinstall",
       "resource": "m6d61636f732e73657474696e67732e73657475706775696465736f6c73746f6e65617070696e7374616c6c",
       "namespace": "macos.settings",
@@ -25427,6 +25571,18 @@
     {
       "id": "macos.settings.testconnection",
       "resource": "m6d61636f732e73657474696e67732e74657374636f6e6e656374696f6e",
+      "namespace": "macos.settings",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.settings.testrequestedforthismac",
+      "resource": "m6d61636f732e73657474696e67732e74657374726571756573746564666f72746869736d6163",
       "namespace": "macos.settings",
       "owner": "macos",
       "tombstone": false,
@@ -25674,6 +25830,18 @@
       "selector": null
     },
     {
+      "id": "macos.settings.turnonbannersandsound",
+      "resource": "m6d61636f732e73657474696e67732e7475726e6f6e62616e6e657273616e64736f756e64",
+      "namespace": "macos.settings",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.settings.typednamesonlytakeeffectifthey",
       "resource": "m6d61636f732e73657474696e67732e74797065646e616d65736f6e6c7974616b65656666656374696674686579",
       "namespace": "macos.settings",
@@ -25700,6 +25868,18 @@
     {
       "id": "macos.settings.unsyncedsegmentsareneverdeleted",
       "resource": "m6d61636f732e73657474696e67732e756e73796e6365647365676d656e74736172656e6576657264656c65746564",
+      "namespace": "macos.settings",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.settings.updateyourjournaltoreadnotificationhistory",
+      "resource": "m6d61636f732e73657474696e67732e757064617465796f75726a6f75726e616c746f726561646e6f74696669636174696f6e686973746f7279",
       "namespace": "macos.settings",
       "owner": "macos",
       "tombstone": false,
@@ -25864,6 +26044,18 @@
     {
       "id": "macos.settings.yourjournalisgettingitsownapp",
       "resource": "m6d61636f732e73657474696e67732e796f75726a6f75726e616c697367657474696e676974736f776e617070",
+      "namespace": "macos.settings",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.settings.yourjournalisntreachablerightnowyourlocalalertpreferencebelowisstillsaved",
+      "resource": "m6d61636f732e73657474696e67732e796f75726a6f75726e616c69736e74726561636861626c6572696768746e6f77796f75726c6f63616c616c657274707265666572656e636562656c6f7769737374696c6c7361766564",
       "namespace": "macos.settings",
       "owner": "macos",
       "tombstone": false,

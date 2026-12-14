@@ -35738,6 +35738,198 @@
         }
       }
     },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e61313179696d706f7274626c6f67676572": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blogger aus ⁨%1$@⁩ importieren"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "import Blogger from %1$@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "importar Blogger desde ⁨%1$@⁩"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "importer Blogger depuis ⁨%1$@⁩"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ से Blogger इंपोर्ट करें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "importa Blogger da ⁨%1$@⁩"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ မှ Blogger ထည့်သွင်း"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ నుండి Blogger ఇంపోర్ట్ చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "นำเข้า Blogger จาก ⁨%1$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 ⁨%1$@⁩ 导入 Blogger"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e61313179696d706f72746b656570": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Keep aus ⁨%1$@⁩ importieren"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "import Google Keep from %1$@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "importar Google Keep desde ⁨%1$@⁩"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "importer Google Keep depuis ⁨%1$@⁩"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ से Google Keep इंपोर्ट करें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "importa Google Keep da ⁨%1$@⁩"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ မှ Google Keep ထည့်သွင်း"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ నుండి Google Keep ఇంపోర్ట్ చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "นำเข้า Google Keep จาก ⁨%1$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 ⁨%1$@⁩ 导入 Google Keep"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e61313179696d706f72746b656570626c6f67676572": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Keep und Blogger aus ⁨%1$@⁩ importieren"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "import Google Keep and Blogger from %1$@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "importar Google Keep y Blogger desde ⁨%1$@⁩"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "importer Google Keep et Blogger depuis ⁨%1$@⁩"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ से Google Keep और Blogger इंपोर्ट करें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "importa Google Keep e Blogger da ⁨%1$@⁩"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ မှ Google Keep နှင့် Blogger ထည့်သွင်း"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ నుండి Google Keep మరియు Blogger ఇంపోర్ట్ చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "นำเข้า Google Keep และ Blogger จาก ⁨%1$@⁩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 ⁨%1$@⁩ 导入 Google Keep 和 Blogger"
+          }
+        }
+      }
+    },
     "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e613131797265636f766572": {
       "localizations": {
         "de": {
@@ -36630,6 +36822,198 @@
           "stringUnit": {
             "state": "translated",
             "value": "导入…"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e696d706f7274626c6f67676572": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blogger importieren…"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "import Blogger…"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "importar Blogger…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "importer Blogger…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blogger इंपोर्ट करें…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "importa Blogger…"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blogger ထည့်သွင်း…"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blogger ఇంపోర్ట్ చేయండి…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "นำเข้า Blogger…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入 Blogger…"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e696d706f72746b656570": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Keep importieren…"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "import Google Keep…"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "importar Google Keep…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "importer Google Keep…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Keep इंपोर्ट करें…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "importa Google Keep…"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Keep ထည့်သွင်း…"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Keep ఇంపోర్ట్ చేయండి…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "นำเข้า Google Keep…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入 Google Keep…"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e696d706f72746b656570626c6f67676572": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Keep und Blogger importieren…"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "import Google Keep and Blogger…"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "importar Google Keep y Blogger…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "importer Google Keep et Blogger…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Keep और Blogger इंपोर्ट करें…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "importa Google Keep e Blogger…"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Keep နှင့် Blogger ထည့်သွင်း…"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Keep మరియు Blogger ఇంపోర్ట్ చేయండి…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "นำเข้า Google Keep และ Blogger…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入 Google Keep 和 Blogger…"
           }
         }
       }
@@ -37590,6 +37974,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "打包并导入"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d62746e73656e64656e74697265": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gesamte Datei senden"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "send entire file"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "enviar archivo completo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "envoyer tout le fichier"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूरी फ़ाइल भेजें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "invia intero file"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဖိုင်တစ်ခုလုံး ပို့"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మొత్తం ఫైల్ పంపండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ส่งทั้งไฟล์"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发送整个文件"
           }
         }
       }
@@ -38742,6 +39190,390 @@
           "stringUnit": {
             "state": "translated",
             "value": "这个文件会传到你的 journal 进行导入处理。你的 journal 会检查它，除非你的 journal 为此格式开启了保留原始文件，否则导入完成后会自动删除上传的副本。"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f73626c6f6767657273697a6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the entire %1$@ file goes to your journal for import processing, Google Photos included. this import only brings in Blogger, never Google Photos. your journal checks it and removes the uploaded copy automatically once import finishes."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "todo el archivo de ⁨%1$@⁩ va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Blogger, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tout le fichier de ⁨%1$@⁩ part vers ton journal pour le traitement d’importation, Google Photos compris. cette importation ne reprend que Blogger, jamais Google Photos. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूरी ⁨%1$@⁩ फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Blogger लेता है, Google Photos कभी नहीं। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Blogger, mai Google Photos. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Photos အပါအဝင် ⁨%1$@⁩ ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Blogger ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Photosతో సహా మొత్తం ⁨%1$@⁩ ఫైల్ ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ ఇంపోర్ట్ Bloggerని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను సరిచూసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จะส่งไฟล์ขนาด ⁨%1$@⁩ ทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Blogger โดยไม่นำเข้า Google Photos เลย journal ของคุณจะตรวจสอบไฟล์ และเมื่อนำเข้าเสร็จจะนำสำเนาที่อัปโหลดออกโดยอัตโนมัติ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "整个 ⁨%1$@⁩ 文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Blogger，绝不导入 Google Photos。你的 journal 会检查它，并在导入完成后自动删除上传的副本。"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f73626c6f67676572756e73697a6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the entire file goes to your journal for import processing, Google Photos included. this import only brings in Blogger, never Google Photos. your journal checks it and removes the uploaded copy automatically once import finishes."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Blogger, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris. cette importation ne reprend que Blogger, jamais Google Photos. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Blogger लेता है, Google Photos कभी नहीं। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Blogger, mai Google Photos. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Photos အပါအဝင် ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Blogger ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Photosతో సహా మొత్తం ఫైల్ ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ ఇంపోర్ట్ Bloggerని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను సరిచూసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จะส่งทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Blogger โดยไม่นำเข้า Google Photos เลย journal ของคุณจะตรวจสอบไฟล์ และเมื่อนำเข้าเสร็จจะนำสำเนาที่อัปโหลดออกโดยอัตโนมัติ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Blogger，绝不导入 Google Photos。你的 journal 会检查它，并在导入完成后自动删除上传的副本。"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f736b656570626c6f6767657273697a6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the entire %1$@ file goes to your journal for import processing, Google Photos included. this import only brings in Google Keep and Blogger, never Google Photos. your journal checks it and removes the uploaded copy automatically once import finishes."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "todo el archivo de ⁨%1$@⁩ va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep y Blogger, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tout le fichier de ⁨%1$@⁩ part vers ton journal pour le traitement d’importation, Google Photos compris. cette importation ne reprend que Google Keep et Blogger, jamais Google Photos. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूरी ⁨%1$@⁩ फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Google Keep और Blogger लेता है, Google Photos कभी नहीं। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Google Keep e Blogger, mai Google Photos. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Photos အပါအဝင် ⁨%1$@⁩ ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Google Keep နှင့် Blogger တို့ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Photosతో సహా మొత్తం ⁨%1$@⁩ ఫైల్ ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ ఇంపోర్ట్ Google Keep మరియు Bloggerని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను సరిచూసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จะส่งไฟล์ขนาด ⁨%1$@⁩ ทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Google Keep และ Blogger โดยไม่นำเข้า Google Photos เลย journal ของคุณจะตรวจสอบไฟล์ และเมื่อนำเข้าเสร็จจะนำสำเนาที่อัปโหลดออกโดยอัตโนมัติ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "整个 ⁨%1$@⁩ 文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Google Keep 和 Blogger，绝不导入 Google Photos。你的 journal 会检查它，并在导入完成后自动删除上传的副本。"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f736b656570626c6f67676572756e73697a6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the entire file goes to your journal for import processing, Google Photos included. this import only brings in Google Keep and Blogger, never Google Photos. your journal checks it and removes the uploaded copy automatically once import finishes."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep y Blogger, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris. cette importation ne reprend que Google Keep et Blogger, jamais Google Photos. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Google Keep और Blogger लेता है, Google Photos कभी नहीं। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Google Keep e Blogger, mai Google Photos. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Photos အပါအဝင် ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Google Keep နှင့် Blogger တို့ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Photosతో సహా మొత్తం ఫైల్ ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ ఇంపోర్ట్ Google Keep మరియు Bloggerని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను సరిచూసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จะส่งทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Google Keep และ Blogger โดยไม่นำเข้า Google Photos เลย journal ของคุณจะตรวจสอบไฟล์ และเมื่อนำเข้าเสร็จจะนำสำเนาที่อัปโหลดออกโดยอัตโนมัติ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Google Keep 和 Blogger，绝不导入 Google Photos。你的 journal 会检查它，并在导入完成后自动删除上传的副本。"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f736b65657073697a6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the entire %1$@ file goes to your journal for import processing, Google Photos included. this import only brings in Google Keep, never Google Photos. your journal checks it and removes the uploaded copy automatically once import finishes."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "todo el archivo de ⁨%1$@⁩ va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tout le fichier de ⁨%1$@⁩ part vers ton journal pour le traitement d’importation, Google Photos compris. cette importation ne reprend que Google Keep, jamais Google Photos. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूरी ⁨%1$@⁩ फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Google Keep लेता है, Google Photos कभी नहीं। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Google Keep, mai Google Photos. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Photos အပါအဝင် ⁨%1$@⁩ ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Google Keep ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Photosతో సహా మొత్తం ⁨%1$@⁩ ఫైల్ ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ ఇంపోర్ట్ Google Keepని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను సరిచూసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จะส่งไฟล์ขนาด ⁨%1$@⁩ ทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Google Keep โดยไม่นำเข้า Google Photos เลย journal ของคุณจะตรวจสอบไฟล์ และเมื่อนำเข้าเสร็จจะนำสำเนาที่อัปโหลดออกโดยอัตโนมัติ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "整个 ⁨%1$@⁩ 文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Google Keep，绝不导入 Google Photos。你的 journal 会检查它，并在导入完成后自动删除上传的副本。"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f736b656570756e73697a6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the entire file goes to your journal for import processing, Google Photos included. this import only brings in Google Keep, never Google Photos. your journal checks it and removes the uploaded copy automatically once import finishes."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris. cette importation ne reprend que Google Keep, jamais Google Photos. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Google Keep लेता है, Google Photos कभी नहीं। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Google Keep, mai Google Photos. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Photos အပါအဝင် ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Google Keep ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Photosతో సహా మొత్తం ఫైల్ ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ ఇంపోర్ట్ Google Keepని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను సరిచూసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จะส่งทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Google Keep โดยไม่นำเข้า Google Photos เลย journal ของคุณจะตรวจสอบไฟล์ และเมื่อนำเข้าเสร็จจะนำสำเนาที่อัปโหลดออกโดยอัตโนมัติ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Google Keep，绝不导入 Google Photos。你的 journal 会检查它，并在导入完成后自动删除上传的副本。"
           }
         }
       }
@@ -40666,642 +41498,66 @@
         }
       }
     },
-    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617474616b656f7574": {
+    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736475616c626c6f67676572": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "gemischte ZIP-Datei · wenn du diese wählst, wird die gesamte Datei zur Importverarbeitung an dein Journal übertragen; dein Journal entfernt die hochgeladene Kopie danach wieder."
+            "value": "das Scannen von Fotos arbeitet direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. um Blogger zu importieren, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos, und nur Blogger wird übernommen."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "mixed ZIP · choosing this brings the entire file to your journal for import processing; your journal removes the uploaded copy once done."
+            "value": "scanning photos works in place without copying the whole file, and only memorable photos come in. to import Blogger, the entire file goes to your journal for import processing, Google Photos included, and only Blogger comes in."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "ZIP mixto · elegir esto lleva todo el archivo a tu diario para procesarlo al importar; tu diario elimina la copia subida al terminar."
+            "value": "las fotos se examinan donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Blogger, todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos, y solo entra Blogger."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ZIP mixte · choisir cet élément envoie tout le fichier vers ton journal pour le traitement d’importation ; ton journal supprime la copie envoyée une fois terminé."
+            "value": "analyser les photos fonctionne sur place sans copier tout le fichier, et seules les photos mémorables sont importées. pour importer Blogger, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris, et seul Blogger est importé."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "मिश्रित ZIP · इसे चुनने पर पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है; पूरा होने पर आपका जर्नल अपलोड की गई प्रति हटा देता है।"
+            "value": "फ़ोटो स्कैन करने पर पूरी फ़ाइल कॉपी किए बिना मौजूदा जगह पर ही काम होता है, और सिर्फ़ यादगार फ़ोटो आती हैं। Blogger इंपोर्ट करने के लिए, पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है, और सिर्फ़ Blogger आता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "ZIP misto · scegliendo questo l'intero file va al tuo diario per l'elaborazione dell'importazione; il tuo diario rimuove la copia caricata al termine."
+            "value": "la scansione delle foto avviene dove si trova il file, senza copiarlo per intero, e arrivano solo le foto memorabili. per importare Blogger, l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso, e arriva solo Blogger."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ရောနှော ZIP · ဤအရာကို ရွေးလျှင် ထည့်သွင်းလုပ်ဆောင်ရန် ဖိုင်တစ်ခုလုံး သင့်ဂျာနယ်ထံ ပို့မည်၊ ပြီးဆုံးလျှင် တင်ထားသော မိတ္တူကို ဂျာနယ်က ဖျက်ပစ်မည်။"
+            "value": "ဓာတ်ပုံများ စကင်ဖတ်ခြင်းသည် ဖိုင်တစ်ခုလုံးကို မကူးယူဘဲ ရှိနေသည့်နေရာတွင်ပင် လုပ်ဆောင်ပြီး အမှတ်ရစရာ ဓာတ်ပုံများသာ ဝင်လာသည်။ Blogger ထည့်သွင်းရန် Google Photos အပါအဝင် ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်ဖြစ်ပြီး Blogger သာ ဝင်လာသည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మిశ్రమ ZIP · దీన్ని ఎంచుకుంటే ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మొత్తం ఫైల్ మీ జర్నల్‌కు వెళ్తుంది; పూర్తయ్యాక మీ జర్నల్ అప్‌లోడ్ చేసిన కాపీని తొలగిస్తుంది."
+            "value": "మొత్తం ఫైల్‌ను కాపీ చేయకుండా ఫోటోలను అవి ఉన్న చోటే స్కాన్ చేసి, గుర్తుండిపోయే ఫోటోలను మాత్రమే స్వీకరిస్తుంది. Blogger ఇంపోర్ట్ చేయడానికి, Google Photosతో సహా మొత్తం ఫైల్ ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది; Blogger మాత్రమే ఇంపోర్ట్ అవుతుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ZIP แบบผสม · การเลือกนี้จะนำไฟล์ทั้งหมดไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า และ journal ของคุณจะลบสำเนาที่อัปโหลดเมื่อเสร็จสิ้น"
+            "value": "การสแกนรูปภาพทำงานในตำแหน่งเดิมโดยไม่คัดลอกทั้งไฟล์ และนำเข้าเฉพาะรูปภาพที่น่าจดจำ หากต้องการนำเข้า Blogger จะส่งทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า และจะนำเข้าเฉพาะ Blogger"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "混合 ZIP · 选择此项会将整个文件传到你的 journal 进行导入处理；完成后你的 journal 会删除上传的副本。"
-          }
-        }
-      }
-    },
-    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e696d706f72746b656570": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Keep importieren…"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "import Google Keep…"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "importar Google Keep…"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "importer Google Keep…"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Keep इंपोर्ट करें…"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "importa Google Keep…"
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Keep ထည့်သွင်း…"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Keep ఇంపోర్ట్ చేయండి…"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "นำเข้า Google Keep…"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导入 Google Keep…"
-          }
-        }
-      }
-    },
-    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e696d706f7274626c6f67676572": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blogger importieren…"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "import Blogger…"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "importar Blogger…"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "importer Blogger…"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blogger इंपोर्ट करें…"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "importa Blogger…"
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blogger ထည့်သွင်း…"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blogger ఇంపోర్ట్ చేయండి…"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "นำเข้า Blogger…"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导入 Blogger…"
-          }
-        }
-      }
-    },
-    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e616374696f6e696d706f72746b656570626c6f67676572": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Keep und Blogger importieren…"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "import Google Keep and Blogger…"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "importar Google Keep y Blogger…"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "importer Google Keep et Blogger…"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Keep और Blogger इंपोर्ट करें…"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "importa Google Keep e Blogger…"
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Keep နှင့် Blogger ထည့်သွင်း…"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Keep మరియు Blogger ఇంపోర్ట్ చేయండి…"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "นำเข้า Google Keep และ Blogger…"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导入 Google Keep 和 Blogger…"
-          }
-        }
-      }
-    },
-    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e61313179696d706f72746b656570": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Keep aus ⁨%1$@⁩ importieren"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "import Google Keep from %1$@"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "importar Google Keep desde ⁨%1$@⁩"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "importer Google Keep depuis ⁨%1$@⁩"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⁨%1$@⁩ से Google Keep इंपोर्ट करें"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "importa Google Keep da ⁨%1$@⁩"
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⁨%1$@⁩ မှ Google Keep ထည့်သွင်း"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⁨%1$@⁩ నుండి Google Keep ఇంపోర్ట్ చేయండి"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "นำเข้า Google Keep จาก ⁨%1$@⁩"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "从 ⁨%1$@⁩ 导入 Google Keep"
-          }
-        }
-      }
-    },
-    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e61313179696d706f7274626c6f67676572": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blogger aus ⁨%1$@⁩ importieren"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "import Blogger from %1$@"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "importar Blogger desde ⁨%1$@⁩"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "importer Blogger depuis ⁨%1$@⁩"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⁨%1$@⁩ से Blogger इंपोर्ट करें"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "importa Blogger da ⁨%1$@⁩"
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⁨%1$@⁩ မှ Blogger ထည့်သွင်း"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⁨%1$@⁩ నుండి Blogger ఇంపోర్ట్ చేయండి"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "นำเข้า Blogger จาก ⁨%1$@⁩"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "从 ⁨%1$@⁩ 导入 Blogger"
-          }
-        }
-      }
-    },
-    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e61313179696d706f72746b656570626c6f67676572": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Keep und Blogger aus ⁨%1$@⁩ importieren"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "import Google Keep and Blogger from %1$@"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "importar Google Keep y Blogger desde ⁨%1$@⁩"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "importer Google Keep et Blogger depuis ⁨%1$@⁩"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⁨%1$@⁩ से Google Keep और Blogger इंपोर्ट करें"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "importa Google Keep e Blogger da ⁨%1$@⁩"
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⁨%1$@⁩ မှ Google Keep နှင့် Blogger ထည့်သွင်း"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⁨%1$@⁩ నుండి Google Keep మరియు Blogger ఇంపోర్ట్ చేయండి"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "นำเข้า Google Keep และ Blogger จาก ⁨%1$@⁩"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "从 ⁨%1$@⁩ 导入 Google Keep 和 Blogger"
-          }
-        }
-      }
-    },
-    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e70686f746f736b656570": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP-Liste passt zu Google Photos und Google Keep."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP list matches Google Photos and Google Keep."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "la lista del ZIP coincide con Google Photos y Google Keep."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "la liste du ZIP correspond à Google Photos et Google Keep."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP सूची Google Photos और Google Keep से मेल खाती है।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "l'elenco ZIP corrisponde a Google Photos e Google Keep."
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP စာရင်းသည် Google Photos နှင့် Google Keep တို့နှင့် ကိုက်ညီသည်။"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP జాబితా Google Photos మరియు Google Keepతో సరిపోలుతోంది."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "รายชื่อใน ZIP ตรงกับ Google Photos และ Google Keep"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP 列表匹配 Google Photos 和 Google Keep。"
-          }
-        }
-      }
-    },
-    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e70686f746f73626c6f67676572": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP-Liste passt zu Google Photos und Blogger."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP list matches Google Photos and Blogger."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "la lista del ZIP coincide con Google Photos y Blogger."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "la liste du ZIP correspond à Google Photos et Blogger."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP सूची Google Photos और Blogger से मेल खाती है।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "l'elenco ZIP corrisponde a Google Photos e Blogger."
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP စာရင်းသည် Google Photos နှင့် Blogger တို့နှင့် ကိုက်ညီသည်။"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP జాబితా Google Photos మరియు Bloggerతో సరిపోలుతోంది."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "รายชื่อใน ZIP ตรงกับ Google Photos และ Blogger"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP 列表匹配 Google Photos 和 Blogger。"
-          }
-        }
-      }
-    },
-    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e70686f746f736b656570626c6f67676572": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP-Liste passt zu Google Photos, Google Keep und Blogger."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP list matches Google Photos, Google Keep, and Blogger."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "la lista del ZIP coincide con Google Photos, Google Keep y Blogger."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "la liste du ZIP correspond à Google Photos, Google Keep et Blogger."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP सूची Google Photos, Google Keep और Blogger से मेल खाती है।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "l'elenco ZIP corrisponde a Google Photos, Google Keep e Blogger."
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP စာရင်းသည် Google Photos၊ Google Keep နှင့် Blogger တို့နှင့် ကိုက်ညီသည်။"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP జాబితా Google Photos, Google Keep మరియు Bloggerతో సరిపోలుతోంది."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "รายชื่อใน ZIP ตรงกับ Google Photos, Google Keep และ Blogger"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP 列表匹配 Google Photos、Google Keep 和 Blogger。"
+            "value": "扫描照片会就地处理，不复制整个文件，且只会导入值得记住的照片。要导入 Blogger，整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理，且只会导入 Blogger。"
           }
         }
       }
@@ -41370,70 +41626,6 @@
         }
       }
     },
-    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736475616c626c6f67676572": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "das Scannen von Fotos arbeitet direkt am Speicherort, ohne die gesamte Datei zu kopieren, und nur erinnerungswürdige Fotos werden übernommen. um Blogger zu importieren, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos, und nur Blogger wird übernommen."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "scanning photos works in place without copying the whole file, and only memorable photos come in. to import Blogger, the entire file goes to your journal for import processing, Google Photos included, and only Blogger comes in."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "las fotos se examinan donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Blogger, todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos, y solo entra Blogger."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "analyser les photos fonctionne sur place sans copier tout le fichier, et seules les photos mémorables sont importées. pour importer Blogger, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris, et seul Blogger est importé."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "फ़ोटो स्कैन करने पर पूरी फ़ाइल कॉपी किए बिना मौजूदा जगह पर ही काम होता है, और सिर्फ़ यादगार फ़ोटो आती हैं। Blogger इंपोर्ट करने के लिए, पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है, और सिर्फ़ Blogger आता है।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "la scansione delle foto avviene dove si trova il file, senza copiarlo per intero, e arrivano solo le foto memorabili. per importare Blogger, l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso, e arriva solo Blogger."
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ဓာတ်ပုံများ စကင်ဖတ်ခြင်းသည် ဖိုင်တစ်ခုလုံးကို မကူးယူဘဲ ရှိနေသည့်နေရာတွင်ပင် လုပ်ဆောင်ပြီး အမှတ်ရစရာ ဓာတ်ပုံများသာ ဝင်လာသည်။ Blogger ထည့်သွင်းရန် Google Photos အပါအဝင် ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်ဖြစ်ပြီး Blogger သာ ဝင်လာသည်။"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "మొత్తం ఫైల్‌ను కాపీ చేయకుండా ఫోటోలను అవి ఉన్న చోటే స్కాన్ చేసి, గుర్తుండిపోయే ఫోటోలను మాత్రమే స్వీకరిస్తుంది. Blogger ఇంపోర్ట్ చేయడానికి, Google Photosతో సహా మొత్తం ఫైల్ ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది; Blogger మాత్రమే ఇంపోర్ట్ అవుతుంది."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "การสแกนรูปภาพทำงานในตำแหน่งเดิมโดยไม่คัดลอกทั้งไฟล์ และนำเข้าเฉพาะรูปภาพที่น่าจดจำ หากต้องการนำเข้า Blogger จะส่งทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า และจะนำเข้าเฉพาะ Blogger"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "扫描照片会就地处理，不复制整个文件，且只会导入值得记住的照片。要导入 Blogger，整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理，且只会导入 Blogger。"
-          }
-        }
-      }
-    },
     "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736475616c6b656570626c6f67676572": {
       "localizations": {
         "de": {
@@ -41494,70 +41686,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "扫描照片会就地处理，不复制整个文件，且只会导入值得记住的照片。要导入 Google Keep 和 Blogger，整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理，且只会导入 Google Keep 和 Blogger。"
-          }
-        }
-      }
-    },
-    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736e6f7465736b656570": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep, niemals Google Photos, und dein Journal entfernt die hochgeladene Kopie danach wieder."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "mixed ZIP · if you choose this, the entire file goes to your journal for import processing, Google Photos included. this import only brings in Google Keep, never Google Photos, and your journal removes the uploaded copy once done."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP mixto · si eliges esto, todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep, nunca Google Photos, y tu diario elimina la copia subida al terminar."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP mixte · si tu choisis cet élément, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris. cette importation ne reprend que Google Keep, jamais Google Photos, et ton journal supprime la copie envoyée une fois terminé."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "मिश्रित ZIP · इसे चुनने पर पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Google Keep लेता है, Google Photos कभी नहीं, और पूरा होने पर आपका जर्नल अपलोड की गई प्रति हटा देता है।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP misto · se scegli questo, l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Google Keep, mai Google Photos, e il tuo diario rimuove la copia caricata al termine."
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ရောနှော ZIP · ဤအရာကို ရွေးလျှင် Google Photos အပါအဝင် ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Google Keep ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ၊ ပြီးဆုံးလျှင် တင်ထားသော မိတ္တူကို သင့်ဂျာနယ်က ဖယ်ရှားမည်။"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "మిశ్రమ ZIP · మీరు దీన్ని ఎంచుకుంటే, Google Photosతో సహా మొత్తం ఫైల్ ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ ఇంపోర్ట్ Google Keepని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు; పూర్తయ్యాక మీ జర్నల్ అప్‌లోడ్ చేసిన కాపీని తొలగిస్తుంది."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ZIP แบบผสม · หากคุณเลือกตัวเลือกนี้ จะส่งทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Google Keep โดยไม่นำเข้า Google Photos เลย และ journal ของคุณจะนำสำเนาที่อัปโหลดออกเมื่อเสร็จสิ้น"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "混合 ZIP · 如果选择此项，整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Google Keep，绝不导入 Google Photos，完成后你的 journal 会删除上传的副本。"
           }
         }
       }
@@ -41626,6 +41754,70 @@
         }
       }
     },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736e6f7465736b656570": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gemischte ZIP-Datei · wenn du diese wählst, geht die gesamte Datei zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep, niemals Google Photos, und dein Journal entfernt die hochgeladene Kopie danach wieder."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mixed ZIP · if you choose this, the entire file goes to your journal for import processing, Google Photos included. this import only brings in Google Keep, never Google Photos, and your journal removes the uploaded copy once done."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP mixto · si eliges esto, todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep, nunca Google Photos, y tu diario elimina la copia subida al terminar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP mixte · si tu choisis cet élément, tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris. cette importation ne reprend que Google Keep, jamais Google Photos, et ton journal supprime la copie envoyée une fois terminé."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मिश्रित ZIP · इसे चुनने पर पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Google Keep लेता है, Google Photos कभी नहीं, और पूरा होने पर आपका जर्नल अपलोड की गई प्रति हटा देता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP misto · se scegli questo, l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Google Keep, mai Google Photos, e il tuo diario rimuove la copia caricata al termine."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရောနှော ZIP · ဤအရာကို ရွေးလျှင် Google Photos အပါအဝင် ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Google Keep ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ၊ ပြီးဆုံးလျှင် တင်ထားသော မိတ္တူကို သင့်ဂျာနယ်က ဖယ်ရှားမည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మిశ్రమ ZIP · మీరు దీన్ని ఎంచుకుంటే, Google Photosతో సహా మొత్తం ఫైల్ ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ ఇంపోర్ట్ Google Keepని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు; పూర్తయ్యాక మీ జర్నల్ అప్‌లోడ్ చేసిన కాపీని తొలగిస్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP แบบผสม · หากคุณเลือกตัวเลือกนี้ จะส่งทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Google Keep โดยไม่นำเข้า Google Photos เลย และ journal ของคุณจะนำสำเนาที่อัปโหลดออกเมื่อเสร็จสิ้น"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "混合 ZIP · 如果选择此项，整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Google Keep，绝不导入 Google Photos，完成后你的 journal 会删除上传的副本。"
+          }
+        }
+      }
+    },
     "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736e6f7465736b656570626c6f67676572": {
       "localizations": {
         "de": {
@@ -41690,450 +41882,66 @@
         }
       }
     },
-    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f736b65657073697a6564": {
+    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617474616b656f7574": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch."
+            "value": "gemischte ZIP-Datei · wenn du diese wählst, wird die gesamte Datei zur Importverarbeitung an dein Journal übertragen; dein Journal entfernt die hochgeladene Kopie danach wieder."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "the entire %1$@ file goes to your journal for import processing, Google Photos included. this import only brings in Google Keep, never Google Photos. your journal checks it and removes the uploaded copy automatically once import finishes."
+            "value": "mixed ZIP · choosing this brings the entire file to your journal for import processing; your journal removes the uploaded copy once done."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "todo el archivo de ⁨%1$@⁩ va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación."
+            "value": "ZIP mixto · elegir esto lleva todo el archivo a tu diario para procesarlo al importar; tu diario elimina la copia subida al terminar."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "tout le fichier de ⁨%1$@⁩ part vers ton journal pour le traitement d’importation, Google Photos compris. cette importation ne reprend que Google Keep, jamais Google Photos. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée."
+            "value": "ZIP mixte · choisir cet élément envoie tout le fichier vers ton journal pour le traitement d’importation ; ton journal supprime la copie envoyée une fois terminé."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "पूरी ⁨%1$@⁩ फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Google Keep लेता है, Google Photos कभी नहीं। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।"
+            "value": "मिश्रित ZIP · इसे चुनने पर पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है; पूरा होने पर आपका जर्नल अपलोड की गई प्रति हटा देता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Google Keep, mai Google Photos. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione."
+            "value": "ZIP misto · scegliendo questo l'intero file va al tuo diario per l'elaborazione dell'importazione; il tuo diario rimuove la copia caricata al termine."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "Google Photos အပါအဝင် ⁨%1$@⁩ ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Google Keep ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။"
+            "value": "ရောနှော ZIP · ဤအရာကို ရွေးလျှင် ထည့်သွင်းလုပ်ဆောင်ရန် ဖိုင်တစ်ခုလုံး သင့်ဂျာနယ်ထံ ပို့မည်၊ ပြီးဆုံးလျှင် တင်ထားသော မိတ္တူကို ဂျာနယ်က ဖျက်ပစ်မည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "Google Photosతో సహా మొత్తం ⁨%1$@⁩ ఫైల్ ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ ఇంపోర్ట్ Google Keepని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను సరిచూసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది."
+            "value": "మిశ్రమ ZIP · దీన్ని ఎంచుకుంటే ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మొత్తం ఫైల్ మీ జర్నల్‌కు వెళ్తుంది; పూర్తయ్యాక మీ జర్నల్ అప్‌లోడ్ చేసిన కాపీని తొలగిస్తుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "จะส่งไฟล์ขนาด ⁨%1$@⁩ ทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Google Keep โดยไม่นำเข้า Google Photos เลย journal ของคุณจะตรวจสอบไฟล์ และเมื่อนำเข้าเสร็จจะนำสำเนาที่อัปโหลดออกโดยอัตโนมัติ"
+            "value": "ZIP แบบผสม · การเลือกนี้จะนำไฟล์ทั้งหมดไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า และ journal ของคุณจะลบสำเนาที่อัปโหลดเมื่อเสร็จสิ้น"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "整个 ⁨%1$@⁩ 文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Google Keep，绝不导入 Google Photos。你的 journal 会检查它，并在导入完成后自动删除上传的副本。"
-          }
-        }
-      }
-    },
-    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f736b656570756e73697a6564": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "the entire file goes to your journal for import processing, Google Photos included. this import only brings in Google Keep, never Google Photos. your journal checks it and removes the uploaded copy automatically once import finishes."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris. cette importation ne reprend que Google Keep, jamais Google Photos. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Google Keep लेता है, Google Photos कभी नहीं। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Google Keep, mai Google Photos. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione."
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Photos အပါအဝင် ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Google Keep ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Photosతో సహా మొత్తం ఫైల్ ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ ఇంపోర్ట్ Google Keepని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను సరిచూసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "จะส่งทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Google Keep โดยไม่นำเข้า Google Photos เลย journal ของคุณจะตรวจสอบไฟล์ และเมื่อนำเข้าเสร็จจะนำสำเนาที่อัปโหลดออกโดยอัตโนมัติ"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Google Keep，绝不导入 Google Photos。你的 journal 会检查它，并在导入完成后自动删除上传的副本。"
-          }
-        }
-      }
-    },
-    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f73626c6f6767657273697a6564": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "the entire %1$@ file goes to your journal for import processing, Google Photos included. this import only brings in Blogger, never Google Photos. your journal checks it and removes the uploaded copy automatically once import finishes."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "todo el archivo de ⁨%1$@⁩ va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Blogger, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tout le fichier de ⁨%1$@⁩ part vers ton journal pour le traitement d’importation, Google Photos compris. cette importation ne reprend que Blogger, jamais Google Photos. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पूरी ⁨%1$@⁩ फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Blogger लेता है, Google Photos कभी नहीं। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Blogger, mai Google Photos. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione."
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Photos အပါအဝင် ⁨%1$@⁩ ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Blogger ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Photosతో సహా మొత్తం ⁨%1$@⁩ ఫైల్ ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ ఇంపోర్ట్ Bloggerని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను సరిచూసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "จะส่งไฟล์ขนาด ⁨%1$@⁩ ทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Blogger โดยไม่นำเข้า Google Photos เลย journal ของคุณจะตรวจสอบไฟล์ และเมื่อนำเข้าเสร็จจะนำสำเนาที่อัปโหลดออกโดยอัตโนมัติ"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "整个 ⁨%1$@⁩ 文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Blogger，绝不导入 Google Photos。你的 journal 会检查它，并在导入完成后自动删除上传的副本。"
-          }
-        }
-      }
-    },
-    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f73626c6f67676572756e73697a6564": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "the entire file goes to your journal for import processing, Google Photos included. this import only brings in Blogger, never Google Photos. your journal checks it and removes the uploaded copy automatically once import finishes."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Blogger, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris. cette importation ne reprend que Blogger, jamais Google Photos. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Blogger लेता है, Google Photos कभी नहीं। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Blogger, mai Google Photos. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione."
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Photos အပါအဝင် ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Blogger ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Photosతో సహా మొత్తం ఫైల్ ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ ఇంపోర్ట్ Bloggerని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను సరిచూసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "จะส่งทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Blogger โดยไม่นำเข้า Google Photos เลย journal ของคุณจะตรวจสอบไฟล์ และเมื่อนำเข้าเสร็จจะนำสำเนาที่อัปโหลดออกโดยอัตโนมัติ"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Blogger，绝不导入 Google Photos。你的 journal 会检查它，并在导入完成后自动删除上传的副本。"
-          }
-        }
-      }
-    },
-    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f736b656570626c6f6767657273697a6564": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "die gesamte Datei (⁨%1$@⁩) geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "the entire %1$@ file goes to your journal for import processing, Google Photos included. this import only brings in Google Keep and Blogger, never Google Photos. your journal checks it and removes the uploaded copy automatically once import finishes."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "todo el archivo de ⁨%1$@⁩ va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep y Blogger, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tout le fichier de ⁨%1$@⁩ part vers ton journal pour le traitement d’importation, Google Photos compris. cette importation ne reprend que Google Keep et Blogger, jamais Google Photos. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पूरी ⁨%1$@⁩ फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Google Keep और Blogger लेता है, Google Photos कभी नहीं। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Google Keep e Blogger, mai Google Photos. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione."
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Photos အပါအဝင် ⁨%1$@⁩ ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Google Keep နှင့် Blogger တို့ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Photosతో సహా మొత్తం ⁨%1$@⁩ ఫైల్ ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ ఇంపోర్ట్ Google Keep మరియు Bloggerని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను సరిచూసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "จะส่งไฟล์ขนาด ⁨%1$@⁩ ทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Google Keep และ Blogger โดยไม่นำเข้า Google Photos เลย journal ของคุณจะตรวจสอบไฟล์ และเมื่อนำเข้าเสร็จจะนำสำเนาที่อัปโหลดออกโดยอัตโนมัติ"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "整个 ⁨%1$@⁩ 文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Google Keep 和 Blogger，绝不导入 Google Photos。你的 journal 会检查它，并在导入完成后自动删除上传的副本。"
-          }
-        }
-      }
-    },
-    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f736b656570626c6f67676572756e73697a6564": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "die gesamte Datei geht zur Importverarbeitung an dein Journal, einschließlich Google Photos. dieser Import übernimmt nur Google Keep und Blogger, niemals Google Photos. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "the entire file goes to your journal for import processing, Google Photos included. this import only brings in Google Keep and Blogger, never Google Photos. your journal checks it and removes the uploaded copy automatically once import finishes."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep y Blogger, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tout le fichier part vers ton journal pour le traitement d’importation, Google Photos compris. cette importation ne reprend que Google Keep et Blogger, jamais Google Photos. ton journal le vérifie et supprime automatiquement la copie envoyée une fois l’importation terminée."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पूरी फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, जिसमें Google Photos भी शामिल है। यह इंपोर्ट सिर्फ़ Google Keep और Blogger लेता है, Google Photos कभी नहीं। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Google Keep e Blogger, mai Google Photos. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione."
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Photos အပါအဝင် ဖိုင်တစ်ခုလုံးသည် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ ဤထည့်သွင်းမှုသည် Google Keep နှင့် Blogger တို့ကိုသာ ယူပြီး Google Photos ကို မည်သည့်အခါမျှ မယူပါ။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Photosతో సహా మొత్తం ఫైల్ ఇంపోర్ట్ ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు వెళ్తుంది. ఈ ఇంపోర్ట్ Google Keep మరియు Bloggerని మాత్రమే తీసుకువస్తుంది, Google Photosని ఎప్పుడూ తీసుకురాదు. మీ జర్నల్ ఆ ఫైల్‌ను సరిచూసి, ఇంపోర్ట్ పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "จะส่งทั้งไฟล์ (รวมถึง Google Photos) ไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า ครั้งนี้จะนำเข้าเฉพาะ Google Keep และ Blogger โดยไม่นำเข้า Google Photos เลย journal ของคุณจะตรวจสอบไฟล์ และเมื่อนำเข้าเสร็จจะนำสำเนาที่อัปโหลดออกโดยอัตโนมัติ"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Google Keep 和 Blogger，绝不导入 Google Photos。你的 journal 会检查它，并在导入完成后自动删除上传的副本。"
-          }
-        }
-      }
-    },
-    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d62746e73656e64656e74697265": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "gesamte Datei senden"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "send entire file"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "enviar archivo completo"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "envoyer tout le fichier"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पूरी फ़ाइल भेजें"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "invia intero file"
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ဖိုင်တစ်ခုလုံး ပို့"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "మొత్తం ఫైల్ పంపండి"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ส่งทั้งไฟล์"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "发送整个文件"
+            "value": "混合 ZIP · 选择此项会将整个文件传到你的 journal 进行导入处理；完成后你的 journal 会删除上传的副本。"
           }
         }
       }
@@ -43862,6 +43670,198 @@
           "stringUnit": {
             "state": "translated",
             "value": "ZIP 列表匹配 Google Keep 和 Blogger 以及其他文件。"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e70686f746f73626c6f67676572": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP-Liste passt zu Google Photos und Blogger."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP list matches Google Photos and Blogger."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la lista del ZIP coincide con Google Photos y Blogger."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la liste du ZIP correspond à Google Photos et Blogger."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP सूची Google Photos और Blogger से मेल खाती है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l'elenco ZIP corrisponde a Google Photos e Blogger."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP စာရင်းသည် Google Photos နှင့် Blogger တို့နှင့် ကိုက်ညီသည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP జాబితా Google Photos మరియు Bloggerతో సరిపోలుతోంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายชื่อใน ZIP ตรงกับ Google Photos และ Blogger"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP 列表匹配 Google Photos 和 Blogger。"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e70686f746f736b656570": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP-Liste passt zu Google Photos und Google Keep."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP list matches Google Photos and Google Keep."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la lista del ZIP coincide con Google Photos y Google Keep."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la liste du ZIP correspond à Google Photos et Google Keep."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP सूची Google Photos और Google Keep से मेल खाती है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l'elenco ZIP corrisponde a Google Photos e Google Keep."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP စာရင်းသည် Google Photos နှင့် Google Keep တို့နှင့် ကိုက်ညီသည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP జాబితా Google Photos మరియు Google Keepతో సరిపోలుతోంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายชื่อใน ZIP ตรงกับ Google Photos และ Google Keep"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP 列表匹配 Google Photos 和 Google Keep。"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e70686f746f736b656570626c6f67676572": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP-Liste passt zu Google Photos, Google Keep und Blogger."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP list matches Google Photos, Google Keep, and Blogger."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la lista del ZIP coincide con Google Photos, Google Keep y Blogger."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la liste du ZIP correspond à Google Photos, Google Keep et Blogger."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP सूची Google Photos, Google Keep और Blogger से मेल खाती है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l'elenco ZIP corrisponde a Google Photos, Google Keep e Blogger."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP စာရင်းသည် Google Photos၊ Google Keep နှင့် Blogger တို့နှင့် ကိုက်ညီသည်။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP జాబితా Google Photos, Google Keep మరియు Bloggerతో సరిపోలుతోంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายชื่อใน ZIP ตรงกับ Google Photos, Google Keep และ Blogger"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP 列表匹配 Google Photos、Google Keep 和 Blogger。"
           }
         }
       }
@@ -100314,70 +100314,6 @@
         }
       }
     },
-    "m6d61636f732e676c6f772e73657474696e67732e6d69632e6e6f6e65": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "no microphone found"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "no microphone found"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "no microphone found"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "no microphone found"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "no microphone found"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "no microphone found"
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "no microphone found"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "no microphone found"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "no microphone found"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "no microphone found"
-          }
-        }
-      }
-    },
     "m6d61636f732e676c6f772e73657474696e67732e6d69632e6c6973746661696c6564": {
       "localizations": {
         "de": {
@@ -100442,66 +100378,66 @@
         }
       }
     },
-    "m6d61636f732e676c6f772e73657474696e67732e736176656661696c6564": {
+    "m6d61636f732e676c6f772e73657474696e67732e6d69632e6e6f6e65": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your glow settings. try again in a moment."
+            "value": "no microphone found"
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your glow settings. try again in a moment."
+            "value": "no microphone found"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your glow settings. try again in a moment."
+            "value": "no microphone found"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your glow settings. try again in a moment."
+            "value": "no microphone found"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your glow settings. try again in a moment."
+            "value": "no microphone found"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your glow settings. try again in a moment."
+            "value": "no microphone found"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your glow settings. try again in a moment."
+            "value": "no microphone found"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your glow settings. try again in a moment."
+            "value": "no microphone found"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your glow settings. try again in a moment."
+            "value": "no microphone found"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't save your glow settings. try again in a moment."
+            "value": "no microphone found"
           }
         }
       }
@@ -100630,6 +100566,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "open settings"
+          }
+        }
+      }
+    },
+    "m6d61636f732e676c6f772e73657474696e67732e736176656661696c6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't save your glow settings. try again in a moment."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't save your glow settings. try again in a moment."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't save your glow settings. try again in a moment."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't save your glow settings. try again in a moment."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't save your glow settings. try again in a moment."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't save your glow settings. try again in a moment."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't save your glow settings. try again in a moment."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't save your glow settings. try again in a moment."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't save your glow settings. try again in a moment."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "couldn't save your glow settings. try again in a moment."
           }
         }
       }
@@ -114270,6 +114270,70 @@
         }
       }
     },
+    "m6d61636f732e73657474696e67732e64656c69766572656471756965746c79746f6e6f74696669636174696f6e63656e7465727475726e6f6e62616e6e657273616e64736f756e646966796f7577616e747468656d6f6e73637265656e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "delivered quietly to Notification Center. turn on banners and sound if you want them on screen."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "delivered quietly to Notification Center. turn on banners and sound if you want them on screen."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "delivered quietly to Notification Center. turn on banners and sound if you want them on screen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "delivered quietly to Notification Center. turn on banners and sound if you want them on screen."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "delivered quietly to Notification Center. turn on banners and sound if you want them on screen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "delivered quietly to Notification Center. turn on banners and sound if you want them on screen."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "delivered quietly to Notification Center. turn on banners and sound if you want them on screen."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "delivered quietly to Notification Center. turn on banners and sound if you want them on screen."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "delivered quietly to Notification Center. turn on banners and sound if you want them on screen."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "delivered quietly to Notification Center. turn on banners and sound if you want them on screen."
+          }
+        }
+      }
+    },
     "m6d61636f732e73657474696e67732e64657461696c73": {
       "localizations": {
         "de": {
@@ -114782,6 +114846,70 @@
         }
       }
     },
+    "m6d61636f732e73657474696e67732e6869646577696e646f777377686f73657469746c65636f6e7461696e7374686573656b6579776f726473": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fenster mit diesen Stichwörtern im Titel ausblenden."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hide windows whose title contains these keywords."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "oculta las ventanas cuyo título contiene estas palabras clave."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "masquer les fenêtres dont le titre contient ces mots-clés."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐसी विंडो छिपाएँ जिनके शीर्षक में ये कीवर्ड हों।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nascondi le finestre il cui titolo contiene queste parole chiave."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤစကားလုံးများ ပါသည့် ခေါင်းစဉ်ရှိ ဝင်းဒိုးများကို ဝှက်ထားပါ။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "టైటిల్‌లో ఈ కీవర్డ్‌లు ఉన్న విండోలను దాచండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ซ่อนหน้าต่างที่มีคำเหล่านี้ในชื่อ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏标题包含这些关键词的窗口。"
+          }
+        }
+      }
+    },
     "m6d61636f732e73657474696e67732e686973746f7279": {
       "localizations": {
         "de": {
@@ -114910,70 +115038,6 @@
         }
       }
     },
-    "m6d61636f732e73657474696e67732e6869646577696e646f777377686f73657469746c65636f6e7461696e7374686573656b6579776f726473": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fenster mit diesen Stichwörtern im Titel ausblenden."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "hide windows whose title contains these keywords."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "oculta las ventanas cuyo título contiene estas palabras clave."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "masquer les fenêtres dont le titre contient ces mots-clés."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ऐसी विंडो छिपाएँ जिनके शीर्षक में ये कीवर्ड हों।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "nascondi le finestre il cui titolo contiene queste parole chiave."
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ဤစကားလုံးများ ပါသည့် ခေါင်းစဉ်ရှိ ဝင်းဒိုးများကို ဝှက်ထားပါ။"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "టైటిల్‌లో ఈ కీవర్డ్‌లు ఉన్న విండోలను దాచండి."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ซ่อนหน้าต่างที่มีคำเหล่านี้ในชื่อ"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "隐藏标题包含这些关键词的窗口。"
-          }
-        }
-      }
-    },
     "m6d61636f732e73657474696e67732e68747470736c696e6b736f6c73746f6e65617070": {
       "localizations": {
         "de": {
@@ -115098,6 +115162,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "图标状态"
+          }
+        }
+      }
+    },
+    "m6d61636f732e73657474696e67732e69666970686f6e656d6972726f72696e6769736f6e6d61636f736d6179616c736f6d6972726f72616c6572747366726f6d796f75726970686f6e65": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "if iPhone Mirroring is on, macos may also mirror alerts from your iphone."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "if iPhone Mirroring is on, macos may also mirror alerts from your iphone."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "if iPhone Mirroring is on, macos may also mirror alerts from your iphone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "if iPhone Mirroring is on, macos may also mirror alerts from your iphone."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "if iPhone Mirroring is on, macos may also mirror alerts from your iphone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "if iPhone Mirroring is on, macos may also mirror alerts from your iphone."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "if iPhone Mirroring is on, macos may also mirror alerts from your iphone."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "if iPhone Mirroring is on, macos may also mirror alerts from your iphone."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "if iPhone Mirroring is on, macos may also mirror alerts from your iphone."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "if iPhone Mirroring is on, macos may also mirror alerts from your iphone."
           }
         }
       }
@@ -116702,6 +116830,134 @@
         }
       }
     },
+    "m6d61636f732e73657474696e67732e6e6f74696669636174696f6e686973746f7279": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notification history"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notification history"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notification history"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notification history"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notification history"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notification history"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notification history"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notification history"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notification history"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notification history"
+          }
+        }
+      }
+    },
+    "m6d61636f732e73657474696e67732e6e6f74696669636174696f6e686973746f727969736e747265616479696e796f75726a6f75726e616c796574757064617465796f75726a6f75726e616c746f6f70656e697468657265": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notification history isn't ready in your journal yet. update your journal to open it here."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notification history isn't ready in your journal yet. update your journal to open it here."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notification history isn't ready in your journal yet. update your journal to open it here."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notification history isn't ready in your journal yet. update your journal to open it here."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notification history isn't ready in your journal yet. update your journal to open it here."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notification history isn't ready in your journal yet. update your journal to open it here."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notification history isn't ready in your journal yet. update your journal to open it here."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notification history isn't ready in your journal yet. update your journal to open it here."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notification history isn't ready in your journal yet. update your journal to open it here."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notification history isn't ready in your journal yet. update your journal to open it here."
+          }
+        }
+      }
+    },
     "m6d61636f732e73657474696e67732e6e6f74696669636174696f6e73": {
       "localizations": {
         "de": {
@@ -116766,6 +117022,134 @@
         }
       }
     },
+    "m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172656f6666696e6d61636f7373797374656d73657474696e67736f70656e73797374656d73657474696e67736e6f74696669636174696f6e73736f6c73746f6e65746f616c6c6f777468656d": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications are off in macos system settings. open System Settings > Notifications > solstone to allow them."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications are off in macos system settings. open System Settings > Notifications > solstone to allow them."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications are off in macos system settings. open System Settings > Notifications > solstone to allow them."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications are off in macos system settings. open System Settings > Notifications > solstone to allow them."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications are off in macos system settings. open System Settings > Notifications > solstone to allow them."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications are off in macos system settings. open System Settings > Notifications > solstone to allow them."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications are off in macos system settings. open System Settings > Notifications > solstone to allow them."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications are off in macos system settings. open System Settings > Notifications > solstone to allow them."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications are off in macos system settings. open System Settings > Notifications > solstone to allow them."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications are off in macos system settings. open System Settings > Notifications > solstone to allow them."
+          }
+        }
+      }
+    },
+    "m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172656f6e666f72746869736d6163": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications are on for this mac."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications are on for this mac."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications are on for this mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications are on for this mac."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications are on for this mac."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications are on for this mac."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications are on for this mac."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications are on for this mac."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications are on for this mac."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications are on for this mac."
+          }
+        }
+      }
+    },
     "m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172657475726e65646f6666666f72736f6c73746f6e65": {
       "localizations": {
         "de": {
@@ -116826,6 +117210,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "solstone 的通知已关闭"
+          }
+        }
+      }
+    },
+    "m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736f6e746869736d6163": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications on this mac"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications on this mac"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications on this mac"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications on this mac"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications on this mac"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications on this mac"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications on this mac"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications on this mac"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications on this mac"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notifications on this mac"
           }
         }
       }
@@ -117022,6 +117470,134 @@
         }
       }
     },
+    "m6d61636f732e73657474696e67732e6f70656e6d61636f7373797374656d73657474696e6773": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open macos system settings"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open macos system settings"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open macos system settings"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open macos system settings"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open macos system settings"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open macos system settings"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open macos system settings"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open macos system settings"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open macos system settings"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open macos system settings"
+          }
+        }
+      }
+    },
+    "m6d61636f732e73657474696e67732e6f70656e6e6f74696669636174696f6e686973746f7279": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open notification history"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open notification history"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open notification history"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open notification history"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open notification history"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open notification history"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open notification history"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open notification history"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open notification history"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open notification history"
+          }
+        }
+      }
+    },
     "m6d61636f732e73657474696e67732e6f70656e6e6f74696669636174696f6e73657474696e6773": {
       "localizations": {
         "de": {
@@ -117146,6 +117722,134 @@
           "stringUnit": {
             "state": "translated",
             "value": "打开系统设置"
+          }
+        }
+      }
+    },
+    "m6d61636f732e73657474696e67732e6f70656e796f75726a6f75726e616c746f7265616470617374616e64756e726561646e6f74696669636174696f6e73": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open your journal to read past and unread notifications."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open your journal to read past and unread notifications."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open your journal to read past and unread notifications."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open your journal to read past and unread notifications."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open your journal to read past and unread notifications."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open your journal to read past and unread notifications."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open your journal to read past and unread notifications."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open your journal to read past and unread notifications."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open your journal to read past and unread notifications."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open your journal to read past and unread notifications."
+          }
+        }
+      }
+    },
+    "m6d61636f732e73657474696e67732e70616972616a6f75726e616c6669727374746f726561646e6f74696669636174696f6e686973746f7279": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pair a journal first to read notification history."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pair a journal first to read notification history."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pair a journal first to read notification history."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pair a journal first to read notification history."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pair a journal first to read notification history."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pair a journal first to read notification history."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pair a journal first to read notification history."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pair a journal first to read notification history."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pair a journal first to read notification history."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pair a journal first to read notification history."
           }
         }
       }
@@ -118302,6 +119006,70 @@
         }
       }
     },
+    "m6d61636f732e73657474696e67732e73656e64746573746e6f74696669636174696f6e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "send test notification"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "send test notification"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "send test notification"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "send test notification"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "send test notification"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "send test notification"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "send test notification"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "send test notification"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "send test notification"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "send test notification"
+          }
+        }
+      }
+    },
     "m6d61636f732e73657474696e67732e73657475706775696465736f6c73746f6e65617070696e7374616c6c": {
       "localizations": {
         "de": {
@@ -119198,6 +119966,70 @@
         }
       }
     },
+    "m6d61636f732e73657474696e67732e74657374726571756573746564666f72746869736d6163": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "test requested for this mac."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "test requested for this mac."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "test requested for this mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "test requested for this mac."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "test requested for this mac."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "test requested for this mac."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "test requested for this mac."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "test requested for this mac."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "test requested for this mac."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "test requested for this mac."
+          }
+        }
+      }
+    },
     "m6d61636f732e73657474696e67732e74686569727072697661746577696e646f77737265616368796f75726a6f75726e616c": {
       "localizations": {
         "de": {
@@ -119710,6 +120542,70 @@
         }
       }
     },
+    "m6d61636f732e73657474696e67732e7475726e6f6e62616e6e657273616e64736f756e64": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on banners and sound"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on banners and sound"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on banners and sound"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on banners and sound"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on banners and sound"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on banners and sound"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on banners and sound"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on banners and sound"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on banners and sound"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn on banners and sound"
+          }
+        }
+      }
+    },
     "m6d61636f732e73657474696e67732e756e6c6f636b746869736d6163746f6f70656e6974": {
       "localizations": {
         "de": {
@@ -119834,6 +120730,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "未同步的段从不被删除。"
+          }
+        }
+      }
+    },
+    "m6d61636f732e73657474696e67732e757064617465796f75726a6f75726e616c746f726561646e6f74696669636174696f6e686973746f7279": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "update your journal to read notification history."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "update your journal to read notification history."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "update your journal to read notification history."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "update your journal to read notification history."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "update your journal to read notification history."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "update your journal to read notification history."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "update your journal to read notification history."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "update your journal to read notification history."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "update your journal to read notification history."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "update your journal to read notification history."
           }
         }
       }
@@ -120602,6 +121562,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "你的 journal 正在获得自己的应用"
+          }
+        }
+      }
+    },
+    "m6d61636f732e73657474696e67732e796f75726a6f75726e616c69736e74726561636861626c6572696768746e6f77796f75726c6f63616c616c657274707265666572656e636562656c6f7769737374696c6c7361766564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't reachable right now. your local alert preference below is still saved."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't reachable right now. your local alert preference below is still saved."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't reachable right now. your local alert preference below is still saved."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't reachable right now. your local alert preference below is still saved."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't reachable right now. your local alert preference below is still saved."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't reachable right now. your local alert preference below is still saved."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't reachable right now. your local alert preference below is still saved."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't reachable right now. your local alert preference below is still saved."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't reachable right now. your local alert preference below is still saved."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal isn't reachable right now. your local alert preference below is still saved."
           }
         }
       }

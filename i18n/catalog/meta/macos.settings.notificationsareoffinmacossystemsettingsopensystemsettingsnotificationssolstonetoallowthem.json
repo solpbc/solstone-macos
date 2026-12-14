@@ -1,0 +1,16 @@
+{
+  "description": "notifications are off in macos system settings. open System Settings > Notifications > solstone to allow them.",
+  "context": "the solstone app on macOS, Settings, this mac, notifications. source: Sources/solstone/NoticeCopy.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 110,
+  "source_revision": "ca5af0282ae0a2dcc1791b4b4a90ad6f0835d0ff7340452033a44372f3e25000",
+  "risk": "routine",
+  "auto_merge": true
+}

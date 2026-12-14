@@ -1,0 +1,16 @@
+{
+  "description": "notifications are on for this mac.",
+  "context": "the solstone app on macOS, Settings, this mac, notifications. source: Sources/solstone/NoticeCopy.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 34,
+  "source_revision": "adabf1ebaa8f9699c596cf5c434895b2dc07bf5228c1b1e44cba578520b45d50",
+  "risk": "routine",
+  "auto_merge": true
+}

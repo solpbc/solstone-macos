@@ -86718,6 +86718,13 @@
       ]
     },
     {
+      "id": "macos.settings.deliveredquietlytonotificationcenterturnonbannersandsoundifyouwantthemonscreen",
+      "source": "7db27a5c322ea645f27fe5a5ed5861d8eb33d55e1d18785aaad976e3ca793655",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.settings.details",
       "source": "f8af685e4ac251a0ea489721de141cc7a58e3da955668f2b343bf45b0a2321f5",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -87412,6 +87419,13 @@
           "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
         }
       ]
+    },
+    {
+      "id": "macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone",
+      "source": "2c78a053484d03b6d36dd125c0ec9044ccd9aca201bc85ea6e01460911e76f8f",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
     },
     {
       "id": "macos.settings.ifitconnectsagainitcomesback",
@@ -88909,6 +88923,20 @@
       ]
     },
     {
+      "id": "macos.settings.notificationhistory",
+      "source": "38d34967e9fc1e05b888c9f5949f441032b71632e02f0e33ee35e25b40299a42",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.settings.notificationhistoryisntreadyinyourjournalyetupdateyourjournaltoopenithere",
+      "source": "4f0a8a894b4567a3f46eb38550d48927cbbba66f476392b86bb8af84890339b9",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.settings.notifications",
       "source": "1f494307abce4c1b5422e9d978b4479c368c55040275271a87fdca51f609fe4c",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -88971,6 +88999,20 @@
       ]
     },
     {
+      "id": "macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem",
+      "source": "ca5af0282ae0a2dcc1791b4b4a90ad6f0835d0ff7340452033a44372f3e25000",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.settings.notificationsareonforthismac",
+      "source": "adabf1ebaa8f9699c596cf5c434895b2dc07bf5228c1b1e44cba578520b45d50",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.settings.notificationsareturnedoffforsolstone",
       "source": "336d545030f1caa47fa4b77eca818153e0f3774836012a68426c7e8cb0303acc",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -89031,6 +89073,13 @@
           "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
         }
       ]
+    },
+    {
+      "id": "macos.settings.notificationsonthismac",
+      "source": "862e1c89fb1bf390d721ef94a34aee56b79cdcee286f25fd751868d069fb5e95",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
     },
     {
       "id": "macos.settings.nowebsitesleftout",
@@ -89219,6 +89268,20 @@
       ]
     },
     {
+      "id": "macos.settings.openmacossystemsettings",
+      "source": "fea99c73e7cfa50749ab46fa2d5c6458d189510b0042f71e13f365c176604f03",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.settings.opennotificationhistory",
+      "source": "c387a1efbc424346064c341e6721159c812a52b1b5b432519b404812c54f8209",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.settings.opennotificationsettings",
       "source": "06085b79a9e6bd0bf2f856e887c00c5c9ac9260b803bba388c85abb72a08fb03",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -89341,6 +89404,20 @@
           "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
         }
       ]
+    },
+    {
+      "id": "macos.settings.openyourjournaltoreadpastandunreadnotifications",
+      "source": "ebcd0e00c8c825ab56784fc6edcdd37657dbc4555c4294c245afa7d95b9a1b75",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.settings.pairajournalfirsttoreadnotificationhistory",
+      "source": "5e08b2b3149e0c5581fff9a45eae99987fa480e528e0718853791a76b059ba62",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
     },
     {
       "id": "macos.settings.paired",
@@ -90459,6 +90536,13 @@
       ]
     },
     {
+      "id": "macos.settings.sendtestnotification",
+      "source": "d2109f31026234884ee72fb60bf0b3cdb311798cbe6da22d91c16f947eafe0a2",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.settings.setupguidesolstoneappinstall",
       "source": "bfe7543e8dc2c2dc7dcb65bce3e96af361a2b556215dd4330c5bc36afd182f5c",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -91327,6 +91411,13 @@
       ]
     },
     {
+      "id": "macos.settings.testrequestedforthismac",
+      "source": "d6af2a312c768acbee8fd467b3a4ebc1f9046534d29d3835050e70a1a9a877a2",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.settings.theirprivatewindowsreachyourjournal",
       "source": "d90681643231bea27e75f24145fdf09485fe7030c684a7f6d86b93c1a644f8cc",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -91713,6 +91804,13 @@
       ]
     },
     {
+      "id": "macos.settings.turnonbannersandsound",
+      "source": "0a263c9ef74712e70d23af62e3700b943d736a4a7ba34db5cff64caad0382211",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.settings.unlockthismactoopenit",
       "source": "31337ae7a171ac144e4cbcdaf4c7a04ae323f0143f6734169b5d53ddbcac9b38",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -91780,6 +91878,13 @@
           "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
         }
       ]
+    },
+    {
+      "id": "macos.settings.updateyourjournaltoreadnotificationhistory",
+      "source": "ecbd6926a627c88c79c55c8a5bdd2c0f8aaec318fa9a899ee290f761d4ec01a8",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
     },
     {
       "id": "macos.settings.use1minutesegmentsinsteadof5",
@@ -92524,6 +92629,13 @@
           "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
         }
       ]
+    },
+    {
+      "id": "macos.settings.yourjournalisntreachablerightnowyourlocalalertpreferencebelowisstillsaved",
+      "source": "9b1c8b82bef0a759b3fff9f8e61b6ed73ef7299138fdb50f6bf3ba14c91eff22",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
     },
     {
       "id": "macos.settings.yourmemoriesaresentonlytoyour",

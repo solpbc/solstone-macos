@@ -1,0 +1,16 @@
+{
+  "description": "if iPhone Mirroring is on, macos may also mirror alerts from your iphone.",
+  "context": "the solstone app on macOS, Settings, this mac, notifications. source: Sources/solstone/NoticeCopy.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 73,
+  "source_revision": "2c78a053484d03b6d36dd125c0ec9044ccd9aca201bc85ea6e01460911e76f8f",
+  "risk": "routine",
+  "auto_merge": true
+}

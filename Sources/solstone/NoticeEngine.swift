@@ -124,21 +124,29 @@ struct NoticeDoor: Equatable {
     var history: [String]
     var connected: Bool
     var screenLocked: Bool
+    var covered: Bool = false
 
     var historyVisible: Bool { true }
     var showsBannerControl: Bool { authorization == .provisional }
+    var switchShown: Bool { connected && !screenLocked }
 
-    var status: String {
+    /// First match wins. Ready copy stays when alerts are off, denied, or the journal is covered.
+    var historyBody: String {
         if screenLocked { return NoticeCopy.unlock }
-        if !connected { return NoticeCopy.connect }
-        if authorization == .denied { return NoticeCopy.macosBlocking }
+        if !connected { return NoticeCopy.unpaired }
         switch support {
-        case .unsupported: return NoticeCopy.noHistory
-        case .apiOnly, .locked, .journalDenied: return NoticeCopy.notReady
         case .offline: return NoticeCopy.offline
-        case .unknown, .ready:
-            return preferenceOn ? "" : NoticeCopy.alertsOff
+        case .unsupported: return NoticeCopy.olderJournal
+        case .apiOnly: return NoticeCopy.apiOnly
+        case .locked: return ""
+        case .journalDenied: return NoticeCopy.notReady
+        case .unknown: return ""
+        case .ready: return NoticeCopy.readyBody
         }
+    }
+
+    var historyOpenEnabled: Bool {
+        connected && support == .ready && !screenLocked && !covered
     }
 
     var showsRetry: Bool {

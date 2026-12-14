@@ -1,0 +1,16 @@
+{
+  "description": "your journal isn't reachable right now. your local alert preference below is still saved.",
+  "context": "the solstone app on macOS, Settings, this mac, notifications. source: Sources/solstone/NoticeCopy.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 89,
+  "source_revision": "9b1c8b82bef0a759b3fff9f8e61b6ed73ef7299138fdb50f6bf3ba14c91eff22",
+  "risk": "routine",
+  "auto_merge": true
+}

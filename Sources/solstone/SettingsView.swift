@@ -1458,30 +1458,20 @@ struct SettingsView: View {
     var noticeHistorySection: some View {
         let door = appState.noticeDoor
         return VStack(alignment: .leading, spacing: 6) {
-            Button(NoticeCopy.history) {
-                appState.openNoticeHistory()
-            }
-            .font(.subheadline)
-            .fontWeight(.medium)
-            .buttonStyle(.link)
-            if !door.status.isEmpty {
-                Text(door.status)
+            Text(NoticeCopy.historyTitle)
+                .font(.subheadline)
+                .fontWeight(.medium)
+            if !door.historyBody.isEmpty {
+                Text(door.historyBody)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            if door.connected && !door.screenLocked {
-                Toggle(NoticeCopy.alertsForNewNotes, isOn: Binding(
-                    get: { appState.noticeAlertsOn },
-                    set: { appState.setNoticeAlerts($0) }
-                ))
+            Button(NoticeCopy.openHistory) {
+                appState.openNoticeHistory()
             }
-            ForEach(door.history, id: \.self) { id in
-                Button(appState.noticeTitle(id)) {
-                    appState.openNotice(id)
-                }
-                .font(.caption)
-                .buttonStyle(.link)
-            }
+            .font(.caption)
+            .buttonStyle(.link)
+            .disabled(!door.historyOpenEnabled)
             if door.showsRetry {
                 Button(NoticeCopy.tryAgain) {
                     appState.retryNotices()
@@ -1494,38 +1484,60 @@ struct SettingsView: View {
 
     @ViewBuilder
     var notificationAuthorizationDetails: some View {
-        if appState.notificationAuthorizationStatus == .provisional {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(MacStrings.macos_settings_wantsolstonesnotestoshowup())
+        let door = appState.noticeDoor
+        let status = appState.notificationAuthorizationStatus
+        VStack(alignment: .leading, spacing: 6) {
+            if door.switchShown {
+                Toggle(NoticeCopy.localToggle, isOn: Binding(
+                    get: { appState.noticeAlertsOn },
+                    set: { appState.setNoticeAlerts($0) }
+                ))
+            }
+            if status == .provisional {
+                Text(NoticeCopy.provisional)
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Button(MacStrings.macos_settings_turnonbanners()) {
+                Button(NoticeCopy.provisionalAction) {
                     appState.elevateNotifications()
                 }
                 .font(.caption)
                 .buttonStyle(.link)
-            }
-        } else if appState.notificationAuthorizationStatus == .denied {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(MacStrings.macos_settings_notificationsareturnedoffforsolstone())
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                Text(MacStrings.macos_settings_macosisblockingtheseyoucanturn())
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                Button(MacStrings.macos_settings_opennotificationsettings()) {
-                    if let url = URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension?id=app.solstone.observer") {
-                        NSWorkspace.shared.open(url)
+            } else if status == .denied {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(NoticeCopy.denied)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Button(NoticeCopy.deniedAction) {
+                        if let url = URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension?id=app.solstone.observer") {
+                            _ = openURL(url)
+                        }
                     }
+                    .font(.caption)
+                    .buttonStyle(.link)
+                }
+                .accessibilityIdentifier(AXID.Settings.Observer.notificationDeniedState)
+                .accessibilityValue(String(status == .denied))
+            } else if status == .authorized, door.preferenceOn {
+                Text(NoticeCopy.authorized)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            if door.connected, !door.screenLocked, door.support != .offline, door.preferenceOn,
+               status == .authorized || status == .provisional {
+                Button(NoticeCopy.testAction) {
+                    appState.sendNoticeTest()
                 }
                 .font(.caption)
                 .buttonStyle(.link)
-                Text(MacStrings.macos_settings_systemsettingsnotificationssolstone())
+            }
+            if appState.noticeTestRequested {
+                Text(NoticeCopy.testSent)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            .accessibilityIdentifier(AXID.Settings.Observer.notificationDeniedState)
-            .accessibilityValue(String(appState.notificationAuthorizationStatus == .denied))
+            Text(NoticeCopy.mirroring)
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
     }
 

@@ -393,7 +393,9 @@ struct NoticePresentationTests {
         let door = harness.loop.door(connected: true)
         #expect(door.historyVisible)
         #expect(door.history == [itemA, itemB])
-        #expect(door.status == NoticeCopy.alertsOff)
+        #expect(door.historyBody == NoticeCopy.readyBody)
+        #expect(door.historyOpenEnabled)
+        #expect(door.switchShown)
         harness.loop.openItem(itemA)
         #expect(harness.opened == ["/app/notifications/\(itemA)"])
         #expect(JournalWindowDestination(catalogHref: "/app/notifications/\(itemA)") == nil)
@@ -409,6 +411,8 @@ struct NoticePresentationTests {
                 )
                 #expect(door.historyVisible)
                 #expect(door.history == [itemA, itemB])
+                #expect(door.historyBody == NoticeCopy.readyBody)
+                #expect(door.historyOpenEnabled)
             }
         }
         #expect(NoticeDoor(
@@ -424,14 +428,86 @@ struct NoticePresentationTests {
             history: [itemA], connected: true, screenLocked: false
         )
         #expect(denied.historyVisible)
-        #expect(denied.status == NoticeCopy.macosBlocking)
+        #expect(denied.historyBody == NoticeCopy.readyBody)
+        #expect(denied.historyOpenEnabled)
         #expect(NoticeSettingsOrder.sections == ["history", "authorization"])
         let offline = NoticeDoor(
             authorization: .authorized, preferenceOn: false, support: .offline,
             history: [], connected: true, screenLocked: false
         )
-        #expect(offline.status == MacStrings.macos_app_cantreachyourjournalrightnow())
+        #expect(offline.historyBody == NoticeCopy.offline)
+        #expect(offline.historyBody != MacStrings.macos_app_cantreachyourjournalrightnow())
         #expect(offline.showsRetry)
+        #expect(offline.switchShown)
+        #expect(!offline.historyOpenEnabled)
+    }
+
+    @Test func historyCopyFollowsTheJournal() {
+        let readyOff = NoticeDoor(
+            authorization: .authorized, preferenceOn: false, support: .ready,
+            history: [itemA], connected: true, screenLocked: false
+        )
+        #expect(readyOff.historyBody == NoticeCopy.readyBody)
+        #expect(readyOff.historyOpenEnabled)
+        #expect(readyOff.switchShown)
+        let covered = NoticeDoor(
+            authorization: .authorized, preferenceOn: true, support: .ready,
+            history: [itemA], connected: true, screenLocked: false, covered: true
+        )
+        #expect(covered.historyBody == NoticeCopy.readyBody)
+        #expect(!covered.historyOpenEnabled)
+        #expect(covered.switchShown)
+        let screen = NoticeDoor(
+            authorization: .authorized, preferenceOn: true, support: .offline,
+            history: [], connected: true, screenLocked: true
+        )
+        #expect(screen.historyBody == NoticeCopy.unlock)
+        #expect(screen.historyBody != NoticeCopy.offline)
+        #expect(!screen.switchShown)
+        #expect(!screen.historyOpenEnabled)
+        let unpaired = NoticeDoor(
+            authorization: .authorized, preferenceOn: true, support: .ready,
+            history: [itemA], connected: false, screenLocked: false
+        )
+        #expect(unpaired.historyBody == NoticeCopy.unpaired)
+        #expect(!unpaired.switchShown)
+        #expect(!unpaired.historyOpenEnabled)
+        let unsupported = NoticeDoor(
+            authorization: .authorized, preferenceOn: true, support: .unsupported,
+            history: [], connected: true, screenLocked: false
+        )
+        #expect(unsupported.historyBody == NoticeCopy.olderJournal)
+        #expect(unsupported.historyBody != MacStrings.macos_settings_thisjournaldoesnthavehistoryyet())
+        #expect(unsupported.historyBody != NoticeCopy.notReady)
+        #expect(!unsupported.historyOpenEnabled)
+        let apiOnly = NoticeDoor(
+            authorization: .authorized, preferenceOn: true, support: .apiOnly,
+            history: [itemA], connected: true, screenLocked: false
+        )
+        let journalDenied = NoticeDoor(
+            authorization: .authorized, preferenceOn: true, support: .journalDenied,
+            history: [], connected: true, screenLocked: false
+        )
+        #expect(apiOnly.historyBody == NoticeCopy.apiOnly)
+        #expect(journalDenied.historyBody == NoticeCopy.notReady)
+        #expect(apiOnly.historyBody != journalDenied.historyBody)
+        #expect(!apiOnly.historyOpenEnabled)
+        #expect(!journalDenied.historyOpenEnabled)
+        let locked = NoticeDoor(
+            authorization: .authorized, preferenceOn: true, support: .locked,
+            history: [], connected: true, screenLocked: false
+        )
+        #expect(locked.historyBody == "")
+        #expect(locked.showsRetry)
+        #expect(locked.switchShown)
+        #expect(!locked.historyOpenEnabled)
+        let unknown = NoticeDoor(
+            authorization: .notDetermined, preferenceOn: false, support: .unknown,
+            history: [], connected: true, screenLocked: false
+        )
+        #expect(unknown.historyBody == "")
+        #expect(!unknown.historyOpenEnabled)
+        #expect(!unknown.showsRetry)
     }
 
     @Test func closedWindowPostsOneAlertAndForegroundDoesNot() async {
@@ -863,9 +939,11 @@ struct NoticePresentationTests {
         #expect(harness.loop.engine.titles[itemA] == "weekly")
         #expect(harness.loop.engine.generation == nil)
         let door = harness.loop.door(connected: true)
-        #expect(door.status == NoticeCopy.notReady)
+        #expect(door.historyBody == NoticeCopy.apiOnly)
+        #expect(door.historyBody != NoticeCopy.notReady)
         #expect(door.showsRetry)
         #expect(door.historyVisible)
+        #expect(!door.historyOpenEnabled)
         harness.loop.openItem(itemA)
         harness.loop.openList()
         #expect(harness.opened.isEmpty)
@@ -1143,10 +1221,20 @@ struct NoticePresentationTests {
         let delegate = UserNotificationCenterDelegate()
         let update = UpdateNotificationIdentifier.make(version: "1.3.9")
         let notice = noticeID(itemA)
+        let testID = NoticeTestIdentifier.value
         #expect(delegate.presentationOptions(for: update) == [.list])
         #expect(delegate.presentationOptions(for: notice) == [.banner, .list])
         #expect(delegate.presentationOptions(for: notice, authorization: .provisional) == [.list])
+        #expect(delegate.presentationOptions(for: testID, authorization: .authorized) == [.banner, .list])
+        #expect(delegate.presentationOptions(for: testID, authorization: .provisional) == [.list])
+        #expect(delegate.presentationOptions(for: testID, authorization: .denied) == [])
+        #expect(delegate.presentationOptions(for: testID, authorization: .notDetermined) == [])
+        #expect(delegate.presentationOptions(for: testID, authorization: .ephemeral) == [])
         #expect(delegate.presentationOptions(for: "req-1") == [])
+        #expect(delegate.presentationOptions(for: "req-1", authorization: .provisional) == [])
+        #expect(!NoticeIdentifier.isOwn(testID))
+        #expect(!NoticeIdentifier.isNotice(testID))
+        #expect(delegate.clickRoute(for: testID) == .ignored)
         #expect(delegate.clickRoute(for: update) == .updates)
         #expect(delegate.clickRoute(for: notice) == .notice(NoticeIdentifier.Click(
             scope: NoticeIdentifier.scope(for: pairingA), generation: "g1", id: itemA
@@ -1173,6 +1261,43 @@ struct NoticePresentationTests {
         let history = try #require(settings.range(of: "noticeHistorySection"))
         let authorization = try #require(settings.range(of: "notificationAuthorizationDetails"))
         #expect(history.lowerBound < authorization.lowerBound)
+        #expect(!settings.contains("ForEach(door.history)"))
+        #expect(!settings.contains("func noticeTitle"))
+        let observer = try #require(settings.range(of: "var observerTab"))
+        let service = try #require(settings.range(of: "// MARK: - Service Tab"))
+        let observerTab = settings[observer.lowerBound..<service.lowerBound]
+        let general = try #require(observerTab.range(of: "macos_settings_general()"))
+        let notifications = try #require(observerTab.range(of: "macos_settings_notifications()"))
+        #expect(general.lowerBound < notifications.lowerBound)
+        let retired = [
+            "macos_settings_alertsfornewnotes",
+            "macos_settings_alertsareoffhistorystayshere",
+            "macos_settings_macosisblockingalertshistorystayshere",
+            "macos_settings_wantsolstonesnotestoshowup",
+            "macos_settings_connectajournaltoopenhistory",
+            "macos_settings_thisjournaldoesnthavehistoryyet",
+        ]
+        for symbol in retired {
+            #expect(!observerTab.contains(symbol))
+        }
+        #expect(observerTab.contains("NoticeCopy.mirroring"))
+        #expect(observerTab.contains("openURL(url)"))
+        #expect(!state.contains("func noticeTitle"))
+        #expect(!state.contains("func openNotice(_ id:"))
+        #expect(state.contains("func openNotice(_ click:"))
+        #expect(state.contains("NoticeTestIdentifier.value"))
+        let presenter = try source("NoticePresenter.swift")
+        #expect(presenter.contains("title.isEmpty ? NoticeCopy.history : title"))
+    }
+
+    @Test func emptyBannerTitleUsesTheHistoryCatalogString() async {
+        let sink = NoticeSink()
+        let posted = await sink.presenter().post(pairing: pairingA, generation: "g1", id: itemA, title: "")
+        #expect(posted)
+        #expect(sink.attempts.first?.title == NoticeCopy.history)
+        #expect(NoticeCopy.history == MacStrings.macos_settings_history())
+        #expect(NoticeCopy.history != NoticeCopy.historyTitle)
+        #expect(NoticeCopy.history != NoticeCopy.openHistory)
     }
 
     @Test func presenterRemovesOnlyItsOwnIdentifier() {

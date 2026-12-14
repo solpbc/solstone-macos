@@ -1,0 +1,16 @@
+{
+  "description": "turn on banners and sound",
+  "context": "the solstone app on macOS, Settings, this mac, notifications. source: Sources/solstone/NoticeCopy.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 25,
+  "source_revision": "0a263c9ef74712e70d23af62e3700b943d736a4a7ba34db5cff64caad0382211",
+  "risk": "routine",
+  "auto_merge": true
+}

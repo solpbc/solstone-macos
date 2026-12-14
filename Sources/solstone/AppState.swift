@@ -3670,7 +3670,8 @@ public final class AppState {
             support: .unknown,
             history: [],
             connected: connected,
-            screenLocked: false
+            screenLocked: false,
+            covered: false
         )
     }
 
@@ -3682,18 +3683,29 @@ public final class AppState {
         return noticeLoop?.preferences.isOn(pairing: pairing) ?? false
     }
 
-    func noticeTitle(_ id: String) -> String {
-        let title = noticeLoop?.engine.titles[id] ?? ""
-        return title.isEmpty ? NoticeCopy.history : title
-    }
-
     func setNoticeAlerts(_ on: Bool) {
         guard let pairing = noticePairingKey() else { return }
         noticeLoop?.setPreference(on, pairing: pairing)
     }
 
-    func openNotice(_ id: String) {
-        noticeLoop?.openItem(id)
+    var noticeTestRequested = false
+
+    func sendNoticeTest() {
+        let door = noticeDoor
+        let status = notificationAuthorizationStatus
+        guard door.connected, !door.screenLocked, door.support != .offline, door.preferenceOn else { return }
+        guard status == .authorized || status == .provisional else { return }
+        noticeTestRequested = true
+        let sound = status == .authorized
+        let title = NoticeCopy.sectionTitle
+        Task { [weak self] in
+            await self?.notifier.post(
+                identifier: NoticeTestIdentifier.value,
+                title: title,
+                body: "",
+                sound: sound
+            )
+        }
     }
 
     func openNotice(_ click: NoticeIdentifier.Click) {

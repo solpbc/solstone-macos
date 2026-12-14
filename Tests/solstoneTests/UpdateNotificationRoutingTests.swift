@@ -15,12 +15,22 @@ struct UpdateNotificationRoutingTests {
     }
 
     @Test func willPresentOptionsRouteUpdateAndOtherIdentifiers() {
+        let notice = NoticeIdentifier.make(pairing: "pairing", generation: "g1", id: String(repeating: "a", count: 32))
+        let testID = NoticeTestIdentifier.value
         #expect(userNotificationPresentationOptions(
             for: UpdateNotificationIdentifier.make(version: "1.3.9")
         ) == [.list])
-        #expect(userNotificationPresentationOptions(
-            for: NoticeIdentifier.make(pairing: "pairing", generation: "g1", id: String(repeating: "a", count: 32))
-        ) == [.banner, .list])
+        #expect(userNotificationPresentationOptions(for: notice) == [.banner, .list])
+        #expect(userNotificationPresentationOptions(for: notice, authorization: .provisional) == [.list])
+        #expect(userNotificationPresentationOptions(for: testID, authorization: .authorized) == [.banner, .list])
+        #expect(userNotificationPresentationOptions(for: testID, authorization: .provisional) == [.list])
+        #expect(userNotificationPresentationOptions(for: testID, authorization: .denied) == [])
+        #expect(userNotificationPresentationOptions(for: testID, authorization: .notDetermined) == [])
+        #expect(userNotificationPresentationOptions(for: testID, authorization: .ephemeral) == [])
         #expect(userNotificationPresentationOptions(for: "req-1") == [])
+        #expect(userNotificationPresentationOptions(for: "req-1", authorization: .provisional) == [])
+        #expect(!NoticeIdentifier.isOwn(testID))
+        #expect(!NoticeIdentifier.isNotice(testID))
+        #expect(UserNotificationClick.route(testID) == .ignored)
     }
 }

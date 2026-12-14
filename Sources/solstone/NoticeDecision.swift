@@ -129,6 +129,10 @@ enum NoticeID {
     }
 }
 
+enum NoticeTestIdentifier {
+    static let value = "app.solstone.observer.settings-test"
+}
+
 enum NoticeIdentifier {
     static let prefix = "app.solstone.observer.notice."
 

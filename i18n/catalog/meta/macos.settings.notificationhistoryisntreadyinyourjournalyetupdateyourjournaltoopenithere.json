@@ -1,0 +1,16 @@
+{
+  "description": "notification history isn't ready in your journal yet. update your journal to open it here.",
+  "context": "the solstone app on macOS, Settings, this mac, notifications. source: Sources/solstone/NoticeCopy.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 90,
+  "source_revision": "4f0a8a894b4567a3f46eb38550d48927cbbba66f476392b86bb8af84890339b9",
+  "risk": "routine",
+  "auto_merge": true
+}
