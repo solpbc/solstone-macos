@@ -46,8 +46,14 @@ private struct NoticeFaceNode {
     var value: String
     var identifier: String
     var enabled: Bool?
+    var controlsSwitch: Bool = false
+    var frame: NSRect = .zero
+    var kind: String = ""
     var press: (() -> Void)?
 }
+
+@MainActor private var noticeFaceLastSample = ""
+@MainActor private var noticeFaceLastProbe = false
 
 private struct NoticeFaceSpec {
     var name: String
@@ -96,8 +102,8 @@ extension SettingsViewTests {
             defer { window.close() }
             let nodes = noticeFaceNodes(window, until: face.body.isEmpty ? NoticeCopy.historyTitle : face.body)
             let labels = noticeFaceTexts(nodes)
-            #expect(!labels.isEmpty, "\(face.name) accessibility tree")
-            #expect(labels.contains(NoticeCopy.historyTitle), "\(face.name)")
+            #expect(!labels.isEmpty, "\(face.name) \(noticeFaceLastSample)")
+            #expect(labels.contains(NoticeCopy.historyTitle), "\(face.name) \(noticeFaceLastSample)")
             #expect(labels.contains(NoticeCopy.sectionTitle), "\(face.name)")
             #expect(labels.contains(NoticeCopy.openHistory), "\(face.name)")
             #expect(labels.contains(NoticeCopy.mirroring), "\(face.name)")
@@ -118,11 +124,12 @@ extension SettingsViewTests {
             for text in retired + face.absent where !text.isEmpty && text != face.body {
                 #expect(!labels.contains(text), "\(face.name) unexpected hosted label")
             }
-            let toggles = nodes.filter { $0.label == NoticeCopy.localToggle || $0.title == NoticeCopy.localToggle }
+            let switchVisible = nodes.contains { $0.label == NoticeCopy.localToggle || $0.title == NoticeCopy.localToggle }
             if face.showsSwitch {
-                #expect(toggles.contains { $0.enabled == true }, "\(face.name) switch")
+                #expect(switchVisible, "\(face.name) switch")
+                #expect(noticeFaceSwitchEnabled(NoticeCopy.localToggle, nodes), "\(face.name) switch")
             } else {
-                #expect(toggles.isEmpty, "\(face.name) switch hidden")
+                #expect(!switchVisible, "\(face.name) switch hidden")
             }
             #expect(labels.contains(NoticeCopy.authorized) == face.showsAuthorized, "\(face.name)")
             #expect(labels.contains(NoticeCopy.testAction) == face.showsTest, "\(face.name)")
@@ -141,25 +148,25 @@ extension SettingsViewTests {
                     try data.write(to: folder.appendingPathComponent(face.name + ".png"))
                 }
             }
-            let opens = nodes.filter { $0.label == NoticeCopy.openHistory || $0.title == NoticeCopy.openHistory }
-            #expect(!opens.isEmpty, "\(face.name)")
+            let opens = noticeFaceControls(NoticeCopy.openHistory, nodes)
+            #expect(!opens.isEmpty, "\(face.name) \(noticeFaceLastSample)")
             if face.openEnabled {
                 #expect(opens.contains { $0.enabled == true }, "\(face.name)")
                 noticeFacePress(opens)
                 #expect(opened.paths == ["/app/notifications/"], "\(face.name)")
             } else {
-                #expect(opens.allSatisfy { $0.enabled != true }, "\(face.name)")
+                #expect(opens.allSatisfy { $0.enabled == false }, "\(face.name)")
                 noticeFacePress(opens)
                 #expect(opened.paths.isEmpty, "\(face.name)")
             }
             if face.denied {
                 let before = labels
-                noticeFacePress(nodes.filter { $0.label == NoticeCopy.deniedAction || $0.title == NoticeCopy.deniedAction })
+                noticeFacePress(noticeFaceControls(NoticeCopy.deniedAction, nodes))
                 #expect(opened.urls.map(\.absoluteString) == [noticeSettingsURL], "\(face.name)")
-                #expect(noticeFaceTexts(collectNoticeFaceNodes(window)) == before, "\(face.name)")
+                #expect(noticeFaceTexts(noticeFaceRead(window)) == before, "\(face.name)")
             }
             if face.name == "ready-on" {
-                noticeFacePress(nodes.filter { $0.label == NoticeCopy.testAction || $0.title == NoticeCopy.testAction })
+                noticeFacePress(noticeFaceControls(NoticeCopy.testAction, nodes))
                 let posts = await noticeFacePosts(notifier, count: 1)
                 #expect(app.noticeTestRequested)
                 #expect(posts.count == 1)
@@ -169,7 +176,7 @@ extension SettingsViewTests {
                 #expect(posts.first?.sound == true)
                 #expect(await notifier.requested.isEmpty)
                 let sent = noticeFaceNodes(window, until: NoticeCopy.testSent)
-                #expect(noticeFaceTexts(sent).contains(NoticeCopy.testSent))
+                #expect(noticeFaceTexts(sent).contains(NoticeCopy.testSent), "\(noticeFaceLastSample)")
             }
         }
     }
@@ -367,63 +374,220 @@ private func hostNoticeFace(_ app: AppState, opened: NoticeFaceOpened) -> NSWind
     )
     window.isReleasedWhenClosed = false
     window.contentView = hosting
+    window.makeKeyAndOrderFront(nil)
     window.orderFrontRegardless()
     hosting.layoutSubtreeIfNeeded()
     window.displayIfNeeded()
+    if let rep = hosting.bitmapImageRepForCachingDisplay(in: hosting.bounds) {
+        hosting.cacheDisplay(in: hosting.bounds, to: rep)
+    }
     RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05))
     return window
 }
 
 @MainActor
 private func noticeFaceNodes(_ window: NSWindow, until needle: String) -> [NoticeFaceNode] {
-    var nodes = collectNoticeFaceNodes(window)
-    for _ in 0..<20 where !noticeFaceTexts(nodes).contains(needle) {
+    var found = collectNoticeFaceTree(window, probe: false)
+    for _ in 0..<20 where !noticeFaceTexts(found.nodes).contains(needle) {
         RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05))
-        nodes = collectNoticeFaceNodes(window)
+        found = collectNoticeFaceTree(window, probe: false)
     }
-    return nodes
+    if !noticeFaceTexts(found.nodes).contains(needle) {
+        found = collectNoticeFaceTree(window, probe: true)
+    }
+    noticeFaceLastSample = found.sample
+    noticeFaceLastProbe = found.probed
+    return found.nodes
 }
 
 @MainActor
-private func collectNoticeFaceNodes(_ window: NSWindow) -> [NoticeFaceNode] {
+private func noticeFaceRead(_ window: NSWindow) -> [NoticeFaceNode] {
+    collectNoticeFaceTree(window, probe: noticeFaceLastProbe).nodes
+}
+
+private struct NoticeFaceCollection {
+    var nodes: [NoticeFaceNode]
+    var sample: String
+    var probed: Bool
+}
+
+@MainActor
+private func collectNoticeFaceTree(_ window: NSWindow, probe: Bool) -> NoticeFaceCollection {
     var nodes: [NoticeFaceNode] = []
+    var kinds: [String] = []
     var visited = Set<ObjectIdentifier>()
+
+    func children(of object: AnyObject) -> [Any] {
+        var kids: [Any] = []
+        if let view = object as? NSView {
+            kids.append(contentsOf: view.subviews)
+            if let more = view.accessibilityChildren() { kids.append(contentsOf: more) }
+            if let more = view.accessibilityChildrenInNavigationOrder() { kids.append(contentsOf: more.map { $0 as Any }) }
+        } else if let element = object as? NSAccessibilityElement {
+            if let more = element.accessibilityChildren() { kids.append(contentsOf: more) }
+            if let more = element.accessibilityChildrenInNavigationOrder() { kids.append(contentsOf: more.map { $0 as Any }) }
+        } else if let ax = object as? (any NSAccessibilityElementProtocol) {
+            if let more = ax.accessibilityChildren?() { kids.append(contentsOf: more) }
+            if let more = ax.accessibilityChildrenInNavigationOrder?() { kids.append(contentsOf: more.map { $0 as Any }) }
+        }
+        return kids
+    }
+
     func visit(_ object: AnyObject) {
         let identity = ObjectIdentifier(object)
         if visited.contains(identity) { return }
         visited.insert(identity)
-        let button = object as? NSButton
-        let control = object as? NSControl
-        let view = object as? NSView
-        let element = object as? NSAccessibilityElement
-        let label = view?.accessibilityLabel() ?? element?.accessibilityLabel() ?? ""
-        let title = button?.title ?? view?.accessibilityTitle() ?? element?.accessibilityTitle() ?? ""
-        let value = (view?.accessibilityValue() as? String) ?? (element?.accessibilityValue() as? String) ?? ""
-        let identifier = view?.accessibilityIdentifier() ?? element?.accessibilityIdentifier() ?? ""
-        let enabled = control?.isEnabled
-        let press: (() -> Void)? = button.map { item in { item.performClick(nil) } }
-            ?? element.map { item in { _ = item.accessibilityPerformPress() } }
-        if !label.isEmpty || !title.isEmpty || !value.isEmpty || !identifier.isEmpty || press != nil {
+        if kinds.count < 24 {
+            let name = String(describing: type(of: object))
+            if !kinds.contains(name) { kinds.append(name) }
+        }
+
+        var label = ""
+        var title = ""
+        var value = ""
+        var identifier = ""
+        var enabled: Bool?
+        var controlsSwitch = false
+        var press: (() -> Void)?
+
+        if let field = object as? NSTextField {
+            title = field.stringValue
+        }
+        if let box = object as? NSBox, title.isEmpty {
+            title = box.title
+        }
+        if title.isEmpty, let text = (object as? NSControl)?.stringValue, !text.isEmpty {
+            title = text
+        }
+        if let toggle = object as? NSSwitch {
+            controlsSwitch = true
+            enabled = toggle.isEnabled
+            press = { toggle.performClick(nil) }
+        } else if let button = object as? NSButton {
+            if !button.title.isEmpty {
+                title = button.title
+            } else if button.attributedTitle.length > 0 {
+                title = button.attributedTitle.string
+            }
+            if button.buttonType == .switch || button.buttonType == .onOff {
+                controlsSwitch = true
+            }
+            enabled = button.isEnabled
+            press = { button.performClick(nil) }
+        }
+        if let element = object as? NSAccessibilityElement {
+            if label.isEmpty { label = element.accessibilityLabel() ?? "" }
+            if title.isEmpty { title = element.accessibilityTitle() ?? "" }
+            if value.isEmpty { value = noticeFaceString(element.accessibilityValue()) }
+            if identifier.isEmpty { identifier = element.accessibilityIdentifier() ?? "" }
+            if label.isEmpty { label = element.accessibilityAttributedString(for: .label)?.string ?? "" }
+        } else if let view = object as? NSView {
+            if label.isEmpty { label = view.accessibilityLabel() ?? "" }
+            if title.isEmpty { title = view.accessibilityTitle() ?? "" }
+            if value.isEmpty { value = noticeFaceString(view.accessibilityValue()) }
+            if identifier.isEmpty { identifier = view.accessibilityIdentifier() }
+            if label.isEmpty { label = view.accessibilityAttributedString(for: .label)?.string ?? "" }
+        }
+        if let ax = object as? (any NSAccessibilityElementProtocol) {
+            let role = ax.accessibilityRole?()?.rawValue ?? ""
+            if label.isEmpty { label = ax.accessibilityLabel?() ?? "" }
+            if title.isEmpty { title = ax.accessibilityTitle?() ?? "" }
+            if value.isEmpty { value = noticeFaceString(ax.accessibilityValue?()) }
+            if identifier.isEmpty { identifier = ax.accessibilityIdentifier?() ?? "" }
+            if value.isEmpty, role == "AXStaticText" || role == "AXTextArea" {
+                value = ax.accessibilityValueDescription?() ?? ""
+            }
+            if role == "AXCheckBox" || role == "AXSwitch" || role == "AXToggle" {
+                controlsSwitch = true
+            }
+            let actionable = role == "AXButton" || role == "AXLink" || controlsSwitch
+            if press == nil, actionable {
+                let target = ax
+                press = { _ = target.accessibilityPerformPress?() }
+            }
+            if enabled == nil, (press != nil || controlsSwitch) {
+                enabled = ax.isAccessibilityEnabled?()
+            }
+        }
+
+        let frame = noticeFaceFrame(object)
+        if !label.isEmpty || !title.isEmpty || !value.isEmpty || !identifier.isEmpty || press != nil || controlsSwitch {
             nodes.append(NoticeFaceNode(
-                label: label, title: title, value: value, identifier: identifier, enabled: enabled, press: press
+                label: label,
+                title: title,
+                value: value,
+                identifier: identifier,
+                enabled: enabled,
+                controlsSwitch: controlsSwitch,
+                frame: frame,
+                kind: String(describing: type(of: object)),
+                press: press
             ))
         }
-        if let view {
-            for subview in view.subviews { visit(subview) }
+        for child in children(of: object) {
+            visit(child as AnyObject)
         }
-        let children = view?.accessibilityChildren() ?? element?.accessibilityChildren() ?? []
+    }
+
+    if let content = window.contentView { visit(content) }
+    if let children = window.accessibilityChildren() {
         for child in children { visit(child as AnyObject) }
     }
-    if let content = window.contentView { visit(content) }
-    return nodes
+    visit(window)
+    if probe, let view = window.contentView {
+        let bounds = view.bounds
+        let stepX = max(bounds.width / 16, 20)
+        let stepY = max(bounds.height / 20, 20)
+        if stepX > 0, stepY > 0 {
+            for y in stride(from: bounds.minY + 4, to: bounds.maxY, by: stepY) {
+                for x in stride(from: bounds.minX + 4, to: bounds.maxX, by: stepX) {
+                    let point = NSPoint(x: x, y: y)
+                    if let hit = view.accessibilityHitTest(point) { visit(hit as AnyObject) }
+                    if let hit = view.hitTest(point) { visit(hit) }
+                }
+            }
+        }
+    }
+
+    func clip(_ text: String) -> String {
+        let flat = text.replacingOccurrences(of: "\n", with: " ")
+        if flat.count <= 60 { return flat }
+        return String(flat.prefix(60))
+    }
+    let preview = nodes.prefix(8).map { node in
+        "\(node.kind)[\(clip(node.label))|\(clip(node.title))|\(clip(node.identifier))]"
+    }.joined(separator: " · ")
+    let sample = "n=\(nodes.count) \(preview) kinds=\(kinds.prefix(12).joined(separator: ","))"
+    return NoticeFaceCollection(nodes: nodes, sample: sample, probed: probe)
+}
+
+private func noticeFaceString(_ value: Any?) -> String {
+    switch value {
+    case let text as String:
+        return text
+    case let text as NSAttributedString:
+        return text.string
+    default:
+        return ""
+    }
 }
 
 private func noticeFaceTexts(_ nodes: [NoticeFaceNode]) -> Set<String> {
     var texts: Set<String> = []
+    func add(_ raw: String) {
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.isEmpty { return }
+        texts.insert(trimmed)
+        guard trimmed.contains(where: \.isNewline) else { return }
+        for line in trimmed.split(whereSeparator: \.isNewline) {
+            let piece = line.trimmingCharacters(in: .whitespaces)
+            if !piece.isEmpty && piece != trimmed { texts.insert(piece) }
+        }
+    }
     for node in nodes {
-        if !node.label.isEmpty { texts.insert(node.label) }
-        if !node.title.isEmpty { texts.insert(node.title) }
-        if !node.value.isEmpty { texts.insert(node.value) }
+        add(node.label)
+        add(node.title)
+        add(node.value)
     }
     return texts
 }
@@ -434,6 +598,61 @@ private func noticeFacePress(_ nodes: [NoticeFaceNode]) {
     let chosen = candidates.first { $0.enabled == true } ?? candidates.first
     chosen?.press?()
     RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05))
+}
+
+private func noticeFaceControls(_ label: String, _ nodes: [NoticeFaceNode]) -> [NoticeFaceNode] {
+    let direct = nodes.filter { ($0.label == label || $0.title == label) && $0.press != nil }
+    if !direct.isEmpty { return direct }
+    let texts = nodes.filter { ($0.label == label || $0.title == label) && noticeFaceControlFrame($0.frame) }
+    let pressable = nodes.filter { $0.press != nil && noticeFaceControlFrame($0.frame) }
+    var found: [NoticeFaceNode] = []
+    for text in texts {
+        guard let match = pressable.min(by: { noticeFaceDistance($0.frame, text.frame) < noticeFaceDistance($1.frame, text.frame) }) else {
+            continue
+        }
+        if noticeFaceNear(text.frame, match.frame) { found.append(match) }
+    }
+    return found
+}
+
+private func noticeFaceSwitchEnabled(_ label: String, _ nodes: [NoticeFaceNode]) -> Bool {
+    let labeled = nodes.filter { $0.label == label || $0.title == label }
+    if labeled.contains(where: { $0.controlsSwitch && $0.enabled == true }) { return true }
+    let controls = nodes.filter { $0.controlsSwitch && noticeFaceControlFrame($0.frame) }
+    for text in labeled where noticeFaceControlFrame(text.frame) {
+        if controls.contains(where: { $0.enabled == true && noticeFaceNear(text.frame, $0.frame) }) { return true }
+    }
+    return false
+}
+
+private func noticeFaceControlFrame(_ frame: NSRect) -> Bool {
+    frame.width > 1 && frame.height > 1 && frame.width < 760 && frame.height < 120
+}
+
+private func noticeFaceDistance(_ a: NSRect, _ b: NSRect) -> CGFloat {
+    let dx = a.midX - b.midX
+    let dy = a.midY - b.midY
+    return (dx * dx + dy * dy).squareRoot()
+}
+
+private func noticeFaceNear(_ a: NSRect, _ b: NSRect) -> Bool {
+    abs(a.midY - b.midY) < 28 && abs(a.midX - b.midX) < 420
+}
+
+private func noticeFaceFrame(_ object: AnyObject) -> NSRect {
+    if let element = object as? NSAccessibilityElement {
+        let frame = element.accessibilityFrame()
+        if frame.width > 1 || frame.height > 1 { return frame }
+    }
+    if let view = object as? NSView {
+        let frame = view.accessibilityFrame()
+        if frame.width > 1 || frame.height > 1 { return frame }
+    }
+    if let ax = object as? (any NSAccessibilityElementProtocol) {
+        let frame = ax.accessibilityFrame?() ?? .zero
+        if frame.width > 1 || frame.height > 1 { return frame }
+    }
+    return .zero
 }
 
 private struct NoticeFaceBitmap {
