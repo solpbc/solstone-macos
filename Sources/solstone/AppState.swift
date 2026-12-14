@@ -3699,7 +3699,7 @@ public final class AppState {
         if let noticeLoop {
             _ = noticeLoop.preferenceRevision
             if let currentPairing, noticeLoop.engine.pairing == currentPairing {
-                return noticeLoop.door(connected: true)
+                return noticeLoop.door(connected: true, covered: covered)
             }
             let pref = currentPairing.map { noticeLoop.preferences.isOn(pairing: $0) } ?? false
             return NoticeDoor(
@@ -3831,7 +3831,9 @@ public final class AppState {
 
     func detachNoticeWebView(_ webView: WKWebView) {
         clearNoticeUserScript(on: webView)
-        if noticeWebView === webView { noticeWebView = nil }
+        guard noticeWebView === webView else { return }
+        noticeWebView = nil
+        noteNoticeWindowClosed()
     }
 
     /// Replaces only the notice host document-start user script, preserving all
@@ -3882,8 +3884,9 @@ public final class AppState {
         return published
     }
 
-    func refreshNoticeWindowVisibility() {
-        guard let webView = noticeWebView else { return }
+    @discardableResult
+    func refreshNoticeWindowVisibility() -> Bool {
+        guard let webView = noticeWebView else { return false }
         let covered = webView.isHidden || dashboardLock.covered
         let visible = JournalWebView.isWindowForeground(
             window: webView.window,
@@ -3891,7 +3894,7 @@ public final class AppState {
             appHidden: NSApp?.isHidden ?? false,
             covered: covered
         )
-        noteNoticeView(open: true, visible: visible, covered: covered)
+        return noteNoticeView(open: true, visible: visible, covered: covered)
     }
 
     func noteNoticeWindowClosed() {
@@ -3901,10 +3904,6 @@ public final class AppState {
 
     func noteNoticeNavigationAway() {
         cancelNoticeSelectionReadback()
-        noticeView.visible = false
-        noticeLoop?.engine.windowVisible = false
-        noticeLoop?.engine.syncVisibility()
-        publishNoticeHost()
     }
 
     func noteNoticeNavigationFailed() {
@@ -4010,6 +4009,8 @@ public final class AppState {
             guard let self else { return NoticeViewState() }
             if self.noticeWebView != nil {
                 var state = self.noticeView
+                state.covered = state.covered || self.dashboardLock.covered
+                if state.covered { state.visible = false }
                 state.path = self.noticeWebView?.url?.path
                 return state
             }

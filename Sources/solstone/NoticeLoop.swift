@@ -65,7 +65,8 @@ enum NoticeJSON {
         guard let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return nil }
         var document = NoticeDocument()
         document.version = int(object["protocol_version"])
-        document.generation = object["generation"] as? String
+        let rawGeneration = object["generation"] as? String
+        document.generation = (rawGeneration?.isEmpty == false) ? rawGeneration : nil
         document.revision = uint(object["revision"])
         document.reset = bool(object["reset"]) ?? false
         if let item = object["item"] as? [String: Any], let row = row(item) {
@@ -178,7 +179,9 @@ final class NoticeLoop {
     }
 
     private var running = false
+    private var loopGeneration: UInt64 = 0
     private var task: Task<Void, Never>?
+    private var wakeContinuation: CheckedContinuation<Void, Never>?
     private var observers: [NSObjectProtocol] = []
 
     init(
@@ -200,6 +203,8 @@ final class NoticeLoop {
 
     func stop() {
         running = false
+        loopGeneration &+= 1
+        resumeWake()
         task?.cancel()
         task = nil
         for observer in observers {
@@ -217,13 +222,68 @@ final class NoticeLoop {
         }
     }
 
+    private func resumeWake() {
+        let pending = wakeContinuation
+        wakeContinuation = nil
+        pending?.resume()
+    }
+
+    private var shouldParkIdle: Bool {
+        if engine.backoff { return false }
+        if engine.pairing.isEmpty { return true }
+        if tunnelIdentityBase(localPort: port()) == nil { return true }
+        switch engine.support {
+        case .apiOnly, .unsupported, .locked, .journalDenied:
+            return true
+        case .unknown, .offline, .ready:
+            return false
+        }
+    }
+
+    private func loopStillActive(_ generation: UInt64?) -> Bool {
+        guard !Task.isCancelled else { return false }
+        guard let generation else { return true }
+        return running && loopGeneration == generation
+    }
+
+    private func parkUntilWoken(generation: UInt64) async {
+        guard loopStillActive(generation) else { return }
+        await withTaskCancellationHandler {
+            await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+                guard self.loopStillActive(generation) else {
+                    continuation.resume()
+                    return
+                }
+                self.resumeWake()
+                self.wakeContinuation = continuation
+            }
+        } onCancel: {
+            Task { @MainActor [weak self] in
+                self?.resumeWake()
+            }
+        }
+    }
+
     private func spawnLoop() {
+        loopGeneration &+= 1
+        let generation = loopGeneration
+        resumeWake()
         task?.cancel()
         task = Task { @MainActor [weak self] in
-            while let self, !Task.isCancelled, self.running {
-                let waited = await self.step(sleep: true)
-                if !waited && !Task.isCancelled && self.running {
-                    await self.wait(.seconds(1))
+            while let self, self.loopStillActive(generation) {
+                let waited = await self.step(sleep: true, loopGeneration: generation)
+                guard self.loopStillActive(generation) else { break }
+                if !waited {
+                    if self.shouldParkIdle {
+                        await self.parkUntilWoken(generation: generation)
+                    } else if self.engine.wantsChanges || self.engine.wantsProbe || self.engine.backoff {
+                        await Task.yield()
+                        continue
+                    } else {
+                        await self.wait(.seconds(1))
+                    }
+                } else {
+                    await Task.yield()
                 }
             }
         }
@@ -265,13 +325,16 @@ final class NoticeLoop {
     }
 
     func openList() {
-        guard providerMatches(engine.pairing) else { return }
+        guard providerMatches(engine.pairing), !(engine.covered || view().covered) else { return }
         guard let destination = engine.listDestination() else { return }
         open(destination)
     }
 
     func retry() {
         engine.retry()
+        if running {
+            spawnLoop()
+        }
     }
 
     func postLocalTest(pairing: String, generation: String, id: String, title: String, sound: Bool) async -> Bool {
@@ -294,7 +357,7 @@ final class NoticeLoop {
 
     @discardableResult
     func deliverPending() -> Bool {
-        guard providerMatches(engine.pairing) else { return false }
+        guard providerMatches(engine.pairing), !(engine.covered || view().covered) else { return false }
         guard let destination = engine.takePendingDestination() else { return false }
         hostPublisher?()
         open(destination)
@@ -312,7 +375,7 @@ final class NoticeLoop {
         return true
     }
 
-    func door(connected: Bool) -> NoticeDoor {
+    func door(connected: Bool, covered: Bool = false) -> NoticeDoor {
         NoticeDoor(
             authorization: engine.permission,
             preferenceOn: engine.preference,
@@ -320,13 +383,18 @@ final class NoticeLoop {
             history: engine.history,
             connected: connected,
             screenLocked: engine.screenLocked,
-            covered: engine.covered
+            covered: engine.covered || covered
         )
     }
 
     /// One pass. `sleep` waits out backoff before releasing it. Tests pass false.
     @discardableResult
     func step(sleep: Bool) async -> Bool {
+        await step(sleep: sleep, loopGeneration: nil)
+    }
+
+    private func step(sleep: Bool, loopGeneration: UInt64?) async -> Bool {
+        guard loopStillActive(loopGeneration) else { return false }
         let view = view()
         engine.windowOpen = view.open
         engine.windowVisible = view.visible
@@ -334,13 +402,16 @@ final class NoticeLoop {
         engine.presentedID = nil
         publishVisibility()
         engine.carrier = carrier()
-        engine.permission = await authorization()
+        let permission = await authorization()
+        guard loopStillActive(loopGeneration) else { return false }
+        engine.permission = permission
         guard let provided = pairing(), !provided.isEmpty else {
             if !engine.pairing.isEmpty {
                 let previous = engine.replacePairing("")
                 if !previous.old.isEmpty {
                     withdraw(previous.ids, generation: previous.generation, pairing: previous.old)
                     let own = await presenter.ownIdentifiers()
+                    guard loopStillActive(loopGeneration) else { return false }
                     if engine.pairing.isEmpty {
                         presenter.removeRaw(own)
                     }
@@ -357,8 +428,11 @@ final class NoticeLoop {
             if !previous.old.isEmpty {
                 withdraw(previous.ids, generation: previous.generation, pairing: previous.old)
                 let own = await presenter.ownIdentifiers()
+                guard loopStillActive(loopGeneration) else { return false }
+                let nextScope = NoticeIdentifier.scope(for: provided)
+                let staleOwn = own.filter { NoticeIdentifier.parse($0)?.scope != nextScope }
                 if engine.pairing == provided {
-                    presenter.removeRaw(own)
+                    presenter.removeRaw(staleOwn)
                 }
             }
             engine.syncVisibility()
@@ -371,6 +445,7 @@ final class NoticeLoop {
         if engine.backoff {
             guard sleep else { return false }
             await wait(.seconds(5))
+            guard loopStillActive(loopGeneration) else { return false }
             engine.releaseBackoff()
             return true
         }
@@ -385,12 +460,19 @@ final class NoticeLoop {
             return false
         }
         if engine.wantsChanges, let generation = engine.generation, let cursor = engine.cursor {
-            let held = await changes(base: base, generation: generation, since: cursor, ticket: stamp.ticket, epoch: stamp.epoch)
+            let pacing = await changes(base: base, generation: generation, since: cursor, ticket: stamp.ticket, epoch: stamp.epoch)
             // The changes call itself is the pause when the journal holds the wait.
-            // A body that comes back at once, with a post or detail still outstanding,
-            // must not be asked again in a tight loop.
-            if held && sleep && providerMatches(engine.pairing) {
-                await wait(.seconds(5))
+            // A body that comes back at once, with a post or detail still outstanding
+            // or with an empty response instead of holding the poll, must not spin.
+            if sleep && loopStillActive(loopGeneration) && providerMatches(engine.pairing) {
+                switch pacing {
+                case .held:
+                    await wait(.seconds(5))
+                case .fastEmpty:
+                    await wait(.seconds(1))
+                case .none:
+                    break
+                }
             }
             return true
         }
@@ -454,10 +536,20 @@ final class NoticeLoop {
         _ = deliverPending()
     }
 
-    private func changes(base: String?, generation: String, since: UInt64, ticket: UInt64, epoch: UInt64) async -> Bool {
+    private enum ChangesPacing {
+        case none
+        case fastEmpty
+        case held
+    }
+
+    private func changes(base: String?, generation: String, since: UInt64, ticket: UInt64, epoch: UInt64) async -> ChangesPacing {
+        let started = ContinuousClock.now
         let path = NoticeRequestBuilder.changesPath(generation: generation, since: since)
-        guard let result = await fetch(base: base, path: path, ticket: ticket, epoch: epoch) else { return false }
-        return await applyChanges(result, ticket: ticket, epoch: epoch)
+        guard let result = await fetch(base: base, path: path, ticket: ticket, epoch: epoch) else { return .none }
+        let outcome = await applyChanges(result, ticket: ticket, epoch: epoch)
+        if outcome.held { return .held }
+        if outcome.empty && ContinuousClock.now - started < .milliseconds(250) { return .fastEmpty }
+        return .none
     }
 
     private func applyList(_ result: NoticeHTTPResult, ticket: UInt64, epoch: UInt64) async {
@@ -480,15 +572,15 @@ final class NoticeLoop {
     }
 
     @discardableResult
-    private func applyChanges(_ result: NoticeHTTPResult, ticket: UInt64, epoch: UInt64) async -> Bool {
-        guard engine.accepts(ticket: ticket, epoch: epoch), providerMatches(engine.pairing) else { return false }
+    private func applyChanges(_ result: NoticeHTTPResult, ticket: UInt64, epoch: UInt64) async -> (held: Bool, empty: Bool) {
+        guard engine.accepts(ticket: ticket, epoch: epoch), providerMatches(engine.pairing) else { return (false, false) }
         if result.failed || NoticeJSON.support(for: result) == .offline {
             engine.noteTransportFailure()
-            return false
+            return (false, false)
         }
         guard NoticeJSON.support(for: result) == .ready, let document = NoticeJSON.document(result.body) else {
             engine.noteSnapshotFailure(NoticeJSON.support(for: result))
-            return false
+            return (false, false)
         }
         if mismatchedGeneration(document) {
             let generation = engine.generation
@@ -496,13 +588,13 @@ final class NoticeLoop {
             withdraw(commit.remove, generation: generation)
             engine.syncVisibility()
             hostPublisher?()
-            return false
+            return (false, false)
         }
         if document.reset {
             engine.noteSameGenerationGap(ticket: ticket, epoch: epoch)
             engine.syncVisibility()
             hostPublisher?()
-            return false
+            return (false, false)
         }
         var holdCursor = false
         for change in document.changes {
@@ -520,10 +612,18 @@ final class NoticeLoop {
                 continue
             case .row(let detail, _):
                 guard detail.id == change.id else { continue }
-                guard engine.accepts(ticket: ticket, epoch: epoch) else { return holdCursor }
+                guard engine.accepts(ticket: ticket, epoch: epoch) else { return (holdCursor, false) }
                 let pairing = engine.pairing
                 let generation = engine.generation
-                guard providerMatches(pairing) else { return holdCursor }
+                guard providerMatches(pairing) else { return (holdCursor, false) }
+                // Refresh live authorization after the long-poll and detail fetch so
+                // permission revoked mid-wait stops posting.
+                let livePermission = await authorization()
+                guard engine.accepts(ticket: ticket, epoch: epoch),
+                      providerMatches(pairing),
+                      engine.pairing == pairing,
+                      engine.generation == generation else { return (holdCursor, false) }
+                engine.permission = livePermission
                 engine.presentedID = nil
                 var intent = engine.planLive(id: change.id, revision: change.revision, alert: change.alert, detail: detail)
                 if intent.effect == .local || intent.effect == .sealed, engine.foreground {
@@ -531,7 +631,7 @@ final class NoticeLoop {
                     guard engine.accepts(ticket: ticket, epoch: epoch),
                           providerMatches(pairing),
                           engine.pairing == pairing,
-                          engine.generation == generation else { return holdCursor }
+                          engine.generation == generation else { return (holdCursor, false) }
                     engine.presentedID = visible == change.id ? visible : nil
                     intent = engine.planLive(id: change.id, revision: change.revision, alert: change.alert, detail: detail)
                     engine.presentedID = nil
@@ -539,10 +639,16 @@ final class NoticeLoop {
                 let armed = (intent.effect == .local || intent.effect == .sealed)
                     && engine.preference
                     && engine.permission.allowsPost
-                let posted = armed ? await presenter.post(pairing: pairing, generation: generation ?? "", id: change.id, title: detail.title) : false
+                let posted = armed ? await presenter.post(
+                    pairing: pairing,
+                    generation: generation ?? "",
+                    id: change.id,
+                    title: detail.title,
+                    sound: engine.permission == .authorized
+                ) : false
                 guard engine.accepts(ticket: ticket, epoch: epoch), providerMatches(pairing), engine.pairing == pairing, engine.generation == generation else {
                     if posted { withdraw([change.id], generation: generation, pairing: pairing) }
-                    return holdCursor
+                    return (holdCursor, false)
                 }
                 if posted && (!engine.preference || !engine.permission.allowsPost) {
                     withdraw([change.id], generation: generation, pairing: pairing)
@@ -560,7 +666,7 @@ final class NoticeLoop {
         if !holdCursor, let revision = document.revision {
             engine.noteChangesRevision(revision, ticket: ticket, epoch: epoch)
         }
-        return holdCursor
+        return (holdCursor, document.changes.isEmpty)
     }
 
     /// Ask detail for delivered ids the first page did not include. A confirmed

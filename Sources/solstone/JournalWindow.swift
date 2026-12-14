@@ -828,7 +828,6 @@ struct JournalWebView: NSViewRepresentable {
 
     static func dismantleNSView(_ webView: WKWebView, coordinator: Coordinator) {
         AppState.shared?.detachNoticeWebView(webView)
-        AppState.shared?.noteNoticeWindowClosed()
         webView.stopLoading()
         webView.navigationDelegate = nil
         webView.uiDelegate = nil
@@ -1042,7 +1041,10 @@ struct JournalWebView: NSViewRepresentable {
             }
             importHost?.mainFrameCommitted()
             seam.didCommit(navigation: navigation, committedDocumentURL: webView.url)
-            AppState.shared?.publishNoticeHost()
+            let published = AppState.shared?.refreshNoticeWindowVisibility() ?? false
+            if !published {
+                AppState.shared?.publishNoticeHost()
+            }
         }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
@@ -1066,12 +1068,18 @@ struct JournalWebView: NSViewRepresentable {
             withError error: Error
         ) {
             seam.didFail(navigation: navigation, error: error)
-            AppState.shared?.noteNoticeNavigationFailed()
+            if !JournalWindowPolicy.isSelfInflictedCancellation(error) {
+                AppState.shared?.noteNoticeNavigationFailed()
+            }
+            AppState.shared?.refreshNoticeWindowVisibility()
         }
 
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
             seam.didFail(navigation: navigation, error: error)
-            AppState.shared?.noteNoticeNavigationFailed()
+            if !JournalWindowPolicy.isSelfInflictedCancellation(error) {
+                AppState.shared?.noteNoticeNavigationFailed()
+            }
+            AppState.shared?.refreshNoticeWindowVisibility()
         }
 
         func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {

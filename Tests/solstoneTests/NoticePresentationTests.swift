@@ -2445,6 +2445,210 @@ struct NoticePresentationTests {
         #expect(app.noticeDoor.preferenceOn)
         #expect(app.noticeDoor.support == .unknown)
     }
+
+    @Test func liveDashboardLockCoverBlocksDoorOpenAndTestEvenWhenEngineCoverStale() throws {
+        let lock = DashboardDeviceLock(
+            enabled: true,
+            save: { _ in },
+            capability: { (true, false) },
+            verify: { _, _ in false }
+        )
+        #expect(lock.covered)
+        let app = AppState.forSnapshot(
+            notificationStatus: .authorized,
+            initialTunnelPairing: pairing(),
+            dashboardLock: lock
+        )
+        let currentKey = try #require(app.noticePairingKey())
+        let store = InMemoryNoticePreferenceStore()
+        store.set(true, pairing: currentKey)
+        let sink = NoticeSink()
+        let loop = NoticeLoop(preferences: store, presenter: sink.presenter(), transport: ScriptedNoticeTransport())
+        app.noticeLoop = loop
+        app.wireNoticeLoop(loop)
+        loop.engine.pairing = currentKey
+        loop.engine.generation = "g1"
+        loop.engine.support = .ready
+        loop.engine.preference = true
+        loop.engine.covered = false
+        app.noticeTestControlEnabled = true
+        var opened: [String] = []
+        loop.open = { opened.append($0.path) }
+
+        // Live dashboardLock.covered blocks door, openList, deliverPending, and test control
+        // even while engine.covered is still false from an earlier pass.
+        #expect(app.noticeDoor.covered)
+        #expect(!app.noticeDoor.historyOpenEnabled)
+        #expect(!app.noticeTestControlVisible)
+        loop.openList()
+        #expect(opened.isEmpty)
+        loop.openItem(itemA)
+        #expect(opened.isEmpty)
+        #expect(loop.engine.pendingOpen?.id == itemA)
+    }
+
+    @Test func routeOrPairingChangedCancelsSuspendedStepAndIdleLoopParks() async throws {
+        // 1. A cancelled task resuming from authorization() does not bump ticket or clobber a newer task,
+        //    and a cancelled task resuming from backoff wait does not release the newer task's backoff.
+        let harness = NoticeHarness()
+        harness.pairing = pairingA
+        harness.serveList([noticeRow(itemA, revision: 1)], revision: 1)
+
+        var authGates: [CheckedContinuation<NoticePermission, Never>] = []
+        var waitGates: [CheckedContinuation<Void, Never>] = []
+        var authCalls = 0
+        harness.loop.authorization = {
+            authCalls += 1
+            if authCalls == 1 {
+                return await withCheckedContinuation { continuation in
+                    authGates.append(continuation)
+                }
+            }
+            return .authorized
+        }
+
+        harness.loop.start()
+        defer {
+            for gate in authGates { gate.resume(returning: .authorized) }
+            authGates.removeAll()
+            for gate in waitGates { gate.resume() }
+            waitGates.removeAll()
+            harness.loop.stop()
+        }
+        for _ in 0..<40 where authGates.isEmpty {
+            try? await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(authGates.count == 1)
+
+        // Fire routeOrPairingChanged() while Task 1 is parked inside authorization().
+        // Task 2 runs immediately and reaches .ready with apiOnly -> parks idle.
+        harness.transport.routes["/app/notifications/ready.json"] = NoticeHTTPResult(status: 404, body: Data(), failed: false)
+        harness.loop.routeOrPairingChanged()
+        for _ in 0..<40 where harness.loop.engine.support != .apiOnly {
+            try? await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(harness.loop.engine.support == .apiOnly)
+        let ticketAfterTask2 = harness.loop.engine.ticket
+
+        // Now release cancelled Task 1 from authorization() and confirm it exits without bumping ticket.
+        authGates.removeFirst().resume(returning: .authorized)
+        try? await Task.sleep(for: .milliseconds(40))
+        #expect(harness.loop.engine.ticket == ticketAfterTask2)
+        #expect(harness.loop.engine.support == .apiOnly)
+
+        // Idle loop stays parked on .apiOnly with zero 1 Hz polling until retry() wakes it.
+        let callsWhileParked = authCalls
+        try? await Task.sleep(for: .milliseconds(150))
+        #expect(authCalls == callsWhileParked)
+
+        // retry() wakes the parked loop immediately and reaches .ready once ready.json is 200.
+        harness.transport.routes["/app/notifications/ready.json"] = jsonResult(["protocol_version": 1])
+        harness.loop.engine.backoff = true
+        harness.loop.wait = { _ in
+            await withCheckedContinuation { continuation in
+                waitGates.append(continuation)
+            }
+        }
+        // Respawn into backoff wait, then wake via routeOrPairingChanged() and release cancelled backoff wait.
+        harness.loop.routeOrPairingChanged()
+        for _ in 0..<40 where waitGates.isEmpty {
+            try? await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(waitGates.count == 1)
+        harness.loop.engine.backoff = true
+        harness.loop.routeOrPairingChanged()
+        for _ in 0..<40 where waitGates.count < 2 {
+            try? await Task.sleep(for: .milliseconds(10))
+        }
+        // Releasing cancelled Task 1's backoff wait must NOT clear engine.backoff!
+        waitGates.removeFirst().resume()
+        try? await Task.sleep(for: .milliseconds(30))
+        #expect(harness.loop.engine.backoff)
+
+        // retry() clears backoff, wakes cleanly, and a fast-empty /changes response paces at 1s rather than spinning.
+        var paced: [Duration] = []
+        harness.loop.wait = { duration in
+            paced.append(duration)
+            try? await Task.sleep(for: .milliseconds(10))
+        }
+        harness.serveChanges([], revision: 1)
+        harness.loop.retry()
+        for gate in waitGates { gate.resume() }
+        waitGates.removeAll()
+        for _ in 0..<40 where paced.isEmpty {
+            try? await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(harness.loop.engine.support == .ready)
+        #expect(paced.first == .seconds(1))
+        harness.loop.stop()
+
+        // 2. A -> B pairing switch filters out B's scope from ownIdentifiers removal.
+        let switchHarness = NoticeHarness()
+        switchHarness.store.set(true, pairing: pairingA)
+        switchHarness.store.set(true, pairing: pairingB)
+        switchHarness.serveList([noticeRow(itemA, revision: 1, alert: true)], revision: 1)
+        await switchHarness.loop.step(sleep: false)
+        let oldAlert = noticeID(itemA, pairing: pairingA)
+        let newAlert = noticeID(itemB, pairing: pairingB)
+        switchHarness.sink.pending = [oldAlert, newAlert]
+        switchHarness.sink.delivered = [oldAlert, newAlert]
+        switchHarness.pairing = pairingB
+        switchHarness.serveList([noticeRow(itemB, revision: 1, alert: true)], revision: 1)
+        await switchHarness.loop.step(sleep: false)
+        #expect(!switchHarness.sink.delivered.contains(oldAlert))
+        #expect(switchHarness.sink.delivered.contains(newAlert))
+    }
+
+    @Test func selfInflictedCancellationAndStaleWebViewTeardownPreserveLiveState() throws {
+        // Self-inflicted cancellation is distinguished from genuine navigation failure.
+        let cancelled = NSError(domain: NSURLErrorDomain, code: NSURLErrorCancelled)
+        let timedOut = NSError(domain: NSURLErrorDomain, code: NSURLErrorTimedOut)
+        #expect(JournalWindowPolicy.isSelfInflictedCancellation(cancelled))
+        #expect(!JournalWindowPolicy.isSelfInflictedCancellation(timedOut))
+        let windowSource = try source("JournalWindow.swift")
+        #expect(windowSource.contains("if !JournalWindowPolicy.isSelfInflictedCancellation(error)"))
+
+        // Detaching a superseded WKWebView after a replacement mounted leaves the replacement open.
+        let app = AppState.forSnapshot()
+        let sink = NoticeSink()
+        let loop = NoticeLoop(preferences: InMemoryNoticePreferenceStore(), presenter: sink.presenter(), transport: ScriptedNoticeTransport())
+        app.noticeLoop = loop
+        let first = WKWebView(frame: .zero, configuration: JournalWebView.makeConfiguration(dataStore: .nonPersistent()))
+        let second = WKWebView(frame: .zero, configuration: JournalWebView.makeConfiguration(dataStore: .nonPersistent()))
+        app.attachNoticeWebView(first)
+        app.noteNoticeView(open: true, visible: true, covered: false)
+        app.attachNoticeWebView(second)
+        app.detachNoticeWebView(first)
+        #expect(app.noticeLoop?.engine.windowOpen == true)
+        #expect(app.noticeLoop?.engine.windowVisible == true)
+        app.detachNoticeWebView(second)
+        #expect(app.noticeLoop?.engine.windowOpen == false)
+    }
+
+    @Test func livePermissionRevocationDuringChangesStopsPostAndEmptyGenerationRejected() async {
+        // 1. Permission revoked to .denied during /changes stops posting even if authorized at step entry.
+        let harness = NoticeHarness()
+        harness.store.set(true, pairing: pairingA)
+        harness.serveList([noticeRow(itemA, revision: 1)], revision: 1)
+        await harness.loop.step(sleep: false)
+        harness.serveChanges([["id": itemB, "revision": 2, "op": "upsert", "alert": true]], revision: 2)
+        harness.serveDetail(itemB, revision: 2, title: "revoked mid wait")
+        harness.transport.onRequest = { path in
+            if path == "/api/notifications/changes" {
+                harness.loop.authorization = { .denied }
+            }
+        }
+        await harness.loop.step(sleep: false)
+        #expect(harness.sink.attempts.isEmpty)
+        #expect(harness.loop.engine.permission == .denied)
+
+        // 2. Empty generation string is rejected as .unsupported (never .ready).
+        let emptyGen = NoticeHarness()
+        emptyGen.serveList([noticeRow(itemA, revision: 1)], revision: 1, generation: "")
+        await emptyGen.loop.step(sleep: false)
+        #expect(emptyGen.loop.engine.support == .unsupported)
+        #expect(emptyGen.loop.engine.generation == nil)
+    }
 }
 
 @MainActor
