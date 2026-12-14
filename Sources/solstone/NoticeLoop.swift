@@ -158,6 +158,7 @@ enum NoticeJSON {
 @Observable
 final class NoticeLoop {
     var engine = NoticeEngine()
+    private(set) var preferenceRevision: UInt64 = 0
     let preferences: any NoticePreferenceStoring
     var presenter: NoticePresenter
     var transport: any NoticeTransport
@@ -176,6 +177,7 @@ final class NoticeLoop {
         try? await Task.sleep(for: duration)
     }
 
+    private var running = false
     private var task: Task<Void, Never>?
     private var observers: [NSObjectProtocol] = []
 
@@ -190,19 +192,14 @@ final class NoticeLoop {
     }
 
     func start() {
-        guard task == nil else { return }
+        guard !running else { return }
+        running = true
         installObservers()
-        task = Task { @MainActor [weak self] in
-            while let self, !Task.isCancelled {
-                let waited = await self.step(sleep: true)
-                if !waited {
-                    try? await Task.sleep(for: .seconds(1))
-                }
-            }
-        }
+        spawnLoop()
     }
 
     func stop() {
+        running = false
         task?.cancel()
         task = nil
         for observer in observers {
@@ -210,6 +207,26 @@ final class NoticeLoop {
             NotificationCenter.default.removeObserver(observer)
         }
         observers = []
+    }
+
+    /// Cancels any parked changes wait when the tunnel drops, reconnects, or switches pairing.
+    func routeOrPairingChanged() {
+        _ = engine.beginRequest()
+        if running {
+            spawnLoop()
+        }
+    }
+
+    private func spawnLoop() {
+        task?.cancel()
+        task = Task { @MainActor [weak self] in
+            while let self, !Task.isCancelled, self.running {
+                let waited = await self.step(sleep: true)
+                if !waited && !Task.isCancelled && self.running {
+                    await self.wait(.seconds(1))
+                }
+            }
+        }
     }
 
     func setScreenLocked(_ locked: Bool) {
@@ -222,6 +239,7 @@ final class NoticeLoop {
     func setPreference(_ on: Bool, pairing: String) {
         guard !pairing.isEmpty else { return }
         preferences.set(on, pairing: pairing)
+        preferenceRevision &+= 1
         guard pairing == engine.pairing else { return }
         engine.preference = on
         let intents = engine.setPreference(on)
@@ -247,6 +265,7 @@ final class NoticeLoop {
     }
 
     func openList() {
+        guard providerMatches(engine.pairing) else { return }
         guard let destination = engine.listDestination() else { return }
         open(destination)
     }
@@ -256,7 +275,7 @@ final class NoticeLoop {
     }
 
     func postLocalTest(pairing: String, generation: String, id: String, title: String, sound: Bool) async -> Bool {
-        guard engine.pairing == pairing, engine.generation == generation else { return false }
+        guard providerMatches(pairing), engine.pairing == pairing, engine.generation == generation, engine.preference else { return false }
         let posted = await presenter.post(
             pairing: pairing,
             generation: generation,
@@ -265,7 +284,7 @@ final class NoticeLoop {
             sound: sound
         )
         guard posted else { return false }
-        guard engine.pairing == pairing, engine.generation == generation else {
+        guard providerMatches(pairing), engine.pairing == pairing, engine.generation == generation, engine.preference else {
             withdraw([id], generation: generation, pairing: pairing)
             return false
         }
@@ -370,7 +389,7 @@ final class NoticeLoop {
             // The changes call itself is the pause when the journal holds the wait.
             // A body that comes back at once, with a post or detail still outstanding,
             // must not be asked again in a tight loop.
-            if held && sleep {
+            if held && sleep && providerMatches(engine.pairing) {
                 await wait(.seconds(5))
             }
             return true
@@ -462,7 +481,7 @@ final class NoticeLoop {
 
     @discardableResult
     private func applyChanges(_ result: NoticeHTTPResult, ticket: UInt64, epoch: UInt64) async -> Bool {
-        guard engine.accepts(ticket: ticket, epoch: epoch) else { return false }
+        guard engine.accepts(ticket: ticket, epoch: epoch), providerMatches(engine.pairing) else { return false }
         if result.failed || NoticeJSON.support(for: result) == .offline {
             engine.noteTransportFailure()
             return false

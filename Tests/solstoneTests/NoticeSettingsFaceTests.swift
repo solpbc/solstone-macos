@@ -447,6 +447,14 @@ extension SettingsViewTests {
         #expect(await doubleNotifier.posts.count == 1)
         #expect(doubleApp.noticeTestRequested)
         #expect(doubleApp.noticeLoop?.engine.memory[noticeTestID]?.outstanding == true)
+        // A second attempt that fails clears noticeTestRequested rather than showing stale confirmation.
+        doubleTransport.result = NoticeHTTPResult(status: 500, body: Data(), failed: false)
+        doubleApp.sendNoticeTest()
+        for _ in 0..<20 where doubleTransport.sent.count < 2 {
+            try? await Task.sleep(for: .milliseconds(10))
+        }
+        try? await Task.sleep(for: .milliseconds(30))
+        #expect(!doubleApp.noticeTestRequested)
         let doubleKey = try #require(doubleApp.noticePairingKey())
         let doubleID = NoticeIdentifier.make(pairing: doubleKey, generation: "g1", id: noticeTestID)
         doubleApp.setNoticeAlerts(false)
@@ -735,13 +743,10 @@ private func noticeFaceCollect(_ window: NSWindow) -> [NoticeFaceNode] {
             press: { target.performClick(nil) }
         ))
     }
-    let identifiers = noticeFaceIdentifiers(window)
-    nodes.append(contentsOf: identifiers)
     let preview = recognized.lines.prefix(8).map { noticeFaceClip($0.text) }.joined(separator: " | ")
     let buttonPreview = buttons.prefix(8).map { noticeFaceRect($0.frame) }.joined(separator: ";")
-    let idPreview = identifiers.prefix(8).map(\.identifier).joined(separator: ",")
     let toggleHit = noticeFaceToggleHit(view, recognized.lines)
-    noticeFaceLastSample = "ocr=\(recognized.lines.count) buttons=\(buttons.count) [\(buttonPreview)] ids=\(idPreview) hit=\(toggleHit) flipped=\(view.isFlipped) \(recognized.note) \(preview)"
+    noticeFaceLastSample = "ocr=\(recognized.lines.count) buttons=\(buttons.count) [\(buttonPreview)] hit=\(toggleHit) flipped=\(view.isFlipped) \(recognized.note) \(preview)"
     return nodes
 }
 
@@ -819,52 +824,6 @@ private func noticeFaceButtons(in root: NSView) -> [NoticeFaceControl] {
     }
     walk(root)
     return found
-}
-
-@MainActor
-private func noticeFaceIdentifiers(_ window: NSWindow) -> [NoticeFaceNode] {
-    var nodes: [NoticeFaceNode] = []
-    var seen = Set<String>()
-    var visited = Set<ObjectIdentifier>()
-    func add(_ identifier: String?) {
-        guard let identifier, !identifier.isEmpty, seen.insert(identifier).inserted else { return }
-        nodes.append(NoticeFaceNode(
-            label: "",
-            title: "",
-            value: "",
-            identifier: identifier,
-            enabled: nil,
-            frame: .zero,
-            kind: "id",
-            press: nil
-        ))
-    }
-    func walk(_ object: AnyObject) {
-        if visited.count >= 2000 { return }
-        let identity = ObjectIdentifier(object)
-        if visited.contains(identity) { return }
-        visited.insert(identity)
-        if let view = object as? NSView {
-            add(view.accessibilityIdentifier())
-            if let children = view.accessibilityChildren() {
-                for child in children { walk(child as AnyObject) }
-            }
-            for subview in view.subviews { walk(subview) }
-        } else if let element = object as? NSAccessibilityElement {
-            add(element.accessibilityIdentifier())
-            if let children = element.accessibilityChildren() {
-                for child in children { walk(child as AnyObject) }
-            }
-        } else if let ax = object as? (any NSAccessibilityElementProtocol) {
-            add(ax.accessibilityIdentifier?())
-        }
-    }
-    if let content = window.contentView { walk(content) }
-    if let children = window.accessibilityChildren() {
-        for child in children { walk(child as AnyObject) }
-    }
-    walk(window)
-    return nodes
 }
 
 @MainActor

@@ -1732,8 +1732,15 @@ struct NoticePresentationTests {
         }
         #expect(observerTab.contains("NoticeCopy.mirroring"))
         #expect(observerTab.contains("openURL(url)"))
-        #expect(observerTab.contains("AXID.Settings.Observer.notificationDeniedState"))
         #expect(observerTab.contains("door.connected, door.preferenceOn"))
+        let deniedBranch = try #require(observerTab.range(of: "else if status == .denied"))
+        let authorizedBranch = try #require(observerTab[deniedBranch.upperBound...].range(of: "else if status == .authorized"))
+        let deniedSection = observerTab[deniedBranch.lowerBound..<authorizedBranch.lowerBound]
+        #expect(deniedSection.contains("NoticeCopy.denied"))
+        #expect(deniedSection.contains("NoticeCopy.deniedAction"))
+        #expect(deniedSection.contains(".accessibilityIdentifier(AXID.Settings.Observer.notificationDeniedState)"))
+        #expect(deniedSection.contains(".accessibilityValue(String(status == .denied))"))
+        #expect(settings.components(separatedBy: "AXID.Settings.Observer.notificationDeniedState").count - 1 == 1)
         #expect(!state.contains("func noticeTitle"))
         #expect(!state.contains("func openNotice(_ id:"))
         #expect(state.contains("func openNotice(_ click:"))
@@ -2205,6 +2212,41 @@ struct NoticePresentationTests {
     }
 
     @Test func journalWindowForegroundChecksMiniaturizeHideActiveAndCover() {
+        // Positive case: visible, not miniaturized, key/sheet parent, app active, not hidden, not covered.
+        #expect(JournalWebView.isWindowForegroundState(
+            hasWindow: true, windowVisible: true, miniaturized: false,
+            isKeyOrSheetParent: true, appActive: true, appHidden: false, covered: false
+        ))
+        // Every single negative condition independently returns false.
+        #expect(!JournalWebView.isWindowForegroundState(
+            hasWindow: false, windowVisible: true, miniaturized: false,
+            isKeyOrSheetParent: true, appActive: true, appHidden: false, covered: false
+        ))
+        #expect(!JournalWebView.isWindowForegroundState(
+            hasWindow: true, windowVisible: false, miniaturized: false,
+            isKeyOrSheetParent: true, appActive: true, appHidden: false, covered: false
+        ))
+        #expect(!JournalWebView.isWindowForegroundState(
+            hasWindow: true, windowVisible: true, miniaturized: true,
+            isKeyOrSheetParent: true, appActive: true, appHidden: false, covered: false
+        ))
+        #expect(!JournalWebView.isWindowForegroundState(
+            hasWindow: true, windowVisible: true, miniaturized: false,
+            isKeyOrSheetParent: false, appActive: true, appHidden: false, covered: false
+        ))
+        #expect(!JournalWebView.isWindowForegroundState(
+            hasWindow: true, windowVisible: true, miniaturized: false,
+            isKeyOrSheetParent: true, appActive: false, appHidden: false, covered: false
+        ))
+        #expect(!JournalWebView.isWindowForegroundState(
+            hasWindow: true, windowVisible: true, miniaturized: false,
+            isKeyOrSheetParent: true, appActive: true, appHidden: true, covered: false
+        ))
+        #expect(!JournalWebView.isWindowForegroundState(
+            hasWindow: true, windowVisible: true, miniaturized: false,
+            isKeyOrSheetParent: true, appActive: true, appHidden: false, covered: true
+        ))
+
         let window = NSWindow(
             contentRect: NSRect(x: 0, y: 0, width: 400, height: 300),
             styleMask: [.titled, .miniaturizable],
@@ -2220,8 +2262,188 @@ struct NoticePresentationTests {
         #expect(!JournalWebView.isWindowForeground(window: window, appActive: true, appHidden: false, covered: true))
         #expect(!JournalWebView.isWindowForeground(window: window, appActive: false, appHidden: false, covered: false))
         #expect(!JournalWebView.isWindowForeground(window: window, appActive: true, appHidden: true, covered: false))
-        // Unordered window is not visible / not key.
         #expect(!JournalWebView.isWindowForeground(window: window, appActive: true, appHidden: false, covered: false))
+    }
+
+    @Test func userScriptUpdatesOnConsumeAndNeverReplaysOnSameOriginReload() async throws {
+        let store = InMemoryNoticePreferenceStore()
+        let sink = NoticeSink()
+        let transport = ScriptedNoticeTransport()
+        let app = AppState.forSnapshot()
+        let loop = NoticeLoop(preferences: store, presenter: sink.presenter(), transport: transport)
+        app.noticeLoop = loop
+        app.wireNoticeLoop(loop)
+        loop.pairing = { pairingA }
+        loop.port = { 9 }
+        loop.authorization = { .authorized }
+        loop.open = { _ in }
+        transport.routes["/api/notifications"] = jsonResult([
+            "protocol_version": 1, "generation": "g1", "revision": 2,
+            "items": [noticeRow(itemA, revision: 1)],
+        ])
+        transport.routes["/app/notifications/ready.json"] = jsonResult(["protocol_version": 1])
+        await loop.step(sleep: false)
+
+        let config = JournalWebView.makeConfiguration(dataStore: .nonPersistent())
+        let sentinel = WKUserScript(
+            source: "window.__sentinelHost = true;",
+            injectionTime: .atDocumentStart,
+            forMainFrameOnly: true,
+            in: .page
+        )
+        config.userContentController.addUserScript(sentinel)
+        let webView = WKWebView(frame: NSRect(x: 0, y: 0, width: 480, height: 360), configuration: config)
+        let window = NSWindow(
+            contentRect: webView.frame,
+            styleMask: [.titled],
+            backing: .buffered,
+            defer: false
+        )
+        window.isReleasedWhenClosed = false
+        window.contentView = webView
+        defer {
+            app.detachNoticeWebView(webView)
+            app.noteNoticeWindowClosed()
+            window.contentView = nil
+            window.orderOut(nil)
+            window.close()
+        }
+        app.attachNoticeWebView(webView)
+        app.noteNoticeView(open: true, visible: true, covered: false)
+
+        // Start a pending tap and sync the document-start script (matching loadAfterCapabilityCookie).
+        loop.openItem(itemA)
+        let tapIntent = try #require(loop.engine.host.intent)
+        app.syncNoticeUserScript(on: webView)
+        #expect(config.userContentController.userScripts.count == 2)
+        #expect(config.userContentController.userScripts.contains { $0.source == sentinel.source })
+
+        // First page load receives the pending tap at document start and publishes a matching selection.
+        let baseURL = URL(string: "http://127.0.0.1:9/app/notifications/\(itemA)")!
+        let page = """
+        <!doctype html><html><body><script>
+        window.__bootHost = window.__solstoneNoticeHost || null;
+        if (window.__bootHost && window.__bootHost.intent && window.__bootHost.id) {
+          window.__solstoneNoticeSelection = { v: 1, intent: window.__bootHost.intent, id: window.__bootHost.id };
+        }
+        </script></body></html>
+        """
+        webView.loadHTMLString(page, baseURL: baseURL)
+        for _ in 0..<40 {
+            let boot = try? await webView.callAsyncJavaScript(
+                "return window.__bootHost ? window.__bootHost.intent : null;",
+                arguments: [:], in: nil, contentWorld: .page
+            ) as? String
+            if boot == tapIntent { break }
+            try? await Task.sleep(for: .milliseconds(50))
+        }
+        app.publishNoticeHost()
+        for _ in 0..<40 where loop.engine.host.intent != nil {
+            try? await Task.sleep(for: .milliseconds(50))
+        }
+        #expect(loop.engine.host.intent == nil)
+        #expect(loop.engine.pendingOpen == nil)
+        // Sentinel user script preserved and notice script replaced (never accumulated).
+        #expect(config.userContentController.userScripts.count == 2)
+        #expect(config.userContentController.userScripts.contains { $0.source == sentinel.source })
+
+        // Subsequent same-origin navigation/reload must NOT replay the consumed tap at document start.
+        let reloadPage = """
+        <!doctype html><html><body><script>
+        window.__reloadedHost = window.__solstoneNoticeHost || null;
+        window.__reloadReady = true;
+        </script></body></html>
+        """
+        webView.loadHTMLString(reloadPage, baseURL: URL(string: "http://127.0.0.1:9/app/notifications/")!)
+        for _ in 0..<40 {
+            let ready = try? await webView.callAsyncJavaScript(
+                "return window.__reloadReady === true;",
+                arguments: [:], in: nil, contentWorld: .page
+            ) as? Bool
+            if ready == true { break }
+            try? await Task.sleep(for: .milliseconds(50))
+        }
+        let replayedIntent = try await webView.callAsyncJavaScript(
+            "return window.__reloadedHost ? window.__reloadedHost.intent : 'missing';",
+            arguments: [:], in: nil, contentWorld: .page
+        )
+        let sentinelPresent = try await webView.callAsyncJavaScript(
+            "return window.__sentinelHost === true;",
+            arguments: [:], in: nil, contentWorld: .page
+        ) as? Bool
+        #expect(replayedIntent == nil || replayedIntent is NSNull)
+        #expect(sentinelPresent == true)
+    }
+
+    @Test func parkedChangesIgnoresStalePairingAndSkipsHoldSleep() async {
+        let harness = NoticeHarness()
+        harness.store.set(true, pairing: pairingA)
+        harness.serveList([noticeRow(itemA, revision: 1)], revision: 1)
+        await harness.loop.step(sleep: false)
+        harness.serveChanges([
+            ["id": itemA, "revision": 5, "op": "upsert", "alert": true],
+        ], revision: 5)
+        harness.serveDetail(itemA, revision: 5, title: "stale")
+        var slept: [Duration] = []
+        harness.loop.wait = { slept.append($0) }
+        harness.transport.onRequest = { path in
+            if path == "/api/notifications/changes" {
+                harness.pairing = pairingB
+            }
+        }
+        await harness.loop.step(sleep: true)
+        #expect(slept.isEmpty)
+        #expect(harness.loop.engine.cursor == 1)
+        #expect(harness.sink.attempts.isEmpty)
+
+        // Next step immediately switches to pairingB with zero hold delay.
+        harness.transport.onRequest = nil
+        harness.serveList([noticeRow(itemB, revision: 2)], revision: 2)
+        await harness.loop.step(sleep: false)
+        #expect(harness.loop.engine.pairing == pairingB)
+        #expect(harness.loop.engine.support == .ready)
+    }
+
+    @Test func stalePairingNoticeDoorFailsClosedAndOpenListRequiresMatchingPairing() throws {
+        let app = AppState.forSnapshot(
+            notificationStatus: .authorized,
+            initialTunnelPairing: pairing()
+        )
+        let currentKey = try #require(app.noticePairingKey())
+        let store = InMemoryNoticePreferenceStore()
+        store.set(true, pairing: "stale:pairing")
+        let sink = NoticeSink()
+        let loop = NoticeLoop(preferences: store, presenter: sink.presenter(), transport: ScriptedNoticeTransport())
+        loop.engine.pairing = "stale:pairing"
+        loop.engine.generation = "g1"
+        loop.engine.support = .ready
+        loop.engine.preference = true
+        loop.engine.history = [itemA]
+        loop.pairing = { currentKey }
+        var opened: [String] = []
+        loop.open = { opened.append($0.path) }
+        app.noticeLoop = loop
+
+        // Door fails closed for unprobed currentKey instead of leaking stale pairing's .ready / preferenceOn.
+        let staleDoor = app.noticeDoor
+        #expect(staleDoor.connected)
+        #expect(staleDoor.support == .unknown)
+        #expect(staleDoor.history.isEmpty)
+        #expect(!staleDoor.historyOpenEnabled)
+        #expect(!staleDoor.preferenceOn)
+        #expect(!app.noticeAlertsOn)
+
+        // openNoticeHistory refuses while engine.pairing != currentKey.
+        app.openNoticeHistory()
+        #expect(opened.isEmpty)
+
+        // Toggling preference before first step updates observable preferenceRevision and matches door.
+        let beforeRev = loop.preferenceRevision
+        app.setNoticeAlerts(true)
+        #expect(loop.preferenceRevision == beforeRev + 1)
+        #expect(app.noticeAlertsOn)
+        #expect(app.noticeDoor.preferenceOn)
+        #expect(app.noticeDoor.support == .unknown)
     }
 }
 

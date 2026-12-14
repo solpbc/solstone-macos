@@ -1649,6 +1649,7 @@ public final class AppState {
 #endif
         await tunnelLifecycleOwner.reevaluatePairing()
         reconcileDashboardLockPairing()
+        noticeLoop?.routeOrPairingChanged()
         uploadCoordinator.refreshLastJournalDelivery()
     }
 
@@ -3448,6 +3449,7 @@ public final class AppState {
             dashboardLockPairingState = .cleared
             if shouldReset {
                 dashboardLock.changeJournal()
+                noticeLoop?.routeOrPairingChanged()
             }
             return
         }
@@ -3462,6 +3464,7 @@ public final class AppState {
         case .paired(let previous) where previous != revision:
             dashboardLockPairingState = .paired(revision)
             dashboardLock.changeJournal()
+            noticeLoop?.routeOrPairingChanged()
         case .paired:
             break
         case .untracked, .cleared:
@@ -3690,9 +3693,24 @@ public final class AppState {
     }
 
     var noticeDoor: NoticeDoor {
-        let connected = noticePairingKey() != nil
+        let currentPairing = noticePairingKey()
+        let connected = currentPairing != nil
+        let covered = dashboardLock.covered
         if let noticeLoop {
-            return noticeLoop.door(connected: connected)
+            _ = noticeLoop.preferenceRevision
+            if let currentPairing, noticeLoop.engine.pairing == currentPairing {
+                return noticeLoop.door(connected: true)
+            }
+            let pref = currentPairing.map { noticeLoop.preferences.isOn(pairing: $0) } ?? false
+            return NoticeDoor(
+                authorization: NoticePermission(status: notificationAuthorizationStatus),
+                preferenceOn: connected && pref,
+                support: .unknown,
+                history: [],
+                connected: connected,
+                screenLocked: noticeLoop.engine.screenLocked,
+                covered: covered || noticeLoop.engine.covered
+            )
         }
         return NoticeDoor(
             authorization: NoticePermission(status: notificationAuthorizationStatus),
@@ -3701,16 +3719,20 @@ public final class AppState {
             history: [],
             connected: connected,
             screenLocked: false,
-            covered: false
+            covered: covered
         )
     }
 
     var noticeAlertsOn: Bool {
         guard let pairing = noticePairingKey() else { return false }
-        if let noticeLoop, noticeLoop.engine.pairing == pairing {
-            return noticeLoop.engine.preference
+        if let noticeLoop {
+            _ = noticeLoop.preferenceRevision
+            if noticeLoop.engine.pairing == pairing {
+                return noticeLoop.engine.preference
+            }
+            return noticeLoop.preferences.isOn(pairing: pairing)
         }
-        return noticeLoop?.preferences.isOn(pairing: pairing) ?? false
+        return false
     }
 
     func setNoticeAlerts(_ on: Bool) {
@@ -3729,6 +3751,7 @@ public final class AppState {
 
     func sendNoticeTest() {
         guard !noticeTestInFlight, let context = noticeTestContext() else { return }
+        noticeTestRequested = false
         noticeTestInFlight = true
         let pairing = context.pairing
         let generation = context.generation
@@ -3807,14 +3830,39 @@ public final class AppState {
     }
 
     func detachNoticeWebView(_ webView: WKWebView) {
+        clearNoticeUserScript(on: webView)
         if noticeWebView === webView { noticeWebView = nil }
     }
 
-    func noteNoticeView(open: Bool, visible: Bool, covered: Bool) {
+    /// Replaces only the notice host document-start user script, preserving all
+    /// unrelated user scripts (such as the import/export host bridge).
+    func syncNoticeUserScript(on webView: WKWebView) {
+        clearNoticeUserScript(on: webView)
+        guard let host = noticeLoop?.engine.host,
+              let source = NoticeHostScript.assignment(host) else { return }
+        webView.configuration.userContentController.addUserScript(WKUserScript(
+            source: source,
+            injectionTime: .atDocumentStart,
+            forMainFrameOnly: true,
+            in: .page
+        ))
+    }
+
+    private func clearNoticeUserScript(on webView: WKWebView) {
+        let controller = webView.configuration.userContentController
+        let kept = controller.userScripts.filter { !$0.source.contains("window.__solstoneNoticeHost=") }
+        controller.removeAllUserScripts()
+        for script in kept {
+            controller.addUserScript(script)
+        }
+    }
+
+    @discardableResult
+    func noteNoticeView(open: Bool, visible: Bool, covered: Bool) -> Bool {
         let next = NoticeViewState(open: open, visible: visible, covered: covered)
         let changed = noticeView != next
         noticeView = next
-        guard let loop = noticeLoop else { return }
+        guard let loop = noticeLoop else { return false }
         let hadVisible = loop.engine.host.visible
         loop.engine.windowOpen = open
         loop.engine.windowVisible = visible
@@ -3823,12 +3871,15 @@ public final class AppState {
         if !loop.engine.foreground {
             cancelNoticeSelectionReadback()
         }
+        var published = false
         if changed || loop.engine.host.visible != hadVisible {
             publishNoticeHost()
+            published = true
         }
         if open && visible && !covered && !loop.engine.screenLocked {
             loop.deliverPending()
         }
+        return published
     }
 
     func refreshNoticeWindowVisibility() {
@@ -3845,7 +3896,7 @@ public final class AppState {
 
     func noteNoticeWindowClosed() {
         cancelNoticeSelectionReadback()
-        noteNoticeView(open: false, visible: false, covered: false)
+        noteNoticeView(open: false, visible: false, covered: dashboardLock.covered)
     }
 
     func noteNoticeNavigationAway() {
@@ -3868,6 +3919,7 @@ public final class AppState {
     func publishNoticeHost() {
         cancelNoticeSelectionReadback()
         guard let webView = noticeWebView, let loop = noticeLoop else { return }
+        syncNoticeUserScript(on: webView)
         guard let script = NoticeHostScript.assignment(loop.engine.host) else { return }
         noticeHostGeneration &+= 1
         let generation = noticeHostGeneration
@@ -4074,6 +4126,9 @@ public final class AppState {
             break
         }
         reconcileDashboardLockPairing()
+        if previousState != newState {
+            noticeLoop?.routeOrPairingChanged()
+        }
 
         let becameConnected = isConnected(newState) && !isConnected(previousState)
         if isConnected(newState) && isConnected(previousState) && newState != previousState {

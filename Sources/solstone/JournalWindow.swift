@@ -794,18 +794,36 @@ struct JournalWebView: NSViewRepresentable {
         context.coordinator.loadAfterCapabilityCookie(loadCommand, webView: webView)
     }
 
+    static func isWindowForegroundState(
+        hasWindow: Bool,
+        windowVisible: Bool,
+        miniaturized: Bool,
+        isKeyOrSheetParent: Bool,
+        appActive: Bool,
+        appHidden: Bool,
+        covered: Bool
+    ) -> Bool {
+        hasWindow && windowVisible && !miniaturized && isKeyOrSheetParent
+            && appActive && !appHidden && !covered
+    }
+
     @MainActor
     static func isWindowForeground(
         window: NSWindow?,
         appActive: Bool,
         appHidden: Bool,
-        covered: Bool,
-        keyWindow: NSWindow? = nil
+        covered: Bool
     ) -> Bool {
-        guard !covered, !appHidden, appActive, let window else { return false }
-        guard window.isVisible, !window.isMiniaturized else { return false }
-        let activeKey = keyWindow ?? NSApp?.keyWindow
-        return window.isKeyWindow || activeKey?.sheetParent === window
+        guard let window else { return false }
+        return isWindowForegroundState(
+            hasWindow: true,
+            windowVisible: window.isVisible,
+            miniaturized: window.isMiniaturized,
+            isKeyOrSheetParent: window.isKeyWindow || NSApp?.keyWindow?.sheetParent === window,
+            appActive: appActive,
+            appHidden: appHidden,
+            covered: covered
+        )
     }
 
     static func dismantleNSView(_ webView: WKWebView, coordinator: Coordinator) {
@@ -942,14 +960,7 @@ struct JournalWebView: NSViewRepresentable {
                 logJournalWindowLoad(command.url)
                 self.importHost?.ensureExportEmitterAttached()
                 self.importHost?.install(on: webView.configuration.userContentController, for: command.baseURL)
-                if let source = NoticeHostScript.assignment(AppState.shared?.noticeLoop?.engine.host ?? .empty) {
-                    webView.configuration.userContentController.addUserScript(WKUserScript(
-                        source: source,
-                        injectionTime: .atDocumentStart,
-                        forMainFrameOnly: true,
-                        in: .page
-                    ))
-                }
+                AppState.shared?.syncNoticeUserScript(on: webView)
                 let navigation = webView.load(URLRequest(url: command.url))
                 self.seam.registerAppInitiatedLoad(navigation: navigation, generation: command.generation, command: command)
             }
@@ -1036,15 +1047,17 @@ struct JournalWebView: NSViewRepresentable {
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             seam.didFinish(navigation: navigation)
-            let hidden = webView.isHidden
+            let hidden = webView.isHidden || (AppState.shared?.dashboardLock.covered ?? false)
             let visible = JournalWebView.isWindowForeground(
                 window: webView.window,
                 appActive: NSApp?.isActive ?? false,
                 appHidden: NSApp?.isHidden ?? false,
                 covered: hidden
             )
-            AppState.shared?.noteNoticeView(open: true, visible: visible, covered: hidden)
-            AppState.shared?.publishNoticeHost()
+            let published = AppState.shared?.noteNoticeView(open: true, visible: visible, covered: hidden) ?? false
+            if !published {
+                AppState.shared?.publishNoticeHost()
+            }
         }
 
         func webView(

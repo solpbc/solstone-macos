@@ -110,9 +110,6 @@ enum NoticeDecision {
         guard let effect = NoticeEffect(rawValue: UInt8(raw & 0xff)) else { return .closed }
         let accept = (raw >> 8) & 0xff == 1
         let remember = (raw >> 16) & 0xff == 1
-        if effect == .ignore && !accept && !remember && (raw >> 8) & 0xff > 1 {
-            return .closed
-        }
         return NoticeDecisionResult(effect: effect, accept: accept, remember: remember)
     }
 }
