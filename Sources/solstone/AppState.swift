@@ -3964,23 +3964,33 @@ public final class AppState {
     func noteNoticeView(open: Bool, visible: Bool, covered: Bool, deliverPending: Bool = true) -> Bool {
         let next = NoticeViewState(open: open, visible: visible, covered: covered)
         let changed = noticeView != next
-        noticeView = next
+        if changed {
+            noticeView = next
+        }
         guard let loop = noticeLoop else { return false }
-        let hadVisible = loop.engine.host.visible
-        let wasCovered = loop.engine.covered
-        loop.engine.windowOpen = open
-        loop.engine.windowVisible = visible
-        loop.engine.covered = covered
-        loop.engine.syncVisibility()
-        if !loop.engine.foreground {
+        let current = loop.engine
+        let hadVisible = current.host.visible
+        let wasCovered = current.covered
+        var engine = current
+        engine.windowOpen = open
+        engine.windowVisible = visible
+        engine.covered = covered
+        engine.syncVisibility()
+        // JournalWebView.updateNSView calls this on every SwiftUI update. An in-place write to
+        // the observable `engine` always notifies, even for an equal value, which re-runs that
+        // update forever; write the synced engine back only when it differs.
+        if engine != current {
+            loop.engine = engine
+        }
+        if !engine.foreground {
             cancelNoticeSelectionReadback()
         }
         var published = false
-        if changed || loop.engine.host.visible != hadVisible {
+        if changed || engine.host.visible != hadVisible {
             publishNoticeHost()
             published = true
         }
-        if deliverPending && wasCovered && !covered && open && visible && !loop.engine.screenLocked {
+        if deliverPending && wasCovered && !covered && open && visible && !engine.screenLocked {
             loop.deliverPending()
         }
         return published
