@@ -102,6 +102,12 @@ extension SettingsView {
         case .retryScreenshotCount:
             Button(ScreenshotCopy.tryAgain) { Task { await source?.retryCount() } }
                 .accessibilityIdentifier(AXID.Settings.Sources.screenshotsRetry)
+        case .chooseScreenshotFolder:
+            HStack(spacing: 8) {
+                Button(ScreenshotCopy.chooseFolder) { chooseScreenshotFolder(source) }
+                    .accessibilityIdentifier(AXID.Settings.Sources.screenshotsChooseFolder)
+                Button(ScreenshotCopy.tryAgain) { Task { await source?.retryCount() } }
+            }
         case .resumeIntake:
             Button(ScreenshotCopy.resume) { appState.pauseManager.resume() }
                 .accessibilityIdentifier(AXID.Settings.Sources.screenshotsResume)
@@ -153,12 +159,14 @@ extension SettingsView {
             if let path = snapshot.folderPath {
                 factLine(ScreenshotCopy.folderLabel, path)
                     .accessibilityIdentifier(AXID.Settings.Sources.screenshotsFolder)
-                HStack {
-                    Spacer(minLength: 0)
-                    Button(ScreenshotCopy.chooseFolder) { chooseScreenshotFolder(source) }
-                        .buttonStyle(.borderless)
-                        .foregroundStyle(SetupChromeColor.solOrange)
-                        .accessibilityIdentifier(AXID.Settings.Sources.screenshotsChooseFolder)
+                if snapshot.action != .chooseScreenshotFolder {
+                    HStack {
+                        Spacer(minLength: 0)
+                        Button(ScreenshotCopy.chooseFolder) { chooseScreenshotFolder(source) }
+                            .buttonStyle(.borderless)
+                            .foregroundStyle(SetupChromeColor.solOrange)
+                            .accessibilityIdentifier(AXID.Settings.Sources.screenshotsChooseFolder)
+                    }
                 }
             }
             if let checked = snapshot.lastChecked {

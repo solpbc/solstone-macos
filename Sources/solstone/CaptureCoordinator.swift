@@ -38,12 +38,23 @@ public final class CaptureCoordinator {
     public typealias BannerSink = @MainActor (String?) -> Void
     public typealias StartOperation = @MainActor (StartReason, CaptureSources, MicUIDConfig) async -> TransitionOutcome
 
+    public struct OwnerCaptureError: Equatable, Sendable {
+        public let message: String
+        public let sources: CaptureSources
+
+        public init(message: String, sources: CaptureSources) {
+            self.message = message
+            self.sources = sources
+        }
+    }
+
     public internal(set) var isRecording = false
     public internal(set) var isPaused = false
     public internal(set) var isUserPaused = false
     public internal(set) var isExplicitlyStopped = false
     public internal(set) var isUserStopped = false
     public internal(set) var captureError: String?
+    public internal(set) var ownerCaptureError: OwnerCaptureError?
     public internal(set) var screenFailure: ScreenFailureKind?
     internal func setSnapshotScreenFailure(_ failure: ScreenFailureKind?) {
         screenFailure = failure
@@ -55,6 +66,8 @@ public final class CaptureCoordinator {
     public var screenRecordingGranted: Bool { storedScreenRecordingGranted }
     internal var microphoneAuthorizationCause: MicrophoneAuthorizationCause = .unknown
     public internal(set) var initialPermissionCheckComplete = false
+    public private(set) var microphoneEverGranted = false
+    public private(set) var screenRecordingEverGranted = false
     public internal(set) var captureQueuedForJournalReadiness = false
     public internal(set) var audioReconciledCount: Int = 0
     public internal(set) var isStartDeferredForProtectedVideo = false
@@ -96,6 +109,7 @@ public final class CaptureCoordinator {
     /// Lets the app add newly connected microphones to its list before capture reconciles.
     var onMicrophonesChanged: (@MainActor () -> Void)?
     var onCaptureStateChanged: (@MainActor (CaptureManager.State) -> Void)?
+    var onOwnerCaptureErrorChanged: (@MainActor (OwnerCaptureError?) -> Void)?
     var onPauseTriggered: (@MainActor () -> Void)?
     private let bannerSink: BannerSink
     private let setAsideSink: @MainActor (String) -> Void
@@ -105,7 +119,10 @@ public final class CaptureCoordinator {
     private let permissionPollScheduler: PermissionPollScheduler
     private let logAdapter: DiagnosticEvidenceLoggingAdapter
     private let classifiedLog: any ClassifiedLogSinking
+    private let permissionDefaults: UserDefaults
     private let now: @MainActor () -> Date
+    private static let micEverGrantedDefaultsKey = "SolstoneMicrophoneEverGranted"
+    private static let screenEverGrantedDefaultsKey = "SolstoneScreenRecordingEverGranted"
     private let screenProbeFastWindow: TimeInterval
     private let screenProbeSlowInterval: TimeInterval
     private var screenProbeEpoch: Date
@@ -135,6 +152,7 @@ public final class CaptureCoordinator {
         permissionPollScheduler: PermissionPollScheduler = .live(),
         logAdapter: DiagnosticEvidenceLoggingAdapter = .live,
         classifiedLog: any ClassifiedLogSinking = LoggerClassifiedLogSink.general,
+        permissionDefaults: UserDefaults = .standard,
         now: @escaping @MainActor () -> Date = Date.init,
         screenProbeFastWindow: TimeInterval = 120,
         screenProbeSlowInterval: TimeInterval = 15
@@ -151,6 +169,9 @@ public final class CaptureCoordinator {
         self.permissionPollScheduler = permissionPollScheduler
         self.logAdapter = logAdapter
         self.classifiedLog = classifiedLog
+        self.permissionDefaults = permissionDefaults
+        self.microphoneEverGranted = permissionDefaults.bool(forKey: Self.micEverGrantedDefaultsKey)
+        self.screenRecordingEverGranted = permissionDefaults.bool(forKey: Self.screenEverGrantedDefaultsKey)
         self.now = now
         self.screenProbeFastWindow = screenProbeFastWindow
         self.screenProbeSlowInterval = screenProbeSlowInterval
@@ -210,10 +231,16 @@ public final class CaptureCoordinator {
     }
 
     public func activate() {
-        captureManager.onAudioCaptureIssue = { [weak self] message in self?.bannerSink(message) }
+        captureManager.onAudioCaptureIssue = { [weak self] message in
+            self?.bannerSink(message)
+            self?.syncOwnerCaptureError()
+        }
         captureManager.onSegmentSetAside = setAsideSink
         captureManager.onAudioHealthNote = { [weak self] note in self?.audioHealthNote = note }
         captureManager.onScreenFailureChanged = { [weak self] failure in self?.screenFailure = failure }
+        captureManager.onRecoveryStateChanged = { [weak self] in
+            self?.syncOwnerCaptureError()
+        }
         captureManager.onStateChanged = { [weak self] state in
             self?.handleCaptureStateChange(state)
         }
@@ -250,6 +277,39 @@ public final class CaptureCoordinator {
         startPermissionPolling()
     }
 
+    private func setOwnerCaptureError(_ next: OwnerCaptureError?) {
+        guard ownerCaptureError != next else { return }
+        ownerCaptureError = next
+        onOwnerCaptureErrorChanged?(next)
+    }
+
+    internal func syncOwnerCaptureError(startFailureSources: CaptureSources? = nil) {
+        if captureManager.state.isError {
+            if let visible = captureManager.ownerVisibleCaptureError {
+                setOwnerCaptureError(OwnerCaptureError(message: visible.message, sources: visible.sources))
+            } else {
+                setOwnerCaptureError(nil)
+            }
+            return
+        }
+        if let startFailureSources {
+            if captureManager.isAutoRecovering {
+                setOwnerCaptureError(nil)
+            } else {
+                setOwnerCaptureError(OwnerCaptureError(
+                    message: UICopy.SETTINGS_OBSERVATION_RECOVERY_FALLBACK,
+                    sources: startFailureSources
+                ))
+            }
+            return
+        }
+        if let audioIssue = captureManager.currentAudioCaptureIssue {
+            setOwnerCaptureError(OwnerCaptureError(message: audioIssue, sources: .microphone))
+        } else {
+            setOwnerCaptureError(nil)
+        }
+    }
+
     func handleCaptureStateChange(_ state: CaptureManager.State) {
         publishCaptureStateEvidence(for: state)
         onCaptureStateChanged?(state)
@@ -259,6 +319,7 @@ public final class CaptureCoordinator {
             isRecording = false
             isPaused = false
             isUserPaused = false
+            syncOwnerCaptureError()
             if permissionPollCancellation == nil {
                 startPermissionPolling()
             }
@@ -268,17 +329,20 @@ public final class CaptureCoordinator {
             isUserPaused = false
             captureError = nil
             bannerSink(captureManager.currentAudioCaptureIssue)
+            syncOwnerCaptureError()
             stopPermissionPolling()
         case .paused(let reasons):
             isRecording = true
             isPaused = true
             isUserPaused = reasons.contains(.user)
+            syncOwnerCaptureError()
         case .error(let message):
             isRecording = false
             isPaused = false
             isUserPaused = false
             captureError = message
             bannerSink(message)
+            syncOwnerCaptureError()
             if permissionPollCancellation == nil {
                 startPermissionPolling()
             }
@@ -341,6 +405,7 @@ public final class CaptureCoordinator {
         switch outcome {
         case .committed:
             isStartDeferredForProtectedVideo = false
+            syncOwnerCaptureError()
             if captureManager.activeSources.contains(.screen) {
                 publishScreenRecordingPermission(.granted)
             }
@@ -359,6 +424,7 @@ public final class CaptureCoordinator {
                 if admissionSet.contains(.screen) {
                     publishScreenRecordingPermission(.notGranted)
                 }
+                syncOwnerCaptureError()
             } else {
                 classifiedLog.emit(
                     ClassifiedLogEmission(
@@ -370,6 +436,7 @@ public final class CaptureCoordinator {
                 publishCaptureStateEvidence(for: .error(failure.message))
                 captureError = UICopy.ERROR_START_OBSERVING
                 bannerSink(UICopy.ERROR_START_OBSERVING)
+                syncOwnerCaptureError(startFailureSources: admissionSet)
             }
         case .vetoed:
             Logger.general.info("startRecording() vetoed")
@@ -516,8 +583,33 @@ public final class CaptureCoordinator {
         permissionPollCancellation != nil
     }
 
+    internal func seedEverGrantedIfNeeded(from totals: SourceTotals.View?) {
+        guard let totals else { return }
+        if !microphoneEverGranted && (totals.audioSeconds > 0 || totals.audioLast != nil) {
+            markMicrophoneEverGranted()
+        }
+        if !screenRecordingEverGranted && (totals.screenSeconds > 0 || totals.screenLast != nil) {
+            markScreenRecordingEverGranted()
+        }
+    }
+
+    private func markMicrophoneEverGranted() {
+        guard !microphoneEverGranted else { return }
+        microphoneEverGranted = true
+        permissionDefaults.set(true, forKey: Self.micEverGrantedDefaultsKey)
+    }
+
+    private func markScreenRecordingEverGranted() {
+        guard !screenRecordingEverGranted else { return }
+        screenRecordingEverGranted = true
+        permissionDefaults.set(true, forKey: Self.screenEverGrantedDefaultsKey)
+    }
+
     internal func publishScreenRecordingPermission(_ evidence: ScreenRecordingPermissionEvidence) {
         storedScreenRecordingGranted = evidence == .granted
+        if evidence == .granted {
+            markScreenRecordingEverGranted()
+        }
         guard lastScreenPermissionEvidence != evidence else { return }
         lastScreenPermissionEvidence = evidence
 
@@ -532,6 +624,9 @@ public final class CaptureCoordinator {
     }
 
     private func publishMicrophoneAuthorization(_ cause: MicrophoneAuthorizationCause) {
+        if cause == .authorized {
+            markMicrophoneEverGranted()
+        }
         let evidence: MicrophonePermissionEvidence
         switch cause {
         case .authorized:

@@ -127,7 +127,7 @@ enum ObsidianVaultLocator {
 @MainActor @Observable
 final class ObsidianVaultSource {
     enum Phase: Equatable, Sendable {
-        case off, on, paused, waitingForJournalUpdate, needsAttention
+        case off, on, paused, needsConfirmation, waitingForJournalUpdate, needsAttention
     }
 
     enum Refusal: Equatable, Sendable {
@@ -168,6 +168,8 @@ final class ObsidianVaultSource {
     private var backoff = FolderSyncBackoff(initial: tickSeconds, limit: retryCapSeconds)
     private let worker = FolderSyncWorker()
     private var tickRunning = false
+    private var retryPending = false
+    private var retryWaiters: [CheckedContinuation<Void, Never>] = []
     /// Moves when a new pairing starts the first setup again, so a journal check already on
     /// its way can't clear or warn about the first send for the journal paired before.
     private var setupGeneration = 0
@@ -318,6 +320,19 @@ final class ObsidianVaultSource {
         if active { worker.wake() }
     }
 
+    /// Explicit owner retry: forces an immediate scan even if a tick is finishing.
+    func retryNow() async {
+        guard active else { return }
+        nextScanAt = .distantPast
+        backoff.reset()
+        if tickRunning {
+            retryPending = true
+            await withCheckedContinuation { retryWaiters.append($0) }
+            return
+        }
+        await tick()
+    }
+
     private func startLoop() {
         guard runsLoop else { return }
         worker.start { [weak self] in
@@ -335,25 +350,34 @@ final class ObsidianVaultSource {
     func tick() async {
         guard active, !tickRunning else { return }
         tickRunning = true
-        defer { tickRunning = false }
-        let now = clock()
-        if now >= nextScanAt {
-            let generation = setupGeneration
-            snapshot = await engine.scan(now: now)
-            if generation == setupGeneration {
-                nextScanAt = now.addingTimeInterval(Self.scanInterval(afterScanTaking: snapshot.lastWalkSeconds))
-            }
+        defer {
+            tickRunning = false
+            let waiters = retryWaiters
+            retryWaiters.removeAll()
+            for waiter in waiters { waiter.resume() }
         }
-        if !isHeld() {
-            let generation = setupGeneration
-            let serverURL = await journalReadyForDelivery(generation: generation, now: now)
-            if deliveryIsCurrent(generation) {
-                snapshot = await engine.closeDueWindows(now: now)
-                if let serverURL { await sendOutbox(serverURL: serverURL, generation: generation, now: now) }
+        repeat {
+            let forcedScan = retryPending
+            retryPending = false
+            let now = clock()
+            if forcedScan || now >= nextScanAt {
+                let generation = setupGeneration
+                snapshot = await engine.scan(now: now)
+                if generation == setupGeneration {
+                    nextScanAt = now.addingTimeInterval(Self.scanInterval(afterScanTaking: snapshot.lastWalkSeconds))
+                }
             }
-        }
-        snapshot = await engine.snapshot()
-        refreshPhase()
+            if !isHeld() {
+                let generation = setupGeneration
+                let serverURL = await journalReadyForDelivery(generation: generation, now: now)
+                if deliveryIsCurrent(generation) {
+                    snapshot = await engine.closeDueWindows(now: now)
+                    if let serverURL { await sendOutbox(serverURL: serverURL, generation: generation, now: now) }
+                }
+            }
+            snapshot = await engine.snapshot()
+            refreshPhase()
+        } while retryPending && active
     }
 
     private func refreshPhase() {
@@ -361,8 +385,10 @@ final class ObsidianVaultSource {
             phase = .off
             return
         }
-        if snapshot.vaultUnreadable || snapshot.partUnreadable || snapshot.setAside > 0 {
+        if snapshot.vaultUnreadable || snapshot.partUnreadable {
             phase = .needsAttention
+        } else if alreadySynced != nil {
+            phase = .needsConfirmation
         } else if isHeld() {
             phase = .paused
         } else if capability.supported == false {
@@ -446,11 +472,11 @@ extension ObsidianVaultSource {
 
     /// For the running app: the engine's own decisions are the status; this names them for AX.
     var axState: ObsidianSourceAXState {
-        if alreadySynced != nil { return .confirming }
         switch phase {
         case .off: return .off
         case .on: return .on
         case .paused: return .paused
+        case .needsConfirmation: return .confirming
         case .waitingForJournalUpdate: return .waitingForJournalUpdate
         case .needsAttention: return .needsAttention
         }

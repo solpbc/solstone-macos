@@ -19,6 +19,7 @@ extension AppState {
         i.ownerPaused = pauseManager.isPaused
 
         i.microphoneOn = config.isMicrophoneCaptureEnabled
+        i.microphoneEverGranted = capture.microphoneEverGranted
         if !initialPermissionCheckComplete {
             i.microphoneAccess = .unknown
         } else {
@@ -33,7 +34,10 @@ extension AppState {
         i.microphoneLive = Self.deckLive(permissionSourceLiveState(for: .microphone))
 
         i.screenOn = config.isScreenCaptureEnabled
-        if !initialPermissionCheckComplete || screenRecordingGranted {
+        i.screenEverGranted = capture.screenRecordingEverGranted
+        if !initialPermissionCheckComplete {
+            i.screenAccess = .unknown
+        } else if screenRecordingGranted {
             i.screenAccess = .granted
         } else if capture.screenRecordingNeedsRestart {
             i.screenAccess = .needsRestart
@@ -52,9 +56,13 @@ extension AppState {
             i.activityGoingIn = false
             i.activityFailed = false
         }
-        i.privateWindowsNeedAttention = privateWindowAccessibilityEnabled && privateWindowAccessibilityMonitor.needsAttention
+        i.privateWindowsNeedAttention = effectivePrivateWindowsNeedAttention
         i.privateWindowsLine = UICopy.SETTINGS_ATTENTION_PRIVATE_WINDOWS
-        i.captureError = errorMessage
+        if let error = errorMessage {
+            let sources = errorSources.isEmpty ? CaptureSources([.microphone, .screen]) : errorSources
+            if sources.contains(.microphone) { i.audioCaptureError = error }
+            if sources.contains(.screen) { i.screenCaptureError = error }
+        }
 
         i.terminalOn = config.isTerminalEnabled
         if let terminalSource {
@@ -65,11 +73,10 @@ extension AppState {
             case .oldAppInstalled: i.terminalState = .oldAppInstalled
             case .running: i.terminalState = .running
             case .restarting: i.terminalState = .restarting
+            case .failed: i.terminalState = .failed
             }
             if let refusal = terminalMoveRefusal {
                 i.terminalProblem = refusal
-            } else if terminalSource.unsendableCount > 0 {
-                i.terminalProblem = UICopy.Terminal.unsendable(terminalSource.unsendableCount)
             }
         } else {
             i.terminalState = .unknown
@@ -87,6 +94,7 @@ extension AppState {
             case .off: i.obsidianState = .off
             case .on: i.obsidianState = .on
             case .paused: i.obsidianState = .paused
+            case .needsConfirmation: i.obsidianState = .needsConfirmation
             case .waitingForJournalUpdate: i.obsidianState = .waitingForJournalUpdate
             case .needsAttention: i.obsidianState = .needsAttention
             }
@@ -130,34 +138,60 @@ extension AppState {
             || snapshot.registration.values.contains { $0.state == .refused }
     }
 
+    private static let browserSyncHoldReasons: Set<String> = [
+        "relay_unavailable",
+        "journal_rejected",
+        "resource_exhausted",
+        "queue_full",
+        "age_policy",
+    ]
+
     static func deriveDeckBrowserState(
         snapshot: BrowserHostSnapshotValue,
         safariExtensionNeedsAttention: Bool,
         hasJournal: Bool,
         ownerPaused: Bool,
+        startupState: BrowserIntakeStartupState = .started,
         now: Date
     ) -> DeckBrowserState {
         let beforePause: DeckBrowserState = {
-            if safariExtensionNeedsAttention { return .fault(UICopy.SOURCES_BROWSER_SAFARI_UNAVAILABLE) }
+            if safariExtensionNeedsAttention {
+                return .fault(UICopy.SOURCES_BROWSER_SAFARI_UNAVAILABLE, action: .openSafariSettings)
+            }
             if snapshot.registration.values.contains(where: { $0.state == .refused }) {
-                return .fault(UICopy.SOURCES_BROWSER_REGISTRATION_BROKEN)
+                return .fault(UICopy.SOURCES_BROWSER_REGISTRATION_BROKEN, action: nil)
             }
             // Without a journal, browser pages wait for one: setup, not a fault.
             if !hasJournal { return .notPaired }
+            if startupState == .failed {
+                return .fault(UICopy.SOURCES_BROWSER_CANNOT_START, action: .retryBrowsers)
+            }
             let verdict = browserOwnerVerdict(
                 mediaSourcesEmpty: true, mediaRecording: false, mediaPaused: false, snapshot: snapshot, now: now
             )
+            let connected = browserBrandRows(snapshot, now: now).filter { $0.connectedCount > 0 }.map(\.brand.displayName)
             switch verdict.lead {
-            case .ready, .waiting, .mediaUnchanged:
-                let connected = browserBrandRows(snapshot, now: now).filter { $0.connectedCount > 0 }.map(\.brand.displayName)
+            case .ready, .waiting, .mediaUnchanged, .custodyFull:
                 return .running(connected: connected)
             case .paused: return .paused
             case .notPaired: return .notPaired
-            case .unknown, .draining, .intakeOff: return .checking
-            case .unavailable, .shutdown, .sessionClosed: return .fault(UICopy.SOURCES_BROWSER_CANNOT_START)
-            case .custodyFull: return .fault(UICopy.SOURCES_BROWSER_FULL)
+            case .unknown, .draining, .intakeOff, .shutdown, .sessionClosed: return .checking
+            case .unavailable:
+                if startupState == .idle || startupState == .starting {
+                    return .checking
+                }
+                return .fault(UICopy.SOURCES_BROWSER_CANNOT_START, action: .retryBrowsers)
             case .hold(let reason):
-                return .fault(reason == "unaccepted_lost" ? UICopy.SOURCES_BROWSER_LOST_AND_HELD : UICopy.SOURCES_BROWSER_HELD)
+                if browserSyncHoldReasons.contains(reason) {
+                    return .running(connected: connected)
+                }
+                if reason == "unaccepted_lost" {
+                    return .fault(UICopy.SOURCES_BROWSER_LOST_AND_HELD, action: nil)
+                }
+                if reason == "local_io" {
+                    return .fault(UICopy.SOURCES_BROWSER_HELD, action: nil)
+                }
+                return .fault(UICopy.SOURCES_BROWSER_HELD, action: .retryBrowsers)
             }
         }()
         return deckBrowserStatePausing(beforePause, ownerPaused: ownerPaused)
@@ -171,6 +205,7 @@ extension AppState {
             safariExtensionNeedsAttention: safariExtensionNeedsAttention,
             hasJournal: deckHasJournal,
             ownerPaused: pauseManager.isPaused,
+            startupState: browserIntakeStartupState,
             now: Date()
         )
     }
@@ -209,7 +244,7 @@ extension AppState {
         let imports = importSource?.snapshot
         i.pending = uploadCoordinator.pendingCount + (imports?.countsAsWaiting ?? 0) + (glow?.available == true ? glow?.pending ?? 0 : 0)
         i.readyToReview = deckHasJournal ? ((imports?.readyToReviewCount ?? 0) + journalOnlyStagedReviews.count) : 0
-        if deckHasJournal, imports?.hasFault == true {
+        if deckHasJournal, importHasFault {
             i.held = .importsNeedYou
         } else if deckHasJournal, !uploadCoordinator.unwrittenSegments.isEmpty {
             i.held = .segmentsNotWritten

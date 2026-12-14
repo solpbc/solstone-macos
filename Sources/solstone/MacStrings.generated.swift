@@ -6834,6 +6834,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_screenshot_folderunreadable(_ name: String) -> String {
+        render("m6d61636f732e73637265656e73686f742e666f6c646572756e7265616461626c65", [name])
+    }
+
+    @usableFromInline
     static func macos_screenshot_screenshotsnowsaveto(_ name: String) -> String {
         render("m6d61636f732e73637265656e73686f742e73637265656e73686f74736e6f7773617665746f", [name])
     }
@@ -8001,6 +8006,16 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_terminal_heldsegments(_ count: Int) -> String {
         render("m6d61636f732e7465726d696e616c2e68656c647365676d656e7473", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
+    static func macos_terminal_helperfailed() -> String {
+        render("m6d61636f732e7465726d696e616c2e68656c7065726661696c6564", [])
+    }
+
+    @usableFromInline
+    static func macos_terminal_moveoldapp() -> String {
+        render("m6d61636f732e7465726d696e616c2e6d6f76656f6c64617070", [])
     }
 
     @usableFromInline

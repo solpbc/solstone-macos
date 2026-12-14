@@ -223,6 +223,7 @@ public final class CaptureManager {
         didSet { updateSiteSamplerDemand() }
     }
     internal var sessionSourcesForTesting: CaptureSources { sessionSources }
+    internal func setSessionSourcesForTesting(_ sources: CaptureSources) { sessionSources = sources }
     internal var configuredSourcesIncludeScreen: (@MainActor () -> Bool)?
     private let noteStore = ProtectedVideoNoteStore()
     private var clearSince: Date?
@@ -321,10 +322,31 @@ public final class CaptureManager {
     private let shareableContentProvider: @MainActor () async throws -> SCShareableContent
     private(set) var state: State = .idle {
         didSet {
+            if !state.isError {
+                lastOwnerErrorMessage = nil
+                lastErrorSources = []
+            }
             if oldValue.pausedReasons.contains(.protectedVideo) != state.pausedReasons.contains(.protectedVideo) {
                 onProtectedVideoPauseChanged?(state.pausedReasons.contains(.protectedVideo))
             }
         }
+    }
+    public private(set) var lastErrorSources: CaptureSources = []
+    public private(set) var lastOwnerErrorMessage: String?
+    public var isAutoRecovering: Bool {
+        lifecycleManager.isAutoRecovering
+    }
+    public var onRecoveryStateChanged: (@MainActor () -> Void)? {
+        get { lifecycleManager.onRecoveryStateChanged }
+        set { lifecycleManager.onRecoveryStateChanged = newValue }
+    }
+    /// Owner-facing capture error once automatic recovery has exhausted or does not apply.
+    /// Returns nil while auto-recovery is active or when permission state owns the message.
+    public var ownerVisibleCaptureError: (message: String, sources: CaptureSources)? {
+        guard state.isError, !lifecycleManager.isAutoRecovering, let message = lastOwnerErrorMessage else {
+            return nil
+        }
+        return (message, lastErrorSources)
     }
     public var onProtectedVideoPauseChanged: (@MainActor (Bool) -> Void)?
 
@@ -1828,17 +1850,50 @@ public final class CaptureManager {
     internal func enterNoDisplayRecovery() async {
         clearScreenFailure()
         _ = await finalizeActiveSegmentForTransition(stopAudio: true)
-        transitionToError(MacStrings.macos_capture_alldisplays(), error: CaptureError.noDisplaysAvailable, trigger: "no_displays")
+        transitionToError(
+            MacStrings.macos_capture_alldisplays(),
+            error: CaptureError.noDisplaysAvailable,
+            trigger: "no_displays",
+            sources: .screen
+        )
     }
 
-    private func transitionToError(_ message: String, error: Error, trigger: String) {
+    private static func sanitizedOwnerErrorMessage(for error: Error) -> String? {
+        if isPermissionError(error) {
+            return nil
+        }
+        if let captureError = error as? CaptureError, captureError == .noDisplaysAvailable {
+            return MacStrings.macos_capture_alldisplays()
+        }
+        return UICopy.SETTINGS_OBSERVATION_RECOVERY_FALLBACK
+    }
+
+    private func transitionToError(_ message: String, error: Error, trigger: String, sources: CaptureSources? = nil) {
         disarmProtectedVideoMonitoring()
         dropProtectedVideoNotesIfNeeded()
         let oldState = state.label
+        let resolvedSources: CaptureSources
+        if let sources, !sources.isEmpty {
+            resolvedSources = sources
+        } else if let captureError = error as? CaptureError, captureError == .noDisplaysAvailable {
+            resolvedSources = .screen
+        } else if trigger == "recovery_failed", !lastErrorSources.isEmpty {
+            resolvedSources = lastErrorSources
+        } else if !activeSources.isEmpty {
+            resolvedSources = activeSources
+        } else if !sessionSources.isEmpty {
+            resolvedSources = sessionSources
+        } else {
+            resolvedSources = [.screen, .microphone]
+        }
+        lastErrorSources = resolvedSources
+        lastOwnerErrorMessage = Self.sanitizedOwnerErrorMessage(for: error)
         state = .error(message)
         Logger.capture.info("[State] \(oldState, privacy: .public) -> error (trigger: \(trigger, privacy: .public), error: \(message, privacy: .public))")
+        if trigger != "recovery_failed" {
+            lifecycleManager.startRecoveryIfNeeded(error: error)
+        }
         onStateChanged?(state)
-        lifecycleManager.startRecoveryIfNeeded(error: error)
     }
 
     private func transitionFailure(for error: Error) -> TransitionFailure {

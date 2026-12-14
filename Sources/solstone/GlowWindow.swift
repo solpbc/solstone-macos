@@ -167,7 +167,6 @@ final class GlowWindow: NSWindow {
         let pointer = NSEvent.mouseLocation
         let pointed = NSScreen.screens.first { $0.frame.contains(pointer) }
         guard let screen = NSApp.keyWindow?.screen ?? pointed ?? NSScreen.main else { return }
-        NSApp.activate(ignoringOtherApps: true)
         let window = GlowWindow(contentRect: screen.frame, styleMask: .borderless, backing: .buffered, defer: false)
         window.title = MacStrings.macos_glow_name()
         window.hasShadow = false
@@ -248,10 +247,7 @@ final class GlowWindow: NSWindow {
                 return true
             }
         ])
-        Task { @MainActor in
-            guard controller.bundle != nil else { return }
-            session.open(controller.scene)
-        }
+        session.open(controller.scene)
     }
 
     @objc private func microphoneSettings() {

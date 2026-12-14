@@ -7,10 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- once your journal is updated, choose "open glow" from the solstone menu bar icon to speak or type a thought into your journal.
+
 ### Fixed
 
 - recent imports now show when a file reached your journal and only mark it complete or failed once your journal confirms the outcome, instead of marking every file as already in your journal.
 - the screenshots row in import no longer says screenshots come in on their own before you set them up.
+- sources no longer say "needs attention" during initial setup, startup, quit, brief retries, or routine waiting (including notes not on this mac yet, skipped Obsidian notes, and an interrupted first photo scan). if audio or screen cannot restart on its own, only the affected source asks for attention with a plain message instead of a system error.
+- browsers, Obsidian, activity, and private windows now offer direct buttons to fix issues (opening settings, choosing a folder, or trying again), including activity and private-window issues while screen is off. an Obsidian vault already in your journal now shows as "setting up" until you confirm it.
+- screenshots now notices when your screenshots folder goes missing or cannot be read and lets you choose a folder or try again. screenshots stays off when you turn it off, even if folder access changed, and keeps using the folder you chose when macos changes its default screenshot location.
+- terminal now asks for attention with a "try again" button if terminal intake stops repeatedly, adds a button to move solstone for tmux in, and no longer stays stuck on an old send error after waiting items are removed.
+- import now tries again on its own when your journal is busy, lets you reload the import list in place if it could not be read, and adds a "check for updates…" button when waiting on a journal update. Google Takeout photos issues now show in the menu bar and status too.
 
 ## [2.0.96] - 2026-12-13
 

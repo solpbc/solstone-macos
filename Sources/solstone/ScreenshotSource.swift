@@ -11,6 +11,7 @@ final class ScreenshotSource {
     private(set) var snapshot = ScreenshotSnapshot.notSetUp
 
     private let engine: ScreenshotEngine
+    internal var readerForTesting: any ScreenshotReading { engine.readerForTesting }
     private let pauseFact: @MainActor () -> ScreenshotPauseFact
     private let paired: @MainActor () -> Bool
     private let syncPaused: @MainActor () -> Bool
@@ -44,12 +45,14 @@ final class ScreenshotSource {
         paired: @escaping @MainActor () -> Bool,
         syncPaused: @escaping @MainActor () -> Bool,
         sourceTotals: SourceTotals? = nil,
-        reportDelivery: @escaping @Sendable () async -> Void = {}
+        reportDelivery: @escaping @Sendable () async -> Void = {},
+        glowPrivacy: GlowPrivacy?,
+        runsLoop: Bool = true
     ) -> ScreenshotSource {
         ScreenshotSource(
             engine: ScreenshotEngine(
                 directory: appSupportDirectory.appendingPathComponent("Solstone/screenshots", isDirectory: true),
-                reader: ScreenshotMacReader(),
+                reader: ScreenshotMacReader(glowPrivacy: glowPrivacy),
                 transport: ScreenshotLiveTransport(journal: journal),
                 totals: sourceTotals,
                 onDelivered: reportDelivery
@@ -60,7 +63,8 @@ final class ScreenshotSource {
             serverURL: {
                 guard case .url(let url) = await resolver.resolve() else { return nil }
                 return url
-            }
+            },
+            runsLoop: runsLoop
         )
     }
 

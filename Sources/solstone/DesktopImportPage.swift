@@ -210,8 +210,8 @@ enum ImportCopy {
         }
     }
 
-    static func statusRowSubline(_ snapshot: ImportSnapshot, extraReviewCount: Int = 0) -> String {
-        if snapshot.hasFault { return importsNeedYou }
+    static func statusRowSubline(_ snapshot: ImportSnapshot, extraReviewCount: Int = 0, forceFault: Bool = false) -> String {
+        if snapshot.hasFault || forceFault { return importsNeedYou }
         let totalReviews = snapshot.readyToReviewCount + max(0, extraReviewCount)
         if totalReviews > 0 { return pillReady(totalReviews) }
         if let active = snapshot.rows.first(where: { $0.kind == .sending }) {
@@ -524,6 +524,7 @@ struct DesktopImportPage: View {
     @State private var lastDiscoverySeenKey: String?
     @State private var didEnterDiscoveryVisibleCycle = false
     @State private var takeoutPhotosBusy = false
+    @State private var retryingStoreLoad = false
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
@@ -776,10 +777,21 @@ struct DesktopImportPage: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             if snapshot.storeUnreadable {
-                Text(ImportCopy.storeUnreadable)
-                    .font(.callout)
-                    .foregroundStyle(DeckStyle.attentionInk)
-                    .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(ImportCopy.storeUnreadable)
+                        .font(.callout)
+                        .foregroundStyle(DeckStyle.attentionInk)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Button(UICopy.SETTINGS_TRY_AGAIN) {
+                        guard !retryingStoreLoad else { return }
+                        retryingStoreLoad = true
+                        Task {
+                            _ = await appState.importSource?.retryLoad()
+                            retryingStoreLoad = false
+                        }
+                    }
+                    .disabled(retryingStoreLoad)
+                }
             }
 
             HStack(spacing: 10) {
@@ -1190,15 +1202,20 @@ struct DesktopImportPage: View {
                 .accessibilityAddTraits(.isHeader)
 
             if let hold = ImportCopy.queueHoldLine(snapshot) {
-                Text(hold)
-                    .font(.caption)
-                    .foregroundStyle(SetupChromeColor.softInk(for: scheme))
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, 9)
-                    .padding(.vertical, 7)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(SetupChromeColor.sheet(for: scheme)))
-                    .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(SetupChromeColor.hairline(for: scheme), lineWidth: 1))
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(hold)
+                        .font(.caption)
+                        .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                        .fixedSize(horizontal: false, vertical: true)
+                    if snapshot.waiting == .journalTooOld {
+                        Button(MacPhotosCopy.checkForUpdates) { openUpdates() }
+                    }
+                }
+                .padding(.horizontal, 9)
+                .padding(.vertical, 7)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(SetupChromeColor.sheet(for: scheme)))
+                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(SetupChromeColor.hairline(for: scheme), lineWidth: 1))
             }
 
             ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in

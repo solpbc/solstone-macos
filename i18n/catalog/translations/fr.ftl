@@ -852,7 +852,7 @@ macos.desktopimportpage.importswaituntilyouconfirmyourjournalsmark = les importa
 
 macos.desktopimportpage.importswaituntilyourjournalisupdated = les importations restent en attente jusqu’à la mise à jour de ton journal.
 
-macos.desktopimportpage.inyourjournal = dans ton journal.
+macos.desktopimportpage.inyourjournal = arrivé dans ton journal.
 
 macos.desktopimportpage.itsalreadygonefromthisdevice = cet élément n’est déjà plus sur cet appareil.
 
@@ -884,7 +884,7 @@ macos.desktopimportpage.savedonthisdevice = enregistré sur cet appareil :{ $sl
 
 macos.desktopimportpage.savingonthisdeviceof = enregistrement sur cet appareil :{ $slot0 }{ $value0 }{ $slot1 }sur{ $slot2 }{ $value1 }
 
-macos.desktopimportpage.screenshotscomeinontheirown = les captures d’écran arrivent automatiquement.
+macos.desktopimportpage.screenshotscomeinontheirown = captures d’écran que tu prends
 
 macos.desktopimportpage.sending = envoi en cours
 
@@ -2326,11 +2326,11 @@ macos.desktopimportpage.reviewiteminyourjournal = vérifier { $name } dans ton j
 
 macos.desktopimportpage.senditemagaintoreview = renvoyer { $name } pour vérification
 
-macos.desktopimportpage.inyourjournalrelative = dans ton journal · { $relative }
+macos.desktopimportpage.inyourjournalrelative = arrivé dans ton journal · { $relative }
 
-macos.desktopimportpage.recentrowa11y = { $name }, dans ton journal, { $relative }. ouvrir dans ton journal.
+macos.desktopimportpage.recentrowa11y = { $name }, arrivé dans ton journal, { $relative }. ouvrir dans ton journal.
 
-macos.desktopimportpage.recentrowplaina11y = { $name }, dans ton journal, { $relative }.
+macos.desktopimportpage.recentrowplaina11y = { $name }, arrivé dans ton journal, { $relative }.
 
 macos.desktopimportpage.tilevalue = { $state }. { $subline }.
 
@@ -3841,3 +3841,9 @@ macos.desktopimportpage.takeoutphotos.discovery.guarantee = l’analyse se fait 
 macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = les autres produits Google Takeout de cette exportation ne sont pas importés ici. pour importer un autre produit Google Takeout pris en charge, demande une exportation séparée sans Google Photos.
 macos.desktopimportpage.takeoutphotos.discovery.action.scanphotos = analyser les photos…
 macos.desktopimportpage.takeoutphotos.discovery.a11y.scanphotos = vérifier et analyser les photos depuis { $name }
+macos.desktopimportpage.recentcomplete = importation terminée · { $relative }
+macos.desktopimportpage.recentfailed = échec de l’importation · { $relative }
+macos.desktopimportpage.recentcompletea11y = { $name }, importation terminée, { $relative }. ouvrir dans ton journal.
+macos.desktopimportpage.recentcompleteplaina11y = { $name }, importation terminée, { $relative }.
+macos.desktopimportpage.recentfaileda11y = { $name }, échec de l’importation, { $relative }. ouvrir dans ton journal.
+macos.desktopimportpage.recentfailedplaina11y = { $name }, échec de l’importation, { $relative }.

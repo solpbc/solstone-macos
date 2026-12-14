@@ -151,6 +151,15 @@ enum CaptureIntent: Sendable, Equatable {
         return false
     }
 
+    var isGlowPause: Bool {
+        if case .pause(.glow, _) = self { return true }
+        return false
+    }
+
+    var isNonGlowPause: Bool {
+        isPause && !isGlowPause
+    }
+
     var isStop: Bool {
         if case .stop = self { return true }
         return false
@@ -228,6 +237,11 @@ public enum TransitionOutcome: Sendable {
     case heldForProtectedVideo
 }
 
+struct TransitionResult: Sendable {
+    let outcome: TransitionOutcome
+    let vetoReason: VetoReason?
+}
+
 enum VetoReason: Sendable, Equatable {
     case ownerPause
     case queuedPause
@@ -238,6 +252,7 @@ enum VetoReason: Sendable, Equatable {
     case timedOut
     case reset
     case aborted
+    case glow
 }
 
 public struct TransitionFailure: Error, Sendable {
@@ -276,13 +291,13 @@ final class CaptureExecutor {
     private struct QueuedIntent {
         var intent: CaptureIntent
         let admission: (@MainActor @Sendable () -> Bool)?
-        var waiters: [CheckedContinuation<TransitionOutcome, Never>]
+        var waiters: [CheckedContinuation<TransitionResult, Never>]
     }
 
     weak var delegate: (any CaptureLifecycleDelegate)?
 
     private var queue: [QueuedIntent] = []
-    private var inFlight: (snapshot: IntentSnapshot, task: Task<TransitionOutcome, Never>)?
+    private var inFlight: (snapshot: IntentSnapshot, task: Task<TransitionResult, Never>)?
     private var isPumping = false
     private var delayedUnlockTask: Task<Void, Never>?
     private let isScreenLocked: @MainActor () -> Bool
@@ -336,6 +351,13 @@ final class CaptureExecutor {
         _ intent: CaptureIntent,
         admission: (@MainActor @Sendable () -> Bool)? = nil
     ) async -> TransitionOutcome {
+        await enqueueWithResult(intent, admission: admission).outcome
+    }
+
+    func enqueueWithResult(
+        _ intent: CaptureIntent,
+        admission: (@MainActor @Sendable () -> Bool)? = nil
+    ) async -> TransitionResult {
         await withCheckedContinuation { continuation in
             enqueue(intent, admission: admission, continuation: continuation)
         }
@@ -360,7 +382,7 @@ final class CaptureExecutor {
         delayedUnlockTask?.cancel()
         delayedUnlockTask = nil
         for entry in queue {
-            resume(entry.waiters, with: .dropped)
+            resume(entry.waiters, with: TransitionResult(outcome: .dropped, vetoReason: nil))
         }
         queue.removeAll()
         inFlight?.task.cancel()
@@ -374,7 +396,7 @@ final class CaptureExecutor {
         var kept: [QueuedIntent] = []
         for entry in queue {
             if entry.intent.isPause || entry.intent.isResume {
-                resume(entry.waiters, with: .dropped)
+                resume(entry.waiters, with: TransitionResult(outcome: .dropped, vetoReason: nil))
             } else {
                 kept.append(entry)
             }
@@ -386,7 +408,7 @@ final class CaptureExecutor {
     private func enqueue(
         _ intent: CaptureIntent,
         admission: (@MainActor @Sendable () -> Bool)?,
-        continuation: CheckedContinuation<TransitionOutcome, Never>
+        continuation: CheckedContinuation<TransitionResult, Never>
     ) {
         if intent.isPause, intent.snapshot.kind != .pause(.glow) {
             delayedUnlockTask?.cancel()
@@ -414,7 +436,7 @@ final class CaptureExecutor {
         for entry in queue {
             if entry.intent.isResume, entry.intent.snapshot.kind != .resume(.glowClosed) {
                 lastVetoReason = .queuedPause
-                resume(entry.waiters, with: .dropped)
+                resume(entry.waiters, with: TransitionResult(outcome: .dropped, vetoReason: nil))
             } else {
                 kept.append(entry)
             }
@@ -428,8 +450,8 @@ final class CaptureExecutor {
             guard let self else { return }
             while !self.queue.isEmpty {
                 let entry = self.queue.removeFirst()
-                let outcome = await self.runTransition(entry.intent, admission: entry.admission)
-                self.resume(entry.waiters, with: outcome)
+                let result = await self.runTransition(entry.intent, admission: entry.admission)
+                self.resume(entry.waiters, with: result)
             }
             self.isPumping = false
         }
@@ -438,27 +460,37 @@ final class CaptureExecutor {
     private func runTransition(
         _ intent: CaptureIntent,
         admission: (@MainActor @Sendable () -> Bool)?
-    ) async -> TransitionOutcome {
-        let task = Task<TransitionOutcome, Never> { @MainActor [weak self] in
+    ) async -> TransitionResult {
+        let task = Task<TransitionResult, Never> { @MainActor [weak self] in
             // Ownership can change while this intent waits behind another transition.
-            guard let self, admission?() != false else { return .dropped }
+            guard let self, admission?() != false else {
+                return TransitionResult(outcome: .dropped, vetoReason: nil)
+            }
+            let outcome: TransitionOutcome
             switch intent {
             case .start(let reason, let sources, let disabledMicUIDs, let enabledMicUIDs):
-                return await self.runStart(reason, sources: sources, disabledMicUIDs: disabledMicUIDs, enabledMicUIDs: enabledMicUIDs)
+                outcome = await self.runStart(reason, sources: sources, disabledMicUIDs: disabledMicUIDs, enabledMicUIDs: enabledMicUIDs)
             case .stop(let reason):
-                return await self.runStop(reason)
+                outcome = await self.runStop(reason)
             case .rotate(let reason):
-                return await self.runRotate(reason)
+                outcome = await self.runRotate(reason)
             case .pause(let reason, let stopAudio):
-                return await self.runPause(reason, stopAudio: stopAudio)
+                outcome = await self.runPause(reason, stopAudio: stopAudio)
             case .resume(let reason):
-                return await self.runResume(reason)
+                outcome = await self.runResume(reason)
             }
+            let vetoReason: VetoReason?
+            if case .vetoed = outcome {
+                vetoReason = self.lastVetoReason
+            } else {
+                vetoReason = nil
+            }
+            return TransitionResult(outcome: outcome, vetoReason: vetoReason)
         }
         inFlight = (snapshot: intent.snapshot, task: task)
-        let outcome = await task.value
+        let result = await task.value
         inFlight = nil
-        return outcome
+        return result
     }
 
     var glowHeld = false
@@ -622,7 +654,10 @@ final class CaptureExecutor {
             return .dropped
         }
 
-        if glowHeld && reason == .recovery { return .vetoed }
+        if glowHeld && (reason == .recovery || reason == .glowClosed) {
+            lastVetoReason = .glow
+            return .vetoed
+        }
         guard !delegate.lifecycleOwnerPauseIsHeld || reason == .wake || reason == .unlock || reason == .glowClosed else {
             lastVetoReason = .ownerPause
             return .vetoed
@@ -672,15 +707,29 @@ final class CaptureExecutor {
         }
 
         if reason != .recovery {
+            if await vetoResumeForGlowIfNeeded(trigger: reason.trigger) {
+                return .vetoed
+            }
             if delegate.lifecycleProtectedVideoOnScreen() {
                 Logger.capture.info("[Executor] resume(\(reason.trigger, privacy: .public)) held for protected video")
                 delegate.lifecycleHoldForProtectedVideo()
                 return .heldForProtectedVideo
             }
             await preResumeSettle()
+            if await vetoResumeForGlowIfNeeded(trigger: reason.trigger) {
+                return .vetoed
+            }
         }
 
-        guard !Task.isCancelled, !delegate.lifecycleOwnerPauseIsHeld else {
+        if Task.isCancelled {
+            lastVetoReason = .reset
+            return .vetoed
+        }
+        if reason == .glowClosed {
+            if await vetoGlowClosedForSupersedingPauseIfNeeded(delegate: delegate, trigger: reason.trigger) {
+                return .vetoed
+            }
+        } else if delegate.lifecycleOwnerPauseIsHeld {
             lastVetoReason = .ownerPause
             return .vetoed
         }
@@ -694,13 +743,35 @@ final class CaptureExecutor {
             }
         } catch let error as TimeoutError {
             lastVetoReason = .timedOut
-            await shieldedAbort(reason.trigger, restore: restoreReasons)
+            if reason == .glowClosed {
+                await abortGlowClosedFailure(
+                    delegate: delegate,
+                    reason: reason,
+                    restoreReasons: restoreReasons,
+                    error: error,
+                    errorTrigger: "\(reason.trigger)_timeout",
+                    overrideVetoReason: .timedOut
+                )
+            } else {
+                await shieldedAbort(reason.trigger, restore: restoreReasons)
+            }
             Logger.capture.warning("[Executor] resume(\(reason.trigger, privacy: .public)) timed out")
-            _ = error
             return .vetoed
-        } catch is CancellationError {
-            lastVetoReason = .reset
-            await shieldedAbort(reason.trigger, restore: restoreReasons)
+        } catch let error as CancellationError {
+            if reason == .glowClosed, !Task.isCancelled {
+                lastVetoReason = .aborted
+                await abortGlowClosedFailure(
+                    delegate: delegate,
+                    reason: reason,
+                    restoreReasons: restoreReasons,
+                    error: error,
+                    errorTrigger: "\(reason.trigger)_cancelled",
+                    overrideVetoReason: nil
+                )
+            } else {
+                lastVetoReason = .reset
+                await shieldedAbort(reason.trigger, restore: restoreReasons)
+            }
             Logger.capture.info("[Executor] resume(\(reason.trigger, privacy: .public)) cancelled")
             return .vetoed
         } catch {
@@ -723,17 +794,27 @@ final class CaptureExecutor {
             return .vetoed
         }
 
-        if queue.contains(where: { $0.intent.isPause }) {
-            lastVetoReason = .queuedPause
-            await shieldedAbort(reason.trigger, restore: restoreReasons)
-            suspendedForRecovery = true
-            return .vetoed
+        if reason == .glowClosed {
+            if await vetoGlowClosedForSupersedingPauseIfNeeded(delegate: delegate, trigger: reason.trigger) {
+                return .vetoed
+            }
+        } else {
+            if queue.contains(where: { $0.intent.isNonGlowPause }) {
+                lastVetoReason = .queuedPause
+                suspendedForRecovery = true
+                await shieldedAbort(reason.trigger, restore: restoreReasons)
+                return .vetoed
+            }
+
+            if isScreenLocked() || delegate.lifecycleOwnerPauseIsHeld {
+                lastVetoReason = delegate.lifecycleOwnerPauseIsHeld ? .ownerPause : .screenLocked
+                suspendedForRecovery = true
+                await shieldedAbort(reason.trigger, restore: restoreReasons)
+                return .vetoed
+            }
         }
 
-        if isScreenLocked() || delegate.lifecycleOwnerPauseIsHeld {
-            lastVetoReason = delegate.lifecycleOwnerPauseIsHeld ? .ownerPause : .screenLocked
-            await shieldedAbort(reason.trigger, restore: restoreReasons)
-            suspendedForRecovery = true
+        if await vetoResumeForGlowIfNeeded(trigger: reason.trigger) {
             return .vetoed
         }
 
@@ -765,6 +846,99 @@ final class CaptureExecutor {
         return .committed
     }
 
+    private var queuedNonGlowPauseReasons: Set<PauseReason> {
+        var reasons: Set<PauseReason> = []
+        for entry in queue {
+            if case .pause(let pauseReason, _) = entry.intent, pauseReason != .glow {
+                reasons.insert(pauseReason)
+            }
+        }
+        return reasons
+    }
+
+    private func glowClosedSupersedingReasons(delegate: any CaptureLifecycleDelegate) -> Set<PauseReason>? {
+        var reasons = queuedNonGlowPauseReasons
+        if delegate.lifecycleOwnerPauseIsHeld { reasons.insert(.user) }
+        if isScreenLocked() { reasons.insert(.lock) }
+        return reasons.isEmpty ? nil : reasons
+    }
+
+    private func abortGlowClosedFailure(
+        delegate: any CaptureLifecycleDelegate,
+        reason: ResumeReason,
+        restoreReasons: Set<PauseReason>?,
+        error: Error,
+        errorTrigger: String,
+        overrideVetoReason: VetoReason?
+    ) async {
+        if let superseding = glowClosedSupersedingReasons(delegate: delegate) {
+            if let overrideVetoReason {
+                lastVetoReason = overrideVetoReason
+            } else {
+                lastVetoReason = !queuedNonGlowPauseReasons.isEmpty
+                    ? .queuedPause
+                    : (delegate.lifecycleOwnerPauseIsHeld ? .ownerPause : .screenLocked)
+            }
+            if !superseding.isDisjoint(with: [.lock, .sleep]) {
+                suspendedForRecovery = true
+            }
+            await shieldedAbort(reason.trigger, restore: superseding)
+            return
+        }
+        await shieldedAbort(reason.trigger, restore: restoreReasons)
+        if let superseding = glowClosedSupersedingReasons(delegate: delegate) {
+            if let overrideVetoReason {
+                lastVetoReason = overrideVetoReason
+            } else {
+                lastVetoReason = !queuedNonGlowPauseReasons.isEmpty
+                    ? .queuedPause
+                    : (delegate.lifecycleOwnerPauseIsHeld ? .ownerPause : .screenLocked)
+            }
+            if !superseding.isDisjoint(with: [.lock, .sleep]) {
+                suspendedForRecovery = true
+            }
+            await shieldedAbort(reason.trigger, restore: superseding)
+        } else if !Task.isCancelled, !(glowHeld || queue.contains(where: { $0.intent.isGlowPause })) {
+            delegate.lifecycleTransitionToError(
+                message: MacStrings.macos_capture_resume(reason.displayTrigger, error.localizedDescription),
+                error: error,
+                trigger: errorTrigger
+            )
+        }
+    }
+
+    private func vetoGlowClosedForSupersedingPauseIfNeeded(
+        delegate: any CaptureLifecycleDelegate,
+        trigger: String
+    ) async -> Bool {
+        let nonGlowPauses = queuedNonGlowPauseReasons
+        guard let reasons = glowClosedSupersedingReasons(delegate: delegate) else { return false }
+        if !nonGlowPauses.isEmpty {
+            lastVetoReason = .queuedPause
+        } else {
+            lastVetoReason = delegate.lifecycleOwnerPauseIsHeld ? .ownerPause : .screenLocked
+        }
+        if !reasons.isDisjoint(with: [.lock, .sleep]) {
+            suspendedForRecovery = true
+        }
+        await shieldedAbort(trigger, restore: reasons)
+        return true
+    }
+
+    private func vetoResumeForGlowIfNeeded(trigger: String) async -> Bool {
+        guard !Task.isCancelled,
+              glowHeld || queue.contains(where: { $0.intent.isGlowPause }),
+              !queue.contains(where: { $0.intent.isNonGlowPause }),
+              !isScreenLocked(),
+              delegate?.lifecycleOwnerPauseIsHeld != true else {
+            return false
+        }
+        lastVetoReason = .glow
+        suspendedForRecovery = false
+        await shieldedAbort(trigger, restore: [.glow])
+        return true
+    }
+
     private func shieldedAbort(_ trigger: String, restore: Set<PauseReason>?) async {
         await Task { @MainActor [weak self] in
             await self?.delegate?.lifecycleAbortPreparedResume(restore: restore, trigger: trigger)
@@ -772,11 +946,11 @@ final class CaptureExecutor {
     }
 
     private func resume(
-        _ waiters: [CheckedContinuation<TransitionOutcome, Never>],
-        with outcome: TransitionOutcome
+        _ waiters: [CheckedContinuation<TransitionResult, Never>],
+        with result: TransitionResult
     ) {
         for waiter in waiters {
-            waiter.resume(returning: outcome)
+            waiter.resume(returning: result)
         }
     }
 }

@@ -3,6 +3,7 @@
 
 import Foundation
 import MacTestSupport
+import ScreenCaptureKit
 import SolstoneCore
 import Testing
 @testable import solstone
@@ -865,6 +866,124 @@ struct CaptureCoordinatorTests {
         #expect(noted.stageToken == SegmentSetAsideStage.metadataSeal.rawValue)
     }
 
+    @Test func autoRecoverySuppressesOwnerErrorScopesNoDisplaysToScreenAndSanitizesRawNSError() async throws {
+        // 1. Dual-source [.screen, .microphone] session throwing noDisplaysAvailable across every
+        // recovery attempt stays suppressed while auto-recovering and surfaces ONLY on .screen once exhausted.
+        let scheduler1 = FakeRecoveryScheduler()
+        let suite1 = "CaptureCoordinatorWave3.1.\(UUID().uuidString)"
+        let defaults1 = try #require(UserDefaults(suiteName: suite1))
+        defer { defaults1.removePersistentDomain(forName: suite1) }
+        let (coordinator1, root1) = try makeCoordinator(
+            recoveryScheduler: scheduler1,
+            permissionDefaults: defaults1,
+            shareableContentProvider: { throw CaptureManager.CaptureError.noDisplaysAvailable }
+        )
+        defer { try? FileManager.default.removeItem(at: root1) }
+        coordinator1.captureManager.setSessionSourcesForTesting([.screen, .microphone])
+        coordinator1.activate()
+
+        await coordinator1.captureManager.enterNoDisplayRecovery()
+        #expect(coordinator1.captureManager.state.isError)
+        #expect(coordinator1.captureManager.isAutoRecovering)
+        #expect(coordinator1.ownerCaptureError == nil)
+
+        // First recovery attempt via noteDisplayChange() hits lifecycleTransitionToError(trigger: "recovery_failed").
+        await coordinator1.captureManager.lifecycleManager.noteDisplayChange()
+        #expect(coordinator1.captureManager.isAutoRecovering)
+        #expect(coordinator1.ownerCaptureError == nil)
+        #expect(coordinator1.captureManager.lastErrorSources == .screen)
+
+        // Exhaust remaining automatic recovery attempts; ownerCaptureError must surface on .screen ONLY.
+        var guardTicks = 0
+        while coordinator1.captureManager.isAutoRecovering && guardTicks < 30 {
+            await scheduler1.fireNext()
+            guardTicks += 1
+        }
+        #expect(!coordinator1.captureManager.isAutoRecovering)
+        let surfaced = try #require(coordinator1.ownerCaptureError)
+        #expect(surfaced.sources == .screen)
+        #expect(surfaced.message == MacStrings.macos_capture_alldisplays())
+
+        // 2. Fresh coordinator negative twin: raw NSError prose stays suppressed while recovering
+        // and sanitizes to SETTINGS_OBSERVATION_RECOVERY_FALLBACK once automatic recovery exhausts.
+        let rawError = NSError(
+            domain: "SCKit",
+            code: 1,
+            userInfo: [NSLocalizedDescriptionKey: "SCContentFilter_INTERNAL_SENTINEL"]
+        )
+        let scheduler2 = FakeRecoveryScheduler()
+        let suite2 = "CaptureCoordinatorWave3.2.\(UUID().uuidString)"
+        let defaults2 = try #require(UserDefaults(suiteName: suite2))
+        defer { defaults2.removePersistentDomain(forName: suite2) }
+        let (coordinator2, root2) = try makeCoordinator(
+            recoveryScheduler: scheduler2,
+            permissionDefaults: defaults2,
+            shareableContentProvider: { throw rawError }
+        )
+        defer { try? FileManager.default.removeItem(at: root2) }
+        coordinator2.captureManager.setSessionSourcesForTesting([.screen, .microphone])
+        coordinator2.activate()
+
+        coordinator2.captureManager.lifecycleTransitionToError(
+            message: "SCContentFilter_INTERNAL_SENTINEL",
+            error: rawError,
+            trigger: "rotation_failed"
+        )
+        #expect(coordinator2.captureManager.isAutoRecovering)
+        #expect(coordinator2.ownerCaptureError == nil)
+        var rawTicks = 0
+        while coordinator2.captureManager.isAutoRecovering && rawTicks < 30 {
+            await scheduler2.fireNext()
+            rawTicks += 1
+        }
+        #expect(!coordinator2.captureManager.isAutoRecovering)
+        let sanitized = try #require(coordinator2.ownerCaptureError)
+        #expect(!sanitized.message.contains("SCContentFilter_INTERNAL_SENTINEL"))
+        #expect(sanitized.message == UICopy.SETTINGS_OBSERVATION_RECOVERY_FALLBACK)
+    }
+
+    @Test func everGrantedStartsFalseAndSeedsFromSourceTotalsForUpgradingInstalls() throws {
+        let suiteName = "CaptureEverGranted.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+        let root = try makeTempDirectory("ever-granted")
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let captureManager = CaptureManager(storageManager: StorageManager(baseDirectory: root))
+        let coordinator = CaptureCoordinator(
+            captureManager: captureManager,
+            pauseManager: PauseManager(),
+            audioDeviceMonitor: AudioDeviceMonitor(startListening: false),
+            isTerminating: { false },
+            configProvider: { (.all, [], []) },
+            bannerSink: { _ in },
+            permissionPollScheduler: PermissionPollTestScheduler().scheduler,
+            permissionDefaults: defaults
+        )
+        #expect(!coordinator.microphoneEverGranted)
+        #expect(!coordinator.screenRecordingEverGranted)
+
+        let totals = SourceTotals(directory: root, clock: SourceTotals.Clock(now: Date(), timeZone: .current))
+        _ = totals.applyCapture(segmentID: "seg-1", audioMilliseconds: 5000, screenMilliseconds: 0)
+        coordinator.seedEverGrantedIfNeeded(from: totals.view())
+        #expect(coordinator.microphoneEverGranted)
+        #expect(!coordinator.screenRecordingEverGranted)
+
+        // Persisted across relaunch in the isolated suite.
+        let relaunched = CaptureCoordinator(
+            captureManager: captureManager,
+            pauseManager: PauseManager(),
+            audioDeviceMonitor: AudioDeviceMonitor(startListening: false),
+            isTerminating: { false },
+            configProvider: { (.all, [], []) },
+            bannerSink: { _ in },
+            permissionPollScheduler: PermissionPollTestScheduler().scheduler,
+            permissionDefaults: defaults
+        )
+        #expect(relaunched.microphoneEverGranted)
+        #expect(!relaunched.screenRecordingEverGranted)
+    }
+
     private func makeCoordinator(
         pauseManager: PauseManager = PauseManager(),
         isTerminating: @escaping CaptureCoordinator.IsTerminatingProvider = { false },
@@ -877,6 +996,8 @@ struct CaptureCoordinatorTests {
         screenPermissionProvider: ScreenRecordingPermissionProvider = .live,
         permissionPollScheduler: PermissionPollScheduler? = nil,
         recoveryScheduler: FakeRecoveryScheduler? = nil,
+        permissionDefaults: UserDefaults? = nil,
+        shareableContentProvider: (@MainActor () async throws -> SCShareableContent)? = nil,
         classifiedLog: any ClassifiedLogSinking = LoggerClassifiedLogSink.general
     ) throws -> (CaptureCoordinator, URL) {
         let root = try makeTempDirectory("capture-coordinator")
@@ -885,6 +1006,7 @@ struct CaptureCoordinatorTests {
         if let recoveryScheduler {
             captureManager = CaptureManager(
                 storageManager: storageManager,
+                shareableContentProvider: shareableContentProvider ?? { try await SCShareableContent.current },
                 streamFactory: defaultCaptureStreamFactory,
                 recoveryScheduler: { delay, fire in
                     recoveryScheduler.schedule(delay: delay, fire: fire)
@@ -904,7 +1026,8 @@ struct CaptureCoordinatorTests {
             startOperation: startOperation,
             screenPermissionProvider: screenPermissionProvider,
             permissionPollScheduler: permissionPollScheduler ?? PermissionPollTestScheduler().scheduler,
-            classifiedLog: classifiedLog
+            classifiedLog: classifiedLog,
+            permissionDefaults: permissionDefaults ?? UserDefaults(suiteName: "CaptureCoordinatorTests.\(UUID().uuidString)")!
         )
         coordinator.microphoneAuthorizationCause = .authorized
         coordinator.publishScreenRecordingPermission(.granted)

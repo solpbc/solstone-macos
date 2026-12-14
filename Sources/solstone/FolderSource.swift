@@ -40,6 +40,8 @@ final class FolderSource {
     private var photoRetryAfter: [String: Date] = [:]
     private var activePhotoSyncTokens: [String: UUID] = [:]
     let photoIOCounters = FolderPhotoIOCounters()
+    internal var readerForTesting: any FolderSystemReading { reader }
+    internal var engineReaderForTesting: any FolderSystemReading { engine.readerForTesting }
 
     init(
         engine: FolderSourceEngine,
@@ -80,9 +82,11 @@ final class FolderSource {
         syncPaused: @escaping @MainActor () -> Bool,
         overlapContext: @escaping @MainActor () -> FolderSourceEngine.OverlapContext,
         sourceTotals: SourceTotals? = nil,
-        reportDelivery: @escaping @Sendable () async -> Void = {}
+        reportDelivery: @escaping @Sendable () async -> Void = {},
+        glowPrivacy: GlowPrivacy?,
+        runsLoop: Bool = true
     ) -> FolderSource {
-        let reader = FolderSourceMacReader()
+        let reader = FolderSourceMacReader(glowPrivacy: glowPrivacy)
         let engine = FolderSourceEngine(
             directory: appSupportDirectory.appendingPathComponent("Solstone/folders", isDirectory: true),
             reader: reader,
@@ -103,7 +107,8 @@ final class FolderSource {
             },
             overlapContext: overlapContext,
             cloudFetchHoldReason: { policy.holdReason },
-            cloudPolicy: policy
+            cloudPolicy: policy,
+            runsLoop: runsLoop
         )
         policy.onHoldReasonChanged = { [weak source] reason in
             guard let source else { return }

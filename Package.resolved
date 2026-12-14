@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/solpbc/solstone-photos-swift.git",
       "state" : {
-        "revision" : "7d44f3498d425b6f5046a642aadef2038af1ce3f",
-        "version" : "0.2.15"
+        "revision" : "43838b3122439bc35c9bbf42f96775a1876bf4c2",
+        "version" : "0.2.16"
       }
     },
     {

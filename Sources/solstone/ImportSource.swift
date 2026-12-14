@@ -273,6 +273,17 @@ final class ImportSource {
         Task { await refresh(sending: true) }
     }
 
+    /// Re-reads an unreadable custody store and resumes recovery + delivery if readable again.
+    @discardableResult
+    func retryLoad() async -> Bool {
+        let recovered = await engine.retryLoad()
+        await refresh(sending: recovered)
+        if recovered {
+            await reconcileNow()
+        }
+        return recovered
+    }
+
     /// Reconciles `ready to review` items via `GET /app/import/api/<id>` even when `waiting == 0`.
     func reconcile() {
         Task { await reconcileNow() }

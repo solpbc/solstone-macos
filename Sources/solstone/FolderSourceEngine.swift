@@ -296,6 +296,7 @@ actor FolderSourceEngine {
     private let ledgerURL: URL
     private let photosDirectoryURL: URL
     private let reader: any FolderSystemReading
+    nonisolated internal var readerForTesting: any FolderSystemReading { reader }
     private let totals: SourceTotals?
     private let timeZone: @Sendable () -> TimeZone
     private let onDelivered: @Sendable () async -> Void
@@ -2910,10 +2911,10 @@ actor FolderSourceEngine {
         let home = reader.homePath()
         let summaries: [FolderSummary] = ledger.folders.map { f in
             let state: DeckStateWord
-            if f.attention != nil {
-                state = .needsAttention
-            } else if f.mode == .settingUp {
+            if f.mode == .settingUp {
                 state = .settingUp
+            } else if f.attention != nil {
+                state = .needsAttention
             } else if f.mode == .off {
                 state = .off
             } else if f.mode == .paused || ownerPaused {

@@ -23409,6 +23409,26 @@
       "selector": null
     },
     {
+      "id": "macos.screenshot.folderunreadable",
+      "resource": "m6d61636f732e73637265656e73686f742e666f6c646572756e7265616461626c65",
+      "namespace": "macos.screenshot",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.screenshot.from",
       "resource": "m6d61636f732e73637265656e73686f742e66726f6d",
       "namespace": "macos.screenshot",
@@ -27891,6 +27911,30 @@
         "enum_values": [],
         "enum_default": null
       }
+    },
+    {
+      "id": "macos.terminal.helperfailed",
+      "resource": "m6d61636f732e7465726d696e616c2e68656c7065726661696c6564",
+      "namespace": "macos.terminal",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.terminal.moveoldapp",
+      "resource": "m6d61636f732e7465726d696e616c2e6d6f76656f6c64617070",
+      "namespace": "macos.terminal",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
     },
     {
       "id": "macos.terminalcontinuityplan.status",

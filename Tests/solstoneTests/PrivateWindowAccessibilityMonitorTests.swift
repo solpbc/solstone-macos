@@ -53,7 +53,7 @@ struct PrivateWindowAccessibilityMonitorTests {
         monitor.stop()
     }
 
-    @Test func firstAskKeepsWaitingButDoesNotConcealFailedReads() async {
+    @Test func firstAskKeepsWaitingCalmUntilGrantedThenFlagsRevocation() async {
         let polling = ManualAccessibilityPolling()
         let reader = AccessibilitySampleReader(false)
         let monitor = PrivateWindowAccessibilityMonitor(readWorks: { await reader.read() }, scheduler: polling.scheduler)
@@ -64,12 +64,13 @@ struct PrivateWindowAccessibilityMonitorTests {
         await polling.passes[0]()
         await polling.passes[0]()
         #expect(monitor.state == .waiting)
-        #expect(monitor.needsAttention)
+        #expect(!monitor.needsAttention)
         #expect(!monitor.hasWorkedSinceAsking)
         await reader.set(true)
         await polling.passes[0]()
         #expect(monitor.state == .working)
         #expect(monitor.hasWorkedSinceAsking)
+        #expect(!monitor.needsAttention)
         await reader.set(false)
         await polling.passes[0]()
         #expect(monitor.state == .notWorking)
@@ -78,6 +79,20 @@ struct PrivateWindowAccessibilityMonitorTests {
         #expect(monitor.state == .off)
         #expect(!monitor.needsAttention)
         #expect(polling.cancelled == [0])
+    }
+
+    @Test func relaunchWithoutAccessibilityFlagsNotWorking() async {
+        let polling = ManualAccessibilityPolling()
+        let reader = AccessibilitySampleReader(false)
+        let monitor = PrivateWindowAccessibilityMonitor(readWorks: { await reader.read() }, scheduler: polling.scheduler)
+        // Relaunch restores interests without prepareForOwnerEnable() (askedThisSession == false).
+        monitor.setInterests(privateWindows: true, sites: false)
+        #expect(monitor.state == .checking)
+        #expect(!monitor.needsAttention)
+        await polling.passes[0]()
+        #expect(monitor.state == .notWorking)
+        #expect(monitor.needsAttention)
+        monitor.stop()
     }
 
     @Test(arguments: [false, true])
@@ -105,7 +120,8 @@ struct PrivateWindowAccessibilityMonitorTests {
         await first.value
         #expect(monitor.lastReadWorks == !obsoleteWorks)
         #expect(monitor.hasWorkedSinceAsking == !obsoleteWorks)
-        #expect(monitor.needsAttention == obsoleteWorks)
+        // prepareForOwnerEnable() stays in .waiting (calm) on initial false read and .working on true read.
+        #expect(!monitor.needsAttention)
         monitor.stop()
     }
 

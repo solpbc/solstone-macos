@@ -964,7 +964,7 @@ struct SettingsView: View {
 
             Group {
                 if rows.contains(where: { $0.needsAppUpdate }) { Text(UICopy.SOURCES_BROWSER_NEWER_EXTENSION) }
-                if verdict.fullSecondary { Text(UICopy.SOURCES_BROWSER_FULL) }
+                if verdict.lead == .custodyFull || verdict.fullSecondary { Text(UICopy.SOURCES_BROWSER_FULL) }
                 if verdict.stale { Text(UICopy.SOURCES_BROWSER_STALE) }
                 browserPendingDiscardLine
                 if verdict.showsDeliveryLine { Text(UICopy.SOURCES_BROWSER_DELIVERY_FAILED) }
@@ -1225,7 +1225,10 @@ struct SettingsView: View {
                         case .denied:
                             microphoneSettingsButton(message: UICopy.SETTINGS_PERMISSIONS_MIC_DENIED)
                         case .restricted:
-                            microphoneSettingsButton(message: UICopy.SETTINGS_PERMISSIONS_MIC_RESTRICTED)
+                            Text(UICopy.SETTINGS_PERMISSIONS_MIC_RESTRICTED)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
                         case .notDetermined:
                             Button(UICopy.SETTINGS_PERMISSIONS_ENABLE_MICROPHONE) {
                                 Task {

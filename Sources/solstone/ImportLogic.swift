@@ -400,7 +400,7 @@ func classifyImportResponse(
 ) -> ImportOutcome {
     if loopbackRefused { return .retry(cause: "loopback-refused") }
     if status == 401 || status == 403 { return .authStop }
-    if status == 408 || (500...599).contains(status) { return .retry(cause: "http-\(status)") }
+    if status == 408 || status == 429 || (500...599).contains(status) { return .retry(cause: "http-\(status)") }
     if status == 200 {
         guard let root = (try? JSONSerialization.jsonObject(with: body)) as? [String: Any] else {
             return .retry(cause: "unreadable-answer")
@@ -697,7 +697,7 @@ func classifyUploadCreateResponse(
             availableBytes: jsonInt64(root?["available_bytes"])
         )
     }
-    if status == 408 || (500...599).contains(status) { return .retry(cause: "http-\(status)") }
+    if status == 408 || status == 429 || (500...599).contains(status) { return .retry(cause: "http-\(status)") }
     if status == 200 || status == 201 {
         guard let root = (try? JSONSerialization.jsonObject(with: body)) as? [String: Any] else {
             return .retry(cause: "unreadable-answer")
@@ -773,7 +773,7 @@ func classifyUploadChunkResponse(
         let error = (root?["error"] as? String).map { String($0.prefix(300)) } ?? importGenericRefusal
         return .insufficientSpace(error: error)
     }
-    if status == 408 || (500...599).contains(status) { return .retry(cause: "http-\(status)") }
+    if status == 408 || status == 429 || (500...599).contains(status) { return .retry(cause: "http-\(status)") }
     if status == 200 {
         guard let root = (try? JSONSerialization.jsonObject(with: body)) as? [String: Any],
               let returnedID = root["upload_id"] as? String, !returnedID.isEmpty,
@@ -825,7 +825,7 @@ func classifyUploadStatusResponse(
     if loopbackRefused { return .retry(cause: "loopback-refused") }
     if status == 401 || status == 403 { return .authStop }
     if status == 404 { return .uploadNotFound }
-    if status == 408 || (500...599).contains(status) { return .retry(cause: "http-\(status)") }
+    if status == 408 || status == 429 || (500...599).contains(status) { return .retry(cause: "http-\(status)") }
     guard status == 200,
           let root = (try? JSONSerialization.jsonObject(with: body)) as? [String: Any],
           root["status"] as? String == "open", root["client_item_id"] as? String == expectedItem,
@@ -855,7 +855,7 @@ func classifyUploadCommitResponse(
     if loopbackRefused { return .retry(cause: "loopback-refused") }
     if status == 401 || status == 403 { return .authStop }
     if status == 404 { return .uploadNotFound }
-    if status == 408 || (500...599).contains(status) { return .retry(cause: "http-\(status)") }
+    if status == 408 || status == 429 || (500...599).contains(status) { return .retry(cause: "http-\(status)") }
     if status == 200 {
         guard let root = (try? JSONSerialization.jsonObject(with: body)) as? [String: Any] else {
             return .retry(cause: "unreadable-answer")

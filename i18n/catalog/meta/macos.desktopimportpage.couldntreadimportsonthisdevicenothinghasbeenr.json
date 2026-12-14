@@ -1,5 +1,5 @@
 {
-  "description": "couldn't read imports on this device. nothing has been removed. restart the solstone app to try again.",
+  "description": "couldn't read imports on this device. nothing has been removed. try again to reload them.",
   "context": "Shown by Sources/solstone/DesktopImportPage.swift. Arguments preserve the existing presentation values.",
   "surfaces": [
     "native-app"
@@ -10,7 +10,7 @@
   "arguments": [],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "f9676a7da9d7b1e58e930de6a9003692f222ccc27eef35e7598679da3f84f023",
+  "source_revision": "94379930e46cbf7acc93019d0c50a7cfd1d76d0522ba43970571c134c1a1b1ff",
   "risk": "routine",
   "auto_merge": true
 }

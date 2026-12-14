@@ -2941,6 +2941,58 @@ struct ImportEngineTests {
         #expect(putReq.headers["expect"] == nil)
         #expect(putReq.body == chunk)
     }
+
+    @Test func http429IsRetryableAcrossAllFiveImportClassifiers() {
+        let body = Data(#"{"error":"slow down"}"#.utf8)
+        #expect(classifyImportResponse(.save, status: 429, body: body) == .retry(cause: "http-429"))
+        #expect(classifyImportResponse(.start, expectedImport: "20261213_000000", status: 429, body: body) == .retry(cause: "http-429"))
+        #expect(classifyUploadCreateResponse(expectedItem: "i1", expectedTotal: 100, status: 429, body: body) == .retry(cause: "http-429"))
+        #expect(classifyUploadChunkResponse(status: 429, expectedID: "u1", body: body) == .retry(cause: "http-429"))
+        #expect(classifyUploadStatusResponse(status: 429, expectedItem: "i1", body: body) == .retry(cause: "http-429"))
+        #expect(classifyUploadCommitResponse(status: 429, body: body) == .retry(cause: "http-429"))
+    }
+
+    @Test @MainActor func retryLoadRecoversCorruptCustodyStoreAndClearsStoreUnreadable() async throws {
+        let dir = try tempDir("retry-load")
+        let root = dir.appendingPathComponent("store", isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        let recordURL = root.appendingPathComponent("custody.json")
+        try Data("{corrupt json".utf8).write(to: recordURL)
+
+        let transport = FakeImportTransport()
+        let engine = makeEngine(root, transport)
+        let source = ImportSource(engine: engine, facts: { self.facts }, serverURL: { nil }, runsLoop: false)
+        await source.start()
+        #expect(source.snapshot.storeUnreadable)
+        #expect(await source.retryLoad() == false)
+        #expect(source.snapshot.storeUnreadable)
+
+        // Missing custody.json with an orphaned staged item directory on disk must refuse recovery
+        // rather than letting recover() delete the owner's staged copy.
+        let orphanDir = root.appendingPathComponent("orphan-item", isDirectory: true)
+        try FileManager.default.createDirectory(at: orphanDir, withIntermediateDirectories: true)
+        let orphanPayload = orphanDir.appendingPathComponent("payload")
+        try Data("owner bytes".utf8).write(to: orphanPayload)
+        try FileManager.default.removeItem(at: recordURL)
+        #expect(await source.retryLoad() == false)
+        #expect(source.snapshot.storeUnreadable)
+        #expect(FileManager.default.fileExists(atPath: orphanPayload.path))
+
+        // Replace corrupt/missing custody.json with valid empty record (after clearing orphan) and retryLoad().
+        try FileManager.default.removeItem(at: orphanDir)
+        try Data(#"{"version":1,"items":[]}"#.utf8).write(to: recordURL)
+        #expect(await source.retryLoad() == true)
+        #expect(!source.snapshot.storeUnreadable)
+
+        // A repeat retryLoad() after recovery must NOT re-run recover() and wipe an active .staging/ entry.
+        let activeStaging = root.appendingPathComponent(".staging/in-flight-add", isDirectory: true)
+        try FileManager.default.createDirectory(at: activeStaging, withIntermediateDirectories: true)
+        let stagedPayload = activeStaging.appendingPathComponent("payload")
+        try Data("staging bytes".utf8).write(to: stagedPayload)
+        #expect(await source.retryLoad() == true)
+        #expect(FileManager.default.fileExists(atPath: stagedPayload.path))
+        source.shutdown()
+    }
 }
 
 @Test @MainActor func discoveryRejectsPairingChangesBeforeDispatchAndDuringExchange() async {

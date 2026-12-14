@@ -129,8 +129,24 @@ final class DesktopActivitySource {
         updateTimer()
         // A new explicit setting action can retry failed storage, preserving its old checkpoint.
         if failed {
-            do { try store.recover(); failed = false } catch { fail(); return }
+            do { try store.recover(); failed = false; notifyPublication() } catch { fail(); return }
         }
+        updateCollecting()
+        sample()
+    }
+
+    /// Explicit owner retry when activity storage failed.
+    func retryFromFailure() {
+        guard enabled, failed else { return }
+        do {
+            try store.recover()
+            failed = false
+            notifyPublication()
+        } catch {
+            fail()
+            return
+        }
+        updateTimer()
         updateCollecting()
         sample()
     }

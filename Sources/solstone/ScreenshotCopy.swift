@@ -68,6 +68,10 @@ enum ScreenshotCopy {
         MacStrings.macos_screenshot_screenshotsnowsaveto("\(name)") // D6
     }
 
+    static func folderUnreadable(_ name: String) -> String {
+        MacStrings.macos_screenshot_folderunreadable("\(name)")
+    }
+
     static func desktopStays(_ name: String) -> String {
         MacStrings.macos_screenshot_otherfilesonyour("\(name)") // D2
     }

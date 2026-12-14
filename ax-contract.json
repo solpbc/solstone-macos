@@ -65,6 +65,7 @@
         "expansions" : [
           "home",
           "service",
+          "glow",
           "observer",
           "updates",
           "help",
@@ -77,6 +78,7 @@
         "expansions" : [
           "home",
           "service",
+          "glow",
           "observer",
           "updates",
           "help"

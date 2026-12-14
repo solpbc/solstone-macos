@@ -42,7 +42,7 @@ struct ShellMenuContent: View {
             hasJournal: appState.deckHasJournal,
             canOpenJournal: appState.canOpenJournal,
             update: updateController.durableUpdateStatus,
-            importHasFault: appState.importSource?.snapshot.hasFault ?? false
+            importHasFault: appState.importHasFault
         )
     }
 

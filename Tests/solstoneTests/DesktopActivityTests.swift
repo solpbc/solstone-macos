@@ -452,4 +452,35 @@ struct DesktopActivityTests {
         await task?.value
         #expect(artifacts(root).isEmpty)
     }
+
+    @Test @MainActor func retryFromFailureRecoversAndNotifiesPublication() async throws {
+        let root = try root(); defer { try? FileManager.default.removeItem(at: root) }
+        let captures = root.appendingPathComponent("captures")
+        // Block activity-pending with a regular file so initial checkpoint write fails cleanly.
+        let pendingBlocker = root.appendingPathComponent("activity-pending")
+        try Data("blocker".utf8).write(to: pendingBlocker)
+        let app = DesktopActivityApp(pid: 42, name: "Fixture", bundleID: "example.fixture")
+        var sealedCount = 0
+        let source = DesktopActivitySource(
+            storage: StorageManager(baseDirectory: captures),
+            eligibility: { true },
+            locked: { false },
+            foreground: { app },
+            reader: { _, _, _ in DesktopActivityObservation(rows: [DesktopActivityRow(kind: "foreground", method: "nsworkspace", app: "Fixture")]) },
+            onSealed: { sealedCount += 1 }
+        )
+        var config = AppConfig(); config.isActivityEnabled = true
+        source.start(config: config)
+        await source.sample()?.value
+        #expect(source.failed)
+
+        // Remove blocker and trigger explicit retryFromFailure().
+        try FileManager.default.removeItem(at: pendingBlocker)
+        source.retryFromFailure()
+        #expect(!source.failed)
+        await source.sample()?.value
+        source.invalidate()
+        #expect(sealedCount >= 1)
+        source.stop()
+    }
 }

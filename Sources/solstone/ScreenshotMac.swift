@@ -116,7 +116,7 @@ final class ScreenshotReadCache: @unchecked Sendable {
 }
 
 struct ScreenshotMacReader: ScreenshotReading {
-    var glowPrivacy: GlowPrivacy? = .shared
+    var glowPrivacy: GlowPrivacy? = nil
     let cache = ScreenshotReadCache()
 
     func systemFolder() -> ScreenshotFolder { ScreenshotMac.systemFolder() }

@@ -5,19 +5,16 @@ import Foundation
 import os
 
 enum GlowRelease {
-    // Enable only when the journal and app are both ready for owners.
-    #if SOLSTONE_GLOW_DEV
     static let enabled = true
-    #else
-    static let enabled = false
-    #endif
 }
 
 // A later scan can discover the screenshot even if neither automatic
 // source was configured at the time. Never tie exclusions to a pairing.
 final class GlowPrivacy: @unchecked Sendable {
-    static let shared: GlowPrivacy? = GlowRelease.enabled
-        ? GlowPrivacy(file: GlowFiles.root.appendingPathComponent("exclusions.json")) : nil
+    static func makeDefault(file: URL = GlowFiles.root.appendingPathComponent("exclusions.json")) -> GlowPrivacy? {
+        GlowRelease.enabled ? GlowPrivacy(file: file) : nil
+    }
+    static let shared: GlowPrivacy? = makeDefault()
     private struct Window: Codable {
         let first: Int64
         var last: Int64?

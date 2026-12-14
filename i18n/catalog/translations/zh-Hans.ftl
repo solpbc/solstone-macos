@@ -852,7 +852,7 @@ macos.desktopimportpage.importswaituntilyouconfirmyourjournalsmark = 确认你�
 
 macos.desktopimportpage.importswaituntilyourjournalisupdated = 更新你的 journal 后，待导入内容才会发送。
 
-macos.desktopimportpage.inyourjournal = 在你的 journal 里。
+macos.desktopimportpage.inyourjournal = 已送到你的 journal。
 
 macos.desktopimportpage.itsalreadygonefromthisdevice = 它已经不在这台设备上了。
 
@@ -884,7 +884,7 @@ macos.desktopimportpage.savedonthisdevice = 已保存在这台设备上：{ $slo
 
 macos.desktopimportpage.savingonthisdeviceof = 正在这台设备上保存：{ $slot0 }{ $value0 }{ $slot1 }/{ $slot2 }{ $value1 }
 
-macos.desktopimportpage.screenshotscomeinontheirown = 截图会自动导入。
+macos.desktopimportpage.screenshotscomeinontheirown = 你截取的截图
 
 macos.desktopimportpage.sending = 正在发送
 
@@ -2270,11 +2270,11 @@ macos.desktopimportpage.reviewiteminyourjournal = 在你的 journal 里检查 { 
 
 macos.desktopimportpage.senditemagaintoreview = 再次发送 { $name } 以供检查
 
-macos.desktopimportpage.inyourjournalrelative = 在你的 journal 里 · { $relative }
+macos.desktopimportpage.inyourjournalrelative = 已送到你的 journal · { $relative }
 
-macos.desktopimportpage.recentrowa11y = { $name }，在你的 journal 里，{ $relative }。在你的 journal 里打开。
+macos.desktopimportpage.recentrowa11y = { $name }，已送到你的 journal，{ $relative }。在你的 journal 里打开。
 
-macos.desktopimportpage.recentrowplaina11y = { $name }，在你的 journal 里，{ $relative }。
+macos.desktopimportpage.recentrowplaina11y = { $name }，已送到你的 journal，{ $relative }。
 
 macos.desktopimportpage.tilevalue = { $state }。{ $subline }。
 
@@ -3583,3 +3583,9 @@ macos.desktopimportpage.takeoutphotos.discovery.guarantee = 就地扫描。不�
 macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = 这份导出中的其他 Google Takeout 产品不会在此导入。如需导入另一个受支持的 Google Takeout 产品，单独申请一份不含 Google Photos 的导出。
 macos.desktopimportpage.takeoutphotos.discovery.action.scanphotos = 扫描照片…
 macos.desktopimportpage.takeoutphotos.discovery.a11y.scanphotos = 检查并扫描来自 { $name } 的照片
+macos.desktopimportpage.recentcomplete = 导入已完成 · { $relative }
+macos.desktopimportpage.recentfailed = 导入失败 · { $relative }
+macos.desktopimportpage.recentcompletea11y = { $name }，导入已完成，{ $relative }。在你的 journal 里打开。
+macos.desktopimportpage.recentcompleteplaina11y = { $name }，导入已完成，{ $relative }。
+macos.desktopimportpage.recentfaileda11y = { $name }，导入失败，{ $relative }。在你的 journal 里打开。
+macos.desktopimportpage.recentfailedplaina11y = { $name }，导入失败，{ $relative }。

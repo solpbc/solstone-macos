@@ -1,0 +1,21 @@
+{
+  "description": "can't read your {name} folder right now.",
+  "context": "the solstone app on macOS, shown to the owner when their screenshots folder is missing or unreadable after setup. source: Sources/solstone/ScreenshotCopy.swift.",
+  "surfaces": [
+    "screenshots"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 120,
+  "source_revision": "660625e7a2383004d8486e1c26569089dea4814f0326fcfe4a75e2042d9e5594",
+  "risk": "routine",
+  "auto_merge": true
+}

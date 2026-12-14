@@ -47,6 +47,7 @@ final class TerminalSource {
         case oldAppInstalled
         case running
         case restarting
+        case failed
     }
 
     private(set) var state: State = .off
@@ -72,6 +73,7 @@ final class TerminalSource {
 
     private static let stopWait: Duration = .seconds(12)
     private static let planInterval: Duration = .seconds(60)
+    internal static let maxAutomaticRestarts = 5
 
     init(
         helperURL: URL,
@@ -114,6 +116,7 @@ final class TerminalSource {
         restartTask = nil
         guard isEnabled() else {
             stopHelper()
+            failures = 0
             state = .off
             return
         }
@@ -122,6 +125,7 @@ final class TerminalSource {
             state = .paused
             return
         }
+        guard state != .failed else { return }
         guard process == nil, !probing else { return }
         // A login shell can take seconds to answer, so this stays off the main actor.
         probing = true
@@ -181,11 +185,33 @@ final class TerminalSource {
             Task { await planner.planAndUpload() }
         } catch {
             Logger.general.error("Terminal helper did not start: \(error.localizedDescription, privacy: .public)")
-            failures += 1
-            state = .restarting
-            scheduleRestart()
+            handleHelperFailure()
         }
     }
+
+    private func handleHelperFailure() {
+        failures += 1
+        if failures >= Self.maxAutomaticRestarts {
+            restartTask?.cancel()
+            restartTask = nil
+            state = .failed
+            return
+        }
+        state = .restarting
+        scheduleRestart()
+    }
+
+    /// Explicit owner retry after crash-loop escalation or missing tmux.
+    func retryNow() {
+        guard !shuttingDown, isEnabled(), !isPaused() else { return }
+        stopHelper()
+        failures = 0
+        state = .restarting
+        reconcile()
+    }
+
+    internal var failureCountForTesting: Int { failures }
+    internal var isProbingForTesting: Bool { probing }
 
     private func handle(_ event: TerminalHelperEvent, run: Int) {
         guard run == generation else { return }
@@ -207,9 +233,7 @@ final class TerminalSource {
         Task { await planner.planAndUpload() }
         guard !shuttingDown, isEnabled(), !isPaused() else { return }
         Logger.general.error("Terminal helper exited with status \(status, privacy: .public)")
-        failures += 1
-        state = .restarting
-        scheduleRestart()
+        handleHelperFailure()
     }
 
     private func scheduleRestart() {

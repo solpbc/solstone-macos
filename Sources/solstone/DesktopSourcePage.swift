@@ -100,26 +100,89 @@ extension SettingsView {
         }
     }
 
+    private func permissionCardShownBelow(_ source: DeckSource) -> Bool {
+        switch source {
+        case .audio:
+            return appState.config.isMicrophoneCaptureEnabled && !appState.microphoneGranted
+        case .screen:
+            return appState.config.isScreenCaptureEnabled && (!appState.screenRecordingGranted || screenRestartPending)
+        default:
+            return false
+        }
+    }
+
     @ViewBuilder
     private func pageReason(_ tile: DeckTile) -> some View {
-        if let reason = tile.reason, tile.state != .on {
+        let suppressedByPermissionCard = permissionCardShownBelow(tile.source)
+            && (tile.action == .openMicrophoneSettings || tile.action == .askMicrophone
+                || tile.action == .openScreenRecordingSettings || tile.action == .askScreenRecording
+                || tile.action == .restartApp
+                || (tile.source == .audio && appState.microphoneAuthorizationCause == .restricted))
+        if let reason = tile.reason, tile.state != .on, !suppressedByPermissionCard {
             VStack(alignment: .leading, spacing: 8) {
                 Text(reason)
                     .font(.callout)
                     .foregroundStyle(tile.state == .needsAttention ? DeckStyle.attentionInk : Color.primary)
                     .fixedSize(horizontal: false, vertical: true)
-                if tile.action == .tryAgain {
-                    Button(tryAgainInFlight ? UICopy.SETTINGS_TRY_AGAIN_IN_FLIGHT : UICopy.SETTINGS_TRY_AGAIN) {
-                        tryAgainInFlight = true
-                        Task {
-                            await appState.startRecording(reason: .user)
-                            tryAgainInFlight = false
-                        }
-                    }
-                    .disabled(tryAgainInFlight)
-                    .accessibilityIdentifier(AXID.Settings.Status.tryAgain)
+                pageReasonAction(tile.action)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func pageReasonAction(_ action: DeckSourceAction?) -> some View {
+        switch action {
+        case .tryAgain:
+            Button(tryAgainInFlight ? UICopy.SETTINGS_TRY_AGAIN_IN_FLIGHT : UICopy.SETTINGS_TRY_AGAIN) {
+                tryAgainInFlight = true
+                Task {
+                    await appState.startRecording(reason: .user)
+                    tryAgainInFlight = false
                 }
             }
+            .disabled(tryAgainInFlight)
+            .accessibilityIdentifier(AXID.Settings.Status.tryAgain)
+        case .openAccessibilitySettings:
+            Button(UICopy.SETTINGS_PERMISSIONS_OPEN_SYSTEM_SETTINGS) {
+                if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+                    NSWorkspace.shared.open(url)
+                }
+            }
+        case .retryActivity:
+            Button(UICopy.SETTINGS_TRY_AGAIN) {
+                appState.activitySource?.retryFromFailure()
+            }
+        case .openSafariSettings:
+#if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            Button(UICopy.SOURCES_BROWSER_SAFARI_SETTINGS_ACTION) {
+                appState.openSafariExtensionSettings()
+            }
+#else
+            EmptyView()
+#endif
+        case .retryBrowsers:
+#if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            Button(UICopy.SETTINGS_TRY_AGAIN) {
+                appState.retryBrowserIntake()
+            }
+#else
+            EmptyView()
+#endif
+        case .moveOldTerminal:
+            Button(UICopy.Terminal.moveOldApp) {
+                appState.terminalMoveOffer = true
+            }
+        case .retryTerminal:
+            Button(UICopy.SETTINGS_TRY_AGAIN) {
+                if appState.terminalMoveRefusal != nil {
+                    appState.terminalMoveRefusal = nil
+                    appState.confirmTerminalMove()
+                } else {
+                    appState.terminalSource?.retryNow()
+                }
+            }
+        default:
+            EmptyView()
         }
     }
 
@@ -239,7 +302,7 @@ extension SettingsView {
 
     /// What the terminal page says beyond its state word: a move in progress or refused.
     private var terminalPageNotes: [String] {
-        if let refusal = appState.terminalMoveRefusal { return [refusal] }
+        if let refusal = appState.terminalMoveRefusal, !appState.config.isTerminalEnabled { return [refusal] }
         switch appState.terminalTakeoverStore?.load() {
         case .unusable(let url):
             return [UICopy.Terminal.unreadableRecord(url.path)]
