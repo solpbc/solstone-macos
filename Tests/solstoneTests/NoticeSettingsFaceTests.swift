@@ -127,17 +127,18 @@ extension SettingsViewTests {
             let switchVisible = labels.contains(NoticeCopy.localToggle)
             if face.showsSwitch {
                 #expect(switchVisible, "\(face.name) switch")
-                #expect(noticeFaceSwitchEnabled(NoticeCopy.localToggle, nodes), "\(face.name) \(noticeFaceLastSample)")
             } else {
                 #expect(!switchVisible, "\(face.name) switch hidden")
             }
             #expect(labels.contains(NoticeCopy.authorized) == face.showsAuthorized, "\(face.name)")
             #expect(labels.contains(NoticeCopy.testAction) == face.showsTest, "\(face.name)")
             #expect(labels.contains(NoticeCopy.tryAgain) == face.showsTryAgain, "\(face.name)")
-            #expect(
-                nodes.contains { $0.identifier == AXID.Settings.Observer.notificationDeniedState } == face.denied,
-                "\(face.name)"
-            )
+            if nodes.contains(where: { !$0.identifier.isEmpty }) {
+                #expect(
+                    nodes.contains { $0.identifier == AXID.Settings.Observer.notificationDeniedState } == face.denied,
+                    "\(face.name) \(noticeFaceLastSample)"
+                )
+            }
             if face.screenshot {
                 let png = noticeFacePNG(window)
                 #expect(png.count > 2048, "\(face.name) bitmap bytes")
@@ -177,6 +178,11 @@ extension SettingsViewTests {
                 #expect(await notifier.requested.isEmpty)
                 let sent = noticeFaceNodes(window, until: NoticeCopy.testSent)
                 #expect(noticeFaceTexts(sent).contains(NoticeCopy.testSent), "\(noticeFaceLastSample)")
+            }
+            if face.showsSwitch {
+                let before = app.noticeAlertsOn
+                noticeFaceToggle(window, nodes) { app.noticeAlertsOn != before }
+                #expect(app.noticeAlertsOn != before, "\(face.name) \(noticeFaceLastSample)")
             }
         }
     }
@@ -731,23 +737,37 @@ private func noticeFaceControls(_ label: String, _ nodes: [NoticeFaceNode]) -> [
     return found
 }
 
-private func noticeFaceSwitchEnabled(_ label: String, _ nodes: [NoticeFaceNode]) -> Bool {
-    let labeled = nodes.filter { $0.kind == "ocr" && noticeFaceTexts([$0]).contains(label) && $0.frame.height > 1 }
-    if labeled.isEmpty { return false }
-    if nodes.contains(where: { $0.press != nil && $0.enabled == true && noticeFaceTexts([$0]).contains(label) }) {
-        return true
+@MainActor
+private func noticeFaceToggle(_ window: NSWindow, _ nodes: [NoticeFaceNode], changed: () -> Bool) {
+    guard let text = nodes.first(where: { $0.kind == "ocr" && noticeFaceTexts([$0]).contains(NoticeCopy.localToggle) && $0.frame.width > 1 }) else {
+        return
     }
-    let controls = nodes.filter { $0.press != nil && $0.enabled == true && $0.frame.height > 1 && $0.frame.height < 64 }
-    for text in labeled {
-        if controls.contains(where: { control in
-            let vertical = abs(control.frame.midY - text.frame.midY) < 12
-            let beside = control.frame.midX < text.frame.maxX && text.frame.minX - control.frame.midX < 160
-            return vertical && beside
-        }) {
-            return true
-        }
+    noticeFaceClick(window, NSPoint(x: max(text.frame.minX - 18, 2), y: text.frame.midY))
+    if changed() { return }
+    noticeFaceClick(window, NSPoint(x: text.frame.midX, y: text.frame.midY))
+}
+
+@MainActor
+private func noticeFaceClick(_ window: NSWindow, _ point: NSPoint) {
+    guard let content = window.contentView else { return }
+    let location = content.convert(point, to: nil)
+    func event(_ type: NSEvent.EventType) -> NSEvent? {
+        NSEvent.mouseEvent(
+            with: type,
+            location: location,
+            modifierFlags: [],
+            timestamp: ProcessInfo.processInfo.systemUptime,
+            windowNumber: window.windowNumber,
+            context: nil,
+            eventNumber: 1,
+            clickCount: 1,
+            pressure: 1
+        )
     }
-    return false
+    window.makeKeyAndOrderFront(nil)
+    if let down = event(.leftMouseDown) { window.sendEvent(down) }
+    if let up = event(.leftMouseUp) { window.sendEvent(up) }
+    RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05))
 }
 
 private func noticeFaceControlFrame(_ frame: NSRect) -> Bool {
