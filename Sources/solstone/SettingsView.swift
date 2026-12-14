@@ -1460,6 +1460,7 @@ struct SettingsView: View {
 
     var noticeHistorySection: some View {
         let door = appState.noticeDoor
+        let pendingDeviceNotices = (!door.screenLocked && !door.covered) ? appState.unsyncedDeviceNotices : []
         return VStack(alignment: .leading, spacing: 6) {
             Text(NoticeCopy.historyTitle)
                 .font(.subheadline)
@@ -1475,12 +1476,30 @@ struct SettingsView: View {
             .font(.caption)
             .buttonStyle(.link)
             .disabled(!door.historyOpenEnabled)
-            if door.showsRetry {
+            if door.showsRetry || (door.connected && !door.screenLocked && !door.covered && appState.deviceHistoryNeedsRetry) {
                 Button(NoticeCopy.tryAgain) {
                     appState.retryNotices()
                 }
                 .font(.caption)
                 .buttonStyle(.link)
+            }
+            ForEach(pendingDeviceNotices) { entry in
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(NoticeCopy.pendingUpdateAvailable)
+                            .font(.caption)
+                        Text(NoticeCopy.pendingDeviceNoticeSubtitle(at: entry.at))
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 8)
+                    Button(NoticeCopy.openUpdates) {
+                        _ = appState.openUnsyncedDeviceNotice(eventID: entry.eventID)
+                        navigate(.updates)
+                    }
+                    .font(.caption)
+                    .buttonStyle(.link)
+                }
             }
         }
     }

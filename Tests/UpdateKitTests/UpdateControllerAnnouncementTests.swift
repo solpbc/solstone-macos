@@ -78,8 +78,44 @@ struct UpdateControllerAnnouncementTests {
         #expect(announcements == ["1.3.9"])
     }
 
+    @Test func directStagedUpdateAnnouncesOnceAndUsesInjectedClock() {
+        let isolated = IsolatedUserDefaults()
+        defer { isolated.clear() }
+        var announcements: [String] = []
+        let fixedDate = Date(timeIntervalSince1970: 1_765_000_123)
+
+        let controller = makeController(defaults: isolated.defaults, now: { fixedDate }) { version in
+            announcements.append(version)
+        }
+        controller.ingestStagedUpdate(version: "1.5.0")
+
+        #expect(announcements == ["1.5.0"])
+        #expect(controller.announcedUpdateVersion == "1.5.0")
+        #expect(controller.lastCheckedAt == fixedDate)
+    }
+
+    @Test func foundUpdateUsesInjectedClockForLastCheckedAt() {
+        let isolated = IsolatedUserDefaults()
+        defer { isolated.clear() }
+        let fixedDate = Date(timeIntervalSince1970: 1_765_000_456)
+
+        let controller = makeController(defaults: isolated.defaults, now: { fixedDate }) { _ in }
+        controller.ingestFoundUpdate(version: "1.6.0", releaseNotes: nil)
+
+        #expect(controller.announcedUpdateVersion == "1.6.0")
+        #expect(controller.lastCheckedAt == fixedDate)
+    }
+
     private func makeController(
         defaults: UserDefaults,
+        announce: (@MainActor (String) -> Void)? = nil
+    ) -> UpdateController {
+        makeController(defaults: defaults, now: Date.init, announce: announce)
+    }
+
+    private func makeController(
+        defaults: UserDefaults,
+        now: @escaping @MainActor () -> Date,
         announce: (@MainActor (String) -> Void)? = nil
     ) -> UpdateController {
         let spy = SpyUpdater()
@@ -89,7 +125,8 @@ struct UpdateControllerAnnouncementTests {
             log: updateKitTestLog,
             errorDomain: updateKitTestErrorDomain,
             announce: announce,
-            defaults: defaults
+            defaults: defaults,
+            now: now
         ) { _, _ in spy }
     }
 }

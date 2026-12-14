@@ -462,6 +462,167 @@ extension SettingsViewTests {
         #expect(doubleOpened.removedDelivered.contains(doubleID))
         #expect(doubleApp.noticeLoop?.engine.memory[noticeTestID]?.outstanding != true)
     }
+
+    @Test @MainActor func settingsNotificationHistoryShowsPendingUpdatesReactivelyAndMarksReadOnlyOnExplicitAction() async throws {
+        let stored = pairing(instanceID: "inst-ui-pending", fingerprint: "fp-ui-pending")
+        let scope = PairingCredentialRevision(from: stored).revision
+        let markStore = InMemoryJournalMarkConfirmationStore(
+            confirmedJournal: journalMarkConfirmationIdentity(for: stored),
+            settled: true
+        )
+        let notifier = NoticeFaceNotifier(status: .authorized)
+        let app = AppState.forSnapshot(
+            notificationStatus: .authorized,
+            notifier: notifier,
+            initialTunnelPairing: stored,
+            journalMarkConfirmationStore: markStore
+        )
+        let face = NoticeFaceSpec(
+            name: "ready-pending", connected: true, support: .ready, preference: true, status: .authorized,
+            body: NoticeCopy.readyBody, showsSwitch: true, openEnabled: true, showsTryAgain: false,
+            showsTest: false, showsAuthorized: true, screenshot: false, enableTestControl: false
+        )
+        let opened = attachNoticeFaceLoop(app, face, notifier: notifier)
+        app.wireNoticeLoop(try #require(app.noticeLoop))
+        app.noticeLoop?.engine.support = .ready
+        app.noticeLoop?.engine.pairing = app.noticePairingKey() ?? ""
+        app.noticeLoop?.engine.generation = "g1"
+        app.noticeLoop?.engine.preference = true
+        app.noticeLoop?.engine.permission = .authorized
+
+        app.recordUpdateAnnouncementForDeviceHistory(
+            version: "10.1.0",
+            at: Date(timeIntervalSince1970: 1_765_200_000)
+        )
+        let entry = try #require(app.unsyncedDeviceNotices.first)
+
+        let window = hostNoticeFace(app, opened: opened)
+        defer {
+            window.contentView = nil
+            window.orderOut(nil)
+            window.close()
+        }
+
+        // Passive Settings render exposes the recoverable updates action and MUST leave read == false.
+        let nodes = noticeFaceNodes(window, until: NoticeCopy.openUpdates)
+        let updateButtons = noticeFaceControls(NoticeCopy.openUpdates, nodes)
+        #expect(!updateButtons.isEmpty)
+        #expect(app.unsyncedDeviceNotices.first?.read == false)
+
+        // Pressing the row's updates link marks that specific entry read and navigates away to Updates.
+        noticeFacePress(updateButtons)
+        #expect(app.unsyncedDeviceNotices.first(where: { $0.eventID == entry.eventID })?.read == true)
+        var navigatedAway = false
+        for _ in 0..<8 {
+            try? await Task.sleep(nanoseconds: 50_000_000)
+            if noticeFaceControls(NoticeCopy.openHistory, noticeFaceCollect(window)).isEmpty {
+                navigatedAway = true
+                break
+            }
+        }
+        #expect(navigatedAway)
+
+        // When Settings is rendered while locked or covered, pending rows stay hidden.
+        app.noticeLoop?.engine.screenLocked = true
+        let lockedWindow = hostNoticeFace(app, opened: opened)
+        defer {
+            lockedWindow.contentView = nil
+            lockedWindow.orderOut(nil)
+            lockedWindow.close()
+        }
+        #expect(noticeFaceControls(NoticeCopy.openUpdates, noticeFaceRead(lockedWindow)).isEmpty)
+
+        app.noticeLoop?.engine.screenLocked = false
+        app.noticeLoop?.engine.covered = true
+        let coveredWindow = hostNoticeFace(app, opened: opened)
+        defer {
+            coveredWindow.contentView = nil
+            coveredWindow.orderOut(nil)
+            coveredWindow.close()
+        }
+        #expect(noticeFaceControls(NoticeCopy.openUpdates, noticeFaceRead(coveredWindow)).isEmpty)
+
+        // Reactivity: open Settings shows the pending updates action, shows try again while paused on .ready,
+        // and drops the row automatically once settled (200).
+        app.noticeLoop?.engine.covered = false
+        let liveWindow = hostNoticeFace(app, opened: opened)
+        defer {
+            liveWindow.contentView = nil
+            liveWindow.orderOut(nil)
+            liveWindow.close()
+        }
+        #expect(!noticeFaceControls(NoticeCopy.openUpdates, noticeFaceNodes(liveWindow, until: NoticeCopy.openUpdates)).isEmpty)
+
+        // While device-history flush is paused on a .ready journal (404), try again appears and triggers retry().
+        if let transport = app.noticeLoop?.transport as? NoticeFaceTransport {
+            transport.result = NoticeHTTPResult(status: 404, body: Data(), failed: false)
+        }
+        app.noticeLoop?.port = { 9 }
+        app.noticeLoop?.deviceHistoryPort = { 44129 }
+        app.noticeLoop?.engine.support = .ready
+        app.noticeLoop?.engine.needsSnapshot = false
+        app.noticeLoop?.engine.generation = "g1"
+        app.noticeLoop?.engine.cursor = nil
+        _ = await app.noticeLoop?.step(sleep: false)
+        #expect(app.noticeDoor.support == .ready)
+        #expect(!app.noticeDoor.showsRetry)
+        #expect(app.noticeLoop?.deviceHistoryUnsupported == true)
+        #expect(app.deviceHistoryNeedsRetry)
+        let blockedNodes = noticeFaceNodes(liveWindow, until: NoticeCopy.tryAgain)
+        #expect(!noticeFaceControls(NoticeCopy.tryAgain, blockedNodes).isEmpty)
+        noticeFacePress(noticeFaceControls(NoticeCopy.tryAgain, blockedNodes))
+        #expect(app.noticeLoop?.deviceHistoryUnsupported == false)
+
+        // Complete the entry and verify the hosted Settings view reactively clears the row.
+        app.noticeDeviceHistory.completePost(
+            eventID: entry.eventID,
+            sentRead: true,
+            pairingScope: scope,
+            outcome: .settled200
+        )
+        #expect(app.unsyncedDeviceNotices.isEmpty)
+        var stillShowing = true
+        for _ in 0..<8 {
+            try? await Task.sleep(nanoseconds: 50_000_000)
+            if noticeFaceControls(NoticeCopy.openUpdates, noticeFaceRead(liveWindow)).isEmpty {
+                stillShowing = false
+                break
+            }
+        }
+        #expect(!stillShowing)
+
+        // Negative twin: unverified pairing (unconfirmed mark) hides pending rows.
+        let unverifiedStore = InMemoryNoticeDeviceHistoryStore(
+            snapshot: NoticeDeviceHistorySnapshot(
+                lastHandledAnnouncedVersion: "10.2.0",
+                pending: [
+                    PendingDeviceNotice(
+                        eventID: String(repeating: "e", count: 32),
+                        kind: "mac_update",
+                        at: "2025-12-06T12:00:00Z",
+                        read: false,
+                        version: "10.2.0",
+                        pairingScope: scope
+                    ),
+                ]
+            )
+        )
+        let unverifiedApp = AppState.forSnapshot(
+            notificationStatus: .authorized,
+            notifier: notifier,
+            initialTunnelPairing: stored,
+            journalMarkConfirmationStore: InMemoryJournalMarkConfirmationStore(confirmedJournal: nil, settled: true),
+            noticeDeviceHistoryStore: unverifiedStore
+        )
+        let unverifiedOpened = attachNoticeFaceLoop(unverifiedApp, face, notifier: notifier)
+        let unverifiedWindow = hostNoticeFace(unverifiedApp, opened: unverifiedOpened)
+        defer {
+            unverifiedWindow.contentView = nil
+            unverifiedWindow.orderOut(nil)
+            unverifiedWindow.close()
+        }
+        #expect(noticeFaceControls(NoticeCopy.openUpdates, noticeFaceRead(unverifiedWindow)).isEmpty)
+    }
 }
 
 @MainActor

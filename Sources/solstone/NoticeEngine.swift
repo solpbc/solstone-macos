@@ -685,6 +685,7 @@ enum NoticeRequestBuilder {
 
     static let localTestPath = "/api/notifications/test"
     static let localTestBody = Data(#"{"delivery":"local"}"#.utf8)
+    static let deviceHistoryPath = "/api/notifications/device"
 
     static func post(base: String?, path: String, body: Data) -> URLRequest? {
         guard let base, let url = URL(string: base + path), url.host == "127.0.0.1" else { return nil }
@@ -696,6 +697,39 @@ enum NoticeRequestBuilder {
         request.httpBody = body
         request.attachLoopbackCapability()
         return request
+    }
+
+    /// The recorded device-history notification id, or nil when the response is not
+    /// a `200` JSON object carrying an exact 32-lowercase-hex `"id"`.
+    static func acceptedDeviceHistoryID(_ result: NoticeHTTPResult) -> String? {
+        guard !result.failed, result.status == 200 else { return nil }
+        guard let object = try? JSONSerialization.jsonObject(with: result.body) as? [String: Any] else { return nil }
+        guard let id = object["id"] as? String, NoticeID.isItem(id) else { return nil }
+        return id
+    }
+
+    static func classifyDeviceHistoryResponse(_ result: NoticeHTTPResult) -> DeviceHistoryPostOutcome {
+        if result.failed || result.status == 0 {
+            return .retryable
+        }
+        switch result.status {
+        case 200:
+            return acceptedDeviceHistoryID(result) != nil ? .settled200 : .retryable
+        case 410:
+            return .settled410
+        case 409:
+            return .conflict
+        case 404, 405, 300..<400:
+            return .unsupported
+        case 401, 403, 423:
+            return .authBlocked
+        case 408, 429, 500..<600:
+            return .retryable
+        case 400..<500:
+            return .permanentError
+        default:
+            return .retryable
+        }
     }
 
     /// The recorded test id, or nil when the response is not the one success object.

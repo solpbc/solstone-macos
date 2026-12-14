@@ -172,6 +172,10 @@ public final class UpdateController {
         reconciledStatus.lastCheck?.checkedAt
     }
 
+    public var announcedUpdateVersion: String? {
+        lastAnnouncedUpdateVersion
+    }
+
     private var lastAnnouncedUpdateVersion: String? {
         get {
             defaults.string(forKey: Self.lastAnnouncedUpdateVersionKey)
@@ -802,7 +806,7 @@ public final class UpdateController {
     #endif
 
     func ingestFoundUpdate(version: String, releaseNotes: String?) {
-        recordFoundUpdate(version: version, releaseNotes: releaseNotes)
+        recordFoundUpdate(version: version, releaseNotes: releaseNotes, now: now())
     }
 
     public func evaluatePendingUpdateAnnouncement() {
@@ -823,7 +827,7 @@ public final class UpdateController {
         if replacingBuild != build {
             replacingBuild = nil
         }
-        recordStagedUpdate(version: version)
+        recordStagedUpdate(version: version, now: now())
         markWaiting()
         evaluateRestartPrompt()
     }

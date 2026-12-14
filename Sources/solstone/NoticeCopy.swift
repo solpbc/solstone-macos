@@ -2,6 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 import Foundation
+import UpdateKit
 
 /// Owner lines for notification settings. An empty notice title still uses `history`.
 enum NoticeCopy {
@@ -27,4 +28,14 @@ enum NoticeCopy {
     static var notReady: String { MacStrings.macos_settings_historyisntreadyinthisjournalyet() }
     static var unlock: String { MacStrings.macos_settings_unlockthismactoopenit() }
     static var tryAgain: String { MacStrings.macos_settings_tryagain() }
+    static var pendingUpdateAvailable: String { MacStrings.macos_copy_settingsattentionupdateavailable() }
+    static var pendingSync: String { MacStrings.macos_desktopstatuspane_waitingtosync() }
+    static var openUpdates: String { UpdatesCopy(provider: .solstone).tabTitle }
+
+    static func pendingDeviceNoticeSubtitle(at rfc3339: String) -> String {
+        if let formatted = PendingDeviceNotice.displayTimestamp(for: rfc3339) {
+            return "\(pendingSync) · \(formatted)"
+        }
+        return pendingSync
+    }
 }

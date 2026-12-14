@@ -18,6 +18,12 @@ protocol NoticeTransport: AnyObject {
 
 @MainActor
 final class LoopbackNoticeTransport: NoticeTransport {
+    private let session: URLSession
+
+    init(session: URLSession = BoundedLoopbackClient.sharedSession) {
+        self.session = session
+    }
+
     func get(_ request: URLRequest) async -> NoticeHTTPResult {
         let path = request.url?.path ?? ""
         let waiting = path.hasSuffix("/changes")
@@ -26,7 +32,7 @@ final class LoopbackNoticeTransport: NoticeTransport {
         do {
             let (data, response) = try await BoundedLoopbackClient.execute(
                 request: request,
-                session: BoundedLoopbackClient.sharedSession,
+                session: session,
                 deadline: deadline,
                 maxBytes: maxBytes
             )
@@ -40,7 +46,7 @@ final class LoopbackNoticeTransport: NoticeTransport {
         do {
             let (data, response) = try await BoundedLoopbackClient.execute(
                 request: request,
-                session: BoundedLoopbackClient.sharedSession,
+                session: session,
                 deadline: .seconds(12),
                 maxBytes: 64 * 1024
             )
@@ -177,9 +183,19 @@ final class NoticeLoop {
     var wait: (Duration) async -> Void = { duration in
         try? await Task.sleep(for: duration)
     }
+    var deviceHistory: NoticeDeviceHistoryCoordinator?
+    var verifiedPairing: () -> DeviceHistoryPairingState = { .unpaired }
+    var deviceHistoryPort: () -> Int? = { nil }
+    var deviceHistoryNow: () -> Date = Date.init
+    private(set) var deviceHistoryUnsupported = false
+    private(set) var deviceHistoryAuthBlocked = false
+    private(set) var deviceHistoryFailureCount = 0
+    private(set) var deviceHistoryNextRetryAt: Date?
 
     private var running = false
     private var loopGeneration: UInt64 = 0
+    @ObservationIgnored private var deviceHistoryFlushGeneration: UInt64 = 0
+    @ObservationIgnored private var lastDeviceHistoryScope: String?
     private var task: Task<Void, Never>?
     private var wakeContinuation: CheckedContinuation<Void, Never>?
     private var wakeGeneration: UInt64 = 0
@@ -205,6 +221,7 @@ final class NoticeLoop {
     func stop() {
         running = false
         loopGeneration &+= 1
+        resetDeviceHistoryHold()
         resumeWake()
         task?.cancel()
         task = nil
@@ -218,9 +235,71 @@ final class NoticeLoop {
     /// Cancels any parked changes wait when the tunnel drops, reconnects, or switches pairing.
     func routeOrPairingChanged() {
         _ = engine.beginRequest()
+        resetDeviceHistoryHold()
         if running {
             spawnLoop()
         }
+    }
+
+    func noteDeviceHistoryPending() {
+        if running {
+            resumeWake()
+        }
+    }
+
+    static func deviceHistoryBackoffSeconds(failureCount: Int) -> TimeInterval {
+        switch failureCount {
+        case ...0: 0
+        case 1: 30
+        case 2: 60
+        case 3: 120
+        default: 300
+        }
+    }
+
+    var deviceHistoryNeedsRetry: Bool {
+        guard let coordinator = deviceHistory,
+              !coordinator.pendingNotices(for: verifiedPairing()).isEmpty else {
+            return false
+        }
+        return deviceHistoryUnsupported || deviceHistoryAuthBlocked || deviceHistoryNextRetryAt != nil
+    }
+
+    private func resetDeviceHistoryHold() {
+        deviceHistoryFlushGeneration &+= 1
+        deviceHistoryUnsupported = false
+        deviceHistoryAuthBlocked = false
+        deviceHistoryFailureCount = 0
+        deviceHistoryNextRetryAt = nil
+    }
+
+    private var hasFlushableDeviceHistoryNow: Bool {
+        guard let coordinator = deviceHistory,
+              case .verified(let scope) = verifiedPairing(),
+              !deviceHistoryUnsupported,
+              !deviceHistoryAuthBlocked,
+              tunnelIdentityBase(localPort: deviceHistoryPort()) != nil,
+              !coordinator.pendingNotices(for: .verified(scope)).isEmpty else {
+            return false
+        }
+        if let retryAt = deviceHistoryNextRetryAt {
+            return deviceHistoryNow() >= retryAt
+        }
+        return true
+    }
+
+    private var deviceHistoryCooldownRemaining: Duration? {
+        guard let coordinator = deviceHistory,
+              case .verified(let scope) = verifiedPairing(),
+              !deviceHistoryUnsupported,
+              !deviceHistoryAuthBlocked,
+              tunnelIdentityBase(localPort: deviceHistoryPort()) != nil,
+              !coordinator.pendingNotices(for: .verified(scope)).isEmpty,
+              let retryAt = deviceHistoryNextRetryAt else {
+            return nil
+        }
+        let seconds = max(0, retryAt.timeIntervalSince(deviceHistoryNow()))
+        return .seconds(seconds)
     }
 
     private func resumeWake(matching generation: UInt64? = nil) {
@@ -278,8 +357,16 @@ final class NoticeLoop {
                 let waited = await self.step(sleep: true, loopGeneration: generation)
                 guard self.loopStillActive(generation) else { break }
                 if !waited {
+                    if !self.engine.backoff && self.hasFlushableDeviceHistoryNow {
+                        await Task.yield()
+                        continue
+                    }
                     if self.shouldParkIdle {
-                        await self.parkUntilWoken(generation: generation)
+                        if let cooldown = self.deviceHistoryCooldownRemaining {
+                            await self.wait(cooldown)
+                        } else {
+                            await self.parkUntilWoken(generation: generation)
+                        }
                     } else if self.engine.wantsChanges || self.engine.wantsProbe || self.engine.backoff {
                         await Task.yield()
                         continue
@@ -336,6 +423,7 @@ final class NoticeLoop {
 
     func retry() {
         engine.retry()
+        resetDeviceHistoryHold()
         if running {
             spawnLoop()
         }
@@ -399,6 +487,7 @@ final class NoticeLoop {
 
     private func step(sleep: Bool, loopGeneration: UInt64?) async -> Bool {
         guard loopStillActive(loopGeneration) else { return false }
+        reconcileDeviceHistoryScope(verifiedPairing())
         let view = view()
         engine.windowOpen = view.open
         engine.windowVisible = view.visible
@@ -445,6 +534,8 @@ final class NoticeLoop {
             engine.releaseBackoff()
             return true
         }
+        await flushDeviceHistory(loopGeneration: loopGeneration)
+        guard loopStillActive(loopGeneration) else { return false }
         let base = tunnelIdentityBase(localPort: port())
         guard base != nil else {
             engine.noteRouteUnavailable()
@@ -530,6 +621,9 @@ final class NoticeLoop {
         engine.syncVisibility()
         hostPublisher?()
         _ = deliverPending()
+        if deviceHistoryAuthBlocked {
+            deviceHistoryAuthBlocked = false
+        }
     }
 
     private enum ChangesPacing {
@@ -572,6 +666,9 @@ final class NoticeLoop {
         presenter.removeRaw(applied.drop)
         await reconcile(applied.reconcile, ticket: ticket, epoch: epoch)
         _ = deliverPending()
+        if deviceHistoryAuthBlocked {
+            deviceHistoryAuthBlocked = false
+        }
     }
 
     @discardableResult
@@ -766,6 +863,124 @@ final class NoticeLoop {
         guard let documentGeneration = document.generation, !documentGeneration.isEmpty else { return .retry }
         if documentGeneration != generation { return .gone }
         return .row(row, envelope: document.revision ?? row.revision)
+    }
+
+    private func reconcileDeviceHistoryScope(_ pairingState: DeviceHistoryPairingState) {
+        let nextScope: String?
+        switch pairingState {
+        case .verified(let scope):
+            nextScope = scope
+        case .unpaired, .unverified:
+            nextScope = nil
+        case .unavailable:
+            nextScope = lastDeviceHistoryScope
+        }
+        if nextScope != lastDeviceHistoryScope {
+            lastDeviceHistoryScope = nextScope
+            resetDeviceHistoryHold()
+        }
+        deviceHistory?.reconcile(pairingState: pairingState)
+    }
+
+    private func flushDeviceHistory(loopGeneration: UInt64?) async {
+        guard let coordinator = deviceHistory else { return }
+        let maxIterations = NoticeDeviceHistorySnapshot.maxPending * 2
+        for _ in 0..<maxIterations {
+            guard loopStillActive(loopGeneration),
+                  !deviceHistoryUnsupported,
+                  !deviceHistoryAuthBlocked else {
+                return
+            }
+            if let retryAt = deviceHistoryNextRetryAt, deviceHistoryNow() < retryAt {
+                return
+            }
+            let state = verifiedPairing()
+            reconcileDeviceHistoryScope(state)
+            guard case .verified(let scope) = state else { return }
+            guard let port = deviceHistoryPort(),
+                  let base = tunnelIdentityBase(localPort: port) else {
+                return
+            }
+            guard let entry = coordinator.pendingNotices(for: .verified(scope)).first else {
+                return
+            }
+            guard let body = entry.wirePayload() else {
+                let followUp = coordinator.completePost(
+                    eventID: entry.eventID,
+                    sentRead: entry.read,
+                    pairingScope: scope,
+                    outcome: .conflict
+                )
+                if followUp == .stopFlush {
+                    scheduleDeviceHistoryBackoff()
+                    return
+                }
+                continue
+            }
+            guard let request = NoticeRequestBuilder.post(
+                base: base,
+                path: NoticeRequestBuilder.deviceHistoryPath,
+                body: body
+            ), NoticeRequestBuilder.isPrepared(request) else {
+                return
+            }
+
+            let capturedGeneration = deviceHistoryFlushGeneration
+            let sentRead = entry.read
+            let result = await transport.post(request)
+
+            guard loopStillActive(loopGeneration),
+                  deviceHistoryFlushGeneration == capturedGeneration,
+                  verifiedPairing() == .verified(scope),
+                  deviceHistoryPort() == port else {
+                if loopStillActive(loopGeneration) {
+                    reconcileDeviceHistoryScope(verifiedPairing())
+                }
+                return
+            }
+
+            let outcome = NoticeRequestBuilder.classifyDeviceHistoryResponse(result)
+            switch outcome {
+            case .settled200, .settled410, .conflict:
+                let followUp = coordinator.completePost(
+                    eventID: entry.eventID,
+                    sentRead: sentRead,
+                    pairingScope: scope,
+                    outcome: outcome
+                )
+                switch followUp {
+                case .continueQueue, .retryReadPromotion:
+                    deviceHistoryFailureCount = 0
+                    deviceHistoryNextRetryAt = nil
+                    continue
+                case .stopFlush:
+                    scheduleDeviceHistoryBackoff()
+                    return
+                }
+
+            case .unsupported, .permanentError:
+                deviceHistoryUnsupported = true
+                deviceHistoryFailureCount = 0
+                deviceHistoryNextRetryAt = nil
+                return
+
+            case .authBlocked:
+                deviceHistoryAuthBlocked = true
+                deviceHistoryFailureCount = 0
+                deviceHistoryNextRetryAt = nil
+                return
+
+            case .retryable:
+                scheduleDeviceHistoryBackoff()
+                return
+            }
+        }
+    }
+
+    private func scheduleDeviceHistoryBackoff() {
+        deviceHistoryFailureCount += 1
+        let delay = Self.deviceHistoryBackoffSeconds(failureCount: deviceHistoryFailureCount)
+        deviceHistoryNextRetryAt = deviceHistoryNow().addingTimeInterval(delay)
     }
 
     private func fetch(base: String?, path: String, ticket: UInt64, epoch: UInt64) async -> NoticeHTTPResult? {

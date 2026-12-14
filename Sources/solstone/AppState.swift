@@ -197,6 +197,7 @@ public final class AppState {
     private let lastContactStore: any LastSuccessfulJournalContactStoring
     private let journalMarkConfirmationStore: any JournalMarkConfirmationStoring
     internal let heldSocialJoinStore: any HeldSocialJoinStoring
+    internal let noticeDeviceHistory: NoticeDeviceHistoryCoordinator
     private let recorder: DiagnosticEvidenceRecorder
     private let logAdapter: DiagnosticEvidenceLoggingAdapter
     private let isSnapshot: Bool
@@ -2059,6 +2060,7 @@ public final class AppState {
             triggerTunnelConnectedSync(self)
         }
         pendingMarkCredentialRevision = nil
+        reconcileDeviceHistoryPairing()
         return true
     }
 
@@ -2380,6 +2382,7 @@ public final class AppState {
             triggerTunnelConnectedSync(self)
         }
         pendingMarkCredentialRevision = nil
+        reconcileDeviceHistoryPairing()
         return true
     }
 
@@ -2444,6 +2447,8 @@ public final class AppState {
         WebTileOpener.shared.forgetJournal()
         dashboardLockPairingState = .cleared
         dashboardLock.changeJournal()
+        noticeDeviceHistory.discardAllPending()
+        reconcileDeviceHistoryPairing()
         await obsidianSource?.restartFirstSetup()
         await screenshotSource?.restartFirstSetup()
         await photosSource?.restartFirstSetup()
@@ -2467,6 +2472,8 @@ public final class AppState {
             uploadCoordinator?.updatePairedIngestIdentity(currentPairedIngestIdentity())
             _ = pairingCoordinator.refreshPendingActions(markConfirmed: false)
         }
+        noticeDeviceHistory.discardAllPending()
+        reconcileDeviceHistoryPairing()
     }
 
     /// The sync identity is the paired journal whose mark the owner answered, not
@@ -2585,6 +2592,7 @@ public final class AppState {
         let journalMarkConfirmationStore = UserDefaultsJournalMarkConfirmationStore()
         self.journalMarkConfirmationStore = journalMarkConfirmationStore
         self.heldSocialJoinStore = FileHeldSocialJoinStore()
+        self.noticeDeviceHistory = NoticeDeviceHistoryCoordinator(store: FileNoticeDeviceHistoryStore())
         let lastDeliveryStore = UserDefaultsLastJournalDeliveryStore()
         let setupModel = SetupModel(
             enabled: nativeSetupEnabled,
@@ -3004,6 +3012,7 @@ public final class AppState {
         lastDeliveryStore: (any LastJournalDeliveryStoring)? = nil,
         journalMarkConfirmationStore: (any JournalMarkConfirmationStoring)? = nil,
         heldSocialJoinStore: (any HeldSocialJoinStoring)? = nil,
+        noticeDeviceHistoryStore: (any NoticeDeviceHistoryStoring)? = nil,
         pairingStoring: (any PairingStoring)? = nil,
         pairingOperation: PairingCoordinator.PairOperation? = nil,
         pairingLoad: PairingCoordinator.LoadPairing? = nil,
@@ -3040,6 +3049,7 @@ public final class AppState {
             lastDeliveryStore: lastDeliveryStore,
             journalMarkConfirmationStore: journalMarkConfirmationStore,
             heldSocialJoinStore: heldSocialJoinStore,
+            noticeDeviceHistoryStore: noticeDeviceHistoryStore,
             pairingOperation: pairingOperation,
             pairingLoad: pairingLoad,
             pairingSave: pairingSave,
@@ -3158,6 +3168,7 @@ public final class AppState {
         lastDeliveryStore providedLastDeliveryStore: (any LastJournalDeliveryStoring)? = nil,
         journalMarkConfirmationStore providedJournalMarkConfirmationStore: (any JournalMarkConfirmationStoring)? = nil,
         heldSocialJoinStore providedHeldSocialJoinStore: (any HeldSocialJoinStoring)? = nil,
+        noticeDeviceHistoryStore providedNoticeDeviceHistoryStore: (any NoticeDeviceHistoryStoring)? = nil,
         pairingOperation: PairingCoordinator.PairOperation? = nil,
         pairingRetire: @escaping PairingCoordinator.RetireOwnCredential = { _, _ in true },
         pairingLoad: PairingCoordinator.LoadPairing? = nil,
@@ -3234,6 +3245,9 @@ public final class AppState {
             ?? InMemoryJournalMarkConfirmationStore(settled: false)
         self.journalMarkConfirmationStore = journalMarkConfirmationStore
         self.heldSocialJoinStore = providedHeldSocialJoinStore ?? InMemoryHeldSocialJoinStore()
+        self.noticeDeviceHistory = NoticeDeviceHistoryCoordinator(
+            store: providedNoticeDeviceHistoryStore ?? InMemoryNoticeDeviceHistoryStore()
+        )
         self.recorder = recorder
         self.logAdapter = logAdapter
         let lastDeliveryStore = providedLastDeliveryStore ?? InMemoryLastJournalDeliveryStore()
@@ -3429,6 +3443,7 @@ public final class AppState {
             _ = tunnelLifecycleOwner.sourcePairingAbsent
             _ = tunnelLifecycleOwner.ordinaryRouteRevoked
             _ = tunnelLifecycleOwner.connectionVerdict.failureCause
+            _ = tunnelLifecycleOwner.carriedPairingAdmission
         } onChange: { [weak self] in
             Task { @MainActor in self?.observeDashboardLockPairing() }
         }
@@ -3436,6 +3451,7 @@ public final class AppState {
     }
 
     internal func reconcileDashboardLockPairing() {
+        defer { reconcileDeviceHistoryPairing() }
         let owner = tunnelLifecycleOwner
         let revision = owner.currentSourcePairing
         let revoked = owner.ordinaryRouteRevoked || owner.connectionVerdict.failureCause == .revoked
@@ -3812,6 +3828,91 @@ public final class AppState {
         noticeLoop?.retry()
     }
 
+    func verifiedDeviceHistoryPairingState() -> DeviceHistoryPairingState {
+        let owner = tunnelLifecycleOwner
+        if owner.sourcePairingAbsent
+            || owner.ordinaryRouteRevoked
+            || owner.connectionVerdict.failureCause == .revoked {
+            return .unpaired
+        }
+        guard let revision = owner.currentSourcePairing,
+              owner.cachedPairingIdentity != nil else {
+            return .unavailable
+        }
+        guard owner.carriedPairingAdmission == .ready, isJournalMarkConfirmed else {
+            return .unverified(revision)
+        }
+        return .verified(revision)
+    }
+
+    func recordUpdateAnnouncementForDeviceHistory(version: String, at: Date = Date()) {
+        let recorded = noticeDeviceHistory.recordAnnouncement(
+            version: version,
+            at: at,
+            pairingState: verifiedDeviceHistoryPairingState()
+        )
+        if recorded {
+            noticeLoop?.noteDeviceHistoryPending()
+        }
+    }
+
+    func recoverPendingUpdateAnnouncementHistory(
+        from updateController: UpdateController,
+        now: Date = Date()
+    ) {
+        let recoverableVersion: String?
+        switch updateController.durableUpdateStatus {
+        case .available(let version, _),
+             .staged(let version, _),
+             .failedWithAvailable(let version),
+             .deferred(let version):
+            recoverableVersion = version
+        case .failed, .upToDate, .idle:
+            recoverableVersion = nil
+        }
+        let recorded = noticeDeviceHistory.recoverInterruptedAnnouncement(
+            announcedVersion: updateController.announcedUpdateVersion,
+            recoverableVersion: recoverableVersion,
+            checkedAt: updateController.lastCheckedAt,
+            now: now,
+            pairingState: verifiedDeviceHistoryPairingState()
+        )
+        if recorded {
+            noticeLoop?.noteDeviceHistoryPending()
+        }
+    }
+
+    func reconcileDeviceHistoryPairing() {
+        let state = verifiedDeviceHistoryPairingState()
+        let materialized = noticeDeviceHistory.reconcile(pairingState: state)
+        if materialized || !noticeDeviceHistory.pendingNotices(for: state).isEmpty {
+            noticeLoop?.noteDeviceHistoryPending()
+        }
+    }
+
+    var unsyncedDeviceNotices: [PendingDeviceNotice] {
+        Array(noticeDeviceHistory.pendingNotices(for: verifiedDeviceHistoryPairingState()).reversed())
+    }
+
+    var deviceHistoryNeedsRetry: Bool {
+        guard !unsyncedDeviceNotices.isEmpty else { return false }
+        return noticeLoop?.deviceHistoryNeedsRetry ?? false
+    }
+
+    @discardableResult
+    func openUnsyncedDeviceNotice(eventID: String) -> Bool {
+        let door = noticeDoor
+        guard !door.screenLocked, !door.covered else { return false }
+        let changed = noticeDeviceHistory.markRead(
+            eventID: eventID,
+            pairingState: verifiedDeviceHistoryPairingState()
+        )
+        if changed {
+            noticeLoop?.noteDeviceHistoryPending()
+        }
+        return changed
+    }
+
     /// Starts the paired notice subscriber. Idempotent, and not part of tunnel start:
     /// tests construct this state and start the tunnel without a notice loop.
     func startNoticeLoop() {
@@ -4002,6 +4103,13 @@ public final class AppState {
     internal func wireNoticeLoop(_ loop: NoticeLoop) {
         loop.port = { [weak self] in self?.tunnelLifecycleOwner.localPort }
         loop.pairing = { [weak self] in self?.noticePairingKey() }
+        loop.deviceHistory = noticeDeviceHistory
+        loop.verifiedPairing = { [weak self] in
+            self?.verifiedDeviceHistoryPairingState() ?? .unpaired
+        }
+        loop.deviceHistoryPort = { [weak self] in
+            self?.tunnelLifecycleOwner.sourcePort
+        }
         loop.carrier = { [weak self] in
             guard let self else { return .direct }
             if case .connected(_, via: .relay) = self.tunnelLifecycleOwner.state { return .relay }
@@ -4118,6 +4226,7 @@ public final class AppState {
             exportTransferManager.handleTransportChange(newTransport: route == .relay ? "relay" : "local")
         case .error(.revoked), .error(.refusalsExhausted):
             exportTransferManager.cancelForUnpair()
+            noticeDeviceHistory.discardAllPending()
             let hadLockState = dashboardLock.admitted
                 || dashboardLock.pinEnabled
                 || dashboardLock.journalTimeoutSeconds != nil

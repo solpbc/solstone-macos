@@ -52,7 +52,11 @@ internal enum SolstoneStartupComposition {
         },
         registerSharedState: @escaping @MainActor (AppState) -> Void = { AppState.shared = $0 },
         makeUpdateController: @escaping @MainActor (AppState) -> UpdateController = { appState in
-            let updateAnnouncer = UpdateNotificationAnnouncer()
+            let updateAnnouncer = UpdateNotificationAnnouncer(
+                onAnnounce: { [weak appState] version in
+                    appState?.recordUpdateAnnouncementForDeviceHistory(version: version)
+                }
+            )
             return UpdateController(
                 log: Logger.setup,
                 errorDomain: "app.solstone.observer.updates",

@@ -39,17 +39,21 @@ func userNotificationPresentationOptions(
 struct UpdateNotificationAnnouncer: Sendable {
     private let notifier: any UserNotifying
     private let copy: UpdatesCopy
+    private let onAnnounce: (@MainActor @Sendable (String) -> Void)?
 
     init(
         notifier: any UserNotifying = UNUserNotificationCenterNotifier(),
-        copy: UpdatesCopy = UpdatesCopy(provider: .solstone)
+        copy: UpdatesCopy = UpdatesCopy(provider: .solstone),
+        onAnnounce: (@MainActor @Sendable (String) -> Void)? = nil
     ) {
         self.notifier = notifier
         self.copy = copy
+        self.onAnnounce = onAnnounce
     }
 
     @MainActor
     func announce(version: String) {
+        onAnnounce?(version)
         let identifier = UpdateNotificationIdentifier.make(version: version)
         let title = copy.updateNotificationTitle(version: version)
         let body = copy.updateNotificationBody
