@@ -579,9 +579,9 @@ private struct NoticeFaceIvarText {
 
 private func noticeFaceIvarText(_ object: AnyObject) -> NoticeFaceIvarText {
     var strings: [String] = []
-    var seen = 0
-    noticeFaceDeepStrings(object, depth: 0, seen: &seen, into: &strings)
-    var encoding = ""
+    let reflected = String(String(reflecting: object).prefix(2500))
+    strings.append(contentsOf: noticeFaceQuoted(reflected))
+    var configType = "missing"
     if let item = object as? NSObject, let cls = object_getClass(item) {
         var count: UInt32 = 0
         if let list = class_copyIvarList(cls, &count) {
@@ -589,12 +589,43 @@ private func noticeFaceIvarText(_ object: AnyObject) -> NoticeFaceIvarText {
             for index in 0..<Int(count) {
                 let ivar = list[index]
                 guard let rawName = ivar_getName(ivar), String(cString: rawName) == "configuration" else { continue }
-                encoding = ivar_getTypeEncoding(ivar).map { String(cString: $0) } ?? "none"
+                if let value = object_getIvar(item, ivar) {
+                    configType = String(describing: type(of: value))
+                    var seen = 0
+                    noticeFaceDeepStrings(value, depth: 0, seen: &seen, into: &strings)
+                } else {
+                    configType = "nil"
+                }
             }
         }
     }
+    let kids = Mirror(reflecting: object).children.prefix(8).map { $0.label ?? "_" }.joined(separator: ",")
     let preview = strings.prefix(3).map { $0.replacingOccurrences(of: "\n", with: " ") }.joined(separator: "|")
-    return NoticeFaceIvarText(text: strings.joined(separator: "\n"), note: "enc=\(encoding) str=\(preview)")
+    let reflectPrefix = reflected.replacingOccurrences(of: "\n", with: " ")
+    let head = reflectPrefix.count > 80 ? String(reflectPrefix.prefix(80)) : reflectPrefix
+    return NoticeFaceIvarText(text: strings.joined(separator: "\n"), note: "config=\(configType) kids=\(kids) str=\(preview) reflect=\(head)")
+}
+
+private func noticeFaceQuoted(_ text: String) -> [String] {
+    var found: [String] = []
+    var current = ""
+    var open = false
+    for character in text {
+        if character == "\"" {
+            if open {
+                let trimmed = current.trimmingCharacters(in: .whitespacesAndNewlines)
+                if trimmed.count > 1, trimmed.count < 180, trimmed != noticeFixtureTitle, trimmed != noticeFixtureID, !found.contains(trimmed) {
+                    found.append(trimmed)
+                }
+            }
+            current = ""
+            open.toggle()
+            if found.count >= 12 { break }
+        } else if open {
+            current.append(character)
+        }
+    }
+    return found
 }
 
 private func noticeFaceDeepStrings(_ value: Any, depth: Int, seen: inout Int, into found: inout [String]) {
