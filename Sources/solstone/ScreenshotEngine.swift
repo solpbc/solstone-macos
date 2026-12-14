@@ -303,7 +303,7 @@ actor ScreenshotEngine {
     ) async -> ScreenshotSnapshot {
         deliveryPaused = syncPaused
         if ledger.confirmed { reconcilePause(now: now, fact: pause) }
-        if ledger.consented { scan(now: now) }
+        if ledger.consented && ledger.enabled { scan(now: now) }
         if let serverURL, !syncPaused {
             await sendReady(serverURL: serverURL, now: now, isDeliveryAllowed: isDeliveryAllowed)
         }
@@ -314,8 +314,13 @@ actor ScreenshotEngine {
     // MARK: - scan
 
     private func noteMove() {
+        guard ledger.consented else { return }
+        if ledger.ownerChose {
+            if ledger.access == .moved { ledger.access = .ok }
+            return
+        }
         let system = reader.systemFolder()
-        guard ledger.consented, let seen = ledger.systemPathAtConsent else { return }
+        guard let seen = ledger.systemPathAtConsent else { return }
         guard system.path != seen else {
             // Moved back to the folder the app already reads: nothing to ask for.
             if ledger.access == .moved { ledger.access = .ok }
@@ -703,6 +708,7 @@ actor ScreenshotEngine {
             folderFromOwner: ledger.ownerChose,
             folderLine: line,
             folderPath: ledger.path ?? system.path,
+            folderUnreadable: ledger.confirmed && ledger.enabled && ledger.access == .ok && countFailed,
             span: ledger.span,
             count: count,
             done: done,

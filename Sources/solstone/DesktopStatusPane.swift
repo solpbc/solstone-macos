@@ -36,13 +36,17 @@ extension SettingsView {
 
             let imports = appState.importSource?.snapshot ?? ImportSnapshot()
             let extraReviews = appState.journalOnlyStagedReviews.count
-            if imports.hasActiveOrHeldItems || extraReviews > 0 {
+            if imports.hasActiveOrHeldItems || extraReviews > 0 || appState.importHasFault {
                 // Active, awaiting-review, or faulted imports get one row opening the import pane.
                 Button { openPane(.importPage) } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(ImportCopy.title)
-                            Text(ImportCopy.statusRowSubline(imports, extraReviewCount: extraReviews)).font(.caption).foregroundStyle(.secondary)
+                            Text(ImportCopy.statusRowSubline(
+                                imports,
+                                extraReviewCount: extraReviews,
+                                forceFault: appState.importHasFault
+                            )).font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()
                         Image(systemName: "chevron.right").font(.system(size: 11)).foregroundStyle(.secondary)

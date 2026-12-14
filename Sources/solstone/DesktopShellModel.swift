@@ -99,13 +99,19 @@ enum DeckSourceAction: Equatable, Sendable {
     case askMicrophone
     case openScreenRecordingSettings
     case askScreenRecording
+    case openAccessibilitySettings
+    case retryActivity
     case restartApp
     case tryAgain
     case chooseVault
     case openSafariSettings
+    case retryBrowsers
+    case moveOldTerminal
+    case retryTerminal
     case allowScreenshotFolder
     case openScreenshotSettings
     case retryScreenshotCount
+    case chooseScreenshotFolder
     case resumeIntake
     case turnOnPhotos
     case scanPhotosLibrary
@@ -170,7 +176,7 @@ enum DeckMicrophoneAccess: Equatable, Sendable {
 }
 
 enum DeckScreenAccess: Equatable, Sendable {
-    case granted, notAsked, denied, needsRestart
+    case granted, notAsked, denied, needsRestart, unknown
 }
 
 /// Where the media session stands for one media source, from `permissionSourceLiveState`.
@@ -179,11 +185,11 @@ enum DeckMediaLive: Equatable, Sendable {
 }
 
 enum DeckTerminalState: Equatable, Sendable {
-    case unknown, off, paused, tmuxNotFound, oldAppInstalled, running, restarting
+    case unknown, off, paused, tmuxNotFound, oldAppInstalled, running, restarting, failed
 }
 
 enum DeckObsidianState: Equatable, Sendable {
-    case unknown, off, on, paused, waitingForJournalUpdate, needsAttention
+    case unknown, off, on, paused, needsConfirmation, waitingForJournalUpdate, needsAttention
 }
 
 enum DeckBrowserState: Equatable, Sendable {
@@ -193,7 +199,7 @@ enum DeckBrowserState: Equatable, Sendable {
     case checking
     case paused
     case notPaired
-    case fault(String)
+    case fault(String, action: DeckSourceAction? = nil)
 }
 
 struct DeckInputs: Equatable, Sendable {
@@ -202,10 +208,15 @@ struct DeckInputs: Equatable, Sendable {
 
     var microphoneOn = true
     var microphoneAccess: DeckMicrophoneAccess = .granted
+    /// Defaults to true so direct snapshot/unit tests exercising revoked `.denied`/`.restricted`
+    /// states remain unchanged; live `AppState.deckInputs` populates this from persistent history.
+    var microphoneEverGranted = true
     var microphoneLive: DeckMediaLive = .on
 
     var screenOn = true
     var screenAccess: DeckScreenAccess = .granted
+    /// Defaults to true for test compatibility; live `AppState.deckInputs` populates from history.
+    var screenEverGranted = true
     var screenLive: DeckMediaLive = .on
     var screenFailure: ScreenFailureKind?
     var activityEnabled = true
@@ -216,7 +227,10 @@ struct DeckInputs: Equatable, Sendable {
     var privateWindowsNeedAttention = false
     var privateWindowsLine = ""
 
-    /// The media pipeline's own error, which belongs to every media source switched on.
+    /// Source-scoped media capture errors (preferred by live `AppState.deckInputs`).
+    var audioCaptureError: String?
+    var screenCaptureError: String?
+    /// Legacy/shared media capture error fallback for callers that do not scope by source.
     var captureError: String?
 
     var terminalOn = false
@@ -333,9 +347,25 @@ private func deriveAudioTile(_ i: DeckInputs) -> DeckTile {
     guard i.microphoneOn else { return offTile(.audio, i) }
     switch i.microphoneAccess {
     case .denied:
-        return DeckTile(source: .audio, state: .needsAttention, subline: DeckCopy.microphoneDenied, reason: DeckCopy.microphoneDenied, action: .openMicrophoneSettings, switchOn: true)
+        let state: DeckStateWord = i.microphoneEverGranted ? .needsAttention : .readyToSetUp
+        return DeckTile(
+            source: .audio,
+            state: state,
+            subline: i.microphoneEverGranted ? DeckCopy.microphoneDenied : nil,
+            reason: DeckCopy.microphoneDenied,
+            action: .openMicrophoneSettings,
+            switchOn: true
+        )
     case .restricted:
-        return DeckTile(source: .audio, state: .needsAttention, subline: DeckCopy.microphoneRestricted, reason: DeckCopy.microphoneRestricted, action: nil, switchOn: true)
+        let state: DeckStateWord = i.microphoneEverGranted ? .needsAttention : .readyToSetUp
+        return DeckTile(
+            source: .audio,
+            state: state,
+            subline: i.microphoneEverGranted ? DeckCopy.microphoneRestricted : nil,
+            reason: DeckCopy.microphoneRestricted,
+            action: nil,
+            switchOn: true
+        )
     case .notAsked:
         return DeckTile(source: .audio, state: .readyToSetUp, subline: nil, reason: DeckCopy.microphoneNeeded, action: .askMicrophone, switchOn: true)
     case .unknown:
@@ -343,7 +373,7 @@ private func deriveAudioTile(_ i: DeckInputs) -> DeckTile {
     case .granted:
         break
     }
-    if let error = i.captureError {
+    if let error = i.audioCaptureError ?? i.captureError {
         return DeckTile(source: .audio, state: .needsAttention, subline: error, reason: error, action: .tryAgain, switchOn: true)
     }
     switch i.microphoneLive {
@@ -366,27 +396,37 @@ private func deriveScreenTile(_ i: DeckInputs) -> DeckTile {
     let activityLine: String? = i.activityGoingIn && i.activityEnabled ? DeckCopy.activityStillOn : nil
     let ownLine = i.activityEnabled ? DeckCopy.screenWithActivity : DeckCopy.screenWithoutActivity
     guard i.screenOn else {
-        // Off never hides a fault in an intake still running under the tile.
-        if activityLine != nil, i.activityFailed {
-            return DeckTile(source: .screen, state: .needsAttention, subline: i.activityFailedLine, reason: i.activityFailedLine, action: nil, switchOn: false)
+        // Off never hides a fault in activity intake still running under the tile.
+        if i.activityEnabled, i.activityFailed {
+            return DeckTile(source: .screen, state: .needsAttention, subline: i.activityFailedLine, reason: i.activityFailedLine, action: .retryActivity, switchOn: false)
         }
-        if i.privateWindowsNeedAttention {
-            return DeckTile(source: .screen, state: .needsAttention, subline: i.privateWindowsLine, reason: i.privateWindowsLine, action: nil, switchOn: false)
+        if i.activityEnabled, i.privateWindowsNeedAttention {
+            return DeckTile(source: .screen, state: .needsAttention, subline: i.privateWindowsLine, reason: i.privateWindowsLine, action: .openAccessibilitySettings, switchOn: false)
         }
         return offTile(.screen, i, subline: activityLine)
     }
     switch i.screenAccess {
     case .denied:
-        return DeckTile(source: .screen, state: .needsAttention, subline: DeckCopy.screenDenied, reason: DeckCopy.screenDenied, action: .openScreenRecordingSettings, switchOn: true)
+        let state: DeckStateWord = i.screenEverGranted ? .needsAttention : .readyToSetUp
+        return DeckTile(
+            source: .screen,
+            state: state,
+            subline: i.screenEverGranted ? DeckCopy.screenDenied : nil,
+            reason: DeckCopy.screenDenied,
+            action: .openScreenRecordingSettings,
+            switchOn: true
+        )
     case .needsRestart:
         let line = MacStrings.macos_copy_sourcesrestartready()
-        return DeckTile(source: .screen, state: .needsAttention, subline: line, reason: line, action: .restartApp, switchOn: true)
+        return DeckTile(source: .screen, state: .settingUp, subline: line, reason: line, action: .restartApp, switchOn: true)
     case .notAsked:
         return DeckTile(source: .screen, state: .readyToSetUp, subline: nil, reason: DeckCopy.screenNeeded, action: .askScreenRecording, switchOn: true)
+    case .unknown:
+        return DeckTile(source: .screen, state: .checking, subline: nil, reason: nil, action: nil, switchOn: true)
     case .granted:
         break
     }
-    if let error = i.captureError {
+    if let error = i.screenCaptureError ?? i.captureError {
         return DeckTile(source: .screen, state: .needsAttention, subline: error, reason: error, action: .tryAgain, switchOn: true)
     }
     if let failure = i.screenFailure {
@@ -394,10 +434,10 @@ private func deriveScreenTile(_ i: DeckInputs) -> DeckTile {
         return DeckTile(source: .screen, state: .needsAttention, subline: line, reason: line, action: .tryAgain, switchOn: true)
     }
     if i.activityFailed {
-        return DeckTile(source: .screen, state: .needsAttention, subline: i.activityFailedLine, reason: i.activityFailedLine, action: nil, switchOn: true)
+        return DeckTile(source: .screen, state: .needsAttention, subline: i.activityFailedLine, reason: i.activityFailedLine, action: .retryActivity, switchOn: true)
     }
     if i.privateWindowsNeedAttention {
-        return DeckTile(source: .screen, state: .needsAttention, subline: i.privateWindowsLine, reason: i.privateWindowsLine, action: nil, switchOn: true)
+        return DeckTile(source: .screen, state: .needsAttention, subline: i.privateWindowsLine, reason: i.privateWindowsLine, action: .openAccessibilitySettings, switchOn: true)
     }
     switch i.screenLive {
     case .protectedVideo:
@@ -417,14 +457,17 @@ private func deriveScreenTile(_ i: DeckInputs) -> DeckTile {
 private func deriveTerminalTile(_ i: DeckInputs) -> DeckTile {
     guard i.terminalOn else { return offTile(.terminal, i) }
     if let problem = i.terminalProblem {
-        return DeckTile(source: .terminal, state: .needsAttention, subline: problem, reason: problem, action: nil, switchOn: true)
+        return DeckTile(source: .terminal, state: .needsAttention, subline: problem, reason: problem, action: .retryTerminal, switchOn: true)
     }
     switch i.terminalState {
+    case .failed:
+        let line = UICopy.Terminal.failed
+        return DeckTile(source: .terminal, state: .needsAttention, subline: line, reason: line, action: .retryTerminal, switchOn: true)
     case .tmuxNotFound:
-        return DeckTile(source: .terminal, state: .needsAttention, subline: DeckCopy.tmuxMissing, reason: DeckCopy.tmuxMissing, action: nil, switchOn: true)
+        return DeckTile(source: .terminal, state: .needsAttention, subline: DeckCopy.tmuxMissing, reason: DeckCopy.tmuxMissing, action: .retryTerminal, switchOn: true)
     case .oldAppInstalled:
         let line = MacStrings.macos_ui_solstonefortmuxis()
-        return DeckTile(source: .terminal, state: .needsAttention, subline: line, reason: line, action: nil, switchOn: true)
+        return DeckTile(source: .terminal, state: .needsAttention, subline: line, reason: line, action: .moveOldTerminal, switchOn: true)
     case .paused:
         return DeckTile(source: .terminal, state: .paused, subline: nil, reason: nil, action: nil, switchOn: true)
     case .running:
@@ -439,8 +482,8 @@ private func deriveTerminalTile(_ i: DeckInputs) -> DeckTile {
 private func deriveBrowsersTile(_ i: DeckInputs) -> DeckTile {
     guard i.browsersOn else { return offTile(.browsers, i) }
     switch i.browserState {
-    case .fault(let line):
-        return DeckTile(source: .browsers, state: .needsAttention, subline: line, reason: line, action: nil, switchOn: true)
+    case .fault(let line, let action):
+        return DeckTile(source: .browsers, state: .needsAttention, subline: line, reason: line, action: action, switchOn: true)
     case .paused:
         return DeckTile(source: .browsers, state: .paused, subline: nil, reason: nil, action: nil, switchOn: true)
     case .notPaired:
@@ -474,6 +517,8 @@ private func deriveObsidianTile(_ i: DeckInputs) -> DeckTile {
     case .needsAttention:
         let line = i.obsidianAttentionLine ?? MacStrings.macos_ui_somenotescouldnt()
         return DeckTile(source: .obsidian, state: .needsAttention, subline: line, reason: line, action: nil, switchOn: true)
+    case .needsConfirmation:
+        return DeckTile(source: .obsidian, state: .settingUp, subline: i.obsidianVaultName, reason: nil, action: nil, switchOn: true)
     case .paused:
         let line = MacStrings.macos_ui_obsidianispausedyour()
         return DeckTile(source: .obsidian, state: .paused, subline: i.obsidianVaultName, reason: line, action: nil, switchOn: true)
@@ -666,6 +711,18 @@ struct ImportTilePresentation: Equatable, Sendable {
     }
 }
 
+/// Shared fault predicate across Import tiles, menu bar icon, Status pill, and Status pane.
+/// Combines local import faults (`ImportSnapshot.hasFault`) with Takeout Photos faults.
+func importSurfaceHasFault(snapshot: ImportSnapshot?, takeoutPhotosData: Data?) -> Bool {
+    if snapshot?.hasFault == true { return true }
+    guard let data = takeoutPhotosData, !data.isEmpty else { return false }
+    let signal = TakeoutPhotosModel.tileSignal(
+        for: TakeoutPhotosModel.decode(data),
+        formatCount: TakeoutPhotosStrings.live.formatCount
+    )
+    return signal?.priority == .needsAttention
+}
+
 /// Worst-signal-wins derivation for the home `import` tile:
 /// `needs attention` > `ready to review` > `sending` > `scanning` > `paused` > `waiting` > calm idle (`files`).
 func deriveImportTile(
@@ -693,11 +750,19 @@ func deriveImportTile(
             : MacStrings.macos_desktopimportpage_tileitems_plural(faultRows.count)
         return ImportTilePresentation(state: .needsAttention, subline: subline)
     }
-    if snapshot.waiting == .journalTooOld && !snapshot.rows.isEmpty {
-        let subline = snapshot.rows.count == 1
-            ? snapshot.rows[0].name
-            : MacStrings.macos_desktopimportpage_tileitems_plural(snapshot.rows.count)
-        return ImportTilePresentation(state: .needsAttention, subline: subline)
+    if snapshot.waiting == .journalTooOld {
+        let queuedRows = snapshot.rows.filter { row in
+            switch row.kind {
+            case .waiting, .sending, .paused, .goingAgain: return true
+            case .readyToReview, .reviewExpired, .refused, .missingCopy: return false
+            }
+        }
+        if !queuedRows.isEmpty {
+            let subline = queuedRows.count == 1
+                ? queuedRows[0].name
+                : MacStrings.macos_desktopimportpage_tileitems_plural(queuedRows.count)
+            return ImportTilePresentation(state: .needsAttention, subline: subline)
+        }
     }
     if let tp = tpSignal, tp.priority == .needsAttention {
         return ImportTilePresentation(

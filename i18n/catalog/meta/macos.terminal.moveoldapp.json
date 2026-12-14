@@ -1,0 +1,16 @@
+{
+  "description": "move solstone for tmux in",
+  "context": "Button on Sources/solstone/DesktopSourcePage.swift for Terminal when solstone for tmux is still installed.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 80,
+  "source_revision": "9db03bd36158f3bb34ba17850c354f6935835bc6902278db11e55a84b0509cd2",
+  "risk": "routine",
+  "auto_merge": true
+}

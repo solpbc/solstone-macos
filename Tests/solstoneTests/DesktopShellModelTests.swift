@@ -140,13 +140,22 @@ struct DesktopShellModelTests {
     @Test func offNeverHidesAFaultStillRunningUnderTheTile() {
         var inputs = DeckInputs()
         inputs.screenOn = false
-        inputs.activityGoingIn = true
+        inputs.activityEnabled = true
+        inputs.activityGoingIn = false
         inputs.activityFailed = true
-        #expect(deriveDeckTile(.screen, inputs).state == .needsAttention)
+        let activityFault = deriveDeckTile(.screen, inputs)
+        #expect(activityFault.state == .needsAttention)
+        #expect(activityFault.action == .retryActivity)
         inputs.activityFailed = false
         inputs.privateWindowsNeedAttention = true
         inputs.privateWindowsLine = "can't check private windows"
-        #expect(deriveDeckTile(.screen, inputs).state == .needsAttention)
+        let privateFault = deriveDeckTile(.screen, inputs)
+        #expect(privateFault.state == .needsAttention)
+        #expect(privateFault.action == .openAccessibilitySettings)
+        // When both screen and activity are off, private-window fault stays calm off.
+        inputs.activityEnabled = false
+        #expect(deriveDeckTile(.screen, inputs).state == .off)
+        inputs.activityEnabled = true
         inputs.privateWindowsNeedAttention = false
         #expect(deriveDeckTile(.screen, inputs).state == .off)
     }
@@ -1088,4 +1097,154 @@ struct DesktopShellModelTests {
         )
         #expect(diarySearch.importers.map(\.id) == ["day_one"])
     }
+
+    @Test func wave3SignalInvariantsAcrossAudioScreenBrowsersObsidianTerminalAndImport() {
+        // M1: source-scoped capture error hits only the affected tile.
+        var scoped = DeckInputs()
+        scoped.screenCaptureError = MacStrings.macos_capture_alldisplays()
+        #expect(deriveDeckTile(.audio, scoped).state == .on)
+        let screenErr = deriveDeckTile(.screen, scoped)
+        #expect(screenErr.state == .needsAttention)
+        #expect(screenErr.action == .tryAgain)
+
+        // M4: never-granted .denied / .restricted stay calm .readyToSetUp; .needsRestart is calm .settingUp; .unknown is .checking.
+        var freshPerms = DeckInputs()
+        freshPerms.microphoneEverGranted = false
+        freshPerms.microphoneAccess = .denied
+        let micNeverGranted = deriveDeckTile(.audio, freshPerms)
+        #expect(micNeverGranted.state == .readyToSetUp)
+        #expect(micNeverGranted.action == .openMicrophoneSettings)
+        freshPerms.microphoneAccess = .restricted
+        let micRestrictedFresh = deriveDeckTile(.audio, freshPerms)
+        #expect(micRestrictedFresh.state == .readyToSetUp)
+        #expect(micRestrictedFresh.action == nil)
+        freshPerms.screenEverGranted = false
+        freshPerms.screenAccess = .denied
+        #expect(deriveDeckTile(.screen, freshPerms).state == .readyToSetUp)
+        freshPerms.screenAccess = .needsRestart
+        let restartTile = deriveDeckTile(.screen, freshPerms)
+        #expect(restartTile.state == .settingUp)
+        #expect(restartTile.action == .restartApp)
+        #expect(!deckHasFault([restartTile]))
+        freshPerms.screenAccess = .unknown
+        #expect(deriveDeckTile(.screen, freshPerms).state == .checking)
+
+        // M6: Obsidian .needsConfirmation promotes out of quiet fold as .settingUp.
+        var obs = DeckInputs()
+        obs.obsidianState = .needsConfirmation
+        obs.obsidianVaultName = "Notes"
+        let obsTile = deriveDeckTile(.obsidian, obs)
+        #expect(obsTile.state == .settingUp)
+        #expect(obsTile.subline == "Notes")
+
+        // M7: Terminal .failed / .oldAppInstalled / .tmuxNotFound / terminalProblem carry explicit recovery actions.
+        var term = DeckInputs()
+        term.terminalOn = true
+        term.terminalState = .failed
+        let failedTerm = deriveDeckTile(.terminal, term)
+        #expect(failedTerm.state == .needsAttention)
+        #expect(failedTerm.action == .retryTerminal)
+        term.terminalState = .oldAppInstalled
+        #expect(deriveDeckTile(.terminal, term).action == .moveOldTerminal)
+        term.terminalState = .tmuxNotFound
+        #expect(deriveDeckTile(.terminal, term).action == .retryTerminal)
+
+        // M8: journalTooOld filters queued rows for subline & fault parity; Takeout Photos fault rolls into importSurfaceHasFault.
+        let reviewRow = ImportRow(id: "r1", name: "review.zip", kind: .readyToReview, retryable: false, savedAtJournal: true)
+        let queuedRow = ImportRow(id: "q1", name: "queued.pdf", kind: .waiting, retryable: false, savedAtJournal: false)
+        var reviewOnlyOld = ImportSnapshot()
+        reviewOnlyOld.waiting = .journalTooOld
+        reviewOnlyOld.rows = [reviewRow]
+        #expect(!reviewOnlyOld.hasFault)
+        #expect(deriveImportTile(reviewOnlyOld).state == .readyToReview)
+
+        var mixedOld = ImportSnapshot()
+        mixedOld.waiting = .journalTooOld
+        mixedOld.rows = [reviewRow, queuedRow]
+        #expect(mixedOld.hasFault)
+        let mixedTile = deriveImportTile(mixedOld)
+        #expect(mixedTile.state == .needsAttention)
+        #expect(mixedTile.subline == "queued.pdf")
+
+        let takeoutFaultJSON = Data("""
+        {
+          "service_available": true,
+          "availability": "ready",
+          "phase": {
+            "kind": "failed",
+            "reason": "local_io",
+            "message": "couldn't read archive",
+            "can_retry": true
+          }
+        }
+        """.utf8)
+        #expect(importSurfaceHasFault(snapshot: ImportSnapshot(), takeoutPhotosData: takeoutFaultJSON))
+    }
+
+#if SOLSTONE_BROWSER_INTAKE_PREVIEW
+    @Test @MainActor func browserDeckStateHandlesStartupShutdownHoldsAndTypedActions() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let unavail = BrowserHostSnapshotValue(capture: "unavailable", listener: .unavailable)
+        #expect(AppState.deriveDeckBrowserState(
+            snapshot: unavail, safariExtensionNeedsAttention: false, hasJournal: true,
+            ownerPaused: false, startupState: .starting, now: now
+        ) == .checking)
+        #expect(AppState.deriveDeckBrowserState(
+            snapshot: unavail, safariExtensionNeedsAttention: false, hasJournal: true,
+            ownerPaused: false, startupState: .failed, now: now
+        ) == .fault(UICopy.SOURCES_BROWSER_CANNOT_START, action: .retryBrowsers))
+
+        let shuttingDown = BrowserHostSnapshotValue(capture: "permitted", listener: .available, shutdown: true)
+        #expect(AppState.deriveDeckBrowserState(
+            snapshot: shuttingDown, safariExtensionNeedsAttention: false, hasJournal: true,
+            ownerPaused: false, startupState: .started, now: now
+        ) == .checking)
+
+        let full = BrowserHostSnapshotValue(capture: "permitted", delivery: "kept_locally", custodyFull: true, custodyPresent: true, listener: .available)
+        #expect(AppState.deriveDeckBrowserState(
+            snapshot: full, safariExtensionNeedsAttention: false, hasJournal: true,
+            ownerPaused: false, startupState: .started, now: now
+        ) == .running(connected: []))
+
+        for syncReason in ["relay_unavailable", "journal_rejected"] {
+            let held = BrowserHostSnapshotValue(
+                intakeEnabled: true, capture: "intake_off", delivery: "failed", failureCode: syncReason, listener: .available
+            )
+            #expect(AppState.deriveDeckBrowserState(
+                snapshot: held, safariExtensionNeedsAttention: false, hasJournal: true,
+                ownerPaused: false, startupState: .started, now: now
+            ) == .running(connected: []))
+        }
+        for syncReason in ["resource_exhausted", "queue_full", "age_policy"] {
+            let held = BrowserHostSnapshotValue(
+                intakeEnabled: true, capture: "permitted", delivery: "kept_locally", failureCode: syncReason, listener: .available
+            )
+            #expect(AppState.deriveDeckBrowserState(
+                snapshot: held, safariExtensionNeedsAttention: false, hasJournal: true,
+                ownerPaused: false, startupState: .started, now: now
+            ) == .running(connected: []))
+        }
+
+        let localIO = BrowserHostSnapshotValue(
+            intakeEnabled: true, capture: "permitted", delivery: "kept_locally", failureCode: "local_io", listener: .available
+        )
+        #expect(AppState.deriveDeckBrowserState(
+            snapshot: localIO, safariExtensionNeedsAttention: false, hasJournal: true,
+            ownerPaused: false, startupState: .started, now: now
+        ) == .fault(UICopy.SOURCES_BROWSER_HELD, action: nil))
+
+        let lost = BrowserHostSnapshotValue(
+            intakeEnabled: true, capture: "permitted", delivery: "kept_locally", failureCode: "unaccepted_lost", listener: .available
+        )
+        #expect(AppState.deriveDeckBrowserState(
+            snapshot: lost, safariExtensionNeedsAttention: false, hasJournal: true,
+            ownerPaused: false, startupState: .started, now: now
+        ) == .fault(UICopy.SOURCES_BROWSER_LOST_AND_HELD, action: nil))
+
+        #expect(AppState.deriveDeckBrowserState(
+            snapshot: unavail, safariExtensionNeedsAttention: true, hasJournal: true,
+            ownerPaused: false, startupState: .started, now: now
+        ) == .fault(UICopy.SOURCES_BROWSER_SAFARI_UNAVAILABLE, action: .openSafariSettings))
+    }
+#endif
 }

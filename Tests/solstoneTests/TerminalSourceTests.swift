@@ -243,4 +243,165 @@ struct TerminalSourceTests {
             #expect(FileManager.default.fileExists(atPath: directory.path))
         }
     }
+
+    @Test func removeClearsUnsendableCountForJournalHoldsAllAndSegmentRemoved() async throws {
+        final class LockedClock: @unchecked Sendable {
+            private let lock = NSLock()
+            private var value: Date
+            init(_ initial: Date) { self.value = initial }
+            func get() -> Date { lock.withLock { value } }
+            func advance(_ seconds: TimeInterval) { lock.withLock { value.addTimeInterval(seconds) } }
+        }
+        final class TogglePrepareTransport: TerminalUploadTransport, @unchecked Sendable {
+            let lock = NSLock()
+            var failPrepare = true
+            var listingAnswer = IngestProtocolV3.SegmentsDay(total: 0, items: [])
+            var uploadOutcome: UploadResult = .failure(
+                UploadError.serverError(IngestServerError(statusCode: 409, reasonCode: "segment_removed", bodyStatus: nil))
+            )
+
+            func getSegmentsDay(serverURL: String, day: String, source: String?) async throws -> IngestProtocolV3.SegmentsDay {
+                lock.withLock { listingAnswer }
+            }
+            func prepareTerminalUpload(serverURL: String, segment: TerminalSpoolSegment, bodyURL: URL) throws -> PreparedIngestV3Upload {
+                let shouldFail = lock.withLock { failPrepare }
+                if shouldFail { throw CocoaError(.fileReadUnknown) }
+                return PreparedIngestV3Upload(
+                    request: URLRequest(url: URL(string: "http://127.0.0.1")!),
+                    bodyURL: bodyURL, stagedParts: [], submittedSegment: segment.segment, metadata: segment.zone
+                )
+            }
+            func uploadStaged(prepared: PreparedIngestV3Upload) async -> UploadResult {
+                lock.withLock { uploadOutcome }
+            }
+        }
+
+        // Case 1: unsendable cleared when journalHoldsAll removes segment on a later pass.
+        let root1 = try tempRoot()
+        defer { try? FileManager.default.removeItem(at: root1) }
+        let body = Data("terminal".utf8)
+        _ = try writeSegment(root: root1, body: body)
+        let t1 = TogglePrepareTransport()
+        let counts1 = LockedCounts()
+        let clock1 = LockedClock(Date(timeIntervalSince1970: 1_800_000_000))
+        let p1 = TerminalUploadPlanner(
+            root: root1, transport: t1, serverURL: { "http://127.0.0.1" }, isHeld: { false },
+            now: { clock1.get() }, reportUnsendable: { counts1.append($0) }
+        )
+        await p1.planAndUpload()
+        #expect(counts1.values == [1])
+        clock1.advance(4000)
+        t1.lock.withLock {
+            t1.listingAnswer = try! listing([("tmux_main_screen.jsonl", UInt64(body.count), digest(body), "present")])
+        }
+        await p1.planAndUpload()
+        #expect(counts1.values == [1, 0])
+
+        // Case 2: unsendable cleared when segmentRemoved removes segment.
+        let root2 = try tempRoot()
+        defer { try? FileManager.default.removeItem(at: root2) }
+        let body2 = Data("terminal".utf8)
+        _ = try writeSegment(root: root2, body: body2)
+        let t2 = TogglePrepareTransport()
+        let counts2 = LockedCounts()
+        let clock2 = LockedClock(Date(timeIntervalSince1970: 1_800_000_000))
+        let p2 = TerminalUploadPlanner(
+            root: root2, transport: t2, serverURL: { "http://127.0.0.1" }, isHeld: { false },
+            now: { clock2.get() }, reportUnsendable: { counts2.append($0) }
+        )
+        await p2.planAndUpload()
+        #expect(counts2.values == [1])
+        clock2.advance(4000)
+        t2.lock.withLock { t2.failPrepare = false }
+        await p2.planAndUpload()
+        #expect(counts2.values == [1, 0])
+    }
+
+    @Test @MainActor func repeatedStartFailuresEscalateToFailedSurviveReconcileAndRecoverOnRetryNow() async throws {
+        let root = try tempRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let missingHelper = root.appendingPathComponent("does-not-exist-helper")
+        let transport = FakeTransport()
+        let uploadPlanner = planner(root: root, transport: transport, url: nil)
+        var enabled = true
+        let source = TerminalSource(
+            helperURL: missingHelper,
+            spool: root,
+            planner: uploadPlanner,
+            isEnabled: { enabled },
+            isPaused: { false },
+            oldAppInstalled: { false },
+            locateTmux: { "/bin/true" }
+        )
+        for attempt in 1...TerminalSource.maxAutomaticRestarts {
+            source.reconcile()
+            for _ in 0..<80 {
+                if !source.isProbingForTesting && source.failureCountForTesting >= attempt { break }
+                try await Task.sleep(for: .milliseconds(25))
+            }
+            #expect(source.failureCountForTesting == attempt)
+        }
+        #expect(source.state == .failed)
+        // Subsequent cadence reconcile() must NOT flap .failed back to .restarting/.running.
+        source.reconcile()
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(source.state == .failed)
+
+        // Direct owner retryNow() resets failures and re-attempts start cleanly.
+        source.retryNow()
+        for _ in 0..<80 {
+            if !source.isProbingForTesting && source.failureCountForTesting >= 1 { break }
+            try await Task.sleep(for: .milliseconds(25))
+        }
+        #expect(source.failureCountForTesting == 1)
+        #expect(source.state == .restarting)
+
+        // Turning off also resets failures cleanly.
+        enabled = false
+        source.reconcile()
+        #expect(source.state == .off)
+        #expect(source.failureCountForTesting == 0)
+        await source.shutdown()
+    }
+
+    @Test @MainActor func repeatedHelperExitsEscalateToFailedAndRecoverOnRetryNow() async throws {
+        let root = try tempRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let exitingHelper = URL(fileURLWithPath: "/usr/bin/false")
+        let transport = FakeTransport()
+        let uploadPlanner = planner(root: root, transport: transport, url: nil)
+        let source = TerminalSource(
+            helperURL: exitingHelper,
+            spool: root,
+            planner: uploadPlanner,
+            isEnabled: { true },
+            isPaused: { false },
+            oldAppInstalled: { false },
+            locateTmux: { "/bin/true" }
+        )
+        for attempt in 1...TerminalSource.maxAutomaticRestarts {
+            source.reconcile()
+            for _ in 0..<120 {
+                if !source.isProbingForTesting && source.failureCountForTesting >= attempt { break }
+                try await Task.sleep(for: .milliseconds(25))
+            }
+            #expect(source.failureCountForTesting == attempt)
+        }
+        #expect(source.state == .failed)
+        source.retryNow()
+        for _ in 0..<120 {
+            if !source.isProbingForTesting && source.failureCountForTesting >= 1 { break }
+            try await Task.sleep(for: .milliseconds(25))
+        }
+        #expect(source.failureCountForTesting == 1)
+        #expect(source.state == .restarting)
+        await source.shutdown()
+    }
+}
+
+private final class LockedCounts: @unchecked Sendable {
+    private let lock = NSLock()
+    private var items: [Int] = []
+    func append(_ value: Int) { lock.withLock { items.append(value) } }
+    var values: [Int] { lock.withLock { items } }
 }

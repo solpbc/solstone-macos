@@ -46,7 +46,7 @@ final class PrivateWindowAccessibilityMonitor {
         )
     }
 
-    var needsAttention: Bool { isEnabled && lastReadWorks == false }
+    var needsAttention: Bool { state == .notWorking }
 
     private var isReadNeeded: Bool { isEnabled || sitesEnabled || activityEnabled }
 

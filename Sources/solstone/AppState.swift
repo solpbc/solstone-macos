@@ -115,10 +115,19 @@ public final class AppState {
     internal let journalWebDataStore: JournalWebDataStoreController?
     internal let setupModel: SetupModel
     #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+    public enum BrowserIntakeStartupState: Equatable, Sendable {
+        case idle
+        case starting
+        case started
+        case failed
+    }
+
     @ObservationIgnored private var browserIntakeOwner: BrowserIntakeOwner?
     @ObservationIgnored private var browserHostListener: BrowserHostListener?
     @ObservationIgnored private var runningApplicationsObserver: RunningApplicationsObserver?
     @ObservationIgnored private var browserIntakeStartupScheduled = false
+    @ObservationIgnored private weak var lastBrowserUpdateController: UpdateController?
+    public internal(set) var browserIntakeStartupState: BrowserIntakeStartupState = .idle
     @ObservationIgnored private var browserIntakeCredentialStore: PairingCredentialStore?
     @ObservationIgnored private var browserIntakeRouteState: BrowserIntakeRouteState?
     public private(set) var browserIntakeStore: BrowserIntakeStore?
@@ -245,6 +254,8 @@ public final class AppState {
 
     /// Intake faults only. A failure of a settings action belongs beside that setting.
     public internal(set) var errorMessage: String?
+    /// Sources targeted by the current owner-visible capture error (empty = unspecified/both).
+    public internal(set) var errorSources: CaptureSources = []
     public internal(set) var loginItemError: String?
     public internal(set) var configSaveError: String?
     private(set) var segmentSetAside = SegmentSetAsideRecord.empty
@@ -801,6 +812,18 @@ public final class AppState {
             || capture.isStartDeferredForProtectedVideo
     }
 
+    /// Private-window Accessibility attention applies only while screen capture or desktop activity is enabled.
+    var effectivePrivateWindowsNeedAttention: Bool {
+        (config.isScreenCaptureEnabled || config.isActivityEnabled)
+            && privateWindowAccessibilityEnabled
+            && privateWindowAccessibilityMonitor.needsAttention
+    }
+
+    /// Unified import fault rollup across Home, menu bar, Status pill, and Status pane.
+    var importHasFault: Bool {
+        importSurfaceHasFault(snapshot: importSource?.snapshot, takeoutPhotosData: importSource?.takeoutPhotosData)
+    }
+
     @ObservationIgnored var microphoneInputPeakReader: (() -> Float?)?
 
     var microphoneInputPeak: Float? {
@@ -821,7 +844,7 @@ public final class AppState {
         if let obsidianOnlyStatusText { return obsidianOnlyStatusText }
         if config.selectedSources.isEmpty, config.isTerminalEnabled, let terminalSource {
             switch terminalSource.state {
-            case .running, .paused, .restarting:
+            case .running, .paused, .restarting, .failed:
                 return UICopy.Terminal.statusLine(terminalSource.state) ?? UICopy.SOURCES_STARTING
             case .off, .tmuxNotFound, .oldAppInstalled:
                 break
@@ -2757,9 +2780,7 @@ public final class AppState {
                     enabled: currentConfig.enabledMicrophoneUIDs
                 )
             },
-            bannerSink: { [captureTarget] message in
-                captureTarget.state?.errorMessage = message
-            },
+            bannerSink: { _ in },
             setAsideSink: { [captureTarget] stage in
                 captureTarget.state?.recordSegmentSetAside(stage)
             },
@@ -2767,6 +2788,10 @@ public final class AppState {
             screenPermissionProvider: screenPermissionProvider,
             logAdapter: logAdapter
         )
+        capture.onOwnerCaptureErrorChanged = { [captureTarget] ownerError in
+            captureTarget.state?.errorMessage = ownerError?.message
+            captureTarget.state?.errorSources = ownerError?.sources ?? []
+        }
         self.capture = capture
 
         uploadCoordinator = UploadCoordinator(
@@ -3242,9 +3267,7 @@ public final class AppState {
                     enabled: currentConfig.enabledMicrophoneUIDs
                 )
             },
-            bannerSink: { [captureTarget] message in
-                captureTarget.state?.errorMessage = message
-            },
+            bannerSink: { _ in },
             setAsideSink: { [captureTarget] stage in
                 captureTarget.state?.recordSegmentSetAside(stage)
             },
@@ -3252,8 +3275,13 @@ public final class AppState {
             recorder: recorder,
             screenPermissionProvider: screenPermissionProvider,
             permissionPollScheduler: permissionPollScheduler,
-            logAdapter: logAdapter
+            logAdapter: logAdapter,
+            permissionDefaults: UserDefaults(suiteName: "app.solstone.snapshot.\(UUID().uuidString)") ?? .standard
         )
+        capture.onOwnerCaptureErrorChanged = { [captureTarget] ownerError in
+            captureTarget.state?.errorMessage = ownerError?.message
+            captureTarget.state?.errorSources = ownerError?.sources ?? []
+        }
         self.capture = capture
         let tunnelPairingLoad: @Sendable () throws -> StoredPairing?
         if let pairingLoad {
@@ -3756,6 +3784,7 @@ public final class AppState {
         _ = totals.considerCarry(try? Data(contentsOf: carryURL))
         SourceTotalsInstall.install(totals)
         sourceTotals = totals
+        capture.seedEverGrantedIfNeeded(from: totals.view())
         return totals
     }
 
@@ -4749,17 +4778,22 @@ public final class AppState {
     }
 
     public func startBrowserIntake(updateController: UpdateController? = nil) {
+        if let updateController {
+            lastBrowserUpdateController = updateController
+        }
         guard !browserIntakeStartupScheduled, browserIntakeStore == nil,
               let credentialStore, !isTerminating else { return }
         browserIntakeStartupScheduled = true
+        browserIntakeStartupState = .starting
         let bundleURL = Bundle.main.bundleURL
         let bridge = AppStateBridgeTarget()
         bridge.state = self
         let routeState = tunnelLifecycleOwner.browserIntakeRouteState
         let routeResolver = Self.makeIngestBaseURLResolver(target: bridge)
         let generation = appQuitCoordinator.preparationGeneration
+        let effectiveUpdateController = updateController ?? lastBrowserUpdateController
         let updateGate = BrowserHostUpdateGate {
-            updateController?.checkForUpdates()
+            effectiveUpdateController?.checkForUpdates()
         }
         let snapshot = browserHostSnapshot
         let state = self
@@ -4768,6 +4802,10 @@ public final class AppState {
             guard let vendorURL = BrowserContractProjection.vendorRootURL(bundleURL: bundleURL),
                   let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
                 Logger.storage.error("Browser intake left off: contract or spool path unavailable")
+                await MainActor.run {
+                    state?.browserIntakeStartupState = .failed
+                    state?.browserIntakeStartupScheduled = false
+                }
                 return
             }
             let projection: BrowserContractProjection
@@ -4775,6 +4813,10 @@ public final class AppState {
                 projection = try BrowserContractProjection(rootURL: vendorURL)
             } catch {
                 Logger.storage.error("Browser intake left off: contract projection failed")
+                await MainActor.run {
+                    state?.browserIntakeStartupState = .failed
+                    state?.browserIntakeStartupScheduled = false
+                }
                 return
             }
             let pairing: StoredPairing?
@@ -4808,11 +4850,19 @@ public final class AppState {
                 )
             } catch {
                 Logger.storage.error("Browser intake left off: spool unavailable")
+                await MainActor.run {
+                    state?.browserIntakeStartupState = .failed
+                    state?.browserIntakeStartupScheduled = false
+                }
                 return
             }
 
             guard let state, await MainActor.run(body: { !state.isTerminating && state.appQuitCoordinator.preparationGeneration == generation }) else {
                 await owner.stopAndDrain()
+                await MainActor.run {
+                    state?.browserIntakeStartupState = .idle
+                    state?.browserIntakeStartupScheduled = false
+                }
                 return
             }
             await MainActor.run { state.browserIntakeRouteState = routeState }
@@ -4842,6 +4892,10 @@ public final class AppState {
             }
             guard await MainActor.run(body: { !state.isTerminating && state.appQuitCoordinator.preparationGeneration == generation }) else {
                 await owner.stopAndDrain()
+                await MainActor.run {
+                    state.browserIntakeStartupState = .idle
+                    state.browserIntakeStartupScheduled = false
+                }
                 return
             }
             await listener.start(
@@ -4853,7 +4907,26 @@ public final class AppState {
                 modes: NativeHostMode.enabledModes
             )
             SafariExtensionBridge.shared.start()
+            await MainActor.run {
+                state.browserIntakeStartupState = .started
+            }
         }
+    }
+
+    func retryBrowserIntake() {
+        if browserIntakeStartupState == .starting {
+            return
+        }
+        if browserIntakeStore == nil || browserIntakeStartupState == .failed {
+            browserIntakeStartupScheduled = false
+            startBrowserIntake(updateController: lastBrowserUpdateController)
+            return
+        }
+        if browserHostSnapshot.value.listener != .available {
+            beginBrowserRepair()
+            return
+        }
+        Task { await browserHostListener?.refreshSnapshot() }
     }
 
     public func stopBrowserIntake() {

@@ -55,6 +55,7 @@ final class SafariExtensionHealth {
     private(set) var state: SafariExtensionAXState = .unknown
     private(set) var hasChecked = false
     private(set) var expectedEnabled = false
+    private(set) var consecutiveUnknownCount = 0
     @ObservationIgnored private let control: SafariExtensionControl?
     @ObservationIgnored private let scheduler: PermissionPollScheduler
     @ObservationIgnored private let loadExpected: () -> Bool
@@ -64,7 +65,9 @@ final class SafariExtensionHealth {
     @ObservationIgnored private var readInFlight = false
     @ObservationIgnored private var generation = 0
 
-    var needsAttention: Bool { hasChecked && expectedEnabled && state == .unknown }
+    var needsAttention: Bool {
+        hasChecked && expectedEnabled && state == .unknown && consecutiveUnknownCount >= 2
+    }
 
     init(
         control: SafariExtensionControl? = .live,
@@ -91,6 +94,7 @@ final class SafariExtensionHealth {
         active = true
         expectedEnabled = loadExpected()
         hasChecked = false
+        consecutiveUnknownCount = 0
         cancelPolling = scheduler.armPolling { [weak self] in await self?.refresh() }
     }
 
@@ -100,6 +104,7 @@ final class SafariExtensionHealth {
         cancelPolling?()
         cancelPolling = nil
         readInFlight = false
+        consecutiveUnknownCount = 0
     }
 
     func refresh() async {
@@ -115,10 +120,13 @@ final class SafariExtensionHealth {
         case .on:
             if !expectedEnabled { saveExpected(true) }
             expectedEnabled = true
+            consecutiveUnknownCount = 0
         case .off:
             if expectedEnabled { saveExpected(false) }
             expectedEnabled = false
-        case .unknown: break
+            consecutiveUnknownCount = 0
+        case .unknown:
+            consecutiveUnknownCount += 1
         }
         state = next
         hasChecked = true

@@ -1,0 +1,16 @@
+{
+  "description": "terminal intake stopped and couldn't start again on its own.",
+  "context": "Shown by Sources/solstone/UICopy.swift and Sources/solstone/DesktopShellModel.swift when the terminal helper fails repeatedly and automatic restarts pause.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 200,
+  "source_revision": "8a4dbcafe0ad620566d53bcc331e033c513b5b29fbd9bb319ce8667bcf11e833",
+  "risk": "routine",
+  "auto_merge": true
+}

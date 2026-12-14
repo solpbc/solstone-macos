@@ -413,6 +413,19 @@ struct MacPhotosLibraryTests {
         #expect(retrying.state == .on && retrying.subline == MacPhotosCopy.tileSteady && retrying.reason == MacPhotosCopy.checkRetryingLine && retrying.action == nil)
         #expect(!hasMenuDot(retrying))
 
+        // Retrying initial scan (solstone-photos-swift v0.2.16) stays calm `setting up` with tileScanning and no action/dot.
+        var retryingScanDoc = Self.makeDoc(enabled: true, everEnabled: true, scanComplete: false)
+        retryingScanDoc.discoveryError = "timeout"
+        retryingScanDoc.discoveryFailureCount = 1
+        retryingScanDoc.discoveryErrorSince = now
+        let retryingScan = MacPhotosSnapshot.resolve(
+            paired: true, access: .full, capability: .listed, availability: .available,
+            document: retryingScanDoc, isScanning: false, isSyncingCopies: false, scanChecked: 0, scanTotal: 0,
+            journal: nil, lastPromptResult: nil, ownerPaused: false, locale: enUS, now: now
+        )
+        #expect(retryingScan.state == .settingUp && retryingScan.subline == MacPhotosCopy.tileScanning && retryingScan.action == nil)
+        #expect(!hasMenuDot(retryingScan))
+
         // macOS edge states: calm `on` or silent `setting up`, NEVER menu dot!
         let driveOffline = MacPhotosSnapshot.resolve(
             paired: true, access: .full, capability: .listed, availability: .volumeOffline,

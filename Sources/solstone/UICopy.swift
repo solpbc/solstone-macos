@@ -51,6 +51,8 @@ public enum UICopy {
         static let plistNotOurs = MacStrings.macos_ui_thesolstonefortmux()
         static let oldAppStillRunning = MacStrings.macos_ui_solstonefortmuxis2()
         static let oldSpoolUnreadable = MacStrings.macos_ui_somethingsolstonefortmux()
+        static let failed = MacStrings.macos_terminal_helperfailed()
+        static let moveOldApp = MacStrings.macos_terminal_moveoldapp()
 
         static func unreadableRecord(_ path: String) -> String {
             MacStrings.macos_ui_therecordofmoving("\(path)")
@@ -84,6 +86,7 @@ public enum UICopy {
             case .tmuxNotFound: return MacStrings.macos_ui_terminaltmuxisnt()
             case .oldAppInstalled: return oldAppWaiting
             case .restarting: return MacStrings.macos_ui_terminalstoppedbyan()
+            case .failed: return failed
             }
         }
     }
@@ -110,6 +113,7 @@ public enum UICopy {
                 if let vaultName { return MacStrings.macos_ui_obsidianison("\(vaultName)") }
                 return MacStrings.macos_ui_obsidianison2()
             case .paused: return MacStrings.macos_ui_obsidianispausedyour()
+            case .needsConfirmation: return MacStrings.macos_desktopshellmodel_settingup()
             case .waitingForJournalUpdate: return MacStrings.macos_ui_waitingforajournal()
             case .needsAttention: return MacStrings.macos_ui_obsidianneedsattention()
             }

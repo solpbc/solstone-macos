@@ -942,6 +942,70 @@ struct ScreenshotEngineTests {
         #expect(totals.applyScreenshot(hash: "aa") == .unchanged)
         #expect(totals.view()?.screenshotsTotal == 1)
     }
+
+    @Test func postConfirmMissingFolderSurfacesAttentionWithChooserAndRecoversWhenBack() async throws {
+        let reader = FakeShots()
+        let engine = ScreenshotEngine(directory: try directory(), reader: reader, transport: FakeShotTransport(), timeZone: { self.denver })
+        _ = await engine.allow(now: now(), pause: .running, paired: true)
+        await engine.confirm(now: now())
+        let healthy = await engine.tick(now: now(), pause: .running, serverURL: nil, paired: true, syncPaused: true)
+        #expect(healthy.state == .on)
+
+        reader.incomplete = true
+        let unreadable = await engine.tick(now: now().addingTimeInterval(15), pause: .running, serverURL: nil, paired: true, syncPaused: true)
+        #expect(unreadable.state == .needsAttention)
+        #expect(unreadable.action == .chooseScreenshotFolder)
+        #expect(unreadable.subline == ScreenshotCopy.folderUnreadable("Desktop"))
+
+        reader.incomplete = false
+        let recovered = await engine.tick(now: now().addingTimeInterval(30), pause: .running, serverURL: nil, paired: true, syncPaused: true)
+        #expect(recovered.state == .on)
+        #expect(recovered.action == nil)
+    }
+
+    @Test func turnedOffScreenshotsStayOffEvenWhenDeniedOrMoved() async throws {
+        let reader = FakeShots()
+        let engine = ScreenshotEngine(directory: try directory(), reader: reader, transport: FakeShotTransport(), timeZone: { self.denver })
+        _ = await engine.allow(now: now(), pause: .running, paired: true)
+        await engine.confirm(now: now())
+        reader.denied = true
+        let deniedWhileOn = await engine.tick(now: now(), pause: .running, serverURL: nil, paired: true, syncPaused: true)
+        #expect(deniedWhileOn.state == .needsAttention)
+
+        await engine.turnOff()
+        let offWhileDenied = await engine.tick(now: now().addingTimeInterval(15), pause: .running, serverURL: nil, paired: true, syncPaused: true)
+        #expect(offWhileDenied.state == .off)
+        #expect(offWhileDenied.switchOn == false)
+
+        // Even if system folder moves while OFF, source stays calm .off.
+        reader.denied = false
+        reader.folder = ScreenshotFolder(path: "/Users/a/Pictures", name: "Pictures", isDesktop: false)
+        let offWhileMoved = await engine.tick(now: now().addingTimeInterval(30), pause: .running, serverURL: nil, paired: true, syncPaused: true)
+        #expect(offWhileMoved.state == .off)
+        #expect(offWhileMoved.switchOn == false)
+    }
+
+    @Test func customFolderIgnoresSystemMoveAndClearsLegacyMovedState() async throws {
+        let dir = try directory()
+        let reader = FakeShots()
+        let engine = ScreenshotEngine(directory: dir, reader: reader, transport: FakeShotTransport(), timeZone: { self.denver })
+        let custom = ScreenshotFolder(path: "/Users/a/Shots", name: "Shots", isDesktop: false)
+        _ = await engine.choose(custom, now: now(), pause: .running, paired: true)
+        await engine.confirm(now: now())
+        reader.folder = ScreenshotFolder(path: "/Users/a/Documents", name: "Documents", isDesktop: false)
+        let customStillOn = await engine.tick(now: now(), pause: .running, serverURL: nil, paired: true, syncPaused: true)
+        #expect(customStillOn.state == .on)
+
+        // Legacy persisted ledger with ownerChose == true and stale access == .moved self-heals on tick().
+        let file = dir.appendingPathComponent("ledger.json")
+        var legacy = try JSONDecoder().decode(ScreenshotLedger.self, from: Data(contentsOf: file))
+        legacy.access = .moved
+        legacy.movedName = "Documents"
+        try JSONEncoder().encode(legacy).write(to: file, options: .atomic)
+        let reloaded = ScreenshotEngine(directory: dir, reader: reader, transport: FakeShotTransport(), timeZone: { self.denver })
+        let healed = await reloaded.tick(now: now().addingTimeInterval(15), pause: .running, serverURL: nil, paired: true, syncPaused: true)
+        #expect(healed.state == .on)
+    }
 }
 
 private actor DeliveryReports {

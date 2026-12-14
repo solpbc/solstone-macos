@@ -335,7 +335,7 @@ internal enum NonMediaIntakeState: Equatable {
         case .running: self = .active
         case .paused: self = .paused
         case .restarting: self = .starting
-        case .off, .tmuxNotFound, .oldAppInstalled: self = .off
+        case .off, .tmuxNotFound, .oldAppInstalled, .failed: self = .off
         }
     }
 
@@ -356,6 +356,7 @@ extension AppState {
         if let obsidianSource, obsidianSource.isOn {
             switch obsidianSource.phase {
             case .paused: states.append(.paused)
+            case .needsConfirmation: states.append(.starting)
             case .needsAttention: states.append(.off)
             case .off, .on, .waitingForJournalUpdate: states.append(.active)
             }
@@ -419,12 +420,11 @@ extension AppState {
             permissionsNeedAttention: false,
             journalNeedsAttention: serviceNeedsAttention,
             durableUpdateStatus: durableUpdateStatus,
-            privateWindowsNeedAttention: privateWindowAccessibilityEnabled
-                && privateWindowAccessibilityMonitor.needsAttention,
+            privateWindowsNeedAttention: effectivePrivateWindowsNeedAttention,
             // The icon is the one place a source's fault rolls up: any tile in `needs attention`.
             // `ready to review` is non-fault and does not raise the fault indicator.
             screenFailureNeedsAttention: capture.screenFailure != nil
-                || deckHasFault(deckTiles, importHasFault: importSource?.snapshot.hasFault ?? false),
+                || deckHasFault(deckTiles, importHasFault: importHasFault),
             safariExtensionNeedsAttention: safariExtensionAttention
         )
     }

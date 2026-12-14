@@ -212,6 +212,45 @@ final class ImportCustodyStore: @unchecked Sendable {
         }
     }
 
+    /// Re-reads `custody.json` after an initial unreadable state. Returns true when the store is readable again.
+    /// Runs `recover()` atomically ONCE on the `unreadable: true -> false` transition so repeat calls on a
+    /// live store never wipe an in-flight `.staging/` entry.
+    func retryLoad() -> Bool {
+        lock.withLock {
+            guard unreadable else { return true }
+            try? FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+            if FileManager.default.fileExists(atPath: recordURL.path) {
+                guard let data = try? Data(contentsOf: recordURL),
+                      let decoded = try? JSONDecoder().decode(ImportCustodyFile.self, from: data) else {
+                    return false
+                }
+                file = decoded
+                unreadable = false
+                recover()
+                return true
+            }
+            // Never reset an unreadable store to empty if staged item directories exist on disk;
+            // recover() deletes directories absent from file.items. Fail closed on unreadable metadata.
+            guard let children = try? FileManager.default.contentsOfDirectory(
+                at: root,
+                includingPropertiesForKeys: [.isDirectoryKey]
+            ) else {
+                return false
+            }
+            let hasOrphanedItemDirectories = children.contains { child in
+                child.lastPathComponent != ".staging"
+                    && ((try? child.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory != false)
+            }
+            if hasOrphanedItemDirectories {
+                return false
+            }
+            file = ImportCustodyFile()
+            unreadable = false
+            recover()
+            return true
+        }
+    }
+
     private func isUnsafeID(_ id: String) -> Bool {
         id.isEmpty || id.contains("/") || id.contains("\\") || id.contains(".")
     }

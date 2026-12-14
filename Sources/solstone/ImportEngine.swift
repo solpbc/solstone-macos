@@ -227,6 +227,11 @@ actor ImportEngine {
         try? FileManager.default.removeItem(at: interruptedMarker)
     }
 
+    func retryLoad() -> Bool {
+        ensureStarted()
+        return store.retryLoad()
+    }
+
     func intakeSeen() {
         if case .finished = intake { intake = nil }
     }

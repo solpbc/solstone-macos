@@ -353,6 +353,7 @@ struct ObsidianEngineTests {
         let t1 = afterClose.addingTimeInterval(4000)
         let snap = await engine.scan(now: t1)
         #expect(snap.notOnDevice == 1)
+        #expect(!snap.partUnreadable)
         await engine.closeDueWindows(now: t1.addingTimeInterval(3600))
         #expect(try await fixture.outboxLines(engine).count == before)
     }
@@ -372,6 +373,7 @@ struct ObsidianEngineTests {
         var snap = await engine.scan(now: t1)
         snap = await engine.scan(now: t1.addingTimeInterval(120))
         #expect(snap.notOnDevice == 1)
+        #expect(!snap.partUnreadable)
         await engine.closeDueWindows(now: t1.addingTimeInterval(3600))
         #expect(try await fixture.outboxLines(engine).allSatisfy { ($0["change"] as? String) != "removed" })
     }
@@ -833,7 +835,9 @@ struct ObsidianEngineTests {
         await engine.scan(now: date("2026-11-08T09:30:00-07:00"))
         await engine.scan(now: date("2026-11-08T09:40:00-07:00"))
         let held = await engine.scan(now: date("2026-11-08T09:50:00-07:00"))
-        #expect(held.partUnreadable)
+        // An iCloud placeholder holding a rename/delete is not an unreadable vault fault.
+        #expect(!held.partUnreadable)
+        #expect(held.notOnDevice == 1)
         await engine.closeDueWindows(now: date("2026-11-08T11:00:00-07:00"))
         #expect(try await fixture.outboxLines(engine).isEmpty)
 
@@ -854,9 +858,17 @@ struct ObsidianEngineTests {
         fixture.walkHook.value = { walk in walk.unreachableDirectories.insert("elsewhere") }
         await engine.scan(now: date("2026-11-08T09:30:00-07:00"))
         let held = await engine.scan(now: date("2026-11-08T09:40:00-07:00"))
-        #expect(held.partUnreadable)
+        #expect(!held.partUnreadable)
         await engine.closeDueWindows(now: date("2026-11-08T11:00:00-07:00"))
         #expect(try await fixture.outboxLines(engine).isEmpty)
+
+        // Genuine directory read failure DOES mark partUnreadable while keeping the delete held.
+        fixture.walkHook.value = { walk in
+            walk.unreachableDirectories.insert("elsewhere")
+            walk.failedDirectories.insert("elsewhere")
+        }
+        let failed = await engine.scan(now: date("2026-11-08T11:10:00-07:00"))
+        #expect(failed.partUnreadable)
 
         fixture.walkHook.value = nil
         await engine.scan(now: date("2026-11-08T11:30:00-07:00"))
@@ -1565,7 +1577,8 @@ struct ObsidianDeliveryTests {
         harness.advance(1200)
         await harness.source.tick()
         #expect(harness.journal.sent.value.count == 2)
-        #expect(harness.source.phase == .needsAttention)
+        // A set-aside invalid outbox file has no local remediation action, so the tile stays calm .on.
+        #expect(harness.source.phase == .on)
         #expect(await harness.engine.outboxFiles().isEmpty)
         #expect(harness.source.snapshot.setAside == 1)
     }
@@ -1759,7 +1772,8 @@ struct ObsidianDeliveryTests {
         await harness.source.turnOn(harness.fixture.root)
         harness.advance(600)
         await harness.source.tick()
-        #expect(harness.source.phase == .needsAttention)
+        #expect(harness.source.snapshot.setAside == 1)
+        #expect(harness.source.phase == .on)
 
         // Turned off and on, it's tried again, and refused again it goes aside again.
         await harness.source.turnOff()
@@ -1768,7 +1782,7 @@ struct ObsidianDeliveryTests {
         await harness.source.tick()
         #expect(harness.journal.sent.value.count == 2)
         #expect(harness.source.snapshot.setAside == 1)
-        #expect(harness.source.phase == .needsAttention)
+        #expect(harness.source.phase == .on)
 
         // A fresh launch returns it to the outbox too, and an accepted file clears the state.
         let relaunched = await harness.fixture.makeEngine()
@@ -1820,6 +1834,26 @@ struct ObsidianDeliveryTests {
         #expect(summary(otherSourceOn: false).axValue == "sources_off")
         #expect(summary(otherSourceOn: true).axValue != "sources_off")
         #expect(summary(otherSourceOn: true).axValue != "sources_unavailable")
+    }
+
+    @Test func alreadySyncedSetsNeedsConfirmationAndRetryNowForcesFreshScan() async throws {
+        let harness = try await makeHarness()
+        harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]
+        harness.journal.vaultsAnswer.value = [ObsidianJournalVault(vault: "Notes", device: "studio", lastSyncedAt: nil)]
+        await harness.source.turnOn(harness.fixture.root)
+        await harness.source.tick()
+        #expect(harness.source.alreadySynced?.vault == "Notes")
+        #expect(harness.source.phase == .needsConfirmation)
+
+        // After continuing, hold delivery and verify retryNow() forces an immediate scan
+        // even without advancing the clock past the 60s scan interval.
+        await harness.source.continueAfterAlreadySynced()
+        #expect(harness.source.phase == .on)
+        harness.held.value = true
+        let beforeWaiting = harness.source.snapshot.waiting
+        try harness.fixture.write("fresh.md", "new note", at: harness.clock.value)
+        await harness.source.retryNow()
+        #expect(harness.source.snapshot.waiting > beforeWaiting)
     }
 
     @Test func aMissingCapabilitiesKeyMeansNoCapability() async throws {

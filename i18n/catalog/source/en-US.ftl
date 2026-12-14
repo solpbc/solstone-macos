@@ -837,7 +837,7 @@ macos.desktopimportpage.checkingyourjournal = checking your journal.
 macos.desktopimportpage.choosefiles = choose files…
 macos.desktopimportpage.moreimports = more imports
 
-macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = couldn't read imports on this device. nothing has been removed. restart the solstone app to try again.
+macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = couldn't read imports on this device. nothing has been removed. try again to reload them.
 
 macos.desktopimportpage.files = files
 
@@ -1250,6 +1250,8 @@ macos.screenshot.otherfilesonyour = other files on your { $name } stay where the
 macos.screenshot.screenshots2 = screenshots
 
 macos.screenshot.screenshotsalreadyinyour = screenshots already in your journal aren't brought in again.
+
+macos.screenshot.folderunreadable = can't read your { $name } folder right now.
 
 macos.screenshot.screenshotsnowsaveto = screenshots now save to { $name }. the solstone app needs access to that folder.
 
@@ -2062,6 +2064,10 @@ macos.terminal.heldsegments = { $count ->
     [one] { $count } old segment couldn't go and stayed on this mac
    *[other] { $count } old segments couldn't go and stayed on this mac
 }
+
+macos.terminal.helperfailed = terminal intake stopped and couldn't start again on its own.
+
+macos.terminal.moveoldapp = move solstone for tmux in
 
 macos.audio.recovering = { $count ->
     [one] { $names } isn't coming through right now. the solstone app is trying again on its own.

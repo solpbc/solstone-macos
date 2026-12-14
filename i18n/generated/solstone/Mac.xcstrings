@@ -35551,61 +35551,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "die Importe auf diesem Gerät konnten nicht gelesen werden. nichts wurde entfernt. starte die solstone-App neu, um es noch einmal zu versuchen."
+            "value": "couldn't read imports on this device. nothing has been removed. try again to reload them."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't read imports on this device. nothing has been removed. restart the solstone app to try again."
+            "value": "couldn't read imports on this device. nothing has been removed. try again to reload them."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "no se pudieron leer las importaciones en este dispositivo. no se quitó nada. reinicia la app de solstone para volver a intentarlo."
+            "value": "couldn't read imports on this device. nothing has been removed. try again to reload them."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "impossible de lire les importations sur cet appareil. rien n’a été supprimé. redémarre l’app solstone pour réessayer."
+            "value": "couldn't read imports on this device. nothing has been removed. try again to reload them."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इस डिवाइस पर इंपोर्ट पढ़े नहीं जा सके। कुछ भी हटाया नहीं गया है। फिर कोशिश करने के लिए solstone ऐप दोबारा शुरू करें।"
+            "value": "couldn't read imports on this device. nothing has been removed. try again to reload them."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "non è stato possibile leggere le importazioni su questo dispositivo. non è stato rimosso niente. riavvia l'app di solstone per riprovare."
+            "value": "couldn't read imports on this device. nothing has been removed. try again to reload them."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ဤစက်ပေါ်ရှိ ထည့်သွင်းမှုများကို ဖတ်မရပါ။ မည်သည်ကိုမျှ မဖယ်ရှားထားပါ။ ထပ်စမ်းရန် solstone အက်ပ်ကို ပြန်စတင်ပါ။"
+            "value": "couldn't read imports on this device. nothing has been removed. try again to reload them."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఈ పరికరంలోని దిగుమతులను చదవలేకపోయింది. ఏమీ తీసివేయబడలేదు. మళ్ళీ ప్రయత్నించడానికి solstone యాప్‌ను రీస్టార్ట్ చేయండి."
+            "value": "couldn't read imports on this device. nothing has been removed. try again to reload them."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "อ่านรายการนำเข้าบนอุปกรณ์นี้ไม่ได้ ยังไม่มีรายการใดถูกนำออก เริ่มแอป solstone ใหม่เพื่อลองอีกครั้ง"
+            "value": "couldn't read imports on this device. nothing has been removed. try again to reload them."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无法读取这台设备上的导入。没有任何内容被移除。重启 solstone 应用后再重试。"
+            "value": "couldn't read imports on this device. nothing has been removed. try again to reload them."
           }
         }
       }
@@ -110894,6 +110894,70 @@
         }
       }
     },
+    "m6d61636f732e73637265656e73686f742e666f6c646572756e7265616461626c65": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "can't read your ⁨%1$@⁩ folder right now."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "can't read your %1$@ folder right now."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "can't read your ⁨%1$@⁩ folder right now."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "can't read your ⁨%1$@⁩ folder right now."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "can't read your ⁨%1$@⁩ folder right now."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "can't read your ⁨%1$@⁩ folder right now."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "can't read your ⁨%1$@⁩ folder right now."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "can't read your ⁨%1$@⁩ folder right now."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "can't read your ⁨%1$@⁩ folder right now."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "can't read your ⁨%1$@⁩ folder right now."
+          }
+        }
+      }
+    },
     "m6d61636f732e73637265656e73686f742e73637265656e73686f74736e6f7773617665746f": {
       "localizations": {
         "de": {
@@ -127346,6 +127410,134 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "m6d61636f732e7465726d696e616c2e68656c7065726661696c6564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "terminal intake stopped and couldn't start again on its own."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "terminal intake stopped and couldn't start again on its own."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "terminal intake stopped and couldn't start again on its own."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "terminal intake stopped and couldn't start again on its own."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "terminal intake stopped and couldn't start again on its own."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "terminal intake stopped and couldn't start again on its own."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "terminal intake stopped and couldn't start again on its own."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "terminal intake stopped and couldn't start again on its own."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "terminal intake stopped and couldn't start again on its own."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "terminal intake stopped and couldn't start again on its own."
+          }
+        }
+      }
+    },
+    "m6d61636f732e7465726d696e616c2e6d6f76656f6c64617070": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "move solstone for tmux in"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "move solstone for tmux in"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "move solstone for tmux in"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "move solstone for tmux in"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "move solstone for tmux in"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "move solstone for tmux in"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "move solstone for tmux in"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "move solstone for tmux in"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "move solstone for tmux in"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "move solstone for tmux in"
           }
         }
       }

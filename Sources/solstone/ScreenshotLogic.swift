@@ -432,6 +432,7 @@ struct ScreenshotFacts: Equatable, Sendable {
     var folderFromOwner = false
     var folderLine = "Desktop"
     var folderPath: String?
+    var folderUnreadable = false
     var span: ScreenshotSpan = .last30Days
     var count: ScreenshotCount = .idle
     var done = 0
@@ -500,12 +501,6 @@ func presentScreenshots(_ facts: ScreenshotFacts) -> ScreenshotSnapshot {
         snapshot.switchOn = false
         return snapshot
     }
-    if facts.access == .denied {
-        return attention(snapshot, line: ScreenshotCopy.accessOff(facts.folderName), action: .openScreenshotSettings)
-    }
-    if facts.access == .moved {
-        return attention(snapshot, line: ScreenshotCopy.locationMoved(facts.movedName), action: .allowScreenshotFolder)
-    }
     if !facts.enabled {
         let line = facts.paired ? DeckCopy.offPaired : DeckCopy.offUnpaired
         snapshot.state = .off
@@ -514,6 +509,12 @@ func presentScreenshots(_ facts: ScreenshotFacts) -> ScreenshotSnapshot {
         snapshot.pageNotice = line
         snapshot.switchOn = false
         return snapshot
+    }
+    if facts.access == .denied {
+        return attention(snapshot, line: ScreenshotCopy.accessOff(facts.folderName), action: .openScreenshotSettings)
+    }
+    if facts.access == .moved {
+        return attention(snapshot, line: ScreenshotCopy.locationMoved(facts.movedName), action: .allowScreenshotFolder)
     }
     if !facts.confirmed {
         snapshot.switchOn = true
@@ -536,6 +537,9 @@ func presentScreenshots(_ facts: ScreenshotFacts) -> ScreenshotSnapshot {
     }
 
     snapshot.switchOn = true
+    if facts.folderUnreadable {
+        return attention(snapshot, line: ScreenshotCopy.folderUnreadable(facts.folderName), action: .chooseScreenshotFolder)
+    }
     let from = ScreenshotCopy.fromFolder(facts.folderLine)
     let bringingIn = facts.backlogOpen && facts.paired && !facts.waitingForJournal
     if facts.backlogOpen {

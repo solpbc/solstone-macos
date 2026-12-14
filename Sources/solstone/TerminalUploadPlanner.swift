@@ -154,7 +154,7 @@ actor TerminalUploadPlanner {
                 }
             }
             if Self.journalHoldsAll(of: segment, in: listing) {
-                remove(segment)
+                await remove(segment)
                 continue
             }
             guard await deliver(segment, serverURL: serverURL) else { return false }
@@ -188,13 +188,14 @@ actor TerminalUploadPlanner {
         return hasher.finalize().map { String(format: "%02x", $0) }.joined()
     }
 
-    private func remove(_ segment: TerminalSpoolSegment) {
+    private func remove(_ segment: TerminalSpoolSegment) async {
         do {
             try TerminalSpool.remove(segment)
         } catch {
             Logger.storage.error("Terminal segment not removed: \(error.localizedDescription, privacy: .public)")
         }
         refusedUntil[segment.directory.path] = nil
+        await clearUnsendable(segment)
     }
 
     private func clearUnsendable(_ segment: TerminalSpoolSegment) async {
@@ -224,15 +225,14 @@ actor TerminalUploadPlanner {
         await activity(false)
         switch result {
         case .success:
-            remove(segment)
-            await clearUnsendable(segment)
+            await remove(segment)
             await reportDelivery()
             return true
         case .failure(let error):
             switch classifyUpload(error) {
             case .segmentScoped(.segmentRemoved):
                 // The owner removed this from the journal; sending it again would undo that.
-                remove(segment)
+                await remove(segment)
                 return true
             case .segmentScoped:
                 refusedUntil[segment.directory.path] = now().addingTimeInterval(Self.refusedRetrySeconds)

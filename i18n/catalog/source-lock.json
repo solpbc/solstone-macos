@@ -33669,7 +33669,7 @@
     },
     {
       "id": "macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr",
-      "source": "f9676a7da9d7b1e58e930de6a9003692f222ccc27eef35e7598679da3f84f023",
+      "source": "94379930e46cbf7acc93019d0c50a7cfd1d76d0522ba43970571c134c1a1b1ff",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
@@ -83989,6 +83989,13 @@
       ]
     },
     {
+      "id": "macos.screenshot.folderunreadable",
+      "source": "660625e7a2383004d8486e1c26569089dea4814f0326fcfe4a75e2042d9e5594",
+      "contract": "85053d723b7e1f28ae28297c665d0d09f73ecf55449bd50a1109e25a8c40f725",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.screenshot.from",
       "source": "f317a7a5bfada00cefff790e7ced2ace5fe934895c8f9ac397d0a924e245cd61",
       "contract": "ea67fd033af5c13b8e9c0a8dd06672864c5d0f96259d7cb5c4bffcead809b1e3",
@@ -97937,6 +97944,20 @@
           "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
         }
       ]
+    },
+    {
+      "id": "macos.terminal.helperfailed",
+      "source": "8a4dbcafe0ad620566d53bcc331e033c513b5b29fbd9bb319ce8667bcf11e833",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.terminal.moveoldapp",
+      "source": "9db03bd36158f3bb34ba17850c354f6935835bc6902278db11e55a84b0509cd2",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
     },
     {
       "id": "macos.terminalcontinuityplan.status",

@@ -1025,7 +1025,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e63686f6f736566696c6573</key>
 	<string>ဖိုင်များ ရွေး…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e636f756c646e7472656164696d706f7274736f6e746869736465766963656e6f7468696e676861736265656e72</key>
-	<string>ဤစက်ပေါ်ရှိ ထည့်သွင်းမှုများကို ဖတ်မရပါ။ မည်သည်ကိုမျှ မဖယ်ရှားထားပါ။ ထပ်စမ်းရန် solstone အက်ပ်ကို ပြန်စတင်ပါ။</string>
+	<string>couldn't read imports on this device. nothing has been removed. try again to reload them.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e613131796469736d697373</key>
 	<string>⁨%1$@⁩ ဖယ်ရှား</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e61313179696d706f7274</key>
@@ -2474,6 +2474,8 @@
 	<string>မျက်နှာပြင်ပုံများကို ရေတွက်မရပါ။</string>
 	<key>m6d61636f732e73637265656e73686f742e666f6c646572</key>
 	<string>ဖိုင်တွဲ</string>
+	<key>m6d61636f732e73637265656e73686f742e666f6c646572756e7265616461626c65</key>
+	<string>can't read your ⁨%1$@⁩ folder right now.</string>
 	<key>m6d61636f732e73637265656e73686f742e66726f6d</key>
 	<string>⁨%1$@⁩ မှ</string>
 	<key>m6d61636f732e73637265656e73686f742e66726f6d6265666f7265746f646179</key>
@@ -2899,6 +2901,10 @@ solstone အက်ပ်က မျှဝေသည့်အရာများက�
 	<string>ဂျာနယ် အဆင်ပြေသည်</string>
 	<key>m6d61636f732e73746f726167652e6e65787473617665</key>
 	<string>⁨%1$@⁩:⁨%2$@⁩ အကြာတွင် ထပ်သိမ်းမည်</string>
+	<key>m6d61636f732e7465726d696e616c2e68656c7065726661696c6564</key>
+	<string>terminal intake stopped and couldn't start again on its own.</string>
+	<key>m6d61636f732e7465726d696e616c2e6d6f76656f6c64617070</key>
+	<string>move solstone for tmux in</string>
 	<key>m6d61636f732e7465726d696e616c636f6e74696e75697479706c616e2e737461747573</key>
 	<string>အခြေအနေ ⁨%1$@⁩</string>
 	<key>m6d61636f732e7465726d696e616c74616b656f7665722e6a6f75726e616c756e726561636861626c65</key>

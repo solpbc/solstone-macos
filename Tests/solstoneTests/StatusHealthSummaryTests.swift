@@ -41,7 +41,7 @@ struct StatusHealthSummaryTests {
         #expect(NonMediaIntakeState(terminal: .running) == .active)
         #expect(NonMediaIntakeState(terminal: .paused) == .paused)
         #expect(NonMediaIntakeState(terminal: .restarting) == .starting)
-        for state in [TerminalSource.State.off, .tmuxNotFound, .oldAppInstalled] {
+        for state in [TerminalSource.State.off, .tmuxNotFound, .oldAppInstalled, .failed] {
             #expect(NonMediaIntakeState(terminal: state) == .off)
         }
         #expect(NonMediaIntakeState.aggregate([.off, .paused, .active]) == .active)

@@ -88,6 +88,8 @@ final class CaptureLifecycleManager {
     nonisolated(unsafe) private var activeObserver: NSObjectProtocol?
 
     private var recoveryTimer: (any RecoveryTimerToken)?
+    private var recoveryAttemptDepth: Int = 0
+    internal var onRecoveryStateChanged: (@MainActor () -> Void)?
     private static let retryDelays: [TimeInterval] = [5, 30, 60]
     private static let fallbackRecoveryDelay: TimeInterval = 300
     private let maxRetryCount = 20
@@ -152,6 +154,20 @@ final class CaptureLifecycleManager {
 
     internal var isRecoveryScheduled: Bool {
         recoveryTimer != nil
+    }
+
+    internal var isRecoveryAttemptInFlight: Bool {
+        recoveryAttemptDepth > 0
+    }
+
+    internal var isAutoRecovering: Bool {
+        recoveryTimer != nil || recoveryAttemptDepth > 0
+    }
+
+    private func notifyRecoveryStateIfChanged(wasRecovering: Bool) {
+        if isAutoRecovering != wasRecovering {
+            onRecoveryStateChanged?()
+        }
     }
 
     internal var suspendedForRecovery: Bool {
@@ -304,25 +320,36 @@ final class CaptureLifecycleManager {
 
         guard !deferRecoveryForOwnerPause() else { return }
 
+        let wasRecovering = isAutoRecovering
         recoveryTimer?.invalidate()
         recoveryTimer = nil
 
         if isPermissionError {
             Logger.capture.info("[Recovery] Skipping restart recovery: permission error requires permission polling")
+            notifyRecoveryStateIfChanged(wasRecovering: wasRecovering)
             return
         }
 
         retryCount = 0
         startRecoveryTimer()
+        notifyRecoveryStateIfChanged(wasRecovering: wasRecovering)
     }
 
     internal func noteDisplayChange() async {
         guard delegate?.lifecycleCurrentState.isError == true else { return }
         guard recoveryTimer != nil || retryCount > 0 else { return }
 
+        let wasRecovering = isAutoRecovering
+        recoveryAttemptDepth += 1
         recoveryTimer?.invalidate()
         recoveryTimer = nil
         retryCount = 0
+        notifyRecoveryStateIfChanged(wasRecovering: wasRecovering)
+        defer {
+            let beforeExit = isAutoRecovering
+            recoveryAttemptDepth -= 1
+            notifyRecoveryStateIfChanged(wasRecovering: beforeExit)
+        }
 
         await attemptRecovery()
     }
@@ -395,11 +422,13 @@ final class CaptureLifecycleManager {
     }
 
     private func startRecoveryTimer() {
+        let wasRecovering = isAutoRecovering
         recoveryTimer?.invalidate()
         recoveryTimer = nil
 
         guard retryCount < maxRetryCount else {
             Logger.capture.error("[Recovery] Giving up after \(self.maxRetryCount, privacy: .public) failed attempts")
+            notifyRecoveryStateIfChanged(wasRecovering: wasRecovering)
             return
         }
 
@@ -409,12 +438,15 @@ final class CaptureLifecycleManager {
         recoveryTimer = recoveryScheduler(delay) { [weak self] in
             await self?.attemptRecovery()
         }
+        notifyRecoveryStateIfChanged(wasRecovering: wasRecovering)
     }
 
     private func stopRecoveryTimer() {
+        let wasRecovering = isAutoRecovering
         recoveryTimer?.invalidate()
         recoveryTimer = nil
         retryCount = 0
+        notifyRecoveryStateIfChanged(wasRecovering: wasRecovering)
     }
 
     private func deferRecoveryForOwnerPause() -> Bool {
@@ -425,6 +457,15 @@ final class CaptureLifecycleManager {
     }
 
     internal func attemptRecovery() async {
+        let wasRecovering = isAutoRecovering
+        recoveryAttemptDepth += 1
+        notifyRecoveryStateIfChanged(wasRecovering: wasRecovering)
+        defer {
+            let beforeExit = isAutoRecovering
+            recoveryAttemptDepth -= 1
+            notifyRecoveryStateIfChanged(wasRecovering: beforeExit)
+        }
+
         guard !deferRecoveryForOwnerPause() else { return }
         guard delegate?.lifecycleCurrentState.isError == true else {
             stopRecoveryTimer()

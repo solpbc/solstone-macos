@@ -2070,4 +2070,47 @@ struct FolderSourceTests {
             #expect(defaults.imageConversion(for: .screenshots, extension: ext) == .none)
         }
     }
+
+    @Test func settingUpFolderWithAccessAttentionStaysSettingUpWhileConfirmedFolderNeedsAttention() async throws {
+        let base = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let folder = base.appendingPathComponent("Notes", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+
+        let stateDir = base.appendingPathComponent("state", isDirectory: true)
+        let engine = FolderSourceEngine(directory: stateDir)
+        guard case .added(let id) = await engine.checkAndAddFolder(rawPath: folder.path, overlapContext: .init()) else {
+            Issue.record("expected folder to be added")
+            return
+        }
+        // Simulate access loss while still in mode == .settingUp (unconfirmed).
+        let ledgerURL = stateDir.appendingPathComponent("ledger.json")
+        var raw = try #require(
+            JSONSerialization.jsonObject(with: Data(contentsOf: ledgerURL)) as? [String: Any]
+        )
+        var folders = try #require(raw["folders"] as? [[String: Any]])
+        let idx = try #require(folders.firstIndex { ($0["id"] as? String) == id })
+        folders[idx]["mode"] = FolderMode.settingUp.rawValue
+        folders[idx]["attention"] = FolderAttention.accessOff.rawValue
+        raw["folders"] = folders
+        try JSONSerialization.data(withJSONObject: raw).write(to: ledgerURL, options: .atomic)
+
+        let reloadedSettingUp = FolderSourceEngine(directory: stateDir)
+        let settingUpSnap = await reloadedSettingUp.snapshot(
+            paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready
+        )
+        #expect(settingUpSnap.folders.first?.state == .settingUp)
+        #expect(settingUpSnap.state == .settingUp)
+
+        // Once confirmed (mode == .on), the exact same .accessOff attention surfaces .needsAttention.
+        folders[idx]["mode"] = FolderMode.on.rawValue
+        raw["folders"] = folders
+        try JSONSerialization.data(withJSONObject: raw).write(to: ledgerURL, options: .atomic)
+        let reloadedOn = FolderSourceEngine(directory: stateDir)
+        let onSnap = await reloadedOn.snapshot(
+            paired: true, ownerPaused: false, journalNeedsUpdate: false, facets: [], facetsState: .ready
+        )
+        #expect(onSnap.folders.first?.state == .needsAttention)
+        #expect(onSnap.state == .needsAttention)
+    }
 }

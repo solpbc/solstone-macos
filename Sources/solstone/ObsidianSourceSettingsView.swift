@@ -19,7 +19,9 @@ struct ObsidianSourceSettingsView: View {
             }
             AXStateCompanion(id: AXID.Settings.Sources.obsidianState, value: source.axState.axToken)
 
-            if let warning = source.alreadySynced {
+            if source.phase == .needsAttention && source.isOn {
+                statusSection
+            } else if let warning = source.alreadySynced {
                 alreadySyncedSection(warning)
             } else if source.isOn {
                 statusSection
@@ -70,10 +72,22 @@ struct ObsidianSourceSettingsView: View {
                     .accessibilityIdentifier(AXID.Settings.Sources.obsidianStatus)
             }
 
-            if source.phase == .needsAttention, !onSourcePage {
-                Text(UICopy.Obsidian.attentionLine(vaultUnreadable: source.snapshot.vaultUnreadable, partUnreadable: source.snapshot.partUnreadable))
-                    .foregroundStyle(.secondary)
-                    .accessibilityIdentifier(AXID.Settings.Sources.obsidianAttention)
+            if source.phase == .needsAttention {
+                if !onSourcePage {
+                    Text(UICopy.Obsidian.attentionLine(vaultUnreadable: source.snapshot.vaultUnreadable, partUnreadable: source.snapshot.partUnreadable))
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier(AXID.Settings.Sources.obsidianAttention)
+                }
+                HStack(spacing: 8) {
+                    Button(ScreenshotCopy.openSystemSettings) {
+                        ScreenshotMac.openFilesSettings()
+                    }
+                    Button(UICopy.Obsidian.CHOOSE_FOLDER) { chooseFolder() }
+                        .accessibilityIdentifier(AXID.Settings.Sources.obsidianChooseFolder)
+                    Button(UICopy.SETTINGS_TRY_AGAIN) {
+                        Task { await source.retryNow() }
+                    }
+                }
             }
 
             if let lastChecked = source.snapshot.lastCheckedMs {

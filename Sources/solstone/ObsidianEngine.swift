@@ -655,12 +655,10 @@ actor ObsidianEngine {
             || walk.unreachableDirectories.contains { !directoriesWithRows.contains($0) }
         var placeholderSizes = Set<Int64>()
         for (path, entry) in walk.notes where entry.isPlaceholder && table[path] == nil { placeholderSizes.insert(entry.size) }
-        var deletesHeld = false
 
         for path in unpairedMissing.sorted(by: Self.bytewise) {
             guard var row = table[path] else { continue }
             if unreadableSizes.contains(row.size) {
-                deletesHeld = true
                 continue
             }
             guard let heldSince = row.heldSinceMs else {
@@ -670,7 +668,6 @@ actor ObsidianEngine {
                 continue
             }
             if anyNoteCouldBeThere || placeholderSizes.contains(row.size) {
-                deletesHeld = true
                 continue
             }
             // Held for a scan with no partner: a real delete, at the moment it was first missed.
@@ -690,7 +687,7 @@ actor ObsidianEngine {
         }
         notOnDevice = placeholders
         tooLarge = largeCount
-        partUnreadable = scanReadFailed || !walk.failedDirectories.isEmpty || deletesHeld
+        partUnreadable = scanReadFailed || !walk.failedDirectories.isEmpty
         if dirty { saveTable() }
         let needsVaultBaseline = !(state.baselineSeeded ?? state.firstScanDone)
         if !state.firstScanDone {
