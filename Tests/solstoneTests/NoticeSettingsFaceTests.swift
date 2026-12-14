@@ -127,7 +127,7 @@ extension SettingsViewTests {
             let switchVisible = labels.contains(NoticeCopy.localToggle)
             if face.showsSwitch {
                 #expect(switchVisible, "\(face.name) switch")
-                #expect(noticeFaceSwitchEnabled(NoticeCopy.localToggle, nodes), "\(face.name) switch")
+                #expect(noticeFaceSwitchEnabled(NoticeCopy.localToggle, nodes), "\(face.name) \(noticeFaceLastSample)")
             } else {
                 #expect(!switchVisible, "\(face.name) switch hidden")
             }
@@ -481,12 +481,13 @@ private func noticeFaceCollect(_ window: NSWindow) -> [NoticeFaceNode] {
             press: { target.performClick(nil) }
         ))
     }
-    let identifiers = noticeFaceIdentifiers(in: view)
+    let identifiers = noticeFaceIdentifiers(window)
     nodes.append(contentsOf: identifiers)
-    let preview = recognized.lines.prefix(12).map { noticeFaceClip($0.text) }.joined(separator: " | ")
-    let firstLine = recognized.lines.first.map { noticeFaceRect($0.frame) } ?? "-"
-    let firstButton = buttons.first.map { noticeFaceRect($0.frame) } ?? "-"
-    noticeFaceLastSample = "ocr=\(recognized.lines.count) buttons=\(buttons.count) ids=\(identifiers.count) flipped=\(view.isFlipped) \(recognized.note) line=\(firstLine) button=\(firstButton) \(preview)"
+    let preview = recognized.lines.prefix(8).map { noticeFaceClip($0.text) }.joined(separator: " | ")
+    let buttonPreview = buttons.prefix(8).map { noticeFaceRect($0.frame) }.joined(separator: ";")
+    let idPreview = identifiers.prefix(8).map(\.identifier).joined(separator: ",")
+    let toggleHit = noticeFaceToggleHit(view, recognized.lines)
+    noticeFaceLastSample = "ocr=\(recognized.lines.count) buttons=\(buttons.count) [\(buttonPreview)] ids=\(idPreview) hit=\(toggleHit) flipped=\(view.isFlipped) \(recognized.note) \(preview)"
     return nodes
 }
 
@@ -567,11 +568,12 @@ private func noticeFaceButtons(in root: NSView) -> [NoticeFaceControl] {
 }
 
 @MainActor
-private func noticeFaceIdentifiers(in root: NSView) -> [NoticeFaceNode] {
+private func noticeFaceIdentifiers(_ window: NSWindow) -> [NoticeFaceNode] {
     var nodes: [NoticeFaceNode] = []
+    var seen = Set<String>()
     var visited = Set<ObjectIdentifier>()
-    func add(_ identifier: String) {
-        guard !identifier.isEmpty else { return }
+    func add(_ identifier: String?) {
+        guard let identifier, !identifier.isEmpty, seen.insert(identifier).inserted else { return }
         nodes.append(NoticeFaceNode(
             label: "",
             title: "",
@@ -584,29 +586,58 @@ private func noticeFaceIdentifiers(in root: NSView) -> [NoticeFaceNode] {
         ))
     }
     func walk(_ object: AnyObject) {
-        if nodes.count >= 200 || visited.count >= 800 { return }
+        if visited.count >= 2000 { return }
         let identity = ObjectIdentifier(object)
         if visited.contains(identity) { return }
         visited.insert(identity)
         if let view = object as? NSView {
             add(view.accessibilityIdentifier())
+            if let children = view.accessibilityChildren() {
+                for child in children { walk(child as AnyObject) }
+            }
             for subview in view.subviews { walk(subview) }
-        }
-        guard let item = object as? NSObject else { return }
-        let identifier = NSSelectorFromString("accessibilityIdentifier")
-        if item.responds(to: identifier), let value = item.perform(identifier)?.takeUnretainedValue() as? String {
-            add(value)
-        }
-        let children = NSSelectorFromString("accessibilityChildren")
-        guard item.responds(to: children), let array = item.perform(children)?.takeUnretainedValue() as? NSArray else { return }
-        for index in 0..<min(array.count, 80) {
-            let child = array.object(at: index)
-            guard let object = child as? AnyObject else { continue }
-            walk(object)
+        } else if let element = object as? NSAccessibilityElement {
+            add(element.accessibilityIdentifier())
+            if let children = element.accessibilityChildren() {
+                for child in children { walk(child as AnyObject) }
+            }
+        } else if let ax = object as? (any NSAccessibilityElementProtocol) {
+            add(ax.accessibilityIdentifier?())
         }
     }
-    walk(root)
+    if let content = window.contentView { walk(content) }
+    if let children = window.accessibilityChildren() {
+        for child in children { walk(child as AnyObject) }
+    }
+    walk(window)
     return nodes
+}
+
+@MainActor
+private func noticeFaceToggleHit(_ view: NSView, _ lines: [NoticeFaceLine]) -> String {
+    guard let line = lines.first(where: { noticeFaceTexts([NoticeFaceNode(label: $0.text, title: "", value: "", identifier: "", enabled: nil, press: nil)]).contains(NoticeCopy.localToggle) }) else {
+        return "none"
+    }
+    let points = [
+        NSPoint(x: line.frame.midX, y: line.frame.midY),
+        NSPoint(x: max(line.frame.minX - 24, 1), y: line.frame.midY),
+    ]
+    return points.map { noticeFaceHitChain(view, $0) }.joined(separator: " || ")
+}
+
+@MainActor
+private func noticeFaceHitChain(_ view: NSView, _ point: NSPoint) -> String {
+    let local = view.superview?.convert(point, from: view) ?? point
+    var hit = view.hitTest(local)
+    var names: [String] = []
+    var hops = 0
+    while let current = hit, hops < 5 {
+        names.append(String(describing: type(of: current)))
+        hit = current.superview
+        hops += 1
+    }
+    if names.isEmpty { return "miss" }
+    return names.joined(separator: ">")
 }
 
 private func noticeFaceTexts(_ nodes: [NoticeFaceNode]) -> NoticeFaceLabels {
@@ -701,20 +732,26 @@ private func noticeFaceControls(_ label: String, _ nodes: [NoticeFaceNode]) -> [
 }
 
 private func noticeFaceSwitchEnabled(_ label: String, _ nodes: [NoticeFaceNode]) -> Bool {
+    let labeled = nodes.filter { $0.kind == "ocr" && noticeFaceTexts([$0]).contains(label) && $0.frame.height > 1 }
+    if labeled.isEmpty { return false }
     if nodes.contains(where: { $0.press != nil && $0.enabled == true && noticeFaceTexts([$0]).contains(label) }) {
         return true
     }
-    let labeled = nodes.filter { $0.kind == "ocr" && noticeFaceTexts([$0]).contains(label) && noticeFaceControlFrame($0.frame) }
-    let controls = nodes.filter { $0.press != nil && $0.enabled == true && noticeFaceControlFrame($0.frame) }
+    let controls = nodes.filter { $0.press != nil && $0.enabled == true && $0.frame.height > 1 && $0.frame.height < 64 }
     for text in labeled {
-        let expanded = text.frame.insetBy(dx: -28, dy: -8)
-        if controls.contains(where: { noticeFaceOverlap($0.frame, expanded) > 0 }) { return true }
+        if controls.contains(where: { control in
+            let vertical = abs(control.frame.midY - text.frame.midY) < 12
+            let beside = control.frame.midX < text.frame.maxX && text.frame.minX - control.frame.midX < 160
+            return vertical && beside
+        }) {
+            return true
+        }
     }
     return false
 }
 
 private func noticeFaceControlFrame(_ frame: NSRect) -> Bool {
-    frame.width > 1 && frame.height > 1 && frame.width < 760 && frame.height < 120
+    frame.width > 1 && frame.height > 1 && frame.width < 790 && frame.height < 120
 }
 
 private func noticeFaceOverlap(_ a: NSRect, _ b: NSRect) -> CGFloat {
