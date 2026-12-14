@@ -57,6 +57,14 @@ private final class ScriptedNoticeTransport: NoticeTransport {
         onRequest?(path)
         return routes[path] ?? NoticeHTTPResult(status: 500, body: Data(), failed: false)
     }
+
+    func post(_ request: URLRequest) async -> NoticeHTTPResult {
+        let path = request.url?.path ?? ""
+        calls.append(path)
+        if let url = request.url { urls.append(url.absoluteString) }
+        onRequest?(path)
+        return routes[path] ?? NoticeHTTPResult(status: 500, body: Data(), failed: false)
+    }
 }
 
 @MainActor
@@ -112,6 +120,10 @@ private final class NoticeHarness {
             "item": noticeRow(id, revision: revision, read: read, title: title, state: state),
         ])
     }
+}
+
+private func noticeHTTP(_ status: Int, _ body: String) -> NoticeHTTPResult {
+    NoticeHTTPResult(status: status, body: Data(body.utf8), failed: false)
 }
 
 private func noticeRow(
@@ -1221,21 +1233,19 @@ struct NoticePresentationTests {
         let delegate = UserNotificationCenterDelegate()
         let update = UpdateNotificationIdentifier.make(version: "1.3.9")
         let notice = noticeID(itemA)
-        let testID = NoticeTestIdentifier.value
+        let retired = "app.solstone.observer.settings-test"
         #expect(delegate.presentationOptions(for: update) == [.list])
         #expect(delegate.presentationOptions(for: notice) == [.banner, .list])
         #expect(delegate.presentationOptions(for: notice, authorization: .provisional) == [.list])
-        #expect(delegate.presentationOptions(for: testID, authorization: .authorized) == [.banner, .list])
-        #expect(delegate.presentationOptions(for: testID, authorization: .provisional) == [.list])
-        #expect(delegate.presentationOptions(for: testID, authorization: .denied) == [])
-        #expect(delegate.presentationOptions(for: testID, authorization: .notDetermined) == [])
+        #expect(delegate.presentationOptions(for: retired) == [])
+        #expect(delegate.presentationOptions(for: retired, authorization: .provisional) == [])
         let other = try #require(UNAuthorizationStatus(rawValue: 4))
-        #expect(delegate.presentationOptions(for: testID, authorization: other) == [])
+        #expect(delegate.presentationOptions(for: retired, authorization: other) == [])
         #expect(delegate.presentationOptions(for: "req-1") == [])
         #expect(delegate.presentationOptions(for: "req-1", authorization: .provisional) == [])
-        #expect(!NoticeIdentifier.isOwn(testID))
-        #expect(!NoticeIdentifier.isNotice(testID))
-        #expect(delegate.clickRoute(for: testID) == .ignored)
+        #expect(!NoticeIdentifier.isOwn(retired))
+        #expect(!NoticeIdentifier.isNotice(retired))
+        #expect(delegate.clickRoute(for: retired) == .ignored)
         #expect(delegate.clickRoute(for: update) == .updates)
         #expect(delegate.clickRoute(for: notice) == .notice(NoticeIdentifier.Click(
             scope: NoticeIdentifier.scope(for: pairingA), generation: "g1", id: itemA
@@ -1245,6 +1255,9 @@ struct NoticePresentationTests {
         let loopSource = try source("NoticeLoop.swift")
         #expect(!loopSource.contains("requestAuthorization"))
         #expect(!loopSource.contains("var requests"))
+        #expect(!loopSource.contains("localTestPath"))
+        #expect(!loopSource.contains("/api/notifications/test"))
+        #expect(!loopSource.contains("/api/push/test"))
         let app = try source("SolstoneCaptureApp.swift")
         #expect(app.contains("UNUserNotificationCenter.current().delegate = delegate"))
         #expect(app.contains("state.startNoticeLoop()"))
@@ -1286,9 +1299,51 @@ struct NoticePresentationTests {
         #expect(!state.contains("func noticeTitle"))
         #expect(!state.contains("func openNotice(_ id:"))
         #expect(state.contains("func openNotice(_ click:"))
-        #expect(state.contains("NoticeTestIdentifier.value"))
+        #expect(state.contains("NoticeRequestBuilder.localTestPath"))
+        #expect(state.contains("NoticeRequestBuilder.localTestBody"))
+        #expect(!state.contains("/api/push/test"))
+        #expect(!state.contains("settings-test"))
+        #expect(!state.contains("NoticeTestIdentifier"))
         let presenter = try source("NoticePresenter.swift")
         #expect(presenter.contains("title.isEmpty ? NoticeCopy.history : title"))
+    }
+
+    @Test func localTestAcceptsOnlyARecordedOne() throws {
+        let id = String(repeating: "a", count: 32)
+        let success = #"{"v":1,"id":"\#(id)","requested":true,"extra":1}"#
+        #expect(NoticeRequestBuilder.acceptedLocalTestID(noticeHTTP(200, success)) == id)
+        let spaced = #"{"requested": true, "v": 1, "id": "\#(id)"}"#
+        #expect(NoticeRequestBuilder.acceptedLocalTestID(noticeHTTP(200, spaced)) == id)
+        let rejected = [
+            #"{"v":1.0,"id":"\#(id)","requested":true}"#,
+            #"{"v":true,"id":"\#(id)","requested":true}"#,
+            #"{"v":"1","id":"\#(id)","requested":true}"#,
+            #"{"v":1,"id":"\#(id)","requested":1}"#,
+            #"{"v":1,"id":"\#(id)","requested":false}"#,
+            #"{"v":1,"id":"\#(String(repeating: "A", count: 32))","requested":true}"#,
+            #"{"v":1,"id":"abc","requested":true}"#,
+            #"{"v":2,"id":"\#(id)","requested":true}"#,
+            "[]",
+            "",
+        ]
+        for body in rejected {
+            #expect(NoticeRequestBuilder.acceptedLocalTestID(noticeHTTP(200, body)) == nil)
+        }
+        #expect(NoticeRequestBuilder.acceptedLocalTestID(noticeHTTP(404, success)) == nil)
+        #expect(NoticeRequestBuilder.acceptedLocalTestID(noticeHTTP(403, #"{"reason_code":"forbidden"}"#)) == nil)
+        #expect(NoticeRequestBuilder.acceptedLocalTestID(NoticeHTTPResult(status: 0, body: Data(), failed: true)) == nil)
+        let request = try #require(NoticeRequestBuilder.post(
+            base: "http://127.0.0.1:9",
+            path: NoticeRequestBuilder.localTestPath,
+            body: NoticeRequestBuilder.localTestBody
+        ))
+        #expect(request.httpMethod == "POST")
+        #expect(request.httpBody == NoticeRequestBuilder.localTestBody)
+        #expect(request.url?.path == NoticeRequestBuilder.localTestPath)
+        #expect(NoticeRequestBuilder.isPrepared(request))
+        #expect(NoticeRequestBuilder.post(base: nil, path: NoticeRequestBuilder.localTestPath, body: NoticeRequestBuilder.localTestBody) == nil)
+        #expect(NoticeRequestBuilder.post(base: "http://10.0.0.8:9", path: NoticeRequestBuilder.localTestPath, body: NoticeRequestBuilder.localTestBody) == nil)
+        #expect(NoticeRequestBuilder.localTestPath != "/api/push/test")
     }
 
     @Test func emptyBannerTitleUsesTheHistoryCatalogString() async {

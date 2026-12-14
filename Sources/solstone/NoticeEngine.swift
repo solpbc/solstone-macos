@@ -638,10 +638,51 @@ enum NoticeRequestBuilder {
         return request
     }
 
+    static let localTestPath = "/api/notifications/test"
+    static let localTestBody = Data(#"{"delivery":"local"}"#.utf8)
+
+    static func post(base: String?, path: String, body: Data) -> URLRequest? {
+        guard let base, let url = URL(string: base + path), url.host == "127.0.0.1" else { return nil }
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = body
+        request.attachLoopbackCapability()
+        return request
+    }
+
+    /// The recorded test id, or nil when the response is not the one success object.
+    static func acceptedLocalTestID(_ result: NoticeHTTPResult) -> String? {
+        guard !result.failed, result.status == 200 else { return nil }
+        guard let object = try? JSONSerialization.jsonObject(with: result.body) as? [String: Any] else { return nil }
+        guard jsonIntegerOne(object["v"]), jsonBool(object["requested"]) == true else { return nil }
+        guard let id = object["id"] as? String, NoticeID.isItem(id) else { return nil }
+        return id
+    }
+
     static func isPrepared(_ request: URLRequest) -> Bool {
         request.url?.host == "127.0.0.1"
             && request.value(forHTTPHeaderField: "Cookie") == LoopbackCapability.process.cookieHeaderValue
             && request.httpShouldHandleCookies == false
+    }
+
+    private static func jsonBool(_ value: Any?) -> Bool? {
+        guard let number = value as? NSNumber else { return nil }
+        guard CFGetTypeID(number as CFTypeRef) == CFBooleanGetTypeID() else { return nil }
+        return number.boolValue
+    }
+
+    private static func jsonIntegerOne(_ value: Any?) -> Bool {
+        guard let number = value as? NSNumber else { return false }
+        guard CFGetTypeID(number as CFTypeRef) != CFBooleanGetTypeID() else { return false }
+        switch String(cString: number.objCType) {
+        case "d", "f":
+            return false
+        default:
+            return number.int64Value == 1 && number.doubleValue == 1
+        }
     }
 
     static func changesPath(generation: String, since: UInt64) -> String {

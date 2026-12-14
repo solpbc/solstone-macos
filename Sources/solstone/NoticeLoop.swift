@@ -13,6 +13,7 @@ struct NoticeHTTPResult: Equatable, Sendable {
 @MainActor
 protocol NoticeTransport: AnyObject {
     func get(_ request: URLRequest) async -> NoticeHTTPResult
+    func post(_ request: URLRequest) async -> NoticeHTTPResult
 }
 
 @MainActor
@@ -28,6 +29,20 @@ final class LoopbackNoticeTransport: NoticeTransport {
                 session: BoundedLoopbackClient.sharedSession,
                 deadline: deadline,
                 maxBytes: maxBytes
+            )
+            return NoticeHTTPResult(status: response.statusCode, body: data, failed: false)
+        } catch {
+            return NoticeHTTPResult(status: 0, body: Data(), failed: true)
+        }
+    }
+
+    func post(_ request: URLRequest) async -> NoticeHTTPResult {
+        do {
+            let (data, response) = try await BoundedLoopbackClient.execute(
+                request: request,
+                session: BoundedLoopbackClient.sharedSession,
+                deadline: .seconds(12),
+                maxBytes: 64 * 1024
             )
             return NoticeHTTPResult(status: response.statusCode, body: data, failed: false)
         } catch {

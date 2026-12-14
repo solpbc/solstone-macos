@@ -11,6 +11,7 @@ import Vision
 @testable import solstone
 
 private let noticeFixtureID = String(repeating: "c", count: 32)
+private let noticeTestID = String(repeating: "d", count: 32)
 private let noticeFixtureTitle = "Fixture Notice Title"
 private let noticeSettingsURL = "x-apple.systempreferences:com.apple.Notifications-Settings.extension?id=app.solstone.observer"
 
@@ -39,6 +40,29 @@ private actor NoticeFaceNotifier: UserNotifying {
 private final class NoticeFaceOpened {
     var paths: [String] = []
     var urls: [URL] = []
+}
+
+@MainActor
+private final class NoticeFaceTransport: NoticeTransport {
+    var result = NoticeHTTPResult(
+        status: 200,
+        body: Data(#"{"v":1,"id":"\#(noticeTestID)","requested":true}"#.utf8),
+        failed: false
+    )
+    var sent: [URLRequest] = []
+    var gets: [String] = []
+    var onPost: (() -> Void)?
+
+    func get(_ request: URLRequest) async -> NoticeHTTPResult {
+        gets.append(request.url?.path ?? "")
+        return NoticeHTTPResult(status: 500, body: Data(), failed: false)
+    }
+
+    func post(_ request: URLRequest) async -> NoticeHTTPResult {
+        sent.append(request)
+        onPost?()
+        return result
+    }
 }
 
 private struct NoticeFaceNode {
@@ -169,12 +193,28 @@ extension SettingsViewTests {
             if face.name == "ready-on" {
                 noticeFacePress(noticeFaceControls(NoticeCopy.testAction, nodes))
                 let posts = await noticeFacePosts(notifier, count: 1)
+                let transport = try #require(app.noticeLoop?.transport as? NoticeFaceTransport)
+                let recorded = try #require(transport.sent.first)
+                let key = try #require(app.noticePairingKey())
+                let identifier = NoticeIdentifier.make(pairing: key, generation: "g1", id: noticeTestID)
+                let click = try #require(NoticeIdentifier.parse(identifier))
                 #expect(app.noticeTestRequested)
                 #expect(posts.count == 1)
-                #expect(posts.first?.identifier == NoticeTestIdentifier.value)
+                #expect(transport.sent.count == 1)
+                #expect(transport.gets.isEmpty)
+                #expect(recorded.httpMethod == "POST")
+                #expect(recorded.httpBody == NoticeRequestBuilder.localTestBody)
+                #expect(recorded.url?.path == NoticeRequestBuilder.localTestPath)
+                #expect(recorded.url?.host == "127.0.0.1")
+                #expect(NoticeRequestBuilder.isPrepared(recorded))
+                #expect(posts.first?.identifier == identifier)
                 #expect(posts.first?.title == NoticeCopy.sectionTitle)
                 #expect(posts.first?.body == "")
                 #expect(posts.first?.sound == true)
+                #expect(UserNotificationClick.route(identifier) == .notice(click))
+                #expect(opened.paths == ["/app/notifications/"])
+                app.openNotice(click)
+                #expect(opened.paths == ["/app/notifications/", "/app/notifications/\(noticeTestID)"])
                 #expect(await notifier.requested.isEmpty)
                 let sent = noticeFaceNodes(window, until: NoticeCopy.testSent)
                 #expect(noticeFaceTexts(sent).contains(NoticeCopy.testSent), "\(noticeFaceLastSample)")
@@ -192,7 +232,9 @@ extension SettingsViewTests {
         #expect(posted.requested)
         #expect(posted.posts.count == 1)
         #expect(posted.posts.first?.sound == true)
-        #expect(posted.posts.first?.identifier == NoticeTestIdentifier.value)
+        let postedClick = try #require(NoticeIdentifier.parse(posted.posts.first?.identifier ?? ""))
+        #expect(postedClick.id == noticeTestID)
+        #expect(postedClick.generation == "g1")
         #expect(posted.posts.first?.body == "")
         #expect(posted.authorizationRequests.isEmpty)
 
@@ -218,6 +260,78 @@ extension SettingsViewTests {
         let unpaired = await noticeTestPost(status: .authorized, support: .ready, preference: true, connected: false)
         #expect(!unpaired.requested)
         #expect(unpaired.posts.isEmpty)
+        for support in [NoticeSupport.unsupported, .apiOnly, .journalDenied, .locked, .unknown] {
+            let hidden = await noticeTestPost(status: .authorized, support: support, preference: true, connected: true)
+            #expect(!hidden.requested)
+            #expect(hidden.requests.isEmpty)
+        }
+        let covered = await noticeTestPost(
+            status: .authorized, support: .ready, preference: true, connected: true, covered: true
+        )
+        #expect(!covered.requested)
+        #expect(covered.requests.isEmpty)
+        let missingGeneration = await noticeTestPost(
+            status: .authorized, support: .ready, preference: true, connected: true, generation: nil
+        )
+        #expect(!missingGeneration.requested)
+        #expect(missingGeneration.requests.isEmpty)
+        let noPort = await noticeTestPost(
+            status: .authorized, support: .ready, preference: true, connected: true, port: nil
+        )
+        #expect(!noPort.requested)
+        #expect(noPort.posts.isEmpty)
+        #expect(noPort.requests.isEmpty)
+        let reserved = await noticeTestPost(
+            status: .authorized, support: .ready, preference: true, connected: true, port: 5015
+        )
+        #expect(!reserved.requested)
+        #expect(reserved.requests.isEmpty)
+        let refused = await noticeTestPost(
+            status: .authorized, support: .ready, preference: true, connected: true,
+            result: NoticeHTTPResult(status: 403, body: Data(#"{"reason_code":"forbidden"}"#.utf8), failed: false)
+        )
+        #expect(!refused.requested)
+        #expect(refused.posts.isEmpty)
+        #expect(refused.requests.count == 1)
+        #expect(refused.requests.first?.url?.path == NoticeRequestBuilder.localTestPath)
+        let older = await noticeTestPost(
+            status: .authorized, support: .ready, preference: true, connected: true,
+            result: NoticeHTTPResult(status: 404, body: Data(), failed: false)
+        )
+        #expect(!older.requested)
+        #expect(older.posts.isEmpty)
+        #expect(older.requests.count == 1)
+        let timedOut = await noticeTestPost(
+            status: .authorized, support: .ready, preference: true, connected: true,
+            result: NoticeHTTPResult(status: 0, body: Data(), failed: true)
+        )
+        #expect(!timedOut.requested)
+        #expect(timedOut.posts.isEmpty)
+        #expect(timedOut.requests.count == 1)
+        let fractional = await noticeTestPost(
+            status: .authorized, support: .ready, preference: true, connected: true,
+            result: NoticeHTTPResult(
+                status: 200,
+                body: Data(#"{"v":1.0,"id":"\#(noticeTestID)","requested":true}"#.utf8),
+                failed: false
+            )
+        )
+        #expect(!fractional.requested)
+        #expect(fractional.posts.isEmpty)
+        #expect(fractional.requests.count == 1)
+        let moved = await noticeTestPost(
+            status: .authorized, support: .ready, preference: true, connected: true,
+            onPost: { app in app.noticeLoop?.engine.pairing = "other:pair" }
+        )
+        #expect(!moved.requested)
+        #expect(moved.posts.isEmpty)
+        #expect(moved.requests.count == 1)
+        #expect(moved.requests.first?.httpBody == NoticeRequestBuilder.localTestBody)
+        #expect(posted.requests.count == 1)
+        #expect(posted.requests.first?.url?.path != "/api/push/test")
+        let quietClick = try #require(NoticeIdentifier.parse(quiet.posts.first?.identifier ?? ""))
+        #expect(quietClick.id == noticeTestID)
+        #expect(userNotificationPresentationOptions(for: quiet.posts.first?.identifier ?? "", authorization: .provisional) == [.list])
     }
 }
 
@@ -286,7 +400,7 @@ private func noticeFaceSpecs() -> [NoticeFaceSpec] {
         ),
         NoticeFaceSpec(
             name: "journal-lock", connected: true, support: .locked, preference: true, status: .authorized,
-            body: "", showsSwitch: true, openEnabled: false, showsTryAgain: true, showsTest: true,
+            body: "", showsSwitch: true, openEnabled: false, showsTryAgain: true, showsTest: false,
             showsAuthorized: true, screenshot: true,
             extra: [NoticeCopy.tryAgain],
             absent: commonAbsent + [ready]
@@ -294,26 +408,26 @@ private func noticeFaceSpecs() -> [NoticeFaceSpec] {
         NoticeFaceSpec(
             name: "covered", connected: true, support: .ready, preference: true, status: .authorized,
             covered: true,
-            body: ready, showsSwitch: true, openEnabled: false, showsTryAgain: false, showsTest: true,
+            body: ready, showsSwitch: true, openEnabled: false, showsTryAgain: false, showsTest: false,
             showsAuthorized: true, screenshot: false,
             absent: commonAbsent
         ),
         NoticeFaceSpec(
             name: "unsupported", connected: true, support: .unsupported, preference: true, status: .authorized,
-            body: NoticeCopy.olderJournal, showsSwitch: true, openEnabled: false, showsTryAgain: true, showsTest: true,
+            body: NoticeCopy.olderJournal, showsSwitch: true, openEnabled: false, showsTryAgain: true, showsTest: false,
             showsAuthorized: true, screenshot: false,
             extra: [NoticeCopy.tryAgain],
             absent: commonAbsent.filter { $0 != NoticeCopy.olderJournal } + [ready]
         ),
         NoticeFaceSpec(
             name: "api-only", connected: true, support: .apiOnly, preference: true, status: .authorized,
-            body: NoticeCopy.apiOnly, showsSwitch: true, openEnabled: false, showsTryAgain: true, showsTest: true,
+            body: NoticeCopy.apiOnly, showsSwitch: true, openEnabled: false, showsTryAgain: true, showsTest: false,
             showsAuthorized: true, screenshot: false,
             absent: commonAbsent.filter { $0 != NoticeCopy.apiOnly } + [NoticeCopy.notReady, ready]
         ),
         NoticeFaceSpec(
             name: "journal-denied", connected: true, support: .journalDenied, preference: true, status: .authorized,
-            body: NoticeCopy.notReady, showsSwitch: true, openEnabled: false, showsTryAgain: true, showsTest: true,
+            body: NoticeCopy.notReady, showsSwitch: true, openEnabled: false, showsTryAgain: true, showsTest: false,
             showsAuthorized: true, screenshot: false,
             absent: commonAbsent.filter { $0 != NoticeCopy.notReady } + [NoticeCopy.apiOnly, ready]
         ),
@@ -335,9 +449,11 @@ private func attachNoticeFaceLoop(_ app: AppState, _ face: NoticeFaceSpec) -> No
             removeDelivered: { _ in },
             ownIdentifiers: { [] }
         ),
-        transport: LoopbackNoticeTransport()
+        transport: NoticeFaceTransport()
     )
     loop.engine.pairing = key
+    loop.engine.generation = "g1"
+    loop.port = { 9 }
     loop.engine.support = face.support
     loop.engine.preference = face.preference
     loop.engine.permission = NoticePermission(status: face.status)
@@ -830,6 +946,7 @@ private struct NoticeTestPostResult: Sendable {
     var requested: Bool
     var posts: [(identifier: String, title: String, body: String, sound: Bool)]
     var authorizationRequests: [UNAuthorizationOptions]
+    var requests: [URLRequest]
 }
 
 @MainActor
@@ -838,7 +955,12 @@ private func noticeTestPost(
     support: NoticeSupport,
     preference: Bool,
     connected: Bool,
-    screenLocked: Bool = false
+    screenLocked: Bool = false,
+    covered: Bool = false,
+    generation: String? = "g1",
+    port: Int? = 9,
+    result: NoticeHTTPResult? = nil,
+    onPost: (@MainActor (AppState) -> Void)? = nil
 ) async -> NoticeTestPostResult {
     let notifier = NoticeFaceNotifier(status: status)
     let app = AppState.forSnapshot(
@@ -848,17 +970,41 @@ private func noticeTestPost(
     )
     let face = NoticeFaceSpec(
         name: "post", connected: connected, support: support, preference: preference, status: status,
-        screenLocked: screenLocked, body: "", showsSwitch: false, openEnabled: false, showsTryAgain: false,
-        showsTest: false, showsAuthorized: false, screenshot: false
+        screenLocked: screenLocked, covered: covered, body: "", showsSwitch: false, openEnabled: false,
+        showsTryAgain: false, showsTest: false, showsAuthorized: false, screenshot: false
     )
     _ = attachNoticeFaceLoop(app, face)
+    app.noticeLoop?.engine.generation = generation
+    app.noticeLoop?.port = { port }
+    if let transport = app.noticeLoop?.transport as? NoticeFaceTransport {
+        if let result { transport.result = result }
+        transport.onPost = { onPost?(app) }
+    }
+    let visible = app.noticeTestControlVisible
     app.sendNoticeTest()
-    let posts = await noticeFacePosts(notifier, count: app.noticeTestRequested ? 1 : 0)
+    if visible {
+        await noticeTestSettle(app, notifier)
+    }
+    let transport = app.noticeLoop?.transport as? NoticeFaceTransport
     return NoticeTestPostResult(
         requested: app.noticeTestRequested,
-        posts: posts,
-        authorizationRequests: await notifier.requested
+        posts: await notifier.posts,
+        authorizationRequests: await notifier.requested,
+        requests: transport?.sent ?? []
     )
+}
+
+@MainActor
+private func noticeTestSettle(_ app: AppState, _ notifier: NoticeFaceNotifier) async {
+    let transport = app.noticeLoop?.transport as? NoticeFaceTransport
+    for _ in 0..<40 {
+        if await notifier.posts.count >= 1 { return }
+        if let transport, !transport.sent.isEmpty, !app.noticeTestRequested {
+            try? await Task.sleep(nanoseconds: 20_000_000)
+            if await notifier.posts.isEmpty, !app.noticeTestRequested { return }
+        }
+        try? await Task.sleep(nanoseconds: 20_000_000)
+    }
 }
 
 private func noticeFacePosts(

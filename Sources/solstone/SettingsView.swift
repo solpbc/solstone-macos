@@ -1522,8 +1522,7 @@ struct SettingsView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            if door.connected, !door.screenLocked, door.support != .offline, door.preferenceOn,
-               status == .authorized || status == .provisional {
+            if appState.noticeTestControlVisible {
                 Button(NoticeCopy.testAction) {
                     appState.sendNoticeTest()
                 }

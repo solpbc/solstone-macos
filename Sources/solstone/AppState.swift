@@ -3690,22 +3690,47 @@ public final class AppState {
 
     var noticeTestRequested = false
 
+    var noticeTestControlVisible: Bool {
+        noticeTestContext() != nil
+    }
+
     func sendNoticeTest() {
-        let door = noticeDoor
-        let status = notificationAuthorizationStatus
-        guard door.connected, !door.screenLocked, door.support != .offline, door.preferenceOn else { return }
-        guard status == .authorized || status == .provisional else { return }
-        noticeTestRequested = true
-        let sound = status == .authorized
+        guard let context = noticeTestContext() else { return }
+        let pairing = context.pairing
+        let generation = context.generation
         let title = NoticeCopy.sectionTitle
-        Task { [weak self] in
-            await self?.notifier.post(
-                identifier: NoticeTestIdentifier.value,
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            guard let request = NoticeRequestBuilder.post(
+                base: tunnelIdentityBase(localPort: self.noticeLoop?.port()),
+                path: NoticeRequestBuilder.localTestPath,
+                body: NoticeRequestBuilder.localTestBody
+            ), NoticeRequestBuilder.isPrepared(request) else { return }
+            let result = await self.noticeLoop?.transport.post(request)
+                ?? NoticeHTTPResult(status: 0, body: Data(), failed: true)
+            guard let id = NoticeRequestBuilder.acceptedLocalTestID(result) else { return }
+            guard let fresh = self.noticeTestContext(),
+                  fresh.pairing == pairing,
+                  fresh.generation == generation else { return }
+            self.noticeTestRequested = true
+            await self.notifier.post(
+                identifier: NoticeIdentifier.make(pairing: pairing, generation: generation, id: id),
                 title: title,
                 body: "",
-                sound: sound
+                sound: fresh.sound
             )
         }
+    }
+
+    private func noticeTestContext() -> (pairing: String, generation: String, sound: Bool)? {
+        let door = noticeDoor
+        guard door.connected, !door.screenLocked, !door.covered, door.support == .ready, door.preferenceOn else { return nil }
+        let status = notificationAuthorizationStatus
+        guard status == .authorized || status == .provisional else { return nil }
+        guard let pairing = noticePairingKey(), !pairing.isEmpty else { return nil }
+        guard let loop = noticeLoop, loop.engine.pairing == pairing else { return nil }
+        guard let generation = loop.engine.generation, !generation.isEmpty else { return nil }
+        return (pairing, generation, status == .authorized)
     }
 
     func openNotice(_ click: NoticeIdentifier.Click) {

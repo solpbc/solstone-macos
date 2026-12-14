@@ -16,22 +16,20 @@ struct UpdateNotificationRoutingTests {
 
     @Test func willPresentOptionsRouteUpdateAndOtherIdentifiers() throws {
         let notice = NoticeIdentifier.make(pairing: "pairing", generation: "g1", id: String(repeating: "a", count: 32))
-        let testID = NoticeTestIdentifier.value
+        let retired = "app.solstone.observer.settings-test"
         #expect(userNotificationPresentationOptions(
             for: UpdateNotificationIdentifier.make(version: "1.3.9")
         ) == [.list])
         #expect(userNotificationPresentationOptions(for: notice) == [.banner, .list])
         #expect(userNotificationPresentationOptions(for: notice, authorization: .provisional) == [.list])
-        #expect(userNotificationPresentationOptions(for: testID, authorization: .authorized) == [.banner, .list])
-        #expect(userNotificationPresentationOptions(for: testID, authorization: .provisional) == [.list])
-        #expect(userNotificationPresentationOptions(for: testID, authorization: .denied) == [])
-        #expect(userNotificationPresentationOptions(for: testID, authorization: .notDetermined) == [])
+        #expect(userNotificationPresentationOptions(for: retired) == [])
+        #expect(userNotificationPresentationOptions(for: retired, authorization: .provisional) == [])
         let other = try #require(UNAuthorizationStatus(rawValue: 4))
-        #expect(userNotificationPresentationOptions(for: testID, authorization: other) == [])
+        #expect(userNotificationPresentationOptions(for: retired, authorization: other) == [])
         #expect(userNotificationPresentationOptions(for: "req-1") == [])
         #expect(userNotificationPresentationOptions(for: "req-1", authorization: .provisional) == [])
-        #expect(!NoticeIdentifier.isOwn(testID))
-        #expect(!NoticeIdentifier.isNotice(testID))
-        #expect(UserNotificationClick.route(testID) == .ignored)
+        #expect(!NoticeIdentifier.isOwn(retired))
+        #expect(!NoticeIdentifier.isNotice(retired))
+        #expect(UserNotificationClick.route(retired) == .ignored)
     }
 }
