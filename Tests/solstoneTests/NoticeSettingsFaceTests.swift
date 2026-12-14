@@ -468,9 +468,6 @@ private func collectNoticeFaceTree(_ window: NSWindow, probe: Bool) -> NoticeFac
             } else if button.attributedTitle.length > 0 {
                 title = button.attributedTitle.string
             }
-            if let cell = button.cell as? NSButtonCell, (cell.buttonType == .switch || cell.buttonType == .onOff) {
-                controlsSwitch = true
-            }
             enabled = button.isEnabled
             press = { button.performClick(nil) }
         }
