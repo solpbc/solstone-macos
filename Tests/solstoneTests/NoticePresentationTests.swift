@@ -2522,6 +2522,12 @@ struct NoticePresentationTests {
 
         // Fire routeOrPairingChanged() while Task 1 is parked inside authorization().
         // Task 2 runs immediately and reaches .ready with apiOnly -> parks idle.
+        // Install a non-sleeping wait recorder before entering .apiOnly so any 1 Hz fallback fails immediately.
+        var idleWaits: [Duration] = []
+        harness.loop.wait = { duration in
+            idleWaits.append(duration)
+            await Task.yield()
+        }
         harness.transport.routes["/app/notifications/ready.json"] = NoticeHTTPResult(status: 404, body: Data(), failed: false)
         harness.loop.routeOrPairingChanged()
         for _ in 0..<40 where harness.loop.engine.support != .apiOnly {
@@ -2536,9 +2542,13 @@ struct NoticePresentationTests {
         #expect(harness.loop.engine.ticket == ticketAfterTask2)
         #expect(harness.loop.engine.support == .apiOnly)
 
-        // Idle loop stays parked on .apiOnly with zero 1 Hz polling until retry() wakes it.
+        // Idle loop stays parked on .apiOnly with zero wait() calls or extra auth polls until retry() wakes it.
         let callsWhileParked = authCalls
-        try? await Task.sleep(for: .milliseconds(150))
+        for _ in 0..<10 {
+            await Task.yield()
+        }
+        try? await Task.sleep(for: .milliseconds(40))
+        #expect(idleWaits.isEmpty)
         #expect(authCalls == callsWhileParked)
 
         // retry() wakes the parked loop immediately and reaches .ready once ready.json is 200.
@@ -2762,6 +2772,153 @@ struct NoticePresentationTests {
         let windowSource = try source("JournalWindow.swift")
         let matches = windowSource.components(separatedBy: "refreshNoticeWindowVisibility(deliverPending: false)").count - 1
         #expect(matches == 2)
+    }
+
+    @Test func snapshotGenerationChangeResetsStaleCursorAndMemory() async {
+        let harness = NoticeHarness()
+        harness.store.set(true, pairing: pairingA)
+        harness.sink.pending = [noticeID(itemA, generation: "g1")]
+        harness.sink.delivered = [noticeID(itemA, generation: "g1")]
+        harness.serveList([noticeRow(itemA, revision: 50, alert: true, read: true)], revision: 50, generation: "g1")
+        await harness.loop.step(sleep: false)
+        #expect(harness.loop.engine.generation == "g1")
+        #expect(harness.loop.engine.cursor == 50)
+        #expect(harness.loop.engine.memory[itemA]?.sawRead == true)
+
+        // Simulate offline transport failure (retains g1, cursor 50, memory) then journal restore to g2 at lower revision 2.
+        harness.transport.routes["/api/notifications/changes"] = NoticeHTTPResult(status: 0, body: Data(), failed: true)
+        await harness.loop.step(sleep: false)
+        #expect(harness.loop.engine.support == .offline)
+        #expect(harness.loop.engine.cursor == 50)
+        harness.loop.engine.releaseBackoff()
+
+        let oldAlert = noticeID(itemA, generation: "g1")
+        harness.sink.pending = [oldAlert]
+        harness.sink.delivered = [oldAlert]
+        harness.serveList([noticeRow(itemB, revision: 2, alert: true)], revision: 2, generation: "g2")
+        await harness.loop.step(sleep: false)
+        #expect(harness.loop.engine.support == .ready)
+        #expect(harness.loop.engine.generation == "g2")
+        #expect(harness.loop.engine.cursor == 2)
+        #expect(harness.loop.engine.memory[itemA] == nil)
+        #expect(!harness.sink.delivered.contains(oldAlert))
+
+        // A live arrival on g2 at revision 3 (below old g1 cursor 50) still posts and advances cursor to 3.
+        harness.serveChanges([["id": itemA, "revision": 3, "op": "upsert", "alert": true]], revision: 3, generation: "g2")
+        harness.transport.routes["/api/notifications/\(itemA)"] = jsonResult([
+            "protocol_version": 1,
+            "generation": "g2",
+            "revision": 3,
+            "item": noticeRow(itemA, revision: 3, title: "restored gen"),
+        ])
+        await harness.loop.step(sleep: false)
+        #expect(harness.loop.engine.cursor == 3)
+        #expect(harness.sink.attempts.last?.id == noticeID(itemA, generation: "g2"))
+    }
+
+    @Test func cancelledOwnIdentifiersSweepStillClearsOldPairingAndFiresCallbacks() async {
+        let store = InMemoryNoticePreferenceStore()
+        store.set(true, pairing: pairingA)
+        store.set(true, pairing: pairingB)
+        let transport = ScriptedNoticeTransport()
+        let oldUntracked = noticeID(itemA, pairing: pairingA)
+        let newAlert = noticeID(itemB, pairing: pairingB)
+        var removedRaw: [String] = []
+        var ownGates: [CheckedContinuation<[String], Never>] = []
+        var suspendOwn = false
+        let presenter = NoticePresenter(
+            add: { _, _, _ in true },
+            removePending: { removedRaw.append(contentsOf: $0) },
+            removeDelivered: { _ in },
+            ownIdentifiers: {
+                if suspendOwn {
+                    return await withCheckedContinuation { continuation in
+                        ownGates.append(continuation)
+                    }
+                }
+                return []
+            }
+        )
+        let loop = NoticeLoop(preferences: store, presenter: presenter, transport: transport)
+        var activePairing: String? = pairingA
+        loop.pairing = { activePairing }
+        loop.port = { 9 }
+        loop.authorization = { .authorized }
+        var pairingChangedCount = 0
+        var hostPublishCount = 0
+        loop.onPairingChanged = { pairingChangedCount += 1 }
+        loop.hostPublisher = { hostPublishCount += 1 }
+
+        transport.routes["/api/notifications"] = jsonResult([
+            "protocol_version": 1, "generation": "g1", "revision": 1,
+            "items": [noticeRow(itemA, revision: 1)],
+        ])
+        transport.routes["/app/notifications/ready.json"] = jsonResult(["protocol_version": 1])
+        await loop.step(sleep: false)
+        #expect(loop.engine.pairing == pairingA)
+        let callbacksBefore = pairingChangedCount
+        let publishesBefore = hostPublishCount
+
+        // Switch pairing A -> B while ownIdentifiers() suspends, then cancel the loop task via routeOrPairingChanged().
+        suspendOwn = true
+        activePairing = pairingB
+        transport.routes["/app/notifications/ready.json"] = NoticeHTTPResult(status: 404, body: Data(), failed: false)
+        loop.start()
+        defer {
+            for gate in ownGates { gate.resume(returning: []) }
+            ownGates.removeAll()
+            loop.stop()
+        }
+        for _ in 0..<40 where ownGates.isEmpty {
+            try? await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(ownGates.count == 1)
+        // Callbacks already fired synchronously right after replacePairing before ownIdentifiers() resolved.
+        #expect(pairingChangedCount == callbacksBefore + 1)
+        #expect(hostPublishCount > publishesBefore)
+        #expect(loop.engine.pairing == pairingB)
+
+        // Cancel the first task while its ownIdentifiers() XPC call is still suspended.
+        suspendOwn = false
+        loop.routeOrPairingChanged()
+        for _ in 0..<40 where loop.engine.support != .apiOnly {
+            try? await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(loop.engine.support == .apiOnly)
+
+        // Release the suspended ownIdentifiers() sweep and verify A's untracked alert is removed while B's stays.
+        ownGates.removeFirst().resume(returning: [oldUntracked, newAlert])
+        for _ in 0..<40 where !removedRaw.contains(oldUntracked) {
+            try? await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(removedRaw.contains(oldUntracked))
+        #expect(!removedRaw.contains(newAlert))
+    }
+
+    @Test func staleReadSnapshotDoesNotPoisonSawRead() async {
+        var engine = NoticeEngine()
+        engine.pairing = pairingA
+        engine.generation = "g1"
+        engine.support = .ready
+        engine.preference = true
+        engine.permission = .authorized
+        engine.memory[itemA] = NoticeMemory(revision: 5, settled: false, outstanding: false, sawRead: false)
+
+        // Stale snapshot row (revision 3 < stored 5) with read: true is rejected by decide and must not set sawRead.
+        let staleRow = NoticeRow(id: itemA, revision: 3, state: "event", read: true, alert: false, title: "stale title")
+        let staleIntent = engine.planSnapshot(staleRow, envelope: 3)
+        #expect(staleIntent.effect == .ignore)
+        #expect(!staleIntent.accept)
+        #expect(!staleIntent.remember)
+        _ = engine.commit(staleIntent, posted: false)
+        #expect(engine.memory[itemA]?.sawRead == false)
+        #expect(engine.memory[itemA]?.revision == 5)
+        #expect(engine.titles[itemA] == nil)
+
+        // A later newer live unread arrival (revision 6) must still plan as .local (not suppressed as explicit_unread).
+        let liveRow = NoticeRow(id: itemA, revision: 6, state: "event", read: false, alert: true, title: "fresh")
+        let liveIntent = engine.planLive(id: itemA, revision: 6, alert: true, detail: liveRow)
+        #expect(liveIntent.effect == .local)
     }
 }
 

@@ -4033,7 +4033,7 @@ public final class AppState {
             self?.noticeTestRequested = false
         }
         loop.visibleNoticeID = { [weak self] in
-            guard let self, let webView = self.noticeWebView, !webView.isHidden, self.noticeLoop?.engine.foreground == true else { return nil }
+            guard let self, let webView = self.noticeWebView, !webView.isHidden, !self.dashboardLock.overlayShown, self.noticeLoop?.engine.foreground == true else { return nil }
             // One second is the whole sample. A page that does not answer leaves the arrival eligible.
             let read = Task { @MainActor () -> String? in
                 let value = try await webView.callAsyncJavaScript(

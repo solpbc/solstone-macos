@@ -289,9 +289,13 @@ struct NoticeEngine: Equatable {
     ) -> NoticeSnapshotApplied {
         guard accepts(ticket: ticket, epoch: epoch) else { return NoticeSnapshotApplied() }
         if let current = self.generation, current != generation {
+            memory = [:]
+            titles = [:]
+            cursor = nil
             pendingOpen = nil
             host.intent = nil
             host.id = nil
+            lastEffect = .reset
         }
         self.generation = generation
         history = rows.map(\.id)
@@ -467,10 +471,13 @@ struct NoticeEngine: Equatable {
         }
         let arm = intent.effect == .local || intent.effect == .sealed
         guard !arm || posted else { return NoticeCommit() }
+        if intent.effect == .ignore && !intent.accept && !intent.remember {
+            return NoticeCommit()
+        }
         var mem = memory[intent.id] ?? NoticeMemory()
         if intent.accept, let revision = intent.revision { mem.revision = revision }
         if intent.remember { mem.settled = true }
-        if intent.markRead { mem.sawRead = true }
+        if intent.markRead && (intent.accept || intent.remember) { mem.sawRead = true }
         if intent.effect == .clear { mem.outstanding = false }
         if arm && posted { mem.outstanding = true }
         memory[intent.id] = mem

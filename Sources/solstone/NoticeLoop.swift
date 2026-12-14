@@ -182,6 +182,7 @@ final class NoticeLoop {
     private var loopGeneration: UInt64 = 0
     private var task: Task<Void, Never>?
     private var wakeContinuation: CheckedContinuation<Void, Never>?
+    private var wakeGeneration: UInt64 = 0
     private var observers: [NSObjectProtocol] = []
 
     init(
@@ -222,9 +223,11 @@ final class NoticeLoop {
         }
     }
 
-    private func resumeWake() {
+    private func resumeWake(matching generation: UInt64? = nil) {
+        if let generation, wakeGeneration != generation { return }
         let pending = wakeContinuation
         wakeContinuation = nil
+        wakeGeneration = 0
         pending?.resume()
     }
 
@@ -256,10 +259,11 @@ final class NoticeLoop {
                 }
                 self.resumeWake()
                 self.wakeContinuation = continuation
+                self.wakeGeneration = generation
             }
         } onCancel: {
             Task { @MainActor [weak self] in
-                self?.resumeWake()
+                self?.resumeWake(matching: generation)
             }
         }
     }
@@ -408,36 +412,28 @@ final class NoticeLoop {
         guard let provided = pairing(), !provided.isEmpty else {
             if !engine.pairing.isEmpty {
                 let previous = engine.replacePairing("")
-                if !previous.old.isEmpty {
-                    withdraw(previous.ids, generation: previous.generation, pairing: previous.old)
-                    let own = await presenter.ownIdentifiers()
-                    guard loopStillActive(loopGeneration) else { return false }
-                    if engine.pairing.isEmpty {
-                        presenter.removeRaw(own)
-                    }
-                }
                 engine.syncVisibility()
                 onPairingChanged?()
                 hostPublisher?()
+                if !previous.old.isEmpty {
+                    withdraw(previous.ids, generation: previous.generation, pairing: previous.old)
+                    await sweepRemovedPairing(previous.old)
+                    guard loopStillActive(loopGeneration) else { return false }
+                }
             }
             return false
         }
         if provided != engine.pairing {
             let previous = engine.replacePairing(provided)
-            // A first pairing has no previous scope. Delivered notices stay for the snapshot to reconcile.
-            if !previous.old.isEmpty {
-                withdraw(previous.ids, generation: previous.generation, pairing: previous.old)
-                let own = await presenter.ownIdentifiers()
-                guard loopStillActive(loopGeneration) else { return false }
-                let nextScope = NoticeIdentifier.scope(for: provided)
-                let staleOwn = own.filter { NoticeIdentifier.parse($0)?.scope != nextScope }
-                if engine.pairing == provided {
-                    presenter.removeRaw(staleOwn)
-                }
-            }
             engine.syncVisibility()
             onPairingChanged?()
             hostPublisher?()
+            // A first pairing has no previous scope. Delivered notices stay for the snapshot to reconcile.
+            if !previous.old.isEmpty {
+                withdraw(previous.ids, generation: previous.generation, pairing: previous.old)
+                await sweepRemovedPairing(previous.old)
+                guard loopStillActive(loopGeneration) else { return false }
+            }
         }
         if !engine.pairing.isEmpty {
             engine.preference = preferences.isOn(pairing: engine.pairing)
@@ -752,6 +748,32 @@ final class NoticeLoop {
         let changed = engine.host.visible != visible
         engine.syncVisibility()
         if changed { hostPublisher?() }
+    }
+
+    /// Sweep any untracked Notification Center alerts belonging to a removed pairing.
+    /// Runs inside an unstructured task so cancelling the active loop task on a
+    /// concurrent route/pairing change cannot drop cleanup mid-XPC await.
+    private func sweepRemovedPairing(_ oldPairing: String) async {
+        let oldScope = NoticeIdentifier.scope(for: oldPairing)
+        let sweepPresenter = presenter
+        let sweep = Task { @MainActor [weak self] in
+            let own = await sweepPresenter.ownIdentifiers()
+            let stale: [String]
+            if let self {
+                if self.engine.pairing.isEmpty {
+                    stale = own
+                } else {
+                    let liveScope = NoticeIdentifier.scope(for: self.engine.pairing)
+                    stale = own.filter { NoticeIdentifier.parse($0)?.scope != liveScope }
+                }
+            } else {
+                stale = own.filter { NoticeIdentifier.parse($0)?.scope == oldScope }
+            }
+            if !stale.isEmpty {
+                sweepPresenter.removeRaw(stale)
+            }
+        }
+        await sweep.value
     }
 
     private func withdraw(_ ids: [String], generation: String? = nil, pairing: String? = nil) {
