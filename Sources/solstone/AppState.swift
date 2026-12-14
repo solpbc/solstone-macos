@@ -3719,6 +3719,9 @@ public final class AppState {
     }
 
     var noticeTestRequested = false
+    /// Keep the Settings local test button hidden on landing builds until
+    /// `POST /api/notifications/test` is backed on the journal main branch.
+    var noticeTestControlEnabled = false
 
     var noticeTestControlVisible: Bool {
         noticeTestContext() != nil
@@ -3741,23 +3744,32 @@ public final class AppState {
             let result = await self.noticeLoop?.transport.post(request)
                 ?? NoticeHTTPResult(status: 0, body: Data(), failed: true)
             guard let id = NoticeRequestBuilder.acceptedLocalTestID(result) else { return }
-            guard let fresh = self.noticeTestContext(),
+            let liveStatus = await self.notifier.currentAuthorizationStatus()
+            self.notificationAuthorizationStatus = liveStatus
+            guard let fresh = self.noticeTestContext(authorizationOverride: liveStatus),
                   fresh.pairing == pairing,
-                  fresh.generation == generation else { return }
-            self.noticeTestRequested = true
-            await self.notifier.post(
-                identifier: NoticeIdentifier.make(pairing: pairing, generation: generation, id: id),
+                  fresh.generation == generation,
+                  let loop = self.noticeLoop else { return }
+            let posted = await loop.postLocalTest(
+                pairing: pairing,
+                generation: generation,
+                id: id,
                 title: title,
-                body: "",
                 sound: fresh.sound
             )
+            if posted {
+                self.noticeTestRequested = true
+            }
         }
     }
 
-    private func noticeTestContext() -> (pairing: String, generation: String, sound: Bool)? {
+    private func noticeTestContext(
+        authorizationOverride: UNAuthorizationStatus? = nil
+    ) -> (pairing: String, generation: String, sound: Bool)? {
+        guard noticeTestControlEnabled else { return nil }
         let door = noticeDoor
         guard door.connected, !door.screenLocked, !door.covered, door.support == .ready, door.preferenceOn else { return nil }
-        let status = notificationAuthorizationStatus
+        let status = authorizationOverride ?? notificationAuthorizationStatus
         guard status == .authorized || status == .provisional else { return nil }
         guard let pairing = noticePairingKey(), !pairing.isEmpty else { return nil }
         guard let loop = noticeLoop, loop.engine.pairing == pairing else { return nil }
@@ -3817,6 +3829,18 @@ public final class AppState {
         if open && visible && !covered && !loop.engine.screenLocked {
             loop.deliverPending()
         }
+    }
+
+    func refreshNoticeWindowVisibility() {
+        guard let webView = noticeWebView else { return }
+        let covered = webView.isHidden || dashboardLock.covered
+        let visible = JournalWebView.isWindowForeground(
+            window: webView.window,
+            appActive: NSApp?.isActive ?? false,
+            appHidden: NSApp?.isHidden ?? false,
+            covered: covered
+        )
+        noteNoticeView(open: true, visible: visible, covered: covered)
     }
 
     func noteNoticeWindowClosed() {
@@ -3902,7 +3926,12 @@ public final class AppState {
                     return selection
                 },
                 consume: { [weak self] intent, id in
-                    self?.noticeLoop?.engine.consumeSelection(intent: intent, id: id) ?? false
+                    guard let self,
+                          self.noticeLoop?.engine.consumeSelection(intent: intent, id: id) == true else {
+                        return false
+                    }
+                    self.publishNoticeHost()
+                    return true
                 },
                 intentPending: { [weak self] in
                     self?.noticeLoop?.engine.host.intent != nil

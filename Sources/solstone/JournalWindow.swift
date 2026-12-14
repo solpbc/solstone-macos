@@ -34,6 +34,51 @@ func findJournalWindow(in windows: [NSWindow]) -> NSWindow? {
     }
 }
 
+private struct NoticeWindowVisibilityLifecycle: ViewModifier {
+    let appState: AppState
+
+    private func matchesJournal(_ object: Any?) -> Bool {
+        guard let window = object as? NSWindow else { return false }
+        return SolstoneSceneID.journal.matches(windowIdentifier: window.identifier?.rawValue)
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .onReceive(NotificationCenter.default.publisher(for: NSWindow.willMiniaturizeNotification)) { event in
+                if matchesJournal(event.object) {
+                    appState.noteNoticeView(open: true, visible: false, covered: appState.dashboardLock.covered)
+                }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: NSWindow.didDeminiaturizeNotification)) { event in
+                if matchesJournal(event.object) {
+                    appState.refreshNoticeWindowVisibility()
+                }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: NSApplication.didHideNotification)) { _ in
+                appState.noteNoticeView(open: true, visible: false, covered: appState.dashboardLock.covered)
+            }
+            .onReceive(NotificationCenter.default.publisher(for: NSApplication.didUnhideNotification)) { _ in
+                appState.refreshNoticeWindowVisibility()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: NSApplication.willResignActiveNotification)) { _ in
+                appState.noteNoticeView(open: true, visible: false, covered: appState.dashboardLock.covered)
+            }
+            .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+                appState.refreshNoticeWindowVisibility()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { event in
+                if matchesJournal(event.object) {
+                    appState.refreshNoticeWindowVisibility()
+                }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { event in
+                if matchesJournal(event.object) {
+                    appState.refreshNoticeWindowVisibility()
+                }
+            }
+    }
+}
+
 @MainActor
 func bringJournalWindowToFront(in windows: [NSWindow]? = nil) {
     let candidates = windows ?? NSApp?.windows ?? []
@@ -293,6 +338,7 @@ struct JournalWindowSceneRoot: View {
                     }
                 }
                 .modifier(DashboardLockLifecycle(lock: appState.dashboardLock))
+                .modifier(NoticeWindowVisibilityLifecycle(appState: appState))
                 .onAppear { appState.dashboardLock.refresh() }
                 .onChange(of: routeRevoked) { _, revoked in if revoked { appState.dashboardLock.lock() } }
                 .task(id: markRestoreKey) {
@@ -719,7 +765,13 @@ struct JournalWebView: NSViewRepresentable {
         let hidden = Self.webViewHidden(isCovered: isCovered, lock: dashboardLock)
         _ = Self.applyCoverState(hidden, to: webView)
         AppState.shared?.attachNoticeWebView(webView)
-        AppState.shared?.noteNoticeView(open: true, visible: !hidden, covered: hidden)
+        let visible = Self.isWindowForeground(
+            window: webView.window,
+            appActive: NSApp?.isActive ?? false,
+            appHidden: NSApp?.isHidden ?? false,
+            covered: hidden
+        )
+        AppState.shared?.noteNoticeView(open: true, visible: visible, covered: hidden)
         return webView
     }
 
@@ -729,11 +781,31 @@ struct JournalWebView: NSViewRepresentable {
             dashboardLock?.publish?()
         }
         AppState.shared?.attachNoticeWebView(webView)
-        AppState.shared?.noteNoticeView(open: true, visible: !hidden, covered: hidden)
+        let visible = Self.isWindowForeground(
+            window: webView.window,
+            appActive: NSApp?.isActive ?? false,
+            appHidden: NSApp?.isHidden ?? false,
+            covered: hidden
+        )
+        AppState.shared?.noteNoticeView(open: true, visible: visible, covered: hidden)
         context.coordinator.seam.update(session: session, openExternalURL: openExternalURL)
         guard let loadCommand = context.coordinator.seam.prepareLoadCommandForUpdate(loadCommand) else { return }
 
         context.coordinator.loadAfterCapabilityCookie(loadCommand, webView: webView)
+    }
+
+    @MainActor
+    static func isWindowForeground(
+        window: NSWindow?,
+        appActive: Bool,
+        appHidden: Bool,
+        covered: Bool,
+        keyWindow: NSWindow? = nil
+    ) -> Bool {
+        guard !covered, !appHidden, appActive, let window else { return false }
+        guard window.isVisible, !window.isMiniaturized else { return false }
+        let activeKey = keyWindow ?? NSApp?.keyWindow
+        return window.isKeyWindow || activeKey?.sheetParent === window
     }
 
     static func dismantleNSView(_ webView: WKWebView, coordinator: Coordinator) {
@@ -965,7 +1037,13 @@ struct JournalWebView: NSViewRepresentable {
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             seam.didFinish(navigation: navigation)
             let hidden = webView.isHidden
-            AppState.shared?.noteNoticeView(open: true, visible: !hidden, covered: hidden)
+            let visible = JournalWebView.isWindowForeground(
+                window: webView.window,
+                appActive: NSApp?.isActive ?? false,
+                appHidden: NSApp?.isHidden ?? false,
+                covered: hidden
+            )
+            AppState.shared?.noteNoticeView(open: true, visible: visible, covered: hidden)
             AppState.shared?.publishNoticeHost()
         }
 

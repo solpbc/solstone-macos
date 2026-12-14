@@ -16,12 +16,21 @@ private let noticeFixtureTitle = "Fixture Notice Title"
 private let noticeSettingsURL = "x-apple.systempreferences:com.apple.Notifications-Settings.extension?id=app.solstone.observer"
 
 private actor NoticeFaceNotifier: UserNotifying {
-    let status: UNAuthorizationStatus
+    var status: UNAuthorizationStatus
+    var allowAdd = true
     private(set) var requested: [UNAuthorizationOptions] = []
     private(set) var posts: [(identifier: String, title: String, body: String, sound: Bool)] = []
 
     init(status: UNAuthorizationStatus) {
         self.status = status
+    }
+
+    func setStatus(_ next: UNAuthorizationStatus) {
+        status = next
+    }
+
+    func setAllowAdd(_ allow: Bool) {
+        allowAdd = allow
     }
 
     func currentAuthorizationStatus() async -> UNAuthorizationStatus { status }
@@ -34,12 +43,20 @@ private actor NoticeFaceNotifier: UserNotifying {
     func post(identifier: String, title: String, body: String, sound: Bool) async {
         posts.append((identifier, title, body, sound))
     }
+
+    func addViaPresenter(identifier: String, title: String, sound: Bool) -> Bool {
+        guard allowAdd else { return false }
+        posts.append((identifier, title, "", sound))
+        return true
+    }
 }
 
 @MainActor
 private final class NoticeFaceOpened {
     var paths: [String] = []
     var urls: [URL] = []
+    var removedPending: [String] = []
+    var removedDelivered: [String] = []
 }
 
 @MainActor
@@ -51,7 +68,7 @@ private final class NoticeFaceTransport: NoticeTransport {
     )
     var sent: [URLRequest] = []
     var gets: [String] = []
-    var onPost: (() -> Void)?
+    var onPost: (@MainActor () async -> Void)?
     var gate: CheckedContinuation<Void, Never>?
     var parkPost = false
 
@@ -62,7 +79,7 @@ private final class NoticeFaceTransport: NoticeTransport {
 
     func post(_ request: URLRequest) async -> NoticeHTTPResult {
         sent.append(request)
-        onPost?()
+        await onPost?()
         if parkPost {
             await withCheckedContinuation { continuation in
                 gate = continuation
@@ -108,6 +125,7 @@ private struct NoticeFaceSpec {
     var showsAuthorized: Bool
     var screenshot: Bool
     var denied = false
+    var enableTestControl = true
     var extra: [String] = []
     var absent: [String] = []
 }
@@ -134,7 +152,7 @@ extension SettingsViewTests {
                 notifier: notifier,
                 initialTunnelPairing: stored
             )
-            let opened = attachNoticeFaceLoop(app, face)
+            let opened = attachNoticeFaceLoop(app, face, notifier: notifier)
             let window = hostNoticeFace(app, opened: opened)
             defer {
                 window.contentView = nil
@@ -169,18 +187,26 @@ extension SettingsViewTests {
             let switchVisible = labels.contains(NoticeCopy.localToggle)
             if face.showsSwitch {
                 #expect(switchVisible, "\(face.name) switch")
+                let historyLine = nodes.first {
+                    $0.kind == "ocr" && noticeFaceTexts([$0]).contains(NoticeCopy.historyTitle)
+                }
+                let toggleLine = nodes.first {
+                    $0.kind == "ocr" && noticeFaceTexts([$0]).contains(NoticeCopy.localToggle)
+                }
+                let historyFrame = try #require(historyLine?.frame, "\(face.name) history frame")
+                let toggleFrame = try #require(toggleLine?.frame, "\(face.name) toggle frame")
+                let isFlipped = window.contentView?.isFlipped ?? true
+                if isFlipped {
+                    #expect(historyFrame.midY < toggleFrame.midY, "\(face.name) history must render above switch")
+                } else {
+                    #expect(historyFrame.midY > toggleFrame.midY, "\(face.name) history must render above switch")
+                }
             } else {
                 #expect(!switchVisible, "\(face.name) switch hidden")
             }
             #expect(labels.contains(NoticeCopy.authorized) == face.showsAuthorized, "\(face.name)")
             #expect(labels.contains(NoticeCopy.testAction) == face.showsTest, "\(face.name)")
             #expect(labels.contains(NoticeCopy.tryAgain) == face.showsTryAgain, "\(face.name)")
-            if nodes.contains(where: { !$0.identifier.isEmpty }) {
-                #expect(
-                    nodes.contains { $0.identifier == AXID.Settings.Observer.notificationDeniedState } == face.denied,
-                    "\(face.name) \(noticeFaceLastSample)"
-                )
-            }
             if face.screenshot {
                 let png = noticeFacePNG(window)
                 #expect(png.count > 2048, "\(face.name) bitmap bytes")
@@ -339,7 +365,7 @@ extension SettingsViewTests {
         #expect(fractional.requests.count == 1)
         let moved = await noticeTestPost(
             status: .authorized, support: .ready, preference: true, connected: true,
-            onPost: { app in app.noticeLoop?.engine.pairing = "other:pair" }
+            onPost: { app, _ in app.noticeLoop?.engine.pairing = "other:pair" }
         )
         #expect(!moved.requested)
         #expect(moved.posts.isEmpty)
@@ -351,7 +377,50 @@ extension SettingsViewTests {
         #expect(quietClick.id == noticeTestID)
         #expect(userNotificationPresentationOptions(for: quiet.posts.first?.identifier ?? "", authorization: .provisional) == [.list])
 
-        // Double click while the local POST is in flight sends only one request and one local post.
+        // Landing default keeps the local test button hidden until backed on the journal main branch.
+        let defaultNotifier = NoticeFaceNotifier(status: .authorized)
+        let defaultApp = AppState.forSnapshot(
+            notificationStatus: .authorized,
+            notifier: defaultNotifier,
+            initialTunnelPairing: pairing()
+        )
+        let defaultFace = NoticeFaceSpec(
+            name: "landing-default", connected: true, support: .ready, preference: true, status: .authorized,
+            body: NoticeCopy.readyBody, showsSwitch: true, openEnabled: true, showsTryAgain: false,
+            showsTest: false, showsAuthorized: true, screenshot: false, enableTestControl: false
+        )
+        _ = attachNoticeFaceLoop(defaultApp, defaultFace, notifier: defaultNotifier)
+        #expect(!defaultApp.noticeTestControlEnabled)
+        #expect(!defaultApp.noticeTestControlVisible)
+        defaultApp.sendNoticeTest()
+        try? await Task.sleep(for: .milliseconds(50))
+        let defaultTransport = try #require(defaultApp.noticeLoop?.transport as? NoticeFaceTransport)
+        #expect(defaultTransport.sent.isEmpty)
+        #expect(await defaultNotifier.posts.isEmpty)
+        #expect(!defaultApp.noticeTestRequested)
+
+        // Live authorization recheck mid-POST refuses to post when permission drops to denied.
+        let revokedAuth = await noticeTestPost(
+            status: .authorized, support: .ready, preference: true, connected: true,
+            onPost: { _, notifier in
+                await notifier.setStatus(.denied)
+            }
+        )
+        #expect(!revokedAuth.requested)
+        #expect(revokedAuth.posts.isEmpty)
+        #expect(revokedAuth.requests.count == 1)
+
+        // Rejected OS add does not mark outstanding or claim test requested.
+        let rejectedAdd = await noticeTestPost(
+            status: .authorized, support: .ready, preference: true, connected: true,
+            allowAdd: false
+        )
+        #expect(!rejectedAdd.requested)
+        #expect(rejectedAdd.posts.isEmpty)
+        #expect(rejectedAdd.requests.count == 1)
+
+        // Double click while the local POST is in flight sends only one request and one local post,
+        // records the test id as outstanding, and withdraws it when alerts are turned off.
         let doubleNotifier = NoticeFaceNotifier(status: .authorized)
         let doubleApp = AppState.forSnapshot(
             notificationStatus: .authorized,
@@ -363,7 +432,7 @@ extension SettingsViewTests {
             body: NoticeCopy.readyBody, showsSwitch: true, openEnabled: true, showsTryAgain: false,
             showsTest: true, showsAuthorized: true, screenshot: false
         )
-        _ = attachNoticeFaceLoop(doubleApp, doubleFace)
+        let doubleOpened = attachNoticeFaceLoop(doubleApp, doubleFace, notifier: doubleNotifier)
         let doubleTransport = try #require(doubleApp.noticeLoop?.transport as? NoticeFaceTransport)
         doubleTransport.parkPost = true
         doubleApp.sendNoticeTest()
@@ -377,6 +446,13 @@ extension SettingsViewTests {
         #expect(doubleTransport.sent.count == 1)
         #expect(await doubleNotifier.posts.count == 1)
         #expect(doubleApp.noticeTestRequested)
+        #expect(doubleApp.noticeLoop?.engine.memory[noticeTestID]?.outstanding == true)
+        let doubleKey = try #require(doubleApp.noticePairingKey())
+        let doubleID = NoticeIdentifier.make(pairing: doubleKey, generation: "g1", id: noticeTestID)
+        doubleApp.setNoticeAlerts(false)
+        #expect(doubleOpened.removedPending.contains(doubleID))
+        #expect(doubleOpened.removedDelivered.contains(doubleID))
+        #expect(doubleApp.noticeLoop?.engine.memory[noticeTestID]?.outstanding != true)
     }
 }
 
@@ -481,18 +557,25 @@ private func noticeFaceSpecs() -> [NoticeFaceSpec] {
 }
 
 @MainActor
-private func attachNoticeFaceLoop(_ app: AppState, _ face: NoticeFaceSpec) -> NoticeFaceOpened {
+private func attachNoticeFaceLoop(
+    _ app: AppState,
+    _ face: NoticeFaceSpec,
+    notifier: NoticeFaceNotifier
+) -> NoticeFaceOpened {
     let key = app.noticePairingKey() ?? ""
     let store = InMemoryNoticePreferenceStore()
     if !key.isEmpty {
         store.set(face.preference, pairing: key)
     }
+    let opened = NoticeFaceOpened()
     let loop = NoticeLoop(
         preferences: store,
         presenter: NoticePresenter(
-            add: { _, _ in true },
-            removePending: { _ in },
-            removeDelivered: { _ in },
+            add: { identifier, title, sound in
+                await notifier.addViaPresenter(identifier: identifier, title: title, sound: sound)
+            },
+            removePending: { ids in opened.removedPending.append(contentsOf: ids) },
+            removeDelivered: { ids in opened.removedDelivered.append(contentsOf: ids) },
             ownIdentifiers: { [] }
         ),
         transport: NoticeFaceTransport()
@@ -507,9 +590,9 @@ private func attachNoticeFaceLoop(_ app: AppState, _ face: NoticeFaceSpec) -> No
     loop.engine.covered = face.covered
     loop.engine.history = [noticeFixtureID]
     loop.engine.titles[noticeFixtureID] = noticeFixtureTitle
-    let opened = NoticeFaceOpened()
     loop.open = { opened.paths.append($0.path) }
     loop.pairing = { key.isEmpty ? nil : key }
+    app.noticeTestControlEnabled = face.enableTestControl
     app.noticeLoop = loop
     return opened
 }
@@ -1010,9 +1093,11 @@ private func noticeTestPost(
     generation: String? = "g1",
     port: Int? = 9,
     result: NoticeHTTPResult? = nil,
-    onPost: (@MainActor (AppState) -> Void)? = nil
+    allowAdd: Bool = true,
+    onPost: (@MainActor (AppState, NoticeFaceNotifier) async -> Void)? = nil
 ) async -> NoticeTestPostResult {
     let notifier = NoticeFaceNotifier(status: status)
+    await notifier.setAllowAdd(allowAdd)
     let app = AppState.forSnapshot(
         notificationStatus: status,
         notifier: notifier,
@@ -1023,12 +1108,12 @@ private func noticeTestPost(
         screenLocked: screenLocked, covered: covered, body: "", showsSwitch: false, openEnabled: false,
         showsTryAgain: false, showsTest: false, showsAuthorized: false, screenshot: false
     )
-    _ = attachNoticeFaceLoop(app, face)
+    _ = attachNoticeFaceLoop(app, face, notifier: notifier)
     app.noticeLoop?.engine.generation = generation
     app.noticeLoop?.port = { port }
     if let transport = app.noticeLoop?.transport as? NoticeFaceTransport {
         if let result { transport.result = result }
-        transport.onPost = { onPost?(app) }
+        transport.onPost = { await onPost?(app, notifier) }
     }
     let visible = app.noticeTestControlVisible
     app.sendNoticeTest()

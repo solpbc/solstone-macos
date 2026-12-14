@@ -23,7 +23,7 @@ private final class NoticeSink {
 
     func presenter() -> NoticePresenter {
         NoticePresenter(
-            add: { [weak self] identifier, title in
+            add: { [weak self] identifier, title, _ in
                 guard let self else { return false }
                 self.attempts.append((identifier, title))
                 guard self.accept, !self.reject.contains(identifier) else { return false }
@@ -517,7 +517,6 @@ struct NoticePresentationTests {
         #expect(denied.historyVisible)
         #expect(denied.historyBody == NoticeCopy.readyBody)
         #expect(denied.historyOpenEnabled)
-        #expect(NoticeSettingsOrder.sections == ["history", "authorization"])
         let offline = NoticeDoor(
             authorization: .authorized, preferenceOn: false, support: .offline,
             history: [], connected: true, screenLocked: false
@@ -826,10 +825,10 @@ struct NoticePresentationTests {
         ], revision: 5)
         harness.serveDetail(itemA, revision: 4, title: "one")
         harness.serveDetail(itemB, revision: 5, title: "two")
-        let clock = ContinuousClock()
-        let start = clock.now
+        var slept: [Duration] = []
+        harness.loop.wait = { slept.append($0) }
         await harness.loop.step(sleep: true)
-        #expect(clock.now - start >= .seconds(5))
+        #expect(slept == [.seconds(5)])
         #expect(harness.sink.pending == [noticeID(itemB)])
         #expect(harness.loop.engine.memory[itemA]?.revision == 1)
         #expect(harness.loop.engine.memory[itemB]?.revision == 5)
@@ -1242,13 +1241,6 @@ struct NoticePresentationTests {
         engine.screenLocked = true
         #expect(!engine.foreground)
         engine.screenLocked = false
-        #expect(NoticeEngine.noticeID(on: "/app/notifications/\(itemA)") == itemA)
-        #expect(NoticeEngine.noticeID(on: "/app/notifications/\(itemA)/") == itemA)
-        #expect(NoticeEngine.noticeID(on: "/app/notifications/\(itemA)?x=1") == itemA)
-        #expect(NoticeEngine.noticeID(on: "/app/notifications/") == nil)
-        #expect(NoticeEngine.noticeID(on: "/app/home/") == nil)
-        #expect(NoticeEngine.noticeID(on: "/app/notifications/ready.json") == nil)
-        #expect(NoticeEngine.noticeID(on: nil) == nil)
         engine.presentedID = itemA
         #expect(engine.presents(itemA))
         #expect(!engine.presents(itemB))
@@ -1686,7 +1678,9 @@ struct NoticePresentationTests {
         #expect(!loopSource.contains("localTestPath"))
         #expect(!loopSource.contains("/api/notifications/test"))
         #expect(!loopSource.contains("/api/push/test"))
-        #expect(!loopSource.contains("noticeID(on:"))
+        let engineSource = try source("NoticeEngine.swift")
+        #expect(!engineSource.contains("NoticeSettingsOrder"))
+        #expect(!engineSource.contains("noticeID(on:"))
         let app = try source("SolstoneCaptureApp.swift")
         #expect(app.contains("UNUserNotificationCenter.current().delegate = delegate"))
         #expect(app.contains("state.startNoticeLoop()"))
@@ -1738,6 +1732,8 @@ struct NoticePresentationTests {
         }
         #expect(observerTab.contains("NoticeCopy.mirroring"))
         #expect(observerTab.contains("openURL(url)"))
+        #expect(observerTab.contains("AXID.Settings.Observer.notificationDeniedState"))
+        #expect(observerTab.contains("door.connected, door.preferenceOn"))
         #expect(!state.contains("func noticeTitle"))
         #expect(!state.contains("func openNotice(_ id:"))
         #expect(state.contains("func openNotice(_ click:"))
@@ -2045,6 +2041,187 @@ struct NoticePresentationTests {
         #expect(moved.sink.delivered.contains(noticeID(itemB)))
         #expect(moved.loop.engine.memory[itemB]?.outstanding == true)
         #expect(moved.loop.engine.memory[itemB]?.revision == nil)
+    }
+
+    @Test func pairedOfflineStartAndDropTransitionToOfflineAndRecoverWithoutBlankFlicker() async {
+        // 1. Start paired with no tunnel port -> transitions to .offline immediately (not .unknown).
+        let startOffline = NoticeHarness()
+        startOffline.port = nil
+        await startOffline.loop.step(sleep: false)
+        #expect(startOffline.loop.engine.support == .offline)
+        #expect(startOffline.loop.door(connected: true).historyBody == NoticeCopy.offline)
+        #expect(startOffline.loop.door(connected: true).showsRetry)
+        #expect(!startOffline.loop.door(connected: true).historyOpenEnabled)
+        #expect(startOffline.transport.calls.isEmpty)
+
+        // Tunnel comes up -> probes automatically and reaches .ready.
+        startOffline.port = 9
+        startOffline.serveList([noticeRow(itemA, revision: 1)], revision: 1)
+        await startOffline.loop.step(sleep: false)
+        #expect(startOffline.loop.engine.support == .ready)
+        #expect(startOffline.loop.door(connected: true).historyOpenEnabled)
+
+        // 2. Tunnel drops after .ready (port == nil) -> transitions back to .offline, then recovers.
+        startOffline.port = nil
+        await startOffline.loop.step(sleep: false)
+        #expect(startOffline.loop.engine.support == .offline)
+        #expect(startOffline.loop.door(connected: true).historyBody == NoticeCopy.offline)
+        #expect(!startOffline.loop.door(connected: true).historyOpenEnabled)
+        startOffline.port = 9
+        await startOffline.loop.step(sleep: false)
+        #expect(startOffline.loop.engine.support == .ready)
+
+        // 3. Transport failure after .ready -> transitions to .offline, releaseBackoff keeps .offline (no blank .unknown), then recovers.
+        startOffline.store.set(true, pairing: pairingA)
+        startOffline.serveChanges([["id": itemA, "revision": 2, "op": "upsert", "alert": true]], revision: 2)
+        startOffline.serveDetail(itemA, revision: 2, title: "held")
+        await startOffline.loop.step(sleep: false)
+        #expect(startOffline.sink.delivered == [noticeID(itemA)])
+
+        startOffline.transport.routes["/api/notifications/changes"] = NoticeHTTPResult(status: 0, body: Data(), failed: true)
+        await startOffline.loop.step(sleep: false)
+        #expect(startOffline.loop.engine.support == .offline)
+        #expect(startOffline.loop.engine.backoff)
+        #expect(startOffline.sink.delivered == [noticeID(itemA)])
+
+        var waited: [Duration] = []
+        startOffline.loop.wait = { waited.append($0) }
+        await startOffline.loop.step(sleep: true)
+        #expect(waited == [.seconds(5)])
+        #expect(!startOffline.loop.engine.backoff)
+        #expect(startOffline.loop.engine.support == .offline)
+        #expect(startOffline.loop.engine.wantsProbe)
+
+        startOffline.serveList([noticeRow(itemA, revision: 2)], revision: 2)
+        await startOffline.loop.step(sleep: false)
+        #expect(startOffline.loop.engine.support == .ready)
+        #expect(startOffline.sink.delivered == [noticeID(itemA)])
+    }
+
+    @Test func readyProbeClassifiesTransientAndAuthFailuresWithoutWedgingAPIOnly() async {
+        // Transient 500 on ready.json -> offline + backoff, recovers when ready.json returns 200.
+        let transient = NoticeHarness()
+        transient.serveList([noticeRow(itemA, revision: 1)], revision: 1)
+        transient.transport.routes["/app/notifications/ready.json"] = NoticeHTTPResult(status: 500, body: Data(), failed: false)
+        await transient.loop.step(sleep: false)
+        #expect(transient.loop.engine.support == .offline)
+        #expect(transient.loop.engine.backoff)
+        transient.loop.wait = { _ in }
+        await transient.loop.step(sleep: true)
+        transient.transport.routes["/app/notifications/ready.json"] = jsonResult(["protocol_version": 1])
+        await transient.loop.step(sleep: false)
+        #expect(transient.loop.engine.support == .ready)
+
+        // Network failure on ready.json -> offline + backoff, never apiOnly.
+        let failed = NoticeHarness()
+        failed.serveList([noticeRow(itemA, revision: 1)], revision: 1)
+        failed.transport.routes["/app/notifications/ready.json"] = NoticeHTTPResult(status: 0, body: Data(), failed: true)
+        await failed.loop.step(sleep: false)
+        #expect(failed.loop.engine.support == .offline)
+        #expect(failed.loop.engine.backoff)
+
+        // 401/423 on ready.json -> locked (not apiOnly).
+        for status in [401, 423] {
+            let locked = NoticeHarness()
+            locked.serveList([noticeRow(itemA, revision: 1)], revision: 1)
+            locked.transport.routes["/app/notifications/ready.json"] = NoticeHTTPResult(status: status, body: Data(), failed: false)
+            await locked.loop.step(sleep: false)
+            #expect(locked.loop.engine.support == .locked)
+            #expect(locked.loop.door(connected: true).historyBody == NoticeCopy.journalLocked)
+        }
+
+        // 403 on ready.json -> journalDenied (not apiOnly).
+        let denied = NoticeHarness()
+        denied.serveList([noticeRow(itemA, revision: 1)], revision: 1)
+        denied.transport.routes["/app/notifications/ready.json"] = NoticeHTTPResult(status: 403, body: Data(), failed: false)
+        await denied.loop.step(sleep: false)
+        #expect(denied.loop.engine.support == .journalDenied)
+        #expect(denied.loop.door(connected: true).historyBody == NoticeCopy.notReady)
+    }
+
+    @Test func unpairResetsPreferenceAndClearsDeliveredBeforeLaterRePair() async {
+        let harness = NoticeHarness()
+        harness.store.set(true, pairing: pairingA)
+        harness.serveList([noticeRow(itemA, revision: 1)], revision: 1)
+        await harness.loop.step(sleep: false)
+        // Include a pre-restart/untracked delivered banner from pairing A plus an update notification.
+        let update = UpdateNotificationIdentifier.make(version: "1.9.0")
+        let tracked = noticeID(itemA, pairing: pairingA)
+        let untracked = noticeID(itemB, pairing: pairingA)
+        harness.sink.pending = [update, tracked, untracked]
+        harness.sink.delivered = [update, tracked, untracked]
+        #expect(harness.loop.door(connected: true).preferenceOn)
+
+        // Unpair: A -> unpaired (empty/nil).
+        harness.pairing = ""
+        await harness.loop.step(sleep: false)
+        #expect(harness.loop.engine.pairing.isEmpty)
+        #expect(!harness.loop.engine.preference)
+        #expect(!harness.loop.door(connected: false).connected)
+        #expect(!harness.loop.door(connected: false).preferenceOn)
+        #expect(harness.sink.pending == [update])
+        #expect(harness.sink.delivered == [update])
+
+        // Re-pair to B after unpair: A -> nil -> B keeps zero A alerts and starts with B's default preference (false).
+        harness.pairing = pairingB
+        harness.serveList([noticeRow(itemA, revision: 1)], revision: 1)
+        await harness.loop.step(sleep: false)
+        #expect(harness.loop.engine.pairing == pairingB)
+        #expect(!harness.loop.engine.preference)
+        #expect(harness.sink.delivered == [update])
+    }
+
+    @Test func optOutDuringVisibleSampleAndPairingSwitchDuringProbeFailClosed() async {
+        // 1. User opts out while visibleNoticeID() is awaited -> no alert posted.
+        let optOut = NoticeHarness()
+        optOut.store.set(true, pairing: pairingA)
+        optOut.serveList([noticeRow(itemA, revision: 1)], revision: 1)
+        await optOut.loop.step(sleep: false)
+        optOut.view = NoticeViewState(open: true, visible: true, covered: false)
+        optOut.loop.visibleNoticeID = {
+            optOut.loop.setPreference(false, pairing: pairingA)
+            return nil
+        }
+        optOut.serveChanges([["id": itemB, "revision": 2, "op": "upsert", "alert": true]], revision: 2)
+        optOut.serveDetail(itemB, revision: 2, title: "late opt out")
+        await optOut.loop.step(sleep: false)
+        #expect(optOut.sink.attempts.isEmpty)
+        #expect(optOut.sink.delivered.isEmpty)
+
+        // 2. Pairing switches while probe is awaiting ready.json -> stale snapshot/drop ignored.
+        let switching = NoticeHarness()
+        let deliveredB = noticeID(itemB, pairing: pairingB)
+        switching.sink.delivered = [deliveredB]
+        switching.sink.pending = [deliveredB]
+        switching.serveList([noticeRow(itemA, revision: 1)], revision: 1)
+        switching.transport.onRequest = { path in
+            if path == "/app/notifications/ready.json" {
+                switching.pairing = pairingB
+            }
+        }
+        await switching.loop.step(sleep: false)
+        #expect(switching.loop.engine.support == .unknown)
+        #expect(switching.sink.delivered == [deliveredB])
+    }
+
+    @Test func journalWindowForegroundChecksMiniaturizeHideActiveAndCover() {
+        let window = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 400, height: 300),
+            styleMask: [.titled, .miniaturizable],
+            backing: .buffered,
+            defer: false
+        )
+        window.isReleasedWhenClosed = false
+        defer {
+            window.orderOut(nil)
+            window.close()
+        }
+        #expect(!JournalWebView.isWindowForeground(window: nil, appActive: true, appHidden: false, covered: false))
+        #expect(!JournalWebView.isWindowForeground(window: window, appActive: true, appHidden: false, covered: true))
+        #expect(!JournalWebView.isWindowForeground(window: window, appActive: false, appHidden: false, covered: false))
+        #expect(!JournalWebView.isWindowForeground(window: window, appActive: true, appHidden: true, covered: false))
+        // Unordered window is not visible / not key.
+        #expect(!JournalWebView.isWindowForeground(window: window, appActive: true, appHidden: false, covered: false))
     }
 }
 

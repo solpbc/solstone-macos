@@ -172,6 +172,9 @@ final class NoticeLoop {
     var onPairingChanged: (() -> Void)?
     /// One read of the rendered detail. Nil, or a value that is not an item id, is not evidence.
     var visibleNoticeID: (() async -> String?)?
+    var wait: (Duration) async -> Void = { duration in
+        try? await Task.sleep(for: duration)
+    }
 
     private var task: Task<Void, Never>?
     private var observers: [NSObjectProtocol] = []
@@ -252,6 +255,24 @@ final class NoticeLoop {
         engine.retry()
     }
 
+    func postLocalTest(pairing: String, generation: String, id: String, title: String, sound: Bool) async -> Bool {
+        guard engine.pairing == pairing, engine.generation == generation else { return false }
+        let posted = await presenter.post(
+            pairing: pairing,
+            generation: generation,
+            id: id,
+            title: title,
+            sound: sound
+        )
+        guard posted else { return false }
+        guard engine.pairing == pairing, engine.generation == generation else {
+            withdraw([id], generation: generation, pairing: pairing)
+            return false
+        }
+        engine.recordLocalTest(id: id)
+        return true
+    }
+
     @discardableResult
     func deliverPending() -> Bool {
         guard providerMatches(engine.pairing) else { return false }
@@ -300,6 +321,10 @@ final class NoticeLoop {
                 let previous = engine.replacePairing("")
                 if !previous.old.isEmpty {
                     withdraw(previous.ids, generation: previous.generation, pairing: previous.old)
+                    let own = await presenter.ownIdentifiers()
+                    if engine.pairing.isEmpty {
+                        presenter.removeRaw(own)
+                    }
                 }
                 engine.syncVisibility()
                 onPairingChanged?()
@@ -326,12 +351,15 @@ final class NoticeLoop {
         }
         if engine.backoff {
             guard sleep else { return false }
-            try? await Task.sleep(for: .seconds(5))
+            await wait(.seconds(5))
             engine.releaseBackoff()
             return true
         }
         let base = tunnelIdentityBase(localPort: port())
-        guard base != nil else { return false }
+        guard base != nil else {
+            engine.noteRouteUnavailable()
+            return false
+        }
         let stamp = engine.beginRequest()
         if engine.wantsProbe {
             await probe(base: base, ticket: stamp.ticket, epoch: stamp.epoch)
@@ -343,7 +371,7 @@ final class NoticeLoop {
             // A body that comes back at once, with a post or detail still outstanding,
             // must not be asked again in a tight loop.
             if held && sleep {
-                try? await Task.sleep(for: .seconds(5))
+                await wait(.seconds(5))
             }
             return true
         }
@@ -362,7 +390,7 @@ final class NoticeLoop {
         guard NoticeRequestBuilder.isPrepared(request), engine.accepts(ticket: ticket, epoch: epoch) else { return }
         switch kind {
         case .list:
-            await applyList(result, ticket: ticket, epoch: epoch, base: request.url?.absoluteString)
+            await applyList(result, ticket: ticket, epoch: epoch)
         case .changes:
             await applyChanges(result, ticket: ticket, epoch: epoch)
         }
@@ -370,15 +398,23 @@ final class NoticeLoop {
 
     private func probe(base: String?, ticket: UInt64, epoch: UInt64) async {
         guard let list = await fetch(base: base, path: "/api/notifications?limit=50", ticket: ticket, epoch: epoch) else { return }
+        guard providerMatches(engine.pairing) else { return }
         let kind = NoticeJSON.support(for: list)
         guard kind == .ready, let document = NoticeJSON.document(list.body), document.version == 1 else {
             if list.failed || kind == .offline { engine.noteTransportFailure() } else { engine.noteSnapshotFailure(kind) }
             return
         }
         guard let ready = await fetch(base: base, path: "/app/notifications/ready.json", ticket: ticket, epoch: epoch) else { return }
-        guard engine.accepts(ticket: ticket, epoch: epoch) else { return }
+        guard engine.accepts(ticket: ticket, epoch: epoch), providerMatches(engine.pairing) else { return }
         if !NoticeJSON.ready(ready) {
-            engine.applyAPIOnly(rows: document.rows, ticket: ticket, epoch: epoch)
+            let readyKind = NoticeJSON.support(for: ready)
+            if ready.failed || readyKind == .offline {
+                engine.noteTransportFailure()
+            } else if readyKind == .locked || readyKind == .journalDenied {
+                engine.noteSnapshotFailure(readyKind)
+            } else {
+                engine.applyAPIOnly(rows: document.rows, ticket: ticket, epoch: epoch)
+            }
             return
         }
         guard let generation = document.generation, let revision = document.revision else {
@@ -386,6 +422,7 @@ final class NoticeLoop {
             return
         }
         let delivered = await presenter.ownIdentifiers()
+        guard engine.accepts(ticket: ticket, epoch: epoch), providerMatches(engine.pairing) else { return }
         let applied = engine.applySnapshot(
             rows: document.rows, generation: generation, revision: revision, ticket: ticket, epoch: epoch,
             delivered: delivered
@@ -404,14 +441,15 @@ final class NoticeLoop {
         return await applyChanges(result, ticket: ticket, epoch: epoch)
     }
 
-    private func applyList(_ result: NoticeHTTPResult, ticket: UInt64, epoch: UInt64, base: String?) async {
-        guard engine.accepts(ticket: ticket, epoch: epoch) else { return }
+    private func applyList(_ result: NoticeHTTPResult, ticket: UInt64, epoch: UInt64) async {
+        guard engine.accepts(ticket: ticket, epoch: epoch), providerMatches(engine.pairing) else { return }
         let kind = NoticeJSON.support(for: result)
         guard kind == .ready, let document = NoticeJSON.document(result.body), let generation = document.generation, let revision = document.revision else {
             if result.failed || kind == .offline { engine.noteTransportFailure() } else { engine.noteSnapshotFailure(kind) }
             return
         }
         let delivered = await presenter.ownIdentifiers()
+        guard engine.accepts(ticket: ticket, epoch: epoch), providerMatches(engine.pairing) else { return }
         let applied = engine.applySnapshot(
             rows: document.rows, generation: generation, revision: revision, ticket: ticket, epoch: epoch,
             delivered: delivered
@@ -475,17 +513,24 @@ final class NoticeLoop {
                           providerMatches(pairing),
                           engine.pairing == pairing,
                           engine.generation == generation else { return holdCursor }
-                    if visible == change.id {
-                        engine.presentedID = visible
-                        intent = engine.planLive(id: change.id, revision: change.revision, alert: change.alert, detail: detail)
-                        engine.presentedID = nil
-                    }
+                    engine.presentedID = visible == change.id ? visible : nil
+                    intent = engine.planLive(id: change.id, revision: change.revision, alert: change.alert, detail: detail)
+                    engine.presentedID = nil
                 }
-                let armed = intent.effect == .local || intent.effect == .sealed
+                let armed = (intent.effect == .local || intent.effect == .sealed)
+                    && engine.preference
+                    && engine.permission.allowsPost
                 let posted = armed ? await presenter.post(pairing: pairing, generation: generation ?? "", id: change.id, title: detail.title) : false
                 guard engine.accepts(ticket: ticket, epoch: epoch), providerMatches(pairing), engine.pairing == pairing, engine.generation == generation else {
                     if posted { withdraw([change.id], generation: generation, pairing: pairing) }
                     return holdCursor
+                }
+                if posted && (!engine.preference || !engine.permission.allowsPost) {
+                    withdraw([change.id], generation: generation, pairing: pairing)
+                    let refreshed = engine.planLive(id: change.id, revision: change.revision, alert: change.alert, detail: detail)
+                    let commit = engine.commit(refreshed, posted: false)
+                    withdraw(commit.remove)
+                    continue
                 }
                 // A rejected post stores nothing, so the same revision has to be asked again.
                 if armed && !posted { holdCursor = true }

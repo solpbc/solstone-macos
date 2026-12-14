@@ -23,7 +23,14 @@ func userNotificationPresentationOptions(
     if UpdateNotificationIdentifier.isUpdateNotification(identifier) {
         [.list]
     } else if NoticeIdentifier.isNotice(identifier) {
-        authorization == .provisional ? [.list] : [.banner, .list]
+        switch authorization {
+        case .authorized:
+            [.banner, .list]
+        case .provisional:
+            [.list]
+        default:
+            []
+        }
     } else {
         []
     }

@@ -8,17 +8,18 @@ import UserNotifications
 /// A rejected add is reported. Removal covers both pending and delivered.
 @MainActor
 struct NoticePresenter {
-    var add: (String, String) async -> Bool
+    var add: (String, String, Bool) async -> Bool
     var removePending: ([String]) -> Void
     var removeDelivered: ([String]) -> Void
     var ownIdentifiers: () async -> [String]
 
     static func live() -> NoticePresenter {
         NoticePresenter(
-            add: { identifier, title in
+            add: { identifier, title, sound in
                 let content = UNMutableNotificationContent()
                 content.title = title
                 content.body = ""
+                content.sound = sound ? .default : nil
                 let request = UNNotificationRequest(identifier: identifier, content: content, trigger: nil)
                 do {
                     try await UNUserNotificationCenter.current().add(request)
@@ -42,11 +43,11 @@ struct NoticePresenter {
         )
     }
 
-    func post(pairing: String, generation: String, id: String, title: String) async -> Bool {
+    func post(pairing: String, generation: String, id: String, title: String, sound: Bool = false) async -> Bool {
         guard !generation.isEmpty else { return false }
         let identifier = NoticeIdentifier.make(pairing: pairing, generation: generation, id: id)
         guard NoticeIdentifier.isNotice(identifier) else { return false }
-        return await add(identifier, title.isEmpty ? NoticeCopy.history : title)
+        return await add(identifier, title.isEmpty ? NoticeCopy.history : title, sound)
     }
 
     func remove(pairing: String, generation: String, ids: [String]) {

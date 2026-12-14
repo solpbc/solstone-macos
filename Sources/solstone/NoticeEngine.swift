@@ -157,10 +157,6 @@ struct NoticeDoor: Equatable {
     }
 }
 
-enum NoticeSettingsOrder {
-    static let sections = ["history", "authorization"]
-}
-
 enum NoticeHostScript {
     static func assignment(_ host: NoticeHostState) -> String? {
         if let intent = host.intent, !NoticeID.isItem(intent) { return nil }
@@ -208,18 +204,6 @@ struct NoticeEngine: Equatable {
 
     var foreground: Bool { windowOpen && windowVisible && !covered && !screenLocked }
 
-    /// The notice id in `/app/notifications/{id}`. A list or any other address presents nothing.
-    static func noticeID(on path: String?) -> String? {
-        guard var path else { return nil }
-        if let query = path.firstIndex(of: "?") { path = String(path[..<query]) }
-        let prefix = "/app/notifications/"
-        guard path.hasPrefix(prefix) else { return nil }
-        var id = String(path.dropFirst(prefix.count))
-        if id.hasSuffix("/") { id.removeLast() }
-        guard !id.isEmpty, !id.contains("/"), NoticeID.isItem(id) else { return nil }
-        return id
-    }
-
     /// True only when this id was sampled from the rendered page.
     func presents(_ id: String) -> Bool {
         foreground && presentedID == id
@@ -230,7 +214,7 @@ struct NoticeEngine: Equatable {
     }
 
     var wantsProbe: Bool {
-        !backoff && (support == .unknown || (needsSnapshot && support == .ready))
+        !backoff && (support == .unknown || support == .offline || (needsSnapshot && support == .ready))
     }
 
     func outstandingIDs() -> [String] {
@@ -251,6 +235,7 @@ struct NoticeEngine: Equatable {
         let previousGeneration = generation
         let ids = outstandingIDs()
         self.pairing = pairing
+        preference = false
         epoch &+= 1
         generation = nil
         cursor = nil
@@ -378,17 +363,37 @@ struct NoticeEngine: Equatable {
         cursor = revision
     }
 
+    mutating func noteRouteUnavailable() {
+        guard !pairing.isEmpty else { return }
+        if support != .offline {
+            support = .offline
+        }
+        needsSnapshot = true
+    }
+
     mutating func noteTransportFailure() {
         backoff = true
-        if support == .unknown { support = .offline }
+        if support == .unknown || support == .ready {
+            support = .offline
+            needsSnapshot = true
+        }
     }
 
     mutating func releaseBackoff() {
         backoff = false
         if support == .offline {
-            support = .unknown
             needsSnapshot = true
         }
+    }
+
+    mutating func recordLocalTest(id: String) {
+        guard NoticeID.isItem(id) else { return }
+        let existing = memory[id]
+        memory[id] = NoticeMemory(
+            revision: existing?.revision,
+            settled: true,
+            outstanding: true
+        )
     }
 
     mutating func retry() {

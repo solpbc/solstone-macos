@@ -1520,7 +1520,7 @@ struct SettingsView: View {
                 }
                 .accessibilityIdentifier(AXID.Settings.Observer.notificationDeniedState)
                 .accessibilityValue(String(status == .denied))
-            } else if status == .authorized, door.preferenceOn {
+            } else if status == .authorized, door.connected, door.preferenceOn {
                 Text(NoticeCopy.authorized)
                     .font(.caption)
                     .foregroundStyle(.secondary)
