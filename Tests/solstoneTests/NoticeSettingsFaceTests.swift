@@ -422,12 +422,12 @@ private func collectNoticeFaceTree(_ window: NSWindow, probe: Bool) -> NoticeFac
         if let view = object as? NSView {
             kids.append(contentsOf: view.subviews)
             if let more = view.accessibilityChildren() { kids.append(contentsOf: more) }
-            if let more = view.accessibilityChildrenInNavigationOrder() { kids.append(contentsOf: more.map { $0 as Any }) }
         } else if let element = object as? NSAccessibilityElement {
             if let more = element.accessibilityChildren() { kids.append(contentsOf: more) }
-            if let more = element.accessibilityChildrenInNavigationOrder() { kids.append(contentsOf: more.map { $0 as Any }) }
-        } else if let more = noticeFaceInvoke(object, "accessibilityChildren") as? [Any] {
-            kids.append(contentsOf: more)
+        } else if let array = noticeFaceInvoke(object, "accessibilityChildren") as? NSArray {
+            for index in 0..<array.count {
+                kids.append(array.object(at: index))
+            }
         }
         return kids
     }
