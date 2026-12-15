@@ -51,7 +51,7 @@ extension SettingsView {
                     }
                 }
             } else {
-                if busy && !inputs.ownerPaused {
+                if busy && !inputs.ownerPaused && !inputs.agentSyncPaused {
                     Text(
                         status.enabled
                             ? AgentSessionsCopy.checkingDetail(for: source)
@@ -63,7 +63,7 @@ extension SettingsView {
                     .accessibilityIdentifier(AXID.Settings.Sources.agentSessionsProgress)
                 }
 
-                if (status.enabled || status.busy || status.pending > 0) && inputs.ownerPaused {
+                if (status.enabled || status.busy || status.pending > 0) && (inputs.ownerPaused || inputs.agentSyncPaused) {
                     Text(AgentSessionsCopy.paused)
                         .font(.callout)
                         .foregroundStyle(.secondary)

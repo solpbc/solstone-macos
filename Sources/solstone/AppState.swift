@@ -3752,12 +3752,6 @@ public final class AppState {
                     vaultConfirmed: obsidianSource?.vaultConfirmed == true,
                     browserConfigured: hasBrowser, permissionsChecked: initialPermissionCheckComplete
                 )
-                for (name, value) in [("claude_code", agentSessions.claudeCode), ("codex", agentSessions.codex)]
-                    where value.enabled && sources.count < 64 {
-                    let paused = pauseManager.isPaused || config.syncPaused
-                    let state = value.error ? "needs_attention" : (paused ? "paused" : "on")
-                    sources.append(SourceDeclaration(source: name, state: state))
-                }
             }
             return (revision: revision, wipe: wipe, route: route, sources: sources, revoked: revoked)
         } onChange: { [weak self] in

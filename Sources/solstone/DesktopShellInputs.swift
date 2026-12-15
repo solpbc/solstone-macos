@@ -115,6 +115,7 @@ extension AppState {
         if let folderSource {
             i.folders = folderSource.snapshot
         }
+        i.agentSyncPaused = config.syncPaused
         i.agentSessions = agentSessions
         i.agentSessionsBusySlugs = agentSessionsInFlight
         return i

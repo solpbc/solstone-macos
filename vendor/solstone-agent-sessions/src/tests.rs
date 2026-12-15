@@ -402,3 +402,27 @@ fn sync_revisits_materialized_snapshot_with_later_turn() {
     scan(base, base, Codex, &mut state, 0).unwrap();
     assert_eq!(state.seen.len(), 2);
 }
+
+#[test]
+fn slow_failed_group_yields_to_the_next_rollout() {
+    let tmp = tempfile::tempdir().unwrap();
+    let base = tmp.path();
+    let logs = base.join("sessions");
+    folder(&logs).unwrap();
+    fs::write(
+        logs.join("rollout-2026-08-04T12-00-00-01234567-0123-4567-89ab-0123456789aa.jsonl"),
+        "bad\n",
+    )
+    .unwrap();
+    fs::write(
+        logs.join("rollout-2026-08-04T12-00-01-01234567-0123-4567-89ab-0123456789ab.jsonl"),
+        lines(&codex()),
+    )
+    .unwrap();
+    let mut state = State::default();
+    scan_with_budget(base, base, Codex, &mut state, 0, 0).unwrap();
+    assert!(state.error && state.more);
+    scan_with_budget(base, base, Codex, &mut state, 0, 0).unwrap();
+    assert!(state.error && !state.more);
+    assert_eq!(pending(base, Codex, false).unwrap().len(), 1);
+}

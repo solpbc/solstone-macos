@@ -272,6 +272,7 @@ struct DeckInputs: Equatable, Sendable {
     var screenshot = ScreenshotSnapshot.notSetUp
     var photos = MacPhotosSnapshot.notSetUp
     var folders = FoldersSnapshot.empty
+    var agentSyncPaused = false
     var agentSessions = AgentSessionsStatus.empty
     var agentSessionsBusySlugs: Set<String> = []
 }
@@ -357,7 +358,7 @@ private func deriveAgentSessionTile(_ source: DeckSource, _ i: DeckInputs) -> De
     let state: DeckStateWord
     if status.error {
         state = .needsAttention
-    } else if status.enabled && i.ownerPaused {
+    } else if status.enabled && (i.ownerPaused || i.agentSyncPaused) {
         state = .paused
     } else if status.enabled {
         state = .on

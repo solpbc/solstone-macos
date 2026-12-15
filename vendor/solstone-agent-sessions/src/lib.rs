@@ -79,6 +79,7 @@ fn terminal() -> bool {
 struct State {
     #[serde(default)]
     more: bool,
+    resume_at: Option<String>,
     pairing: Option<String>,
     selected_home: Option<PathBuf>,
     enabled: bool,
@@ -220,6 +221,16 @@ fn compressed(path: &Path) -> bool {
 }
 
 fn scan(dir: &Path, root: &Path, agent: Agent, state: &mut State, now: i64) -> io::Result<bool> {
+    scan_with_budget(dir, root, agent, state, now, 1500)
+}
+fn scan_with_budget(
+    dir: &Path,
+    root: &Path,
+    agent: Agent,
+    state: &mut State,
+    now: i64,
+    millis: u128,
+) -> io::Result<bool> {
     let paths = discover(root, agent, false)?;
     type Candidate = (PathBuf, String, (u64, SystemTime));
     let mut groups: BTreeMap<String, Vec<Candidate>> = BTreeMap::new();
@@ -263,10 +274,14 @@ fn scan(dir: &Path, root: &Path, agent: Agent, state: &mut State, now: i64) -> i
     state.more = false;
     let started = Instant::now();
     let mut processed = 0usize;
-    let mut failed = !missing.is_empty();
+    let resume = state.resume_at.take();
+    let mut failed = !missing.is_empty() || (resume.is_some() && state.error);
     let zone = jiff::tz::TimeZone::system();
     let mut buffered = 0usize;
     for (group, mut files) in groups {
+        if resume.as_ref().is_some_and(|start| &group < start) {
+            continue;
+        }
         let is_history = group == "~history";
         if is_history && failed {
             continue;
@@ -280,8 +295,11 @@ fn scan(dir: &Path, root: &Path, agent: Agent, state: &mut State, now: i64) -> i
         }
         // Yield between files so turning a source off cannot be blocked by
         // an entire archive. Changed files are discovered again next pass.
-        if processed > 0 && (buffered >= 32 * 1024 * 1024 || started.elapsed().as_millis() >= 1500)
+        if processed > 0
+            && (buffered >= 32 * 1024 * 1024 || started.elapsed().as_millis() >= millis)
         {
+            // A slow malformed group must not starve the rest of the archive.
+            state.resume_at = Some(group);
             state.more = true;
             break;
         }
@@ -544,6 +562,7 @@ fn dispatch_at(
         let now = Timestamp::now().as_millisecond();
         let mut dirty = false;
         if source == name {
+            state.resume_at = None;
             match op {
                 "once" if !state.enabled && (state.once.is_none() || state.error) => {
                     state.selected_home = Some(home.clone());
@@ -588,6 +607,7 @@ fn dispatch_at(
             dirty = true;
         }
         if op == "repair" || changed_pair {
+            state.resume_at = None;
             state.files.clear();
             state.seen.clear();
             state.covered.clear();

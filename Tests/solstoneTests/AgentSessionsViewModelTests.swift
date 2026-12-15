@@ -92,6 +92,15 @@ struct AgentSessionsViewModelTests {
         let pausedTile = deriveDeckTile(.claudeCode, paused)
         #expect(pausedTile.state == .paused)
         #expect(pausedTile.switchOn == true)
+        paused.ownerPaused = false
+        paused.agentSyncPaused = true
+        paused.agentSessions.codex = AgentSessionSourceStatus(enabled: true)
+        let declarations = paused.declarations(vaultConfirmed: false, browserConfigured: false, permissionsChecked: false)
+        for slug in ["claude_code", "codex"] {
+            let matches = declarations.filter { $0.source == slug }
+            #expect(matches.count == 1)
+            #expect(matches.first?.state == "paused")
+        }
 
         var errored = DeckInputs()
         errored.ownerPaused = true
