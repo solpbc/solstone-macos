@@ -8,6 +8,7 @@ enum AXID {
         static func tile(_ source: DeckSource) -> String { "settings.deck.tile.\(source.rawValue)" }
         static func tileState(_ source: DeckSource) -> String { "settings.deck.tile.\(source.rawValue).state" }
         static func tileSwitch(_ source: DeckSource) -> String { "settings.deck.tile.\(source.rawValue).switch" }
+        static func pageSwitch(_ source: DeckSource) -> String { "settings.deck.tile.\(source.rawValue).switch.page" }
         static func page(_ source: DeckSource) -> String { "settings.deck.page.\(source.rawValue)" }
         /// The status pill keeps the id the status pane's sidebar row had.
         static let pill = "settings.sidebar.tab.status"
@@ -291,6 +292,15 @@ enum AXID {
             static let foldersProgress = "settings.sources.folders.progress"
             static let foldersBringInOlder = "settings.sources.folders.bringInOlder"
             static let foldersOverlapNotice = "settings.sources.folders.overlapNotice"
+            static let agentSessionsKeepOn = "settings.sources.agentSessions.keepOn"
+            static let agentSessionsImportOnce = "settings.sources.agentSessions.importOnce"
+            static let agentSessionsTurnOff = "settings.sources.agentSessions.turnOff"
+            static let agentSessionsRetry = "settings.sources.agentSessions.retry"
+            static let agentSessionsWarning = "settings.sources.agentSessions.warning"
+            static let agentSessionsTrouble = "settings.sources.agentSessions.trouble"
+            static let agentSessionsProgress = "settings.sources.agentSessions.progress"
+            static let agentSessionsPaused = "settings.sources.agentSessions.paused"
+            static let agentSessionsWaiting = "settings.sources.agentSessions.waiting"
             static let foldersOverlapOverride = "settings.sources.folders.overlapOverride"
             static let foldersDetail = "settings.sources.folders.detail"
             static let foldersRemove = "settings.sources.folders.remove"

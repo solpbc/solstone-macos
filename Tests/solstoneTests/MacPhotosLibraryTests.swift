@@ -225,7 +225,7 @@ struct MacPhotosLibraryTests {
     }
 
     @Test func deckSourceOrderGlyphAndNoOS27Gate() {
-        #expect(DeckSource.allCases == [.audio, .screen, .terminal, .browsers, .obsidian, .screenshots, .photos, .folders])
+        #expect(DeckSource.allCases == [.audio, .screen, .terminal, .browsers, .obsidian, .screenshots, .photos, .folders, .claudeCode, .codex])
         #expect(DeckSource.available.contains(.photos))
         #expect(DeckSource.photos.systemImage == "photo.on.rectangle.angled")
         #expect(DeckSource.photos.label == "photos")

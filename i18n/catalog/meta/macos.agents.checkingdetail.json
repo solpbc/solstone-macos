@@ -1,0 +1,21 @@
+{
+  "description": "Settings page progress line while an enabled coding-agent source is checking sessions.",
+  "context": "macOS app desktop shell coding-agent session source setup and status.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "agent",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "d90a43d316f0e9b91bbf1567f130ff1bf4e5aaaf05edd12a677e2decc71579c9",
+  "risk": "routine",
+  "auto_merge": true
+}

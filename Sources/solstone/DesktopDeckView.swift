@@ -104,6 +104,7 @@ struct DeckTileView: View {
                     .labelsHidden()
                     .tint(SetupChromeColor.solOrange)
                     .controlSize(.small)
+                    .disabled(tile.switchDisabled)
                     .padding(11)
                     .accessibilityLabel(tile.source.label)
                     .accessibilityIdentifier(AXID.Deck.tileSwitch(tile.source))

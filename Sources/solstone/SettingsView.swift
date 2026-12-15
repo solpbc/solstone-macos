@@ -611,7 +611,7 @@ struct SettingsView: View {
                 shelf = .home
                 homePane = .importPage
                 phonePushed = true
-            } else if pending.hasPrefix("source:"), let source = DeckSource(rawValue: String(pending.dropFirst("source:".count))) {
+            } else if pending.hasPrefix("source:"), let source = DeckSource(slug: String(pending.dropFirst("source:".count))) {
                 shelf = .home
                 homePane = .source(source)
                 phonePushed = true

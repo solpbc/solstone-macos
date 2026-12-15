@@ -3843,3 +3843,42 @@ macos.glow.settings.mic.listfailed = couldn't list microphones
 macos.desktopstatuspane.whatiswaiting = what is waiting
 
 macos.desktopshellmodel.syncinglinger = syncing
+
+macos.addmore.local.claudecode = what you typed in Claude Code and the reply before it
+
+macos.addmore.local.codex = what you typed in Codex and the reply before it
+
+macos.agents.claudecode.takesin = the solstone app takes in what you typed in Claude Code along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies.
+
+macos.agents.codex.takesin = the solstone app takes in what you typed in Codex along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out.
+
+macos.agents.automationwarning = use this only for sessions you type into yourself. avoid it if another tool drives or wraps { $agent } here, because automated input looks the same as yours.
+
+macos.agents.choicehelper = with "keep on", your existing history goes into your journal and the source stays on for new sessions. with "import once", you bring in your existing history once and it stays off.
+
+macos.agents.keepon = keep on
+
+macos.agents.importonce = import once
+
+macos.agents.turnoff = turn off
+
+macos.agents.importing = importing history…
+
+macos.agents.checking = checking sessions…
+
+macos.agents.importingdetail = importing your { $agent } history…
+
+macos.agents.checkingdetail = checking your { $agent } sessions…
+
+macos.agents.waiting = { $count ->
+    [one] 1 waiting to sync
+   *[other] { $display } waiting to sync
+}
+
+macos.agents.paused = paused while the solstone app is paused.
+
+macos.agents.troublesub = couldn't finish
+
+macos.agents.trouble = trouble with your { $agent } sessions. check that your { $agent } session logs are readable and your journal is reachable and up to date, then try again.
+
+macos.agents.staysinjournal = what's already in your journal stays if you turn this off.

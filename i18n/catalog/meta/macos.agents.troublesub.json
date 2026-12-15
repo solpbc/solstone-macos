@@ -1,0 +1,16 @@
+{
+  "description": "Home tile sub-line when a coding-agent source needs attention.",
+  "context": "macOS app desktop shell coding-agent session source setup and status.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "2898d4ce53fc97ac55c8e5c45498e7f5b56de40da1ee55aadd108b2e9f40355d",
+  "risk": "routine",
+  "auto_merge": true
+}

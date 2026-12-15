@@ -117,8 +117,10 @@ struct SharedSourcesTests {
         deck.terminalState = .paused
         deck.screenshot.configuredForDeclaration = true
         deck.photos.configuredForDeclaration = true
+        deck.agentSessions.claudeCode = AgentSessionSourceStatus(detected: true, enabled: true)
+        deck.agentSessions.codex = AgentSessionSourceStatus(detected: true, enabled: true)
         let all = deck.declarations(vaultConfirmed: true, browserConfigured: true, permissionsChecked: true)
-        let nonFolderSources = Set(DeckSource.allCases.filter { $0 != .folders }.map(\.rawValue))
+        let nonFolderSources = Set(DeckSource.allCases.filter { $0 != .folders }.map(\.wireSlug))
         #expect(Set(all.map(\.source)) == nonFolderSources)
         #expect(all.first { $0.source == "terminal" }?.state == "paused")
         #expect(all.first { $0.source == "screenshots" }?.state == "needs_attention")

@@ -48,6 +48,10 @@
 	<string>మీ మైక్రోఫోన్ నుండి ధ్వని</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e62726f7773657273</key>
 	<string>మీరు అనుమతించిన సైట్‌లలో మీరు వెళ్ళే పేజీలు</string>
+	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e636c61756465636f6465</key>
+	<string>what you typed in Claude Code and the reply before it</string>
+	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e636f646578</key>
+	<string>what you typed in Codex and the reply before it</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e666f6c64657273</key>
 	<string>ఎంచుకున్న ఫోల్డర్‌లలోని డాక్యుమెంట్‌లు, నోట్‌లు, ట్రాన్స్క్రిప్ట్‌లు, చిత్రాలు</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e6f6273696469616e</key>
@@ -84,6 +88,36 @@
 	<string>ఈ mac లో</string>
 	<key>m6d61636f732e6164646d6f72652e7365747570</key>
 	<string>సెటప్ చేయండి</string>
+	<key>m6d61636f732e6167656e74732e6175746f6d6174696f6e7761726e696e67</key>
+	<string>use this only for sessions you type into yourself. avoid it if another tool drives or wraps ⁨%1$@⁩ here, because automated input looks the same as yours.</string>
+	<key>m6d61636f732e6167656e74732e636865636b696e67</key>
+	<string>checking sessions…</string>
+	<key>m6d61636f732e6167656e74732e636865636b696e6764657461696c</key>
+	<string>checking your ⁨%1$@⁩ sessions…</string>
+	<key>m6d61636f732e6167656e74732e63686f69636568656c706572</key>
+	<string>with "keep on", your existing history goes into your journal and the source stays on for new sessions. with "import once", you bring in your existing history once and it stays off.</string>
+	<key>m6d61636f732e6167656e74732e636c61756465636f64652e74616b6573696e</key>
+	<string>the solstone app takes in what you typed in Claude Code along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies.</string>
+	<key>m6d61636f732e6167656e74732e636f6465782e74616b6573696e</key>
+	<string>the solstone app takes in what you typed in Codex along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out.</string>
+	<key>m6d61636f732e6167656e74732e696d706f7274696e67</key>
+	<string>importing history…</string>
+	<key>m6d61636f732e6167656e74732e696d706f7274696e6764657461696c</key>
+	<string>importing your ⁨%1$@⁩ history…</string>
+	<key>m6d61636f732e6167656e74732e696d706f72746f6e6365</key>
+	<string>import once</string>
+	<key>m6d61636f732e6167656e74732e6b6565706f6e</key>
+	<string>keep on</string>
+	<key>m6d61636f732e6167656e74732e706175736564</key>
+	<string>paused while the solstone app is paused.</string>
+	<key>m6d61636f732e6167656e74732e7374617973696e6a6f75726e616c</key>
+	<string>what's already in your journal stays if you turn this off.</string>
+	<key>m6d61636f732e6167656e74732e74726f75626c65</key>
+	<string>trouble with your ⁨%1$@⁩ sessions. check that your ⁨%1$@⁩ session logs are readable and your journal is reachable and up to date, then try again.</string>
+	<key>m6d61636f732e6167656e74732e74726f75626c65737562</key>
+	<string>couldn't finish</string>
+	<key>m6d61636f732e6167656e74732e7475726e6f6666</key>
+	<string>turn off</string>
 	<key>m6d61636f732e6170702e616c6c676f6f646f6e73796e636564746f</key>
 	<string>అంతా బాగుంది · ఆన్, సింక్ అయింది: ⁨%1$@⁩</string>
 	<key>m6d61636f732e6170702e63616e747265616368796f75726a6f75726e616c72696768746e6f77</key>

@@ -1,0 +1,16 @@
+{
+  "description": "Secondary action button to import existing coding-agent history once while staying off.",
+  "context": "macOS app desktop shell coding-agent session source setup and status.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "29120697c3d42e37a243e43b94d63a592d4b8ccd5f7f1d9416d1df952909ec70",
+  "risk": "routine",
+  "auto_merge": true
+}

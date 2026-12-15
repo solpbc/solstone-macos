@@ -171,6 +171,25 @@ public final class AppState {
     @ObservationIgnored private var dashboardLockPairingState: DashboardLockPairingState = .untracked
     @ObservationIgnored let exportTransferManager = JournalExportTransferManager()
     var terminalSource: TerminalSource?
+    var agentSessions: AgentSessionsStatus = .empty
+    var agentSessionsInFlight: Set<String> = []
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+    @ObservationIgnored var agentSessionsActionHandler: (@MainActor (String, String) async -> Void)?
+#endif
+
+    @MainActor
+    func setAgentSessions(_ agent: String, action: String) async {
+        guard !agentSessionsInFlight.contains(agent) else { return }
+        agentSessionsInFlight.insert(agent)
+        defer { agentSessionsInFlight.remove(agent) }
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        if let handler = agentSessionsActionHandler {
+            await handler(agent, action)
+            return
+        }
+#endif
+    }
+
     /// The owner turned terminal on and solstone for tmux is still here: ask first.
     var terminalMoveOffer = false
     /// A move that could not start, for the Terminal row.

@@ -1,0 +1,16 @@
+{
+  "description": "Home tile sub-line while a one-time coding-agent history import is running.",
+  "context": "macOS app desktop shell coding-agent session source setup and status.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "e994a44d26731626fbc6ac70d291cf221a465dd41e39e248a7c504e2f2618a8d",
+  "risk": "routine",
+  "auto_merge": true
+}

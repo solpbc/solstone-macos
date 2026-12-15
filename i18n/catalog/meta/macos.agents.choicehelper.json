@@ -1,0 +1,16 @@
+{
+  "description": "Helper text explaining the keep on and import once setup actions.",
+  "context": "macOS app desktop shell coding-agent session source setup and status.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "853097caf5a1510b63e0a27c20311dc0c391d83412b7b1c3c3ba0ba01445120f",
+  "risk": "routine",
+  "auto_merge": true
+}

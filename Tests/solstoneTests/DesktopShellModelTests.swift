@@ -23,6 +23,11 @@ struct DesktopShellModelTests {
             runningForMacPause: true, pausedForMac: false, configuredForDeclaration: true, busy: false
         )
         inputs.folders = FoldersSnapshot(state: .on, subline: "Downloads")
+        inputs.agentSessions = AgentSessionsStatus(
+            terminalAvailable: true,
+            claudeCode: AgentSessionSourceStatus(detected: true, enabled: true),
+            codex: AgentSessionSourceStatus(detected: true, enabled: true)
+        )
         inputs.browserState = .running(connected: ["Chrome", "Safari"])
         for tile in deriveDeck(inputs, sources: DeckSource.allCases) {
             #expect(tile.state == .on, "\(tile.source)")

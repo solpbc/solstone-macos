@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- when Claude Code or Codex session logs are in their usual places on your mac, the solstone app for mac now offers each as its own source under add more. you can import your existing history once, or keep the source on for both existing and new sessions. only what you typed and the reply before it go into your journal (Claude Code prompts older than its kept transcripts arrive without replies), while tool output and non-interactive or SDK sessions stay out.
+
+### Changed
+
+- the terminal source now appears only when tmux is running on your mac or terminal is already turned on.
+
 ### Fixed
 
 - the solstone app on your mac uses less CPU and wakes up less often while paused, idle, or showing settings or the journal window.

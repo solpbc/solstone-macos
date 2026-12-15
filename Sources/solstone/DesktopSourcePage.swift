@@ -18,6 +18,8 @@ extension SettingsView {
             photosPage()
         } else if source == .folders {
             foldersPage()
+        } else if source == .claudeCode || source == .codex {
+            agentSessionPage(for: source)
         } else {
             let tile = deriveDeckTile(source, appState.deckInputs)
             VStack(alignment: .leading, spacing: 16) {
@@ -67,6 +69,8 @@ extension SettingsView {
         case .screenshots: return ScreenshotCopy.takesIn
         case .photos: return MacPhotosCopy.whatItTakesIn
         case .folders: return FolderSourceCopy.intro
+        case .claudeCode: return AgentSessionsCopy.takesIn(for: .claudeCode)
+        case .codex: return AgentSessionsCopy.takesIn(for: .codex)
         }
     }
 
@@ -79,6 +83,7 @@ extension SettingsView {
                     .toggleStyle(.switch)
                     .labelsHidden()
                     .tint(SetupChromeColor.solOrange)
+                    .disabled(tile.switchDisabled)
                     .accessibilityLabel(tile.source.label)
                     .accessibilityValue(tile.state.word)
                     .accessibilityIdentifier(pageSwitchAXID(tile.source))
@@ -95,8 +100,10 @@ extension SettingsView {
         case .browsers: return AXID.Settings.Sources.browserIntakeEnabled
         case .obsidian: return AXID.Deck.tileSwitch(.obsidian) + ".page"
         case .screenshots: return AXID.Deck.tileSwitch(.screenshots) + ".page"
-        case .photos: return AXID.Deck.tileSwitch(.photos) + ".page"
-        case .folders: return AXID.Deck.tileSwitch(.folders) + ".page"
+        case .photos: return AXID.Deck.pageSwitch(.photos)
+        case .folders: return AXID.Deck.pageSwitch(.folders)
+        case .claudeCode: return AXID.Deck.pageSwitch(.claudeCode)
+        case .codex: return AXID.Deck.pageSwitch(.codex)
         }
     }
 
@@ -282,7 +289,7 @@ extension SettingsView {
             if let obsidianSource = appState.obsidianSource {
                 ObsidianSourceSettingsView(source: obsidianSource, onSourcePage: true)
             }
-        case .screenshots, .photos, .folders:
+        case .screenshots, .photos, .folders, .claudeCode, .codex:
             EmptyView()
         }
     }
@@ -327,7 +334,7 @@ extension SettingsView {
             appState.markSettingsTabVisited(.permissions)
             privateWindowAnnouncements.reset(to: privateWindowAccessibilityState)
             refreshSetupProbes()
-        case .terminal, .browsers, .obsidian, .screenshots, .photos, .folders:
+        case .terminal, .browsers, .obsidian, .screenshots, .photos, .folders, .claudeCode, .codex:
             appState.markSettingsTabVisited(.sources)
         }
     }

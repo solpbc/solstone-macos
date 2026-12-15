@@ -19,7 +19,7 @@ struct AddMoreLocalRow: Equatable, Sendable, Identifiable {
         switch tile.source {
         case .audio, .screen, .terminal, .browsers:
             return tile.switchOn != nil && tile.state != .readyToSetUp
-        case .obsidian, .screenshots, .photos, .folders:
+        case .obsidian, .screenshots, .photos, .folders, .claudeCode, .codex:
             return false
         }
     }
@@ -83,6 +83,8 @@ enum AddMoreCopy {
         case .screenshots: return MacStrings.macos_addmore_local_screenshots()
         case .photos: return MacStrings.macos_addmore_local_photos()
         case .folders: return MacStrings.macos_addmore_local_folders()
+        case .claudeCode: return MacStrings.macos_addmore_local_claudecode()
+        case .codex: return MacStrings.macos_addmore_local_codex()
         }
     }
 
@@ -96,6 +98,8 @@ enum AddMoreCopy {
         case .screenshots: return ["screen grabs", "images", "pictures", "snapshots"]
         case .photos: return ["photo library", "mac photos", "photos app", "pictures", "images", "icloud photos", "camera"]
         case .folders: return ["files", "directory", "local folders", "documents"]
+        case .claudeCode: return ["claude", "claude code", "coding", "agent", "sessions", "anthropic", "prompts"]
+        case .codex: return ["codex", "openai", "coding", "agent", "sessions", "prompts"]
         }
     }
 
@@ -124,7 +128,7 @@ func catalogOtherDeviceUsesObsidian(
 func deriveOtherDeviceSources(
     catalog: JournalDiscoveryCatalog,
     selfClientID: String?,
-    localMacSlugs: Set<String> = Set(DeckSource.available.map(\.rawValue))
+    localMacSlugs: Set<String> = Set(DeckSource.available.map(\.wireSlug))
 ) -> [AddMoreOtherDeviceRow] {
     var otherDevicesByID: [String: JournalDiscoveryCatalog.DeviceItem] = [:]
     if let selfClientID, !catalog.devicesUnavailable {
@@ -159,7 +163,7 @@ func filterAddMoreCatalog(
     obsidianPeers: [SharedSourceDevice],
     catalog: JournalDiscoveryCatalog?,
     selfClientID: String?,
-    localMacSlugs: Set<String> = Set(DeckSource.available.map(\.rawValue))
+    localMacSlugs: Set<String> = Set(DeckSource.available.map(\.wireSlug))
 ) -> AddMoreFilteredSections {
     let tokens = query
         .trimmingCharacters(in: .whitespacesAndNewlines)
@@ -175,7 +179,7 @@ func filterAddMoreCatalog(
 
     let unsortedLocal: [AddMoreLocalRow] = tiles.map { tile in
         let peers = tile.source == .obsidian && tile.state == .off ? obsidianPeers : []
-        let mergedSynonyms = AddMoreCopy.localSynonyms(for: tile.source) + (catalogDeviceSynonyms[tile.source.rawValue] ?? [])
+        let mergedSynonyms = AddMoreCopy.localSynonyms(for: tile.source) + (catalogDeviceSynonyms[tile.source.wireSlug] ?? [])
         return AddMoreLocalRow(
             tile: tile,
             peers: peers,

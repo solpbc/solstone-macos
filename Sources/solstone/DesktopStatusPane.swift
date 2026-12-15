@@ -376,7 +376,10 @@ struct StatusSourceRows: View {
                 }
                 .font(.system(size: 11, weight: .semibold))
                 .foregroundStyle(.secondary)
-                ForEach(DeckSource.available, id: \.self) { source in
+                let statusSources = visibleDeckSources(appState.deckInputs).filter {
+                    $0 != .claudeCode && $0 != .codex
+                }
+                ForEach(statusSources, id: \.self) { source in
                     let row = statusSourceRow(view, source: source, now: context.date)
                     HStack {
                         Image(systemName: source.systemImage)

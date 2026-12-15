@@ -115,6 +115,8 @@ extension AppState {
         if let folderSource {
             i.folders = folderSource.snapshot
         }
+        i.agentSessions = agentSessions
+        i.agentSessionsBusySlugs = agentSessionsInFlight
         return i
     }
 
@@ -211,7 +213,10 @@ extension AppState {
     }
 #endif
 
-    var deckTiles: [DeckTile] { deriveDeck(deckInputs) }
+    var deckTiles: [DeckTile] {
+        let inputs = deckInputs
+        return deriveDeck(inputs, sources: visibleDeckSources(inputs))
+    }
 
     /// What each source has taken in on this install, or nil when the record can't be read.
     var sourceTotalsView: SourceTotals.View? {
@@ -275,6 +280,14 @@ extension AppState {
         // 8. Mac Photos (outbox non-refused copies, gated inside `MacPhotosSnapshot.resolve`)
         if let photosWaiting = photosSource?.snapshot.photosWaiting, photosWaiting > 0 {
             counts[.photos] = photosWaiting
+        }
+
+        // 8b. Coding agent sources (Claude Code and Codex pending queues)
+        if agentSessions.claudeCode.pending > 0 {
+            counts[.claudeCode] = agentSessions.claudeCode.pending
+        }
+        if agentSessions.codex.pending > 0 {
+            counts[.codex] = agentSessions.codex.pending
         }
 
         // 9. Imports + Google Takeout Photos
@@ -358,6 +371,9 @@ extension AppState {
             Task { await photosSource.setTile(on: on) }
         case .folders:
             break
+        case .claudeCode, .codex:
+            guard !on else { return }
+            Task { await setAgentSessions(source.wireSlug, action: "off") }
         }
     }
 
@@ -385,10 +401,11 @@ extension AppState {
         let shots = screenshotSource?.snapshot
         let photos = photosSource?.snapshot
         let folders = folderSource?.snapshot
+        let agentsEnabled = agentSessions.claudeCode.enabled || agentSessions.codex.enabled
         return withScreenshotsPause(
             (pause, resume),
-            screenshotsRunning: shots?.state == .on || photos?.runningForMacPause == true || folders?.hasRunning == true,
-            screenshotsPaused: shots?.state == .paused || photos?.pausedForMac == true || folders?.hasPausedForMac == true,
+            screenshotsRunning: shots?.state == .on || photos?.runningForMacPause == true || folders?.hasRunning == true || (agentsEnabled && !pauseManager.isPaused),
+            screenshotsPaused: shots?.state == .paused || photos?.pausedForMac == true || folders?.hasPausedForMac == true || (agentsEnabled && pauseManager.isPaused),
             computerPaused: pauseManager.isPaused
         )
     }

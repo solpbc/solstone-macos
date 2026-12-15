@@ -1,0 +1,16 @@
+{
+  "description": "Home tile sub-line while an enabled coding-agent source is scanning sessions.",
+  "context": "macOS app desktop shell coding-agent session source setup and status.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "e049a7f702dc63cec3ae1a80010d9441e5b48fc2ec5510e50da83ab470c7b6ed",
+  "risk": "routine",
+  "auto_merge": true
+}

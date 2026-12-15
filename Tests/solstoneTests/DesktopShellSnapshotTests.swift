@@ -576,4 +576,77 @@ struct DesktopShellSnapshotTests {
             try render(paneUnwrittenExpanded, size: CGSize(width: 1160, height: 900), to: "pane-status-unwritten-expanded", dark: dark)
         }
     }
+
+    @Test func codingAgentSourcesStates() throws {
+        // 1. + add more with terminal hidden (no tmux socket) and Claude Code + Codex detected
+        let addMoreApp = state(.good)
+        var addMoreDeck = Self.inputs(.good).0
+        addMoreDeck.terminalOn = false
+        addMoreDeck.terminalState = .off
+        addMoreDeck.agentSessions = AgentSessionsStatus(
+            terminalAvailable: false,
+            claudeCode: AgentSessionSourceStatus(detected: true),
+            codex: AgentSessionSourceStatus(detected: true)
+        )
+        addMoreApp.snapshotDeckInputs = addMoreDeck
+
+        // 2. Claude Code setup page (warning + keep on / import once, no bare top switch)
+        let setupApp = state(.good)
+        setupApp.snapshotDeckInputs = addMoreDeck
+
+        // 3. Claude Code enabled + trouble + pending waiting
+        let troubleApp = state(.good)
+        var troubleDeck = addMoreDeck
+        troubleDeck.agentSessions.claudeCode = AgentSessionSourceStatus(
+            detected: true, enabled: true, pending: 4, busy: false, error: true
+        )
+        troubleApp.snapshotDeckInputs = troubleDeck
+
+        // 4. Claude Code importing once (busy, controls disabled)
+        let busyApp = state(.good)
+        var busyDeck = addMoreDeck
+        busyDeck.agentSessions.claudeCode = AgentSessionSourceStatus(
+            detected: true, enabled: false, pending: 2, busy: true, error: false
+        )
+        busyApp.snapshotDeckInputs = busyDeck
+
+        for dark in [false, true] {
+            try render(
+                SettingsView(
+                    appState: addMoreApp, updateController: updateController(), selectedTab: .home,
+                    initialHomePane: .addMore, initialStorageUsedMB: 42
+                ),
+                size: CGSize(width: 1160, height: 900),
+                to: "agent-add-more-detected",
+                dark: dark
+            )
+            try render(
+                SettingsView(
+                    appState: setupApp, updateController: updateController(), selectedTab: .home,
+                    initialHomePane: .source(.claudeCode), initialStorageUsedMB: 42
+                ),
+                size: CGSize(width: 1160, height: 900),
+                to: "agent-claude-setup",
+                dark: dark
+            )
+            try render(
+                SettingsView(
+                    appState: troubleApp, updateController: updateController(), selectedTab: .home,
+                    initialHomePane: .source(.claudeCode), initialStorageUsedMB: 42
+                ),
+                size: CGSize(width: 1160, height: 900),
+                to: "agent-claude-trouble",
+                dark: dark
+            )
+            try render(
+                SettingsView(
+                    appState: busyApp, updateController: updateController(), selectedTab: .home,
+                    initialHomePane: .source(.claudeCode), initialStorageUsedMB: 42
+                ),
+                size: CGSize(width: 1160, height: 900),
+                to: "agent-claude-busy",
+                dark: dark
+            )
+        }
+    }
 }

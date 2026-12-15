@@ -1,0 +1,16 @@
+{
+  "description": "Primary action button to keep a coding-agent source on (including existing history).",
+  "context": "macOS app desktop shell coding-agent session source setup and status.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "2da194c3222e20d40f3549ee98f0ecd4c661579dd6dbadefee7b277b3dd664e1",
+  "risk": "routine",
+  "auto_merge": true
+}

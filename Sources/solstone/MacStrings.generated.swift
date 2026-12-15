@@ -159,6 +159,16 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_addmore_local_claudecode() -> String {
+        render("m6d61636f732e6164646d6f72652e6c6f63616c2e636c61756465636f6465", [])
+    }
+
+    @usableFromInline
+    static func macos_addmore_local_codex() -> String {
+        render("m6d61636f732e6164646d6f72652e6c6f63616c2e636f646578", [])
+    }
+
+    @usableFromInline
     static func macos_addmore_local_folders() -> String {
         render("m6d61636f732e6164646d6f72652e6c6f63616c2e666f6c64657273", [])
     }
@@ -246,6 +256,86 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_addmore_setup() -> String {
         render("m6d61636f732e6164646d6f72652e7365747570", [])
+    }
+
+    @usableFromInline
+    static func macos_agents_automationwarning(_ agent: String) -> String {
+        render("m6d61636f732e6167656e74732e6175746f6d6174696f6e7761726e696e67", [agent])
+    }
+
+    @usableFromInline
+    static func macos_agents_checking() -> String {
+        render("m6d61636f732e6167656e74732e636865636b696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_agents_checkingdetail(_ agent: String) -> String {
+        render("m6d61636f732e6167656e74732e636865636b696e6764657461696c", [agent])
+    }
+
+    @usableFromInline
+    static func macos_agents_choicehelper() -> String {
+        render("m6d61636f732e6167656e74732e63686f69636568656c706572", [])
+    }
+
+    @usableFromInline
+    static func macos_agents_claudecode_takesin() -> String {
+        render("m6d61636f732e6167656e74732e636c61756465636f64652e74616b6573696e", [])
+    }
+
+    @usableFromInline
+    static func macos_agents_codex_takesin() -> String {
+        render("m6d61636f732e6167656e74732e636f6465782e74616b6573696e", [])
+    }
+
+    @usableFromInline
+    static func macos_agents_importing() -> String {
+        render("m6d61636f732e6167656e74732e696d706f7274696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_agents_importingdetail(_ agent: String) -> String {
+        render("m6d61636f732e6167656e74732e696d706f7274696e6764657461696c", [agent])
+    }
+
+    @usableFromInline
+    static func macos_agents_importonce() -> String {
+        render("m6d61636f732e6167656e74732e696d706f72746f6e6365", [])
+    }
+
+    @usableFromInline
+    static func macos_agents_keepon() -> String {
+        render("m6d61636f732e6167656e74732e6b6565706f6e", [])
+    }
+
+    @usableFromInline
+    static func macos_agents_paused() -> String {
+        render("m6d61636f732e6167656e74732e706175736564", [])
+    }
+
+    @usableFromInline
+    static func macos_agents_staysinjournal() -> String {
+        render("m6d61636f732e6167656e74732e7374617973696e6a6f75726e616c", [])
+    }
+
+    @usableFromInline
+    static func macos_agents_trouble(_ agent: String) -> String {
+        render("m6d61636f732e6167656e74732e74726f75626c65", [agent])
+    }
+
+    @usableFromInline
+    static func macos_agents_troublesub() -> String {
+        render("m6d61636f732e6167656e74732e74726f75626c65737562", [])
+    }
+
+    @usableFromInline
+    static func macos_agents_turnoff() -> String {
+        render("m6d61636f732e6167656e74732e7475726e6f6666", [])
+    }
+
+    @usableFromInline
+    static func macos_agents_waiting(_ count: Int, _ display: String) -> String {
+        render("m6d61636f732e6167656e74732e77616974696e67", [Int64(count), display, String(count)])
     }
 
     @usableFromInline
@@ -6779,6 +6869,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_screenshot_folderunreadable(_ name: String) -> String {
+        render("m6d61636f732e73637265656e73686f742e666f6c646572756e7265616461626c65", [name])
+    }
+
+    @usableFromInline
     static func macos_screenshot_from(_ line: String) -> String {
         render("m6d61636f732e73637265656e73686f742e66726f6d", [line])
     }
@@ -6841,11 +6936,6 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_screenshot_screenshotsalreadyinyour() -> String {
         render("m6d61636f732e73637265656e73686f742e73637265656e73686f7473616c7265616479696e796f7572", [])
-    }
-
-    @usableFromInline
-    static func macos_screenshot_folderunreadable(_ name: String) -> String {
-        render("m6d61636f732e73637265656e73686f742e666f6c646572756e7265616461626c65", [name])
     }
 
     @usableFromInline

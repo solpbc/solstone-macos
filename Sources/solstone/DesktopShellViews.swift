@@ -11,23 +11,38 @@ import SwiftUI
 extension SettingsView {
     @ViewBuilder
     func deskHome(scrollProxy: ScrollViewProxy) -> some View {
-        let pane = homePane ?? .status
-        if shellLayout == .phone {
-            if phonePushed {
-                paneScroll(pane, scrollProxy: scrollProxy)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else {
-                deckColumn
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+        let visibleSources = Set(visibleDeckSources(appState.deckInputs))
+        let rawPane = homePane ?? .status
+        let pane: HomePane = {
+            if case .source(let source) = rawPane, !visibleSources.contains(source) {
+                return .status
             }
-        } else {
-            HStack(spacing: 0) {
-                deckColumn
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                Divider()
-                paneScroll(pane, scrollProxy: scrollProxy)
-                    .frame(width: shellLayout.paneWidth)
-                    .frame(maxHeight: .infinity)
+            return rawPane
+        }()
+        Group {
+            if shellLayout == .phone {
+                if phonePushed {
+                    paneScroll(pane, scrollProxy: scrollProxy)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else {
+                    deckColumn
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+            } else {
+                HStack(spacing: 0) {
+                    deckColumn
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    Divider()
+                    paneScroll(pane, scrollProxy: scrollProxy)
+                        .frame(width: shellLayout.paneWidth)
+                        .frame(maxHeight: .infinity)
+                }
+            }
+        }
+        .onChange(of: visibleSources) { _, nextVisible in
+            if case .source(let source) = homePane, !nextVisible.contains(source) {
+                homePane = nil
+                phonePushed = false
             }
         }
     }
@@ -231,7 +246,7 @@ extension SettingsView {
             .focusEffectDisabled()
             .focused($focusedTile, equals: .source(tile.source))
             .onKeyPress(.space) {
-                if let on = tile.switchOn { switchSource(tile.source, on: !on) }
+                if let on = tile.switchOn, !tile.switchDisabled { switchSource(tile.source, on: !on) }
                 return .handled
             }
             .onKeyPress(.return) {

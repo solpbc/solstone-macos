@@ -11,7 +11,26 @@ import UpdateKit
 
 /// The sources this Mac has, in tile order.
 enum DeckSource: String, CaseIterable, Hashable, Sendable {
-    case audio, screen, terminal, browsers, obsidian, screenshots, photos, folders
+    case audio, screen, terminal, browsers, obsidian, screenshots, photos, folders, claudeCode, codex
+
+    /// Canonical wire/catalog slug (underscore-safe, distinct from AXID-safe `rawValue`).
+    var wireSlug: String {
+        switch self {
+        case .claudeCode: return "claude_code"
+        default: return rawValue
+        }
+    }
+
+    /// Initializes from either `rawValue` (`claudeCode`) or `wireSlug` (`claude_code`).
+    init?(slug: String) {
+        if let direct = DeckSource(rawValue: slug) {
+            self = direct
+        } else if slug == "claude_code" {
+            self = .claudeCode
+        } else {
+            return nil
+        }
+    }
 
     var label: String {
         switch self {
@@ -23,6 +42,8 @@ enum DeckSource: String, CaseIterable, Hashable, Sendable {
         case .screenshots: return ScreenshotCopy.label
         case .photos: return MacPhotosCopy.label
         case .folders: return FolderSourceCopy.label
+        case .claudeCode: return AgentSessionsCopy.claudeCodeName
+        case .codex: return AgentSessionsCopy.codexName
         }
     }
 
@@ -36,6 +57,7 @@ enum DeckSource: String, CaseIterable, Hashable, Sendable {
         case .screenshots: return "photo"
         case .photos: return "photo.on.rectangle.angled"
         case .folders: return "folder"
+        case .claudeCode, .codex: return "chevron.left.forwardslash.chevron.right"
         }
     }
 
@@ -44,7 +66,8 @@ enum DeckSource: String, CaseIterable, Hashable, Sendable {
         switch self {
         case .audio: return "microphones"
         case .screen: return "privacy"
-        case .terminal, .browsers, .obsidian, .screenshots, .photos, .folders: return "sources"
+        case .terminal, .browsers, .obsidian, .screenshots, .photos, .folders, .claudeCode, .codex:
+            return "sources"
         }
     }
 
@@ -133,6 +156,8 @@ struct DeckTile: Equatable, Sendable {
     var action: DeckSourceAction?
     /// Nil when the source has no switch here.
     var switchOn: Bool?
+    /// True while an in-flight action locks toggles off.
+    var switchDisabled: Bool = false
 
     /// What VoiceOver reads after the name: the state word, then a reason the word doesn't carry.
     var accessibilityValue: String {
@@ -247,6 +272,8 @@ struct DeckInputs: Equatable, Sendable {
     var screenshot = ScreenshotSnapshot.notSetUp
     var photos = MacPhotosSnapshot.notSetUp
     var folders = FoldersSnapshot.empty
+    var agentSessions = AgentSessionsStatus.empty
+    var agentSessionsBusySlugs: Set<String> = []
 }
 
 extension DeckInputs {
@@ -264,6 +291,8 @@ extension DeckInputs {
             case .screen: guard screenOn && permissionsChecked else { return nil }
             case .browsers: guard browsersOn && browserConfigured else { return nil }
             case .terminal: guard terminalOn else { return nil }
+            case .claudeCode: guard agentSessions.claudeCode.enabled else { return nil }
+            case .codex: guard agentSessions.codex.enabled else { return nil }
             }
             let state: String
             switch deriveDeckTile(source, self).state {
@@ -272,7 +301,7 @@ extension DeckInputs {
             case .needsAttention: state = "needs_attention"
             default: return nil
             }
-            var row = SourceDeclaration(source: source.rawValue, state: state)
+            var row = SourceDeclaration(source: source.wireSlug, state: state)
             if source == .obsidian, let name = obsidianVaultName,
                name.utf8.count <= 256, name.rangeOfCharacter(from: .controlCharacters) == nil,
                !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
@@ -289,6 +318,24 @@ extension DeckInputs {
 
 // MARK: - tiles
 
+func visibleDeckSources(_ i: DeckInputs, base: [DeckSource] = DeckSource.available) -> [DeckSource] {
+    base.filter { source in
+        switch source {
+        case .terminal:
+            return i.agentSessions.terminalAvailable
+                || i.terminalOn
+                || (i.terminalState != .off && i.terminalState != .unknown)
+                || i.terminalProblem != nil
+        case .claudeCode:
+            return i.agentSessions.claudeCode.isVisible
+        case .codex:
+            return i.agentSessions.codex.isVisible
+        default:
+            return true
+        }
+    }
+}
+
 func deriveDeckTile(_ source: DeckSource, _ i: DeckInputs) -> DeckTile {
     switch source {
     case .audio: return deriveAudioTile(i)
@@ -299,7 +346,51 @@ func deriveDeckTile(_ source: DeckSource, _ i: DeckInputs) -> DeckTile {
     case .screenshots: return deriveScreenshotTile(i)
     case .photos: return derivePhotosTile(i)
     case .folders: return deriveFoldersTile(i)
+    case .claudeCode: return deriveAgentSessionTile(.claudeCode, i)
+    case .codex: return deriveAgentSessionTile(.codex, i)
     }
+}
+
+private func deriveAgentSessionTile(_ source: DeckSource, _ i: DeckInputs) -> DeckTile {
+    let status = i.agentSessions.status(for: source)
+    let busy = status.busy || i.agentSessionsBusySlugs.contains(source.wireSlug)
+    let state: DeckStateWord
+    if status.error {
+        state = .needsAttention
+    } else if status.enabled && i.ownerPaused {
+        state = .paused
+    } else if status.enabled {
+        state = .on
+    } else if busy || status.pending > 0 {
+        state = .settingUp
+    } else if status.detected {
+        state = .readyToSetUp
+    } else {
+        state = .off
+    }
+    let subline: String? = {
+        switch state {
+        case .needsAttention:
+            return AgentSessionsCopy.troubleSub
+        case .settingUp:
+            if busy { return AgentSessionsCopy.importingTile }
+            return status.pending > 0 ? AgentSessionsCopy.waiting(status.pending) : nil
+        case .on:
+            if busy { return AgentSessionsCopy.checkingTile }
+            return status.pending > 0 ? AgentSessionsCopy.waiting(status.pending) : nil
+        default:
+            return nil
+        }
+    }()
+    return DeckTile(
+        source: source,
+        state: state,
+        subline: subline,
+        reason: status.error ? AgentSessionsCopy.trouble(for: source) : nil,
+        action: nil,
+        switchOn: status.enabled ? true : nil,
+        switchDisabled: busy
+    )
 }
 
 private func derivePhotosTile(_ i: DeckInputs) -> DeckTile {
@@ -886,6 +977,8 @@ enum StatusWaitingSource: String, CaseIterable, Hashable, Sendable {
     case screenshots
     case folders
     case photos
+    case claudeCode
+    case codex
     case `import`
     case glow
 
@@ -901,6 +994,8 @@ enum StatusWaitingSource: String, CaseIterable, Hashable, Sendable {
         case .screenshots: return .screenshots
         case .folders: return .folders
         case .photos: return .photos
+        case .claudeCode: return .claudeCode
+        case .codex: return .codex
         case .import, .glow: return nil
         }
     }
@@ -1136,6 +1231,7 @@ func sourceTotalFacts(
     case .screenshots: (amount, started, last, unit) = (view.screenshotsTotal, view.screenshotsStarted, view.screenshotsLast, .screenshots)
     case .photos: (amount, started, last, unit) = (view.photosTotal, view.photosStarted, view.photosLast, .photos)
     case .folders: (amount, started, last, unit) = (view.foldersTotal, view.foldersStarted, view.foldersLast, .items)
+    case .claudeCode, .codex: return nil
     }
     let lastDate = last.flatMap(SourceTotals.parseInstant)
     guard amount > 0 || lastDate != nil else {

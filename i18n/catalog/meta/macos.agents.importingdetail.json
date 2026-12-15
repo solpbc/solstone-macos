@@ -1,0 +1,21 @@
+{
+  "description": "Settings page progress line while a one-time coding-agent history import is running.",
+  "context": "macOS app desktop shell coding-agent session source setup and status.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "agent",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "08cde24262fd7f768fc75b3c744621830b52e00213db70add7b218008e3d47d6",
+  "risk": "routine",
+  "auto_merge": true
+}

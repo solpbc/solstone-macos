@@ -1,0 +1,16 @@
+{
+  "description": "Settings page note shown when the solstone app is paused while a coding-agent source is on.",
+  "context": "macOS app desktop shell coding-agent session source setup and status.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "0c6f624b3bdc12126bedb40aeddc074d7b5af0c4d6c65e031e909654d0d5b8a0",
+  "risk": "routine",
+  "auto_merge": true
+}
