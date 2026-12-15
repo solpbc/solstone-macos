@@ -60,11 +60,7 @@ final class WebTileOpener: WebTileOpenEnvironment {
 
     /// Whether the dashboard may be told `tile.open` exists: the paired journal says it has tiles.
     var tilesAvailable: Bool {
-        guard let pins = appState?.tilePins else { return false }
-        switch pins.availability {
-        case .on, .unreadable: return true
-        case .off, .unknown, .unavailable: return false
-        }
+        appState?.tilePins?.tilesAvailable ?? false
     }
 
     func isTileWindow(_ candidate: NSWindow?) -> Bool {

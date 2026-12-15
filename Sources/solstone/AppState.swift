@@ -3693,8 +3693,8 @@ public final class AppState {
         }
     }
 
-    private func observeSharedSourceInputs() {
-        guard let sharedSources else { return }
+    internal func observeSharedSourceInputs() {
+        guard sharedSources != nil else { return }
         let input = withObservationTracking {
             let owner = tunnelLifecycleOwner
             let revision = owner.currentSourcePairing
@@ -3728,14 +3728,31 @@ public final class AppState {
         } onChange: { [weak self] in
             Task { @MainActor in self?.observeSharedSourceInputs() }
         }
-        if input.wipe {
+        applySharedSourceInputs(
+            revision: input.revision,
+            wipe: input.wipe,
+            revoked: input.revoked,
+            route: input.route,
+            sources: input.sources
+        )
+    }
+
+    internal func applySharedSourceInputs(
+        revision: String?,
+        wipe: Bool,
+        revoked: Bool,
+        route: SharedSourceRoute?,
+        sources: [SourceDeclaration]
+    ) {
+        guard let sharedSources else { return }
+        if wipe {
             sharedSources.wipe()
             discoveryCatalog?.wipe()
             glow?.wipe()
             tilePins?.wipe()
             WebTileOpener.shared.forgetJournal()
         }
-        if input.revoked, let identity = input.revision {
+        if revoked, let identity = revision {
             sharedSources.revoke(identity: identity)
             discoveryCatalog?.revoke(identity: identity)
             // The pairing itself was revoked. A refused tiles request never gets here.
@@ -3743,17 +3760,18 @@ public final class AppState {
             tilePins?.wipe()
             WebTileOpener.shared.forgetJournal()
         }
-        sharedSources.update(identity: input.revision, route: input.route, sources: input.sources)
-        glow?.update(identity: admittedSharedSourceIdentity, route: input.route)
-        tilePins?.update(identity: input.revision, route: input.route)
-        loadHomeCardOrder(scope: input.revision)
+        sharedSources.update(identity: revision, route: route, sources: sources)
+        glow?.update(identity: admittedSharedSourceIdentity, route: route)
+        let tileCleared = wipe || revoked
+        tilePins?.update(identity: tileCleared ? nil : revision, route: tileCleared ? nil : route)
+        loadHomeCardOrder(scope: revision)
         if let discoveryCatalog {
             let hasJournal = deckHasJournal
             let admitted = admittedSharedSourceIdentity
-            if input.route != nil, discoveryCatalog.state.catalog == nil, discoveryCatalog.state != .unsupported {
-                discoveryCatalog.refresh(hasJournal: hasJournal, identity: admitted, route: input.route, force: false)
+            if route != nil, discoveryCatalog.state.catalog == nil, discoveryCatalog.state != .unsupported {
+                discoveryCatalog.refresh(hasJournal: hasJournal, identity: admitted, route: route, force: false)
             } else {
-                discoveryCatalog.syncPairing(hasJournal: hasJournal, identity: admitted, route: input.route)
+                discoveryCatalog.syncPairing(hasJournal: hasJournal, identity: admitted, route: route)
             }
         }
     }
