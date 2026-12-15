@@ -20,7 +20,7 @@ struct UpdateNotificationRoutingTests {
         #expect(userNotificationPresentationOptions(
             for: UpdateNotificationIdentifier.make(version: "1.3.9")
         ) == [.list])
-        #expect(userNotificationPresentationOptions(for: notice) == [.banner, .list])
+        #expect(userNotificationPresentationOptions(for: notice) == [.banner, .list, .sound])
         #expect(userNotificationPresentationOptions(for: notice, authorization: .provisional) == [.list])
         #expect(userNotificationPresentationOptions(for: notice, authorization: .denied) == [])
         #expect(userNotificationPresentationOptions(for: notice, authorization: .notDetermined) == [])

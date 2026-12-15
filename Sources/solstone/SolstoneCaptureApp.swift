@@ -265,7 +265,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     return
                 }
                 updateController.evaluatePendingUpdateAnnouncement()
-                state.recoverPendingUpdateAnnouncementHistory(from: updateController)
+                await state.recoverPendingUpdateAnnouncementHistory(from: updateController)
             }
 
             state.reevaluateActivationPolicy(debounced: false)

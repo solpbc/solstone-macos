@@ -467,6 +467,10 @@ version = "0.1.0"
 [[package]]
 name = "solstone-notice-presentation"
 version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
 
 [[package]]
 name = "syn"

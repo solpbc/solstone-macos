@@ -13,16 +13,6 @@ enum DeviceHistoryPairingState: Equatable, Sendable {
     case unavailable
 }
 
-enum DeviceHistoryPostOutcome: Equatable, Sendable {
-    case settled200
-    case settled410
-    case conflict
-    case unsupported
-    case authBlocked
-    case permanentError
-    case retryable
-}
-
 enum DeviceHistoryPostFollowUp: Equatable, Sendable {
     case continueQueue
     case retryReadPromotion
@@ -161,12 +151,12 @@ enum NoticeDeviceHistoryStoreError: Error, Equatable, Sendable {
     case ioFailed(Int32)
 }
 
-protocol NoticeDeviceHistoryStoring: AnyObject {
-    func load() -> NoticeDeviceHistorySnapshot
-    func save(_ snapshot: NoticeDeviceHistorySnapshot) throws
+protocol NoticeDeviceHistoryStoring: Sendable {
+    func load() async -> NoticeDeviceHistorySnapshot
+    func save(_ snapshot: NoticeDeviceHistorySnapshot) async throws
 }
 
-final class InMemoryNoticeDeviceHistoryStore: NoticeDeviceHistoryStoring {
+actor InMemoryNoticeDeviceHistoryStore: NoticeDeviceHistoryStoring {
     private var snapshot: NoticeDeviceHistorySnapshot
 
     init(snapshot: NoticeDeviceHistorySnapshot = NoticeDeviceHistorySnapshot()) {
@@ -180,12 +170,12 @@ final class InMemoryNoticeDeviceHistoryStore: NoticeDeviceHistoryStoring {
     }
 }
 
-final class FileNoticeDeviceHistoryStore: NoticeDeviceHistoryStoring {
+actor FileNoticeDeviceHistoryStore: NoticeDeviceHistoryStoring {
     static let maxFileBytes = 64 * 1024
     static let directoryName = "notice-device-history"
     static let fileName = "pending.json"
 
-    let fileURL: URL
+    nonisolated let fileURL: URL
 
     static var defaultFileURL: URL {
         SolstoneIdentity.applicationSupportURL
@@ -346,11 +336,15 @@ final class FileNoticeDeviceHistoryStore: NoticeDeviceHistoryStoring {
 @Observable
 final class NoticeDeviceHistoryCoordinator {
     private(set) var revision: UInt64 = 0
-    private(set) var snapshot: NoticeDeviceHistorySnapshot
+    private(set) var snapshot = NoticeDeviceHistorySnapshot()
 
+    @ObservationIgnored var onPendingAvailable: (@MainActor () -> Void)?
     @ObservationIgnored private let store: any NoticeDeviceHistoryStoring
     @ObservationIgnored private let makeEventID: () -> String
+    @ObservationIgnored private var isLoaded = false
     @ObservationIgnored private var deferredAnnouncement: (version: String, at: Date)?
+    @ObservationIgnored private var pendingReadIDs: Set<String> = []
+    @ObservationIgnored private var opTail: Task<Void, Never>?
 
     init(
         store: any NoticeDeviceHistoryStoring,
@@ -358,7 +352,6 @@ final class NoticeDeviceHistoryCoordinator {
     ) {
         self.store = store
         self.makeEventID = makeEventID
-        self.snapshot = store.load()
     }
 
     var lastHandledAnnouncedVersion: String? {
@@ -372,13 +365,158 @@ final class NoticeDeviceHistoryCoordinator {
         return snapshot.pending.filter { $0.pairingScope == scope }
     }
 
-    @discardableResult
+    /// Loads persisted history off `@MainActor` once and drains any queued mutations behind it.
+    func ensureLoaded() async {
+        await runSerialized(fallback: ()) { _ in }
+    }
+
+    /// Awaits every enqueued disk load/save to finish (used by deterministic tests).
+    func flushPendingOperations() async {
+        while let tail = opTail {
+            await tail.value
+            if opTail == tail { break }
+        }
+    }
+
     func recordAnnouncement(
         version: String,
         at: Date,
         pairingState: DeviceHistoryPairingState
-    ) -> Bool {
-        guard PendingDeviceNotice.isValidVersion(version) else { return false }
+    ) {
+        guard PendingDeviceNotice.isValidVersion(version) else { return }
+        enqueueVoid { coord in
+            _ = await coord.applyRecordAnnouncementInChain(version: version, at: at, pairingState: pairingState)
+        }
+    }
+
+    @discardableResult
+    func recoverInterruptedAnnouncement(
+        announcedVersion: String?,
+        recoverableVersion: String?,
+        checkedAt: Date?,
+        now: Date,
+        pairingState: DeviceHistoryPairingState
+    ) async -> Bool {
+        guard let version = recoverableVersion,
+              announcedVersion == version,
+              PendingDeviceNotice.isValidVersion(version)
+        else {
+            return false
+        }
+        return await runSerialized(fallback: false) { coord in
+            guard coord.snapshot.lastHandledAnnouncedVersion != version else { return false }
+            return await coord.applyRecordAnnouncementInChain(
+                version: version,
+                at: checkedAt ?? now,
+                pairingState: pairingState
+            )
+        }
+    }
+
+    func reconcile(pairingState: DeviceHistoryPairingState) {
+        enqueueVoid { coord in
+            _ = await coord.applyReconcileInChain(pairingState: pairingState)
+        }
+    }
+
+    @discardableResult
+    func markRead(eventID: String, pairingState: DeviceHistoryPairingState) -> Bool {
+        guard case .verified(let scope) = pairingState else { return false }
+        if isLoaded {
+            guard snapshot.pending.contains(where: {
+                $0.eventID == eventID && $0.pairingScope == scope && !$0.read
+            }) else {
+                return false
+            }
+        }
+        pendingReadIDs.insert(eventID)
+        enqueueVoid { coord in
+            _ = await coord.applyMarkReadInChain(eventID: eventID, pairingState: pairingState)
+        }
+        return true
+    }
+
+    @discardableResult
+    func completePost(
+        eventID: String,
+        sentRead: Bool,
+        pairingScope: String,
+        outcome: NoticeDevicePostOutcome
+    ) async -> DeviceHistoryPostFollowUp {
+        await runSerialized(fallback: .stopFlush) { coord in
+            await coord.applyCompletePostInChain(
+                eventID: eventID,
+                sentRead: sentRead,
+                pairingScope: pairingScope,
+                outcome: outcome
+            )
+        }
+    }
+
+    func discardAllPending() {
+        pendingReadIDs.removeAll()
+        enqueueVoid { coord in
+            await coord.applyDiscardAllPendingInChain()
+        }
+    }
+
+    // MARK: - Serialized FIFO Operation Chain
+
+    private func enqueueVoid(_ work: @escaping @MainActor (NoticeDeviceHistoryCoordinator) async -> Void) {
+        let previous = opTail
+        opTail = Task { @MainActor [weak self] in
+            await previous?.value
+            guard let self else { return }
+            await self.loadIfNeededInChain()
+            await work(self)
+        }
+    }
+
+    private func runSerialized<T: Sendable>(
+        fallback: T,
+        _ work: @escaping @MainActor (NoticeDeviceHistoryCoordinator) async -> T
+    ) async -> T {
+        let previous = opTail
+        let next = Task<T, Never> { @MainActor [weak self] in
+            await previous?.value
+            guard let self else { return fallback }
+            await self.loadIfNeededInChain()
+            return await work(self)
+        }
+        opTail = Task { @MainActor in
+            _ = await next.value
+        }
+        return await next.value
+    }
+
+    private func loadIfNeededInChain() async {
+        guard !isLoaded else { return }
+        let loaded = await store.load()
+        snapshot = loaded
+        isLoaded = true
+        revision &+= 1
+        if !loaded.pending.isEmpty {
+            onPendingAvailable?()
+        }
+    }
+
+    private func persistInChain(_ candidate: NoticeDeviceHistorySnapshot) async -> Bool {
+        do {
+            try await store.save(candidate)
+            snapshot = candidate
+            revision &+= 1
+            return true
+        } catch {
+            Logger.general.error("Notice device history save failed: \(String(describing: type(of: error)), privacy: .public)")
+            return false
+        }
+    }
+
+    private func applyRecordAnnouncementInChain(
+        version: String,
+        at: Date,
+        pairingState: DeviceHistoryPairingState
+    ) async -> Bool {
         if snapshot.lastHandledAnnouncedVersion == version {
             if deferredAnnouncement?.version == version {
                 deferredAnnouncement = nil
@@ -397,7 +535,7 @@ final class NoticeDeviceHistoryCoordinator {
             var candidate = snapshot
             candidate.pending.removeAll()
             candidate.lastHandledAnnouncedVersion = version
-            if persist(candidate), deferredAnnouncement?.version == version {
+            if await persistInChain(candidate), deferredAnnouncement?.version == version {
                 deferredAnnouncement = nil
             }
             return false
@@ -406,7 +544,7 @@ final class NoticeDeviceHistoryCoordinator {
             var candidate = snapshot
             candidate.pending.removeAll { $0.pairingScope != scope }
             candidate.lastHandledAnnouncedVersion = version
-            if persist(candidate), deferredAnnouncement?.version == version {
+            if await persistInChain(candidate), deferredAnnouncement?.version == version {
                 deferredAnnouncement = nil
             }
             return false
@@ -434,33 +572,18 @@ final class NoticeDeviceHistoryCoordinator {
                 }
             }
             candidate.lastHandledAnnouncedVersion = version
-            guard persist(candidate) else { return false }
+            guard await persistInChain(candidate) else { return false }
             if deferredAnnouncement?.version == version {
                 deferredAnnouncement = nil
+            }
+            if !alreadyQueued {
+                onPendingAvailable?()
             }
             return !alreadyQueued
         }
     }
 
-    @discardableResult
-    func recoverInterruptedAnnouncement(
-        announcedVersion: String?,
-        recoverableVersion: String?,
-        checkedAt: Date?,
-        now: Date,
-        pairingState: DeviceHistoryPairingState
-    ) -> Bool {
-        guard let version = recoverableVersion,
-              announcedVersion == version,
-              snapshot.lastHandledAnnouncedVersion != version
-        else {
-            return false
-        }
-        return recordAnnouncement(version: version, at: checkedAt ?? now, pairingState: pairingState)
-    }
-
-    @discardableResult
-    func reconcile(pairingState: DeviceHistoryPairingState) -> Bool {
+    private func applyReconcileInChain(pairingState: DeviceHistoryPairingState) async -> Bool {
         switch pairingState {
         case .unavailable:
             return false
@@ -475,7 +598,7 @@ final class NoticeDeviceHistoryCoordinator {
                 changed = true
             }
             if changed {
-                if persist(candidate) { deferredAnnouncement = nil }
+                if await persistInChain(candidate) { deferredAnnouncement = nil }
             } else {
                 deferredAnnouncement = nil
             }
@@ -492,7 +615,7 @@ final class NoticeDeviceHistoryCoordinator {
                 changed = true
             }
             if changed {
-                if persist(candidate) { deferredAnnouncement = nil }
+                if await persistInChain(candidate) { deferredAnnouncement = nil }
             } else {
                 deferredAnnouncement = nil
             }
@@ -503,10 +626,10 @@ final class NoticeDeviceHistoryCoordinator {
             let beforeCount = candidate.pending.count
             candidate.pending.removeAll { $0.pairingScope != scope }
             if candidate.pending.count != beforeCount {
-                _ = persist(candidate)
+                _ = await persistInChain(candidate)
             }
             if let deferred = deferredAnnouncement {
-                return recordAnnouncement(
+                return await applyRecordAnnouncementInChain(
                     version: deferred.version,
                     at: deferred.at,
                     pairingState: .verified(scope)
@@ -516,8 +639,11 @@ final class NoticeDeviceHistoryCoordinator {
         }
     }
 
-    @discardableResult
-    func markRead(eventID: String, pairingState: DeviceHistoryPairingState) -> Bool {
+    private func applyMarkReadInChain(
+        eventID: String,
+        pairingState: DeviceHistoryPairingState
+    ) async -> Bool {
+        defer { pendingReadIDs.remove(eventID) }
         guard case .verified(let scope) = pairingState else { return false }
         guard let index = snapshot.pending.firstIndex(where: {
             $0.eventID == eventID && $0.pairingScope == scope
@@ -527,41 +653,70 @@ final class NoticeDeviceHistoryCoordinator {
         guard !snapshot.pending[index].read else { return false }
         var candidate = snapshot
         candidate.pending[index].read = true
-        return persist(candidate)
+        guard await persistInChain(candidate) else { return false }
+        onPendingAvailable?()
+        return true
     }
 
-    @discardableResult
-    func completePost(
+    private func applyCompletePostInChain(
         eventID: String,
         sentRead: Bool,
         pairingScope: String,
-        outcome: DeviceHistoryPostOutcome
-    ) -> DeviceHistoryPostFollowUp {
+        outcome: NoticeDevicePostOutcome
+    ) async -> DeviceHistoryPostFollowUp {
         guard let index = snapshot.pending.firstIndex(where: {
             $0.eventID == eventID && $0.pairingScope == pairingScope
         }) else {
+            pendingReadIDs.remove(eventID)
             return .continueQueue
         }
         switch outcome {
-        case .settled200:
-            if !sentRead && snapshot.pending[index].read {
+        case .synced:
+            if !sentRead && (snapshot.pending[index].read || pendingReadIDs.contains(eventID)) {
+                if !snapshot.pending[index].read {
+                    var promoted = snapshot
+                    promoted.pending[index].read = true
+                    guard await persistInChain(promoted) else { return .stopFlush }
+                }
+                pendingReadIDs.remove(eventID)
                 return .retryReadPromotion
             }
             var candidate = snapshot
             candidate.pending.remove(at: index)
-            return persist(candidate) ? .continueQueue : .stopFlush
+            do {
+                try await store.save(candidate)
+            } catch {
+                Logger.general.error("Notice device history save failed: \(String(describing: type(of: error)), privacy: .public)")
+                return .stopFlush
+            }
+            // If markRead(eventID:) arrived synchronously on @MainActor while the save was
+            // suspended off-actor, preserve the entry as read:true and promote it instead of
+            // dropping the owner's read acknowledgement.
+            if !sentRead && pendingReadIDs.contains(eventID) {
+                var promoted = snapshot
+                promoted.pending[index].read = true
+                guard await persistInChain(promoted) else { return .stopFlush }
+                pendingReadIDs.remove(eventID)
+                return .retryReadPromotion
+            }
+            snapshot = candidate
+            revision &+= 1
+            pendingReadIDs.remove(eventID)
+            return .continueQueue
 
-        case .settled410, .conflict:
+        case .deleted, .permanentDrop:
             var candidate = snapshot
             candidate.pending.remove(at: index)
-            return persist(candidate) ? .continueQueue : .stopFlush
+            guard await persistInChain(candidate) else { return .stopFlush }
+            pendingReadIDs.remove(eventID)
+            return .continueQueue
 
-        case .unsupported, .authBlocked, .permanentError, .retryable:
+        case .olderJournal, .retry:
             return .stopFlush
         }
     }
 
-    func discardAllPending() {
+    private func applyDiscardAllPendingInChain() async {
         var candidate = snapshot
         var changed = !candidate.pending.isEmpty
         candidate.pending.removeAll()
@@ -571,23 +726,11 @@ final class NoticeDeviceHistoryCoordinator {
             changed = true
         }
         if changed {
-            if persist(candidate) {
+            if await persistInChain(candidate) {
                 deferredAnnouncement = nil
             }
         } else {
             deferredAnnouncement = nil
-        }
-    }
-
-    private func persist(_ candidate: NoticeDeviceHistorySnapshot) -> Bool {
-        do {
-            try store.save(candidate)
-            snapshot = candidate
-            revision &+= 1
-            return true
-        } catch {
-            Logger.general.error("Notice device history save failed: \(String(describing: type(of: error)), privacy: .public)")
-            return false
         }
     }
 }

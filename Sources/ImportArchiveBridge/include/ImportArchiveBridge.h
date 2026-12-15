@@ -47,9 +47,11 @@ bool sol_import_duplicate(uint16_t http, SolImportText status, SolImportText rea
                           SolImportText kind, bool has_nullable_id);
 bool sol_import_confirmed(SolImportText status, bool active, SolImportText saved_state);
 
-// effect in the low byte, accept in the next, remember in the next.
-// Unknown codes return 0.
-uint32_t sol_notice_decide(uint8_t scope_changed, uint8_t same_scope, uint8_t revision,
-    uint8_t arrival, uint8_t disposition, uint8_t alert, uint8_t read, uint8_t explicit_unread,
-    uint8_t settled, uint8_t outstanding, uint8_t permission, uint8_t preference,
-    uint8_t foreground);
+// Heap-owned UTF-8 JSON bytes returned by sol_notice_dispatch. Free once with sol_notice_bytes_free.
+typedef struct {
+    uint8_t * _Nullable data;
+    size_t length;
+} SolNoticeBytes;
+
+SolNoticeBytes sol_notice_dispatch(const uint8_t * _Nullable input, size_t input_len);
+void sol_notice_bytes_free(SolNoticeBytes bytes);

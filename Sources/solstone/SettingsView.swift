@@ -1460,8 +1460,8 @@ struct SettingsView: View {
     }
 
     var noticeHistorySection: some View {
-        let door = appState.noticeDoor
-        let pendingDeviceNotices = (!door.screenLocked && !door.covered) ? appState.unsyncedDeviceNotices : []
+        let door = appState.notices.door
+        let pendingDeviceNotices = appState.notices.visibleUnsyncedDeviceNotices
         return VStack(alignment: .leading, spacing: 6) {
             Text(NoticeCopy.historyTitle)
                 .font(.subheadline)
@@ -1472,14 +1472,14 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
             }
             Button(NoticeCopy.openHistory) {
-                appState.openNoticeHistory()
+                appState.notices.openHistory()
             }
             .font(.caption)
             .buttonStyle(.link)
             .disabled(!door.historyOpenEnabled)
-            if door.showsRetry || (door.connected && !door.screenLocked && !door.covered && appState.deviceHistoryNeedsRetry) {
+            if door.showsRetry || (door.connected && !door.screenLocked && !door.covered && appState.notices.deviceHistoryNeedsRetry) {
                 Button(NoticeCopy.tryAgain) {
-                    appState.retryNotices()
+                    appState.notices.retry()
                 }
                 .font(.caption)
                 .buttonStyle(.link)
@@ -1507,13 +1507,13 @@ struct SettingsView: View {
 
     @ViewBuilder
     var notificationAuthorizationDetails: some View {
-        let door = appState.noticeDoor
-        let status = appState.notificationAuthorizationStatus
+        let door = appState.notices.door
+        let status = appState.notices.authorizationStatus
         VStack(alignment: .leading, spacing: 6) {
             if door.switchShown {
                 Toggle(NoticeCopy.localToggle, isOn: Binding(
-                    get: { appState.noticeAlertsOn },
-                    set: { appState.setNoticeAlerts($0) }
+                    get: { appState.notices.alertsOn },
+                    set: { appState.notices.setAlerts($0) }
                 ))
             }
             if status == .provisional {
@@ -1545,14 +1545,14 @@ struct SettingsView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            if appState.noticeTestControlVisible {
+            if appState.notices.testControlVisible {
                 Button(NoticeCopy.testAction) {
-                    appState.sendNoticeTest()
+                    appState.notices.sendTest()
                 }
                 .font(.caption)
                 .buttonStyle(.link)
             }
-            if appState.noticeTestRequested {
+            if appState.notices.testRequested {
                 Text(NoticeCopy.testSent)
                     .font(.caption)
                     .foregroundStyle(.secondary)

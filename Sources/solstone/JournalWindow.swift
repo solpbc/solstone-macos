@@ -46,34 +46,34 @@ private struct NoticeWindowVisibilityLifecycle: ViewModifier {
         content
             .onReceive(NotificationCenter.default.publisher(for: NSWindow.willMiniaturizeNotification)) { event in
                 if matchesJournal(event.object) {
-                    appState.noteNoticeView(open: true, visible: false, covered: appState.dashboardLock.covered)
+                    appState.notices.noteView(open: true, visible: false, covered: appState.dashboardLock.covered)
                 }
             }
             .onReceive(NotificationCenter.default.publisher(for: NSWindow.didDeminiaturizeNotification)) { event in
                 if matchesJournal(event.object) {
-                    appState.refreshNoticeWindowVisibility()
+                    appState.notices.refreshWindowVisibility()
                 }
             }
             .onReceive(NotificationCenter.default.publisher(for: NSApplication.didHideNotification)) { _ in
-                appState.noteNoticeView(open: true, visible: false, covered: appState.dashboardLock.covered)
+                appState.notices.noteView(open: true, visible: false, covered: appState.dashboardLock.covered)
             }
             .onReceive(NotificationCenter.default.publisher(for: NSApplication.didUnhideNotification)) { _ in
-                appState.refreshNoticeWindowVisibility()
+                appState.notices.refreshWindowVisibility()
             }
             .onReceive(NotificationCenter.default.publisher(for: NSApplication.willResignActiveNotification)) { _ in
-                appState.noteNoticeView(open: true, visible: false, covered: appState.dashboardLock.covered)
+                appState.notices.noteView(open: true, visible: false, covered: appState.dashboardLock.covered)
             }
             .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-                appState.refreshNoticeWindowVisibility()
+                appState.notices.refreshWindowVisibility()
             }
             .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { event in
                 if matchesJournal(event.object) {
-                    appState.refreshNoticeWindowVisibility()
+                    appState.notices.refreshWindowVisibility()
                 }
             }
             .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { event in
                 if matchesJournal(event.object) {
-                    appState.refreshNoticeWindowVisibility()
+                    appState.notices.refreshWindowVisibility()
                 }
             }
     }
@@ -325,7 +325,10 @@ struct JournalWindowSceneRoot: View {
                         }
                         return nil
                     },
-                    isCovered: appState.dashboardLock.covered
+                    isCovered: appState.dashboardLock.covered,
+                    onCoverChanged: { [appState] covered, deliverPending in
+                        appState.notices.noteCoverChanged(covered: covered, deliverPending: deliverPending)
+                    }
                 )
                 .environment(appState.dashboardLock)
                 .accessibilityHidden(appState.dashboardLock.overlayShown)
@@ -402,6 +405,7 @@ private struct JournalWindowView: View {
     let exportTransferManager: JournalExportTransferManager
     let transportKind: @MainActor () -> String?
     let isCovered: Bool
+    let onCoverChanged: (@MainActor (Bool, Bool) -> Void)?
     @State private var committedWebsiteDataStoreID: UUID?
     @State private var session: JournalWindowSession
 
@@ -431,7 +435,8 @@ private struct JournalWindowView: View {
         importIntake: @escaping @MainActor () -> (any JournalImportIntake)?,
         exportTransferManager: JournalExportTransferManager,
         transportKind: @escaping @MainActor () -> String?,
-        isCovered: Bool = false
+        isCovered: Bool = false,
+        onCoverChanged: (@MainActor (Bool, Bool) -> Void)? = nil
     ) {
         self.intent = intent
         self.homeBaseChangeToken = homeBaseChangeToken
@@ -445,6 +450,7 @@ private struct JournalWindowView: View {
         self.exportTransferManager = exportTransferManager
         self.transportKind = transportKind
         self.isCovered = isCovered
+        self.onCoverChanged = onCoverChanged
         _committedWebsiteDataStoreID = State(initialValue: websiteDataStoreID)
         _session = State(
             initialValue: JournalWindowSession(
@@ -499,7 +505,7 @@ private struct JournalWindowView: View {
                         .font(.headline)
                     Button(UICopy.JOURNAL_WINDOW_RETRY) {
                         Task {
-                            if AppState.shared?.noticeLoop?.deliverPending() != true {
+                            if AppState.shared?.notices.deliverPending() != true {
                                 await session.retry()
                             }
                         }
@@ -526,6 +532,9 @@ private struct JournalWindowView: View {
             Task {
                 await session.reloadRetainedDestination()
             }
+        }
+        .onChange(of: isCovered) { _, covered in
+            onCoverChanged?(covered, session.state != .error)
         }
         .onChange(of: routeRevoked) { _, _ in
             session.routeAuthorityDidChange()
@@ -744,7 +753,11 @@ struct JournalWebView: NSViewRepresentable {
             dashboardLock.pageActivity = { [weak host] in host?.publishDashboardActivity() }
             dashboardLock.notifyScreenLock = { [weak host] in host?.screenLocked() }
         }
-        let configuration = Self.makeConfiguration(dataStore: websiteDataStore(), importHost: context.coordinator.importHost)
+        let configuration = Self.makeConfiguration(
+            dataStore: websiteDataStore(),
+            importHost: context.coordinator.importHost,
+            noticeController: AppState.shared?.notices
+        )
         let webView = JournalDropWebView(frame: .zero, configuration: configuration)
         if let storeID = websiteDataStoreID {
             context.coordinator.recordMountedDataStore(id: storeID, onDismantle: onDismantleWebView)
@@ -766,7 +779,7 @@ struct JournalWebView: NSViewRepresentable {
         #endif
         let hidden = Self.webViewHidden(isCovered: isCovered, lock: dashboardLock)
         _ = Self.applyCoverState(hidden, to: webView)
-        Self.syncNoticeView(appState: AppState.shared, webView: webView, covered: hidden, sessionState: session.state)
+        AppState.shared?.notices.attachWebView(webView)
         return webView
     }
 
@@ -775,36 +788,10 @@ struct JournalWebView: NSViewRepresentable {
         if Self.applyCoverState(hidden, to: webView) {
             dashboardLock?.publish?()
         }
-        Self.syncNoticeView(appState: AppState.shared, webView: webView, covered: hidden, sessionState: session.state)
         context.coordinator.seam.update(session: session, openExternalURL: openExternalURL)
         guard let loadCommand = context.coordinator.seam.prepareLoadCommandForUpdate(loadCommand) else { return }
 
         context.coordinator.loadAfterCapabilityCookie(loadCommand, webView: webView)
-    }
-
-    @MainActor
-    static func syncNoticeView(
-        appState: AppState?,
-        webView: WKWebView,
-        covered: Bool,
-        sessionState: JournalWindowAXState,
-        appActive: Bool = NSApp?.isActive ?? false,
-        appHidden: Bool = NSApp?.isHidden ?? false
-    ) {
-        guard let appState else { return }
-        appState.attachNoticeWebView(webView)
-        let visible = isWindowForeground(
-            window: webView.window,
-            appActive: appActive,
-            appHidden: appHidden,
-            covered: covered
-        )
-        appState.noteNoticeView(
-            open: true,
-            visible: visible,
-            covered: covered,
-            deliverPending: sessionState != .error
-        )
     }
 
     static func isWindowForegroundState(
@@ -840,7 +827,7 @@ struct JournalWebView: NSViewRepresentable {
     }
 
     static func dismantleNSView(_ webView: WKWebView, coordinator: Coordinator) {
-        AppState.shared?.detachNoticeWebView(webView)
+        AppState.shared?.notices.detachWebView(webView)
         webView.stopLoading()
         webView.navigationDelegate = nil
         webView.uiDelegate = nil
@@ -853,7 +840,8 @@ struct JournalWebView: NSViewRepresentable {
         dataStore: WKWebsiteDataStore,
         hostContractBytes: Data? = JournalWebHostContract.packagedBytes(),
         logSink: any ClassifiedLogSinking = LoggerClassifiedLogSink.journal,
-        importHost: JournalImportHost? = nil
+        importHost: JournalImportHost? = nil,
+        noticeController: NoticeController? = nil
     ) -> WKWebViewConfiguration {
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = dataStore
@@ -863,6 +851,9 @@ struct JournalWebView: NSViewRepresentable {
             // Page world, so the journal page can reach it; the host answers only the top
             // document on the live origin, and its script is installed per load for that origin.
             configuration.userContentController.addScriptMessageHandler(importHost, contentWorld: .page, name: JournalImportHost.handlerName)
+        }
+        if let noticeController {
+            noticeController.registerBridge(on: configuration.userContentController)
         }
         configuration.preferences.javaScriptCanOpenWindowsAutomatically = false
         configuration.defaultWebpagePreferences.allowsContentJavaScript = true
@@ -972,7 +963,7 @@ struct JournalWebView: NSViewRepresentable {
                 logJournalWindowLoad(command.url)
                 self.importHost?.ensureExportEmitterAttached()
                 self.importHost?.install(on: webView.configuration.userContentController, for: command.baseURL)
-                AppState.shared?.syncNoticeUserScript(on: webView)
+                AppState.shared?.notices.ensureBridgeScript(on: webView)
                 let navigation = webView.load(URLRequest(url: command.url))
                 self.seam.registerAppInitiatedLoad(navigation: navigation, generation: command.generation, command: command)
             }
@@ -1045,7 +1036,6 @@ struct JournalWebView: NSViewRepresentable {
         func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
             importHost?.dashboardNavigationStarted()
             seam.didStartProvisionalNavigation(navigation)
-            AppState.shared?.noteNoticeNavigationAway()
         }
 
         func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
@@ -1054,24 +1044,17 @@ struct JournalWebView: NSViewRepresentable {
             }
             importHost?.mainFrameCommitted()
             seam.didCommit(navigation: navigation, committedDocumentURL: webView.url)
-            let published = AppState.shared?.refreshNoticeWindowVisibility() ?? false
+            let published = AppState.shared?.notices.refreshWindowVisibility() ?? false
             if !published {
-                AppState.shared?.publishNoticeHost()
+                AppState.shared?.notices.publishNoticeHost()
             }
         }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             seam.didFinish(navigation: navigation)
-            let hidden = webView.isHidden || (AppState.shared?.dashboardLock.covered ?? false)
-            let visible = JournalWebView.isWindowForeground(
-                window: webView.window,
-                appActive: NSApp?.isActive ?? false,
-                appHidden: NSApp?.isHidden ?? false,
-                covered: hidden
-            )
-            let published = AppState.shared?.noteNoticeView(open: true, visible: visible, covered: hidden) ?? false
+            let published = AppState.shared?.notices.refreshWindowVisibility() ?? false
             if !published {
-                AppState.shared?.publishNoticeHost()
+                AppState.shared?.notices.publishNoticeHost()
             }
         }
 
@@ -1082,24 +1065,24 @@ struct JournalWebView: NSViewRepresentable {
         ) {
             seam.didFail(navigation: navigation, error: error)
             if !JournalWindowPolicy.isSelfInflictedCancellation(error) {
-                AppState.shared?.noteNoticeNavigationFailed()
+                AppState.shared?.notices.noteNavigationFailed()
             }
-            AppState.shared?.refreshNoticeWindowVisibility(deliverPending: false)
+            AppState.shared?.notices.refreshWindowVisibility(deliverPending: false)
         }
 
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
             seam.didFail(navigation: navigation, error: error)
             if !JournalWindowPolicy.isSelfInflictedCancellation(error) {
-                AppState.shared?.noteNoticeNavigationFailed()
+                AppState.shared?.notices.noteNavigationFailed()
             }
-            AppState.shared?.refreshNoticeWindowVisibility(deliverPending: false)
+            AppState.shared?.notices.refreshWindowVisibility(deliverPending: false)
         }
 
         func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
             importHost?.handleProcessTerminated()
             downloads.cancelActive()
             seam.contentProcessTerminated()
-            AppState.shared?.noteNoticeNavigationFailed()
+            AppState.shared?.notices.noteNavigationFailed()
         }
 
         func webView(

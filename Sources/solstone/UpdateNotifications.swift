@@ -25,7 +25,7 @@ func userNotificationPresentationOptions(
     } else if NoticeIdentifier.isNotice(identifier) {
         switch authorization {
         case .authorized:
-            [.banner, .list]
+            [.banner, .list, .sound]
         case .provisional:
             [.list]
         default:

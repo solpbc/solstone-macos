@@ -202,13 +202,13 @@ public final class AppState {
     // Test seam for observing tunnel-connected sync nudges when UploadCoordinator short-circuits.
     private let triggerTunnelConnectedSync: @MainActor @Sendable (AppState) -> Void
     private let journalURLOpener: @MainActor @Sendable (URL) -> Bool
-    private let notifier: any UserNotifying
     private let loginService: any LoginItemService
     private let loginItemRegistrationReconciler: LoginItemRegistrationReconciler
     private let lastContactStore: any LastSuccessfulJournalContactStoring
     private let journalMarkConfirmationStore: any JournalMarkConfirmationStoring
     internal let heldSocialJoinStore: any HeldSocialJoinStoring
-    internal let noticeDeviceHistory: NoticeDeviceHistoryCoordinator
+    internal let notices: NoticeController
+    @ObservationIgnored private var lastNotifiedNoticePairingState: DeviceHistoryPairingState?
     private let recorder: DiagnosticEvidenceRecorder
     private let logAdapter: DiagnosticEvidenceLoggingAdapter
     private let isSnapshot: Bool
@@ -292,13 +292,12 @@ public final class AppState {
     public internal(set) var connectionTestState: ConnectionTestState = .idle
     public internal(set) var journalHandoffActive = false
     internal private(set) var confirmedMark: JournalMark?
-    public private(set) var notificationAuthorizationStatus: UNAuthorizationStatus = .notDetermined
-    var noticeLoop: NoticeLoop?
-    @ObservationIgnored var noticeWebView: WKWebView?
-    @ObservationIgnored var noticeView = NoticeViewState()
-    @ObservationIgnored var noticeHostGeneration: UInt64 = 0
-    @ObservationIgnored private var noticeSelectionTask: Task<Void, Never>?
-    @ObservationIgnored private var noticeTestInFlight = false
+    public var notificationAuthorizationStatus: UNAuthorizationStatus {
+        notices.authorizationStatus
+    }
+    internal var noticeDeviceHistory: NoticeDeviceHistoryCoordinator {
+        notices.deviceHistory
+    }
 
     /// Screen recording permission — polled periodically via SCShareableContent.
     public var screenRecordingGranted: Bool { capture.screenRecordingGranted }
@@ -760,7 +759,6 @@ public final class AppState {
 
     private var tunnelLifecycleObservationEnabled = false
     private var previousTunnelLifecycleState: TunnelLifecycleState?
-    private var notificationRequestTask: Task<Void, Never>?
     private var activationObserver: NSObjectProtocol?
     internal var terminationDrainer: any TerminationDraining = RemixQueue.shared
     internal var terminationDrainRunner: @MainActor (@escaping @Sendable () async -> Void) async throws -> Void = { operation in
@@ -1661,7 +1659,7 @@ public final class AppState {
 #endif
         await tunnelLifecycleOwner.reevaluatePairing()
         reconcileDashboardLockPairing()
-        noticeLoop?.routeOrPairingChanged()
+        notices.routeOrPairingChanged()
         uploadCoordinator.refreshLastJournalDelivery()
     }
 
@@ -2136,28 +2134,19 @@ public final class AppState {
     }
 
     public func refreshNotificationAuthorizationStatus() async {
-        notificationAuthorizationStatus = await notifier.currentAuthorizationStatus()
+        _ = await notices.refreshAuthorizationStatus()
     }
 
     public func refreshNotificationAuthorizationStatusSoon() {
-        Task { [weak self] in
-            await self?.refreshNotificationAuthorizationStatus()
-        }
+        notices.refreshAuthorizationStatusSoon()
     }
 
     public func bootstrapNotificationAuthorization() async {
-        await requestProvisionalNotificationAuthorizationIfNeeded()
+        await notices.bootstrapAuthorization()
     }
 
     public func elevateNotifications() {
-        NSApp.activate(ignoringOtherApps: true)
-        notificationRequestTask?.cancel()
-        notificationRequestTask = Task { [weak self] in
-            guard let self else { return }
-            _ = await self.notifier.requestAuthorization(options: [.alert, .sound])
-            guard !Task.isCancelled else { return }
-            await self.refreshNotificationAuthorizationStatus()
-        }
+        notices.elevateNotifications()
     }
 
     public func startObservingActivation() {
@@ -2183,16 +2172,6 @@ public final class AppState {
 
     internal func refreshMicrophoneAuthorization() {
         capture.refreshMicrophoneAuthorization()
-    }
-
-    private func requestProvisionalNotificationAuthorizationIfNeeded() async {
-        await refreshNotificationAuthorizationStatus()
-        guard !Task.isCancelled else { return }
-        if notificationAuthorizationStatus == .notDetermined {
-            _ = await notifier.requestAuthorization(options: [.alert, .sound, .provisional])
-        }
-        guard !Task.isCancelled else { return }
-        await refreshNotificationAuthorizationStatus()
     }
 
     /// Auto-adds any newly detected microphones to the priority list
@@ -2458,8 +2437,10 @@ public final class AppState {
         WebTileOpener.shared.forgetJournal()
         dashboardLockPairingState = .cleared
         dashboardLock.changeJournal()
-        noticeDeviceHistory.discardAllPending()
-        reconcileDeviceHistoryPairing()
+        notices.discardPendingDeviceHistory()
+        if !reconcileDeviceHistoryPairingAndReportChange() {
+            notices.routeOrPairingChanged()
+        }
         await obsidianSource?.restartFirstSetup()
         await screenshotSource?.restartFirstSetup()
         await photosSource?.restartFirstSetup()
@@ -2483,8 +2464,10 @@ public final class AppState {
             uploadCoordinator?.updatePairedIngestIdentity(currentPairedIngestIdentity())
             _ = pairingCoordinator.refreshPendingActions(markConfirmed: false)
         }
-        noticeDeviceHistory.discardAllPending()
-        reconcileDeviceHistoryPairing()
+        notices.discardPendingDeviceHistory()
+        if !reconcileDeviceHistoryPairingAndReportChange() {
+            notices.routeOrPairingChanged()
+        }
     }
 
     /// The sync identity is the paired journal whose mark the owner answered, not
@@ -2603,7 +2586,11 @@ public final class AppState {
         let journalMarkConfirmationStore = UserDefaultsJournalMarkConfirmationStore()
         self.journalMarkConfirmationStore = journalMarkConfirmationStore
         self.heldSocialJoinStore = FileHeldSocialJoinStore()
-        self.noticeDeviceHistory = NoticeDeviceHistoryCoordinator(store: FileNoticeDeviceHistoryStore())
+        self.notices = NoticeController(
+            notifier: notifier,
+            initialAuthorizationStatus: .notDetermined,
+            deviceHistoryStore: FileNoticeDeviceHistoryStore()
+        )
         let lastDeliveryStore = UserDefaultsLastJournalDeliveryStore()
         let setupModel = SetupModel(
             enabled: nativeSetupEnabled,
@@ -2635,7 +2622,6 @@ public final class AppState {
         }
         self.triggerTunnelConnectedSync = triggerTunnelConnectedSync
         self.journalURLOpener = journalURLOpener
-        self.notifier = notifier
         self.loginService = loginService
         self.loginItemRegistrationReconciler = LoginItemRegistrationReconciler(
             loginService: loginService,
@@ -2956,6 +2942,7 @@ public final class AppState {
         configureTerminalSource()
         observeSharedSourceInputs()
         startSyncPresentationObservation()
+        wireNoticeController()
         observeDashboardLockPairing()
         syncMicrophonePriorityList()
 
@@ -2992,7 +2979,7 @@ public final class AppState {
             safariExtensionHealth.stop()
 #endif
             privateWindowAccessibilityMonitor.stop()
-            notificationRequestTask?.cancel()
+            notices.stop()
             syncPresentationTimerTask?.cancel()
             if let activationObserver {
                 NotificationCenter.default.removeObserver(activationObserver)
@@ -3244,7 +3231,6 @@ public final class AppState {
         self.sameMachinePairStart = sameMachinePairStart
         self.triggerTunnelConnectedSync = triggerTunnelConnectedSync
         self.journalURLOpener = journalURLOpener
-        self.notifier = notifier
         self.loginService = loginService
         self.loginItemRegistrationReconciler = LoginItemRegistrationReconciler(
             loginService: loginService,
@@ -3260,13 +3246,21 @@ public final class AppState {
             ?? InMemoryJournalMarkConfirmationStore(settled: false)
         self.journalMarkConfirmationStore = journalMarkConfirmationStore
         self.heldSocialJoinStore = providedHeldSocialJoinStore ?? InMemoryHeldSocialJoinStore()
-        self.noticeDeviceHistory = NoticeDeviceHistoryCoordinator(
-            store: providedNoticeDeviceHistoryStore ?? InMemoryNoticeDeviceHistoryStore()
+        self.notices = NoticeController(
+            notifier: notifier,
+            initialAuthorizationStatus: notificationStatus,
+            deviceHistoryStore: providedNoticeDeviceHistoryStore ?? InMemoryNoticeDeviceHistoryStore(),
+            preferences: InMemoryNoticePreferenceStore(),
+            presenter: NoticePresenter(
+                add: { _, _, _ in true },
+                removePending: { _ in },
+                removeDelivered: { _ in },
+                ownIdentifiers: { [] }
+            )
         )
         self.recorder = recorder
         self.logAdapter = logAdapter
         let lastDeliveryStore = providedLastDeliveryStore ?? InMemoryLastJournalDeliveryStore()
-        self.notificationAuthorizationStatus = notificationStatus
         self.recoveryCoordinator = .shared
         let silenceMusicHolder = DebugSettingHolder(value: true)
         self.silenceMusicHolder = silenceMusicHolder
@@ -3414,6 +3408,7 @@ public final class AppState {
         configureScreenPreviewInvalidation()
         uploadCoordinator.refreshLastSuccessfulJournalContact()
         uploadCoordinator.refreshLastJournalDelivery()
+        wireNoticeController()
         observeDashboardLockPairing()
 
         // No pause restore, no segment recovery,
@@ -3480,7 +3475,7 @@ public final class AppState {
             dashboardLockPairingState = .cleared
             if shouldReset {
                 dashboardLock.changeJournal()
-                noticeLoop?.routeOrPairingChanged()
+                notices.routeOrPairingChanged()
             }
             return
         }
@@ -3495,7 +3490,7 @@ public final class AppState {
         case .paired(let previous) where previous != revision:
             dashboardLockPairingState = .paired(revision)
             dashboardLock.changeJournal()
-            noticeLoop?.routeOrPairingChanged()
+            notices.routeOrPairingChanged()
         case .paired:
             break
         case .untracked, .cleared:
@@ -3809,129 +3804,8 @@ public final class AppState {
         return tilePins?.isOffline ?? false
     }
 
-    func noticePairingKey() -> String? {
-        guard let identity = tunnelLifecycleOwner.cachedPairingIdentity else { return nil }
-        return "\(identity.instanceID):\(identity.fingerprint)"
-    }
-
-    var noticeDoor: NoticeDoor {
-        let currentPairing = noticePairingKey()
-        let connected = currentPairing != nil
-        let covered = dashboardLock.covered
-        if let noticeLoop {
-            _ = noticeLoop.preferenceRevision
-            if let currentPairing, noticeLoop.engine.pairing == currentPairing {
-                return noticeLoop.door(connected: true, covered: covered)
-            }
-            let pref = currentPairing.map { noticeLoop.preferences.isOn(pairing: $0) } ?? false
-            return NoticeDoor(
-                authorization: NoticePermission(status: notificationAuthorizationStatus),
-                preferenceOn: connected && pref,
-                support: .unknown,
-                history: [],
-                connected: connected,
-                screenLocked: noticeLoop.engine.screenLocked,
-                covered: covered || noticeLoop.engine.covered
-            )
-        }
-        return NoticeDoor(
-            authorization: NoticePermission(status: notificationAuthorizationStatus),
-            preferenceOn: false,
-            support: .unknown,
-            history: [],
-            connected: connected,
-            screenLocked: false,
-            covered: covered
-        )
-    }
-
-    var noticeAlertsOn: Bool {
-        guard let pairing = noticePairingKey() else { return false }
-        if let noticeLoop {
-            _ = noticeLoop.preferenceRevision
-            if noticeLoop.engine.pairing == pairing {
-                return noticeLoop.engine.preference
-            }
-            return noticeLoop.preferences.isOn(pairing: pairing)
-        }
-        return false
-    }
-
-    func setNoticeAlerts(_ on: Bool) {
-        guard let pairing = noticePairingKey() else { return }
-        noticeLoop?.setPreference(on, pairing: pairing)
-    }
-
-    var noticeTestRequested = false
-    /// Keep the Settings local test button hidden on landing builds until
-    /// `POST /api/notifications/test` is backed on the journal main branch.
-    var noticeTestControlEnabled = false
-
-    var noticeTestControlVisible: Bool {
-        noticeTestContext() != nil
-    }
-
-    func sendNoticeTest() {
-        guard !noticeTestInFlight, let context = noticeTestContext() else { return }
-        noticeTestRequested = false
-        noticeTestInFlight = true
-        let pairing = context.pairing
-        let generation = context.generation
-        let title = NoticeCopy.sectionTitle
-        Task { @MainActor [weak self] in
-            guard let self else { return }
-            defer { self.noticeTestInFlight = false }
-            guard let request = NoticeRequestBuilder.post(
-                base: tunnelIdentityBase(localPort: self.noticeLoop?.port()),
-                path: NoticeRequestBuilder.localTestPath,
-                body: NoticeRequestBuilder.localTestBody
-            ), NoticeRequestBuilder.isPrepared(request) else { return }
-            let result = await self.noticeLoop?.transport.post(request)
-                ?? NoticeHTTPResult(status: 0, body: Data(), failed: true)
-            guard let id = NoticeRequestBuilder.acceptedLocalTestID(result) else { return }
-            let liveStatus = await self.notifier.currentAuthorizationStatus()
-            self.notificationAuthorizationStatus = liveStatus
-            guard let fresh = self.noticeTestContext(authorizationOverride: liveStatus),
-                  fresh.pairing == pairing,
-                  fresh.generation == generation,
-                  let loop = self.noticeLoop else { return }
-            let posted = await loop.postLocalTest(
-                pairing: pairing,
-                generation: generation,
-                id: id,
-                title: title,
-                sound: fresh.sound
-            )
-            if posted {
-                self.noticeTestRequested = true
-            }
-        }
-    }
-
-    private func noticeTestContext(
-        authorizationOverride: UNAuthorizationStatus? = nil
-    ) -> (pairing: String, generation: String, sound: Bool)? {
-        guard noticeTestControlEnabled else { return nil }
-        let door = noticeDoor
-        guard door.connected, !door.screenLocked, !door.covered, door.support == .ready, door.preferenceOn else { return nil }
-        let status = authorizationOverride ?? notificationAuthorizationStatus
-        guard status == .authorized || status == .provisional else { return nil }
-        guard let pairing = noticePairingKey(), !pairing.isEmpty else { return nil }
-        guard let loop = noticeLoop, loop.engine.pairing == pairing else { return nil }
-        guard let generation = loop.engine.generation, !generation.isEmpty else { return nil }
-        return (pairing, generation, status == .authorized)
-    }
-
     func openNotice(_ click: NoticeIdentifier.Click) {
-        noticeLoop?.openClicked(click)
-    }
-
-    func openNoticeHistory() {
-        noticeLoop?.openList()
-    }
-
-    func retryNotices() {
-        noticeLoop?.retry()
+        notices.openNotice(click)
     }
 
     func verifiedDeviceHistoryPairingState() -> DeviceHistoryPairingState {
@@ -3952,340 +3826,76 @@ public final class AppState {
     }
 
     func recordUpdateAnnouncementForDeviceHistory(version: String, at: Date = Date()) {
-        let recorded = noticeDeviceHistory.recordAnnouncement(
-            version: version,
-            at: at,
-            pairingState: verifiedDeviceHistoryPairingState()
-        )
-        if recorded {
-            noticeLoop?.noteDeviceHistoryPending()
-        }
+        notices.recordUpdateAnnouncement(version: version, at: at)
     }
 
     func recoverPendingUpdateAnnouncementHistory(
         from updateController: UpdateController,
         now: Date = Date()
-    ) {
-        let recoverableVersion: String?
-        switch updateController.durableUpdateStatus {
-        case .available(let version, _),
-             .staged(let version, _),
-             .failedWithAvailable(let version),
-             .deferred(let version):
-            recoverableVersion = version
-        case .failed, .upToDate, .idle:
-            recoverableVersion = nil
-        }
-        let recorded = noticeDeviceHistory.recoverInterruptedAnnouncement(
-            announcedVersion: updateController.announcedUpdateVersion,
-            recoverableVersion: recoverableVersion,
-            checkedAt: updateController.lastCheckedAt,
-            now: now,
-            pairingState: verifiedDeviceHistoryPairingState()
-        )
-        if recorded {
-            noticeLoop?.noteDeviceHistoryPending()
-        }
+    ) async {
+        await notices.recoverPendingUpdateAnnouncementHistory(from: updateController, now: now)
     }
 
     func reconcileDeviceHistoryPairing() {
+        _ = reconcileDeviceHistoryPairingAndReportChange()
+    }
+
+    @discardableResult
+    private func reconcileDeviceHistoryPairingAndReportChange() -> Bool {
         let state = verifiedDeviceHistoryPairingState()
-        let materialized = noticeDeviceHistory.reconcile(pairingState: state)
-        if materialized || !noticeDeviceHistory.pendingNotices(for: state).isEmpty {
-            noticeLoop?.noteDeviceHistoryPending()
+        notices.reconcilePairingState()
+        guard lastNotifiedNoticePairingState != state else { return false }
+        let hadPrevious = lastNotifiedNoticePairingState != nil
+        lastNotifiedNoticePairingState = state
+        if hadPrevious {
+            notices.routeOrPairingChanged()
+            return true
         }
+        return false
     }
 
     var unsyncedDeviceNotices: [PendingDeviceNotice] {
-        Array(noticeDeviceHistory.pendingNotices(for: verifiedDeviceHistoryPairingState()).reversed())
-    }
-
-    var deviceHistoryNeedsRetry: Bool {
-        guard !unsyncedDeviceNotices.isEmpty else { return false }
-        return noticeLoop?.deviceHistoryNeedsRetry ?? false
+        notices.unsyncedDeviceNotices
     }
 
     @discardableResult
     func openUnsyncedDeviceNotice(eventID: String) -> Bool {
-        let door = noticeDoor
-        guard !door.screenLocked, !door.covered else { return false }
-        let changed = noticeDeviceHistory.markRead(
-            eventID: eventID,
-            pairingState: verifiedDeviceHistoryPairingState()
-        )
-        if changed {
-            noticeLoop?.noteDeviceHistoryPending()
-        }
-        return changed
+        notices.openUnsyncedDeviceNotice(eventID: eventID)
     }
 
     /// Starts the paired notice subscriber. Idempotent, and not part of tunnel start:
     /// tests construct this state and start the tunnel without a notice loop.
     func startNoticeLoop() {
-        if noticeLoop == nil {
-            noticeLoop = makeNoticeLoop()
-        }
-        noticeLoop?.start()
+        notices.start()
     }
 
     func stopNoticeLoop() {
-        noticeLoop?.stop()
+        notices.stop()
     }
 
-    func attachNoticeWebView(_ webView: WKWebView) {
-        noticeWebView = webView
-    }
-
-    func detachNoticeWebView(_ webView: WKWebView) {
-        clearNoticeUserScript(on: webView)
-        guard noticeWebView === webView else { return }
-        noticeWebView = nil
-        noteNoticeWindowClosed()
-    }
-
-    /// Replaces only the notice host document-start user script, preserving all
-    /// unrelated user scripts (such as the import/export host bridge).
-    func syncNoticeUserScript(on webView: WKWebView) {
-        clearNoticeUserScript(on: webView)
-        guard let host = noticeLoop?.engine.host,
-              let source = NoticeHostScript.assignment(host) else { return }
-        webView.configuration.userContentController.addUserScript(WKUserScript(
-            source: source,
-            injectionTime: .atDocumentStart,
-            forMainFrameOnly: true,
-            in: .page
-        ))
-    }
-
-    private func clearNoticeUserScript(on webView: WKWebView) {
-        let controller = webView.configuration.userContentController
-        let kept = controller.userScripts.filter { !$0.source.contains("window.__solstoneNoticeHost=") }
-        controller.removeAllUserScripts()
-        for script in kept {
-            controller.addUserScript(script)
-        }
-    }
-
-    @discardableResult
-    func noteNoticeView(open: Bool, visible: Bool, covered: Bool, deliverPending: Bool = true) -> Bool {
-        let next = NoticeViewState(open: open, visible: visible, covered: covered)
-        let changed = noticeView != next
-        if changed {
-            noticeView = next
-        }
-        guard let loop = noticeLoop else { return false }
-        let current = loop.engine
-        let hadVisible = current.host.visible
-        let wasCovered = current.covered
-        var engine = current
-        engine.windowOpen = open
-        engine.windowVisible = visible
-        engine.covered = covered
-        engine.syncVisibility()
-        // JournalWebView.updateNSView calls this on every SwiftUI update. An in-place write to
-        // the observable `engine` always notifies, even for an equal value, which re-runs that
-        // update forever; write the synced engine back only when it differs.
-        if engine != current {
-            loop.engine = engine
-        }
-        if !engine.foreground {
-            cancelNoticeSelectionReadback()
-        }
-        var published = false
-        if changed || engine.host.visible != hadVisible {
-            publishNoticeHost()
-            published = true
-        }
-        if deliverPending && wasCovered && !covered && open && visible && !engine.screenLocked {
-            loop.deliverPending()
-        }
-        return published
-    }
-
-    @discardableResult
-    func refreshNoticeWindowVisibility(deliverPending: Bool = true) -> Bool {
-        guard let webView = noticeWebView else { return false }
-        let covered = webView.isHidden || dashboardLock.covered
-        let visible = JournalWebView.isWindowForeground(
-            window: webView.window,
-            appActive: NSApp?.isActive ?? false,
-            appHidden: NSApp?.isHidden ?? false,
-            covered: covered
-        )
-        return noteNoticeView(open: true, visible: visible, covered: covered, deliverPending: deliverPending)
-    }
-
-    func noteNoticeWindowClosed() {
-        cancelNoticeSelectionReadback()
-        noteNoticeView(open: false, visible: false, covered: dashboardLock.covered)
-    }
-
-    func noteNoticeNavigationAway() {
-        cancelNoticeSelectionReadback()
-    }
-
-    func noteNoticeNavigationFailed() {
-        cancelNoticeSelectionReadback()
-        noticeLoop?.releaseRoute()
-    }
-
-    private func cancelNoticeSelectionReadback() {
-        noticeSelectionTask?.cancel()
-        noticeSelectionTask = nil
-    }
-
-    func publishNoticeHost() {
-        cancelNoticeSelectionReadback()
-        guard let webView = noticeWebView, let loop = noticeLoop else { return }
-        syncNoticeUserScript(on: webView)
-        guard let script = NoticeHostScript.assignment(loop.engine.host) else { return }
-        noticeHostGeneration &+= 1
-        let generation = noticeHostGeneration
-        let identity = ObjectIdentifier(webView)
-        webView.evaluateJavaScript(script, in: nil, in: .page) { [weak self] _ in
-            Task { @MainActor [weak self] in
-                guard let self, self.noticeHostGeneration == generation else { return }
-                guard let webView = self.noticeWebView, ObjectIdentifier(webView) == identity else { return }
-                guard self.noticeLoop?.engine.host.intent != nil else { return }
-                self.readNoticeSelection(webView: webView, generation: generation)
-            }
-        }
-    }
-
-    /// The page echoes a tap after the host assignment. Read that echo on the
-    /// bounded schedule, and retire the click only on a visible match.
-    private func readNoticeSelection(webView: WKWebView, generation: UInt64) {
-        cancelNoticeSelectionReadback()
-        guard noticeWebView === webView, noticeHostGeneration == generation else { return }
-        guard noticeLoop?.engine.host.intent != nil else { return }
-        guard noticeLoop?.engine.covered != true, noticeLoop?.engine.screenLocked != true else { return }
-        let identity = ObjectIdentifier(webView)
-        noticeSelectionTask = Task { @MainActor [weak self, weak webView] in
-            await NoticeSelectionReadback.run(
-                canContinue: { [weak self, weak webView] in
-                    guard let self, webView != nil,
-                          self.noticeHostGeneration == generation,
-                          let current = self.noticeWebView,
-                          ObjectIdentifier(current) == identity,
-                          self.noticeLoop?.engine.covered != true,
-                          self.noticeLoop?.engine.screenLocked != true,
-                          self.noticeLoop?.engine.foreground == true else { return false }
-                    return true
-                },
-                read: { [weak webView] in
-                    guard let webView else { return (nil, nil) }
-                    let read = Task { @MainActor () -> (String?, String?) in
-                        let value = try await webView.callAsyncJavaScript(
-                            "return window.__solstoneNoticeSelection ?? null;",
-                            arguments: [:],
-                            in: nil,
-                            contentWorld: .page
-                        )
-                        let object = value as? [String: Any]
-                        return (object?["intent"] as? String, object?["id"] as? String)
-                    }
-                    let selection: (String?, String?)
-                    do {
-                        selection = try await withTimeout(seconds: 1) { @MainActor in
-                            try await read.value
-                        }
-                    } catch {
-                        selection = (nil, nil)
-                    }
-                    read.cancel()
-                    return selection
-                },
-                consume: { [weak self] intent, id in
-                    guard let self,
-                          self.noticeLoop?.engine.consumeSelection(intent: intent, id: id) == true else {
-                        return false
-                    }
-                    self.publishNoticeHost()
-                    return true
-                },
-                intentPending: { [weak self] in
-                    self?.noticeLoop?.engine.host.intent != nil
-                },
-                sleep: { duration in
-                    try? await Task.sleep(for: duration)
-                }
-            )
-            if let self, self.noticeHostGeneration == generation {
-                self.noticeSelectionTask = nil
-            }
-        }
-    }
-
-    internal func wireNoticeLoop(_ loop: NoticeLoop) {
-        loop.port = { [weak self] in self?.tunnelLifecycleOwner.localPort }
-        loop.pairing = { [weak self] in self?.noticePairingKey() }
-        loop.deviceHistory = noticeDeviceHistory
-        loop.verifiedPairing = { [weak self] in
+    private func wireNoticeController() {
+        notices.pairingState = { [weak self] in
             self?.verifiedDeviceHistoryPairingState() ?? .unpaired
         }
-        loop.deviceHistoryPort = { [weak self] in
+        notices.legacyPreferenceKey = { [weak self] in
+            guard let identity = self?.tunnelLifecycleOwner.cachedPairingIdentity else { return nil }
+            return "\(identity.instanceID):\(identity.fingerprint)"
+        }
+        notices.livePort = { [weak self] in
             self?.tunnelLifecycleOwner.sourcePort
         }
-        loop.carrier = { [weak self] in
-            guard let self else { return .direct }
-            if case .connected(_, via: .relay) = self.tunnelLifecycleOwner.state { return .relay }
-            return .direct
+        notices.isCovered = { [weak self] in
+            self?.dashboardLock.covered ?? false
         }
-        loop.view = { [weak self] in
-            guard let self else { return NoticeViewState() }
-            if self.noticeWebView != nil {
-                var state = self.noticeView
-                state.covered = state.covered || self.dashboardLock.covered
-                if state.covered { state.visible = false }
-                state.path = self.noticeWebView?.url?.path
-                return state
-            }
-            let open = self.openSceneIds.contains(.journal)
-            let covered = self.dashboardLock.covered
-            return NoticeViewState(open: open, visible: open && !covered, covered: covered)
+        notices.isOverlayShown = { [weak self] in
+            self?.dashboardLock.overlayShown ?? false
         }
-        loop.authorization = { [weak self] in
-            guard let self else { return .notDetermined }
-            return NoticePermission(status: await self.notifier.currentAuthorizationStatus())
+        notices.isJournalSceneOpen = { [weak self] in
+            self?.openSceneIds.contains(.journal) ?? false
         }
-        loop.open = { [weak self] destination in
+        notices.openJournal = { [weak self] destination in
             self?.openJournalWindowDirectly(destination)
         }
-        loop.hostPublisher = { [weak self] in
-            self?.publishNoticeHost()
-        }
-        loop.onPairingChanged = { [weak self] in
-            self?.noticeTestRequested = false
-        }
-        loop.visibleNoticeID = { [weak self] in
-            guard let self, let webView = self.noticeWebView, !webView.isHidden, !self.dashboardLock.overlayShown, self.noticeLoop?.engine.foreground == true else { return nil }
-            // One second is the whole sample. A page that does not answer leaves the arrival eligible.
-            let read = Task { @MainActor () -> String? in
-                let value = try await webView.callAsyncJavaScript(
-                    "return typeof window.__solstoneVisibleNoticeId === 'function' ? window.__solstoneVisibleNoticeId() : null;",
-                    arguments: [:],
-                    in: nil,
-                    contentWorld: .page
-                )
-                return value as? String
-            }
-            let sampled: String?
-            do {
-                sampled = try await withTimeout(seconds: 1) { @MainActor in
-                    try await read.value
-                }
-            } catch {
-                sampled = nil
-            }
-            read.cancel()
-            return sampled
-        }
-    }
-
-    private func makeNoticeLoop() -> NoticeLoop {
-        let loop = NoticeLoop()
-        wireNoticeLoop(loop)
-        return loop
     }
 
     internal func startTunnelLifecycleOwner() {
@@ -4342,7 +3952,7 @@ public final class AppState {
             exportTransferManager.handleTransportChange(newTransport: route == .relay ? "relay" : "local")
         case .error(.revoked), .error(.refusalsExhausted):
             exportTransferManager.cancelForUnpair()
-            noticeDeviceHistory.discardAllPending()
+            notices.discardPendingDeviceHistory()
             let hadLockState = dashboardLock.admitted
                 || dashboardLock.pinEnabled
                 || dashboardLock.journalTimeoutSeconds != nil
@@ -4355,7 +3965,7 @@ public final class AppState {
         }
         reconcileDashboardLockPairing()
         if previousState != newState {
-            noticeLoop?.routeOrPairingChanged()
+            notices.routeOrPairingChanged()
         }
 
         let becameConnected = isConnected(newState) && !isConnected(previousState)

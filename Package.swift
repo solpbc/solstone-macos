@@ -270,9 +270,6 @@ let package = Package(
             swiftSettings: [
                 .swiftLanguageMode(.v6),
                 .define("SOLSTONE_BROWSER_INTAKE_PREVIEW", .when(configuration: .debug))
-            ],
-            linkerSettings: [
-                .linkedFramework("Vision")
             ]
         ),
         .testTarget(
