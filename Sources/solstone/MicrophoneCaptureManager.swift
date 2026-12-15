@@ -178,6 +178,11 @@ public final class MicrophoneCaptureManager: @unchecked Sendable {
         return capture.authorizeChoice(choice)
     }
 
+    internal func authorizeChoice(for uid: String, choice: MicrophoneChoice?, layoutResult: MicrophoneMonitor.MicrophoneLayoutResult) -> Bool {
+        guard let capture = lock.withLock({ captures[uid] }) else { return false }
+        return capture.authorizeChoice(choice, layoutResult: layoutResult)
+    }
+
     public func revokeUnacceptedAudio(for uid: String) {
         lock.lock()
         defer { lock.unlock() }

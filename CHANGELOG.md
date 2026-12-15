@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- the solstone app on your mac uses less CPU during intake and does less background work while paused.
 - the solstone app on your mac uses less CPU while paused, idle, or showing settings.
 - the solstone app on your mac does less steady background disk and CPU work while running.
 - the status indicator in the window, the status pane, and the menu bar now agree on what's syncing and what's waiting across all sources on your mac. the count covers only finished items queued for your journal, status shows "syncing" only while items are moving and "waiting" between transfers, and a screen session that also carries audio or activity is listed once under screen.

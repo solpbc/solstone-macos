@@ -51,7 +51,15 @@ final class WindowExclusionManager {
     private var tickTimer: Timer?
     private var isStreamReady = false
     private var isTicking = false
+    private var runningAppsByPID: [pid_t: ExclusionApp] = [:]
+    private var nonAppPIDs: Set<pid_t> = []
+    private var hasSeededRunningApps = false
     nonisolated(unsafe) private var observers: [NSObjectProtocol] = []
+    private let workspaceNotificationCenter: NotificationCenter
+    private let onScreenWindowsProvider: @MainActor () -> [ExclusionWindow]
+    private let runningAppsProvider: @MainActor () -> [ExclusionApp]
+    private let lookupRunningApp: @MainActor (pid_t) -> ExclusionApp?
+    private let notificationAppExtractor: @Sendable (Notification) -> ExclusionApp?
     private var onFiltersChanged: (@MainActor ([CGDirectDisplayID: SCContentFilter]) async throws -> Void)?
     private var allDisplays: (@MainActor () -> [SCDisplay]?)?
     private var isRecording: (@MainActor () -> Bool)?
@@ -68,10 +76,31 @@ final class WindowExclusionManager {
         excludePrivateBrowsing: Bool,
         excludedTitlePatterns: [String],
         readsAccessibilityTitles: Bool = false,
-        verbose: Bool = false
+        verbose: Bool = false,
+        onScreenWindowsProvider: @MainActor @escaping () -> [ExclusionWindow] = { WindowExclusionManager.onScreenWindows() },
+        runningAppsProvider: @MainActor @escaping () -> [ExclusionApp] = {
+            NSWorkspace.shared.runningApplications.map {
+                ExclusionApp(pid: $0.processIdentifier, name: $0.localizedName ?? "", bundleIdentifier: $0.bundleIdentifier)
+            }
+        },
+        lookupRunningApp: @MainActor @escaping (pid_t) -> ExclusionApp? = { pid in
+            NSRunningApplication(processIdentifier: pid).map {
+                ExclusionApp(pid: $0.processIdentifier, name: $0.localizedName ?? "", bundleIdentifier: $0.bundleIdentifier)
+            }
+        },
+        workspaceNotificationCenter: NotificationCenter = NSWorkspace.shared.notificationCenter,
+        notificationAppExtractor: @Sendable @escaping (Notification) -> ExclusionApp? = { notification in
+            guard let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication else { return nil }
+            return ExclusionApp(pid: app.processIdentifier, name: app.localizedName ?? "", bundleIdentifier: app.bundleIdentifier)
+        }
     ) {
         self.verbose = verbose
         self.readsAccessibilityTitles = readsAccessibilityTitles
+        self.onScreenWindowsProvider = onScreenWindowsProvider
+        self.runningAppsProvider = runningAppsProvider
+        self.lookupRunningApp = lookupRunningApp
+        self.workspaceNotificationCenter = workspaceNotificationCenter
+        self.notificationAppExtractor = notificationAppExtractor
         self.settings = ExclusionSettings(
             excludedAppNames: excludedAppNames,
             excludePrivateBrowsing: excludePrivateBrowsing,
@@ -90,9 +119,33 @@ final class WindowExclusionManager {
         self.isRecording = isRecording
 
         guard observers.isEmpty else { return }
-        let center = NSWorkspace.shared.notificationCenter
+        let center = workspaceNotificationCenter
+        let extractApp = notificationAppExtractor
+        observers.append(center.addObserver(forName: NSWorkspace.didLaunchApplicationNotification, object: nil, queue: .main) { [weak self] notification in
+            let app = extractApp(notification)
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                if let app, app.pid > 0 {
+                    if self.hasSeededRunningApps {
+                        self.runningAppsByPID[app.pid] = app
+                        self.nonAppPIDs.remove(app.pid)
+                    }
+                }
+                Task { @MainActor [weak self] in await self?.tick() }
+            }
+        })
+        observers.append(center.addObserver(forName: NSWorkspace.didTerminateApplicationNotification, object: nil, queue: .main) { [weak self] notification in
+            let app = extractApp(notification)
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                if let app, app.pid > 0 {
+                    self.runningAppsByPID.removeValue(forKey: app.pid)
+                    self.nonAppPIDs.remove(app.pid)
+                }
+                Task { @MainActor [weak self] in await self?.tick() }
+            }
+        })
         for name in [
-            NSWorkspace.didLaunchApplicationNotification,
             NSWorkspace.didActivateApplicationNotification,
             NSWorkspace.didDeactivateApplicationNotification,
         ] {
@@ -104,7 +157,7 @@ final class WindowExclusionManager {
 
     deinit {
         for observer in observers {
-            NSWorkspace.shared.notificationCenter.removeObserver(observer)
+            workspaceNotificationCenter.removeObserver(observer)
         }
         MainActor.assumeIsolated {
             tickTimer?.invalidate()
@@ -166,7 +219,7 @@ final class WindowExclusionManager {
     ) async -> [CGDirectDisplayID: SCContentFilter] {
         isStreamReady = false
         filterEpoch &+= 1
-        let plan = await computePlan()
+        let plan = await computePlan(forceRefreshApps: true)
         guard plan.hiddenPIDs.isEmpty == false else {
             currentPlan = plan
             lastFilters = base
@@ -191,8 +244,10 @@ final class WindowExclusionManager {
     }
 
     func streamBecameReady() async {
+        guard isRecording?() == true else { return }
         isStreamReady = true
         await tick()
+        guard isStreamReady, isRecording?() == true else { return }
         startTimer()
     }
 
@@ -204,6 +259,12 @@ final class WindowExclusionManager {
         isStreamReady = false
         tickTimer?.invalidate()
         tickTimer = nil
+    }
+
+    internal var isTickTimerActiveForTesting: Bool { tickTimer != nil }
+
+    internal func computePlanForTesting(forceRefreshApps: Bool = false) async -> ExclusionPlan {
+        await computePlan(forceRefreshApps: forceRefreshApps)
     }
 
     nonisolated static func filterMapKeys<D: DisplayIDProvider>(from displays: [D]) -> Set<CGDirectDisplayID> {
@@ -222,6 +283,10 @@ final class WindowExclusionManager {
                 needsReapply = false
             } else {
                 needsReapply = true
+                // A kept-out app absent from shareable content may have terminated without
+                // delivering a workspace notification; re-seed on the next tick so a dead PID
+                // cannot pin needsReapply for the rest of the segment.
+                hasSeededRunningApps = false
             }
         } catch {
             needsReapply = true
@@ -248,7 +313,7 @@ final class WindowExclusionManager {
         defer { isTicking = false }
 
         let epoch = filterEpoch
-        let plan = await computePlan()
+        let plan = await computePlan(forceRefreshApps: false)
         await reconcile(plan: plan) { [self] in
             let (filters, complete) = try await Self.filters(for: plan, displays: displays)
             try await onFiltersChanged?(filters)
@@ -265,8 +330,39 @@ final class WindowExclusionManager {
         return planned
     }
 
-    private func computePlan() async -> ExclusionPlan {
-        guard hasExclusions else { return .empty }
+    private func currentRunningApps(for windows: [ExclusionWindow], forceRefresh: Bool) -> [ExclusionApp] {
+        if !hasSeededRunningApps || forceRefresh {
+            runningAppsByPID = Dictionary(
+                runningAppsProvider()
+                    .filter { $0.pid > 0 }
+                    .map { ($0.pid, $0) },
+                uniquingKeysWith: { _, latest in latest }
+            )
+            nonAppPIDs.removeAll()
+            hasSeededRunningApps = true
+        } else {
+            let liveWindowPIDs = Set(windows.map(\.pid))
+            nonAppPIDs.formIntersection(liveWindowPIDs)
+            for pid in liveWindowPIDs where pid > 0 && runningAppsByPID[pid] == nil && !nonAppPIDs.contains(pid) {
+                if let app = lookupRunningApp(pid), app.pid > 0 {
+                    runningAppsByPID[app.pid] = app
+                } else {
+                    nonAppPIDs.insert(pid)
+                }
+            }
+        }
+        return Array(runningAppsByPID.values)
+    }
+
+    private func computePlan(forceRefreshApps: Bool) async -> ExclusionPlan {
+        guard hasExclusions else {
+            if forceRefreshApps {
+                hasSeededRunningApps = false
+                runningAppsByPID.removeAll()
+                nonAppPIDs.removeAll()
+            }
+            return .empty
+        }
         let reader = self.reader
         if readsAccessibilityTitles && settings.excludePrivateBrowsing {
             let health = await Task.detached { reader.health() }.value
@@ -275,10 +371,8 @@ final class WindowExclusionManager {
             settings.accessibilityTitlesWorking = false
         }
 
-        let windows = Self.onScreenWindows()
-        let apps = NSWorkspace.shared.runningApplications.map {
-            ExclusionApp(pid: $0.processIdentifier, name: $0.localizedName ?? "", bundleIdentifier: $0.bundleIdentifier)
-        }
+        let windows = onScreenWindowsProvider()
+        let apps = currentRunningApps(for: windows, forceRefresh: forceRefreshApps)
         let pids = planner.windowsNeedingAccessibilityTitles(windows: windows, apps: apps, settings: settings)
         var titles: [CGWindowID: String] = [:]
         if !pids.isEmpty {

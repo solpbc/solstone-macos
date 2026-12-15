@@ -254,6 +254,112 @@ struct MicrophoneRecoveryTests {
         capture.stop()
     }
 
+    @Test @MainActor func livenessTickDeduplicatesHALReadsAcrossHealthyAndRecoveringMicrophones() async throws {
+        let root = try makeTempDirectory("mic-liveness-hal-dedup")
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let mic1 = device(10, uid: "mic-1", name: "Mic One")
+        let mic2 = device(20, uid: "mic-2", name: "Mic Two")
+        let devices = [mic1, mic2]
+        let lab = MicEngineLab()
+
+        let managerDeviceCalls = LockedCounter()
+        let managerLayoutCalls = LockedCounter()
+        let captureResolveCalls = LockedCounter()
+        let captureLayoutCalls = LockedCounter()
+
+        let shared = MicrophoneCaptureManager(captureFactory: { dev, gain, verbose in
+            ExternalMicCapture(
+                device: dev,
+                gain: gain,
+                verbose: verbose,
+                engineFactory: { lab.make() },
+                resolveDeviceID: { uid in
+                    captureResolveCalls.increment()
+                    return devices.first { $0.uid == uid }?.id
+                },
+                layoutReader: { _ in
+                    captureLayoutCalls.increment()
+                    return testOneChannelLayout
+                }
+            )
+        })
+        let manager = CaptureManager(
+            storageManager: StorageManager(baseDirectory: root),
+            finalizer: FakeFinalizer(),
+            microphoneDevices: {
+                managerDeviceCalls.increment()
+                return devices
+            },
+            layoutReader: { _ in
+                managerLayoutCalls.increment()
+                return testOneChannelLayout
+            },
+            inputDevicesQuery: { devices },
+            streamFactory: defaultCaptureStreamFactory,
+            recoveryScheduler: CaptureLifecycleManager.liveRecoveryScheduler,
+            microphoneCaptureManager: shared
+        )
+
+        _ = await manager.enqueueTransition(.start(reason: .user, sources: .microphone, disabledMicUIDs: [], enabledMicUIDs: []))
+        #expect(shared.getCapture(for: "mic-1")?.isCapturing == true)
+        #expect(shared.getCapture(for: "mic-2")?.isCapturing == true)
+
+        let devBefore = managerDeviceCalls.count
+        let mgrLayoutBefore = managerLayoutCalls.count
+        let capResolveBefore = captureResolveCalls.count
+        let capLayoutBefore = captureLayoutCalls.count
+
+        manager.handleLivenessTick()
+
+        // 2 healthy capturing mics: 1 manager device enum, 2 manager layout reads, 0 capture HAL reads.
+        #expect(managerDeviceCalls.count - devBefore == 1)
+        #expect(managerLayoutCalls.count - mgrLayoutBefore == 2)
+        #expect(captureResolveCalls.count - capResolveBefore == 0)
+        #expect(captureLayoutCalls.count - capLayoutBefore == 0)
+        #expect(manager.currentAudioHealthNote == nil)
+
+        // When 1 of 2 mics stops capturing, refreshAudioHealth enumerates devices at most once and reports the issue.
+        shared.getCapture(for: "mic-2")?.stop()
+        let healthDevBefore = managerDeviceCalls.count
+        let healthLayoutBefore = managerLayoutCalls.count
+        manager.refreshAudioHealth()
+        #expect(managerDeviceCalls.count - healthDevBefore == 1)
+        #expect(managerLayoutCalls.count - healthLayoutBefore == 1)
+        #expect(manager.currentAudioHealthNote != nil)
+        _ = await manager.enqueueTransition(.stop(reason: .user))
+        shared.stopAll()
+    }
+
+    @Test func authorizeChoiceWithPreReadLayoutEnforcesAdmissionWithoutHALReads() throws {
+        let lab = MicEngineLab()
+        let resolveCalls = LockedCounter()
+        let layoutCalls = LockedCounter()
+        let capture = ExternalMicCapture(
+            device: device(10, uid: "u", name: "Multi"),
+            gain: 1,
+            engineFactory: { lab.make() },
+            resolveDeviceID: { _ in resolveCalls.increment(); return 10 },
+            layoutReader: { _ in layoutCalls.increment(); return testOneChannelLayout }
+        )
+        let matchingFingerprint = MicrophoneLayoutFingerprint(streams: [MicrophoneLayoutFingerprint.StreamSpan(startingChannel: 1, channelCount: 4)])
+        let driftedFingerprint = MicrophoneLayoutFingerprint(streams: [MicrophoneLayoutFingerprint.StreamSpan(startingChannel: 1, channelCount: 8)])
+        let matchingLayout = MicrophoneMonitor.MicrophoneLayoutResult.available(
+            MicrophoneMonitor.MicrophoneLayout(fingerprint: matchingFingerprint, channelCount: 4, labels: [])
+        )
+        let driftedLayout = MicrophoneMonitor.MicrophoneLayoutResult.available(
+            MicrophoneMonitor.MicrophoneLayout(fingerprint: driftedFingerprint, channelCount: 8, labels: [])
+        )
+        let choice = MicrophoneChoice(ordinal: 2, fingerprint: matchingFingerprint)
+
+        #expect(capture.authorizeChoice(choice, layoutResult: matchingLayout))
+        #expect(!capture.authorizeChoice(choice, layoutResult: driftedLayout))
+        #expect(!capture.authorizeChoice(choice, layoutResult: .unavailable))
+        #expect(capture.authorizeChoice(nil, layoutResult: testOneChannelLayout))
+        #expect(resolveCalls.count == 0)
+        #expect(layoutCalls.count == 0)
+    }
+
     @Test func admittedPCMFromARetiredEngineStillDrains() async throws {
         let lab = MicEngineLab(), id = LockedValue<AudioDeviceID>(); id.set(10)
         let clock = LockedValue<Double>(); clock.set(0)

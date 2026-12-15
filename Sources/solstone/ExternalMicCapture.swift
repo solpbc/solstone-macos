@@ -250,6 +250,22 @@ public final class ExternalMicCapture: @unchecked Sendable {
 
     @discardableResult
     public func authorizeChoice(_ choice: MicrophoneChoice?) -> Bool {
+        applyAdmittedChoiceUpdate(choice)
+        // A repeat of the current choice still re-evaluates admission. Revocation
+        // leaves the saved ordinal nil and recording disabled; a mono clear has
+        // to turn recording back on without inventing a different choice.
+        return checkChoiceAdmission()
+    }
+
+    /// Evaluates choice admission using a layout just read for this device in the same tick,
+    /// avoiding a redundant HAL device enumeration and layout query while preserving drift checks.
+    @discardableResult
+    internal func authorizeChoice(_ choice: MicrophoneChoice?, layoutResult: MicrophoneMonitor.MicrophoneLayoutResult) -> Bool {
+        applyAdmittedChoiceUpdate(choice)
+        return evaluateChoiceAdmission(layoutResult: layoutResult)
+    }
+
+    private func applyAdmittedChoiceUpdate(_ choice: MicrophoneChoice?) {
         let changed = callbackLock.withLock { () -> Bool in
             guard admittedChoice != choice else { return false }
             admittedChoice = choice
@@ -265,10 +281,6 @@ public final class ExternalMicCapture: @unchecked Sendable {
                 self?.clearConverterWithoutDraining()
             }
         }
-        // A repeat of the current choice still re-evaluates admission. Revocation
-        // leaves the saved ordinal nil and recording disabled; a mono clear has
-        // to turn recording back on without inventing a different choice.
-        return checkChoiceAdmission()
     }
 
     @discardableResult
@@ -317,8 +329,11 @@ public final class ExternalMicCapture: @unchecked Sendable {
         guard let currentID = resolveDeviceID(device.uid) else {
             return callbackLock.withLock { denyChoiceAdmissionLocked() }
         }
-        let result = layoutReader(currentID)
-        switch result {
+        return evaluateChoiceAdmission(layoutResult: layoutReader(currentID))
+    }
+
+    private func evaluateChoiceAdmission(layoutResult: MicrophoneMonitor.MicrophoneLayoutResult) -> Bool {
+        switch layoutResult {
         case .unavailable:
             return callbackLock.withLock { denyChoiceAdmissionLocked() }
         case .available(let layout):

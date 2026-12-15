@@ -453,4 +453,168 @@ struct ProtectedVideoMonitorTests {
         #expect(manager.state == .recording)
         #expect(nowBox.now == clockBefore)
     }
+
+    // 9. checkProtectedVideo skips windowListProvider and clears clearSince when paused without .protectedVideo, recording mic-only, or toggle disabled.
+    @Test @MainActor func checkProtectedVideoSkipsWindowListAndClearsDebounceWhenNotNeeded() async throws {
+        let root = try makeTempDirectory("skip-window-list")
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let nowBox = NowBox()
+        let windowBox = WindowBox()
+        let listCalls = LockedCounter()
+        let manager = CaptureManager(
+            storageManager: StorageManager(baseDirectory: root),
+            segmentFactory: { outputDirectory, _, _, _ in FakeCaptureSegment(outputDirectory: outputDirectory) },
+            allowsEmptyDisplayConfigurationForTesting: true,
+            pauseForProtectedVideo: true,
+            protectedVideoTitlePatterns: [],
+            protectedVideoTimerEnabled: false,
+            windowList: {
+                listCalls.increment()
+                return windowBox.windows
+            }
+        )
+        manager.setNowForTesting { nowBox.now }
+
+        let segment = FakeCaptureSegment(outputDirectory: root.appendingPathComponent("120000_300.incomplete"))
+        manager.seedRecordingForTesting(currentSegment: segment)
+
+        // Seed clearSince by entering .protectedVideo pause and clearing once.
+        windowBox.windows = [OnScreenWindowRecord(windowID: 101, pid: 200, ownerName: "Google Chrome", title: "Netflix")]
+        await manager.checkProtectedVideo()
+        #expect(manager.state == .paused(reasons: [.protectedVideo]))
+        windowBox.windows = []
+        await manager.checkProtectedVideo()
+        #expect(manager.clearSinceForTesting != nil)
+
+        // Toggle OFF while paused for .protectedVideo: resumes without calling windowListProvider.
+        let callsBeforeToggleOff = listCalls.count
+        manager.updateProtectedVideoSettings(pause: false, patterns: [])
+        await manager.checkProtectedVideo()
+        #expect(manager.state == .recording)
+        #expect(listCalls.count == callsBeforeToggleOff)
+        #expect(manager.clearSinceForTesting == nil)
+
+        // Recording with pauseForProtectedVideo == false: 0 windowListProvider calls and clears stale clearSince.
+        manager.setProtectedVideoClearSinceForTesting(nowBox.now)
+        let callsBeforeDisabledRec = listCalls.count
+        await manager.checkProtectedVideo()
+        #expect(listCalls.count == callsBeforeDisabledRec)
+        #expect(manager.clearSinceForTesting == nil)
+
+        // Paused solely for .user: 0 windowListProvider calls and clears stale clearSince.
+        manager.updateProtectedVideoSettings(pause: true, patterns: [])
+        _ = await manager.enqueueTransition(.pause(reason: .user, stopAudio: true))
+        #expect(manager.state == .paused(reasons: [.user]))
+        manager.setProtectedVideoClearSinceForTesting(nowBox.now)
+        let callsBeforeUserPause = listCalls.count
+        await manager.checkProtectedVideo()
+        #expect(listCalls.count == callsBeforeUserPause)
+        #expect(manager.clearSinceForTesting == nil)
+
+        // Recording microphone-only: 0 windowListProvider calls and clears stale clearSince.
+        let micManager = CaptureManager(
+            storageManager: StorageManager(baseDirectory: root),
+            segmentFactory: { outputDirectory, _, _, _ in FakeCaptureSegment(outputDirectory: outputDirectory, successfulSources: .microphone) },
+            allowsEmptyDisplayConfigurationForTesting: true,
+            pauseForProtectedVideo: true,
+            protectedVideoTitlePatterns: [],
+            protectedVideoTimerEnabled: false,
+            windowList: {
+                listCalls.increment()
+                return windowBox.windows
+            }
+        )
+        micManager.seedRecordingForTesting(currentSegment: FakeCaptureSegment(outputDirectory: root.appendingPathComponent("120500_300.incomplete"), successfulSources: .microphone), sources: .microphone)
+        micManager.setProtectedVideoClearSinceForTesting(nowBox.now)
+        let callsBeforeMicOnly = listCalls.count
+        await micManager.checkProtectedVideo()
+        #expect(listCalls.count == callsBeforeMicOnly)
+        #expect(micManager.clearSinceForTesting == nil)
+    }
+
+    // 10. With protectedVideoTimerEnabled: true, monitoring disarms when paused for .user / toggle OFF / mic-only, re-arms on settings enable or screen recovery, clears clearSince on disarm, and stops WindowExclusionManager across pauses.
+    @Test @MainActor func protectedVideoMonitoringArmsOnlyWhenNeededAndStopsExclusionOnPause() async throws {
+        let root = try makeTempDirectory("arm-disarm-timer")
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let nowBox = NowBox()
+        let windowBox = WindowBox()
+        let listCalls = LockedCounter()
+        let center = NotificationCenter()
+        let nextSegmentSources = LockedValue<CaptureSources>()
+        nextSegmentSources.set(.microphone)
+        let manager = CaptureManager(
+            storageManager: StorageManager(baseDirectory: root),
+            segmentFactory: { outputDirectory, _, _, _ in
+                FakeCaptureSegment(outputDirectory: outputDirectory, successfulSources: nextSegmentSources.current ?? .screen)
+            },
+            allowsEmptyDisplayConfigurationForTesting: true,
+            pauseForProtectedVideo: true,
+            protectedVideoTitlePatterns: [],
+            protectedVideoTimerEnabled: true,
+            windowList: {
+                listCalls.increment()
+                return windowBox.windows
+            },
+            workspaceNotificationCenter: center
+        )
+        manager.setNowForTesting { nowBox.now }
+
+        // Degraded start requesting [.screen, .microphone] where only .microphone starts: disarmed and exclusion timer stays stopped.
+        let started = await manager.enqueueTransition(.start(reason: .user, sources: [.screen, .microphone], disabledMicUIDs: [], enabledMicUIDs: []))
+        guard case .committed = started else { Issue.record("expected start commit"); return }
+        #expect(manager.activeSources == .microphone)
+        #expect(!manager.isProtectedVideoMonitoringArmedForTesting)
+        try await Task.sleep(for: .milliseconds(600))
+        #expect(!manager.isWindowExclusionTimerActiveForTesting)
+
+        let callsWhileDisarmed = listCalls.count
+        center.post(name: NSWorkspace.didActivateApplicationNotification, object: nil)
+        await Task.yield()
+        #expect(listCalls.count == callsWhileDisarmed)
+
+        // Later rotation brings .screen into activeSources: monitoring arms automatically and streamReadyTask starts exclusion timer.
+        nextSegmentSources.set([.screen, .microphone])
+        let rotated = await manager.enqueueTransition(.rotate(reason: .boundary))
+        guard case .committed = rotated else { Issue.record("expected rotate commit"); return }
+        #expect(manager.activeSources.contains(.screen))
+        #expect(manager.isProtectedVideoMonitoringArmedForTesting)
+        try await waitUntil(timeout: .seconds(3)) { await MainActor.run { manager.isWindowExclusionTimerActiveForTesting } }
+
+        // Turning off protected-video setting while recording disarms monitoring immediately.
+        manager.updateProtectedVideoSettings(pause: false, patterns: [])
+        #expect(!manager.isProtectedVideoMonitoringArmedForTesting)
+
+        // Turning it back on re-arms monitoring; workspace notification with Netflix pauses capture and stops the LIVE exclusion timer.
+        manager.updateProtectedVideoSettings(pause: true, patterns: [])
+        #expect(manager.isProtectedVideoMonitoringArmedForTesting)
+        windowBox.windows = [OnScreenWindowRecord(windowID: 101, pid: 200, ownerName: "Google Chrome", title: "Netflix")]
+        center.post(name: NSWorkspace.didActivateApplicationNotification, object: nil)
+        try await waitUntil(timeout: .seconds(3)) { await MainActor.run { manager.state == .paused(reasons: [.protectedVideo]) } }
+        #expect(manager.isProtectedVideoMonitoringArmedForTesting)
+        #expect(!manager.isWindowExclusionTimerActiveForTesting)
+
+        // Pause for .user as well, then clear .protectedVideo while .user remains: monitoring disarms AND clearSince resets to nil.
+        _ = await manager.enqueueTransition(.pause(reason: .user, stopAudio: true))
+        #expect(manager.state == .paused(reasons: [.protectedVideo, .user]))
+        windowBox.windows = []
+        await manager.checkProtectedVideo()
+        #expect(manager.clearSinceForTesting != nil)
+        nowBox.advance(by: 3.1)
+        await manager.checkProtectedVideo()
+        #expect(manager.state == .paused(reasons: [.user]))
+        #expect(!manager.isProtectedVideoMonitoringArmedForTesting)
+        #expect(manager.clearSinceForTesting == nil)
+
+        // Resume then immediately pause within 500ms: pending streamReadyTask is cancelled and never resurrects the exclusion timer.
+        _ = await manager.enqueueTransition(.resume(reason: .user))
+        #expect(manager.state == .recording)
+        _ = await manager.enqueueTransition(.pause(reason: .user, stopAudio: true))
+        #expect(!manager.isWindowExclusionTimerActiveForTesting)
+        try await Task.sleep(for: .milliseconds(600))
+        #expect(!manager.isWindowExclusionTimerActiveForTesting)
+
+        _ = await manager.enqueueTransition(.stop(reason: .user))
+    }
 }

@@ -179,6 +179,7 @@ public final class CaptureManager {
     private let verbose: Bool
     internal let lifecycleManager: CaptureLifecycleManager
     private let windowExclusionManager: WindowExclusionManager
+    private var streamReadyTask: Task<Void, Never>?
     private let segmentFactory: SegmentFactory
     private let recoveryCoordinator: IncompleteSegmentRecoveryCoordinator
     private let finalizer: any SegmentFinalizing
@@ -327,6 +328,7 @@ public final class CaptureManager {
                 lastErrorSources = []
             }
             if oldValue.pausedReasons.contains(.protectedVideo) != state.pausedReasons.contains(.protectedVideo) {
+                clearSince = nil
                 onProtectedVideoPauseChanged?(state.pausedReasons.contains(.protectedVideo))
             }
         }
@@ -596,13 +598,13 @@ public final class CaptureManager {
             onFiltersChanged: { [weak self] newFilters in
                 // Video only. The system audio stream keeps the display's base filter: keeping an
                 // application out of the video filter would also silence that app's audio.
-                guard let self, self.sessionSources.contains(.screen), let segment = self.currentSegment else { return }
+                guard let self, self.activeSources.contains(.screen), let segment = self.currentSegment else { return }
                 try await segment.updateContentFilter(newFilters)
             },
             allDisplays: { [weak self] in self?.displays },
             isRecording: { [weak self] in
                 guard let self else { return false }
-                return self.state.isRecording && self.sessionSources.contains(.screen)
+                return self.state.isRecording && self.activeSources.contains(.screen)
             }
         )
         lifecycleManager.configure(delegate: self)
@@ -746,7 +748,14 @@ public final class CaptureManager {
         }
     }
 
-    private func selectedMicrophonesForSegment() -> [AudioInputDevice] {
+    private struct EvaluatedMicrophoneSelection {
+        let device: AudioInputDevice
+        let choice: MicrophoneChoice?
+        let layoutResult: MicrophoneMonitor.MicrophoneLayoutResult
+        let state: MicrophoneInterfaceState
+    }
+
+    private func evaluateMicrophonesForSegment() -> [EvaluatedMicrophoneSelection] {
         if let current = microphoneSelectionProvider?() {
             disabledMicUIDs = current.disabled
             enabledMicUIDs = current.enabled
@@ -760,26 +769,37 @@ public final class CaptureManager {
             MicrophoneSelection.shouldCapture($0, disabledMicUIDs: disabledMicUIDs, enabledMicUIDs: enabledMicUIDs,
                 inUseElsewhere: inUseElsewhere)
         }
-        // The first segment starts captures before reconciliation. Seed persisted
-        // choices here so its first native attempt has the same policy as a retry.
-        if let microphoneChoiceProvider {
-            for device in selected {
-                micCaptureManager.setSavedChoice(for: device.uid, choice: microphoneChoiceProvider(device.uid))
-            }
-        }
+        var evaluated: [EvaluatedMicrophoneSelection] = []
+        evaluated.reserveCapacity(selected.count)
         var admittedUIDs = Set<String>()
         for device in selected {
             let choice = microphoneChoiceProvider?(device.uid)
-            let state = classifyMicrophone(device: device, choice: choice, layoutResult: layoutReader(device.id))
+            // The first segment starts captures before reconciliation. Seed persisted
+            // choices here so its first native attempt has the same policy as a retry.
+            if microphoneChoiceProvider != nil {
+                micCaptureManager.setSavedChoice(for: device.uid, choice: choice)
+            }
+            let layoutResult = layoutReader(device.id)
+            let state = classifyMicrophone(device: device, choice: choice, layoutResult: layoutResult)
             if state == .admitted { admittedUIDs.insert(device.uid) }
             noteMicrophoneAdmission(device, state: state, hasChoice: choice != nil)
+            evaluated.append(EvaluatedMicrophoneSelection(
+                device: device,
+                choice: choice,
+                layoutResult: layoutResult,
+                state: state
+            ))
         }
         let revoked = micCaptureManager.updateSelection(selected, admittedUIDs: admittedUIDs)
         for uid in revoked {
             currentSegment?.deselectMicrophone(deviceUID: uid)
             micCaptureManager.stopCapture(deviceUID: uid)
         }
-        return selected
+        return evaluated
+    }
+
+    private func selectedMicrophonesForSegment() -> [AudioInputDevice] {
+        evaluateMicrophonesForSegment().map(\.device)
     }
 
     /// A selected microphone that stops being admitted leaves the journal without any
@@ -799,22 +819,22 @@ public final class CaptureManager {
 
     private func reconcileMicrophoneSelection(duringStartup: Bool = false, restartFailed: Bool = false,
                                               restartUIDs: Set<String> = []) {
-        let selected = selectedMicrophonesForSegment()
+        let evaluated = evaluateMicrophonesForSegment()
         guard (state.isRecording || duringStartup), sessionSources.contains(.microphone),
               let segment = currentSegment else { return }
-        let selectedUIDs = Set(selected.map(\.uid))
+        let selectedUIDs = Set(evaluated.map(\.device.uid))
         for uid in segment.activeMicrophoneUIDs() where !selectedUIDs.contains(uid) {
             segment.deselectMicrophone(deviceUID: uid)
         }
-        for device in selected {
-            let choice = microphoneChoiceProvider?(device.uid)
-            micCaptureManager.setSavedChoice(for: device.uid, choice: choice)
-            let classification = classifyMicrophone(device: device, choice: choice, layoutResult: layoutReader(device.id))
+        for entry in evaluated {
+            let device = entry.device
+            let choice = entry.choice
+            let classification = entry.state
             let capturing = micCaptureManager.getCapture(for: device.uid)?.isCapturing == true
             let recovering = micCaptureManager.getCapture(for: device.uid)?.isRecoveringConfiguration == true
             if capturing {
                 if classification == .admitted {
-                    _ = micCaptureManager.authorizeChoice(for: device.uid, choice: choice)
+                    _ = micCaptureManager.authorizeChoice(for: device.uid, choice: choice, layoutResult: entry.layoutResult)
                 }
                 continue
             }
@@ -1259,6 +1279,7 @@ public final class CaptureManager {
     public func updateProtectedVideoSettings(pause: Bool, patterns: [String]) {
         self.pauseForProtectedVideo = pause
         self.protectedVideoTitlePatterns = patterns
+        armProtectedVideoMonitoring()
     }
 
     public func protectedVideoOnScreen(sourcesIncludeScreen: Bool) -> Bool {
@@ -1276,17 +1297,32 @@ public final class CaptureManager {
     internal func checkProtectedVideo() async {
         guard state.isRecording || state.isPaused else { return }
 
-        let windows = windowListProvider()
-        let pid = ownPidProvider()
-        let match = ProtectedVideoDetector.match(
-            windows: windows,
-            patterns: protectedVideoTitlePatterns,
-            enabled: pauseForProtectedVideo,
-            ownPid: pid
-        )
-        let predicate = (match != nil)
         let hasProtectedVideoPauseReason = state.pausedReasons.contains(.protectedVideo)
         let sessionIncludesScreen = protectedVideoIncludesScreen
+
+        if state.isRecording && (!pauseForProtectedVideo || !sessionIncludesScreen) {
+            clearSince = nil
+            return
+        }
+        if state.isPaused && !hasProtectedVideoPauseReason {
+            clearSince = nil
+            return
+        }
+
+        let match: ProtectedVideoMatch?
+        if pauseForProtectedVideo {
+            let windows = windowListProvider()
+            let pid = ownPidProvider()
+            match = ProtectedVideoDetector.match(
+                windows: windows,
+                patterns: protectedVideoTitlePatterns,
+                enabled: pauseForProtectedVideo,
+                ownPid: pid
+            )
+        } else {
+            match = nil
+        }
+        let predicate = (match != nil)
         let currentNow = now()
 
         let decision = ProtectedVideoMonitorDecision.decide(
@@ -1352,11 +1388,13 @@ public final class CaptureManager {
 
     private func startProtectedVideoTimer() {
         guard protectedVideoTimer == nil else { return }
-        protectedVideoTimer = CaptureTimer.schedule(interval: 1.0, repeats: true) { [weak self] _ in
+        let timer = CaptureTimer.schedule(interval: 1.0, repeats: true) { [weak self] _ in
             Task { @MainActor in
                 await self?.checkProtectedVideo()
             }
         }
+        timer.tolerance = 0.25
+        protectedVideoTimer = timer
     }
 
     private func startObservingProtectedVideoWorkspaceNotifications() {
@@ -1387,10 +1425,38 @@ public final class CaptureManager {
         protectedVideoWorkspaceObservers.removeAll()
     }
 
+    private var shouldMonitorProtectedVideo: Bool {
+        guard protectedVideoTimerEnabled else { return false }
+        if state.isRecording {
+            return pauseForProtectedVideo && protectedVideoIncludesScreen
+        }
+        if state.isPaused {
+            return state.pausedReasons.contains(.protectedVideo)
+        }
+        return false
+    }
+
     private func armProtectedVideoMonitoring() {
-        guard protectedVideoTimerEnabled else { return }
+        guard shouldMonitorProtectedVideo else {
+            disarmProtectedVideoMonitoring()
+            return
+        }
         startProtectedVideoTimer()
         startObservingProtectedVideoWorkspaceNotifications()
+    }
+
+    internal var isProtectedVideoMonitoringArmedForTesting: Bool {
+        protectedVideoTimer != nil || !protectedVideoWorkspaceObservers.isEmpty
+    }
+
+    internal var isWindowExclusionTimerActiveForTesting: Bool {
+        windowExclusionManager.isTickTimerActiveForTesting
+    }
+
+    private func stopWindowExclusion() {
+        streamReadyTask?.cancel()
+        streamReadyTask = nil
+        windowExclusionManager.stop()
     }
 
     private func disarmProtectedVideoMonitoring() {
@@ -1637,6 +1703,9 @@ public final class CaptureManager {
                 throw CaptureError.noSourcesAvailable
             }
             self.activeSources = startedSources
+            if state.isRecording {
+                armProtectedVideoMonitoring()
+            }
             if sessionSources.contains(.microphone) {
                 let latest = selectedMicrophonesForSegment()
                 if Set(latest.map(\.uid)) != Set(mics.map(\.uid)) {
@@ -1655,11 +1724,16 @@ public final class CaptureManager {
         guard generation == segmentStartGeneration else { return }
 
         // Mark stream as ready after a short delay to allow capture to stabilize.
-        if sessionSources.contains(.screen) {
-            Task { @MainActor in
+        streamReadyTask?.cancel()
+        streamReadyTask = nil
+        if activeSources.contains(.screen) {
+            streamReadyTask = Task { @MainActor [weak self] in
                 try? await Task.sleep(nanoseconds: 500_000_000)
+                guard let self, !Task.isCancelled, self.segmentStartGeneration == generation, self.state.isRecording, self.activeSources.contains(.screen) else { return }
                 await self.windowExclusionManager.streamBecameReady()
             }
+        } else {
+            stopWindowExclusion()
         }
 
         // Schedule segment rotation
@@ -1756,17 +1830,30 @@ public final class CaptureManager {
         guard state.isRecording, let segment = currentSegment else { return }
         var recovering: [String] = []
         if sessionSources.contains(.screen), systemAudioCaptureManager.hasUnresolvedInterruption { recovering.append(Self.systemAudioSourceID) }
+        var devicesByUID: [String: AudioInputDevice]?
+        func lookupDevices() -> [String: AudioInputDevice] {
+            if let devicesByUID { return devicesByUID }
+            let map = Dictionary(microphoneDevices().map { ($0.uid, $0) }, uniquingKeysWith: { first, _ in first })
+            devicesByUID = map
+            return map
+        }
         if sessionSources.contains(.microphone) {
-            recovering += micCaptureManager.selectedDeviceUIDs.filter { uid in
-                guard let device = microphoneDevices().first(where: { $0.uid == uid }) else { return false }
-                let choice = microphoneChoiceProvider?(uid)
-                guard classifyMicrophone(device: device, choice: choice, layoutResult: layoutReader(device.id)) == .admitted else { return false }
-                return micCaptureManager.getCapture(for: uid)?.isCapturing != true
+            let nonCapturing = micCaptureManager.selectedDeviceUIDs.filter { uid in
+                micCaptureManager.getCapture(for: uid)?.isCapturing != true
+            }
+            if !nonCapturing.isEmpty {
+                let devices = lookupDevices()
+                recovering += nonCapturing.filter { uid in
+                    guard let device = devices[uid] else { return false }
+                    let choice = microphoneChoiceProvider?(uid)
+                    return classifyMicrophone(device: device, choice: choice, layoutResult: layoutReader(device.id)) == .admitted
+                }
             }
         }
         let recovered = segment.sourcesWithLoss().filter { !recovering.contains($0) }
-        let names = recovering.isEmpty && recovered.isEmpty ? [:]
-            : Dictionary(microphoneDevices().map { ($0.uid, $0.name) }, uniquingKeysWith: { first, _ in first })
+        let needsMicNames = recovering.contains { $0 != Self.systemAudioSourceID }
+            || recovered.contains { $0 != Self.systemAudioSourceID }
+        let names = needsMicNames ? lookupDevices().mapValues(\.name) : [:]
         let name: (String) -> String = { $0 == Self.systemAudioSourceID ? UICopy.AUDIO_SOURCE_SYSTEM : (names[$0] ?? UICopy.AUDIO_SOURCE_MICROPHONE) }
         let message = UICopy.audioIssue(recovering: recovering.map(name), recovered: recovered.map(name))
         // The note names `recovering` when any source is, otherwise `recovered`. Computer sound
@@ -1800,6 +1887,7 @@ public final class CaptureManager {
     }
 
     private func finalizeActiveSegmentForTransition(stopAudio: Bool) async -> URL? {
+        stopWindowExclusion()
         stopSegmentRotation()
         stopHeartbeat()
         currentAudioHealthNote = nil
@@ -1870,6 +1958,7 @@ public final class CaptureManager {
 
     private func transitionToError(_ message: String, error: Error, trigger: String, sources: CaptureSources? = nil) {
         disarmProtectedVideoMonitoring()
+        stopWindowExclusion()
         dropProtectedVideoNotesIfNeeded()
         let oldState = state.label
         let resolvedSources: CaptureSources
@@ -2143,6 +2232,7 @@ extension CaptureManager: CaptureLifecycleDelegate {
         }
 
         if shouldVetoCommit() || lifecycleOwnerPauseIsHeld {
+            stopWindowExclusion()
             _ = await discardCurrentSegmentWithoutEnqueue(matching: nil)
             await stopPersistentAudioForDiscard()
             self.activeSources = []
@@ -2167,7 +2257,7 @@ extension CaptureManager: CaptureLifecycleDelegate {
     func lifecycleResetForRestartFromError() async {
         disarmProtectedVideoMonitoring()
         Logger.capture.info("[Executor] resetting for restart from error")
-        windowExclusionManager.stop()
+        stopWindowExclusion()
 
         stopSegmentRotation()
         stopHeartbeat()
@@ -2194,7 +2284,7 @@ extension CaptureManager: CaptureLifecycleDelegate {
             && (configuredSourcesIncludeScreen?() ?? sessionSources.contains(.screen))
         disarmProtectedVideoMonitoring()
         dropProtectedVideoNotesIfNeeded()
-        windowExclusionManager.stop()
+        stopWindowExclusion()
 
         // Cancel timers.
         stopSegmentRotation()
@@ -2264,6 +2354,7 @@ extension CaptureManager: CaptureLifecycleDelegate {
 
         if shouldVetoCommit() {
             Logger.capture.info("Segment rotation superseded by pause/lock; bailing without a new segment")
+            stopWindowExclusion()
             audioHandoff.discard()
             await markDiscardedSegmentFailedAndRecover(newSegmentDir)
             return .superseded
@@ -2316,6 +2407,7 @@ extension CaptureManager: CaptureLifecycleDelegate {
 
         if shouldVetoCommit() {
             Logger.capture.info("Segment rotation superseded by pause/lock; bailing without a new segment")
+            stopWindowExclusion()
             audioHandoff.discard()
             _ = await discardCurrentSegmentWithoutEnqueue(matching: newSegmentDir)
             await stopPersistentAudioForDiscard()
@@ -2354,6 +2446,7 @@ extension CaptureManager: CaptureLifecycleDelegate {
         state = .paused(reasons: remainingReasons)
         Logger.capture.info("[State] \(oldState, privacy: .public) -> \(self.state.label, privacy: .public) reasons=[\(renderPauseReasons(remainingReasons), privacy: .public)] (trigger: \(reason.trigger, privacy: .public))")
         onStateChanged?(state)
+        armProtectedVideoMonitoring()
         return .stayedPaused
     }
 
@@ -2400,6 +2493,7 @@ extension CaptureManager: CaptureLifecycleDelegate {
     }
 
     func lifecycleHoldForProtectedVideo() {
+        stopWindowExclusion()
         let oldState = state.label
         state = .paused(reasons: [.protectedVideo])
         Logger.capture.info("[State] \(oldState, privacy: .public) -> \(self.state.label, privacy: .public) reasons=[\(renderPauseReasons([.protectedVideo]), privacy: .public)] (trigger: protectedVideo)")
@@ -2408,6 +2502,7 @@ extension CaptureManager: CaptureLifecycleDelegate {
     }
 
     func lifecycleAbortPreparedResume(restore: Set<PauseReason>?, trigger: String) async {
+        stopWindowExclusion()
         let abortedDirectory = await discardCurrentSegmentWithoutEnqueue(matching: nil)
         await stopPersistentAudioForDiscard()
         if let abortedDirectory {
@@ -2423,6 +2518,7 @@ extension CaptureManager: CaptureLifecycleDelegate {
         state = .paused(reasons: reasons)
         Logger.capture.info("[State] \(oldState, privacy: .public) -> \(self.state.label, privacy: .public) reasons=[\(renderPauseReasons(reasons), privacy: .public)] (trigger: \(trigger, privacy: .public)_aborted)")
         onStateChanged?(state)
+        armProtectedVideoMonitoring()
     }
 
     func lifecycleTransitionToError(message: String, error: Error, trigger: String) {
