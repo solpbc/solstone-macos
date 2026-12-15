@@ -21,9 +21,10 @@ final class WatchdogCoordinator {
         var cachesURL: () -> URL
         var temporaryDirectoryURL: () -> URL
         var volumeIsLocal: (URL) -> Bool?
-        /// Running copies of the app with this bundle identifier. Only those are read: the
-        /// version of every other running app is never needed.
+        /// Running copies of the app with this bundle identifier, without reading bundle plists.
         var runningCandidates: (_ bundleIdentifier: String) -> [WatchdogRunningCandidate]
+        /// Reads bundle version metadata on demand when a conflicting copy is observed.
+        var readBundleInfo: (URL) -> WatchdogBundleInfo?
         var openApplication: (URL, @escaping @Sendable (NSRunningApplication?, Error?) -> Void) -> Void
         var writeStateRecord: (WatchdogStateRecord) throws -> Void
         var logBootstrapFault: (String) -> Void
@@ -43,8 +44,15 @@ final class WatchdogCoordinator {
             },
             runningCandidates: { bundleIdentifier in
                 NSRunningApplication.runningApplications(withBundleIdentifier: bundleIdentifier).map { application in
-                    WatchdogCoordinator.candidate(from: application)
+                    WatchdogRunningCandidate(
+                        bundleIdentifier: application.bundleIdentifier,
+                        processIdentifier: application.processIdentifier,
+                        bundleURL: application.bundleURL
+                    )
                 }
+            },
+            readBundleInfo: { url in
+                try? WatchdogBundleInfoReader.read(fromEnclosingBundleAt: url)
             },
             openApplication: { url, completion in
                 // LaunchServices fires this handler on its own background queue, and the
@@ -78,14 +86,27 @@ final class WatchdogCoordinator {
         let startedAt: Duration
     }
 
+    private struct ResolvedOwner {
+        let identity: WatchdogIdentity
+        let normalizedBundleURL: URL
+    }
+
+    private struct CachedForeignBundleInfo {
+        let pid: Int32
+        let normalizedURL: URL
+        let shortVersion: String?
+        let buildVersion: String?
+    }
+
     private let dependencies: Dependencies
     private var pollTimer: Timer?
-    private var identity: WatchdogIdentity?
+    private var resolvedOwner: ResolvedOwner?
     private var productLogger: Logger?
     private var supervisionState: WatchdogSupervisionState = .retrying(failureCount: 0, nextAttemptAt: .zero)
     private var activeAttempt: ActiveAttempt?
     private var nextAttemptSequence: UInt64 = 0
     private var lastConflictFingerprint: String?
+    private var cachedForeignBundleInfo: CachedForeignBundleInfo?
 
     init(dependencies: Dependencies = .live) {
         self.dependencies = dependencies
@@ -101,7 +122,10 @@ final class WatchdogCoordinator {
 
         switch resolution {
         case .resolved(let identity):
-            self.identity = identity
+            self.resolvedOwner = ResolvedOwner(
+                identity: identity,
+                normalizedBundleURL: WatchdogAppLocationEligibility.normalized(identity.enclosingBundleURL)
+            )
             productLogger = Logger.watchdog(for: identity.product)
         case .permanentRefusal(let refusal):
             refuse(refusal, status: 0)
@@ -144,8 +168,8 @@ final class WatchdogCoordinator {
     }
 
     private func reconcileRunningCandidates() {
-        guard let identity else { return }
-        reconcileCandidates(dependencies.runningCandidates(identity.product.targetBundleID))
+        guard let resolvedOwner else { return }
+        reconcileCandidates(dependencies.runningCandidates(resolvedOwner.identity.product.targetBundleID))
     }
 
     private func handleLaunchCompletion(sequence: UInt64, app: NSRunningApplication?, error: Error?) {
@@ -163,17 +187,24 @@ final class WatchdogCoordinator {
     }
 
     private func reconcileCandidates(_ candidates: [WatchdogRunningCandidate]) {
-        guard let identity else { return }
+        guard let resolvedOwner else { return }
+        let identity = resolvedOwner.identity
+        let normalizedOwner = resolvedOwner.normalizedBundleURL
         let monotonicNow = dependencies.clock.now()
-        let matching = candidates.filter { $0.bundleIdentifier == identity.product.targetBundleID }
-        let normalizedOwner = WatchdogAppLocationEligibility.normalized(identity.enclosingBundleURL)
-        let owner = matching.first { candidate in
-            guard let bundleURL = candidate.bundleURL else { return false }
-            return WatchdogAppLocationEligibility.normalized(bundleURL) == normalizedOwner
-        }
-        let foreign = matching.first { candidate in
-            guard let bundleURL = candidate.bundleURL else { return true }
-            return WatchdogAppLocationEligibility.normalized(bundleURL) != normalizedOwner
+        var owner: WatchdogRunningCandidate?
+        var foreign: (candidate: WatchdogRunningCandidate, normalizedURL: URL?)?
+        for candidate in candidates where candidate.bundleIdentifier == identity.product.targetBundleID {
+            if let bundleURL = candidate.bundleURL {
+                let normalizedURL = WatchdogAppLocationEligibility.normalized(bundleURL)
+                if normalizedURL == normalizedOwner {
+                    if owner == nil { owner = candidate }
+                } else if foreign == nil {
+                    foreign = (candidate, normalizedURL)
+                }
+            } else if foreign == nil {
+                foreign = (candidate, nil)
+            }
+            if owner != nil && foreign != nil { break }
         }
 
         if let owner {
@@ -181,13 +212,18 @@ final class WatchdogCoordinator {
         }
 
         if let foreign {
+            let (shortVersion, buildVersion) = resolveForeignVersions(
+                for: foreign.candidate,
+                normalizedURL: foreign.normalizedURL
+            )
             noteConflict(
-                bundleURL: foreign.bundleURL,
-                shortVersion: foreign.shortVersion,
-                buildVersion: foreign.buildVersion,
+                bundleURL: foreign.candidate.bundleURL,
+                shortVersion: shortVersion,
+                buildVersion: buildVersion,
                 identity: identity
             )
         } else {
+            cachedForeignBundleInfo = nil
             lastConflictFingerprint = nil
         }
 
@@ -227,6 +263,34 @@ final class WatchdogCoordinator {
         }
     }
 
+    private func resolveForeignVersions(
+        for candidate: WatchdogRunningCandidate,
+        normalizedURL: URL?
+    ) -> (shortVersion: String?, buildVersion: String?) {
+        if candidate.shortVersion != nil || candidate.buildVersion != nil {
+            cachedForeignBundleInfo = nil
+            return (candidate.shortVersion, candidate.buildVersion)
+        }
+        guard let bundleURL = candidate.bundleURL, let normalizedURL else {
+            cachedForeignBundleInfo = nil
+            return (nil, nil)
+        }
+        if let cached = cachedForeignBundleInfo,
+           cached.pid == candidate.processIdentifier,
+           cached.normalizedURL == normalizedURL {
+            return (cached.shortVersion, cached.buildVersion)
+        }
+        let info = dependencies.readBundleInfo(bundleURL)
+        let entry = CachedForeignBundleInfo(
+            pid: candidate.processIdentifier,
+            normalizedURL: normalizedURL,
+            shortVersion: info?.shortVersion,
+            buildVersion: info?.buildVersion
+        )
+        cachedForeignBundleInfo = entry
+        return (entry.shortVersion, entry.buildVersion)
+    }
+
     private func adoptOwner(pid: Int32, now: Duration) {
         let nextState: WatchdogSupervisionState
         let cause: WatchdogSupervisionTransitionCause
@@ -261,7 +325,7 @@ final class WatchdogCoordinator {
         now: Duration,
         allowAttempt: Bool
     ) {
-        guard let identity else { return }
+        guard let identity = resolvedOwner?.identity else { return }
         activeLogger.info("supervised owner exited (pid \(pid, privacy: .public))")
         let markerURL = dependencies.markerURL(identity.product.markerDiscriminator)
         let marker = ExpectedExitMarker.read(at: markerURL)
@@ -311,7 +375,7 @@ final class WatchdogCoordinator {
         guard activeAttempt == nil,
               case .retrying(_, let nextAttemptAt) = supervisionState,
               now >= nextAttemptAt,
-              let identity else {
+              let identity = resolvedOwner?.identity else {
             return
         }
         nextAttemptSequence &+= 1
@@ -362,17 +426,6 @@ final class WatchdogCoordinator {
         let event = WatchdogSupervisionTransition(destination: destination, cause: cause)
         activeLogger.info("watchdog supervision transition \(String(describing: event), privacy: .public)")
         dependencies.recordSupervisionTransition(event)
-    }
-
-    nonisolated private static func candidate(from application: NSRunningApplication) -> WatchdogRunningCandidate {
-        let info = application.bundleURL.flatMap { try? WatchdogBundleInfoReader.read(fromEnclosingBundleAt: $0) }
-        return WatchdogRunningCandidate(
-            bundleIdentifier: application.bundleIdentifier,
-            processIdentifier: application.processIdentifier,
-            bundleURL: application.bundleURL,
-            shortVersion: info?.shortVersion,
-            buildVersion: info?.buildVersion
-        )
     }
 
     private func noteConflict(

@@ -520,6 +520,7 @@ private func watchdogDependencies(writerExecutableURL: URL) -> WatchdogCoordinat
         temporaryDirectoryURL: { URL(fileURLWithPath: "/var/folders/test/T", isDirectory: true) },
         volumeIsLocal: { _ in true },
         runningCandidates: { _ in [] },
+        readBundleInfo: { _ in nil },
         openApplication: { _, _ in },
         writeStateRecord: { _ in },
         logBootstrapFault: { _ in },

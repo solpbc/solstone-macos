@@ -352,6 +352,232 @@ struct WatchdogSupervisionTests {
         harness.setCandidates([]); harness.tick(advance: .seconds(10))
         #expect(harness.launchCount == 0)
     }
+
+    @Test func healthyOwnerPollsNeverReadBundleInfo() throws {
+        let harness = try WatchdogHarness(startWithOwner: true)
+        defer { harness.removeDirectory() }
+        for _ in 0..<50 {
+            harness.tick(advance: .milliseconds(1_500))
+        }
+        #expect(harness.bundleInfoReadURLs.isEmpty)
+        #expect(harness.launchCount == 0)
+        #expect(harness.records.isEmpty)
+        #expect(harness.transitions.last?.destination == .supervising(pid: 41, stableSince: .zero, consecutiveMisses: 0, failureCount: 0))
+    }
+
+    @Test func symlinkedOwnerURLMatchesNormalizedOwnerWithoutReadingBundleInfo() throws {
+        let harness = try WatchdogHarness(startWithOwner: true)
+        defer { harness.removeDirectory() }
+        let alias = harness.rootURL.appendingPathComponent("observer-link.app", isDirectory: true)
+        try FileManager.default.createSymbolicLink(at: alias, withDestinationURL: harness.ownerBundleURL)
+        let unnormalized = harness.rootURL.appendingPathComponent("sub/../observer-link.app", isDirectory: true)
+        harness.setCandidates([
+            WatchdogRunningCandidate(bundleIdentifier: "app.solstone.observer", processIdentifier: 41, bundleURL: unnormalized)
+        ])
+        for _ in 0..<5 {
+            harness.tick(advance: .milliseconds(1_500))
+        }
+        #expect(harness.bundleInfoReadURLs.isEmpty)
+        #expect(harness.records.isEmpty)
+        #expect(harness.launchCount == 0)
+    }
+
+    @Test func coexistingOwnerAndForeignPreserveFirstMatchOrderAndReadOnlyFirstForeign() throws {
+        let harness = try WatchdogHarness(startWithOwner: false)
+        defer { harness.removeDirectory() }
+        let foreign1URL = harness.rootURL.appendingPathComponent("copy-1.app", isDirectory: true)
+        let foreign2URL = harness.rootURL.appendingPathComponent("copy-2.app", isDirectory: true)
+        let foreign1 = WatchdogRunningCandidate(bundleIdentifier: "app.solstone.observer", processIdentifier: 91, bundleURL: foreign1URL)
+        let foreign2 = WatchdogRunningCandidate(bundleIdentifier: "app.solstone.observer", processIdentifier: 92, bundleURL: foreign2URL)
+        let owner1 = harness.ownerCandidate(pid: 51)
+        let owner2 = harness.ownerCandidate(pid: 52)
+        harness.setBundleInfoReader { url in
+            WatchdogBundleInfo(bundleIdentifier: "app.solstone.observer", shortVersion: url.lastPathComponent, buildVersion: "100")
+        }
+
+        harness.setCandidates([foreign1, owner1, foreign2, owner2])
+        harness.tick(advance: .milliseconds(1_500))
+
+        #expect(harness.transitions.last?.destination == .supervising(pid: 51, stableSince: harness.now, consecutiveMisses: 0, failureCount: 0))
+        #expect(harness.records.count == 1)
+        #expect(harness.records[0].conflictingBundleURL == foreign1URL)
+        #expect(harness.records[0].conflictingBundleShortVersion == "copy-1.app")
+        #expect(harness.records[0].conflictingBundleBuild == "100")
+        #expect(harness.bundleInfoReadURLs == [foreign1URL])
+
+        harness.setCandidates([owner1, foreign1])
+        harness.tick(advance: .milliseconds(1_500))
+        #expect(harness.bundleInfoReadURLs == [foreign1URL])
+    }
+
+    @Test func foreignBundleInfoCacheInvalidatesOnPIDChangeURLChangeAndDisappearance() throws {
+        let harness = try WatchdogHarness(startWithOwner: true)
+        defer { harness.removeDirectory() }
+        let returnedVersion = LockedValue<(String, String)>()
+        returnedVersion.set(("2.0.1", "10"))
+        harness.setBundleInfoReader { _ in
+            let current = returnedVersion.current ?? ("", "")
+            return WatchdogBundleInfo(bundleIdentifier: "app.solstone.observer", shortVersion: current.0, buildVersion: current.1)
+        }
+        let copyA = harness.rootURL.appendingPathComponent("copy-a.app", isDirectory: true)
+        let copyB = harness.rootURL.appendingPathComponent("copy-b.app", isDirectory: true)
+
+        // Sustained foreign at (pid 99, copyA) reads once across 10 ticks.
+        harness.setCandidates([
+            harness.ownerCandidate,
+            WatchdogRunningCandidate(bundleIdentifier: "app.solstone.observer", processIdentifier: 99, bundleURL: copyA)
+        ])
+        for _ in 0..<10 {
+            harness.tick(advance: .milliseconds(1_500))
+        }
+        #expect(harness.bundleInfoReadURLs.count == 1)
+        #expect(harness.records.count == 1)
+        #expect(harness.records.last?.conflictingBundleShortVersion == "2.0.1")
+        #expect(harness.records.last?.conflictingBundleBuild == "10")
+
+        // PID change at same URL refreshes version and writes updated conflict record.
+        returnedVersion.set(("2.0.2", "11"))
+        harness.setCandidates([
+            harness.ownerCandidate,
+            WatchdogRunningCandidate(bundleIdentifier: "app.solstone.observer", processIdentifier: 100, bundleURL: copyA)
+        ])
+        harness.tick(advance: .milliseconds(1_500))
+        #expect(harness.bundleInfoReadURLs.count == 2)
+        #expect(harness.records.count == 2)
+        #expect(harness.records.last?.conflictingBundleShortVersion == "2.0.2")
+        #expect(harness.records.last?.conflictingBundleBuild == "11")
+
+        // Bundle URL change at same PID refreshes version and writes updated conflict record.
+        returnedVersion.set(("2.0.3", "12"))
+        harness.setCandidates([
+            harness.ownerCandidate,
+            WatchdogRunningCandidate(bundleIdentifier: "app.solstone.observer", processIdentifier: 100, bundleURL: copyB)
+        ])
+        harness.tick(advance: .milliseconds(1_500))
+        #expect(harness.bundleInfoReadURLs.count == 3)
+        #expect(harness.records.count == 3)
+        #expect(harness.records.last?.conflictingBundleURL == copyB)
+        #expect(harness.records.last?.conflictingBundleShortVersion == "2.0.3")
+        #expect(harness.records.last?.conflictingBundleBuild == "12")
+
+        // Disappear then return at same (pid, url) clears cache and re-reads.
+        harness.setCandidates([harness.ownerCandidate])
+        harness.tick(advance: .milliseconds(1_500))
+        returnedVersion.set(("2.0.4", "13"))
+        harness.setCandidates([
+            harness.ownerCandidate,
+            WatchdogRunningCandidate(bundleIdentifier: "app.solstone.observer", processIdentifier: 100, bundleURL: copyB)
+        ])
+        harness.tick(advance: .milliseconds(1_500))
+        #expect(harness.bundleInfoReadURLs.count == 4)
+        #expect(harness.records.count == 4)
+        #expect(harness.records.last?.conflictingBundleShortVersion == "2.0.4")
+        #expect(harness.records.last?.conflictingBundleBuild == "13")
+    }
+
+    @Test func unreadableForeignBundleCachesNilUntilDisappearanceOrPIDChange() throws {
+        let harness = try WatchdogHarness(startWithOwner: true)
+        defer { harness.removeDirectory() }
+        harness.setBundleInfoReader { _ in nil }
+        harness.setCandidates([harness.ownerCandidate, harness.foreignCandidate])
+        for _ in 0..<10 {
+            harness.tick(advance: .milliseconds(1_500))
+        }
+        #expect(harness.bundleInfoReadURLs.count == 1)
+        #expect(harness.records.count == 1)
+        #expect(harness.records[0].conflictingBundleShortVersion == nil)
+        #expect(harness.records[0].conflictingBundleBuild == nil)
+
+        harness.setCandidates([harness.ownerCandidate])
+        harness.tick(advance: .milliseconds(1_500))
+        harness.setCandidates([harness.ownerCandidate, harness.foreignCandidate])
+        harness.tick(advance: .milliseconds(1_500))
+        #expect(harness.bundleInfoReadURLs.count == 2)
+
+        let replacementPIDForeign = WatchdogRunningCandidate(
+            bundleIdentifier: "app.solstone.observer",
+            processIdentifier: 100,
+            bundleURL: harness.foreignCandidate.bundleURL
+        )
+        harness.setCandidates([harness.ownerCandidate, replacementPIDForeign])
+        harness.tick(advance: .milliseconds(1_500))
+        #expect(harness.bundleInfoReadURLs.count == 3)
+    }
+
+    @Test func nilURLAndPrepopulatedForeignBypassReaderAndClearURLCache() throws {
+        let harness = try WatchdogHarness(startWithOwner: true)
+        defer { harness.removeDirectory() }
+        harness.setBundleInfoReader { _ in
+            WatchdogBundleInfo(bundleIdentifier: "app.solstone.observer", shortVersion: "1.0", buildVersion: "1")
+        }
+        harness.setCandidates([harness.ownerCandidate, harness.foreignCandidate])
+        harness.tick(advance: .milliseconds(1_500))
+        #expect(harness.bundleInfoReadURLs.count == 1)
+
+        // Direct transition (no empty tick) to nil-URL foreign skips reader and clears URL cache.
+        let nilURLForeign = WatchdogRunningCandidate(bundleIdentifier: "app.solstone.observer", processIdentifier: 88, bundleURL: nil)
+        harness.setCandidates([harness.ownerCandidate, nilURLForeign])
+        harness.tick(advance: .milliseconds(1_500))
+        #expect(harness.bundleInfoReadURLs.count == 1)
+        #expect(harness.records.last?.conflictingBundleURL == nil)
+        #expect(harness.records.last?.conflictingBundleShortVersion == nil)
+        #expect(harness.records.last?.conflictingBundleBuild == nil)
+
+        // Returning to original foreign triggers fresh read because cache was cleared.
+        harness.setCandidates([harness.ownerCandidate, harness.foreignCandidate])
+        harness.tick(advance: .milliseconds(1_500))
+        #expect(harness.bundleInfoReadURLs.count == 2)
+
+        // Direct transition to partially pre-populated foreign uses supplied values without calling reader and clears cache.
+        let prepopulatedForeign = WatchdogRunningCandidate(
+            bundleIdentifier: "app.solstone.observer",
+            processIdentifier: 77,
+            bundleURL: harness.rootURL.appendingPathComponent("prepop.app", isDirectory: true),
+            shortVersion: "3.1",
+            buildVersion: nil
+        )
+        harness.setCandidates([harness.ownerCandidate, prepopulatedForeign])
+        harness.tick(advance: .milliseconds(1_500))
+        #expect(harness.bundleInfoReadURLs.count == 2)
+        #expect(harness.records.last?.conflictingBundleShortVersion == "3.1")
+        #expect(harness.records.last?.conflictingBundleBuild == nil)
+
+        // Returning to original foreign reads again because pre-populated transition cleared cache.
+        harness.setCandidates([harness.ownerCandidate, harness.foreignCandidate])
+        harness.tick(advance: .milliseconds(1_500))
+        #expect(harness.bundleInfoReadURLs.count == 3)
+    }
+
+    @Test func liveReadBundleInfoReadsTempBundleAndReturnsNilOnMissingOrMalformed() throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("watchdog-live-read-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let validApp = root.appendingPathComponent("valid.app", isDirectory: true)
+        try FileManager.default.createDirectory(at: validApp.appendingPathComponent("Contents", isDirectory: true), withIntermediateDirectories: true)
+        let validPlist: [String: Any] = [
+            "CFBundleIdentifier": "app.solstone.observer",
+            "CFBundleShortVersionString": "2.0.97",
+            "CFBundleVersion": "180"
+        ]
+        try PropertyListSerialization.data(fromPropertyList: validPlist, format: .xml, options: 0)
+            .write(to: validApp.appendingPathComponent("Contents/Info.plist"))
+
+        let read = WatchdogCoordinator.Dependencies.live.readBundleInfo
+        let info = try #require(read(validApp))
+        #expect(info.bundleIdentifier == "app.solstone.observer")
+        #expect(info.shortVersion == "2.0.97")
+        #expect(info.buildVersion == "180")
+
+        let missingApp = root.appendingPathComponent("missing.app", isDirectory: true)
+        #expect(read(missingApp) == nil)
+
+        let malformedApp = root.appendingPathComponent("malformed.app", isDirectory: true)
+        try FileManager.default.createDirectory(at: malformedApp.appendingPathComponent("Contents", isDirectory: true), withIntermediateDirectories: true)
+        try Data("not a plist".utf8).write(to: malformedApp.appendingPathComponent("Contents/Info.plist"))
+        #expect(read(malformedApp) == nil)
+    }
 }
 
 @MainActor
@@ -384,6 +610,8 @@ private final class WatchdogHarness {
     private let launches: LockedArray<Bool>
     private let stateRecords: LockedArray<WatchdogStateRecord>
     private let transitionEvents: LockedArray<WatchdogSupervisionTransition>
+    private let bundleInfoReads: LockedArray<URL>
+    private let bundleInfoReader: LockedValue<@Sendable (URL) -> WatchdogBundleInfo?>
     private let poll: LockedValue<@MainActor @Sendable () -> Void>
     private let wallNow: LockedValue<Date>
     private let completions: CompletionBox
@@ -397,6 +625,9 @@ private final class WatchdogHarness {
         let launchStore = LockedArray<Bool>([])
         let recordStore = LockedArray<WatchdogStateRecord>([])
         let eventStore = LockedArray<WatchdogSupervisionTransition>([])
+        let readURLStore = LockedArray<URL>([])
+        let readerStore = LockedValue<@Sendable (URL) -> WatchdogBundleInfo?>()
+        readerStore.set { _ in nil }
         let pollStore = LockedValue<@MainActor @Sendable () -> Void>()
         let wallStore = LockedValue<Date>()
         let completionStore = CompletionBox()
@@ -406,6 +637,8 @@ private final class WatchdogHarness {
         launches = launchStore
         stateRecords = recordStore
         transitionEvents = eventStore
+        bundleInfoReads = readURLStore
+        bundleInfoReader = readerStore
         poll = pollStore
         wallNow = wallStore
         completions = completionStore
@@ -431,6 +664,10 @@ private final class WatchdogHarness {
             temporaryDirectoryURL: { rootURL.appendingPathComponent("Temporary", isDirectory: true) },
             volumeIsLocal: { _ in true },
             runningCandidates: { _ in candidateStore.current ?? [] },
+            readBundleInfo: { url in
+                readURLStore.append(url)
+                return readerStore.current?(url)
+            },
             openApplication: { _, completion in
                 launchStore.append(true)
                 completionStore.append(completion)
@@ -450,6 +687,8 @@ private final class WatchdogHarness {
         #expect(coordinator.start() == .polling)
     }
 
+    var rootURL: URL { root }
+    var ownerBundleURL: URL { app.bundleURL }
     var markerURL: URL { root.appendingPathComponent("markers/Solstone/expected-exit.json") }
     var ownerCandidate: WatchdogRunningCandidate { ownerCandidate(pid: 41) }
     func ownerCandidate(pid: Int32) -> WatchdogRunningCandidate {
@@ -466,8 +705,10 @@ private final class WatchdogHarness {
     var launchCount: Int { launches.all.count }
     var records: [WatchdogStateRecord] { stateRecords.all }
     var transitions: [WatchdogSupervisionTransition] { transitionEvents.all }
+    var bundleInfoReadURLs: [URL] { bundleInfoReads.all }
 
     func setCandidates(_ values: [WatchdogRunningCandidate]) { candidates.set(values) }
+    func setBundleInfoReader(_ reader: @escaping @Sendable (URL) -> WatchdogBundleInfo?) { bundleInfoReader.set(reader) }
     func completeLatestLaunchWithApp() { completions.completeLatest(with: .current) }
     func completeLatestLaunchEmpty() { completions.completeLatest(with: nil) }
     func moveWallClock(by seconds: TimeInterval) {
