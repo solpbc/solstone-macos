@@ -3,6 +3,7 @@
 
 import Foundation
 import MacTestSupport
+import Observation
 import ScreenCaptureKit
 import SolstoneCore
 import Testing
@@ -1049,6 +1050,40 @@ struct CaptureCoordinatorTests {
             checkScreenRecording: { true },
             resetPromptedFlag: {}
         )
+    }
+
+    @Test func steadyStatePermissionPollDoesNotFireRedundantObservationInvalidations() async throws {
+        let (coordinator, root) = try makeCoordinator(
+            screenPermissionProvider: grantedScreenPermissionProvider()
+        )
+        defer { try? FileManager.default.removeItem(at: root) }
+        coordinator.microphoneAuthorizationReader = { .authorized }
+        coordinator.pauseManager.pause(for: .indefinite)
+
+        // First poll establishes initialPermissionCheckComplete, storedScreenRecordingGranted, and microphoneAuthorizationCause.
+        await coordinator.checkPermissionsAndAutoStart()
+        #expect(coordinator.initialPermissionCheckComplete)
+        #expect(coordinator.screenRecordingGranted)
+        #expect(coordinator.microphoneAuthorizationCause == .authorized)
+
+        // Second identical poll must fire zero Observation invalidations.
+        let invalidations = LockedCounter()
+        withObservationTracking {
+            _ = coordinator.screenRecordingGranted
+            _ = coordinator.microphoneAuthorizationCause
+            _ = coordinator.initialPermissionCheckComplete
+            _ = coordinator.isStartDeferredForProtectedVideo
+        } onChange: {
+            invalidations.increment()
+        }
+        await coordinator.checkPermissionsAndAutoStart()
+        coordinator.refreshMicrophoneAuthorization()
+        #expect(invalidations.count == 0)
+
+        // Real transition (permission revoked) still invalidates observers.
+        coordinator.publishScreenRecordingPermission(.notGranted)
+        #expect(invalidations.count == 1)
+        #expect(!coordinator.screenRecordingGranted)
     }
 }
 

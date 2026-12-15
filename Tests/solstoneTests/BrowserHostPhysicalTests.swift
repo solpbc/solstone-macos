@@ -1218,6 +1218,51 @@ struct BrowserHostSiteListTests {
             #expect(await fixture.listener.lastPageTimes()[.chrome] == 1)
         }
     }
+
+    @Test func idleListenerBlocksInPollWithoutPeriodicWakeupsAndClosesCleanly() async throws {
+        try await withPhysicalListener { fixture in
+            await fixture.start()
+            // Wait long enough that the old 250 ms poll timeout would have woken at least twice.
+            try await Task.sleep(for: .milliseconds(450))
+            #expect(fixture.listener.acceptPollCountForTesting == 1)
+
+            // Real connections still wake acceptLoop immediately.
+            let fd = try await fixture.connect()
+            defer { Darwin.close(fd) }
+            let generation = try #require(fixture.owner.store.getDestinationGeneration())
+            try await physicalWrite(
+                physicalBatch(generation: generation, inst: "physical-instance", id: "cccccccccccccccccccccccccccccccc"),
+                to: fd
+            )
+            let reply = try await physicalMessage("accepted", from: fd)
+            #expect(reply["result"] as? String == "accepted")
+
+            // Closing wakes poll immediately without waiting on any timeout and resumes across generations cleanly.
+            let closeStarted = ContinuousClock.now
+            let gen1 = fixture.generation + 1
+            await fixture.listener.close(reason: .updaterInstall, generation: gen1)
+            #expect(closeStarted.duration(to: .now) < .seconds(2))
+
+            let pollsBeforeRestart = fixture.listener.acceptPollCountForTesting
+            let gen2 = gen1 + 1
+            await fixture.listener.resumeAfterFailedUpdaterInstall(generation: gen2)
+            fixture.generation = gen2
+            try await Task.sleep(for: .milliseconds(350))
+            let pollsAfterRestart = fixture.listener.acceptPollCountForTesting
+            #expect(pollsAfterRestart > pollsBeforeRestart)
+            try await Task.sleep(for: .milliseconds(350))
+            #expect(fixture.listener.acceptPollCountForTesting == pollsAfterRestart)
+            await fixture.listener.close(reason: .ordinaryQuit, generation: gen2 + 1)
+        }
+
+        // Gate deinit deterministically closes its wake pipe descriptor (no FD leak).
+        var gate: BrowserHostAdmissionGate? = BrowserHostAdmissionGate()
+        let wakeFD = try #require(gate?.wakeDescriptor)
+        #expect(wakeFD >= 0)
+        #expect(fcntl(wakeFD, F_GETFD) != -1)
+        gate = nil
+        #expect(fcntl(wakeFD, F_GETFD) == -1 && errno == EBADF)
+    }
 }
 
 private actor PhysicalRuleLog {

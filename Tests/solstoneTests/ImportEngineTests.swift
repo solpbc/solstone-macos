@@ -5,6 +5,7 @@ import AppKit
 import Darwin
 import Foundation
 import ImageIO
+import Observation
 import Testing
 import UniformTypeIdentifiers
 @testable import solstone
@@ -2991,6 +2992,35 @@ struct ImportEngineTests {
         try Data("staging bytes".utf8).write(to: stagedPayload)
         #expect(await source.retryLoad() == true)
         #expect(FileManager.default.fileExists(atPath: stagedPayload.path))
+        source.shutdown()
+    }
+
+    @Test @MainActor func steadyStateImportSourceRefreshAndReconcileSkipRedundantObservationInvalidations() async throws {
+        let dir = try tempDir("steady-state-observation")
+        let root = dir.appendingPathComponent("store", isDirectory: true)
+        let transport = FakeImportTransport()
+        let engine = makeEngine(root, transport)
+        let source = ImportSource(engine: engine, facts: { self.facts }, serverURL: { nil }, runsLoop: false)
+        await source.start()
+
+        let invalidations = LockedCounter()
+        withObservationTracking {
+            _ = source.snapshot
+        } onChange: {
+            invalidations.increment()
+        }
+
+        await source.reconcileNow()
+        await source.reconcileNow()
+        source.nudge()
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(invalidations.count == 0)
+
+        // Positive control: adding a real file changes snapshot and fires observation invalidation.
+        let sample = dir.appendingPathComponent("note.txt")
+        try Data("hello".utf8).write(to: sample)
+        _ = await source.add([sample])
+        #expect(invalidations.count == 1)
         source.shutdown()
     }
 }

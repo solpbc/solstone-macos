@@ -102,6 +102,9 @@ private final class StubPhotosMedia: PhotosLibraryMediaAccess, @unchecked Sendab
 private final class StubPhotosTransport: PhotosLibraryTransport, @unchecked Sendable {
     var capabilityResult: Bool? = false
     var dashboardResult: PhotosDashboardFetchResult = .failed
+    var capabilityCheckCount = 0
+    var postStatusCount = 0
+    var dashboardFetchCount = 0
     var scanStartCount = 0
     var scanFinishCount = 0
     var pauseCount = 0
@@ -110,12 +113,15 @@ private final class StubPhotosTransport: PhotosLibraryTransport, @unchecked Send
     var postedChanges: [PhotosScanChangesPayload] = []
     var wantedItems: [PhotosWantedItem] = []
 
-    func checkCapability() async -> Bool? { capabilityResult }
+    func checkCapability() async -> Bool? {
+        capabilityCheckCount += 1
+        return capabilityResult
+    }
     func postScanStart(_ payload: PhotosScanStartPayload) async throws { scanStartCount += 1 }
     func postScanBatch(_ payload: PhotosScanBatchPayload) async throws {}
     func postScanFinish(_ payload: PhotosScanFinishPayload) async throws { scanFinishCount += 1 }
     func postScanChanges(_ payload: PhotosScanChangesPayload) async throws { postedChanges.append(payload) }
-    func postStatus(_ payload: PhotosDeviceStatusPayload) async throws {}
+    func postStatus(_ payload: PhotosDeviceStatusPayload) async throws { postStatusCount += 1 }
     func fetchWanted(limit: Int) async throws -> PhotosWantedResponse {
         PhotosWantedResponse(paused: false, range: wantedItems.isEmpty ? nil : "all", wanted: wantedItems, remaining: 0)
     }
@@ -124,10 +130,14 @@ private final class StubPhotosTransport: PhotosLibraryTransport, @unchecked Send
         return .received
     }
     func fetchDashboardState() async -> PhotosJournalDashboardSummary? {
+        dashboardFetchCount += 1
         guard case .ok(let summary) = dashboardResult else { return nil }
         return summary
     }
-    func fetchDashboardStateResult() async -> PhotosDashboardFetchResult { dashboardResult }
+    func fetchDashboardStateResult() async -> PhotosDashboardFetchResult {
+        dashboardFetchCount += 1
+        return dashboardResult
+    }
     func postPause() async throws {
         pauseCount += 1
         dashboardResult = .ok(PhotosJournalDashboardSummary(
@@ -1669,5 +1679,97 @@ struct MacPhotosLibraryTests {
         #expect(store2.document.pendingJournalPause == nil)
         #expect(stub2.changesCallCount >= 1)
         #expect(adapter2.persistedLibraryFingerprint == "recents-lib-a/L0/040")
+    }
+
+    @Test @MainActor func offPhotosSkipsSteadyStateBackgroundPollingButAnswersExplicitAndAccessChanges() async throws {
+        let dir = try Self.makeTempDir("off-photos-idle")
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let stub = StubPhotosMedia()
+        stub.accessValue = .denied
+        let adapter = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
+        let store = PhotosLibraryStore(fileURL: dir.appendingPathComponent("state.json"))
+        let transport = StubPhotosTransport()
+        transport.capabilityResult = true
+        transport.dashboardResult = .failed
+
+        let engine = PhotosLibraryEngine(media: adapter, store: store, transport: transport, deviceKind: "mac")
+        let source = MacPhotosLibrarySource(
+            engine: engine,
+            media: adapter,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            runsLoop: false
+        )
+
+        // 1. Half-completed first tick (.listed but dashboard fetch failed) must NOT settle yet.
+        await source.tick()
+        #expect(engine.capability == .listed)
+        #expect(engine.journalSummary == nil)
+        #expect(transport.dashboardFetchCount == 1)
+
+        // Once dashboard state succeeds, the source settles.
+        transport.dashboardResult = .ok(Self.summary(state: "off", substate: ""))
+        await source.tick()
+        #expect(engine.journalSummary != nil)
+        let capAfterFirst = transport.capabilityCheckCount
+        let statusAfterFirst = transport.postStatusCount
+        let dashAfterFirst = transport.dashboardFetchCount
+        #expect(dashAfterFirst == 2)
+
+        // 2. Subsequent steady-state background ticks while OFF issue zero HTTP requests.
+        await source.tick()
+        await source.tick()
+        #expect(transport.capabilityCheckCount == capAfterFirst)
+        #expect(transport.postStatusCount == statusAfterFirst)
+        #expect(transport.dashboardFetchCount == dashAfterFirst)
+
+        // 3. TCC permission change (.denied -> .full) breaks the settled fast path immediately.
+        stub.accessValue = .full
+        await source.tick()
+        #expect(engine.access == .full)
+        #expect(transport.postStatusCount > statusAfterFirst || transport.capabilityCheckCount > capAfterFirst)
+        let capAfterAccess = transport.capabilityCheckCount
+        let statusAfterAccess = transport.postStatusCount
+        let dashAfterAccess = transport.dashboardFetchCount
+
+        // Steady-state again after access sync -> zero HTTP.
+        await source.tick()
+        #expect(transport.capabilityCheckCount == capAfterAccess)
+        #expect(transport.postStatusCount == statusAfterAccess)
+        #expect(transport.dashboardFetchCount == dashAfterAccess)
+
+        // 4. Older journal (.notListed) also stays quiet on background ticks, then recovers on explicit nudge().
+        let dirOld = try Self.makeTempDir("off-photos-notlisted")
+        defer { try? FileManager.default.removeItem(at: dirOld) }
+        let stubOld = StubPhotosMedia()
+        let adapterOld = MacPhotosMediaAdapter(inner: stubOld, stateDirectory: dirOld, tokenValidator: Self.stubTokenValidator)
+        let storeOld = PhotosLibraryStore(fileURL: dirOld.appendingPathComponent("state.json"))
+        let transportOld = StubPhotosTransport()
+        transportOld.capabilityResult = false
+        let engineOld = PhotosLibraryEngine(media: adapterOld, store: storeOld, transport: transportOld, deviceKind: "mac")
+        let sourceOld = MacPhotosLibrarySource(
+            engine: engineOld,
+            media: adapterOld,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            runsLoop: false
+        )
+        await sourceOld.tick()
+        #expect(engineOld.capability == .notListed)
+        #expect(transportOld.capabilityCheckCount == 1)
+
+        // Background tick stays quiet.
+        await sourceOld.tick()
+        #expect(transportOld.capabilityCheckCount == 1)
+
+        // Journal upgrades and owner opens Photos page / tunnel reconnects (calls nudge()).
+        transportOld.capabilityResult = true
+        sourceOld.nudge()
+        await sourceOld.tick()
+        #expect(transportOld.capabilityCheckCount == 2)
+        #expect(engineOld.capability == .listed)
     }
 }

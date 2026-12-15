@@ -584,6 +584,74 @@ final class BrowserHostAdmissionGate: @unchecked Sendable {
     private var listenerFD: Int32 = -1
     private var generation = 0
     private var closeRequest: (ExitReason, Int)?
+    private let wakeReadFD: Int32
+    private let wakeWriteFD: Int32
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+    internal let pollEntryCountForTesting = OSAllocatedUnfairLock(initialState: 0)
+#endif
+
+    init() {
+        var fds: [Int32] = [-1, -1]
+        if Darwin.pipe(&fds) == 0 {
+            let readNonblock = Self.configurePipeFD(fds[0], setNoSigPipe: false)
+            let writeNonblock = Self.configurePipeFD(fds[1], setNoSigPipe: true)
+            if readNonblock && writeNonblock {
+                wakeReadFD = fds[0]
+                wakeWriteFD = fds[1]
+            } else {
+                Darwin.close(fds[0])
+                Darwin.close(fds[1])
+                wakeReadFD = -1
+                wakeWriteFD = -1
+            }
+        } else {
+            wakeReadFD = -1
+            wakeWriteFD = -1
+        }
+    }
+
+    deinit {
+        if wakeReadFD >= 0 { Darwin.close(wakeReadFD) }
+        if wakeWriteFD >= 0 { Darwin.close(wakeWriteFD) }
+    }
+
+    private static func configurePipeFD(_ fd: Int32, setNoSigPipe: Bool) -> Bool {
+        let flags = fcntl(fd, F_GETFL)
+        guard flags >= 0, fcntl(fd, F_SETFL, flags | O_NONBLOCK) == 0 else { return false }
+        let fdFlags = fcntl(fd, F_GETFD)
+        guard fdFlags >= 0, fcntl(fd, F_SETFD, fdFlags | FD_CLOEXEC) == 0 else { return false }
+        if setNoSigPipe {
+            guard fcntl(fd, F_SETNOSIGPIPE, 1) == 0 else { return false }
+        }
+        return true
+    }
+
+    var wakeDescriptor: Int32 { wakeReadFD }
+
+    func drainWake() {
+        lock.withLock { drainWakeLocked() }
+    }
+
+    private func drainWakeLocked() {
+        guard wakeReadFD >= 0 else { return }
+        var buf = [UInt8](repeating: 0, count: 64)
+        while true {
+            let count = Darwin.read(wakeReadFD, &buf, buf.count)
+            if count > 0 { continue }
+            if count < 0 && errno == EINTR { continue }
+            break
+        }
+    }
+
+    private func signalWakeLocked() {
+        guard wakeWriteFD >= 0 else { return }
+        var byte: UInt8 = 1
+        while true {
+            let count = Darwin.write(wakeWriteFD, &byte, 1)
+            if count < 0 && errno == EINTR { continue }
+            break
+        }
+    }
 
     func prepare(generation: Int) -> Bool {
         lock.withLock {
@@ -601,6 +669,7 @@ final class BrowserHostAdmissionGate: @unchecked Sendable {
     func install(listenerFD: Int32, generation: Int) -> Bool {
         lock.withLock {
             guard closeRequest == nil, self.generation == generation else { return false }
+            drainWakeLocked()
             self.listenerFD = listenerFD
             self.generation = generation
             closeRequest = nil
@@ -623,6 +692,7 @@ final class BrowserHostAdmissionGate: @unchecked Sendable {
             accepting = false
             let descriptor = listenerFD
             listenerFD = -1
+            signalWakeLocked()
             return descriptor
         }
         guard let fd else { return false }
@@ -642,6 +712,7 @@ final class BrowserHostAdmissionGate: @unchecked Sendable {
             accepting = false
             let fd = listenerFD
             listenerFD = -1
+            signalWakeLocked()
             return fd
         }
         if fd >= 0 {
@@ -1018,6 +1089,16 @@ public actor BrowserHostListener {
         self.publicationWillEnqueue = publicationWillEnqueue
         self.beforeBatchAdmission = beforeBatchAdmission
     }
+
+    deinit {
+        admissionGate.close()
+    }
+
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+    nonisolated var acceptPollCountForTesting: Int {
+        admissionGate.pollEntryCountForTesting.withLock { $0 }
+    }
+#endif
 
     public func start(
         rootURL: URL,
@@ -1533,15 +1614,57 @@ public actor BrowserHostListener {
         projection: BrowserContractProjection,
         listener: BrowserHostListener?
     ) async {
+        var wakeFD = gate.wakeDescriptor
         while gate.isOpen(generation: generation) {
-            let client: Int32
+            let currentWakeFD = wakeFD
+            let outcome: (client: Int32, fatal: Bool, dropWakeFD: Bool)
             do {
-                client = try await BrowserHostIO.perform {
-                    var readiness = pollfd(fd: fd, events: Int16(POLLIN), revents: 0)
-                    guard poll(&readiness, 1, 250) > 0, gate.isOpen(generation: generation) else { return -1 }
-                    return Darwin.accept(fd, nil, nil)
+                outcome = try await BrowserHostIO.perform {
+                    #if DEBUG || SOLSTONE_TEST_SUPPORT
+                    gate.pollEntryCountForTesting.withLock { $0 += 1 }
+                    #endif
+                    if currentWakeFD >= 0 {
+                        var fds = [
+                            pollfd(fd: fd, events: Int16(POLLIN), revents: 0),
+                            pollfd(fd: currentWakeFD, events: Int16(POLLIN), revents: 0),
+                        ]
+                        let rc = poll(&fds, 2, -1)
+                        if rc < 0 {
+                            return (-1, errno != EINTR, false)
+                        }
+                        let wakeEvents = fds[1].revents
+                        if (wakeEvents & Int16(POLLHUP | POLLERR | POLLNVAL)) != 0 {
+                            return (-1, !gate.isOpen(generation: generation), true)
+                        }
+                        if (wakeEvents & Int16(POLLIN)) != 0 {
+                            gate.drainWake()
+                        }
+                        let listenerEvents = fds[0].revents
+                        if (listenerEvents & Int16(POLLNVAL | POLLERR | POLLHUP)) != 0 {
+                            return (-1, true, false)
+                        }
+                        guard rc > 0, (listenerEvents & Int16(POLLIN)) != 0,
+                              gate.isOpen(generation: generation) else {
+                            return (-1, false, false)
+                        }
+                        return (Darwin.accept(fd, nil, nil), false, false)
+                    } else {
+                        var readiness = pollfd(fd: fd, events: Int16(POLLIN), revents: 0)
+                        let rc = poll(&readiness, 1, 250)
+                        if rc < 0 {
+                            return (-1, errno != EINTR, false)
+                        }
+                        if (readiness.revents & Int16(POLLNVAL | POLLERR | POLLHUP)) != 0 {
+                            return (-1, true, false)
+                        }
+                        guard rc > 0, gate.isOpen(generation: generation) else { return (-1, false, false) }
+                        return (Darwin.accept(fd, nil, nil), false, false)
+                    }
                 }
             } catch { break }
+            if outcome.dropWakeFD { wakeFD = -1 }
+            if outcome.fatal { break }
+            let client = outcome.client
             guard client >= 0 else {
                 if gate.isOpen(generation: generation) { continue }
                 break

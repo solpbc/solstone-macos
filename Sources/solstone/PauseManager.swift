@@ -265,7 +265,7 @@ public final class PauseManager {
     }
 
     private func updateUIRefreshTimer() {
-        if isPaused {
+        if isPaused && pauseState.expirationDate != nil {
             startUIRefreshTimer()
         } else {
             stopUIRefreshTimer()
@@ -292,5 +292,9 @@ public final class PauseManager {
     }
 
     var expirySchedulerForTesting: PauseExpiryScheduler { expiryScheduler }
+
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+    var isUIRefreshTimerActiveForTesting: Bool { uiRefreshTimer != nil }
+#endif
 
 }

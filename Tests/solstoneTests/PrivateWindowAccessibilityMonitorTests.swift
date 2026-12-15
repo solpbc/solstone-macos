@@ -2,6 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 import Foundation
+import Observation
 import Testing
 import SolstoneCore
 import UpdateKit
@@ -257,6 +258,37 @@ struct PrivateWindowAccessibilityMonitorTests {
         #expect(policy.observe(.working, isVisible: true) == nil)
         #expect(policy.observe(.notWorking, isVisible: true) != nil)
         #expect(policy.observe(.working, isVisible: true) != nil)
+    }
+
+    @Test func steadyStateReadsDoNotFireRedundantObservationInvalidations() async {
+        let polling = ManualAccessibilityPolling()
+        let reader = AccessibilitySampleReader(true)
+        let monitor = PrivateWindowAccessibilityMonitor(readWorks: { await reader.read() }, scheduler: polling.scheduler)
+        monitor.setInterests(privateWindows: true, sites: false)
+
+        // First read establishes baseline (lastReadWorks = true, hasWorkedSinceAsking = true).
+        await polling.passes[0]()
+        #expect(monitor.lastReadWorks == true)
+        #expect(monitor.hasWorkedSinceAsking == true)
+
+        // Steady-state identical read fires zero Observation invalidations.
+        let invalidations = LockedCounter()
+        withObservationTracking {
+            _ = monitor.lastReadWorks
+            _ = monitor.hasWorkedSinceAsking
+            _ = monitor.state
+        } onChange: {
+            invalidations.increment()
+        }
+        await polling.passes[0]()
+        #expect(invalidations.count == 0)
+
+        // Real transition (true -> false) still notifies observers.
+        await reader.set(false)
+        await polling.passes[0]()
+        #expect(invalidations.count == 1)
+        #expect(monitor.lastReadWorks == false)
+        monitor.stop()
     }
 }
 

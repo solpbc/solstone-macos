@@ -4010,12 +4010,14 @@ public final class AppState {
         if isConnected(newState) && isConnected(previousState) && newState != previousState {
             importSource?.tunnelReconnected()
             refreshDiscoveryCatalog(force: true)
+            photosSource?.nudge()
         }
         guard becameConnected else { return }
         setupModel.handleTunnelConnected()
         importSource?.tunnelReconnected()
         refreshDiscoveryCatalog(force: true)
         folderSource?.nudge()
+        photosSource?.nudge()
         _ = pairingCoordinator.refreshPendingActions(markConfirmed: isJournalMarkConfirmed)
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
         if let owner = browserIntakeOwner {

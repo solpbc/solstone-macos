@@ -363,4 +363,44 @@ struct PauseManagerTests {
         #expect(scheduler.armedIntervals.count == 1)
         #expect(abs(scheduler.armedIntervals[0] - deadline.timeIntervalSince(now)) <= 1)
     }
+
+    @Test func uiRefreshTimerRunsOnlyForTimedPausesIncludingPersistence() {
+        let isolated = IsolatedUserDefaults()
+        defer { isolated.clear() }
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let scheduler = FakePauseExpiryScheduler()
+        let manager = PauseManager(defaults: isolated.defaults, expiryScheduler: scheduler.scheduler, now: { now })
+
+        // Unpaused -> inactive.
+        #expect(!manager.isUIRefreshTimerActiveForTesting)
+
+        // Indefinite pause -> inactive (no countdown text to refresh).
+        manager.pause(for: .indefinite)
+        #expect(!manager.isUIRefreshTimerActiveForTesting)
+
+        // Switching indefinite -> timed arms the countdown refresh timer.
+        manager.pause(for: .minutes(15))
+        #expect(manager.isUIRefreshTimerActiveForTesting)
+
+        // Switching timed -> indefinite stops the countdown refresh timer.
+        manager.pause(for: .indefinite)
+        #expect(!manager.isUIRefreshTimerActiveForTesting)
+
+        // Restoring persisted indefinite pause leaves timer inactive.
+        let restoredIndefinite = PauseManager(defaults: isolated.defaults, expiryScheduler: scheduler.scheduler, now: { now })
+        #expect(restoredIndefinite.pauseState.isIndefinite)
+        #expect(!restoredIndefinite.isUIRefreshTimerActiveForTesting)
+
+        // Timed pause -> resume stops timer; restoring persisted live timed pause arms timer.
+        manager.pause(for: .minutes(15))
+        #expect(manager.isUIRefreshTimerActiveForTesting)
+        let restoredTimed = PauseManager(defaults: isolated.defaults, expiryScheduler: scheduler.scheduler, now: { now })
+        #expect(restoredTimed.isPaused && restoredTimed.pauseState.expirationDate != nil)
+        #expect(restoredTimed.isUIRefreshTimerActiveForTesting)
+
+        manager.resume()
+        #expect(!manager.isUIRefreshTimerActiveForTesting)
+        restoredTimed.resume()
+        #expect(!restoredTimed.isUIRefreshTimerActiveForTesting)
+    }
 }

@@ -159,11 +159,16 @@ final class ImportSource {
         guard runsLoop else { return }
         loop = Task { [weak self] in
             while let self, !Task.isCancelled {
-                self.nudge()
+                let wasBusy = await self.engine.isRunning
+                if wasBusy {
+                    await self.refresh(sending: false)
+                } else {
+                    self.nudge()
+                    await Task.yield()
+                }
                 if self.snapshot.readyToReviewCount > 0 {
                     await self.reconcileNow()
                 }
-                await self.refresh(sending: false)
                 let busy = await self.engine.isRunning
                 try? await Task.sleep(for: busy ? .seconds(1) : .seconds(Self.idlePollInterval))
             }
@@ -299,7 +304,10 @@ final class ImportSource {
         var current = facts()
         current.serverURL = await serverURL()
         guard !isShutDown else { return }
-        snapshot = await engine.reconcile(current)
+        let next = await engine.reconcile(current)
+        if snapshot != next {
+            snapshot = next
+        }
     }
 
     /// The tunnel connected again (or switched route/port).
@@ -523,10 +531,16 @@ final class ImportSource {
         if sending {
             retryWakeTask?.cancel()
             retryWakeTask = nil
-            snapshot = await engine.tick(current)
+            let next = await engine.tick(current)
+            if snapshot != next {
+                snapshot = next
+            }
             await scheduleRetryWakeIfNeeded(for: current)
         } else {
-            snapshot = await engine.snapshot(current)
+            let next = await engine.snapshot(current)
+            if snapshot != next {
+                snapshot = next
+            }
         }
     }
 

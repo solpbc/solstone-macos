@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- the solstone app on your mac wakes up less often while idle or paused, and photos stops repeated background checks with your journal while turned off.
 - the solstone app on your mac uses less CPU and memory during screen intake or activity when you have websites left out.
 - the solstone app on your mac uses less CPU and memory during screen intake by only updating the screen preview while the screen setup step is open.
 - the solstone app on your mac finishes audio segments faster and uses less CPU and memory as each one ends.

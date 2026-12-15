@@ -101,8 +101,8 @@ final class PrivateWindowAccessibilityMonitor {
             await readIfNeeded(generation: generation)
             return
         }
-        if works { hasWorkedSinceAsking = true }
-        lastReadWorks = works
+        if works && !hasWorkedSinceAsking { hasWorkedSinceAsking = true }
+        if lastReadWorks != works { lastReadWorks = works }
     }
 
     deinit {

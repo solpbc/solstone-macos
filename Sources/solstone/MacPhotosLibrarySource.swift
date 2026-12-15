@@ -1065,6 +1065,7 @@ final class MacPhotosLibrarySource {
     private var isSleeping = false
     private var pendingScanAfterResume = false
     private var pendingScanGeneration: UInt64 = 0
+    private var explicitRefreshPending = false
 
     /// Shared active-read gate for the worker loop and direct Settings/tile actions.
     /// Passive `PHPhotoLibraryAvailabilityObserver` callbacks remain active even when false.
@@ -1264,6 +1265,7 @@ final class MacPhotosLibrarySource {
     }
 
     func nudge() {
+        explicitRefreshPending = true
         publishSnapshot()
         guard !shuttingDown else { return }
         worker.wake()
@@ -1414,11 +1416,17 @@ final class MacPhotosLibrarySource {
         }
     }
 
+    private func setAvailability(_ next: PhotosLibraryAvailabilityState) {
+        if availability != next {
+            availability = next
+        }
+    }
+
     func tick() async {
         guard !shuttingDown else { return }
         installMediaObserversIfAllowed()
         // Passive observer/cached availability check first (zero PhotoKit metadata fetches).
-        availability = media.libraryAvailability()
+        setAvailability(media.libraryAvailability())
         if availability == .switchingSystemLibrary {
             armSwitchGuard()
             publishSnapshot()
@@ -1432,12 +1440,14 @@ final class MacPhotosLibrarySource {
             publishSnapshot()
             return
         }
+        let explicitRefresh = explicitRefreshPending
+        explicitRefreshPending = false
         if pendingScanAfterResume {
             await performActiveTurnOnOrScan(preserveOnTransientFailure: true)
             guard availability == .available else { return }
         }
         if engine.document.enabled && (!engine.document.paused || availability != .available) {
-            availability = await media.refreshAvailability()
+            setAvailability(await media.refreshAvailability())
             if availability == .switchingSystemLibrary {
                 armSwitchGuard()
                 publishSnapshot()
@@ -1451,6 +1461,22 @@ final class MacPhotosLibrarySource {
             publishSnapshot()
             return
         }
+        // When Photos is OFF and settled (capability known — with dashboard state read at least
+        // once when .listed — no pending pause sync, no queued outbox copies, TCC access unchanged,
+        // and not an explicit wake/page-open/reconnect), avoid periodic journal HTTP polling and
+        // background activity assertions.
+        let capabilitySettled = engine.capability == .notListed
+            || (engine.capability == .listed && engine.journalSummary != nil)
+        if !engine.document.enabled
+            && !explicitRefresh
+            && capabilitySettled
+            && engine.document.pendingJournalPause == nil
+            && outboxWaitingCount == 0
+            && media.photosAccess() == engine.access {
+            engine.setForegroundActive(false)
+            publishSnapshot()
+            return
+        }
         if media.photosAccess() == .full && engine.document.enabled {
             media.setPhotosLibraryObserving(true)
         }
@@ -1460,16 +1486,16 @@ final class MacPhotosLibrarySource {
             if self.engine.document.enabled {
                 if self.media.isSwitchGuardActive {
                     await self.engine.libraryChanged()
-                    self.availability = self.media.libraryAvailability()
+                    self.setAvailability(self.media.libraryAvailability())
                     self.reconcileSwitchGuardAfterPass()
                 }
                 await self.engine.foreground()
                 await self.outbox?.kick()
             } else {
-                // Keep capability & journal off/ready status fresh without calling scan/start.
+                // Discover initial capability, sync pending pause state, or answer explicit refresh.
                 await self.engine.foreground()
             }
-            self.availability = self.media.libraryAvailability()
+            self.setAvailability(self.media.libraryAvailability())
             self.reconcileSwitchGuardAfterPass()
             self.publishSnapshot()
         }

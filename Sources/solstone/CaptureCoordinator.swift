@@ -496,7 +496,9 @@ public final class CaptureCoordinator {
 
     internal func refreshMicrophoneAuthorization() {
         let cause = microphoneAuthorizationReader()
-        microphoneAuthorizationCause = cause
+        if microphoneAuthorizationCause != cause {
+            microphoneAuthorizationCause = cause
+        }
         publishMicrophoneAuthorization(cause)
     }
 
@@ -530,9 +532,13 @@ public final class CaptureCoordinator {
             // CGPreflightScreenCaptureAccess returns true only when a valid TCC entry exists.
             if screenPermissionProvider.preflight() {
                 if configProvider().sources.contains(.screen) && protectedVideoBlocksAutomaticScreenCaptureRead() {
-                    isStartDeferredForProtectedVideo = true
+                    if !isStartDeferredForProtectedVideo {
+                        isStartDeferredForProtectedVideo = true
+                    }
                 } else {
-                    isStartDeferredForProtectedVideo = false
+                    if isStartDeferredForProtectedVideo {
+                        isStartDeferredForProtectedVideo = false
+                    }
                     let granted = configProvider().sources.contains(.screen)
                         ? await screenPermissionProvider.checkScreenRecording()
                         : true
@@ -555,7 +561,9 @@ public final class CaptureCoordinator {
         }
 
         let microphoneCause = microphoneAuthorizationReader()
-        microphoneAuthorizationCause = microphoneCause
+        if microphoneAuthorizationCause != microphoneCause {
+            microphoneAuthorizationCause = microphoneCause
+        }
         publishMicrophoneAuthorization(microphoneCause)
 
         let admissionSet = configProvider().sources.intersection(admittedPermittedSources)
@@ -576,7 +584,9 @@ public final class CaptureCoordinator {
             stopPermissionPolling()
         }
 
-        initialPermissionCheckComplete = true
+        if !initialPermissionCheckComplete {
+            initialPermissionCheckComplete = true
+        }
     }
 
     internal var isPermissionPollingActiveForTesting: Bool {
@@ -606,7 +616,9 @@ public final class CaptureCoordinator {
     }
 
     internal func publishScreenRecordingPermission(_ evidence: ScreenRecordingPermissionEvidence) {
-        storedScreenRecordingGranted = evidence == .granted
+        if storedScreenRecordingGranted != (evidence == .granted) {
+            storedScreenRecordingGranted = evidence == .granted
+        }
         if evidence == .granted {
             markScreenRecordingEverGranted()
         }
