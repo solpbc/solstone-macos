@@ -717,11 +717,13 @@ struct DesktopShellModelTests {
         let order: [DeckTileFocus] = DeckSource.allCases.map { .source($0) } + [.importTile]
         #expect(moveDeckTileFocus(from: .source(.screenshots), direction: .right, order: order, columns: 3) == .source(.photos))
         #expect(moveDeckTileFocus(from: .source(.photos), direction: .right, order: order, columns: 3) == .source(.folders))
-        #expect(moveDeckTileFocus(from: .source(.folders), direction: .right, order: order, columns: 3) == .importTile)
-        #expect(moveDeckTileFocus(from: .importTile, direction: .left, order: order, columns: 3) == .source(.folders))
-        #expect(moveDeckTileFocus(from: .importTile, direction: .up, order: order, columns: 3) == .source(.screenshots))
-        #expect(moveDeckTileFocus(from: .source(.screenshots), direction: .down, order: order, columns: 3) == .importTile)
-        #expect(moveDeckTileFocus(from: .importTile, direction: .up, order: order, columns: 2) == .source(.photos))
+        #expect(moveDeckTileFocus(from: .source(.folders), direction: .right, order: order, columns: 3) == .source(.claudeCode))
+        #expect(moveDeckTileFocus(from: .source(.claudeCode), direction: .right, order: order, columns: 3) == .source(.codex))
+        #expect(moveDeckTileFocus(from: .source(.codex), direction: .right, order: order, columns: 3) == .importTile)
+        #expect(moveDeckTileFocus(from: .importTile, direction: .left, order: order, columns: 3) == .source(.codex))
+        #expect(moveDeckTileFocus(from: .importTile, direction: .up, order: order, columns: 3) == .source(.folders))
+        #expect(moveDeckTileFocus(from: .source(.folders), direction: .down, order: order, columns: 3) == .importTile)
+        #expect(moveDeckTileFocus(from: .importTile, direction: .up, order: order, columns: 2) == .source(.claudeCode))
         #expect(moveDeckTileFocus(from: .importTile, direction: .right, order: order, columns: 3) == .importTile)
     }
 
