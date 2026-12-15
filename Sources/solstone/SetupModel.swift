@@ -79,7 +79,16 @@ final class SetupModel {
     private var finalOpenInFlight = false
     private(set) var journalOpenedPendingCompletion = false
 
-    private(set) var phase: SetupPhase?
+    @ObservationIgnored
+    internal var onPhaseChanged: ((SetupPhase?) -> Void)?
+
+    private(set) var phase: SetupPhase? {
+        didSet {
+            if phase != oldValue {
+                onPhaseChanged?(phase)
+            }
+        }
+    }
 
     @discardableResult
     internal func setPhase(_ newPhase: SetupPhase?) -> Bool {

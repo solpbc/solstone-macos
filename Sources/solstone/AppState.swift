@@ -437,6 +437,21 @@ public final class AppState {
         capture.captureManager.onScreenPreviewInvalidated = { [weak self] in
             self?.invalidatePreviewEpoch()
         }
+        let epochLock = previewEpochLock
+        capture.captureManager.currentPreviewEpoch = { [epochLock] in
+            epochLock.withLock { $0 }
+        }
+        capture.captureManager.shouldDeliverLatestFrame = { [weak self] isIdle in
+            self?.needsLiveScreenPreview(isIdle: isIdle) ?? false
+        }
+        capture.captureManager.onLatestFrame = { [weak self] image, _, epoch in
+            self?.updateLatestFrame(image, epoch: epoch)
+        }
+        setupModel.onPhaseChanged = { [weak self] phase in
+            if phase != .screen {
+                self?.clearLatestFrame()
+            }
+        }
     }
 
     internal func invalidatePreviewEpoch() {
@@ -468,6 +483,20 @@ public final class AppState {
         }
     }
     private var _latestFrame: CGImage?
+
+    internal var isLiveScreenPreviewDisplayed: Bool {
+        openSceneIds.contains(.settings) && setupModel.phase == .screen
+    }
+
+    internal func needsLiveScreenPreview(isIdle: Bool) -> Bool {
+        isLiveScreenPreviewDisplayed && isLiveScreenPreviewEligible && (!isIdle || _latestFrame == nil)
+    }
+
+    private func clearLatestFrame() {
+        if _latestFrame != nil {
+            _latestFrame = nil
+        }
+    }
 
     internal func updateLatestFrame(_ image: CGImage, epoch: UInt64) {
         guard epoch == previewEpoch, isLiveScreenPreviewEligible else { return }
@@ -771,7 +800,13 @@ public final class AppState {
 
     // MARK: - Activation Policy
 
-    public internal(set) var openSceneIds: Set<SolstoneSceneID> = []
+    public internal(set) var openSceneIds: Set<SolstoneSceneID> = [] {
+        didSet {
+            if oldValue.contains(.settings) && !openSceneIds.contains(.settings) {
+                clearLatestFrame()
+            }
+        }
+    }
     public internal(set) var dockMode: DockMode = .auto
     public internal(set) var currentPolicy: NSApplication.ActivationPolicy = .accessory
     public internal(set) var loginLaunchSuppressionExpires: Date = .distantPast
@@ -2759,12 +2794,6 @@ public final class AppState {
         captureManager.microphoneChoiceProvider = { [weak captureTarget] uid in
             captureTarget?.state?.config.microphonePriority.first(where: { $0.uid == uid })?.choice
         }
-        captureManager.currentPreviewEpoch = { [previewEpochLock] in
-            previewEpochLock.withLock { $0 }
-        }
-        captureManager.onLatestFrame = { [weak captureTarget] image, streamGen, epoch in
-            captureTarget?.state?.updateLatestFrame(image, epoch: epoch)
-        }
         captureManager.accessibilityProbe = probe
         captureManager.isSnapshot = false
         captureManager.onSiteSafariCaution = { [weak captureTarget] caution in
@@ -3092,13 +3121,6 @@ public final class AppState {
             case .couldNotCheck:
                 state.microphoneAuthorizationCause = .unknown
             }
-        }
-        let snapshotEpochLock = state.previewEpochLock
-        state.captureManager.currentPreviewEpoch = { [snapshotEpochLock] in
-            snapshotEpochLock.withLock { $0 }
-        }
-        state.captureManager.onLatestFrame = { [weak state] image, _, epoch in
-            state?.updateLatestFrame(image, epoch: epoch)
         }
         state.snapshotSiteSafariCaution = snapshotSafariCaution
         state.snapshotAccessibilityCaution = snapshotAccessibilityCaution

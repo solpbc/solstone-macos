@@ -39,6 +39,7 @@ public protocol CaptureSegmentWriting: AnyObject, Sendable {
     var onScreenFailure: (@MainActor (ScreenFailureKind) -> Void)? { get set }
     var onFrameDelivered: (@MainActor (CGDirectDisplayID) -> Void)? { get set }
     var currentPreviewEpoch: (@Sendable () -> UInt64)? { get set }
+    var shouldDeliverLatestFrame: (@MainActor @Sendable (Bool) -> Bool)? { get set }
     var onLatestFrame: (@MainActor @Sendable (CGImage, Int, UInt64) -> Void)? { get set }
     var siteFrameGate: SiteFrameGate? { get set }
     var isSiteRuleActive: Bool { get set }
@@ -80,6 +81,10 @@ public extension CaptureSegmentWriting {
         set {}
     }
     var currentPreviewEpoch: (@Sendable () -> UInt64)? {
+        get { nil }
+        set {}
+    }
+    var shouldDeliverLatestFrame: (@MainActor @Sendable (Bool) -> Bool)? {
         get { nil }
         set {}
     }
@@ -370,6 +375,7 @@ public final class CaptureManager {
     public private(set) var currentScreenFailure: ScreenFailureKind?
     public var onScreenFailureChanged: (@MainActor (ScreenFailureKind?) -> Void)?
     public var currentPreviewEpoch: (@Sendable () -> UInt64)?
+    public var shouldDeliverLatestFrame: (@MainActor @Sendable (Bool) -> Bool)?
     public var onLatestFrame: (@MainActor @Sendable (CGImage, Int, UInt64) -> Void)?
     private var requestedDisplayIDs: Set<CGDirectDisplayID> = []
     private var framedSinceFailure: Set<CGDirectDisplayID> = []
@@ -1652,6 +1658,10 @@ public final class CaptureManager {
             self.recordFrame(displayID: displayID)
         }
         segment.currentPreviewEpoch = currentPreviewEpoch
+        segment.shouldDeliverLatestFrame = { [weak self, weak segment] isIdle in
+            guard let self, let segment, self.currentSegment?.outputDirectory == segment.outputDirectory else { return false }
+            return self.shouldDeliverLatestFrame?(isIdle) ?? true
+        }
         segment.onLatestFrame = { [weak self, weak segment] image, streamGen, epoch in
             guard let self, let segment, self.currentSegment?.outputDirectory == segment.outputDirectory else { return }
             self.onLatestFrame?(image, streamGen, epoch)

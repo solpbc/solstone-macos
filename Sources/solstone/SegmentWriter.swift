@@ -62,6 +62,7 @@ public protocol SegmentScreenshotCapturing: AnyObject, Sendable {
     var onScreenStopped: (@MainActor () -> Void)? { get set }
     var onFrameDelivered: (@MainActor () -> Void)? { get set }
     var currentPreviewEpoch: (@Sendable () -> UInt64)? { get set }
+    var shouldDeliverLatestFrame: (@MainActor @Sendable (Bool) -> Bool)? { get set }
     var onLatestFrame: (@MainActor @Sendable (CGImage, Int, UInt64) -> Void)? { get set }
     var siteFrameGate: SiteFrameGate? { get set }
     var isSiteRuleActive: Bool { get set }
@@ -88,6 +89,10 @@ public extension SegmentScreenshotCapturing {
         set {}
     }
     var currentPreviewEpoch: (@Sendable () -> UInt64)? {
+        get { nil }
+        set {}
+    }
+    var shouldDeliverLatestFrame: (@MainActor @Sendable (Bool) -> Bool)? {
         get { nil }
         set {}
     }
@@ -180,6 +185,7 @@ public final class SegmentWriter {
     public var onScreenFailure: (@MainActor (ScreenFailureKind) -> Void)?
     public var onFrameDelivered: (@MainActor (CGDirectDisplayID) -> Void)?
     public var currentPreviewEpoch: (@Sendable () -> UInt64)?
+    public var shouldDeliverLatestFrame: (@MainActor @Sendable (Bool) -> Bool)?
     public var onLatestFrame: (@MainActor @Sendable (CGImage, Int, UInt64) -> Void)?
     public var siteFrameGate: SiteFrameGate?
     private var intakeLog = IntakeIntervalLog()
@@ -439,6 +445,10 @@ public final class SegmentWriter {
                             self?.onFrameDelivered?(info.displayID)
                         }
                         capturer.currentPreviewEpoch = currentPreviewEpoch
+                        capturer.shouldDeliverLatestFrame = { [weak self] isIdle in
+                            guard let self else { return false }
+                            return self.shouldDeliverLatestFrame?(isIdle) ?? true
+                        }
                         capturer.onLatestFrame = { [weak self] image, streamGen, epoch in
                             self?.onLatestFrame?(image, streamGen, epoch)
                         }

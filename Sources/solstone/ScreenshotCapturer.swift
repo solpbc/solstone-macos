@@ -23,6 +23,7 @@ public final class ScreenshotCapturer {
     public var onScreenStopped: (@MainActor () -> Void)?
     public var onFrameDelivered: (@MainActor () -> Void)?
     public var currentPreviewEpoch: (@Sendable () -> UInt64)?
+    public var shouldDeliverLatestFrame: (@MainActor @Sendable (Bool) -> Bool)?
     public var onLatestFrame: (@MainActor @Sendable (CGImage, Int, UInt64) -> Void)?
     public var siteFrameGate: SiteFrameGate?
     /// How long after a filter update returns its vouch starts. Measured at most 15 ms between the
@@ -108,6 +109,7 @@ public final class ScreenshotCapturer {
     internal var _restartParkHookForTesting: (@MainActor () async -> Void)?
     internal var _streamGenerationForTesting: Int { streamGeneration }
     internal var _submittedVideoFrameCountForTesting: Int { frameIndex }
+    internal private(set) var _previewDownscaleCountForTesting: Int = 0
     internal var _lastAppendedPTSForTesting: CMTime? { _lastAppendedPTS }
     internal var _lastAppendedBufferForTesting: CVPixelBuffer?
     internal var _isRunningForTesting: Bool { isRunning }
@@ -346,7 +348,8 @@ public final class ScreenshotCapturer {
         // A preview may have been invalidated since the last changed frame (for example,
         // while startup was still committing). A valid idle buffer can repopulate it;
         // the receiver still enforces the current epoch, source and pause authority.
-        if let onLatestFrame, let image = downscalePixelBufferToCGImage(pixelBuffer, maxSide: 640) {
+        if let onLatestFrame, shouldDeliverLatestFrame?(isIdle) ?? true,
+           let image = downscalePixelBufferToCGImage(pixelBuffer, maxSide: 640) {
             onLatestFrame(image, streamGeneration, epoch)
         }
 
@@ -433,6 +436,9 @@ public final class ScreenshotCapturer {
     }
 
     private func downscalePixelBufferToCGImage(_ pixelBuffer: CVPixelBuffer, maxSide: Int = 640) -> CGImage? {
+        #if DEBUG || SOLSTONE_TEST_SUPPORT
+        _previewDownscaleCountForTesting += 1
+        #endif
         var cgImage: CGImage?
         let status = VTCreateCGImageFromCVPixelBuffer(pixelBuffer, options: nil, imageOut: &cgImage)
         guard status == noErr, let originalImage = cgImage else { return nil }

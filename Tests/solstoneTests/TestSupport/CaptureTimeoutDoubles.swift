@@ -276,6 +276,7 @@ final class FakeCaptureSegment: CaptureSegmentWriting, @unchecked Sendable {
     var onTerminalStop: (@MainActor () -> Void)?
     var onScreenFailure: (@MainActor (ScreenFailureKind) -> Void)?
     var onFrameDelivered: (@MainActor (CGDirectDisplayID) -> Void)?
+    var shouldDeliverLatestFrame: (@MainActor @Sendable (Bool) -> Bool)?
     let setAsideOnFinish: String?
     let finishGate: OneShotContinuationGate?
     let startCount = LockedCounter()
