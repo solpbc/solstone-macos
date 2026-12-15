@@ -312,8 +312,9 @@ fn enabled_root_survives_daemon_environment_and_late_typed_twin() {
     let zst = archive.join(format!("{filename}.zst"));
     fs::write(&zst, zstd::encode_all(lines(&rows).as_bytes(), 1).unwrap()).unwrap();
     fs::remove_file(&file).unwrap();
-    let daemon =
-        |op, name, token| dispatch_at(base, op, name, token, |_| Ok(base.join("other"))).unwrap();
+    let daemon = |op: &str, name: &str, token: &str| {
+        dispatch_at(base, op, name, token, |_| Ok(base.join("other"))).unwrap()
+    };
     assert_eq!(daemon("scan", "", "pair")["codex"]["pending"], 1);
     daemon(
         "ack",

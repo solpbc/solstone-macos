@@ -3,4 +3,4 @@ e7ad33cb0bf731fb2ccba5a97884404b2fb7cd509ca055a38cdd98f61240f0ec  vendor/solston
 87b6976f3ee278be9818672d07e3a453549b896ead22e1f3eadb147d9a9cff44  vendor/solstone-agent-sessions/src/agent-session.json
 8287528b4526d45898054c169abec456c91084600ee30fd513d92a596f975818  vendor/solstone-agent-sessions/src/lib.rs
 93faac032a1c6795e4833456033c5fea696aebfe62a1ebcdef18cddba43d3524  vendor/solstone-agent-sessions/src/reader.rs
-f065273fe0fdab3ff7a7ac7c2ddfe268f816119bd815d851d45131487425b6a3  vendor/solstone-agent-sessions/src/tests.rs
+3e640d50558cfe736d41a173ba1582e79a9cbb07301c78d8d80b875599c05414  vendor/solstone-agent-sessions/src/tests.rs
