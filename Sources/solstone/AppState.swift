@@ -79,16 +79,8 @@ public final class AppState {
     @ObservationIgnored private var syncPresentationTimerTask: Task<Void, Never>?
     @ObservationIgnored private var syncPresentationStarted = false
     @ObservationIgnored var syncPresentationNowProvider: @MainActor () -> Date = { Date() }
-    var agentSessions = AgentSessionsStatus()
     private var sessionWorker: Task<Void, Never>?
     private var sessionGeneration = 0
-
-    func setAgentSessions(_ agent: String, action: String) async {
-        guard ["on", "off", "once"].contains(action) else { return }
-        sessionGeneration += 1
-        await updateSessions(action, agent)
-        startSessionWorker()
-    }
 
     private func updateSessions(_ action: String, _ agent: String = "", token: String = "") async {
         let generation = sessionGeneration
@@ -188,6 +180,10 @@ public final class AppState {
             return
         }
 #endif
+        guard ["on", "off", "once"].contains(action) else { return }
+        sessionGeneration += 1
+        await updateSessions(action, agent)
+        startSessionWorker()
     }
 
     /// The owner turned terminal on and solstone for tmux is still here: ask first.

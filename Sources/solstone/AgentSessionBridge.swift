@@ -1,27 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
-
 import Foundation
 import ImportArchiveBridge
-
-struct AgentSessionSourceStatus: Decodable, Equatable, Sendable {
-    var detected = false
-    var enabled = false
-    var pending = 0
-    var busy = false
-    var error = false
-}
-
-struct AgentSessionsStatus: Decodable, Equatable, Sendable {
-    var terminalAvailable = false
-    var claudeCode = AgentSessionSourceStatus()
-    var codex = AgentSessionSourceStatus()
-
-    static let failed = AgentSessionsStatus(
-        claudeCode: .init(error: true), codex: .init(error: true)
-    )
-}
 
 enum AgentSessionBridge {
     struct Delivery: Decodable, Sendable {

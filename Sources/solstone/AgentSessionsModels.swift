@@ -4,7 +4,7 @@
 import Foundation
 
 /// Per-source status for a desktop-detected coding-agent session source (`Claude Code` or `Codex`).
-struct AgentSessionSourceStatus: Equatable, Hashable, Sendable {
+struct AgentSessionSourceStatus: Decodable, Equatable, Hashable, Sendable {
     var detected: Bool
     var enabled: Bool
     var pending: Int
@@ -33,7 +33,7 @@ struct AgentSessionSourceStatus: Equatable, Hashable, Sendable {
 }
 
 /// Combined status for desktop-detected coding-agent sources plus runtime tmux availability.
-struct AgentSessionsStatus: Equatable, Hashable, Sendable {
+struct AgentSessionsStatus: Decodable, Equatable, Hashable, Sendable {
     var terminalAvailable: Bool
     var claudeCode: AgentSessionSourceStatus
     var codex: AgentSessionSourceStatus
