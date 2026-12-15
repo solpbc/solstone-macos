@@ -528,7 +528,6 @@ struct DashboardLockLifecycle: ViewModifier {
     @State private var inputMonitor: Any?
     @State private var sheets = DashboardSheetCover()
     @State private var focusCoordinator = DashboardWindowFocusCoordinator()
-    private let ticks = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     private func isJournalWindow(_ window: NSWindow?) -> Bool {
         guard let window else { return false }
@@ -594,7 +593,14 @@ struct DashboardLockLifecycle: ViewModifier {
                     updateForeground()
                 }
             }
-            .onReceive(ticks) { _ in lock.expire() }
+            .task(id: lock.enabled) {
+                guard lock.enabled else { return }
+                while !Task.isCancelled {
+                    try? await Task.sleep(for: .seconds(1), tolerance: .milliseconds(250))
+                    guard !Task.isCancelled else { break }
+                    lock.expire()
+                }
+            }
             .onReceive(NotificationCenter.default.publisher(for: NSApplication.willResignActiveNotification)) { _ in
                 focusCoordinator.reset()
                 lock.appResignedActive()

@@ -613,10 +613,11 @@ extension ImportSource {
     private func exchange(_ authority: DiscoveryAuthority, _ body: Data?) async -> (Int, Data) {
         guard current(authority),
               let url = await serverURL(), let port = URL(string: url)?.port.flatMap(UInt16.init(exactly:)),
-              let response = try? await UploadClient(transferActivity: transferActivity).takeoutPhotosExchange(
+              let response = try? await UploadClient.takeoutPhotosExchange(
                 port: port, body: body, isCurrent: { [weak self] in
                     await self?.current(authority) == true
-                }
+                },
+                transferActivity: transferActivity
               ) else { return (0, Data()) }
         guard current(authority) else { return (0, Data()) }
         return (response.status, response.data)

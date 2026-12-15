@@ -3,6 +3,7 @@
 
 import AppKit
 import Foundation
+import Observation
 import TileHostKit
 
 /// The one way into a tile on this Mac. A `home` card calls `open(tileId:manifestCid:title:)`,
@@ -267,9 +268,33 @@ final class WebTileWindowController: NSObject, NSWindowDelegate, NSToolbarDelega
     private var monitor: Any?
     private var observers: [(NotificationCenter, NSObjectProtocol)] = []
     private var idleTimer: Timer?
+    private var watching = false
+    private var observingLock = false
     private var lastActivity = Date()
     /// Owner input in this window only, for the journal lock's own timeout.
     let idle = WebTileIdleWatch()
+
+    internal var needsIdleTimer: Bool {
+        Self.needsIdleTimer(
+            lock: lock,
+            hasSession: session != nil,
+            lockRevision: session?.lockRevision
+        )
+    }
+
+    internal static func needsIdleTimer(
+        lock: DashboardDeviceLock?,
+        hasSession: Bool,
+        lockRevision: String?
+    ) -> Bool {
+        let deviceLockOn = lock.map { $0.enabled && $0.supported } ?? false
+        let journalLockOn = hasSession && WebTilesState.journalLockOn(lockRevision)
+        return deviceLockOn || journalLockOn
+    }
+
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+    internal var isIdleTimerActiveForTesting: Bool { idleTimer != nil }
+#endif
 
     var onOwnerClose: (() -> Void)?
     var onLock: (() -> Void)?
@@ -309,6 +334,7 @@ final class WebTileWindowController: NSObject, NSWindowDelegate, NSToolbarDelega
     func show(_ session: WebTileSession) {
         clearContent()
         self.session = session
+        reconcileIdleTimer()
         tileId = session.tileId
         title = session.descriptor.title
         window.title = title
@@ -331,6 +357,7 @@ final class WebTileWindowController: NSObject, NSWindowDelegate, NSToolbarDelega
     func show(notice: String, tileId: String, title: String) {
         clearContent()
         session = nil
+        reconcileIdleTimer()
         self.tileId = tileId
         self.title = title
         window.title = title
@@ -400,6 +427,7 @@ final class WebTileWindowController: NSObject, NSWindowDelegate, NSToolbarDelega
     /// has been used. While no journal window is open, it also drives the lock's focus, activity
     /// and expiry, as the journal window's lifecycle would.
     private func watchLock() {
+        watching = true
         let workspace = NSWorkspace.shared.notificationCenter
         let distributed = DistributedNotificationCenter.default()
         for (center, name) in [
@@ -437,7 +465,41 @@ final class WebTileWindowController: NSObject, NSWindowDelegate, NSToolbarDelega
             }
             return event
         }
-        idleTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+        reconcileIdleTimer()
+        startLockObservation()
+    }
+
+    private func startLockObservation() {
+        guard watching, !observingLock, lock != nil else { return }
+        observingLock = true
+        trackNextLockChange()
+    }
+
+    private func trackNextLockChange() {
+        guard watching, observingLock, let lock else {
+            observingLock = false
+            return
+        }
+        withObservationTracking {
+            _ = lock.enabled
+            _ = lock.supported
+        } onChange: { [weak self] in
+            Task { @MainActor [weak self] in
+                guard let self, self.watching, self.observingLock else { return }
+                self.reconcileIdleTimer()
+                self.trackNextLockChange()
+            }
+        }
+    }
+
+    internal func reconcileIdleTimer() {
+        guard watching, needsIdleTimer else {
+            idleTimer?.invalidate()
+            idleTimer = nil
+            return
+        }
+        guard idleTimer == nil else { return }
+        let timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated {
                 guard let self else { return }
                 // The dashboard lock, kept here: either lock on and idle past its timeout, the tile goes.
@@ -458,6 +520,8 @@ final class WebTileWindowController: NSObject, NSWindowDelegate, NSToolbarDelega
                 self.onLock?()
             }
         }
+        timer.tolerance = 0.25
+        idleTimer = timer
     }
 
     /// Leaving the app closes the tile when this Mac's unlock or the journal's PIN times out at
@@ -467,6 +531,8 @@ final class WebTileWindowController: NSObject, NSWindowDelegate, NSToolbarDelega
     }
 
     private func stopWatching() {
+        watching = false
+        observingLock = false
         for (center, token) in observers { center.removeObserver(token) }
         observers.removeAll()
         if let monitor { NSEvent.removeMonitor(monitor) }

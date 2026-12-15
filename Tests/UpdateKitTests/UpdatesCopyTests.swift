@@ -89,4 +89,37 @@ struct UpdatesCopyTests {
     @Test func releaseNotesOnlineURLString() {
         #expect(UpdatesCopy(provider: .solstone).releaseNotesOnlineURL == URL(string: "https://solstone.app/releases/macos")!)
     }
+
+    @Test func lastCheckedRelativeCachesAcrossLocalesAndConcurrentCalls() async {
+        let copy = UpdatesCopy(provider: .solstone)
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+
+        // Under 60 seconds returns "just now".
+        #expect(copy.lastCheckedRelative(checkedAt: now.addingTimeInterval(-30), now: now, language: "en-US") == copy.lastCheckedJustNow)
+
+        // Switches cleanly across locales without retaining stale locale output.
+        let fiveMinAgo = now.addingTimeInterval(-300)
+        let en = copy.lastCheckedRelative(checkedAt: fiveMinAgo, now: now, language: "en-US")
+        let fr = copy.lastCheckedRelative(checkedAt: fiveMinAgo, now: now, language: "fr-FR")
+        let de = copy.lastCheckedRelative(checkedAt: fiveMinAgo, now: now, language: "de-DE")
+        let enAgain = copy.lastCheckedRelative(checkedAt: fiveMinAgo, now: now, language: "en-US")
+        #expect(!en.isEmpty)
+        #expect(!fr.isEmpty)
+        #expect(!de.isEmpty)
+        #expect(fr != de)
+        #expect(en == enAgain)
+
+        // Thread-safe under concurrent mixed-locale formatting.
+        await withTaskGroup(of: String.self) { group in
+            for idx in 0..<24 {
+                let lang = idx.isMultiple(of: 2) ? "en-US" : "fr-FR"
+                group.addTask {
+                    copy.lastCheckedRelative(checkedAt: fiveMinAgo, now: now, language: lang)
+                }
+            }
+            for await formatted in group {
+                #expect(!formatted.isEmpty)
+            }
+        }
+    }
 }

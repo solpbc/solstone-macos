@@ -20,7 +20,7 @@ struct TerminalLiveMigrationTransport: TerminalMigrationTransport {
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         request.attachLoopbackCapability()
-        guard let (data, response) = try? await URLSession(configuration: .ephemeral).data(for: request),
+        guard let (data, response) = try? await BoundedLoopbackClient.sharedSession.data(for: request),
               let http = response as? HTTPURLResponse else { return nil }
         let reason = (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["reason_code"] as? String
         return (http.statusCode, reason)
@@ -116,9 +116,10 @@ actor TerminalTakeoverDriver {
         store.update { $0.finishIfComplete() }
     }
 
-    /// `false` when the old process still holds its lock.
+    /// `false` when the old process still holds its lock or the task was cancelled.
     private func list() async -> Bool {
-        switch await planner.refreshLegacyListing() {
+        guard let listing = await planner.refreshLegacyListing() else { return false }
+        switch listing {
         case .locked:
             noteWaiting(UICopy.Terminal.oldAppStillRunning)
             return false

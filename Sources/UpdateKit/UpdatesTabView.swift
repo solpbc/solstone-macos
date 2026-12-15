@@ -74,9 +74,15 @@ public struct UpdatesTabView: View {
                     .font(.title3)
                     .fontWeight(.semibold)
 
-                // TimelineView only updates when visible, avoiding background timer
-                TimelineView(.periodic(from: .now, by: 1.0)) { context in
-                    Text(lastCheckedSubtitle(now: context.date))
+                // Only tick relative time when a check has occurred; 30 s matches minute granularity.
+                if controller.lastCheckedAt != nil {
+                    TimelineView(.periodic(from: .now, by: 30.0)) { context in
+                        Text(lastCheckedSubtitle(now: context.date))
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                } else {
+                    Text(copy.lastCheckedNever)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }

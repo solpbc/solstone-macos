@@ -255,4 +255,50 @@ struct WebTileMacTests {
         device.refresh()
         #expect(WebTileWindowController.timed(device))
     }
+
+    @Test func tileWindowIdleTimerArmsOnlyWhenDeviceOrJournalLockIsOn() async throws {
+        let lock = DashboardDeviceLock(
+            enabled: false,
+            save: { _ in },
+            capability: { (true, false) },
+            verify: { _, _ in true }
+        )
+        let controller = WebTileWindowController(lock: lock)
+        defer { controller.dismiss() }
+
+        // Neither device lock nor journal lock active: no 1 Hz idle timer.
+        controller.show(notice: "waiting", tileId: "tile-1", title: "Tile")
+        #expect(!controller.needsIdleTimer)
+        #expect(!controller.isIdleTimerActiveForTesting)
+
+        // Enabling device lock while window is open arms the timer via observation.
+        await lock.perform(.enable)
+        try await waitUntil(timeout: .seconds(2)) { await MainActor.run { controller.isIdleTimerActiveForTesting } }
+        #expect(controller.needsIdleTimer)
+
+        // Disabling device lock stops the timer immediately.
+        await lock.perform(.disable)
+        try await waitUntil(timeout: .seconds(2)) { await MainActor.run { !controller.isIdleTimerActiveForTesting } }
+        #expect(!controller.needsIdleTimer)
+
+        // Journal lock revision arms the idle timer when a session is open (fail-closed on nil revision).
+        #expect(!WebTileWindowController.needsIdleTimer(lock: lock, hasSession: false, lockRevision: nil))
+        #expect(!WebTileWindowController.needsIdleTimer(lock: lock, hasSession: true, lockRevision: "off"))
+        #expect(WebTileWindowController.needsIdleTimer(lock: lock, hasSession: true, lockRevision: nil))
+        #expect(WebTileWindowController.needsIdleTimer(lock: lock, hasSession: true, lockRevision: "rev-1"))
+
+        // Unsupported device lock (even when enabled == true) does not arm the idle timer.
+        let unsupported = DashboardDeviceLock(
+            enabled: true,
+            save: { _ in },
+            capability: { (false, false) },
+            verify: { _, _ in true }
+        )
+        unsupported.refresh()
+        let unsupportedController = WebTileWindowController(lock: unsupported)
+        defer { unsupportedController.dismiss() }
+        unsupportedController.show(notice: "waiting", tileId: "tile-2", title: "Tile")
+        #expect(!unsupportedController.needsIdleTimer)
+        #expect(!unsupportedController.isIdleTimerActiveForTesting)
+    }
 }

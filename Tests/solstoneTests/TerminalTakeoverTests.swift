@@ -522,4 +522,64 @@ struct TerminalTakeoverTests {
         #expect(!turnedOn.isSet)
         #expect(store.load().record?.terminalSettled == true)
     }
+
+    @Test func cancelledLegacyListingReturnsNilWithoutMutatingTakeoverState() async throws {
+        let root = try tempRoot()
+        let listingStarted = OneShotContinuationGate()
+        let releaseListing = OneShotContinuationGate()
+        let planner = TerminalUploadPlanner(
+            root: root,
+            transport: EmptyTransport(),
+            serverURL: { nil },
+            isHeld: { true },
+            activity: { _ in },
+            reportDelivery: {},
+            uploadsGated: { true },
+            listLegacy: {
+                listingStarted.release()
+                await releaseListing.wait()
+                return .listed(segments: [], held: 0, problems: [])
+            },
+            reportUnsendable: { _ in },
+            reportWaiting: { _ in }
+        )
+
+        // Hold `listing == true` with an in-flight call.
+        let holder = Task { await planner.refreshLegacyListing() }
+        await listingStarted.wait()
+
+        // A second caller waiting on `while running || listing` exits promptly with `nil` on cancellation.
+        let started = ContinuousClock.now
+        let waiter = Task { await planner.refreshLegacyListing() }
+        try await Task.sleep(for: .milliseconds(25))
+        waiter.cancel()
+        let result = await waiter.value
+        #expect(result == nil)
+        #expect(started.duration(to: .now) < .seconds(2))
+
+        // TakeoverDriver aborted by cancellation must not mark `needsListing = false` or advance past `.stopped`.
+        let install = try Install()
+        let store = TerminalTakeoverStore(directory: try tempRoot())
+        try store.save(TerminalTakeoverRecord())
+        let driver = TerminalTakeoverDriver(
+            store: store,
+            host: install.host,
+            planner: planner,
+            settingsURL: root.appendingPathComponent("settings.json"),
+            transport: FakeMigration(),
+            serverURL: { nil },
+            appPairing: { nil },
+            turnTerminalOn: {}
+        )
+        let advanceTask = Task { await driver.advance() }
+        try await Task.sleep(for: .milliseconds(25))
+        advanceTask.cancel()
+        await advanceTask.value
+        let record = try #require(store.load().record)
+        #expect(record.needsListing == true)
+        #expect(record.phase < .listed)
+
+        releaseListing.release()
+        _ = await holder.value
+    }
 }

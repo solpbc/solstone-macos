@@ -1,4 +1,5 @@
 import Foundation
+import os
 
 public struct UpdatesCopyProvider: Sendable {
     public let appDisplayName: String
@@ -120,15 +121,38 @@ public struct UpdatesCopy: Sendable {
         MacStrings.macos_updates_lastchecked("\(relative)")
     }
 
+    private struct RelativeFormatterCacheState: @unchecked Sendable {
+        var language: String?
+        var formatter: RelativeDateTimeFormatter?
+    }
+
+    private static let relativeFormatterCache = OSAllocatedUnfairLock(initialState: RelativeFormatterCacheState())
+
     public func lastCheckedRelative(checkedAt: Date, now: Date) -> String {
+        lastCheckedRelative(checkedAt: checkedAt, now: now, language: MacStrings.language)
+    }
+
+    internal func lastCheckedRelative(checkedAt: Date, now: Date, language: String) -> String {
         if now.timeIntervalSince(checkedAt) < 60 {
             return lastCheckedJustNow
         }
-        let formatter = RelativeDateTimeFormatter()
-        if MacStrings.language != "en-US" { formatter.locale = Locale(identifier: MacStrings.language) }
-        formatter.dateTimeStyle = .named
-        formatter.unitsStyle = .full
-        return formatter.localizedString(for: checkedAt, relativeTo: now)
+        return Self.relativeFormatterCache.withLock { state in
+            let formatter: RelativeDateTimeFormatter
+            if state.language == language, let cached = state.formatter {
+                formatter = cached
+            } else {
+                let created = RelativeDateTimeFormatter()
+                if language != "en-US" {
+                    created.locale = Locale(identifier: language)
+                }
+                created.dateTimeStyle = .named
+                created.unitsStyle = .full
+                state.language = language
+                state.formatter = created
+                formatter = created
+            }
+            return formatter.localizedString(for: checkedAt, relativeTo: now)
+        }
     }
 
     public func updateAvailableTitle(version: String) -> String {

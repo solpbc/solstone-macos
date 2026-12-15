@@ -151,7 +151,7 @@ enum IngestV3LiveProbe {
 
     private static func waitForConnectedRoute(appState: AppState) async -> TunnelConnectionRoute? {
         let deadline = ContinuousClock.now.advanced(by: connectionTimeout)
-        while ContinuousClock.now < deadline {
+        while !Task.isCancelled, ContinuousClock.now < deadline {
             if case .connected(_, let route) = appState.tunnelLifecycleOwner.state {
                 return route
             }

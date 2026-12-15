@@ -1,5 +1,5 @@
 import Testing
-import SolstoneCore
+@testable import SolstoneCore
 @testable import solstone
 
 @Suite("FirstLaunchRoutingTests")
@@ -109,5 +109,106 @@ struct FirstLaunchRoutingTests {
 
     @Test func launchSettingsRouteSelectsEstablishedWhenPhaseIsNil() {
         #expect(launchSettingsRoute(setupPhase: nil) == .established)
+    }
+
+    @Test func cancelledWaitDoesNotOpenPermissionsOrService() async {
+        var openedPermissions = false
+        var openedService = false
+        let task = Task { @MainActor in
+            await FirstLaunchRouting.route(
+                config: AppConfig(),
+                waitForPermissionCheck: {
+                    while !Task.isCancelled {
+                        try? await Task.sleep(for: .milliseconds(20))
+                    }
+                },
+                permissionsMissing: { true },
+                openPermissions: { openedPermissions = true },
+                openService: { openedService = true }
+            )
+        }
+        try? await Task.sleep(for: .milliseconds(30))
+        task.cancel()
+        await task.value
+        #expect(!openedPermissions)
+        #expect(!openedService)
+    }
+
+    @Test func withTimeoutCancelsSleepOnCompletionCancelsOpOnImmediateTimeoutAndRunsTeardownWhenParentCancelled() async throws {
+        // 1. Fast operation cancels the timeout sleeper immediately (does not linger until deadline).
+        let sleepCancelled = LockedCounter()
+        let sleepFinished = OneShotContinuationGate()
+        let value = try await withTimeout(
+            seconds: 60,
+            sleep: { _ in
+                do {
+                    try await Task.sleep(for: .seconds(60))
+                } catch is CancellationError {
+                    sleepCancelled.increment()
+                    sleepFinished.release()
+                    throw CancellationError()
+                }
+            },
+            operation: { 42 }
+        )
+        #expect(value == 42)
+        await sleepFinished.wait()
+        #expect(sleepCancelled.count == 1)
+
+        // 2. Immediate timeout (including racing installTasks) throws TimeoutError and still cancels operationTask.
+        let opCancelled = LockedCounter()
+        let opDone = OneShotContinuationGate()
+        do {
+            _ = try await withTimeout(
+                seconds: 0,
+                sleep: { _ in },
+                operation: {
+                    do {
+                        try await Task.sleep(for: .seconds(60))
+                        return 0
+                    } catch is CancellationError {
+                        opCancelled.increment()
+                        opDone.release()
+                        throw CancellationError()
+                    }
+                }
+            )
+            Issue.record("expected TimeoutError")
+        } catch is TimeoutError {
+            // expected
+        }
+        await opDone.wait()
+        #expect(opCancelled.count == 1)
+
+        // 3. Teardown callers running inside an already-cancelled parent Task still execute bounded cleanup
+        //    and cancel the timeout sleeper on completion.
+        let teardownRan = LockedCounter()
+        let teardownSleepCancelled = LockedCounter()
+        let teardownSleepDone = OneShotContinuationGate()
+        let cancelledParent = Task<Int, any Error> {
+            withUnsafeCurrentTask { $0?.cancel() }
+            #expect(Task.isCancelled)
+            return try await withTimeout(
+                seconds: 60,
+                sleep: { _ in
+                    do {
+                        try await Task.sleep(for: .seconds(60))
+                    } catch is CancellationError {
+                        teardownSleepCancelled.increment()
+                        teardownSleepDone.release()
+                        throw CancellationError()
+                    }
+                },
+                operation: {
+                    teardownRan.increment()
+                    return 7
+                }
+            )
+        }
+        let teardownResult = try await cancelledParent.value
+        #expect(teardownResult == 7)
+        #expect(teardownRan.count == 1)
+        await teardownSleepDone.wait()
+        #expect(teardownSleepCancelled.count == 1)
     }
 }

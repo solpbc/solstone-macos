@@ -280,7 +280,7 @@ final class TerminalSource {
         guard let helper = process else { return }
         helper.sendStop()
         let deadline = ContinuousClock.now + Self.stopWait
-        while process != nil, ContinuousClock.now < deadline {
+        while !Task.isCancelled, process != nil, ContinuousClock.now < deadline {
             try? await Task.sleep(for: .milliseconds(100))
         }
         if process != nil { helper.kill() }

@@ -74,32 +74,51 @@ struct SetupSettingsWindowInstaller: NSViewRepresentable {
 
     func makeNSView(context: Context) -> SetupSettingsWindowHostView {
         let view = SetupSettingsWindowHostView()
-        view.groundChrome = groundChrome
-        view.setupShowing = setupShowing
+        view.apply(setupShowing: setupShowing, groundChrome: groundChrome)
         return view
     }
 
     func updateNSView(_ nsView: SetupSettingsWindowHostView, context: Context) {
-        nsView.groundChrome = groundChrome
-        nsView.setupShowing = setupShowing
+        nsView.apply(setupShowing: setupShowing, groundChrome: groundChrome)
     }
 }
 
 final class SetupSettingsWindowHostView: NSView {
-    var groundChrome = false
-    var setupShowing: Bool = false {
-        didSet {
-            applyConfigurator()
-        }
+    private(set) var groundChrome = false
+    private(set) var setupShowing = false
+    private weak var lastAppliedWindow: NSWindow?
+    private var lastAppliedConfig: (setupShowing: Bool, groundChrome: Bool)?
+
+    internal var applyConfigurator: @MainActor (Bool, Bool, NSWindow) -> Void = { setupShowing, groundChrome, window in
+        SetupSettingsWindowConfigurator.apply(setupShowing: setupShowing, groundChrome: groundChrome, to: window)
+    }
+
+    func apply(setupShowing: Bool, groundChrome: Bool) {
+        self.setupShowing = setupShowing
+        self.groundChrome = groundChrome
+        applyIfNeeded()
     }
 
     override func viewDidMoveToWindow() {
         super.viewDidMoveToWindow()
-        applyConfigurator()
+        guard window != nil else {
+            lastAppliedWindow = nil
+            lastAppliedConfig = nil
+            return
+        }
+        applyIfNeeded()
     }
 
-    private func applyConfigurator() {
+    private func applyIfNeeded() {
         guard let window else { return }
-        SetupSettingsWindowConfigurator.apply(setupShowing: setupShowing, groundChrome: groundChrome, to: window)
+        if lastAppliedWindow === window,
+           let last = lastAppliedConfig,
+           last.setupShowing == setupShowing,
+           last.groundChrome == groundChrome {
+            return
+        }
+        lastAppliedWindow = window
+        lastAppliedConfig = (setupShowing, groundChrome)
+        applyConfigurator(setupShowing, groundChrome, window)
     }
 }

@@ -864,6 +864,7 @@ enum FirstLaunchRouting {
         openService: @escaping @MainActor () -> Void
     ) async {
         await waitForPermissionCheck()
+        guard !Task.isCancelled else { return }
         if permissionsMissing() {
             openPermissions()
             return
@@ -961,7 +962,7 @@ private struct StatusIcon: View {
     }
 
     private func waitForInitialPermissionCheck() async {
-        while !appState.initialPermissionCheckComplete {
+        while !Task.isCancelled, !appState.initialPermissionCheckComplete {
             try? await Task.sleep(for: .milliseconds(100))
         }
     }

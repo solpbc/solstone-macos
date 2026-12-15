@@ -105,10 +105,14 @@ actor TerminalUploadPlanner {
     }
 
     /// Lists the old spool, waiting for any pass to end and holding new ones off, so
-    /// it never overlaps the drain.
-    func refreshLegacyListing() async -> TerminalLegacyListing {
+    /// it never overlaps the drain. Returns `nil` if cancelled before listing starts.
+    func refreshLegacyListing() async -> TerminalLegacyListing? {
         guard let listLegacy else { return .listed(segments: [], held: 0, problems: []) }
-        while running || listing { try? await Task.sleep(for: .milliseconds(100)) }
+        while running || listing {
+            if Task.isCancelled { return nil }
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        if Task.isCancelled { return nil }
         listing = true
         let result = await listLegacy()
         listing = false

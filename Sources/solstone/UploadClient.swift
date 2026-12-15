@@ -908,6 +908,22 @@ extension UploadClient {
         isCurrent: @Sendable () async -> Bool,
         connection: URLSession = BoundedLoopbackClient.sharedSession
     ) async throws -> (status: Int, data: Data) {
+        try await Self.takeoutPhotosExchange(
+            port: port,
+            body: body,
+            isCurrent: isCurrent,
+            transferActivity: transferActivity,
+            connection: connection
+        )
+    }
+
+    static func takeoutPhotosExchange(
+        port: UInt16,
+        body: Data?,
+        isCurrent: @Sendable () async -> Bool,
+        transferActivity: TransferActivityTracker? = nil,
+        connection: URLSession = BoundedLoopbackClient.sharedSession
+    ) async throws -> (status: Int, data: Data) {
         try Task.checkCancellation()
         guard port != 0, (body?.count ?? 0) <= 4 * 1024 * 1024,
               await isCurrent() else { throw UploadError.invalidURL }

@@ -79,7 +79,7 @@ public final class AppState {
     @ObservationIgnored private var syncPresentationTimerTask: Task<Void, Never>?
     @ObservationIgnored private var syncPresentationStarted = false
     @ObservationIgnored var syncPresentationNowProvider: @MainActor () -> Date = { Date() }
-    private var folderSourceClient = UploadClient()
+    private var folderSourceClient: UploadClient?
     var obsidianSource: ObsidianVaultSource?
     var screenshotSource: ScreenshotSource?
     var photosSource: MacPhotosLibrarySource?
@@ -4055,6 +4055,7 @@ public final class AppState {
 
     private func configureObsidianSource() {
         guard automaticObservationPipelineEnabled,
+              let folderSourceClient,
               let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else { return }
         let source = ObsidianVaultSource.make(
             appSupportDirectory: appSupport,
@@ -4076,6 +4077,7 @@ public final class AppState {
 
     private func configureScreenshotSource() {
         guard automaticObservationPipelineEnabled,
+              let folderSourceClient,
               let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else { return }
         let source = ScreenshotSource.make(
             appSupportDirectory: appSupport,
@@ -4107,6 +4109,7 @@ public final class AppState {
 
     private func configurePhotosSource() {
         guard automaticObservationPipelineEnabled,
+              let folderSourceClient,
               let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else { return }
         let source = MacPhotosLibrarySource.make(
             appSupportDirectory: appSupport,
@@ -4133,6 +4136,7 @@ public final class AppState {
 
     private func configureFolderSource() {
         guard automaticObservationPipelineEnabled,
+              let folderSourceClient,
               let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else { return }
         let source = FolderSource.make(
             appSupportDirectory: appSupport,

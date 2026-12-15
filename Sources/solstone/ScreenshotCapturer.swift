@@ -512,13 +512,18 @@ public final class ScreenshotCapturer {
     /// Returns the result from the video writer, or nil if the timeout fires first.
     public func finishWithTimeout(seconds: Double) async -> Result<(URL, Int), Error>? {
         await withCheckedContinuation { continuation in
-            let resumed = OSAllocatedUnfairLock(initialState: false)
+            let state = OSAllocatedUnfairLock(initialState: (resumed: false, timeoutTask: Optional<Task<Void, Never>>.none))
 
-            Task {
-                try? await Task.sleep(for: .seconds(seconds))
-                let alreadyResumed = resumed.withLock { state -> Bool in
-                    if state { return true }
-                    state = true
+            let timeoutTask = Task {
+                do {
+                    try await Task.sleep(for: .seconds(seconds))
+                } catch {
+                    return
+                }
+                guard !Task.isCancelled else { return }
+                let alreadyResumed = state.withLock { s -> Bool in
+                    if s.resumed { return true }
+                    s.resumed = true
                     return false
                 }
                 if !alreadyResumed {
@@ -526,13 +531,21 @@ public final class ScreenshotCapturer {
                     continuation.resume(returning: nil)
                 }
             }
+            let alreadyFinished = state.withLock { s -> Bool in
+                s.timeoutTask = timeoutTask
+                return s.resumed
+            }
+            if alreadyFinished {
+                timeoutTask.cancel()
+            }
 
             self.finish { result in
-                let alreadyResumed = resumed.withLock { state -> Bool in
-                    if state { return true }
-                    state = true
-                    return false
+                let (alreadyResumed, timer) = state.withLock { s -> (Bool, Task<Void, Never>?) in
+                    if s.resumed { return (true, s.timeoutTask) }
+                    s.resumed = true
+                    return (false, s.timeoutTask)
                 }
+                timer?.cancel()
                 if !alreadyResumed {
                     continuation.resume(returning: result)
                 }

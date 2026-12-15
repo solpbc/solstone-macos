@@ -67,4 +67,56 @@ struct SetupSettingsWindowConfiguratorTests {
         #expect(window.titleVisibility == .visible)
         #expect(window.titlebarAppearsTransparent == false)
     }
+
+    @MainActor
+    @Test func hostViewDeduplicatesUnchangedAppliesAndReappliesOnChangeOrReattach() {
+        let windowA = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 400, height: 300),
+            styleMask: [.titled, .closable, .miniaturizable, .resizable],
+            backing: .buffered,
+            defer: false
+        )
+        let windowB = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 400, height: 300),
+            styleMask: [.titled, .closable, .miniaturizable, .resizable],
+            backing: .buffered,
+            defer: false
+        )
+        let hostView = SetupSettingsWindowHostView()
+        var applied: [(setupShowing: Bool, groundChrome: Bool, window: NSWindow)] = []
+        hostView.applyConfigurator = { setupShowing, groundChrome, window in
+            applied.append((setupShowing, groundChrome, window))
+        }
+
+        // Before attaching to a window: nothing applied.
+        hostView.apply(setupShowing: false, groundChrome: true)
+        #expect(applied.isEmpty)
+
+        // Attaching to windowA applies once.
+        windowA.contentView?.addSubview(hostView)
+        #expect(applied.count == 1)
+        #expect(applied[0].setupShowing == false && applied[0].groundChrome == true && applied[0].window === windowA)
+
+        // Repeated identical updates are deduplicated.
+        hostView.apply(setupShowing: false, groundChrome: true)
+        hostView.apply(setupShowing: false, groundChrome: true)
+        #expect(applied.count == 1)
+
+        // Changing setupShowing or groundChrome reapplies immediately.
+        hostView.apply(setupShowing: true, groundChrome: true)
+        #expect(applied.count == 2)
+        hostView.apply(setupShowing: true, groundChrome: false)
+        #expect(applied.count == 3)
+
+        // Detaching clears cached window/config so reattaching to the same window reapplies.
+        hostView.removeFromSuperview()
+        windowA.contentView?.addSubview(hostView)
+        #expect(applied.count == 4)
+
+        // Moving to another window reapplies.
+        hostView.removeFromSuperview()
+        windowB.contentView?.addSubview(hostView)
+        #expect(applied.count == 5)
+        #expect(applied[4].window === windowB)
+    }
 }
