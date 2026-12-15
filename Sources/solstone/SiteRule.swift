@@ -8,6 +8,26 @@ public enum SiteRule: Sendable {
         "co", "com", "org", "net", "ac", "gov", "edu", "ne", "or", "go"
     ]
 
+    private static let leadingWildcardRegex = try! NSRegularExpression(
+        pattern: #"^(https?:\/\/)?(?:\*|%2a)\."#,
+        options: .caseInsensitive
+    )
+    private static let httpSchemePrefixRegex = try! NSRegularExpression(
+        pattern: #"^https?:\/\/"#,
+        options: .caseInsensitive
+    )
+    private static let bracketedIPv6Regex = try! NSRegularExpression(
+        pattern: #"^\[[0-9a-f:.]+\]$"#,
+        options: .caseInsensitive
+    )
+    private static let plainHostnameRegex = try! NSRegularExpression(
+        pattern: #"^[a-z0-9-]+(?:\.[a-z0-9-]+)*$"#,
+        options: .caseInsensitive
+    )
+    private static let dottedIPv4Regex = try! NSRegularExpression(
+        pattern: #"^(?:\d{1,3}\.){3}\d{1,3}$"#
+    )
+
     /// Ports `excludedHostname` from hosts.js.
     /// Returns canonical stored host, or nil if invalid.
     public static func storedHost(_ raw: String) -> String? {
@@ -15,18 +35,15 @@ public enum SiteRule: Sendable {
         if input.isEmpty { return nil }
 
         // Strip leading wildcards like *. or %2a.
-        if let regex = try? NSRegularExpression(pattern: #"^(https?:\/\/)?(?:\*|%2a)\."#, options: .caseInsensitive) {
-            let range = NSRange(input.startIndex..<input.endIndex, in: input)
-            input = regex.stringByReplacingMatches(in: input, options: [], range: range, withTemplate: "$1")
-        }
+        let range = NSRange(input.startIndex..<input.endIndex, in: input)
+        input = leadingWildcardRegex.stringByReplacingMatches(in: input, options: [], range: range, withTemplate: "$1")
 
         if input.isEmpty || input.contains(where: { $0.isWhitespace }) {
             return nil
         }
 
         let urlString: String
-        if let prefixRegex = try? NSRegularExpression(pattern: #"^https?:\/\/"#, options: .caseInsensitive),
-           prefixRegex.firstMatch(in: input, options: [], range: NSRange(input.startIndex..<input.endIndex, in: input)) != nil {
+        if httpSchemePrefixRegex.firstMatch(in: input, options: [], range: NSRange(input.startIndex..<input.endIndex, in: input)) != nil {
             urlString = input
         } else {
             urlString = "https://" + input
@@ -59,8 +76,7 @@ public enum SiteRule: Sendable {
 
         let host = siteHostname(hostnameToClean)
 
-        if let ipv6Regex = try? NSRegularExpression(pattern: #"^\[[0-9a-f:.]+\]$"#, options: .caseInsensitive),
-           ipv6Regex.firstMatch(in: host, options: [], range: NSRange(host.startIndex..<host.endIndex, in: host)) != nil {
+        if bracketedIPv6Regex.firstMatch(in: host, options: [], range: NSRange(host.startIndex..<host.endIndex, in: host)) != nil {
             return host.lowercased()
         }
 
@@ -106,9 +122,7 @@ public enum SiteRule: Sendable {
     /// Ports `isPlainHostname` from hosts.js.
     public static func isPlainHostname(_ hostname: String) -> Bool {
         if isDottedIPv4(hostname) { return true }
-        let pattern = #"^[a-z0-9-]+(?:\.[a-z0-9-]+)*$"#
-        guard let regex = try? NSRegularExpression(pattern: pattern, options: .caseInsensitive) else { return false }
-        return regex.firstMatch(in: hostname, options: [], range: NSRange(hostname.startIndex..<hostname.endIndex, in: hostname)) != nil
+        return plainHostnameRegex.firstMatch(in: hostname, options: [], range: NSRange(hostname.startIndex..<hostname.endIndex, in: hostname)) != nil
     }
 
     /// Ports `isLocalHostname` from hosts.js.
@@ -118,9 +132,7 @@ public enum SiteRule: Sendable {
     }
 
     private static func isDottedIPv4(_ host: String) -> Bool {
-        let pattern = #"^(?:\d{1,3}\.){3}\d{1,3}$"#
-        guard let regex = try? NSRegularExpression(pattern: pattern) else { return false }
-        guard regex.firstMatch(in: host, options: [], range: NSRange(host.startIndex..<host.endIndex, in: host)) != nil else {
+        guard dottedIPv4Regex.firstMatch(in: host, options: [], range: NSRange(host.startIndex..<host.endIndex, in: host)) != nil else {
             return false
         }
         let parts = host.split(separator: ".")

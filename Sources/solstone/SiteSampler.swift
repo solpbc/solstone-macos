@@ -74,13 +74,69 @@ struct SiteVisibleWindow: Sendable, Equatable {
 }
 
 struct SiteSamplerHooks: Sendable {
-    var safariPIDs: @Sendable () -> Set<pid_t>
-    var pipPIDs: @Sendable () -> Set<pid_t>
-    var chromePIDs: @Sendable () -> Set<pid_t>
-    var edgePIDs: @Sendable () -> Set<pid_t>
-    var bravePIDs: @Sendable () -> Set<pid_t>
+    struct RunningApp: Sendable, Equatable {
+        let pid: pid_t
+        let bundleIdentifier: String?
+    }
+
+    private var safariPIDsOverride: (@Sendable () -> Set<pid_t>)?
+    private var pipPIDsOverride: (@Sendable () -> Set<pid_t>)?
+    private var chromePIDsOverride: (@Sendable () -> Set<pid_t>)?
+    private var edgePIDsOverride: (@Sendable () -> Set<pid_t>)?
+    private var bravePIDsOverride: (@Sendable () -> Set<pid_t>)?
+    private var firefoxPIDsOverride: (@Sendable () -> Set<pid_t>)?
+
+    var runningApplications: @Sendable () -> [RunningApp]
+
+    var safariPIDs: @Sendable () -> Set<pid_t> {
+        get {
+            if let override = safariPIDsOverride { return override }
+            let fetch = runningApplications
+            return { Self.pids(in: fetch(), matching: PrivateBrowser.safari.bundleIdentifier) }
+        }
+        set { safariPIDsOverride = newValue }
+    }
+    var pipPIDs: @Sendable () -> Set<pid_t> {
+        get {
+            if let override = pipPIDsOverride { return override }
+            let fetch = runningApplications
+            return { Self.pids(in: fetch(), matching: ExclusionPlanner.pictureInPictureBundleID) }
+        }
+        set { pipPIDsOverride = newValue }
+    }
+    var chromePIDs: @Sendable () -> Set<pid_t> {
+        get {
+            if let override = chromePIDsOverride { return override }
+            let fetch = runningApplications
+            return { Self.pids(in: fetch(), matching: PrivateBrowser.chrome.bundleIdentifier) }
+        }
+        set { chromePIDsOverride = newValue }
+    }
+    var edgePIDs: @Sendable () -> Set<pid_t> {
+        get {
+            if let override = edgePIDsOverride { return override }
+            let fetch = runningApplications
+            return { Self.pids(in: fetch(), matching: PrivateBrowser.edge.bundleIdentifier) }
+        }
+        set { edgePIDsOverride = newValue }
+    }
+    var bravePIDs: @Sendable () -> Set<pid_t> {
+        get {
+            if let override = bravePIDsOverride { return override }
+            let fetch = runningApplications
+            return { Self.pids(in: fetch(), matching: PrivateBrowser.brave.bundleIdentifier) }
+        }
+        set { bravePIDsOverride = newValue }
+    }
     /// Every running `org.mozilla.firefox`, eligible or not.
-    var firefoxPIDs: @Sendable () -> Set<pid_t>
+    var firefoxPIDs: @Sendable () -> Set<pid_t> {
+        get {
+            if let override = firefoxPIDsOverride { return override }
+            let fetch = runningApplications
+            return { Self.pids(in: fetch(), matching: FirefoxEligibility.bundleIdentifier) }
+        }
+        set { firefoxPIDsOverride = newValue }
+    }
     /// Whether a Firefox pid passed the version gate. Nothing of an ineligible pid is ever read.
     var firefoxEligible: @Sendable (pid_t) -> Bool
     var copyOnScreen: @Sendable () -> [SiteVisibleWindow]
@@ -90,35 +146,17 @@ struct SiteSamplerHooks: Sendable {
     var firefoxReader: FirefoxWindowReading
 
     init(
-        safariPIDs: @escaping @Sendable () -> Set<pid_t> = {
-            let safariBundleID = PrivateBrowser.safari.bundleIdentifier
-            let apps = NSWorkspace.shared.runningApplications
-            return Set(apps.filter { $0.bundleIdentifier == safariBundleID }.map(\.processIdentifier))
+        runningApplications: @escaping @Sendable () -> [RunningApp] = {
+            NSWorkspace.shared.runningApplications.map {
+                RunningApp(pid: $0.processIdentifier, bundleIdentifier: $0.bundleIdentifier)
+            }
         },
-        pipPIDs: @escaping @Sendable () -> Set<pid_t> = {
-            let apps = NSWorkspace.shared.runningApplications
-            return Set(apps.filter { $0.bundleIdentifier == ExclusionPlanner.pictureInPictureBundleID }.map(\.processIdentifier))
-        },
-        chromePIDs: @escaping @Sendable () -> Set<pid_t> = {
-            let bundleID = PrivateBrowser.chrome.bundleIdentifier
-            let apps = NSWorkspace.shared.runningApplications
-            return Set(apps.filter { $0.bundleIdentifier == bundleID }.map(\.processIdentifier))
-        },
-        edgePIDs: @escaping @Sendable () -> Set<pid_t> = {
-            let bundleID = PrivateBrowser.edge.bundleIdentifier
-            let apps = NSWorkspace.shared.runningApplications
-            return Set(apps.filter { $0.bundleIdentifier == bundleID }.map(\.processIdentifier))
-        },
-        bravePIDs: @escaping @Sendable () -> Set<pid_t> = {
-            let bundleID = PrivateBrowser.brave.bundleIdentifier
-            let apps = NSWorkspace.shared.runningApplications
-            return Set(apps.filter { $0.bundleIdentifier == bundleID }.map(\.processIdentifier))
-        },
-        firefoxPIDs: @escaping @Sendable () -> Set<pid_t> = {
-            let bundleID = FirefoxEligibility.bundleIdentifier
-            let apps = NSWorkspace.shared.runningApplications
-            return Set(apps.filter { $0.bundleIdentifier == bundleID }.map(\.processIdentifier))
-        },
+        safariPIDs: (@Sendable () -> Set<pid_t>)? = nil,
+        pipPIDs: (@Sendable () -> Set<pid_t>)? = nil,
+        chromePIDs: (@Sendable () -> Set<pid_t>)? = nil,
+        edgePIDs: (@Sendable () -> Set<pid_t>)? = nil,
+        bravePIDs: (@Sendable () -> Set<pid_t>)? = nil,
+        firefoxPIDs: (@Sendable () -> Set<pid_t>)? = nil,
         firefoxEligible: @escaping @Sendable (pid_t) -> Bool = { pid in
             FirefoxEligibility.shared.isEligible(pid: pid)
         },
@@ -143,18 +181,82 @@ struct SiteSamplerHooks: Sendable {
         chromiumReader: ChromiumWindowReading = LiveChromiumWindowReader(),
         firefoxReader: FirefoxWindowReading = LiveFirefoxWindowReader()
     ) {
-        self.safariPIDs = safariPIDs
-        self.pipPIDs = pipPIDs
-        self.chromePIDs = chromePIDs
-        self.edgePIDs = edgePIDs
-        self.bravePIDs = bravePIDs
-        self.firefoxPIDs = firefoxPIDs
+        self.runningApplications = runningApplications
+        self.safariPIDsOverride = safariPIDs
+        self.pipPIDsOverride = pipPIDs
+        self.chromePIDsOverride = chromePIDs
+        self.edgePIDsOverride = edgePIDs
+        self.bravePIDsOverride = bravePIDs
+        self.firefoxPIDsOverride = firefoxPIDs
         self.firefoxEligible = firefoxEligible
         self.copyOnScreen = copyOnScreen
         self.nowTicks = nowTicks
         self.observe = observe
         self.chromiumReader = chromiumReader
         self.firefoxReader = firefoxReader
+    }
+
+    private static func pids(in apps: [RunningApp], matching bundleID: String) -> Set<pid_t> {
+        var result: Set<pid_t> = []
+        for app in apps where app.bundleIdentifier == bundleID {
+            result.insert(app.pid)
+        }
+        return result
+    }
+
+    /// Resolves all six browser PID sets with at most one `runningApplications()` scan per poll.
+    func resolveBrowserPIDs() -> (
+        safari: Set<pid_t>,
+        pip: Set<pid_t>,
+        chrome: Set<pid_t>,
+        edge: Set<pid_t>,
+        brave: Set<pid_t>,
+        firefox: Set<pid_t>
+    ) {
+        let needsWorkspaceScan =
+            safariPIDsOverride == nil ||
+            pipPIDsOverride == nil ||
+            chromePIDsOverride == nil ||
+            edgePIDsOverride == nil ||
+            bravePIDsOverride == nil ||
+            firefoxPIDsOverride == nil
+
+        var scannedSafari: Set<pid_t> = []
+        var scannedPip: Set<pid_t> = []
+        var scannedChrome: Set<pid_t> = []
+        var scannedEdge: Set<pid_t> = []
+        var scannedBrave: Set<pid_t> = []
+        var scannedFirefox: Set<pid_t> = []
+
+        if needsWorkspaceScan {
+            let safariID = PrivateBrowser.safari.bundleIdentifier
+            let pipID = ExclusionPlanner.pictureInPictureBundleID
+            let chromeID = PrivateBrowser.chrome.bundleIdentifier
+            let edgeID = PrivateBrowser.edge.bundleIdentifier
+            let braveID = PrivateBrowser.brave.bundleIdentifier
+            let firefoxID = FirefoxEligibility.bundleIdentifier
+            for app in runningApplications() {
+                guard let bundleID = app.bundleIdentifier else { continue }
+                switch bundleID {
+                case safariID: scannedSafari.insert(app.pid)
+                case pipID: scannedPip.insert(app.pid)
+                case chromeID: scannedChrome.insert(app.pid)
+                case edgeID: scannedEdge.insert(app.pid)
+                case braveID: scannedBrave.insert(app.pid)
+                case firefoxID: scannedFirefox.insert(app.pid)
+                default: break
+                }
+            }
+        }
+
+        return (
+            safari: safariPIDsOverride?() ?? scannedSafari,
+            pip: pipPIDsOverride?() ?? scannedPip,
+            chrome: chromePIDsOverride?() ?? scannedChrome,
+            edge: edgePIDsOverride?() ?? scannedEdge,
+            brave: bravePIDsOverride?() ?? scannedBrave,
+            firefox: firefoxPIDsOverride?() ?? scannedFirefox
+        )
     }
 }
 
@@ -271,6 +373,12 @@ actor SiteSampler {
         }
     }
 
+    deinit {
+        pollTimer?.cancel()
+        walkTimer?.cancel()
+        probeTimer?.cancel()
+    }
+
     func performPollForTesting() async {
         await performPoll()
     }
@@ -282,6 +390,12 @@ actor SiteSampler {
     var isPollingForTesting: Bool {
         pollTimer != nil
     }
+
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+    var activeLoopTasksForTesting: [Task<Void, Never>] {
+        [pollTimer, walkTimer, probeTimer].compactMap { $0 }
+    }
+#endif
 
     var decisionsForTesting: SiteDecision {
         decisions
@@ -465,14 +579,15 @@ actor SiteSampler {
     }
 
     private func performPoll() async {
-        let safariPids = hooks.safariPIDs()
-        let pipPids = hooks.pipPIDs()
-        let chromePids = hooks.chromePIDs()
-        let edgePids = hooks.edgePIDs()
-        let bravePids = hooks.bravePIDs()
+        let browserPIDs = hooks.resolveBrowserPIDs()
+        let safariPids = browserPIDs.safari
+        let pipPids = browserPIDs.pip
+        let chromePids = browserPIDs.chrome
+        let edgePids = browserPIDs.edge
+        let bravePids = browserPIDs.brave
         // A Firefox below 162, or one whose version can't be shown, is never read: its windows
         // aren't in any round, it never sits out, and no attribute of it is read.
-        let firefoxPids = Set(hooks.firefoxPIDs().filter { hooks.firefoxEligible($0) })
+        let firefoxPids = Set(browserPIDs.firefox.filter { hooks.firefoxEligible($0) })
         eligibleFirefoxPIDs = firefoxPids
         firefoxEngines = firefoxEngines.filter { firefoxPids.contains($0.key) }
 

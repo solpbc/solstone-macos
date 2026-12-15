@@ -279,4 +279,107 @@ struct SiteSamplerDemandTests {
         source.invalidate(); source.sample()
         #expect(collecting.all == [true, false, true])
     }
+
+    @Test func performPollScansRunningApplicationsOnceAndRespectsOverrides() async {
+        let workspaceCalls = LockedCounter()
+        let eligibleQueriedPIDs = LockedArray<pid_t>([])
+        let fixtureApps: [SiteSamplerHooks.RunningApp] = [
+            .init(pid: 101, bundleIdentifier: PrivateBrowser.safari.bundleIdentifier),
+            .init(pid: 102, bundleIdentifier: PrivateBrowser.safari.bundleIdentifier),
+            .init(pid: 201, bundleIdentifier: ExclusionPlanner.pictureInPictureBundleID),
+            .init(pid: 301, bundleIdentifier: PrivateBrowser.chrome.bundleIdentifier),
+            .init(pid: 302, bundleIdentifier: PrivateBrowser.chrome.bundleIdentifier),
+            .init(pid: 401, bundleIdentifier: PrivateBrowser.edge.bundleIdentifier),
+            .init(pid: 501, bundleIdentifier: PrivateBrowser.brave.bundleIdentifier),
+            .init(pid: 601, bundleIdentifier: FirefoxEligibility.bundleIdentifier),
+            .init(pid: 602, bundleIdentifier: FirefoxEligibility.bundleIdentifier),
+            .init(pid: 701, bundleIdentifier: "com.apple.Terminal"),
+            .init(pid: 702, bundleIdentifier: nil),
+        ]
+
+        // 1. Default hooks: resolveBrowserPIDs scans runningApplications once and groups all 6 browsers.
+        var defaultHooks = SiteSamplerHooks(
+            runningApplications: {
+                workspaceCalls.increment()
+                return fixtureApps
+            },
+            firefoxEligible: { pid in
+                eligibleQueriedPIDs.append(pid)
+                return pid == 601
+            },
+            copyOnScreen: {
+                [
+                    SiteVisibleWindow(windowID: 1, pid: 101, layer: 0, title: "Safari 1"),
+                    SiteVisibleWindow(windowID: 2, pid: 102, layer: 0, title: "Safari 2"),
+                    SiteVisibleWindow(windowID: 3, pid: 201, layer: 20, title: "PiP"),
+                    SiteVisibleWindow(windowID: 4, pid: 701, layer: 0, title: "Terminal"),
+                ]
+            }
+        )
+        let resolvedDefault = defaultHooks.resolveBrowserPIDs()
+        #expect(workspaceCalls.count == 1)
+        #expect(resolvedDefault.safari == [101, 102])
+        #expect(resolvedDefault.pip == [201])
+        #expect(resolvedDefault.chrome == [301, 302])
+        #expect(resolvedDefault.edge == [401])
+        #expect(resolvedDefault.brave == [501])
+        #expect(resolvedDefault.firefox == [601, 602])
+
+        // Drive an actual SiteSampler poll and assert exactly one workspace scan and Firefox-only eligibility checks.
+        let pollWindows = LockedValue<[SitePollWindow]>()
+        let sampler = SiteSampler(
+            probe: AccessibilityProbe(readWorks: { true }, prompt: {}),
+            hooks: defaultHooks,
+            onPoll: { snapshot in pollWindows.set(snapshot.windows) },
+            onDecisionUpdate: { _, _, _ in }
+        )
+        await sampler.performPollForTesting()
+        #expect(workspaceCalls.count == 2)
+        #expect(Set(eligibleQueriedPIDs.all) == [601, 602])
+        try? await until("poll snapshot delivered") { pollWindows.current != nil }
+        #expect(Set((pollWindows.current ?? []).map(\.windowID)) == [1, 2, 3])
+
+        // 2. Partial override (post-init mutation): scans once for the other 5 browsers and honors the override.
+        defaultHooks.chromePIDs = { [999] }
+        let resolvedPartial = defaultHooks.resolveBrowserPIDs()
+        #expect(workspaceCalls.count == 3)
+        #expect(resolvedPartial.chrome == [999])
+        #expect(resolvedPartial.safari == [101, 102])
+
+        // 3. All 6 browser hooks overridden: zero runningApplications scans.
+        let fullOverrideCalls = LockedCounter()
+        var overridden = SiteSamplerHooks(
+            runningApplications: {
+                fullOverrideCalls.increment()
+                return fixtureApps
+            }
+        )
+        overridden.safariPIDs = { [1] }
+        overridden.pipPIDs = { [2] }
+        overridden.chromePIDs = { [3] }
+        overridden.edgePIDs = { [4] }
+        overridden.bravePIDs = { [5] }
+        overridden.firefoxPIDs = { [6] }
+        let resolvedAll = overridden.resolveBrowserPIDs()
+        #expect(fullOverrideCalls.count == 0)
+        #expect(resolvedAll.safari == [1] && resolvedAll.pip == [2] && resolvedAll.chrome == [3])
+        #expect(resolvedAll.edge == [4] && resolvedAll.brave == [5] && resolvedAll.firefox == [6])
+    }
+
+    @Test func samplerDeinitCancelsAllThreeLoopTasks() async {
+        var sampler: SiteSampler? = SiteSampler(
+            probe: AccessibilityProbe(readWorks: { true }, prompt: {}),
+            hooks: Self.quietScreen,
+            onPoll: { _ in },
+            onDecisionUpdate: { _, _, _ in }
+        )
+        await sampler?.updateSites(["bank.com"])
+        let tasks = await sampler?.activeLoopTasksForTesting ?? []
+        #expect(tasks.count == 3)
+        sampler = nil
+        for task in tasks {
+            await task.value
+            #expect(task.isCancelled)
+        }
+    }
 }

@@ -98,4 +98,16 @@ struct SiteRuleTests {
         #expect(SiteRule.normalizeReadHost("") == nil)
         #expect(SiteRule.normalizeReadHost("blob:ftp://example.com") == nil)
     }
+
+    @Test func plainHostnameLocalAndIPv4Boundaries() {
+        #expect(SiteRule.isPlainHostname("EXAMPLE.COM") == true)
+        #expect(SiteRule.isPlainHostname("my_host.com") == false)
+        #expect(SiteRule.coversSubdomains("my_host.com") == true)
+        #expect(SiteRule.covers(siteHost: "my_host.com", host: "sub.my_host.com") == true)
+        #expect(SiteRule.isLocalHostname("192.168.1.1") == true)
+        #expect(SiteRule.isLocalHostname("999.0.0.1") == false)
+        #expect(SiteRule.isLocalHostname("10.0.0.1.2") == false)
+        #expect(SiteRule.covers(siteHost: "192.168.1.1", host: "sub.192.168.1.1") == false)
+        #expect(SiteRule.covers(siteHost: "192.168.1.1", host: "192.168.1.1") == true)
+    }
 }

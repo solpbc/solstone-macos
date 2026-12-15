@@ -95,15 +95,6 @@ public final class LiveChromiumWindowReader: ChromiumWindowReading, @unchecked S
     public let recorder: AXReadRecorder?
     public var copyAttribute: @Sendable (AXUIElement, CFString) -> (AXError, CFTypeRef?)
 
-    private struct LogState: @unchecked Sendable {
-        var entries: [(element: AXUIElement, attribute: String)] = []
-    }
-    private let logLock = OSAllocatedUnfairLock(initialState: LogState())
-
-    public var copyLog: [(element: AXUIElement, attribute: String)] {
-        logLock.withLockUnchecked { $0.entries }
-    }
-
     public init(recorder: AXReadRecorder? = nil) {
         self.recorder = recorder
         self.copyAttribute = { element, attr in
@@ -115,10 +106,6 @@ public final class LiveChromiumWindowReader: ChromiumWindowReading, @unchecked S
 
     private func performCopyAttribute(_ element: AXUIElement, _ attribute: CFString, role: String?) -> (AXError, CFTypeRef?) {
         recorder?.recordRead(attribute: attribute as String, role: role)
-        let attrStr = attribute as String
-        logLock.withLockUnchecked { state in
-            state.entries.append((element: element, attribute: attrStr))
-        }
         return copyAttribute(element, attribute)
     }
 
