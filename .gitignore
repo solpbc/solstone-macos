@@ -91,3 +91,6 @@ scripts/**/__pycache__/
 !vendor/sparkle/**
 
 /ImportArchive/target/
+
+!vendor/solstone-agent-sessions/
+!vendor/solstone-agent-sessions/**

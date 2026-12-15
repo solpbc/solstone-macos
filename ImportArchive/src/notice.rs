@@ -37,10 +37,7 @@ fn into_ffi_bytes(bytes: Vec<u8>) -> SolNoticeBytes {
 /// for the duration of this call. The pointer is not retained. The returned buffer must
 /// be released once via `sol_notice_bytes_free`.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn sol_notice_dispatch(
-    input: *const u8,
-    input_len: usize,
-) -> SolNoticeBytes {
+pub unsafe extern "C" fn sol_notice_dispatch(input: *const u8, input_len: usize) -> SolNoticeBytes {
     if (input.is_null() && input_len > 0) || input_len > MAX_NOTICE_DISPATCH_INPUT_BYTES {
         return into_ffi_bytes(INVALID_INPUT_JSON.to_vec());
     }
@@ -52,9 +49,7 @@ pub unsafe extern "C" fn sol_notice_dispatch(
             // caller guarantees `[input, input + input_len)` is valid for this call.
             unsafe { std::slice::from_raw_parts(input, input_len) }
         };
-        into_ffi_bytes(solstone_notice_presentation::ffi_json::dispatch_json(
-            slice,
-        ))
+        into_ffi_bytes(solstone_notice_presentation::ffi_json::dispatch_json(slice))
     })
     .unwrap_or_else(|_| into_ffi_bytes(INTERNAL_ERROR_JSON.to_vec()))
 }
@@ -162,4 +157,29 @@ mod tests {
             });
         }
     }
+}
+
+/// # Safety
+/// Input must be readable for the stated length. Free the result once with sol_notice_bytes_free.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn sol_agent_sessions_dispatch(
+    input: *const u8,
+    input_len: usize,
+) -> SolNoticeBytes {
+    if input.is_null() || input_len > MAX_NOTICE_DISPATCH_INPUT_BYTES {
+        return into_ffi_bytes(Vec::new());
+    }
+    std::panic::catch_unwind(|| {
+        // SAFETY: The caller holds the command buffer for this call.
+        let bytes = unsafe { std::slice::from_raw_parts(input, input_len) };
+        let [base, op, agent, token]: [String; 4] = serde_json::from_slice(bytes).ok()?;
+        let result =
+            solstone_agent_sessions::dispatch(std::path::Path::new(&base), &op, &agent, &token)
+                .ok()?;
+        serde_json::to_vec(&result).ok()
+    })
+    .ok()
+    .flatten()
+    .map(into_ffi_bytes)
+    .unwrap_or_else(|| into_ffi_bytes(Vec::new()))
 }

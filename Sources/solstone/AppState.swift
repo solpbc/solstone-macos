@@ -79,6 +79,67 @@ public final class AppState {
     @ObservationIgnored private var syncPresentationTimerTask: Task<Void, Never>?
     @ObservationIgnored private var syncPresentationStarted = false
     @ObservationIgnored var syncPresentationNowProvider: @MainActor () -> Date = { Date() }
+    var agentSessions = AgentSessionsStatus()
+    private var sessionWorker: Task<Void, Never>?
+    private var sessionGeneration = 0
+
+    func setAgentSessions(_ agent: String, action: String) async {
+        guard ["on", "off", "once"].contains(action) else { return }
+        sessionGeneration += 1
+        await updateSessions(action, agent)
+        startSessionWorker()
+    }
+
+    private func updateSessions(_ action: String, _ agent: String = "") async {
+        let generation = sessionGeneration
+        let fresh: AgentSessionsStatus? = await AgentSessionBridge.call(action, agent)
+        if generation == sessionGeneration { agentSessions = fresh ?? .failed }
+    }
+
+    private func startSessionWorker() {
+        guard automaticObservationPipelineEnabled else { return }
+        sessionWorker?.cancel()
+        sessionWorker = Task { [weak self] in
+            while !Task.isCancelled {
+                await self?.deliverSessions()
+                try? await Task.sleep(for: .seconds(15))
+            }
+        }
+    }
+
+    private func sessionsCurrent(_ generation: Int) -> Bool {
+        generation == sessionGeneration && !pauseManager.isPaused && !config.syncPaused && !Task.isCancelled
+    }
+
+    private func deliverSessions() async {
+        let generation = sessionGeneration
+        guard let client = folderSourceClient, sessionsCurrent(generation),
+              case .url(let address) = await ingestBaseURLResolver.resolve() else {
+            await updateSessions("status")
+            return
+        }
+        await updateSessions("scan")
+        guard agentSessions.codex.pending + agentSessions.claudeCode.pending > 0,
+              let supported = try? await client.capabilities(serverURL: address),
+              supported.contains("agent_sessions_v1") else { return }
+        while sessionsCurrent(generation),
+              let item: AgentSessionBridge.Delivery = await AgentSessionBridge.call("next") {
+            let file = URL(fileURLWithPath: item.path)
+            let result = await client.uploadFolderFile(
+                file, serverURL: address, day: item.day, segment: item.segment, metadata: nil, source: item.source,
+                bodyURL: file.deletingLastPathComponent().appendingPathComponent(UUID().uuidString),
+                isCurrent: { [weak self] in await self?.sessionsCurrent(generation) == true },
+                classify: { @Sendable code, body in
+                    guard (200...299).contains(code) else { return .retry }
+                    return ObsidianDelivery.classify(statusCode: code, body: body)
+                }
+            )
+            guard result == .delivered, sessionsCurrent(generation),
+                  await AgentSessionBridge.ack(item) else { break }
+        }
+        await updateSessions("status")
+    }
+
     private var folderSourceClient: UploadClient?
     var obsidianSource: ObsidianVaultSource?
     var screenshotSource: ScreenshotSource?
@@ -1025,6 +1086,7 @@ public final class AppState {
         browserIntakeOwner?.stop()
 #endif
         shortcutController.unregister()
+        sessionWorker?.cancel()
         obsidianSource?.shutdown()
         screenshotSource?.shutdown()
         photosSource?.shutdown()
@@ -1126,6 +1188,7 @@ public final class AppState {
         await browserIntakeOwner?.stopAndDrain()
         guard appQuitCoordinator.preparationGeneration == generation else { return }
 #endif
+        sessionWorker?.cancel()
         obsidianSource?.shutdown()
         screenshotSource?.shutdown()
         photosSource?.shutdown()
@@ -2492,6 +2555,8 @@ public final class AppState {
         if !reconcileDeviceHistoryPairingAndReportChange() {
             notices.routeOrPairingChanged()
         }
+        sessionGeneration += 1
+        await updateSessions("repair")
         await obsidianSource?.restartFirstSetup()
         await screenshotSource?.restartFirstSetup()
         await photosSource?.restartFirstSetup()
@@ -2979,6 +3044,7 @@ public final class AppState {
         }
         self.discoveryDefaults = .standard
         self.obsidianLocalDiscoveryDismissed = UserDefaults.standard.bool(forKey: Self.obsidianLocalDiscoveryDismissedKey)
+        startSessionWorker()
         configureObsidianSource()
         configureScreenshotSource()
         configurePhotosSource()
@@ -3651,6 +3717,12 @@ public final class AppState {
                     vaultConfirmed: obsidianSource?.vaultConfirmed == true,
                     browserConfigured: hasBrowser, permissionsChecked: initialPermissionCheckComplete
                 )
+                for (name, value) in [("claude_code", agentSessions.claudeCode), ("codex", agentSessions.codex)]
+                    where value.enabled && sources.count < 64 {
+                    let paused = pauseManager.isPaused || config.syncPaused
+                    let state = value.error ? "needs_attention" : (paused ? "paused" : "on")
+                    sources.append(SourceDeclaration(source: name, state: state))
+                }
             }
             return (revision: revision, wipe: wipe, route: route, sources: sources, revoked: revoked)
         } onChange: { [weak self] in

@@ -16,6 +16,7 @@ resolver = "3"
 unsafe_code = "deny"
 
 [dependencies]
+solstone-agent-sessions = { path = "../vendor/solstone-agent-sessions" }
 solstone-import-transfer = { version = "0.1.0", path = "../vendor/solstone-import-transfer" }
 solstone-notice-presentation = { version = "0.1.0", path = "../vendor/solstone-notice-presentation" }
 solstone-import-archive = { version = "0.1.0", path = "crates/solstone-import-archive" }

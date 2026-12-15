@@ -198,6 +198,7 @@ ci: check-sparkle check-catalog
 	shasum -a 256 -c vendor/solstone-folder-eligibility.sha256
 	shasum -a 256 -c vendor/solstone-core-structured-exports.sha256
 	shasum -a 256 -c vendor/solstone-import-transfer.sha256
+	shasum -a 256 -c vendor/solstone-agent-sessions.sha256
 	shasum -a 256 -c vendor/solstone-notice-presentation.sha256
 	@./scripts/run-ci.sh
 

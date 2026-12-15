@@ -54,5 +54,6 @@ typedef struct {
     size_t length;
 } SolNoticeBytes;
 
+SolNoticeBytes sol_agent_sessions_dispatch(const uint8_t * _Nullable input, size_t input_len);
 SolNoticeBytes sol_notice_dispatch(const uint8_t * _Nullable input, size_t input_len);
 void sol_notice_bytes_free(SolNoticeBytes bytes);

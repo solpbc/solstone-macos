@@ -1,0 +1,626 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (c) 2026 sol pbc
+
+#![forbid(unsafe_code)]
+mod reader;
+#[cfg(test)]
+mod tests;
+
+use jiff::Timestamp;
+use reader::Turn;
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
+use std::{
+    collections::{BTreeMap, HashSet},
+    fs::{self, File},
+    io::{self, BufReader, Read, Write},
+    path::{Path, PathBuf},
+    time::{Instant, SystemTime},
+};
+
+pub const CAPABILITY: &str = "agent_sessions_v1";
+#[derive(Copy, Clone, PartialEq, Eq)]
+enum Agent {
+    ClaudeCode,
+    Codex,
+}
+use Agent::*;
+const AGENTS: [Agent; 2] = [ClaudeCode, Codex];
+impl Agent {
+    fn name(self) -> &'static str {
+        match self {
+            ClaudeCode => "claude_code",
+            Codex => "codex",
+        }
+    }
+    fn home(self) -> io::Result<PathBuf> {
+        let (env, dir) = match self {
+            ClaudeCode => ("CLAUDE_CONFIG_DIR", ".claude"),
+            Codex => ("CODEX_HOME", ".codex"),
+        };
+        if let Some(path) = std::env::var_os(env)
+            .map(PathBuf::from)
+            .filter(|p| p.is_absolute())
+        {
+            return Ok(path);
+        }
+        std::env::home_dir()
+            .map(|p| p.join(dir))
+            .ok_or(io::ErrorKind::NotFound.into())
+    }
+}
+fn digest(s: &str) -> String {
+    format!("{:x}", Sha256::digest(s.as_bytes()))
+}
+#[cfg(unix)]
+fn terminal() -> bool {
+    use std::os::unix::fs::{FileTypeExt, MetadataExt};
+    let uid = rustix::process::getuid().as_raw();
+    let dir = std::env::var_os("TMUX_TMPDIR")
+        .map(PathBuf::from)
+        .filter(|p| p.is_absolute())
+        .unwrap_or_else(|| PathBuf::from("/tmp"))
+        .join(format!("tmux-{uid}"));
+    fs::symlink_metadata(&dir).is_ok_and(|m| m.is_dir() && m.uid() == uid)
+        && fs::read_dir(dir).is_ok_and(|mut files| {
+            files.any(|f| {
+                f.and_then(|f| f.metadata())
+                    .is_ok_and(|m| m.file_type().is_socket() && m.uid() == uid)
+            })
+        })
+}
+#[cfg(not(unix))]
+fn terminal() -> bool {
+    false
+}
+
+#[derive(Serialize, Deserialize, Default)]
+struct State {
+    #[serde(default)]
+    more: bool,
+    pairing: Option<String>,
+    selected_home: Option<PathBuf>,
+    enabled: bool,
+    once: Option<String>,
+    #[serde(default)]
+    snapshot: BTreeMap<String, (u64, bool)>,
+    #[serde(default)]
+    through: i64,
+    files: BTreeMap<String, (u64, SystemTime)>,
+    seen: HashSet<String>,
+    covered: HashSet<String>,
+    history_day: i64,
+    // Count repeated historical text within a thread when its transcript
+    // becomes available later. History has neither UUID nor exact turn time.
+    fallback: BTreeMap<String, usize>,
+    error: bool,
+}
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct Delivery {
+    pub source: String,
+    pub day: String,
+    pub segment: String,
+    pub path: PathBuf,
+    pub token: String,
+}
+fn load(path: &Path) -> io::Result<State> {
+    match File::open(path) {
+        Ok(f) => Ok(serde_json::from_reader(BufReader::new(f))?),
+        Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(State::default()),
+        Err(e) => Err(e),
+    }
+}
+fn save(path: &Path, data: &[u8]) -> io::Result<()> {
+    let root = path.parent().ok_or(io::ErrorKind::InvalidInput)?;
+    let mut tmp = tempfile::NamedTempFile::new_in(root)?;
+    tmp.write_all(data)?;
+    tmp.as_file().sync_all()?;
+    tmp.persist(path)?;
+    #[cfg(unix)]
+    File::open(root)?.sync_all()?;
+    Ok(())
+}
+fn folder(path: &Path) -> io::Result<()> {
+    let mut builder = fs::DirBuilder::new();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::DirBuilderExt;
+        builder.mode(0o700);
+    }
+    builder.recursive(true).create(path)
+}
+
+fn maybe(path: &Path) -> io::Result<Option<fs::Metadata>> {
+    match fs::symlink_metadata(path) {
+        Ok(m) => Ok(Some(m)),
+        Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(None),
+        Err(e) => Err(e),
+    }
+}
+
+fn uuid(s: &str) -> bool {
+    s.len() == 36
+        && s.bytes().enumerate().all(|(i, b)| {
+            if matches!(i, 8 | 13 | 18 | 23) {
+                b == b'-'
+            } else {
+                b.is_ascii_hexdigit()
+            }
+        })
+}
+fn rollout(name: &str) -> Option<&str> {
+    let stem = name
+        .strip_suffix(".zst")
+        .unwrap_or(name)
+        .strip_suffix(".jsonl")?
+        .strip_prefix("rollout-")?;
+    let tail = stem.get(20..)?;
+    let (id, valid) = tail
+        .split_once('_')
+        .map_or((tail, true), |(id, segment)| (id, uuid(segment)));
+    (valid && uuid(id)).then_some(id)
+}
+fn discover(root: &Path, agent: Agent, first: bool) -> io::Result<Vec<PathBuf>> {
+    let mut found = Vec::new();
+    if !maybe(root)?.is_some_and(|m| m.is_dir()) {
+        return Ok(found);
+    }
+    let dirs: &[&str] = match agent {
+        ClaudeCode => &["projects"],
+        Codex => &["sessions", "archived_sessions"],
+    };
+    let mut walk = Vec::new();
+    for d in dirs {
+        let path = root.join(d);
+        if maybe(&path)?.is_some_and(|m| m.is_dir()) {
+            walk.push((path, 0))
+        }
+    }
+    while let Some((dir, depth)) = walk.pop() {
+        for entry in fs::read_dir(dir)? {
+            let entry = entry?;
+            let kind = entry.file_type()?;
+            if kind.is_dir() && depth < if agent == ClaudeCode { 1 } else { 8 } {
+                walk.push((entry.path(), depth + 1));
+                continue;
+            }
+            if !kind.is_file() {
+                continue;
+            }
+            let name = entry.file_name();
+            let Some(name) = name.to_str() else { continue };
+            let ok = match agent {
+                ClaudeCode => depth == 1 && name.strip_suffix(".jsonl").is_some_and(uuid),
+                Codex => rollout(name).is_some(),
+            };
+            if ok && entry.metadata()?.len() > 0 {
+                found.push(entry.path());
+                if first {
+                    return Ok(found);
+                }
+            }
+        }
+    }
+    if agent == ClaudeCode
+        && maybe(&root.join("history.jsonl"))?.is_some_and(|m| m.is_file() && m.len() > 0)
+    {
+        found.push(root.join("history.jsonl"))
+    }
+    Ok(found)
+}
+
+fn snapshot_key(path: &Path) -> String {
+    let name = path.file_name().unwrap_or_default().to_string_lossy();
+    let plain = name.strip_suffix(".zst").unwrap_or(&name);
+    digest(plain)
+}
+fn compressed(path: &Path) -> bool {
+    path.extension().is_some_and(|e| e == "zst")
+}
+
+fn scan(dir: &Path, root: &Path, agent: Agent, state: &mut State, now: i64) -> io::Result<bool> {
+    let paths = discover(root, agent, false)?;
+    type Candidate = (PathBuf, String, (u64, SystemTime));
+    let mut groups: BTreeMap<String, Vec<Candidate>> = BTreeMap::new();
+    let mut missing = state.snapshot.keys().collect::<HashSet<_>>();
+    for path in paths {
+        let key = digest(&path.to_string_lossy());
+        let meta = fs::symlink_metadata(&path)?;
+        if !meta.is_file() {
+            continue;
+        }
+        let length = if state.once.is_some() {
+            let logical = snapshot_key(&path);
+            let Some((limit, encoded)) = state.snapshot.get(&logical) else {
+                continue;
+            };
+            missing.remove(&logical);
+            if *encoded == compressed(&path) {
+                meta.len().min(*limit)
+            } else {
+                meta.len()
+            }
+        } else {
+            meta.len()
+        };
+        let file = path
+            .file_name()
+            .and_then(|n| n.to_str())
+            .ok_or(io::ErrorKind::InvalidData)?;
+        let group = if file == "history.jsonl" {
+            "~history"
+        } else {
+            rollout(file).unwrap_or(file)
+        };
+        groups
+            .entry(group.to_owned())
+            .or_default()
+            .push((path, key, (length, meta.modified()?)));
+    }
+    let mut batches: BTreeMap<(String, String), Vec<Turn>> = BTreeMap::new();
+    let mut changed = state.once.is_some() || state.error || state.more;
+    state.more = false;
+    let started = Instant::now();
+    let mut processed = 0usize;
+    let mut failed = !missing.is_empty();
+    let zone = jiff::tz::TimeZone::system();
+    let mut buffered = 0usize;
+    for (group, mut files) in groups {
+        let is_history = group == "~history";
+        if is_history && failed {
+            continue;
+        }
+        if (!is_history || state.history_day == now / 86400000)
+            && files
+                .iter()
+                .all(|(_, key, stamp)| state.files.get(key) == Some(stamp))
+        {
+            continue;
+        }
+        // Yield between files so turning a source off cannot be blocked by
+        // an entire archive. Changed files are discovered again next pass.
+        if processed > 0 && (buffered >= 32 * 1024 * 1024 || started.elapsed().as_millis() >= 1500)
+        {
+            state.more = true;
+            break;
+        }
+        changed = true;
+        processed += 1;
+        files.sort_by(|a, b| a.0.file_name().cmp(&b.0.file_name()));
+        let mut codex = reader::Codex::default();
+        for (path, key, stamp) in files {
+            let history = is_history.then_some((&state.covered, now - 30 * 86_400_000));
+            let file = File::open(&path)?.take(stamp.0);
+            let rows = if path.extension().is_some_and(|e| e == "zst") {
+                zstd::Decoder::new(file)
+                    .and_then(|z| reader::read_part(BufReader::new(z), agent, history, &mut codex))
+            } else {
+                reader::read_part(BufReader::new(file), agent, history, &mut codex)
+            };
+            let Ok(rows) = rows else {
+                failed = true;
+                break;
+            };
+            if agent == ClaudeCode
+                && !is_history
+                && let Some(id) = path.file_stem().and_then(|s| s.to_str())
+            {
+                state.covered.insert(digest(id));
+            }
+            if is_history {
+                state.history_day = now / 86400000;
+            }
+            for row in rows {
+                if state.once.is_some() && row.ms > state.through {
+                    continue;
+                }
+                let known = row
+                    .alias
+                    .as_ref()
+                    .is_some_and(|alias| alias != &row.id && !state.seen.insert(alias.clone()));
+                if !state.seen.insert(row.id.clone()) || known {
+                    continue;
+                }
+                if agent == ClaudeCode {
+                    let k = digest(&format!("{}:{}", row.thread, row.input));
+                    if is_history {
+                        *state.fallback.entry(k).or_default() += 1;
+                    } else if let Some(count) = state.fallback.get_mut(&k)
+                        && *count > 0
+                    {
+                        *count -= 1;
+                        continue;
+                    }
+                }
+                let stamp =
+                    Timestamp::from_millisecond(row.ms).map_err(|_| io::ErrorKind::InvalidData)?;
+                let dt = zone.to_offset(stamp).to_datetime(stamp);
+                let day = dt.strftime("%Y%m%d").to_string();
+                let segment = format!("{}{:02}00_300", dt.strftime("%H"), dt.minute() / 5 * 5);
+                buffered += row.input.len() + row.reply.as_ref().map_or(0, String::len) + 256;
+                batches.entry((day, segment)).or_default().push(row);
+            }
+            state.files.insert(key, stamp);
+        }
+    }
+    for ((day, segment), mut rows) in batches {
+        rows.sort_by(|a, b| (a.ms, &a.id).cmp(&(b.ms, &b.id)));
+        // Long pasted prompts can fill a batch before the count limit.
+        let mut remaining = rows.as_slice();
+        while !remaining.is_empty() {
+            let mut size = 256;
+            let count = remaining
+                .iter()
+                .take(100)
+                .take_while(|turn| {
+                    size += serde_json::to_vec(turn).map_or(usize::MAX / 2, |v| v.len() + 1);
+                    size <= 64 * 1024 * 1024
+                })
+                .count();
+            if count == 0 {
+                return Err(io::ErrorKind::InvalidData.into());
+            }
+            let chunk = &remaining[..count];
+            remaining = &remaining[count..];
+            let bytes = serde_json::to_vec(
+                &json!({"v":1,"source":agent.name(),"import":state.once,"turns":chunk}),
+            )?;
+            if bytes.len() > 64 * 1024 * 1024 {
+                return Err(io::ErrorKind::InvalidData.into());
+            }
+            let token = format!("{day}-{segment}-{:x}", Sha256::digest(&bytes));
+            save(&dir.join(format!("agent_{token}.json")), &bytes)?;
+        }
+    }
+    state.error = failed;
+    if !state.more {
+        state.snapshot.clear();
+        state.once = None
+    }
+    Ok(changed)
+}
+
+fn pending(dir: &Path, agent: Agent, first: bool) -> io::Result<Vec<Delivery>> {
+    let mut entries = Vec::new();
+    for e in fs::read_dir(dir)? {
+        let e = e?;
+        let name = e.file_name();
+        let Some(token) = name
+            .to_str()
+            .and_then(|s| s.strip_prefix("agent_"))
+            .and_then(|s| s.strip_suffix(".json"))
+        else {
+            continue;
+        };
+        let mut parts = token.split('-');
+        let day = parts.next().unwrap_or_default();
+        let segment = parts.next().unwrap_or_default();
+        if !e.file_type()?.is_file()
+            || day.len() != 8
+            || segment.len() != 10
+            || parts.next().is_none_or(|s| s.len() != 64)
+        {
+            return Err(io::ErrorKind::InvalidData.into());
+        }
+        entries.push(Delivery {
+            source: agent.name().to_owned(),
+            day: day.to_owned(),
+            segment: segment.to_owned(),
+            path: e.path(),
+            token: token.to_owned(),
+        });
+        if first {
+            break;
+        }
+    }
+    entries.sort_by(|a, b| a.token.cmp(&b.token));
+    Ok(entries)
+}
+
+/// Read the latest worker observation without blocking the host health
+/// loop on a scan, enumeration or pairing. A one-time job never declares.
+static WAITING: std::sync::Mutex<[usize; 2]> = std::sync::Mutex::new([0; 2]);
+pub fn waiting() -> [(&'static str, u64); 2] {
+    let counts = *WAITING.lock().unwrap_or_else(|e| e.into_inner());
+    [
+        ("claude_code", counts[0] as u64),
+        ("codex", counts[1] as u64),
+    ]
+}
+static DECLARATIONS: std::sync::Mutex<[Option<bool>; 2]> = std::sync::Mutex::new([None; 2]);
+pub fn declarations(paused: bool) -> Vec<(&'static str, &'static str)> {
+    let snapshot = *DECLARATIONS.lock().unwrap_or_else(|e| e.into_inner());
+    AGENTS
+        .into_iter()
+        .zip(snapshot)
+        .filter_map(|(agent, state)| {
+            Some((
+                agent.name(),
+                if state? {
+                    "needs_attention"
+                } else if paused {
+                    "paused"
+                } else {
+                    "on"
+                },
+            ))
+        })
+        .collect()
+}
+
+/// Native hosts serialize commands on a background worker. A delivery stays
+/// private until the paired journal advertises support and confirms its mark.
+pub fn dispatch(base: &Path, op: &str, source: &str, token: &str) -> io::Result<Value> {
+    dispatch_at(base, op, source, token, Agent::home)
+}
+
+fn dispatch_at(
+    base: &Path,
+    op: &str,
+    source: &str,
+    token: &str,
+    home_for: impl Fn(Agent) -> io::Result<PathBuf>,
+) -> io::Result<Value> {
+    if !match op {
+        "scan" | "repair" | "next" | "status" => source.is_empty(),
+        "ack" | "trouble" | "ready" | "once" | "on" | "off" => {
+            AGENTS.iter().any(|a| a.name() == source)
+        }
+        _ => false,
+    } {
+        return Err(io::ErrorKind::InvalidInput.into());
+    }
+    let root = base.join("agent-sessions");
+    folder(&root)?;
+    let lock = File::options()
+        .create(true)
+        .truncate(false)
+        .write(true)
+        .open(root.join("lock"))?;
+    lock.lock()?;
+    let mut snapshot = [None; 2];
+    let mut result = json!({"terminal_available":terminal()});
+    for (idx, agent) in AGENTS.into_iter().enumerate() {
+        let name = agent.name();
+        if !source.is_empty() && source != name && matches!(op, "ready" | "ack" | "trouble") {
+            continue;
+        }
+        let dir = root.join(name);
+        folder(&dir)?;
+        let blocked = dir.join("trouble");
+        let skip = dir.join("retry");
+        if op == "trouble" {
+            save(&blocked, b"")?;
+            save(&skip, b"")?;
+            return Ok(Value::Null);
+        }
+        if op == "scan" && skip.try_exists()? {
+            fs::remove_file(&skip)?;
+        }
+        if (op == "ack" || (source == name && matches!(op, "off" | "on" | "once")))
+            && blocked.try_exists()?
+        {
+            fs::remove_file(&blocked)?;
+        }
+        if op == "ready" {
+            return Ok(Value::Bool(
+                !dir.join("held").try_exists()? && !skip.try_exists()?,
+            ));
+        }
+        if op == "ack" {
+            if token.len() != 84
+                || !token
+                    .bytes()
+                    .all(|b| b.is_ascii_hexdigit() || b == b'-' || b == b'_')
+            {
+                return Err(io::ErrorKind::InvalidInput.into());
+            }
+            fs::remove_file(dir.join(format!("agent_{token}.json")))?;
+            let mut waiting = WAITING.lock().unwrap_or_else(|e| e.into_inner());
+            waiting[idx] = waiting[idx].saturating_sub(1);
+            return Ok(Value::Null);
+        }
+        let held = dir.join("held");
+        if op == "next" {
+            if !held.try_exists()?
+                && !skip.try_exists()?
+                && let Some(d) = pending(&dir, agent, true)?.first()
+            {
+                return Ok(serde_json::to_value(d)?);
+            }
+            continue;
+        }
+        let path = dir.join("state.json");
+        let mut state = load(&path)?;
+        let home = state
+            .selected_home
+            .clone()
+            .map_or_else(|| home_for(agent), Ok)?;
+        let now = Timestamp::now().as_millisecond();
+        let mut dirty = false;
+        if source == name {
+            match op {
+                "once" if !state.enabled && (state.once.is_none() || state.error) => {
+                    state.selected_home = Some(home.clone());
+                    state.through = now;
+                    state.snapshot = discover(&home, agent, false)?
+                        .into_iter()
+                        .map(|p| {
+                            Ok((
+                                snapshot_key(&p),
+                                (fs::symlink_metadata(&p)?.len(), compressed(&p)),
+                            ))
+                        })
+                        .collect::<io::Result<_>>()?;
+                    state.once = Some(digest(&format!("{name}-{now}")));
+                    dirty = true
+                }
+                "on" => {
+                    state.selected_home = Some(home.clone());
+                    state.enabled = true;
+                    state.snapshot.clear();
+                    state.once = None;
+                    dirty = true
+                }
+                "off" => {
+                    save(&held, b"")?;
+                    state.selected_home = None;
+                    state.enabled = false;
+                    state.snapshot.clear();
+                    state.once = None;
+                    state.more = false;
+                    state.error = false;
+                    dirty = true
+                }
+                _ => return Err(io::ErrorKind::InvalidInput.into()),
+            }
+        }
+        let changed_pair = op == "scan"
+            && !token.is_empty()
+            && state.pairing.as_ref().is_some_and(|s| s != &digest(token));
+        if op == "scan" && !token.is_empty() && state.pairing.as_ref() != Some(&digest(token)) {
+            state.pairing = Some(digest(token));
+            dirty = true;
+        }
+        if op == "repair" || changed_pair {
+            state.files.clear();
+            state.seen.clear();
+            state.covered.clear();
+            state.fallback.clear();
+            state.history_day = 0;
+            dirty = true
+        }
+        if op == "scan" && (state.enabled || state.once.is_some()) {
+            dirty |= match scan(&dir, &home, agent, &mut state, now) {
+                Ok(changed) => changed,
+                Err(_) => {
+                    state = load(&path)?;
+                    state.error = true;
+                    true
+                }
+            };
+        }
+        if !state.enabled && state.once.is_none() {
+            state.selected_home = None;
+        }
+        if dirty {
+            save(&path, &serde_json::to_vec(&state)?)?
+        }
+        if source == name && matches!(op, "once" | "on") && held.try_exists()? {
+            fs::remove_file(&held)?;
+        }
+        let queue = pending(&dir, agent, false)?;
+        WAITING.lock().unwrap_or_else(|e| e.into_inner())[idx] = queue.len();
+        let detected = discover(&home, agent, true);
+        let error = state.error || detected.is_err() || blocked.try_exists()?;
+        snapshot[idx] = state.enabled.then_some(error);
+        result[name] = json!({"detected":detected.as_ref().is_ok_and(|v|!v.is_empty()),"enabled":state.enabled,
+            "pending":queue.len(),"busy":state.once.is_some() && !error,"error":error});
+    }
+    if op == "next" {
+        return Ok(Value::Null);
+    }
+    *DECLARATIONS.lock().unwrap_or_else(|e| e.into_inner()) = snapshot;
+    Ok(result)
+}
