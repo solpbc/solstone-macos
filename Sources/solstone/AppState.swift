@@ -2274,7 +2274,7 @@ public final class AppState {
               owner.localPort != nil,
               owner.cachedPairingIdentity != nil,
               !owner.ordinaryRouteRevoked,
-              currentDurablePairingAdmissionIsReady else {
+              cachedPairingAdmissionIsReady else {
             return false
         }
         return isJournalMarkConfirmed
@@ -2287,20 +2287,33 @@ public final class AppState {
         guard let journal = tunnelLifecycleOwner.cachedJournalMarkIdentity else {
             return false
         }
-        let mayGrandfather = tunnelLifecycleOwner.currentStoredPairing().map(pairingIsBoundToItsCA) ?? true
-        return journalMarkConfirmationStore.isConfirmed(journal, mayGrandfather: mayGrandfather)
+        return journalMarkConfirmationStore.isConfirmed(journal, mayGrandfather: tunnelLifecycleOwner.cachedPairingIsBoundToCA)
     }
 
     /// A pairing whose mark question is still open: connected and not yet answered. The automatic
     /// same-machine adoption and a same-computer link still verifying never ask.
     internal var needsJournalMarkConfirmation: Bool {
-        Self.needsJournalMarkConfirmation(
-            tunnelManaged: tunnelLifecycleOwner.isTunnelManaged,
-            lifecycleState: tunnelLifecycleOwner.state,
-            adoptingAutomatically: isAdoptingSameMachineHomeAutomatically || sameComputerLinkAwaitsVerification,
-            journalIdentity: tunnelLifecycleOwner.cachedJournalMarkIdentity,
-            journalMarkConfirmed: isJournalMarkConfirmed,
-            admissionReady: currentDurablePairingAdmissionIsReady && !tunnelLifecycleOwner.ordinaryRouteRevoked
+        let tunnelManaged = tunnelLifecycleOwner.isTunnelManaged
+        let lifecycleState = tunnelLifecycleOwner.state
+        let adoptingAutomatically = isAdoptingSameMachineHomeAutomatically || sameComputerLinkAwaitsVerification
+        let routeRevoked = tunnelLifecycleOwner.ordinaryRouteRevoked
+        let journalIdentity = tunnelLifecycleOwner.cachedJournalMarkIdentity
+        let confirmed = isJournalMarkConfirmed
+        guard tunnelManaged,
+              case .connected = lifecycleState,
+              !adoptingAutomatically,
+              !routeRevoked,
+              journalIdentity != nil,
+              !confirmed else {
+            return false
+        }
+        return Self.needsJournalMarkConfirmation(
+            tunnelManaged: tunnelManaged,
+            lifecycleState: lifecycleState,
+            adoptingAutomatically: adoptingAutomatically,
+            journalIdentity: journalIdentity,
+            journalMarkConfirmed: confirmed,
+            admissionReady: cachedPairingAdmissionIsReady
         )
     }
 
@@ -2390,18 +2403,21 @@ public final class AppState {
     @ObservationIgnored private var pendingMarkCredentialRevision: PairingCredentialRevision?
 
     internal var currentDurablePairingRevision: PairingCredentialRevision? {
-        guard let pairing = currentDurablePairing else { return nil }
         if let credentialStore {
-            let revision = PairingCredentialRevision(from: pairing)
-            guard
-                  credentialStore.markAnswerIsCurrent(revision),
-                  let identity = tunnelLifecycleOwner.cachedPairingIdentity,
-                  identity.instanceID == pairing.instanceID,
-                  identity.fingerprint == pairing.fingerprint else { return nil }
-            return revision
+            guard let identity = tunnelLifecycleOwner.cachedPairingIdentity else { return nil }
+            return credentialStore.currentAdmittedRevision(matching: identity)
         }
-        guard tunnelLifecycleOwner.carriedPairingAdmission == .ready else { return nil }
+        guard let pairing = currentDurablePairing,
+              tunnelLifecycleOwner.carriedPairingAdmission == .ready else { return nil }
         return PairingCredentialRevision(from: pairing)
+    }
+
+    internal var cachedPairingAdmissionIsReady: Bool {
+        if let credentialStore {
+            guard let identity = tunnelLifecycleOwner.cachedPairingIdentity else { return false }
+            return credentialStore.cachedAdmissionIsReady(matching: identity)
+        }
+        return currentDurablePairing != nil && tunnelLifecycleOwner.carriedPairingAdmission == .ready
     }
 
     internal var currentDurablePairing: StoredPairing? {
@@ -4138,7 +4154,13 @@ public final class AppState {
     /// What import's waiting reason and gate are read from.
     var importFacts: ImportFacts {
         var facts = ImportFacts()
-        facts.discoveryBinding = currentDurablePairing.map { PairingCredentialRevision(from: $0).revision }
+        if let credentialStore {
+            facts.discoveryBinding = tunnelLifecycleOwner.cachedPairingIdentity.flatMap {
+                credentialStore.cachedAdmittedRevision(matching: $0)?.revision
+            }
+        } else {
+            facts.discoveryBinding = tunnelLifecycleOwner.cachedPairingRevision
+        }
         facts.discoveryFolderPaths = folderSource?.snapshot.folders.map(\.path) ?? []
         facts.discoveryMark = confirmedMark
         facts.paired = deckHasJournal

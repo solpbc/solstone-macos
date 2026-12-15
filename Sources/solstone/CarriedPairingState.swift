@@ -59,9 +59,16 @@ struct PairingCredentialRevision: Codable, Sendable, Equatable {
         self.revision = revision
     }
 
+    init(fingerprint: String, identityToken: String) {
+        self.fingerprint = fingerprint
+        revision = SHA256Digest.hex(Data(identityToken.utf8))
+    }
+
     init(from pairing: StoredPairing) {
-        fingerprint = pairing.fingerprint
-        revision = SHA256Digest.hex(Data(PairingCredentialStore.identityToken(for: pairing).utf8))
+        self.init(
+            fingerprint: pairing.fingerprint,
+            identityToken: PairingCredentialStore.identityToken(for: pairing)
+        )
     }
 }
 

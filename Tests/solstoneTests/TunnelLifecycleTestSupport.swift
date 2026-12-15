@@ -21,6 +21,7 @@ final class PairingStore: @unchecked Sendable {
     private(set) var savedPairings: [StoredPairing] = []
     private(set) var deleted = false
     private(set) var loadCount = 0
+    private(set) var carriedRecordLoadCount = 0
     private(set) var saveCount = 0
     private(set) var deleteCount = 0
 
@@ -91,6 +92,7 @@ final class PairingStore: @unchecked Sendable {
 
     func loadCarriedPairingRecord() throws -> CarriedPairingRecord {
         try lock.withLock {
+            carriedRecordLoadCount += 1
             if let carriedRecordLoadError { throw carriedRecordLoadError }
             return carriedPairingRecord
         }

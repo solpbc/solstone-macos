@@ -59,7 +59,17 @@ public final class PairingCredentialStore: @unchecked Sendable {
     private var storedAccessGeneration: UInt64 = 1
     private var cachedPairing: StoredPairing?
     private var lastIdentityToken: String?
+    private var lastCredentialRevision: PairingCredentialRevision?
     private var migrationRecordCache: CarriedPairingRecord?
+    #if DEBUG || SOLSTONE_TEST_SUPPORT
+    internal final class _IdentityTokenCounterForTesting: @unchecked Sendable {
+        private let lock = NSLock()
+        private var value = 0
+        var count: Int { lock.withLock { value } }
+        func increment() { lock.withLock { value += 1 } }
+    }
+    @TaskLocal internal static var _identityTokenCounterForTesting: _IdentityTokenCounterForTesting?
+    #endif
     #if SOLSTONE_BROWSER_INTAKE_PREVIEW
     private var browserCredentialReadable = false
 
@@ -137,10 +147,22 @@ public final class PairingCredentialStore: @unchecked Sendable {
     func commitDiscoveredImport(generation: UInt64, binding: String, move: () -> Bool) -> Bool {
         lock.withLock {
             guard generation == storedPairingGeneration, let pairing = cachedPairing,
-                  PairingCredentialRevision(from: pairing).revision == binding,
+                  credentialRevisionLocked(for: pairing).revision == binding,
                   admission(for: pairing) == .ready else { return false }
             return move()
         }
+    }
+
+    private func credentialRevisionLocked(for pairing: StoredPairing) -> PairingCredentialRevision {
+        if cachedPairing == pairing, let lastCredentialRevision {
+            return lastCredentialRevision
+        }
+        if cachedPairing == pairing, let lastIdentityToken {
+            let rev = PairingCredentialRevision(fingerprint: pairing.fingerprint, identityToken: lastIdentityToken)
+            lastCredentialRevision = rev
+            return rev
+        }
+        return PairingCredentialRevision(from: pairing)
     }
 
     public func currentPairing() -> StoredPairing? {
@@ -151,9 +173,13 @@ public final class PairingCredentialStore: @unchecked Sendable {
         lock.withLock { (storedPairingGeneration, storedAccessGeneration) }
     }
 
-    private func project(_ record: CarriedPairingRecord, pairing: StoredPairing?) -> CarriedPairingRecord {
+    private func project(
+        _ record: CarriedPairingRecord,
+        pairing: StoredPairing?,
+        revision precomputedRevision: PairingCredentialRevision? = nil
+    ) -> CarriedPairingRecord {
         guard let pairing else { return record }
-        let revision = PairingCredentialRevision(from: pairing)
+        let revision = precomputedRevision ?? credentialRevisionLocked(for: pairing)
         guard record.freshPairIntent == revision else { return record }
         if record.freshPairObligation == revision {
             var committed = record
@@ -223,7 +249,7 @@ public final class PairingCredentialStore: @unchecked Sendable {
         return pairing == nil ? .absent : .ready
     }
 
-    func ordinarySyncRevision(for identity: TunnelPairingIdentity?) -> String? {
+    func currentAdmittedRevision(matching identity: TunnelPairingIdentity) -> PairingCredentialRevision? {
         withPendingOriginDrain { shouldDrain in
             #if SOLSTONE_BROWSER_INTAKE_PREVIEW
             browserIdentityLock.lock()
@@ -231,12 +257,47 @@ public final class PairingCredentialStore: @unchecked Sendable {
             #endif
             lock.lock()
             defer { lock.unlock() }
-            guard let identity, let pairing = try? loadLocked(shouldDrain: &shouldDrain),
+            guard let pairing = try? loadLocked(shouldDrain: &shouldDrain),
                   pairing.instanceID == identity.instanceID,
                   pairing.fingerprint == identity.fingerprint,
                   admission(for: pairing) == .ready else { return nil }
-            return PairingCredentialRevision(from: pairing).revision
+            return credentialRevisionLocked(for: pairing)
         }
+    }
+
+    /// Reads admission from the in-memory credential and migration-record cache
+    /// for display and status paths without touching Keychain on steady-state reads.
+    /// Falls through to a single durable load (after releasing `lock` to preserve
+    /// lock order) when the cache is cold or invalidated.
+    func cachedAdmittedRevision(matching identity: TunnelPairingIdentity) -> PairingCredentialRevision? {
+        enum CacheLookup {
+            case hit(PairingCredentialRevision?)
+            case miss
+        }
+        let lookup: CacheLookup = lock.withLock {
+            guard let pairing = cachedPairing, let record = migrationRecordCache else { return .miss }
+            guard pairing.instanceID == identity.instanceID,
+                  pairing.fingerprint == identity.fingerprint,
+                  record.invalidation == nil else {
+                return .hit(nil)
+            }
+            return .hit(credentialRevisionLocked(for: pairing))
+        }
+        switch lookup {
+        case .hit(let revision):
+            return revision
+        case .miss:
+            return currentAdmittedRevision(matching: identity)
+        }
+    }
+
+    func cachedAdmissionIsReady(matching identity: TunnelPairingIdentity) -> Bool {
+        cachedAdmittedRevision(matching: identity) != nil
+    }
+
+    func ordinarySyncRevision(for identity: TunnelPairingIdentity?) -> String? {
+        guard let identity else { return nil }
+        return currentAdmittedRevision(matching: identity)?.revision
     }
 
     func ordinarySyncIsCurrent(_ context: JournalUploadContext) -> Bool {
@@ -251,7 +312,7 @@ public final class PairingCredentialStore: @unchecked Sendable {
                   let pairing = try? loadLocked(shouldDrain: &shouldDrain),
                   pairing.instanceID == context.pairing.instanceID,
                   pairing.fingerprint == context.pairing.fingerprint,
-                  PairingCredentialRevision(from: pairing).revision == expectedRevision,
+                  credentialRevisionLocked(for: pairing).revision == expectedRevision,
                   admission(for: pairing) == .ready else { return false }
             return true
         }
@@ -266,7 +327,7 @@ public final class PairingCredentialStore: @unchecked Sendable {
             lock.lock()
             defer { lock.unlock() }
             guard let pairing = try? loadLocked(shouldDrain: &shouldDrain),
-                  PairingCredentialRevision(from: pairing) == expectedRevision,
+                  credentialRevisionLocked(for: pairing) == expectedRevision,
                   admission(for: pairing) == .ready else { return false }
             return true
         }
@@ -360,7 +421,7 @@ public final class PairingCredentialStore: @unchecked Sendable {
                   let pairing = try? loadLocked(shouldDrain: &shouldDrain),
                   pairing.instanceID == context.pairing.instanceID,
                   pairing.fingerprint == context.pairing.fingerprint,
-                  PairingCredentialRevision(from: pairing).revision == expectedRevision,
+                  credentialRevisionLocked(for: pairing).revision == expectedRevision,
                   admission(for: pairing) == .ready else { return nil }
             return try operation()
         }
@@ -397,7 +458,7 @@ public final class PairingCredentialStore: @unchecked Sendable {
             defer { lock.unlock() }
             guard let pairing = try? loadLocked(shouldDrain: &shouldDrain),
                   let record = try? carriedPairingRecord() else { return false }
-            let current = PairingCredentialRevision(from: pairing)
+            let current = credentialRevisionLocked(for: pairing)
             guard current == fingerprint else { return false }
             guard let invalidation = record.invalidation else { return false }
             return invalidation.operationID == operationID
@@ -556,9 +617,23 @@ public final class PairingCredentialStore: @unchecked Sendable {
         cachedPairing = loaded
         // Refresh the device record with the credential so callers never
         // evaluate admission for the returned pairing against a stale cache.
-        let projected = project(durableMigrationRecord, pairing: loaded)
+        let identity: String?
+        let revision: PairingCredentialRevision?
+        if let loaded {
+            if loaded == previous, let existingToken = lastIdentityToken {
+                identity = existingToken
+                revision = lastCredentialRevision ?? PairingCredentialRevision(fingerprint: loaded.fingerprint, identityToken: existingToken)
+            } else {
+                let computedToken = Self.identityToken(for: loaded)
+                identity = computedToken
+                revision = PairingCredentialRevision(fingerprint: loaded.fingerprint, identityToken: computedToken)
+            }
+        } else {
+            identity = nil
+            revision = nil
+        }
+        let projected = project(durableMigrationRecord, pairing: loaded, revision: revision)
         migrationRecordCache = projected
-        let identity = loaded.map { Self.identityToken(for: $0) }
         if identity.map({ Data($0.utf8) }) != lastIdentityToken.map({ Data($0.utf8) }) {
             lastIdentityToken = identity
             storedPairingGeneration &+= 1
@@ -566,9 +641,10 @@ public final class PairingCredentialStore: @unchecked Sendable {
         } else if loaded != previous {
             storedAccessGeneration &+= 1
         }
+        lastCredentialRevision = revision
         if let webOriginStore {
-            if let loaded, projected.invalidation == nil {
-                if webOriginStore.reconcile(activePairingKey: JournalWebOriginStore.pairingKey(for: loaded)) != nil {
+            if let revision, projected.invalidation == nil {
+                if webOriginStore.reconcile(activePairingKey: revision.revision) != nil {
                     shouldDrain = true
                 }
             } else if webOriginStore.forget() != nil {
@@ -653,6 +729,7 @@ public final class PairingCredentialStore: @unchecked Sendable {
         cachedPairing = pairing
         migrationRecordCache = nil
         lastIdentityToken = token
+        lastCredentialRevision = PairingCredentialRevision(fingerprint: pairing.fingerprint, identityToken: token)
         storedPairingGeneration &+= 1
         storedAccessGeneration &+= 1
         if webOriginStore?.forget() != nil {
@@ -861,6 +938,7 @@ public final class PairingCredentialStore: @unchecked Sendable {
         }
         cachedPairing = nil
         lastIdentityToken = nil
+        lastCredentialRevision = nil
         storedPairingGeneration &+= 1
         storedAccessGeneration &+= 1
         if webOriginStore?.forget() != nil {
@@ -910,8 +988,10 @@ public final class PairingCredentialStore: @unchecked Sendable {
 
         try beforeSave()
         try store.save(updated)
+        let token = Self.identityToken(for: updated)
         cachedPairing = updated
-        lastIdentityToken = Self.identityToken(for: updated)
+        lastIdentityToken = token
+        lastCredentialRevision = PairingCredentialRevision(fingerprint: updated.fingerprint, identityToken: token)
         storedAccessGeneration &+= 1
         return (pairing: updated, newAccessGen: storedAccessGeneration)
     }
@@ -977,8 +1057,10 @@ public final class PairingCredentialStore: @unchecked Sendable {
         )
 
         try store.save(updated)
+        let token = Self.identityToken(for: updated)
         cachedPairing = updated
-        lastIdentityToken = Self.identityToken(for: updated)
+        lastIdentityToken = token
+        lastCredentialRevision = PairingCredentialRevision(fingerprint: updated.fingerprint, identityToken: token)
         storedAccessGeneration &+= 1
         return (pairing: updated, newAccessGen: storedAccessGeneration)
     }
@@ -1010,11 +1092,15 @@ public final class PairingCredentialStore: @unchecked Sendable {
             cachedPairing = pairing
             migrationRecordCache = nil
             lastIdentityToken = token
+            let revision = pairing.flatMap { current in
+                token.map { PairingCredentialRevision(fingerprint: current.fingerprint, identityToken: $0) }
+            }
+            lastCredentialRevision = revision
             storedPairingGeneration &+= 1
             storedAccessGeneration &+= 1
             if let webOriginStore {
-                if let pairing {
-                    if webOriginStore.reconcile(activePairingKey: JournalWebOriginStore.pairingKey(for: pairing)) != nil {
+                if let revision {
+                    if webOriginStore.reconcile(activePairingKey: revision.revision) != nil {
                         shouldDrain = true
                     }
                 } else if webOriginStore.forget() != nil {
@@ -1033,6 +1119,9 @@ public final class PairingCredentialStore: @unchecked Sendable {
     }
 
     static func identityToken(for pairing: StoredPairing) -> String {
+        #if DEBUG || SOLSTONE_TEST_SUPPORT
+        _identityTokenCounterForTesting?.increment()
+        #endif
         // SPLKeychainStore persists ISO 8601 dates without fractional seconds.
         // Use that durable precision before and after a credential reload.
         let pairedAt = pairing.pairedAt.timeIntervalSince1970.rounded(.down)

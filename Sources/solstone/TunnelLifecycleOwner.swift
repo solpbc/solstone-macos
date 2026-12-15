@@ -250,10 +250,28 @@ final class TunnelLifecycleOwner {
 
     /// The journal the stored pairing reaches, as the mark confirmation names it.
     var cachedJournalMarkIdentity: String? {
-        guard case .loaded(let pairing) = loadPairingCached() else {
-            return nil
+        if cachedPairingOutcome == nil {
+            _ = loadPairingCached()
         }
-        return journalMarkConfirmationIdentity(for: pairing)
+        return cachedJournalMarkIdentityValue
+    }
+
+    /// Whether the cached stored pairing's id matches its CA chain's journal id.
+    /// Defaults to `true` when no pairing is loaded so legacy grandfathering matches
+    /// `currentStoredPairing().map(pairingIsBoundToItsCA) ?? true`.
+    var cachedPairingIsBoundToCA: Bool {
+        if cachedPairingOutcome == nil {
+            _ = loadPairingCached()
+        }
+        return cachedPairingBoundToCAValue
+    }
+
+    /// The cached stored pairing's revision hash, derived once per cached load.
+    var cachedPairingRevision: String? {
+        if cachedPairingOutcome == nil {
+            _ = loadPairingCached()
+        }
+        return cachedPairingRevisionValue
     }
 
     /// The stored pairing's journal instance, for checking that a fetched mark is its own.
@@ -399,6 +417,12 @@ final class TunnelLifecycleOwner {
     private var running = false
     @ObservationIgnored
     private var cachedPairingOutcome: PairingLoadOutcome?
+    @ObservationIgnored
+    private var cachedJournalMarkIdentityValue: String?
+    @ObservationIgnored
+    private var cachedPairingBoundToCAValue: Bool = true
+    @ObservationIgnored
+    private var cachedPairingRevisionValue: String?
     @ObservationIgnored
     private var probeGeneration: UInt64 = 0
     @ObservationIgnored
@@ -2523,9 +2547,16 @@ final class TunnelLifecycleOwner {
         sourcePairingGeneration = credentialStore.pairingGeneration
         if case .absent = outcome { sourcePairingAbsent = true } else { sourcePairingAbsent = false }
         if case .loaded(let pairing) = outcome {
-            sourcePairingRevision = PairingCredentialRevision(from: pairing).revision
+            let revision = PairingCredentialRevision(from: pairing).revision
+            sourcePairingRevision = revision
+            cachedPairingRevisionValue = revision
+            cachedJournalMarkIdentityValue = journalMarkConfirmationIdentity(for: pairing)
+            cachedPairingBoundToCAValue = pairingIsBoundToItsCA(pairing)
         } else {
             sourcePairingRevision = nil
+            cachedPairingRevisionValue = nil
+            cachedJournalMarkIdentityValue = nil
+            cachedPairingBoundToCAValue = true
         }
         switch outcome {
         case .loaded(let pairing):
@@ -2576,6 +2607,9 @@ final class TunnelLifecycleOwner {
         sourcePairingAbsent = false
         sourcePairingRevision = nil
         cachedPairingOutcome = nil
+        cachedJournalMarkIdentityValue = nil
+        cachedPairingBoundToCAValue = true
+        cachedPairingRevisionValue = nil
     }
 
     private func refreshTunnelManagedFromStoredPairing() {
