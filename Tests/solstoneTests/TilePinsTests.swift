@@ -652,18 +652,186 @@ struct TilePinsTests {
         #expect(!AXID.Deck.homeTile(tileA).hasPrefix("settings.deck.tile."))
         #expect(AXID.Deck.homeTile(tileA).range(of: AXContract.idPattern, options: .regularExpression) != nil)
     }
+
+    @Test func pollsEveryThirtySecondsWhileJournalWindowIsVisibleWithHomeAndTileClosed() async {
+        let rig = TilesRig()
+        defer { rig.clean() }
+        let sleeps = SleepLog()
+        let store = rig.makeStore(sleep: { duration in
+            let first = sleeps.record(duration)
+            if !first {
+                do {
+                    try await Task.sleep(for: .seconds(3600))
+                } catch is CancellationError {
+                    sleeps.markCancelled()
+                    throw CancellationError()
+                }
+            }
+        })
+        await rig.connect(store)
+        let connectReads = rig.journal.statusReads
+        #expect(connectReads == 1)
+        #expect(sleeps.durations.isEmpty)
+
+        store.setJournalVisible(true)
+        for _ in 0..<50 where sleeps.durations.count < 2 { await Task.yield(); try? await Task.sleep(for: .milliseconds(10)) }
+        await store.waitForPendingWork()
+        #expect(sleeps.durations.first == .seconds(30))
+        #expect(rig.journal.statusReads == connectReads + 2)
+
+        store.setJournalVisible(false)
+        for _ in 0..<50 where !sleeps.cancelled { await Task.yield(); try? await Task.sleep(for: .milliseconds(10)) }
+        #expect(sleeps.cancelled)
+        let afterClose = rig.journal.statusReads
+        await Task.yield()
+        #expect(rig.journal.statusReads == afterClose)
+    }
+
+    @Test func wipeAndIdentityTransitionsResetSeenTilesOnAndAvailabilityCleanly() async {
+        let rig = TilesRig()
+        defer { rig.clean() }
+        rig.journal.status = JournalSystemStatus(
+            capabilities: ["tiles"],
+            sources_rev: nil,
+            tilesPinsRev: .value("rev-1"),
+            dashboardLockRevision: "lock-1"
+        )
+        rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [item(tileA, name: "a", at: 1)])
+        await rig.connect()
+        #expect(rig.store.seenTilesOn)
+        #expect(rig.store.tilesAvailable)
+        #expect(!rig.store.needsTilesRecheck)
+        #expect(rig.store.dashboardLockRevision == "lock-1")
+
+        // Wipe + (nil, nil): stays .off, seenTilesOn false (revoked path does not clobber .off).
+        rig.store.wipe()
+        #expect(rig.store.availability == .off)
+        #expect(!rig.store.seenTilesOn)
+        #expect(!rig.store.tilesAvailable)
+        rig.store.update(identity: nil, route: nil)
+        #expect(rig.store.availability == .off)
+        #expect(!rig.store.seenTilesOn)
+        #expect(rig.store.dashboardLockRevision == nil)
+
+        // New identity without route starts .unknown (not stale .off) and clears lock revision.
+        rig.store.update(identity: "second credential", route: nil)
+        #expect(rig.store.availability == .unknown)
+        #expect(!rig.store.seenTilesOn)
+        #expect(!rig.store.tilesAvailable)
+        #expect(rig.store.needsTilesRecheck)
+        #expect(rig.store.dashboardLockRevision == nil)
+
+        // New identity with route triggers immediate status check and transitions to .on.
+        let secondRoute = SharedSourceRoute(identity: "second credential", port: 7655, incarnation: 2)
+        rig.store.update(identity: "second credential", route: secondRoute)
+        await rig.store.waitForPendingWork()
+        #expect(rig.store.availability == .on("rev-1"))
+        #expect(rig.store.seenTilesOn)
+        #expect(rig.store.tilesAvailable)
+
+        // Unchanged identity tick after explicit .off must NOT resurrect seenTilesOn.
+        rig.journal.status = JournalSystemStatus(capabilities: [], sources_rev: nil)
+        rig.store.refresh()
+        await rig.store.waitForPendingWork()
+        #expect(rig.store.availability == .off)
+        #expect(!rig.store.seenTilesOn)
+        rig.store.update(identity: "second credential", route: secondRoute)
+        #expect(!rig.store.seenTilesOn)
+        #expect(!rig.store.tilesAvailable)
+
+        // 403 on /pins sets .unavailable while keeping tilesAvailable true so open routes to refused/unavailable.
+        rig.journal.status = JournalSystemStatus(capabilities: ["tiles"], sources_rev: nil, tilesPinsRev: .value("rev-2"))
+        rig.journal.pinsError = UploadError.serverError(.init(statusCode: 403))
+        rig.store.refresh()
+        await rig.store.waitForPendingWork()
+        #expect(rig.store.availability == .unavailable)
+        #expect(rig.store.tilesAvailable)
+    }
+
+    @Test func appStateRevokeAndOrdinaryRouteFenceKeepTilePinsOff() async {
+        let rig = TilesRig()
+        defer { rig.clean() }
+        let defaultsSuite = "app.solstone.tests.tile-reconcile.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: defaultsSuite)!
+        defer { defaults.removePersistentDomain(forName: defaultsSuite) }
+        let shared = SharedSources(defaults: defaults, transport: StatusOnlyJournal())
+        let state = AppState.forSnapshot()
+        state.sharedSources = shared
+        state.tilePins = rig.store
+
+        rig.journal.status = JournalSystemStatus(
+            capabilities: ["tiles"],
+            sources_rev: nil,
+            tilesPinsRev: .value("rev-1"),
+            dashboardLockRevision: "lock-1"
+        )
+        await rig.connect()
+        #expect(rig.store.availability == .on("rev-1"))
+        #expect(rig.store.seenTilesOn)
+
+        // ordinaryRouteRevoked sets wipe=true while revision is still non-nil and revoked=false:
+        // must NOT re-attach the wiped identity or flip availability back to .unknown.
+        state.applySharedSourceInputs(
+            revision: rig.route?.identity,
+            wipe: true,
+            revoked: false,
+            route: nil,
+            sources: []
+        )
+        #expect(rig.store.availability == .off)
+        #expect(!rig.store.seenTilesOn)
+        #expect(!rig.store.tilesAvailable)
+        #expect(rig.store.dashboardLockRevision == nil)
+
+        // Reconnect, then simulate connectionVerdict.failureCause == .revoked with non-nil revision.
+        await rig.connect()
+        #expect(rig.store.availability == .on("rev-1"))
+        #expect(rig.store.seenTilesOn)
+        state.applySharedSourceInputs(
+            revision: rig.route?.identity,
+            wipe: false,
+            revoked: true,
+            route: nil,
+            sources: []
+        )
+        #expect(rig.store.availability == .off)
+        #expect(!rig.store.seenTilesOn)
+        #expect(!rig.store.tilesAvailable)
+        #expect(rig.store.dashboardLockRevision == nil)
+
+        // End-to-end through AppState.observeSharedSourceInputs() with ordinaryRouteRevoked == true
+        // and non-nil currentSourcePairing.
+        let cred = pairing()
+        let ownerState = AppState.forSnapshot(initialTunnelPairing: cred)
+        ownerState.sharedSources = shared
+        ownerState.tilePins = rig.store
+        await rig.connect()
+        #expect(rig.store.availability == .on("rev-1"))
+        ownerState.tunnelLifecycleOwner.beginOrdinaryTrafficFence(for: cred)
+        #expect(ownerState.tunnelLifecycleOwner.ordinaryRouteRevoked)
+        ownerState.observeSharedSourceInputs()
+        #expect(rig.store.availability == .off)
+        #expect(!rig.store.seenTilesOn)
+        #expect(!rig.store.tilesAvailable)
+        await ownerState.tunnelLifecycleOwner.completeOrdinaryTrafficFence()
+    }
 }
 
 /// Records poll sleeps; the first returns at once so one tick runs.
 private final class SleepLog: @unchecked Sendable {
     private let lock = NSLock()
     private var recorded: [Duration] = []
+    private var wasCancelled = false
     var durations: [Duration] { lock.withLock { recorded } }
+    var cancelled: Bool { lock.withLock { wasCancelled } }
     func record(_ duration: Duration) -> Bool {
         lock.withLock {
             recorded.append(duration)
             return recorded.count == 1
         }
+    }
+    func markCancelled() {
+        lock.withLock { wasCancelled = true }
     }
 }
 

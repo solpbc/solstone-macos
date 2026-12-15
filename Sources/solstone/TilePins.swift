@@ -284,6 +284,7 @@ final class TilePins {
     @ObservationIgnored var tileAccessLost: (() -> Void)?
     @ObservationIgnored var tileStatusUnavailable: (() -> Void)?
     private(set) var availability: TilesAvailability = .unknown
+    private(set) var seenTilesOn = false
     /// Passed through from status for the tile view; `home` doesn't change with it.
     private(set) var dashboardLockRevision: String?
     private(set) var stored: Stored?
@@ -292,6 +293,7 @@ final class TilePins {
     private var identity: String?
     private(set) var route: SharedSourceRoute?
     private var homeVisible = false
+    private var journalVisible = false
     private var tileOpen = false
 
     @ObservationIgnored private let transport: any TilePinsTransport
@@ -346,6 +348,30 @@ final class TilePins {
         }
     }
 
+    /// Whether the journal window should advertise `tile.open`. Stays true across
+    /// transient offline and 403 states after tiles were confirmed on so dashboard opens
+    /// surface offline or unavailable instead of claiming tiles are unsupported.
+    var tilesAvailable: Bool {
+        switch availability {
+        case .on, .unreadable, .unavailable:
+            return true
+        case .unknown:
+            return seenTilesOn
+        case .off:
+            return false
+        }
+    }
+
+    /// True when opening or navigating to `/app/tiles/` should re-read status.
+    var needsTilesRecheck: Bool {
+        switch availability {
+        case .off, .unknown:
+            return true
+        case .on, .unreadable, .unavailable:
+            return false
+        }
+    }
+
     /// The bytes of the icon this tile's card draws, when they were fetched and drawable.
     func iconData(for item: TilePinItem) -> Data? {
         guard let icon = chooseTileIcon(item.icons) else { return nil }
@@ -360,6 +386,13 @@ final class TilePins {
         if next != identity {
             identity = next
             hidden = []
+            dashboardLockRevision = nil
+            if let next, stored?.identity == next {
+                seenTilesOn = true
+            } else {
+                seenTilesOn = false
+            }
+            availability = next == nil ? .off : .unknown
         }
         guard nextRoute != route else { return }
         route = nextRoute
@@ -381,6 +414,7 @@ final class TilePins {
         identity = nil
         route = nil
         hidden = []
+        seenTilesOn = false
         availability = .off
         dashboardLockRevision = nil
         pollTask?.cancel()
@@ -396,6 +430,14 @@ final class TilePins {
     func setHomeVisible(_ visible: Bool) {
         guard visible != homeVisible else { return }
         homeVisible = visible
+        if visible { refresh() }
+        reschedulePoll()
+    }
+
+    /// The open Journal window keeps status polling active even while `home` is closed.
+    func setJournalVisible(_ visible: Bool) {
+        guard visible != journalVisible else { return }
+        journalVisible = visible
         if visible { refresh() }
         reschedulePoll()
     }
@@ -445,10 +487,13 @@ final class TilePins {
         switch decodeTilesAvailability(status) {
         case .off:
             clearStore()
+            seenTilesOn = false
             availability = .off
         case .unreadable:
+            seenTilesOn = true
             availability = .unreadable
         case .on(let revision):
+            seenTilesOn = true
             availability = .on(revision)
             if stored?.identity != target.identity || stored?.revision != revision {
                 fetchPins()
@@ -510,7 +555,7 @@ final class TilePins {
     }
 
     private func reschedulePoll() {
-        let shouldPoll = route != nil && (homeVisible || tileOpen)
+        let shouldPoll = route != nil && (homeVisible || journalVisible || tileOpen)
         if !shouldPoll {
             pollTask?.cancel()
             pollTask = nil
@@ -550,6 +595,7 @@ final class TilePins {
             guard target == route, !Task.isCancelled else { return }
             switch result {
             case .notModified:
+                seenTilesOn = true
                 if let etag { availability = .on(etag) }
                 fetchMissingIcons()
             case .snapshot(let snapshot):
@@ -572,6 +618,7 @@ final class TilePins {
         case 404:
             // The journal has no tiles routes: tiles are off.
             clearStore()
+            seenTilesOn = false
             availability = .off
             tileAccessLost?()
         case 403:
@@ -589,6 +636,7 @@ final class TilePins {
     private func replace(_ snapshot: TilePinsSnapshot, identity owner: String) {
         let items = Array(snapshot.items.filter(\.isWellFormed).prefix(Self.maxPins))
         stored = Stored(identity: owner, revision: snapshot.pins_rev, items: items)
+        seenTilesOn = true
         availability = .on(snapshot.pins_rev)
         let wanted = Set(items.compactMap { chooseTileIcon($0.icons)?.cid })
         for cid in icons.keys where !wanted.contains(cid) {

@@ -65,10 +65,12 @@ private struct NoticeWindowVisibilityLifecycle: ViewModifier {
             }
             .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
                 appState.notices.refreshWindowVisibility()
+                appState.tilePins?.refresh()
             }
             .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { event in
                 if matchesJournal(event.object) {
                     appState.notices.refreshWindowVisibility()
+                    appState.tilePins?.refresh()
                 }
             }
             .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { event in
@@ -328,6 +330,14 @@ struct JournalWindowSceneRoot: View {
                     isCovered: appState.dashboardLock.covered,
                     onCoverChanged: { [appState] covered, deliverPending in
                         appState.notices.noteCoverChanged(covered: covered, deliverPending: deliverPending)
+                    },
+                    tilesAvailable: appState.tilePins?.tilesAvailable ?? false,
+                    needsTilesRecheck: appState.tilePins?.needsTilesRecheck ?? false,
+                    tilesAvailableProvider: { [appState] in
+                        appState.tilePins?.tilesAvailable ?? false
+                    },
+                    onTilesRouteVisit: { [appState] in
+                        appState.tilePins?.refresh()
                     }
                 )
                 .environment(appState.dashboardLock)
@@ -342,7 +352,13 @@ struct JournalWindowSceneRoot: View {
                 }
                 .modifier(DashboardLockLifecycle(lock: appState.dashboardLock))
                 .modifier(NoticeWindowVisibilityLifecycle(appState: appState))
-                .onAppear { appState.dashboardLock.refresh() }
+                .onAppear {
+                    appState.dashboardLock.refresh()
+                    appState.tilePins?.setJournalVisible(true)
+                }
+                .onDisappear {
+                    appState.tilePins?.setJournalVisible(false)
+                }
                 .onChange(of: routeRevoked) { _, revoked in if revoked { appState.dashboardLock.lock() } }
                 .task(id: markRestoreKey) {
                     guard Self.shouldRunMarkRestore(for: markRestoreKey, lastAttemptedToken: &attemptedMarkRestoreToken) else {
@@ -406,6 +422,10 @@ private struct JournalWindowView: View {
     let transportKind: @MainActor () -> String?
     let isCovered: Bool
     let onCoverChanged: (@MainActor (Bool, Bool) -> Void)?
+    let tilesAvailable: Bool
+    let needsTilesRecheck: Bool
+    let tilesAvailableProvider: (@MainActor () -> Bool)?
+    let onTilesRouteVisit: (@MainActor () -> Void)?
     @State private var committedWebsiteDataStoreID: UUID?
     @State private var session: JournalWindowSession
 
@@ -436,7 +456,11 @@ private struct JournalWindowView: View {
         exportTransferManager: JournalExportTransferManager,
         transportKind: @escaping @MainActor () -> String?,
         isCovered: Bool = false,
-        onCoverChanged: (@MainActor (Bool, Bool) -> Void)? = nil
+        onCoverChanged: (@MainActor (Bool, Bool) -> Void)? = nil,
+        tilesAvailable: Bool = false,
+        needsTilesRecheck: Bool = false,
+        tilesAvailableProvider: (@MainActor () -> Bool)? = nil,
+        onTilesRouteVisit: (@MainActor () -> Void)? = nil
     ) {
         self.intent = intent
         self.homeBaseChangeToken = homeBaseChangeToken
@@ -451,6 +475,10 @@ private struct JournalWindowView: View {
         self.transportKind = transportKind
         self.isCovered = isCovered
         self.onCoverChanged = onCoverChanged
+        self.tilesAvailable = tilesAvailable
+        self.needsTilesRecheck = needsTilesRecheck
+        self.tilesAvailableProvider = tilesAvailableProvider
+        self.onTilesRouteVisit = onTilesRouteVisit
         _committedWebsiteDataStoreID = State(initialValue: websiteDataStoreID)
         _session = State(
             initialValue: JournalWindowSession(
@@ -486,7 +514,11 @@ private struct JournalWindowView: View {
                     importIntake: importIntake,
                     exportTransferManager: exportTransferManager,
                     transportKind: transportKind,
-                    isCovered: isCovered
+                    isCovered: isCovered,
+                    tilesAvailable: tilesAvailable,
+                    needsTilesRecheck: needsTilesRecheck,
+                    tilesAvailableProvider: tilesAvailableProvider,
+                    onTilesRouteVisit: onTilesRouteVisit
                 )
                 .id(websiteDataStoreID)
             }
@@ -711,6 +743,10 @@ struct JournalWebView: NSViewRepresentable {
     var exportTransferManager: JournalExportTransferManager? = nil
     var transportKind: @MainActor () -> String? = { nil }
     var isCovered: Bool = false
+    var tilesAvailable: Bool = false
+    var needsTilesRecheck: Bool = false
+    var tilesAvailableProvider: (@MainActor () -> Bool)? = nil
+    var onTilesRouteVisit: (@MainActor () -> Void)? = nil
 
     func makeCoordinator() -> Coordinator {
         Coordinator(
@@ -740,19 +776,27 @@ struct JournalWebView: NSViewRepresentable {
     }
 
     func makeNSView(context: Context) -> WKWebView {
-        if let host = context.coordinator.importHost, let dashboardLock {
-            host.dashboardLock = dashboardLock
-            host.openDashboardSettings = { [weak dashboardLock] in
-                dashboardLock?.noteSettingsOpenedFromJournal()
-                guard let appState = AppState.shared else { return }
-                appState.pendingSettingsTab = "dashboardLock"
-                NotificationCenter.default.post(name: .openSettingsWindow, object: nil)
-                orderSolstoneSettingsWindowFront()
+        if let host = context.coordinator.importHost {
+            if let tilesAvailableProvider {
+                host.tilesAvailable = tilesAvailableProvider
             }
-            dashboardLock.publish = { [weak host] in host?.publishDashboardState() }
-            dashboardLock.pageActivity = { [weak host] in host?.publishDashboardActivity() }
-            dashboardLock.notifyScreenLock = { [weak host] in host?.screenLocked() }
+            if let dashboardLock {
+                host.dashboardLock = dashboardLock
+                host.openDashboardSettings = { [weak dashboardLock] in
+                    dashboardLock?.noteSettingsOpenedFromJournal()
+                    guard let appState = AppState.shared else { return }
+                    appState.pendingSettingsTab = "dashboardLock"
+                    NotificationCenter.default.post(name: .openSettingsWindow, object: nil)
+                    orderSolstoneSettingsWindowFront()
+                }
+                dashboardLock.publish = { [weak host] in host?.publishDashboardState() }
+                dashboardLock.pageActivity = { [weak host] in host?.publishDashboardActivity() }
+                dashboardLock.notifyScreenLock = { [weak host] in host?.screenLocked() }
+            }
         }
+        context.coordinator.lastTilesAvailable = tilesAvailable
+        context.coordinator.needsTilesRecheck = needsTilesRecheck
+        context.coordinator.onTilesRouteVisit = onTilesRouteVisit
         let configuration = Self.makeConfiguration(
             dataStore: websiteDataStore(),
             importHost: context.coordinator.importHost,
@@ -768,6 +812,7 @@ struct JournalWebView: NSViewRepresentable {
         webView.setAccessibilityIdentifier(AXID.Journal.Browser.webView)
         webView.navigationDelegate = context.coordinator
         webView.uiDelegate = context.coordinator
+        context.coordinator.observeURL(of: webView)
         webView.allowsBackForwardNavigationGestures = false
         webView.allowsMagnification = false
         webView.setValue(false, forKey: "drawsBackground")
@@ -787,6 +832,12 @@ struct JournalWebView: NSViewRepresentable {
         let hidden = Self.webViewHidden(isCovered: isCovered, lock: dashboardLock)
         if Self.applyCoverState(hidden, to: webView) {
             dashboardLock?.publish?()
+        }
+        context.coordinator.needsTilesRecheck = needsTilesRecheck
+        context.coordinator.onTilesRouteVisit = onTilesRouteVisit
+        if context.coordinator.lastTilesAvailable != tilesAvailable {
+            context.coordinator.lastTilesAvailable = tilesAvailable
+            context.coordinator.importHost?.syncTilesAvailability()
         }
         context.coordinator.seam.update(session: session, openExternalURL: openExternalURL)
         guard let loadCommand = context.coordinator.seam.prepareLoadCommandForUpdate(loadCommand) else { return }
@@ -875,7 +926,30 @@ struct JournalWebView: NSViewRepresentable {
         private var pendingCookieTask: Task<Void, Never>?
         private var mountedDataStoreID: UUID?
         private var onDismantleDataStore: (@MainActor @Sendable (UUID) -> Void)?
+        private var urlObservation: NSKeyValueObservation?
+        var lastTilesAvailable = false
+        var needsTilesRecheck = false
+        var onTilesRouteVisit: (() -> Void)?
         private var isTornDown = false
+
+        static func isTilesRoutePath(_ path: String) -> Bool {
+            path == "/app/tiles" || path.hasPrefix("/app/tiles/")
+        }
+
+        func noteTilesRouteVisitIfNeeded(path: String) {
+            guard Self.isTilesRoutePath(path), needsTilesRecheck else { return }
+            onTilesRouteVisit?()
+        }
+
+        func observeURL(of webView: WKWebView) {
+            urlObservation?.invalidate()
+            urlObservation = webView.observe(\.url, options: [.new]) { [weak self, weak webView] _, _ in
+                Task { @MainActor in
+                    guard let self, let webView, !self.isTornDown, let path = webView.url?.path else { return }
+                    self.noteTilesRouteVisitIfNeeded(path: path)
+                }
+            }
+        }
 
         init(
             session: JournalWindowSession,
@@ -938,6 +1012,8 @@ struct JournalWebView: NSViewRepresentable {
 
         func tearDown() {
             isTornDown = true
+            urlObservation?.invalidate()
+            urlObservation = nil
             pendingCookieTask?.cancel()
             pendingCookieTask = nil
             panels.tearDown()
@@ -1043,6 +1119,10 @@ struct JournalWebView: NSViewRepresentable {
                 importHost?.ensureExportEmitterAttached()
             }
             importHost?.mainFrameCommitted()
+            importHost?.syncTilesAvailability()
+            if let path = webView.url?.path {
+                noteTilesRouteVisitIfNeeded(path: path)
+            }
             seam.didCommit(navigation: navigation, committedDocumentURL: webView.url)
             let published = AppState.shared?.notices.refreshWindowVisibility() ?? false
             if !published {
@@ -1051,6 +1131,7 @@ struct JournalWebView: NSViewRepresentable {
         }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            importHost?.syncTilesAvailability()
             seam.didFinish(navigation: navigation)
             let published = AppState.shared?.notices.refreshWindowVisibility() ?? false
             if !published {

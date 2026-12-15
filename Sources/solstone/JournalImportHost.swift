@@ -131,6 +131,11 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
         await WebTileOpener.shared.open(tileId: tileId, title: "", entry: .dashboard)
     }
     var tileCovered: @MainActor () -> Void = { WebTileOpener.shared.dashboardCovered() }
+    private let tileAvailabilityEventName = "solstone-tile-availability-\(UUID().uuidString.lowercased())"
+    private weak var installedController: WKUserContentController?
+    private var installedUserScript: WKUserScript?
+    private var installedBaseURL: URL?
+    private var installedTileScriptState: (on: Bool, typesLiteral: String)?
     private var dashboardDocument: String?
     private var documentGeneration = 0
     private var policySequence = 0
@@ -196,29 +201,78 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
         return origin.port == defaultPort ? "\(origin.scheme)://\(host)" : "\(origin.scheme)://\(host):\(origin.port)"
     }
 
+    private var packagedTileTypesLiteral: String {
+        guard let tiles = tileContract,
+              let data = try? JSONSerialization.data(withJSONObject: [tiles.open]),
+              let text = String(data: data, encoding: .utf8)
+        else { return "[]" }
+        return text
+    }
+
     /// The script that advertises the capability. It runs in the top document only, at document
     /// start, and does nothing unless that document is on `baseURL`'s origin.
     func userScript(for baseURL: URL) -> WKUserScript? {
         guard let origin = Self.documentOrigin(of: baseURL),
               let originLiteral = try? String(data: JSONSerialization.data(withJSONObject: [origin], options: [.withoutEscapingSlashes]), encoding: .utf8),
-              let handlerLiteral = try? String(data: JSONSerialization.data(withJSONObject: [Self.handlerName]), encoding: .utf8)
+              let handlerLiteral = try? String(data: JSONSerialization.data(withJSONObject: [Self.handlerName]), encoding: .utf8),
+              let tileEventLiteral = try? String(data: JSONSerialization.data(withJSONObject: [tileAvailabilityEventName]), encoding: .utf8)
         else { return nil }
         let authLiteral = authHost?.contract.json ?? "null"
         let exportLiteral = exportHost?.contract.json ?? "null"
         let dashboard = dashboardLock != nil ? "true" : "false"
-        let tileOpen = tileContract.flatMap { tiles in
-            tilesAvailable() ? (try? String(data: JSONSerialization.data(withJSONObject: [tiles.open]), encoding: .utf8)) : nil
-        } ?? "[]"
+        let tileTypesLiteral = packagedTileTypesLiteral
+        let initialTilesOn = tileContract != nil && tilesAvailable() ? "true" : "false"
         // Array literals keep each value a valid JS expression; the script takes element 0.
-        let source = "(\(Self.scriptBody))(\(contract.json), \(originLiteral)[0], \(handlerLiteral)[0], \(authLiteral), \(exportLiteral), \(dashboard), \(tileOpen));"
+        let source = "(\(Self.scriptBody))(\(contract.json), \(originLiteral)[0], \(handlerLiteral)[0], \(authLiteral), \(exportLiteral), \(dashboard), \(tileTypesLiteral), \(initialTilesOn), \(tileEventLiteral)[0]);"
         return WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: .page)
     }
 
     /// Puts the capability script for the origin the window is about to load in place of any
-    /// earlier one, so a document on another origin never gets it.
+    /// earlier host script, preserving sibling scripts installed on the same controller.
     func install(on controller: WKUserContentController, for baseURL: URL) {
+        let preserved = controller.userScripts.filter { $0 !== installedUserScript }
         controller.removeAllUserScripts()
-        if let script = userScript(for: baseURL) { controller.addUserScript(script) }
+        for script in preserved {
+            controller.addUserScript(script)
+        }
+        installedController = controller
+        installedBaseURL = baseURL
+        let currentOn = tileContract != nil && tilesAvailable()
+        let currentTypesLiteral = packagedTileTypesLiteral
+        if let script = userScript(for: baseURL) {
+            installedUserScript = script
+            installedTileScriptState = (on: currentOn, typesLiteral: currentTypesLiteral)
+            controller.addUserScript(script)
+        } else {
+            installedUserScript = nil
+            installedTileScriptState = nil
+        }
+    }
+
+    /// Updates both the installed user script (for reloads) and the live top document so
+    /// `window.solstoneJournalHost.types` follows current tile availability without reloading.
+    func syncTilesAvailability() {
+        guard let base = liveBaseURL(), let origin = Self.documentOrigin(of: base) else { return }
+        let currentOn = tileContract != nil && tilesAvailable()
+        let currentTypesLiteral = packagedTileTypesLiteral
+        if let controller = installedController,
+           installedUserScript == nil
+            || installedBaseURL != base
+            || installedTileScriptState?.on != currentOn
+            || installedTileScriptState?.typesLiteral != currentTypesLiteral
+        {
+            install(on: controller, for: base)
+        }
+        guard let webView else { return }
+        webView.callAsyncJavaScript(
+            """
+            if (window !== window.top || location.origin !== origin) return;
+            window.dispatchEvent(new CustomEvent(eventName, {detail: {on}}));
+            """,
+            arguments: ["origin": origin, "eventName": tileAvailabilityEventName, "on": currentOn],
+            in: nil,
+            in: .page
+        ) { _ in }
     }
 
     /// A new top document: whatever the last one said about drops or auth sessions no longer holds.
@@ -246,6 +300,10 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
 
     func tearDown() {
         handleProcessTerminated()
+        installedController = nil
+        installedUserScript = nil
+        installedBaseURL = nil
+        installedTileScriptState = nil
         webView = nil
     }
 
@@ -608,7 +666,7 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
     /// ~2s polling on `attention` while `review_required === true` until `delivered` or `gone`),
     /// and a drop no card claimed sent as a quick import.
     static let scriptBody = #"""
-    (contract, origin, handler, auth, exportContract, dashboard, tileTypes) => {
+    (contract, origin, handler, auth, exportContract, dashboard, tileTypes, initialTilesOn, tileEventName) => {
       if (window !== window.top || location.origin !== origin) return;
       const native = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[handler];
       if (!native) return;
@@ -622,7 +680,9 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
       const documentID = dashboard ? Array.from(crypto.getRandomValues(new Uint8Array(16)),
         b => b.toString(16).padStart(2, '0')).join('') : null;
       if (dashboard) Object.defineProperty(window, 'solstoneDashboardDocument', {value: documentID});
-      const types = Object.freeze([contract.pick, ...authTypes, ...exportTypes, ...dashboardTypes, ...tileTypes]);
+      const baseTypes = Object.freeze([contract.pick, ...authTypes, ...exportTypes, ...dashboardTypes]);
+      const withTileTypes = Object.freeze([...baseTypes, ...tileTypes]);
+      let tilesOn = initialTilesOn === true && tileTypes.length > 0;
       const items = new Map();
       let timer;
       async function update() {
@@ -657,13 +717,17 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
         }
       }
       Object.defineProperty(window, contract.capability, {value: Object.freeze({
-        version: contract.version, types,
+        version: contract.version,
+        get types() { return tilesOn ? withTileTypes : baseTypes; },
         async send(message) {
           if (!message || typeof message.id !== 'string' || typeof message.type !== 'string') throw new TypeError();
           if (dashboardTypes.includes(message.type)) return await post({...message, document: documentID});
           if (authTypes.includes(message.type)) return await post(message);
           if (exportTypes.includes(message.type)) return await post(message);
-          if (tileTypes.includes(message.type)) return await post(message);
+          if (tileTypes.includes(message.type)) {
+            if (!tilesOn) return {type: contract.unsupported, id: message.id};
+            return await post(message);
+          }
           if (message.type !== contract.pick) return {type: contract.unsupported, id: message.id};
           const reply = await post(message);
           for (const entry of reply.items || []) items.set(entry.item, {id: message.id, name: entry.name});
@@ -671,6 +735,9 @@ final class JournalImportHost: NSObject, WKScriptMessageHandlerWithReply {
           return reply;
         }
       })});
+      window.addEventListener(tileEventName, event => {
+        tilesOn = Boolean(event && event.detail && event.detail.on === true) && tileTypes.length > 0;
+      });
       // Only a real lock closes a tile: lock now, the device deadline, or another tab's lock.
       // The page covering itself when it's hidden, left or offline isn't one, and doesn't fire this.
       window.addEventListener('sol-dashboard-lock-engaged', () => {
