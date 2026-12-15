@@ -6,7 +6,7 @@
 import AppKit
 import Foundation
 import SolstoneCore
-import SPLTunnel
+import SolstoneSPL
 import SQLite3
 import Testing
 @testable import solstone

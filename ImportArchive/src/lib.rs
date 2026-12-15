@@ -4,6 +4,7 @@
 mod download;
 mod folder;
 mod notice;
+mod spl;
 mod transfer;
 
 use solstone_import_archive::{Error, inspect};

@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (c) 2026 sol pbc
 
-# Advisory policy for Rust crates shipped inside solstone.app for macOS
-# (vendor/sparkle/update-auth and the bundled solstone-terminal helper).
+# Advisory, license, ban, and source policy for Rust crates shipped inside
+# solstone.app for macOS (ImportArchive staticlib, vendor/sparkle/update-auth,
+# and the bundled solstone-terminal helper).
 # Kept at repository root so policy updates do not invalidate vendor/sparkle/build.json.
 
 [advisories]
@@ -14,3 +15,40 @@ targets = [
     "aarch64-apple-darwin",
     "x86_64-apple-darwin",
 ]
+
+[licenses]
+allow = [
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "CDLA-Permissive-2.0",
+    "ISC",
+    "MIT",
+    "MIT-0",
+    "Unicode-3.0",
+    "Unlicense",
+    "Zlib",
+]
+confidence-threshold = 0.8
+exceptions = [
+    # Our own AGPL-3.0-only SPL protocol crates from the pinned spl-rust git source.
+    { crate = "spl-core", allow = ["AGPL-3.0-only"] },
+    { crate = "spl-home", allow = ["AGPL-3.0-only"] },
+    { crate = "spl-transport", allow = ["AGPL-3.0-only"] },
+    { crate = "spl-client", allow = ["AGPL-3.0-only"] },
+]
+
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = ["https://github.com/solpbc/spl-rust"]
+required-git-spec = "rev"

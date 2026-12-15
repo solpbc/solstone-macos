@@ -2,11 +2,11 @@
 // Copyright (c) 2026 sol pbc
 
 import Foundation
-import SPLTunnel
+import SolstoneSPL
 import Testing
 
-@Suite("SPLTunnel Public API Conformance")
-struct SPLSwiftPublicAPICompileTests {
+@Suite("SolstoneSPL Public API Conformance")
+struct SolstoneSPLPublicAPICompileTests {
     @Test func publicSupervisorAttemptStateAndUnavailabilityTypesAreAccessible() {
         let idle = TunnelSupervisorAttemptState.idle
         let attempting = TunnelSupervisorAttemptState.attempting

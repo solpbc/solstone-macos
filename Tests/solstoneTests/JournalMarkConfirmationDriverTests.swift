@@ -4,7 +4,7 @@
 import Foundation
 import JournalMarkKit
 import SolstoneCore
-@testable import SPLTunnel
+@testable import SolstoneSPL
 import Testing
 @testable import solstone
 

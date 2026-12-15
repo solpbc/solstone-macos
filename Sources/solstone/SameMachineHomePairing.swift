@@ -6,7 +6,7 @@ import os
 import JournalLocalAccess
 import JournalMarkKit
 import SolstoneCore
-import SPLTunnel
+import SolstoneSPL
 
 struct SameMachinePairStartResponse: Decodable, Equatable, Sendable {
     let nonce: String

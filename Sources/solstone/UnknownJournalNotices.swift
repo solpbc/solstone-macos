@@ -4,7 +4,7 @@
 import Foundation
 import JournalMarkKit
 import Observation
-import SPLTunnel
+import SolstoneSPL
 
 /// Where something other than the paired journal answered: one notice per place.
 enum UnknownJournalSite: Hashable, Sendable {

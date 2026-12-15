@@ -2,7 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 import Foundation
-import SPLTunnel
+import SolstoneSPL
 
 public enum PairingCredentialStoreError: Error, Equatable, Sendable {
     case staleGeneration

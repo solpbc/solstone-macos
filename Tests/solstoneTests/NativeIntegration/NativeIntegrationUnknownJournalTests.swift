@@ -5,8 +5,7 @@ import AppKit
 import Foundation
 import JournalMarkKit
 import Network
-import SPLMark
-import SPLTunnel
+import SolstoneSPL
 import SwiftUI
 import Testing
 @testable import solstone

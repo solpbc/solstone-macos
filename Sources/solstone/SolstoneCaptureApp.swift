@@ -7,7 +7,7 @@ import UserNotifications
 import os
 import JournalMarkKit
 import SolstoneCore
-import SPLTunnel
+import SolstoneSPL
 import UpdateKit
 
 /// Single source of truth for tracked SwiftUI `Window` scenes.

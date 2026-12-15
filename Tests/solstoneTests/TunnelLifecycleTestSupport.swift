@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+import Darwin
 import Foundation
-@testable import SPLTunnel
+@testable import SolstoneSPL
 import Testing
 @testable import solstone
 
@@ -369,15 +370,46 @@ actor FakeTunnelReconnectingSession: TunnelReconnecting {
         return connectedVia
     }
 
+    private var testLoopbackFD: Int32 = -1
+    private var testLoopbackBinding: LoopbackBinding?
+
     func disconnect() async {
         disconnectCallCount += 1
         isDisconnected = true
+        stopLoopbackBridgeSync()
         if let conts = connectContinuations {
             connectContinuations = []
             conts.forEach { $0.resume() }
         }
         emitState(.disconnected)
         emitAttemptState(.idle)
+    }
+
+    func startLoopbackBridge(
+        preferredPort: UInt16?,
+        onPeerStreamReset _: PeerStreamResetObserver?
+    ) async throws -> LoopbackBinding {
+        if testLoopbackFD >= 0, let existing = testLoopbackBinding {
+            return existing
+        }
+        let binding = try await TestLoopbackPortReservation.bind(
+            preferredPort: preferredPort
+        )
+        testLoopbackFD = binding.fd
+        testLoopbackBinding = binding.binding
+        return binding.binding
+    }
+
+    func stopLoopbackBridge() async {
+        stopLoopbackBridgeSync()
+    }
+
+    private func stopLoopbackBridgeSync() {
+        if testLoopbackFD >= 0 {
+            Darwin.close(testLoopbackFD)
+            testLoopbackFD = -1
+        }
+        testLoopbackBinding = nil
     }
 
     nonisolated func emitState(_ state: TunnelState) {
@@ -428,10 +460,6 @@ actor FakeTunnelReconnectingSession: TunnelReconnecting {
             }
             continuation.yield(attempt)
         }
-    }
-
-    func openStream() async throws -> MuxStream {
-        throw SessionError.notConnected
     }
 
     func inboundActivitySnapshot() async -> UInt64 {
@@ -1062,5 +1090,96 @@ actor ControlledHealthProbe {
     func complete(_ result: Bool) {
         continuation?.resume(returning: result)
         continuation = nil
+    }
+}
+
+/// Test-only loopback TCP port reservation helper used solely by
+/// `FakeTunnelReconnectingSession` so unit tests exercising preferred-port
+/// binding, `EADDRINUSE` fallback, and make-before-break port reuse run
+/// against real loopback sockets without any fake-port shim in `Sources/`.
+enum TestLoopbackPortReservation {
+    struct Handle: Sendable {
+        let fd: Int32
+        let binding: LoopbackBinding
+    }
+
+    private struct PosixErrno: Error {
+        let code: Int32
+    }
+
+    static func bind(preferredPort: UInt16?) async throws -> Handle {
+        if let preferredPort, preferredPort != 0 {
+            let deadline = ContinuousClock.now + .milliseconds(300)
+            while true {
+                switch tryBind(port: preferredPort) {
+                case .success(let (fd, boundPort)):
+                    return Handle(fd: fd, binding: LoopbackBinding(port: boundPort, fallback: nil))
+                case .failure(let err):
+                    if err.code == EADDRINUSE {
+                        if ContinuousClock.now >= deadline {
+                            let fallback = try bindAny(fallback: .preferredPortInUse)
+                            return fallback
+                        }
+                        try await Task.sleep(for: .milliseconds(25))
+                    } else {
+                        let fallback = try bindAny(fallback: .preferredPortFailed("errno \(err.code)"))
+                        return fallback
+                    }
+                }
+            }
+        }
+        return try bindAny(fallback: nil)
+    }
+
+    private static func bindAny(fallback: LoopbackBinding.Fallback?) throws -> Handle {
+        switch tryBind(port: 0) {
+        case .success(let (fd, boundPort)):
+            return Handle(fd: fd, binding: LoopbackBinding(port: boundPort, fallback: fallback))
+        case .failure(let err):
+            throw LoopbackProxyError.listenerFailed("errno \(err.code)")
+        }
+    }
+
+    private static func tryBind(port: UInt16) -> Result<(Int32, UInt16), PosixErrno> {
+        let fd = Darwin.socket(AF_INET, SOCK_STREAM, 0)
+        guard fd >= 0 else { return .failure(PosixErrno(code: errno)) }
+        var addr = sockaddr_in()
+        addr.sin_len = UInt8(MemoryLayout<sockaddr_in>.size)
+        addr.sin_family = sa_family_t(AF_INET)
+        addr.sin_port = port.bigEndian
+        addr.sin_addr.s_addr = inet_addr("127.0.0.1")
+        let rc = withUnsafePointer(to: &addr) { ptr in
+            ptr.withMemoryRebound(to: sockaddr.self, capacity: 1) { sockPtr in
+                Darwin.bind(fd, sockPtr, socklen_t(MemoryLayout<sockaddr_in>.size))
+            }
+        }
+        guard rc == 0 else {
+            let err = errno
+            Darwin.close(fd)
+            return .failure(PosixErrno(code: err))
+        }
+        guard Darwin.listen(fd, 8) == 0 else {
+            let err = errno
+            Darwin.close(fd)
+            return .failure(PosixErrno(code: err))
+        }
+        var bound = sockaddr_in()
+        var len = socklen_t(MemoryLayout<sockaddr_in>.size)
+        let nameRC = withUnsafeMutablePointer(to: &bound) { ptr in
+            ptr.withMemoryRebound(to: sockaddr.self, capacity: 1) { sockPtr in
+                Darwin.getsockname(fd, sockPtr, &len)
+            }
+        }
+        guard nameRC == 0 else {
+            let err = errno
+            Darwin.close(fd)
+            return .failure(PosixErrno(code: err))
+        }
+        let actualPort = UInt16(bigEndian: bound.sin_port)
+        guard actualPort != 0 else {
+            Darwin.close(fd)
+            return .failure(PosixErrno(code: EADDRNOTAVAIL))
+        }
+        return .success((fd, actualPort))
     }
 }

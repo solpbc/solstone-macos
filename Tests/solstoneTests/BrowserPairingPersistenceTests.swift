@@ -4,7 +4,7 @@
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
 
 import Foundation
-import SPLTunnel
+import SolstoneSPL
 import Testing
 @testable import solstone
 

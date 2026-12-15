@@ -4,7 +4,7 @@
 import AppKit
 import Darwin
 import Foundation
-import SPLTunnel
+import SolstoneSPL
 import Testing
 import WebKit
 @testable import solstone

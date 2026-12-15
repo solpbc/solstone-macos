@@ -3,7 +3,7 @@
 
 import Foundation
 import SolstoneCore
-import SPLTunnel
+import SolstoneSPL
 import Testing
 @testable import solstone
 

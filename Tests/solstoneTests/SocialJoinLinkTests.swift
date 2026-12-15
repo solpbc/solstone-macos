@@ -7,7 +7,7 @@ import JournalLocalAccess
 import MacTestSupport
 import os
 import SolstoneCore
-import SPLTunnel
+import SolstoneSPL
 import Testing
 @testable import solstone
 

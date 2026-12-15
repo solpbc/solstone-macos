@@ -3,7 +3,7 @@
 
 import Foundation
 import os
-import SPLTunnel
+import SolstoneSPL
 import WebKit
 
 /// Persists the active pairing's WebView data-store identifier and last bound

@@ -4,7 +4,7 @@
 import Darwin
 import Foundation
 import os
-import SPLTunnel
+import SolstoneSPL
 import Testing
 @testable import UpdateKit
 import UserNotifications

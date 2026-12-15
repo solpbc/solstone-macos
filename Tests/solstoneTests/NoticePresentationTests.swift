@@ -5,7 +5,7 @@ import AppKit
 import Foundation
 import Observation
 import os
-import SPLTunnel
+import SolstoneSPL
 import Testing
 import UserNotifications
 import WebKit

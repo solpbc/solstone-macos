@@ -6,7 +6,7 @@ import AppKit
 import JournalMarkKit
 import Observation
 import SolstoneCore
-import SPLTunnel
+import SolstoneSPL
 import os
 
 private let splOwnerLog = Logger(subsystem: SolstoneLogSubsystem.observerSPL, category: "owner")

@@ -4,9 +4,8 @@
 import Foundation
 import JournalMarkKit
 import SolstoneCore
-import SPLMark
+import SolstoneSPL
 import ServiceManagement
-import SPLTunnel
 import Testing
 @testable import solstone
 

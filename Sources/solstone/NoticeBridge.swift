@@ -4,7 +4,7 @@
 import CryptoKit
 import Foundation
 import ImportArchiveBridge
-import SPLTunnel
+import SolstoneSPL
 import UserNotifications
 
 // MARK: - Shared Rust Protocol & Decision Types

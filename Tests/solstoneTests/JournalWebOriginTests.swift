@@ -5,7 +5,7 @@ import Foundation
 import JournalMarkKit
 import os
 import SolstoneCore
-@testable import SPLTunnel
+@testable import SolstoneSPL
 import Testing
 import WebKit
 @testable import solstone
@@ -669,7 +669,7 @@ struct JournalWebOriginTests {
 
         let inUseTransport = SPLTunnelTransport(
             makeSession: { _, _, _ in FakeTunnelReconnectingSession() },
-            startProxy: { _, preferred in
+            startProxy: { _, preferred, _ in
                 seenPreferred.withLock { $0.append(preferred) }
                 return LoopbackBinding(port: 51234, fallback: .preferredPortInUse)
             },
@@ -687,7 +687,7 @@ struct JournalWebOriginTests {
 
         let failedTransport = SPLTunnelTransport(
             makeSession: { _, _, _ in FakeTunnelReconnectingSession() },
-            startProxy: { _, preferred in
+            startProxy: { _, preferred, _ in
                 seenPreferred.withLock { $0.append(preferred) }
                 return LoopbackBinding(port: 52345, fallback: .preferredPortFailed("EACCES"))
             },
@@ -717,7 +717,7 @@ struct JournalWebOriginTests {
         let startedProxy = OSAllocatedUnfairLock(initialState: false)
         let abortedTransport = SPLTunnelTransport(
             makeSession: { _, _, _ in FakeTunnelReconnectingSession() },
-            startProxy: { _, _ in
+            startProxy: { _, _, _ in
                 startedProxy.withLock { $0 = true }
                 return LoopbackBinding(port: 53000, fallback: nil)
             }

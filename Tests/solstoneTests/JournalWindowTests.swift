@@ -5,7 +5,7 @@ import Foundation
 import JournalLocalAccess
 import MacTestSupport
 import SolstoneCore
-import SPLTunnel
+import SolstoneSPL
 import SwiftUI
 import Testing
 import WebKit

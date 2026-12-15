@@ -3,7 +3,7 @@
 
 import Foundation
 import Security
-import SPLTunnel
+import SolstoneSPL
 
 enum SPLRuntime {
     static var clientInfo: SPLClientInfo {

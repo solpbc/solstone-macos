@@ -5,7 +5,7 @@ import Foundation
 import JournalMarkKit
 import ServiceManagement
 import SolstoneCore
-import SPLTunnel
+import SolstoneSPL
 import Testing
 @testable import solstone
 

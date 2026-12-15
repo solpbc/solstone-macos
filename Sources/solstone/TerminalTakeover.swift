@@ -3,7 +3,7 @@
 
 import Foundation
 import os
-import SPLTunnel
+import SolstoneSPL
 
 /// The journal's answer to a migration, or `nil` when it could not be reached.
 protocol TerminalMigrationTransport: Sendable {

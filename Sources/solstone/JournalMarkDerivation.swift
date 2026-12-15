@@ -4,8 +4,7 @@
 import Foundation
 import JournalMarkKit
 import os
-import SPLMark
-import SPLTunnel
+import SolstoneSPL
 
 /// The mark this Mac derived, kept with the journal ID it belongs to so it's computed once.
 struct DerivedJournalMarkStore: Sendable {

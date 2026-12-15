@@ -11,7 +11,7 @@ import os
 import JournalLocalAccess
 import JournalMarkKit
 import SolstoneCore
-import SPLTunnel
+import SolstoneSPL
 import UpdateKit
 
 /// Thread-safe holder for a debug setting value

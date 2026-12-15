@@ -25,7 +25,6 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-crypto.git", from: "3.0.0"),
-        .package(url: "https://github.com/solpbc/spl-swift.git", exact: "0.10.8"),
         .package(url: "https://github.com/solpbc/solstone-photos-swift.git", exact: "0.2.16")
     ],
     targets: [
@@ -94,6 +93,22 @@ let package = Package(
             ]
         ),
         .target(name: "ImportArchiveBridge"),
+        .target(
+            name: "SolstoneSPL",
+            dependencies: [
+                .target(name: "ImportArchiveBridge"),
+                .product(name: "Crypto", package: "swift-crypto")
+            ],
+            path: "Sources/SolstoneSPL",
+            swiftSettings: [
+                .swiftLanguageMode(.v6)
+            ],
+            linkerSettings: [
+                .linkedLibrary("solstone_import_bridge"),
+                .linkedFramework("Security"),
+                .linkedFramework("Network")
+            ]
+        ),
         .executableTarget(
             name: "solstone",
             dependencies: [
@@ -103,8 +118,7 @@ let package = Package(
                 .target(name: "SetupChrome"),
                 .target(name: "UpdateKit"),
                 .target(name: "TileHostKit"),
-                .product(name: "SPLTunnel", package: "spl-swift"),
-                .product(name: "SPLMark", package: "spl-swift"),
+                .target(name: "SolstoneSPL"),
                 .target(name: "ObjCHelpers"),
                 .target(name: "ImportArchiveBridge"),
                 .target(name: "Sparkle"),
@@ -257,8 +271,7 @@ let package = Package(
                 .target(name: "SetupChrome"),
                 .target(name: "UpdateKit"),
                 .target(name: "TileHostKit"),
-                .product(name: "SPLTunnel", package: "spl-swift"),
-                .product(name: "SPLMark", package: "spl-swift"),
+                .target(name: "SolstoneSPL"),
                 .product(name: "SolstonePhotosCore", package: "solstone-photos-swift"),
                 .target(name: "MacTestSupport"),
                 .target(name: "WatchdogKit")

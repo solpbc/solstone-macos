@@ -4,7 +4,8 @@
 import Darwin
 import Foundation
 import JournalMarkKit
-import SPLTunnel
+import os
+import SolstoneSPL
 import Testing
 @testable import solstone
 
@@ -38,6 +39,7 @@ struct NativeIntegrationDoorTests {
     private static let doorStreamLimit = 16
     private static let measuredClaimantPeak = 13
     private static let assetPath = "/static/shell_gate.js"
+    private static let holdStreamPath = "/sse/events"
     /// Comfortably past the ~18 MB boundary the September 2026 report measured, and well
     /// under the ingest contract's per-part and per-connection limits.
     private static let largeUploadBytes = 40 * 1024 * 1024
@@ -119,8 +121,13 @@ struct NativeIntegrationDoorTests {
             Issue.record("pairing reports relay enrollment against an unreachable relay endpoint")
         }
 
-        // The real transport: supervisor dial over the door, then the loopback proxy.
-        let transport = SPLTunnelTransport()
+        // The real transport: supervisor dial over the door, then the loopback bridge.
+        let peerResets = OSAllocatedUnfairLock(initialState: [ResetReason]())
+        let transport = SPLTunnelTransport(
+            onPeerStreamReset: { reason in
+                peerResets.withLock { $0.append(reason) }
+            }
+        )
         let connection = try await transport.connect(
             pairing: pairing,
             candidates: TransportEndpoint.candidates(for: pairing)
@@ -145,30 +152,26 @@ struct NativeIntegrationDoorTests {
         for descriptor in sockets { close(descriptor) }
         sockets.removeAll()
 
-        // Measured claimant peak: hold twelve streams open with keep-alive requests, then
-        // require the thirteenth to complete.
+        // Measured claimant peak: hold twelve genuinely long-lived streaming requests on
+        // `/sse/events`, then require the thirteenth request to complete.
         for _ in 0..<(Self.measuredClaimantPeak - 1) {
-            sockets.append(try LoopbackHTTP.connectAndHold(port: proxyPort, path: Self.assetPath))
+            sockets.append(try LoopbackHTTP.connectAndHold(port: proxyPort, path: Self.holdStreamPath))
         }
-        // Opening the local sockets only proves that the proxy accepted them. Let their
-        // held requests reach the remote door before using the next request as a stream-
-        // capacity assertion; otherwise scheduling can let the complete request overtake a
-        // held one and make the positive control pass spuriously.
         try await Task.sleep(for: .milliseconds(300))
         let underHeld = try LoopbackHTTP.request(port: proxyPort, path: Self.assetPath)
         #expect(
             underHeld.hasPrefix("HTTP/1.1 200"),
             "door left no room for stream \(Self.measuredClaimantPeak): \(underHeld.prefix(120))"
         )
-        for descriptor in sockets { close(descriptor) }
+        for descriptor in sockets { LoopbackHTTP.closeResetting(descriptor) }
         sockets.removeAll()
         try await Task.sleep(for: .milliseconds(300))
 
-        // Over-cap control: hold the whole limit, and the next request must be starved. If
-        // this passes with a 200, the native door's limit changed; update
-        // `doorStreamLimit` here and revalidate the policy boundary.
+        // Over-cap control: hold the whole limit on `/sse/events`, and the next request must
+        // be refused by the door with `ResetReason.streamLimitExceeded` without replacing the carrier.
+        peerResets.withLock { $0.removeAll() }
         for _ in 0..<Self.doorStreamLimit {
-            sockets.append(try LoopbackHTTP.connectAndHold(port: proxyPort, path: Self.assetPath))
+            sockets.append(try LoopbackHTTP.connectAndHold(port: proxyPort, path: Self.holdStreamPath))
         }
         try await Task.sleep(for: .milliseconds(300))
         let overCap = try LoopbackHTTP.request(port: proxyPort, path: Self.assetPath, readTimeoutSeconds: 8)
@@ -176,11 +179,18 @@ struct NativeIntegrationDoorTests {
             !overCap.hasPrefix("HTTP/1.1 200"),
             "a request was served with \(Self.doorStreamLimit) streams held: the door's stream limit changed"
         )
-        for descriptor in sockets { close(descriptor) }
+        let sawStreamLimitReset = await NativeJournalFixture.waitUntil(timeout: .seconds(5)) {
+            peerResets.withLock { $0.contains(.streamLimitExceeded) }
+        }
+        #expect(
+            sawStreamLimitReset,
+            "expected onPeerStreamReset(.streamLimitExceeded) under over-cap load, saw \(peerResets.withLock { $0 })"
+        )
+        for descriptor in sockets { LoopbackHTTP.closeResetting(descriptor) }
         sockets.removeAll()
         try await Task.sleep(for: .milliseconds(300))
 
-        // Releasing the held streams restores service.
+        // Releasing the held streams restores service on the surviving carrier.
         let afterRelease = try LoopbackHTTP.request(port: proxyPort, path: Self.assetPath)
         #expect(afterRelease.hasPrefix("HTTP/1.1 200"), "after release: \(afterRelease.prefix(120))")
 
@@ -457,14 +467,44 @@ private enum LoopbackHTTP {
         return descriptor
     }
 
-    /// Open a connection and send one complete keep-alive request carrying the capability, so
-    /// the proxy admits it and allocates a stream. The stream stays held until this socket
-    /// closes: the door frees a slot only when both halves close. (The proxy admits only a
-    /// complete head, so a partial request no longer reaches the door at all.)
+    /// Open a connection and send a long-lived streaming request carrying the capability
+    /// (`GET /sse/events`), waiting for the response head so the remote door holds a real
+    /// concurrent stream slot open until this socket closes.
     static func connectAndHold(port: Int, path: String) throws -> Int32 {
         let descriptor = try connect(port: port)
-        try sendAll(descriptor, "GET \(path) HTTP/1.1\r\nHost: 127.0.0.1:\(port)\r\n\(capabilityCookieLine)\r\n")
-        return descriptor
+        var timeout = timeval(tv_sec: 5, tv_usec: 0)
+        _ = setsockopt(descriptor, SOL_SOCKET, SO_RCVTIMEO, &timeout, socklen_t(MemoryLayout<timeval>.size))
+        do {
+            try sendAll(
+                descriptor,
+                "GET \(path) HTTP/1.1\r\nHost: 127.0.0.1:\(port)\r\nAccept: text/event-stream\r\n\(capabilityCookieLine)\r\n"
+            )
+            var head = Data()
+            var buf = [UInt8](repeating: 0, count: 1024)
+            let marker = Data("\r\n\r\n".utf8)
+            while head.range(of: marker) == nil && head.count < 8192 {
+                let n = recv(descriptor, &buf, buf.count, 0)
+                guard n > 0 else { break }
+                head.append(buf, count: n)
+            }
+            let headText = String(decoding: head, as: UTF8.self)
+            guard headText.hasPrefix("HTTP/1.1 200") else {
+                throw DoorTestError.socket("connectAndHold(\(path)) expected HTTP/1.1 200 head, got: \(headText.prefix(120))")
+            }
+            return descriptor
+        } catch {
+            close(descriptor)
+            throw error
+        }
+    }
+
+    /// Close a held SSE loopback socket with TCP RST (`SO_LINGER { 1, 0 }`) so the
+    /// loopback bridge cancels the remote streaming request immediately rather than
+    /// waiting for the next server-side SSE write to discover the closed peer.
+    static func closeResetting(_ descriptor: Int32) {
+        var sl = linger(l_onoff: 1, l_linger: 0)
+        _ = setsockopt(descriptor, SOL_SOCKET, SO_LINGER, &sl, socklen_t(MemoryLayout<linger>.size))
+        close(descriptor)
     }
 
     static var capabilityCookieLine: String {

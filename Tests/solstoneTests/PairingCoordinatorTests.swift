@@ -5,7 +5,7 @@ import Crypto
 import Foundation
 import MacTestSupport
 import SolstoneCore
-import SPLTunnel
+import SolstoneSPL
 import Testing
 @testable import solstone
 

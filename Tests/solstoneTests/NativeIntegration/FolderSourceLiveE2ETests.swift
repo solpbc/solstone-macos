@@ -6,7 +6,7 @@ import Darwin
 import Foundation
 import JournalMarkKit
 import SetupChrome
-import SPLTunnel
+import SolstoneSPL
 import SwiftUI
 import Testing
 @testable import solstone

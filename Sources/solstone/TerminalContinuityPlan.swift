@@ -2,7 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 import Foundation
-import SPLTunnel
+import SolstoneSPL
 
 extension TerminalContinuityPlan.AppPairing {
     init?(pairing: StoredPairing, confirmed: Bool) {

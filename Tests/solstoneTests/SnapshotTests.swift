@@ -6,8 +6,7 @@ import CoreAudio
 import os
 import ServiceManagement
 import SwiftUI
-import SPLMark
-import SPLTunnel
+import SolstoneSPL
 import Testing
 import UserNotifications
 import SolstoneCore

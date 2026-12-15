@@ -3,7 +3,7 @@
 
 import Foundation
 import CryptoKit
-import SPLTunnel
+import SolstoneSPL
 
 enum CarriedPairingAdmission: Equatable, Sendable {
     case ready

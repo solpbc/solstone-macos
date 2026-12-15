@@ -4,7 +4,7 @@
 import Foundation
 import AppKit
 import Observation
-import SPLTunnel
+import SolstoneSPL
 import Testing
 @testable import solstone
 

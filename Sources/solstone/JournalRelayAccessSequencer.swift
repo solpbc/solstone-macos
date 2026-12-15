@@ -3,7 +3,7 @@
 
 import Foundation
 import os
-import SPLTunnel
+import SolstoneSPL
 
 public actor JournalRelayAccessSequencer {
     public struct TargetConnection: Equatable, Sendable {

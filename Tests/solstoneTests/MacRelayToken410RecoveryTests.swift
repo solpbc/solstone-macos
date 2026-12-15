@@ -3,7 +3,7 @@
 
 import Foundation
 import MacTestSupport
-@testable import SPLTunnel
+@testable import SolstoneSPL
 import Testing
 @testable import solstone
 

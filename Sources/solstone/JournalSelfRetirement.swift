@@ -3,7 +3,7 @@
 
 import Foundation
 import SolstoneCore
-import SPLTunnel
+import SolstoneSPL
 import os
 
 private let pairingLog = Logger(subsystem: SolstoneLogSubsystem.observerSPL, category: "pairing")
