@@ -108,7 +108,7 @@ public final class AppState {
     }
 
     private func sessionsCurrent(_ generation: Int) -> Bool {
-        generation == sessionGeneration && !pauseManager.isPaused && !config.syncPaused && !Task.isCancelled
+        generation == sessionGeneration && canOpenJournalForImport && !pauseManager.isPaused && !config.syncPaused && !Task.isCancelled
     }
 
     private func deliverSessions() async {
@@ -120,9 +120,9 @@ public final class AppState {
             return
         }
         await updateSessions("scan", token: identity)
-        guard agentSessions.codex.pending + agentSessions.claudeCode.pending > 0,
-              let supported = try? await client.capabilities(serverURL: address),
-              sessionsCurrent(generation) else { return }
+        guard agentSessions.codex.pending + agentSessions.claudeCode.pending > 0 else { return }
+        let supported = (try? await client.capabilities(serverURL: address)) ?? []
+        guard sessionsCurrent(generation) else { return }
         guard supported.contains("agent_sessions_v1") else {
             if agentSessions.claudeCode.pending > 0 { _ = await AgentSessionBridge.trouble("claude_code") }
             if agentSessions.codex.pending > 0 { _ = await AgentSessionBridge.trouble("codex") }

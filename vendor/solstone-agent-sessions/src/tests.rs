@@ -261,7 +261,7 @@ fn controls_hold_pending_and_reset_only_on_new_pairing() {
     assert_eq!(call("scan", "", "one")["codex"]["pending"], 0);
     fs::write(&file, format!("{input}{}\n", codex()[3])).unwrap();
     assert_eq!(call("scan", "", "one")["codex"]["pending"], 1);
-    call("off", "codex", "");
+    assert_eq!(call("off", "codex", "")["codex"]["pending"], 0);
     assert!(call("next", "", "").is_null());
     call("on", "codex", "");
     assert_eq!(call("scan", "", "two")["codex"]["pending"], 2);
@@ -328,4 +328,77 @@ fn enabled_root_survives_daemon_environment_and_late_typed_twin() {
     rows.push(codex()[3].clone());
     fs::write(&file, lines(&rows)).unwrap();
     assert_eq!(daemon("scan", "", "pair")["codex"]["pending"], 1);
+}
+
+#[test]
+fn segmented_event_twin_is_delivered_once_even_after_ack() {
+    for ack in [false, true] {
+        let tmp = tempfile::tempdir().unwrap();
+        let base = tmp.path();
+        let logs = base.join("sessions");
+        folder(&logs).unwrap();
+        let first =
+            logs.join("rollout-2026-08-04T12-00-00-01234567-0123-4567-89ab-0123456789ab.jsonl.zst");
+        let second=logs.join("rollout-2026-08-04T12-00-01-01234567-0123-4567-89ab-0123456789ab_01234567-0123-4567-89ab-0123456789aa.jsonl");
+        let mut rows = codex();
+        let mut typed = rows.remove(3);
+        typed["payload"]["id"] = json!("typed");
+        fs::write(
+            &first,
+            zstd::encode_all(lines(&rows).as_bytes(), 1).unwrap(),
+        )
+        .unwrap();
+        let mut state = State::default();
+        if ack {
+            scan(base, base, Codex, &mut state, 0).unwrap();
+            fs::remove_file(&pending(base, Codex, false).unwrap()[0].path).unwrap();
+        }
+        fs::write(second, lines(&[rows[0].clone(), typed])).unwrap();
+        scan(base, base, Codex, &mut state, 0).unwrap();
+        let count: usize = pending(base, Codex, false)
+            .unwrap()
+            .iter()
+            .map(|d| {
+                serde_json::from_slice::<Value>(&fs::read(&d.path).unwrap()).unwrap()["turns"]
+                    .as_array()
+                    .unwrap()
+                    .len()
+            })
+            .sum();
+        assert_eq!(count, usize::from(!ack));
+    }
+}
+#[test]
+fn sync_revisits_materialized_snapshot_with_later_turn() {
+    let tmp = tempfile::tempdir().unwrap();
+    let base = tmp.path();
+    let logs = base.join("sessions");
+    folder(&logs).unwrap();
+    let first =
+        logs.join("rollout-2026-08-04T12-00-00-01234567-0123-4567-89ab-0123456789ab.jsonl.zst");
+    let mut rows = codex();
+    fs::write(
+        &first,
+        zstd::encode_all(lines(&rows).as_bytes(), 1).unwrap(),
+    )
+    .unwrap();
+    let mut state = State {
+        once: Some("a".repeat(64)),
+        through: AT.parse::<Timestamp>().unwrap().as_millisecond(),
+        snapshot: BTreeMap::from([(
+            snapshot_key(&first),
+            (fs::metadata(&first).unwrap().len(), true),
+        )]),
+        ..Default::default()
+    };
+    let mut later = rows[3].clone();
+    later["timestamp"] = json!("2026-08-04T12:15:00Z");
+    rows.push(later);
+    fs::write(first.with_extension(""), lines(&rows)).unwrap();
+    fs::remove_file(first).unwrap();
+    scan(base, base, Codex, &mut state, 0).unwrap();
+    assert_eq!(state.seen.len(), 1);
+    state.enabled = true;
+    scan(base, base, Codex, &mut state, 0).unwrap();
+    assert_eq!(state.seen.len(), 2);
 }

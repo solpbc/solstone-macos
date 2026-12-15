@@ -51,7 +51,7 @@ extension SettingsView {
                     }
                 }
             } else {
-                if busy {
+                if busy && !inputs.ownerPaused {
                     Text(
                         status.enabled
                             ? AgentSessionsCopy.checkingDetail(for: source)
@@ -63,7 +63,7 @@ extension SettingsView {
                     .accessibilityIdentifier(AXID.Settings.Sources.agentSessionsProgress)
                 }
 
-                if status.enabled && inputs.ownerPaused {
+                if (status.enabled || status.busy || status.pending > 0) && inputs.ownerPaused {
                     Text(AgentSessionsCopy.paused)
                         .font(.callout)
                         .foregroundStyle(.secondary)
@@ -122,6 +122,13 @@ extension SettingsView {
                         .buttonStyle(.bordered)
                         .disabled(busy)
                         .accessibilityIdentifier(AXID.Settings.Sources.agentSessionsImportOnce)
+
+                        if status.busy || status.pending > 0 {
+                            Button(AgentSessionsCopy.turnOff) {
+                                Task { await appState.setAgentSessions(source.wireSlug, action: "off") }
+                            }
+                            .disabled(appState.agentSessionsInFlight.contains(source.wireSlug))
+                        }
                     }
                 }
             }

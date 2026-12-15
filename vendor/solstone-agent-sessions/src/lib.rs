@@ -376,7 +376,11 @@ fn scan(dir: &Path, root: &Path, agent: Agent, state: &mut State, now: i64) -> i
     state.error = failed;
     if !state.more {
         state.snapshot.clear();
-        state.once = None
+        if state.once.take().is_some() {
+            // A resumed rollout can have a different encoding and already
+            // include post-snapshot turns. Revisit it on the next opt-in.
+            state.files.clear();
+        }
     }
     Ok(changed)
 }
@@ -610,7 +614,11 @@ fn dispatch_at(
         if source == name && matches!(op, "once" | "on") && held.try_exists()? {
             fs::remove_file(&held)?;
         }
-        let queue = pending(&dir, agent, false)?;
+        let queue = if held.try_exists()? {
+            Vec::new()
+        } else {
+            pending(&dir, agent, false)?
+        };
         WAITING.lock().unwrap_or_else(|e| e.into_inner())[idx] = queue.len();
         let detected = discover(&home, agent, true);
         let error = state.error || detected.is_err() || blocked.try_exists()?;

@@ -373,9 +373,10 @@ pub(crate) fn read_part<R: BufRead>(
             break;
         }
         if let Some(mut item) = item {
-            if codex.replace
-                && let Some(event) = rows.pop()
-            {
+            if codex.replace {
+                // A twin in the preceding segment is already queued under
+                // its event identity. It needs no second delivery.
+                let Some(event) = rows.pop() else { continue };
                 item.alias = Some(event.id);
                 item.reply = event.reply;
             }
