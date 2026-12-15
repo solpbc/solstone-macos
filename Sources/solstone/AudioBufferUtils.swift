@@ -9,26 +9,43 @@ public enum AudioBufferUtils {
 
     /// Zero only frames wholly inside confirmed music intervals. Boundary frames
     /// remain intact, including speech in the same decoded buffer.
+    /// Buffers that do not overlap any range are returned unchanged without copying PCM bytes.
     public static func silencedCopy(of sampleBuffer: CMSampleBuffer, ranges: [CMTimeRange]) -> CMSampleBuffer? {
-        guard let original = CMSampleBufferGetDataBuffer(sampleBuffer),
+        guard CMSampleBufferDataIsReady(sampleBuffer),
+              let original = CMSampleBufferGetDataBuffer(sampleBuffer),
               let format = CMSampleBufferGetFormatDescription(sampleBuffer),
               let asbd = CMAudioFormatDescriptionGetStreamBasicDescription(format)?.pointee,
               asbd.mFormatID == kAudioFormatLinearPCM, asbd.mSampleRate.isFinite, asbd.mSampleRate > 0 else { return nil }
         let count = CMSampleBufferGetNumSamples(sampleBuffer)
         let bytesPerFrame = Int(asbd.mBytesPerFrame)
         let length = CMBlockBufferGetDataLength(original)
-        guard bytesPerFrame > 0, length == count * bytesPerFrame else { return nil }
+        guard bytesPerFrame > 0, length == count * bytesPerFrame,
+              length == 0 || !CMBlockBufferIsEmpty(original) else { return nil }
         let start = CMSampleBufferGetPresentationTimeStamp(sampleBuffer).seconds
         guard start.isFinite else { return nil }
-        var bytes = [UInt8](repeating: 0, count: length)
-        guard CMBlockBufferCopyDataBytes(original, atOffset: 0, dataLength: length, destination: &bytes) == noErr else { return nil }
+
+        // Validate every range up front and compute overlapping frame spans so
+        // non-overlapping buffers return without copying PCM bytes.
+        var spans: [Range<Int>] = []
         for range in ranges {
             let rangeStart = range.start.seconds
             let rangeEnd = CMTimeRangeGetEnd(range).seconds
             guard rangeStart.isFinite, rangeEnd.isFinite else { return nil }
             let lower = Int(max(0, min(Double(count), ceil((rangeStart - start) * asbd.mSampleRate))))
             let upper = Int(max(0, min(Double(count), floor((rangeEnd - start) * asbd.mSampleRate))))
-            if upper > lower { bytes.replaceSubrange((lower * bytesPerFrame)..<(upper * bytesPerFrame), with: repeatElement(0, count: (upper - lower) * bytesPerFrame)) }
+            if upper > lower {
+                spans.append(lower..<upper)
+            }
+        }
+        if spans.isEmpty {
+            return sampleBuffer
+        }
+
+        var bytes = [UInt8](repeating: 0, count: length)
+        guard CMBlockBufferCopyDataBytes(original, atOffset: 0, dataLength: length, destination: &bytes) == noErr else { return nil }
+        for span in spans {
+            bytes.replaceSubrange((span.lowerBound * bytesPerFrame)..<(span.upperBound * bytesPerFrame),
+                                  with: repeatElement(0, count: span.count * bytesPerFrame))
         }
         var block: CMBlockBuffer?
         guard CMBlockBufferCreateWithMemoryBlock(allocator: kCFAllocatorDefault, memoryBlock: nil, blockLength: length,

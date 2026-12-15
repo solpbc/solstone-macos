@@ -136,7 +136,7 @@ final class AudioHandoffStream: @unchecked Sendable {
     /// arrived and given it its part, or after `timeout` for a quiet source.
     func waitUntilCutoffCovered(timeout: TimeInterval) async {
         let deadline = ProcessInfo.processInfo.systemUptime + timeout
-        while !lock.withLock({ cutoffCovered || closed }), ProcessInfo.processInfo.systemUptime < deadline {
+        while !Task.isCancelled, !lock.withLock({ cutoffCovered || closed }), ProcessInfo.processInfo.systemUptime < deadline {
             try? await Task.sleep(for: .milliseconds(5))
         }
     }

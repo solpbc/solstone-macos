@@ -60,12 +60,39 @@ public struct AudioRemixerResult: Sendable {
 
 /// Combines readable sources; classification never authorizes file disposal.
 public final class AudioRemixer: Sendable {
+    private static let cooperativeYieldStride = 64
     private let verbose: Bool
+    private let backpressureSleep: @Sendable () async throws -> Void
+    private let cooperativeYield: @Sendable () async -> Void
+    #if DEBUG || SOLSTONE_TEST_SUPPORT
+    private let writerReadyOverride: (@Sendable () -> Bool)?
+    #endif
     private static nonisolated(unsafe) let audioSettings: [String: Any] = [
         AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 48_000,
         AVNumberOfChannelsKey: 1, AVEncoderBitRateKey: 64_000,
     ]
-    public init(verbose: Bool = false) { self.verbose = verbose }
+    public init(verbose: Bool = false) {
+        self.verbose = verbose
+        self.backpressureSleep = { try await Task.sleep(nanoseconds: 1_000_000) }
+        self.cooperativeYield = { await Task.yield() }
+        #if DEBUG || SOLSTONE_TEST_SUPPORT
+        self.writerReadyOverride = nil
+        #endif
+    }
+
+    #if DEBUG || SOLSTONE_TEST_SUPPORT
+    internal init(
+        verbose: Bool = false,
+        backpressureSleep: @escaping @Sendable () async throws -> Void = { try await Task.sleep(nanoseconds: 1_000_000) },
+        cooperativeYield: @escaping @Sendable () async -> Void = { await Task.yield() },
+        writerReadyOverride: (@Sendable () -> Bool)? = nil
+    ) {
+        self.verbose = verbose
+        self.backpressureSleep = backpressureSleep
+        self.cooperativeYield = cooperativeYield
+        self.writerReadyOverride = writerReadyOverride
+    }
+    #endif
 
     public func remix(inputs: [AudioRemixerInput], to outputURL: URL,
                       silenceMusic: Bool = true) async throws -> AudioRemixerResult {
@@ -140,39 +167,59 @@ public final class AudioRemixer: Sendable {
             finished.insert(pair.index)
         }
         var pending: [Int: CMSampleBuffer] = [:]
+        var progressIterations = 0
         while finished.count < pairs.count {
             try Task.checkCancellation()
             guard writer.status == .writing else { throw AudioRemixerError.writeFailed(writer.error) }
+            var madeProgress = false
             for pair in pairs where !finished.contains(pair.index) {
-                guard let sample = pending[pair.index] ?? pair.output.copyNextSampleBuffer() else {
-                    if pair.reader.status == .completed {
-                        if outcomes[pair.index].state == "pending" { outcomes[pair.index].state = "complete" }
-                    } else {
-                        let copied = outcomes[pair.index].framesCopied
-                        outcomes[pair.index] = .failure(sourceID: outcomes[pair.index].sourceID, stage: "reader", error: pair.reader.error,
-                                                        state: copied > 0 ? "partial" : "unreadable")
-                        outcomes[pair.index].framesCopied = copied
+                try autoreleasepool {
+                    guard let sample = pending[pair.index] ?? pair.output.copyNextSampleBuffer() else {
+                        if pair.reader.status == .completed {
+                            if outcomes[pair.index].state == "pending" { outcomes[pair.index].state = "complete" }
+                        } else {
+                            let copied = outcomes[pair.index].framesCopied
+                            outcomes[pair.index] = .failure(sourceID: outcomes[pair.index].sourceID, stage: "reader", error: pair.reader.error,
+                                                            state: copied > 0 ? "partial" : "unreadable")
+                            outcomes[pair.index].framesCopied = copied
+                        }
+                        pair.input.markAsFinished()
+                        finished.insert(pair.index)
+                        madeProgress = true
+                        return
                     }
-                    pair.input.markAsFinished()
-                    finished.insert(pair.index)
-                    continue
-                }
-                guard pair.input.isReadyForMoreMediaData else { pending[pair.index] = sample; continue }
-                var transformed = sample
-                if !pair.silence.isEmpty {
-                    guard let silenced = AudioBufferUtils.silencedCopy(of: sample, ranges: pair.silence) else {
+                    #if DEBUG || SOLSTONE_TEST_SUPPORT
+                    let writerReady = (writerReadyOverride?() ?? true) && pair.input.isReadyForMoreMediaData
+                    #else
+                    let writerReady = pair.input.isReadyForMoreMediaData
+                    #endif
+                    guard writerReady else { pending[pair.index] = sample; return }
+                    var transformed = sample
+                    if !pair.silence.isEmpty {
+                        guard let silenced = AudioBufferUtils.silencedCopy(of: sample, ranges: pair.silence) else {
+                            throw AudioRemixerError.writeFailed(nil)
+                        }
+                        transformed = silenced
+                    }
+                    guard let retimed = retimeBuffer(transformed, offset: pair.offset) else {
                         throw AudioRemixerError.writeFailed(nil)
                     }
-                    transformed = silenced
+                    guard pair.input.append(retimed) else { throw AudioRemixerError.writeFailed(writer.error) }
+                    outcomes[pair.index].framesCopied += CMSampleBufferGetNumSamples(sample)
+                    pending.removeValue(forKey: pair.index)
+                    madeProgress = true
                 }
-                guard let retimed = retimeBuffer(transformed, offset: pair.offset) else {
-                    throw AudioRemixerError.writeFailed(nil)
-                }
-                guard pair.input.append(retimed) else { throw AudioRemixerError.writeFailed(writer.error) }
-                outcomes[pair.index].framesCopied += CMSampleBufferGetNumSamples(sample)
-                pending.removeValue(forKey: pair.index)
             }
-            try await Task.sleep(nanoseconds: 1_000_000)
+            if finished.count < pairs.count {
+                if !madeProgress {
+                    try await backpressureSleep()
+                } else {
+                    progressIterations += 1
+                    if progressIterations.isMultiple(of: Self.cooperativeYieldStride) {
+                        await cooperativeYield()
+                    }
+                }
+            }
         }
         if outcomes.allSatisfy({ $0.framesCopied == 0 }) {
             writer.cancelWriting()
