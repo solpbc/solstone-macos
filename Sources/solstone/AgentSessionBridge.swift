@@ -32,11 +32,15 @@ enum AgentSessionBridge {
         await command("ack", item.source, item.token) == Data("null".utf8)
     }
 
-    static func call<T: Decodable & Sendable>(_ op: String, _ agent: String = "") async -> T? {
-        guard let data = await command(op, agent, "") else { return nil }
+    static func call<T: Decodable & Sendable>(_ op: String, _ agent: String = "", token: String = "") async -> T? {
+        guard let data = await command(op, agent, token) else { return nil }
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         return try? decoder.decode(T.self, from: data)
+    }
+
+    static func trouble(_ source: String) async -> Bool {
+        await command("trouble", source, "") == Data("null".utf8)
     }
 
     private static func command(_ op: String, _ agent: String, _ token: String) async -> Data? {

@@ -90,10 +90,18 @@ public final class AppState {
         startSessionWorker()
     }
 
-    private func updateSessions(_ action: String, _ agent: String = "") async {
+    private func updateSessions(_ action: String, _ agent: String = "", token: String = "") async {
         let generation = sessionGeneration
-        let fresh: AgentSessionsStatus? = await AgentSessionBridge.call(action, agent)
-        if generation == sessionGeneration { agentSessions = fresh ?? .failed }
+        let fresh: AgentSessionsStatus? = await AgentSessionBridge.call(action, agent, token: token)
+        guard generation == sessionGeneration else { return }
+        if let fresh {
+            agentSessions = fresh
+        } else {
+            agentSessions.claudeCode.error = agentSessions.claudeCode.isVisible || agent == "claude_code"
+            agentSessions.codex.error = agentSessions.codex.isVisible || agent == "codex"
+            agentSessions.claudeCode.busy = false
+            agentSessions.codex.busy = false
+        }
     }
 
     private func startSessionWorker() {
@@ -102,7 +110,7 @@ public final class AppState {
         sessionWorker = Task { [weak self] in
             while !Task.isCancelled {
                 await self?.deliverSessions()
-                try? await Task.sleep(for: .seconds(15))
+                try? await Task.sleep(for: .seconds(5))
             }
         }
     }
@@ -114,16 +122,25 @@ public final class AppState {
     private func deliverSessions() async {
         let generation = sessionGeneration
         guard let client = folderSourceClient, sessionsCurrent(generation),
+              let identity = currentJournalIdentity().fingerprint?.value,
               case .url(let address) = await ingestBaseURLResolver.resolve() else {
             await updateSessions("status")
             return
         }
-        await updateSessions("scan")
+        await updateSessions("scan", token: identity)
         guard agentSessions.codex.pending + agentSessions.claudeCode.pending > 0,
               let supported = try? await client.capabilities(serverURL: address),
-              supported.contains("agent_sessions_v1") else { return }
+              sessionsCurrent(generation) else { return }
+        guard supported.contains("agent_sessions_v1") else {
+            if agentSessions.claudeCode.pending > 0 { _ = await AgentSessionBridge.trouble("claude_code") }
+            if agentSessions.codex.pending > 0 { _ = await AgentSessionBridge.trouble("codex") }
+            await updateSessions("status")
+            return
+        }
         while sessionsCurrent(generation),
               let item: AgentSessionBridge.Delivery = await AgentSessionBridge.call("next") {
+            guard let ready: Bool = await AgentSessionBridge.call("ready", item.source), ready else { break }
+            guard currentJournalIdentity().fingerprint?.value == identity else { break }
             let file = URL(fileURLWithPath: item.path)
             let result = await client.uploadFolderFile(
                 file, serverURL: address, day: item.day, segment: item.segment, metadata: nil, source: item.source,
@@ -134,8 +151,12 @@ public final class AppState {
                     return ObsidianDelivery.classify(statusCode: code, body: body)
                 }
             )
-            guard result == .delivered, sessionsCurrent(generation),
-                  await AgentSessionBridge.ack(item) else { break }
+            guard sessionsCurrent(generation), currentJournalIdentity().fingerprint?.value == identity else { break }
+            if result == .delivered {
+                guard await AgentSessionBridge.ack(item) else { break }
+            } else if !(await AgentSessionBridge.trouble(item.source)) {
+                break
+            }
         }
         await updateSessions("status")
     }
@@ -2556,7 +2577,6 @@ public final class AppState {
             notices.routeOrPairingChanged()
         }
         sessionGeneration += 1
-        await updateSessions("repair")
         await obsidianSource?.restartFirstSetup()
         await screenshotSource?.restartFirstSetup()
         await photosSource?.restartFirstSetup()
