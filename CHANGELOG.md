@@ -9,16 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.0.98] - 2026-12-15
 
-### Changed
-
-- the solstone app on your mac now reaches your journal through a new connection library. your pairing carries over, so you do not need to pair again.
-- the connection library also handles replies that come with no content. it includes newer handling for stalled, reset and closing connections, and for stopping a relay connection at shutdown. that part belongs to your journal's end of the connection, and the solstone app on your mac does not use it.
-
 ### Fixed
 
 - the solstone app on your mac does less steady background disk work while running.
 - the status indicator in the window, the status pane, and the menu bar now agree on what's syncing and what's waiting across all sources on your mac. the count covers only finished items queued for your journal, status shows "syncing" only while items are moving and "waiting" between transfers, and a screen session that also carries audio or activity is listed once under screen.
 - items your journal declined or couldn't accept no longer hold the status indicator out of "connected", show a notice on status that a glow couldn't be added, or show a delivery error notice on browsers. you can still see and remove screen and audio segments your journal couldn't take all of under technical details.
+
 
 ## [2.0.97] - 2026-12-14
 
