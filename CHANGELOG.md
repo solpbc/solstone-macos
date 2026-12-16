@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.99] - 2026-12-15
+
 ### Added
 
-- when Claude Code or Codex session logs are in their usual places on your mac, the solstone app for mac now offers each as its own source under add more. you can import your existing history once, or keep the source on for both existing and new sessions. only what you typed and the reply before it go into your journal (Claude Code prompts older than its kept transcripts arrive without replies), while tool output and non-interactive or SDK sessions stay out.
+- when Claude Code or Codex session logs are in their usual places on your mac, the solstone app for mac now offers each as its own source under "add more". you can import your existing history once, or keep the source on for both existing and new sessions. this works once your journal is updated. only what you typed and the reply before it go into your journal (Claude Code prompts older than its kept transcripts arrive without replies), while tool output stays out.
 
 ### Changed
 
@@ -19,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - the solstone app on your mac uses less CPU and wakes up less often while paused, idle, or showing settings or the journal window.
 - the solstone app on your mac uses less CPU and memory during screen intake, when websites are left out, and during imports.
-- the solstone app on your mac finishes audio segments faster and uses less CPU and memory as each one ends.
+- the solstone app on your mac finishes audio segments faster.
 - when photos is turned off, the solstone app on your mac stops repeated background checks with your journal.
 
 ## [2.0.98] - 2026-12-15
