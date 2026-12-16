@@ -22,7 +22,7 @@ solstone-notice-presentation = { version = "0.1.0", path = "../vendor/solstone-n
 solstone-import-archive = { version = "0.1.0", path = "crates/solstone-import-archive" }
 serde_json = "1"
 solstone-core-structured-exports = { version = "0.1.0", path = "../vendor/solstone-core-structured-exports" }
-spl-client = { version = "0.1.0", git = "https://github.com/solpbc/spl-rust", rev = "3726e0f7e8d651ffe027cbd2d01dda56ce7d5050" }
+spl-client = { version = "0.1.0", git = "https://github.com/solpbc/spl-rust", rev = "6048b3b2e3a7fccb75ebd8f6b7823205ee9dd88d" }
 zeroize = { version = "1", default-features = false, features = ["alloc"] }
 
 [target.'cfg(target_vendor = "apple")'.dependencies]
