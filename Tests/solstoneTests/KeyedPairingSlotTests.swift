@@ -9,6 +9,7 @@ import Security
 import Testing
 import os
 @testable import solstone
+@testable import SolstoneSPL
 
 private final class TestItem: KeyedItem {
     struct State: Sendable {
@@ -40,7 +41,10 @@ private final class TestItem: KeyedItem {
     private let item = TestItem()
     private let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     private var slot: KeyedPairingSlot { KeyedPairingSlot(item: item, lockURL: url) }
-    private func cleanup() { try? FileManager.default.removeItem(at: url) }
+    private func cleanup() {
+        try? FileManager.default.removeItem(at: url)
+        try? FileManager.default.removeItem(at: url.appendingPathExtension("setup"))
+    }
 
     private func device(path: KeyedPath = .direct(["127.0.0.1"], 21000), bundle: Data? = nil) -> KeyedDevice {
         let leaf = Data([1, 2, 3])
@@ -168,5 +172,131 @@ private final class TestItem: KeyedItem {
         }
         #expect(wins == 1)
         #expect(try slot.current().phase == .unconfirmed)
+    }
+
+    @Test func enrollmentReservesAcrossCommitAndReturnsOnlyTheSavedRevision() throws {
+        defer { cleanup() }
+        let vacancy = try slot.current()
+        let peer = device()
+        let record = try slot.issue(replacing: vacancy, cancelled: { false }) { save in
+            #expect(save(peer))
+            #expect(!save(peer))
+            #expect(throws: KeyedStorageError.self) { try slot.current() }
+            return .uncertain
+        }
+        #expect(try slot.current() == record)
+        #expect(record.phase == .unconfirmed)
+        #expect(throws: KeyedStorageError.self) { try slot.proof(record) }
+        let approved = try slot.change(record, .approve)
+        let lost = try KeyedAdmission(slot: slot, expected: approved)
+        lost.cancel()
+        #expect(!lost.admitted())
+        #expect(lost.read() == nil)
+        #expect(lost.confirmed() == nil)
+        #expect(try slot.current() == approved)
+        let retry = try KeyedAdmission(slot: slot, expected: approved)
+        #expect(retry.admitted())
+        let active = try slot.current()
+        #expect(active != approved)
+        #expect(retry.confirmed() == active)
+        lost.revoked()
+        #expect(try slot.current() == active)
+        retry.cancel()
+        retry.revoked()
+        #expect(retry.removed())
+        #expect(try slot.current().phase == .vacant)
+    }
+
+    @Test func cancellingOpenRefusesLateAdmissionButKeepsVerifiedRemoval() async throws {
+        defer { cleanup() }
+        let approved = try slot.change(slot.stage(device(), replacing: slot.current()), .approve)
+        let guardState = try KeyedAdmission(slot: slot, expected: approved)
+        let (events, started) = AsyncStream.makeStream(of: Bool.self)
+        let resume = DispatchSemaphore(value: 0)
+        let task = Task {
+            defer { started.finish() }
+            return try await KeyedConnection.open(guardState) {
+                started.yield(true)
+                let ready = resume.wait(timeout: .now() + 5)
+                #expect(ready == .success)
+                #expect(!guardState.admitted())
+                return 0
+            }
+        }
+        var iterator = events.makeAsyncIterator()
+        let didStart = await iterator.next()
+        task.cancel()
+        resume.signal()
+        #expect(didStart == true)
+        let result = try? await task.value
+        #expect(result == nil)
+        #expect(try slot.current() == approved)
+        guardState.revoked()
+        #expect(guardState.removed())
+    }
+
+    @Test func interruptedSaveIsDiscardedBeforeAnotherAttempt() throws {
+        defer { cleanup() }
+        let vacancy = try slot.current()
+        #expect(throws: KeyedStorageError.self) {
+            try slot.issue(replacing: vacancy, cancelled: { false }) { save in
+                item.state.withLock { $0.failAfterWrite = true }
+                #expect(!save(device()))
+                item.state.withLock { $0.failAfterWrite = false }
+                return .notAttempted
+            }
+        }
+        let cleared = try slot.current()
+        #expect(cleared.phase == .vacant)
+        #expect(cleared != vacancy)
+        let cancelled = OSAllocatedUnfairLock(initialState: false)
+        #expect(throws: KeyedStorageError.self) {
+            try slot.issue(replacing: cleared, cancelled: { cancelled.withLock { $0 } }) { save in
+                cancelled.withLock { $0 = true }
+                #expect(!save(device()))
+                return .notAttempted
+            }
+        }
+        #expect(try slot.current() == cleared)
+    }
+
+    @Test func staleHandleCannotAuthorizeOrRetireAnotherBinding() throws {
+        defer { cleanup() }
+        let staged = try slot.stage(device(), replacing: slot.current())
+        var bytes = try #require(try item.read())
+        var row = try #require(try PropertyListSerialization.propertyList(from: bytes, format: nil) as? [String: Any])
+        var stored = try #require(row["device"] as? [String: Any])
+        var binding = try #require(stored["binding"] as? [String: Any])
+        binding["handle"] = Data(repeating: 3, count: 16)
+        stored["binding"] = binding
+        row["device"] = stored
+        bytes = try PropertyListSerialization.data(fromPropertyList: row, format: .binary, options: 0)
+        try item.write(bytes, creating: false)
+        #expect(throws: KeyedStorageError.self) { try slot.change(staged, .approve) }
+        #expect(throws: KeyedStorageError.self) { try slot.change(staged, .mismatch) }
+        #expect(throws: KeyedStorageError.self) { try slot.current() }
+    }
+
+    @Test func invalidAccessBlocksProofButNotVerifiedRemoval() throws {
+        defer { cleanup() }
+        let vacant = try slot.current()
+        let broken = device(path: .relay("https://relay.example"), bundle: Data([1]))
+        let pending = try slot.stage(broken, replacing: vacant)
+        let approved = try slot.change(pending, .approve)
+        let owner = try KeyedAdmission(slot: slot, expected: approved)
+        #expect(owner.read() == nil)
+        #expect(!owner.admitted())
+        owner.revoked()
+        #expect(owner.removed())
+    }
+
+    @Test func guardedReplyRequiresBoundedUnambiguousLength() throws {
+        #expect(try KeyedConnection.responseLength(200, [["Content-Length", "65536"]]) == 65536)
+        #expect(try KeyedConnection.responseLength(204, []) == 0)
+        for headers in [[], [["Content-Length", "65537"]], [["Content-Length","-1"]],
+                        [["Content-Length", "0"], ["content-length", "0"]],
+                        [["Content-Length", "0"], ["Transfer-Encoding", "chunked"]]] {
+            #expect(throws: URLError.self) { try KeyedConnection.responseLength(200, headers) }
+        }
     }
 }

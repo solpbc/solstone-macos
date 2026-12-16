@@ -1305,6 +1305,7 @@ dependencies = [
  "solstone-import-transfer",
  "solstone-notice-presentation",
  "spl-client",
+ "spl-core",
  "zeroize",
 ]
 
