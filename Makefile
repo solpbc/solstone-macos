@@ -194,7 +194,11 @@ ax-contract:
 	AX_CONTRACT_REGEN=1 ./scripts/run-ci.sh -c release -Xswiftc -DSOLSTONE_TEST_SUPPORT --filter AXContractTests.contractMatchesCommittedFileOrRegenerates
 	AX_CONTRACT_REGEN=1 ./scripts/run-ci.sh --filter AXContractTests.contractMatchesCommittedFileOrRegenerates
 
-ci: check-sparkle check-catalog
+.PHONY: check-rust-notices
+check-rust-notices:
+	RUSTUP_TOOLCHAIN=$(TERMINAL_RUST_TOOLCHAIN) python3 scripts/check_rust_notices.py
+
+ci: check-sparkle check-catalog check-rust-notices
 	shasum -a 256 -c vendor/solstone-folder-eligibility.sha256
 	shasum -a 256 -c vendor/solstone-core-structured-exports.sha256
 	shasum -a 256 -c vendor/solstone-import-transfer.sha256
@@ -202,7 +206,7 @@ ci: check-sparkle check-catalog
 	shasum -a 256 -c vendor/solstone-notice-presentation.sha256
 	@./scripts/run-ci.sh
 
-ci-release: check-sparkle check-catalog
+ci-release: check-sparkle check-catalog check-rust-notices
 	@./scripts/run-ci.sh -c release -Xswiftc -DSOLSTONE_TEST_SUPPORT
 
 .PHONY: ci-release
