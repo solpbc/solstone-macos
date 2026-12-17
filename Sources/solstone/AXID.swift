@@ -265,6 +265,8 @@ enum AXID {
             static let screenshotsFolder = "settings.sources.screenshots.folder"
             static let photosReason = "settings.sources.photos.reason"
             static let photosTurnOn = "settings.sources.photos.turnOn"
+            static let photosTurnOff = "settings.sources.photos.turnOff"
+            static let photosTurnOffConfirm = "settings.sources.photos.turnOff.confirm"
             static let photosScan = "settings.sources.photos.scan"
             static let photosChoose = "settings.sources.photos.choose"
             static let photosOpenJournal = "settings.sources.photos.openJournal"

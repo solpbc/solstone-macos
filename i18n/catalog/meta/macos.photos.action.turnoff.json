@@ -1,0 +1,16 @@
+{
+  "description": "turn off photos",
+  "context": "Mac Photo Library source destructive turn-off button and dialog confirm button in solstone-macos.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "8003491866bc8959f7d125b18a1e0fb1605d4212c4ac95d153919c249c99152e",
+  "risk": "routine",
+  "auto_merge": true
+}

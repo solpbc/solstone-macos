@@ -25,7 +25,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-crypto.git", from: "3.0.0"),
-        .package(url: "https://github.com/solpbc/solstone-photos-swift.git", exact: "0.2.16")
+        .package(url: "https://github.com/solpbc/solstone-photos-swift.git", exact: "0.2.17")
     ],
     targets: [
         .binaryTarget(name: "Sparkle", path: "vendor/sparkle/Sparkle.xcframework"),

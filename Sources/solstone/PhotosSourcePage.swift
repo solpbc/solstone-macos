@@ -47,6 +47,9 @@ extension SettingsView {
             }
             SourceTotalRows(appState: appState, source: .photos)
             photosFacts(snapshot)
+            if snapshot.showsTurnOff {
+                PhotosTurnOffSection(source: source)
+            }
         }
         .tint(SetupChromeColor.solOrange)
         .accessibilityElement(children: .contain)
@@ -144,5 +147,35 @@ extension SettingsView {
             Text(value).multilineTextAlignment(.trailing)
         }
         .accessibilityElement(children: .combine)
+    }
+}
+
+private struct PhotosTurnOffSection: View {
+    let source: MacPhotosLibrarySource?
+    @State private var showingTurnOffConfirm = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Divider()
+            Button(MacPhotosCopy.turnOff, role: .destructive) {
+                showingTurnOffConfirm = true
+            }
+            .buttonStyle(.borderless)
+            .foregroundStyle(DeckStyle.attentionInk)
+            .accessibilityIdentifier(AXID.Settings.Sources.photosTurnOff)
+        }
+        .confirmationDialog(
+            MacPhotosCopy.turnOffTitle,
+            isPresented: $showingTurnOffConfirm,
+            titleVisibility: .visible
+        ) {
+            Button(MacPhotosCopy.turnOff, role: .destructive) {
+                Task { await source?.turnOff() }
+            }
+            .accessibilityIdentifier(AXID.Settings.Sources.photosTurnOffConfirm)
+            Button(FolderSourceCopy.cancel, role: .cancel) {}
+        } message: {
+            Text(MacPhotosCopy.turnOffBody)
+        }
     }
 }

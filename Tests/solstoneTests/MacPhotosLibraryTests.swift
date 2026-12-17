@@ -2,6 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 import Foundation
+import MacTestSupport
 import os
 import SolstonePhotosCore
 import Testing
@@ -18,6 +19,7 @@ private final class StubPhotosMedia: PhotosLibraryMediaAccess, @unchecked Sendab
         PhotosSmartAlbumEntry(id: "recents-lib-a/L0/040", subtype: 209, title: "Recents", count: 0),
     ]
     var currentTokenValue: Data? = Data([1, 2, 3])
+    var currentTokenHandler: (@Sendable () async -> Data?)?
     var scanTokenValue: Data? = Data([1, 2, 3])
     var scanRows: [PhotosScanAssetRow] = []
     var scanCount = 0
@@ -84,6 +86,7 @@ private final class StubPhotosMedia: PhotosLibraryMediaAccess, @unchecked Sendab
 
     func currentPhotosChangeToken() async -> Data? {
         currentTokenCallCount += 1
+        if let currentTokenHandler { return await currentTokenHandler() }
         return currentTokenValue
     }
 
@@ -109,6 +112,8 @@ private final class StubPhotosTransport: PhotosLibraryTransport, @unchecked Send
     var scanFinishCount = 0
     var pauseCount = 0
     var resumeCount = 0
+    var turnOffCount = 0
+    var turnOffError: (any Error)?
     var postedStatuses: [PhotosCopyUploadPayload] = []
     var postedChanges: [PhotosScanChangesPayload] = []
     var wantedItems: [PhotosWantedItem] = []
@@ -159,6 +164,20 @@ private final class StubPhotosTransport: PhotosLibraryTransport, @unchecked Send
             progress: .init(chosenTotal: 0, arrived: 0, inJournal: 0, waitingOnPhone: 0),
             scan: .init(itemsChecked: 0, itemsTotal: 0, paused: false)
         ))
+    }
+    func postTurnOff() async throws -> PhotosJournalDashboardSummary? {
+        turnOffCount += 1
+        if let turnOffError { throw turnOffError }
+        let summary = PhotosJournalDashboardSummary(
+            state: "off",
+            substate: "off",
+            attentionReason: nil,
+            choice: .init(range: nil, canWiden: true),
+            progress: .init(chosenTotal: 0, arrived: 0, inJournal: 0, waitingOnPhone: 0),
+            scan: .init(itemsChecked: 0, itemsTotal: 0, paused: false)
+        )
+        dashboardResult = .ok(summary)
+        return summary
     }
 }
 
@@ -1771,5 +1790,597 @@ struct MacPhotosLibraryTests {
         await sourceOld.tick()
         #expect(transportOld.capabilityCheckCount == 2)
         #expect(engineOld.capability == .listed)
+    }
+
+    @Test func transportPostTurnOffPostsExpectedRouteDecodesSummaryAndThrowsOnErrors() async throws {
+        let store = ObserverURLProtocolStore()
+        let offJSON = """
+        {
+          "state": "off",
+          "substate": "off",
+          "attention_reason": null,
+          "choice": { "range": null, "can_widen": true },
+          "progress": { "chosen_total": 0, "arrived": 0, "in_journal": 19, "waiting_on_phone": 0 },
+          "scan": { "items_checked": 0, "items_total": 0, "paused": false }
+        }
+        """
+        store.registerRoute(path: "/app/sources/photos/api/turn-off", method: "POST", statusCode: 200, body: offJSON)
+
+        let client = UploadClient(sessionConfiguration: observerURLProtocolConfiguration(store: store))
+        let transport = MacPhotosLibraryTransport(
+            journal: client,
+            serverURL: { "http://127.0.0.1:18421" },
+            admitSend: { true }
+        )
+
+        let summary = try await transport.postTurnOff()
+        #expect(summary?.state == "off")
+        #expect(summary?.progress.inJournal == 19)
+        let reqs = store.snapshotRequests()
+        #expect(reqs.count == 1)
+        #expect(reqs[0].httpMethod == "POST")
+        #expect(reqs[0].url?.path == "/app/sources/photos/api/turn-off")
+
+        for status in [400, 500] {
+            store.reset()
+            store.registerRoute(
+                path: "/app/sources/photos/api/turn-off",
+                method: "POST",
+                statusCode: status,
+                body: #"{"reason_code":"invalid_request"}"#
+            )
+            do {
+                _ = try await transport.postTurnOff()
+                Issue.record("expected httpStatus(\(status))")
+            } catch let error as PhotosLibraryTransportError {
+                #expect(error == .httpStatus(status))
+            }
+        }
+
+        let deniedTransport = MacPhotosLibraryTransport(
+            journal: client,
+            serverURL: { "http://127.0.0.1:18421" },
+            admitSend: { false }
+        )
+        do {
+            _ = try await deniedTransport.postTurnOff()
+            Issue.record("expected sendNotAdmitted")
+        } catch let error as PhotosLibraryTransportError {
+            #expect(error == .sendNotAdmitted)
+        }
+    }
+
+    @Test func outboxClearAllDuringInFlightDrainStopsStaleBatchAndPreservesRestagedCopy() async throws {
+        enum ReplyShape {
+            case ok200
+            case refusal400
+            case networkNil
+        }
+
+        for shape in [ReplyShape.ok200, .refusal400, .networkNil] {
+            let dir = try Self.makeTempDir("outbox-clear-inflight")
+            defer { try? FileManager.default.removeItem(at: dir) }
+
+            let store = ObserverURLProtocolStore()
+            let entered = OSAllocatedUnfairLock(initialState: false)
+            let release = DispatchSemaphore(value: 0)
+            let requestCounter = OSAllocatedUnfairLock(initialState: 0)
+
+            let beforeReply: @Sendable () -> Void = {
+                let n = requestCounter.withLock { count -> Int in
+                    count += 1
+                    return count
+                }
+                if n == 1 {
+                    entered.withLock { $0 = true }
+                    _ = release.wait(timeout: .now() + 10)
+                }
+            }
+
+            switch shape {
+            case .ok200:
+                store.registerRoute(
+                    path: "/app/devices/ingest",
+                    method: "POST",
+                    statusCode: 200,
+                    body: #"{"status":"ok"}"#,
+                    beforeReply: beforeReply
+                )
+            case .refusal400:
+                store.registerRoute(
+                    path: "/app/devices/ingest",
+                    method: "POST",
+                    statusCode: 400,
+                    body: #"{"status":"refused","reason_code":"envelope_invalid"}"#,
+                    beforeReply: beforeReply
+                )
+            case .networkNil:
+                store.registerRoute(
+                    path: "/app/devices/ingest",
+                    method: "POST",
+                    error: URLError(.cannotConnectToHost),
+                    beforeReply: beforeReply
+                )
+            }
+
+            let outcomes = OSAllocatedUnfairLock<[String]>(initialState: [])
+            let attentionCount = OSAllocatedUnfairLock(initialState: 0)
+
+            let client = UploadClient(sessionConfiguration: observerURLProtocolConfiguration(store: store))
+            let outbox = MacPhotosOutbox(
+                directory: dir,
+                journal: client,
+                serverURL: { "http://127.0.0.1:18421" },
+                admitSend: { true },
+                capabilityCheck: { [PhotosLibraryWire.macCapability, PhotosOutboxWire.capability] },
+                onOutcome: { assetID, _ in
+                    outcomes.withLock { $0.append(assetID) }
+                },
+                onAttention: {
+                    attentionCount.withLock { $0 += 1 }
+                }
+            )
+
+            try await outbox.stage(PhotosOutboxCopy(
+                assetID: "asset-a",
+                cloudID: nil,
+                jpeg: Data([0xFF, 0xD8, 0x01, 0xFF, 0xD9]),
+                capturedAt: "2026-12-01T10:00:00Z"
+            ))
+            try await outbox.stage(PhotosOutboxCopy(
+                assetID: "asset-b",
+                cloudID: nil,
+                jpeg: Data([0xFF, 0xD8, 0x02, 0xFF, 0xD9]),
+                capturedAt: "2026-12-01T10:05:00Z"
+            ))
+
+            let kickTask = Task { await outbox.kick() }
+            for _ in 0..<400 where !entered.withLock({ $0 }) {
+                try await Task.sleep(for: .milliseconds(5))
+            }
+            #expect(entered.withLock { $0 })
+
+            // Turn off clears all queued copies while A is mid-upload, then re-enable stages fresh B.
+            await outbox.clearQueued()
+            try await outbox.stage(PhotosOutboxCopy(
+                assetID: "asset-b",
+                cloudID: nil,
+                jpeg: Data([0xFF, 0xD8, 0x03, 0xFF, 0xD9]),
+                capturedAt: "2026-12-02T12:00:00Z"
+            ))
+
+            release.signal()
+            await kickTask.value
+
+            #expect(requestCounter.withLock { $0 } == 1, "stale drain loop must exit without uploading B")
+            let progress = await outbox.sendProgress()
+            #expect(!progress.endpointHeld)
+            #expect(outcomes.withLock { $0 }.isEmpty)
+            #expect(attentionCount.withLock { $0 } == 0)
+            #expect(await outbox.depth() == 1)
+            #expect(await outbox.holds(assetID: "asset-b"))
+
+            // Subsequent kick uploads the newly re-staged B with its updated capturedAt.
+            store.reset()
+            store.registerRoute(path: "/app/devices/ingest", method: "POST", statusCode: 200, body: #"{"status":"ok"}"#)
+            await outbox.kick()
+            let uploadedBodies = store.snapshotRequestBodyData()
+            #expect(uploadedBodies.count == 1)
+            let expectedStamp = Data("2026-12-02T12:00:00Z".utf8)
+            #expect(uploadedBodies[0]?.range(of: expectedStamp) != nil)
+            #expect(await outbox.depth() == 0)
+        }
+    }
+
+    @Test @MainActor func turnOffOnlineOfflineReplayAcrossAvailabilityAndCancelsSuspendedTurnOn() async throws {
+        // 1. Online turnOff() clears outbox, posts turn-off, disables engine, and hides turn-off action.
+        do {
+            let dir = try Self.makeTempDir("turnoff-online")
+            defer { try? FileManager.default.removeItem(at: dir) }
+
+            let stub = StubPhotosMedia()
+            let adapter = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
+            let store = PhotosLibraryStore(fileURL: dir.appendingPathComponent("state.json"))
+            store.document.everEnabled = true
+            store.document.enabled = true
+            store.document.scanComplete = true
+            let transport = StubPhotosTransport()
+            transport.capabilityResult = true
+            transport.dashboardResult = .ok(Self.summary(state: "on", substate: "steady"))
+
+            let outbox = MacPhotosOutbox(
+                directory: dir.appendingPathComponent("outbox", isDirectory: true),
+                journal: UploadClient(),
+                serverURL: { nil },
+                admitSend: { false },
+                capabilityCheck: { nil },
+                onOutcome: { _, _ in },
+                onAttention: {}
+            )
+            try await outbox.stage(PhotosOutboxCopy(
+                assetID: "queued-1",
+                cloudID: nil,
+                jpeg: Data([0xFF, 0xD8, 0xFF, 0xD9]),
+                capturedAt: "2026-12-01T10:00:00Z"
+            ))
+            #expect(await outbox.depth() == 1)
+
+            let engine = PhotosLibraryEngine(media: adapter, store: store, transport: transport, deviceKind: "mac", outbox: outbox)
+            let source = MacPhotosLibrarySource(
+                engine: engine,
+                media: adapter,
+                outbox: outbox,
+                ownerPaused: { false },
+                paired: { true },
+                syncPaused: { false },
+                runsLoop: false
+            )
+            await source.turnOff()
+            #expect(transport.turnOffCount == 1)
+            #expect(!store.document.enabled)
+            #expect(!store.document.pendingJournalTurnOff)
+            #expect(await outbox.depth() == 0)
+            #expect(source.snapshot.state == .off)
+            #expect(!source.snapshot.showsTurnOff)
+        }
+
+        // 2. Offline turnOff() replays via tick() even under .volumeOffline and .switchingSystemLibrary,
+        // without arming switch-guard.flag while disabled.
+        for unavailableState in [PhotosLibraryAvailabilityState.volumeOffline, .switchingSystemLibrary] {
+            let dir = try Self.makeTempDir("turnoff-offline-replay")
+            defer { try? FileManager.default.removeItem(at: dir) }
+
+            let stub = StubPhotosMedia()
+            let adapter = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
+            let store = PhotosLibraryStore(fileURL: dir.appendingPathComponent("state.json"))
+            store.document.everEnabled = true
+            store.document.enabled = true
+            store.document.scanComplete = true
+            let transport = StubPhotosTransport()
+            transport.capabilityResult = true
+            transport.dashboardResult = .ok(Self.summary(state: "on", substate: "steady"))
+            transport.turnOffError = PhotosLibraryTransportError.httpStatus(503)
+
+            let engine = PhotosLibraryEngine(media: adapter, store: store, transport: transport, deviceKind: "mac")
+            let source = MacPhotosLibrarySource(
+                engine: engine,
+                media: adapter,
+                ownerPaused: { false },
+                paired: { true },
+                syncPaused: { false },
+                runsLoop: false
+            )
+
+            await source.turnOff()
+            #expect(transport.turnOffCount == 1)
+            #expect(!store.document.enabled)
+            #expect(store.document.pendingJournalTurnOff)
+            #expect(source.snapshot.state == .off)
+            #expect(!source.snapshot.showsTurnOff)
+
+            // Journal comes back while the Mac library is unavailable or switching.
+            transport.turnOffError = nil
+            stub.availabilityValue = unavailableState
+            await source.tick()
+            #expect(transport.turnOffCount == 2)
+            #expect(!store.document.pendingJournalTurnOff)
+            #expect(!adapter.isSwitchGuardActive)
+            #expect(!FileManager.default.fileExists(atPath: dir.appendingPathComponent("switch-guard.flag").path))
+        }
+
+        // 3. turnOff() cancels performActiveTurnOnOrScan() suspended inside media.refreshAvailability().
+        do {
+            let dir = try Self.makeTempDir("turnoff-cancels-turnon")
+            defer { try? FileManager.default.removeItem(at: dir) }
+
+            let probeEntered = OSAllocatedUnfairLock(initialState: false)
+            let gate = OSAllocatedUnfairLock<CheckedContinuation<Void, Never>?>(initialState: nil)
+            let released = OSAllocatedUnfairLock(initialState: false)
+
+            let stub = StubPhotosMedia()
+            stub.currentTokenHandler = {
+                probeEntered.withLock { $0 = true }
+                await withCheckedContinuation { cont in
+                    let already = released.withLock { isReleased -> Bool in
+                        if !isReleased {
+                            gate.withLock { $0 = cont }
+                        }
+                        return isReleased
+                    }
+                    if already { cont.resume() }
+                }
+                return Data([1, 2, 3])
+            }
+            let adapter = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
+            let store = PhotosLibraryStore(fileURL: dir.appendingPathComponent("state.json"))
+            let transport = StubPhotosTransport()
+            transport.capabilityResult = true
+            transport.dashboardResult = .ok(Self.summary(state: "off", substate: "off"))
+            let engine = PhotosLibraryEngine(media: adapter, store: store, transport: transport, deviceKind: "mac")
+            let source = MacPhotosLibrarySource(
+                engine: engine,
+                media: adapter,
+                ownerPaused: { false },
+                paired: { true },
+                syncPaused: { false },
+                runsLoop: false
+            )
+
+            let turnOnTask = Task { await source.turnOnOrScan() }
+            for _ in 0..<200 where !probeEntered.withLock({ $0 }) {
+                try await Task.sleep(for: .milliseconds(5))
+            }
+            #expect(probeEntered.withLock { $0 })
+
+            await source.turnOff()
+            released.withLock { $0 = true }
+            gate.withLock { cont in
+                let existing = cont
+                cont = nil
+                return existing
+            }?.resume()
+            await turnOnTask.value
+
+            #expect(transport.scanStartCount == 0)
+            #expect(!store.document.enabled)
+            #expect(!source.hasPendingScanAfterResume)
+        }
+
+        // 4. Disabled start() and handleAvailabilityChange(.switchingSystemLibrary) must not arm switch-guard.flag.
+        do {
+            let dir = try Self.makeTempDir("disabled-no-switch-guard")
+            defer { try? FileManager.default.removeItem(at: dir) }
+
+            let stub = StubPhotosMedia()
+            stub.availabilityValue = .switchingSystemLibrary
+            let adapter = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
+            let store = PhotosLibraryStore(fileURL: dir.appendingPathComponent("state.json"))
+            store.document.enabled = false
+            let transport = StubPhotosTransport()
+            let engine = PhotosLibraryEngine(media: adapter, store: store, transport: transport, deviceKind: "mac")
+            let source = MacPhotosLibrarySource(
+                engine: engine,
+                media: adapter,
+                ownerPaused: { false },
+                paired: { true },
+                syncPaused: { false },
+                runsLoop: false
+            )
+
+            await source.start()
+            source.handleAvailabilityChange(.switchingSystemLibrary)
+            #expect(!adapter.isSwitchGuardActive)
+            #expect(!FileManager.default.fileExists(atPath: dir.appendingPathComponent("switch-guard.flag").path))
+        }
+
+        // 5. turnOff() fences concurrent setTile(on: true) suspended in media.refreshAvailability(),
+        //    stale post-turnOff setTile(on: true/false), and clears armed switch-guard/fingerprint state.
+        do {
+            let dir = try Self.makeTempDir("turnoff-fences-settile")
+            defer { try? FileManager.default.removeItem(at: dir) }
+
+            let probeEntered = OSAllocatedUnfairLock(initialState: false)
+            let gate = OSAllocatedUnfairLock<CheckedContinuation<Void, Never>?>(initialState: nil)
+            let released = OSAllocatedUnfairLock(initialState: false)
+
+            let stub = StubPhotosMedia()
+            stub.currentTokenHandler = {
+                probeEntered.withLock { $0 = true }
+                await withCheckedContinuation { cont in
+                    let already = released.withLock { isReleased -> Bool in
+                        if !isReleased {
+                            gate.withLock { $0 = cont }
+                        }
+                        return isReleased
+                    }
+                    if already { cont.resume() }
+                }
+                return Data([1, 2, 3])
+            }
+            let adapter = MacPhotosMediaAdapter(inner: stub, stateDirectory: dir, tokenValidator: Self.stubTokenValidator)
+            adapter.armLibrarySwitchGuard()
+            #expect(adapter.isSwitchGuardActive)
+
+            let store = PhotosLibraryStore(fileURL: dir.appendingPathComponent("state.json"))
+            store.document.everEnabled = true
+            store.document.enabled = true
+            store.document.paused = true
+            store.document.scanComplete = true
+            let transport = StubPhotosTransport()
+            transport.capabilityResult = true
+            transport.dashboardResult = .ok(Self.summary(state: "paused", substate: ""))
+            let engine = PhotosLibraryEngine(media: adapter, store: store, transport: transport, deviceKind: "mac")
+            let source = MacPhotosLibrarySource(
+                engine: engine,
+                media: adapter,
+                ownerPaused: { false },
+                paired: { true },
+                syncPaused: { false },
+                runsLoop: false
+            )
+
+            let resumeTask = Task { await source.setTile(on: true) }
+            for _ in 0..<200 where !probeEntered.withLock({ $0 }) {
+                try await Task.sleep(for: .milliseconds(5))
+            }
+            #expect(probeEntered.withLock { $0 })
+
+            await source.turnOff()
+            released.withLock { $0 = true }
+            gate.withLock { cont in
+                let existing = cont
+                cont = nil
+                return existing
+            }?.resume()
+            await resumeTask.value
+
+            #expect(transport.turnOffCount == 1)
+            #expect(transport.resumeCount == 0)
+            #expect(transport.pauseCount == 0)
+            #expect(!store.document.enabled)
+            #expect(store.document.everEnabled)
+            #expect(store.document.pendingJournalPause == nil)
+            #expect(!adapter.isSwitchGuardActive)
+            #expect(!FileManager.default.fileExists(atPath: dir.appendingPathComponent("switch-guard.flag").path))
+
+            // Stale setTile(on: false) and setTile(on: true) after turnOff must be no-ops.
+            await source.setTile(on: false)
+            await source.setTile(on: true)
+            #expect(transport.pauseCount == 0)
+            #expect(transport.resumeCount == 0)
+            #expect(store.document.pendingJournalPause == nil)
+            #expect(!store.document.enabled)
+        }
+    }
+
+    @Test func snapshotShowsTurnOffMatrixMatchesEnabledNonReadyStates() {
+        let enabledDoc = PhotosLibraryDocument(everEnabled: true, enabled: true, scanComplete: true)
+        let scanningDoc = PhotosLibraryDocument(everEnabled: true, enabled: true, scanComplete: false)
+        var pausedDoc = enabledDoc
+        pausedDoc.paused = true
+        var pendingTurnOffDoc = enabledDoc
+        pendingTurnOffDoc.pendingJournalTurnOff = true
+
+        let steadyJournal = Self.summary(state: "on", substate: "steady")
+        let bringingJournal = Self.summary(state: "on", substate: "bringing_in", chosenTotal: 50, arrived: 10, waitingOnPhone: 40)
+        let chooseJournal = Self.summary(state: "setting_up", substate: "choose", range: nil)
+        let pausedJournal = Self.summary(state: "paused", substate: "")
+        let offJournal = Self.summary(state: "off", substate: "off", range: nil)
+        let albumHoldJournal = Self.summary(state: "needs_attention", substate: "", attentionReason: "smart_album_contract_failed")
+
+        // Off / ready / unpaired-not-enabled / pendingJournalTurnOff -> false.
+        let unpairedFresh = MacPhotosSnapshot.resolve(
+            paired: false, access: .full, capability: .listed, availability: .available,
+            document: PhotosLibraryDocument(), isScanning: false, isSyncingCopies: false, scanChecked: 0, scanTotal: 0,
+            journal: nil, lastPromptResult: nil, ownerPaused: false
+        )
+        #expect(unpairedFresh.state == .readyToSetUp)
+        #expect(!unpairedFresh.showsTurnOff)
+
+        let unpairedEnabled = MacPhotosSnapshot.resolve(
+            paired: false, access: .full, capability: .listed, availability: .available,
+            document: enabledDoc, isScanning: false, isSyncingCopies: false, scanChecked: 0, scanTotal: 0,
+            journal: steadyJournal, lastPromptResult: nil, ownerPaused: false
+        )
+        #expect(unpairedEnabled.state == .on)
+        #expect(unpairedEnabled.showsTurnOff)
+
+        let freshReady = MacPhotosSnapshot.resolve(
+            paired: true, access: .notDetermined, capability: .listed, availability: .available,
+            document: PhotosLibraryDocument(), isScanning: false, isSyncingCopies: false, scanChecked: 0, scanTotal: 0,
+            journal: nil, lastPromptResult: nil, ownerPaused: false
+        )
+        #expect(!freshReady.showsTurnOff)
+
+        let turnedOff = MacPhotosSnapshot.resolve(
+            paired: true, access: .full, capability: .listed, availability: .available,
+            document: enabledDoc, isScanning: false, isSyncingCopies: false, scanChecked: 0, scanTotal: 0,
+            journal: offJournal, lastPromptResult: nil, ownerPaused: false
+        )
+        #expect(!turnedOff.showsTurnOff)
+
+        let pendingTurnOff = MacPhotosSnapshot.resolve(
+            paired: true, access: .full, capability: .listed, availability: .available,
+            document: pendingTurnOffDoc, isScanning: false, isSyncingCopies: false, scanChecked: 0, scanTotal: 0,
+            journal: steadyJournal, lastPromptResult: nil, ownerPaused: false
+        )
+        #expect(pendingTurnOff.state == .off)
+        #expect(!pendingTurnOff.showsTurnOff)
+
+        // Enabled active states -> true.
+        let scanning = MacPhotosSnapshot.resolve(
+            paired: true, access: .full, capability: .listed, availability: .available,
+            document: scanningDoc, isScanning: true, isSyncingCopies: false, scanChecked: 10, scanTotal: 100,
+            journal: nil, lastPromptResult: nil, ownerPaused: false
+        )
+        #expect(scanning.state == .settingUp)
+        #expect(scanning.showsTurnOff)
+
+        let choose = MacPhotosSnapshot.resolve(
+            paired: true, access: .full, capability: .listed, availability: .available,
+            document: enabledDoc, isScanning: false, isSyncingCopies: false, scanChecked: 100, scanTotal: 100,
+            journal: chooseJournal, lastPromptResult: nil, ownerPaused: false
+        )
+        #expect(choose.showsTurnOff)
+
+        let bringing = MacPhotosSnapshot.resolve(
+            paired: true, access: .full, capability: .listed, availability: .available,
+            document: enabledDoc, isScanning: false, isSyncingCopies: true, scanChecked: 100, scanTotal: 100,
+            journal: bringingJournal, lastPromptResult: nil, ownerPaused: false
+        )
+        #expect(bringing.showsTurnOff)
+
+        let steady = MacPhotosSnapshot.resolve(
+            paired: true, access: .full, capability: .listed, availability: .available,
+            document: enabledDoc, isScanning: false, isSyncingCopies: false, scanChecked: 100, scanTotal: 100,
+            journal: steadyJournal, lastPromptResult: nil, ownerPaused: false
+        )
+        #expect(steady.showsTurnOff)
+
+        let paused = MacPhotosSnapshot.resolve(
+            paired: true, access: .full, capability: .listed, availability: .available,
+            document: pausedDoc, isScanning: false, isSyncingCopies: false, scanChecked: 100, scanTotal: 100,
+            journal: pausedJournal, lastPromptResult: nil, ownerPaused: false
+        )
+        #expect(paused.showsTurnOff)
+
+        let wholeMacPaused = MacPhotosSnapshot.resolve(
+            paired: true, access: .full, capability: .listed, availability: .available,
+            document: enabledDoc, isScanning: false, isSyncingCopies: false, scanChecked: 100, scanTotal: 100,
+            journal: steadyJournal, lastPromptResult: nil, ownerPaused: true
+        )
+        #expect(wholeMacPaused.pausedForMac)
+        #expect(wholeMacPaused.showsTurnOff)
+
+        // Needs attention states when enabled -> true.
+        for access in [PhotosAccessState.denied, .restricted] {
+            let attn = MacPhotosSnapshot.resolve(
+                paired: true, access: access, capability: .listed, availability: .available,
+                document: enabledDoc, isScanning: false, isSyncingCopies: false, scanChecked: 0, scanTotal: 0,
+                journal: steadyJournal, lastPromptResult: nil, ownerPaused: false
+            )
+            #expect(attn.state == .needsAttention)
+            #expect(attn.showsTurnOff)
+        }
+        let albumHold = MacPhotosSnapshot.resolve(
+            paired: true, access: .full, capability: .listed, availability: .available,
+            document: enabledDoc, isScanning: false, isSyncingCopies: false, scanChecked: 0, scanTotal: 0,
+            journal: albumHoldJournal, lastPromptResult: nil, ownerPaused: false
+        )
+        #expect(albumHold.state == .needsAttention)
+        #expect(albumHold.showsTurnOff)
+
+        // Active Mac library availability states -> true.
+        for avail in [PhotosLibraryAvailabilityState.switchingSystemLibrary, .volumeOffline, .unavailable(code: 3142)] {
+            let availSnap = MacPhotosSnapshot.resolve(
+                paired: true, access: .full, capability: .listed, availability: avail,
+                document: enabledDoc, isScanning: false, isSyncingCopies: false, scanChecked: 0, scanTotal: 0,
+                journal: steadyJournal, lastPromptResult: nil, ownerPaused: false
+            )
+            #expect(availSnap.showsTurnOff)
+        }
+        let guardSnap = MacPhotosSnapshot.resolve(
+            paired: true, access: .full, capability: .listed, availability: .available,
+            document: scanningDoc, isScanning: false, isSyncingCopies: false, scanChecked: 5, scanTotal: 50,
+            journal: steadyJournal, lastPromptResult: nil, ownerPaused: false, switchingLibraryGuard: true
+        )
+        #expect(guardSnap.showsTurnOff)
+
+        // journalTooOld (.notListed) overrides state to .readyToSetUp across steady/paused/bringing_in/scanning -> false.
+        let oldJournalCases: [(PhotosLibraryDocument, Bool, PhotosJournalDashboardSummary?)] = [
+            (enabledDoc, false, steadyJournal),
+            (pausedDoc, false, pausedJournal),
+            (enabledDoc, false, bringingJournal),
+            (scanningDoc, true, nil),
+        ]
+        for (doc, isScanning, journal) in oldJournalCases {
+            let snap = MacPhotosSnapshot.resolve(
+                paired: true, access: .full, capability: .notListed, availability: .available,
+                document: doc, isScanning: isScanning, isSyncingCopies: false, scanChecked: 0, scanTotal: 0,
+                journal: journal, lastPromptResult: nil, ownerPaused: false
+            )
+            #expect(snap.state == .readyToSetUp)
+            #expect(!snap.showsTurnOff)
+        }
     }
 }

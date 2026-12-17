@@ -129,6 +129,11 @@ final class MacPhotosLibraryTransport: PhotosLibraryTransport, Sendable {
         try await postJSON(path: "/app/sources/photos/api/resume", payload: [String: String]())
     }
 
+    func postTurnOff() async throws -> PhotosJournalDashboardSummary? {
+        let data = try await postJSON(path: "/app/sources/photos/api/turn-off", payload: [String: String]())
+        return try? JSONDecoder().decode(PhotosJournalDashboardSummary.self, from: data)
+    }
+
     @discardableResult
     private func postJSON<T: Encodable>(path: String, payload: T) async throws -> Data {
         let body = try JSONEncoder().encode(payload)
@@ -676,6 +681,7 @@ actor MacPhotosOutbox: PhotosOutbox {
     private var draining = false
     private var pendingDrain = false
     private var endpointHeld = false
+    private var clearGeneration: UInt64 = 0
     private var lastUpdatedAt = Date()
     private static let retryLadderSeconds: [TimeInterval] = [5, 15, 60, 300]
     private static let refusalPaceSeconds: TimeInterval = 24 * 60 * 60
@@ -747,6 +753,7 @@ actor MacPhotosOutbox: PhotosOutbox {
     }
 
     func clearAll() {
+        clearGeneration &+= 1
         entries.removeAll()
         cachedCapability = .unknown
         endpointHeld = false
@@ -760,6 +767,10 @@ actor MacPhotosOutbox: PhotosOutbox {
             }
         }
         notifyWaitingChanged()
+    }
+
+    func clearQueued() async {
+        clearAll()
     }
 
     func awaitSpoolLoaded() async -> Bool {
@@ -842,6 +853,7 @@ actor MacPhotosOutbox: PhotosOutbox {
     }
 
     private func drainReady() async {
+        let generation = clearGeneration
         let current = now()
         let ready = entries.values
             .filter { $0.nextAttemptAt <= current }
@@ -850,7 +862,11 @@ actor MacPhotosOutbox: PhotosOutbox {
             endpointHeld = false
             return
         }
-        guard await admitSend(), let base = await serverURL() else {
+        let admitted = await admitSend()
+        guard clearGeneration == generation else { return }
+        let base = admitted ? await serverURL() : nil
+        guard clearGeneration == generation else { return }
+        guard admitted, let base else {
             endpointHeld = true
             lastUpdatedAt = now()
             return
@@ -858,11 +874,15 @@ actor MacPhotosOutbox: PhotosOutbox {
         endpointHeld = false
 
         for entry in ready {
-            guard !Task.isCancelled, entries[entry.itemID] != nil else { continue }
-            guard await admitSend() else {
+            guard !Task.isCancelled, clearGeneration == generation else { return }
+            guard entries[entry.itemID] != nil else { continue }
+            let itemAdmitted = await admitSend()
+            guard clearGeneration == generation else { return }
+            guard itemAdmitted else {
                 endpointHeld = true
                 return
             }
+            guard entries[entry.itemID] != nil else { continue }
             let fileURL = jpegURL(for: entry.itemID)
             guard FileManager.default.fileExists(atPath: fileURL.path) else {
                 removeEntry(entry.itemID)
@@ -917,6 +937,7 @@ actor MacPhotosOutbox: PhotosOutbox {
                 isCurrent: { [admitSend] in await admitSend() }
             )
             inFlightCount = max(0, inFlightCount - 1)
+            guard clearGeneration == generation else { return }
             let doneAt = now()
             lastUpdatedAt = doneAt
 
@@ -1295,6 +1316,7 @@ final class MacPhotosLibrarySource {
     private func performActiveTurnOnOrScan(preserveOnTransientFailure: Bool) async {
         let generation = pendingScanGeneration
         availability = await media.refreshAvailability()
+        guard pendingScanGeneration == generation, !shuttingDown else { return }
         guard availability == .available else {
             if availability == .switchingSystemLibrary { armSwitchGuard() }
             engine.setForegroundActive(false)
@@ -1326,20 +1348,42 @@ final class MacPhotosLibrarySource {
         }
     }
 
+    func turnOff() async {
+        guard !shuttingDown else { return }
+        pendingScanGeneration &+= 1
+        pendingScanAfterResume = false
+        await engine.turnOffWithJournalSync()
+        if !engine.document.enabled && !Task.isCancelled {
+            media.resetPersistedIdentity()
+        }
+        availability = media.libraryAvailability()
+        publishSnapshot()
+        worker.wake()
+    }
+
     func setTile(on: Bool) async {
         guard !shuttingDown else { return }
         if !on {
             pendingScanGeneration &+= 1
             pendingScanAfterResume = false
-            if !engine.document.enabled && !engine.document.everEnabled {
-                publishSnapshot()
-                return
-            }
         }
+        guard engine.document.enabled, !engine.document.pendingJournalTurnOff else {
+            publishSnapshot()
+            return
+        }
+        let generation = pendingScanGeneration
         let canRunForeground: Bool
         if allowsActiveRead {
-            if on && engine.document.enabled {
+            if on {
                 availability = await media.refreshAvailability()
+                guard pendingScanGeneration == generation,
+                      !shuttingDown,
+                      engine.document.enabled,
+                      !engine.document.pendingJournalTurnOff
+                else {
+                    publishSnapshot()
+                    return
+                }
                 if availability == .switchingSystemLibrary {
                     armSwitchGuard()
                 }
@@ -1373,7 +1417,20 @@ final class MacPhotosLibrarySource {
             publishSnapshot()
             return
         }
+        guard engine.document.enabled, !engine.document.pendingJournalTurnOff else {
+            publishSnapshot()
+            return
+        }
+        let generation = pendingScanGeneration
         availability = await media.refreshAvailability()
+        guard pendingScanGeneration == generation,
+              !shuttingDown,
+              engine.document.enabled,
+              !engine.document.pendingJournalTurnOff
+        else {
+            publishSnapshot()
+            return
+        }
         guard availability == .available else {
             if availability == .switchingSystemLibrary { armSwitchGuard() }
             publishSnapshot()
@@ -1382,7 +1439,9 @@ final class MacPhotosLibrarySource {
         engine.setForegroundActive(true)
         await withBackgroundActivity(reason: "solstone photos library check") {
             await self.engine.checkNow()
-            await self.outbox?.kick()
+            if self.engine.document.enabled && !self.engine.document.pendingJournalTurnOff {
+                await self.outbox?.kick()
+            }
             self.availability = self.media.libraryAvailability()
             self.reconcileSwitchGuardAfterPass()
             self.publishSnapshot()
@@ -1427,7 +1486,7 @@ final class MacPhotosLibrarySource {
         installMediaObserversIfAllowed()
         // Passive observer/cached availability check first (zero PhotoKit metadata fetches).
         setAvailability(media.libraryAvailability())
-        if availability == .switchingSystemLibrary {
+        if availability == .switchingSystemLibrary && engine.document.enabled {
             armSwitchGuard()
             publishSnapshot()
             return
@@ -1444,11 +1503,11 @@ final class MacPhotosLibrarySource {
         explicitRefreshPending = false
         if pendingScanAfterResume {
             await performActiveTurnOnOrScan(preserveOnTransientFailure: true)
-            guard availability == .available else { return }
+            guard availability == .available || engine.document.pendingJournalTurnOff else { return }
         }
         if engine.document.enabled && (!engine.document.paused || availability != .available) {
             setAvailability(await media.refreshAvailability())
-            if availability == .switchingSystemLibrary {
+            if availability == .switchingSystemLibrary && engine.document.enabled {
                 armSwitchGuard()
                 publishSnapshot()
                 return
@@ -1462,15 +1521,16 @@ final class MacPhotosLibrarySource {
             return
         }
         // When Photos is OFF and settled (capability known — with dashboard state read at least
-        // once when .listed — no pending pause sync, no queued outbox copies, TCC access unchanged,
-        // and not an explicit wake/page-open/reconnect), avoid periodic journal HTTP polling and
-        // background activity assertions.
+        // once when .listed — no pending pause or turn-off sync, no queued outbox copies, TCC
+        // access unchanged, and not an explicit wake/page-open/reconnect), avoid periodic journal
+        // HTTP polling and background activity assertions.
         let capabilitySettled = engine.capability == .notListed
             || (engine.capability == .listed && engine.journalSummary != nil)
         if !engine.document.enabled
             && !explicitRefresh
             && capabilitySettled
             && engine.document.pendingJournalPause == nil
+            && !engine.document.pendingJournalTurnOff
             && outboxWaitingCount == 0
             && media.photosAccess() == engine.access {
             engine.setForegroundActive(false)
@@ -1482,7 +1542,9 @@ final class MacPhotosLibrarySource {
         }
         engine.setForegroundActive(true)
         await withBackgroundActivity(reason: "solstone photos library sync") {
-            await self.outbox?.kick()
+            if !self.engine.document.pendingJournalTurnOff {
+                await self.outbox?.kick()
+            }
             if self.engine.document.enabled {
                 if self.media.isSwitchGuardActive {
                     await self.engine.libraryChanged()
@@ -1490,9 +1552,11 @@ final class MacPhotosLibrarySource {
                     self.reconcileSwitchGuardAfterPass()
                 }
                 await self.engine.foreground()
-                await self.outbox?.kick()
+                if !self.engine.document.pendingJournalTurnOff {
+                    await self.outbox?.kick()
+                }
             } else {
-                // Discover initial capability, sync pending pause state, or answer explicit refresh.
+                // Discover initial capability, sync pending pause or turn-off state, or answer explicit refresh.
                 await self.engine.foreground()
             }
             self.setAvailability(self.media.libraryAvailability())
@@ -1502,6 +1566,7 @@ final class MacPhotosLibrarySource {
     }
 
     private func armSwitchGuard() {
+        guard engine.document.enabled else { return }
         media.armLibrarySwitchGuard()
     }
 

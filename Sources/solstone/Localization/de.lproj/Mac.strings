@@ -2412,6 +2412,8 @@
 	<string>Fotos in deinem Journal öffnen</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7363616e</key>
 	<string>deine Fotomediathek prüfen</string>
+	<key>m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6666</key>
+	<string>turn off photos</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6e</key>
 	<string>Fotos einschalten</string>
 	<key>m6d61636f732e70686f746f732e666163742e6b656570737768617473696e</key>
@@ -2492,6 +2494,10 @@
 	<string>aus der Fotos-App</string>
 	<key>m6d61636f732e70686f746f732e74696c652e756e617661696c61626c65</key>
 	<string>deine Fotomediathek kann nicht geöffnet werden.</string>
+	<key>m6d61636f732e70686f746f732e7475726e6f66662e626f6479</key>
+	<string>this stops photos for your journal and removes the scanned library details. photos already in your journal stay, and nothing changes in your photo library.</string>
+	<key>m6d61636f732e70686f746f732e7475726e6f66662e7469746c65</key>
+	<string>turn off photos?</string>
 	<key>m6d61636f732e73637265656e73686f742e616363657373746f796f7572666f6c646572</key>
 	<string>der Zugriff auf deinen Ordner ⁨%1$@⁩ ist für die solstone-App aus.</string>
 	<key>m6d61636f732e73637265656e73686f742e616c6c6f666974</key>

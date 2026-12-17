@@ -32,6 +32,8 @@ struct MacPhotosSnapshot: Equatable, Sendable {
     var busy: Bool
     /// Sealed non-refused local photo copies genuinely queued to sync (0 when source inactive/unpaired/unsupported).
     var photosWaiting: Int = 0
+    /// True when the source page should offer confirmed turn off photos.
+    var showsTurnOff: Bool = false
 
     static let notSetUp = MacPhotosSnapshot(
         state: .readyToSetUp,
@@ -45,7 +47,8 @@ struct MacPhotosSnapshot: Equatable, Sendable {
         pausedForMac: false,
         configuredForDeclaration: false,
         busy: false,
-        photosWaiting: 0
+        photosWaiting: 0,
+        showsTurnOff: false
     )
 
     static func resolve(
@@ -70,7 +73,7 @@ struct MacPhotosSnapshot: Equatable, Sendable {
         persistentErrorAgeSeconds: TimeInterval = 24 * 60 * 60
     ) -> MacPhotosSnapshot {
         let lastChecked = document.lastChangeCheckAt
-        let turnedOffInJournal = journal?.state == "off"
+        let turnedOffInJournal = journal?.state == "off" || document.pendingJournalTurnOff
         let journalTooOld = paired && capability == .notListed
         let busy = isScanning || isSyncingCopies
 
@@ -125,7 +128,8 @@ struct MacPhotosSnapshot: Equatable, Sendable {
                             runningForMacPause: true,
                             pausedForMac: false,
                             configuredForDeclaration: false,
-                            busy: true
+                            busy: true,
+                            showsTurnOff: true
                         ),
                         ownerPaused: ownerPaused
                     )
@@ -144,7 +148,8 @@ struct MacPhotosSnapshot: Equatable, Sendable {
                         runningForMacPause: true,
                         pausedForMac: false,
                         configuredForDeclaration: false,
-                        busy: true
+                        busy: true,
+                        showsTurnOff: true
                     ),
                     ownerPaused: ownerPaused
                 )
@@ -162,7 +167,8 @@ struct MacPhotosSnapshot: Equatable, Sendable {
                         runningForMacPause: true,
                         pausedForMac: false,
                         configuredForDeclaration: true,
-                        busy: false
+                        busy: false,
+                        showsTurnOff: true
                     ),
                     ownerPaused: ownerPaused
                 )
@@ -180,7 +186,8 @@ struct MacPhotosSnapshot: Equatable, Sendable {
                         runningForMacPause: true,
                         pausedForMac: false,
                         configuredForDeclaration: true,
-                        busy: false
+                        busy: false,
+                        showsTurnOff: true
                     ),
                     ownerPaused: ownerPaused
                 )
@@ -286,7 +293,8 @@ struct MacPhotosSnapshot: Equatable, Sendable {
             pausedForMac: false,
             configuredForDeclaration: configuredForDeclaration,
             busy: busy && state != .paused && state != .off && state != .readyToSetUp,
-            photosWaiting: deliverable ? max(0, outboxWaitingCount) : 0
+            photosWaiting: deliverable ? max(0, outboxWaitingCount) : 0,
+            showsTurnOff: state != .readyToSetUp && base.showsTurnOff
         )
         return applyWholeComputerPause(resolved, ownerPaused: ownerPaused)
     }

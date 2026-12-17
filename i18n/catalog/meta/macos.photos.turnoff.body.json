@@ -1,0 +1,16 @@
+{
+  "description": "this stops photos for your journal and removes the scanned library details. photos already in your journal stay, and nothing changes in your photo library.",
+  "context": "Mac Photo Library source turn-off confirmation dialog body explaining that scanned library details are removed while journal photos and photo library originals stay untouched.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "01a9bccaafe1ffe3262845ebbabc57ba6756a1721d73a18af41aef12891f0579",
+  "risk": "routine",
+  "auto_merge": true
+}

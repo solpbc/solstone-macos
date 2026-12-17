@@ -30,6 +30,9 @@ enum MacPhotosCopy {
     static var steadyAll: String { MacStrings.macos_photos_page_steady_all() }
     static var openInJournal: String { MacStrings.macos_photos_action_openjournal() }
     static var checkNow: String { MacStrings.macos_photos_action_checknow() }
+    static var turnOff: String { MacStrings.macos_photos_action_turnoff() }
+    static var turnOffTitle: String { MacStrings.macos_photos_turnoff_title() }
+    static var turnOffBody: String { MacStrings.macos_photos_turnoff_body() }
     static var openSystemSettings: String { MacStrings.macos_screenshot_opensystemsettings() }
     static var checkForUpdates: String { MacStrings.macos_desktopshellmodel_checkforupdates() }
     static var lastChecked: String { MacStrings.macos_screenshot_lastchecked() }

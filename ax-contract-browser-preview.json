@@ -442,6 +442,8 @@
       "settings.sources.photos.reason",
       "settings.sources.photos.resume",
       "settings.sources.photos.scan",
+      "settings.sources.photos.turnOff",
+      "settings.sources.photos.turnOff.confirm",
       "settings.sources.photos.turnOn",
       "settings.sources.screenCapture.enabled",
       "settings.sources.screenshots.allow",

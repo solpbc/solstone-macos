@@ -81029,6 +81029,13 @@
       ]
     },
     {
+      "id": "macos.photos.action.turnoff",
+      "source": "8003491866bc8959f7d125b18a1e0fb1605d4212c4ac95d153919c249c99152e",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.photos.action.turnon",
       "source": "b833a01ad233d4224f831a47dd9a97794dc6e660516aff79da9fe3dc9207b7a8",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -83507,6 +83514,20 @@
           "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
         }
       ]
+    },
+    {
+      "id": "macos.photos.turnoff.body",
+      "source": "01a9bccaafe1ffe3262845ebbabc57ba6756a1721d73a18af41aef12891f0579",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.photos.turnoff.title",
+      "source": "cd62fb2202d9a964f09437eb112dbb394745602f606d44c0ebc925264f0786fb",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
     },
     {
       "id": "macos.screenshot.accesstoyourfolder",

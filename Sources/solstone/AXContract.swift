@@ -156,6 +156,8 @@ enum AXContract {
         AXID.Settings.Sources.screenshotsFolder,
         AXID.Settings.Sources.photosReason,
         AXID.Settings.Sources.photosTurnOn,
+        AXID.Settings.Sources.photosTurnOff,
+        AXID.Settings.Sources.photosTurnOffConfirm,
         AXID.Settings.Sources.photosScan,
         AXID.Settings.Sources.photosChoose,
         AXID.Settings.Sources.photosOpenJournal,

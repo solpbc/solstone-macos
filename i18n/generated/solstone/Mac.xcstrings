@@ -108362,6 +108362,70 @@
         }
       }
     },
+    "m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6666": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off photos"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off photos"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off photos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off photos"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off photos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off photos"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off photos"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off photos"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off photos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off photos"
+          }
+        }
+      }
+    },
     "m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6e": {
       "localizations": {
         "de": {
@@ -110918,6 +110982,134 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法打开你的照片图库。"
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e7475726e6f66662e626f6479": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this stops photos for your journal and removes the scanned library details. photos already in your journal stay, and nothing changes in your photo library."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this stops photos for your journal and removes the scanned library details. photos already in your journal stay, and nothing changes in your photo library."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this stops photos for your journal and removes the scanned library details. photos already in your journal stay, and nothing changes in your photo library."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this stops photos for your journal and removes the scanned library details. photos already in your journal stay, and nothing changes in your photo library."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this stops photos for your journal and removes the scanned library details. photos already in your journal stay, and nothing changes in your photo library."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this stops photos for your journal and removes the scanned library details. photos already in your journal stay, and nothing changes in your photo library."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this stops photos for your journal and removes the scanned library details. photos already in your journal stay, and nothing changes in your photo library."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this stops photos for your journal and removes the scanned library details. photos already in your journal stay, and nothing changes in your photo library."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this stops photos for your journal and removes the scanned library details. photos already in your journal stay, and nothing changes in your photo library."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this stops photos for your journal and removes the scanned library details. photos already in your journal stay, and nothing changes in your photo library."
+          }
+        }
+      }
+    },
+    "m6d61636f732e70686f746f732e7475726e6f66662e7469746c65": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off photos?"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off photos?"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off photos?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off photos?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off photos?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off photos?"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off photos?"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off photos?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off photos?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turn off photos?"
           }
         }
       }

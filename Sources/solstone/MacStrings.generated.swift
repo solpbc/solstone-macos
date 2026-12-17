@@ -6619,6 +6619,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_photos_action_turnoff() -> String {
+        render("m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6666", [])
+    }
+
+    @usableFromInline
     static func macos_photos_action_turnon() -> String {
         render("m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6e", [])
     }
@@ -6816,6 +6821,16 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_photos_tile_unavailable() -> String {
         render("m6d61636f732e70686f746f732e74696c652e756e617661696c61626c65", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_turnoff_body() -> String {
+        render("m6d61636f732e70686f746f732e7475726e6f66662e626f6479", [])
+    }
+
+    @usableFromInline
+    static func macos_photos_turnoff_title() -> String {
+        render("m6d61636f732e70686f746f732e7475726e6f66662e7469746c65", [])
     }
 
     @usableFromInline

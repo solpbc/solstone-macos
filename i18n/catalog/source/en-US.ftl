@@ -3099,6 +3099,12 @@ macos.photos.reason.scanfailed = the solstone app couldn't finish scanning your 
 
 macos.photos.action.checknow = check now
 
+macos.photos.action.turnoff = turn off photos
+
+macos.photos.turnoff.title = turn off photos?
+
+macos.photos.turnoff.body = this stops photos for your journal and removes the scanned library details. photos already in your journal stay, and nothing changes in your photo library.
+
 macos.photos.tile.drive = waiting for the drive with your photo library.
 
 macos.photos.reason.drive = your photo library is on a drive that isn't connected. photos come in from this mac again once it's back.
