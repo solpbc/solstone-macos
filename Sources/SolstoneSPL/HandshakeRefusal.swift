@@ -256,6 +256,7 @@ actor HandshakeRefusalLedger {
     private enum Event: Sendable {
         case accepted
         case accessDenied
+        case refusalsExhausted
         case refused(wall: Date, instant: ContinuousClock.Instant)
     }
 
@@ -313,6 +314,20 @@ actor HandshakeRefusalLedger {
         }
         synchronize()
         return latchFromView()
+    }
+
+    /// Records and persists a transport-declared `refusals_exhausted` stop without
+    /// downgrading an existing `.accessDenied` stop already latched or stored on disk.
+    @discardableResult
+    func recordRefusalsExhausted() -> HandshakeStop {
+        pending.append(.refusalsExhausted)
+        synchronize()
+        return latchFromView() ?? .refusalsExhausted
+    }
+
+    func synchronizedSeedSnapshot() -> (stop: HandshakeStop?, record: HandshakeRefusalRecord, now: Date) {
+        let currentStop = stop()
+        return (currentStop, view(), clock.wall())
     }
 
     func latch(_ stop: HandshakeStop) {
@@ -381,6 +396,13 @@ actor HandshakeRefusalLedger {
         case .accessDenied:
             if record.stop == nil {
                 record.stop = .accessDenied
+            }
+        case .refusalsExhausted:
+            if record.refusals < HandshakeRefusalPolicy.refusalLimit {
+                record.refusals = HandshakeRefusalPolicy.refusalLimit
+            }
+            if record.stop == nil {
+                record.stop = .refusalsExhausted
             }
         case .refused(let wall, let instant):
             guard counts(wall: wall, instant: instant, record: record, anchor: anchor) else {

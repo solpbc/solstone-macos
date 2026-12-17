@@ -11,7 +11,7 @@ import os
 /// Supplies the client app identifier used for direct encrypted communication with the journal home server.
 public struct SPLClientInfo: Sendable {
     public let userAgent: String
-    /// Fixed platform hint sent at pairing (`macos` or `ios`).
+    /// Fixed platform hint sent at pairing (`macos`).
     public let platform: SPLPlatform?
 
     public init(userAgent: String, platform: SPLPlatform? = nil) {
@@ -20,10 +20,9 @@ public struct SPLClientInfo: Sendable {
     }
 }
 
-/// The `platform` pairing hint values the two consuming apps send.
+/// The `platform` pairing hint value sent by the macOS app.
 public enum SPLPlatform: String, Sendable, Equatable {
     case macos
-    case ios
 }
 
 enum SPLLogCategory: String, Sendable, CaseIterable {
@@ -65,8 +64,6 @@ public enum SPLLogging {
         switch configured {
         case "app.solstone.observer":
             return Logger(subsystem: "app.solstone.observer", category: category.rawValue)
-        case "app.solstone.journal":
-            return Logger(subsystem: "app.solstone.journal", category: category.rawValue)
         default:
             return Logger(subsystem: "app.solstone.observer.spl", category: category.rawValue)
         }
@@ -264,28 +261,6 @@ public struct LoopbackBinding: Sendable, Equatable {
     public init(port: UInt16, fallback: Fallback?) {
         self.port = port
         self.fallback = fallback
-    }
-}
-
-public struct LoopbackProxyStats: Sendable, Equatable {
-    public var streamOpenFailures: Int
-    public var idleReclaims: Int
-    public var streamResets: Int
-    public var streamLimitRefusals: Int
-    public var capabilityRefusals: Int
-
-    public init(
-        streamOpenFailures: Int = 0,
-        idleReclaims: Int = 0,
-        streamResets: Int = 0,
-        streamLimitRefusals: Int = 0,
-        capabilityRefusals: Int = 0
-    ) {
-        self.streamOpenFailures = streamOpenFailures
-        self.idleReclaims = idleReclaims
-        self.streamResets = streamResets
-        self.streamLimitRefusals = streamLimitRefusals
-        self.capabilityRefusals = capabilityRefusals
     }
 }
 

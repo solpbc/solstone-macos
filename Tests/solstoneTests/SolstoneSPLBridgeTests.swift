@@ -50,7 +50,9 @@ struct SolstoneSPLBridgeTests {
             candidates: [.lan(host: "127.0.0.1", port: 7657, scope: "loopback")],
             preferredEndpoint: nil,
             policy: SPLTunnelTransport.sessionPolicy,
-            keepaliveInterval: SPLTunnelTransport.sessionPolicy.keepalive.interval
+            keepaliveInterval: SPLTunnelTransport.sessionPolicy.keepalive.interval,
+            initialRefusals: nil,
+            nowUnixMs: nil
         )
         let directJSON = try JSONSerialization.jsonObject(with: try JSONEncoder().encode(directOnly)) as! [String: Any]
         #expect(directJSON["auto_refresh"] as? Bool == false)
@@ -72,7 +74,9 @@ struct SolstoneSPLBridgeTests {
             ],
             preferredEndpoint: nil,
             policy: SPLTunnelTransport.sessionPolicy,
-            keepaliveInterval: SPLTunnelTransport.sessionPolicy.keepalive.interval
+            keepaliveInterval: SPLTunnelTransport.sessionPolicy.keepalive.interval,
+            initialRefusals: nil,
+            nowUnixMs: nil
         )
         let relayOnlyJSON = try JSONSerialization.jsonObject(with: try JSONEncoder().encode(relayOnly)) as! [String: Any]
         #expect(relayOnlyJSON["mode"] as? String == "auto")
@@ -98,7 +102,9 @@ struct SolstoneSPLBridgeTests {
             ],
             preferredEndpoint: nil,
             policy: SPLTunnelTransport.sessionPolicy,
-            keepaliveInterval: SPLTunnelTransport.restingKeepaliveInterval
+            keepaliveInterval: SPLTunnelTransport.restingKeepaliveInterval,
+            initialRefusals: nil,
+            nowUnixMs: nil
         )
         let restingJSON = try JSONSerialization.jsonObject(with: try JSONEncoder().encode(restingReq)) as! [String: Any]
         #expect(restingJSON["mode"] as? String == "auto")
@@ -1143,7 +1149,9 @@ struct SolstoneSPLBridgeTests {
             ],
             preferredEndpoint: nil,
             policy: sessionPolicy,
-            keepaliveInterval: sessionPolicy.keepalive.interval
+            keepaliveInterval: sessionPolicy.keepalive.interval,
+            initialRefusals: nil,
+            nowUnixMs: nil
         )
         let reqJSON = try JSONSerialization.jsonObject(with: try JSONEncoder().encode(req)) as! [String: Any]
         let credJSON = reqJSON["credential"] as! [String: Any]
@@ -1920,6 +1928,414 @@ struct SolstoneSPLBridgeTests {
         _ = try? await bridged.reconnectInPlace(endpoints: [.lan(host: "127.0.0.1", port: Int(sharedPort), scope: "lan")], preferredEndpoint: nil)
         #expect(reSightings.withLock { $0.filter { $0.claimedJournalID == bundleB.instanceID }.count } == 2)
         await bridged.disconnect()
+    }
+
+    @Test func decodeBufferSkippingExactBypassesDecoderOnExactMatchAndFreesOnce() throws {
+        struct NeverDecodable: Decodable {
+            init(from decoder: any Decoder) throws {
+                Issue.record("JSONDecoder must not run on exact empty-payload match")
+                throw DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "unexpected decode"))
+            }
+        }
+        struct EmptyEvents: Decodable, Equatable {
+            let events: [String]
+        }
+
+        let empty: StaticString = #"{"ok":true,"value":{"events":[]}}"#
+
+        func run<T: Decodable>(
+            _ text: String?,
+            lengthOverride: Int? = nil,
+            as type: T.Type
+        ) -> (Result<T?, Error>, Int) {
+            var frees = 0
+            let result: Result<T?, Error>
+            if let text {
+                let bytes = Array(text.utf8)
+                let allocated = UnsafeMutablePointer<UInt8>.allocate(capacity: max(1, bytes.count))
+                if !bytes.isEmpty {
+                    allocated.initialize(from: bytes, count: bytes.count)
+                }
+                defer { allocated.deallocate() }
+                result = Result {
+                    try SPLFFI.decodeBufferSkippingExact(
+                        pointer: allocated,
+                        length: lengthOverride ?? bytes.count,
+                        emptyPayload: empty,
+                        as: type,
+                        free: { frees += 1 }
+                    )
+                }
+            } else {
+                result = Result {
+                    try SPLFFI.decodeBufferSkippingExact(
+                        pointer: nil,
+                        length: lengthOverride ?? 0,
+                        emptyPayload: empty,
+                        as: type,
+                        free: { frees += 1 }
+                    )
+                }
+            }
+            return (result, frees)
+        }
+
+        // Exact match skips JSONDecoder and frees once.
+        let (exactRes, exactFrees) = run(#"{"ok":true,"value":{"events":[]}}"#, as: NeverDecodable.self)
+        #expect(exactFrees == 1)
+        #expect(try exactRes.get() == nil)
+
+        // Spaced valid empty JSON does NOT skip; it decodes normally and frees once.
+        let (spacedRes, spacedFrees) = run(#"{"ok": true, "value": {"events": []}}"#, as: EmptyEvents.self)
+        #expect(spacedFrees == 1)
+        #expect(try spacedRes.get() == EmptyEvents(events: []))
+
+        // Non-matching valid JSON decodes and frees once.
+        let (valueRes, valueFrees) = run(#"{"ok":true,"value":42}"#, as: Int.self)
+        #expect(valueFrees == 1)
+        #expect(try valueRes.get() == 42)
+
+        // Same-length differing payload does NOT skip and throws decode error.
+        let sameLen = #"{"ok":true,"value":{"eventx":[]}}"#
+        #expect(sameLen.utf8.count == #"{"ok":true,"value":{"events":[]}}"#.utf8.count)
+        let (diffRes, diffFrees) = run(sameLen, as: EmptyEvents.self)
+        #expect(diffFrees == 1)
+        if case .failure(let err as FFIAbiError) = diffRes {
+            #expect(err.code == "decode")
+        } else {
+            Issue.record("expected decode error for same-length differing payload")
+        }
+
+        // Error envelope surfaces its ABI error code and frees once.
+        let (errRes, errFrees) = run(#"{"ok":false,"error":{"code":"not_found","message":"missing"}}"#, as: Int.self)
+        #expect(errFrees == 1)
+        if case .failure(let err as FFIAbiError) = errRes {
+            #expect(err.code == "not_found")
+        } else {
+            Issue.record("expected not_found FFIAbiError")
+        }
+
+        // Incomplete envelope throws decode and frees once.
+        let (incRes, incFrees) = run(#"{"ok":true}"#, as: Int.self)
+        #expect(incFrees == 1)
+        if case .failure(let err as FFIAbiError) = incRes {
+            #expect(err.code == "decode")
+        } else {
+            Issue.record("expected decode error for incomplete envelope")
+        }
+
+        // Nil pointer, zero length, and negative length all throw empty_response and free once.
+        for (payload, len): (String?, Int?) in [(nil, 0), ("", 0), ("abc", 0), ("abc", -1)] {
+            let (emptyRes, emptyFrees) = run(payload, lengthOverride: len, as: Int.self)
+            #expect(emptyFrees == 1)
+            if case .failure(let err as FFIAbiError) = emptyRes {
+                #expect(err.code == "empty_response")
+            } else {
+                Issue.record("expected empty_response for payload=\(String(describing: payload)) len=\(String(describing: len))")
+            }
+        }
+    }
+
+    @Test func liveIdleSessionPollEventsMatchesEmptyPayloadContract() async throws {
+        struct NeverDecodable: Decodable {
+            init(from decoder: any Decoder) throws {
+                throw DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "unexpected decode"))
+            }
+        }
+        struct Created: Decodable { let session_id: UInt64 }
+
+        let bundle = try TestLocalSPLPeer.makeCertBundle()
+        let pairing = TestLocalSPLPeer.makeStoredPairing(bundle: bundle, directPort: 7657)
+        let policy = await SPLTunnelTransport.sessionPolicy
+        let req = try RustTunnelSession.buildSessionCreateRequest(
+            pairing: pairing,
+            candidates: [.lan(host: "127.0.0.1", port: 7657, scope: "loopback")],
+            preferredEndpoint: nil,
+            policy: policy,
+            keepaliveInterval: policy.keepalive.interval,
+            initialRefusals: nil,
+            nowUnixMs: nil
+        )
+        let created = try SPLFFI.callSync(req, as: Created.self) { ptr, len in
+            spl_session_create(ptr, len)
+        }
+        defer { spl_bytes_free(spl_session_destroy(created.session_id)) }
+
+        let polled: NeverDecodable? = try SPLFFI.callSyncScalarSkippingExact(
+            emptyPayload: RustTunnelSession.emptyPollEventsPayload,
+            as: NeverDecodable.self
+        ) {
+            spl_session_poll_events(created.session_id, 64)
+        }
+        #expect(polled == nil)
+    }
+
+    @Test func initialRefusalsEncodeAndSeedRustSessionOnConnect() async throws {
+        struct StatusRefusals: Decodable {
+            struct Refusals: Decodable {
+                let refusals: UInt32
+                let last_counted_unix_ms: Int64?
+                let stop: String?
+            }
+            let refusals: Refusals
+        }
+        func unusedLoopbackPort() throws -> Int {
+            let fd = Darwin.socket(AF_INET, SOCK_STREAM, 0)
+            try #require(fd >= 0)
+            defer { Darwin.close(fd) }
+            var addr = sockaddr_in()
+            addr.sin_len = UInt8(MemoryLayout<sockaddr_in>.size)
+            addr.sin_family = sa_family_t(AF_INET)
+            addr.sin_port = 0
+            addr.sin_addr.s_addr = inet_addr("127.0.0.1")
+            let rc = withUnsafePointer(to: &addr) {
+                $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                    Darwin.bind(fd, $0, socklen_t(MemoryLayout<sockaddr_in>.size))
+                }
+            }
+            try #require(rc == 0)
+            var len = socklen_t(MemoryLayout<sockaddr_in>.size)
+            _ = withUnsafeMutablePointer(to: &addr) {
+                $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                    Darwin.getsockname(fd, $0, &len)
+                }
+            }
+            return Int(UInt16(bigEndian: addr.sin_port))
+        }
+
+        let bundle = try TestLocalSPLPeer.makeCertBundle()
+        let closedPort = try unusedLoopbackPort()
+        let pairing = TestLocalSPLPeer.makeStoredPairing(bundle: bundle, directPort: closedPort)
+        let policy = await SPLTunnelTransport.sessionPolicy
+        let fixedNow = Date(timeIntervalSince1970: 1_800_000_000)
+        let nowMs = Int64(fixedNow.timeIntervalSince1970 * 1000.0)
+
+        // 1. Serialization: nil omitted; populated encodes stop variants and millisecond timestamps.
+        let omitted = try RustTunnelSession.buildSessionCreateRequest(
+            pairing: pairing,
+            candidates: [.lan(host: "127.0.0.1", port: closedPort, scope: "loopback")],
+            preferredEndpoint: nil,
+            policy: policy,
+            keepaliveInterval: policy.keepalive.interval,
+            initialRefusals: nil,
+            nowUnixMs: nil
+        )
+        let omittedJSON = try JSONSerialization.jsonObject(with: try JSONEncoder().encode(omitted)) as! [String: Any]
+        #expect(omittedJSON["initial_refusals"] == nil)
+        #expect(omittedJSON["now_unix_ms"] == nil)
+
+        for (stop, expectedWire): (HandshakeStop?, String?) in [
+            (nil, nil),
+            (.accessDenied, "tls_access_denied"),
+            (.refusalsExhausted, "refusals_exhausted"),
+        ] {
+            let record = HandshakeRefusalRecord(refusals: 4, lastCountedAt: fixedNow.addingTimeInterval(-60), stop: stop)
+            let seededReq = try RustTunnelSession.buildSessionCreateRequest(
+                pairing: pairing,
+                candidates: [.lan(host: "127.0.0.1", port: closedPort, scope: "loopback")],
+                preferredEndpoint: nil,
+                policy: policy,
+                keepaliveInterval: policy.keepalive.interval,
+                initialRefusals: record,
+                nowUnixMs: nowMs
+            )
+            let json = try JSONSerialization.jsonObject(with: try JSONEncoder().encode(seededReq)) as! [String: Any]
+            #expect(json["now_unix_ms"] as? Int64 == nowMs)
+            let initRef = try #require(json["initial_refusals"] as? [String: Any])
+            #expect(initRef["refusals"] as? Int == 4)
+            #expect(initRef["last_counted_unix_ms"] as? Int64 == nowMs - 60_000)
+            #expect(initRef["stop"] as? String == expectedWire)
+        }
+
+        // 2. Real RustTunnelSession.connect seeds Rust RefusalTracker from the ledger's wall clock.
+        let seededStore = EphemeralRefusalStore()
+        try seededStore.saveRefusalRecord(
+            HandshakeRefusalRecord(refusals: 4, lastCountedAt: fixedNow.addingTimeInterval(-60), stop: nil),
+            credential: bundle.clientFingerprint
+        )
+        let seededLedger = HandshakeRefusalLedger(
+            credential: bundle.clientFingerprint,
+            store: seededStore,
+            clock: .init(wall: { fixedNow }, monotonic: { .now })
+        )
+        let seededSession = RustTunnelSession(
+            pairing: pairing,
+            policy: policy,
+            refusalLedger: seededLedger,
+            unknownJournalObserver: { _ in }
+        )
+        _ = try? await seededSession.connect(endpoints: [.lan(host: "127.0.0.1", port: closedPort, scope: "loopback")])
+        let seededSid = try #require(await seededSession.activeSessionIDForTesting)
+        let seededStatus = try SPLFFI.callSyncScalar(as: StatusRefusals.self) {
+            spl_session_status(seededSid, nowMs)
+        }
+        #expect(seededStatus.refusals.refusals == 4)
+        #expect(seededStatus.refusals.stop == nil)
+        let reportedLast = try #require(seededStatus.refusals.last_counted_unix_ms)
+        #expect(abs(reportedLast - (nowMs - 60_000)) <= 1_000)
+        await seededSession.disconnect()
+
+        // 3. Fresh ledger seeds 0 refusals and nil last_counted_unix_ms.
+        let freshSession = RustTunnelSession(
+            pairing: pairing,
+            policy: policy,
+            refusalLedger: HandshakeRefusalLedger(credential: bundle.clientFingerprint, store: EphemeralRefusalStore()),
+            unknownJournalObserver: { _ in }
+        )
+        _ = try? await freshSession.connect(endpoints: [.lan(host: "127.0.0.1", port: closedPort, scope: "loopback")])
+        let freshSid = try #require(await freshSession.activeSessionIDForTesting)
+        let freshStatus = try SPLFFI.callSyncScalar(as: StatusRefusals.self) {
+            spl_session_status(freshSid, nowMs)
+        }
+        #expect(freshStatus.refusals.refusals == 0)
+        #expect(freshStatus.refusals.stop == nil)
+        #expect(freshStatus.refusals.last_counted_unix_ms == nil)
+        await freshSession.disconnect()
+    }
+
+    @Test func connectSnapshotsRefusalsAfterPriorSessionTeardown() async throws {
+        struct AnyStatus: Decodable {}
+        final class PostTeardownStopStore: HandshakeRefusalStore, @unchecked Sendable {
+            private let watchedSid = OSAllocatedUnfairLock<UInt64?>(initialState: nil)
+            func watch(_ sid: UInt64) { watchedSid.withLock { $0 = sid } }
+            func loadRefusalRecord(credential: String) throws -> HandshakeRefusalRecord? {
+                guard let sid = watchedSid.withLock({ $0 }) else { return nil }
+                do {
+                    _ = try SPLFFI.callSyncScalar(as: AnyStatus.self) { spl_session_status(sid, 0) }
+                    return nil
+                } catch let err as FFIAbiError where err.code == "not_found" {
+                    return HandshakeRefusalRecord(refusals: 0, lastCountedAt: nil, stop: .accessDenied)
+                }
+            }
+            func saveRefusalRecord(_ record: HandshakeRefusalRecord, credential: String) throws {}
+        }
+
+        let bundle = try TestLocalSPLPeer.makeCertBundle()
+        let firstPeer = TestLocalSPLPeer(bundle: bundle) { _, _, _, _ in
+            .raw(Data("HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok".utf8))
+        }
+        let firstPort = try await firstPeer.start()
+        defer { firstPeer.stop() }
+
+        let secondPeer = TestLocalSPLPeer(bundle: bundle) { _, _, _, _ in
+            .raw(Data("HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok".utf8))
+        }
+        let secondPort = try await secondPeer.start()
+        defer { secondPeer.stop() }
+
+        let store = PostTeardownStopStore()
+        let session = RustTunnelSession(
+            pairing: TestLocalSPLPeer.makeStoredPairing(bundle: bundle, directPort: Int(firstPort)),
+            policy: await SPLTunnelTransport.sessionPolicy,
+            refusalLedger: HandshakeRefusalLedger(credential: bundle.clientFingerprint, store: store),
+            unknownJournalObserver: { _ in }
+        )
+        _ = try await session.connect(endpoints: [.lan(host: "127.0.0.1", port: Int(firstPort), scope: "loopback")])
+        let priorSid = try #require(await session.activeSessionIDForTesting)
+        store.watch(priorSid)
+
+        do {
+            _ = try await session.connect(endpoints: [.lan(host: "127.0.0.1", port: Int(secondPort), scope: "loopback")])
+            Issue.record("expected connect() to stop after prior session teardown revealed .accessDenied")
+        } catch let error as SessionError {
+            #expect(error == .revoked)
+        }
+        #expect(await session.activeSessionIDForTesting == nil)
+        #expect(secondPeer.acceptedCarriers == 0)
+        await session.disconnect()
+    }
+
+    @Test func refusalsExhaustedWireSurfacesPersistStopAndPreserveAccessDenied() async throws {
+        let bundle = try TestLocalSPLPeer.makeCertBundle()
+        let peer = TestLocalSPLPeer(bundle: bundle) { _, _, _, _ in
+            .raw(Data("HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok".utf8))
+        }
+        let peerPort = try await peer.start()
+        defer { peer.stop() }
+        let directEP = TransportEndpoint.lan(host: "127.0.0.1", port: Int(peerPort), scope: "loopback")
+        let policy = await SPLTunnelTransport.sessionPolicy
+        let fixedNow = Date(timeIntervalSince1970: 1_800_000_000)
+
+        // 1. applyPolledEvent persists .refusalsExhausted even with only 1 refusal inside spacing window.
+        let pollStore = EphemeralRefusalStore()
+        try pollStore.saveRefusalRecord(
+            HandshakeRefusalRecord(refusals: 1, lastCountedAt: fixedNow.addingTimeInterval(-10), stop: nil),
+            credential: bundle.clientFingerprint
+        )
+        let pollLedger = HandshakeRefusalLedger(
+            credential: bundle.clientFingerprint,
+            store: pollStore,
+            clock: .init(wall: { fixedNow }, monotonic: { .now })
+        )
+        let pollSession = RustTunnelSession(
+            pairing: TestLocalSPLPeer.makeStoredPairing(bundle: bundle, directPort: Int(peerPort)),
+            policy: policy,
+            refusalLedger: pollLedger,
+            unknownJournalObserver: { _ in }
+        )
+        let terminalEvent = try JSONDecoder().decode(
+            FFISessionEvent.self,
+            from: Data(#"{"type":"state_changed","connected":false,"terminal_reason":"refusals_exhausted"}"#.utf8)
+        )
+        var drain = RustTunnelSession.DrainResult()
+        await pollSession.applyPolledEvent(terminalEvent, allowDropSignal: true, reconcilePromotion: false, result: &drain)
+        #expect(drain.stop == .refusalsExhausted)
+        #expect(await pollLedger.stop() == .refusalsExhausted)
+        let pollSaved = try #require(try pollStore.loadRefusalRecord(credential: bundle.clientFingerprint))
+        #expect(pollSaved.stop == .refusalsExhausted)
+        #expect(pollSaved.refusals >= HandshakeRefusalPolicy.refusalLimit)
+
+        // 2. applyUpgradeResponse with stopped="refusals_exhausted" persists and shuts down
+        //    even when drain.recordedRefused == true and ledger is below 7 inside spacing window.
+        let upgStore = EphemeralRefusalStore()
+        let upgLedger = HandshakeRefusalLedger(
+            credential: bundle.clientFingerprint,
+            store: upgStore,
+            clock: .init(wall: { fixedNow }, monotonic: { .now })
+        )
+        let upgSession = RustTunnelSession(
+            pairing: TestLocalSPLPeer.makeStoredPairing(bundle: bundle, directPort: Int(peerPort)),
+            policy: policy,
+            refusalLedger: upgLedger,
+            unknownJournalObserver: { _ in }
+        )
+        _ = try await upgSession.connect(endpoints: [directEP])
+        let sid = try #require(await upgSession.activeSessionIDForTesting)
+        let bridge = try await upgSession.startLoopbackBridge(preferredPort: nil, onPeerStreamReset: nil)
+        #expect(await upgLedger.record(.refused) == nil)
+        let upgResp = try JSONDecoder().decode(
+            FFIUpgradeResponse.self,
+            from: Data(#"{"outcome":"refused","stopped":"refusals_exhausted"}"#.utf8)
+        )
+        let outcome = await upgSession.applyUpgradeResponse(
+            upgResp,
+            sessionID: sid,
+            directEndpoints: [directEP],
+            drain: RustTunnelSession.DrainResult(stop: nil, recordedRefused: true, recordedAccessDenied: false)
+        )
+        #expect(outcome == .stopped(.refusalsExhausted))
+        #expect(await upgLedger.stop() == .refusalsExhausted)
+        let upgSaved = try #require(try upgStore.loadRefusalRecord(credential: bundle.clientFingerprint))
+        #expect(upgSaved.stop == .refusalsExhausted)
+        #expect(upgSaved.refusals >= HandshakeRefusalPolicy.refusalLimit)
+        let postStopResp = try? TestLocalSPLPeer.rawLoopbackHTTP(
+            port: bridge.port,
+            rawRequest: "GET /ping HTTP/1.1\r\nHost: 127.0.0.1:\(bridge.port)\r\nCookie: \(LoopbackCapability.process.cookieHeaderValue)\r\nConnection: close\r\n\r\n",
+            timeoutSec: 2
+        )
+        #expect(!(postStopResp.map { String(decoding: $0, as: UTF8.self) } ?? "").hasPrefix("HTTP/1.1 200"))
+        await upgSession.disconnect()
+
+        // 3. Existing on-disk .accessDenied is preserved (never downgraded) by recordRefusalsExhausted().
+        let deniedStore = EphemeralRefusalStore()
+        try deniedStore.saveRefusalRecord(
+            HandshakeRefusalRecord(refusals: 0, lastCountedAt: nil, stop: .accessDenied),
+            credential: bundle.clientFingerprint
+        )
+        let deniedLedger = HandshakeRefusalLedger(credential: bundle.clientFingerprint, store: deniedStore)
+        #expect(await deniedLedger.recordRefusalsExhausted() == .accessDenied)
+        #expect(await deniedLedger.stop() == .accessDenied)
+        #expect(try deniedStore.loadRefusalRecord(credential: bundle.clientFingerprint)?.stop == .accessDenied)
     }
 }
 

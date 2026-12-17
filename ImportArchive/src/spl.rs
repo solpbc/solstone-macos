@@ -4,9 +4,6 @@
 //! C99 FFI bridge over `spl_client::abi` matching
 //! `Sources/ImportArchiveBridge/include/spl_client_ffi.h`.
 
-mod enrollment;
-mod connection;
-
 use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::ptr;
 #[cfg(target_vendor = "apple")]

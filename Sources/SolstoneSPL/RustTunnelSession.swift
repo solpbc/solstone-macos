@@ -27,6 +27,12 @@ struct FFIKeepaliveRequest: Encodable, Sendable, Equatable {
     let run_on_relay: Bool
 }
 
+struct FFIInitialRefusalsRequest: Encodable, Sendable, Equatable {
+    let refusals: UInt32
+    let last_counted_unix_ms: Int64?
+    let stop: String?
+}
+
 struct FFISessionCreateRequest: Encodable, Sendable {
     let credential: FFICredential
     let mode: String
@@ -36,6 +42,8 @@ struct FFISessionCreateRequest: Encodable, Sendable {
     let strict_https_relay: Bool
     let no_redial_on_drop: Bool
     let keepalive: FFIKeepaliveRequest
+    let initial_refusals: FFIInitialRefusalsRequest?
+    let now_unix_ms: Int64?
     let direct_verdict_timeout_ms: UInt64
     let relay_verdict_timeout_ms: UInt64
 }
@@ -183,6 +191,8 @@ actor RustTunnelSession: TunnelGeneration {
     private(set) var connectionMode: ConnectionMode?
 
     private static let eventPollInterval: Duration = .milliseconds(100)
+    private static let eventPollTolerance: Duration = .milliseconds(25)
+    static let emptyPollEventsPayload: StaticString = #"{"ok":true,"value":{"events":[]}}"#
     private static let maxRequestBodyBytes: UInt64 = 4_296_015_872 // ~4 GiB
     private static let preferredPortRetryMs: UInt64 = 2_000
 
@@ -242,7 +252,9 @@ actor RustTunnelSession: TunnelGeneration {
         candidates: [TransportEndpoint],
         preferredEndpoint: TransportEndpoint?,
         policy: SessionPolicy,
-        keepaliveInterval: Duration
+        keepaliveInterval: Duration,
+        initialRefusals: HandshakeRefusalRecord?,
+        nowUnixMs: Int64?
     ) throws -> FFISessionCreateRequest {
         let sorted = CandidateOrdering.sorted(candidates, preferredEndpoint: preferredEndpoint)
         var directAddrs: [FFIEndpointAddr] = []
@@ -315,6 +327,20 @@ actor RustTunnelSession: TunnelGeneration {
             run_on_relay: policy.keepalive.runsOnRelayPath
         )
 
+        let ffiInitialRefusals: FFIInitialRefusalsRequest? = initialRefusals.map { record in
+            let stop = record.stop.map { value -> String in
+                switch value {
+                case .accessDenied: "tls_access_denied"
+                case .refusalsExhausted: "refusals_exhausted"
+                }
+            }
+            return FFIInitialRefusalsRequest(
+                refusals: UInt32(clamping: max(0, record.refusals)),
+                last_counted_unix_ms: record.lastCountedAt.map { Int64($0.timeIntervalSince1970 * 1000.0) },
+                stop: stop
+            )
+        }
+
         return FFISessionCreateRequest(
             credential: credential,
             mode: mode,
@@ -324,6 +350,8 @@ actor RustTunnelSession: TunnelGeneration {
             strict_https_relay: true,
             no_redial_on_drop: true,
             keepalive: keepalive,
+            initial_refusals: ffiInitialRefusals,
+            now_unix_ms: nowUnixMs,
             direct_verdict_timeout_ms: durationMilliseconds(policy.race.directConnectTimeout),
             relay_verdict_timeout_ms: durationMilliseconds(policy.race.relayOpenTimeout)
         )
@@ -344,13 +372,10 @@ actor RustTunnelSession: TunnelGeneration {
         guard !endpoints.isEmpty else {
             throw SessionError.unreachable
         }
-        if let stop = await refusals.stop() {
-            publish(.failed(stop.sessionError))
-            throw stop.sessionError
-        }
 
-        // Release any prior Rust session handle before creating a fresh one so
-        // repeated `connect()` calls after a failed attempt never leak FFI handles.
+        // Release any prior Rust session handle before snapshotting refusals and creating a
+        // fresh session so trailing terminal verdicts from `prior` are captured and no FFI
+        // handle is leaked on repeated `connect()` calls.
         if let prior = sessionID {
             sessionID = nil
             eventPumpTask?.cancel()
@@ -359,10 +384,16 @@ actor RustTunnelSession: TunnelGeneration {
                 spl_session_shutdown(prior)
             }
             _ = await drainEventsAndApply(sessionID: prior, allowDropSignal: false)
-            await drainStatusUnknownJournals(sessionID: prior)
+            drainStatusUnknownJournals(sessionID: prior)
             _ = try? await SPLFFI.callAsyncScalar(as: FFIAckResponse.self) {
                 spl_session_destroy(prior)
             }
+        }
+
+        let refusalSeed = await refusals.synchronizedSeedSnapshot()
+        if let stop = refusalSeed.stop {
+            publish(.failed(stop.sessionError))
+            throw stop.sessionError
         }
 
         disconnected = false
@@ -380,7 +411,9 @@ actor RustTunnelSession: TunnelGeneration {
             candidates: endpoints,
             preferredEndpoint: preferredEndpoint,
             policy: policy,
-            keepaliveInterval: createdKeepalive
+            keepaliveInterval: createdKeepalive,
+            initialRefusals: refusalSeed.record,
+            nowUnixMs: Int64(refusalSeed.now.timeIntervalSince1970 * 1000.0)
         )
 
         let created: FFISessionCreateResponse
@@ -422,7 +455,7 @@ actor RustTunnelSession: TunnelGeneration {
                 throw CancellationError()
             }
             let drain = await drainEventsAndApply(sessionID: sid, allowDropSignal: false)
-            let status = await drainStatusUnknownJournals(sessionID: sid)
+            let status = drainStatusUnknownJournals(sessionID: sid)
             if let stop = drain.stop {
                 await immediateShutdownForStop(sid)
                 publish(.failed(stop.sessionError))
@@ -452,25 +485,25 @@ actor RustTunnelSession: TunnelGeneration {
                 throw CancellationError()
             }
             let drain = await drainEventsAndApply(sessionID: sid, allowDropSignal: false)
-            await drainStatusUnknownJournals(sessionID: sid)
+            drainStatusUnknownJournals(sessionID: sid)
             let mapped = await classifyAndRecordFailure(error, drain: drain, sessionID: sid)
             publish(.failed(mapped))
             throw mapped
         } catch is CancellationError {
             if !disconnected, sessionID == sid {
-                await drainStatusUnknownJournals(sessionID: sid)
+                drainStatusUnknownJournals(sessionID: sid)
             }
             throw CancellationError()
         } catch let error as SessionError {
             if !disconnected, sessionID == sid {
-                await drainStatusUnknownJournals(sessionID: sid)
+                drainStatusUnknownJournals(sessionID: sid)
             }
             throw error
         } catch {
             if disconnected || Task.isCancelled || sessionID != sid {
                 throw CancellationError()
             }
-            await drainStatusUnknownJournals(sessionID: sid)
+            drainStatusUnknownJournals(sessionID: sid)
             publish(.failed(.unreachable))
             throw SessionError.unreachable
         }
@@ -564,7 +597,7 @@ actor RustTunnelSession: TunnelGeneration {
                 throw CancellationError()
             }
             let drain = await drainEventsAndApply(sessionID: sid, allowDropSignal: false)
-            let status = await drainStatusUnknownJournals(sessionID: sid)
+            let status = drainStatusUnknownJournals(sessionID: sid)
             if let stop = drain.stop {
                 await immediateShutdownForStop(sid)
                 throw stop.sessionError
@@ -590,7 +623,7 @@ actor RustTunnelSession: TunnelGeneration {
                 throw CancellationError()
             }
             let drain = await drainEventsAndApply(sessionID: sid, allowDropSignal: false)
-            await drainStatusUnknownJournals(sessionID: sid)
+            drainStatusUnknownJournals(sessionID: sid)
             let mapped = await classifyAndRecordFailure(error, drain: drain, sessionID: sid)
             isConnectedCarrier = false
             // Do not asynchronously publish `.failed(mapped)` on the shared state stream during
@@ -599,19 +632,19 @@ actor RustTunnelSession: TunnelGeneration {
             throw mapped
         } catch is CancellationError {
             if !disconnected, sessionID == sid {
-                await drainStatusUnknownJournals(sessionID: sid)
+                drainStatusUnknownJournals(sessionID: sid)
             }
             throw CancellationError()
         } catch let error as SessionError {
             if !disconnected, sessionID == sid {
-                await drainStatusUnknownJournals(sessionID: sid)
+                drainStatusUnknownJournals(sessionID: sid)
             }
             throw error
         } catch {
             if disconnected || Task.isCancelled || sessionID != sid {
                 throw CancellationError()
             }
-            await drainStatusUnknownJournals(sessionID: sid)
+            drainStatusUnknownJournals(sessionID: sid)
             isConnectedCarrier = false
             throw SessionError.unreachable
         }
@@ -628,7 +661,7 @@ actor RustTunnelSession: TunnelGeneration {
 
         if currentConnectedEndpoint?.isDirect == true {
             _ = await drainEventsAndApply(sessionID: sid, allowDropSignal: true)
-            await drainStatusUnknownJournals(sessionID: sid)
+            drainStatusUnknownJournals(sessionID: sid)
             return .alreadyDirect
         }
 
@@ -676,7 +709,7 @@ actor RustTunnelSession: TunnelGeneration {
             // Allow drop signals: `spl-transport` only emits `state_changed(connected: false)`
             // when the active carrier is no longer live (never on a healthy retiring relay).
             let drain = await drainEventsAndApply(sessionID: sid, allowDropSignal: true)
-            await drainStatusUnknownJournals(sessionID: sid)
+            drainStatusUnknownJournals(sessionID: sid)
             if let stop = drain.stop {
                 await immediateShutdownForStop(sid)
                 return .stopped(stop.sessionError)
@@ -685,7 +718,7 @@ actor RustTunnelSession: TunnelGeneration {
         }
 
         let drain = await drainEventsAndApply(sessionID: sid, allowDropSignal: true)
-        await drainStatusUnknownJournals(sessionID: sid)
+        drainStatusUnknownJournals(sessionID: sid)
         if let stop = drain.stop {
             await immediateShutdownForStop(sid)
             return .stopped(stop.sessionError)
@@ -719,7 +752,7 @@ actor RustTunnelSession: TunnelGeneration {
             return .alreadyDirect
 
         case "upgraded":
-            await drainStatusUnknownJournals(sessionID: sid)
+            drainStatusUnknownJournals(sessionID: sid)
             await refusals.accepted()
             let (via, endpoint, _) = resolveConnectedRoute(
                 route: "direct",
@@ -741,8 +774,15 @@ actor RustTunnelSession: TunnelGeneration {
             return .stopped(stop.sessionError)
 
         case "refused":
-            // Even if Rust's unseeded RefusalTracker is at count 1, Swift's authoritative
-            // HandshakeRefusalLedger may now reach refusal #7 and latch `.refusalsExhausted`.
+            // Persist any transport-declared exhaustion immediately, even if an earlier
+            // attempt event already recorded the refusal or Swift's spacing window differs.
+            if resp.stopped == "refusals_exhausted" {
+                let stop = await refusals.recordRefusalsExhausted()
+                await immediateShutdownForStop(sid)
+                return .stopped(stop.sessionError)
+            }
+            // Even if the transport tracker has not stopped yet (e.g. refusals added to
+            // Swift's ledger after session creation), enforce Swift's 7-refusal limit here.
             if drain.recordedRefused {
                 if let stop = await refusals.stop() {
                     await immediateShutdownForStop(sid)
@@ -853,7 +893,7 @@ actor RustTunnelSession: TunnelGeneration {
             // Final non-blocking poll + status drain before destroy so unknown-journal sightings
             // and final refusal verdicts are never dropped on teardown.
             _ = await drainEventsAndApply(sessionID: sid, allowDropSignal: false)
-            await drainStatusUnknownJournals(sessionID: sid)
+            drainStatusUnknownJournals(sessionID: sid)
             _ = try? await SPLFFI.callAsyncScalar(as: FFIAckResponse.self) {
                 spl_session_destroy(sid)
             }
@@ -883,7 +923,8 @@ actor RustTunnelSession: TunnelGeneration {
     func inboundActivitySnapshot() async -> UInt64 {
         guard let sid = sessionID else { return 0 }
         let nowMs = Int64(Date().timeIntervalSince1970 * 1000.0)
-        guard let status = try? await SPLFFI.callAsyncScalar(as: FFISessionStatusResponse.self, invoke: {
+        // `spl_session_status` reads short std::sync::Mutex/atomic state with no I/O or awaits.
+        guard let status = try? SPLFFI.callSyncScalar(as: FFISessionStatusResponse.self, invoke: {
             spl_session_status(sid, nowMs)
         }) else {
             return 0
@@ -895,7 +936,8 @@ actor RustTunnelSession: TunnelGeneration {
         guard let sid = sessionID else { return false }
         let quietMs = durationMilliseconds(quiet)
         let pendingMs = durationMilliseconds(pendingLimit)
-        guard let resp = try? await SPLFFI.callAsyncScalar(as: FFITransferringResponse.self, invoke: {
+        // `spl_session_is_transferring` reads short std::sync::Mutex/atomic state with no I/O or awaits.
+        guard let resp = try? SPLFFI.callSyncScalar(as: FFITransferringResponse.self, invoke: {
             spl_session_is_transferring(sid, quietMs, pendingMs)
         }) else {
             return false
@@ -945,7 +987,7 @@ actor RustTunnelSession: TunnelGeneration {
         eventPumpTask = Task { [weak self] in
             while !Task.isCancelled {
                 do {
-                    try await Task.sleep(for: Self.eventPollInterval)
+                    try await Task.sleep(for: Self.eventPollInterval, tolerance: Self.eventPollTolerance)
                 } catch {
                     return
                 }
@@ -991,9 +1033,14 @@ actor RustTunnelSession: TunnelGeneration {
         var result = DrainResult()
 
         while true {
-            guard let resp = try? await SPLFFI.callAsyncScalar(as: FFIPollEventsResponse.self, invoke: {
-                spl_session_poll_events(sid, 64)
-            }) else {
+            // `spl_session_poll_events` only drains the bounded in-memory queue under a
+            // std::sync::Mutex (no I/O or awaits); call synchronously and skip JSON decode
+            // on the exact empty envelope.
+            guard let resp = (try? SPLFFI.callSyncScalarSkippingExact(
+                emptyPayload: Self.emptyPollEventsPayload,
+                as: FFIPollEventsResponse.self,
+                invoke: { spl_session_poll_events(sid, 64) }
+            )) ?? nil else {
                 break
             }
             if resp.events.isEmpty {
@@ -1075,7 +1122,7 @@ actor RustTunnelSession: TunnelGeneration {
                         result.stop = result.stop ?? stop
                     } else if terminal == "refusals_exhausted" {
                         result.recordedRefused = true
-                        let stop = await refusals.record(.refused) ?? .refusalsExhausted
+                        let stop = await refusals.recordRefusalsExhausted()
                         result.stop = result.stop ?? stop
                     }
                 } else if allowDropSignal && isConnectedCarrier {
@@ -1110,9 +1157,9 @@ actor RustTunnelSession: TunnelGeneration {
     /// connected). `spl_session_poll_events` emits `UnknownJournal` on the failure path, while
     /// `spl_session_status.unknown_journals` retains sightings recorded before fallback success.
     @discardableResult
-    private func drainStatusUnknownJournals(sessionID sid: UInt64) async -> FFISessionStatusResponse? {
+    private func drainStatusUnknownJournals(sessionID sid: UInt64) -> FFISessionStatusResponse? {
         let nowMs = Int64(Date().timeIntervalSince1970 * 1000.0)
-        guard let status = try? await SPLFFI.callAsyncScalar(as: FFISessionStatusResponse.self, invoke: {
+        guard let status = try? SPLFFI.callSyncScalar(as: FFISessionStatusResponse.self, invoke: {
             spl_session_status(sid, nowMs)
         }) else {
             return nil

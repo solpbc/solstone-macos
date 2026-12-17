@@ -71,31 +71,6 @@ public struct RacePolicy: Sendable, Equatable {
     }
 }
 
-public struct ProbeWatchdogPolicy: Sendable, Equatable {
-    public let healthyInterval: Duration
-    public let degradedInterval: Duration
-    public let silentFailureLimit: Int
-    public let activeInboundFailureLimit: Int
-    public let forcedReconnectDegradedIntervalCap: Duration
-    public let jitterRange: ClosedRange<Double>
-
-    public init(
-        healthyInterval: Duration,
-        degradedInterval: Duration = .seconds(5),
-        silentFailureLimit: Int = 3,
-        activeInboundFailureLimit: Int = 6,
-        forcedReconnectDegradedIntervalCap: Duration = .seconds(120),
-        jitterRange: ClosedRange<Double> = 0.75...1.25
-    ) {
-        self.healthyInterval = healthyInterval
-        self.degradedInterval = degradedInterval
-        self.silentFailureLimit = silentFailureLimit
-        self.activeInboundFailureLimit = activeInboundFailureLimit
-        self.forcedReconnectDegradedIntervalCap = forcedReconnectDegradedIntervalCap
-        self.jitterRange = jitterRange
-    }
-}
-
 public struct SessionPolicy: Sendable, Equatable {
     public let race: RacePolicy
     public let keepalive: KeepalivePolicy
@@ -112,7 +87,7 @@ public struct SessionPolicy: Sendable, Equatable {
     }
 }
 
-// MARK: - Backoff & ProbeWatchdog
+// MARK: - Backoff
 
 public struct ReconnectBackoff: Sendable {
     public struct Step: Sendable, Equatable {
@@ -186,107 +161,6 @@ public struct ReconnectBackoff: Sendable {
                 random: random
             )
         )
-    }
-}
-
-public enum ProbeHealth: Sendable, Equatable {
-    case unknown
-    case healthy
-    case degraded
-}
-
-public enum ProbeAction: Sendable, Equatable {
-    case none
-    case reconnect
-}
-
-public struct ProbeWatchdogVerdict: Sendable, Equatable {
-    public let health: ProbeHealth
-    public let action: ProbeAction
-    public let nextInterval: Duration
-
-    init(health: ProbeHealth, action: ProbeAction, nextInterval: Duration) {
-        self.health = health
-        self.action = action
-        self.nextInterval = nextInterval
-    }
-}
-
-public struct ProbeWatchdog: Sendable {
-    private let policy: ProbeWatchdogPolicy
-    private let random: @Sendable (ClosedRange<Double>) -> Double
-    private var consecutiveFailures = 0
-    private var consecutiveForcedReconnects = 0
-
-    public init(
-        policy: ProbeWatchdogPolicy,
-        random: @escaping @Sendable (ClosedRange<Double>) -> Double = { Double.random(in: $0) }
-    ) {
-        self.policy = policy
-        self.random = random
-    }
-
-    public mutating func noteConnectionEstablished() {
-        consecutiveFailures = 0
-    }
-
-    public mutating func evaluate(
-        probeSucceeded: Bool,
-        inboundAdvanced: Bool,
-        activeLocalTransfers: Int
-    ) -> ProbeWatchdogVerdict {
-        if probeSucceeded {
-            consecutiveFailures = 0
-            consecutiveForcedReconnects = 0
-            return ProbeWatchdogVerdict(
-                health: .healthy,
-                action: .none,
-                nextInterval: jitteredDuration(
-                    policy.healthyInterval,
-                    range: policy.jitterRange,
-                    random: random
-                )
-            )
-        }
-
-        consecutiveFailures += 1
-        let failureLimit = inboundAdvanced ? policy.activeInboundFailureLimit : policy.silentFailureLimit
-        let shouldReconnect = consecutiveFailures >= failureLimit
-        let health: ProbeHealth = consecutiveFailures >= 2 ? .degraded : .unknown
-
-        if shouldReconnect {
-            consecutiveFailures = 0
-            consecutiveForcedReconnects += 1
-        }
-
-        return ProbeWatchdogVerdict(
-            health: health,
-            action: shouldReconnect ? .reconnect : .none,
-            nextInterval: intervalForFailedProbe()
-        )
-    }
-
-    private func intervalForFailedProbe() -> Duration {
-        if consecutiveFailures == 0 {
-            return jitteredDuration(
-                policy.healthyInterval,
-                range: policy.jitterRange,
-                random: random
-            )
-        }
-        return jitteredDuration(
-            degradedInterval(),
-            range: policy.jitterRange,
-            random: random
-        )
-    }
-
-    private func degradedInterval() -> Duration {
-        var interval = policy.degradedInterval
-        for _ in 0..<consecutiveForcedReconnects {
-            interval = minDuration(scaledDuration(interval, by: 2), policy.forcedReconnectDegradedIntervalCap)
-        }
-        return minDuration(interval, policy.forcedReconnectDegradedIntervalCap)
     }
 }
 
@@ -437,12 +311,6 @@ public protocol TunnelSessioning: Sendable {
 
 // MARK: - Attempt & Unavailability State
 
-public enum TunnelAttemptRoute: Sendable, Equatable {
-    case directPinned
-    case directUnpinned
-    case relay
-}
-
 public enum TunnelAttemptFailureClass: Sendable, Equatable {
     case unreachable
     case tls
@@ -455,31 +323,6 @@ public enum TunnelAttemptFailureClass: Sendable, Equatable {
     case refusalsExhausted
     case transport
     case other
-}
-
-public enum TunnelAttemptPhase: Sendable, Equatable {
-    case started
-    case waitingForBroker(elapsedMilliseconds: Int)
-    case transportReady(elapsedMilliseconds: Int)
-    case selected(elapsedMilliseconds: Int)
-    case failed(TunnelAttemptFailureClass, elapsedMilliseconds: Int)
-    case cancelled(elapsedMilliseconds: Int)
-}
-
-public struct TunnelAttemptEvent: Sendable, Equatable {
-    public let route: TunnelAttemptRoute
-    public let ordinal: Int
-    public let phase: TunnelAttemptPhase
-
-    public init(route: TunnelAttemptRoute, ordinal: Int, phase: TunnelAttemptPhase) {
-        self.route = route
-        self.ordinal = ordinal
-        self.phase = phase
-    }
-}
-
-public protocol TunnelAttemptObserving: Sendable {
-    nonisolated var attemptUpdates: AsyncStream<TunnelAttemptEvent> { get }
 }
 
 public enum TunnelSupervisorAttemptState: Sendable, Equatable, CustomStringConvertible {

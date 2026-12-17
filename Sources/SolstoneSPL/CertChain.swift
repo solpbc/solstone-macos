@@ -37,14 +37,6 @@ private struct ExtractCaJidResponse: Decodable {
     let jid: String
 }
 
-private struct CertChainFingerprintsRequest: Encodable {
-    let pem_chain: [String]
-}
-
-private struct CertChainFingerprintsResponse: Decodable {
-    let fingerprints: [String]
-}
-
 private struct VerifyKeyBindingRequest: Encodable {
     let cert_pem: String
     let key_pem: String
@@ -127,21 +119,6 @@ public enum CertChain {
             return resp.jid
         } catch {
             throw CertChainError.nonCanonicalP256SPKI
-        }
-    }
-
-    /// Computes `sha256:<hex>` fingerprints for PEM certificate blocks via `spl_cert_chain_fingerprints`.
-    public static func fingerprints(fromPEM pemChain: [String]) throws -> [String] {
-        do {
-            let resp = try SPLFFI.callSync(
-                CertChainFingerprintsRequest(pem_chain: pemChain),
-                as: CertChainFingerprintsResponse.self
-            ) { ptr, len in
-                spl_cert_chain_fingerprints(ptr, len)
-            }
-            return resp.fingerprints
-        } catch {
-            throw CertChainError.invalidCertificate
         }
     }
 

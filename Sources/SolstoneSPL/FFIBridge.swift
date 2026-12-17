@@ -203,14 +203,12 @@ enum SPLFFI {
         return WipedBytes(copying: encoded)
     }
 
-    /// Decodes a `SplBytes` response envelope zero-copy directly from Rust memory
-    /// inside `defer { spl_bytes_free(raw) }`, guarding empty / `NULL` buffers.
-    static func decodeAndFree<Value: Decodable>(_ raw: SplBytes, as type: Value.Type = Value.self) throws -> Value {
-        defer { spl_bytes_free(raw) }
-        guard let ptr = raw.ptr, raw.len > 0 else {
-            throw FFIAbiError.simple(code: "empty_response", message: "empty ffi response")
-        }
-        let noCopy = Data(bytesNoCopy: ptr, count: raw.len, deallocator: .none)
+    private static func decodeEnvelopeBytes<Value: Decodable>(
+        pointer: UnsafeMutablePointer<UInt8>,
+        length: Int,
+        as type: Value.Type = Value.self
+    ) throws -> Value {
+        let noCopy = Data(bytesNoCopy: pointer, count: length, deallocator: .none)
         let envelope: FFIEnvelope<Value>
         do {
             envelope = try JSONDecoder().decode(FFIEnvelope<Value>.self, from: noCopy)
@@ -224,6 +222,42 @@ enum SPLFFI {
             throw error
         }
         throw FFIAbiError.simple(code: "decode", message: "incomplete ffi envelope")
+    }
+
+    /// Decodes a `SplBytes` response envelope zero-copy directly from Rust memory
+    /// inside `defer { spl_bytes_free(raw) }`, guarding empty / `NULL` buffers.
+    static func decodeAndFree<Value: Decodable>(_ raw: SplBytes, as type: Value.Type = Value.self) throws -> Value {
+        defer { spl_bytes_free(raw) }
+        guard let ptr = raw.ptr, raw.len > 0 else {
+            throw FFIAbiError.simple(code: "empty_response", message: "empty ffi response")
+        }
+        return try decodeEnvelopeBytes(pointer: ptr, length: raw.len, as: type)
+    }
+
+    /// Shared single-owner decode path for `callSyncScalarSkippingExact`, separated so unit
+    /// tests can verify exact-once buffer freeing and `JSONDecoder` bypass without calling
+    /// `spl_bytes_free` on Swift-allocated memory.
+    static func decodeBufferSkippingExact<Value: Decodable>(
+        pointer: UnsafeMutablePointer<UInt8>?,
+        length: Int,
+        emptyPayload: StaticString,
+        as type: Value.Type = Value.self,
+        free: () -> Void
+    ) throws -> Value? {
+        defer { free() }
+        guard let pointer, length > 0 else {
+            throw FFIAbiError.simple(code: "empty_response", message: "empty ffi response")
+        }
+        let matched = emptyPayload.withUTF8Buffer { expected -> Bool in
+            guard !expected.isEmpty, length == expected.count, let base = expected.baseAddress else {
+                return false
+            }
+            return memcmp(pointer, base, length) == 0
+        }
+        if matched {
+            return nil
+        }
+        return try decodeEnvelopeBytes(pointer: pointer, length: length, as: type)
     }
 
     /// Synchronous FFI call taking an `Encodable` JSON request routed through `WipedBytes`.
@@ -245,6 +279,23 @@ enum SPLFFI {
     ) throws -> Value {
         let raw = invoke()
         return try decodeAndFree(raw, as: type)
+    }
+
+    /// Synchronous FFI call taking no JSON request payload that returns `nil` immediately
+    /// without instantiating `JSONDecoder` when the buffer matches `emptyPayload` byte-for-byte.
+    static func callSyncScalarSkippingExact<Value: Decodable>(
+        emptyPayload: StaticString,
+        as type: Value.Type = Value.self,
+        invoke: () -> SplBytes
+    ) throws -> Value? {
+        let raw = invoke()
+        return try decodeBufferSkippingExact(
+            pointer: raw.ptr,
+            length: raw.len,
+            emptyPayload: emptyPayload,
+            as: type,
+            free: { spl_bytes_free(raw) }
+        )
     }
 
     /// Asynchronous FFI call taking an `Encodable` JSON request routed through `WipedBytes`,

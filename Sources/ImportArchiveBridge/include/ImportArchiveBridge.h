@@ -4,7 +4,6 @@
 #pragma once
 #include "download.h"
 #include "spl_client_ffi.h"
-#include "keyed.h"
 #include "../../../vendor/solstone-folder-eligibility/ffi/folder.h"
 #include <stdbool.h>
 #include <stddef.h>
