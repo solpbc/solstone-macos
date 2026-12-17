@@ -107,6 +107,8 @@ struct GlowTests {
     @Test func wavAndWritingBoundaries() throws {
         defer { cleanup() }
         let text = String(repeating: "a", count: (2 << 20) - 10) + "🌸"
+        #expect(GlowDraft.wav(Data([254, 255]), offset: 960_000).base64EncodedString() ==
+            "UklGRkIAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQIAAAD+/0xJU1QUAAAAZ2x3MXNhbXAIAAAAAKYOAAAAAAA=")
         let ready = try freeze(60_000, text: text, audio: 960_001)
         let finish = try JSONDecoder().decode(GlowEnvelope.Finish.self, from: Data(contentsOf: ready.appendingPathComponent("finish")))
         #expect(finish.opened_at == "1969-12-31T23:59:59.000-07:00")
@@ -121,7 +123,7 @@ struct GlowTests {
             if i < 2 {
                 #expect(item.kind == "voice")
                 #expect(item.at_ms == i * 60_000)
-                #expect(item.data.count == (i == 0 ? 1_920_044 : 46))
+                #expect(item.data.count == (i == 0 ? 1_920_072 : 74))
                 #expect(item.data.prefix(4) == Data("RIFF".utf8))
             } else {
                 #expect(item.kind == "writing" && item.at_ms == nil)
@@ -146,6 +148,79 @@ struct GlowTests {
         #expect(controller.storageFailure == nil)
     }
 
+    @Test func microphoneClockAndStop() async throws {
+        defer { cleanup() }
+        var draft = GlowDraft()
+        let dir = root.appendingPathComponent(draft.id + ".open")
+        try GlowFiles.directory(dir)
+        let mic = ExternalMicCapture(device: AudioInputDevice(id: 0, name: "test", uid: "test",
+            manufacturer: nil, sampleRate: 48_000, transportType: .virtual))
+        let voice = GlowVoice(directory: dir, origin: 10, earliest: 10, failure: { _ in Issue.record("write") })
+        voice.attach(mic)
+        let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 48_000, channels: 1))
+        let buffer = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 4800))
+        buffer.frameLength = 4800
+        buffer.floatChannelData?[0].initialize(repeating: 0, count: 4800)
+        mic._suspendProcessingForTesting()
+        for (at, sample) in [(10.0, 0), (10.101, 4800), (14.0, 192000)] {
+            mic._enqueueForTesting(buffer, when: AVAudioTime(hostTime: AVAudioTime.hostTime(forSeconds: at),
+                sampleTime: Int64(sample), atRate: 48000))
+        }
+        mic._resumeProcessingForTesting()
+        await mic.drain()
+        mic.stop()
+        voice.stopAt(14.0625)
+        voice.end()
+        draft.changeMode(typing: true, at: 4062)
+        try draft.checkpoint(dir, at: 4500)
+        try GlowDraft.recover(dir)
+        let ready = root.appendingPathComponent(draft.id + ".ready")
+        for (i, count) in [3200, 1000].enumerated() {
+            let bytes = try Data(contentsOf: ready.appendingPathComponent("part-\(i)"))
+            let item = try JSONDecoder().decode(GlowEnvelope.Part.self, from: bytes).items[0]
+            #expect(item.data.count == 72 + count * 2)
+            #expect(item.data.suffix(8) == Data(count: 8))
+        }
+    }
+
+    @Test func continuousMicrophoneRecovery() throws {
+        defer { cleanup() }
+        var draft = GlowDraft()
+        let dir = root.appendingPathComponent(draft.id + ".open")
+        try GlowFiles.directory(dir)
+        let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 48_000, channels: 1))
+        let buffer = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 48000))
+        buffer.frameLength = 48000
+        buffer.floatChannelData?[0].initialize(repeating: 0.25, count: 48000)
+        let voice = GlowVoice(directory: dir, origin: 0, earliest: 0, failure: { _ in Issue.record("write") })
+        for second in 0..<120 {
+            voice.accept(buffer, CMTime(value: Int64(second), timescale: 1))
+        }
+        buffer.frameLength = 3
+        voice.accept(buffer, CMTime(value: 120, timescale: 1))
+        voice.accept(buffer, CMTime(value: 120 * 48000 + 3, timescale: 48000), restart: true)
+        voice.end()
+        try draft.checkpoint(dir, at: 120001)
+        let file = dir.appendingPathComponent("pcm-0")
+        let data = try Data(contentsOf: file)
+        try Data(data.dropLast()).write(to: file)
+        #expect(throws: (any Error).self) { try GlowDraft.recover(dir) }
+        try (data + Data([1])).write(to: file)
+        try GlowDraft.recover(dir)
+        let ready = root.appendingPathComponent(draft.id + ".ready")
+        var audio = Data()
+        for i in 0..<4 {
+            let bytes = try Data(contentsOf: ready.appendingPathComponent("part-\(i)"))
+            let item = try JSONDecoder().decode(GlowEnvelope.Part.self, from: bytes).items[0]
+            #expect(item.at_ms == [0, 60000, 120000, 120000][i])
+            var offset = UInt64([0, 960000, 1920000, 0][i]).littleEndian
+            let marker = withUnsafeBytes(of: &offset) { Data($0) }
+            #expect(item.data.suffix(8) == marker)
+            if i < 3 { audio.append(item.data.dropFirst(44).dropLast(28)) }
+        }
+        #expect(audio == data)
+    }
+
     @Test func audioEpochRejectsBeforeAndAfter() throws {
         defer { cleanup() }
         try GlowFiles.directory(root)
@@ -167,8 +242,8 @@ struct GlowTests {
         voice.accept(buffer, CMTime(seconds: epoch + 1, preferredTimescale: 48_000))
         voice.end()
         voice.accept(buffer, CMTime(seconds: epoch + 2, preferredTimescale: 48_000))
-        #expect(try FileManager.default.contentsOfDirectory(atPath: root.path) == ["audio-1000"])
-        let bytes = try Data(contentsOf: root.appendingPathComponent("audio-1000"))
+        #expect(try FileManager.default.contentsOfDirectory(atPath: root.path).sorted() == ["pcm-48000", "pcm-48000.count"])
+        let bytes = try Data(contentsOf: root.appendingPathComponent("pcm-48000"))
         #expect((158...160).contains(bytes.count) && bytes.contains(where: { $0 != 0 }))
     }
 

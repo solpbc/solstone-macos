@@ -86,27 +86,39 @@ struct GlowDraft: Codable {
         var final = self
         final.changeMode(typing: false, at: duration)
         let envelope = GlowEnvelope(directory: directory, id: id)
-        let clips = try FileManager.default.contentsOfDirectory(atPath: directory.path)
-            .filter { $0.hasPrefix("audio-") }.map { name in
-                guard let offset = Int(name.dropFirst(6)), offset >= 0 else { throw GlowError.damaged }
-                return offset
-            }.sorted()
+        let names = try FileManager.default.contentsOfDirectory(atPath: directory.path)
+        var clips: [(frame: Int, url: URL, samples: Int)] = []
+        for name in names {
+            let url = directory.appendingPathComponent(name)
+            if name.hasPrefix("pcm-"), url.pathExtension == "count" {
+                let pcm = url.deletingPathExtension()
+                guard let frame = Int(pcm.lastPathComponent.dropFirst(4)), frame >= 0 else { throw GlowError.damaged }
+                let count = try JSONDecoder().decode(Int.self, from: Data(contentsOf: url))
+                guard count > 0 else { throw GlowError.damaged }
+                clips.append((frame, pcm, count))
+            } else if name.hasPrefix("audio-") {
+                guard let ms = Int(name.dropFirst(6)), ms >= 0, ms <= Int.max / 48,
+                      let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize,
+                      size.isMultiple(of: 2) else { throw GlowError.damaged }
+                clips.append((ms * 48, url, size / 2))
+            }
+        }
+        clips.sort { $0.frame < $1.frame }
         var audio = false
-        for (index, offset) in clips.enumerated() {
-            let handle = try FileHandle(forReadingFrom: directory.appendingPathComponent("audio-\(offset)"))
+        for (index, clip) in clips.enumerated() {
+            let handle = try FileHandle(forReadingFrom: clip.url)
             defer { try? handle.close() }
-            var samples = 0
-            while var bytes = try handle.read(upToCount: 60 * 16_000 * 2), !bytes.isEmpty {
-                if !bytes.count.isMultiple(of: 2) { bytes.removeLast() }
-                if bytes.isEmpty { break }
+            let offset = clip.frame / 48
+            for samples in stride(from: 0, to: clip.samples, by: 960_000) {
+                let size = min(clip.samples - samples, 960_000) * 2
+                guard let bytes = try handle.read(upToCount: size), bytes.count == size else { throw GlowError.damaged }
                 let start = offset + samples / 16
-                samples += bytes.count / 2
-                let end = offset + samples / 16
-                guard (index + 1 == clips.count || end <= clips[index + 1]),
-                      !final.writing.typing_ms.contains(where: { start < $0[1] && end > $0[0] })
+                let end = start + size / 32
+                guard (index + 1 == clips.count || end <= clips[index + 1].frame / 48),
+                      !final.writing.typing_ms.contains(where: { $0[0] < $0[1] && start < $0[1] && end > $0[0] })
                 else { throw GlowError.damaged }
                 final.duration = max(final.duration, end)
-                try envelope.append(kind: "voice", at: start, data: Self.wav(bytes))
+                try envelope.append(kind: "voice", at: start, data: Self.wav(bytes, offset: samples))
                 audio = true
             }
         }
@@ -123,12 +135,12 @@ struct GlowDraft: Codable {
         try envelope.finish(opened: opened_at, duration: final.duration)
     }
 
-    static func wav(_ pcm: Data) -> Data {
+    static func wav(_ pcm: Data, offset: Int) -> Data {
         var bytes = Data()
         func ascii(_ s: String) { bytes.append(contentsOf: s.utf8) }
         func le(_ value: UInt32) { withUnsafeBytes(of: value.littleEndian) { bytes.append(contentsOf: $0) } }
         ascii("RIFF")
-        le(UInt32(pcm.count + 36))
+        le(UInt32(pcm.count + 64))
         ascii("WAVEfmt ")
         le(16)
         le(0x00010001) // PCM, mono
@@ -138,6 +150,11 @@ struct GlowDraft: Codable {
         ascii("data")
         le(UInt32(pcm.count))
         bytes.append(pcm)
+        ascii("LIST")
+        le(20)
+        ascii("glw1samp")
+        le(8)
+        withUnsafeBytes(of: UInt64(offset).littleEndian) { bytes.append(contentsOf: $0) }
         return bytes
     }
 }
@@ -195,7 +212,7 @@ final class GlowEnvelope {
         let ready = directory.deletingLastPathComponent().appendingPathComponent(id + ".ready")
         try FileManager.default.moveItem(at: directory, to: ready)
         for file in try FileManager.default.contentsOfDirectory(at: ready, includingPropertiesForKeys: nil)
-        where file.lastPathComponent.hasPrefix("audio-") || file.lastPathComponent == "draft" {
+        where file.lastPathComponent.hasPrefix("audio-") || file.lastPathComponent.hasPrefix("pcm-") || file.lastPathComponent == "draft" {
             try FileManager.default.removeItem(at: file)
         }
     }

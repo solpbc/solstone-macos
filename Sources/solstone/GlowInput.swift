@@ -12,7 +12,9 @@ final class GlowVoice: @unchecked Sendable {
     private let origin: Double
     private let earliest: Double
     private var handle: FileHandle?
-    private var expected: Double?
+    private var checkpoint: URL?
+    private var committed = 0
+    private var firstFrame = 0
     private var carry = [Float]()
     private var closed = false
     private var cutoff = Double.infinity
@@ -39,7 +41,7 @@ final class GlowVoice: @unchecked Sendable {
         return values.map { Float($0 / sum) }
     }()
 
-    func accept(_ buffer: AVAudioPCMBuffer, _ stamp: CMTime) {
+    func accept(_ buffer: AVAudioPCMBuffer, _ stamp: CMTime, restart: Bool = false) {
         guard let samples = buffer.floatChannelData?[0], buffer.format.sampleRate == 48_000,
               stamp.seconds.isFinite else { return }
         lock.withLock {
@@ -47,19 +49,22 @@ final class GlowVoice: @unchecked Sendable {
             let time = stamp.seconds
             let count = Int(buffer.frameLength)
             let skip = Int(min(Double(count), max(0, ceil((earliest - time) * 48_000))))
-            let limit = Int(min(Double(count), max(0, floor((min(cutoff, Self.now) - time) * 48_000))))
+            let limit = Int(min(Double(count), max(0, floor((cutoff - time) * 48_000))))
             guard skip < limit else { return }
             let start = time + Double(skip) / 48_000
             do {
-                if expected == nil || start - (expected ?? start) > 0.002 {
+                if handle == nil || restart {
+                    try trim(at: start)
                     try handle?.close()
-                    let offset = Int((start - origin) * 1000)
-                    let file = directory.appendingPathComponent("audio-\(offset)")
+                    let offset = Int(((start - origin) * 48_000).rounded())
+                    firstFrame = offset
+                    let file = directory.appendingPathComponent("pcm-\(offset)")
+                    checkpoint = file.appendingPathExtension("count")
+                    committed = 0
                     try Data().write(to: file, options: .withoutOverwriting)
                     handle = try FileHandle(forWritingTo: file)
                     carry = .init(repeating: 0, count: Self.taps.count - 1)
                 }
-                expected = time + Double(limit) / 48_000
                 carry.append(contentsOf: UnsafeBufferPointer(start: samples + skip, count: limit - skip))
                 let frames = (carry.count - Self.taps.count + 1) / 3
                 guard frames > 0 else { return }
@@ -67,7 +72,11 @@ final class GlowVoice: @unchecked Sendable {
                 vDSP_desamp(carry, 3, Self.taps, &mono, vDSP_Length(frames), vDSP_Length(Self.taps.count))
                 carry.removeFirst(frames * 3)
                 let pcm = mono.map { Int16(($0.isFinite ? min(1, max(-1, $0)) : 0) * 32767).littleEndian }
-                try pcm.withUnsafeBytes { try handle?.write(contentsOf: Data($0)) }
+                guard let handle, let checkpoint else { throw GlowError.damaged }
+                try pcm.withUnsafeBytes { try handle.write(contentsOf: Data($0)) }
+                try handle.synchronize()
+                committed += frames
+                try GlowFiles.encode(committed).write(to: checkpoint, options: .atomic)
             } catch {
                 closed = true
                 failure(error)
@@ -76,18 +85,36 @@ final class GlowVoice: @unchecked Sendable {
     }
 
     func attach(_ mic: ExternalMicCapture) {
-        mic.setCallbacks(audio: { [weak self] in self?.accept($0, $1) }, error: { [weak self] _ in self?.failure(nil) })
+        mic.setStreamCallbacks(audio: { [weak self] in self?.accept($0, $1, restart: $2) }, error: { [weak self] _ in self?.failure(nil) })
         mic.onRecoveryNeeded = { [weak self] in self?.failure(nil) }
     }
 
+    // A fast input clock can have advanced past the host's mode event
+    // before the stop reaches the writer. Only the committed prefix counts.
+    private func trim(at time: Double) throws {
+        guard time.isFinite, let checkpoint, committed > 0 else { return }
+        let frames = Int(((time - origin) * 48_000).rounded(.down))
+        let keep = max(0, frames - firstFrame) / 3
+        guard keep < committed else { return }
+        if keep == 0 {
+            try FileManager.default.removeItem(at: checkpoint)
+        } else {
+            try GlowFiles.encode(keep).write(to: checkpoint, options: .atomic)
+        }
+        committed = keep
+    }
+
     func stopAt(_ time: Double) {
-        lock.withLock { cutoff = time }
+        lock.withLock {
+            cutoff = time
+            do { try trim(at: time) } catch { closed = true; failure(error) }
+        }
     }
 
     func end() {
         lock.withLock {
             closed = true
-            do { try handle?.close() } catch { failure(error) }
+            do { try trim(at: cutoff); try handle?.close() } catch { failure(error) }
             handle = nil
         }
     }

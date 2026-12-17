@@ -90,6 +90,16 @@ public final class ExternalMicCapture: @unchecked Sendable {
             destinationRevision &+= 1
         }
     }
+    // The writer queue advances emittedFrames immediately before delivery.
+    // A converter restart can have a contiguous host timestamp.
+    internal func setStreamCallbacks(audio: @escaping (AVAudioPCMBuffer, CMTime, Bool) -> Void,
+                                     error: @escaping (Error) -> Void) {
+        setCallbacks(audio: { [weak self] buffer, time in
+            guard let self else { return }
+            audio(buffer, time, self.emittedFrames == Int64(buffer.frameLength))
+        }, error: error)
+    }
+
     internal func setQueuedCallbacks(audio: ((AVAudioPCMBuffer, CMTime) -> AudioWriteReceipt?)?,
                                      error: ((Error) -> Void)?, rawError: ((Error) -> Void)?,
                                      admissionGate: ((() -> Void) -> Bool)?) {
