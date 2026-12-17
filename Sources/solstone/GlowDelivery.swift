@@ -16,7 +16,7 @@ struct GlowDelivery {
         return WebTileHTTPReply(status: response.statusCode, body: data)
     }
 
-    private func request(_ path: String, body: Data? = nil) async throws -> WebTileHTTPReply {
+    private func request(_ path: String, body: Data? = nil, session: String? = nil) async throws -> WebTileHTTPReply {
         guard let url = URL(string: route.base + IngestProtocolV3.uploadPath + "/glow/" + path)
         else { throw GlowError.unavailable }
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData)
@@ -28,6 +28,7 @@ struct GlowDelivery {
             request.httpBody = body
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         }
+        if let session { request.setValue(session, forHTTPHeaderField: "X-Solstone-Glow-Session") }
         request.attachLoopbackCapability()
         guard current(), !Task.isCancelled else { throw CancellationError() }
         let result = try await send(request, body == nil ? 512 << 10 : 64 << 10)
@@ -47,9 +48,9 @@ struct GlowDelivery {
         let index: Int?
     }
 
-    private func post(_ body: Data, id: String, index: Int? = nil) async throws {
+    private func post(_ body: Data, id: String, index: Int? = nil, session: String? = nil) async throws {
         let doPost: () async throws -> WebTileHTTPReply = {
-            try await request(index == nil ? "finish" : "part", body: body)
+            try await request(index == nil ? "finish" : "part", body: body, session: session)
         }
         let reply: WebTileHTTPReply
         if let tracker = transferActivity {
@@ -92,7 +93,9 @@ struct GlowDelivery {
                 }
                 try pairing.write(to: marker, options: .atomic)
             }
-            try await post(finish, id: manifest.id)
+            let file = directory.appendingPathComponent("session")
+            let session = FileManager.default.fileExists(atPath: file.path) ? try String(contentsOf: file, encoding: .utf8) : nil
+            try await post(finish, id: manifest.id, session: session)
         } catch GlowError.conflict {
             try pairing.write(to: directory.appendingPathComponent("conflict"), options: .atomic)
             throw GlowError.conflict

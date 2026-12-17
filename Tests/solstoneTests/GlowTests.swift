@@ -148,6 +148,46 @@ struct GlowTests {
         #expect(controller.storageFailure == nil)
     }
 
+    @Test func splitAtFiveMinutesThroughRestart() throws {
+        defer { cleanup() }
+        var draft = GlowDraft(date: Date(timeIntervalSince1970: 25_199), zone: TimeZone(secondsFromGMT: -25200)!)
+        let dir = root.appendingPathComponent(draft.id + ".open")
+        try GlowFiles.directory(dir)
+        let pcm = Data(repeating: 1, count: 32000) + Data(repeating: 2, count: 62 * 32000)
+        try pcm.write(to: dir.appendingPathComponent("pcm-14352000"))
+        try GlowFiles.encode(pcm.count / 2).write(to: dir.appendingPathComponent("pcm-14352000.count"))
+        draft.changeMode(typing: true, at: 400000)
+        try draft.edit("final", directory: dir, at: 601000)
+        try GlowDraft.recover(dir)
+        let folders = try FileManager.default.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)
+        let ready = try folders.filter { $0.pathExtension == "ready" }.map { url in
+            (url, try JSONDecoder().decode(GlowEnvelope.Finish.self, from: Data(contentsOf: url.appendingPathComponent("finish"))))
+        }.sorted { $0.1.opened_at < $1.1.opened_at }
+        #expect(ready.map { $0.1.duration_ms } == [300000, 297000, 4000])
+        #expect(ready[1].1.opened_at == "1970-01-01T00:04:59.000-07:00")
+        var bytes = Data()
+        var times: [Int] = []
+        var texts: [String] = []
+        for (url, finish) in ready {
+            #expect(try String(contentsOf: url.appendingPathComponent("session"), encoding: .utf8) == draft.id)
+            for i in 0..<finish.parts {
+                let data = try Data(contentsOf: url.appendingPathComponent("part-\(i)"))
+                let part = try JSONDecoder().decode(GlowEnvelope.Part.self, from: data)
+                let item = try #require(part.items.first)
+                if item.kind == "voice" {
+                    times.append(try #require(item.at_ms))
+                    bytes.append(item.data.dropFirst(44).dropLast(28))
+                } else {
+                    let writing = try #require(JSONSerialization.jsonObject(with: item.data) as? [String: Any])
+                    texts.append(try #require(writing["text"] as? String))
+                }
+            }
+        }
+        #expect(bytes == pcm)
+        #expect(times == [299000, 0, 60000])
+        #expect(texts == ["", "final"])
+    }
+
     @Test func microphoneClockAndStop() async throws {
         defer { cleanup() }
         var draft = GlowDraft()
