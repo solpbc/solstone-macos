@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.100] - 2026-12-16
+
+### Added
+
+- you can now turn off photos from the photos page in the solstone app on your mac, even while it is still scanning your library. it asks you to confirm first. turning it off stops photos for your journal and removes the scanned library details. photos already in your journal stay, and nothing changes in your photo library.
+
 ## [2.0.99] - 2026-12-15
 
 ### Added
