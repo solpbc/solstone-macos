@@ -107,7 +107,7 @@ struct GlowDraft: Codable {
         clips.sort { $0.frame < $1.frame }
         for (index, clip) in clips.enumerated() {
             let start = clip.frame / 48
-            let end = start + clip.samples / 16
+            let end = (clip.frame / 3 + clip.samples) / 16
             guard (index + 1 == clips.count || end <= clips[index + 1].frame / 48),
                   !final.writing.typing_ms.contains(where: { $0[0] < $0[1] && start < $0[1] && end > $0[0] })
             else { throw GlowError.damaged }
@@ -127,32 +127,12 @@ struct GlowDraft: Codable {
               let opened = format.date(from: opened_at) else { throw GlowError.damaged }
         format.timeZone = zone
         let window = 300_000
-        let split = final.duration > window
+        var windows: [(Int, Int, GlowWriting)] = []
         var start = 0
         repeat {
             var end = min(start + window, final.duration)
             if end < final.duration && final.duration - end < 3000 { end -= 3000 }
             let last = end == final.duration
-            let child = split ? UUID().uuidString.lowercased() : id
-            let folder = staging.appendingPathComponent(child + ".ready")
-            let envelope = GlowEnvelope(directory: folder, id: child)
-            var audio = false
-            for clip in clips {
-                let frame = clip.frame / 48 * 16
-                let lo = max(frame, start * 16)
-                let hi = min(frame + clip.samples, end * 16 + (last ? 15 : 0))
-                guard hi > lo else { continue }
-                let handle = try FileHandle(forReadingFrom: clip.url)
-                defer { try? handle.close() }
-                try handle.seek(toOffset: UInt64((lo - frame) * 2))
-                if !audio { try GlowFiles.directory(folder) }
-                for offset in stride(from: 0, to: hi - lo, by: 960_000) {
-                    let size = min(hi - lo - offset, 960_000) * 2
-                    guard let bytes = try handle.read(upToCount: size), bytes.count == size else { throw GlowError.damaged }
-                    try envelope.append(kind: "voice", at: (lo + offset) / 16 - start, data: Self.wav(bytes, offset: offset))
-                }
-                audio = true
-            }
             var local = GlowWriting()
             for (i, span) in final.writing.typing_ms.enumerated() {
                 let a = max(start, span[0]), b = min(end, span[1])
@@ -160,20 +140,42 @@ struct GlowDraft: Codable {
                 local.typing_ms.append([a - start, b - start])
                 if i == final.writing.typing_ms.count - 1 && b == span[1] { local.text = writing.text }
             }
-            if audio || !local.text.isEmpty {
-                if !audio { try GlowFiles.directory(folder) }
-                if !local.typing_ms.isEmpty {
-                    let record = try GlowFiles.encode(local)
-                    for i in stride(from: 0, to: record.count, by: 2 << 20) {
-                        try envelope.append(kind: "writing", at: nil, data: record.subdata(in: i..<min(i + (2 << 20), record.count)))
-                    }
-                }
-                if split { try Data(id.utf8).write(to: folder.appendingPathComponent("session"), options: .atomic) }
-                let stamp = format.string(from: opened.addingTimeInterval(Double(start) / 1000))
-                try envelope.finish(opened: stamp, duration: end - start)
-            }
+            if !local.text.isEmpty || clips.contains(where: {
+                $0.frame / 3 < end * 16 + (last ? 15 : 0) && $0.frame / 3 + $0.samples > start * 16
+            }) { windows.append((start, end, local)) }
             start = end
         } while start < final.duration
+        let split = windows.count > 1
+        for (start, end, local) in windows {
+            let last = end == final.duration
+            let child = split ? UUID().uuidString.lowercased() : id
+            let folder = staging.appendingPathComponent(child + ".ready")
+            let envelope = GlowEnvelope(directory: folder, id: child)
+            try GlowFiles.directory(folder)
+            for clip in clips {
+                let frame = clip.frame / 3
+                let lo = max(frame, start * 16)
+                let hi = min(frame + clip.samples, end * 16 + (last ? 15 : 0))
+                guard hi > lo else { continue }
+                let handle = try FileHandle(forReadingFrom: clip.url)
+                defer { try? handle.close() }
+                try handle.seek(toOffset: UInt64((lo - frame) * 2))
+                for offset in stride(from: 0, to: hi - lo, by: 960_000) {
+                    let size = min(hi - lo - offset, 960_000) * 2
+                    guard let bytes = try handle.read(upToCount: size), bytes.count == size else { throw GlowError.damaged }
+                    try envelope.append(kind: "voice", at: (lo + offset) / 16 - start, data: Self.wav(bytes, offset: offset))
+                }
+            }
+            if !local.typing_ms.isEmpty {
+                let record = try GlowFiles.encode(local)
+                for i in stride(from: 0, to: record.count, by: 2 << 20) {
+                    try envelope.append(kind: "writing", at: nil, data: record.subdata(in: i..<min(i + (2 << 20), record.count)))
+                }
+            }
+            if split { try Data(id.utf8).write(to: folder.appendingPathComponent("session"), options: .atomic) }
+            let stamp = format.string(from: opened.addingTimeInterval(Double(start) / 1000))
+            try envelope.finish(opened: stamp, duration: end - start)
+        }
         try FileManager.default.moveItem(at: staging, to: packed)
         try publish(packed, directory)
     }

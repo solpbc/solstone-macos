@@ -154,8 +154,8 @@ struct GlowTests {
         let dir = root.appendingPathComponent(draft.id + ".open")
         try GlowFiles.directory(dir)
         let pcm = Data(repeating: 1, count: 32000) + Data(repeating: 2, count: 62 * 32000)
-        try pcm.write(to: dir.appendingPathComponent("pcm-14352000"))
-        try GlowFiles.encode(pcm.count / 2).write(to: dir.appendingPathComponent("pcm-14352000.count"))
+        try pcm.write(to: dir.appendingPathComponent("pcm-14352024"))
+        try GlowFiles.encode(pcm.count / 2).write(to: dir.appendingPathComponent("pcm-14352024.count"))
         draft.changeMode(typing: true, at: 400000)
         try draft.edit("final", directory: dir, at: 601000)
         try GlowDraft.recover(dir)
@@ -175,6 +175,7 @@ struct GlowTests {
                 let part = try JSONDecoder().decode(GlowEnvelope.Part.self, from: data)
                 let item = try #require(part.items.first)
                 if item.kind == "voice" {
+                    if times.isEmpty { #expect(item.data.count == 72 + 15992 * 2) }
                     times.append(try #require(item.at_ms))
                     bytes.append(item.data.dropFirst(44).dropLast(28))
                 } else {
@@ -186,6 +187,33 @@ struct GlowTests {
         #expect(bytes == pcm)
         #expect(times == [299000, 0, 60000])
         #expect(texts == ["", "final"])
+        try GlowFiles.directory(dir)
+        try draft.checkpoint(dir, at: 601000)
+        let packed = dir.appendingPathComponent("packed")
+        try GlowFiles.directory(packed)
+        try FileManager.default.removeItem(at: ready[0].0)
+        for (url, _) in ready.dropFirst() {
+            try FileManager.default.moveItem(at: url, to: packed.appendingPathComponent(url.lastPathComponent))
+        }
+        try GlowDraft.recover(dir)
+        #expect(!FileManager.default.fileExists(atPath: ready[0].0.path))
+        for (url, finish) in ready.dropFirst() {
+            let data = try Data(contentsOf: url.appendingPathComponent("finish"))
+            #expect(try JSONDecoder().decode(GlowEnvelope.Finish.self, from: data).id == finish.id)
+        }
+    }
+
+    @Test func longWritingOnlyKeepsItsID() throws {
+        defer { cleanup() }
+        var draft = GlowDraft()
+        let dir = root.appendingPathComponent(draft.id + ".open")
+        try GlowFiles.directory(dir)
+        draft.changeMode(typing: true, at: 0)
+        try draft.edit("last", directory: dir, at: 325000)
+        try GlowDraft.recover(dir)
+        let ready = root.appendingPathComponent(draft.id + ".ready")
+        #expect(FileManager.default.fileExists(atPath: ready.appendingPathComponent("finish").path))
+        #expect(!FileManager.default.fileExists(atPath: ready.appendingPathComponent("session").path))
     }
 
     @Test func microphoneClockAndStop() async throws {
@@ -349,6 +377,8 @@ struct GlowTests {
     @Test func exactReceiptsAndAmbiguousFinish() async throws {
         defer { cleanup() }
         let ready = try freeze()
+        let session = UUID().uuidString.lowercased()
+        try Data(session.utf8).write(to: ready.appendingPathComponent("session"))
         let id = ready.deletingPathExtension().lastPathComponent
         var path = [String]()
         var client = GlowDelivery(route: route, current: { true })
@@ -358,6 +388,7 @@ struct GlowTests {
             #expect(request.httpMethod == "POST")
             #expect(request.value(forHTTPHeaderField: "X-Solstone-Protocol-Version") == "3")
             #expect(url.absoluteString == self.route.base + "/app/devices/ingest/glow/" + url.lastPathComponent)
+            #expect(request.value(forHTTPHeaderField: "X-Solstone-Glow-Session") == (url.lastPathComponent == "finish" ? session : nil))
             path.append(url.lastPathComponent)
             var receipt: [String: Any] = ["id": id, "sha256": GlowFiles.digest(data)]
             if url.lastPathComponent == "part" { receipt["index"] = 0 }
