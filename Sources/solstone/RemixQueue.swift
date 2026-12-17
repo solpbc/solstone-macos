@@ -258,6 +258,7 @@ public actor RemixQueue {
         var reconciliation: SegmentReconciliation = .normal
         var unreadableSourceIDs: [String]?
         var remixResult: AudioRemixerResult?
+        var reconstructedAudio = false
         var discoveryFailures: [AudioSourceRemixResult] = []
 
         if !job.audioInputs.isEmpty {
@@ -316,6 +317,7 @@ public actor RemixQueue {
                             )
                         }
                         remixResult = result
+                        reconstructedAudio = true
                         Logger.storage.info("reconstruction recovered \(result.tracksWritten, privacy: .public) track(s) for \(job.timePrefix, privacy: .public)")
                         reconciliation = .recovered(result.tracksWritten)
                     } catch AudioRemixerError.unreadableSources(let sourceIDs) {
@@ -406,7 +408,7 @@ public actor RemixQueue {
             try fm.moveItem(at: job.segmentDirectory, to: finalDirectory)
             Logger.storage.info("Renamed segment: \(job.timePrefix, privacy: .public).incomplete -> \(segmentKey, privacy: .public)")
 
-            recordKeptSegment(directory: finalDirectory, segmentKey: segmentKey, remix: remixResult)
+            recordKeptSegment(directory: finalDirectory, segmentKey: segmentKey, remix: remixResult, reconstructedAudio: reconstructedAudio)
             // Trigger upload callback
             await onSegmentComplete?(finalDirectory, reconciliation)
         } catch {
@@ -420,10 +422,10 @@ public actor RemixQueue {
     }
 
     /// Counts a segment that was kept. A save failure still lets the callback run.
-    private func recordKeptSegment(directory: URL, segmentKey: String, remix: AudioRemixerResult?) {
+    private func recordKeptSegment(directory: URL, segmentKey: String, remix: AudioRemixerResult?, reconstructedAudio: Bool = false) {
         guard let totals = sourceTotals ?? SourceTotalsInstall.currentStore() else { return }
         let landed = Set((remix?.sources ?? []).filter { $0.state == "complete" }.map(\.sourceID))
-        let measured = IntakeIntervalLog.measure(directory: directory, landed: landed, silence: remix?.appliedSilence ?? [:])
+        let measured = IntakeIntervalLog.measure(directory: directory, landed: landed, silence: remix?.appliedSilence ?? [:], matchSanitizedIDs: reconstructedAudio)
         let day = directory.deletingLastPathComponent().lastPathComponent
         _ = totals.applyCapture(segmentID: "\(day)/\(segmentKey)", audioMilliseconds: measured.audioMs, screenMilliseconds: measured.screenMs)
     }

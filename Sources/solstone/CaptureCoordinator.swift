@@ -595,9 +595,8 @@ public final class CaptureCoordinator {
 
     internal func seedEverGrantedIfNeeded(from totals: SourceTotals.View?) {
         guard let totals else { return }
-        if !microphoneEverGranted && (totals.audioSeconds > 0 || totals.audioLast != nil) {
-            markMicrophoneEverGranted()
-        }
+        // Audio totals also include system audio started with screen recording,
+        // so they cannot prove microphone permission was ever granted.
         if !screenRecordingEverGranted && (totals.screenSeconds > 0 || totals.screenLast != nil) {
             markScreenRecordingEverGranted()
         }

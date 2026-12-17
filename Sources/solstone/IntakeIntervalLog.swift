@@ -128,10 +128,11 @@ final class IntakeIntervalLog: @unchecked Sendable {
     static func audioMilliseconds(
         audio: [String: [(Double, Double)]],
         landed: Set<String>,
-        silence: [String: [(Double, Double)]]
+        silence: [String: [(Double, Double)]],
+        matchSanitizedIDs: Bool = false
     ) -> Int {
         var spans: [Span] = []
-        for (id, ranges) in audio where landed.contains(id) {
+        for (id, ranges) in audio where isLanded(id, in: landed, matchSanitizedIDs: matchSanitizedIDs) {
             let piece = spansFrom(ranges)
             if id == AudioTrackType.systemSourceID {
                 spans.append(contentsOf: subtract(piece, spansFrom(silence[id] ?? [])))
@@ -142,6 +143,13 @@ final class IntakeIntervalLog: @unchecked Sendable {
         return unionLength(spans)
     }
 
+    private static func isLanded(_ id: String, in landed: Set<String>, matchSanitizedIDs: Bool) -> Bool {
+        if landed.contains(id) { return true }
+        guard matchSanitizedIDs else { return false }
+        let sanitized = id.replacingOccurrences(of: ":", with: "_").replacingOccurrences(of: "/", with: "_")
+        return landed.contains(sanitized)
+    }
+
     static func screenMilliseconds(screen: [String: [(Double, Double)]], hasScreenFile: Bool) -> Int {
         guard hasScreenFile else { return 0 }
         return unionLength(screen.values.flatMap(spansFrom))
@@ -150,7 +158,8 @@ final class IntakeIntervalLog: @unchecked Sendable {
     static func measure(
         directory: URL,
         landed: Set<String>,
-        silence: [String: [(Double, Double)]]
+        silence: [String: [(Double, Double)]],
+        matchSanitizedIDs: Bool = false
     ) -> (audioMs: Int, screenMs: Int) {
         let hasScreen = ((try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)) ?? [])
             .contains { $0.lastPathComponent.hasSuffix("_screen.mp4") }
@@ -158,7 +167,7 @@ final class IntakeIntervalLog: @unchecked Sendable {
             return (0, 0)
         }
         return (
-            audioMilliseconds(audio: file.audio, landed: landed, silence: silence),
+            audioMilliseconds(audio: file.audio, landed: landed, silence: silence, matchSanitizedIDs: matchSanitizedIDs),
             screenMilliseconds(screen: file.screen, hasScreenFile: hasScreen)
         )
     }
