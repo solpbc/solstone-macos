@@ -2,6 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 import JournalMarkKit
+import SolstoneCore
 import Testing
 @testable import solstone
 

@@ -24,6 +24,66 @@ struct SetupHandoffStoreTests {
         try JSONEncoder().encode(handoff).write(to: dir.appendingPathComponent("solstone-setup-handoff.json"))
     }
 
+    @Test func withdrawalSerializesWithBothWriters() throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let store = SetupMailboxStore(directory: dir)
+        let id = UUID()
+        try writePending(id, in: dir)
+        guard case .ready(let payload) = store.loadStep5() else { Issue.record("missing"); return }
+        func expectLocked() throws {
+            let fd = open(dir.appendingPathComponent("solstone-setup-handoff.lock").path, O_RDWR)
+            try #require(fd >= 0)
+            defer { close(fd) }
+            let result = flock(fd, LOCK_EX | LOCK_NB)
+            let failure = errno
+            #expect(result == -1 && failure == EWOULDBLOCK)
+        }
+        try store.writeStep5(payload, validate: expectLocked)
+        #expect(throws: (any Error).self) {
+            try store.withdrawStep5(pending: UUID(), expected: payload, validate: {}, retire: {})
+        }
+        #expect(store.loadStep5() == .ready(payload))
+        #expect(throws: (any Error).self) {
+            try store.withdrawStep5(pending: id, expected: payload, validate: {},
+                                    retire: { throw CocoaError(.fileWriteUnknown) })
+        }
+        #expect(store.loadStep5() == .missing)
+        #expect(try store.withdrawStep5(pending: id, expected: nil, validate: expectLocked, retire: expectLocked) == .withdrawn)
+        #expect(throws: (any Error).self) {
+            try store.writeStep5(payload, validate: { throw CocoaError(.fileReadNoSuchFile) })
+        }
+        #expect(try store.commitStep5(loadedID: id, alreadyAccepted: false,
+            pairingBlocksNewAcceptance: false, storeProgress: { Issue.record("withdrawn") }) == .noHandoff)
+    }
+
+    @Test func receiverProgressPreventsWithdrawalBeforeReceipt() throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let id = UUID()
+        let store = SetupMailboxStore(directory: dir)
+        try writePending(id, in: dir)
+        guard case .ready(let payload) = store.loadStep5() else { Issue.record("missing"); return }
+        let progress = SetupContinuation(accepted: SetupAcceptedStep5Snapshot(handoffID: id,
+            journalRootPath: "/test/root", expectedInstanceID: "test-home", expectedCAFingerprint: sampleFingerprint))
+        try JSONEncoder().encode(progress).write(to: SetupContinuationStore(directory: dir).fileURL)
+        #expect(try store.withdrawStep5(pending: id, expected: payload, validate: {},
+            retire: { Issue.record("claimed") }) == .claimed)
+        #expect(store.loadStep5() == .ready(payload))
+    }
+
+    @Test(arguments: ["solstone-setup-handoff-refusals.json", "solstone-setup-handoff-refused.json",
+                      "solstone-setup-handoff-accepted.json", "solstone-setup-continuation.json"])
+    func failedReadDoesNotRetire(_ name: String) throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        try Data("broken".utf8).write(to: dir.appendingPathComponent(name))
+        #expect(throws: (any Error).self) {
+            try SetupMailboxStore(directory: dir).withdrawStep5(pending: UUID(), expected: nil,
+                validate: {}, retire: { Issue.record("unknown state") })
+        }
+    }
+
     @Test func terminalRefusalSurvivesNewResponsesAndChangedPairing() throws {
         let dir = try makeTempDir()
         defer { try? FileManager.default.removeItem(at: dir) }
@@ -64,6 +124,10 @@ struct SetupHandoffStoreTests {
         #expect(FileManager.default.fileExists(atPath: dir.appendingPathComponent("solstone-setup-handoff.json").path))
         let rebuilt = SetupMailboxStore(directory: dir)
         let decisionWasPersisted = failingName == "solstone-setup-handoff-refused.json"
+        if decisionWasPersisted {
+            #expect(try rebuilt.withdrawStep5(pending: id, expected: nil, validate: {}, retire: {}) ==
+                    .refused(SetupHandoffRefusal(handoffID: id, reason: .heldPairing)))
+        }
         let result = try rebuilt.commitStep5(loadedID: id, alreadyAccepted: false,
             pairingBlocksNewAcceptance: false, storeProgress: {})
         #expect(result == (decisionWasPersisted ? .rejected(.heldPairing) : .accepted))

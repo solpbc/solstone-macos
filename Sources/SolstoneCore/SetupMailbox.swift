@@ -182,6 +182,13 @@ public enum SetupCommitResult: Sendable, Equatable {
     case lockTimeout
 }
 
+public enum SetupWithdrawal: Equatable, Sendable {
+    case withdrawn
+    case claimed
+    case accepted
+    case refused(SetupHandoffRefusal)
+}
+
 public struct SetupMailboxStore: Sendable {
     public let directory: URL
     private let replace: @Sendable (Data, URL) throws -> Void
@@ -313,7 +320,7 @@ public struct SetupMailboxStore: Sendable {
         return .ready(handoff)
     }
 
-    public func writeStep5(_ handoff: SetupHandoff) throws {
+    public func writeStep5(_ handoff: SetupHandoff, validate: () throws -> Void = {}) throws {
         guard handoff.isValidStep5Payload else {
             throw SetupMailboxError.malformedPayload
         }
@@ -321,11 +328,68 @@ public struct SetupMailboxStore: Sendable {
         encoder.outputFormatting = [.sortedKeys]
         let data = try encoder.encode(handoff)
         let acquired = try withLock(on: inboundLockURL) {
+            try validate()
             try replace(data, inboundHandoffURL)
         }
         guard acquired else {
             throw SetupMailboxError.lockTimeout
         }
+    }
+
+    /// Serializes withdrawal with both publication and the receiver's final read.
+    /// The sender checks its private obligation under this lock and retires it last.
+    public func withdrawStep5(
+        pending: UUID?,
+        expected: SetupHandoff?,
+        validate: () throws -> Void,
+        retire: () throws -> Void
+    ) throws -> SetupWithdrawal {
+        var result = SetupWithdrawal.withdrawn
+        let acquired = try withLock(on: inboundLockURL) {
+            try validate()
+            let receipt = try readIfPresent(SetupHandoffReceipt.self, at: inboundReceiptURL)
+            let refusal = try readIfPresent(SetupHandoffRefusal.self, at: refusalURL)
+            let history = try refusalHistory()
+            let progress = try readIfPresent(SetupContinuation.self,
+                at: directory.appendingPathComponent("solstone-setup-continuation.json"))
+            guard receipt.map({ $0.schema == SetupHandoffReceipt.schemaV1 && $0.stepIndex == 5 }) ?? true,
+                  refusal.map({ $0.schema == SetupHandoffRefusal.schemaV1 && $0.stepIndex == 5 }) ?? true,
+                  progress?.accepted?.isValid != false else { throw SetupMailboxError.malformedPayload }
+            if let pending {
+                if receipt?.handoffID == pending {
+                    result = .accepted
+                    return
+                }
+                if let refusal, refusal.handoffID == pending {
+                    result = .refused(refusal)
+                    return
+                }
+                if let reason = history.reasons[pending.uuidString.lowercased()] {
+                    result = .refused(SetupHandoffRefusal(handoffID: pending, reason: reason))
+                    return
+                }
+                if progress?.accepted?.handoffID == pending {
+                    result = .claimed
+                    return
+                }
+            }
+            if let queued = try readIfPresent(SetupHandoff.self, at: inboundHandoffURL) {
+                guard queued.handoffID == pending, queued.isValidStep5Payload,
+                      queued == expected else { throw SetupMailboxError.malformedPayload }
+                try remove(inboundHandoffURL)
+                guard try readIfPresent(SetupHandoff.self, at: inboundHandoffURL) == nil else {
+                    throw CocoaError(.fileWriteUnknown)
+                }
+            }
+            try retire()
+        }
+        guard acquired else { throw SetupMailboxError.lockTimeout }
+        return result
+    }
+
+    private func readIfPresent<T: Decodable>(_ type: T.Type, at url: URL) throws -> T? {
+        do { return try JSONDecoder().decode(type, from: Data(contentsOf: url)) }
+        catch let error as CocoaError where error.code == .fileReadNoSuchFile { return nil }
     }
 
     public func readStep5Receipt() throws -> SetupHandoffReceipt? {
