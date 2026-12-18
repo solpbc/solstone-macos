@@ -1900,6 +1900,1739 @@ struct ObsidianDeliveryTests {
     }
 }
 
+@Suite("Obsidian cross-window deletion")
+struct ObsidianCrossWindowDeletionTests {
+    // MARK: - Pre-fix falsification (uses only pre-existing ObsidianEngine and Fixture APIs)
+
+    @Test func firstGraceDropsNeverSealedPendingEntryAcrossWindowBoundary() async throws {
+        let fixture = try Fixture()
+        let engine = await fixture.makeEngine()
+        await engine.adoptVault(root: fixture.root, name: "Notes")
+        await engine.setFirstSendCleared()
+
+        try fixture.write("a.md", "fleeting across windows", at: date("2026-11-08T10:04:03-07:00"))
+        await engine.scan(now: date("2026-11-08T10:04:06-07:00"))
+        await engine.closeDueWindows(now: date("2026-11-08T10:04:06-07:00"))
+
+        try fixture.delete("a.md")
+        await engine.scan(now: date("2026-11-08T10:05:07-07:00"))
+        await engine.closeDueWindows(now: date("2026-11-08T10:05:07-07:00"))
+
+        await engine.scan(now: date("2026-11-08T10:06:08-07:00"))
+        await engine.closeDueWindows(now: date("2026-11-08T10:06:08-07:00"))
+
+        await engine.closeDueWindows(now: date("2026-11-08T10:07:09-07:00"))
+        #expect(await engine.outboxFiles().isEmpty)
+
+        await engine.closeDueWindows(now: date("2026-11-08T10:12:14-07:00"))
+        #expect(await engine.outboxFiles().isEmpty)
+        #expect(try fixture.pendingEntryFiles().isEmpty)
+        let pendingDirs = try FileManager.default.contentsOfDirectory(atPath: fixture.store.appendingPathComponent("pending").path)
+        #expect(pendingDirs.isEmpty)
+        let snap = await engine.snapshot()
+        #expect(snap.waiting == 0)
+        #expect(snap.state.firstSyncTotal == nil)
+        #expect(snap.state.firstSyncDelivered == 0)
+    }
+
+    @Test func pendingGraceDropsUnsentEditAndEmitsSingleRemovedAcrossWindowBoundary() async throws {
+        let fixture = try Fixture()
+        try fixture.write("a.md", "sealed original", at: date("2026-11-08T08:00:00-07:00"))
+        let engine = await fixture.makeEngine()
+        await engine.adoptVault(root: fixture.root, name: "Notes")
+        await engine.setFirstSendCleared()
+        await engine.scan(now: date("2026-11-08T08:30:00-07:00"))
+        await engine.closeDueWindows(now: date("2026-11-08T09:00:00-07:00"))
+        for file in await engine.outboxFiles() { await engine.markDelivered(file) }
+
+        try fixture.write("a.md", "unsent edit", at: date("2026-11-08T10:04:03-07:00"))
+        await engine.scan(now: date("2026-11-08T10:04:06-07:00"))
+        await engine.closeDueWindows(now: date("2026-11-08T10:04:06-07:00"))
+
+        try fixture.delete("a.md")
+        await engine.scan(now: date("2026-11-08T10:05:07-07:00"))
+        await engine.closeDueWindows(now: date("2026-11-08T10:05:07-07:00"))
+
+        await engine.scan(now: date("2026-11-08T10:06:08-07:00"))
+        await engine.closeDueWindows(now: date("2026-11-08T10:06:08-07:00"))
+
+        await engine.closeDueWindows(now: date("2026-11-08T10:07:09-07:00"))
+        #expect(await engine.outboxFiles().isEmpty)
+
+        await engine.closeDueWindows(now: date("2026-11-08T10:12:14-07:00"))
+        let lines = try await fixture.outboxLines(engine)
+        #expect(lines.count == 1)
+        #expect(lines[0]["change"] as? String == "removed")
+        #expect(lines[0]["path"] as? String == "a.md")
+        #expect(lines[0]["previous_path"] is NSNull)
+        #expect(lines[0]["text"] is NSNull)
+        #expect(lines[0]["content_hash"] is NSNull)
+        #expect(lines[0]["changed_at"] as? String == "2026-11-08T10:05:07-07:00")
+        #expect(try fixture.pendingEntryFiles().isEmpty)
+    }
+
+    // MARK: - Helpers
+
+    private func delivered(_ fixture: Fixture, _ notes: [(String, String)], at mtime: String = "2026-11-08T08:00:00-07:00") async throws -> ObsidianEngine {
+        for (path, text) in notes {
+            try fixture.write(path, text, at: date(mtime))
+        }
+        let engine = await fixture.makeEngine()
+        await engine.adoptVault(root: fixture.root, name: "Notes")
+        await engine.setFirstSendCleared()
+        await engine.scan(now: date("2026-11-08T08:30:00-07:00"))
+        await engine.closeDueWindows(now: date("2026-11-08T09:00:00-07:00"))
+        for file in await engine.outboxFiles() { await engine.markDelivered(file) }
+        return engine
+    }
+
+    private func pendingURL(_ store: URL, window: String, vault: String, path: String) -> URL {
+        store.appendingPathComponent("pending/\(window)/\(ObsidianWire.sha256Hex(Data("\(vault)\u{0}\(path)".utf8))).json")
+    }
+
+    private func tableURL(_ store: URL, vaultRoot: URL) -> URL {
+        store.appendingPathComponent("tables/\(String(ObsidianWire.sha256Hex(Data(vaultRoot.path.utf8)).prefix(16))).json")
+    }
+
+    private func pendingDirCount(_ store: URL) throws -> Int {
+        try FileManager.default.contentsOfDirectory(atPath: store.appendingPathComponent("pending").path).count
+    }
+
+    private func writeVaultFile(_ vault: URL, _ path: String, _ text: String, at mtime: Date) throws {
+        let url = vault.appendingPathComponent(path)
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Data(text.utf8).write(to: url)
+        var times = [timeval](repeating: timeval(tv_sec: Int(mtime.timeIntervalSince1970), tv_usec: 0), count: 2)
+        guard utimes(url.path, &times) == 0 else { throw CocoaError(.fileWriteUnknown) }
+    }
+
+    private func writeJSON(_ object: [String: Any], to url: URL) throws {
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        let data = try JSONSerialization.data(withJSONObject: object, options: [.sortedKeys])
+        try data.write(to: url)
+    }
+
+    private struct StoredTableFile: Codable {
+        var rows: [String: ObsidianTableRow]
+    }
+
+    private func readDecodedTable(_ store: URL, vaultRoot: URL) throws -> StoredTableFile {
+        try JSONDecoder().decode(StoredTableFile.self, from: Data(contentsOf: tableURL(store, vaultRoot: vaultRoot)))
+    }
+
+    private func writeDecodedTable(_ table: StoredTableFile, to store: URL, vaultRoot: URL) throws {
+        let url = tableURL(store, vaultRoot: vaultRoot)
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try JSONEncoder().encode(table).write(to: url)
+    }
+
+    private func readTableRows(_ store: URL, vaultRoot: URL) throws -> [String: [String: Any]] {
+        let data = try Data(contentsOf: tableURL(store, vaultRoot: vaultRoot))
+        let root = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        return try #require(root["rows"] as? [String: [String: Any]])
+    }
+
+    private func writeFile(_ text: String, to url: URL) throws {
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Data(text.utf8).write(to: url)
+    }
+
+    private func epoch(_ rfc3339: String) -> Int64 {
+        Int64(date(rfc3339).timeIntervalSince1970)
+    }
+
+    // MARK: - Acceptance coverage
+
+    @Test func multiWindowNeverSealedDeleteAndFirstSyncTotalAccounting() async throws {
+        // Multi-window W1 + W2 deleted in W3 while held, plus partial and negative-twin accounting.
+        let fixture = try Fixture()
+        try fixture.write("a.md", "initial-1", at: date("2026-11-08T10:01:00-07:00"))
+        try fixture.write("b.md", "keep-initial", at: date("2026-11-08T10:01:00-07:00"))
+        let engine = await fixture.makeEngine()
+        await engine.adoptVault(root: fixture.root, name: "Notes")
+        await engine.setFirstSendCleared()
+
+        var snap = await engine.scan(now: date("2026-11-08T10:02:00-07:00"))
+        #expect(snap.state.firstSyncTotal == 2)
+
+        // Second edit in W2 while W1 is still open, plus a post-first-scan note.
+        try fixture.write("a.md", "initial-2", at: date("2026-11-08T10:06:00-07:00"))
+        try fixture.write("post.md", "added later", at: date("2026-11-08T10:06:00-07:00"))
+        await engine.scan(now: date("2026-11-08T10:07:00-07:00"))
+
+        // Deleting a post-first-scan note leaves firstSyncTotal unchanged (2).
+        try fixture.delete("post.md")
+        await engine.scan(now: date("2026-11-08T10:08:00-07:00"))
+        snap = await engine.scan(now: date("2026-11-08T10:09:00-07:00"))
+        #expect(snap.state.firstSyncTotal == 2)
+
+        // Deleting a.md in W3 drops both W1 and W2 pending entries and decrements 2 -> 1.
+        try fixture.delete("a.md")
+        await engine.scan(now: date("2026-11-08T10:11:00-07:00"))
+        snap = await engine.scan(now: date("2026-11-08T10:12:00-07:00"))
+        #expect(snap.state.firstSyncTotal == 1)
+        #expect(snap.waiting == 1)
+
+        await engine.closeDueWindows(now: date("2026-11-08T11:00:00-07:00"))
+        let lines = try await fixture.outboxLines(engine)
+        #expect(lines.count == 1)
+        #expect(lines[0]["path"] as? String == "b.md")
+        #expect(try pendingDirCount(fixture.store) == 0)
+
+        for file in await engine.outboxFiles() { await engine.markDelivered(file) }
+        snap = await engine.snapshot()
+        #expect(snap.state.firstSyncTotal == nil)
+        #expect(snap.state.firstSyncDelivered == 0)
+        #expect(snap.waiting == 0)
+    }
+
+    @Test func previouslySealedSameAndMultiWindowDeleteEmitsSingleRemoved() async throws {
+        // Multi-window W1 + W2 deleted in W3.
+        let fixture = try Fixture()
+        let engine = try await delivered(fixture, [("a.md", "v0")])
+        try fixture.write("a.md", "v1", at: date("2026-11-08T10:01:00-07:00"))
+        await engine.scan(now: date("2026-11-08T10:02:00-07:00"))
+        try fixture.write("a.md", "v2", at: date("2026-11-08T10:06:00-07:00"))
+        await engine.scan(now: date("2026-11-08T10:07:00-07:00"))
+        try fixture.delete("a.md")
+        await engine.scan(now: date("2026-11-08T10:11:00-07:00"))
+        await engine.scan(now: date("2026-11-08T10:12:00-07:00"))
+        await engine.closeDueWindows(now: date("2026-11-08T11:00:00-07:00"))
+
+        let lines = try await fixture.outboxLines(engine)
+        #expect(lines.count == 1)
+        #expect(lines[0]["change"] as? String == "removed")
+        #expect(lines[0]["path"] as? String == "a.md")
+        #expect(lines[0]["changed_at"] as? String == "2026-11-08T10:11:00-07:00")
+        #expect(try pendingDirCount(fixture.store) == 0)
+
+        // Same-window edit and delete.
+        let same = try Fixture()
+        let sameEngine = try await delivered(same, [("s.md", "v0")])
+        try same.write("s.md", "v1", at: date("2026-11-08T10:01:00-07:00"))
+        await sameEngine.scan(now: date("2026-11-08T10:01:10-07:00"))
+        try same.delete("s.md")
+        await sameEngine.scan(now: date("2026-11-08T10:02:00-07:00"))
+        await sameEngine.scan(now: date("2026-11-08T10:03:00-07:00"))
+        await sameEngine.closeDueWindows(now: date("2026-11-08T11:00:00-07:00"))
+        let sameLines = try await same.outboxLines(sameEngine)
+        #expect(sameLines.count == 1)
+        #expect(sameLines[0]["change"] as? String == "removed")
+        #expect(sameLines[0]["path"] as? String == "s.md")
+        #expect(try pendingDirCount(same.store) == 0)
+    }
+
+    @Test func renameAcrossWindowsAndSealingWhileRenamePending() async throws {
+        // Never-sealed: A in W1, A -> B in W2, B deleted in W2 -> emits nothing.
+        let never = try Fixture()
+        let neverEngine = await never.makeEngine()
+        await neverEngine.adoptVault(root: never.root, name: "Notes")
+        await neverEngine.setFirstSendCleared()
+        try never.write("a.md", "draft", at: date("2026-11-08T10:01:00-07:00"))
+        await neverEngine.scan(now: date("2026-11-08T10:02:00-07:00"))
+        try never.rename("a.md", to: "b.md")
+        await neverEngine.scan(now: date("2026-11-08T10:06:00-07:00"))
+        try never.delete("b.md")
+        await neverEngine.scan(now: date("2026-11-08T10:07:00-07:00"))
+        await neverEngine.scan(now: date("2026-11-08T10:08:00-07:00"))
+        await neverEngine.closeDueWindows(now: date("2026-11-08T11:00:00-07:00"))
+        #expect(try await never.outboxLines(neverEngine).isEmpty)
+        #expect(try pendingDirCount(never.store) == 0)
+
+        // Previously-sealed: A sealed W0, A -> B in W2, B deleted in W3 -> only removed A.
+        let sealed = try Fixture()
+        let sealedEngine = try await delivered(sealed, [("a.md", "saved")])
+        try sealed.rename("a.md", to: "b.md")
+        await sealedEngine.scan(now: date("2026-11-08T10:06:00-07:00"))
+        try sealed.delete("b.md")
+        await sealedEngine.scan(now: date("2026-11-08T10:11:00-07:00"))
+        await sealedEngine.scan(now: date("2026-11-08T10:12:00-07:00"))
+        await sealedEngine.closeDueWindows(now: date("2026-11-08T11:00:00-07:00"))
+        let sealedLines = try await sealed.outboxLines(sealedEngine)
+        #expect(sealedLines.count == 1)
+        #expect(sealedLines[0]["change"] as? String == "removed")
+        #expect(sealedLines[0]["path"] as? String == "a.md")
+
+        // W1 seals A while A -> B and new A2 are pending in W2: A2 is NOT falsely stamped.
+        let split = try Fixture()
+        let splitEngine = await split.makeEngine()
+        await splitEngine.adoptVault(root: split.root, name: "Notes")
+        await splitEngine.setFirstSendCleared()
+        try split.write("a.md", "first-incarnation", at: date("2026-11-08T10:01:00-07:00"))
+        await splitEngine.scan(now: date("2026-11-08T10:02:00-07:00"))
+        try split.rename("a.md", to: "b.md")
+        await splitEngine.scan(now: date("2026-11-08T10:06:00-07:00"))
+        try split.write("a.md", "second-incarnation", at: date("2026-11-08T10:06:05-07:00"))
+        await splitEngine.scan(now: date("2026-11-08T10:06:10-07:00"))
+        // Close only W1 (closes at 10:06:30); W2 closes at 10:11:30.
+        await splitEngine.closeDueWindows(now: date("2026-11-08T10:07:00-07:00"))
+        let w1Lines = try await split.outboxLines(splitEngine)
+        #expect(w1Lines.count == 1)
+        #expect(w1Lines[0]["path"] as? String == "a.md")
+        for file in await splitEngine.outboxFiles() { await splitEngine.markDelivered(file) }
+
+        // Delete never-sealed A2: zero lines emitted.
+        try split.delete("a.md")
+        await splitEngine.scan(now: date("2026-11-08T10:07:30-07:00"))
+        await splitEngine.scan(now: date("2026-11-08T10:08:00-07:00"))
+        let splitPendingA = pendingURL(split.store, window: "20261108-100500_300", vault: "Notes", path: "a.md")
+        let splitPendingB = pendingURL(split.store, window: "20261108-100500_300", vault: "Notes", path: "b.md")
+        #expect(!FileManager.default.fileExists(atPath: splitPendingA.path))
+        #expect(FileManager.default.fileExists(atPath: splitPendingB.path))
+        #expect(try split.pendingEntryFiles().count == 1)
+        // Delete B (which was sealed at A in W1): emits removed A.
+        try split.delete("b.md")
+        await splitEngine.scan(now: date("2026-11-08T10:08:30-07:00"))
+        await splitEngine.scan(now: date("2026-11-08T10:09:00-07:00"))
+        await splitEngine.closeDueWindows(now: date("2026-11-08T11:00:00-07:00"))
+        let afterLines = try await split.outboxLines(splitEngine)
+        #expect(afterLines.count == 1)
+        #expect(afterLines[0]["change"] as? String == "removed")
+        #expect(afterLines[0]["path"] as? String == "a.md")
+        #expect(afterLines[0]["changed_at"] as? String == "2026-11-08T10:08:30-07:00")
+    }
+
+    @Test func multiVaultSwitchClosesWindowForInactiveVault() async throws {
+        let fixture = try Fixture()
+        let other = fixture.base.appendingPathComponent("Other", isDirectory: true)
+        try FileManager.default.createDirectory(at: other.appendingPathComponent(".obsidian"), withIntermediateDirectories: true)
+
+        let engine = await fixture.makeEngine()
+        await engine.adoptVault(root: fixture.root, name: "Notes")
+        await engine.setFirstSendCleared()
+        try fixture.write("a.md", "from notes", at: date("2026-11-08T10:01:00-07:00"))
+        await engine.scan(now: date("2026-11-08T10:02:00-07:00"))
+
+        await engine.adoptVault(root: other, name: "Other")
+        await engine.setFirstSendCleared()
+        await engine.closeDueWindows(now: date("2026-11-08T10:10:00-07:00"))
+        let notesRow = try #require(try readTableRows(fixture.store, vaultRoot: fixture.root)["a.md"])
+        #expect(notesRow["sentWindow"] as? String == "20261108-100000_300")
+        #expect(notesRow["pendingKeys"] == nil)
+        #expect(try await fixture.outboxLines(engine).count == 1)
+        for file in await engine.outboxFiles() { await engine.markDelivered(file) }
+
+        await engine.adoptVault(root: fixture.root, name: "Notes")
+        try fixture.delete("a.md")
+        await engine.scan(now: date("2026-11-08T10:15:00-07:00"))
+        await engine.scan(now: date("2026-11-08T10:16:00-07:00"))
+        await engine.closeDueWindows(now: date("2026-11-08T11:00:00-07:00"))
+        let lines = try await fixture.outboxLines(engine)
+        #expect(lines.count == 1)
+        #expect(lines[0]["change"] as? String == "removed")
+        #expect(lines[0]["path"] as? String == "a.md")
+    }
+
+    @Test func pathReuseSlotAdoptionLexicalOrdersAndEdgeCases() async throws {
+        // Basic slot adoption: deleting B transfers slot to A2; deleting A2 before packing emits removed A.
+        let basic = try Fixture()
+        let basicEngine = try await delivered(basic, [("a.md", "orig")])
+        try basic.rename("a.md", to: "b.md")
+        await basicEngine.scan(now: date("2026-11-08T09:10:00-07:00"))
+        try basic.write("a.md", "replacement", at: date("2026-11-08T09:10:10-07:00"))
+        await basicEngine.scan(now: date("2026-11-08T09:10:20-07:00"))
+        try basic.delete("b.md")
+        await basicEngine.scan(now: date("2026-11-08T09:11:00-07:00"))
+        await basicEngine.scan(now: date("2026-11-08T09:11:30-07:00"))
+        #expect(try basic.pendingEntryFiles().count == 1)
+        try basic.delete("a.md")
+        await basicEngine.scan(now: date("2026-11-08T09:12:00-07:00"))
+        await basicEngine.scan(now: date("2026-11-08T09:12:30-07:00"))
+        await basicEngine.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let basicLines = try await basic.outboxLines(basicEngine)
+        #expect(basicLines.count == 1)
+        #expect(basicLines[0]["change"] as? String == "removed")
+        #expect(basicLines[0]["path"] as? String == "a.md")
+
+        // Same-scan deletion emits one removal of sealed origin in both lexical orders.
+        for (origin, moved) in [("a.md", "b.md"), ("z.md", "a.md")] {
+            let lex = try Fixture()
+            let lexEngine = try await delivered(lex, [(origin, "orig")])
+            try lex.rename(origin, to: moved)
+            await lexEngine.scan(now: date("2026-11-08T09:10:00-07:00"))
+            try lex.write(origin, "replacement", at: date("2026-11-08T09:10:10-07:00"))
+            await lexEngine.scan(now: date("2026-11-08T09:10:20-07:00"))
+            try lex.delete(origin)
+            try lex.delete(moved)
+            await lexEngine.scan(now: date("2026-11-08T09:11:00-07:00"))
+            await lexEngine.scan(now: date("2026-11-08T09:11:30-07:00"))
+            await lexEngine.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+            let lines = try await lex.outboxLines(lexEngine)
+            #expect(lines.count == 1)
+            #expect(lines[0]["change"] as? String == "removed")
+            #expect(lines[0]["path"] as? String == origin)
+        }
+
+        // (a) Slot-transferred A2 renamed A -> E in same window emits renamed A -> E.
+        let ren = try Fixture()
+        let renEngine = try await delivered(ren, [("a.md", "orig")])
+        try ren.rename("a.md", to: "b.md")
+        await renEngine.scan(now: date("2026-11-08T09:10:00-07:00"))
+        try ren.write("a.md", "replacement", at: date("2026-11-08T09:10:10-07:00"))
+        await renEngine.scan(now: date("2026-11-08T09:10:20-07:00"))
+        try ren.delete("b.md")
+        await renEngine.scan(now: date("2026-11-08T09:11:00-07:00"))
+        await renEngine.scan(now: date("2026-11-08T09:11:30-07:00"))
+        try ren.rename("a.md", to: "e.md")
+        await renEngine.scan(now: date("2026-11-08T09:12:00-07:00"))
+        await renEngine.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let renLines = try await ren.outboxLines(renEngine)
+        #expect(renLines.count == 1)
+        #expect(renLines[0]["change"] as? String == "renamed")
+        #expect(renLines[0]["previous_path"] as? String == "a.md")
+        #expect(renLines[0]["path"] as? String == "e.md")
+
+        // (b) Slot-transferred A2 with mtime in W_old <= W0 is re-stamped past W0 and survives reload while outbox/W0 exists.
+        let restamp = try Fixture()
+        try restamp.write("a.md", "orig", at: date("2026-11-08T08:00:05-07:00"))
+        let restampEngine = await restamp.makeEngine()
+        await restampEngine.adoptVault(root: restamp.root, name: "Notes")
+        await restampEngine.setFirstSendCleared()
+        await restampEngine.scan(now: date("2026-11-08T08:30:00-07:00"))
+        await restampEngine.closeDueWindows(now: date("2026-11-08T09:00:00-07:00"))
+        // Keep outbox/20261108-080000_300 undelivered.
+        #expect(await restampEngine.outboxFiles().count == 1)
+        try restamp.rename("a.md", to: "b.md")
+        await restampEngine.scan(now: date("2026-11-08T09:10:00-07:00"))
+        try restamp.write("a.md", "replacement", at: date("2026-11-08T08:01:00-07:00"))
+        await restampEngine.scan(now: date("2026-11-08T09:10:30-07:00"))
+        try restamp.delete("b.md")
+        await restampEngine.scan(now: date("2026-11-08T09:11:00-07:00"))
+        await restampEngine.scan(now: date("2026-11-08T09:12:00-07:00"))
+        #expect(!FileManager.default.fileExists(atPath: pendingURL(restamp.store, window: "20261108-080000_300", vault: "Notes", path: "a.md").path))
+        #expect(FileManager.default.fileExists(atPath: pendingURL(restamp.store, window: "20261108-091000_300", vault: "Notes", path: "a.md").path))
+
+        let reloaded = await restamp.makeEngine()
+        await reloaded.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let restampLines = try await restamp.outboxLines(reloaded)
+        #expect(restampLines.contains { ($0["text"] as? String) == "replacement" })
+        #expect(restampLines.allSatisfy { ($0["change"] as? String) != "removed" })
+
+        // (c) Unrepresented tooLarge A2 at A does not suppress removed A.
+        let large = try Fixture()
+        let largeEngine = try await delivered(large, [("a.md", "orig")])
+        try large.rename("a.md", to: "b.md")
+        await largeEngine.scan(now: date("2026-11-08T09:10:00-07:00"))
+        try large.write("a.md", String(repeating: "x", count: ObsidianWire.maxNoteBytes + 1), at: date("2026-11-08T09:10:10-07:00"))
+        await largeEngine.scan(now: date("2026-11-08T09:10:20-07:00"))
+        try large.delete("b.md")
+        await largeEngine.scan(now: date("2026-11-08T09:11:00-07:00"))
+        await largeEngine.scan(now: date("2026-11-08T09:11:30-07:00"))
+        await largeEngine.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let largeLines = try await large.outboxLines(largeEngine)
+        #expect(largeLines.count == 1)
+        #expect(largeLines[0]["change"] as? String == "removed")
+        #expect(largeLines[0]["path"] as? String == "a.md")
+    }
+
+    @Test func doubleSealedDisplacementAndSameWindowCollapse() async throws {
+        func setupDisplaced() async throws -> (Fixture, ObsidianEngine) {
+            let fixture = try Fixture()
+            let engine = try await delivered(fixture, [("a.md", "note-a"), ("c.md", "note-c")])
+            try fixture.rename("a.md", to: "b.md")
+            await engine.scan(now: date("2026-11-08T09:10:00-07:00"))
+            try fixture.rename("c.md", to: "a.md")
+            await engine.scan(now: date("2026-11-08T09:10:30-07:00"))
+            try fixture.delete("b.md")
+            await engine.scan(now: date("2026-11-08T09:11:00-07:00"))
+            await engine.scan(now: date("2026-11-08T09:11:30-07:00"))
+            return (fixture, engine)
+        }
+
+        // If C seals at A, deleting A emits only removed A.
+        let (f1, e1) = try await setupDisplaced()
+        await e1.closeDueWindows(now: date("2026-11-08T09:20:00-07:00"))
+        for file in await e1.outboxFiles() { await e1.markDelivered(file) }
+        try f1.delete("a.md")
+        await e1.scan(now: date("2026-11-08T09:25:00-07:00"))
+        await e1.scan(now: date("2026-11-08T09:26:00-07:00"))
+        await e1.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let l1 = try await f1.outboxLines(e1)
+        #expect(l1.count == 1)
+        #expect(l1[0]["change"] as? String == "removed")
+        #expect(l1[0]["path"] as? String == "a.md")
+
+        // If C is deleted before packing, both removed A and removed C are emitted.
+        let (f2, e2) = try await setupDisplaced()
+        try f2.delete("a.md")
+        await e2.scan(now: date("2026-11-08T09:12:00-07:00"))
+        await e2.scan(now: date("2026-11-08T09:12:30-07:00"))
+        await e2.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let l2 = try await f2.outboxLines(e2)
+        #expect(l2.allSatisfy { ($0["change"] as? String) == "removed" })
+        #expect(Set(l2.compactMap { $0["path"] as? String }) == ["a.md", "c.md"])
+
+        // Same-window C -> A -> E emits renamed C -> E and removed A.
+        let (f3, e3) = try await setupDisplaced()
+        try f3.rename("a.md", to: "e.md")
+        await e3.scan(now: date("2026-11-08T09:12:00-07:00"))
+        await e3.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let l3 = try await f3.outboxLines(e3)
+        #expect(l3.count == 2)
+        #expect(line(l3, "e.md")?["change"] as? String == "renamed")
+        #expect(line(l3, "e.md")?["previous_path"] as? String == "c.md")
+        #expect(line(l3, "a.md")?["change"] as? String == "removed")
+
+        // Same-window away-and-back C -> A -> C emits changed C and removed A.
+        let (f4, e4) = try await setupDisplaced()
+        try f4.rename("a.md", to: "c.md")
+        await e4.scan(now: date("2026-11-08T09:12:00-07:00"))
+        await e4.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let l4 = try await f4.outboxLines(e4)
+        #expect(l4.count == 2)
+        #expect(line(l4, "c.md")?["change"] as? String == "changed")
+        #expect(line(l4, "a.md")?["change"] as? String == "removed")
+    }
+
+    @Test func slotTransferOntoUnsealedCrossPathOccupantAndBackdatedClose() async throws {
+        func setupCrossPath(cMtime: String, cScanAt: String) async throws -> (Fixture, ObsidianEngine) {
+            let fixture = try Fixture()
+            let engine = try await delivered(fixture, [("a.md", "note-a")])
+            try fixture.write("c.md", "note-c", at: date(cMtime))
+            await engine.scan(now: date(cScanAt))
+            try fixture.rename("a.md", to: "b.md")
+            await engine.scan(now: date("2026-11-08T09:10:00-07:00"))
+            try fixture.rename("c.md", to: "a.md")
+            await engine.scan(now: date("2026-11-08T09:10:10-07:00"))
+            try fixture.delete("b.md")
+            await engine.scan(now: date("2026-11-08T09:10:20-07:00"))
+            await engine.scan(now: date("2026-11-08T09:10:30-07:00"))
+            return (fixture, engine)
+        }
+
+        // Deleting a.md before W1 closes emits only removed a.md (no removed c.md).
+        let (fa1, ea1) = try await setupCrossPath(cMtime: "2026-11-08T09:06:00-07:00", cScanAt: "2026-11-08T09:06:30-07:00")
+        try fa1.delete("a.md")
+        await ea1.scan(now: date("2026-11-08T09:10:40-07:00"))
+        await ea1.scan(now: date("2026-11-08T09:10:50-07:00"))
+        await ea1.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let la1 = try await fa1.outboxLines(ea1)
+        #expect(la1.count == 1)
+        #expect(la1[0]["change"] as? String == "removed")
+        #expect(la1[0]["path"] as? String == "a.md")
+        #expect(try pendingDirCount(fa1.store) == 0)
+
+        // Closing W1 (changed c.md) while W2 stays open, then deleting a.md emits both removed a.md and removed c.md.
+        let (fa2, ea2) = try await setupCrossPath(cMtime: "2026-11-08T09:06:00-07:00", cScanAt: "2026-11-08T09:06:30-07:00")
+        await ea2.closeDueWindows(now: date("2026-11-08T09:12:00-07:00"))
+        let fa2W1 = try await fa2.outboxLines(ea2)
+        #expect(fa2W1.count == 1)
+        #expect(fa2W1[0]["change"] as? String == "changed")
+        #expect(fa2W1[0]["path"] as? String == "c.md")
+        for file in await ea2.outboxFiles() { await ea2.markDelivered(file) }
+        try fa2.delete("a.md")
+        await ea2.scan(now: date("2026-11-08T09:12:10-07:00"))
+        await ea2.scan(now: date("2026-11-08T09:12:20-07:00"))
+        await ea2.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let la2 = try await fa2.outboxLines(ea2)
+        #expect(la2.count == 2)
+        #expect(la2.allSatisfy { ($0["change"] as? String) == "removed" })
+        #expect(Set(la2.compactMap { $0["path"] as? String }) == ["a.md", "c.md"])
+
+        // Closing W1 then W2 (renamed c -> a) clears displacedSealedPaths.
+        let (fa3, ea3) = try await setupCrossPath(cMtime: "2026-11-08T09:06:00-07:00", cScanAt: "2026-11-08T09:06:30-07:00")
+        await ea3.closeDueWindows(now: date("2026-11-08T09:12:00-07:00"))
+        let rowAfterW1 = try #require(try readTableRows(fa3.store, vaultRoot: fa3.root)["a.md"])
+        #expect(rowAfterW1["sealedPath"] as? String == "c.md")
+        #expect(rowAfterW1["displacedSealedPaths"] as? [String] == ["a.md"])
+        #expect(rowAfterW1["displacedSealedWindow"] as? String == "20261108-080000_300")
+        await ea3.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let rowAfterW2 = try #require(try readTableRows(fa3.store, vaultRoot: fa3.root)["a.md"])
+        #expect(rowAfterW2["sealedPath"] as? String == "a.md")
+        #expect(rowAfterW2["displacedSealedPaths"] == nil)
+        #expect(rowAfterW2["displacedSealedWindow"] == nil)
+        for file in await ea3.outboxFiles() { await ea3.markDelivered(file) }
+        try fa3.delete("a.md")
+        await ea3.scan(now: date("2026-11-08T10:05:00-07:00"))
+        await ea3.scan(now: date("2026-11-08T10:05:10-07:00"))
+        await ea3.closeDueWindows(now: date("2026-11-08T10:20:00-07:00"))
+        let la3 = try await fa3.outboxLines(ea3)
+        #expect(la3.count == 1)
+        #expect(la3[0]["change"] as? String == "removed")
+        #expect(la3[0]["path"] as? String == "a.md")
+
+        // Backdated c.md in W_old < W0: W_old closes while W2 stays open, then deleting a.md emits both removed a.md and removed c.md.
+        let (fb, eb) = try await setupCrossPath(cMtime: "2026-11-08T07:00:00-07:00", cScanAt: "2026-11-08T09:06:30-07:00")
+        await eb.closeDueWindows(now: date("2026-11-08T09:11:00-07:00"))
+        let fbOld = try await fb.outboxLines(eb)
+        #expect(fbOld.count == 1)
+        #expect(fbOld[0]["change"] as? String == "changed")
+        #expect(fbOld[0]["path"] as? String == "c.md")
+        for file in await eb.outboxFiles() { await eb.markDelivered(file) }
+        try fb.delete("a.md")
+        await eb.scan(now: date("2026-11-08T09:12:00-07:00"))
+        await eb.scan(now: date("2026-11-08T09:12:10-07:00"))
+        await eb.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let lb = try await fb.outboxLines(eb)
+        #expect(lb.count == 2)
+        #expect(lb.allSatisfy { ($0["change"] as? String) == "removed" })
+        #expect(Set(lb.compactMap { $0["path"] as? String }) == ["a.md", "c.md"])
+
+        // Before W1 closes, renaming a -> e or a -> c in W2 emits removed a.md; deleting the destination before W1 closes emits no removed c.md.
+        for dest in ["e.md", "c.md"] {
+            let (fc, ec) = try await setupCrossPath(cMtime: "2026-11-08T09:06:00-07:00", cScanAt: "2026-11-08T09:06:30-07:00")
+            try fc.rename("a.md", to: dest)
+            await ec.scan(now: date("2026-11-08T09:10:40-07:00"))
+            let removedPending = try JSONDecoder().decode(
+                ObsidianPendingEntry.self,
+                from: Data(contentsOf: pendingURL(fc.store, window: "20261108-091000_300", vault: "Notes", path: "a.md"))
+            )
+            #expect(removedPending.change == .removed)
+            let destPending = try JSONDecoder().decode(
+                ObsidianPendingEntry.self,
+                from: Data(contentsOf: pendingURL(fc.store, window: "20261108-091000_300", vault: "Notes", path: dest))
+            )
+            #expect(destPending.change == (dest == "c.md" ? .changed : .renamed))
+            try fc.delete(dest)
+            await ec.scan(now: date("2026-11-08T09:10:50-07:00"))
+            await ec.scan(now: date("2026-11-08T09:11:00-07:00"))
+            await ec.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+            let lc = try await fc.outboxLines(ec)
+            #expect(lc.count == 1)
+            #expect(lc[0]["change"] as? String == "removed")
+            #expect(lc[0]["path"] as? String == "a.md")
+            #expect(try pendingDirCount(fc.store) == 0)
+        }
+
+        // Normal sealed a -> b (W1) -> a (W2) -> e (W2) emits no spurious removed a.md; deleting e before W1 closes still emits removed a.md.
+        let fn = try Fixture()
+        let en = try await delivered(fn, [("a.md", "note-a")])
+        try fn.rename("a.md", to: "b.md")
+        await en.scan(now: date("2026-11-08T09:06:00-07:00"))
+        try fn.rename("b.md", to: "a.md")
+        await en.scan(now: date("2026-11-08T09:10:00-07:00"))
+        try fn.rename("a.md", to: "e.md")
+        await en.scan(now: date("2026-11-08T09:10:10-07:00"))
+        #expect(!FileManager.default.fileExists(atPath: pendingURL(fn.store, window: "20261108-091000_300", vault: "Notes", path: "a.md").path))
+        let movedPending = try JSONDecoder().decode(
+            ObsidianPendingEntry.self,
+            from: Data(contentsOf: pendingURL(fn.store, window: "20261108-091000_300", vault: "Notes", path: "e.md"))
+        )
+        #expect(movedPending.change == .renamed)
+        #expect(movedPending.previousPath == "b.md")
+        try fn.delete("e.md")
+        await en.scan(now: date("2026-11-08T09:10:20-07:00"))
+        await en.scan(now: date("2026-11-08T09:10:30-07:00"))
+        await en.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let ln = try await fn.outboxLines(en)
+        #expect(ln.count == 1)
+        #expect(ln[0]["change"] as? String == "removed")
+        #expect(ln[0]["path"] as? String == "a.md")
+        #expect(try pendingDirCount(fn.store) == 0)
+    }
+
+    @Test func deleteRecreateAndRenameOverPendingRemoved() async throws {
+        // Cross-window: A deleted W1, A2 created W2, A2 deleted W3 -> keeps W1 removed A, drops W2 A2.
+        let cross = try Fixture()
+        let crossEngine = try await delivered(cross, [("a.md", "v0")])
+        try cross.delete("a.md")
+        await crossEngine.scan(now: date("2026-11-08T09:10:00-07:00"))
+        await crossEngine.scan(now: date("2026-11-08T09:11:00-07:00"))
+        try cross.write("a.md", "a2", at: date("2026-11-08T09:16:00-07:00"))
+        await crossEngine.scan(now: date("2026-11-08T09:16:10-07:00"))
+        try cross.delete("a.md")
+        await crossEngine.scan(now: date("2026-11-08T09:21:00-07:00"))
+        await crossEngine.scan(now: date("2026-11-08T09:22:00-07:00"))
+        await crossEngine.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let crossLines = try await cross.outboxLines(crossEngine)
+        #expect(crossLines.count == 1)
+        #expect(crossLines[0]["change"] as? String == "removed")
+        #expect(crossLines[0]["changed_at"] as? String == "2026-11-08T09:10:00-07:00")
+
+        // Same-window: A deleted W1, A2 created W1, A2 deleted W2 -> emits removed A.
+        let same = try Fixture()
+        let sameEngine = try await delivered(same, [("a.md", "v0")])
+        try same.delete("a.md")
+        await sameEngine.scan(now: date("2026-11-08T09:10:00-07:00"))
+        await sameEngine.scan(now: date("2026-11-08T09:11:00-07:00"))
+        try same.write("a.md", "a2", at: date("2026-11-08T09:12:00-07:00"))
+        await sameEngine.scan(now: date("2026-11-08T09:12:10-07:00"))
+        try same.delete("a.md")
+        await sameEngine.scan(now: date("2026-11-08T09:16:00-07:00"))
+        await sameEngine.scan(now: date("2026-11-08T09:17:00-07:00"))
+        await sameEngine.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let sameLines = try await same.outboxLines(sameEngine)
+        #expect(sameLines.count == 1)
+        #expect(sameLines[0]["change"] as? String == "removed")
+        #expect(sameLines[0]["path"] as? String == "a.md")
+
+        // .renamed old -> A onto pending .removed A: same-window unsealed emits changed A and adopts slot.
+        let r1 = try Fixture()
+        let re1 = try await delivered(r1, [("a.md", "v0")])
+        try r1.delete("a.md")
+        await re1.scan(now: date("2026-11-08T09:10:00-07:00"))
+        await re1.scan(now: date("2026-11-08T09:11:00-07:00"))
+        try r1.write("old.md", "fresh", at: date("2026-11-08T09:11:30-07:00"))
+        await re1.scan(now: date("2026-11-08T09:11:35-07:00"))
+        try r1.rename("old.md", to: "a.md")
+        await re1.scan(now: date("2026-11-08T09:12:00-07:00"))
+        await re1.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let rl1 = try await r1.outboxLines(re1)
+        #expect(rl1.count == 1)
+        #expect(rl1[0]["change"] as? String == "changed")
+        #expect(rl1[0]["path"] as? String == "a.md")
+        #expect(rl1[0]["text"] as? String == "fresh")
+
+        // Deleting that slot-adopted A before packing emits removed A.
+        let r1b = try Fixture()
+        let re1b = try await delivered(r1b, [("a.md", "v0")])
+        try r1b.delete("a.md")
+        await re1b.scan(now: date("2026-11-08T09:10:00-07:00"))
+        await re1b.scan(now: date("2026-11-08T09:11:00-07:00"))
+        try r1b.write("old.md", "fresh", at: date("2026-11-08T09:11:30-07:00"))
+        await re1b.scan(now: date("2026-11-08T09:11:35-07:00"))
+        try r1b.rename("old.md", to: "a.md")
+        await re1b.scan(now: date("2026-11-08T09:12:00-07:00"))
+        try r1b.delete("a.md")
+        await re1b.scan(now: date("2026-11-08T09:16:00-07:00"))
+        await re1b.scan(now: date("2026-11-08T09:17:00-07:00"))
+        await re1b.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let rl1b = try await r1b.outboxLines(re1b)
+        #expect(rl1b.count == 1)
+        #expect(rl1b[0]["change"] as? String == "removed")
+        #expect(rl1b[0]["path"] as? String == "a.md")
+
+        // Cross-window unsealed old (09:05 + 09:10 edit) renamed -> A in W1 (09:10) over pending .removed A defers, then emits in 09:15.
+        let r2 = try Fixture()
+        let re2 = try await delivered(r2, [("a.md", "v0")])
+        try r2.delete("a.md")
+        await re2.scan(now: date("2026-11-08T09:10:00-07:00"))
+        await re2.scan(now: date("2026-11-08T09:11:00-07:00"))
+        try r2.write("old.md", "earlier", at: date("2026-11-08T09:06:00-07:00"))
+        await re2.scan(now: date("2026-11-08T09:11:30-07:00"))
+        try r2.write("old.md", "edited", at: date("2026-11-08T09:11:40-07:00"))
+        await re2.scan(now: date("2026-11-08T09:11:45-07:00"))
+        try r2.rename("old.md", to: "a.md")
+        await re2.scan(now: date("2026-11-08T09:12:00-07:00"))
+        #expect(try readTableRows(r2.store, vaultRoot: r2.root)["old.md"] != nil)
+        await re2.scan(now: date("2026-11-08T09:16:00-07:00"))
+        await re2.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let rl2 = try await r2.outboxLines(re2)
+        #expect(rl2.count == 4)
+        #expect(rl2[0]["change"] as? String == "changed")
+        #expect(rl2[0]["path"] as? String == "old.md")
+        #expect(rl2[1]["change"] as? String == "removed")
+        #expect(rl2[1]["path"] as? String == "a.md")
+        #expect(rl2[2]["change"] as? String == "changed")
+        #expect(rl2[2]["path"] as? String == "old.md")
+        #expect(rl2[3]["change"] as? String == "renamed")
+        #expect(rl2[3]["previous_path"] as? String == "old.md")
+        #expect(rl2[3]["path"] as? String == "a.md")
+
+        // Missing outside pending entry (09:05) fails closed and still defers the 09:10 rename over pending .removed A.
+        let r2b = try Fixture()
+        let re2b = try await delivered(r2b, [("a.md", "v0")])
+        try r2b.delete("a.md")
+        await re2b.scan(now: date("2026-11-08T09:10:00-07:00"))
+        await re2b.scan(now: date("2026-11-08T09:11:00-07:00"))
+        try r2b.write("old.md", "earlier", at: date("2026-11-08T09:06:00-07:00"))
+        await re2b.scan(now: date("2026-11-08T09:11:30-07:00"))
+        try r2b.write("old.md", "edited", at: date("2026-11-08T09:11:40-07:00"))
+        await re2b.scan(now: date("2026-11-08T09:11:45-07:00"))
+        try FileManager.default.removeItem(at: pendingURL(r2b.store, window: "20261108-090500_300", vault: "Notes", path: "old.md"))
+        try r2b.rename("old.md", to: "a.md")
+        await re2b.scan(now: date("2026-11-08T09:12:00-07:00"))
+        #expect(try readTableRows(r2b.store, vaultRoot: r2b.root)["old.md"] != nil)
+        await re2b.scan(now: date("2026-11-08T09:16:00-07:00"))
+        await re2b.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let rl2b = try await r2b.outboxLines(re2b)
+        #expect(rl2b.count == 3)
+        #expect(rl2b[0]["change"] as? String == "removed")
+        #expect(rl2b[0]["path"] as? String == "a.md")
+        #expect(rl2b[1]["change"] as? String == "changed")
+        #expect(rl2b[1]["path"] as? String == "old.md")
+        #expect(rl2b[2]["change"] as? String == "renamed")
+        #expect(rl2b[2]["previous_path"] as? String == "old.md")
+        #expect(rl2b[2]["path"] as? String == "a.md")
+
+        // Sealed old != A renamed -> A in W1 over pending .removed A defers in W1, then succeeds in 09:15.
+        let r3 = try Fixture()
+        let re3 = try await delivered(r3, [("a.md", "va"), ("old.md", "vo")])
+        try r3.delete("a.md")
+        await re3.scan(now: date("2026-11-08T09:10:00-07:00"))
+        await re3.scan(now: date("2026-11-08T09:11:00-07:00"))
+        try r3.rename("old.md", to: "a.md")
+        await re3.scan(now: date("2026-11-08T09:12:00-07:00"))
+        #expect(try readTableRows(r3.store, vaultRoot: r3.root)["old.md"] != nil)
+        await re3.scan(now: date("2026-11-08T09:16:00-07:00"))
+        await re3.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let rl3 = try await r3.outboxLines(re3)
+        #expect(rl3.count == 2)
+        #expect(rl3[0]["change"] as? String == "removed")
+        #expect(rl3[1]["change"] as? String == "renamed")
+        #expect(rl3[1]["previous_path"] as? String == "old.md")
+    }
+
+    @Test func collisionBumpsDefersAtomicallyAndAllowsClockRollback() async throws {
+        // Legacy nil-vs-nil collision: defers when observed collides, bumps & succeeds once observed advances.
+        let col = try Fixture()
+        try writeJSON([
+            "enabled": true,
+            "vaultPath": col.root.path,
+            "vaultName": "Notes",
+            "firstSendCleared": true,
+            "firstScanDone": true,
+            "firstSyncDelivered": 0,
+            "lastScanMs": epoch("2026-11-08T09:40:30-07:00") * 1000,
+        ], to: col.store.appendingPathComponent("state.json"))
+        try writeJSON([
+            "rows": [
+                "b.md": [
+                    "mtimeMs": epoch("2026-11-08T09:40:00-07:00") * 1000,
+                    "size": 4,
+                    "fileID": 10,
+                    "contentHash": ObsidianWire.sha256Hex(Data("body".utf8)),
+                    "lastReportedMs": epoch("2026-11-08T09:40:00-07:00") * 1000,
+                    "sentWindow": "20261108-080000_300",
+                    "heldSinceMs": epoch("2026-11-08T09:40:30-07:00") * 1000,
+                    "tooLarge": false,
+                ] as [String: Any],
+            ] as [String: Any],
+        ], to: tableURL(col.store, vaultRoot: col.root))
+        let renamePending = pendingURL(col.store, window: "20261108-094000_300", vault: "Notes", path: "b.md")
+        try writeJSON([
+            "vault": "Notes",
+            "change": "renamed",
+            "path": "b.md",
+            "previousPath": "a.md",
+            "changedAt": ["epochSeconds": epoch("2026-11-08T09:40:05-07:00"), "offsetSeconds": Int64(-25200)] as [String: Int64],
+            "observedAt": ["epochSeconds": epoch("2026-11-08T09:40:10-07:00"), "offsetSeconds": Int64(-25200)] as [String: Int64],
+            "text": "body",
+            "contentHash": ObsidianWire.sha256Hex(Data("body".utf8)),
+            "firstSeen": false,
+        ], to: renamePending)
+        let blocker = pendingURL(col.store, window: "20261108-094000_300", vault: "Notes", path: "a.md")
+        try writeJSON([
+            "vault": "Notes",
+            "change": "changed",
+            "path": "a.md",
+            "changedAt": ["epochSeconds": epoch("2026-11-08T09:40:15-07:00"), "offsetSeconds": Int64(-25200)] as [String: Int64],
+            "observedAt": ["epochSeconds": epoch("2026-11-08T09:40:15-07:00"), "offsetSeconds": Int64(-25200)] as [String: Int64],
+            "text": "other",
+            "contentHash": ObsidianWire.sha256Hex(Data("other".utf8)),
+            "firstSeen": true,
+        ], to: blocker)
+
+        let colEngine = await col.makeEngine()
+        await colEngine.scan(now: date("2026-11-08T09:41:00-07:00"))
+        // Deferred atomically: b.md pending entry and table row both remain intact.
+        #expect(FileManager.default.fileExists(atPath: renamePending.path))
+        #expect(try readTableRows(col.store, vaultRoot: col.root)["b.md"] != nil)
+
+        // Advance observed to 09:45 window (free): succeeds and bumps removed a.md to 09:45.
+        await colEngine.scan(now: date("2026-11-08T09:46:00-07:00"))
+        #expect(!FileManager.default.fileExists(atPath: renamePending.path))
+        #expect(FileManager.default.fileExists(atPath: blocker.path))
+        #expect(FileManager.default.fileExists(atPath: pendingURL(col.store, window: "20261108-094500_300", vault: "Notes", path: "a.md").path))
+
+        // observed == sentWindow defers until observed advances.
+        let sameWin = try Fixture()
+        try sameWin.write("a.md", "v0", at: date("2026-11-08T09:40:05-07:00"))
+        let sameWinEngine = await sameWin.makeEngine()
+        await sameWinEngine.adoptVault(root: sameWin.root, name: "Notes")
+        await sameWinEngine.setFirstSendCleared()
+        await sameWinEngine.scan(now: date("2026-11-08T09:40:10-07:00"))
+        await sameWinEngine.closeDueWindows(now: date("2026-11-08T09:47:00-07:00"))
+        for file in await sameWinEngine.outboxFiles() { await sameWinEngine.markDelivered(file) }
+        try sameWin.delete("a.md")
+        await sameWinEngine.scan(now: date("2026-11-08T09:42:00-07:00"))
+        await sameWinEngine.scan(now: date("2026-11-08T09:43:00-07:00"))
+        #expect(try sameWin.pendingEntryFiles().isEmpty)
+        #expect(try readTableRows(sameWin.store, vaultRoot: sameWin.root)["a.md"] != nil)
+        await sameWinEngine.scan(now: date("2026-11-08T09:46:00-07:00"))
+        await sameWinEngine.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        #expect(try await sameWin.outboxLines(sameWinEngine).first?["change"] as? String == "removed")
+
+        // Clock rollback (observed < sentWindow) does not stall.
+        let back = try Fixture()
+        try back.write("a.md", "v0", at: date("2026-11-08T10:01:00-07:00"))
+        let backEngine = await back.makeEngine()
+        await backEngine.adoptVault(root: back.root, name: "Notes")
+        await backEngine.setFirstSendCleared()
+        await backEngine.scan(now: date("2026-11-08T10:02:00-07:00"))
+        await backEngine.closeDueWindows(now: date("2026-11-08T10:10:00-07:00"))
+        for file in await backEngine.outboxFiles() { await backEngine.markDelivered(file) }
+        try back.delete("a.md")
+        await backEngine.scan(now: date("2026-11-08T09:01:00-07:00"))
+        await backEngine.scan(now: date("2026-11-08T09:06:00-07:00"))
+        await backEngine.closeDueWindows(now: date("2026-11-08T09:20:00-07:00"))
+        let backLines = try await back.outboxLines(backEngine)
+        #expect(backLines.count == 1)
+        #expect(backLines[0]["change"] as? String == "removed")
+        #expect(backLines[0]["changed_at"] as? String == "2026-11-08T09:06:00-07:00")
+    }
+
+    @Test func unconfirmedDeletesAndUnreadablePendingFilePreservePending() async throws {
+        let fixture = try Fixture()
+        let engine = await fixture.makeEngine()
+        await engine.adoptVault(root: fixture.root, name: "Notes")
+        await engine.setFirstSendCleared()
+        try fixture.write("a.md", "keep", at: date("2026-11-08T10:01:00-07:00"))
+        await engine.scan(now: date("2026-11-08T10:02:00-07:00"))
+
+        // Single-miss hold preserves pending entry.
+        try fixture.delete("a.md")
+        await engine.scan(now: date("2026-11-08T10:06:00-07:00"))
+        #expect(try fixture.pendingEntryFiles().count == 1)
+
+        // Failed directory preserves pending entry.
+        fixture.walkHook.value = { walk in
+            walk.unreachableDirectories.insert("sub")
+            walk.failedDirectories.insert("sub")
+        }
+        await engine.scan(now: date("2026-11-08T10:07:00-07:00"))
+        #expect(try fixture.pendingEntryFiles().count == 1)
+
+        // Placeholder newcomer of matching size preserves pending entry.
+        fixture.walkHook.value = nil
+        try fixture.write("p.md", "same", at: date("2026-11-08T10:01:00-07:00"))
+        fixture.walkHook.value = { walk in walk.notes["p.md"]?.isPlaceholder = true }
+        await engine.scan(now: date("2026-11-08T10:08:00-07:00"))
+        #expect(try fixture.pendingEntryFiles().count == 1)
+        fixture.walkHook.value = nil
+        try fixture.delete("p.md")
+
+        // Unreadable newcomer of matching size preserves pending entry.
+        try fixture.write("u.md", "same", at: date("2026-11-08T10:01:00-07:00"))
+        try fixture.setPermissions("u.md", 0o000)
+        defer { try? fixture.setPermissions("u.md", 0o644) }
+        await engine.scan(now: date("2026-11-08T10:08:30-07:00"))
+        #expect(try fixture.pendingEntryFiles().count == 1)
+        try fixture.setPermissions("u.md", 0o644)
+        try fixture.delete("u.md")
+
+        // Unreadable pending file defers confirmed delete; succeeds once readable again.
+        let entry = try #require(try fixture.pendingEntryFiles().first)
+        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: entry.path)
+        defer { try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: entry.path) }
+        await engine.scan(now: date("2026-11-08T10:09:00-07:00"))
+        #expect(try fixture.pendingEntryFiles().count == 1)
+
+        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: entry.path)
+        await engine.scan(now: date("2026-11-08T10:10:00-07:00"))
+        #expect(try fixture.pendingEntryFiles().isEmpty)
+        await engine.closeDueWindows(now: date("2026-11-08T11:00:00-07:00"))
+        #expect(try await fixture.outboxLines(engine).isEmpty)
+    }
+
+    @Test func unrelatedSiblingsAndSecondVaultSamePathStayIntact() async throws {
+        let fixture = try Fixture()
+        let other = fixture.base.appendingPathComponent("Other", isDirectory: true)
+        try FileManager.default.createDirectory(at: other.appendingPathComponent(".obsidian"), withIntermediateDirectories: true)
+        try writeVaultFile(other, "a.md", "other vault text", at: date("2026-11-08T10:01:00-07:00"))
+        try fixture.write("a.md", "notes vault text", at: date("2026-11-08T10:01:00-07:00"))
+        try fixture.write("keep.md", "sibling intact", at: date("2026-11-08T10:01:00-07:00"))
+
+        let engine = await fixture.makeEngine()
+        await engine.adoptVault(root: other, name: "Other")
+        await engine.setFirstSendCleared()
+        await engine.scan(now: date("2026-11-08T10:02:00-07:00"))
+
+        await engine.adoptVault(root: fixture.root, name: "Notes")
+        await engine.setFirstSendCleared()
+        await engine.scan(now: date("2026-11-08T10:02:30-07:00"))
+
+        try fixture.delete("a.md")
+        await engine.scan(now: date("2026-11-08T10:06:00-07:00"))
+        await engine.scan(now: date("2026-11-08T10:07:00-07:00"))
+        await engine.closeDueWindows(now: date("2026-11-08T11:00:00-07:00"))
+
+        let lines = try await fixture.outboxLines(engine)
+        #expect(lines.count == 2)
+        #expect(lines.contains { ($0["vault"] as? String) == "Notes" && ($0["path"] as? String) == "keep.md" && ($0["text"] as? String) == "sibling intact" })
+        #expect(lines.contains { ($0["vault"] as? String) == "Other" && ($0["path"] as? String) == "a.md" && ($0["text"] as? String) == "other vault text" })
+    }
+
+    @Test func alreadyPackedOutboxAndAsideStayByteIdenticalOnDelete() async throws {
+        let fixture = try Fixture()
+        try fixture.write("a.md", "packed", at: date("2026-11-08T08:00:00-07:00"))
+        let engine = await fixture.makeEngine()
+        await engine.adoptVault(root: fixture.root, name: "Notes")
+        await engine.setFirstSendCleared()
+        await engine.scan(now: date("2026-11-08T08:30:00-07:00"))
+        await engine.closeDueWindows(now: date("2026-11-08T09:00:00-07:00"))
+        let packedFile = try #require(await engine.outboxFiles().first)
+        let packedBytes = try Data(contentsOf: packedFile.url)
+
+        // Add an aside file and verify it also stays byte-identical on delete.
+        let asideFile = fixture.store.appendingPathComponent("aside/20261108-070000_300/obsidian_aside.jsonl")
+        let asideBytes = Data("{\"aside\":true}\n".utf8)
+        try FileManager.default.createDirectory(at: asideFile.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try asideBytes.write(to: asideFile)
+
+        // Later pending edit in W1 is dropped, while removed targets the sealed path and packed stays identical.
+        try fixture.write("a.md", "later unsent edit", at: date("2026-11-08T10:01:00-07:00"))
+        await engine.scan(now: date("2026-11-08T10:02:00-07:00"))
+        try fixture.delete("a.md")
+        await engine.scan(now: date("2026-11-08T10:06:00-07:00"))
+        await engine.scan(now: date("2026-11-08T10:07:00-07:00"))
+        await engine.closeDueWindows(now: date("2026-11-08T11:00:00-07:00"))
+
+        #expect(try Data(contentsOf: packedFile.url) == packedBytes)
+        #expect(try Data(contentsOf: asideFile) == asideBytes)
+        let allLines = try await fixture.outboxLines(engine)
+        #expect(allLines.count == 2)
+        #expect(allLines[0]["text"] as? String == "packed")
+        #expect(allLines[1]["change"] as? String == "removed")
+        #expect(allLines[1]["path"] as? String == "a.md")
+    }
+
+    @Test func diskCommitAndSourceTotalsRecovery() async throws {
+        // commit-staging/ permissions are 0o700, and crash-before-commit.json cleans commit-staging/ without touching staging/upload-*.
+        let fixture = try Fixture()
+        let totalsDir = fixture.base.appendingPathComponent("totals", isDirectory: true)
+        let store = SourceTotals(directory: totalsDir, clock: .init(now: date("2026-11-08T08:00:00-07:00"), timeZone: denver))
+        let engine = ObsidianEngine(directory: fixture.store, timeZone: { denver }, sourceTotals: store)
+        await engine.load()
+        let commitStaging = fixture.store.appendingPathComponent("commit-staging", isDirectory: true)
+        let perms = try FileManager.default.attributesOfItem(atPath: commitStaging.path)[.posixPermissions] as? Int
+        #expect(perms == 0o700)
+
+        await engine.adoptVault(root: fixture.root, name: "Notes")
+        await engine.setFirstSendCleared()
+        try fixture.write("seed.md", "seed", at: date("2026-11-08T08:00:00-07:00"))
+        await engine.scan(now: date("2026-11-08T08:30:00-07:00"))
+        let leftover = commitStaging.appendingPathComponent("orphan")
+        try Data("junk".utf8).write(to: leftover)
+        let uploadBody = await engine.stagingDirectory.appendingPathComponent("upload-active")
+        try Data("in-flight".utf8).write(to: uploadBody)
+        let stateBefore = try Data(contentsOf: fixture.store.appendingPathComponent("state.json"))
+        let tableBefore = try Data(contentsOf: tableURL(fixture.store, vaultRoot: fixture.root))
+        let totalsBefore = store.view()?.obsidianTotal
+
+        _ = await engine.outboxFiles()
+        #expect(!FileManager.default.fileExists(atPath: leftover.path))
+        #expect(try Data(contentsOf: uploadBody) == Data("in-flight".utf8))
+        #expect(try Data(contentsOf: fixture.store.appendingPathComponent("state.json")) == stateBefore)
+        #expect(try Data(contentsOf: tableURL(fixture.store, vaultRoot: fixture.root)) == tableBefore)
+        #expect(store.view()?.obsidianTotal == totalsBefore)
+
+        // Simulated first-scan staging failure leaves firstScanDone, firstSyncTotal, lastScanMs unchanged.
+        let failFix = try Fixture()
+        let failTotals = SourceTotals(directory: failFix.base.appendingPathComponent("totals"), clock: .init(now: date("2026-11-08T08:00:00-07:00"), timeZone: denver))
+        let failEngine = ObsidianEngine(directory: failFix.store, timeZone: { denver }, sourceTotals: failTotals)
+        await failEngine.adoptVault(root: failFix.root, name: "Notes")
+        await failEngine.setFirstSendCleared()
+        let failStaging = failFix.store.appendingPathComponent("commit-staging")
+        try FileManager.default.removeItem(at: failStaging)
+        try Data("blocker".utf8).write(to: failStaging)
+        defer {
+            try? FileManager.default.removeItem(at: failStaging)
+            try? FileManager.default.createDirectory(at: failStaging, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+        }
+        try failFix.write("a.md", "hello", at: date("2026-11-08T08:00:00-07:00"))
+        let failedSnap = await failEngine.scan(now: date("2026-11-08T08:30:00-07:00"))
+        #expect(await failEngine.lastScanSucceeded == false)
+        #expect(failedSnap.state.firstScanDone == false)
+        #expect(failedSnap.state.firstSyncTotal == nil)
+        #expect(failedSnap.state.lastScanMs == nil)
+
+        // Mid-apply(commit) crash rolls forward idempotently (move 1 missing, move 2 staged, delete already gone, deepest-first rmdir).
+        let midFix = try Fixture()
+        try FileManager.default.createDirectory(at: midFix.store.appendingPathComponent("commit-staging"), withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+        try FileManager.default.createDirectory(at: midFix.store.appendingPathComponent("pending/20261108-080000_300/nested"), withIntermediateDirectories: true)
+        try writeFile("moved-already\n", to: midFix.store.appendingPathComponent("outbox/20261108-080000_300/first.jsonl"))
+        try Data("second-payload\n".utf8).write(to: midFix.store.appendingPathComponent("commit-staging/m2"))
+        try writeJSON([
+            "deletes": ["pending/20261108-080000_300/already-gone.json"] as [String],
+            "moves": [
+                ["from": "commit-staging/m1-gone", "to": "outbox/20261108-080000_300/first.jsonl", "skipIfExists": true] as [String: Any],
+                ["from": "commit-staging/m2", "to": "outbox/20261108-080000_300/second.jsonl", "skipIfExists": true] as [String: Any],
+            ] as [[String: Any]],
+            "removeEmptyDirs": ["pending/20261108-080000_300", "pending/20261108-080000_300/nested"] as [String],
+        ], to: midFix.store.appendingPathComponent("commit.json"))
+        let midEngine = await midFix.makeEngine()
+        #expect(!FileManager.default.fileExists(atPath: midFix.store.appendingPathComponent("commit.json").path))
+        #expect(!FileManager.default.fileExists(atPath: midFix.store.appendingPathComponent("pending/20261108-080000_300").path))
+        #expect(await midEngine.outboxFiles().count == 2)
+
+        // In-process apply(commit) failure recovers without double-counting on [.added(hA), .renamed(hA, hB)].
+        let rFix = try Fixture()
+        let rTotals = SourceTotals(directory: rFix.base.appendingPathComponent("totals"), clock: .init(now: date("2026-11-08T08:00:00-07:00"), timeZone: denver))
+        let rEngine = ObsidianEngine(directory: rFix.store, timeZone: { denver }, sourceTotals: rTotals)
+        await rEngine.adoptVault(root: rFix.root, name: "Notes")
+        await rEngine.setFirstSendCleared()
+        await rEngine.scan(now: date("2026-11-08T08:00:00-07:00"))
+        try rFix.write("a.md", "alpha", at: date("2026-11-08T09:01:00-07:00"))
+        await rEngine.scan(now: date("2026-11-08T09:02:00-07:00"))
+        try rFix.rename("a.md", to: "b.md")
+        await rEngine.scan(now: date("2026-11-08T09:11:00-07:00"))
+        let rOutbox = rFix.store.appendingPathComponent("outbox")
+        try FileManager.default.removeItem(at: rOutbox)
+        try Data("file".utf8).write(to: rOutbox)
+        await rEngine.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        #expect(rTotals.view()?.obsidianTotal == 1)
+        #expect(await rEngine.outboxFiles().isEmpty)
+        try FileManager.default.removeItem(at: rOutbox)
+        try FileManager.default.createDirectory(at: rOutbox, withIntermediateDirectories: true)
+        await rEngine.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        #expect(rTotals.view()?.obsidianTotal == 1)
+        #expect(try await rFix.outboxLines(rEngine).count == 2)
+
+        // In-process apply(commit) failure recovers without double-counting on [.removed(hA), .added(hA)].
+        let dFix = try Fixture()
+        let dTotals = SourceTotals(directory: dFix.base.appendingPathComponent("totals"), clock: .init(now: date("2026-11-08T08:00:00-07:00"), timeZone: denver))
+        let dEngine = ObsidianEngine(directory: dFix.store, timeZone: { denver }, sourceTotals: dTotals)
+        await dEngine.adoptVault(root: dFix.root, name: "Notes")
+        await dEngine.setFirstSendCleared()
+        try dFix.write("a.md", "baseline", at: date("2026-11-08T08:00:00-07:00"))
+        await dEngine.scan(now: date("2026-11-08T08:30:00-07:00"))
+        await dEngine.closeDueWindows(now: date("2026-11-08T09:00:00-07:00"))
+        for file in await dEngine.outboxFiles() { await dEngine.markDelivered(file) }
+        try dFix.delete("a.md")
+        await dEngine.scan(now: date("2026-11-08T09:01:00-07:00"))
+        await dEngine.scan(now: date("2026-11-08T09:02:00-07:00"))
+        try dFix.write("a.md", "recreated", at: date("2026-11-08T09:11:00-07:00"))
+        await dEngine.scan(now: date("2026-11-08T09:12:00-07:00"))
+        let dOutbox = dFix.store.appendingPathComponent("outbox")
+        try FileManager.default.removeItem(at: dOutbox)
+        try Data("file".utf8).write(to: dOutbox)
+        await dEngine.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        #expect(dTotals.view()?.obsidianTotal == 1)
+        #expect(await dEngine.outboxFiles().isEmpty)
+        try FileManager.default.removeItem(at: dOutbox)
+        try FileManager.default.createDirectory(at: dOutbox, withIntermediateDirectories: true)
+        await dEngine.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        #expect(dTotals.view()?.obsidianTotal == 1)
+        #expect(try await dFix.outboxLines(dEngine).count == 2)
+
+        // discardUnsentVault(), restartFirstSetup(), and adoptVault() each recover pending commit.json.
+        func seedPendingCommit() throws -> Fixture {
+            let f = try Fixture()
+            try FileManager.default.createDirectory(at: f.store.appendingPathComponent("commit-staging"), withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+            try Data("{\"v\":1}\n".utf8).write(to: f.store.appendingPathComponent("commit-staging/out"))
+            try writeJSON([
+                "deletes": [String](),
+                "moves": [["from": "commit-staging/out", "to": "outbox/20261108-080000_300/obsidian_keep.jsonl", "skipIfExists": true] as [String: Any]] as [[String: Any]],
+                "removeEmptyDirs": [String](),
+            ], to: f.store.appendingPathComponent("commit.json"))
+            return f
+        }
+        for mode in 0..<3 {
+            let f = try seedPendingCommit()
+            let e = ObsidianEngine(directory: f.store, timeZone: { denver })
+            switch mode {
+            case 0: await e.discardUnsentVault()
+            case 1: await e.restartFirstSetup()
+            default: await e.adoptVault(root: f.root, name: "Notes")
+            }
+            #expect(!FileManager.default.fileExists(atPath: f.store.appendingPathComponent("commit.json").path))
+            #expect(await e.outboxFiles().count == 1)
+        }
+
+        // Window with both a corrupt and an unreadable entry keeps both intact; corrupt-only window cleans up and decrements waiting.
+        let cFix = try Fixture()
+        let corruptURL = cFix.store.appendingPathComponent("pending/20261108-080000_300/00-corrupt.json")
+        let lockedURL = cFix.store.appendingPathComponent("pending/20261108-080000_300/01-locked.json")
+        try writeFile("not-json", to: corruptURL)
+        try writeFile("still-locked", to: lockedURL)
+        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: lockedURL.path)
+        defer { try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: lockedURL.path) }
+        let cEngine = await cFix.makeEngine()
+        await cEngine.adoptVault(root: cFix.root, name: "Notes")
+        await cEngine.setFirstSendCleared()
+        await cEngine.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        #expect(FileManager.default.fileExists(atPath: corruptURL.path))
+        #expect(FileManager.default.fileExists(atPath: lockedURL.path))
+        #expect(await cEngine.snapshot().waiting == 2)
+
+        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: lockedURL.path)
+        await cEngine.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        #expect(try cFix.pendingEntryFiles().isEmpty)
+        #expect(try pendingDirCount(cFix.store) == 0)
+        #expect(await cEngine.snapshot().waiting == 0)
+    }
+
+    @Test func legacyCompatibilityAndOverlapReconciliation() async throws {
+        // Literal pre-change JSON bytes decode cleanly.
+        let legacyRowJSON = Data(#"{"mtimeMs":1000,"size":4,"fileID":7,"contentHash":"abc","lastReportedMs":1000,"tooLarge":false}"#.utf8)
+        let decodedRow = try JSONDecoder().decode(ObsidianTableRow.self, from: legacyRowJSON)
+        #expect(decodedRow.incarnation == nil)
+        #expect(decodedRow.sealedPath == nil)
+        #expect(decodedRow.displacedSealedPaths == nil)
+        #expect(decodedRow.displacedSealedWindow == nil)
+        #expect(decodedRow.pendingKeys == nil)
+
+        let legacyPendingJSON = Data(#"{"vault":"Notes","change":"changed","path":"a.md","changedAt":{"epochSeconds":1000,"offsetSeconds":0},"observedAt":{"epochSeconds":1000,"offsetSeconds":0},"text":"hi","contentHash":"abc","firstSeen":true}"#.utf8)
+        let decodedPending = try JSONDecoder().decode(ObsidianPendingEntry.self, from: legacyPendingJSON)
+        #expect(decodedPending.incarnation == nil)
+        #expect(decodedPending.replacesSealedWindow == nil)
+        #expect(decodedPending.initialSync == nil)
+
+        // Legacy never-sealed cross-window drops, legacy tooLarge emits nothing, legacy chain stops at non-nil incarnation, legacy split-rename with W1 sealed fails closed.
+        let leg = try Fixture()
+        try writeJSON([
+            "enabled": true,
+            "vaultPath": leg.root.path,
+            "vaultName": "Notes",
+            "firstSendCleared": true,
+            "firstScanDone": true,
+            "firstSyncDelivered": 0,
+        ], to: leg.store.appendingPathComponent("state.json"))
+        try writeJSON([
+            "rows": [
+                "unsealed-b.md": ["mtimeMs": 1, "size": 2, "fileID": 1, "lastReportedMs": 1000, "heldSinceMs": epoch("2026-11-08T09:20:00-07:00") * 1000, "tooLarge": false] as [String: Any],
+                "legacy-big.md": ["mtimeMs": 1, "size": 9999999, "fileID": 2, "heldSinceMs": epoch("2026-11-08T09:20:00-07:00") * 1000, "tooLarge": true] as [String: Any],
+                "sealed-b.md": ["mtimeMs": 1, "size": 2, "fileID": 3, "lastReportedMs": 1000, "heldSinceMs": epoch("2026-11-08T09:20:00-07:00") * 1000, "tooLarge": false] as [String: Any],
+                "stop.md": ["mtimeMs": 1, "size": 2, "fileID": 4, "lastReportedMs": 1000, "heldSinceMs": epoch("2026-11-08T09:20:00-07:00") * 1000, "tooLarge": false] as [String: Any],
+            ] as [String: Any],
+        ], to: tableURL(leg.store, vaultRoot: leg.root))
+        try writeJSON([
+            "vault": "Notes", "change": "changed", "path": "unsealed-a.md",
+            "changedAt": ["epochSeconds": epoch("2026-11-08T09:01:00-07:00"), "offsetSeconds": Int64(-25200)] as [String: Int64],
+            "observedAt": ["epochSeconds": epoch("2026-11-08T09:01:00-07:00"), "offsetSeconds": Int64(-25200)] as [String: Int64],
+            "text": "x", "contentHash": "h", "firstSeen": true,
+        ], to: pendingURL(leg.store, window: "20261108-090000_300", vault: "Notes", path: "unsealed-a.md"))
+        try writeJSON([
+            "vault": "Notes", "change": "renamed", "path": "unsealed-b.md", "previousPath": "unsealed-a.md",
+            "changedAt": ["epochSeconds": epoch("2026-11-08T09:06:00-07:00"), "offsetSeconds": Int64(-25200)] as [String: Int64],
+            "observedAt": ["epochSeconds": epoch("2026-11-08T09:06:00-07:00"), "offsetSeconds": Int64(-25200)] as [String: Int64],
+            "text": "x", "contentHash": "h", "firstSeen": false,
+        ], to: pendingURL(leg.store, window: "20261108-090500_300", vault: "Notes", path: "unsealed-b.md"))
+        try writeJSON([
+            "vault": "Notes", "change": "renamed", "path": "sealed-b.md", "previousPath": "sealed-a.md",
+            "changedAt": ["epochSeconds": epoch("2026-11-08T09:06:00-07:00"), "offsetSeconds": Int64(-25200)] as [String: Int64],
+            "observedAt": ["epochSeconds": epoch("2026-11-08T09:06:00-07:00"), "offsetSeconds": Int64(-25200)] as [String: Int64],
+            "text": "y", "contentHash": "h2", "firstSeen": false,
+        ], to: pendingURL(leg.store, window: "20261108-090500_300", vault: "Notes", path: "sealed-b.md"))
+        let foreignEntry = pendingURL(leg.store, window: "20261108-090000_300", vault: "Notes", path: "stop.md")
+        try writeJSON([
+            "vault": "Notes", "change": "changed", "path": "stop.md",
+            "changedAt": ["epochSeconds": epoch("2026-11-08T09:01:00-07:00"), "offsetSeconds": Int64(-25200)] as [String: Int64],
+            "observedAt": ["epochSeconds": epoch("2026-11-08T09:01:00-07:00"), "offsetSeconds": Int64(-25200)] as [String: Int64],
+            "text": "foreign", "contentHash": "hf", "firstSeen": true, "incarnation": "inc-foreign",
+        ], to: foreignEntry)
+
+        let legEngine = await leg.makeEngine()
+        await legEngine.scan(now: date("2026-11-08T09:21:00-07:00"))
+        #expect(FileManager.default.fileExists(atPath: foreignEntry.path))
+        await legEngine.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let legLines = try await leg.outboxLines(legEngine)
+        let removedPaths = Set(legLines.filter { ($0["change"] as? String) == "removed" }.compactMap { $0["path"] as? String })
+        #expect(removedPaths == ["sealed-a.md", "stop.md"])
+        #expect(legLines.contains { ($0["path"] as? String) == "stop.md" && ($0["text"] as? String) == "foreign" })
+
+        // Legacy outbox/aside + pending overlap reconciles on load(), persists across second reload, skips different incarnation.
+        let ov = try Fixture()
+        let stamp = ObsidianStamp(epochSeconds: epoch("2026-11-08T08:00:05-07:00"), timeZone: denver)
+        let legacyLine = ObsidianNoteLine(change: .changed, vault: "Notes", path: "legacy.md", previousPath: nil, changedAt: stamp, observedAt: stamp, text: "old", contentHash: ObsidianWire.sha256Hex(Data("old".utf8)))
+        let otherLine = ObsidianNoteLine(change: .changed, vault: "Notes", path: "other.md", previousPath: nil, changedAt: stamp, observedAt: stamp, text: "oth", contentHash: ObsidianWire.sha256Hex(Data("oth".utf8)))
+        try writeJSON([
+            "enabled": true, "vaultPath": ov.root.path, "vaultName": "Notes",
+            "firstSendCleared": true, "firstScanDone": true, "firstSyncDelivered": 0,
+        ], to: ov.store.appendingPathComponent("state.json"))
+        try writeJSON([
+            "rows": [
+                "legacy.md": ["mtimeMs": stamp.epochSeconds * 1000, "size": 3, "fileID": 1, "lastReportedMs": stamp.epochSeconds * 1000, "tooLarge": false] as [String: Any],
+                "other.md": ["mtimeMs": stamp.epochSeconds * 1000, "size": 3, "fileID": 2, "lastReportedMs": stamp.epochSeconds * 1000, "tooLarge": false, "incarnation": "inc-new"] as [String: Any],
+            ] as [String: Any],
+        ], to: tableURL(ov.store, vaultRoot: ov.root))
+        try writeFile(String(decoding: legacyLine.encoded(), as: UTF8.self) + "\n", to: ov.store.appendingPathComponent("outbox/20261108-080000_300/obsidian_leg.jsonl"))
+        try writeFile(String(decoding: otherLine.encoded(), as: UTF8.self) + "\n", to: ov.store.appendingPathComponent("aside/20261108-080000_300/obsidian_oth.jsonl"))
+        let lockedOutbox = ov.store.appendingPathComponent("outbox/20261108-080000_300/obsidian_locked.jsonl")
+        try writeFile("ignored\n", to: lockedOutbox)
+        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: lockedOutbox.path)
+        defer { try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: lockedOutbox.path) }
+
+        let legPending = pendingURL(ov.store, window: "20261108-080000_300", vault: "Notes", path: "legacy.md")
+        let othPending = pendingURL(ov.store, window: "20261108-080000_300", vault: "Notes", path: "other.md")
+        let keepPending = pendingURL(ov.store, window: "20261108-080000_300", vault: "Notes", path: "keep.md")
+        try FileManager.default.createDirectory(at: legPending.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try JSONEncoder().encode(ObsidianPendingEntry(vault: "Notes", change: .changed, path: "legacy.md", previousPath: nil, changedAt: stamp, observedAt: stamp, text: "old", contentHash: legacyLine.contentHash, firstSeen: true))
+            .write(to: legPending)
+        try JSONEncoder().encode(ObsidianPendingEntry(vault: "Notes", change: .changed, path: "other.md", previousPath: nil, changedAt: stamp, observedAt: stamp, text: "oth", contentHash: otherLine.contentHash, firstSeen: true))
+            .write(to: othPending)
+        try JSONEncoder().encode(ObsidianPendingEntry(vault: "Notes", change: .changed, path: "keep.md", previousPath: nil, changedAt: stamp, observedAt: stamp, text: "unmatched", contentHash: "hx", firstSeen: true))
+            .write(to: keepPending)
+
+        _ = await ov.makeEngine()
+        #expect(!FileManager.default.fileExists(atPath: legPending.path))
+        #expect(!FileManager.default.fileExists(atPath: othPending.path))
+        #expect(FileManager.default.fileExists(atPath: keepPending.path))
+        let rows1 = try readTableRows(ov.store, vaultRoot: ov.root)
+        #expect(rows1["legacy.md"]?["sentWindow"] as? String == "20261108-080000_300")
+        #expect(rows1["legacy.md"]?["sealedPath"] as? String == "legacy.md")
+        #expect(rows1["other.md"]?["sentWindow"] == nil)
+
+        // Persists across a second reload.
+        let ov2 = await ov.makeEngine()
+        #expect(try readTableRows(ov.store, vaultRoot: ov.root)["legacy.md"]?["sealedPath"] as? String == "legacy.md")
+        _ = await ov2.snapshot()
+    }
+
+    @Test func legacySealedOccupantWithNilSealedPathPreservesOriginAndWindow() async throws {
+        let wOld = "20261108-070000_300"
+        let w0 = "20261108-080000_300"
+        let w2 = "20261108-091000_300"
+
+        func setupOccupant(clearIncarnation: Bool) async throws -> (Fixture, ObsidianEngine) {
+            let fixture = try Fixture()
+            let initial = try await delivered(fixture, [("a.md", "note-a"), ("c.md", "note-c")])
+            _ = await initial.snapshot()
+            var stored = try readDecodedTable(fixture.store, vaultRoot: fixture.root)
+            var cRow = try #require(stored.rows["c.md"])
+            cRow.sealedPath = nil
+            cRow.sentWindow = wOld
+            if clearIncarnation {
+                cRow.incarnation = nil
+            }
+            stored.rows["c.md"] = cRow
+            try writeDecodedTable(stored, to: fixture.store, vaultRoot: fixture.root)
+
+            let engine = await fixture.makeEngine()
+            try fixture.rename("a.md", to: "b.md")
+            await engine.scan(now: date("2026-11-08T09:10:00-07:00"))
+            try fixture.rename("c.md", to: "a.md")
+            await engine.scan(now: date("2026-11-08T09:10:10-07:00"))
+            try fixture.delete("b.md")
+            await engine.scan(now: date("2026-11-08T09:10:20-07:00"))
+            await engine.scan(now: date("2026-11-08T09:10:30-07:00"))
+
+            let adopted = try #require(try readDecodedTable(fixture.store, vaultRoot: fixture.root).rows["a.md"])
+            #expect(adopted.sealedPath == nil)
+            #expect(adopted.sentWindow == w0)
+            #expect(adopted.displacedSealedPaths == ["a.md"])
+            #expect(adopted.displacedSealedWindow == nil)
+            return (fixture, engine)
+        }
+
+        for clearIncarnation in [true, false] {
+            // (a) Deleting a.md before W2 closes emits both removed c.md and removed a.md with W0 floor.
+            let (fa, ea) = try await setupOccupant(clearIncarnation: clearIncarnation)
+            try fa.delete("a.md")
+            await ea.scan(now: date("2026-11-08T09:10:40-07:00"))
+            await ea.scan(now: date("2026-11-08T09:10:50-07:00"))
+            for removedPath in ["a.md", "c.md"] {
+                let entry = try JSONDecoder().decode(
+                    ObsidianPendingEntry.self,
+                    from: Data(contentsOf: pendingURL(fa.store, window: w2, vault: "Notes", path: removedPath))
+                )
+                #expect(entry.change == .removed)
+                #expect(entry.replacesSealedWindow == w0)
+            }
+            await ea.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+            let linesA = try await fa.outboxLines(ea)
+            #expect(linesA.count == 2)
+            #expect(linesA.allSatisfy { ($0["change"] as? String) == "removed" })
+            #expect(Set(linesA.compactMap { $0["path"] as? String }) == ["a.md", "c.md"])
+            #expect(try pendingDirCount(fa.store) == 0)
+
+            // (b) Same-window a.md -> e.md emits removed a.md; deleting e.md before W2 closes emits removed c.md.
+            let (fb, eb) = try await setupOccupant(clearIncarnation: clearIncarnation)
+            try fb.rename("a.md", to: "e.md")
+            await eb.scan(now: date("2026-11-08T09:10:40-07:00"))
+            let removedA = try JSONDecoder().decode(
+                ObsidianPendingEntry.self,
+                from: Data(contentsOf: pendingURL(fb.store, window: w2, vault: "Notes", path: "a.md"))
+            )
+            #expect(removedA.change == .removed)
+            #expect(removedA.replacesSealedWindow == w0)
+            let movedE = try JSONDecoder().decode(
+                ObsidianPendingEntry.self,
+                from: Data(contentsOf: pendingURL(fb.store, window: w2, vault: "Notes", path: "e.md"))
+            )
+            #expect(movedE.change == .renamed)
+            #expect(movedE.previousPath == "c.md")
+
+            try fb.delete("e.md")
+            await eb.scan(now: date("2026-11-08T09:10:50-07:00"))
+            await eb.scan(now: date("2026-11-08T09:11:00-07:00"))
+            await eb.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+            let linesB = try await fb.outboxLines(eb)
+            #expect(linesB.count == 2)
+            #expect(linesB.allSatisfy { ($0["change"] as? String) == "removed" })
+            #expect(Set(linesB.compactMap { $0["path"] as? String }) == ["a.md", "c.md"])
+            #expect(try pendingDirCount(fb.store) == 0)
+        }
+    }
+
+    @Test func displacedSealedWindowSurvivesTransferRestampsDefersRollbackAndClears() async throws {
+        let w0 = "20261108-080000_300"
+        let w2 = "20261108-091000_300"
+        let w3 = "20261108-091500_300"
+
+        func setupDisplacedUnsealed() async throws -> (Fixture, ObsidianEngine) {
+            let fixture = try Fixture()
+            let engine = try await delivered(fixture, [("a.md", "note-a")])
+            try fixture.write("c.md", "note-c", at: date("2026-11-08T09:06:00-07:00"))
+            await engine.scan(now: date("2026-11-08T09:06:30-07:00"))
+            try fixture.rename("a.md", to: "b.md")
+            await engine.scan(now: date("2026-11-08T09:10:00-07:00"))
+            try fixture.rename("c.md", to: "a.md")
+            await engine.scan(now: date("2026-11-08T09:10:10-07:00"))
+            try fixture.delete("b.md")
+            await engine.scan(now: date("2026-11-08T09:10:20-07:00"))
+            await engine.scan(now: date("2026-11-08T09:10:30-07:00"))
+
+            let row = try #require(try readDecodedTable(fixture.store, vaultRoot: fixture.root).rows["a.md"])
+            #expect(row.sentWindow == nil)
+            #expect(row.sealedPath == nil)
+            #expect(row.displacedSealedPaths == ["a.md"])
+            #expect(row.displacedSealedWindow == w0)
+            return (fixture, engine)
+        }
+
+        // 3-hop chain: C moves A -> E in W3, backdated A2 lands in W0, E deleted in W3 -> A2 restamped into W3.
+        let (f1, e1) = try await setupDisplacedUnsealed()
+        try f1.rename("a.md", to: "e.md")
+        await e1.scan(now: date("2026-11-08T09:15:10-07:00"))
+        try f1.write("a.md", "backdated-a2", at: date("2026-11-08T08:01:00-07:00"))
+        await e1.scan(now: date("2026-11-08T09:15:20-07:00"))
+        let a2InW0 = pendingURL(f1.store, window: w0, vault: "Notes", path: "a.md")
+        let a2InW3 = pendingURL(f1.store, window: w3, vault: "Notes", path: "a.md")
+        #expect(FileManager.default.fileExists(atPath: a2InW0.path))
+
+        try f1.delete("e.md")
+        await e1.scan(now: date("2026-11-08T09:15:30-07:00"))
+        await e1.scan(now: date("2026-11-08T09:15:40-07:00"))
+        #expect(!FileManager.default.fileExists(atPath: a2InW0.path))
+        #expect(FileManager.default.fileExists(atPath: a2InW3.path))
+        let a2Row = try #require(try readDecodedTable(f1.store, vaultRoot: f1.root).rows["a.md"])
+        #expect(a2Row.sentWindow == w0)
+        #expect(a2Row.sealedPath == "a.md")
+        #expect(a2Row.displacedSealedPaths == nil)
+        #expect(a2Row.displacedSealedWindow == nil)
+        await e1.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let lines1 = try await f1.outboxLines(e1)
+        #expect(lines1.count == 1)
+        #expect(lines1[0]["change"] as? String == "changed")
+        #expect(lines1[0]["path"] as? String == "a.md")
+        #expect(lines1[0]["text"] as? String == "backdated-a2")
+        #expect(lines1[0]["changed_at"] as? String == "2026-11-08T09:15:40-07:00")
+
+        // Clock rollback into W0 defers removed a.md until the clock leaves W0.
+        let (f2, e2) = try await setupDisplacedUnsealed()
+        try f2.delete("a.md")
+        await e2.scan(now: date("2026-11-08T08:02:00-07:00"))
+        await e2.scan(now: date("2026-11-08T08:03:00-07:00"))
+        #expect(!FileManager.default.fileExists(atPath: pendingURL(f2.store, window: w0, vault: "Notes", path: "a.md").path))
+        #expect(try readDecodedTable(f2.store, vaultRoot: f2.root).rows["a.md"] != nil)
+
+        await e2.scan(now: date("2026-11-08T09:12:00-07:00"))
+        #expect(try readDecodedTable(f2.store, vaultRoot: f2.root).rows["a.md"] == nil)
+        let deferredRemoved = try JSONDecoder().decode(
+            ObsidianPendingEntry.self,
+            from: Data(contentsOf: pendingURL(f2.store, window: w2, vault: "Notes", path: "a.md"))
+        )
+        #expect(deferredRemoved.change == .removed)
+        #expect(deferredRemoved.replacesSealedWindow == w0)
+
+        // Same-window rename A -> E carries replacesSealedWindow and clears displacedSealedWindow when displacedSealedPaths empties.
+        let (f3, e3) = try await setupDisplacedUnsealed()
+        try f3.rename("a.md", to: "e.md")
+        await e3.scan(now: date("2026-11-08T09:10:40-07:00"))
+        let removedPending = try JSONDecoder().decode(
+            ObsidianPendingEntry.self,
+            from: Data(contentsOf: pendingURL(f3.store, window: w2, vault: "Notes", path: "a.md"))
+        )
+        #expect(removedPending.change == .removed)
+        #expect(removedPending.replacesSealedWindow == w0)
+        let eRow = try #require(try readDecodedTable(f3.store, vaultRoot: f3.root).rows["e.md"])
+        #expect(eRow.displacedSealedPaths == nil)
+        #expect(eRow.displacedSealedWindow == nil)
+    }
+
+    @Test func slotTransferMarksRereportWhenUnsealedOccupantLacksPendingEntry() async throws {
+        let fixture = try Fixture()
+        let engine = try await delivered(fixture, [("a.md", "orig")])
+        try fixture.rename("a.md", to: "b.md")
+        await engine.scan(now: date("2026-11-08T09:10:00-07:00"))
+        try fixture.write("a.md", "replacement", at: date("2026-11-08T09:10:10-07:00"))
+        await engine.scan(now: date("2026-11-08T09:10:20-07:00"))
+
+        let aPending = pendingURL(fixture.store, window: "20261108-091000_300", vault: "Notes", path: "a.md")
+        #expect(FileManager.default.fileExists(atPath: aPending.path))
+        try FileManager.default.removeItem(at: aPending)
+        let beforeRow = try #require(try readDecodedTable(fixture.store, vaultRoot: fixture.root).rows["a.md"])
+        #expect(beforeRow.sentWindow == nil)
+        #expect(beforeRow.lastReportedMs != nil)
+
+        try fixture.delete("b.md")
+        await engine.scan(now: date("2026-11-08T09:10:30-07:00"))
+        await engine.scan(now: date("2026-11-08T09:10:40-07:00"))
+        let markedRow = try #require(try readDecodedTable(fixture.store, vaultRoot: fixture.root).rows["a.md"])
+        #expect(markedRow.mtimeMs == Int64.min)
+        #expect(markedRow.contentHash == nil)
+        #expect(markedRow.sentWindow == "20261108-080000_300")
+        #expect(markedRow.sealedPath == "a.md")
+        #expect(!FileManager.default.fileExists(atPath: aPending.path))
+
+        // Next scan re-reports a.md without modifying the file on disk.
+        await engine.scan(now: date("2026-11-08T09:10:50-07:00"))
+        #expect(FileManager.default.fileExists(atPath: aPending.path))
+        await engine.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let lines = try await fixture.outboxLines(engine)
+        #expect(lines.count == 1)
+        #expect(lines[0]["change"] as? String == "changed")
+        #expect(lines[0]["path"] as? String == "a.md")
+        #expect(lines[0]["text"] as? String == "replacement")
+    }
+
+    @Test func applyClosedItemBranchesAndChronologicalOverlapReconciliation() async throws {
+        let w1 = "20261108-080000_300"
+        let w2 = "20261108-081000_300"
+        let s1 = ObsidianStamp(epochSeconds: epoch("2026-11-08T08:00:05-07:00"), timeZone: denver)
+        let s2 = ObsidianStamp(epochSeconds: epoch("2026-11-08T08:10:05-07:00"), timeZone: denver)
+
+        let fixture = try Fixture()
+        try writeJSON([
+            "enabled": true,
+            "vaultPath": fixture.root.path,
+            "vaultName": "Notes",
+            "firstSendCleared": true,
+            "firstScanDone": true,
+            "firstSyncDelivered": 0,
+        ], to: fixture.store.appendingPathComponent("state.json"))
+        try writeDecodedTable(StoredTableFile(rows: [
+            "r1.md": ObsidianTableRow(
+                mtimeMs: s2.epochSeconds * 1000, size: 2, fileID: 1, contentHash: "h1",
+                lastReportedMs: s2.epochSeconds * 1000, sentWindow: w2, heldSinceMs: nil,
+                incarnation: "inc-1", sealedPath: "r1-old.md",
+                pendingKeys: [ObsidianPendingKey(windowKey: w1, path: "r1.md")]
+            ),
+            "r2.md": ObsidianTableRow(
+                mtimeMs: s2.epochSeconds * 1000, size: 2, fileID: 2, contentHash: "h2",
+                lastReportedMs: s2.epochSeconds * 1000, sentWindow: w2, heldSinceMs: nil,
+                incarnation: "inc-2", sealedPath: "r2.md",
+                pendingKeys: [ObsidianPendingKey(windowKey: w1, path: "r2-other.md")]
+            ),
+            "r3.md": ObsidianTableRow(
+                mtimeMs: s2.epochSeconds * 1000, size: 2, fileID: 3, contentHash: "h3",
+                lastReportedMs: s2.epochSeconds * 1000, sentWindow: w1, heldSinceMs: nil,
+                incarnation: "inc-3", sealedPath: "r3-prior.md",
+                pendingKeys: [ObsidianPendingKey(windowKey: w2, path: "r3.md")]
+            ),
+        ]), to: fixture.store, vaultRoot: fixture.root)
+
+        let pendingEntries: [(String, ObsidianPendingEntry)] = [
+            // item.windowKey < sentWindow with sealedPath == previousPath.
+            (w1, ObsidianPendingEntry(
+                vault: "Notes", change: .renamed, path: "r1.md", previousPath: "r1-old.md",
+                changedAt: s1, observedAt: s1, text: "t1", contentHash: "h1", firstSeen: false,
+                incarnation: "inc-1"
+            )),
+            // item.windowKey < sentWindow with sealedPath != item.path.
+            (w1, ObsidianPendingEntry(
+                vault: "Notes", change: .changed, path: "r2-other.md", previousPath: nil,
+                changedAt: s1, observedAt: s1, text: "t2", contentHash: "h2", firstSeen: true,
+                incarnation: "inc-2"
+            )),
+            // item.windowKey >= sentWindow with oldSealed != item.path && oldSealed != previousPath.
+            (w2, ObsidianPendingEntry(
+                vault: "Notes", change: .changed, path: "r3.md", previousPath: nil,
+                changedAt: s2, observedAt: s2, text: "t3", contentHash: "h3", firstSeen: false,
+                incarnation: "inc-3"
+            )),
+        ]
+        for (window, entry) in pendingEntries {
+            let url = pendingURL(fixture.store, window: window, vault: "Notes", path: entry.path)
+            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try JSONEncoder().encode(entry).write(to: url)
+        }
+
+        let engine = await fixture.makeEngine()
+        await engine.closeDueWindows(now: date("2026-11-08T10:00:00-07:00"))
+        let rows = try readDecodedTable(fixture.store, vaultRoot: fixture.root).rows
+
+        let r1 = try #require(rows["r1.md"])
+        #expect(r1.sentWindow == w2)
+        #expect(r1.sealedPath == "r1.md")
+        #expect(r1.displacedSealedPaths == nil)
+        #expect(r1.displacedSealedWindow == nil)
+        #expect(r1.pendingKeys == nil)
+
+        let r2 = try #require(rows["r2.md"])
+        #expect(r2.sentWindow == w2)
+        #expect(r2.sealedPath == "r2.md")
+        #expect(r2.displacedSealedPaths == ["r2-other.md"])
+        #expect(r2.displacedSealedWindow == w1)
+        #expect(r2.pendingKeys == nil)
+
+        let r3 = try #require(rows["r3.md"])
+        #expect(r3.sentWindow == w2)
+        #expect(r3.sealedPath == "r3.md")
+        #expect(r3.displacedSealedPaths == ["r3-prior.md"])
+        #expect(r3.displacedSealedWindow == w1)
+        #expect(r3.pendingKeys == nil)
+
+        // Overlap reconciliation across outbox (W1) and aside (W2) applies in chronological window order.
+        let ov = try Fixture()
+        try writeJSON([
+            "enabled": true,
+            "vaultPath": ov.root.path,
+            "vaultName": "Notes",
+            "firstSendCleared": true,
+            "firstScanDone": true,
+            "firstSyncDelivered": 0,
+        ], to: ov.store.appendingPathComponent("state.json"))
+        try writeDecodedTable(StoredTableFile(rows: [
+            "r4.md": ObsidianTableRow(
+                mtimeMs: s2.epochSeconds * 1000, size: 2, fileID: 4, contentHash: "h4",
+                lastReportedMs: s2.epochSeconds * 1000, sentWindow: nil, heldSinceMs: nil,
+                incarnation: "inc-4",
+                pendingKeys: [
+                    ObsidianPendingKey(windowKey: w1, path: "r4-old.md"),
+                    ObsidianPendingKey(windowKey: w2, path: "r4.md"),
+                ]
+            ),
+        ]), to: ov.store, vaultRoot: ov.root)
+
+        let e1 = ObsidianPendingEntry(
+            vault: "Notes", change: .changed, path: "r4-old.md", previousPath: nil,
+            changedAt: s1, observedAt: s1, text: "t4", contentHash: "h4", firstSeen: true,
+            incarnation: "inc-4"
+        )
+        let e2 = ObsidianPendingEntry(
+            vault: "Notes", change: .renamed, path: "r4.md", previousPath: "r4-old.md",
+            changedAt: s2, observedAt: s2, text: "t4", contentHash: "h4", firstSeen: false,
+            incarnation: "inc-4"
+        )
+        try writeFile(String(decoding: e1.line.encoded(), as: UTF8.self) + "\n", to: ov.store.appendingPathComponent("outbox/\(w1)/obsidian_w1.jsonl"))
+        try writeFile(String(decoding: e2.line.encoded(), as: UTF8.self) + "\n", to: ov.store.appendingPathComponent("aside/\(w2)/obsidian_w2.jsonl"))
+        let p1 = pendingURL(ov.store, window: w1, vault: "Notes", path: "r4-old.md")
+        let p2 = pendingURL(ov.store, window: w2, vault: "Notes", path: "r4.md")
+        try FileManager.default.createDirectory(at: p1.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: p2.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try JSONEncoder().encode(e1).write(to: p1)
+        try JSONEncoder().encode(e2).write(to: p2)
+
+        _ = await ov.makeEngine()
+        #expect(!FileManager.default.fileExists(atPath: p1.path))
+        #expect(!FileManager.default.fileExists(atPath: p2.path))
+        let r4 = try #require(try readDecodedTable(ov.store, vaultRoot: ov.root).rows["r4.md"])
+        #expect(r4.sentWindow == w2)
+        #expect(r4.sealedPath == "r4.md")
+        #expect(r4.displacedSealedPaths == nil)
+        #expect(r4.displacedSealedWindow == nil)
+        #expect(r4.pendingKeys == nil)
+    }
+
+    @MainActor
+    @Test func tickScansBeforeClosingOnResumeNudgeAndSkipsCloseWhenVaultUnreadable() async throws {
+        // Resume true -> false + nudge() while now < nextScanAt scans before closeDueWindows.
+        let f1 = try Fixture()
+        try f1.write("a.md", "drop me", at: date("2026-11-08T09:40:05-07:00"))
+        let walks1 = Locked(0)
+        f1.walkHook.value = { _ in walks1.mutate { $0 += 1 } }
+        let e1 = await f1.makeEngine()
+        let j1 = FakeJournal()
+        j1.capabilitiesAnswer.value = ["obsidian_notes"]
+        let clock1 = Locked(date("2026-11-08T09:41:00-07:00"))
+        let held1 = Locked(false)
+        let s1 = ObsidianVaultSource(
+            engine: e1, transport: j1,
+            resolver: HomeBaseURLResolver { .url("http://127.0.0.1:9999/test") },
+            isHeld: { held1.value }, clock: { clock1.value },
+            configURL: f1.base.appendingPathComponent("no-config.json"), runsLoop: false
+        )
+        await s1.turnOn(f1.root)
+        await s1.tick()
+        #expect(walks1.value == 1)
+        #expect(j1.sent.value.isEmpty)
+
+        held1.value = true
+        try f1.delete("a.md")
+        clock1.value = date("2026-11-08T09:46:10-07:00")
+        await s1.tick()
+        // nextScanAt is now 09:47:10; advance to 09:46:40 (< nextScanAt, >= window close 09:46:30).
+        clock1.value = date("2026-11-08T09:46:40-07:00")
+        held1.value = false
+        s1.nudge()
+        await s1.tick()
+        #expect(j1.sent.value.isEmpty)
+        #expect(await e1.outboxFiles().isEmpty)
+        #expect(try f1.pendingEntryFiles().isEmpty)
+
+        // continueAfterAlreadySynced() while now < nextScanAt also scans before closeDueWindows.
+        let f2 = try Fixture()
+        try f2.write("a.md", "drop before continue", at: date("2026-11-08T09:40:05-07:00"))
+        let e2 = await f2.makeEngine()
+        let j2 = FakeJournal()
+        j2.capabilitiesAnswer.value = ["obsidian_notes"]
+        j2.vaultsAnswer.value = [ObsidianJournalVault(vault: "Notes", device: "studio", lastSyncedAt: nil)]
+        let clock2 = Locked(date("2026-11-08T09:41:00-07:00"))
+        let s2 = ObsidianVaultSource(
+            engine: e2, transport: j2,
+            resolver: HomeBaseURLResolver { .url("http://127.0.0.1:9999/test") },
+            isHeld: { false }, clock: { clock2.value },
+            configURL: f2.base.appendingPathComponent("no-config.json"), runsLoop: false
+        )
+        await s2.turnOn(f2.root)
+        await s2.tick()
+        #expect(s2.alreadySynced != nil)
+        try f2.delete("a.md")
+        clock2.value = date("2026-11-08T09:46:10-07:00")
+        await s2.tick()
+        clock2.value = date("2026-11-08T09:46:40-07:00")
+        await s2.continueAfterAlreadySynced()
+        await s2.tick()
+        #expect(j2.sent.value.isEmpty)
+        #expect(await e2.outboxFiles().isEmpty)
+
+        // vaultUnreadable == true skips closeDueWindows while still sending already-packed outbox files.
+        let f3 = try Fixture()
+        try f3.write("a.md", "packed", at: date("2026-11-08T09:40:05-07:00"))
+        try f3.write("b.md", "pending", at: date("2026-11-08T09:50:05-07:00"))
+        let e3 = await f3.makeEngine()
+        let j3 = FakeJournal()
+        j3.capabilitiesAnswer.value = ["obsidian_notes"]
+        j3.outcomes.value = [.retry]
+        let clock3 = Locked(date("2026-11-08T09:51:00-07:00"))
+        let s3 = ObsidianVaultSource(
+            engine: e3, transport: j3,
+            resolver: HomeBaseURLResolver { .url("http://127.0.0.1:9999/test") },
+            isHeld: { false }, clock: { clock3.value },
+            configURL: f3.base.appendingPathComponent("no-config.json"), runsLoop: false
+        )
+        await s3.turnOn(f3.root)
+        await s3.tick()
+        #expect(await e3.outboxFiles().count == 1)
+        #expect(try f3.pendingEntryFiles().count == 1)
+
+        let asideVault = f3.base.appendingPathComponent("moved-vault")
+        try FileManager.default.moveItem(at: f3.root, to: asideVault)
+        defer { try? FileManager.default.moveItem(at: asideVault, to: f3.root) }
+        clock3.value = date("2026-11-08T10:00:00-07:00")
+        await s3.tick()
+        #expect(s3.snapshot.vaultUnreadable)
+        #expect(j3.sent.value.count == 2)
+        #expect(await e3.outboxFiles().isEmpty)
+        #expect(try f3.pendingEntryFiles().count == 1)
+
+        // Auto-clearing firstSendCleared on a tick that did not scan triggers one scan before closeDueWindows.
+        let f4 = try Fixture()
+        try f4.write("a.md", "drop before auto clear", at: date("2026-11-08T09:40:05-07:00"))
+        let walks4 = Locked(0)
+        f4.walkHook.value = { _ in walks4.mutate { $0 += 1 } }
+        let e4 = await f4.makeEngine()
+        let j4 = FakeJournal()
+        j4.capabilitiesAnswer.value = ["obsidian_notes"]
+        j4.capabilityFails.value = true
+        let clock4 = Locked(date("2026-11-08T09:41:00-07:00"))
+        let s4 = ObsidianVaultSource(
+            engine: e4, transport: j4,
+            resolver: HomeBaseURLResolver { .url("http://127.0.0.1:9999/test") },
+            isHeld: { false }, clock: { clock4.value },
+            configURL: f4.base.appendingPathComponent("no-config.json"), runsLoop: false
+        )
+        await s4.turnOn(f4.root)
+        await s4.tick()
+        #expect(await e4.currentState().firstSendCleared == false)
+        try f4.delete("a.md")
+        clock4.value = date("2026-11-08T09:46:10-07:00")
+        await s4.tick()
+        #expect(walks4.value == 2)
+        j4.capabilityFails.value = false
+        clock4.value = date("2026-11-08T09:46:40-07:00")
+        await s4.tick()
+        #expect(await e4.currentState().firstSendCleared)
+        #expect(walks4.value == 3)
+        #expect(j4.sent.value.isEmpty)
+        #expect(await e4.outboxFiles().isEmpty)
+        #expect(try f4.pendingEntryFiles().isEmpty)
+    }
+}
+
 @Suite("Obsidian vault at scale", .serialized)
 struct ObsidianVaultScaleTests {
     private func footprintBytes() -> UInt64 {

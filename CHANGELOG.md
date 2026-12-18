@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - the Claude Code and Codex sources now also take in each session's last reply, once the session has been quiet for 30 minutes. before, a reply went into your journal only with the next thing you typed, so the answer that ended a session was left out. the last reply of a turn you stopped yourself, or of one an agent started on its own, stays out. this needs your journal to be up to date, and once it is, sessions still in Claude Code's or Codex's own logs get their last replies too. thanks @dvanduzer.
 
+### Fixed
+
+- when a deleted Obsidian note is missing on two checks in a row before a five-minute segment closes, the solstone app on your mac now drops all waiting changes for it from any still-open segment (before, changes waiting in an earlier open one could still go into your journal). a note not yet in a closed segment stays out of your journal; for one already in a closed segment, only a removal notice for its last included name and folder goes into your journal instead, and earlier memories stay. segments already closed and waiting to sync are unchanged.
+
 ## [2.0.101] - 2026-12-18
 
 ### Added

@@ -169,6 +169,8 @@ final class ObsidianVaultSource {
     private let worker = FolderSyncWorker()
     private var tickRunning = false
     private var retryPending = false
+    private var wasHeld = false
+    private var lastScanSucceeded = true
     private var retryWaiters: [CheckedContinuation<Void, Never>] = []
     /// Moves when a new pairing starts the first setup again, so a journal check already on
     /// its way can't clear or warn about the first send for the journal paired before.
@@ -204,6 +206,7 @@ final class ObsidianVaultSource {
     /// Picks up where the last launch left off.
     func start() async {
         await engine.load()
+        wasHeld = isHeld()
         let state = await engine.currentState()
         if state.enabled, state.vaultPath != nil {
             active = true
@@ -261,6 +264,8 @@ final class ObsidianVaultSource {
             alreadySynced = nil
             await engine.adoptVault(root: url, name: name)
             active = true
+            wasHeld = isHeld()
+            lastScanSucceeded = true
             capability.reset()
             nextScanAt = .distantPast
             snapshot = await engine.snapshot()
@@ -283,6 +288,8 @@ final class ObsidianVaultSource {
     func continueAfterAlreadySynced() async {
         alreadySynced = nil
         await engine.setFirstSendCleared()
+        nextScanAt = .distantPast
+        if tickRunning { retryPending = true }
         refreshPhase()
         nudge()
     }
@@ -317,6 +324,12 @@ final class ObsidianVaultSource {
 
     /// Runs one pass soon, without waiting for the next tick.
     func nudge() {
+        let currentlyHeld = isHeld()
+        if wasHeld && !currentlyHeld {
+            nextScanAt = .distantPast
+            if tickRunning { retryPending = true }
+        }
+        wasHeld = currentlyHeld
         if active { worker.wake() }
     }
 
@@ -357,24 +370,38 @@ final class ObsidianVaultSource {
             for waiter in waiters { waiter.resume() }
         }
         repeat {
+            let heldAtStart = isHeld()
+            if wasHeld && !heldAtStart {
+                nextScanAt = .distantPast
+            }
+            wasHeld = heldAtStart
             let forcedScan = retryPending
             retryPending = false
             let now = clock()
-            if forcedScan || now >= nextScanAt {
+            let didScan = forcedScan || now >= nextScanAt
+            if didScan {
                 let generation = setupGeneration
                 snapshot = await engine.scan(now: now)
-                if generation == setupGeneration {
+                lastScanSucceeded = await engine.lastScanSucceeded
+                if generation == setupGeneration && !retryPending {
                     nextScanAt = now.addingTimeInterval(Self.scanInterval(afterScanTaking: snapshot.lastWalkSeconds))
                 }
             }
             if !isHeld() {
                 let generation = setupGeneration
-                let serverURL = await journalReadyForDelivery(generation: generation, now: now)
+                let serverURL = await journalReadyForDelivery(generation: generation, now: now, didScan: didScan)
                 if deliveryIsCurrent(generation) {
-                    snapshot = await engine.closeDueWindows(now: now)
+                    if lastScanSucceeded && !snapshot.vaultUnreadable && !heldAtStart && !retryPending {
+                        snapshot = await engine.closeDueWindows(now: now)
+                    }
                     if let serverURL { await sendOutbox(serverURL: serverURL, generation: generation, now: now) }
                 }
             }
+            let heldAtEnd = isHeld()
+            if wasHeld && !heldAtEnd {
+                nextScanAt = .distantPast
+            }
+            wasHeld = heldAtEnd
             snapshot = await engine.snapshot()
             refreshPhase()
         } while retryPending && active
@@ -399,7 +426,7 @@ final class ObsidianVaultSource {
     }
 
     /// The paired journal's address, once it takes notes and this vault's first send is cleared.
-    private func journalReadyForDelivery(generation: Int, now: Date) async -> String? {
+    private func journalReadyForDelivery(generation: Int, now: Date, didScan: Bool) async -> String? {
         guard case .url(let serverURL) = await resolver.resolve(), deliveryIsCurrent(generation) else { return nil }
         do {
             if capability.needsCheck(at: now) {
@@ -425,6 +452,11 @@ final class ObsidianVaultSource {
                     return nil
                 }
                 await engine.setFirstSendCleared()
+                if !didScan && deliveryIsCurrent(generation) {
+                    nextScanAt = .distantPast
+                    retryPending = true
+                    return nil
+                }
             } catch {
                 Logger.upload.info("Obsidian vault list not read: \(error.localizedDescription, privacy: .public)")
                 return nil

@@ -5,6 +5,12 @@ import Darwin
 import Foundation
 import os
 
+/// One pending entry owned by a table row, addressed by its window key and vault-relative path.
+struct ObsidianPendingKey: Codable, Equatable, Hashable, Sendable {
+    var windowKey: String
+    var path: String
+}
+
 /// What the source remembers about one note. Survives turning the source off and on.
 struct ObsidianTableRow: Codable, Equatable, Sendable {
     var mtimeMs: Int64
@@ -18,6 +24,60 @@ struct ObsidianTableRow: Codable, Equatable, Sendable {
     /// When this note was first found missing, while a delete is held for one scan.
     var heldSinceMs: Int64?
     var tooLarge: Bool = false
+    /// Stable identity assigned when this row is first tracked; nil on legacy rows.
+    var incarnation: String? = nil
+    /// The path this note was most recently sealed under.
+    var sealedPath: String? = nil
+    /// Additional sealed paths absorbed by slot transfer that still require removal if never sealed over.
+    var displacedSealedPaths: [String]? = nil
+    /// Highest sealed window represented by `displacedSealedPaths`; nil when none remain.
+    var displacedSealedWindow: String? = nil
+    /// Pending window/path entries currently owned by this row; nil when empty.
+    var pendingKeys: [ObsidianPendingKey]? = nil
+}
+
+private extension ObsidianTableRow {
+    mutating func addPendingKey(_ key: ObsidianPendingKey) {
+        if var keys = pendingKeys {
+            if !keys.contains(key) {
+                keys.append(key)
+                pendingKeys = keys
+            }
+        } else {
+            pendingKeys = [key]
+        }
+    }
+
+    mutating func removePendingKey(_ key: ObsidianPendingKey) {
+        guard var keys = pendingKeys else { return }
+        keys.removeAll { $0 == key }
+        pendingKeys = keys.isEmpty ? nil : keys
+    }
+
+    mutating func addDisplacedSealedPath(_ path: String) {
+        if var paths = displacedSealedPaths {
+            if !paths.contains(path) {
+                paths.append(path)
+                displacedSealedPaths = paths
+            }
+        } else {
+            displacedSealedPaths = [path]
+        }
+    }
+
+    mutating func removeDisplacedSealedPath(_ path: String) {
+        guard var paths = displacedSealedPaths else {
+            displacedSealedWindow = nil
+            return
+        }
+        paths.removeAll { $0 == path }
+        if paths.isEmpty {
+            displacedSealedPaths = nil
+            displacedSealedWindow = nil
+        } else {
+            displacedSealedPaths = paths
+        }
+    }
 }
 
 /// One note's waiting change in one window, persisted so nothing is lost across launches.
@@ -32,6 +92,12 @@ struct ObsidianPendingEntry: Codable, Sendable {
     var contentHash: String?
     /// True while the journal has never been told about this note.
     var firstSeen: Bool
+    /// Identity of the owning table row when recorded; nil on legacy or removal entries.
+    var incarnation: String? = nil
+    /// Sealed window superseded by a removal entry.
+    var replacesSealedWindow: String? = nil
+    /// True only when first queued during the vault's initial scan (`!state.firstScanDone`).
+    var initialSync: Bool? = nil
 
     var line: ObsidianNoteLine {
         ObsidianNoteLine(
@@ -122,6 +188,8 @@ actor ObsidianEngine {
     private var tooLarge = 0
     private var readBuffer = [UInt8](repeating: 0, count: 1 << 20)
     private var loaded = false
+    /// Whether the most recent scan completed and persisted without failure.
+    private(set) var lastScanSucceeded = true
 
     private var stateURL: URL { directory.appendingPathComponent("state.json") }
     private var tablesRoot: URL { directory.appendingPathComponent("tables", isDirectory: true) }
@@ -129,9 +197,34 @@ actor ObsidianEngine {
     private var outboxRoot: URL { directory.appendingPathComponent("outbox", isDirectory: true) }
     private var asideRoot: URL { directory.appendingPathComponent("aside", isDirectory: true) }
     var stagingDirectory: URL { directory.appendingPathComponent("staging", isDirectory: true) }
+    private var commitStagingRoot: URL { directory.appendingPathComponent("commit-staging", isDirectory: true) }
+    private var commitFileURL: URL { directory.appendingPathComponent("commit.json") }
 
     private struct StoredTable: Codable {
         var rows: [String: ObsidianTableRow]
+    }
+
+    private struct DiskCommit: Codable, Sendable {
+        struct Move: Codable, Equatable, Sendable {
+            var from: String
+            var to: String
+            var skipIfExists: Bool
+        }
+        var deletes: [String] = []
+        var moves: [Move] = []
+        var removeEmptyDirs: [String] = []
+
+        var isEmpty: Bool { deletes.isEmpty && moves.isEmpty && removeEmptyDirs.isEmpty }
+    }
+
+    private enum CommitError: Error {
+        case invalidPath(String)
+        case syscall(Int32)
+    }
+
+    private enum PathPresence {
+        case present
+        case missing
     }
 
     init(
@@ -149,14 +242,10 @@ actor ObsidianEngine {
     /// Reads what earlier launches left. Off the main thread, and only once.
     func load() {
         guard !loaded else { return }
+        ensureBaseDirectories()
+        guard recoverCommit(reloadIfApplied: false) else { return }
         loaded = true
-        for url in [directory, pendingRoot, outboxRoot, asideRoot, stagingDirectory, tablesRoot] {
-            try? fileManager.createDirectory(at: url, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
-        }
-        if let data = try? Data(contentsOf: stateURL), let decoded = try? decoder.decode(ObsidianSourceState.self, from: data) {
-            state = decoded
-        }
-        if let path = state.vaultPath { table = loadTable(forVaultAt: path) }
+        reloadFromDisk()
         for url in (try? fileManager.contentsOfDirectory(at: stagingDirectory, includingPropertiesForKeys: nil)) ?? [] {
             try? fileManager.removeItem(at: url)
         }
@@ -164,9 +253,163 @@ actor ObsidianEngine {
             try? fileManager.removeItem(at: directory.appendingPathComponent(name))
         }
         returnSetAsideFiles()
+        reconcileLegacyOutboxPendingOverlap()
         pendingCount = Self.fileCount(under: pendingRoot)
         outboxLines = Self.outboxLineTotal(outboxRoot)
         setAsideCount = Self.fileCount(under: asideRoot)
+    }
+
+    private func ensureBaseDirectories() {
+        for url in [directory, pendingRoot, outboxRoot, asideRoot, stagingDirectory, commitStagingRoot, tablesRoot] {
+            try? fileManager.createDirectory(at: url, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+        }
+    }
+
+    private func reloadFromDisk() {
+        if let data = try? Data(contentsOf: stateURL), let decoded = try? decoder.decode(ObsidianSourceState.self, from: data) {
+            state = decoded
+        }
+        if let path = state.vaultPath {
+            table = loadTable(forVaultAt: path)
+        } else {
+            table = [:]
+        }
+        pendingCount = Self.fileCount(under: pendingRoot)
+        outboxLines = Self.outboxLineTotal(outboxRoot)
+        setAsideCount = Self.fileCount(under: asideRoot)
+    }
+
+    /// Runs `load()` (including `recoverCommit()`) if one-time startup has not finished,
+    /// otherwise runs `recoverCommit()`. Returns false if a pending commit could not be applied.
+    private func ensureRecovered() -> Bool {
+        if !loaded {
+            load()
+            return loaded
+        }
+        return recoverCommit(reloadIfApplied: true)
+    }
+
+    /// Replays any persisted `commit.json` and clears `commit-staging/` without touching `staging/`.
+    private func recoverCommit(reloadIfApplied: Bool = true) -> Bool {
+        ensureBaseDirectories()
+        var info = stat()
+        guard lstat(commitFileURL.path, &info) == 0 else {
+            let code = errno
+            guard code == ENOENT else {
+                Logger.upload.error("Obsidian commit marker unreadable (errno \(code))")
+                return false
+            }
+            wipeCommitStaging()
+            return true
+        }
+        do {
+            let data = try Data(contentsOf: commitFileURL)
+            let commit = try decoder.decode(DiskCommit.self, from: data)
+            try apply(commit)
+            if unlink(commitFileURL.path) != 0 && errno != ENOENT {
+                throw CommitError.syscall(errno)
+            }
+            syncDirectory(directory)
+            wipeCommitStaging()
+            if reloadIfApplied {
+                reloadFromDisk()
+            }
+            return true
+        } catch {
+            Logger.upload.error("Obsidian commit recovery failed: \(error.localizedDescription, privacy: .public)")
+            return false
+        }
+    }
+
+    private func wipeCommitStaging() {
+        for url in (try? fileManager.contentsOfDirectory(at: commitStagingRoot, includingPropertiesForKeys: nil)) ?? [] {
+            try? fileManager.removeItem(at: url)
+        }
+    }
+
+    /// Reconciles windows present in both `outbox/` and `pending/` after a legacy mid-close crash.
+    private func reconcileLegacyOutboxPendingOverlap() {
+        let outboxWindows = Set(directoryNames(outboxRoot).compactMap(ObsidianWindow.init(key:)))
+        guard !outboxWindows.isEmpty else { return }
+        let overlapping = pendingWindows().filter { outboxWindows.contains($0) }
+        guard !overlapping.isEmpty else { return }
+
+        var nextTable = table
+        var tableModified = false
+        var incarnationToPath: [String: String] = [:]
+        for (path, row) in nextTable {
+            if let inc = row.incarnation { incarnationToPath[inc] = path }
+        }
+        var toDelete: [URL] = []
+        var touchedWindowDirs: [URL] = []
+
+        for window in overlapping {
+            let outboxDir = windowDirectory(outboxRoot, window)
+            var outboxHashes = Set<String>()
+            for name in directoryNames(outboxDir) where !name.hasPrefix(".") && name.hasSuffix(ObsidianWire.fileSuffix) {
+                let url = outboxDir.appendingPathComponent(name)
+                guard let data = try? Data(contentsOf: url) else { continue }
+                for line in data.split(separator: UInt8(ascii: "\n"), omittingEmptySubsequences: true) {
+                    outboxHashes.insert(ObsidianWire.sha256Hex(line))
+                }
+            }
+            guard !outboxHashes.isEmpty else { continue }
+
+            let pendingDir = windowDirectory(pendingRoot, window)
+            var matchedAny = false
+            for name in directoryNames(pendingDir).sorted(by: Self.bytewise) where !name.hasPrefix(".") && name.hasSuffix(".json") {
+                let url = pendingDir.appendingPathComponent(name)
+                guard case .entry(let entry) = readEntry(url) else { continue }
+                let lineHash = ObsidianWire.sha256Hex(entry.line.encoded())
+                guard outboxHashes.contains(lineHash) else { continue }
+                toDelete.append(url)
+                matchedAny = true
+
+                guard entry.vault == state.vaultName else { continue }
+                let item = ClosedItem(
+                    windowKey: window.key, vault: entry.vault, path: entry.path,
+                    previousPath: entry.previousPath, change: entry.change, incarnation: entry.incarnation
+                )
+                if let inc = entry.incarnation {
+                    if let rowPath = incarnationToPath[inc], var row = nextTable[rowPath] {
+                        let original = row
+                        Self.applyClosedItem(item, onto: &row)
+                        if row != original {
+                            nextTable[rowPath] = row
+                            tableModified = true
+                        }
+                    }
+                } else if var row = nextTable[entry.path], row.incarnation == nil {
+                    let original = row
+                    Self.applyClosedItem(item, onto: &row)
+                    if row != original {
+                        nextTable[entry.path] = row
+                        tableModified = true
+                    }
+                }
+            }
+            if matchedAny {
+                touchedWindowDirs.append(pendingDir)
+            }
+        }
+
+        if tableModified, let vaultPath = state.vaultPath {
+            do {
+                try writeDurably(encoder.encode(StoredTable(rows: nextTable)), to: tableFile(forVaultAt: vaultPath), flushDrive: true)
+                table = nextTable
+            } catch {
+                Logger.upload.error("Obsidian table not saved during overlap reconciliation: \(error.localizedDescription, privacy: .public)")
+                return
+            }
+        }
+        for url in toDelete {
+            try? fileManager.removeItem(at: url)
+        }
+        for dir in touchedWindowDirs {
+            if directoryNames(dir).isEmpty {
+                try? fileManager.removeItem(at: dir)
+            }
+        }
     }
 
     /// A refusal may be about this version of the app. Files set aside get another try,
@@ -190,9 +433,13 @@ actor ObsidianEngine {
     func currentState() -> ObsidianSourceState { state }
 
     func snapshot() -> ObsidianEngineSnapshot {
+        makeSnapshot(sealedOutbox: outboxFiles().count)
+    }
+
+    private func makeSnapshot(sealedOutbox: Int) -> ObsidianEngineSnapshot {
         ObsidianEngineSnapshot(
             state: state, lastCheckedMs: lastCheckedMs, lastWalkSeconds: lastWalkSeconds, vaultUnreadable: vaultUnreadable, partUnreadable: partUnreadable,
-            waiting: pendingCount + outboxLines, sealedOutboxFiles: outboxFiles().count, notOnDevice: notOnDevice,
+            waiting: pendingCount + outboxLines, sealedOutboxFiles: sealedOutbox, notOnDevice: notOnDevice,
             tooLarge: tooLarge, setAside: setAsideCount
         )
     }
@@ -200,7 +447,7 @@ actor ObsidianEngine {
     /// Turns the source on for a vault. A different vault than last time starts a fresh table;
     /// what's already waiting stays and still goes.
     func adoptVault(root: URL, name: String) {
-        load()
+        guard ensureRecovered() else { return }
         if setAsideCount > 0 {
             returnSetAsideFiles()
             outboxLines = Self.outboxLineTotal(outboxRoot)
@@ -241,11 +488,13 @@ actor ObsidianEngine {
     }
 
     func setEnabled(_ enabled: Bool) {
+        guard ensureRecovered() else { return }
         state.enabled = enabled
         saveState()
     }
 
     func setFirstSendCleared() {
+        guard ensureRecovered() else { return }
         state.firstSendCleared = true
         saveState()
     }
@@ -255,7 +504,7 @@ actor ObsidianEngine {
     /// The vault, the switch and everything waiting stay; what's waiting goes to the journal
     /// paired now.
     func restartFirstSetup() {
-        load()
+        guard ensureRecovered() else { return }
         table = [:]
         try? fileManager.removeItem(at: tablesRoot)
         try? fileManager.createDirectory(at: tablesRoot, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
@@ -270,6 +519,7 @@ actor ObsidianEngine {
     /// Declining the first-send warning leaves the source off. Only this vault's unsent
     /// changes go: its windows never reached the outbox, and what's there is another's.
     func discardUnsentVault() {
+        guard ensureRecovered() else { return }
         let vault = state.vaultName
         for window in directoryNames(pendingRoot) {
             let directory = pendingRoot.appendingPathComponent(window, isDirectory: true)
@@ -381,7 +631,11 @@ actor ObsidianEngine {
     /// Walks the vault and turns what it finds into waiting changes.
     @discardableResult
     func scan(now: Date) -> ObsidianEngineSnapshot {
-        guard state.enabled, let rootPath = state.vaultPath else { return snapshot() }
+        guard ensureRecovered() else {
+            lastScanSucceeded = false
+            return makeSnapshot(sealedOutbox: 0)
+        }
+        guard state.enabled, let rootPath = state.vaultPath, let vault = state.vaultName else { return snapshot() }
         // Only the walk sets the pace: saving what it found waits on the disk,
         // and a stalled write says nothing about the size of the vault.
         let walkBegan = ContinuousClock.now
@@ -390,6 +644,7 @@ actor ObsidianEngine {
         lastWalkSeconds = Double(walkTime.components.seconds) + Double(walkTime.components.attoseconds) / 1e18
         guard case .scanned(let walk) = walked else {
             vaultUnreadable = true
+            lastScanSucceeded = false
             return snapshot()
         }
         vaultUnreadable = false
@@ -397,12 +652,27 @@ actor ObsidianEngine {
         let zone = timeZone()
         let nowMs = Self.milliseconds(now)
         let observed = ObsidianStamp(milliseconds: nowMs, timeZone: zone)
-        lastCheckedMs = nowMs
         let previousScanMs = state.lastScanMs
+        let isFirstScan = !state.firstScanDone
+
+        var nextTable = table
+        var nextState = state
+        var overlay = ScanOverlay()
+        let diskWindowKeys = pendingWindows().map(\.key)
+        var liveIncarnationCounts: [String: Int] = [:]
+        var liveLegacyCount = 0
+        for row in nextTable.values {
+            if let inc = row.incarnation {
+                liveIncarnationCounts[inc, default: 0] += 1
+            } else {
+                liveLegacyCount += 1
+            }
+        }
 
         var dirty = false
         var changedMtimes: [Int64] = []
         var emitted = 0
+        var droppedInitialSync = 0
         var placeholders = walk.placeholderOnly.count
         var largeCount = 0
         var newPaths: [String] = []
@@ -410,18 +680,19 @@ actor ObsidianEngine {
         for (path, entry) in walk.notes {
             if entry.isPlaceholder {
                 placeholders += 1
-                if table[path]?.heldSinceMs != nil {
-                    table[path]?.heldSinceMs = nil
+                if nextTable[path]?.heldSinceMs != nil {
+                    nextTable[path]?.heldSinceMs = nil
                     dirty = true
                 }
                 continue
             }
-            guard var row = table[path] else {
+            guard var row = nextTable[path] else {
                 newPaths.append(path)
                 continue
             }
             if row.heldSinceMs != nil {
                 row.heldSinceMs = nil
+                nextTable[path] = row
                 dirty = true
             }
             if row.mtimeMs == entry.mtimeMs, row.size == entry.size {
@@ -430,7 +701,7 @@ actor ObsidianEngine {
                     dirty = true
                 }
                 if row.tooLarge { largeCount += 1 }
-                table[path] = row
+                nextTable[path] = row
                 continue
             }
             func markTooLarge() {
@@ -438,7 +709,7 @@ actor ObsidianEngine {
                 row.size = entry.size
                 row.fileID = entry.fileID
                 row.tooLarge = true
-                table[path] = row
+                nextTable[path] = row
                 largeCount += 1
                 dirty = true
             }
@@ -471,30 +742,43 @@ actor ObsidianEngine {
                 row.fileID = entry.fileID
                 row.contentHash = hash
                 row.tooLarge = false
-                dirty = true
                 guard contentChanged else {
-                    table[path] = row
+                    nextTable[path] = row
+                    dirty = true
                     continue
                 }
-                guard record(.changed, path: path, previousPath: nil, text: text, hash: hash,
-                             changedAt: placed.changedAt, observedAt: placed.observedAt, firstSeen: !wasReported) else { continue }
-                row.lastReportedMs = placed.changedAt.epochSeconds * 1000
-                table[path] = row
+                guard stageChanged(
+                    row: &row, rowIsNew: false, path: path, text: text, hash: hash,
+                    changedAt: placed.changedAt, observedAt: placed.observedAt, observed: observed,
+                    firstSeen: !wasReported, isFirstScan: isFirstScan, vault: vault,
+                    overlay: &overlay, liveIncarnationCounts: liveIncarnationCounts, liveLegacyCount: liveLegacyCount
+                ) else {
+                    if overlay.stagingFailed { break }
+                    continue
+                }
+                nextTable[path] = row
+                dirty = true
                 changedMtimes.append(entry.mtimeMs)
                 emitted += 1
             }
+            if overlay.stagingFailed { break }
+        }
+        if overlay.stagingFailed {
+            wipeCommitStaging()
+            lastScanSucceeded = false
+            return snapshot()
         }
 
         // A note can grow past the limit and move in one step. It isn't gone: its file id is here.
         var tooLargeIDs = Set<UInt64>()
         for (path, entry) in walk.notes where entry.fileID != 0 {
-            if entry.size > ObsidianWire.maxNoteBytes || table[path]?.tooLarge == true { tooLargeIDs.insert(entry.fileID) }
+            if entry.size > ObsidianWire.maxNoteBytes || nextTable[path]?.tooLarge == true { tooLargeIDs.insert(entry.fileID) }
         }
         var missing: [String] = []
-        for path in table.keys where walk.notes[path] == nil && !walk.placeholderOnly.contains(path) && !walk.isUnderUnreachableDirectory(path) {
-            if let row = table[path], row.fileID != 0, tooLargeIDs.contains(row.fileID) {
+        for path in nextTable.keys where walk.notes[path] == nil && !walk.placeholderOnly.contains(path) && !walk.isUnderUnreachableDirectory(path) {
+            if let row = nextTable[path], row.fileID != 0, tooLargeIDs.contains(row.fileID) {
                 if row.heldSinceMs != nil {
-                    table[path]?.heldSinceMs = nil
+                    nextTable[path]?.heldSinceMs = nil
                     dirty = true
                 }
                 continue
@@ -502,13 +786,13 @@ actor ObsidianEngine {
             missing.append(path)
         }
         missing.sort(by: Self.bytewise)
-        placeholders += table.keys.filter { walk.notes[$0] == nil && walk.isUnderUnreachableDirectory($0) }.count
+        placeholders += nextTable.keys.filter { walk.notes[$0] == nil && walk.isUnderUnreachableDirectory($0) }.count
 
         // Pair by file id, then by content. A note that was never reported, or is too large, pairs with nothing.
         var byFileID: [UInt64: String] = [:]
         var unpairedMissing = Set(missing)
         for path in missing {
-            guard let row = table[path], row.lastReportedMs != nil, !row.tooLarge, row.fileID != 0 else { continue }
+            guard let row = nextTable[path], row.lastReportedMs != nil, !row.tooLarge, row.fileID != 0 else { continue }
             if byFileID[row.fileID] == nil { byFileID[row.fileID] = path }
         }
         var renames: [(old: String, new: String)] = []
@@ -526,7 +810,7 @@ actor ObsidianEngine {
         }
         var byHash: [String: [String]] = [:]
         for path in unpairedMissing.sorted(by: Self.bytewise) {
-            guard let row = table[path], row.lastReportedMs != nil, !row.tooLarge, let hash = row.contentHash else { continue }
+            guard let row = nextTable[path], row.lastReportedMs != nil, !row.tooLarge, let hash = row.contentHash else { continue }
             byHash[hash, default: []].append(path)
         }
         var remainingNew: [String] = []
@@ -565,7 +849,7 @@ actor ObsidianEngine {
         // Every note changed in this scan counts toward a rename's time, so settle them first.
         // Metadata that didn't move means no edit; only the others need reading here.
         for (old, new) in renames {
-            guard let entry = walk.notes[new], let row = table[old],
+            guard let entry = walk.notes[new], let row = nextTable[old],
                   entry.mtimeMs != row.mtimeMs || entry.size != row.size,
                   case .note(_, let hash) = read(root: rootPath, path: new), hash != row.contentHash else { continue }
             changedMtimes.append(entry.mtimeMs)
@@ -578,7 +862,7 @@ actor ObsidianEngine {
         }
 
         for (old, new) in renames {
-            guard let entry = walk.notes[new], var row = table[old],
+            guard let entry = walk.notes[new], var row = nextTable[old],
                   case .note(let text, let hash) = read(root: rootPath, path: new) else {
                 // Paired but unread: the old row stays as it is until the new path can be read.
                 continue
@@ -588,27 +872,40 @@ actor ObsidianEngine {
                 ? changeStamp(mtimeMs: entry.mtimeMs, row: row, contentChanged: true, observed: observed, nowMs: nowMs, zone: zone)
                 : renameStamp(anchorMs: renameAnchorMs, row: row, observed: observed, zone: zone)
             guard let placed = placeInWindow(stamp, observedAt: observed, scan: observed, sentWindow: row.sentWindow) else { continue }
-            guard record(.renamed, path: new, previousPath: old, text: text, hash: hash,
-                         changedAt: placed.changedAt, observedAt: placed.observedAt, firstSeen: false) else { continue }
+            guard stageRenamed(
+                row: &row, old: old, new: new, text: text, hash: hash,
+                changedAt: placed.changedAt, observedAt: placed.observedAt, observed: observed,
+                vault: vault, overlay: &overlay, droppedInitialSync: &droppedInitialSync
+            ) else {
+                if overlay.stagingFailed { break }
+                continue
+            }
             row.mtimeMs = entry.mtimeMs
             row.size = entry.size
             row.fileID = entry.fileID
             row.contentHash = hash
-            row.lastReportedMs = placed.changedAt.epochSeconds * 1000
             row.heldSinceMs = nil
-            table[old] = nil
-            table[new] = row
+            nextTable[old] = nil
+            nextTable[new] = row
             dirty = true
             emitted += 1
+        }
+        if overlay.stagingFailed {
+            wipeCommitStaging()
+            lastScanSucceeded = false
+            return snapshot()
         }
 
         for path in remainingNew {
             guard let entry = walk.notes[path] else { continue }
             func addTooLarge() {
-                table[path] = ObsidianTableRow(
+                let inc = UUID().uuidString
+                nextTable[path] = ObsidianTableRow(
                     mtimeMs: entry.mtimeMs, size: entry.size, fileID: entry.fileID,
-                    contentHash: nil, lastReportedMs: nil, sentWindow: nil, heldSinceMs: nil, tooLarge: true
+                    contentHash: nil, lastReportedMs: nil, sentWindow: nil, heldSinceMs: nil, tooLarge: true,
+                    incarnation: inc
                 )
+                liveIncarnationCounts[inc, default: 0] += 1
                 largeCount += 1
                 dirty = true
             }
@@ -629,21 +926,38 @@ actor ObsidianEngine {
                 }
                 let changedAt = changeStamp(mtimeMs: entry.mtimeMs, row: nil, contentChanged: false,
                                             observed: observed, nowMs: nowMs, zone: zone)
-                guard record(.changed, path: path, previousPath: nil, text: text, hash: hash,
-                             changedAt: changedAt, observedAt: observed, firstSeen: true) else { continue }
-                table[path] = ObsidianTableRow(
+                let inc = UUID().uuidString
+                var row = ObsidianTableRow(
                     mtimeMs: entry.mtimeMs, size: entry.size, fileID: entry.fileID, contentHash: hash,
-                    lastReportedMs: changedAt.epochSeconds * 1000, sentWindow: nil, heldSinceMs: nil, tooLarge: false
+                    lastReportedMs: changedAt.epochSeconds * 1000, sentWindow: nil, heldSinceMs: nil, tooLarge: false,
+                    incarnation: inc
                 )
+                guard stageChanged(
+                    row: &row, rowIsNew: true, path: path, text: text, hash: hash,
+                    changedAt: changedAt, observedAt: observed, observed: observed,
+                    firstSeen: true, isFirstScan: isFirstScan, vault: vault,
+                    overlay: &overlay, liveIncarnationCounts: liveIncarnationCounts, liveLegacyCount: liveLegacyCount
+                ) else {
+                    if overlay.stagingFailed { break }
+                    continue
+                }
+                nextTable[path] = row
+                liveIncarnationCounts[inc, default: 0] += 1
                 dirty = true
                 emitted += 1
             }
+            if overlay.stagingFailed { break }
+        }
+        if overlay.stagingFailed {
+            wipeCommitStaging()
+            lastScanSucceeded = false
+            return snapshot()
         }
 
         // A placeholder or folder this scan can't see into, with no row, may be a missing note's new name.
         var directoriesWithRows = Set<String>()
         if !walk.unreachableDirectories.isEmpty {
-            for path in table.keys {
+            for path in nextTable.keys {
                 var ancestor = path[...]
                 while let slash = ancestor.lastIndex(of: "/") {
                     ancestor = ancestor[..<slash]
@@ -653,19 +967,19 @@ actor ObsidianEngine {
         }
         // A stub or folder says nothing about size, so it could be any missing note. A dataless
         // file keeps its size, so it can only be one of the same size.
-        let anyNoteCouldBeThere = walk.placeholderOnly.contains { table[$0] == nil }
+        let anyNoteCouldBeThere = walk.placeholderOnly.contains { nextTable[$0] == nil }
             || walk.unreachableDirectories.contains { !directoriesWithRows.contains($0) }
         var placeholderSizes = Set<Int64>()
-        for (path, entry) in walk.notes where entry.isPlaceholder && table[path] == nil { placeholderSizes.insert(entry.size) }
+        for (path, entry) in walk.notes where entry.isPlaceholder && nextTable[path] == nil { placeholderSizes.insert(entry.size) }
 
         for path in unpairedMissing.sorted(by: Self.bytewise) {
-            guard var row = table[path] else { continue }
+            guard var row = nextTable[path] else { continue }
             if unreadableSizes.contains(row.size) {
                 continue
             }
             guard let heldSince = row.heldSinceMs else {
                 row.heldSinceMs = nowMs
-                table[path] = row
+                nextTable[path] = row
                 dirty = true
                 continue
             }
@@ -674,62 +988,191 @@ actor ObsidianEngine {
             }
             // Held for a scan with no partner: a real delete, at the moment it was first missed.
             let firstMissed = ObsidianStamp(milliseconds: heldSince, timeZone: zone)
-            guard let placed = placeInWindow(firstMissed, observedAt: firstMissed, scan: observed, sentWindow: row.sentWindow) else { continue }
-            if row.lastReportedMs != nil {
-                guard record(.removed, path: path, previousPath: nil, text: nil, hash: nil,
-                             changedAt: placed.changedAt, observedAt: placed.observedAt, firstSeen: false) else { continue }
-                emitted += 1
+            let outcome = processConfirmedDeletion(
+                path: path, row: row, firstMissed: firstMissed, observed: observed,
+                vault: vault, diskWindowKeys: diskWindowKeys,
+                nextTable: &nextTable, overlay: &overlay,
+                droppedInitialSync: &droppedInitialSync, emitted: &emitted
+            )
+            switch outcome {
+            case .applied:
+                if let inc = row.incarnation {
+                    if let count = liveIncarnationCounts[inc] {
+                        liveIncarnationCounts[inc] = count > 1 ? count - 1 : nil
+                    }
+                } else {
+                    liveLegacyCount = max(0, liveLegacyCount - 1)
+                }
+                nextTable[path] = nil
+                dirty = true
+            case .deferred:
+                continue
+            case .stagingFailed:
+                break
             }
-            table[path] = nil
-            dirty = true
+            if overlay.stagingFailed { break }
+        }
+        if overlay.stagingFailed {
+            wipeCommitStaging()
+            lastScanSucceeded = false
+            return snapshot()
+        }
+
+        var commit = DiskCommit()
+        var pendingDelta = 0
+        for rel in overlay.entries.keys.sorted() {
+            guard let slot = overlay.entries[rel] else { continue }
+            let wasOnDisk = overlay.existedOnDisk.contains(rel)
+            switch slot {
+            case .staged(let meta):
+                guard let stagedRel = meta.stagedRelative else { continue }
+                commit.moves.append(DiskCommit.Move(from: stagedRel, to: rel, skipIfExists: false))
+                if !wasOnDisk { pendingDelta += 1 }
+            case .deleted:
+                if wasOnDisk {
+                    commit.deletes.append(rel)
+                    pendingDelta -= 1
+                }
+            }
+        }
+        for windowKey in overlay.touchedWindowsForCleanup.sorted() {
+            commit.removeEmptyDirs.append("pending/\(windowKey)")
+        }
+        let nextPendingCount = max(0, pendingCount + pendingDelta)
+
+        let needsVaultBaseline = !(nextState.baselineSeeded ?? nextState.firstScanDone)
+        if isFirstScan {
+            nextState.firstScanDone = true
+            nextState.firstSyncTotal = emitted > 0 ? emitted : nil
+            nextState.firstSyncDelivered = 0
+        } else if droppedInitialSync > 0, var total = nextState.firstSyncTotal {
+            total = max(nextState.firstSyncDelivered, total - droppedInitialSync)
+            if total == 0 || nextPendingCount + outboxLines == 0 {
+                nextState.firstSyncTotal = nil
+                nextState.firstSyncDelivered = 0
+            } else {
+                nextState.firstSyncTotal = total
+            }
+        }
+        nextState.lastScanMs = nowMs
+
+        var stateIgnoringLastScan = state
+        stateIgnoringLastScan.lastScanMs = nowMs
+        let nonLastScanStateChangedBeforeBaseline = (nextState != stateIgnoringLastScan)
+        let hasPendingChanges = !commit.isEmpty
+
+        if dirty {
+            do {
+                let tableData = try encoder.encode(StoredTable(rows: nextTable))
+                let stagedTable = try stageFile(tableData)
+                commit.moves.append(DiskCommit.Move(from: stagedTable, to: relativeTablePath(forVaultAt: rootPath), skipIfExists: false))
+            } catch {
+                wipeCommitStaging()
+                lastScanSucceeded = false
+                Logger.upload.error("Obsidian table not staged: \(error.localizedDescription, privacy: .public)")
+                return snapshot()
+            }
+        } else if !hasPendingChanges && nonLastScanStateChangedBeforeBaseline && sourceTotals != nil {
+            do {
+                let probe = try stageFile(Data())
+                unlink(directory.appendingPathComponent(probe).path)
+            } catch {
+                wipeCommitStaging()
+                lastScanSucceeded = false
+                Logger.upload.error("Obsidian commit staging unavailable: \(error.localizedDescription, privacy: .public)")
+                return snapshot()
+            }
+        }
+
+        if let sourceTotals {
+            applySourceTotalsBaseline(sourceTotals, walk: walk, needsVaultBaseline: needsVaultBaseline, nextState: &nextState)
+        }
+
+        let needsCommit = dirty || hasPendingChanges || (nextState != stateIgnoringLastScan)
+        if !needsCommit {
+            do {
+                try writeDurably(encoder.encode(nextState), to: stateURL)
+            } catch {
+                lastScanSucceeded = false
+                Logger.upload.error("Obsidian state not saved: \(error.localizedDescription, privacy: .public)")
+                return snapshot()
+            }
+        } else {
+            do {
+                let stateData = try encoder.encode(nextState)
+                let stagedState = try stageFile(stateData)
+                commit.moves.append(DiskCommit.Move(from: stagedState, to: "state.json", skipIfExists: false))
+                syncDirectory(commitStagingRoot)
+                let commitData = try encoder.encode(commit)
+                try writeDurably(commitData, to: commitFileURL, flushDrive: true)
+            } catch {
+                wipeCommitStaging()
+                lastScanSucceeded = false
+                Logger.upload.error("Obsidian scan commit not staged: \(error.localizedDescription, privacy: .public)")
+                return snapshot()
+            }
+            do {
+                try apply(commit)
+                if unlink(commitFileURL.path) != 0 && errno != ENOENT {
+                    throw CommitError.syscall(errno)
+                }
+                syncDirectory(directory)
+                wipeCommitStaging()
+            } catch {
+                lastScanSucceeded = false
+                Logger.upload.error("Obsidian scan commit failed: \(error.localizedDescription, privacy: .public)")
+                return makeSnapshot(sealedOutbox: 0)
+            }
         }
 
         if walk.unsendableNames > 0 {
             Logger.upload.info("Obsidian scan skipped \(walk.unsendableNames, privacy: .public) notes whose names the journal can't take")
         }
+        table = nextTable
+        state = nextState
+        pendingCount = nextPendingCount
+        lastCheckedMs = nowMs
         notOnDevice = placeholders
         tooLarge = largeCount
         partUnreadable = scanReadFailed || !walk.failedDirectories.isEmpty
-        if dirty { saveTable() }
-        let needsVaultBaseline = !(state.baselineSeeded ?? state.firstScanDone)
-        if !state.firstScanDone {
-            state.firstScanDone = true
-            state.firstSyncTotal = emitted > 0 ? emitted : nil
-            state.firstSyncDelivered = 0
-        }
-        state.lastScanMs = nowMs
-        if let sourceTotals {
-            let allKnownPaths = Set(walk.notes.keys).union(walk.placeholderOnly)
-            if needsVaultBaseline {
-                let hashes = allKnownPaths.map { ObsidianWire.sha256Hex(Data($0.utf8)) }
-                let outcome = sourceTotals.recordObsidianBaseline(hashes: hashes)
-                if outcome == .applied || outcome == .unchanged {
-                    state.baselineSeeded = true
-                    state.baselinePendingDirs = walk.unreachableDirectories.isEmpty ? nil : walk.unreachableDirectories.sorted()
-                } else {
-                    state.baselineSeeded = false
-                    state.baselinePendingDirs = nil
-                }
-            } else if let pendingDirs = state.baselinePendingDirs, !pendingDirs.isEmpty {
-                let pathsUnderPending = allKnownPaths.filter { Self.isPath($0, underAnyOf: pendingDirs) }
-                let hashes = pathsUnderPending.map { ObsidianWire.sha256Hex(Data($0.utf8)) }
-                let outcome: SourceTotalsOutcome = hashes.isEmpty
-                    ? .unchanged
-                    : sourceTotals.recordObsidianBaseline(hashes: hashes)
-                if outcome == .applied || outcome == .unchanged {
-                    let stillPending = walk.unreachableDirectories
-                        .filter { Self.isDirectory($0, withinAnyOf: pendingDirs) }
-                        .sorted()
-                    state.baselinePendingDirs = stillPending.isEmpty ? nil : stillPending
-                }
-            } else {
-                // Existing installs whose first scan finished before a counter baseline persisted.
-                let hashes = allKnownPaths.map { ObsidianWire.sha256Hex(Data($0.utf8)) }
-                _ = sourceTotals.applyBaseline(hashes: hashes)
-            }
-        }
-        saveState()
+        lastScanSucceeded = true
         return snapshot()
+    }
+
+    private func applySourceTotalsBaseline(
+        _ sourceTotals: SourceTotals,
+        walk: ObsidianVaultWalk,
+        needsVaultBaseline: Bool,
+        nextState: inout ObsidianSourceState
+    ) {
+        let allKnownPaths = Set(walk.notes.keys).union(walk.placeholderOnly)
+        if needsVaultBaseline {
+            let hashes = allKnownPaths.map { ObsidianWire.sha256Hex(Data($0.utf8)) }
+            let outcome = sourceTotals.recordObsidianBaseline(hashes: hashes)
+            if outcome == .applied || outcome == .unchanged {
+                nextState.baselineSeeded = true
+                nextState.baselinePendingDirs = walk.unreachableDirectories.isEmpty ? nil : walk.unreachableDirectories.sorted()
+            } else {
+                nextState.baselineSeeded = false
+                nextState.baselinePendingDirs = nil
+            }
+        } else if let pendingDirs = nextState.baselinePendingDirs, !pendingDirs.isEmpty {
+            let pathsUnderPending = allKnownPaths.filter { Self.isPath($0, underAnyOf: pendingDirs) }
+            let hashes = pathsUnderPending.map { ObsidianWire.sha256Hex(Data($0.utf8)) }
+            let outcome: SourceTotalsOutcome = hashes.isEmpty
+                ? .unchanged
+                : sourceTotals.recordObsidianBaseline(hashes: hashes)
+            if outcome == .applied || outcome == .unchanged {
+                let stillPending = walk.unreachableDirectories
+                    .filter { Self.isDirectory($0, withinAnyOf: pendingDirs) }
+                    .sorted()
+                nextState.baselinePendingDirs = stillPending.isEmpty ? nil : stillPending
+            }
+        } else {
+            // Existing installs whose first scan finished before a counter baseline persisted.
+            let hashes = allKnownPaths.map { ObsidianWire.sha256Hex(Data($0.utf8)) }
+            _ = sourceTotals.applyBaseline(hashes: hashes)
+        }
     }
 
     private static func isPath(_ path: String, underAnyOf directories: [String]) -> Bool {
@@ -754,115 +1197,872 @@ actor ObsidianEngine {
         root.appendingPathComponent(window.key, isDirectory: true)
     }
 
-    private func pendingEntryURL(window: ObsidianWindow, vault: String, path: String) -> URL {
-        windowDirectory(pendingRoot, window).appendingPathComponent(ObsidianWire.sha256Hex(Data("\(vault)\u{0}\(path)".utf8)) + ".json")
+    private func relativePendingPath(windowKey: String, vault: String, path: String) -> String {
+        "pending/\(windowKey)/\(ObsidianWire.sha256Hex(Data("\(vault)\u{0}\(path)".utf8))).json"
     }
 
     private enum EntryRead {
+        case missing
         case entry(ObsidianPendingEntry)
         case corrupt
         case unreadable
     }
 
     private func readEntry(_ url: URL) -> EntryRead {
-        guard let data = try? Data(contentsOf: url) else { return .unreadable }
+        let descriptor = open(url.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
+        guard descriptor >= 0 else {
+            return errno == ENOENT ? .missing : .unreadable
+        }
+        defer { close(descriptor) }
+        var data = Data()
+        let capacity = readBuffer.count
+        while true {
+            let count = Darwin.read(descriptor, &readBuffer, capacity)
+            if count < 0 {
+                if errno == EINTR { continue }
+                return .unreadable
+            }
+            if count == 0 { break }
+            data.append(contentsOf: readBuffer[0..<count])
+        }
         guard let entry = try? decoder.decode(ObsidianPendingEntry.self, from: data) else { return .corrupt }
         return .entry(entry)
     }
 
-    private func loadEntry(_ url: URL) -> ObsidianPendingEntry? {
-        if case .entry(let entry) = readEntry(url) { return entry }
-        return nil
-    }
-
     private func removeEntry(_ url: URL) {
-        if (try? fileManager.removeItem(at: url)) != nil { pendingCount -= 1 }
+        if (try? fileManager.removeItem(at: url)) != nil { pendingCount = max(0, pendingCount - 1) }
     }
 
-    /// Coalesces a change into its window's entry for the note, so a window holds its net.
-    private func record(
-        _ change: ObsidianChange, path: String, previousPath: String?, text: String?, hash: String?,
-        changedAt: ObsidianStamp, observedAt: ObsidianStamp, firstSeen: Bool
-    ) -> Bool {
-        guard let vault = state.vaultName else { return false }
-        let window = changedAt.window
-        var entry = ObsidianPendingEntry(
-            vault: vault, change: change, path: path, previousPath: previousPath,
-            changedAt: changedAt, observedAt: observedAt, text: text, contentHash: hash, firstSeen: firstSeen
-        )
-        var target = pendingEntryURL(window: window, vault: vault, path: path)
-        switch change {
-        case .changed:
-            if let existing = loadEntry(target) {
-                switch existing.change {
-                case .changed:
-                    entry.firstSeen = existing.firstSeen
-                case .renamed:
-                    entry.change = .renamed
-                    entry.previousPath = existing.previousPath
-                    entry.firstSeen = false
-                case .removed:
-                    entry.firstSeen = false
-                }
-            }
-        case .renamed:
-            if let previousPath {
-                let source = pendingEntryURL(window: window, vault: vault, path: previousPath)
-                if let existing = loadEntry(source) {
-                    switch existing.change {
-                    case .changed where existing.firstSeen:
-                        entry.change = .changed
-                        entry.previousPath = nil
-                        entry.firstSeen = true
-                    case .renamed:
-                        if existing.previousPath?.utf8.elementsEqual(path.utf8) == true {
-                            entry.change = .changed
-                            entry.previousPath = nil
-                            entry.firstSeen = false
-                        } else {
-                            entry.previousPath = existing.previousPath
-                        }
-                    default:
-                        break
-                    }
-                    removeEntry(source)
-                }
-            }
-        case .removed:
-            if let existing = loadEntry(target) {
-                switch existing.change {
-                case .changed where existing.firstSeen:
-                    removeEntry(target)
-                    return true
-                case .renamed:
-                    if let previous = existing.previousPath, table[previous] != nil {
-                        // A new note lives at the old path: the rename nets to nothing, and no delete.
-                        removeEntry(target)
-                        return true
-                    }
-                    entry.path = existing.previousPath ?? path
-                    removeEntry(target)
-                    target = pendingEntryURL(window: window, vault: vault, path: entry.path)
-                case .removed:
-                    return true
-                case .changed:
-                    break
-                }
+    private struct PendingMeta: Sendable {
+        var vault: String
+        var change: ObsidianChange
+        var path: String
+        var previousPath: String?
+        var changedAt: ObsidianStamp
+        var observedAt: ObsidianStamp
+        var firstSeen: Bool
+        var incarnation: String?
+        var replacesSealedWindow: String?
+        var initialSync: Bool?
+        var stagedRelative: String?
+
+        init(entry: ObsidianPendingEntry, stagedRelative: String? = nil) {
+            self.vault = entry.vault
+            self.change = entry.change
+            self.path = entry.path
+            self.previousPath = entry.previousPath
+            self.changedAt = entry.changedAt
+            self.observedAt = entry.observedAt
+            self.firstSeen = entry.firstSeen
+            self.incarnation = entry.incarnation
+            self.replacesSealedWindow = entry.replacesSealedWindow
+            self.initialSync = entry.initialSync
+            self.stagedRelative = stagedRelative
+        }
+    }
+
+    private enum PendingMetaRead {
+        case missing
+        case meta(PendingMeta)
+        case corrupt
+        case unreadable
+    }
+
+    private enum OverlaySlot {
+        case staged(PendingMeta)
+        case deleted
+    }
+
+    private struct ScanOverlay {
+        var entries: [String: OverlaySlot] = [:]
+        var existedOnDisk: Set<String> = []
+        var touchedWindowsForCleanup: Set<String> = []
+        var extraWindows: Set<String> = []
+        var stagedByIncarnation: [String: [(relative: String, windowKey: String, path: String)]] = [:]
+        var stagingFailed = false
+    }
+
+    private func overlayWindowKeys(diskWindows: [String], overlay: ScanOverlay) -> [String] {
+        var keys = Set(diskWindows)
+        keys.formUnion(overlay.extraWindows)
+        return keys.sorted()
+    }
+
+    private func readPendingMeta(relative: String, overlay: ScanOverlay) -> PendingMetaRead {
+        switch overlay.entries[relative] {
+        case .deleted:
+            return .missing
+        case .staged(let meta):
+            return .meta(meta)
+        case nil:
+            switch readEntry(directory.appendingPathComponent(relative)) {
+            case .missing: return .missing
+            case .corrupt: return .corrupt
+            case .unreadable: return .unreadable
+            case .entry(let entry): return .meta(PendingMeta(entry: entry))
             }
         }
+    }
+
+    private func readFullEntry(relative: String, overlay: ScanOverlay) -> EntryRead {
+        switch overlay.entries[relative] {
+        case .deleted:
+            return .missing
+        case .staged(let meta):
+            guard let stagedRel = meta.stagedRelative else { return .missing }
+            return readEntry(directory.appendingPathComponent(stagedRel))
+        case nil:
+            return readEntry(directory.appendingPathComponent(relative))
+        }
+    }
+
+    private func stagePending(_ entry: ObsidianPendingEntry, windowKey: String, overlay: inout ScanOverlay) -> Bool {
+        let rel = relativePendingPath(windowKey: windowKey, vault: entry.vault, path: entry.path)
         do {
-            let isNew = !fileManager.fileExists(atPath: target.path)
-            try ensureDirectory(target.deletingLastPathComponent())
-            try writeDurably(encoder.encode(entry), to: target)
-            if isNew { pendingCount += 1 }
+            if overlay.entries[rel] == nil {
+                if try pathPresence(directory.appendingPathComponent(rel).path) == .present {
+                    overlay.existedOnDisk.insert(rel)
+                }
+            }
+            let data = try encoder.encode(entry)
+            let stagedRel = try stageFile(data)
+            if case .staged(let previous) = overlay.entries[rel], let oldStaged = previous.stagedRelative {
+                unlink(directory.appendingPathComponent(oldStaged).path)
+            }
+            overlay.entries[rel] = .staged(PendingMeta(entry: entry, stagedRelative: stagedRel))
+            overlay.extraWindows.insert(windowKey)
+            if let inc = entry.incarnation, entry.change != .removed {
+                overlay.stagedByIncarnation[inc, default: []].append((rel, windowKey, entry.path))
+            }
             return true
         } catch {
-            Logger.upload.error("Obsidian pending entry not saved: \(error.localizedDescription, privacy: .public)")
+            overlay.stagingFailed = true
+            Logger.upload.error("Obsidian pending entry not staged: \(error.localizedDescription, privacy: .public)")
             return false
         }
     }
 
+    private func deletePending(relative: String, windowKey: String, overlay: inout ScanOverlay) {
+        if overlay.entries[relative] == nil {
+            var info = stat()
+            if lstat(directory.appendingPathComponent(relative).path, &info) == 0 {
+                overlay.existedOnDisk.insert(relative)
+            }
+        }
+        if case .staged(let previous) = overlay.entries[relative], let oldStaged = previous.stagedRelative {
+            unlink(directory.appendingPathComponent(oldStaged).path)
+        }
+        overlay.entries[relative] = .deleted
+        overlay.touchedWindowsForCleanup.insert(windowKey)
+    }
+
+    private static func maxWindow(_ lhs: String?, _ rhs: String?) -> String? {
+        switch (lhs, rhs) {
+        case (nil, let right): return right
+        case (let left, nil): return left
+        case (let left?, let right?): return left >= right ? left : right
+        }
+    }
+
+    private static func applySlotTransfer(
+        onto row: inout ObsidianTableRow,
+        origin: String,
+        sentWindow: String?,
+        asDisplaced: Bool = false,
+        preserveSealedWindow: Bool = false
+    ) {
+        if asDisplaced {
+            if preserveSealedWindow {
+                row.sentWindow = maxWindow(row.sentWindow, sentWindow)
+            } else if row.sealedPath != origin {
+                row.displacedSealedWindow = maxWindow(row.displacedSealedWindow, sentWindow)
+            }
+            if row.sealedPath != origin {
+                row.addDisplacedSealedPath(origin)
+            }
+            return
+        }
+        row.sentWindow = maxWindow(row.sentWindow, sentWindow)
+        if row.sealedPath == nil || row.sealedPath == origin {
+            let removedOrigin = row.displacedSealedPaths?.contains(origin) == true
+            let priorDisplacedWindow = row.displacedSealedWindow
+            row.sealedPath = origin
+            row.removeDisplacedSealedPath(origin)
+            if removedOrigin {
+                row.sentWindow = maxWindow(row.sentWindow, priorDisplacedWindow)
+            }
+        } else {
+            row.addDisplacedSealedPath(origin)
+        }
+        if row.displacedSealedPaths?.isEmpty ?? true {
+            row.displacedSealedWindow = nil
+        }
+    }
+
+    private func hasPendingEntryOutside(
+        windowKey: String,
+        row: ObsidianTableRow,
+        vault: String,
+        overlay: ScanOverlay
+    ) -> Bool {
+        if (row.pendingKeys ?? []).contains(where: { $0.windowKey != windowKey }) {
+            return true
+        }
+        if let inc = row.incarnation {
+            var seen = Set<String>()
+            for item in overlay.stagedByIncarnation[inc] ?? [] where item.windowKey != windowKey {
+                guard seen.insert(item.relative).inserted else { continue }
+                if case .meta(let meta) = readPendingMeta(relative: item.relative, overlay: overlay),
+                   meta.change != .removed && meta.incarnation == inc {
+                    return true
+                }
+            }
+        }
+        return false
+    }
+
+    /// Stages a `.changed` entry into the scan overlay, coalescing same-incarnation writes,
+    /// adopting pending `.removed` slots, and bumping/deferring on conflicting incarnations.
+    private func stageChanged(
+        row: inout ObsidianTableRow,
+        rowIsNew: Bool,
+        path: String,
+        text: String,
+        hash: String,
+        changedAt: ObsidianStamp,
+        observedAt: ObsidianStamp,
+        observed: ObsidianStamp,
+        firstSeen: Bool,
+        isFirstScan: Bool,
+        vault: String,
+        overlay: inout ScanOverlay,
+        liveIncarnationCounts: [String: Int],
+        liveLegacyCount: Int
+    ) -> Bool {
+        var candidates: [(changedAt: ObsidianStamp, observedAt: ObsidianStamp)] = [(changedAt, observedAt)]
+        if observed.window.key != changedAt.window.key && observed.window.key != row.sentWindow {
+            candidates.append((observed, observed))
+        }
+        for candidate in candidates {
+            let windowKey = candidate.changedAt.window.key
+            let rel = relativePendingPath(windowKey: windowKey, vault: vault, path: path)
+            var entry = ObsidianPendingEntry(
+                vault: vault, change: .changed, path: path, previousPath: nil,
+                changedAt: candidate.changedAt, observedAt: candidate.observedAt,
+                text: text, contentHash: hash, firstSeen: firstSeen,
+                incarnation: row.incarnation, replacesSealedWindow: nil,
+                initialSync: isFirstScan ? true : nil
+            )
+            var adoptRemovedWindow: String?
+            var adoptRemovedSlot = false
+            switch readPendingMeta(relative: rel, overlay: overlay) {
+            case .unreadable:
+                return false
+            case .missing, .corrupt:
+                break
+            case .meta(let existing):
+                if existing.change == .removed {
+                    entry.firstSeen = false
+                    entry.initialSync = nil
+                    adoptRemovedSlot = true
+                    adoptRemovedWindow = existing.replacesSealedWindow
+                } else if existing.incarnation != row.incarnation {
+                    let existingHeld: Bool
+                    if let inc = existing.incarnation {
+                        existingHeld = (liveIncarnationCounts[inc] ?? 0) > 0
+                    } else {
+                        existingHeld = liveLegacyCount > 0
+                    }
+                    if rowIsNew && !existingHeld {
+                        entry.change = .changed
+                        entry.previousPath = nil
+                        entry.firstSeen = true
+                        entry.incarnation = row.incarnation
+                        entry.initialSync = isFirstScan ? true : nil
+                    } else {
+                        continue
+                    }
+                } else {
+                    let mergedInitial: Bool? = (existing.initialSync == true || entry.initialSync == true) ? true : nil
+                    switch existing.change {
+                    case .changed:
+                        entry.firstSeen = existing.firstSeen
+                        entry.initialSync = mergedInitial
+                    case .renamed:
+                        entry.change = .renamed
+                        entry.previousPath = existing.previousPath
+                        entry.firstSeen = false
+                        entry.initialSync = mergedInitial
+                    case .removed:
+                        break
+                    }
+                }
+            }
+            guard stagePending(entry, windowKey: windowKey, overlay: &overlay) else { return false }
+            if adoptRemovedSlot {
+                Self.applySlotTransfer(onto: &row, origin: path, sentWindow: adoptRemovedWindow)
+            }
+            row.addPendingKey(ObsidianPendingKey(windowKey: windowKey, path: path))
+            row.lastReportedMs = candidate.changedAt.epochSeconds * 1000
+            return true
+        }
+        return false
+    }
+
+    /// Stages a `.renamed` entry into the scan overlay, collapsing same-window chains without
+    /// deleting `source` before `target` is staged, handling `.removed` targets and displaced paths.
+    private func stageRenamed(
+        row: inout ObsidianTableRow,
+        old: String,
+        new: String,
+        text: String,
+        hash: String,
+        changedAt: ObsidianStamp,
+        observedAt: ObsidianStamp,
+        observed: ObsidianStamp,
+        vault: String,
+        overlay: inout ScanOverlay,
+        droppedInitialSync: inout Int
+    ) -> Bool {
+        let rowWasSealed = (row.sentWindow != nil || row.sealedPath != nil)
+        var candidates: [(changedAt: ObsidianStamp, observedAt: ObsidianStamp, isBumped: Bool)] = [(changedAt, observedAt, false)]
+        if observed.window.key != changedAt.window.key && observed.window.key != row.sentWindow {
+            candidates.append((observed, observed, true))
+        }
+        for candidate in candidates {
+            let windowKey = candidate.changedAt.window.key
+            let sourceRel = relativePendingPath(windowKey: windowKey, vault: vault, path: old)
+            let targetRel = relativePendingPath(windowKey: windowKey, vault: vault, path: new)
+
+            let sourceMeta: PendingMeta?
+            switch readPendingMeta(relative: sourceRel, overlay: overlay) {
+            case .unreadable:
+                continue
+            case .missing, .corrupt:
+                sourceMeta = nil
+            case .meta(let meta):
+                sourceMeta = (meta.change != .removed && meta.incarnation == row.incarnation) ? meta : nil
+            }
+
+            let targetRead = readPendingMeta(relative: targetRel, overlay: overlay)
+            switch targetRead {
+            case .unreadable:
+                continue
+            case .missing, .corrupt:
+                var entry = ObsidianPendingEntry(
+                    vault: vault, change: .renamed, path: new, previousPath: old,
+                    changedAt: candidate.changedAt, observedAt: candidate.observedAt,
+                    text: text, contentHash: hash, firstSeen: false,
+                    incarnation: row.incarnation, replacesSealedWindow: nil, initialSync: nil
+                )
+                var emitDisplacedRemoveOld = false
+                if let src = sourceMeta {
+                    entry.initialSync = src.initialSync
+                    switch src.change {
+                    case .changed where src.firstSeen && !rowWasSealed && (row.displacedSealedPaths?.isEmpty ?? true):
+                        entry.change = .changed
+                        entry.previousPath = nil
+                        entry.firstSeen = true
+                    case .renamed:
+                        if src.previousPath?.utf8.elementsEqual(new.utf8) == true {
+                            entry.change = .changed
+                            entry.previousPath = nil
+                            entry.firstSeen = false
+                        } else {
+                            entry.previousPath = src.previousPath
+                        }
+                        if row.displacedSealedPaths?.contains(old) == true {
+                            emitDisplacedRemoveOld = true
+                        }
+                    default:
+                        break
+                    }
+                }
+                guard stagePending(entry, windowKey: windowKey, overlay: &overlay) else { return false }
+                if emitDisplacedRemoveOld {
+                    let effectiveSentWindow = Self.maxWindow(row.sentWindow, row.displacedSealedWindow)
+                    let removedOld = ObsidianPendingEntry(
+                        vault: vault, change: .removed, path: old, previousPath: nil,
+                        changedAt: candidate.changedAt, observedAt: candidate.observedAt,
+                        text: nil, contentHash: nil, firstSeen: false,
+                        incarnation: nil, replacesSealedWindow: effectiveSentWindow, initialSync: nil
+                    )
+                    guard stagePending(removedOld, windowKey: windowKey, overlay: &overlay) else { return false }
+                    row.removeDisplacedSealedPath(old)
+                    row.removePendingKey(ObsidianPendingKey(windowKey: windowKey, path: old))
+                } else if sourceMeta != nil {
+                    deletePending(relative: sourceRel, windowKey: windowKey, overlay: &overlay)
+                    row.removePendingKey(ObsidianPendingKey(windowKey: windowKey, path: old))
+                }
+                row.addPendingKey(ObsidianPendingKey(windowKey: windowKey, path: new))
+                row.lastReportedMs = candidate.changedAt.epochSeconds * 1000
+                return true
+
+            case .meta(let targetMeta):
+                if targetMeta.change == .removed && !candidate.isBumped,
+                   row.incarnation != nil,
+                   !rowWasSealed,
+                   row.displacedSealedPaths?.isEmpty ?? true,
+                   let src = sourceMeta,
+                   !hasPendingEntryOutside(windowKey: windowKey, row: row, vault: vault, overlay: overlay) {
+                    let entry = ObsidianPendingEntry(
+                        vault: vault, change: .changed, path: new, previousPath: nil,
+                        changedAt: candidate.changedAt, observedAt: candidate.observedAt,
+                        text: text, contentHash: hash, firstSeen: false,
+                        incarnation: row.incarnation, replacesSealedWindow: nil, initialSync: nil
+                    )
+                    guard stagePending(entry, windowKey: windowKey, overlay: &overlay) else { return false }
+                    deletePending(relative: sourceRel, windowKey: windowKey, overlay: &overlay)
+                    if src.initialSync == true {
+                        droppedInitialSync += 1
+                    }
+                    row.removePendingKey(ObsidianPendingKey(windowKey: windowKey, path: old))
+                    row.addPendingKey(ObsidianPendingKey(windowKey: windowKey, path: new))
+                    Self.applySlotTransfer(onto: &row, origin: new, sentWindow: targetMeta.replacesSealedWindow)
+                    row.lastReportedMs = candidate.changedAt.epochSeconds * 1000
+                    return true
+                }
+                continue
+            }
+        }
+        return false
+    }
+
+    private enum DeleteOutcome {
+        case applied
+        case deferred
+        case stagingFailed
+    }
+
+    private struct DroppedPending {
+        var relative: String
+        var windowKey: String
+        var path: String
+        var meta: PendingMeta
+    }
+
+    private enum PlannedTargetAction {
+        case slotTransfer(
+            origin: String,
+            asDisplaced: Bool,
+            preserveSealedWindow: Bool,
+            restamp: (oldRel: String, oldWindowKey: String, entry: ObsidianPendingEntry)?,
+            markRereport: Bool
+        )
+        case emitRemoved(
+            windowKey: String,
+            origin: String,
+            changedAt: ObsidianStamp,
+            observedAt: ObsidianStamp,
+            replacesSealedWindow: String?
+        )
+    }
+
+    private func processConfirmedDeletion(
+        path: String,
+        row: ObsidianTableRow,
+        firstMissed: ObsidianStamp,
+        observed: ObsidianStamp,
+        vault: String,
+        diskWindowKeys: [String],
+        nextTable: inout [String: ObsidianTableRow],
+        overlay: inout ScanOverlay,
+        droppedInitialSync: inout Int,
+        emitted: inout Int
+    ) -> DeleteOutcome {
+        if row.lastReportedMs == nil,
+           row.sentWindow == nil,
+           row.sealedPath == nil,
+           (row.displacedSealedPaths ?? []).isEmpty,
+           (row.pendingKeys ?? []).isEmpty {
+            return .applied
+        }
+
+        let allWindows = overlayWindowKeys(diskWindows: diskWindowKeys, overlay: overlay)
+        var dropped: [DroppedPending] = []
+        var droppedKeys = Set<String>()
+        var missingPendingKey = false
+        var hitFirstSeen = false
+
+        if let inc = row.incarnation {
+            var seenRel = Set<String>()
+            for key in row.pendingKeys ?? [] {
+                let rel = relativePendingPath(windowKey: key.windowKey, vault: vault, path: key.path)
+                guard seenRel.insert(rel).inserted else { continue }
+                switch readPendingMeta(relative: rel, overlay: overlay) {
+                case .unreadable:
+                    return .deferred
+                case .missing, .corrupt:
+                    missingPendingKey = true
+                case .meta(let meta):
+                    if meta.vault == vault && meta.incarnation == inc && meta.change != .removed {
+                        dropped.append(DroppedPending(relative: rel, windowKey: key.windowKey, path: key.path, meta: meta))
+                        droppedKeys.insert(rel)
+                    } else {
+                        missingPendingKey = true
+                    }
+                }
+            }
+            for item in overlay.stagedByIncarnation[inc] ?? [] {
+                guard seenRel.insert(item.relative).inserted else { continue }
+                switch readPendingMeta(relative: item.relative, overlay: overlay) {
+                case .unreadable:
+                    return .deferred
+                case .meta(let meta) where meta.vault == vault && meta.incarnation == inc && meta.change != .removed:
+                    dropped.append(DroppedPending(relative: item.relative, windowKey: item.windowKey, path: item.path, meta: meta))
+                    droppedKeys.insert(item.relative)
+                default:
+                    break
+                }
+            }
+        } else {
+            var currentPath = path
+            walkLoop: for windowKey in allWindows.reversed() {
+                if let sent = row.sentWindow, windowKey == sent {
+                    break walkLoop
+                }
+                let rel = relativePendingPath(windowKey: windowKey, vault: vault, path: currentPath)
+                switch readPendingMeta(relative: rel, overlay: overlay) {
+                case .unreadable:
+                    return .deferred
+                case .corrupt:
+                    break walkLoop
+                case .missing:
+                    continue
+                case .meta(let meta):
+                    if meta.incarnation != nil || meta.change == .removed {
+                        break walkLoop
+                    }
+                    guard meta.vault == vault else { continue }
+                    dropped.append(DroppedPending(relative: rel, windowKey: windowKey, path: currentPath, meta: meta))
+                    droppedKeys.insert(rel)
+                    if meta.firstSeen {
+                        hitFirstSeen = true
+                        break walkLoop
+                    }
+                    if meta.change == .renamed, let prev = meta.previousPath {
+                        currentPath = prev
+                    }
+                }
+            }
+        }
+
+        let wasSealed: Bool
+        if row.incarnation != nil {
+            wasSealed = row.sentWindow != nil || row.sealedPath != nil || missingPendingKey
+        } else {
+            wasSealed = row.sentWindow != nil || row.sealedPath != nil || (row.lastReportedMs != nil && !hitFirstSeen)
+        }
+
+        var targets: [String] = []
+        var seenTargets = Set<String>()
+        if wasSealed {
+            let droppedSorted = dropped.sorted { lhs, rhs in
+                if lhs.meta.changedAt.epochSeconds != rhs.meta.changedAt.epochSeconds {
+                    return lhs.meta.changedAt.epochSeconds < rhs.meta.changedAt.epochSeconds
+                }
+                if lhs.windowKey != rhs.windowKey { return lhs.windowKey < rhs.windowKey }
+                return Self.bytewise(lhs.path, rhs.path)
+            }
+            let earliestPrev = droppedSorted.compactMap { $0.meta.change == .renamed ? $0.meta.previousPath : nil }.first
+            let origin = row.sealedPath ?? earliestPrev ?? path
+            if seenTargets.insert(origin).inserted {
+                targets.append(origin)
+            }
+        }
+        for displaced in (row.displacedSealedPaths ?? []).sorted(by: Self.bytewise) {
+            if seenTargets.insert(displaced).inserted {
+                targets.append(displaced)
+            }
+        }
+
+        // All-or-nothing pre-check before mutating overlay or nextTable.
+        let effectiveSentWindow = Self.maxWindow(row.sentWindow, row.displacedSealedWindow)
+        var plans: [PlannedTargetAction] = []
+        for origin in targets {
+            if origin != path, let occupant = nextTable[origin], occupant.lastReportedMs != nil {
+                var restampPlan: (oldRel: String, oldWindowKey: String, entry: ObsidianPendingEntry)?
+                var markRereport = false
+                var hasNewer = false
+                var highestAtOrBelow: (windowKey: String, relative: String)?
+                var occupantHasCrossPathOrRenamedPending = false
+                var oMissingPendingKey = false
+                var oHitFirstSeen = false
+                let sw = effectiveSentWindow
+                let overlaySnapshot = overlay
+
+                if let occInc = occupant.incarnation {
+                    var seenOcc = Set<String>()
+
+                    func inspectOccupantKey(windowKey: String, relative: String, fromPendingKeys: Bool) -> Bool {
+                        guard seenOcc.insert(relative).inserted else { return true }
+                        if droppedKeys.contains(relative) {
+                            if fromPendingKeys { oMissingPendingKey = true }
+                            return true
+                        }
+                        switch readPendingMeta(relative: relative, overlay: overlaySnapshot) {
+                        case .unreadable:
+                            return false
+                        case .missing, .corrupt:
+                            if fromPendingKeys { oMissingPendingKey = true }
+                            return true
+                        case .meta(let meta):
+                            guard meta.vault == vault, meta.change != .removed, meta.incarnation == occInc else {
+                                if fromPendingKeys { oMissingPendingKey = true }
+                                return true
+                            }
+                            if meta.path != origin || meta.change == .renamed {
+                                occupantHasCrossPathOrRenamedPending = true
+                            }
+                            if meta.path == origin, let sw {
+                                if windowKey > sw {
+                                    hasNewer = true
+                                } else if highestAtOrBelow == nil || windowKey > highestAtOrBelow!.windowKey {
+                                    highestAtOrBelow = (windowKey, relative)
+                                }
+                            }
+                            return true
+                        }
+                    }
+
+                    for key in occupant.pendingKeys ?? [] {
+                        let rel = relativePendingPath(windowKey: key.windowKey, vault: vault, path: key.path)
+                        guard inspectOccupantKey(windowKey: key.windowKey, relative: rel, fromPendingKeys: true) else {
+                            return .deferred
+                        }
+                    }
+                    for item in overlay.stagedByIncarnation[occInc] ?? [] {
+                        guard inspectOccupantKey(windowKey: item.windowKey, relative: item.relative, fromPendingKeys: false) else {
+                            return .deferred
+                        }
+                    }
+                } else {
+                    var currentPath = origin
+                    occWalk: for windowKey in allWindows.reversed() {
+                        if let sent = occupant.sentWindow, windowKey == sent {
+                            break occWalk
+                        }
+                        let rel = relativePendingPath(windowKey: windowKey, vault: vault, path: currentPath)
+                        if droppedKeys.contains(rel) {
+                            continue
+                        }
+                        switch readPendingMeta(relative: rel, overlay: overlaySnapshot) {
+                        case .unreadable:
+                            return .deferred
+                        case .corrupt:
+                            break occWalk
+                        case .missing:
+                            continue
+                        case .meta(let meta):
+                            if meta.incarnation != nil || meta.change == .removed {
+                                break occWalk
+                            }
+                            guard meta.vault == vault else { continue }
+                            if meta.path != origin || meta.change == .renamed {
+                                occupantHasCrossPathOrRenamedPending = true
+                            }
+                            if currentPath == origin, let sw {
+                                if windowKey > sw {
+                                    hasNewer = true
+                                } else if highestAtOrBelow == nil || windowKey > highestAtOrBelow!.windowKey {
+                                    highestAtOrBelow = (windowKey, rel)
+                                }
+                            }
+                            if meta.firstSeen {
+                                oHitFirstSeen = true
+                                break occWalk
+                            }
+                            if meta.change == .renamed, let prev = meta.previousPath {
+                                currentPath = prev
+                            }
+                        }
+                    }
+                }
+
+                let oWasSealed: Bool
+                if occupant.incarnation != nil {
+                    oWasSealed = occupant.sentWindow != nil || occupant.sealedPath != nil || oMissingPendingKey
+                } else {
+                    oWasSealed = occupant.sentWindow != nil || occupant.sealedPath != nil || (occupant.lastReportedMs != nil && !oHitFirstSeen)
+                }
+                let asDisplaced = occupant.sealedPath == nil && occupantHasCrossPathOrRenamedPending
+
+                if let sw, !hasNewer {
+                    if let candidateEntry = highestAtOrBelow {
+                        guard observed.window.key > sw else { return .deferred }
+                        let obsRel = relativePendingPath(windowKey: observed.window.key, vault: vault, path: origin)
+                        let obsRead = droppedKeys.contains(obsRel) ? PendingMetaRead.missing : readPendingMeta(relative: obsRel, overlay: overlay)
+                        switch obsRead {
+                        case .missing, .corrupt:
+                            break
+                        case .unreadable, .meta:
+                            return .deferred
+                        }
+                        switch readFullEntry(relative: candidateEntry.relative, overlay: overlay) {
+                        case .unreadable:
+                            return .deferred
+                        case .missing, .corrupt:
+                            markRereport = occupant.sentWindow.map { $0 <= sw } ?? true
+                        case .entry(var fullEntry):
+                            fullEntry.changedAt = observed
+                            fullEntry.observedAt = observed
+                            restampPlan = (candidateEntry.relative, candidateEntry.windowKey, fullEntry)
+                        }
+                    } else {
+                        markRereport = occupant.sentWindow.map { $0 <= sw } ?? true
+                    }
+                }
+                plans.append(.slotTransfer(
+                    origin: origin,
+                    asDisplaced: asDisplaced,
+                    preserveSealedWindow: oWasSealed,
+                    restamp: restampPlan,
+                    markRereport: markRereport
+                ))
+            } else {
+                var candidate = firstMissed
+                if let sw = effectiveSentWindow, candidate.window.key <= sw {
+                    candidate = observed
+                }
+                var candRel = relativePendingPath(windowKey: candidate.window.key, vault: vault, path: origin)
+                var candRead = droppedKeys.contains(candRel) ? PendingMetaRead.missing : readPendingMeta(relative: candRel, overlay: overlay)
+                if case .unreadable = candRead { return .deferred }
+                if case .meta(let existing) = candRead, existing.change != .removed {
+                    candidate = observed
+                    candRel = relativePendingPath(windowKey: candidate.window.key, vault: vault, path: origin)
+                    candRead = droppedKeys.contains(candRel) ? PendingMetaRead.missing : readPendingMeta(relative: candRel, overlay: overlay)
+                    if case .unreadable = candRead { return .deferred }
+                }
+                if let sw = effectiveSentWindow, sw == candidate.window.key {
+                    return .deferred
+                }
+                if case .meta(let existing) = candRead {
+                    guard existing.change == .removed else { return .deferred }
+                    let mergedReplaces = Self.maxWindow(effectiveSentWindow, existing.replacesSealedWindow)
+                    if mergedReplaces != existing.replacesSealedWindow {
+                        plans.append(.emitRemoved(
+                            windowKey: candidate.window.key, origin: origin,
+                            changedAt: existing.changedAt, observedAt: existing.observedAt,
+                            replacesSealedWindow: mergedReplaces
+                        ))
+                    }
+                } else {
+                    plans.append(.emitRemoved(
+                        windowKey: candidate.window.key, origin: origin,
+                        changedAt: candidate, observedAt: candidate,
+                        replacesSealedWindow: effectiveSentWindow
+                    ))
+                }
+            }
+        }
+
+        // Apply planned mutations into overlay and nextTable.
+        for item in dropped {
+            deletePending(relative: item.relative, windowKey: item.windowKey, overlay: &overlay)
+            if item.meta.initialSync == true {
+                droppedInitialSync += 1
+            }
+        }
+        for plan in plans {
+            switch plan {
+            case .emitRemoved(let windowKey, let origin, let changedAt, let observedAt, let replaces):
+                let entry = ObsidianPendingEntry(
+                    vault: vault, change: .removed, path: origin, previousPath: nil,
+                    changedAt: changedAt, observedAt: observedAt,
+                    text: nil, contentHash: nil, firstSeen: false,
+                    incarnation: nil, replacesSealedWindow: replaces, initialSync: nil
+                )
+                guard stagePending(entry, windowKey: windowKey, overlay: &overlay) else { return .stagingFailed }
+                emitted += 1
+            case .slotTransfer(let origin, let asDisplaced, let preserveSealedWindow, let restamp, let markRereport):
+                guard var occupant = nextTable[origin] else { continue }
+                if let restamp {
+                    let newWindowKey = restamp.entry.changedAt.window.key
+                    guard stagePending(restamp.entry, windowKey: newWindowKey, overlay: &overlay) else { return .stagingFailed }
+                    deletePending(relative: restamp.oldRel, windowKey: restamp.oldWindowKey, overlay: &overlay)
+                    occupant.removePendingKey(ObsidianPendingKey(windowKey: restamp.oldWindowKey, path: origin))
+                    occupant.addPendingKey(ObsidianPendingKey(windowKey: newWindowKey, path: origin))
+                    occupant.lastReportedMs = max(occupant.lastReportedMs ?? Int64.min, restamp.entry.changedAt.epochSeconds * 1000)
+                }
+                Self.applySlotTransfer(
+                    onto: &occupant,
+                    origin: origin,
+                    sentWindow: effectiveSentWindow,
+                    asDisplaced: asDisplaced,
+                    preserveSealedWindow: preserveSealedWindow
+                )
+                if markRereport {
+                    occupant.mtimeMs = Int64.min
+                    occupant.contentHash = nil
+                }
+                nextTable[origin] = occupant
+            }
+        }
+        return .applied
+    }
+
     // MARK: - Closing windows
+
+    private struct ClosedItem {
+        var windowKey: String
+        var vault: String
+        var path: String
+        var previousPath: String?
+        var change: ObsidianChange
+        var incarnation: String?
+    }
+
+    private struct InactiveTableCache {
+        var rows: [String: ObsidianTableRow]
+        var byIncarnation: [String: String]
+        var modified: Bool
+    }
+
+    private static func applyClosedItem(_ item: ClosedItem, onto row: inout ObsidianTableRow) {
+        if item.change != .removed {
+            let consumedDisplaced = row.displacedSealedPaths?.contains {
+                $0 == item.path || $0 == item.previousPath
+            } == true
+            let priorDisplacedWindow = row.displacedSealedWindow
+            row.removeDisplacedSealedPath(item.path)
+            if let prev = item.previousPath {
+                row.removeDisplacedSealedPath(prev)
+            }
+            if row.sentWindow == nil || item.windowKey >= row.sentWindow! {
+                let priorSentWindow = row.sentWindow
+                row.sentWindow = item.windowKey
+                if let oldSealed = row.sealedPath, oldSealed != item.path, oldSealed != item.previousPath {
+                    row.addDisplacedSealedPath(oldSealed)
+                    row.displacedSealedWindow = maxWindow(row.displacedSealedWindow, priorSentWindow)
+                }
+                row.sealedPath = item.path
+            } else if row.sealedPath == nil || row.sealedPath == item.previousPath {
+                row.sealedPath = item.path
+            } else if row.sealedPath != item.path {
+                row.addDisplacedSealedPath(item.path)
+                row.displacedSealedWindow = maxWindow(row.displacedSealedWindow, item.windowKey)
+            }
+            if consumedDisplaced {
+                row.sentWindow = maxWindow(row.sentWindow, priorDisplacedWindow)
+            }
+        }
+        row.removePendingKey(ObsidianPendingKey(windowKey: item.windowKey, path: item.path))
+    }
+
+    private func cachedInactiveTable(
+        forVaultAt vaultPath: String,
+        cache: inout [String: InactiveTableCache]
+    ) -> InactiveTableCache {
+        if let existing = cache[vaultPath] { return existing }
+        let rows = loadTable(forVaultAt: vaultPath)
+        var byInc: [String: String] = [:]
+        for (path, row) in rows {
+            if let rowInc = row.incarnation { byInc[rowInc] = path }
+        }
+        let entry = InactiveTableCache(rows: rows, byIncarnation: byInc, modified: false)
+        cache[vaultPath] = entry
+        return entry
+    }
 
     private func pendingWindows() -> [ObsidianWindow] {
         directoryNames(pendingRoot).compactMap(ObsidianWindow.init(key:)).sorted()
@@ -872,106 +2072,253 @@ actor ObsidianEngine {
     /// windows wait here until its first send is cleared, so cancelling can take them back.
     @discardableResult
     func closeDueWindows(now: Date) -> ObsidianEngineSnapshot {
-        guard state.firstSendCleared else { return snapshot() }
+        guard ensureRecovered() else { return makeSnapshot(sealedOutbox: 0) }
+        guard state.firstSendCleared else { return makeSnapshot(sealedOutbox: listOutboxFiles().count) }
         let zone = timeZone()
-        var closed: [URL] = []
+        var commit = DiskCommit()
+        var batchEvents: [SourceTotals.ObsidianEvent] = []
+        var closedItems: [ClosedItem] = []
+        var totalPendingRemoved = 0
+        var totalOutboxAdded = 0
+        let currentVaultUnseeded = state.baselineSeeded == false
+        let pendingDirs = state.baselinePendingDirs ?? []
+
         for window in pendingWindows() {
             guard let close = window.closeDate(timeZone: zone), close <= now else { continue }
-            if let directory = closeWindow(window) { closed.append(directory) }
-        }
-        if !closed.isEmpty {
-            // Once per pass: a vault's first close can be thousands of windows. Saving the table
-            // flushes the drive, so the outbox files are safe before their pending entries go.
-            saveTable()
-            for directory in closed { try? fileManager.removeItem(at: directory) }
-        }
-        return snapshot()
-    }
+            let windowDir = windowDirectory(pendingRoot, window)
+            guard let names = try? fileManager.contentsOfDirectory(atPath: windowDir.path) else { continue }
+            var ordered: [(key: ObsidianLineSortKey, name: String, url: URL, vault: String, path: String, change: ObsidianChange, previousPath: String?, incarnation: String?)] = []
+            var corruptDeletes: [String] = []
+            var sawUnreadable = false
 
-    /// Builds a window's outbox files. Returns its pending directory once it's safe to remove.
-    private func closeWindow(_ window: ObsidianWindow) -> URL? {
-        let directory = windowDirectory(pendingRoot, window)
-        guard let urls = try? fileManager.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil) else { return nil }
-        // Decode for the sort, then read each entry once more while writing, so a window's
-        // text is never all in memory at once.
-        var ordered: [(key: ObsidianLineSortKey, url: URL, vault: String, path: String, change: ObsidianChange, previousPath: String?)] = []
-        for url in urls where url.pathExtension == "json" {
-            switch readEntry(url) {
-            case .entry(let entry):
-                ordered.append((entry.line.sortKey, url, entry.vault, entry.path, entry.change, entry.previousPath))
-            case .corrupt:
-                Logger.upload.error("Obsidian pending entry can't be decoded; dropped")
-                removeEntry(url)
-            case .unreadable:
-                Logger.upload.error("Obsidian pending entry unreadable; window stays pending")
-                return nil
+            for name in names where !name.hasPrefix(".") && name.hasSuffix(".json") {
+                let url = windowDir.appendingPathComponent(name)
+                switch readEntry(url) {
+                case .entry(let entry):
+                    ordered.append((entry.line.sortKey, name, url, entry.vault, entry.path, entry.change, entry.previousPath, entry.incarnation))
+                case .corrupt:
+                    Logger.upload.error("Obsidian pending entry can't be decoded; scheduled for removal")
+                    corruptDeletes.append("pending/\(window.key)/\(name)")
+                case .unreadable:
+                    Logger.upload.error("Obsidian pending entry unreadable; window stays pending")
+                    sawUnreadable = true
+                case .missing:
+                    continue
+                }
+                if sawUnreadable { break }
             }
-        }
-        if ordered.isEmpty {
-            try? fileManager.removeItem(at: directory)
-            return nil
-        }
-        ordered.sort { $0.key < $1.key }
+            if sawUnreadable { continue }
 
-        var accumulator = ObsidianFileAccumulator()
-        var writtenFiles: [URL] = []
-        func abandon() -> URL? {
-            // Nothing is lost: the pending entries stay and the same bytes are built next time.
-            Logger.upload.error("Obsidian window not closed; it stays pending")
-            for url in writtenFiles { try? fileManager.removeItem(at: url) }
-            return nil
-        }
-        if let sourceTotals {
-            let currentVaultUnseeded = state.baselineSeeded == false
-            let pendingDirs = state.baselinePendingDirs ?? []
-            let events: [SourceTotals.ObsidianEvent] = ordered.compactMap { item in
-                let isCurrentVault = item.vault == state.vaultName
-                if isCurrentVault && currentVaultUnseeded { return nil }
-                let hash = ObsidianWire.sha256Hex(Data(item.path.utf8))
-                switch item.change {
-                case .changed:
-                    if isCurrentVault && !pendingDirs.isEmpty && Self.isPath(item.path, underAnyOf: pendingDirs) {
-                        return nil
+            if ordered.isEmpty {
+                if !corruptDeletes.isEmpty {
+                    commit.deletes.append(contentsOf: corruptDeletes)
+                    commit.removeEmptyDirs.append("pending/\(window.key)")
+                    totalPendingRemoved += corruptDeletes.count
+                } else {
+                    try? fileManager.removeItem(at: windowDir)
+                }
+                continue
+            }
+            ordered.sort { $0.key < $1.key }
+
+            var accumulator = ObsidianFileAccumulator()
+            var windowMoves: [DiskCommit.Move] = []
+            var windowStaged: [String] = []
+            var windowFailed = false
+
+            func abandonWindow() {
+                Logger.upload.error("Obsidian window not closed; it stays pending")
+                for stagedRel in windowStaged {
+                    unlink(directory.appendingPathComponent(stagedRel).path)
+                }
+                windowFailed = true
+            }
+
+            for item in ordered {
+                guard case .entry(let entry) = readEntry(item.url) else {
+                    abandonWindow()
+                    break
+                }
+                if let finished = accumulator.add(entry.line.encoded()) {
+                    do {
+                        let stagedRel = try stageFile(finished)
+                        windowStaged.append(stagedRel)
+                        windowMoves.append(DiskCommit.Move(
+                            from: stagedRel,
+                            to: "outbox/\(window.key)/\(ObsidianWire.fileName(for: finished))",
+                            skipIfExists: true
+                        ))
+                    } catch {
+                        abandonWindow()
+                        break
                     }
-                    return .added(hash)
-                case .renamed:
-                    let from = item.previousPath.map { ObsidianWire.sha256Hex(Data($0.utf8)) }
-                    return .renamed(from: from, to: hash)
-                case .removed:
-                    return .removed(hash)
                 }
             }
-            if !events.isEmpty && sourceTotals.applyObsidianQueue(events) == .saveFailed {
-                return abandon()
+            if !windowFailed, let finished = accumulator.finish() {
+                do {
+                    let stagedRel = try stageFile(finished)
+                    windowStaged.append(stagedRel)
+                    windowMoves.append(DiskCommit.Move(
+                        from: stagedRel,
+                        to: "outbox/\(window.key)/\(ObsidianWire.fileName(for: finished))",
+                        skipIfExists: true
+                    ))
+                } catch {
+                    abandonWindow()
+                }
             }
-        }
-        for item in ordered {
-            guard case .entry(let entry) = readEntry(item.url) else { return abandon() }
-            if let finished = accumulator.add(entry.line.encoded()) {
-                guard let url = writeOutboxFile(finished, window: window) else { return abandon() }
-                writtenFiles.append(url)
-            }
-        }
-        if let finished = accumulator.finish() {
-            guard let url = writeOutboxFile(finished, window: window) else { return abandon() }
-            writtenFiles.append(url)
-        }
-        for item in ordered { table[item.path]?.sentWindow = window.key }
-        pendingCount -= ordered.count
-        outboxLines += ordered.count
-        return directory
-    }
+            if windowFailed { continue }
 
-    private func writeOutboxFile(_ bytes: Data, window: ObsidianWindow) -> URL? {
-        let directory = windowDirectory(outboxRoot, window)
-        let destination = directory.appendingPathComponent(ObsidianWire.fileName(for: bytes))
+            if sourceTotals != nil {
+                for item in ordered {
+                    let isCurrentVault = item.vault == state.vaultName
+                    if isCurrentVault && currentVaultUnseeded { continue }
+                    let hash = ObsidianWire.sha256Hex(Data(item.path.utf8))
+                    switch item.change {
+                    case .changed:
+                        if isCurrentVault && !pendingDirs.isEmpty && Self.isPath(item.path, underAnyOf: pendingDirs) {
+                            continue
+                        }
+                        batchEvents.append(.added(hash))
+                    case .renamed:
+                        let from = item.previousPath.map { ObsidianWire.sha256Hex(Data($0.utf8)) }
+                        batchEvents.append(.renamed(from: from, to: hash))
+                    case .removed:
+                        batchEvents.append(.removed(hash))
+                    }
+                }
+            }
+
+            commit.deletes.append(contentsOf: corruptDeletes)
+            for item in ordered {
+                commit.deletes.append("pending/\(window.key)/\(item.name)")
+                closedItems.append(ClosedItem(
+                    windowKey: window.key, vault: item.vault, path: item.path,
+                    previousPath: item.previousPath, change: item.change, incarnation: item.incarnation
+                ))
+            }
+            commit.moves.append(contentsOf: windowMoves)
+            commit.removeEmptyDirs.append("pending/\(window.key)")
+            totalPendingRemoved += corruptDeletes.count + ordered.count
+            totalOutboxAdded += ordered.count
+        }
+
+        guard !commit.isEmpty else { return makeSnapshot(sealedOutbox: listOutboxFiles().count) }
+
+        var nextTable = table
+        var activeTableModified = false
+        var activeByIncarnation: [String: String] = [:]
+        for (path, row) in nextTable {
+            if let inc = row.incarnation { activeByIncarnation[inc] = path }
+        }
+        let knownVaultPaths = (state.knownVaults ?? [:]).keys.sorted()
+        var allVaultPaths = Set(knownVaultPaths)
+        if let activePath = state.vaultPath { allVaultPaths.insert(activePath) }
+        var vaultsByFolderName: [String: [String]] = [:]
+        for vaultPath in allVaultPaths.sorted() {
+            let folderName = URL(fileURLWithPath: vaultPath, isDirectory: true).lastPathComponent
+            vaultsByFolderName[folderName, default: []].append(vaultPath)
+        }
+        var inactiveTables: [String: InactiveTableCache] = [:]
+
+        for item in closedItems {
+            if let inc = item.incarnation {
+                if let rowPath = activeByIncarnation[inc], var row = nextTable[rowPath] {
+                    let original = row
+                    Self.applyClosedItem(item, onto: &row)
+                    if row != original {
+                        nextTable[rowPath] = row
+                        activeTableModified = true
+                    }
+                    continue
+                }
+                for vaultPath in knownVaultPaths {
+                    var cached = cachedInactiveTable(forVaultAt: vaultPath, cache: &inactiveTables)
+                    if let rowPath = cached.byIncarnation[inc], var row = cached.rows[rowPath] {
+                        let original = row
+                        Self.applyClosedItem(item, onto: &row)
+                        if row != original {
+                            cached.rows[rowPath] = row
+                            cached.modified = true
+                            inactiveTables[vaultPath] = cached
+                        }
+                        break
+                    }
+                }
+            } else if item.vault == state.vaultName {
+                if var row = nextTable[item.path], row.incarnation == nil {
+                    let original = row
+                    Self.applyClosedItem(item, onto: &row)
+                    if row != original {
+                        nextTable[item.path] = row
+                        activeTableModified = true
+                    }
+                }
+            } else if let matches = vaultsByFolderName[item.vault], matches.count == 1,
+                      let targetVaultPath = matches.first, targetVaultPath != state.vaultPath {
+                var cached = cachedInactiveTable(forVaultAt: targetVaultPath, cache: &inactiveTables)
+                if var row = cached.rows[item.path], row.incarnation == nil {
+                    let original = row
+                    Self.applyClosedItem(item, onto: &row)
+                    if row != original {
+                        cached.rows[item.path] = row
+                        cached.modified = true
+                        inactiveTables[targetVaultPath] = cached
+                    }
+                }
+            }
+        }
+
         do {
-            try ensureDirectory(directory)
-            try writeDurably(bytes, to: destination)
-            return destination
+            if activeTableModified, let activePath = state.vaultPath {
+                let data = try encoder.encode(StoredTable(rows: nextTable))
+                let stagedRel = try stageFile(data)
+                commit.moves.append(DiskCommit.Move(from: stagedRel, to: relativeTablePath(forVaultAt: activePath), skipIfExists: false))
+            }
+            for vaultPath in knownVaultPaths {
+                guard let cached = inactiveTables[vaultPath], cached.modified else { continue }
+                let data = try encoder.encode(StoredTable(rows: cached.rows))
+                let stagedRel = try stageFile(data)
+                commit.moves.append(DiskCommit.Move(from: stagedRel, to: relativeTablePath(forVaultAt: vaultPath), skipIfExists: false))
+            }
+            syncDirectory(commitStagingRoot)
         } catch {
-            Logger.upload.error("Obsidian outbox write failed: \(error.localizedDescription, privacy: .public)")
-            return nil
+            wipeCommitStaging()
+            Logger.upload.error("Obsidian close tables not staged: \(error.localizedDescription, privacy: .public)")
+            return makeSnapshot(sealedOutbox: listOutboxFiles().count)
+        }
+
+        if let sourceTotals, !batchEvents.isEmpty {
+            if sourceTotals.applyObsidianQueue(batchEvents) == .saveFailed {
+                wipeCommitStaging()
+                Logger.upload.error("Obsidian totals save failed; windows stay pending")
+                return makeSnapshot(sealedOutbox: listOutboxFiles().count)
+            }
+        }
+
+        do {
+            let commitData = try encoder.encode(commit)
+            try writeDurably(commitData, to: commitFileURL, flushDrive: true)
+        } catch {
+            wipeCommitStaging()
+            Logger.upload.error("Obsidian close commit marker not written: \(error.localizedDescription, privacy: .public)")
+            return makeSnapshot(sealedOutbox: listOutboxFiles().count)
+        }
+
+        do {
+            try apply(commit)
+            if unlink(commitFileURL.path) != 0 && errno != ENOENT {
+                throw CommitError.syscall(errno)
+            }
+            syncDirectory(directory)
+            wipeCommitStaging()
+            table = nextTable
+            pendingCount = max(0, pendingCount - totalPendingRemoved)
+            outboxLines += totalOutboxAdded
+            return makeSnapshot(sealedOutbox: listOutboxFiles().count)
+        } catch {
+            Logger.upload.error("Obsidian close commit apply failed: \(error.localizedDescription, privacy: .public)")
+            return makeSnapshot(sealedOutbox: 0)
         }
     }
 
@@ -979,6 +2326,11 @@ actor ObsidianEngine {
 
     /// Every file waiting to go, oldest window first.
     func outboxFiles() -> [ObsidianOutboxFile] {
+        guard ensureRecovered() else { return [] }
+        return listOutboxFiles()
+    }
+
+    private func listOutboxFiles() -> [ObsidianOutboxFile] {
         var files: [ObsidianOutboxFile] = []
         for window in directoryNames(outboxRoot).compactMap(ObsidianWindow.init(key:)).sorted() {
             let directory = windowDirectory(outboxRoot, window)
@@ -990,6 +2342,7 @@ actor ObsidianEngine {
     }
 
     func markDelivered(_ file: ObsidianOutboxFile) {
+        guard ensureRecovered() else { return }
         let lines = Self.lineCount(file.url)
         try? fileManager.removeItem(at: file.url)
         removeWindowDirectoryIfEmpty(file)
@@ -1006,6 +2359,7 @@ actor ObsidianEngine {
 
     /// A file the journal called invalid can't be retried. It's kept aside, off the outbox.
     func setAside(_ file: ObsidianOutboxFile) {
+        guard ensureRecovered() else { return }
         let lines = Self.lineCount(file.url)
         let directory = windowDirectory(asideRoot, file.window)
         try? fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -1024,6 +2378,142 @@ actor ObsidianEngine {
     }
 
     // MARK: - Persistence
+
+    private func resolveRelative(_ relative: String) throws -> URL {
+        guard !relative.isEmpty, !relative.hasPrefix("/") else {
+            throw CommitError.invalidPath(relative)
+        }
+        for component in relative.split(separator: "/", omittingEmptySubsequences: false) {
+            if component.isEmpty || component == "." || component == ".." {
+                throw CommitError.invalidPath(relative)
+            }
+        }
+        return directory.appendingPathComponent(relative)
+    }
+
+    private func pathPresence(_ path: String) throws -> PathPresence {
+        var info = stat()
+        if lstat(path, &info) == 0 { return .present }
+        let code = errno
+        if code == ENOENT { return .missing }
+        throw CommitError.syscall(code)
+    }
+
+    private func stageFile(_ data: Data) throws -> String {
+        let name = UUID().uuidString
+        let relative = "commit-staging/\(name)"
+        let url = commitStagingRoot.appendingPathComponent(name)
+        let descriptor = open(url.path, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0o600)
+        guard descriptor >= 0 else { throw DurableWriteError.failed(errno) }
+        var published = false
+        defer { if !published { unlink(url.path) } }
+        do {
+            defer { close(descriptor) }
+            try data.withUnsafeBytes { (buffer: UnsafeRawBufferPointer) in
+                var offset = 0
+                while offset < buffer.count {
+                    let count = write(descriptor, buffer.baseAddress! + offset, buffer.count - offset)
+                    if count < 0 {
+                        if errno == EINTR { continue }
+                        throw DurableWriteError.failed(errno)
+                    }
+                    offset += count
+                }
+            }
+            guard fsync(descriptor) == 0 else { throw DurableWriteError.failed(errno) }
+        }
+        published = true
+        return relative
+    }
+
+    private func ensureParentDirectory(_ dir: URL, modifiedParents: inout Set<String>) throws {
+        var info = stat()
+        if lstat(dir.path, &info) == 0 {
+            guard (info.st_mode & S_IFMT) == S_IFDIR else {
+                throw CommitError.syscall(ENOTDIR)
+            }
+            return
+        }
+        let code = errno
+        guard code == ENOENT else { throw CommitError.syscall(code) }
+        let rootPath = directory.standardizedFileURL.path
+        let dirPath = dir.standardizedFileURL.path
+        let parent = dir.deletingLastPathComponent()
+        if dirPath != rootPath && dirPath.hasPrefix(rootPath + "/") {
+            try ensureParentDirectory(parent, modifiedParents: &modifiedParents)
+        }
+        try fileManager.createDirectory(at: dir, withIntermediateDirectories: false)
+        modifiedParents.insert(parent.path)
+        modifiedParents.insert(dir.path)
+    }
+
+    private func apply(_ commit: DiskCommit) throws {
+        let deleteURLs = try commit.deletes.map(resolveRelative)
+        let moveURLs = try commit.moves.map { move in
+            (from: try resolveRelative(move.from), to: try resolveRelative(move.to), skipIfExists: move.skipIfExists)
+        }
+        let dirEntries = try commit.removeEmptyDirs.map { rel in
+            (relative: rel, url: try resolveRelative(rel))
+        }
+
+        var modifiedParents = Set<String>()
+
+        for url in deleteURLs {
+            if unlink(url.path) == 0 {
+                modifiedParents.insert(url.deletingLastPathComponent().path)
+            } else {
+                let code = errno
+                if code != ENOENT { throw CommitError.syscall(code) }
+            }
+        }
+
+        for move in moveURLs {
+            if try pathPresence(move.from.path) == .missing {
+                modifiedParents.insert(move.from.deletingLastPathComponent().path)
+                modifiedParents.insert(move.to.deletingLastPathComponent().path)
+                continue
+            }
+            if move.skipIfExists, try pathPresence(move.to.path) == .present {
+                if unlink(move.from.path) != 0 && errno != ENOENT {
+                    throw CommitError.syscall(errno)
+                }
+                modifiedParents.insert(move.from.deletingLastPathComponent().path)
+                continue
+            }
+            let toParent = move.to.deletingLastPathComponent()
+            try ensureParentDirectory(toParent, modifiedParents: &modifiedParents)
+            guard rename(move.from.path, move.to.path) == 0 else {
+                throw CommitError.syscall(errno)
+            }
+            modifiedParents.insert(move.from.deletingLastPathComponent().path)
+            modifiedParents.insert(toParent.path)
+        }
+
+        for parent in modifiedParents.sorted() {
+            syncDirectory(URL(fileURLWithPath: parent, isDirectory: true))
+        }
+
+        var removedParents = Set<String>()
+        let sortedDirs = dirEntries.sorted { lhs, rhs in
+            let lDepth = lhs.relative.split(separator: "/").count
+            let rDepth = rhs.relative.split(separator: "/").count
+            if lDepth != rDepth { return lDepth > rDepth }
+            return lhs.relative > rhs.relative
+        }
+        for entry in sortedDirs {
+            if Darwin.rmdir(entry.url.path) == 0 {
+                removedParents.insert(entry.url.deletingLastPathComponent().path)
+            } else {
+                let code = errno
+                if code != ENOENT && code != ENOTEMPTY && code != EEXIST {
+                    throw CommitError.syscall(code)
+                }
+            }
+        }
+        for parent in removedParents.subtracting(modifiedParents).sorted() {
+            syncDirectory(URL(fileURLWithPath: parent, isDirectory: true))
+        }
+    }
 
     private enum DurableWriteError: Error {
         case failed(Int32)
@@ -1066,13 +2556,6 @@ actor ObsidianEngine {
         fsync(descriptor)
     }
 
-    /// Creates a window's directory and makes its name durable in the parent.
-    private func ensureDirectory(_ directory: URL) throws {
-        guard !fileManager.fileExists(atPath: directory.path) else { return }
-        try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
-        syncDirectory(directory.deletingLastPathComponent())
-    }
-
     private func saveState() {
         guard let data = try? encoder.encode(state) else { return }
         do {
@@ -1080,6 +2563,10 @@ actor ObsidianEngine {
         } catch {
             Logger.upload.error("Obsidian state not saved: \(error.localizedDescription, privacy: .public)")
         }
+    }
+
+    private func relativeTablePath(forVaultAt path: String) -> String {
+        "tables/\(String(ObsidianWire.sha256Hex(Data(path.utf8)).prefix(16))).json"
     }
 
     private func tableFile(forVaultAt path: String) -> URL {
@@ -1090,15 +2577,6 @@ actor ObsidianEngine {
         guard let data = try? Data(contentsOf: tableFile(forVaultAt: path)),
               let decoded = try? decoder.decode(StoredTable.self, from: data) else { return [:] }
         return decoded.rows
-    }
-
-    private func saveTable() {
-        guard let path = state.vaultPath else { return }
-        do {
-            try writeDurably(encoder.encode(StoredTable(rows: table)), to: tableFile(forVaultAt: path), flushDrive: true)
-        } catch {
-            Logger.upload.error("Obsidian table not saved: \(error.localizedDescription, privacy: .public)")
-        }
     }
 
     private static func fileCount(under root: URL) -> Int {
