@@ -1,0 +1,16 @@
+{
+  "description": "compare both pictures, their colors and angles, and both words with the mark in your journal's network app.",
+  "context": "Pairing with the owner's journal. Compare both pictures in order, with their colors and rotation angles in degrees, then both words.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 256,
+  "source_revision": "74791259666bbb8bb468779f8106e2cfcf3df804a136938cd39f6832c4cbb02b",
+  "risk": "routine",
+  "auto_merge": true
+}

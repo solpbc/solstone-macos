@@ -56,7 +56,7 @@ private struct FFIVerdictTimeoutRequest: Encodable, Sendable {
     let verdict_timeout_ms: UInt64?
 }
 
-private struct FFISessionConnectResponse: Decodable, Sendable {
+struct FFISessionConnectResponse: Decodable, Sendable {
     let route: String
     let endpoint: String?
 }
@@ -120,7 +120,7 @@ struct FFIUpgradeResponse: Decodable, Sendable {
     let stopped: String?
 }
 
-private struct FFISessionStatusResponse: Decodable, Sendable {
+struct FFISessionStatusResponse: Decodable, Sendable {
     let connected: Bool
     let route: String?
     let endpoint: String?
@@ -163,6 +163,128 @@ private struct FFIPollEventsResponse: Decodable, Sendable {
     let events: [FFISessionEvent]
 }
 
+struct FFIWaitEventsResponse: Decodable, Sendable {
+    let events: [FFISessionEvent]
+    let closed: Bool
+}
+
+enum SPLSessionFFI {
+    static let maxRequestBodyBytes: UInt64 = 4_296_015_872 // ~4 GiB
+    static let preferredPortRetryMs: UInt64 = 2_000
+    static let eventBatchLimit = 64
+
+    static func startLoopbackBridge(
+        sessionID sid: UInt64,
+        preferredPort: UInt16?,
+        capability: LoopbackCapability
+    ) async throws -> LoopbackBinding {
+        let request = FFIStartBridgeRequest(
+            port: preferredPort ?? 0,
+            preferred_port_fallback: true,
+            preferred_port_retry_ms: preferredPortRetryMs,
+            capability_cookie_name: LoopbackCapability.cookieName,
+            upstream_cookie_prefix: "",
+            observer_header_name: "",
+            protocol_version_header_name: "",
+            endpoint_hosts: [],
+            fixed_capability: capability.token,
+            disable_bootstrap: true,
+            capability_gate: true,
+            refusal_header_name: "X-SPL-Loopback-Refused",
+            stream_all_responses: true,
+            max_request_body_bytes: maxRequestBodyBytes
+        )
+        do {
+            let resp = try await SPLFFI.callAsync(request, as: FFIStartBridgeResponse.self) { ptr, len in
+                spl_session_start_bridge(sid, ptr, len)
+            }
+            guard resp.port != 0 else {
+                throw LoopbackProxyError.listenerMissingPort
+            }
+            let fallback: LoopbackBinding.Fallback?
+            if let preferredPort, preferredPort != 0, !resp.used_preferred {
+                let reason = resp.fallback_reason ?? ""
+                let lowered = reason.lowercased()
+                if lowered == "addr_in_use" || lowered.contains("in use") || lowered.contains("in_use") || lowered.contains("eaddrinuse") || lowered.contains("addrinuse") {
+                    fallback = .preferredPortInUse
+                } else {
+                    fallback = .preferredPortFailed(reason.isEmpty ? "bind failed" : reason)
+                }
+            } else {
+                fallback = nil
+            }
+            return LoopbackBinding(port: resp.port, fallback: fallback)
+        } catch let error as LoopbackProxyError {
+            throw error
+        } catch let error as FFIAbiError {
+            throw LoopbackProxyError.listenerFailed(error.message)
+        }
+    }
+
+    static func stopLoopbackBridge(sessionID sid: UInt64) async {
+        _ = try? await SPLFFI.callAsyncScalar(as: FFIAckResponse.self) {
+            spl_session_stop_bridge(sid)
+        }
+    }
+
+    static func setKeepalive(sessionID sid: UInt64, interval: Duration, policy: KeepalivePolicy) async throws {
+        let ms = durationMilliseconds(interval)
+        let req = FFIKeepaliveRequest(
+            interval_ms: ms,
+            deadline_ms: ms,
+            missed_limit: UInt32(max(1, policy.missedLimit)),
+            run_on_relay: policy.runsOnRelayPath
+        )
+        _ = try await SPLFFI.callAsync(req, as: FFIAckResponse.self) { ptr, len in
+            spl_session_set_keepalive(sid, ptr, len)
+        }
+    }
+
+    static func status(sessionID sid: UInt64, nowMs: Int64) -> FFISessionStatusResponse? {
+        try? SPLFFI.callSyncScalar(as: FFISessionStatusResponse.self) {
+            spl_session_status(sid, nowMs)
+        }
+    }
+
+    static func isTransferring(sessionID sid: UInt64, quiet: Duration, pendingLimit: Duration) -> Bool {
+        let quietMs = durationMilliseconds(quiet)
+        let pendingMs = durationMilliseconds(pendingLimit)
+        guard let resp = try? SPLFFI.callSyncScalar(as: FFITransferringResponse.self, invoke: {
+            spl_session_is_transferring(sid, quietMs, pendingMs)
+        }) else {
+            return false
+        }
+        return resp.transferring
+    }
+
+    static func waitEvents(sessionID sid: UInt64, max: Int = eventBatchLimit, timeoutMs: UInt64 = .max) async throws -> FFIWaitEventsResponse {
+        try await SPLFFI.callAsyncScalar(as: FFIWaitEventsResponse.self) {
+            spl_session_wait_events(sid, max, timeoutMs)
+        }
+    }
+
+    static func requestReconnect(sessionID sid: UInt64) async throws -> FFISessionConnectResponse {
+        try await SPLFFI.callAsync(
+            FFIVerdictTimeoutRequest(verdict_timeout_ms: nil),
+            as: FFISessionConnectResponse.self
+        ) { ptr, len in
+            spl_session_request_reconnect(sid, ptr, len)
+        }
+    }
+
+    static func shutdown(sessionID sid: UInt64) async {
+        _ = try? await SPLFFI.callAsyncScalar(as: FFIAckResponse.self) {
+            spl_session_shutdown(sid)
+        }
+    }
+
+    static func destroy(sessionID sid: UInt64) async {
+        _ = try? await SPLFFI.callAsyncScalar(as: FFIAckResponse.self) {
+            spl_session_destroy(sid)
+        }
+    }
+}
+
 // MARK: - RustTunnelSession
 
 /// Persistent Rust-backed SPL/1 session actor wrapping one `spl_client` `session_id`.
@@ -174,14 +296,15 @@ private struct FFIPollEventsResponse: Decodable, Sendable {
 /// - Always sets `"auto_refresh": false`, `"no_redial_on_drop": true`, `"strict_https_relay": true`,
 ///   `max_direct_attempts: 1`, `max_relay_attempts: 1`, and Mac `KeepalivePolicy` (`run_on_relay`,
 ///   `missed_limit`, `deadline_ms == interval_ms`).
-/// - Runs a `100 ms` structured background `spl_session_poll_events` pump while active so
-///   `PeerStreamReset`, `UnknownJournal`, post-Finished verdicts, and unexpected carrier drops
-///   surface immediately while idle or bridged.
+/// - Runs a single blocking `spl_session_wait_events` pump per `session_id` on `SPLFFI.queue`
+///   (zero idle wakeups) so `PeerStreamReset`, `UnknownJournal`, post-Finished verdicts, and
+///   unexpected carrier drops surface immediately while idle or bridged.
 /// - Feeds every inner TLS verdict into Swift's single authoritative `HandshakeRefusalLedger`;
 ///   whenever the ledger latches a stop (including a 7th spaced refusal during `connect`,
 ///   `reconnectInPlace`, or `upgradeInPlace`), immediately calls `spl_session_shutdown`.
-/// - On `disconnect()`, executes `stopLoopbackBridge` -> cancel pump -> `spl_session_shutdown`
-///   -> final non-blocking `spl_session_poll_events` drain -> `spl_session_destroy`.
+/// - On `disconnect()`, executes `stopLoopbackBridge` -> single-owner `spl_session_shutdown`
+///   (waking `wait_events`) -> await pump exit -> final non-blocking `spl_session_poll_events`
+///   drain -> `spl_session_destroy`.
 actor RustTunnelSession: TunnelGeneration {
     nonisolated var supportsInPlaceReconnect: Bool { true }
 
@@ -190,11 +313,7 @@ actor RustTunnelSession: TunnelGeneration {
 
     private(set) var connectionMode: ConnectionMode?
 
-    private static let eventPollInterval: Duration = .milliseconds(100)
-    private static let eventPollTolerance: Duration = .milliseconds(25)
     static let emptyPollEventsPayload: StaticString = #"{"ok":true,"value":{"events":[]}}"#
-    private static let maxRequestBodyBytes: UInt64 = 4_296_015_872 // ~4 GiB
-    private static let preferredPortRetryMs: UInt64 = 2_000
 
     private let pairing: StoredPairing
     private let policy: SessionPolicy
@@ -217,10 +336,29 @@ actor RustTunnelSession: TunnelGeneration {
     private var bridgeBound = false
     private var onPeerStreamReset: PeerStreamResetObserver?
     private var eventPumpTask: Task<Void, Never>?
+    private var eventPumpSessionID: UInt64?
+    private var tearingDownSessionID: UInt64?
+    private var activeTeardownTask: Task<Void, Never>?
+    private var inFlightPumpBatchCount = 0
+    private var pumpBatchWaiters: [CheckedContinuation<Void, Never>] = []
+    private var pendingPumpStop: HandshakeStop?
     private var isConnectedCarrier = false
     private var suppressDropEvents = false
     private var disconnected = false
     private var reportedUnknownJournals: Set<String> = []
+    #if DEBUG || SOLSTONE_TEST_SUPPORT
+    private let autoStartEventPump: Bool
+    private var beforeReconnectRequestHook: (@Sendable () async -> Void)?
+    private var onWaitForInFlightPumpBatchesHook: (@Sendable () -> Void)?
+
+    func setReconnectHooksForTesting(
+        beforeReconnectRequest: (@Sendable () async -> Void)? = nil,
+        onWaitForInFlightPumpBatches: (@Sendable () -> Void)? = nil
+    ) {
+        self.beforeReconnectRequestHook = beforeReconnectRequest
+        self.onWaitForInFlightPumpBatchesHook = onWaitForInFlightPumpBatches
+    }
+    #endif
 
     init(
         pairing: StoredPairing,
@@ -235,6 +373,9 @@ actor RustTunnelSession: TunnelGeneration {
         self.refusals = refusalLedger
         self.unknownJournalObserver = unknownJournalObserver
         self.capability = capability
+        #if DEBUG || SOLSTONE_TEST_SUPPORT
+        self.autoStartEventPump = true
+        #endif
 
         let state = AsyncStream<TunnelState>.makeStream()
         self.stateStream = state.stream
@@ -244,6 +385,33 @@ actor RustTunnelSession: TunnelGeneration {
         self.connectionModeStream = mode.stream
         self.connectionModeContinuation = mode.continuation
     }
+
+    #if DEBUG || SOLSTONE_TEST_SUPPORT
+    init(
+        pairing: StoredPairing,
+        policy: SessionPolicy,
+        refusalLedger: HandshakeRefusalLedger,
+        unknownJournalObserver: @escaping @Sendable (UnknownJournalSighting) -> Void,
+        capability: LoopbackCapability = .process,
+        autoStartEventPump: Bool
+    ) {
+        self.pairing = pairing
+        self.policy = policy
+        self.keepaliveInterval = policy.keepalive.interval
+        self.refusals = refusalLedger
+        self.unknownJournalObserver = unknownJournalObserver
+        self.capability = capability
+        self.autoStartEventPump = autoStartEventPump
+
+        let state = AsyncStream<TunnelState>.makeStream()
+        self.stateStream = state.stream
+        self.stateContinuation = state.continuation
+
+        let mode = AsyncStream<ConnectionMode?>.makeStream()
+        self.connectionModeStream = mode.stream
+        self.connectionModeContinuation = mode.continuation
+    }
+    #endif
 
     // MARK: - Deterministic Request Builder (exposed internally for unit tests)
 
@@ -256,6 +424,11 @@ actor RustTunnelSession: TunnelGeneration {
         initialRefusals: HandshakeRefusalRecord?,
         nowUnixMs: Int64?
     ) throws -> FFISessionCreateRequest {
+        #if SOLSTONE_SPL2
+        guard !pairing.isKeyed else {
+            throw SessionError.tlsFailed("keyed pairing requires keyed session")
+        }
+        #endif
         let sorted = CandidateOrdering.sorted(candidates, preferredEndpoint: preferredEndpoint)
         var directAddrs: [FFIEndpointAddr] = []
         var seenDirect: Set<String> = []
@@ -376,18 +549,8 @@ actor RustTunnelSession: TunnelGeneration {
         // Release any prior Rust session handle before snapshotting refusals and creating a
         // fresh session so trailing terminal verdicts from `prior` are captured and no FFI
         // handle is leaked on repeated `connect()` calls.
-        if let prior = sessionID {
-            sessionID = nil
-            eventPumpTask?.cancel()
-            eventPumpTask = nil
-            _ = try? await SPLFFI.callAsyncScalar(as: FFIAckResponse.self) {
-                spl_session_shutdown(prior)
-            }
-            _ = await drainEventsAndApply(sessionID: prior, allowDropSignal: false)
-            drainStatusUnknownJournals(sessionID: prior)
-            _ = try? await SPLFFI.callAsyncScalar(as: FFIAckResponse.self) {
-                spl_session_destroy(prior)
-            }
+        if sessionID != nil || activeTeardownTask != nil {
+            await teardownActiveSession()
         }
 
         let refusalSeed = await refusals.synchronizedSeedSnapshot()
@@ -484,7 +647,11 @@ actor RustTunnelSession: TunnelGeneration {
             if disconnected || Task.isCancelled || sessionID != sid {
                 throw CancellationError()
             }
-            let drain = await drainEventsAndApply(sessionID: sid, allowDropSignal: false)
+            await waitForInFlightPumpBatches()
+            var drain = await drainEventsAndApply(sessionID: sid, allowDropSignal: false)
+            if let pending = pendingPumpStop {
+                drain.stop = drain.stop ?? pending
+            }
             drainStatusUnknownJournals(sessionID: sid)
             let mapped = await classifyAndRecordFailure(error, drain: drain, sessionID: sid)
             publish(.failed(mapped))
@@ -516,14 +683,18 @@ actor RustTunnelSession: TunnelGeneration {
         guard let sid = sessionID, !disconnected else {
             throw SessionError.notConnected
         }
-        // Pause the 100 ms event pump and suppress stale drop signals from the outgoing
-        // carrier across the entire reconnect so a one-shot drop event on the new carrier
-        // is never popped and discarded before liveness verification completes.
-        eventPumpTask?.cancel()
-        eventPumpTask = nil
+        // Keep the single blocking `spl_session_wait_events` pump running across in-place
+        // reconnect so no cancelled in-flight C call can steal a one-shot event from the new
+        // carrier. Stale drops are suppressed while refusals and unknown-journal sightings
+        // are still recorded; `waitForInFlightPumpBatches()` fences any suspended refusal call
+        // before declaring `.connected`.
         isConnectedCarrier = false
+        pendingPumpStop = nil
         suppressDropEvents = true
-        defer { suppressDropEvents = false }
+        defer {
+            suppressDropEvents = false
+            pendingPumpStop = nil
+        }
 
         if let stop = await refusals.stop() {
             await immediateShutdownForStop(sid)
@@ -586,6 +757,13 @@ actor RustTunnelSession: TunnelGeneration {
 
         publish(.connecting(candidates: endpoints.map(\.connectedVia)))
 
+        #if DEBUG || SOLSTONE_TEST_SUPPORT
+        if let hook = beforeReconnectRequestHook {
+            beforeReconnectRequestHook = nil
+            await hook()
+        }
+        #endif
+
         do {
             let resp = try await SPLFFI.callAsync(
                 FFIVerdictTimeoutRequest(verdict_timeout_ms: nil),
@@ -596,9 +774,14 @@ actor RustTunnelSession: TunnelGeneration {
             if disconnected || Task.isCancelled || sessionID != sid {
                 throw CancellationError()
             }
+            await waitForInFlightPumpBatches()
             let drain = await drainEventsAndApply(sessionID: sid, allowDropSignal: false)
             let status = drainStatusUnknownJournals(sessionID: sid)
-            if let stop = drain.stop {
+            if let stop = drain.stop ?? pendingPumpStop {
+                await immediateShutdownForStop(sid)
+                throw stop.sessionError
+            }
+            if let stop = await refusals.stop() {
                 await immediateShutdownForStop(sid)
                 throw stop.sessionError
             }
@@ -622,7 +805,11 @@ actor RustTunnelSession: TunnelGeneration {
             if disconnected || Task.isCancelled || sessionID != sid {
                 throw CancellationError()
             }
-            let drain = await drainEventsAndApply(sessionID: sid, allowDropSignal: false)
+            await waitForInFlightPumpBatches()
+            var drain = await drainEventsAndApply(sessionID: sid, allowDropSignal: false)
+            if let pending = pendingPumpStop {
+                drain.stop = drain.stop ?? pending
+            }
             drainStatusUnknownJournals(sessionID: sid)
             let mapped = await classifyAndRecordFailure(error, drain: drain, sessionID: sid)
             isConnectedCarrier = false
@@ -731,11 +918,9 @@ actor RustTunnelSession: TunnelGeneration {
     var activeSessionIDForTesting: UInt64? { sessionID }
     var lastPushedKeepaliveForTesting: Duration? { lastPushedKeepalive }
 
-    /// Test-only helper to simulate a relay-connected endpoint with background event pump paused
+    /// Test-only helper to simulate a relay-connected endpoint (with `autoStartEventPump: false`)
     /// so `upgradeInPlace` exercises the full `spl_session_request_upgrade` + drain path directly.
     func prepareNonDirectUpgradeDrainForTesting(relayEndpoint: TransportEndpoint) {
-        eventPumpTask?.cancel()
-        eventPumpTask = nil
         currentConnectedEndpoint = relayEndpoint
     }
 
@@ -818,48 +1003,13 @@ actor RustTunnelSession: TunnelGeneration {
             throw LoopbackProxyError.listenerFailed("session not connected")
         }
         self.onPeerStreamReset = onPeerStreamReset
-        let request = FFIStartBridgeRequest(
-            port: preferredPort ?? 0,
-            preferred_port_fallback: true,
-            preferred_port_retry_ms: Self.preferredPortRetryMs,
-            capability_cookie_name: LoopbackCapability.cookieName,
-            upstream_cookie_prefix: "",
-            observer_header_name: "",
-            protocol_version_header_name: "",
-            endpoint_hosts: [],
-            fixed_capability: capability.token,
-            disable_bootstrap: true,
-            capability_gate: true,
-            refusal_header_name: "X-SPL-Loopback-Refused",
-            stream_all_responses: true,
-            max_request_body_bytes: Self.maxRequestBodyBytes
+        let binding = try await SPLSessionFFI.startLoopbackBridge(
+            sessionID: sid,
+            preferredPort: preferredPort,
+            capability: capability
         )
-        do {
-            let resp = try await SPLFFI.callAsync(request, as: FFIStartBridgeResponse.self) { ptr, len in
-                spl_session_start_bridge(sid, ptr, len)
-            }
-            guard resp.port != 0 else {
-                throw LoopbackProxyError.listenerMissingPort
-            }
-            bridgeBound = true
-            let fallback: LoopbackBinding.Fallback?
-            if let preferredPort, preferredPort != 0, !resp.used_preferred {
-                let reason = resp.fallback_reason ?? ""
-                let lowered = reason.lowercased()
-                if lowered == "addr_in_use" || lowered.contains("in use") || lowered.contains("in_use") || lowered.contains("eaddrinuse") || lowered.contains("addrinuse") {
-                    fallback = .preferredPortInUse
-                } else {
-                    fallback = .preferredPortFailed(reason.isEmpty ? "bind failed" : reason)
-                }
-            } else {
-                fallback = nil
-            }
-            return LoopbackBinding(port: resp.port, fallback: fallback)
-        } catch let error as LoopbackProxyError {
-            throw error
-        } catch let error as FFIAbiError {
-            throw LoopbackProxyError.listenerFailed(error.message)
-        }
+        bridgeBound = true
+        return binding
     }
 
     func stopLoopbackBridge() async {
@@ -868,9 +1018,7 @@ actor RustTunnelSession: TunnelGeneration {
             return
         }
         bridgeBound = false
-        _ = try? await SPLFFI.callAsyncScalar(as: FFIAckResponse.self) {
-            spl_session_stop_bridge(sid)
-        }
+        await SPLSessionFFI.stopLoopbackBridge(sessionID: sid)
     }
 
     func disconnect() async {
@@ -882,22 +1030,7 @@ actor RustTunnelSession: TunnelGeneration {
             await stopLoopbackBridge()
         }
 
-        eventPumpTask?.cancel()
-        eventPumpTask = nil
-
-        if let sid = sessionID {
-            sessionID = nil
-            _ = try? await SPLFFI.callAsyncScalar(as: FFIAckResponse.self) {
-                spl_session_shutdown(sid)
-            }
-            // Final non-blocking poll + status drain before destroy so unknown-journal sightings
-            // and final refusal verdicts are never dropped on teardown.
-            _ = await drainEventsAndApply(sessionID: sid, allowDropSignal: false)
-            drainStatusUnknownJournals(sessionID: sid)
-            _ = try? await SPLFFI.callAsyncScalar(as: FFIAckResponse.self) {
-                spl_session_destroy(sid)
-            }
-        }
+        await teardownActiveSession()
 
         currentConnectedEndpoint = nil
         setConnectionMode(nil)
@@ -906,8 +1039,47 @@ actor RustTunnelSession: TunnelGeneration {
         connectionModeContinuation.finish()
     }
 
+    /// Single-owner teardown so concurrent `disconnect()` or `connect()` replacement calls
+    /// never double-shutdown or double-destroy a Rust session handle. Shuts down the session
+    /// before awaiting the blocking `spl_session_wait_events` pump so it wakes immediately and
+    /// drains trailing events before `spl_session_destroy`.
+    private func teardownActiveSession() async {
+        if let active = activeTeardownTask {
+            await active.value
+            return
+        }
+        guard let sid = sessionID else { return }
+        sessionID = nil
+        tearingDownSessionID = sid
+        let pump = eventPumpTask
+        eventPumpTask = nil
+        eventPumpSessionID = nil
+
+        let task = Task { [self] in
+            await SPLSessionFFI.shutdown(sessionID: sid)
+            await pump?.value
+            await self.finishTeardownAfterPump(sessionID: sid)
+            await SPLSessionFFI.destroy(sessionID: sid)
+        }
+        activeTeardownTask = task
+        await task.value
+        if activeTeardownTask == task {
+            activeTeardownTask = nil
+        }
+    }
+
+    private func finishTeardownAfterPump(sessionID sid: UInt64) async {
+        await waitForInFlightPumpBatches()
+        // Final non-blocking poll + status drain before destroy so unknown-journal sightings
+        // and final refusal verdicts are never dropped on teardown.
+        _ = await drainEventsAndApply(sessionID: sid, allowDropSignal: false)
+        drainStatusUnknownJournals(sessionID: sid)
+        if tearingDownSessionID == sid {
+            tearingDownSessionID = nil
+        }
+    }
+
     deinit {
-        eventPumpTask?.cancel()
         if let sid = sessionID {
             SPLFFI.queue.async {
                 spl_bytes_free(spl_session_shutdown(sid))
@@ -923,26 +1095,12 @@ actor RustTunnelSession: TunnelGeneration {
     func inboundActivitySnapshot() async -> UInt64 {
         guard let sid = sessionID else { return 0 }
         let nowMs = Int64(Date().timeIntervalSince1970 * 1000.0)
-        // `spl_session_status` reads short std::sync::Mutex/atomic state with no I/O or awaits.
-        guard let status = try? SPLFFI.callSyncScalar(as: FFISessionStatusResponse.self, invoke: {
-            spl_session_status(sid, nowMs)
-        }) else {
-            return 0
-        }
-        return status.inbound_activity
+        return SPLSessionFFI.status(sessionID: sid, nowMs: nowMs)?.inbound_activity ?? 0
     }
 
     func isTransferring(quiet: Duration, pendingLimit: Duration) async -> Bool {
         guard let sid = sessionID else { return false }
-        let quietMs = durationMilliseconds(quiet)
-        let pendingMs = durationMilliseconds(pendingLimit)
-        // `spl_session_is_transferring` reads short std::sync::Mutex/atomic state with no I/O or awaits.
-        guard let resp = try? SPLFFI.callSyncScalar(as: FFITransferringResponse.self, invoke: {
-            spl_session_is_transferring(sid, quietMs, pendingMs)
-        }) else {
-            return false
-        }
-        return resp.transferring
+        return SPLSessionFFI.isTransferring(sessionID: sid, quiet: quiet, pendingLimit: pendingLimit)
     }
 
     func setKeepaliveInterval(_ interval: Duration) async {
@@ -960,17 +1118,8 @@ actor RustTunnelSession: TunnelGeneration {
         defer { pushingKeepalive = false }
         while !disconnected, let activeSid = sessionID, lastPushedKeepalive != keepaliveInterval {
             let target = keepaliveInterval
-            let ms = durationMilliseconds(target)
-            let req = FFIKeepaliveRequest(
-                interval_ms: ms,
-                deadline_ms: ms,
-                missed_limit: UInt32(max(1, policy.keepalive.missedLimit)),
-                run_on_relay: policy.keepalive.runsOnRelayPath
-            )
             do {
-                _ = try await SPLFFI.callAsync(req, as: FFIAckResponse.self) { ptr, len in
-                    spl_session_set_keepalive(activeSid, ptr, len)
-                }
+                try await SPLSessionFFI.setKeepalive(sessionID: activeSid, interval: target, policy: policy.keepalive)
                 if sessionID == activeSid {
                     lastPushedKeepalive = target
                 }
@@ -980,42 +1129,85 @@ actor RustTunnelSession: TunnelGeneration {
         }
     }
 
-    // MARK: - Background Event Pump (100 ms) & Event Routing
+    // MARK: - Blocking Background Event Pump & Event Routing
 
     private func startEventPump(sessionID sid: UInt64) {
-        eventPumpTask?.cancel()
+        #if DEBUG || SOLSTONE_TEST_SUPPORT
+        guard autoStartEventPump else { return }
+        #endif
+        guard !disconnected, self.sessionID == sid else { return }
+        if eventPumpSessionID == sid, eventPumpTask != nil {
+            return
+        }
+        eventPumpSessionID = sid
         eventPumpTask = Task { [weak self] in
-            while !Task.isCancelled {
+            while true {
+                let batch: FFIWaitEventsResponse
                 do {
-                    try await Task.sleep(for: Self.eventPollInterval, tolerance: Self.eventPollTolerance)
+                    batch = try await SPLSessionFFI.waitEvents(
+                        sessionID: sid,
+                        max: SPLSessionFFI.eventBatchLimit,
+                        timeoutMs: .max
+                    )
                 } catch {
                     return
                 }
                 guard let self else { return }
-                let keepRunning = await self.pollOnceFromPump(sessionID: sid)
-                if !keepRunning {
+                let keepRunning = await self.applyWaitBatch(batch, sessionID: sid)
+                if !keepRunning || (batch.closed && batch.events.isEmpty) {
                     return
                 }
             }
         }
     }
 
-    private func pollOnceFromPump(sessionID sid: UInt64) async -> Bool {
-        guard !disconnected, self.sessionID == sid else {
-            return false
+    func applyWaitBatch(_ batch: FFIWaitEventsResponse, sessionID sid: UInt64) async -> Bool {
+        let isActive = (self.sessionID == sid && !disconnected)
+        let isTearingDown = (self.tearingDownSessionID == sid)
+        guard isActive || isTearingDown else { return false }
+        inFlightPumpBatchCount += 1
+        defer {
+            inFlightPumpBatchCount -= 1
+            if inFlightPumpBatchCount == 0, !pumpBatchWaiters.isEmpty {
+                let waiters = pumpBatchWaiters
+                pumpBatchWaiters.removeAll()
+                for waiter in waiters { waiter.resume() }
+            }
         }
-        let drain = await drainEventsAndApply(
-            sessionID: sid,
-            allowDropSignal: !suppressDropEvents,
-            reconcilePromotion: true
-        )
-        if let stop = drain.stop {
+        let allowDrop = isActive && !suppressDropEvents
+        var result = DrainResult()
+        for event in batch.events {
+            await applyPolledEvent(
+                event,
+                allowDropSignal: allowDrop,
+                reconcilePromotion: isActive,
+                result: &result
+            )
+        }
+        if let stop = result.stop {
+            if suppressDropEvents {
+                pendingPumpStop = pendingPumpStop ?? stop
+            }
             await immediateShutdownForStop(sid)
-            isConnectedCarrier = false
-            publish(.failed(stop.sessionError))
+            if isActive && !disconnected && self.sessionID == sid && !suppressDropEvents {
+                publish(.failed(stop.sessionError))
+            }
             return false
         }
-        return !disconnected && self.sessionID == sid
+        if batch.closed && batch.events.isEmpty {
+            return false
+        }
+        return self.sessionID == sid || self.tearingDownSessionID == sid
+    }
+
+    private func waitForInFlightPumpBatches() async {
+        guard inFlightPumpBatchCount > 0 else { return }
+        await withCheckedContinuation { continuation in
+            pumpBatchWaiters.append(continuation)
+            #if DEBUG || SOLSTONE_TEST_SUPPORT
+            onWaitForInFlightPumpBatchesHook?()
+            #endif
+        }
     }
 
     struct DrainResult: Sendable {
@@ -1176,12 +1368,10 @@ actor RustTunnelSession: TunnelGeneration {
     }
 
     private func immediateShutdownForStop(_ sid: UInt64) async {
-        eventPumpTask?.cancel()
-        eventPumpTask = nil
+        // Keep `eventPumpTask` intact so `teardownActiveSession()` still awaits its exit
+        // before calling `spl_session_destroy(sid)`.
         isConnectedCarrier = false
-        _ = try? await SPLFFI.callAsyncScalar(as: FFIAckResponse.self) {
-            spl_session_shutdown(sid)
-        }
+        await SPLSessionFFI.shutdown(sessionID: sid)
     }
 
     // MARK: - Error & Route Mapping Helpers

@@ -149,6 +149,23 @@ public struct JournalLocalHTTPClient: Sendable {
         try await exchange(request, route)
     }
 
+    /// Verifies this account's own journal strictly over its owner Unix socket.
+    /// Never falls back to TCP; throws `.unavailable` when no socket exists.
+    public func verifySocketOnly() async throws -> JournalLocalRoute {
+        try Task.checkCancellation()
+        guard let socket = try JournalLocalEndpoint.socketPath(environment: environment),
+              let record = try readRecord(socket),
+              (1...65535).contains(record.tcpPort),
+              record.socketPath == socket,
+              !record.generation.isEmpty,
+              try socketExists(socket) else {
+            throw JournalLocalHTTPError.unavailable
+        }
+        let route = JournalLocalRoute(socket: socket, port: record.tcpPort)
+        try await requireLiveRuntime(matching: record, route: route)
+        return route
+    }
+
     public func verify(_ anchor: JournalLocalAnchor) async throws -> JournalLocalRoute {
         try Task.checkCancellation()
         let socket = try JournalLocalEndpoint.socketPath(environment: environment)

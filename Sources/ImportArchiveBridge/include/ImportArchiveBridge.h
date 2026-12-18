@@ -3,6 +3,7 @@
 
 #pragma once
 #include "download.h"
+#include "keyed.h"
 #include "spl_client_ffi.h"
 #include "../../../vendor/solstone-folder-eligibility/ffi/folder.h"
 #include <stdbool.h>

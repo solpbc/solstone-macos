@@ -3715,3 +3715,7 @@ macos.desktopimportpage.recentcompletea11y = { $name }, इंपोर्ट �
 macos.desktopimportpage.recentcompleteplaina11y = { $name }, इंपोर्ट पूरा हुआ, { $relative }।
 macos.desktopimportpage.recentfaileda11y = { $name }, इंपोर्ट विफल, { $relative }। अपने जर्नल में खोलें।
 macos.desktopimportpage.recentfailedplaina11y = { $name }, इंपोर्ट विफल, { $relative }।
+macos.pairing.alreadypaired = इस Mac की जोड़ी पहले से बनी है। आपकी मौजूदा जोड़ी में कोई बदलाव नहीं हुआ है।
+macos.pairing.disconnectfirst = इस Mac की जोड़ी पहले से बनी है। नए जर्नल से जोड़ी बनाने के लिए पहले इस Mac का कनेक्शन तोड़ें। आपकी मौजूदा जोड़ी में कोई बदलाव नहीं हुआ है।
+macos.pairing.compare = दोनों तस्वीरों, उनके रंगों और कोणों, और दोनों शब्दों की तुलना अपने जर्नल के नेटवर्क ऐप के निशान से करें।
+macos.pairing.details = पूरा निशान

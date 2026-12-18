@@ -4,6 +4,8 @@
 //! C99 FFI bridge over `spl_client::abi` matching
 //! `Sources/ImportArchiveBridge/include/spl_client_ffi.h`.
 
+mod keyed;
+
 use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::ptr;
 #[cfg(target_vendor = "apple")]
@@ -613,6 +615,15 @@ pub extern "C" fn spl_session_is_transferring(
 #[unsafe(no_mangle)]
 pub extern "C" fn spl_session_poll_events(session_id: u64, max_events: usize) -> SplBytes {
     call_scalar_ffi(|| abi::session_poll_events(session_id, max_events))
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn spl_session_wait_events(
+    session_id: u64,
+    max_events: usize,
+    timeout_ms: u64,
+) -> SplBytes {
+    call_scalar_ffi(|| abi::session_wait_events(session_id, max_events, timeout_ms))
 }
 
 #[unsafe(no_mangle)]

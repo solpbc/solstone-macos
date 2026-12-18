@@ -165,6 +165,17 @@ final class TunnelLifecycleOwner {
     private(set) var connectionVerdict: JournalConnectionVerdict = .neutral
     private let recorder: DiagnosticEvidenceRecorder
     private(set) var isTunnelManaged = false
+    #if SOLSTONE_SPL2
+    private(set) var cachedKeyedPhase: KeyedPairingPhase?
+    private(set) var verifiedRemovalNotice = false
+    #endif
+
+    var pairingEnded: Bool {
+        #if SOLSTONE_SPL2
+        if verifiedRemovalNotice { return true }
+        #endif
+        return state == .error(.revoked)
+    }
     private(set) var isPairedHome = false
     private(set) var ordinaryRouteRevoked = false
     private(set) var relayAccessStatus: PairingRelayAccessStatus = .noPairing
@@ -295,6 +306,14 @@ final class TunnelLifecycleOwner {
         guard case .loaded(let pairing) = cachedPairingOutcome else {
             return nil
         }
+        #if SOLSTONE_SPL2
+        if let keyed = pairing.keyed {
+            guard keyed.isRelay, let url = URL(string: pairing.relayEndpoint) else {
+                return nil
+            }
+            return JournalAddressText.relayHost(url)
+        }
+        #endif
         for candidate in configuredCandidates(for: pairing) {
             if case .relay(let endpoint, _, _) = candidate {
                 return JournalAddressText.relayHost(endpoint)
@@ -489,7 +508,11 @@ final class TunnelLifecycleOwner {
         self.loadPairing = loadPairing ?? { try store.load() }
         self.tokenRefresher = tokenRefresher ?? .live(clientInfo: clientInfo)
         self.makeTransport = makeTransport ?? {
+            #if SOLSTONE_SPL2
+            SPLTunnelTransport(clientInfo: clientInfo, keyedSlot: store.keyedSlot, onPeerStreamReset: onPeerStreamReset)
+            #else
             SPLTunnelTransport(clientInfo: clientInfo, onPeerStreamReset: onPeerStreamReset)
+            #endif
         }
         self.pathMonitor = pathMonitoringSource.map { PathMonitor(source: $0) } ?? PathMonitor()
         self.probe = probe
@@ -553,6 +576,11 @@ final class TunnelLifecycleOwner {
         }
         target.owner = self
 
+        #if SOLSTONE_SPL2
+        store.keyedSlot?.observeVerifiedRevocation { [weak self] in
+            Task { @MainActor in await self?.handleVerifiedKeyedRemoval() }
+        }
+        #endif
         refreshTunnelManagedFromStoredPairing()
     }
 
@@ -769,7 +797,7 @@ final class TunnelLifecycleOwner {
               credentialStore.owns(identity, operationID: operationID) else { return false }
 
         let endpoints = usableCandidates(for: pairing)
-        guard !endpoints.isEmpty else { return false }
+        guard hasDialableRoute(for: pairing, candidates: endpoints) else { return false }
         let controlTransport = makeTransport()
         // The control connection keeps dialing while every path to the journal
         // fails, and cancelling this task does not end it: only `disconnect()`
@@ -882,14 +910,21 @@ final class TunnelLifecycleOwner {
                         burstID: burst
                     )
                 }
-                await self.relayAccessSequencer.enqueue(
-                    target: .init(localPort: port, instanceID: pairing.instanceID,
-                                  pairingGeneration: pGen, accessMutationGeneration: aGen, transportAttempt: self.transportAttemptID),
-                    burstID: burst
-                )
-                // A pairing with this Mac's own journal keeps its one loopback address.
-                if !Self.isHomePairing(pairing) {
-                    await self.refreshJournalAddresses(localPort: port, incarnation: incarnation, pairingGeneration: pGen)
+                #if SOLSTONE_SPL2
+                let isKeyedPairing = pairing.isKeyed
+                #else
+                let isKeyedPairing = false
+                #endif
+                if !isKeyedPairing {
+                    await self.relayAccessSequencer.enqueue(
+                        target: .init(localPort: port, instanceID: pairing.instanceID,
+                                      pairingGeneration: pGen, accessMutationGeneration: aGen, transportAttempt: self.transportAttemptID),
+                        burstID: burst
+                    )
+                    // A pairing with this Mac's own journal keeps its one loopback address.
+                    if !Self.isHomePairing(pairing) {
+                        await self.refreshJournalAddresses(localPort: port, incarnation: incarnation, pairingGeneration: pGen)
+                    }
                 }
             }
         } else {
@@ -1116,7 +1151,7 @@ final class TunnelLifecycleOwner {
             }
             return false
         }()
-        guard !candidates.isEmpty else {
+        guard hasDialableRoute(for: pairing, candidates: candidates) else {
             if !hasLiveRoute { becomeDormant(tunnelManaged: false) }
             return
         }
@@ -1290,6 +1325,11 @@ final class TunnelLifecycleOwner {
         transport = candidate
         establishedLoopbackPort = connection.localPort
         installedPairing = pairing
+        #if SOLSTONE_SPL2
+        if pairing.keyed?.phase == .approved {
+            refreshCachedKeyedProjectionIfNeeded()
+        }
+        #endif
         installedSourceGeneration = pairingGeneration
         installedRelayEligible = liveRelayEligible && !relayAwaitingHomeRenewal
         observe(candidate, generation: transportIncarnation, initialBurstID: burstID)
@@ -1322,16 +1362,29 @@ final class TunnelLifecycleOwner {
 
         let admission = credentialStore.admission(for: pairing)
         carriedPairingAdmission = admission
+        #if SOLSTONE_SPL2
+        if pairing.keyed?.phase == .unconfirmed {
+            becomeDormant(tunnelManaged: true)
+            return
+        }
+        #endif
         guard admission == .ready else {
             await failWithKeychainUnavailable()
             return
         }
 
-        guard !usableCandidates(for: pairing).isEmpty else {
+        guard hasDialableRoute(for: pairing, candidates: usableCandidates(for: pairing)) else {
             becomeDormant(tunnelManaged: false)
             return
         }
         isTunnelManaged = true
+
+        #if SOLSTONE_SPL2
+        if pairing.isKeyed {
+            await connect()
+            return
+        }
+        #endif
 
         let (capturedPairingGen, capturedAccessGen) = credentialStore.currentGenerations()
         let refreshResult = await tokenRefresher.refreshIfNeeded(pairing, now())
@@ -1451,13 +1504,19 @@ final class TunnelLifecycleOwner {
 
         let admission = credentialStore.admission(for: pairing)
         carriedPairingAdmission = admission
+        #if SOLSTONE_SPL2
+        if pairing.keyed?.phase == .unconfirmed {
+            becomeDormant(tunnelManaged: true)
+            return .dormant
+        }
+        #endif
         guard admission == .ready else {
             await failWithKeychainUnavailable()
             return .terminal
         }
 
         let candidates = usableCandidates(for: pairing)
-        guard !candidates.isEmpty else {
+        guard hasDialableRoute(for: pairing, candidates: candidates) else {
             becomeDormant(tunnelManaged: false)
             return .dormant
         }
@@ -1656,11 +1715,18 @@ final class TunnelLifecycleOwner {
                                 burstID: burst
                             )
                         }
-                        await self.relayAccessSequencer.enqueue(
-                            target: .init(localPort: port, instanceID: pairing.instanceID,
-                                          pairingGeneration: pGen, accessMutationGeneration: aGen, transportAttempt: self.transportAttemptID),
-                            burstID: burst
-                        )
+                        #if SOLSTONE_SPL2
+                        let skipRelayAccess = pairing.isKeyed
+                        #else
+                        let skipRelayAccess = false
+                        #endif
+                        if !skipRelayAccess {
+                            await self.relayAccessSequencer.enqueue(
+                                target: .init(localPort: port, instanceID: pairing.instanceID,
+                                              pairingGeneration: pGen, accessMutationGeneration: aGen, transportAttempt: self.transportAttemptID),
+                                burstID: burst
+                            )
+                        }
                     }
                 }
                 firstAttempt = false
@@ -1877,6 +1943,11 @@ final class TunnelLifecycleOwner {
     }
 
     private func beginReactiveTokenRefresh() {
+        #if SOLSTONE_SPL2
+        if currentStoredPairing()?.isKeyed == true || installedPairing?.isKeyed == true {
+            return
+        }
+        #endif
         guard authRefreshTask == nil else {
             pendingReactiveRefresh = true
             return
@@ -2062,6 +2133,9 @@ final class TunnelLifecycleOwner {
     }
 
     private func needsRelayAccessUpgrade(for pairing: StoredPairing) -> Bool {
+        #if SOLSTONE_SPL2
+        if pairing.isKeyed { return false }
+        #endif
         if relayAwaitingHomeRenewal {
             return true
         }
@@ -2542,8 +2616,42 @@ final class TunnelLifecycleOwner {
         return outcome
     }
 
+    private func hasDialableRoute(for pairing: StoredPairing, candidates: [TransportEndpoint]) -> Bool {
+        #if SOLSTONE_SPL2
+        if pairing.isKeyed { return true }
+        #endif
+        return !candidates.isEmpty
+    }
+
+    #if SOLSTONE_SPL2
+    func refreshCachedKeyedProjectionIfNeeded() {
+        guard let snap = credentialStore.keyedSlot?.cachedKeyedSnapshot(),
+              let projection = KeyedPairingSlot.storedPairingProjection(from: snap) else {
+            return
+        }
+        credentialStore.refreshCachedKeyedProjection(projection)
+        if case .loaded(let existing) = cachedPairingOutcome,
+           existing.isKeyed,
+           existing.keyed?.handle == projection.keyed?.handle {
+            cachedPairingOutcome = .loaded(projection)
+            cachedKeyedPhase = projection.keyed?.phase
+            carriedPairingAdmission = credentialStore.admission(for: projection)
+        }
+        if let installed = installedPairing, installed.keyed?.handle == projection.keyed?.handle {
+            installedPairing = projection
+        }
+    }
+    #endif
+
     private func setCachedPairingOutcome(_ outcome: PairingLoadOutcome) {
         cachedPairingOutcome = outcome
+        #if SOLSTONE_SPL2
+        if case .loaded(let pairing) = outcome {
+            cachedKeyedPhase = pairing.keyed?.phase
+        } else {
+            cachedKeyedPhase = nil
+        }
+        #endif
         sourcePairingGeneration = credentialStore.pairingGeneration
         if case .absent = outcome { sourcePairingAbsent = true } else { sourcePairingAbsent = false }
         if case .loaded(let pairing) = outcome {
@@ -2589,6 +2697,11 @@ final class TunnelLifecycleOwner {
 
     private func relayAccessStatus(for pairing: StoredPairing) -> PairingRelayAccessStatus {
         guard liveRelayEligible else { return .unavailable }
+        #if SOLSTONE_SPL2
+        if let keyed = pairing.keyed {
+            return keyed.isRelay && !pairing.relayEndpoint.isEmpty ? .available : .unavailable
+        }
+        #endif
         switch pairing.relayEnrollment {
         case .enrolled:
             return .available
@@ -2607,6 +2720,9 @@ final class TunnelLifecycleOwner {
         sourcePairingAbsent = false
         sourcePairingRevision = nil
         cachedPairingOutcome = nil
+        #if SOLSTONE_SPL2
+        cachedKeyedPhase = nil
+        #endif
         cachedJournalMarkIdentityValue = nil
         cachedPairingBoundToCAValue = true
         cachedPairingRevisionValue = nil
@@ -2617,10 +2733,17 @@ final class TunnelLifecycleOwner {
     }
 
     private func refreshPairingDerivedState(from outcome: PairingLoadOutcome) {
+        #if SOLSTONE_SPL2
+        if case .absent = outcome {
+            verifiedRemovalNotice = credentialStore.keyedSlot?.hasRevocationNotice == true
+        } else {
+            verifiedRemovalNotice = false
+        }
+        #endif
         switch outcome {
         case .loaded(let pairing):
             hasPersistedPairing = true
-            isTunnelManaged = !configuredCandidates(for: pairing).isEmpty
+            isTunnelManaged = hasDialableRoute(for: pairing, candidates: configuredCandidates(for: pairing))
             isPairedHome = Self.isHomePairing(pairing)
         case .absent:
             hasPersistedPairing = false
@@ -2644,7 +2767,188 @@ final class TunnelLifecycleOwner {
         updateConnectionVerdict()
     }
 
-    private func retirePairingAndFailRevoked(expectedPairing: UInt64? = nil, expectedAccess: UInt64? = nil) async {
+    #if SOLSTONE_SPL2
+    // Admission removes the exact slot revision before the transport reports the error.
+    // Another reader can already have advanced the pairing generation by that point.
+    private func handleVerifiedKeyedRemoval() async {
+        guard running, selfRetiringPairingGeneration == nil,
+              let slot = credentialStore.keyedSlot, slot.hasRevocationNotice else { return }
+        let generation = credentialStore.currentGenerations()
+        do {
+            guard try loadPairing() == nil, slot.hasRevocationNotice else { return }
+        } catch {
+            // The matching revision was removed but a replacement may now exist.
+            // Stop the old route without deleting anything. Retry reloads the slot.
+            guard slot.hasRevocationNotice, credentialStore.matches(
+                pairing: generation.pairingGeneration, access: generation.accessMutationGeneration
+            ) else { return }
+            transportAttemptID &+= 1
+            clearHomeRenewalParking()
+            setCachedPairingOutcome(.failed)
+            state = .error(.keychainUnavailable)
+            await disconnectCurrentTransport()
+            return
+        }
+        if hasPersistedPairing {
+            await retirePairingAndFailRevoked()
+        } else {
+            refreshPairingDerivedState(from: .absent)
+        }
+    }
+    #endif
+
+    internal func retirePairingAndFailRevoked(expectedPairing: UInt64? = nil, expectedAccess: UInt64? = nil) async {
+        #if SOLSTONE_SPL2
+        let keyedEntryGen = credentialStore.currentGenerations()
+        let keyedGenUnderTest = expectedPairing ?? keyedEntryGen.pairingGeneration
+        let keyedPrior: StoredPairing? = {
+            if case .loaded(let cached) = cachedPairingOutcome, cached.isKeyed { return cached }
+            if let installed = installedPairing, installed.isKeyed { return installed }
+            if case .failed = cachedPairingOutcome,
+               let cached = credentialStore.currentPairing(),
+               let handle = cached.keyed?.handle,
+               credentialStore.keyedSlot?.isHandleFenced(handle) == true {
+                return cached
+            }
+            return nil
+        }()
+        if let targetPairing = keyedPrior, let expectedHandle = targetPairing.keyed?.handle {
+            guard credentialStore.matches(
+                pairing: expectedPairing ?? keyedEntryGen.pairingGeneration,
+                access: expectedAccess ?? keyedEntryGen.accessMutationGeneration
+            ) else { return }
+            if let selfRetiringPairingGeneration, keyedGenUnderTest == selfRetiringPairingGeneration {
+                let existingInvalidation = try? credentialStore.carriedPairingRecord().invalidation
+                let hasRevokedCleanup = existingInvalidation?.fingerprint == targetPairing.fingerprint
+                    && existingInvalidation?.remoteRetirementConfirmed == true
+                let isFencedRetryWithoutInvalidation = credentialStore.keyedSlot?.isHandleFenced(expectedHandle) == true
+                    && !credentialStore.hasOpenDurableInvalidation()
+                guard hasRevokedCleanup || isFencedRetryWithoutInvalidation else {
+                    await disconnectCurrentTransport()
+                    return
+                }
+            }
+            let clearSelfRetirementIfOwned: @MainActor () -> Void = {
+                if self.selfRetiringPairingGeneration == keyedGenUnderTest {
+                    self.endSelfRetirement()
+                }
+            }
+            let initialRemaining: StoredPairing?
+            var loadFailed = false
+            do {
+                initialRemaining = try loadPairing()
+            } catch {
+                initialRemaining = nil
+                loadFailed = true
+            }
+            if let initialRemaining {
+                guard initialRemaining.isKeyed, initialRemaining.keyed?.handle == expectedHandle else {
+                    return
+                }
+            }
+            let postLoadGen = credentialStore.currentGenerations()
+            if initialRemaining != nil || loadFailed {
+                guard credentialStore.matches(
+                    pairing: keyedGenUnderTest,
+                    access: expectedAccess ?? postLoadGen.accessMutationGeneration
+                ) else { return }
+            }
+            clearHomeRenewalParking()
+            carriedPairingAdmission = .blocked
+            beginSelfRetirement(pairingGeneration: keyedGenUnderTest)
+            await clientSelfSequencer.cancel()
+            await relayAccessSequencer.cancel()
+            guard credentialStore.matches(
+                pairing: postLoadGen.pairingGeneration,
+                access: postLoadGen.accessMutationGeneration
+            ) else {
+                clearSelfRetirementIfOwned()
+                return
+            }
+            var deleteFailed = loadFailed
+            do {
+                let postAwaitRemaining: StoredPairing?
+                var postAwaitFenced = false
+                do {
+                    postAwaitRemaining = try loadPairing()
+                } catch SPLKeychainError.decodingFailed
+                    where credentialStore.keyedSlot?.isHandleFenced(expectedHandle) == true
+                       && credentialStore.currentPairing()?.keyed?.handle == expectedHandle {
+                    postAwaitRemaining = nil
+                    postAwaitFenced = true
+                }
+                if postAwaitFenced {
+                    try credentialStore.delete(expectedGeneration: keyedGenUnderTest)
+                    if let reloaded = try loadPairing() {
+                        guard reloaded.isKeyed, reloaded.keyed?.handle == expectedHandle else {
+                            setCachedPairingOutcome(.loaded(reloaded))
+                            clearSelfRetirementIfOwned()
+                            return
+                        }
+                        deleteFailed = true
+                    } else {
+                        deleteFailed = credentialStore.keyedSlot?.isHandleFenced(expectedHandle) == true
+                    }
+                } else if let remaining = postAwaitRemaining {
+                    guard remaining.isKeyed, remaining.keyed?.handle == expectedHandle else {
+                        setCachedPairingOutcome(.loaded(remaining))
+                        clearSelfRetirementIfOwned()
+                        return
+                    }
+                    try credentialStore.delete(expectedGeneration: keyedGenUnderTest)
+                    deleteFailed = false
+                } else {
+                    deleteFailed = false
+                }
+                if !deleteFailed,
+                   let inv = try? credentialStore.carriedPairingRecord().invalidation,
+                   inv.fingerprint == targetPairing.fingerprint,
+                   inv.revision == PairingCredentialRevision(from: targetPairing).revision {
+                    var completed = inv
+                    completed.remoteRetirementAttempted = true
+                    completed.remoteRetirementConfirmed = true
+                    completed.credentialCleanupPending = false
+                    try? credentialStore.updateInvalidation(completed)
+                    try? credentialStore.clearInvalidation(
+                        operationID: completed.operationID,
+                        fingerprint: completed.fingerprint,
+                        revision: completed.revision,
+                        expectedCurrentPairing: nil
+                    )
+                }
+            } catch PairingCredentialStoreError.staleGeneration {
+                clearSelfRetirementIfOwned()
+                return
+            } catch {
+                deleteFailed = true
+                splOwnerLog.error("keyed revoked pairing cleanup failed: \(String(describing: type(of: error)), privacy: .public)")
+            }
+            let postCleanupGen = credentialStore.currentGenerations()
+            transportAttemptID &+= 1
+            let attempt = transportAttemptID
+            await disconnectCurrentTransport()
+            guard credentialStore.matches(
+                pairing: postCleanupGen.pairingGeneration,
+                access: postCleanupGen.accessMutationGeneration
+            ) else {
+                clearSelfRetirementIfOwned()
+                return
+            }
+            if !deleteFailed {
+                unknownJournals.pairingChanged(to: nil)
+                setCachedPairingOutcome(.absent)
+            } else {
+                setCachedPairingOutcome(.failed)
+            }
+            guard running, transportAttemptID == attempt else {
+                if !deleteFailed { clearSelfRetirementIfOwned() }
+                return
+            }
+            state = .error(.revoked)
+            if !deleteFailed { clearSelfRetirementIfOwned() }
+            return
+        }
+        #endif
         let generationUnderTest = expectedPairing ?? credentialStore.currentGenerations().pairingGeneration
         let pairing: StoredPairing
         switch loadPairingCached() {
@@ -2818,7 +3122,10 @@ final class TunnelLifecycleOwner {
     }
 
     func reduceConnectionVerdict() -> JournalConnectionVerdict {
-        Self.reduceConnectionVerdict(
+        #if SOLSTONE_SPL2
+        if verifiedRemovalNotice { return Self.revokedVerdict }
+        #endif
+        return Self.reduceConnectionVerdict(
             state: state,
             presented: presentedConnection,
             hasPersistedPairing: hasPersistedPairing,
@@ -2869,6 +3176,16 @@ final class TunnelLifecycleOwner {
         }
     }
 
+    private static var revokedVerdict: JournalConnectionVerdict {
+        JournalConnectionVerdict(
+            severity: .attention,
+            message: MacStrings.macos_app_pairingwasrevokedpairagaintoreconnect(),
+            caption: nil,
+            axToken: PairingConnectionAXState.revoked.axToken,
+            failureCause: .revoked
+        )
+    }
+
     /// The owner-facing verdict. Connected and connecting… come from the presented
     /// state, so this agrees with the menu bar and the Settings card; a stop the
     /// owner has to act on, or having no route at all, says so instead.
@@ -2880,6 +3197,10 @@ final class TunnelLifecycleOwner {
         isPairedHome: Bool = false,
         triedAddresses: [String] = []
     ) -> JournalConnectionVerdict {
+        #if SOLSTONE_SPL2
+        // A verified revocation can already have retired the stored pairing.
+        if state == .error(.revoked) { return revokedVerdict }
+        #endif
         if presented == .connected {
             let msg = isPairedHome ? MacStrings.macos_connection_samemac() : MacStrings.macos_connection_throughjournal()
             return JournalConnectionVerdict(
@@ -2906,13 +3227,7 @@ final class TunnelLifecycleOwner {
                     failureCause: .notEntitled
                 )
             case .revoked, .refusalsExhausted:
-                return JournalConnectionVerdict(
-                    severity: .attention,
-                    message: MacStrings.macos_app_pairingwasrevokedpairagaintoreconnect(),
-                    caption: nil,
-                    axToken: PairingConnectionAXState.revoked.axToken,
-                    failureCause: .revoked
-                )
+                return revokedVerdict
             case .loopbackUnavailable:
                 return JournalConnectionVerdict(
                     severity: .attention,

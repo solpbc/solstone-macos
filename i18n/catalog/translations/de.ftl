@@ -3732,3 +3732,7 @@ macos.desktopimportpage.recentcompletea11y = { $name }, Import abgeschlossen, { 
 macos.desktopimportpage.recentcompleteplaina11y = { $name }, Import abgeschlossen, { $relative }.
 macos.desktopimportpage.recentfaileda11y = { $name }, Import fehlgeschlagen, { $relative }. in deinem Journal öffnen.
 macos.desktopimportpage.recentfailedplaina11y = { $name }, Import fehlgeschlagen, { $relative }.
+macos.pairing.alreadypaired = dieser Mac ist schon gekoppelt. deine aktuelle Kopplung hat sich nicht geändert.
+macos.pairing.disconnectfirst = dieser Mac ist schon gekoppelt. trenne diesen Mac zuerst, um ein neues Journal zu koppeln. deine aktuelle Kopplung hat sich nicht geändert.
+macos.pairing.compare = vergleiche beide Bilder, ihre Farben und Winkel sowie beide Wörter mit der mark in der Netzwerk-App deines Journals.
+macos.pairing.details = vollständige mark

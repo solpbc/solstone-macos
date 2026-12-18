@@ -49,6 +49,12 @@ enum SPLPairingKeychain {
     // team-prefixed form on hardware 2026-07-02 — do not reformat or drop the team prefix.
     static let accessGroup = "7QCG8V4M6H.app.solstone.observer.spl"
 
+    #if SOLSTONE_SPL2
+    static var sharedKeyedSlot: KeyedPairingSlot {
+        KeyedPairingSlot(store: SPLKeychainStore(policy: productionPolicy))
+    }
+    #endif
+
     /// The record item uses the same Data Protection, device-only, nonsynchronizing
     /// policy as the credential.
     static func recordQuery() -> [String: Any] {
@@ -73,11 +79,52 @@ enum PairingKeychainError: Error, Equatable {
 /// The pairing credential and its device record, both in the Data Protection
 /// keychain. Neither item can raise a keychain prompt.
 final class SPLPairingStore: PairingStoring, @unchecked Sendable {
-    private let credential = SPLKeychainStore(policy: SPLPairingKeychain.productionPolicy)
+    private let credential: SPLKeychainStore
+    #if SOLSTONE_SPL2
+    let keyedSlot: KeyedPairingSlot?
+
+    init(credential: SPLKeychainStore = SPLKeychainStore(policy: SPLPairingKeychain.productionPolicy)) {
+        self.credential = credential
+        if credential.policy == SPLPairingKeychain.productionPolicy {
+            let notice = "solstone.pairing.lastKeyedRevocation"
+            self.keyedSlot = KeyedPairingSlot(
+                backing: SPLKeychainKeyedBacking(store: credential),
+                initialRevocationNotice: UserDefaults.standard.bool(forKey: notice),
+                persistRevocationNotice: { revoked in
+                    if revoked { UserDefaults.standard.set(true, forKey: notice) }
+                    else { UserDefaults.standard.removeObject(forKey: notice) }
+                }
+            )
+        } else {
+            self.keyedSlot = KeyedPairingSlot(store: credential)
+        }
+    }
+
+    func load() throws -> StoredPairing? {
+        guard let slot = keyedSlot else { return try credential.load() }
+        switch try slot.loadUnified() {
+        case .vacant: return nil
+        case .legacy(let pairing): return pairing
+        case .keyed(_, let projection): return projection
+        }
+    }
+    func save(_ pairing: StoredPairing) throws {
+        guard let slot = keyedSlot else { try credential.save(pairing); return }
+        try slot.saveLegacy(pairing)
+    }
+    func delete() throws {
+        guard let slot = keyedSlot else { try credential.delete(); return }
+        try slot.deleteSerialized()
+    }
+    #else
+    init(credential: SPLKeychainStore = SPLKeychainStore(policy: SPLPairingKeychain.productionPolicy)) {
+        self.credential = credential
+    }
 
     func load() throws -> StoredPairing? { try credential.load() }
     func save(_ pairing: StoredPairing) throws { try credential.save(pairing) }
     func delete() throws { try credential.delete() }
+    #endif
 
     func loadCarriedPairingRecord() throws -> CarriedPairingRecord {
         var query = SPLPairingKeychain.recordQuery()

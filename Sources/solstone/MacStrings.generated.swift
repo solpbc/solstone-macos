@@ -6434,6 +6434,26 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_pairing_alreadypaired() -> String {
+        render("m6d61636f732e70616972696e672e616c7265616479706169726564", [])
+    }
+
+    @usableFromInline
+    static func macos_pairing_compare() -> String {
+        render("m6d61636f732e70616972696e672e636f6d70617265", [])
+    }
+
+    @usableFromInline
+    static func macos_pairing_details() -> String {
+        render("m6d61636f732e70616972696e672e64657461696c73", [])
+    }
+
+    @usableFromInline
+    static func macos_pairing_disconnectfirst() -> String {
+        render("m6d61636f732e70616972696e672e646973636f6e6e6563746669727374", [])
+    }
+
+    @usableFromInline
     static func macos_pairingcoordinator_couldntreachyourjournalatmakesureitsrunningth(_ value0: String) -> String {
         render("m6d61636f732e70616972696e67636f6f7264696e61746f722e636f756c646e747265616368796f75726a6f75726e616c61746d616b657375726569747372756e6e696e677468", [value0])
     }

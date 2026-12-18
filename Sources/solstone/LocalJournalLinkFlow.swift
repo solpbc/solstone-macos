@@ -5,6 +5,7 @@ import Foundation
 import JournalMarkKit
 import os
 import SolstoneCore
+import SolstoneSPL
 
 enum LocalJournalDiscoveryResult: Equatable {
     case found(JournalMark)
@@ -475,6 +476,103 @@ func runSettingsSameComputerLink(
         appState.pendingSameComputerLink = nil
     }
     return await finish(sameComputerLinkResult(for: outcome))
+}
+
+#if SOLSTONE_SPL2
+extension AppState {
+    @discardableResult
+    func submitLocalKeyedInvitation(
+        _ response: SameMachineKeyedPairStartResponse, handoff: SetupAcceptedStep5Snapshot? = nil
+    ) async -> PairingFlowState {
+        defer { response.fragment.wipe() }
+        guard !Task.isCancelled,
+              handoff == nil || (handoff == currentKeyedHandoff &&
+                                  handoff?.expectedInstanceID == response.expectedJID) else {
+            return .failed(.instanceMismatch)
+        }
+        var linkData: Data
+        if let base = response.fragment.baseAddress, response.fragment.count > 0 {
+            linkData = Data(bytes: base, count: response.fragment.count)
+        } else {
+            linkData = Data()
+        }
+        defer { wipeDataInPlace(&linkData) }
+        // Leave sameComputer = false so the owner confirms the journal mark before any dial.
+        await pairingCoordinator.submitKeyedPairingLink(
+            linkData,
+            sameComputer: false,
+            expectedJID: response.expectedJID,
+            expectedCAFingerprint: handoff?.expectedCAFingerprint
+        )
+        return pairingCoordinator.state
+    }
+}
+
+@MainActor
+func runSettingsSameComputerLink(
+    appState: AppState,
+    journalMarkDriver: JournalMarkConfirmationDriver,
+    startKeyedPairing: @escaping @MainActor @Sendable () async -> Result<SameMachineKeyedPairStartResponse, SameMachinePairStartFailure>
+) async -> SameMachineLinkOutcome {
+    resetForJournalRelink(appState: appState, journalMarkDriver: journalMarkDriver)
+    appState.recordDiagnosticEvidence(.pairingSameMachineStarted)
+
+    func finish(_ result: SameMachineHomePairingResult) async -> SameMachineLinkOutcome {
+        let outcome = sameMachineLinkOutcome(for: result, failedAddress: appState.pairingCoordinator.failedAddress)
+        appState.recordDiagnosticEvidence(outcome.evidence)
+        switch result {
+        case .notEligible:
+            await appState.restoreKeptJournalMark()
+        case .failed(let failure):
+            Logger.setup.notice("same-computer keyed link did not complete: \(String(describing: failure), privacy: .public)")
+            if !appState.pairingCoordinator.hasOpenInvalidation {
+                await appState.restoreKeptJournalMark()
+            }
+        case .pairingStarted:
+            break
+        }
+        return outcome
+    }
+
+    switch appState.tunnelLifecycleOwner.sameMachineStoredPairingState {
+    case .noneHeld:
+        break
+    case .pairedHome:
+        journalMarkDriver.startIfUnconfirmed(appState: appState)
+        return await finish(.notEligible)
+    case .differentHomeHeld:
+        return await finish(.failed(.differentHomeAlreadyPaired))
+    case .unavailable:
+        return await finish(.failed(.pairingUnavailable))
+    }
+
+    switch await startKeyedPairing() {
+    case .success(let response):
+        let finalState = await appState.submitLocalKeyedInvitation(response)
+        if finalState == .paired {
+            return await finish(.pairingStarted)
+        }
+        return await finish(.failed(.ceremony(finalState)))
+    case .failure(let failure):
+        return await finish(.failed(.pairStart(failure.kind)))
+    }
+}
+#endif
+
+@MainActor
+func runOwnerSameMachineLink(
+    appState: AppState, journalMarkDriver: JournalMarkConfirmationDriver
+) async -> SameMachineLinkOutcome {
+    #if SOLSTONE_SPL2
+    return await runSettingsSameComputerLink(
+        appState: appState, journalMarkDriver: journalMarkDriver,
+        startKeyedPairing: appState.startLocalKeyedPairing
+    )
+    #else
+    return await runOwnerSameMachineLink(
+        appState: appState, journalMarkDriver: journalMarkDriver, startPairing: appState.sameMachinePairStart
+    )
+    #endif
 }
 
 /// The owner's re-link or confirm for the journal on this Mac, end to end except for what the

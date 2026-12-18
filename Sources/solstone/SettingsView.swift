@@ -628,6 +628,17 @@ struct SettingsView: View {
     }
 
     var journalMarkSheet: some View {
+        #if SOLSTONE_SPL2
+        JournalMarkSheetContent(
+            phase: journalMarkDriver.phase,
+            onMismatch: rejectJournalMark,
+            onConfirm: confirmJournalMark,
+            onCancelPairing: cancelUnverifiedPairing,
+            onContinueAnyway: continueUnverifiedMark,
+            allowContinueAnyway: !appState.isCurrentPairingKeyed,
+            onRetry: { journalMarkDriver.resumeKeyedComparison(appState: appState) }
+        )
+        #else
         JournalMarkSheetContent(
             phase: journalMarkDriver.phase,
             onMismatch: rejectJournalMark,
@@ -635,6 +646,7 @@ struct SettingsView: View {
             onCancelPairing: cancelUnverifiedPairing,
             onContinueAnyway: continueUnverifiedMark
         )
+        #endif
     }
 
     func handlePairingStateChange(_ state: PairingFlowState) {
@@ -1686,7 +1698,12 @@ struct SettingsView: View {
                 journalMigrationBanner
             }
 
-            if appState.showsConfiguredJournal {
+            if appState.tunnelLifecycleOwner.pairingEnded,
+               !appState.tunnelLifecycleOwner.hasPersistedPairing,
+               journalConnectionPresentation.failureCause == .revoked {
+                pairingConnectionTruthRow
+                unconfiguredJournalPanel
+            } else if appState.showsConfiguredJournal {
                 configuredJournalPanel
             } else {
                 unconfiguredJournalPanel
@@ -1733,7 +1750,7 @@ struct SettingsView: View {
 
                 if pairingMismatch {
                     pairingMismatchPane
-                } else {
+                } else if !showKeyedComparisonAction {
                     let presentation = journalConnectionPresentation
                     VStack(alignment: .leading, spacing: 4) {
                         LabeledContent(MacStrings.macos_desktopstatuspane_connection()) {
@@ -1742,7 +1759,7 @@ struct SettingsView: View {
                                     .fill(presentation.severity.color)
                                     .frame(width: 8, height: 8)
                                 Text(presentation.message)
-                                    .foregroundStyle(presentation.severity.color)
+                                    .foregroundStyle(.primary)
                             }
                             .accessibilityElement(children: .combine)
                             .accessibilityIdentifier(AXID.Settings.Service.journalConnectionState)
@@ -1770,6 +1787,13 @@ struct SettingsView: View {
                     Text(UICopy.JOURNAL_MARK_HELD_CAPTION)
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                    #if SOLSTONE_SPL2
+                    if showKeyedComparisonAction {
+                        Button(UICopy.JOURNAL_MARK_CONFIRM_ACTION) {
+                            journalMarkDriver.resumeKeyedComparison(appState: appState)
+                        }
+                    }
+                    #endif
                 }
 
                 let affordances = journalPanelAffordancesForPresentation
@@ -1785,6 +1809,7 @@ struct SettingsView: View {
                         if localLinkInProgress {
                             ProgressView()
                                 .scaleEffect(0.5)
+                                .accessibilityLabel(UICopy.SETUP_CONNECTING_TO_YOUR_JOURNAL)
                         }
                     }
                 }
@@ -1799,7 +1824,7 @@ struct SettingsView: View {
                 if let localLinkError {
                     Text(localLinkError)
                         .font(.caption)
-                        .foregroundStyle(.red)
+                        .foregroundStyle(.primary)
                 } else if let localLinkNotice {
                     Text(localLinkNotice)
                         .font(.caption)
@@ -1808,10 +1833,22 @@ struct SettingsView: View {
 
                 if pairingCanUnpair {
                     Button(MacStrings.macos_settings_pairtoanotherjournal()) {
+                        #if SOLSTONE_SPL2
+                        if appState.isCurrentPairingKeyed {
+                            appState.showingDisconnectFirst = true
+                            return
+                        }
+                        #endif
                         showPairingFlow.toggle()
                     }
                     .accessibilityIdentifier(AXID.Settings.Service.pairJournalAnotherDevice)
                     .disabled(pairingIsBusy)
+                    #if SOLSTONE_SPL2
+                    if appState.showingDisconnectFirst, appState.tunnelLifecycleOwner.hasPersistedPairing {
+                        Text(MacStrings.macos_pairing_disconnectfirst())
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    #endif
                     pairingDisconnectControls
                 }
                 if showPairingFlow {
@@ -1830,6 +1867,14 @@ struct SettingsView: View {
 
         externalJournalSyncSection
         externalJournalStorageSection
+    }
+
+    private var showKeyedComparisonAction: Bool {
+        #if SOLSTONE_SPL2
+        appState.canResumeKeyedComparison
+        #else
+        false
+        #endif
     }
 
     static func journalMarkHeldLineVisible(
@@ -1885,6 +1930,7 @@ struct SettingsView: View {
                     HStack(spacing: 8) {
                         ProgressView()
                             .scaleEffect(0.5)
+                            .accessibilityHidden(true)
                         Text(MacStrings.macos_settings_lookingforyourjournalonthismac())
                             .foregroundStyle(.secondary)
                     }
@@ -1920,6 +1966,7 @@ struct SettingsView: View {
                             if localLinkInProgress {
                                 ProgressView()
                                     .scaleEffect(0.5)
+                                    .accessibilityLabel(UICopy.SETUP_CONNECTING_TO_YOUR_JOURNAL)
                             }
                         }
 
@@ -2031,7 +2078,7 @@ struct SettingsView: View {
                 if let localLinkError {
                     Text(localLinkError)
                         .font(.caption)
-                        .foregroundStyle(.red)
+                        .foregroundStyle(.primary)
                 } else if let localLinkNotice {
                     Text(localLinkNotice)
                         .font(.caption)
@@ -2072,7 +2119,7 @@ struct SettingsView: View {
     var journalMigrationBanner: some View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: appState.journalHandoffActive ? "arrow.triangle.2.circlepath" : "book.closed.fill")
-                .foregroundStyle(.orange)
+                .foregroundStyle(.primary)
                 .frame(width: 18)
             VStack(alignment: .leading, spacing: 4) {
                 Text(MacStrings.macos_settings_yourjournalisgettingitsownapp())
@@ -2120,10 +2167,8 @@ struct SettingsView: View {
 
     var journalHandoffStatusColor: Color {
         switch journalHandoffOrchestrator.step {
-        case .failed, .aborted:
-            return .red
-        case .completed:
-            return .green
+        case .failed, .aborted, .completed:
+            return .primary
         default:
             return .secondary
         }
@@ -2132,7 +2177,7 @@ struct SettingsView: View {
     func freshJournalStatusColor(for state: FreshJournalState) -> Color {
         switch state {
         case .failed:
-            return .red
+            return .primary
         default:
             return .secondary
         }
@@ -2322,7 +2367,7 @@ struct SettingsView: View {
                     if let error = appState.pendingPairingLinkError {
                         Text(error)
                             .font(.caption)
-                            .foregroundStyle(.red)
+                            .foregroundStyle(.primary)
                     }
                 }
 
@@ -2336,6 +2381,7 @@ struct SettingsView: View {
                     if pairingIsBusy {
                         ProgressView()
                             .scaleEffect(0.5)
+                            .accessibilityLabel(UICopy.SETUP_CONNECTING_TO_YOUR_JOURNAL)
                     }
                 }
 
@@ -2577,9 +2623,7 @@ struct SettingsView: View {
                     Button(MacStrings.macos_settings_disconnect()) {
                         disconnectConfirmPending = true
                     }
-                    .buttonStyle(.plain)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .controlSize(.large)
                     .accessibilityIdentifier(AXID.Settings.Service.pairingUnpair)
                     .disabled(pairingIsBusy)
                 }
@@ -2694,7 +2738,7 @@ struct SettingsView: View {
             Text(UICopy.JOURNAL_MARK_MISMATCH_BODY)
                 .font(.caption)
                 .foregroundStyle(.secondary)
-            HStack {
+            pairingActions {
                 Button(UICopy.JOURNAL_MARK_MISMATCH_FRESH_LINK) {
                     pairingMismatch = false
                     pairingLink = ""
@@ -2713,7 +2757,7 @@ struct SettingsView: View {
                     .textSelection(.enabled)
             }
         }
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier(AXID.Settings.Service.journalConnectionState)
         .accessibilityValue(PairingConnectionAXState.mismatch.axToken)
         .padding(.horizontal, 12)
@@ -2737,7 +2781,7 @@ struct SettingsView: View {
                         .fill(presentation.severity.color)
                         .frame(width: 8, height: 8)
                     Text(presentation.message)
-                        .foregroundStyle(presentation.severity.color)
+                        .foregroundStyle(.primary)
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier(AXID.Settings.Service.journalConnectionState)
@@ -2783,7 +2827,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text(failure.message(address: appState.pairingCoordinator.failedAddress))
                     .font(.caption)
-                    .foregroundStyle(.red)
+                    .foregroundStyle(.primary)
                 Button(MacStrings.macos_desktop_shared_settings_textcontent()) {
                     submitPairingLink()
                 }
@@ -2798,7 +2842,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text(UICopy.PAIRING_SAVE_FAILED)
                     .font(.caption)
-                    .foregroundStyle(.red)
+                    .foregroundStyle(.primary)
                 Button(MacStrings.macos_desktop_shared_settings_textcontent()) {
                     submitPairingLink()
                 }
@@ -2888,6 +2932,9 @@ struct SettingsView: View {
         Task { @MainActor in
             let removed = await appState.pairingCoordinator.unpair()
             if removed {
+                #if SOLSTONE_SPL2
+                appState.showingDisconnectFirst = false
+                #endif
                 appState.clearConfirmedMark()
                 pairingMismatch = false
                 journalMarkRederiveEligible = false
@@ -3166,12 +3213,22 @@ struct SettingsView: View {
         relinkNeedsPairingLink = false
 
         Task { @MainActor in
+            #if SOLSTONE_SPL2
+            let outcome = await runSettingsSameComputerLink(
+                appState: appState,
+                journalMarkDriver: journalMarkDriver,
+                startKeyedPairing: {
+                    await SameMachineKeyedPairClient(client: OwnJournalAccess.client).start()
+                }
+            )
+            #else
             let outcome = await runSettingsSameComputerLink(
                 appState: appState,
                 journalMarkDriver: journalMarkDriver,
                 startPairing: sameMachinePairStart,
                 localIdentity: localIdentityFetch
             )
+            #endif
             localLinkInProgress = false
             showPairingFlow = outcome.offersPairingLink
             switch outcome.tone {
@@ -5249,6 +5306,15 @@ struct JournalMarkSheetContent: View {
     let onConfirm: @MainActor () -> Void
     let onCancelPairing: @MainActor () -> Void
     let onContinueAnyway: @MainActor () -> Void
+    var allowContinueAnyway: Bool = true
+    var onRetry: (@MainActor () -> Void)?
+
+    static func fullMark(_ mark: JournalMark) -> String {
+        let icons = [mark.icon1, mark.icon2].map { icon in
+            "\(icon.color.name ?? "") \(icon.name) \(icon.rot)°"
+        }
+        return (icons + mark.words).joined(separator: " · ")
+    }
 
     var body: some View {
         VStack(spacing: 16) {
@@ -5256,17 +5322,27 @@ struct JournalMarkSheetContent: View {
             case .deriving:
                 ProgressView()
                     .controlSize(.small)
+                    .accessibilityLabel(UICopy.JOURNAL_MARK_CONFIRM_ACTION)
             case .valid(let mark):
                 JournalMarkView(mark: mark)
+                if !allowContinueAnyway {
+                    Text(MacStrings.macos_pairing_details())
+                        .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(verbatim: Self.fullMark(mark))
+                        .textSelection(.enabled)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 VStack(spacing: 6) {
                     Text(UICopy.JOURNAL_MARK_CONFIRM_QUESTION)
                         .font(.headline)
-                    Text(UICopy.JOURNAL_MARK_CONFIRM_SUBTEXT)
+                    Text(allowContinueAnyway ? UICopy.JOURNAL_MARK_CONFIRM_SUBTEXT : MacStrings.macos_pairing_compare())
                         .font(.callout)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                 }
-                HStack {
+                pairingActions {
                     Button(UICopy.JOURNAL_MARK_MISMATCH_BUTTON) {
                         onMismatch()
                     }
@@ -5287,20 +5363,32 @@ struct JournalMarkSheetContent: View {
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                 }
-                HStack {
+                pairingActions {
                     Button(UICopy.JOURNAL_MARK_UNVERIFIED_CANCEL_BUTTON) {
                         onCancelPairing()
                     }
                     .accessibilityIdentifier(AXID.Settings.Service.pairingMarkCancelPairing)
 
-                    Button(UICopy.JOURNAL_MARK_UNVERIFIED_CONTINUE_BUTTON) {
-                        onContinueAnyway()
+                    if allowContinueAnyway {
+                        Button(UICopy.JOURNAL_MARK_UNVERIFIED_CONTINUE_BUTTON) {
+                            onContinueAnyway()
+                        }
+                        .accessibilityIdentifier(AXID.Settings.Service.pairingMarkContinueAnyway)
+                    } else if let onRetry {
+                        Button(UICopy.SETUP_TRY_AGAIN) { onRetry() }
                     }
-                    .accessibilityIdentifier(AXID.Settings.Service.pairingMarkContinueAnyway)
                 }
             }
         }
         .padding(24)
-        .frame(width: 380)
+        .frame(minWidth: 340, idealWidth: 410, maxWidth: 480)
+    }
+}
+
+@MainActor
+private func pairingActions<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+    ViewThatFits(in: .horizontal) {
+        HStack(content: content).fixedSize(horizontal: true, vertical: false)
+        VStack(content: content)
     }
 }

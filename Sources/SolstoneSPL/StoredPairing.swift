@@ -101,6 +101,32 @@ public enum RelayEnrollment: Codable, Sendable, Equatable, CustomStringConvertib
     }
 }
 
+#if SOLSTONE_SPL2
+public enum KeyedPairingPhase: String, Sendable, Equatable, Hashable, Codable {
+    case unconfirmed
+    case approved
+    case confirmed
+}
+
+public struct KeyedPairingInfo: Sendable, Equatable, Hashable {
+    public let handle: Data
+    public let revision: UUID
+    public let phase: KeyedPairingPhase
+    public let isRelay: Bool
+
+    public init(handle: Data, revision: UUID, phase: KeyedPairingPhase, isRelay: Bool) {
+        self.handle = handle
+        self.revision = revision
+        self.phase = phase
+        self.isRelay = isRelay
+    }
+
+    public var handleHex: String {
+        handle.map { String(format: "%02x", $0) }.joined()
+    }
+}
+#endif
+
 public struct StoredPairing: Codable, Sendable, Equatable, CustomStringConvertible, CustomDebugStringConvertible {
     public let instanceID: String
     public let homeLabel: String
@@ -112,6 +138,11 @@ public struct StoredPairing: Codable, Sendable, Equatable, CustomStringConvertib
     public let relayEnrollment: RelayEnrollment
     public let localEndpoints: [LocalEndpoint]
     public let pairedAt: Date
+    #if SOLSTONE_SPL2
+    public let keyed: KeyedPairingInfo?
+
+    public var isKeyed: Bool { keyed != nil }
+    #endif
 
     public var description: String {
         "StoredPairing(instanceID: \(instanceID), <redacted>)"
@@ -133,6 +164,33 @@ public struct StoredPairing: Codable, Sendable, Equatable, CustomStringConvertib
         case pairedAt
     }
 
+    #if SOLSTONE_SPL2
+    public init(
+        instanceID: String,
+        homeLabel: String,
+        relayEndpoint: String,
+        fingerprint: String,
+        clientCertPEM: String,
+        clientKeyPEM: String,
+        caChainPEM: String,
+        relayEnrollment: RelayEnrollment,
+        localEndpoints: [LocalEndpoint] = [],
+        pairedAt: Date,
+        keyed: KeyedPairingInfo? = nil
+    ) {
+        self.instanceID = instanceID
+        self.homeLabel = homeLabel
+        self.relayEndpoint = relayEndpoint
+        self.fingerprint = fingerprint
+        self.clientCertPEM = clientCertPEM
+        self.clientKeyPEM = clientKeyPEM
+        self.caChainPEM = caChainPEM
+        self.relayEnrollment = relayEnrollment
+        self.localEndpoints = localEndpoints
+        self.pairedAt = pairedAt
+        self.keyed = keyed
+    }
+    #else
     public init(
         instanceID: String,
         homeLabel: String,
@@ -156,6 +214,7 @@ public struct StoredPairing: Codable, Sendable, Equatable, CustomStringConvertib
         self.localEndpoints = localEndpoints
         self.pairedAt = pairedAt
     }
+    #endif
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -175,6 +234,9 @@ public struct StoredPairing: Codable, Sendable, Equatable, CustomStringConvertib
         }
         localEndpoints = try container.decodeIfPresent([LocalEndpoint].self, forKey: .localEndpoints) ?? []
         pairedAt = try container.decode(Date.self, forKey: .pairedAt)
+        #if SOLSTONE_SPL2
+        keyed = nil
+        #endif
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -247,16 +309,27 @@ public struct SPLKeychainStore: Sendable {
     }
 
     public func save(_ pairing: StoredPairing) throws {
+        #if SOLSTONE_SPL2
+        guard !pairing.isKeyed else {
+            throw SPLKeychainError.encodingFailed
+        }
+        #endif
         var data = try Self.encode(pairing)
         defer { wipeDataInPlace(&data) }
-        let status = SecItemAdd(policy.addAttributes(data: data) as CFDictionary, nil)
+        try saveRaw(data)
+    }
+
+    public func saveRaw(_ data: Data) throws {
+        var copy = data
+        defer { wipeDataInPlace(&copy) }
+        let status = SecItemAdd(policy.addAttributes(data: copy) as CFDictionary, nil)
         switch status {
         case errSecSuccess:
             return
         case errSecDuplicateItem:
             let updateStatus = SecItemUpdate(
                 policy.baseQuery() as CFDictionary,
-                policy.updateAttributes(data: data) as CFDictionary
+                policy.updateAttributes(data: copy) as CFDictionary
             )
             guard updateStatus == errSecSuccess else {
                 throw SPLKeychainError.saveFailed(status: updateStatus)
@@ -266,7 +339,7 @@ public struct SPLKeychainStore: Sendable {
         }
     }
 
-    public func load() throws -> StoredPairing? {
+    public func loadRaw() throws -> Data? {
         var query = policy.baseQuery()
         query[kSecReturnData as String] = kCFBooleanTrue as Any
         query[kSecMatchLimit as String] = kSecMatchLimitOne
@@ -278,12 +351,20 @@ public struct SPLKeychainStore: Sendable {
             guard let data = result as? Data else {
                 throw SPLKeychainError.loadFailed(status: errSecInternalError)
             }
-            return try Self.decode(data)
+            return data
         case errSecItemNotFound:
             return nil
         default:
             throw SPLKeychainError.loadFailed(status: status)
         }
+    }
+
+    public func load() throws -> StoredPairing? {
+        guard var data = try loadRaw() else {
+            return nil
+        }
+        defer { wipeDataInPlace(&data) }
+        return try Self.decode(data)
     }
 
     public func delete() throws {

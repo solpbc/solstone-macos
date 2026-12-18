@@ -3849,3 +3849,7 @@ macos.desktopimportpage.recentcompletea11y = { $name }, importazione completata,
 macos.desktopimportpage.recentcompleteplaina11y = { $name }, importazione completata, { $relative }.
 macos.desktopimportpage.recentfaileda11y = { $name }, importazione non riuscita, { $relative }. apri nel tuo diario.
 macos.desktopimportpage.recentfailedplaina11y = { $name }, importazione non riuscita, { $relative }.
+macos.pairing.alreadypaired = questo mac è già abbinato. il tuo abbinamento attuale non è cambiato.
+macos.pairing.disconnectfirst = questo mac è già abbinato. disconnetti prima questo mac per abbinare un nuovo diario. il tuo abbinamento attuale non è cambiato.
+macos.pairing.compare = confronta entrambe le immagini, i loro colori e angoli, ed entrambe le parole con la marca nell'app di rete del tuo diario.
+macos.pairing.details = marca completa

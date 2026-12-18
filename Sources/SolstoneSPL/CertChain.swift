@@ -138,6 +138,12 @@ public enum CertChain {
         }
     }
 
+    /// Encodes DER bytes as a PEM block wrapped at 64 characters with a trailing newline.
+    public static func encodePEM(label: String, der: Data) -> String {
+        let b64 = der.base64EncodedString(options: [.lineLength64Characters, .endLineWithLineFeed])
+        return "-----BEGIN \(label)-----\n\(b64)\n-----END \(label)-----\n"
+    }
+
     static func pemBlocks(from pem: String, label: String) throws -> [[UInt8]] {
         let begin = "-----BEGIN \(label)-----"
         let end = "-----END \(label)-----"

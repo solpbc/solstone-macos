@@ -74,7 +74,7 @@ SplBytes spl_pair_cancel(uint64_t op_id);
 SplBytes spl_enroll_device(const uint8_t *req_json, size_t req_len);
 SplBytes spl_refresh_device_token(const uint8_t *req_json, size_t req_len);
 
-/* Persistent session, loopback bridge, streaming HTTP, and events (20) */
+/* Persistent session, loopback bridge, streaming HTTP, and events (21) */
 SplBytes spl_session_create(const uint8_t *req_json, size_t req_len);
 SplBytes spl_session_connect(uint64_t session_id, const uint8_t *req_json, size_t req_len);
 SplBytes spl_session_destroy(uint64_t session_id);
@@ -98,6 +98,7 @@ SplBytes spl_session_is_transferring(
     uint64_t pending_limit_ms
 );
 SplBytes spl_session_poll_events(uint64_t session_id, size_t max_events);
+SplBytes spl_session_wait_events(uint64_t session_id, size_t max_events, uint64_t timeout_ms);
 SplBytes spl_session_shutdown(uint64_t session_id);
 
 #ifdef __cplusplus

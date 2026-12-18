@@ -67,8 +67,21 @@ struct ShellMenuContent: View {
             }
             .accessibilityIdentifier(AXID.Menubar.checkForUpdates)
         case .status:
+            #if SOLSTONE_SPL2
+            if appState.canResumeKeyedComparison {
+                Button(row.title) { appState.requestConfirmJournalMark() }
+                    .accessibilityIdentifier(AXID.Menubar.statusRowState)
+            } else if appState.tunnelLifecycleOwner.state == .error(.revoked) {
+                Button(row.title) { openSolstoneWindow(appState: appState, route: "journal") }
+                    .accessibilityIdentifier(AXID.Menubar.statusRowState)
+            } else {
+                Text(row.title)
+                    .accessibilityIdentifier(AXID.Menubar.statusRowState)
+            }
+            #else
             Text(row.title)
                 .accessibilityIdentifier(AXID.Menubar.statusRowState)
+            #endif
         case .pause:
             Menu(row.title) {
                 Button(MacStrings.macos_setup_n15minutes()) { appState.pauseManager.pause(for: .minutes(15)) }

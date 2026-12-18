@@ -3659,3 +3659,7 @@ macos.desktopimportpage.recentcompletea11y = { $name }၊ ထည့်သွင�
 macos.desktopimportpage.recentcompleteplaina11y = { $name }၊ ထည့်သွင်းပြီးပါပြီ၊ { $relative }။
 macos.desktopimportpage.recentfaileda11y = { $name }၊ ထည့်သွင်းမှု မအောင်မြင်ပါ၊ { $relative }။ ဂျာနယ်ထဲတွင် ဖွင့်ပါ။
 macos.desktopimportpage.recentfailedplaina11y = { $name }၊ ထည့်သွင်းမှု မအောင်မြင်ပါ၊ { $relative }။
+macos.pairing.alreadypaired = ဤ mac သည် တွဲချိတ်ထားပြီးသား ဖြစ်သည်။ သင့်လက်ရှိ တွဲချိတ်မှု မပြောင်းလဲပါ။
+macos.pairing.disconnectfirst = ဤ mac သည် တွဲချိတ်ထားပြီးသား ဖြစ်သည်။ ဂျာနယ်အသစ် တွဲချိတ်ရန် ဤ mac ၏ ချိတ်ဆက်မှုကို ဦးစွာ ဖြတ်ပါ။ သင့်လက်ရှိ တွဲချိတ်မှု မပြောင်းလဲပါ။
+macos.pairing.compare = ပုံနှစ်ပုံလုံး၊ ၎င်းတို့၏ အရောင်နှင့် ထောင့်များ၊ စကားလုံးနှစ်လုံးလုံးကို သင့်ဂျာနယ်၏ ကွန်ရက်အက်ပ်ရှိ အမှတ်အသားနှင့် နှိုင်းယှဉ်ပါ။
+macos.pairing.details = အမှတ်အသား အပြည့်အစုံ

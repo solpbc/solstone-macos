@@ -292,6 +292,11 @@ public final class AppState {
     #endif
     private let homeBaseURLResolver: HomeBaseURLResolver
     private let ingestBaseURLResolver: HomeBaseURLResolver
+    #if SOLSTONE_SPL2
+    @ObservationIgnored internal var startLocalKeyedPairing: @MainActor @Sendable () async -> Result<SameMachineKeyedPairStartResponse, SameMachinePairStartFailure> = {
+        await SameMachineKeyedPairClient(client: OwnJournalAccess.client).start()
+    }
+    #endif
     internal let sameMachinePairStart: @MainActor @Sendable (
         _ baseURL: String,
         _ deviceLabel: String
@@ -416,6 +421,18 @@ public final class AppState {
     public var pendingReaskJournalMark = false
     public var pendingPairingLink: String?
     public var pendingPairingLinkError: String?
+    #if SOLSTONE_SPL2
+    internal var showingDisconnectFirst = false
+
+    /// The older ceremony can hold its replacement until approval. Keyed
+    /// credentials occupy the only slot, so leave them and their mark intact.
+    private func blockReplacementIfNeeded(incomingKeyed: Bool) -> Bool {
+        guard tunnelLifecycleOwner.hasPersistedPairing,
+              incomingKeyed || isCurrentPairingKeyed else { return false }
+        showingDisconnectFirst = true
+        return true
+    }
+    #endif
     var bringSolstoneToFront: @MainActor () -> Void = {}
 
     /// Only the currently visible pairing surface may consume an arriving link.
@@ -435,6 +452,10 @@ public final class AppState {
     @discardableResult
     public func handleJournalUniversalLinkURL(_ url: URL) -> Bool {
         guard url.scheme?.lowercased() == "https" else { return false }
+        if isPairingUniversalLink(url) {
+            handleIngressURL(url)
+            return true
+        }
         return handleJournalLinkURLString(url.absoluteString)
     }
 
@@ -486,7 +507,18 @@ public final class AppState {
                 NotificationCenter.default.post(name: .openSettingsWindow, object: nil)
                 bringSolstoneToFront()
             case .leaveUntouched:
+                #if SOLSTONE_SPL2
+                guard pairingCoordinator.state != .pairing else { return }
+                var bytes = Data(canonical.utf8)
+                defer { wipeDataInPlace(&bytes) }
+                if blockReplacementIfNeeded(incomingKeyed: KeyedEnrollment.classify(bytes) != nil) {
+                    pendingSettingsTab = "journal"
+                    NotificationCenter.default.post(name: .openSettingsWindow, object: nil)
+                    bringSolstoneToFront()
+                }
+                #else
                 break
+                #endif
             }
         case .failure(let error):
             pendingPairingLink = nil
@@ -2126,7 +2158,49 @@ public final class AppState {
 
     /// The mark to ask the owner about, bound to the credential it came from. `nil` draws as
     /// unavailable. The credential can take a moment to read as current right after it lands.
-    internal func markForAnswer(attempts: Int = 30, interval: Duration = .milliseconds(100)) async -> JournalMark? {
+    internal func markForAnswer(
+        attempts: Int = 30,
+        interval: Duration = .milliseconds(100),
+        questionKey: String? = nil
+    ) async -> JournalMark? {
+        #if SOLSTONE_SPL2
+        if let pairing = currentDurablePairing,
+           pairing.keyed?.phase == .unconfirmed {
+            let activeStore = credentialStore ?? tunnelLifecycleOwner.credentialStore
+            guard let slot = activeStore.keyedSlot else {
+                pendingKeyedComparison = nil
+                return nil
+            }
+            let handoff = currentKeyedHandoff
+            let derived: (KeyedPairingSlot.Snapshot, MarkRenderSpec)? = await withCheckedContinuation { continuation in
+                SPLFFI.queue.async {
+                    do {
+                        let snapshot = try slot.current()
+                        guard snapshot.phase == .unconfirmed else {
+                            continuation.resume(returning: nil)
+                            return
+                        }
+                        let spec = try slot.comparison(snapshot)
+                        continuation.resume(returning: (snapshot, spec))
+                    } catch {
+                        continuation.resume(returning: nil)
+                    }
+                }
+            }
+            guard let (snapshot, spec) = derived,
+                  !spec.icon1.name.isEmpty,
+                  !spec.icon2.name.isEmpty,
+                  let mark = JournalMark.validate(JournalMark(spec)),
+                  slot.isRevisionActive(snapshot), matchesKeyedHandoff(handoff) else {
+                pendingKeyedComparison = nil
+                return nil
+            }
+            if let questionKey {
+                pendingKeyedComparison = (questionKey: questionKey, snapshot: snapshot, handoff: handoff)
+            }
+            return mark
+        }
+        #endif
         var revision = beginJournalMarkConfirmationAttempt()
         var remaining = attempts
         while revision == nil, remaining > 0, !Task.isCancelled {
@@ -2211,6 +2285,45 @@ public final class AppState {
     @MainActor
     internal func submitPairingInput(_ rawLink: String) async -> PairingFlowState {
         let trimmed = rawLink.trimmingCharacters(in: .whitespacesAndNewlines)
+        #if SOLSTONE_SPL2
+        let keyedCandidate: String
+        if let comps = URLComponents(string: trimmed),
+           comps.scheme?.lowercased() == "solstone",
+           comps.user == nil, comps.password == nil, comps.port == nil,
+           comps.host?.lowercased() == "pair",
+           (comps.path.isEmpty || comps.path == "/"),
+           comps.percentEncodedQuery == nil,
+           let fragment = comps.percentEncodedFragment, !fragment.isEmpty {
+            keyedCandidate = "https://go.solstone.app/p#\(fragment)"
+        } else {
+            keyedCandidate = trimmed
+        }
+        var keyedBytes = Data(keyedCandidate.utf8)
+        let keyedKind = KeyedEnrollment.classify(keyedBytes)
+        if keyedKind != nil {
+            defer { wipeDataInPlace(&keyedBytes) }
+            if blockReplacementIfNeeded(incomingKeyed: true) { return pairingCoordinator.state }
+            if setupModel.phase != nil {
+                guard setupModel.switchToOwnerComparison() else {
+                    return pairingCoordinator.state
+                }
+            }
+            beginOwnerPairingAttempt()
+            await pairingCoordinator.submitKeyedPairingLink(keyedBytes)
+            let resultState = pairingCoordinator.state
+            if case .failed = resultState, !pairingCoordinator.hasOpenInvalidation {
+                await restoreKeptJournalMark()
+            } else if resultState == .saveFailed, !pairingCoordinator.hasOpenInvalidation {
+                await restoreKeptJournalMark()
+            }
+            if setupModel.phase != nil, resultState == .paired {
+                setupModel.armBringFrontAfterPairingDial()
+            }
+            return resultState
+        }
+        wipeDataInPlace(&keyedBytes)
+        if blockReplacementIfNeeded(incomingKeyed: false) { return pairingCoordinator.state }
+        #endif
         switch translatePairingLink(trimmed) {
         case .failure(let error):
             pairingCoordinator.recordInvalidLink(reason: PairingCoordinator.invalidLinkReason(error))
@@ -2418,6 +2531,11 @@ public final class AppState {
     /// when the check could not finish. Nothing captured here is sent until they have.
     internal var isJournalMarkConfirmed: Bool {
         access(keyPath: \.isJournalMarkConfirmed)
+        #if SOLSTONE_SPL2
+        if let keyedPhase = tunnelLifecycleOwner.cachedKeyedPhase {
+            return keyedPhase == .approved || keyedPhase == .confirmed
+        }
+        #endif
         guard let journal = tunnelLifecycleOwner.cachedJournalMarkIdentity else {
             return false
         }
@@ -2427,6 +2545,11 @@ public final class AppState {
     /// A pairing whose mark question is still open: connected and not yet answered. The automatic
     /// same-machine adoption and a same-computer link still verifying never ask.
     internal var needsJournalMarkConfirmation: Bool {
+        #if SOLSTONE_SPL2
+        if tunnelLifecycleOwner.cachedKeyedPhase == .unconfirmed {
+            return !tunnelLifecycleOwner.ordinaryRouteRevoked && !setupModel.isPeerSupportingSetup
+        }
+        #endif
         let tunnelManaged = tunnelLifecycleOwner.isTunnelManaged
         let lifecycleState = tunnelLifecycleOwner.state
         let adoptingAutomatically = isAdoptingSameMachineHomeAutomatically || sameComputerLinkAwaitsVerification
@@ -2486,6 +2609,11 @@ public final class AppState {
         compared: Bool = true
     ) -> Bool {
         guard !setupModel.isPeerSupportingSetup else { return false }
+        #if SOLSTONE_SPL2
+        if currentDurablePairing?.isKeyed == true {
+            return false
+        }
+        #endif
         guard let revision = currentDurablePairingRevision,
               expectedRevision == nil || (!tunnelLifecycleOwner.ordinaryRouteRevoked
                 && Self.markAnswerRevisionMatches(
@@ -2535,6 +2663,104 @@ public final class AppState {
     }
 
     @ObservationIgnored private var pendingMarkCredentialRevision: PairingCredentialRevision?
+    #if SOLSTONE_SPL2
+    @ObservationIgnored private var pendingKeyedComparison: (questionKey: String, snapshot: KeyedPairingSlot.Snapshot, handoff: SetupAcceptedStep5Snapshot?)?
+
+    internal var canResumeKeyedComparison: Bool {
+        guard tunnelLifecycleOwner.cachedKeyedPhase == .unconfirmed,
+              !tunnelLifecycleOwner.ordinaryRouteRevoked else { return false }
+        if setupModel.isPeerSupportingSetup, case .failed = setupModel.connectionStepState { return false }
+        return true
+    }
+
+    internal var currentKeyedHandoff: SetupAcceptedStep5Snapshot? {
+        guard setupModel.isPeerSupportingSetup else { return nil }
+        return setupModel.continuation?.accepted
+    }
+
+    internal func matchesKeyedHandoff(_ handoff: SetupAcceptedStep5Snapshot?) -> Bool {
+        guard let handoff else { return !setupModel.isPeerSupportingSetup }
+        guard handoff == currentKeyedHandoff, let pairing = currentDurablePairing,
+              pairing.keyed?.phase == .unconfirmed, pairing.instanceID == handoff.expectedInstanceID else { return false }
+        return caChainContainsFingerprint(caChainPEM: pairing.caChainPEM, expectedLowerHex: handoff.expectedCAFingerprint)
+    }
+    @ObservationIgnored private var keyedConfirmInFlight = false
+
+    internal enum KeyedConfirmOutcome {
+        case confirmed
+        case failed
+        case alreadyInFlight
+    }
+
+    internal var isKeyedConfirmInFlight: Bool { keyedConfirmInFlight }
+
+    internal var isCurrentPairingKeyed: Bool {
+        tunnelLifecycleOwner.cachedKeyedPhase != nil
+    }
+
+    internal func clearPendingKeyedComparison() {
+        pendingKeyedComparison = nil
+    }
+
+    internal func hasPendingKeyedComparison(for questionKey: String?) -> Bool {
+        guard let questionKey, let pending = pendingKeyedComparison else { return false }
+        return pending.questionKey == questionKey
+    }
+
+    internal func confirmKeyedPairingOutcome(questionKey: String, mark: JournalMark) async -> KeyedConfirmOutcome {
+        guard !keyedConfirmInFlight else { return .alreadyInFlight }
+        let activeStore = credentialStore ?? tunnelLifecycleOwner.credentialStore
+        guard !tunnelLifecycleOwner.ordinaryRouteRevoked,
+              let pending = pendingKeyedComparison,
+              matchesKeyedHandoff(pending.handoff),
+              pending.questionKey == questionKey,
+              let slot = activeStore.keyedSlot else {
+            return .failed
+        }
+        keyedConfirmInFlight = true
+        defer { keyedConfirmInFlight = false }
+        let approved: KeyedPairingSlot.Snapshot? = await withCheckedContinuation { continuation in
+            SPLFFI.queue.async {
+                do {
+                    let next = try slot.change(pending.snapshot, .approve)
+                    continuation.resume(returning: next.phase == .approved ? next : nil)
+                } catch {
+                    continuation.resume(returning: nil)
+                }
+            }
+        }
+        pendingKeyedComparison = nil
+        guard let approved,
+              let pairing = try? activeStore.load(),
+              pairing.keyed?.revision == approved.revision else {
+            return .failed
+        }
+        let journal = journalMarkConfirmationIdentity(for: pairing)
+        withMutation(keyPath: \.isJournalMarkConfirmed) {
+            tunnelLifecycleOwner.refreshCachedKeyedProjectionIfNeeded()
+            confirmedMark = mark
+            journalMarkConfirmationStore.confirm(journal)
+            uploadCoordinator?.updatePairedIngestIdentity(currentPairedIngestIdentity())
+            journalHomeBaseChangeToken += 1
+            importSource?.reconcile()
+            importSource?.nudge()
+            #if SOLSTONE_BROWSER_INTAKE_PREVIEW
+            if let owner = browserIntakeOwner {
+                Task { await owner.scheduleDelivery() }
+            }
+            #endif
+        }
+        pendingMarkCredentialRevision = nil
+        reconcileDeviceHistoryPairing()
+        await restartSourcesFirstSetup()
+        await reevaluateTunnelPairing()
+        return .confirmed
+    }
+
+    internal func confirmKeyedPairing(questionKey: String, mark: JournalMark) async -> Bool {
+        await confirmKeyedPairingOutcome(questionKey: questionKey, mark: mark) == .confirmed
+    }
+    #endif
 
     internal var currentDurablePairingRevision: PairingCredentialRevision? {
         if let credentialStore {
@@ -2609,6 +2835,9 @@ public final class AppState {
         // A cleared answer also ends any mark attempt for the old credential, so a
         // later pairing never compares its answer against a stale revision.
         pendingMarkCredentialRevision = nil
+        #if SOLSTONE_SPL2
+        pendingKeyedComparison = nil
+        #endif
         confirmedMark = nil
         withMutation(keyPath: \.isJournalMarkConfirmed) {
             journalMarkConfirmationStore.clear()
@@ -2697,6 +2926,9 @@ public final class AppState {
     }
 
     internal func clearConfirmedMark() {
+        #if SOLSTONE_SPL2
+        pendingKeyedComparison = nil
+        #endif
         confirmedMark = nil
     }
 

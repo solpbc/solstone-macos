@@ -104,8 +104,13 @@ struct JournalLinkTests {
         var notices = 0
         state.showInvalidJournalLinkNotice = { notices += 1 }
 
+        #if !SOLSTONE_SPL2
+        let pairing = NSUserActivity(activityType: NSUserActivityTypeBrowsingWeb)
+        pairing.webpageURL = URL(string: "https://go.solstone.app/p#0R0J6HB7H6NWVVR1VTPVXVYAZTXBW0938NKRKAYDXW00")
+        #expect(!delegate.handleIncomingUserActivity(pairing, state: state))
+        #endif
         for raw in [
-            "https://go.solstone.app/p#0R0J6HB7H6NWVVR1VTPVXVYAZTXBW0938NKRKAYDXW00",
+            "https://go.solstone.app/p?extra#code",
             "https://go.solstone.app/",
             "https://example.com/j#" + token,
             "http://go.solstone.app/j#" + token,

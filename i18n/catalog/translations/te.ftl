@@ -3750,3 +3750,7 @@ macos.desktopimportpage.recentcompletea11y = { $name }, దిగుమతి �
 macos.desktopimportpage.recentcompleteplaina11y = { $name }, దిగుమతి పూర్తయింది, { $relative }.
 macos.desktopimportpage.recentfaileda11y = { $name }, దిగుమతి విఫలమైంది, { $relative }. మీ జర్నల్‌లో తెరవండి.
 macos.desktopimportpage.recentfailedplaina11y = { $name }, దిగుమతి విఫలమైంది, { $relative }.
+macos.pairing.alreadypaired = ఈ mac ఇప్పటికే పెయిర్ అయి ఉంది. మీ ప్రస్తుత పెయిరింగ్ మారలేదు.
+macos.pairing.disconnectfirst = ఈ mac ఇప్పటికే పెయిర్ అయి ఉంది. కొత్త జర్నల్‌ను పెయిరింగ్ చేయడానికి ముందు ఈ mac‌ను డిస్‌కనెక్ట్ చేయండి. మీ ప్రస్తుత పెయిరింగ్ మారలేదు.
+macos.pairing.compare = రెండు చిత్రాలను, వాటి రంగులు, కోణాలను, అలాగే రెండు పదాలను మీ జర్నల్ నెట్‌వర్క్ యాప్‌లోని మార్క్‌తో పోల్చండి.
+macos.pairing.details = పూర్తి మార్క్

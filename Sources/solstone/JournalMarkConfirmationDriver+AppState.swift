@@ -16,6 +16,9 @@ extension JournalMarkConfirmationDriver {
     func closeQuestion(appState: AppState) {
         let attempt = heldSwitchAttempt
         cancel()
+        #if SOLSTONE_SPL2
+        appState.clearPendingKeyedComparison()
+        #endif
         appState.pairingCoordinator.abandonHeldSwitch(attempt: attempt)
     }
 
@@ -32,6 +35,28 @@ extension JournalMarkConfirmationDriver {
             complete()
             return Task { await appState.commitHeldSwitch(attempt: attempt, mark: mark) }
         }
+        #if SOLSTONE_SPL2
+        if appState.isCurrentPairingKeyed || appState.hasPendingKeyedComparison(for: activeQuestionKey) {
+            guard !appState.isKeyedConfirmInFlight else { return nil }
+            guard case .valid(let mark) = phase else { return nil }
+            guard let key = activeQuestionKey, appState.hasPendingKeyedComparison(for: key) else {
+                if let key = activeQuestionKey {
+                    self.markUnverified(forQuestionKey: key)
+                }
+                return nil
+            }
+            return Task { @MainActor in
+                switch await appState.confirmKeyedPairingOutcome(questionKey: key, mark: mark) {
+                case .confirmed:
+                    self.complete()
+                case .failed:
+                    self.markUnverified(forQuestionKey: key)
+                case .alreadyInFlight:
+                    break
+                }
+            }
+        }
+        #endif
         confirmStoredPairing(appState: appState)
         return nil
     }
@@ -77,8 +102,21 @@ extension JournalMarkConfirmationDriver {
               let journal = appState.tunnelLifecycleOwner.cachedJournalMarkIdentity else {
             return
         }
-        startIfNeeded(for: "unconfirmed:\(journal)", deriveMark: { await appState.markForAnswer() })
+        let key = "unconfirmed:\(journal)"
+        #if SOLSTONE_SPL2
+        startIfNeeded(for: key, deriveMark: { await appState.markForAnswer(questionKey: key) })
+        #else
+        startIfNeeded(for: key, deriveMark: { await appState.markForAnswer() })
+        #endif
     }
+
+    #if SOLSTONE_SPL2
+    func resumeKeyedComparison(appState: AppState) {
+        guard appState.canResumeKeyedComparison, !appState.isKeyedConfirmInFlight else { return }
+        let key = UUID().uuidString
+        startIfNeeded(for: key) { await appState.markForAnswer(questionKey: key) }
+    }
+    #endif
 
     func reaskUnconfirmed(journal: String, deriveMark: @escaping MarkDeriver) {
         guard !isPresented else { return }
@@ -87,10 +125,21 @@ extension JournalMarkConfirmationDriver {
     }
 
     func reaskUnconfirmed(appState: AppState) {
+        #if SOLSTONE_SPL2
+        if appState.canResumeKeyedComparison {
+            if !isPresented { resumeKeyedComparison(appState: appState) }
+            return
+        }
+        #endif
         guard let journal = appState.needsJournalMarkConfirmation
             ? appState.tunnelLifecycleOwner.cachedJournalMarkIdentity
             : nil else { return }
+        #if SOLSTONE_SPL2
+        let key = "unconfirmed:\(journal)"
+        reaskUnconfirmed(journal: journal, deriveMark: { await appState.markForAnswer(questionKey: key) })
+        #else
         reaskUnconfirmed(journal: journal, deriveMark: { await appState.markForAnswer() })
+        #endif
     }
 
     func cancelPairing(appState: AppState) async -> Bool {
@@ -102,6 +151,9 @@ extension JournalMarkConfirmationDriver {
         }
         return await cancelPairing(
             clearConfirmedMark: {
+                #if SOLSTONE_SPL2
+                appState.clearPendingKeyedComparison()
+                #endif
                 appState.clearConfirmedMark()
             },
             unpair: {
@@ -120,6 +172,9 @@ extension JournalMarkConfirmationDriver {
         }
         return await reject(
             clearConfirmedMark: {
+                #if SOLSTONE_SPL2
+                appState.clearPendingKeyedComparison()
+                #endif
                 appState.clearConfirmedMark()
             },
             unpair: {
@@ -156,11 +211,21 @@ extension JournalMarkConfirmationDriver {
         // Settings' link to the journal on this Mac verifies over the tunnel instead: there is
         // nothing independent to compare. This keys on the ceremony that path ran, never on what a
         // pairing looks like, so a pasted link to a loopback address still asks.
-        guard !appState.pairingCoordinator.lastSubmissionWasSameComputer else {
+        #if SOLSTONE_SPL2
+        let allowSameComputerSkip = !appState.isCurrentPairingKeyed
+        #else
+        let allowSameComputerSkip = true
+        #endif
+        if allowSameComputerSkip, appState.pairingCoordinator.lastSubmissionWasSameComputer {
             Logger.journalMark.info("journal-mark skipped: same-computer link verifies over the tunnel")
             return
         }
+        #if SOLSTONE_SPL2
+        let key = Self.successKey(for: state)
+        startIfNeeded(for: state, deriveMark: { await appState.markForAnswer(questionKey: key) })
+        #else
         startIfNeeded(for: state, deriveMark: { await appState.markForAnswer() })
+        #endif
     }
 
     func startIfNeeded(for state: PairingFlowState, deriveMark: @escaping MarkDeriver) {

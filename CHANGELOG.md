@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- once your journal is updated, you can pair with it on a newer connection, confirming your journal's mark before pairing finishes. existing pairings keep working without changes.
+
+### Changed
+
+- when you pair the solstone app with the journal on this mac, you confirm its mark before anything goes into your journal.
+
 ### Fixed
 
 - longer glows now reach your journal in five-minute sections. within each section, your speech stays together until you stop the microphone or type.

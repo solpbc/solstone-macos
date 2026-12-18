@@ -40,6 +40,51 @@ final class SetupModel {
     func dismissHandoffRefusal() { handoffRefusal = nil }
     private(set) var finalOpenError: String?
     private(set) var ownerPairingError: String?
+
+    #if SOLSTONE_SPL2
+    private(set) var keyedComparisonRequest: UUID?
+
+    func keyedComparisonClosed() {
+        guard keyedComparisonRequest != nil else { return }
+        keyedComparisonRequest = nil
+        if isPeerSupportingSetup, appState?.isJournalMarkConfirmed != true {
+            if appState?.canResumeKeyedComparison == true {
+                publishConnectionStepState(.idle)
+            } else {
+                publishConnectionStepState(.failed(UICopy.SETUP_COULDNT_VERIFY_MARK))
+            }
+        }
+    }
+
+    private func requestKeyedComparison(for accepted: SetupAcceptedStep5Snapshot) async {
+        if appState?.currentDurablePairing == nil, let appState {
+            guard appState.tunnelLifecycleOwner.sameMachineStoredPairingState == .noneHeld else {
+                publishConnectionStepState(.failed(UICopy.SAME_MACHINE_LINK_CREDENTIALS_UNAVAILABLE))
+                return
+            }
+            switch await appState.startLocalKeyedPairing() {
+            case .success(let response):
+                let state = await appState.submitLocalKeyedInvitation(response, handoff: accepted)
+                guard !Task.isCancelled, accepted == appState.currentKeyedHandoff else { return }
+                guard state == .paired else {
+                    let failure = sameMachineLinkOutcome(for: .failed(.ceremony(state)), failedAddress: nil)
+                    publishConnectionStepState(.failed(failure.message ?? UICopy.SETUP_COULDNT_VERIFY_MARK))
+                    return
+                }
+            case .failure(let error):
+                guard !Task.isCancelled, accepted == appState.currentKeyedHandoff else { return }
+                let failure = sameMachineLinkOutcome(for: .failed(.pairStart(error.kind)), failedAddress: nil)
+                publishConnectionStepState(.failed(failure.message ?? UICopy.SETUP_COULDNT_VERIFY_MARK))
+                return
+            }
+        }
+        guard appState?.matchesKeyedHandoff(accepted) == true else {
+            publishConnectionStepState(.failed(UICopy.SETUP_COULDNT_VERIFY_MARK))
+            return
+        }
+        keyedComparisonRequest = UUID()
+    }
+    #endif
     internal(set) var journalPollingText: String?
     internal(set) var journalPollingError: String?
 
@@ -538,6 +583,13 @@ final class SetupModel {
                     }
                 }
             }
+            #if SOLSTONE_SPL2
+            let existing = appState.currentDurablePairing
+            if existing == nil || existing?.keyed?.phase == .unconfirmed {
+                await self.requestKeyedComparison(for: accepted)
+                return
+            }
+            #endif
             let outcome = await appState.verifySupportingConnectionFromHandoff(
                 expectedHandoffID: accepted.handoffID,
                 expectedInstanceID: accepted.expectedInstanceID,
@@ -641,6 +693,9 @@ final class SetupModel {
     }
 
     func stopSupportingTasks() {
+        #if SOLSTONE_SPL2
+        keyedComparisonRequest = nil
+        #endif
         if let handoffID = currentConnectingHandoffID {
             appState?.pairingCoordinator.cancelSupportingPairing(handoffID: handoffID)
         }

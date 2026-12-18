@@ -1107,6 +1107,7 @@ enum DeckUploadPhase: Equatable, Sendable {
 struct JournalPillInputs: Equatable, Sendable {
     var bundledService = false
     var hasJournal = true
+    var pairingEnded = false
     var markHeld = false
     var syncPaused = false
     /// The journal refuses this pairing (revoked, mismatch, not entitled): a retry won't help.
@@ -1127,6 +1128,7 @@ struct JournalPillInputs: Equatable, Sendable {
 }
 
 func deriveJournalPill(_ i: JournalPillInputs) -> JournalPill {
+    if i.pairingEnded { return .pairAgain(waiting: i.pending) }
     if i.bundledService { return .needsNewLink }
     if !i.hasJournal { return .notPaired }
     if i.markHeld { return .confirmMark(waiting: i.pending) }

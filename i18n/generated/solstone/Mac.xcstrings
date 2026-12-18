@@ -105334,6 +105334,262 @@
         }
       }
     },
+    "m6d61636f732e70616972696e672e616c7265616479706169726564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dieser Mac ist schon gekoppelt. deine aktuelle Kopplung hat sich nicht geändert."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this mac is already paired. your current pairing hasn't changed."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "esta mac ya está vinculada. tu vinculación actual no cambió."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ce mac est déjà associé. ton association actuelle n’a pas changé."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस Mac की जोड़ी पहले से बनी है। आपकी मौजूदा जोड़ी में कोई बदलाव नहीं हुआ है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "questo mac è già abbinato. il tuo abbinamento attuale non è cambiato."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤ mac သည် တွဲချိတ်ထားပြီးသား ဖြစ်သည်။ သင့်လက်ရှိ တွဲချိတ်မှု မပြောင်းလဲပါ။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ mac ఇప్పటికే పెయిర్ అయి ఉంది. మీ ప్రస్తుత పెయిరింగ్ మారలేదు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mac เครื่องนี้จับคู่อยู่แล้ว การจับคู่ปัจจุบันของคุณไม่เปลี่ยนแปลง"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这台 mac 已配对。你当前的配对未更改。"
+          }
+        }
+      }
+    },
+    "m6d61636f732e70616972696e672e636f6d70617265": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vergleiche beide Bilder, ihre Farben und Winkel sowie beide Wörter mit der mark in der Netzwerk-App deines Journals."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "compare both pictures, their colors and angles, and both words with the mark in your journal's network app."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "compara ambas imágenes, sus colores y ángulos, y ambas palabras con la marca en la app de red de tu diario."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "compare les deux images, leurs couleurs et leurs angles, ainsi que les deux mots avec la marque dans l’app réseau de ton journal."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दोनों तस्वीरों, उनके रंगों और कोणों, और दोनों शब्दों की तुलना अपने जर्नल के नेटवर्क ऐप के निशान से करें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "confronta entrambe le immagini, i loro colori e angoli, ed entrambe le parole con la marca nell'app di rete del tuo diario."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပုံနှစ်ပုံလုံး၊ ၎င်းတို့၏ အရောင်နှင့် ထောင့်များ၊ စကားလုံးနှစ်လုံးလုံးကို သင့်ဂျာနယ်၏ ကွန်ရက်အက်ပ်ရှိ အမှတ်အသားနှင့် နှိုင်းယှဉ်ပါ။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "రెండు చిత్రాలను, వాటి రంగులు, కోణాలను, అలాగే రెండు పదాలను మీ జర్నల్ నెట్‌వర్క్ యాప్‌లోని మార్క్‌తో పోల్చండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปรียบเทียบรูปภาพทั้งสองรูป สีและมุมของรูป และคำทั้งสองคำ กับเครื่องหมายในแอปเครือข่ายของ journal ของคุณ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将两张图片、它们的颜色和角度以及两个词，与你的 journal 网络应用中的标记比对。"
+          }
+        }
+      }
+    },
+    "m6d61636f732e70616972696e672e64657461696c73": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vollständige mark"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "full mark"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "marca completa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "marque complète"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूरा निशान"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "marca completa"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အမှတ်အသား အပြည့်အစုံ"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పూర్తి మార్క్"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เครื่องหมายแบบเต็ม"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完整标记"
+          }
+        }
+      }
+    },
+    "m6d61636f732e70616972696e672e646973636f6e6e6563746669727374": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dieser Mac ist schon gekoppelt. trenne diesen Mac zuerst, um ein neues Journal zu koppeln. deine aktuelle Kopplung hat sich nicht geändert."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this mac is already paired. disconnect this mac first to pair a new journal. your current pairing hasn't changed."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "esta mac ya está vinculada. primero desconecta esta mac para vincular un nuevo diario. tu vinculación actual no cambió."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ce mac est déjà associé. déconnecte d’abord ce mac pour associer un nouveau journal. ton association actuelle n’a pas changé."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस Mac की जोड़ी पहले से बनी है। नए जर्नल से जोड़ी बनाने के लिए पहले इस Mac का कनेक्शन तोड़ें। आपकी मौजूदा जोड़ी में कोई बदलाव नहीं हुआ है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "questo mac è già abbinato. disconnetti prima questo mac per abbinare un nuovo diario. il tuo abbinamento attuale non è cambiato."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤ mac သည် တွဲချိတ်ထားပြီးသား ဖြစ်သည်။ ဂျာနယ်အသစ် တွဲချိတ်ရန် ဤ mac ၏ ချိတ်ဆက်မှုကို ဦးစွာ ဖြတ်ပါ။ သင့်လက်ရှိ တွဲချိတ်မှု မပြောင်းလဲပါ။"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ mac ఇప్పటికే పెయిర్ అయి ఉంది. కొత్త జర్నల్‌ను పెయిరింగ్ చేయడానికి ముందు ఈ mac‌ను డిస్‌కనెక్ట్ చేయండి. మీ ప్రస్తుత పెయిరింగ్ మారలేదు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mac เครื่องนี้จับคู่อยู่แล้ว ยกเลิกการเชื่อมต่อ mac เครื่องนี้ก่อนเพื่อจับคู่กับ journal ใหม่ การจับคู่ปัจจุบันของคุณไม่เปลี่ยนแปลง"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这台 mac 已配对。先断开这台 mac 的连接，再配对新的 journal。你当前的配对未更改。"
+          }
+        }
+      }
+    },
     "m6d61636f732e70616972696e67636f6f7264696e61746f722e636f756c646e747265616368796f75726a6f75726e616c61746d616b657375726569747372756e6e696e677468": {
       "localizations": {
         "de": {

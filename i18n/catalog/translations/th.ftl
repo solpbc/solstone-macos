@@ -3589,3 +3589,7 @@ macos.desktopimportpage.recentcompletea11y = { $name } นำเข้าเส�
 macos.desktopimportpage.recentcompleteplaina11y = { $name } นำเข้าเสร็จแล้ว { $relative }
 macos.desktopimportpage.recentfaileda11y = { $name } นำเข้าไม่สำเร็จ { $relative } เปิดใน journal ของคุณ
 macos.desktopimportpage.recentfailedplaina11y = { $name } นำเข้าไม่สำเร็จ { $relative }
+macos.pairing.alreadypaired = mac เครื่องนี้จับคู่อยู่แล้ว การจับคู่ปัจจุบันของคุณไม่เปลี่ยนแปลง
+macos.pairing.disconnectfirst = mac เครื่องนี้จับคู่อยู่แล้ว ยกเลิกการเชื่อมต่อ mac เครื่องนี้ก่อนเพื่อจับคู่กับ journal ใหม่ การจับคู่ปัจจุบันของคุณไม่เปลี่ยนแปลง
+macos.pairing.compare = เปรียบเทียบรูปภาพทั้งสองรูป สีและมุมของรูป และคำทั้งสองคำ กับเครื่องหมายในแอปเครือข่ายของ journal ของคุณ
+macos.pairing.details = เครื่องหมายแบบเต็ม

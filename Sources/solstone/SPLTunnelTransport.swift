@@ -102,6 +102,28 @@ protocol TunnelReconnecting: TunnelSessioning {
 }
 
 extension TunnelSupervisor: TunnelReconnecting {}
+#if SOLSTONE_SPL2
+extension KeyedTunnelSession: TunnelReconnecting {}
+
+private actor MissingKeyedSlotSession: TunnelReconnecting {
+    nonisolated let stateUpdates: AsyncStream<TunnelState> = AsyncStream { $0.finish() }
+    nonisolated let connectionModeUpdates: AsyncStream<ConnectionMode?> = AsyncStream { $0.finish() }
+    nonisolated let unknownJournalSightings: AsyncStream<UnknownJournalSighting> = AsyncStream { $0.finish() }
+    var connectionMode: ConnectionMode? { nil }
+    func connect(endpoints: [TransportEndpoint]) async throws -> ConnectedVia { throw SessionError.notConnected }
+    func disconnect() async {}
+    func inboundActivitySnapshot() async -> UInt64 { 0 }
+    func requestReconnect() async {}
+    func requestUpgrade() async {}
+    func attemptStateUpdates() async -> AsyncStream<TunnelSupervisorAttemptState> { AsyncStream { $0.finish() } }
+    func isTransferring(quiet: Duration, pendingLimit: Duration) async -> Bool { false }
+    func setKeepaliveInterval(_ interval: Duration) async {}
+    func startLoopbackBridge(preferredPort: UInt16?, onPeerStreamReset: PeerStreamResetObserver?) async throws -> LoopbackBinding {
+        throw SessionError.notConnected
+    }
+    func stopLoopbackBridge() async {}
+}
+#endif
 
 @MainActor
 final class SPLTunnelTransport: TunnelTransporting {
@@ -206,6 +228,36 @@ final class SPLTunnelTransport: TunnelTransporting {
     private var sightingForwardTask: Task<Void, Never>?
     private var keepaliveResting = false
 
+    #if SOLSTONE_SPL2
+    init(
+        clientInfo: SPLClientInfo = SPLRuntime.clientInfo,
+        policy: SessionPolicy = SPLTunnelTransport.sessionPolicy,
+        keyedSlot: KeyedPairingSlot? = SPLPairingKeychain.sharedKeyedSlot,
+        onPeerStreamReset: PeerStreamResetObserver? = nil,
+        makeSession: (@Sendable (StoredPairing, SPLClientInfo, SessionPolicy) -> any TunnelReconnecting)? = nil,
+        startProxy: @escaping ProxyStarter = { session, preferredPort, onPeerStreamReset in
+            try await session.startLoopbackBridge(preferredPort: preferredPort, onPeerStreamReset: onPeerStreamReset)
+        },
+        onFallbackNotice: @escaping @Sendable (String) -> Void = { reason in
+            Logger.journal.notice("loopback: preferred port fallback reason=\(reason, privacy: .public)")
+        }
+    ) {
+        self.clientInfo = clientInfo
+        self.policy = policy
+        self.onPeerStreamReset = onPeerStreamReset
+        self.makeSession = makeSession ?? { pairing, info, sessionPolicy in
+            if pairing.isKeyed {
+                guard let keyedSlot else {
+                    return MissingKeyedSlotSession()
+                }
+                return KeyedTunnelSession(pairing: pairing, slot: keyedSlot, policy: sessionPolicy)
+            }
+            return TunnelSupervisor(pairing: pairing, clientInfo: info, policy: sessionPolicy, refusalStore: SPLPairingKeychain.refusalStore)
+        }
+        self.startProxy = startProxy
+        self.onFallbackNotice = onFallbackNotice
+    }
+    #else
     init(
         clientInfo: SPLClientInfo = SPLRuntime.clientInfo,
         policy: SessionPolicy = SPLTunnelTransport.sessionPolicy,
@@ -227,6 +279,7 @@ final class SPLTunnelTransport: TunnelTransporting {
         self.startProxy = startProxy
         self.onFallbackNotice = onFallbackNotice
     }
+    #endif
 
     static func fallbackReason(for fallback: LoopbackBinding.Fallback) -> String {
         switch fallback {

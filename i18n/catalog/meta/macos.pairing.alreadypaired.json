@@ -1,0 +1,16 @@
+{
+  "description": "this mac is already paired. your current pairing hasn't changed.",
+  "context": "Shown when an existing pairing prevents a new journal link. Disconnect is a separate action on this Mac.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 256,
+  "source_revision": "949aae5c084523835b9c0e9a8d766292afceee7f8b3c16d3158344d1dd37dd5d",
+  "risk": "routine",
+  "auto_merge": true
+}

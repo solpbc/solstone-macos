@@ -3888,3 +3888,11 @@ macos.agents.troublesub = couldn't finish
 macos.agents.trouble = trouble with your { $agent } sessions. check that your { $agent } session logs are readable and your journal is reachable and up to date, then try again.
 
 macos.agents.staysinjournal = what's already in your journal stays if you turn this off.
+
+macos.pairing.alreadypaired = this mac is already paired. your current pairing hasn't changed.
+
+macos.pairing.disconnectfirst = this mac is already paired. disconnect this mac first to pair a new journal. your current pairing hasn't changed.
+
+macos.pairing.compare = compare both pictures, their colors and angles, and both words with the mark in your journal's network app.
+
+macos.pairing.details = full mark

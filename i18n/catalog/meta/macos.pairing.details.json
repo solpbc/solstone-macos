@@ -1,0 +1,16 @@
+{
+  "description": "full mark",
+  "context": "Pairing with the owner's journal. Compare both pictures in order, with their colors and rotation angles in degrees, then both words.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 256,
+  "source_revision": "8512100376d6a37145f75b0645f8e5ae1b63570ba8ab152eac655a45f69abd76",
+  "risk": "routine",
+  "auto_merge": true
+}

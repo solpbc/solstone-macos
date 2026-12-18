@@ -1705,7 +1705,8 @@ struct SolstoneSPLBridgeTests {
             pairing: TestLocalSPLPeer.makeStoredPairing(bundle: bundle, directPort: Int(peerPort)),
             policy: sessionPolicy,
             refusalLedger: HandshakeRefusalLedger(credential: bundle.clientFingerprint, store: EphemeralRefusalStore()),
-            unknownJournalObserver: { _ in }
+            unknownJournalObserver: { _ in },
+            autoStartEventPump: false
         )
         defer { Task { await session.disconnect() } }
 
@@ -2068,6 +2069,226 @@ struct SolstoneSPLBridgeTests {
             spl_session_poll_events(created.session_id, 64)
         }
         #expect(polled == nil)
+    }
+
+    @Test func liveSessionWaitEventsHandlesTimeoutShutdownAndClosed() async throws {
+        struct Created: Decodable { let session_id: UInt64 }
+        struct WaitBatch: Decodable, Sendable {
+            let events: [FFISessionEvent]
+            let closed: Bool
+        }
+        let bundle = try TestLocalSPLPeer.makeCertBundle()
+        let pairing = TestLocalSPLPeer.makeStoredPairing(bundle: bundle, directPort: 7657)
+        let policy = await SPLTunnelTransport.sessionPolicy
+        let req = try RustTunnelSession.buildSessionCreateRequest(
+            pairing: pairing,
+            candidates: [.lan(host: "127.0.0.1", port: 7657, scope: "loopback")],
+            preferredEndpoint: nil,
+            policy: policy,
+            keepaliveInterval: policy.keepalive.interval,
+            initialRefusals: nil,
+            nowUnixMs: nil
+        )
+        let created = try SPLFFI.callSync(req, as: Created.self) { ptr, len in
+            spl_session_create(ptr, len)
+        }
+        let sid = created.session_id
+        defer { spl_bytes_free(spl_session_destroy(sid)) }
+
+        let timedOut = try await SPLFFI.callAsyncScalar(as: WaitBatch.self) {
+            spl_session_wait_events(sid, 64, 50)
+        }
+        #expect(timedOut.events.isEmpty)
+        #expect(!timedOut.closed)
+
+        let waiter = Task {
+            try await SPLFFI.callAsyncScalar(as: WaitBatch.self) {
+                spl_session_wait_events(sid, 64, .max)
+            }
+        }
+        try await Task.sleep(for: .milliseconds(30))
+        spl_bytes_free(spl_session_shutdown(sid))
+        let woke = try await waiter.value
+        #expect(woke.closed)
+
+        let afterShutdown = try await SPLFFI.callAsyncScalar(as: WaitBatch.self) {
+            spl_session_wait_events(sid, 64, 5_000)
+        }
+        #expect(afterShutdown.closed)
+        #expect(afterShutdown.events.isEmpty)
+
+        do {
+            _ = try await SPLFFI.callAsyncScalar(as: WaitBatch.self) {
+                spl_session_wait_events(999_999_993, 4, 10)
+            }
+            Issue.record("expected not_found for unknown session id")
+        } catch let error as FFIAbiError {
+            #expect(error.code == "not_found")
+        }
+    }
+
+    @Test func blockingEventPumpSurfacesDropAndConcurrentDisconnectCompletesCleanly() async throws {
+        let bundle = try TestLocalSPLPeer.makeCertBundle()
+        let peer = TestLocalSPLPeer(bundle: bundle) { _, _, _, _ in
+            .raw(Data("HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok".utf8))
+        }
+        let peerPort = try await peer.start()
+        defer { peer.stop() }
+
+        let sessionPolicy = await SPLTunnelTransport.sessionPolicy
+        let session = RustTunnelSession(
+            pairing: TestLocalSPLPeer.makeStoredPairing(bundle: bundle, directPort: Int(peerPort)),
+            policy: sessionPolicy,
+            refusalLedger: HandshakeRefusalLedger(credential: bundle.clientFingerprint, store: EphemeralRefusalStore()),
+            unknownJournalObserver: { _ in }
+        )
+
+        let sawDrop = OSAllocatedUnfairLock(initialState: false)
+        let stateTask = Task {
+            for await state in session.stateUpdates {
+                if case .failed(.inboundClosed) = state {
+                    sawDrop.withLock { $0 = true }
+                }
+            }
+        }
+        defer { stateTask.cancel() }
+
+        _ = try await session.connect(endpoints: [.lan(host: "127.0.0.1", port: Int(peerPort), scope: "loopback")])
+        let sid = try #require(await session.activeSessionIDForTesting)
+        peer.dropAllCarriers()
+        for _ in 0..<40 where !sawDrop.withLock({ $0 }) {
+            try await Task.sleep(for: .milliseconds(25))
+        }
+        #expect(sawDrop.withLock { $0 })
+
+        // Reconnect and race two concurrent disconnect() calls while wait_events is blocked on UInt64.max.
+        await withTaskGroup(of: Void.self) { group in
+            group.addTask { await session.disconnect() }
+            group.addTask { await session.disconnect() }
+        }
+        #expect(await session.activeSessionIDForTesting == nil)
+        do {
+            _ = try await SPLFFI.callAsyncScalar(as: FFIWaitEventsResponse.self) {
+                spl_session_wait_events(sid, 4, 10)
+            }
+            Issue.record("expected destroyed session id after concurrent disconnect")
+        } catch let error as FFIAbiError {
+            #expect(error.code == "not_found")
+        }
+    }
+
+    @Test func applyWaitBatchDrainsClosedNonEmptyAndReconnectFencesSuspendedRefusal() async throws {
+        final class GatedRefusalStore: HandshakeRefusalStore, @unchecked Sendable {
+            let enteredSave = DispatchSemaphore(value: 0)
+            let releaseSave = DispatchSemaphore(value: 0)
+            private let lock = NSLock()
+            private var saved: HandshakeRefusalRecord?
+            private var armed = false
+
+            func arm() { lock.withLock { armed = true } }
+            func loadRefusalRecord(credential: String) throws -> HandshakeRefusalRecord? {
+                lock.withLock { saved }
+            }
+            func saveRefusalRecord(_ record: HandshakeRefusalRecord, credential: String) throws {
+                let shouldBlock = lock.withLock {
+                    saved = record
+                    return armed
+                }
+                if shouldBlock {
+                    enteredSave.signal()
+                    _ = releaseSave.wait(timeout: .now() + .seconds(5))
+                }
+            }
+        }
+
+        let bundle = try TestLocalSPLPeer.makeCertBundle()
+        let peer = TestLocalSPLPeer(bundle: bundle) { _, _, _, _ in
+            .raw(Data("HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok".utf8))
+        }
+        let peerPort = try await peer.start()
+        defer { peer.stop() }
+
+        let store = GatedRefusalStore()
+        let sightings = OSAllocatedUnfairLock(initialState: [UnknownJournalSighting]())
+        let policy = await SPLTunnelTransport.sessionPolicy
+        let session = RustTunnelSession(
+            pairing: TestLocalSPLPeer.makeStoredPairing(bundle: bundle, directPort: Int(peerPort)),
+            policy: policy,
+            refusalLedger: HandshakeRefusalLedger(credential: bundle.clientFingerprint, store: store),
+            unknownJournalObserver: { s in sightings.withLock { $0.append(s) } },
+            autoStartEventPump: false
+        )
+        defer { Task { await session.disconnect() } }
+
+        let endpoint = TransportEndpoint.lan(host: "127.0.0.1", port: Int(peerPort), scope: "loopback")
+        _ = try await session.connect(endpoints: [endpoint])
+        let sid = try #require(await session.activeSessionIDForTesting)
+
+        let closedNonEmpty = try JSONDecoder().decode(
+            FFIWaitEventsResponse.self,
+            from: Data(#"{"events":[{"type":"unknown_journal","address":"127.0.0.1:9","jid":"01984d90-3210-7143-b97e-201a446a1661"}],"closed":true}"#.utf8)
+        )
+        #expect(await session.applyWaitBatch(closedNonEmpty, sessionID: sid) == true)
+        #expect(sightings.withLock { $0.count } == 1)
+
+        let closedEmpty = try JSONDecoder().decode(
+            FFIWaitEventsResponse.self,
+            from: Data(#"{"events":[],"closed":true}"#.utf8)
+        )
+        #expect(await session.applyWaitBatch(closedEmpty, sessionID: sid) == false)
+
+        // Start reconnectInPlace so it clears the pre-reconnect refusals.stop() check,
+        // then block applyWaitBatch inside refusals.record(.accessDenied) before
+        // spl_session_request_reconnect so reconnectInPlace actually hits
+        // waitForInFlightPumpBatches() and surfaces pendingPumpStop.
+        let denialBatch = try JSONDecoder().decode(
+            FFIWaitEventsResponse.self,
+            from: Data(#"{"events":[{"type":"state_changed","connected":false,"terminal_reason":"tls_access_denied"}],"closed":false}"#.utf8)
+        )
+        let enteredFence = DispatchSemaphore(value: 0)
+        let batchTaskBox = OSAllocatedUnfairLock<Task<Bool, Never>?>(initialState: nil)
+        let enteredSaveBox = OSAllocatedUnfairLock(initialState: false)
+        defer { store.releaseSave.signal() }
+        await session.setReconnectHooksForTesting(
+            beforeReconnectRequest: {
+                store.arm()
+                let task = Task {
+                    await session.applyWaitBatch(denialBatch, sessionID: sid)
+                }
+                batchTaskBox.withLock { $0 = task }
+                let entered = await withCheckedContinuation { (continuation: CheckedContinuation<Bool, Never>) in
+                    DispatchQueue.global().async {
+                        continuation.resume(returning: store.enteredSave.wait(timeout: .now() + .seconds(2)) == .success)
+                    }
+                }
+                enteredSaveBox.withLock { $0 = entered }
+            },
+            onWaitForInFlightPumpBatches: {
+                enteredFence.signal()
+            }
+        )
+
+        let reconnectTask = Task<Void, any Error> {
+            _ = try await session.reconnectInPlace(endpoints: [endpoint], preferredEndpoint: endpoint)
+        }
+        let fenced = await withCheckedContinuation { (continuation: CheckedContinuation<Bool, Never>) in
+            DispatchQueue.global().async {
+                continuation.resume(returning: enteredFence.wait(timeout: .now() + .seconds(5)) == .success)
+            }
+        }
+        store.releaseSave.signal()
+        try #require(enteredSaveBox.withLock { $0 })
+        try #require(fenced)
+        if let batchTask = batchTaskBox.withLock({ $0 }) {
+            _ = await batchTask.value
+        }
+
+        do {
+            try await reconnectTask.value
+            Issue.record("expected reconnectInPlace to surface SessionError.revoked")
+        } catch let error as SessionError {
+            #expect(error == .revoked)
+        }
     }
 
     @Test func initialRefusalsEncodeAndSeedRustSessionOnConnect() async throws {

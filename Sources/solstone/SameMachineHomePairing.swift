@@ -51,6 +51,118 @@ struct SameMachinePairStartFailure: Error, Equatable, Sendable {
     }
 }
 
+#if SOLSTONE_SPL2
+struct SameMachineKeyedPairStartResponse: Sendable {
+    let expectedJID: String
+    let fragment: WipedBytes
+}
+
+/// Fetches a loopback-only SPL/2 local invitation strictly over this account's
+/// verified Unix owner socket (`POST /app/network/spl-local`). Never uses TCP
+/// and never falls back to SPL/1 `pair-start`.
+struct SameMachineKeyedPairClient: Sendable {
+    private let client: JournalLocalHTTPClient
+
+    init(client: JournalLocalHTTPClient) {
+        self.client = client
+    }
+
+    func start() async -> Result<SameMachineKeyedPairStartResponse, SameMachinePairStartFailure> {
+        let route: JournalLocalRoute
+        do {
+            route = try await client.verifySocketOnly()
+        } catch is CancellationError {
+            return .failure(SameMachinePairStartFailure(kind: .transport, detail: "same-machine keyed pair cancelled"))
+        } catch JournalLocalHTTPError.notOwnJournal, JournalLocalHTTPError.refused {
+            return .failure(SameMachinePairStartFailure(kind: .notOwnJournal, detail: "same-machine keyed pair refused: not own journal"))
+        } catch {
+            return .failure(SameMachinePairStartFailure(kind: .transport, detail: "same-machine keyed pair socket unavailable"))
+        }
+
+        guard route.socket != nil else {
+            return .failure(SameMachinePairStartFailure(kind: .transport, detail: "same-machine keyed pair requires owner socket"))
+        }
+
+        var idRequest = URLRequest(url: URL(string: "http://localhost/app/link/api/identity")!, timeoutInterval: 5)
+        idRequest.httpMethod = "GET"
+        idRequest.setValue("application/json", forHTTPHeaderField: "Accept")
+        let expectedJID: String
+        do {
+            let (idData, idResponse) = try await client.send(idRequest, via: route)
+            guard let http = idResponse as? HTTPURLResponse else {
+                return .failure(SameMachinePairStartFailure(kind: .invalidResponse))
+            }
+            guard http.statusCode == 200 else {
+                if http.statusCode == 409 {
+                    return .failure(SameMachinePairStartFailure(kind: .notOwnJournal))
+                }
+                return .failure(SameMachinePairStartFailure(kind: .httpStatus(http.statusCode)))
+            }
+            guard let object = try? JSONSerialization.jsonObject(with: idData) as? [String: Any],
+                  let rawID = object["instance_id"] as? String else {
+                return .failure(SameMachinePairStartFailure(kind: .decode))
+            }
+            let normalized = rawID.lowercased()
+            guard normalized.utf8.count == 36 else {
+                return .failure(SameMachinePairStartFailure(kind: .decode))
+            }
+            expectedJID = normalized
+        } catch is CancellationError {
+            return .failure(SameMachinePairStartFailure(kind: .transport))
+        } catch JournalLocalHTTPError.notOwnJournal, JournalLocalHTTPError.refused {
+            return .failure(SameMachinePairStartFailure(kind: .notOwnJournal))
+        } catch {
+            return .failure(SameMachinePairStartFailure(kind: .transport))
+        }
+
+        var post = URLRequest(url: URL(string: "http://localhost/app/network/spl-local")!, timeoutInterval: 5)
+        post.httpMethod = "POST"
+        post.setValue("text/plain; charset=utf-8", forHTTPHeaderField: "Content-Type")
+        post.setValue("application/json", forHTTPHeaderField: "Accept")
+        post.httpBody = Data(expectedJID.utf8)
+
+        var rawReply: Data
+        let response: URLResponse
+        do {
+            (rawReply, response) = try await client.send(post, via: route)
+        } catch is CancellationError {
+            return .failure(SameMachinePairStartFailure(kind: .transport))
+        } catch JournalLocalHTTPError.notOwnJournal, JournalLocalHTTPError.refused {
+            return .failure(SameMachinePairStartFailure(kind: .notOwnJournal))
+        } catch {
+            return .failure(SameMachinePairStartFailure(kind: .transport))
+        }
+        defer { wipeDataInPlace(&rawReply) }
+
+        guard let http = response as? HTTPURLResponse else {
+            return .failure(SameMachinePairStartFailure(kind: .invalidResponse))
+        }
+        if http.statusCode == 409 {
+            return .failure(SameMachinePairStartFailure(kind: .notOwnJournal))
+        }
+        guard http.statusCode == 200 else {
+            return .failure(SameMachinePairStartFailure(kind: .httpStatus(http.statusCode)))
+        }
+
+        do {
+            var fragmentData = try KeyedEnrollment.parseLocalInvitationReply(rawReply, expectedJID: expectedJID)
+            defer { wipeDataInPlace(&fragmentData) }
+            guard !fragmentData.isEmpty else {
+                return .failure(SameMachinePairStartFailure(kind: .emptyPairLink))
+            }
+            return .success(SameMachineKeyedPairStartResponse(
+                expectedJID: expectedJID,
+                fragment: WipedBytes(copying: fragmentData)
+            ))
+        } catch KeyedEnrollment.LocalReplyError.differentJournal {
+            return .failure(SameMachinePairStartFailure(kind: .notOwnJournal))
+        } catch {
+            return .failure(SameMachinePairStartFailure(kind: .decode))
+        }
+    }
+}
+#endif
+
 struct SameMachinePairStartClient: Sendable {
     private struct RequestBody: Encodable, Sendable {
         let sameMachine: Bool

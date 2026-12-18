@@ -3589,3 +3589,7 @@ macos.desktopimportpage.recentcompletea11y = { $name }，导入已完成，{ $re
 macos.desktopimportpage.recentcompleteplaina11y = { $name }，导入已完成，{ $relative }。
 macos.desktopimportpage.recentfaileda11y = { $name }，导入失败，{ $relative }。在你的 journal 里打开。
 macos.desktopimportpage.recentfailedplaina11y = { $name }，导入失败，{ $relative }。
+macos.pairing.alreadypaired = 这台 mac 已配对。你当前的配对未更改。
+macos.pairing.disconnectfirst = 这台 mac 已配对。先断开这台 mac 的连接，再配对新的 journal。你当前的配对未更改。
+macos.pairing.compare = 将两张图片、它们的颜色和角度以及两个词，与你的 journal 网络应用中的标记比对。
+macos.pairing.details = 完整标记

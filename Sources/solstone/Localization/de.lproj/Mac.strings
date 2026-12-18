@@ -2344,6 +2344,14 @@
 	<string>wartet, bis journal die Ersteinrichtung beendet</string>
 	<key>m6d61636f732e6d6967726174696f6e2e796f75726a6f75726e616c61707069737265616479</key>
 	<string>deine Journal-App ist bereit</string>
+	<key>m6d61636f732e70616972696e672e616c7265616479706169726564</key>
+	<string>dieser Mac ist schon gekoppelt. deine aktuelle Kopplung hat sich nicht geändert.</string>
+	<key>m6d61636f732e70616972696e672e636f6d70617265</key>
+	<string>vergleiche beide Bilder, ihre Farben und Winkel sowie beide Wörter mit der mark in der Netzwerk-App deines Journals.</string>
+	<key>m6d61636f732e70616972696e672e64657461696c73</key>
+	<string>vollständige mark</string>
+	<key>m6d61636f732e70616972696e672e646973636f6e6e6563746669727374</key>
+	<string>dieser Mac ist schon gekoppelt. trenne diesen Mac zuerst, um ein neues Journal zu koppeln. deine aktuelle Kopplung hat sich nicht geändert.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e636f756c646e747265616368796f75726a6f75726e616c61746d616b657375726569747372756e6e696e677468</key>
 	<string>dein Journal war unter ⁨%1$@⁩ nicht erreichbar. stelle sicher, dass es läuft, dann versuch es noch einmal.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e636f756c646e747265616368796f75726a6f75726e616c6d616b657375726569747372756e6e696e677468656e</key>

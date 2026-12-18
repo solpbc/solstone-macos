@@ -87,15 +87,24 @@ brand-sync:
 	cp "$(BRAND_DIR)/app-icon/app-icon-macos.svg" assets/icon-app.svg
 	@echo "brand: synced from $(BRAND_DIR)"
 
+SOLSTONE_SPL2 ?= 0
+SPL2_SWIFT_FLAGS :=
+ifeq ($(SOLSTONE_SPL2),1)
+SPL2_SWIFT_FLAGS := -Xswiftc -DSOLSTONE_SPL2
+endif
+
 # Build debug version
 build:
-	./scripts/with-import-reader build
+	./scripts/with-import-reader build $(SPL2_SWIFT_FLAGS)
 
 # Build release version
 release:
-	./scripts/with-import-reader build -c release
+	./scripts/with-import-reader build -c release $(SPL2_SWIFT_FLAGS)
 
 SWIFT_BUILD_FLAGS ?=
+ifeq ($(SOLSTONE_SPL2),1)
+SWIFT_BUILD_FLAGS += $(SPL2_SWIFT_FLAGS)
+endif
 # Owner releases include browser intake with production host IDs only.
 BROWSER_PREVIEW ?= 1
 BROWSER_DEVELOPMENT_HOST ?= 0
@@ -188,7 +197,7 @@ clean:
 
 # Run tests
 test:
-	./scripts/with-import-reader test
+	./scripts/with-import-reader test $(SPL2_SWIFT_FLAGS)
 
 ax-contract:
 	AX_CONTRACT_REGEN=1 ./scripts/run-ci.sh -c release -Xswiftc -DSOLSTONE_TEST_SUPPORT --filter AXContractTests.contractMatchesCommittedFileOrRegenerates
@@ -204,10 +213,10 @@ ci: check-sparkle check-catalog check-rust-notices
 	shasum -a 256 -c vendor/solstone-import-transfer.sha256
 	shasum -a 256 -c vendor/solstone-agent-sessions.sha256
 	shasum -a 256 -c vendor/solstone-notice-presentation.sha256
-	@./scripts/run-ci.sh
+	@./scripts/run-ci.sh $(SPL2_SWIFT_FLAGS)
 
 ci-release: check-sparkle check-catalog check-rust-notices
-	@./scripts/run-ci.sh -c release -Xswiftc -DSOLSTONE_TEST_SUPPORT
+	@./scripts/run-ci.sh -c release -Xswiftc -DSOLSTONE_TEST_SUPPORT $(SPL2_SWIFT_FLAGS)
 
 .PHONY: ci-release
 

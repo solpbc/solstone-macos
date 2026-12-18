@@ -16,6 +16,23 @@ struct SetupView: View {
     var sun: SunArcBackgroundView = SunArcBackgroundView()
 
     @State private var pairingLinkInput: String = ""
+    @State private var localLinkError: String?
+
+    private func pairOnThisMac() {
+        localLinkError = nil
+        #if !SOLSTONE_SPL2
+        appState.beginOwnerPairingAttempt()
+        journalMarkDriver.startIfUnconfirmed(appState: appState)
+        #endif
+        Task {
+            let outcome = await runOwnerSameMachineLink(appState: appState, journalMarkDriver: journalMarkDriver)
+            #if SOLSTONE_SPL2
+            if outcome.tone == .error { localLinkError = outcome.message }
+            #else
+            _ = outcome
+            #endif
+        }
+    }
     @State private var setupWindowPairingSucceeded = false
     @State private var connectChoiceRevealed = false
 
@@ -24,6 +41,7 @@ struct SetupView: View {
             || !pairingLinkInput.isEmpty
             || appState.pendingPairingLink != nil
             || appState.pendingPairingLinkError != nil
+            || localLinkError != nil
             || model.ownerPairingError != nil
             || appState.pairingCoordinator.state != .idle
     }
@@ -35,15 +53,31 @@ struct SetupView: View {
                     id: AXID.Settings.Setup.phase,
                     value: phase.rawValue
                 )
-                switch phase {
-                case .journal:
-                    journalStepView
-                case .microphone:
-                    microphoneStepView
-                case .screen:
-                    screenStepView
-                case .connection:
-                    connectionStepView
+                VStack(spacing: 0) {
+                    #if SOLSTONE_SPL2
+                    if phase != .connection, showKeyedComparisonAction {
+                        heldComparison
+                            .padding()
+                    }
+                    if appState.showingDisconnectFirst, appState.tunnelLifecycleOwner.hasPersistedPairing {
+                        Text(MacStrings.macos_pairing_alreadypaired())
+                            .padding()
+                    }
+                    if pairingEnded {
+                        SetupErrorText(MacStrings.macos_app_pairingwasrevokedpairagaintoreconnect())
+                            .padding()
+                    }
+                    #endif
+                    switch phase {
+                    case .journal:
+                        journalStepView
+                    case .microphone:
+                        microphoneStepView
+                    case .screen:
+                        screenStepView
+                    case .connection:
+                        connectionStepView
+                    }
                 }
             }
         }
@@ -52,6 +86,18 @@ struct SetupView: View {
                 consumePendingPairingLink()
             }
         }
+        #if SOLSTONE_SPL2
+        .onChange(of: model.keyedComparisonRequest, initial: true) { _, request in
+            guard let request else { return }
+            let key = request.uuidString
+            journalMarkDriver.startIfNeeded(for: key) {
+                await appState.markForAnswer(questionKey: key)
+            }
+        }
+        .onChange(of: journalMarkDriver.isPresented) { _, presented in
+            if !presented { model.keyedComparisonClosed() }
+        }
+        #endif
         .onChange(of: appState.pendingPairingLink) { _, newValue in
             if newValue != nil {
                 consumePendingPairingLink()
@@ -65,6 +111,7 @@ struct SetupView: View {
         }
         .onChange(of: appState.pairingCoordinator.state) { _, newState in
             if SetupPairingLinkOffer.clearsSetupLink(on: newState) {
+                localLinkError = nil
                 setupWindowPairingSucceeded = true
                 pairingLinkInput = ""
             }
@@ -273,15 +320,7 @@ struct SetupView: View {
                             HStack {
                                 if !appState.isJournalMarkConfirmed {
                                     Button(MacStrings.macos_desktop_shared_setup_pair()) {
-                                        appState.beginOwnerPairingAttempt()
-                                        journalMarkDriver.startIfUnconfirmed(appState: appState)
-                                        Task {
-                                            _ = await runOwnerSameMachineLink(
-                                                appState: appState,
-                                                journalMarkDriver: journalMarkDriver,
-                                                startPairing: appState.sameMachinePairStart
-                                            )
-                                        }
+                                        pairOnThisMac()
                                     }
                                     .buttonStyle(SetupSecondaryButtonStyle())
                                     .accessibilityIdentifier(AXID.Settings.Setup.Journal.retry)
@@ -464,6 +503,36 @@ struct SetupView: View {
 
     // MARK: - Step 7 (Connection)
 
+    private var showKeyedComparisonAction: Bool {
+        #if SOLSTONE_SPL2
+        appState.canResumeKeyedComparison && !journalMarkDriver.isPresented
+        #else
+        false
+        #endif
+    }
+
+    private var pairingEnded: Bool {
+        #if SOLSTONE_SPL2
+        appState.tunnelLifecycleOwner.pairingEnded
+        #else
+        false
+        #endif
+    }
+
+    @ViewBuilder
+    private var heldComparison: some View {
+        #if SOLSTONE_SPL2
+        VStack(alignment: .leading, spacing: 6) {
+            Text(UICopy.JOURNAL_MARK_HELD)
+            Text(UICopy.JOURNAL_MARK_HELD_CAPTION).font(.caption)
+            Button(UICopy.JOURNAL_MARK_CONFIRM_ACTION) {
+                journalMarkDriver.resumeKeyedComparison(appState: appState)
+            }
+            .buttonStyle(SetupPrimaryButtonStyle())
+        }
+        #endif
+    }
+
     private var isBranchVerified: Bool {
         guard case .connected = appState.pairingCoordinator.tunnelState else {
             return false
@@ -485,7 +554,7 @@ struct SetupView: View {
         }()
         let heading = SetupConnectionStep.content(
             isPeerSupporting: model.isPeerSupportingSetup,
-            state: model.connectionStepState,
+            state: pairingEnded ? .idle : model.connectionStepState,
             tunnelConnected: tunnelConnected,
             ownerMarkWords: appState.confirmedMark?.words
         )
@@ -508,7 +577,11 @@ struct SetupView: View {
         ) {
             SetupCard {
                 VStack(alignment: .leading, spacing: 14) {
-                    if model.isPeerSupportingSetup {
+                    if showKeyedComparisonAction {
+                        heldComparison
+                    } else if pairingEnded {
+                        if !showPairingBlock { pairingLinkBlock }
+                    } else if model.isPeerSupportingSetup {
                         switch model.connectionStepState {
                         case .connecting, .idle:
                             HStack(spacing: 8) {
@@ -526,6 +599,11 @@ struct SetupView: View {
                             }
                             .buttonStyle(SetupPrimaryButtonStyle())
                             .accessibilityIdentifier(AXID.Settings.Setup.Connection.retry)
+                            #if SOLSTONE_SPL2
+                            if !showPairingBlock && appState.currentDurablePairing == nil {
+                                pairingLinkBlock
+                            }
+                            #endif
                         case .connected(let mark):
                             JournalMarkView(mark: mark, isConfirmed: true)
                         }
@@ -535,15 +613,7 @@ struct SetupView: View {
                         } else {
                             SetupMarkSlot.withoutMark(isConfirmed: appState.isJournalMarkConfirmed)
                             Button(UICopy.SETUP_TRY_AGAIN) {
-                                appState.beginOwnerPairingAttempt()
-                                journalMarkDriver.startIfUnconfirmed(appState: appState)
-                                Task {
-                                    _ = await runOwnerSameMachineLink(
-                                        appState: appState,
-                                        journalMarkDriver: journalMarkDriver,
-                                        startPairing: appState.sameMachinePairStart
-                                    )
-                                }
+                                pairOnThisMac()
                             }
                             .buttonStyle(SetupPrimaryButtonStyle())
                             .accessibilityIdentifier(AXID.Settings.Setup.Connection.retry)
@@ -607,6 +677,7 @@ struct SetupView: View {
     private var hasPendingPairing: Bool {
         appState.pendingPairingLink != nil
             || !pairingLinkInput.isEmpty
+            || localLinkError != nil
             || model.ownerPairingError != nil
             || appState.pendingPairingLinkError != nil
     }
@@ -629,7 +700,7 @@ struct SetupView: View {
                 .accessibilityIdentifier(AXID.Settings.Service.pairingConnect)
                 .disabled(pairingLinkInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
-            if let error = model.ownerPairingError ?? appState.pendingPairingLinkError {
+            if let error = model.ownerPairingError ?? appState.pendingPairingLinkError ?? localLinkError {
                 SetupErrorText(error)
             }
             switch appState.pairingCoordinator.state {

@@ -61,6 +61,16 @@ public final class JournalMarkConfirmationDriver {
         isPresented = false
     }
 
+    /// Leaves the currently presented question open in `.unverified` when confirmation fails.
+    public func markUnverified(forQuestionKey key: String) {
+        guard activeQuestionKey == key else { return }
+        task?.cancel()
+        task = nil
+        activeAttemptID = nil
+        phase = .unverified
+        isPresented = true
+    }
+
     public func continueAnyway() {
         guard case .unverified = phase else { return }
         Logger.journalMark.info("journal-mark unverified: owner chose to continue anyway without confirmed mark")

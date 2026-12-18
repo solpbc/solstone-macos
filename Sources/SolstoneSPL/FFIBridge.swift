@@ -7,10 +7,10 @@ import ImportArchiveBridge
 
 /// Uniquely owned non-COW byte buffer whose storage is wiped with `memset_s`
 /// before deallocation on every exit path (normal return, error, or cancellation).
-final class WipedBytes: @unchecked Sendable {
+public final class WipedBytes: @unchecked Sendable {
     private var buffer: UnsafeMutableBufferPointer<UInt8>
 
-    init(copying bytes: UnsafeRawBufferPointer) {
+    public init(copying bytes: UnsafeRawBufferPointer) {
         let count = bytes.count
         guard count > 0, let source = bytes.baseAddress else {
             self.buffer = UnsafeMutableBufferPointer(start: nil, count: 0)
@@ -23,7 +23,7 @@ final class WipedBytes: @unchecked Sendable {
         self.buffer = allocated
     }
 
-    init(copying data: Data) {
+    public init(copying data: Data) {
         let count = data.count
         guard count > 0 else {
             self.buffer = UnsafeMutableBufferPointer(start: nil, count: 0)
@@ -40,17 +40,17 @@ final class WipedBytes: @unchecked Sendable {
         self.buffer = allocated
     }
 
-    var baseAddress: UnsafePointer<UInt8>? {
+    public var baseAddress: UnsafePointer<UInt8>? {
         buffer.baseAddress.map { UnsafePointer($0) }
     }
 
-    var count: Int {
+    public var count: Int {
         buffer.count
     }
 
     /// Wipes every byte in place immediately. Safe to call repeatedly and called
     /// unconditionally in `deinit`.
-    func wipe() {
+    public func wipe() {
         guard let base = buffer.baseAddress, buffer.count > 0 else {
             return
         }
@@ -72,7 +72,7 @@ final class WipedBytes: @unchecked Sendable {
 }
 
 /// Wipes a `Data` value's mutable bytes in place when uniquely referenced.
-func wipeDataInPlace(_ data: inout Data) {
+public func wipeDataInPlace(_ data: inout Data) {
     let count = data.count
     guard count > 0 else { return }
     data.withUnsafeMutableBytes { raw in
@@ -186,10 +186,10 @@ private struct FFIEnvelope<Value: Decodable>: Decodable {
 
 struct FFIEmptyRequest: Encodable {}
 
-enum SPLFFI {
+public enum SPLFFI {
     /// Dedicated concurrent queue for all blocking C FFI calls so MainActor and
     /// Swift 6's bounded cooperative thread pool are never blocked.
-    static let queue = DispatchQueue(
+    public static let queue = DispatchQueue(
         label: "app.solstone.spl.ffi",
         qos: .userInitiated,
         attributes: .concurrent

@@ -3839,3 +3839,7 @@ macos.desktopimportpage.recentcompletea11y = { $name }, importación completa, {
 macos.desktopimportpage.recentcompleteplaina11y = { $name }, importación completa, { $relative }.
 macos.desktopimportpage.recentfaileda11y = { $name }, no se pudo importar, { $relative }. abrir en tu diario.
 macos.desktopimportpage.recentfailedplaina11y = { $name }, no se pudo importar, { $relative }.
+macos.pairing.alreadypaired = esta mac ya está vinculada. tu vinculación actual no cambió.
+macos.pairing.disconnectfirst = esta mac ya está vinculada. primero desconecta esta mac para vincular un nuevo diario. tu vinculación actual no cambió.
+macos.pairing.compare = compara ambas imágenes, sus colores y ángulos, y ambas palabras con la marca en la app de red de tu diario.
+macos.pairing.details = marca completa

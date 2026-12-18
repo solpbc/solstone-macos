@@ -319,6 +319,14 @@ extension AppState {
         i.bundledService = config.serviceMode == .bundled
         i.hasJournal = deckHasJournal
         i.markHeld = needsJournalMarkConfirmation
+        #if SOLSTONE_SPL2
+        i.pairingEnded = tunnelLifecycleOwner.pairingEnded
+        if canResumeKeyedComparison {
+            i.markHeld = true
+            i.bundledService = false
+            i.hasJournal = true
+        }
+        #endif
         i.syncPaused = config.syncPaused
         switch tunnelLifecycleOwner.connectionVerdict.failureCause {
         case .revoked, .mismatch, .notEntitled: i.pairingRefused = true

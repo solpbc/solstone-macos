@@ -2344,6 +2344,14 @@
 	<string>waiting for journal to finish setup</string>
 	<key>m6d61636f732e6d6967726174696f6e2e796f75726a6f75726e616c61707069737265616479</key>
 	<string>your journal app is ready</string>
+	<key>m6d61636f732e70616972696e672e616c7265616479706169726564</key>
+	<string>this mac is already paired. your current pairing hasn't changed.</string>
+	<key>m6d61636f732e70616972696e672e636f6d70617265</key>
+	<string>compare both pictures, their colors and angles, and both words with the mark in your journal's network app.</string>
+	<key>m6d61636f732e70616972696e672e64657461696c73</key>
+	<string>full mark</string>
+	<key>m6d61636f732e70616972696e672e646973636f6e6e6563746669727374</key>
+	<string>this mac is already paired. disconnect this mac first to pair a new journal. your current pairing hasn't changed.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e636f756c646e747265616368796f75726a6f75726e616c61746d616b657375726569747372756e6e696e677468</key>
 	<string>couldn't reach your journal at %1$@. make sure it's running, then try again.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e636f756c646e747265616368796f75726a6f75726e616c6d616b657375726569747372756e6e696e677468656e</key>

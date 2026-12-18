@@ -223,8 +223,15 @@ final class PairingCoordinator {
         let generation: UInt64
         do {
             pairURL = try parsePairURL(rawLink)
-            guard try credentialStore.load() == nil,
-                  credentialStore.admission(for: nil) == .absent else { return }
+            if let existing = try credentialStore.load() {
+                #if SOLSTONE_SPL2
+                if existing.isKeyed {
+                    state = .failed(.localSetup)
+                }
+                #endif
+                return
+            }
+            guard credentialStore.admission(for: nil) == .absent else { return }
             generation = credentialStore.pairingGeneration
         } catch {
             state = .failed(.localSetup)
@@ -330,6 +337,13 @@ final class PairingCoordinator {
             return
         }
 
+        #if SOLSTONE_SPL2
+        if stored.isKeyed {
+            state = .failed(.localSetup)
+            return
+        }
+        #endif
+
         if Self.linkNamesJournal(pairURL, of: stored) {
             guard let newPairing = await runCeremony(pairURL) else { return }
             // A link pin is only a pre-ceremony hint. Custody and the mark answer
@@ -346,6 +360,97 @@ final class PairingCoordinator {
             state = .switchConfirmPending
         }
     }
+
+    #if SOLSTONE_SPL2
+    func submitKeyedPairingLink(
+        _ rawLink: Data,
+        sameComputer: Bool = false,
+        expectedJID: String? = nil,
+        expectedCAFingerprint: String? = nil
+    ) async {
+        guard state != .pairing else { return }
+        lastSubmissionWasSameComputer = sameComputer
+        pendingSwitchLink = nil
+        failedAddress = nil
+
+        guard let credentialStore, let slot = credentialStore.keyedSlot else {
+            state = .failed(.localSetup)
+            return
+        }
+        do {
+            guard try credentialStore.load() == nil,
+                  try credentialStore.carriedPairingRecord().invalidation == nil else {
+                state = .failed(.localSetup)
+                return
+            }
+        } catch {
+            state = .failed(.localSetup)
+            return
+        }
+
+        state = .pairing
+        let label = await SPLPairingDefaults.deviceLabelOffMainThread(deviceLabel)
+        let wipedLink = WipedBytes(copying: rawLink)
+        final class CancelBox: @unchecked Sendable {
+            private let lock = NSLock()
+            private var value = false
+            func cancel() { lock.withLock { value = true } }
+            var isCancelled: Bool { lock.withLock { value } }
+        }
+        let cancelBox = CancelBox()
+
+        do {
+            _ = try await withTaskCancellationHandler {
+                try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<KeyedPairingSlot.Snapshot, Error>) in
+                    SPLFFI.queue.async {
+                        defer { wipedLink.wipe() }
+                        var copy: Data
+                        if let base = wipedLink.baseAddress, wipedLink.count > 0 {
+                            copy = Data(bytes: base, count: wipedLink.count)
+                        } else {
+                            copy = Data()
+                        }
+                        defer { wipeDataInPlace(&copy) }
+                        do {
+                            let vacancy = try slot.current()
+                            let staged = try slot.issue(
+                                replacing: vacancy,
+                                link: copy,
+                                label: label,
+                                expectedJID: expectedJID,
+                                expectedCAFingerprint: expectedCAFingerprint,
+                                cancelled: { cancelBox.isCancelled }
+                            )
+                            continuation.resume(returning: staged)
+                        } catch {
+                            continuation.resume(throwing: error)
+                        }
+                    }
+                }
+            } onCancel: {
+                cancelBox.cancel()
+            }
+        } catch KeyedStorageError.wrongJournal {
+            state = .failed(.instanceMismatch)
+            return
+        } catch KeyedStorageError.cancelled {
+            state = .idle
+            return
+        } catch {
+            state = .failed(.localSetup)
+            return
+        }
+
+        do {
+            _ = try credentialStore.load()
+        } catch {
+            state = .saveFailed
+            return
+        }
+        await reactivate()
+        state = .paired
+    }
+    #endif
 
     func recordInvalidLink(reason: String) {
         state = .failed(.invalidLink(reason))
@@ -422,6 +527,12 @@ final class PairingCoordinator {
                 return
             }
             stored = loaded
+            #if SOLSTONE_SPL2
+            if stored.isKeyed {
+                state = .failed(.localSetup)
+                return
+            }
+            #endif
         } catch {
             pairingLog.error("pairing load failed during switch confirmation: \(String(describing: type(of: error)), privacy: .public)")
             state = .failed(.localSetup)
@@ -456,11 +567,60 @@ final class PairingCoordinator {
                 state = .failed(.localSetup)
                 return false
             }
+            #if SOLSTONE_SPL2
+            if stored.keyed?.phase == .unconfirmed {
+                do {
+                    if let slot = credentialStore.keyedSlot {
+                        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+                            SPLFFI.queue.async {
+                                do {
+                                    let snap = try slot.current()
+                                    if snap.phase == .unconfirmed, snap.binding?.handle == stored.keyed?.handle {
+                                        _ = try slot.change(snap, .discard)
+                                    } else if snap.phase != .vacant {
+                                        throw KeyedStorageError.staleRevision
+                                    }
+                                    continuation.resume()
+                                } catch {
+                                    continuation.resume(throwing: error)
+                                }
+                            }
+                        }
+                    }
+                    try await Task.detached { try credentialStore.delete() }.value
+                } catch {
+                    pairingLog.error("unconfirmed keyed pairing discard failed: \(String(describing: type(of: error)), privacy: .public)")
+                    state = .failed(.localSetup)
+                    return false
+                }
+                endSelfRetirement()
+                pendingSwitchLink = nil
+                clearJournalMarkConfirmation()
+                clearLastSuccessfulJournalContact()
+                await reactivate()
+                state = .idle
+                return true
+            }
+            #endif
             guard let invalidation = await beginInvalidation(for: stored),
                   await retireInvalidatedCredential(stored, invalidation: invalidation) else { return false }
             do {
-                try await Task.detached { try credentialStore.delete(after: invalidation) }.value
-                var completed = invalidation
+                do {
+                    try await Task.detached { try credentialStore.delete(after: invalidation) }.value
+                } catch PairingCredentialStoreError.staleGeneration {
+                    #if SOLSTONE_SPL2
+                    guard stored.isKeyed, isCredentialConfirmedAbsent(credentialStore) else {
+                        throw PairingCredentialStoreError.staleGeneration
+                    }
+                    var attempted = (try? credentialStore.carriedPairingRecord())?.invalidation ?? invalidation
+                    attempted.remoteRetirementAttempted = true
+                    attempted.remoteRetirementConfirmed = true
+                    try credentialStore.updateInvalidation(attempted)
+                    #else
+                    throw PairingCredentialStoreError.staleGeneration
+                    #endif
+                }
+                var completed = (try? credentialStore.carriedPairingRecord())?.invalidation ?? invalidation
                 completed.credentialCleanupPending = false
                 try credentialStore.updateInvalidation(completed)
                 try credentialStore.clearInvalidation(
@@ -563,6 +723,30 @@ final class PairingCoordinator {
         } else {
             retired = await retireOwnCredential(pairing, invalidation.operationID)
         }
+        #if SOLSTONE_SPL2
+        if pairing.isKeyed,
+           !credentialStore.owns(identity, operationID: invalidation.operationID),
+           isCredentialConfirmedAbsent(credentialStore) {
+            do {
+                var completed = invalidation
+                completed.remoteRetirementAttempted = true
+                completed.remoteRetirementConfirmed = true
+                completed.credentialCleanupPending = false
+                try credentialStore.updateInvalidation(completed)
+                try credentialStore.clearInvalidation(operationID: completed.operationID, fingerprint: completed.fingerprint, revision: completed.revision, expectedCurrentPairing: nil)
+                endSelfRetirement()
+                clearJournalMarkConfirmation()
+                clearLastSuccessfulJournalContact()
+                pendingSwitchLink = nil
+                await reactivate()
+                state = .idle
+            } catch {
+                state = .failed(.localSetup)
+                endSelfRetirement()
+            }
+            return
+        }
+        #endif
         guard credentialStore.owns(identity, operationID: invalidation.operationID) else {
             state = .failed(.localSetup)
             endSelfRetirement()
@@ -575,11 +759,24 @@ final class PairingCoordinator {
             var completed = invalidation
             completed.remoteRetirementAttempted = true
             completed.remoteRetirementConfirmed = retired
-            try credentialStore.updateInvalidation(completed, whilePairing: pairing)
-            guard let current = try loadPairing(), PairingCredentialRevision(from: current) == identity else {
+            do {
+                try credentialStore.updateInvalidation(completed, whilePairing: pairing)
+                guard let current = try loadPairing(), PairingCredentialRevision(from: current) == identity else {
+                    throw PairingCredentialStoreError.staleGeneration
+                }
+                try await Task.detached { try credentialStore.delete(after: invalidation) }.value
+            } catch PairingCredentialStoreError.staleGeneration {
+                #if SOLSTONE_SPL2
+                guard pairing.isKeyed, isCredentialConfirmedAbsent(credentialStore) else {
+                    throw PairingCredentialStoreError.staleGeneration
+                }
+                completed.remoteRetirementAttempted = true
+                completed.remoteRetirementConfirmed = true
+                try credentialStore.updateInvalidation(completed)
+                #else
                 throw PairingCredentialStoreError.staleGeneration
+                #endif
             }
-            try await Task.detached { try credentialStore.delete(after: invalidation) }.value
             completed.credentialCleanupPending = false
             try credentialStore.updateInvalidation(completed)
             try credentialStore.clearInvalidation(operationID: completed.operationID, fingerprint: completed.fingerprint, revision: completed.revision, expectedCurrentPairing: nil)
@@ -594,6 +791,16 @@ final class PairingCoordinator {
             endSelfRetirement()
         }
     }
+
+    #if SOLSTONE_SPL2
+    private func isCredentialConfirmedAbsent(_ credentialStore: PairingCredentialStore) -> Bool {
+        do {
+            return try credentialStore.load() == nil
+        } catch {
+            return false
+        }
+    }
+    #endif
 
     private func beginInvalidation(for pairing: StoredPairing) async -> CarriedPairingInvalidation? {
         let invalidation: CarriedPairingInvalidation
@@ -645,6 +852,20 @@ final class PairingCoordinator {
         attempted.remoteRetirementAttempted = true
         attempted.remoteRetirementConfirmed = retired
         do { try credentialStore.updateInvalidation(attempted, whilePairing: pairing) }
+        catch PairingCredentialStoreError.staleGeneration {
+            #if SOLSTONE_SPL2
+            if pairing.isKeyed, isCredentialConfirmedAbsent(credentialStore) {
+                attempted.remoteRetirementConfirmed = true
+                do {
+                    try credentialStore.updateInvalidation(attempted)
+                    return true
+                } catch {}
+            }
+            #endif
+            endSelfRetirement()
+            state = .failed(.localSetup)
+            return false
+        }
         catch {
             endSelfRetirement()
             state = .failed(.localSetup)
@@ -670,6 +891,13 @@ final class PairingCoordinator {
         }
         pendingMigrationDecision = record.decision
         let pairing = try? credentialStore.load()
+        #if SOLSTONE_SPL2
+        if pairing?.isKeyed == true {
+            pendingMigrationDecision = nil
+            replacementOfferVisible = false
+            return Task {}
+        }
+        #endif
         let currentRevision = pairing.map { PairingCredentialRevision(from: $0) }
         // Visibility is derived here; "shown" is recorded only once the offer
         // sheet is actually on screen, so a launch or a confirmation that never
@@ -1391,12 +1619,8 @@ final class PairingCoordinator {
             return MacStrings.macos_pairingcoordinator_pairinglinkcontainsaninvalidcharacter("\(character)")
         case .invalidBase32(.nonCanonicalPadBits):
             return MacStrings.macos_pairingcoordinator_pairinglinkcontainsinvalidencodeddata()
-        case .invalidVersion(let version):
-            return MacStrings.macos_pairingcoordinator_pairinglinkversionisunsupported("\(hexByte(version))")
-        case .unsupportedAddrType(let addressType):
-            return MacStrings.macos_pairingcoordinator_pairinglinkaddresstypeisunsupported("\(hexByte(addressType))")
-        case .unsupportedCAFingerprintTag(let tag):
-            return MacStrings.macos_pairingcoordinator_pairinglinkfingerprinttypeisunsupported("\(hexByte(tag))")
+        case .invalidVersion, .unsupportedAddrType, .unsupportedCAFingerprintTag:
+            return MacStrings.macos_app_pairinglinkismalformed()
         case .invalidRelayOrigin:
             return MacStrings.macos_pairingcoordinator_pairinglinkrelayoriginisinvalid()
         case .truncated(_, let count), .lengthMismatch(_, let count):
@@ -1406,10 +1630,6 @@ final class PairingCoordinator {
         case .disallowedDirectAddress, .malformedOuterURL:
             return MacStrings.macos_app_pairinglinkismalformed()
         }
-    }
-
-    private static func hexByte(_ value: UInt8) -> String {
-        String(format: "0x%02x", value)
     }
 }
 

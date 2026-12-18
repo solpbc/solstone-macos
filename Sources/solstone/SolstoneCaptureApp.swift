@@ -139,7 +139,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard userActivity.activityType == NSUserActivityTypeBrowsingWeb,
               let url = userActivity.webpageURL,
               url.scheme?.lowercased() == "https",
-              JournalLink(url.absoluteString) != .unrelated
+              JournalLink(url.absoluteString) != .unrelated || isPairingUniversalLink(url)
         else {
             return nil
         }

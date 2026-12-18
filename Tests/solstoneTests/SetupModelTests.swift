@@ -2226,6 +2226,12 @@ struct SetupModelTests {
             triggerTunnelConnectedSync: { _ in },
             journalURLOpener: { _ in false }
         )
+        #if SOLSTONE_SPL2
+        state.startLocalKeyedPairing = { .failure(.init(kind: .transport)) }
+        let failureMessage = UICopy.SAME_MACHINE_LINK_UNREACHABLE
+        #else
+        let failureMessage = UICopy.SETUP_COULDNT_VERIFY_MARK
+        #endif
         model.attach(state)
 
         let handoffID = UUID()
@@ -2243,16 +2249,16 @@ struct SetupModelTests {
         #expect(counter.count == 1)
 
         try await waitUntil {
-            model.connectionStepState == .failed(UICopy.SETUP_COULDNT_VERIFY_MARK)
+            model.connectionStepState == .failed(failureMessage)
         }
-        #expect(model.connectionStepState == .failed(UICopy.SETUP_COULDNT_VERIFY_MARK))
+        #expect(model.connectionStepState == .failed(failureMessage))
         #expect(counter.count == 2)
 
         model.retryConnection()
         #expect(model.connectionStepState == .connecting)
         #expect(counter.count == 2)
         try await waitUntil {
-            model.connectionStepState == .failed(UICopy.SETUP_COULDNT_VERIFY_MARK)
+            model.connectionStepState == .failed(failureMessage)
         }
         #expect(counter.count == 2)
 
@@ -2260,7 +2266,7 @@ struct SetupModelTests {
         #expect(model.connectionStepState == .connecting)
         #expect(counter.count == 2)
         try await waitUntil {
-            model.connectionStepState == .failed(UICopy.SETUP_COULDNT_VERIFY_MARK)
+            model.connectionStepState == .failed(failureMessage)
         }
         #expect(counter.count == 2)
     }
