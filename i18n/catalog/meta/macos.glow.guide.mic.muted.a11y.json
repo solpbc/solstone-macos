@@ -1,0 +1,16 @@
+{
+  "description": "microphone muted",
+  "context": "the solstone app on macOS, in glow guide. Accessibility state on the type-instead guide tile indicating typing mutes the microphone.",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 80,
+  "source_revision": "5ccc5f2e054d8611fa8d53350ff7d6f21ea485eb3858ccda086d07318d70f5f3",
+  "risk": "routine",
+  "auto_merge": true
+}

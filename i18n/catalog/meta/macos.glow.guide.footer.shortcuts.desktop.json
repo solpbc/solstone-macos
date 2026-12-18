@@ -1,0 +1,16 @@
+{
+  "description": "you can also set a keyboard shortcut in glow settings to open a glow from anywhere.",
+  "context": "the solstone app on macOS, in glow guide. Quiet first footer line below the 2x2 grid noting the optional global shortcut in glow settings.",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 200,
+  "source_revision": "b642ac10411f98d847faacba4aaceb696ae688c65434e8dd1ddc28dfeb5b7f06",
+  "risk": "routine",
+  "auto_merge": true
+}

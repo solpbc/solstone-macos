@@ -1,0 +1,16 @@
+{
+  "description": "type instead",
+  "context": "the solstone app on macOS, in glow guide. Short title for the second guide tile showing how to switch from voice to typing.",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 60,
+  "source_revision": "9b0414f18117b685e67f9bc85e6d53d01361feb6d168023b69d7cd5dc2dace35",
+  "risk": "routine",
+  "auto_merge": true
+}

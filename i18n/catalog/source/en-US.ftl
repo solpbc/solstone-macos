@@ -3782,11 +3782,35 @@ macos.glow.guide.desktop.title = how glow works
 
 macos.glow.guide.desktop.body = in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice.
 
-macos.glow.guide.desktop.gestures1 = speak aloud, or start typing anywhere. typing mutes the microphone. click the edge to return to voice.
-
-macos.glow.guide.desktop.gestures2.focusends = press esc or close the window to finish. switching away, minimizing, or locking your screen ends the glow too.
-
 macos.glow.guide.desktop.cta = got it
+
+macos.glow.guide.motion.pause.a11y = pause animations
+
+macos.glow.guide.motion.play.a11y = play animations
+
+macos.glow.guide.mic.on.a11y = microphone on
+
+macos.glow.guide.mic.muted.a11y = microphone muted
+
+macos.glow.guide.tile.open.title = open a glow
+
+macos.glow.guide.tile.type.title = type instead
+
+macos.glow.guide.tile.voice.title = return to voice
+
+macos.glow.guide.tile.finish.title = finish
+
+macos.glow.guide.tile.open.caption.mac = ⌘G in app · menu bar
+
+macos.glow.guide.tile.type.caption.desktop = click middle or start typing
+
+macos.glow.guide.tile.voice.caption.mac = click edge or ⌘⇧M
+
+macos.glow.guide.tile.finish.caption.mac = esc, ⌘W, or hover top-right ×
+
+macos.glow.guide.footer.shortcuts.desktop = you can also set a keyboard shortcut in glow settings to open a glow from anywhere.
+
+macos.glow.guide.footer.desktop = typing mutes the microphone. switching away, minimizing, or locking your screen ends the glow too.
 
 macos.glow.settings.title = glow
 

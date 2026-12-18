@@ -1,0 +1,16 @@
+{
+  "description": "click edge or ⌘⇧M",
+  "context": "the solstone app on macOS, in glow guide. Concise single-line caption under the return-to-voice tile. Keep ⌘⇧M unchanged.",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 80,
+  "source_revision": "0748420ca43c3c0098fdd4f5390b6c6ec6b2784dc90475def6ab320851335567",
+  "risk": "routine",
+  "auto_merge": true
+}

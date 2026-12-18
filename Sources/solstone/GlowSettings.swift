@@ -66,7 +66,8 @@ struct GlowSettings: View {
             }
             Button(MacStrings.macos_glow_settings_guide_button()) { replay = true }
                 .sheet(isPresented: $replay) {
-                    GlowGuide { replay = false; return true }
+                    GlowGuide(context: .replay) { replay = false; return true }
+                        .onExitCommand { replay = false }
                         .allowsAppQuitWhilePresented()
                         .presentationBackground(.clear)
                 }

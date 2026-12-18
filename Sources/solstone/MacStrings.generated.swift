@@ -6094,18 +6094,78 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_glow_guide_desktop_gestures1() -> String {
-        render("m6d61636f732e676c6f772e67756964652e6465736b746f702e676573747572657331", [])
-    }
-
-    @usableFromInline
-    static func macos_glow_guide_desktop_gestures2_focusends() -> String {
-        render("m6d61636f732e676c6f772e67756964652e6465736b746f702e6765737475726573322e666f637573656e6473", [])
-    }
-
-    @usableFromInline
     static func macos_glow_guide_desktop_title() -> String {
         render("m6d61636f732e676c6f772e67756964652e6465736b746f702e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_guide_footer_desktop() -> String {
+        render("m6d61636f732e676c6f772e67756964652e666f6f7465722e6465736b746f70", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_guide_footer_shortcuts_desktop() -> String {
+        render("m6d61636f732e676c6f772e67756964652e666f6f7465722e73686f7274637574732e6465736b746f70", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_guide_mic_muted_a11y() -> String {
+        render("m6d61636f732e676c6f772e67756964652e6d69632e6d757465642e61313179", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_guide_mic_on_a11y() -> String {
+        render("m6d61636f732e676c6f772e67756964652e6d69632e6f6e2e61313179", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_guide_motion_pause_a11y() -> String {
+        render("m6d61636f732e676c6f772e67756964652e6d6f74696f6e2e70617573652e61313179", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_guide_motion_play_a11y() -> String {
+        render("m6d61636f732e676c6f772e67756964652e6d6f74696f6e2e706c61792e61313179", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_guide_tile_finish_caption_mac() -> String {
+        render("m6d61636f732e676c6f772e67756964652e74696c652e66696e6973682e63617074696f6e2e6d6163", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_guide_tile_finish_title() -> String {
+        render("m6d61636f732e676c6f772e67756964652e74696c652e66696e6973682e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_guide_tile_open_caption_mac() -> String {
+        render("m6d61636f732e676c6f772e67756964652e74696c652e6f70656e2e63617074696f6e2e6d6163", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_guide_tile_open_title() -> String {
+        render("m6d61636f732e676c6f772e67756964652e74696c652e6f70656e2e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_guide_tile_type_caption_desktop() -> String {
+        render("m6d61636f732e676c6f772e67756964652e74696c652e747970652e63617074696f6e2e6465736b746f70", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_guide_tile_type_title() -> String {
+        render("m6d61636f732e676c6f772e67756964652e74696c652e747970652e7469746c65", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_guide_tile_voice_caption_mac() -> String {
+        render("m6d61636f732e676c6f772e67756964652e74696c652e766f6963652e63617074696f6e2e6d6163", [])
+    }
+
+    @usableFromInline
+    static func macos_glow_guide_tile_voice_title() -> String {
+        render("m6d61636f732e676c6f772e67756964652e74696c652e766f6963652e7469746c65", [])
     }
 
     @usableFromInline

@@ -1,0 +1,16 @@
+{
+  "description": "typing mutes the microphone. switching away, minimizing, or locking your screen ends the glow too.",
+  "context": "the solstone app on macOS, in glow guide. Quiet final footer line below the 2x2 grid explaining that typing mutes the microphone and switching away, minimizing, or locking ends the glow.",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 220,
+  "source_revision": "20ac063ae1faf070886cf38ea5a995b33bd287206dd733b2f2707bf10f65cc70",
+  "risk": "routine",
+  "auto_merge": true
+}

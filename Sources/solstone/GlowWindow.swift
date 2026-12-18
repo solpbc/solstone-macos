@@ -270,20 +270,24 @@ final class GlowWindow: NSWindow {
 
     func guide(_ proceed: @escaping () -> Bool) {
         guard let contentView else { return }
-        let view = NSHostingView(rootView: GlowGuide { [weak self] in
+        let view = NSHostingView(rootView: GlowGuide(context: .firstUse) { [weak self] in
             guard proceed() else { return false }
             self?.card?.removeFromSuperview()
             self?.card = nil
             return true
         })
+        view.sizingOptions = [.intrinsicContentSize, .minSize, .maxSize]
         card = view
         view.translatesAutoresizingMaskIntoConstraints = false
         contentView.addSubview(view)
+        let preferredWidth = view.widthAnchor.constraint(equalToConstant: GlowGuideLayout.maxCardWidth)
+        preferredWidth.priority = .defaultHigh
         NSLayoutConstraint.activate([
             view.centerXAnchor.constraint(equalTo: contentView.centerXAnchor),
             view.centerYAnchor.constraint(equalTo: contentView.centerYAnchor),
-            view.widthAnchor.constraint(lessThanOrEqualTo: contentView.widthAnchor, constant: -32),
-            view.heightAnchor.constraint(lessThanOrEqualTo: contentView.heightAnchor, constant: -16)
+            preferredWidth,
+            view.widthAnchor.constraint(lessThanOrEqualTo: contentView.widthAnchor, constant: -GlowGuideLayout.horizontalMargin),
+            view.heightAnchor.constraint(lessThanOrEqualTo: contentView.heightAnchor, constant: -GlowGuideLayout.verticalMargin)
         ])
         makeFirstResponder(view)
     }
@@ -312,40 +316,5 @@ final class GlowWindow: NSWindow {
            (banner.isHidden || !banner.frame.contains(event.locationInWindow)),
            opening?.point(event) == true { return }
         super.sendEvent(event)
-    }
-}
-
-struct GlowGuide: View {
-    @Environment(\.colorScheme) private var scheme
-    @State private var failed = false
-    var proceed: () -> Bool
-    private var dark: Bool { scheme == .dark }
-    private func ink(_ rgb: Int) -> Color { GlowPalette.color(rgb) }
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text(MacStrings.macos_glow_guide_desktop_title()).font(.title2.weight(.semibold))
-            Text(MacStrings.macos_glow_guide_desktop_body())
-            Text(MacStrings.macos_glow_guide_desktop_gestures1())
-            Text(MacStrings.macos_glow_guide_desktop_gestures2_focusends())
-            if failed {
-                Text(MacStrings.macos_glow_settings_savefailed())
-                    .foregroundStyle(GlowPalette.danger(dark: dark))
-            }
-            Button { failed = !proceed() } label: {
-                Text(MacStrings.macos_glow_guide_desktop_cta()).fontWeight(.semibold)
-                    .foregroundStyle(ink(0x1A1A1A))
-                    .padding(.horizontal, 20).padding(.vertical, 10)
-                    .background(ink(0xE8913A), in: Capsule())
-            }
-            .keyboardShortcut(.defaultAction)
-            .buttonStyle(.plain)
-        }
-        .lineSpacing(2)
-        .fixedSize(horizontal: false, vertical: true)
-        .padding(22)
-        .frame(maxWidth: 420, alignment: .leading)
-        .foregroundStyle(ink(dark ? 0xFCF3E4 : 0x1A1A1A))
-        .background(ink(dark ? 0x2B231C : 0xFEFCF8), in: RoundedRectangle(cornerRadius: 18))
-        .overlay(RoundedRectangle(cornerRadius: 18).stroke(ink(dark ? 0x514840 : 0xE2D7BF)))
     }
 }

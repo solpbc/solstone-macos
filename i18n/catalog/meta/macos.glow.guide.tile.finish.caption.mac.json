@@ -1,0 +1,16 @@
+{
+  "description": "esc, ⌘W, or hover top-right ×",
+  "context": "the solstone app on macOS, in glow guide. Concise single-line caption under the finish tile. Keep esc, ⌘W, and × unchanged.",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 80,
+  "source_revision": "121afa940562142867b7467261b3ecdd6162ee21e456f128217a66ede03166c9",
+  "risk": "routine",
+  "auto_merge": true
+}
