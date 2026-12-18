@@ -7,18 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.101] - 2026-12-18
+
 ### Added
 
-- once your journal is updated, you can pair with it on a newer connection, confirming your journal's mark before pairing finishes. existing pairings keep working without changes.
+- once your journal is updated, pairing with it asks you to compare the mark the app shows with the one in your journal's network app, and nothing goes into your journal until you confirm. existing pairings keep working.
 
 ### Changed
 
-- when you pair the solstone app with the journal on this mac, you confirm its mark before anything goes into your journal.
+- pairing the solstone app with your journal on this mac, from setup or settings, now asks for that comparison once your journal is updated.
 
 ### Fixed
 
-- longer glows now reach your journal in five-minute sections. within each section, your speech stays together until you stop the microphone or type.
-- the audio total in the status pane and on the audio page of the solstone app on your mac previously stayed at "nothing yet" even while audio went into your journal. new audio the app takes in for your journal is now counted, excluding music silenced from computer sound, without adding earlier audio back.
+- in a glow, your speech could reach your journal in separate pieces. longer glows now reach your journal in five-minute segments, and within each segment your speech stays together until the microphone goes off or you start typing.
+- the audio total in the status pane and on the audio page of the solstone app on your mac previously stayed at "nothing yet" even while audio went into your journal. new audio the app takes in for your journal is now counted, excluding what the "silence music in computer sound" setting silences. audio from before this update isn't added to the total.
 
 ## [2.0.100] - 2026-12-16
 
