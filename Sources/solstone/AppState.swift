@@ -113,6 +113,17 @@ public final class AppState {
         generation == sessionGeneration && canOpenJournalForImport && !pauseManager.isPaused && !config.syncPaused && !Task.isCancelled
     }
 
+    /// Turns last replies on or off by what the journal listed. Only a list the journal returned decides.
+    private func settleFinals(_ listed: [String]?, identity: String) async {
+        guard let listed else { return }
+        let takes = listed.contains("agent_sessions_v2")
+        if takes && agentSessions.finals != true {
+            await updateSessions("finals", token: identity)
+        } else if !takes && agentSessions.finals == true {
+            await updateSessions("finals")
+        }
+    }
+
     private func deliverSessions() async {
         let generation = sessionGeneration
         guard let client = folderSourceClient, sessionsCurrent(generation),
@@ -121,26 +132,30 @@ public final class AppState {
             await updateSessions("status")
             return
         }
-        await updateSessions("scan", token: identity)
-        let pending = agentSessions.codex.pending + agentSessions.claudeCode.pending > 0
+        // Settle last replies before reading, so that a one-time import that
+        // finishes in one pass is read with them.
+        await updateSessions("status")
         let anyOn = [agentSessions.codex, agentSessions.claudeCode].contains { $0.enabled || $0.busy }
-        let finalsOn = agentSessions.finals == true
-        let wantFinals = anyOn && !finalsOn && (askedFinals.map { Date().timeIntervalSince($0) >= 600 } ?? true)
-        guard pending || wantFinals else { return }
-        let fetched = try? await client.capabilities(serverURL: address)
-        guard sessionsCurrent(generation) else { return }
-        // Only a list the journal returned turns last replies on or off.
-        if let fetched {
-            let takes = fetched.contains("agent_sessions_v2")
-            if takes && !finalsOn {
-                await updateSessions("finals", token: identity)
-            } else if !takes && finalsOn {
-                await updateSessions("finals")
-            }
+        var fetched: [String]?? = nil
+        if anyOn && agentSessions.finals != true
+            && (askedFinals.map { Date().timeIntervalSince($0) >= 600 } ?? true) {
+            let listed = try? await client.capabilities(serverURL: address)
+            guard sessionsCurrent(generation) else { return }
+            await settleFinals(listed, identity: identity)
+            askedFinals = Date()
+            fetched = .some(listed)
         }
-        if wantFinals { askedFinals = Date() }
-        guard pending else { return }
-        let supported = fetched ?? []
+        await updateSessions("scan", token: identity)
+        guard agentSessions.codex.pending + agentSessions.claudeCode.pending > 0 else { return }
+        let listed: [String]?
+        if let fetched {
+            listed = fetched
+        } else {
+            listed = try? await client.capabilities(serverURL: address)
+        }
+        guard sessionsCurrent(generation) else { return }
+        await settleFinals(listed, identity: identity)
+        let supported = listed ?? []
         guard supported.contains("agent_sessions_v1") else {
             if agentSessions.claudeCode.pending > 0 { _ = await AgentSessionBridge.trouble("claude_code") }
             if agentSessions.codex.pending > 0 { _ = await AgentSessionBridge.trouble("codex") }

@@ -103,6 +103,10 @@ struct State {
     // When a group's last reply becomes quiet enough to send.
     #[serde(default)]
     due: BTreeMap<String, i64>,
+    // Last replies found in a pass, sent when the pass ends, so that a
+    // prompt read later in the same pass can still claim its reply.
+    #[serde(default)]
+    held: BTreeMap<String, Turn>,
 }
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct Delivery {
@@ -367,11 +371,22 @@ fn scan_with_budget(
                 if row.context.as_ref().is_some_and(|c| state.seen.contains(c)) {
                     row.reply = None;
                 }
+                // A reply that rides with its prompt is not sent again
+                // alone, from this session or from a copy of it. Turning
+                // last replies on rereads every session, so this need only
+                // be kept while they are on.
+                let carried = (finals && row.reply.is_some())
+                    .then(|| row.context.clone())
+                    .flatten();
                 let known = row
                     .alias
                     .as_ref()
                     .is_some_and(|alias| alias != &row.id && !state.seen.insert(alias.clone()));
                 if !state.seen.insert(row.id.clone()) || known {
+                    // Sent before last replies were kept, with its reply.
+                    if let Some(c) = carried {
+                        state.seen.insert(c);
+                    }
                     continue;
                 }
                 if agent == ClaudeCode {
@@ -384,6 +399,9 @@ fn scan_with_budget(
                         *count -= 1;
                         continue;
                     }
+                }
+                if let Some(c) = carried {
+                    state.seen.insert(c);
                 }
                 let (day, segment) = window(&zone, row.ms)?;
                 buffered += row.input.len() + row.reply.as_ref().map_or(0, String::len) + 256;
@@ -409,9 +427,15 @@ fn scan_with_budget(
                     state.due.insert(group, quiet);
                 }
             } else if state.once.is_none() || last.ms <= state.through {
-                state.seen.insert(last.id.clone());
-                let (day, segment) = window(&zone, last.ms)?;
                 buffered += last.reply.as_ref().map_or(0, String::len) + 256;
+                state.held.entry(last.id.clone()).or_insert(last);
+            }
+        }
+    }
+    if !state.more {
+        for (id, last) in std::mem::take(&mut state.held) {
+            if finals && state.seen.insert(id) {
+                let (day, segment) = window(&zone, last.ms)?;
                 lasts.entry((day, segment)).or_default().push(last);
             }
         }
@@ -710,6 +734,7 @@ fn dispatch_at(
                     state.more = false;
                     state.error = false;
                     state.due.clear();
+                    state.held.clear();
                     dirty = true
                 }
                 _ => return Err(io::ErrorKind::InvalidInput.into()),
@@ -725,6 +750,7 @@ fn dispatch_at(
         if op == "repair" || changed_pair {
             state.resume_at = None;
             state.due.clear();
+            state.held.clear();
             state.files.clear();
             state.seen.clear();
             state.covered.clear();

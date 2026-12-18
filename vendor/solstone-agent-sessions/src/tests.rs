@@ -460,10 +460,13 @@ fn thanks(at: &str) -> Value {
     json!({"type":"user","uuid":"u2","parentUuid":"s1","origin":{"kind":"human"},"sessionId":SESSION,"timestamp":at,"message":{"content":"thanks"}})
 }
 fn staged(dir: &Path) -> Vec<Value> {
+    staged_for(dir, ClaudeCode)
+}
+fn staged_for(dir: &Path, agent: Agent) -> Vec<Value> {
     let mut found: Vec<_> = [dir.to_owned(), dir.join("final")]
         .iter()
         .filter(|d| d.exists())
-        .flat_map(|d| pending_in(d, ClaudeCode, false).unwrap())
+        .flat_map(|d| pending_in(d, agent, false).unwrap())
         .collect();
     found.sort_by(|a, b| a.token.cmp(&b.token));
     found
@@ -745,6 +748,12 @@ fn only_a_reply_to_the_owners_own_finished_turn_is_final() {
     )
     .unwrap();
     assert!(turns[1].reply.is_none());
+    // A turn that ended on an error notice did not finish.
+    let mut failed = rows.clone();
+    failed.push(json!({"type":"user","uuid":"u5","parentUuid":"s1","origin":{"kind":"human"},"sessionId":SESSION,"timestamp":AT,"message":{"content":"and the timer?"}}));
+    failed.push(json!({"type":"assistant","uuid":"a5","parentUuid":"u5","sessionId":SESSION,"timestamp":AT,"message":{"id":"m5","content":[{"type":"text","text":"Let me check the timer"}]}}));
+    failed.push(json!({"type":"assistant","uuid":"e5","parentUuid":"a5","isApiErrorMessage":true,"sessionId":SESSION,"timestamp":AT,"message":{"id":"e","model":"<synthetic>","content":[{"type":"text","text":"API Error"}]}}));
+    assert!(last_of(&failed).is_none());
 }
 #[test]
 fn unsent_final_still_rides_with_the_next_prompt_and_forks_repeat_nothing() {
@@ -814,8 +823,142 @@ fn unsent_final_still_rides_with_the_next_prompt_and_forks_repeat_nothing() {
 }
 #[test]
 fn a_state_written_before_final_replies_loads() {
-    let mut v = serde_json::to_value(State::default()).unwrap();
-    v.as_object_mut().unwrap().remove("due");
-    let state: State = serde_json::from_value(v).unwrap();
-    assert!(state.due.is_empty());
+    // As written before last replies were kept.
+    let old = r#"{"more":false,"resume_at":null,"pairing":"p","selected_home":null,"enabled":true,"once":null,"snapshot":{},"through":0,"files":{},"seen":["s"],"covered":[],"history_day":0,"fallback":{},"error":false}"#;
+    let state: State = serde_json::from_str(old).unwrap();
+    assert!(state.due.is_empty() && state.held.is_empty() && state.seen.contains("s"));
+}
+#[test]
+fn a_reply_a_copied_session_already_carried_is_not_sent_again() {
+    const REPLY: &str = "The last unit fails: beep.h is missing.";
+    // The copy is read before or after the session it came from, and its
+    // prompt went out now or before last replies were kept.
+    for fork in [
+        "02345678-1234-1234-1234-123456789abc",
+        "32345678-1234-1234-1234-123456789abc",
+    ] {
+        for before in [false, true] {
+            let tmp = tempfile::tempdir().unwrap();
+            let dir = tmp.path();
+            let logs = dir.join("projects/p");
+            folder(&logs).unwrap();
+            let rows = claude_session([AT, AT, "2026-08-04T12:01:00Z"]);
+            fs::write(logs.join(format!("{SESSION}.jsonl")), lines(&rows)).unwrap();
+            let mut copied: Vec<Value> = rows
+                .iter()
+                .chain([&thanks("2026-08-04T12:02:00Z")])
+                .map(|r| {
+                    let mut r = r.clone();
+                    r["sessionId"] = json!(fork);
+                    r
+                })
+                .collect();
+            copied.last_mut().unwrap()["uuid"] = json!("u3");
+            fs::write(logs.join(format!("{fork}.jsonl")), lines(&copied)).unwrap();
+            let mut state = State {
+                enabled: true,
+                ..State::default()
+            };
+            scan(dir, dir, ClaudeCode, &mut state, i64::MAX / 2, !before).unwrap();
+            if before {
+                state.files.clear();
+                scan(dir, dir, ClaudeCode, &mut state, i64::MAX / 2, true).unwrap();
+            }
+            let sent = staged(dir).iter().filter(|t| t["reply"] == REPLY).count();
+            assert_eq!(sent, 1, "{fork} {before}");
+            assert!(state.held.is_empty());
+        }
+    }
+}
+#[test]
+fn codex_answer_a_copied_session_already_carried_is_not_sent_again() {
+    for fork in [
+        "00000000-0123-4567-89ab-0123456789ab",
+        "ffffffff-0123-4567-89ab-0123456789ab",
+    ] {
+        for before in [false, true] {
+            let tmp = tempfile::tempdir().unwrap();
+            let dir = tmp.path();
+            let logs = dir.join("sessions");
+            folder(&logs).unwrap();
+            let mut rows = codex();
+            rows.push(json!({"type":"response_item","timestamp":"2026-08-04T12:02:00Z","payload":{"role":"assistant","type":"message","phase":"final_answer","content":[{"type":"output_text","text":"done"}]}}));
+            fs::write(
+                logs.join("rollout-2026-08-04T12-00-00-01234567-0123-4567-89ab-0123456789ab.jsonl"),
+                lines(&rows),
+            )
+            .unwrap();
+            rows[0]["payload"]["id"] = json!("two");
+            rows.push(json!({"type":"event_msg","timestamp":"2026-08-04T12:03:00Z","payload":{"type":"user_message","message":"thanks"}}));
+            fs::write(
+                logs.join(format!("rollout-2026-08-04T12-00-00-{fork}.jsonl")),
+                lines(&rows),
+            )
+            .unwrap();
+            let mut state = State {
+                enabled: true,
+                ..State::default()
+            };
+            scan(dir, dir, Codex, &mut state, i64::MAX / 2, !before).unwrap();
+            if before {
+                state.files.clear();
+                scan(dir, dir, Codex, &mut state, i64::MAX / 2, true).unwrap();
+            }
+            let sent = staged_for(dir, Codex)
+                .iter()
+                .filter(|t| t["reply"] == "done")
+                .count();
+            assert_eq!(sent, 1, "{fork} {before}");
+        }
+    }
+}
+#[test]
+fn a_codex_turn_the_owner_stopped_has_no_last_reply() {
+    let mut rows = codex();
+    rows.push(json!({"type":"response_item","timestamp":"2026-08-04T12:01:00Z","payload":{"role":"assistant","type":"message","phase":"final_answer","content":[{"type":"output_text","text":"done"}]}}));
+    let last = |rows: &[Value]| {
+        reader::read_part(
+            lines(rows).as_bytes(),
+            Codex,
+            None,
+            &mut reader::Codex::default(),
+        )
+        .unwrap()
+        .1
+    };
+    assert!(last(&rows).is_some());
+    rows.push(json!({"type":"event_msg","timestamp":"2026-08-04T12:02:00Z","payload":{"type":"turn_aborted"}}));
+    assert!(last(&rows).is_none());
+}
+#[test]
+fn a_first_one_time_import_settled_before_it_reads_keeps_last_replies() {
+    let tmp = tempfile::tempdir().unwrap();
+    let root = tmp.path();
+    let logs = root.join("claude_code/projects/p");
+    folder(&logs).unwrap();
+    let call = |op: &str, name: &str, token: &str| {
+        dispatch_at(root, op, name, token, |agent| Ok(root.join(agent.name()))).unwrap()
+    };
+    let path = logs.join(format!("{SESSION}.jsonl"));
+    fs::write(
+        &path,
+        lines(&claude_session([AT, AT, "2026-08-04T12:01:00Z"])),
+    )
+    .unwrap();
+    File::options()
+        .write(true)
+        .open(&path)
+        .unwrap()
+        .set_modified(SystemTime::now() - std::time::Duration::from_secs(3600))
+        .unwrap();
+    // A fresh device: no source on and no word yet on last replies.
+    call("once", "claude_code", "");
+    let before = call("status", "", "");
+    assert_eq!(before["claude_code"]["busy"], true);
+    assert_eq!(before["finals"], false);
+    call("finals", "", "one");
+    let status = call("scan", "", "one");
+    assert_eq!(status["finals"], true);
+    assert_eq!(status["claude_code"]["busy"], false);
+    assert_eq!(status["claude_code"]["pending"], 2);
 }

@@ -3,14 +3,14 @@
 
 use super::{Agent, digest};
 use jiff::Timestamp;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::{
     collections::{HashMap, HashSet},
     io::{self, BufRead, Read},
 };
 
-#[derive(Serialize, Debug, Clone, PartialEq)]
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 pub(crate) struct Turn {
     pub id: String,
     #[serde(skip)]
@@ -131,6 +131,10 @@ impl Claude {
             && text_blocks(&m["content"], "text")
                 .is_some_and(|s| s.starts_with("[Request interrupted by user"))
         {
+            self.breaks.insert(uuid.to_owned());
+        }
+        // A turn that ends on such a notice did not finish.
+        if r["type"] == "assistant" && synthetic {
             self.breaks.insert(uuid.to_owned());
         }
         if r["type"] == "assistant"
