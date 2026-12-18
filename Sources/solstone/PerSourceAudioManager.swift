@@ -27,6 +27,7 @@ public final class PerSourceAudioManager: @unchecked Sendable {
 
     private var sourceWriters: [String: SourceWriter] = [:]  // keyed by source ID
     private var finishingWriters: [String: SourceWriter] = [:]
+    private var finishedAcceptedSpans: [String: [(Double, Double)]] = [:]
     private var finishCompleted = false
     private var micMetadata: [String: AudioInputDevice] = [:]  // keyed by device UID
     private let outputDirectory: URL
@@ -72,12 +73,12 @@ public final class PerSourceAudioManager: @unchecked Sendable {
     }
 
     public func acceptedAudioSpans() -> [String: [(Double, Double)]] {
-        lock.lock()
-        let pairs = sourceWriters.map { ($0.key, $0.value.writer) }
-        lock.unlock()
-        var spans: [String: [(Double, Double)]] = [:]
-        for (id, writer) in pairs {
-            let accepted = writer.acceptedSpansSnapshot()
+        let (writers, completed) = lock.withLock {
+            (sourceWriters.merging(finishingWriters) { _, finishing in finishing }, finishedAcceptedSpans)
+        }
+        var spans = completed
+        for (id, source) in writers {
+            let accepted = source.writer.acceptedSpansSnapshot()
             if !accepted.isEmpty { spans[id] = accepted }
         }
         return spans
@@ -361,7 +362,13 @@ public final class PerSourceAudioManager: @unchecked Sendable {
             return a.timingInfo.trackType.sourceID < b.timingInfo.trackType.sourceID
         }
 
-        clearState()
+        var completedSpans: [String: [(Double, Double)]] = [:]
+        for (id, source) in writers {
+            let accepted = source.writer.acceptedSpansSnapshot()
+            if !accepted.isEmpty { completedSpans[id] = accepted }
+        }
+
+        clearState(acceptedSpans: completedSpans)
 
         // A healthy source that produced no audio left no file and has nothing to
         // remix. A file that exists without accepted audio still goes on, honestly.
@@ -425,8 +432,9 @@ public final class PerSourceAudioManager: @unchecked Sendable {
     }
 
     /// Clear all state after finishAll (thread-safe helper for async context)
-    private func clearState() {
+    private func clearState(acceptedSpans: [String: [(Double, Double)]]) {
         lock.lock()
+        finishedAcceptedSpans = acceptedSpans
         sourceWriters.removeAll()
         finishingWriters.removeAll()
         boundaryCaptures.removeAll()

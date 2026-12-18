@@ -308,6 +308,296 @@ struct CaptureCounterTests {
         #expect(read.screen.isEmpty)
     }
 
+    @Test func acceptedSpansSurviveFinishAllIncludingDeferredSilenceAndDetachedMic() async throws {
+        let root = try makeTempDirectory("manager-spans-finish")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let manager = PerSourceAudioManager(outputDirectory: root, timePrefix: "120000")
+        let origin = CMTime(seconds: 12_345, preferredTimescale: 48_000)
+        manager.setSegmentStartTime(origin)
+        _ = try manager.startSystemAudio()
+        let sysWriter = try #require(manager._sourceWriterForTesting(AudioTrackType.systemSourceID))
+        sysWriter.appendPCMBuffer(try pcm(frames: 48_000), presentationTime: origin)
+        // Smaller than the silence batch limit so it stays buffered until finish().
+        sysWriter.appendPCMBuffer(
+            try silentPCM(frames: 24_000),
+            presentationTime: CMTimeAdd(origin, CMTime(seconds: 1.0, preferredTimescale: 48_000))
+        )
+
+        let micUID = "mic-detached"
+        let micWriter = try SingleTrackAudioWriter(
+            url: root.appendingPathComponent("120000_audio_\(micUID).m4a"),
+            trackType: .microphone(name: "Detached", deviceUID: micUID),
+            segmentStartTime: origin
+        )
+        manager._addSourceWriterForTesting(
+            micWriter,
+            device: AudioInputDevice(id: 9, name: "Detached", uid: micUID, manufacturer: nil, sampleRate: 48_000, transportType: .usb)
+        )
+        micWriter.appendPCMBuffer(
+            try pcm(frames: 24_000),
+            presentationTime: CMTimeAdd(origin, CMTime(seconds: 2.0, preferredTimescale: 48_000))
+        )
+        manager.removeMicrophone(deviceUID: micUID)
+
+        let inputs = await manager.finishAll()
+        #expect(inputs.count == 2)
+
+        let after = manager.acceptedAudioSpans()
+        let sysSpans = try #require(after[AudioTrackType.systemSourceID])
+        #expect(sysSpans.count == 1)
+        #expect(abs(sysSpans[0].0 - 0.0) < 0.001)
+        #expect(abs(sysSpans[0].1 - 1.5) < 0.001)
+
+        let micSpans = try #require(after[micUID])
+        #expect(micSpans.count == 1)
+        #expect(abs(micSpans[0].0 - 2.0) < 0.001)
+        #expect(abs(micSpans[0].1 - 2.5) < 0.001)
+
+        #expect(manager.acceptedAudioSpans()[AudioTrackType.systemSourceID]?.count == 1)
+        _ = await manager.finishAll()
+        #expect(manager.acceptedAudioSpans()[AudioTrackType.systemSourceID]?.count == 1)
+        #expect(manager.acceptedAudioSpans()[micUID]?.count == 1)
+    }
+
+    @Test func acceptedSpansRemainReadableWhileFinishHoldsWriterLockAndWritersReleaseAfterFinish() async throws {
+        let root = try makeTempDirectory("manager-spans-in-flight")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let manager = PerSourceAudioManager(outputDirectory: root, timePrefix: "120000")
+        let origin = CMTime(seconds: 1000, preferredTimescale: 48_000)
+        manager.setSegmentStartTime(origin)
+
+        let entered = LockedCounter()
+        let gate = DispatchSemaphore(value: 0)
+        defer { gate.signal() }
+        weak var weakWriter: SingleTrackAudioWriter?
+
+        do {
+            _ = try manager.startSystemAudio()
+            let writer = try #require(manager._sourceWriterForTesting(AudioTrackType.systemSourceID))
+            weakWriter = writer
+            writer.appendPCMBuffer(try pcm(frames: 48_000), presentationTime: origin)
+            // Hook runs while writer.lock is held inside finish()'s trailing silence flush.
+            writer._nativeAppendHookForTesting = {
+                entered.increment()
+                gate.wait()
+            }
+            writer.appendPCMBuffer(
+                try silentPCM(frames: 4800),
+                presentationTime: CMTimeAdd(origin, CMTime(seconds: 1.0, preferredTimescale: 48_000))
+            )
+        }
+
+        let finishTask = Task.detached { await manager.finishAll() }
+        await entered.waitUntilCount(1)
+
+        let during = manager.acceptedAudioSpans()
+        let duringSpans = try #require(during[AudioTrackType.systemSourceID])
+        #expect(duringSpans.count == 1)
+        #expect(abs(duringSpans[0].0 - 0.0) < 0.001)
+        #expect(abs(duringSpans[0].1 - 1.0) < 0.001)
+
+        gate.signal()
+        _ = await finishTask.value
+        #expect(weakWriter == nil)
+        let afterSpans = try #require(manager.acceptedAudioSpans()[AudioTrackType.systemSourceID])
+        #expect(afterSpans.count == 1)
+        #expect(abs(afterSpans[0].1 - 1.1) < 0.001)
+    }
+
+    @Test func nonZeroSegmentStartAlignsSpansForSilenceSubtractionAndCoalescesAtContinuityBoundary() async throws {
+        let root = try makeTempDirectory("nonzero-origin-spans")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let origin = CMTime(seconds: 50_000, preferredTimescale: 1_000_000_000)
+        let writer = try SingleTrackAudioWriter(
+            url: root.appendingPathComponent("120000_audio_system.m4a"),
+            trackType: .systemAudio,
+            segmentStartTime: origin
+        )
+        // Leading gap [0, 1.0) is generated padding; non-silent [1.0, 2.0] + silence flush [2.0, 3.0].
+        writer.appendPCMBuffer(try pcm(frames: 48_000), presentationTime: CMTimeAdd(origin, CMTime(seconds: 1.0, preferredTimescale: 1_000_000_000)))
+        writer.appendPCMBuffer(try silentPCM(frames: 48_000), presentationTime: CMTimeAdd(origin, CMTime(seconds: 2.0, preferredTimescale: 1_000_000_000)))
+        // Gap <= 0.5 / 48_000 (8 us < 10.4 us) stays continuous and coalesces.
+        writer.appendPCMBuffer(
+            try pcm(frames: 24_000),
+            presentationTime: CMTimeAdd(origin, CMTimeAdd(CMTime(seconds: 3.0, preferredTimescale: 1_000_000_000), CMTime(value: 8_000, timescale: 1_000_000_000)))
+        )
+        // Small jitter overlap (0.508 ms < 1 ms tolerance) clamps to priorEnd and extends end monotonically.
+        writer.appendPCMBuffer(try pcm(frames: 24_000), presentationTime: CMTimeAdd(origin, CMTime(seconds: 3.4995, preferredTimescale: 1_000_000_000)))
+        // Gap > 0.5 / 48_000 (1 ms) triggers generated padding and starts a second span.
+        writer.appendPCMBuffer(try pcm(frames: 48_000), presentationTime: CMTimeAdd(origin, CMTime(seconds: 4.001, preferredTimescale: 1_000_000_000)))
+        _ = await writer.finish(captureCutoff: CMTimeAdd(origin, CMTime(seconds: 7.0, preferredTimescale: 1_000_000_000)))
+
+        let spans = writer.acceptedSpansSnapshot()
+        #expect(spans.count == 2)
+        #expect(abs(spans[0].0 - 1.0) < 0.001)
+        #expect(abs(spans[0].1 - 4.0) < 0.001)
+        #expect(abs(spans[1].0 - 4.001) < 0.001)
+        #expect(abs(spans[1].1 - 5.001) < 0.001)
+
+        let audio = [AudioTrackType.systemSourceID: spans]
+        let landedSet: Set<String> = [AudioTrackType.systemSourceID]
+        #expect(IntakeIntervalLog.audioMilliseconds(audio: audio, landed: landedSet, silence: [:]) == 4000)
+        #expect(IntakeIntervalLog.audioMilliseconds(
+            audio: audio, landed: landedSet, silence: [AudioTrackType.systemSourceID: [(0.0, 0.5), (5.5, 6.5)]]
+        ) == 4000)
+        #expect(IntakeIntervalLog.audioMilliseconds(
+            audio: audio, landed: landedSet, silence: [AudioTrackType.systemSourceID: [(1.5, 3.0)]]
+        ) == 2500)
+
+        // Independent check that flushSilence alone uses the zero-based segment clock.
+        let silentOnly = try SingleTrackAudioWriter(
+            url: root.appendingPathComponent("120000_audio_silent.m4a"),
+            trackType: .systemAudio,
+            segmentStartTime: origin
+        )
+        silentOnly.appendPCMBuffer(try silentPCM(frames: 48_000), presentationTime: CMTimeAdd(origin, CMTime(seconds: 5.0, preferredTimescale: 1_000_000_000)))
+        _ = await silentOnly.finish()
+        let silentSpans = silentOnly.acceptedSpansSnapshot()
+        #expect(silentSpans.count == 1)
+        #expect(abs(silentSpans[0].0 - 5.0) < 0.001)
+        #expect(abs(silentSpans[0].1 - 6.0) < 0.001)
+    }
+
+    @MainActor
+    @Test func segmentFinishThroughRemixCountsAudioWithRealRemixerAndAppliedSilence() async throws {
+        let parent = try makeTempDirectory("composed-audio-totals")
+        defer { try? FileManager.default.removeItem(at: parent) }
+        let day = parent.appendingPathComponent("20261217")
+        let dir = day.appendingPathComponent("120000.incomplete")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+
+        let micUID = "AppleHDAEngineInput:1B,0:1"
+        let manager = PerSourceAudioManager(outputDirectory: dir, timePrefix: "120000")
+        let writer = SegmentWriter(
+            outputDirectory: dir,
+            timePrefix: "120000",
+            screenshotCapturerFactory: { _, _, _, _, _, _, _, _ in FakeScreenshotCapturer() },
+            audioManagerFactory: { _, _, _, _ in manager }
+        )
+        try await writer.start(
+            sources: .screen,
+            displayInfos: [DisplayInfo(displayID: 42, width: 100, height: 100, bounds: CGRect(x: 0, y: 0, width: 100, height: 100))]
+        )
+        let sysWriter = try #require(manager._sourceWriterForTesting(AudioTrackType.systemSourceID))
+        let origin = sysWriter._segmentStartTimeForTesting
+        #expect(origin.seconds > 0)
+        for step in 0..<3 {
+            sysWriter.appendPCMBuffer(
+                try pcm(frames: 24_000),
+                presentationTime: CMTimeAdd(origin, CMTime(seconds: Double(step) * 0.5, preferredTimescale: 48_000))
+            )
+        }
+        let micWriter = try SingleTrackAudioWriter(
+            url: dir.appendingPathComponent("120000_audio_AppleHDAEngineInput_1B,0_1.m4a"),
+            trackType: .microphone(name: "USB Mic", deviceUID: micUID),
+            segmentStartTime: origin
+        )
+        manager._addSourceWriterForTesting(
+            micWriter,
+            device: AudioInputDevice(id: 7, name: "USB Mic", uid: micUID, manufacturer: nil, sampleRate: 48_000, transportType: .usb)
+        )
+        for step in 0..<2 {
+            micWriter.appendPCMBuffer(
+                try pcm(frames: 24_000),
+                presentationTime: CMTimeAdd(origin, CMTime(seconds: 1.0 + Double(step) * 0.5, preferredTimescale: 48_000))
+            )
+        }
+
+        let captured = try #require(await writer.finishCapture())
+        let intervals = try #require(IntakeIntervalLog.read(directory: dir))
+        let sysRanges = try #require(intervals.audio[AudioTrackType.systemSourceID])
+        let micRanges = try #require(intervals.audio[micUID])
+        #expect(sysRanges.count == 1 && sysRanges[0].0 >= 0 && abs(sysRanges[0].1 - 1.5) < 0.001)
+        #expect(micRanges.count == 1 && micRanges[0].0 >= 0 && abs(micRanges[0].0 - 1.0) < 0.001 && abs(micRanges[0].1 - 2.0) < 0.001)
+
+        // Copy the exact written intervals file for the appliedSilence check before RemixQueue renames dir.
+        let silencedDir = day.appendingPathComponent("120500.incomplete")
+        try FileManager.default.createDirectory(at: silencedDir, withIntermediateDirectories: true)
+        try FileManager.default.copyItem(
+            at: dir.appendingPathComponent(IntakeIntervalLog.fileName),
+            to: silencedDir.appendingPathComponent(IntakeIntervalLog.fileName)
+        )
+
+        let realStore = SourceTotals(directory: parent.appendingPathComponent("real"), clock: .init(now: moment("2026-12-17T17:00:00Z"), timeZone: utc))
+        let realQueue = RemixQueue()
+        await realQueue.setSourceTotals(realStore)
+        await realQueue.enqueue(.init(
+            segmentDirectory: dir,
+            timePrefix: captured.timePrefix,
+            capturedDurationSeconds: max(2, captured.capturedDurationSeconds ?? 2),
+            audioInputs: captured.audioInputs,
+            silenceMusic: false,
+            micMetadataJSON: captured.micMetadataJSON
+        ))
+        await realQueue.waitForCompletion()
+        #expect(realStore.view()?.audioSeconds == 2)
+        #expect(realStore.view()?.audioLast != nil)
+
+        // Forwarded-inputs proxy verifies appliedSilence subtraction on the system track.
+        let silencedStore = SourceTotals(directory: parent.appendingPathComponent("silenced"), clock: .init(now: moment("2026-12-17T17:00:00Z"), timeZone: utc))
+        let silencedQueue = RemixQueue { _ in
+            ForwardingRemixer(appliedSilence: [AudioTrackType.systemSourceID: [(0.0, 1.0)]])
+        }
+        await silencedQueue.setSourceTotals(silencedStore)
+        await silencedQueue.enqueue(.init(
+            segmentDirectory: silencedDir,
+            timePrefix: "120500",
+            capturedDurationSeconds: 2,
+            audioInputs: captured.audioInputs,
+            silenceMusic: true,
+            micMetadataJSON: nil
+        ))
+        await silencedQueue.waitForCompletion()
+        #expect(silencedStore.view()?.audioSeconds == 1)
+        #expect(silencedStore.view()?.audioLast != nil)
+    }
+
+    @Test func reconstructionMatchesSanitizedMicrophoneUIDInIntervalsFile() async throws {
+        let parent = try makeTempDirectory("reconstruct-sanitized-uid")
+        defer { try? FileManager.default.removeItem(at: parent) }
+        let day = parent.appendingPathComponent("20261217")
+        let dir = day.appendingPathComponent("120000.incomplete")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+
+        let rawUID = "AppleHDAEngineInput:1B,0/1"
+        let sanitizedURL = dir.appendingPathComponent("120000_audio_AppleHDAEngineInput_1B,0_1.m4a")
+        let origin = CMTime(seconds: 500, preferredTimescale: 48_000)
+        let micWriter = try SingleTrackAudioWriter(
+            url: sanitizedURL,
+            trackType: .microphone(name: "USB Mic", deviceUID: rawUID),
+            segmentStartTime: origin
+        )
+        micWriter.appendPCMBuffer(try pcm(frames: 48_000), presentationTime: origin)
+        micWriter.appendPCMBuffer(try pcm(frames: 48_000), presentationTime: CMTimeAdd(origin, CMTime(seconds: 1.0, preferredTimescale: 48_000)))
+        _ = await micWriter.finish()
+
+        let log = IntakeIntervalLog()
+        log.acceptAudio(source: rawUID, start: 0.0, end: 2.0)
+        log.write(into: dir, segmentSeconds: 2)
+
+        // Default (normal remix) remains exact-match only.
+        #expect(IntakeIntervalLog.audioMilliseconds(
+            audio: [rawUID: [(0.0, 2.0)]],
+            landed: ["AppleHDAEngineInput_1B,0_1"],
+            silence: [:]
+        ) == 0)
+
+        let store = SourceTotals(directory: parent, clock: .init(now: moment("2026-12-17T17:00:00Z"), timeZone: utc))
+        let queue = RemixQueue()
+        await queue.setSourceTotals(store)
+        await queue.enqueue(.init(
+            segmentDirectory: dir,
+            timePrefix: "120000",
+            capturedDurationSeconds: 2,
+            audioInputs: [],
+            silenceMusic: false,
+            micMetadataJSON: nil
+        ))
+        await queue.waitForCompletion()
+        #expect(store.view()?.audioSeconds == 2)
+        #expect(store.view()?.audioLast != nil)
+    }
+
     @Test func aKeptSegmentCountsBeforeTheCallbackAndAFailedRemixDoesNot() async throws {
         let parent = try makeTempDirectory("remix-count")
         let day = parent.appendingPathComponent("20260303")
@@ -988,12 +1278,36 @@ private final class CountingTransport: TerminalUploadTransport, @unchecked Senda
     }
 }
 
+private struct ForwardingRemixer: AudioRemixing {
+    let appliedSilence: [String: [(Double, Double)]]
+    func remix(inputs: [AudioRemixerInput], to outputURL: URL, silenceMusic: Bool) async throws -> AudioRemixerResult {
+        try Data("mix".utf8).write(to: outputURL)
+        return AudioRemixerResult(
+            tracksWritten: inputs.count,
+            tracksSkipped: 0,
+            sourceFiles: [],
+            sources: inputs.map { landed($0.timingInfo.trackType.sourceID) },
+            appliedSilence: silenceMusic ? appliedSilence : [:]
+        )
+    }
+}
+
 private func pcm(frames: AVAudioFrameCount) throws -> AVAudioPCMBuffer {
     let format = try #require(AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: 48_000, channels: 1, interleaved: false))
     let buffer = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames))
     buffer.frameLength = frames
     if let samples = buffer.floatChannelData?[0] {
         for index in 0..<Int(frames) { samples[index] = 0.2 }
+    }
+    return buffer
+}
+
+private func silentPCM(frames: AVAudioFrameCount) throws -> AVAudioPCMBuffer {
+    let format = try #require(AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: 48_000, channels: 1, interleaved: false))
+    let buffer = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames))
+    buffer.frameLength = frames
+    if let samples = buffer.floatChannelData?[0] {
+        for index in 0..<Int(frames) { samples[index] = 0 }
     }
     return buffer
 }

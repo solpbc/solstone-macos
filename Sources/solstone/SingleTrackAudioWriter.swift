@@ -876,7 +876,8 @@ public final class SingleTrackAudioWriter: @unchecked Sendable {
     }
 
     private func recordAcceptedSpan(_ buffer: CMSampleBuffer, frames: Int) {
-        let start = CMTimeSubtract(CMSampleBufferGetPresentationTimeStamp(buffer), segmentStartTime).seconds
+        // Callers of appendChecked already retime buffers onto the zero-based segment clock.
+        let start = CMSampleBufferGetPresentationTimeStamp(buffer).seconds
         var rate = Self.targetSampleRate
         if let format = CMSampleBufferGetFormatDescription(buffer),
            let description = CMAudioFormatDescriptionGetStreamBasicDescription(format) {
@@ -885,8 +886,13 @@ public final class SingleTrackAudioWriter: @unchecked Sendable {
         }
         let end = start + Double(frames) / rate
         guard start.isFinite, end.isFinite, end > start else { return }
+        let tolerance = 0.5 / rate
         spanLock.lock()
-        acceptedSpans.append((start, end))
+        if let last = acceptedSpans.last, start >= last.0, start <= last.1 + tolerance {
+            acceptedSpans[acceptedSpans.count - 1].1 = max(last.1, end)
+        } else {
+            acceptedSpans.append((start, end))
+        }
         spanLock.unlock()
     }
 

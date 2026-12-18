@@ -965,12 +965,31 @@ struct CaptureCoordinatorTests {
         #expect(!coordinator.screenRecordingEverGranted)
 
         let totals = SourceTotals(directory: root, clock: SourceTotals.Clock(now: Date(), timeZone: .current))
+        // Audio totals include system audio from screen capture, so they must not seed microphoneEverGranted.
         _ = totals.applyCapture(segmentID: "seg-1", audioMilliseconds: 5000, screenMilliseconds: 0)
         coordinator.seedEverGrantedIfNeeded(from: totals.view())
-        #expect(coordinator.microphoneEverGranted)
+        #expect(!coordinator.microphoneEverGranted)
         #expect(!coordinator.screenRecordingEverGranted)
 
-        // Persisted across relaunch in the isolated suite.
+        let afterAudioOnly = CaptureCoordinator(
+            captureManager: captureManager,
+            pauseManager: PauseManager(),
+            audioDeviceMonitor: AudioDeviceMonitor(startListening: false),
+            isTerminating: { false },
+            configProvider: { (.all, [], []) },
+            bannerSink: { _ in },
+            permissionPollScheduler: PermissionPollTestScheduler().scheduler,
+            permissionDefaults: defaults
+        )
+        #expect(!afterAudioOnly.microphoneEverGranted)
+        #expect(!afterAudioOnly.screenRecordingEverGranted)
+
+        _ = totals.applyCapture(segmentID: "seg-2", audioMilliseconds: 0, screenMilliseconds: 5000)
+        afterAudioOnly.seedEverGrantedIfNeeded(from: totals.view())
+        #expect(!afterAudioOnly.microphoneEverGranted)
+        #expect(afterAudioOnly.screenRecordingEverGranted)
+
+        // Screen ever-granted persists across relaunch in the isolated suite.
         let relaunched = CaptureCoordinator(
             captureManager: captureManager,
             pauseManager: PauseManager(),
@@ -981,8 +1000,8 @@ struct CaptureCoordinatorTests {
             permissionPollScheduler: PermissionPollTestScheduler().scheduler,
             permissionDefaults: defaults
         )
-        #expect(relaunched.microphoneEverGranted)
-        #expect(!relaunched.screenRecordingEverGranted)
+        #expect(!relaunched.microphoneEverGranted)
+        #expect(relaunched.screenRecordingEverGranted)
     }
 
     private func makeCoordinator(

@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - longer glows now reach your journal in five-minute sections. within each section, your speech stays together until you stop the microphone or type.
+- the audio total in the status pane and on the audio page of the solstone app on your mac previously stayed at "nothing yet" even while audio went into your journal. new audio the app takes in for your journal is now counted, excluding music silenced from computer sound, without adding earlier audio back.
 
 ## [2.0.100] - 2026-12-16
 
