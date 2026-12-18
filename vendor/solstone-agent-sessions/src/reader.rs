@@ -133,8 +133,8 @@ impl Claude {
         {
             self.breaks.insert(uuid.to_owned());
         }
-        // A turn that ends on such a notice did not finish.
-        if r["type"] == "assistant" && synthetic {
+        // A turn that ends on an error notice did not finish.
+        if r["type"] == "assistant" && r["isApiErrorMessage"] == true {
             self.breaks.insert(uuid.to_owned());
         }
         if r["type"] == "assistant"

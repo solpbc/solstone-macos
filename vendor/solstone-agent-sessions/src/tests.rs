@@ -754,6 +754,17 @@ fn only_a_reply_to_the_owners_own_finished_turn_is_final() {
     failed.push(json!({"type":"assistant","uuid":"a5","parentUuid":"u5","sessionId":SESSION,"timestamp":AT,"message":{"id":"m5","content":[{"type":"text","text":"Let me check the timer"}]}}));
     failed.push(json!({"type":"assistant","uuid":"e5","parentUuid":"a5","isApiErrorMessage":true,"sessionId":SESSION,"timestamp":AT,"message":{"id":"e","model":"<synthetic>","content":[{"type":"text","text":"API Error"}]}}));
     assert!(last_of(&failed).is_none());
+    // What it had said still rides with the owner's next prompt.
+    failed.push(json!({"type":"user","uuid":"u6","parentUuid":"e5","origin":{"kind":"human"},"sessionId":SESSION,"timestamp":AT,"message":{"content":"try again"}}));
+    let (turns, _) = reader::read_part(
+        lines(&failed).as_bytes(),
+        ClaudeCode,
+        None,
+        &mut reader::Codex::default(),
+    )
+    .unwrap();
+    let again = turns.iter().find(|t| t.input == "try again").unwrap();
+    assert_eq!(again.reply.as_deref(), Some("Let me check the timer"));
 }
 #[test]
 fn unsent_final_still_rides_with_the_next_prompt_and_forks_repeat_nothing() {
@@ -951,7 +962,9 @@ fn a_first_one_time_import_settled_before_it_reads_keeps_last_replies() {
         .unwrap()
         .set_modified(SystemTime::now() - std::time::Duration::from_secs(3600))
         .unwrap();
-    // A fresh device: no source on and no word yet on last replies.
+    // The crate's half of the host's order: last replies are settled after
+    // an import starts and before its first read. A fresh device: no source
+    // on and no word yet on last replies.
     call("once", "claude_code", "");
     let before = call("status", "", "");
     assert_eq!(before["claude_code"]["busy"], true);
@@ -961,4 +974,49 @@ fn a_first_one_time_import_settled_before_it_reads_keeps_last_replies() {
     assert_eq!(status["finals"], true);
     assert_eq!(status["claude_code"]["busy"], false);
     assert_eq!(status["claude_code"]["pending"], 2);
+}
+#[test]
+fn last_replies_held_across_slices_are_sent_once_when_the_pass_ends() {
+    const REPLY: &str = "The last unit fails: beep.h is missing.";
+    for fork in [
+        "02345678-1234-1234-1234-123456789abc",
+        "32345678-1234-1234-1234-123456789abc",
+    ] {
+        let tmp = tempfile::tempdir().unwrap();
+        let dir = tmp.path();
+        let logs = dir.join("projects/p");
+        folder(&logs).unwrap();
+        let rows = claude_session([AT, AT, "2026-08-04T12:01:00Z"]);
+        fs::write(logs.join(format!("{SESSION}.jsonl")), lines(&rows)).unwrap();
+        let mut copied: Vec<Value> = rows
+            .iter()
+            .chain([&thanks("2026-08-04T12:02:00Z")])
+            .map(|r| {
+                let mut r = r.clone();
+                r["sessionId"] = json!(fork);
+                r
+            })
+            .collect();
+        copied.last_mut().unwrap()["uuid"] = json!("u3");
+        fs::write(logs.join(format!("{fork}.jsonl")), lines(&copied)).unwrap();
+        let mut state = State {
+            enabled: true,
+            ..State::default()
+        };
+        // One session per slice, with the state saved and loaded between.
+        let mut slices = 0;
+        loop {
+            scan_with_budget(dir, dir, ClaudeCode, &mut state, i64::MAX / 2, true, 0).unwrap();
+            state = serde_json::from_slice(&serde_json::to_vec(&state).unwrap()).unwrap();
+            slices += 1;
+            if !state.more {
+                break;
+            }
+            assert!(staged(dir).iter().all(|t| t["input"] != ""));
+        }
+        assert_eq!(slices, 2);
+        let sent = staged(dir).iter().filter(|t| t["reply"] == REPLY).count();
+        assert_eq!(sent, 1, "{fork}");
+        assert!(state.held.is_empty());
+    }
 }

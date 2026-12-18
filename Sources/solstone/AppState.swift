@@ -133,19 +133,22 @@ public final class AppState {
             return
         }
         // Settle last replies before reading, so that a one-time import that
-        // finishes in one pass is read with them.
-        await updateSessions("status")
-        let anyOn = [agentSessions.codex, agentSessions.claudeCode].contains { $0.enabled || $0.busy }
+        // finishes in one pass is read with them. Asked again only after the
+        // journal last answered or last replies were last on a while ago.
         var fetched: [String]?? = nil
-        if anyOn && agentSessions.finals != true
-            && (askedFinals.map { Date().timeIntervalSince($0) >= 600 } ?? true) {
-            let listed = try? await client.capabilities(serverURL: address)
-            guard sessionsCurrent(generation) else { return }
-            await settleFinals(listed, identity: identity)
-            askedFinals = Date()
-            fetched = .some(listed)
+        if askedFinals.map({ Date().timeIntervalSince($0) >= 600 }) ?? true {
+            await updateSessions("status")
+            let anyOn = [agentSessions.codex, agentSessions.claudeCode].contains { $0.enabled || $0.busy }
+            if anyOn && agentSessions.finals != true {
+                let listed = try? await client.capabilities(serverURL: address)
+                guard sessionsCurrent(generation) else { return }
+                await settleFinals(listed, identity: identity)
+                if listed != nil { askedFinals = Date() }
+                fetched = .some(listed)
+            }
         }
         await updateSessions("scan", token: identity)
+        if agentSessions.finals == true { askedFinals = Date() }
         guard agentSessions.codex.pending + agentSessions.claudeCode.pending > 0 else { return }
         let listed: [String]?
         if let fetched {
