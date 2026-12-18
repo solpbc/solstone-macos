@@ -81,6 +81,8 @@ public final class AppState {
     @ObservationIgnored var syncPresentationNowProvider: @MainActor () -> Date = { Date() }
     private var sessionWorker: Task<Void, Never>?
     private var sessionGeneration = 0
+    /// When this Mac last asked a journal that had not yet listed final replies.
+    @ObservationIgnored private var askedFinals: Date?
 
     private func updateSessions(_ action: String, _ agent: String = "", token: String = "") async {
         let generation = sessionGeneration
@@ -120,9 +122,25 @@ public final class AppState {
             return
         }
         await updateSessions("scan", token: identity)
-        guard agentSessions.codex.pending + agentSessions.claudeCode.pending > 0 else { return }
-        let supported = (try? await client.capabilities(serverURL: address)) ?? []
+        let pending = agentSessions.codex.pending + agentSessions.claudeCode.pending > 0
+        let anyOn = [agentSessions.codex, agentSessions.claudeCode].contains { $0.enabled || $0.busy }
+        let finalsOn = agentSessions.finals == true
+        let wantFinals = anyOn && !finalsOn && (askedFinals.map { Date().timeIntervalSince($0) >= 600 } ?? true)
+        guard pending || wantFinals else { return }
+        let fetched = try? await client.capabilities(serverURL: address)
         guard sessionsCurrent(generation) else { return }
+        // Only a list the journal returned turns last replies on or off.
+        if let fetched {
+            let takes = fetched.contains("agent_sessions_v2")
+            if takes && !finalsOn {
+                await updateSessions("finals", token: identity)
+            } else if !takes && finalsOn {
+                await updateSessions("finals")
+            }
+        }
+        if wantFinals { askedFinals = Date() }
+        guard pending else { return }
+        let supported = fetched ?? []
         guard supported.contains("agent_sessions_v1") else {
             if agentSessions.claudeCode.pending > 0 { _ = await AgentSessionBridge.trouble("claude_code") }
             if agentSessions.codex.pending > 0 { _ = await AgentSessionBridge.trouble("codex") }

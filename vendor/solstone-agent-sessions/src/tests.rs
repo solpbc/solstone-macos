@@ -77,8 +77,8 @@ fn compressed_resume_and_restart_retain_exact_batch() {
         )]),
         ..State::default()
     };
-    scan(dir, dir, Codex, &mut state, 0).unwrap();
-    let item = pending(dir, Codex, false).unwrap().pop().unwrap();
+    scan(dir, dir, Codex, &mut state, 0, false).unwrap();
+    let item = pending(dir, Codex, false, false).unwrap().pop().unwrap();
     let mut value: Value = serde_json::from_slice(&fs::read(&item.path).unwrap()).unwrap();
     value["turns"][0]["id"] = json!("a".repeat(64));
     value["turns"][0]["thread"] = json!("b".repeat(64));
@@ -91,13 +91,13 @@ fn compressed_resume_and_restart_retain_exact_batch() {
     let file = logs.join("rollout-2026-08-04T12-00-00-01234567-0123-4567-89ab-0123456789ab.jsonl");
     fs::write(&file, format!("{bytes}{{")).unwrap();
     let mut state = load(&dir.join("state")).unwrap();
-    scan(dir, dir, Codex, &mut state, 0).unwrap();
-    assert_eq!(pending(dir, Codex, false).unwrap().len(), 1);
+    scan(dir, dir, Codex, &mut state, 0, false).unwrap();
+    assert_eq!(pending(dir, Codex, false, false).unwrap().len(), 1);
     fs::write(&file, format!("{bytes}{}\n", codex()[3])).unwrap();
-    scan(dir, dir, Codex, &mut state, 0).unwrap();
+    scan(dir, dir, Codex, &mut state, 0, false).unwrap();
     assert_eq!(state.seen.len(), 2);
-    assert_eq!(pending(dir, Codex, false).unwrap().len(), 2);
-    assert!(!scan(dir, dir, Codex, &mut state, 0).unwrap());
+    assert_eq!(pending(dir, Codex, false, false).unwrap().len(), 2);
+    assert!(!scan(dir, dir, Codex, &mut state, 0, false).unwrap());
 }
 #[test]
 fn old_history_then_transcript_then_expiry() {
@@ -115,13 +115,13 @@ fn old_history_then_transcript_then_expiry() {
     )
     .unwrap();
     let mut state = State::default();
-    scan(dir, dir, ClaudeCode, &mut state, now).unwrap();
+    scan(dir, dir, ClaudeCode, &mut state, now, false).unwrap();
     let path = logs.join("12345678-1234-1234-1234-123456789abc.jsonl");
     fs::write(&path,lines(&[json!({"type":"user","entrypoint":"cli","uuid":"u","origin":{"kind":"human"},"sessionId":"12345678-1234-1234-1234-123456789abc","timestamp":AT,"message":{"content":"typed"}})])).unwrap();
-    scan(dir, dir, ClaudeCode, &mut state, now).unwrap();
+    scan(dir, dir, ClaudeCode, &mut state, now, false).unwrap();
     fs::remove_file(path).unwrap();
-    scan(dir, dir, ClaudeCode, &mut state, now + 86400000).unwrap();
-    assert_eq!(pending(dir, ClaudeCode, false).unwrap().len(), 1);
+    scan(dir, dir, ClaudeCode, &mut state, now + 86400000, false).unwrap();
+    assert_eq!(pending(dir, ClaudeCode, false, false).unwrap().len(), 1);
 }
 
 #[test]
@@ -158,12 +158,12 @@ fn import_boundary_survives_restart_and_bad_neighbor() {
     .unwrap();
     save(&dir.join("state"), &serde_json::to_vec(&state).unwrap()).unwrap();
     state = load(&dir.join("state")).unwrap();
-    scan(dir, dir, Codex, &mut state, 0).unwrap();
+    scan(dir, dir, Codex, &mut state, 0, false).unwrap();
     assert!(state.error && state.once.is_none());
     assert_eq!(state.seen.len(), 1);
     fs::remove_file(bad).unwrap();
     state.enabled = true;
-    scan(dir, dir, Codex, &mut state, 0).unwrap();
+    scan(dir, dir, Codex, &mut state, 0, false).unwrap();
     assert_eq!(state.seen.len(), 3);
 }
 #[test]
@@ -177,18 +177,20 @@ fn segmented_resume_reloads_predecessor_but_not_another_threads_reply() {
     let bytes = lines(&codex()[..3]);
     fs::write(&file, zstd::encode_all(bytes.as_bytes(), 1).unwrap()).unwrap();
     let mut state = State::default();
-    scan(dir, dir, Codex, &mut state, 0).unwrap();
+    scan(dir, dir, Codex, &mut state, 0, false).unwrap();
     let mut records = codex();
     records.drain(1..3);
     fs::write(logs.join("rollout-2026-08-04T12-00-01-01234567-0123-4567-89ab-0123456789ab_01234567-0123-4567-89ab-0123456789aa.jsonl"),lines(&records)).unwrap();
-    scan(dir, dir, Codex, &mut state, 0).unwrap();
-    let item = pending(dir, Codex, false).unwrap().pop().unwrap();
+    scan(dir, dir, Codex, &mut state, 0, false).unwrap();
+    let item = pending(dir, Codex, false, false).unwrap().pop().unwrap();
     let value: Value = serde_json::from_slice(&fs::read(item.path).unwrap()).unwrap();
     assert_eq!(value["turns"][0]["reply"], "first answer");
     let mut thread = reader::Codex::default();
     reader::read_part(bytes.as_bytes(), Codex, None, &mut thread).unwrap();
     records[0]["payload"]["id"] = json!("fork");
-    let fork = reader::read_part(lines(&records).as_bytes(), Codex, None, &mut thread).unwrap();
+    let fork = reader::read_part(lines(&records).as_bytes(), Codex, None, &mut thread)
+        .unwrap()
+        .0;
     assert!(fork[0].reply.is_none());
 }
 #[test]
@@ -286,10 +288,10 @@ fn failed_transcript_does_not_suppress_history_after_expiry() {
     .unwrap();
     let mut state = State::default();
     let now = Timestamp::now().as_millisecond();
-    scan(root, root, ClaudeCode, &mut state, now).unwrap();
+    scan(root, root, ClaudeCode, &mut state, now, false).unwrap();
     assert!(state.error && state.seen.is_empty() && state.covered.is_empty());
     fs::remove_file(log).unwrap();
-    scan(root, root, ClaudeCode, &mut state, now).unwrap();
+    scan(root, root, ClaudeCode, &mut state, now, false).unwrap();
     assert_eq!(state.seen.len(), 1);
 }
 
@@ -351,12 +353,12 @@ fn segmented_event_twin_is_delivered_once_even_after_ack() {
         .unwrap();
         let mut state = State::default();
         if ack {
-            scan(base, base, Codex, &mut state, 0).unwrap();
-            fs::remove_file(&pending(base, Codex, false).unwrap()[0].path).unwrap();
+            scan(base, base, Codex, &mut state, 0, false).unwrap();
+            fs::remove_file(&pending(base, Codex, false, false).unwrap()[0].path).unwrap();
         }
         fs::write(second, lines(&[rows[0].clone(), typed])).unwrap();
-        scan(base, base, Codex, &mut state, 0).unwrap();
-        let count: usize = pending(base, Codex, false)
+        scan(base, base, Codex, &mut state, 0, false).unwrap();
+        let count: usize = pending(base, Codex, false, false)
             .unwrap()
             .iter()
             .map(|d| {
@@ -397,10 +399,10 @@ fn sync_revisits_materialized_snapshot_with_later_turn() {
     rows.push(later);
     fs::write(first.with_extension(""), lines(&rows)).unwrap();
     fs::remove_file(first).unwrap();
-    scan(base, base, Codex, &mut state, 0).unwrap();
+    scan(base, base, Codex, &mut state, 0, false).unwrap();
     assert_eq!(state.seen.len(), 1);
     state.enabled = true;
-    scan(base, base, Codex, &mut state, 0).unwrap();
+    scan(base, base, Codex, &mut state, 0, false).unwrap();
     assert_eq!(state.seen.len(), 2);
 }
 
@@ -421,9 +423,399 @@ fn slow_failed_group_yields_to_the_next_rollout() {
     )
     .unwrap();
     let mut state = State::default();
-    scan_with_budget(base, base, Codex, &mut state, 0, 0).unwrap();
+    scan_with_budget(base, base, Codex, &mut state, 0, false, 0).unwrap();
     assert!(state.error && state.more);
-    scan_with_budget(base, base, Codex, &mut state, 0, 0).unwrap();
+    scan_with_budget(base, base, Codex, &mut state, 0, false, 0).unwrap();
     assert!(state.error && !state.more);
-    assert_eq!(pending(base, Codex, false).unwrap().len(), 1);
+    assert_eq!(pending(base, Codex, false, false).unwrap().len(), 1);
+}
+
+const SESSION: &str = "12345678-1234-1234-1234-123456789abc";
+fn claude_session(times: [&str; 3]) -> Vec<Value> {
+    let row = |v: Value| {
+        let mut v = v;
+        v["sessionId"] = json!(SESSION);
+        v
+    };
+    vec![
+        row(
+            json!({"type":"user","entrypoint":"cli","uuid":"u1","origin":{"kind":"human"},"timestamp":times[0],"message":{"content":"Why did the build fail?"}}),
+        ),
+        row(
+            json!({"type":"assistant","uuid":"a1","parentUuid":"u1","timestamp":times[1],"message":{"id":"m1","content":[{"type":"text","text":"Let me look at the timer code"}]}}),
+        ),
+        row(
+            json!({"type":"assistant","uuid":"a2","parentUuid":"a1","timestamp":times[1],"message":{"id":"m1","content":[{"type":"tool_use","name":"Bash"}]}}),
+        ),
+        row(
+            json!({"type":"user","uuid":"t1","parentUuid":"a2","timestamp":times[1],"toolUseResult":{},"message":{"content":[{"type":"tool_result","text":"private"}]}}),
+        ),
+        row(
+            json!({"type":"assistant","uuid":"a3","parentUuid":"t1","timestamp":times[2],"message":{"id":"m2","content":[{"type":"text","text":"The last unit fails: beep.h is missing."}]}}),
+        ),
+        row(json!({"type":"system","uuid":"s1","parentUuid":"a3","timestamp":times[2]})),
+    ]
+}
+fn thanks(at: &str) -> Value {
+    json!({"type":"user","uuid":"u2","parentUuid":"s1","origin":{"kind":"human"},"sessionId":SESSION,"timestamp":at,"message":{"content":"thanks"}})
+}
+fn staged(dir: &Path) -> Vec<Value> {
+    let mut found: Vec<_> = [dir.to_owned(), dir.join("final")]
+        .iter()
+        .filter(|d| d.exists())
+        .flat_map(|d| pending_in(d, ClaudeCode, false).unwrap())
+        .collect();
+    found.sort_by(|a, b| a.token.cmp(&b.token));
+    found
+        .into_iter()
+        .flat_map(|d| {
+            let v: Value = serde_json::from_slice(&fs::read(d.path).unwrap()).unwrap();
+            v["turns"].as_array().unwrap().clone()
+        })
+        .collect()
+}
+#[test]
+fn a_sessions_last_text_reply_is_its_final_and_a_later_prompt_takes_it() {
+    let mut rows = claude_session([AT, AT, "2026-08-04T12:01:00Z"]);
+    let (turns, last) = reader::read_part(
+        lines(&rows).as_bytes(),
+        ClaudeCode,
+        None,
+        &mut reader::Codex::default(),
+    )
+    .unwrap();
+    assert_eq!(turns.len(), 1);
+    assert!(turns[0].reply.is_none());
+    let last = last.unwrap();
+    assert_eq!(last.input, "");
+    assert_eq!(
+        last.reply.as_deref(),
+        Some("The last unit fails: beep.h is missing.")
+    );
+    assert_eq!(last.ms, 1785844860000);
+    assert_eq!(last.context.as_ref(), Some(&last.id));
+    rows.push(thanks("2026-08-04T12:02:00Z"));
+    let (turns, none) = reader::read_part(
+        lines(&rows).as_bytes(),
+        ClaudeCode,
+        None,
+        &mut reader::Codex::default(),
+    )
+    .unwrap();
+    assert!(none.is_none());
+    assert_eq!(turns[1].reply, last.reply);
+    assert_eq!(turns[1].context, last.context);
+}
+#[test]
+fn final_reply_waits_for_quiet_and_a_journal_that_takes_it() {
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = tmp.path();
+    let logs = dir.join("projects/p");
+    folder(&logs).unwrap();
+    let path = logs.join(format!("{SESSION}.jsonl"));
+    let mut rows = claude_session([AT, AT, "2026-08-04T12:01:00Z"]);
+    fs::write(&path, lines(&rows)).unwrap();
+    let still = fs::metadata(&path)
+        .unwrap()
+        .modified()
+        .unwrap()
+        .duration_since(SystemTime::UNIX_EPOCH)
+        .unwrap()
+        .as_millis() as i64;
+    let mut state = State {
+        enabled: true,
+        ..State::default()
+    };
+    // A journal without the capability: only the prompt.
+    scan(dir, dir, ClaudeCode, &mut state, still + QUIET_MS, false).unwrap();
+    assert_eq!(staged(dir).len(), 1);
+    assert!(!dir.join("final").exists());
+    // Still being written: held until quiet, without a file change.
+    state.files.clear();
+    scan(dir, dir, ClaudeCode, &mut state, still + 1000, true).unwrap();
+    assert!(!dir.join("final").exists());
+    assert_eq!(state.due.values().next(), Some(&(still + QUIET_MS)));
+    assert!(!scan(dir, dir, ClaudeCode, &mut state, still + 2000, true).unwrap());
+    scan(dir, dir, ClaudeCode, &mut state, still + QUIET_MS, true).unwrap();
+    assert!(state.due.is_empty());
+    let turns = staged(dir);
+    assert_eq!(turns.len(), 2);
+    let last = turns.iter().find(|t| t["input"] == "").unwrap();
+    assert_eq!(last["reply"], "The last unit fails: beep.h is missing.");
+    // The journal ingests these same bytes.
+    let file = &pending_in(&dir.join("final"), ClaudeCode, false).unwrap()[0].path;
+    let mut batch: Value = serde_json::from_slice(&fs::read(file).unwrap()).unwrap();
+    batch["turns"][0]["id"] = json!("a".repeat(64));
+    batch["turns"][0]["thread"] = json!("b".repeat(64));
+    assert_eq!(
+        batch,
+        serde_json::from_str::<Value>(include_str!("agent-session-final.json")).unwrap()
+    );
+    assert!(pending(dir, ClaudeCode, false, false).unwrap().len() == 1);
+    assert!(pending(dir, ClaudeCode, false, true).unwrap().len() == 2);
+    // Sent once.
+    state.files.clear();
+    scan(dir, dir, ClaudeCode, &mut state, still + QUIET_MS, true).unwrap();
+    assert_eq!(staged(dir).len(), 2);
+    // Resumed: the next prompt does not carry the reply again.
+    rows.push(thanks("2026-08-04T12:02:00Z"));
+    fs::write(&path, lines(&rows)).unwrap();
+    scan(dir, dir, ClaudeCode, &mut state, still + QUIET_MS, true).unwrap();
+    let turns = staged(dir);
+    assert_eq!(turns.len(), 3);
+    let resumed = turns.iter().find(|t| t["input"] == "thanks").unwrap();
+    assert!(resumed.get("reply").is_none());
+}
+#[test]
+fn a_new_pairing_holds_final_replies_until_its_journal_takes_them() {
+    let tmp = tempfile::tempdir().unwrap();
+    let root = tmp.path();
+    let logs = root.join("claude_code/projects/p");
+    folder(&logs).unwrap();
+    let call = |op: &str, name: &str, token: &str| {
+        dispatch_at(root, op, name, token, |agent| Ok(root.join(agent.name()))).unwrap()
+    };
+    let path = logs.join(format!("{SESSION}.jsonl"));
+    fs::write(
+        &path,
+        lines(&claude_session([AT, AT, "2026-08-04T12:01:00Z"])),
+    )
+    .unwrap();
+    File::options()
+        .write(true)
+        .open(&path)
+        .unwrap()
+        .set_modified(SystemTime::now() - std::time::Duration::from_secs(3600))
+        .unwrap();
+    call("on", "claude_code", "");
+    let status = call("scan", "", "one");
+    assert_eq!(status["finals"], false);
+    assert_eq!(status["claude_code"]["pending"], 1);
+    let token = call("next", "", "")["token"].as_str().unwrap().to_owned();
+    call("ack", "claude_code", &token);
+    call("finals", "", "one");
+    let state = || load(&root.join("agent-sessions/claude_code/state.json")).unwrap();
+    assert!(state().files.is_empty());
+    assert_eq!(call("scan", "", "one")["claude_code"]["pending"], 1);
+    // Asked again: nothing is cleared or resent.
+    call("finals", "", "one");
+    assert!(!state().files.is_empty());
+    assert_eq!(call("scan", "", "one")["claude_code"]["pending"], 1);
+    // Withdrawn on the same pairing: held, while typed turns still go.
+    call("finals", "", "");
+    let path2 = logs.join("22345678-1234-1234-1234-123456789abc.jsonl");
+    fs::write(&path2, lines(&[json!({"type":"user","entrypoint":"cli","uuid":"x","origin":{"kind":"human"},"sessionId":"22345678-1234-1234-1234-123456789abc","timestamp":AT,"message":{"content":"other"}})])).unwrap();
+    assert_eq!(call("scan", "", "one")["claude_code"]["pending"], 1);
+    let token = call("next", "", "")["token"].as_str().unwrap().to_owned();
+    call("ack", "claude_code", &token);
+    assert!(call("next", "", "").is_null());
+    call("finals", "", "one");
+    // A new pairing: the reply waits, held, for a journal that takes it.
+    let status = call("scan", "", "two");
+    assert_eq!(status["finals"], false);
+    assert_eq!(status["claude_code"]["pending"], 1);
+    assert_eq!(
+        pending(
+            &root.join("agent-sessions/claude_code"),
+            ClaudeCode,
+            false,
+            true
+        )
+        .unwrap()
+        .len(),
+        2
+    );
+    call("finals", "", "two");
+    // Like every turn after a new pairing, it may be offered again; the
+    // journal keeps one copy by its id.
+    for _ in 0..2 {
+        while let Some(t) = call("next", "", "")["token"].as_str() {
+            call("ack", "claude_code", t);
+        }
+        call("scan", "", "two");
+    }
+    assert_eq!(call("scan", "", "two")["claude_code"]["pending"], 0);
+}
+#[test]
+fn codex_final_answer_is_sent_once_and_not_repeated() {
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = tmp.path();
+    let logs = dir.join("sessions");
+    folder(&logs).unwrap();
+    let path = logs.join("rollout-2026-08-04T12-00-00-01234567-0123-4567-89ab-0123456789ab.jsonl");
+    let mut rows = codex();
+    rows.push(json!({"type":"response_item","timestamp":"2026-08-04T12:01:00Z","payload":{"role":"assistant","type":"message","phase":"commentary","content":[{"type":"output_text","text":"working"}]}}));
+    rows.push(json!({"type":"response_item","timestamp":"2026-08-04T12:02:00Z","payload":{"role":"assistant","type":"message","phase":"final_answer","content":[{"type":"output_text","text":"done"}]}}));
+    fs::write(&path, lines(&rows)).unwrap();
+    let mut state = State {
+        enabled: true,
+        ..State::default()
+    };
+    scan(dir, dir, Codex, &mut state, i64::MAX / 2, true).unwrap();
+    let last = pending_in(&dir.join("final"), Codex, false).unwrap();
+    assert_eq!(last.len(), 1);
+    let v: Value = serde_json::from_slice(&fs::read(&last[0].path).unwrap()).unwrap();
+    assert_eq!(v["turns"][0]["reply"], "done");
+    assert_eq!(v["turns"][0]["ms"], 1785844920000i64);
+    rows.push(json!({"type":"event_msg","timestamp":"2026-08-04T12:03:00Z","payload":{"type":"user_message","message":"thanks"}}));
+    fs::write(&path, lines(&rows)).unwrap();
+    scan(dir, dir, Codex, &mut state, i64::MAX / 2, true).unwrap();
+    assert_eq!(
+        pending_in(&dir.join("final"), Codex, false).unwrap().len(),
+        1
+    );
+    let all: Vec<Value> = pending_in(dir, Codex, false)
+        .unwrap()
+        .into_iter()
+        .flat_map(|d| {
+            let v: Value = serde_json::from_slice(&fs::read(d.path).unwrap()).unwrap();
+            v["turns"].as_array().unwrap().clone()
+        })
+        .collect();
+    let resumed = all.iter().find(|t| t["input"] == "thanks").unwrap();
+    assert!(resumed.get("reply").is_none());
+}
+#[test]
+fn a_one_time_import_keeps_an_old_sessions_last_reply() {
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = tmp.path();
+    let logs = dir.join("projects/p");
+    folder(&logs).unwrap();
+    let path = logs.join(format!("{SESSION}.jsonl"));
+    fs::write(
+        &path,
+        lines(&claude_session([AT, AT, "2026-08-04T12:01:00Z"])),
+    )
+    .unwrap();
+    let mut state = State {
+        once: Some("c".repeat(64)),
+        through: i64::MAX,
+        snapshot: BTreeMap::from([(
+            snapshot_key(&path),
+            (fs::metadata(&path).unwrap().len(), compressed(&path)),
+        )]),
+        ..State::default()
+    };
+    scan(dir, dir, ClaudeCode, &mut state, i64::MAX / 2, true).unwrap();
+    let turns = staged(dir);
+    assert_eq!(turns.len(), 2);
+    let last = pending_in(&dir.join("final"), ClaudeCode, false).unwrap();
+    let v: Value = serde_json::from_slice(&fs::read(&last[0].path).unwrap()).unwrap();
+    assert_eq!(v["import"], json!("c".repeat(64)));
+}
+
+fn last_of(rows: &[Value]) -> Option<reader::Turn> {
+    reader::read_part(
+        lines(rows).as_bytes(),
+        ClaudeCode,
+        None,
+        &mut reader::Codex::default(),
+    )
+    .unwrap()
+    .1
+}
+#[test]
+fn only_a_reply_to_the_owners_own_finished_turn_is_final() {
+    let rows = claude_session([AT, AT, "2026-08-04T12:01:00Z"]);
+    assert!(last_of(&rows).is_some());
+    // Ends on the owner's prompt.
+    let mut prompt = rows.clone();
+    prompt.push(thanks("2026-08-04T12:02:00Z"));
+    assert!(last_of(&prompt).is_none());
+    // A scheduled turn answered last.
+    let mut scheduled = rows.clone();
+    scheduled.push(json!({"type":"user","uuid":"sc","parentUuid":"s1","turnOrigin":"scheduled","sessionId":SESSION,"timestamp":AT,"message":{"content":"/loop check"}}));
+    scheduled.push(json!({"type":"assistant","uuid":"a9","parentUuid":"sc","sessionId":SESSION,"timestamp":AT,"message":{"id":"m9","content":[{"type":"text","text":"still green"}]}}));
+    assert!(last_of(&scheduled).is_none());
+    // The owner interrupted mid-turn and left.
+    let mut stopped = rows[..3].to_vec();
+    stopped.push(json!({"type":"user","uuid":"i1","parentUuid":"a2","sessionId":SESSION,"timestamp":AT,"message":{"content":[{"type":"text","text":"[Request interrupted by user]"}]}}));
+    assert!(last_of(&stopped).is_none());
+    // A limit notice is not a reply.
+    let mut limit = rows[..1].to_vec();
+    limit.push(json!({"type":"assistant","uuid":"e1","parentUuid":"u1","isApiErrorMessage":true,"sessionId":SESSION,"timestamp":AT,"message":{"id":"e","model":"<synthetic>","content":[{"type":"text","text":"You've hit your limit"}]}}));
+    assert!(last_of(&limit).is_none());
+    limit.push(thanks(AT));
+    limit.last_mut().unwrap()["parentUuid"] = json!("e1");
+    let (turns, _) = reader::read_part(
+        lines(&limit).as_bytes(),
+        ClaudeCode,
+        None,
+        &mut reader::Codex::default(),
+    )
+    .unwrap();
+    assert!(turns[1].reply.is_none());
+}
+#[test]
+fn unsent_final_still_rides_with_the_next_prompt_and_forks_repeat_nothing() {
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = tmp.path();
+    let logs = dir.join("projects/p");
+    folder(&logs).unwrap();
+    let path = logs.join(format!("{SESSION}.jsonl"));
+    let mut rows = claude_session([AT, AT, "2026-08-04T12:01:00Z"]);
+    fs::write(&path, lines(&rows)).unwrap();
+    let mut state = State {
+        enabled: true,
+        ..State::default()
+    };
+    // Never sent: the next prompt carries it.
+    scan(dir, dir, ClaudeCode, &mut state, i64::MAX / 2, false).unwrap();
+    rows.push(thanks("2026-08-04T12:02:00Z"));
+    fs::write(&path, lines(&rows)).unwrap();
+    scan(dir, dir, ClaudeCode, &mut state, i64::MAX / 2, true).unwrap();
+    let turns = staged(dir);
+    let resumed = turns.iter().find(|t| t["input"] == "thanks").unwrap();
+    assert_eq!(resumed["reply"], "The last unit fails: beep.h is missing.");
+    assert!(!dir.join("final").exists());
+    // Sent, then forked into a new session with the same rows.
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = tmp.path();
+    let logs = dir.join("projects/p");
+    folder(&logs).unwrap();
+    let rows = claude_session([AT, AT, "2026-08-04T12:01:00Z"]);
+    fs::write(logs.join(format!("{SESSION}.jsonl")), lines(&rows)).unwrap();
+    let mut state = State {
+        enabled: true,
+        ..State::default()
+    };
+    scan(dir, dir, ClaudeCode, &mut state, i64::MAX / 2, true).unwrap();
+    assert_eq!(
+        pending_in(&dir.join("final"), ClaudeCode, false)
+            .unwrap()
+            .len(),
+        1
+    );
+    let fork = "32345678-1234-1234-1234-123456789abc";
+    let mut copied: Vec<Value> = rows
+        .iter()
+        .map(|r| {
+            let mut r = r.clone();
+            r["sessionId"] = json!(fork);
+            r
+        })
+        .collect();
+    fs::write(logs.join(format!("{fork}.jsonl")), lines(&copied)).unwrap();
+    scan(dir, dir, ClaudeCode, &mut state, i64::MAX / 2, true).unwrap();
+    assert_eq!(
+        pending_in(&dir.join("final"), ClaudeCode, false)
+            .unwrap()
+            .len(),
+        1
+    );
+    copied.push(thanks(AT));
+    copied.last_mut().unwrap()["sessionId"] = json!(fork);
+    copied.last_mut().unwrap()["uuid"] = json!("u3");
+    fs::write(logs.join(format!("{fork}.jsonl")), lines(&copied)).unwrap();
+    scan(dir, dir, ClaudeCode, &mut state, i64::MAX / 2, true).unwrap();
+    let turns = staged(dir);
+    let resumed = turns.iter().find(|t| t["input"] == "thanks").unwrap();
+    assert!(resumed.get("reply").is_none());
+}
+#[test]
+fn a_state_written_before_final_replies_loads() {
+    let mut v = serde_json::to_value(State::default()).unwrap();
+    v.as_object_mut().unwrap().remove("due");
+    let state: State = serde_json::from_value(v).unwrap();
+    assert!(state.due.is_empty());
 }

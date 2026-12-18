@@ -1863,14 +1863,14 @@
     },
     {
       "id": "macos.addmore.local.claudecode",
-      "source": "8885bad8eb96ed5b6ddcdecb2df707afc4f42848b2aef3a9c21b16612f59aea5",
+      "source": "e438f11acf12db2b608ef29d2a0fcb855bb96b0a61f3e9564f70b26ce1d80bbc",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": []
     },
     {
       "id": "macos.addmore.local.codex",
-      "source": "b2bff39424e81cb012c726dca81aa56ba540c39c101d65c8dcdc808e9ae84328",
+      "source": "8d3a18271b6eda982f26ae167c8a8cda36c270f435613fbf2b0ed987655da8ad",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": []
@@ -3021,14 +3021,14 @@
     },
     {
       "id": "macos.agents.claudecode.takesin",
-      "source": "ca1b535d80797fc3b0e240dc7d9e45d952549cbc3f98118354320c34e94c622b",
+      "source": "7f6daec89f27d65bcd5d7d3b0a246d11b6d5e720da50f87e92203e0e359b5358",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": []
     },
     {
       "id": "macos.agents.codex.takesin",
-      "source": "7302534d4363f5e50af0a7434132445f15947229299fe4f6fd0ee145936c09fa",
+      "source": "1102713aab44747d212edd9739ceae2bc4868a8373c198e0ea11217dba7ecc8c",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": []

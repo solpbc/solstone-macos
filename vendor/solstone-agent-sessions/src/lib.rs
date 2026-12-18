@@ -20,6 +20,10 @@ use std::{
 };
 
 pub const CAPABILITY: &str = "agent_sessions_v1";
+/// The journal takes a session's last reply sent alone.
+pub const FINALS_CAPABILITY: &str = "agent_sessions_v2";
+/// A session's last reply goes once its log has been still this long.
+const QUIET_MS: i64 = 30 * 60 * 1000;
 #[derive(Copy, Clone, PartialEq, Eq)]
 enum Agent {
     ClaudeCode,
@@ -96,6 +100,9 @@ struct State {
     // becomes available later. History has neither UUID nor exact turn time.
     fallback: BTreeMap<String, usize>,
     error: bool,
+    // When a group's last reply becomes quiet enough to send.
+    #[serde(default)]
+    due: BTreeMap<String, i64>,
 }
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct Delivery {
@@ -220,8 +227,15 @@ fn compressed(path: &Path) -> bool {
     path.extension().is_some_and(|e| e == "zst")
 }
 
-fn scan(dir: &Path, root: &Path, agent: Agent, state: &mut State, now: i64) -> io::Result<bool> {
-    scan_with_budget(dir, root, agent, state, now, 1500)
+fn scan(
+    dir: &Path,
+    root: &Path,
+    agent: Agent,
+    state: &mut State,
+    now: i64,
+    finals: bool,
+) -> io::Result<bool> {
+    scan_with_budget(dir, root, agent, state, now, finals, 1500)
 }
 fn scan_with_budget(
     dir: &Path,
@@ -229,6 +243,7 @@ fn scan_with_budget(
     agent: Agent,
     state: &mut State,
     now: i64,
+    finals: bool,
     millis: u128,
 ) -> io::Result<bool> {
     let paths = discover(root, agent, false)?;
@@ -270,6 +285,7 @@ fn scan_with_budget(
             .push((path, key, (length, meta.modified()?)));
     }
     let mut batches: BTreeMap<(String, String), Vec<Turn>> = BTreeMap::new();
+    let mut lasts: BTreeMap<(String, String), Vec<Turn>> = BTreeMap::new();
     let mut changed = state.once.is_some() || state.error || state.more;
     state.more = false;
     let started = Instant::now();
@@ -286,7 +302,9 @@ fn scan_with_budget(
         if is_history && failed {
             continue;
         }
+        let due = state.due.get(&group).is_some_and(|at| *at <= now);
         if (!is_history || state.history_day == now / 86400000)
+            && !due
             && files
                 .iter()
                 .all(|(_, key, stamp)| state.files.get(key) == Some(stamp))
@@ -307,6 +325,9 @@ fn scan_with_budget(
         processed += 1;
         files.sort_by(|a, b| a.0.file_name().cmp(&b.0.file_name()));
         let mut codex = reader::Codex::default();
+        let mut trailing = None;
+        let mut still = i64::MIN;
+        let mut whole = true;
         for (path, key, stamp) in files {
             let history = is_history.then_some((&state.covered, now - 30 * 86_400_000));
             let file = File::open(&path)?.take(stamp.0);
@@ -316,10 +337,18 @@ fn scan_with_budget(
             } else {
                 reader::read_part(BufReader::new(file), agent, history, &mut codex)
             };
-            let Ok(rows) = rows else {
+            let Ok((rows, last)) = rows else {
                 failed = true;
+                whole = false;
                 break;
             };
+            trailing = last;
+            still = still.max(
+                stamp
+                    .1
+                    .duration_since(SystemTime::UNIX_EPOCH)
+                    .map_or(i64::MAX, |d| d.as_millis() as i64),
+            );
             if agent == ClaudeCode
                 && !is_history
                 && let Some(id) = path.file_stem().and_then(|s| s.to_str())
@@ -329,9 +358,14 @@ fn scan_with_budget(
             if is_history {
                 state.history_day = now / 86400000;
             }
-            for row in rows {
+            for mut row in rows {
                 if state.once.is_some() && row.ms > state.through {
                     continue;
+                }
+                // A reply already sent alone is not sent again with the
+                // prompt that later answers it.
+                if row.context.as_ref().is_some_and(|c| state.seen.contains(c)) {
+                    row.reply = None;
                 }
                 let known = row
                     .alias
@@ -351,16 +385,68 @@ fn scan_with_budget(
                         continue;
                     }
                 }
-                let stamp =
-                    Timestamp::from_millisecond(row.ms).map_err(|_| io::ErrorKind::InvalidData)?;
-                let dt = zone.to_offset(stamp).to_datetime(stamp);
-                let day = dt.strftime("%Y%m%d").to_string();
-                let segment = format!("{}{:02}00_300", dt.strftime("%H"), dt.minute() / 5 * 5);
+                let (day, segment) = window(&zone, row.ms)?;
                 buffered += row.input.len() + row.reply.as_ref().map_or(0, String::len) + 256;
                 batches.entry((day, segment)).or_default().push(row);
             }
             state.files.insert(key, stamp);
         }
+        state.due.remove(&group);
+        if let Some(last) = trailing
+            .filter(|_| whole && finals && !is_history)
+            .filter(|last| !state.seen.contains(&last.id))
+        {
+            let quiet = still.saturating_add(QUIET_MS);
+            // A one-time import judges quiet at its own moment and returns
+            // to nothing later.
+            let at = if state.once.is_some() {
+                state.through
+            } else {
+                now
+            };
+            if at < quiet {
+                if state.once.is_none() {
+                    state.due.insert(group, quiet);
+                }
+            } else if state.once.is_none() || last.ms <= state.through {
+                state.seen.insert(last.id.clone());
+                let (day, segment) = window(&zone, last.ms)?;
+                buffered += last.reply.as_ref().map_or(0, String::len) + 256;
+                lasts.entry((day, segment)).or_default().push(last);
+            }
+        }
+    }
+    stage(dir, agent, state.once.as_deref(), batches)?;
+    stage(&dir.join("final"), agent, state.once.as_deref(), lasts)?;
+    state.error = failed;
+    if !state.more {
+        state.snapshot.clear();
+        if state.once.take().is_some() {
+            // A resumed rollout can have a different encoding and already
+            // include post-snapshot turns. Revisit it on the next opt-in.
+            state.files.clear();
+        }
+    }
+    Ok(changed)
+}
+
+fn window(zone: &jiff::tz::TimeZone, ms: i64) -> io::Result<(String, String)> {
+    let stamp = Timestamp::from_millisecond(ms).map_err(|_| io::ErrorKind::InvalidData)?;
+    let dt = zone.to_offset(stamp).to_datetime(stamp);
+    Ok((
+        dt.strftime("%Y%m%d").to_string(),
+        format!("{}{:02}00_300", dt.strftime("%H"), dt.minute() / 5 * 5),
+    ))
+}
+
+fn stage(
+    dir: &Path,
+    agent: Agent,
+    once: Option<&str>,
+    batches: BTreeMap<(String, String), Vec<Turn>>,
+) -> io::Result<()> {
+    if !batches.is_empty() {
+        folder(dir)?;
     }
     for ((day, segment), mut rows) in batches {
         rows.sort_by(|a, b| (a.ms, &a.id).cmp(&(b.ms, &b.id)));
@@ -382,7 +468,7 @@ fn scan_with_budget(
             let chunk = &remaining[..count];
             remaining = &remaining[count..];
             let bytes = serde_json::to_vec(
-                &json!({"v":1,"source":agent.name(),"import":state.once,"turns":chunk}),
+                &json!({"v":1,"source":agent.name(),"import":once,"turns":chunk}),
             )?;
             if bytes.len() > 64 * 1024 * 1024 {
                 return Err(io::ErrorKind::InvalidData.into());
@@ -391,19 +477,25 @@ fn scan_with_budget(
             save(&dir.join(format!("agent_{token}.json")), &bytes)?;
         }
     }
-    state.error = failed;
-    if !state.more {
-        state.snapshot.clear();
-        if state.once.take().is_some() {
-            // A resumed rollout can have a different encoding and already
-            // include post-snapshot turns. Revisit it on the next opt-in.
-            state.files.clear();
-        }
-    }
-    Ok(changed)
+    Ok(())
 }
 
-fn pending(dir: &Path, agent: Agent, first: bool) -> io::Result<Vec<Delivery>> {
+// `next` reads no state; the agent's state file names its pairing.
+fn finals_for(dir: &Path, named: Option<&str>) -> bool {
+    named.is_some_and(|n| {
+        load(&dir.join("state.json")).is_ok_and(|s| s.pairing.as_deref() == Some(n))
+    })
+}
+fn pending(dir: &Path, agent: Agent, first: bool, finals: bool) -> io::Result<Vec<Delivery>> {
+    let mut entries = pending_in(dir, agent, first)?;
+    let last = dir.join("final");
+    // Last replies wait for a journal that takes them.
+    if finals && !(first && !entries.is_empty()) && last.try_exists()? {
+        entries.extend(pending_in(&last, agent, first)?);
+    }
+    Ok(entries)
+}
+fn pending_in(dir: &Path, agent: Agent, first: bool) -> io::Result<Vec<Delivery>> {
     let mut entries = Vec::new();
     for e in fs::read_dir(dir)? {
         let e = e?;
@@ -485,7 +577,7 @@ fn dispatch_at(
     home_for: impl Fn(Agent) -> io::Result<PathBuf>,
 ) -> io::Result<Value> {
     if !match op {
-        "scan" | "repair" | "next" | "status" => source.is_empty(),
+        "scan" | "repair" | "next" | "status" | "finals" => source.is_empty(),
         "ack" | "trouble" | "ready" | "once" | "on" | "off" => {
             AGENTS.iter().any(|a| a.name() == source)
         }
@@ -501,7 +593,23 @@ fn dispatch_at(
         .write(true)
         .open(root.join("lock"))?;
     lock.lock()?;
+    // Names the pairing whose journal lists FINALS_CAPABILITY. Another
+    // pairing, or an empty token, sends none.
+    let marker = root.join("finals");
+    let named = fs::read_to_string(&marker).ok();
+    let enabling = op == "finals" && !token.is_empty() && named.as_deref() != Some(&digest(token));
+    if op == "finals" {
+        if token.is_empty() {
+            if named.is_some() {
+                fs::remove_file(&marker)?;
+            }
+        } else if enabling {
+            save(&marker, digest(token).as_bytes())?;
+        }
+    }
+    let named = fs::read_to_string(&marker).ok();
     let mut snapshot = [None; 2];
+    let mut finals_on = false;
     let mut result = json!({"terminal_available":terminal()});
     for (idx, agent) in AGENTS.into_iter().enumerate() {
         let name = agent.name();
@@ -538,7 +646,13 @@ fn dispatch_at(
             {
                 return Err(io::ErrorKind::InvalidInput.into());
             }
-            fs::remove_file(dir.join(format!("agent_{token}.json")))?;
+            let name = format!("agent_{token}.json");
+            match fs::remove_file(dir.join(&name)) {
+                Err(e) if e.kind() == io::ErrorKind::NotFound => {
+                    fs::remove_file(dir.join("final").join(&name))?
+                }
+                other => other?,
+            }
             let mut waiting = WAITING.lock().unwrap_or_else(|e| e.into_inner());
             waiting[idx] = waiting[idx].saturating_sub(1);
             return Ok(Value::Null);
@@ -547,7 +661,8 @@ fn dispatch_at(
         if op == "next" {
             if !held.try_exists()?
                 && !skip.try_exists()?
-                && let Some(d) = pending(&dir, agent, true)?.first()
+                && let Some(d) =
+                    pending(&dir, agent, true, finals_for(&dir, named.as_deref()))?.first()
             {
                 return Ok(serde_json::to_value(d)?);
             }
@@ -594,6 +709,7 @@ fn dispatch_at(
                     state.once = None;
                     state.more = false;
                     state.error = false;
+                    state.due.clear();
                     dirty = true
                 }
                 _ => return Err(io::ErrorKind::InvalidInput.into()),
@@ -608,6 +724,7 @@ fn dispatch_at(
         }
         if op == "repair" || changed_pair {
             state.resume_at = None;
+            state.due.clear();
             state.files.clear();
             state.seen.clear();
             state.covered.clear();
@@ -615,8 +732,16 @@ fn dispatch_at(
             state.history_day = 0;
             dirty = true
         }
+        if enabling {
+            // Revisit sessions already read, for their last replies. What
+            // was sent stays seen.
+            state.files.clear();
+            dirty = true
+        }
+        let finals = named.is_some() && state.pairing == named;
+        finals_on |= finals;
         if op == "scan" && (state.enabled || state.once.is_some()) {
-            dirty |= match scan(&dir, &home, agent, &mut state, now) {
+            dirty |= match scan(&dir, &home, agent, &mut state, now, finals) {
                 Ok(changed) => changed,
                 Err(_) => {
                     state = load(&path)?;
@@ -637,7 +762,7 @@ fn dispatch_at(
         let queue = if held.try_exists()? {
             Vec::new()
         } else {
-            pending(&dir, agent, false)?
+            pending(&dir, agent, false, finals)?
         };
         WAITING.lock().unwrap_or_else(|e| e.into_inner())[idx] = queue.len();
         let detected = discover(&home, agent, true);
@@ -650,5 +775,6 @@ fn dispatch_at(
         return Ok(Value::Null);
     }
     *DECLARATIONS.lock().unwrap_or_else(|e| e.into_inner()) = snapshot;
+    result["finals"] = json!(finals_on);
     Ok(result)
 }

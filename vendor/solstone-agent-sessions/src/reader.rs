@@ -20,6 +20,10 @@ pub(crate) struct Turn {
     pub input: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reply: Option<String>,
+    /// The id the attached reply has, or would have, when it is a session's
+    /// last reply sent alone.
+    #[serde(skip)]
+    pub context: Option<String>,
 }
 
 fn text_blocks(value: &Value, kind: &str) -> Option<String> {
@@ -54,6 +58,23 @@ fn turn(thread: &str, id: &str, ms: i64, input: String, reply: Option<String>) -
         ms,
         input,
         reply,
+        context: None,
+    })
+}
+// A session's last reply, which no typed prompt follows. Its id is the
+// context of a prompt that later answers it, so it is never stored twice.
+fn last(thread: &str, id: &str, ms: i64, reply: &str) -> Option<Turn> {
+    if thread.is_empty() || reply.trim().is_empty() {
+        return None;
+    }
+    Some(Turn {
+        id: digest(id),
+        alias: None,
+        thread: digest(thread),
+        ms,
+        input: String::new(),
+        reply: Some(reply.to_owned()),
+        context: Some(digest(id)),
     })
 }
 
@@ -64,6 +85,13 @@ struct Claude {
     interactive: Option<bool>,
     parents: HashMap<String, (String, Option<String>, bool)>,
     messages: HashMap<String, String>,
+    times: HashMap<String, i64>,
+    last: Option<String>,
+    session: Option<String>,
+    // Rows that became an owner's typed turn, and rows where the owner
+    // interrupted the agent.
+    owned: HashSet<String>,
+    breaks: HashSet<String>,
     retained: usize,
 }
 impl Claude {
@@ -88,6 +116,7 @@ impl Claude {
         {
             self.parents
                 .insert(uuid.to_owned(), (String::new(), None, true));
+            self.last = Some(uuid.to_owned());
             return None;
         }
         let m = &r["message"];
@@ -96,7 +125,16 @@ impl Claude {
             && r["isCompactSummary"] != true
             && r["isMeta"] != true;
         let mut answer = None;
+        // An error or limit notice is not the agent's reply.
+        let synthetic = r["isApiErrorMessage"] == true || m["model"] == "<synthetic>";
+        if r["type"] == "user"
+            && text_blocks(&m["content"], "text")
+                .is_some_and(|s| s.starts_with("[Request interrupted by user"))
+        {
+            self.breaks.insert(uuid.to_owned());
+        }
         if r["type"] == "assistant"
+            && !synthetic
             && let Some(s) = text_blocks(&m["content"], "text")
         {
             self.retained += s.len();
@@ -106,10 +144,17 @@ impl Claude {
                 buf.push('\n')
             }
             buf.push_str(&s);
+            if let Some(ms) = instant(r) {
+                self.times.insert(key.clone(), ms);
+            }
             answer = Some(key)
         }
         self.parents
             .insert(uuid.to_owned(), (parent.to_owned(), answer, human));
+        self.last = Some(uuid.to_owned());
+        if let Some(s) = r["sessionId"].as_str() {
+            self.session = Some(s.to_owned());
+        }
         if !human
             || self.interactive != Some(true)
             || entry.is_some_and(|x| x.starts_with("sdk"))
@@ -138,34 +183,74 @@ impl Claude {
                 _ => cmd.to_owned(),
             };
         }
-        let mut prior = parent;
-        let mut reply = None;
+        let thread = r["sessionId"].as_str()?;
+        let found = self.answer(parent);
+        let reply = found.and_then(|key| self.messages.get(key).cloned());
+        let context = found.map(|key| digest(&format!("final/{key}")));
+        let mut item = turn(thread, uuid, instant(r)?, input, reply)?;
+        item.context = context;
+        self.owned.insert(uuid.to_owned());
+        Some(item)
+    }
+    // The nearest answer at or above a row, before any owner turn.
+    fn answer<'a>(&'a self, mut prior: &'a str) -> Option<&'a String> {
         for _ in 0..self.parents.len() {
-            let Some((next, key, stop)) = self.parents.get(prior) else {
-                break;
-            };
+            let (next, key, stop) = self.parents.get(prior)?;
             if *stop {
-                break;
+                return None;
             }
-            if let Some(key) = key {
-                reply = self.messages.get(key).cloned();
-                break;
+            if key.is_some() {
+                return key.as_ref();
             }
             prior = next;
         }
-        turn(r["sessionId"].as_str()?, uuid, instant(r)?, input, reply)
+        None
+    }
+    // The last reply answers the owner's typed prompt when nothing else
+    // started its turn and the owner did not interrupt it.
+    fn trailing(&self) -> Option<Turn> {
+        if self.interactive != Some(true) {
+            return None;
+        }
+        let mut prior = self.last.as_deref()?;
+        let mut found = None;
+        for _ in 0..self.parents.len() {
+            let (next, key, stop) = self.parents.get(prior)?;
+            if *stop {
+                if !self.owned.contains(prior) {
+                    return None;
+                }
+                let key = found?;
+                return last(
+                    self.session.as_deref()?,
+                    &format!("final/{key}"),
+                    *self.times.get(key)?,
+                    self.messages.get(key)?,
+                );
+            }
+            if found.is_none() {
+                if self.breaks.contains(prior) {
+                    return None;
+                }
+                found = key.as_ref();
+            }
+            prior = next;
+        }
+        None
     }
 }
 
 #[derive(Default)]
 pub(crate) struct Codex {
     thread: Option<String>,
-    final_text: Option<String>,
-    latest: Option<String>,
+    final_text: Option<(String, Option<i64>)>,
+    latest: Option<(String, Option<i64>)>,
     ordinal: usize,
     counterpart: Option<(bool, String, i64, Option<String>)>,
     turn: Option<String>,
     replace: bool,
+    // The owner stopped the last turn.
+    aborted: bool,
 }
 impl Codex {
     fn push(&mut self, r: &Value) -> Option<Turn> {
@@ -190,6 +275,10 @@ impl Codex {
         if r["type"] == "turn_context" || p["type"] == "task_started" {
             self.turn = p["turn_id"].as_str().map(str::to_owned);
         }
+        if r["type"] == "event_msg" && p["type"] == "turn_aborted" {
+            self.aborted = true;
+            return None;
+        }
         if r["metadata"]["inherited_user_message"] == true
             || p["metadata"]["inherited_user_message"] == true
         {
@@ -198,15 +287,17 @@ impl Codex {
         if r["type"] == "response_item" && p["type"] == "message" && p["role"] == "assistant" {
             self.counterpart = None;
             let s = text_blocks(&p["content"], "output_text")?;
+            self.aborted = false;
             if p["phase"] == "final_answer" {
-                self.final_text = Some(s.clone())
+                self.final_text = Some((s.clone(), instant(r)))
             }
-            self.latest = Some(s);
+            self.latest = Some((s, instant(r)));
             return None;
         }
         if r["type"] == "event_msg" && p["type"] == "agent_message" {
             self.counterpart = None;
-            self.latest = p["message"].as_str().map(str::to_owned);
+            self.aborted = false;
+            self.latest = p["message"].as_str().map(|s| (s.to_owned(), instant(r)));
             return None;
         }
         let event = r["type"] == "event_msg";
@@ -273,8 +364,23 @@ impl Codex {
             Some(id) => format!("{thread}/{id}"),
             None => format!("{thread}/{ms}/{}/{}", self.ordinal, digest(&input)),
         };
-        let reply = self.final_text.take().or(self.latest.take());
-        turn(thread, &id, ms, input, reply)
+        let found = self.final_text.take().or(self.latest.take());
+        let context = found.as_ref().map(|answer| digest(&Self::key(answer)));
+        let mut item = turn(thread, &id, ms, input, found.map(|(text, _)| text))?;
+        item.context = context;
+        Some(item)
+    }
+    // No thread: a forked rollout copies the answers it started from.
+    fn key((text, ms): &(String, Option<i64>)) -> String {
+        format!("final/{}/{}", ms.unwrap_or(-1), digest(text))
+    }
+    pub(crate) fn trailing(&self) -> Option<Turn> {
+        if self.aborted {
+            return None;
+        }
+        let thread = self.thread.as_deref()?;
+        let answer = self.final_text.as_ref().or(self.latest.as_ref())?;
+        last(thread, &Self::key(answer), answer.1?, &answer.0)
     }
 }
 
@@ -284,7 +390,7 @@ pub(crate) fn read<R: BufRead>(
     agent: Agent,
     history: Option<(&HashSet<String>, i64)>,
 ) -> io::Result<Vec<Turn>> {
-    read_part(reader, agent, history, &mut Codex::default())
+    read_part(reader, agent, history, &mut Codex::default()).map(|(rows, _)| rows)
 }
 
 pub(crate) fn read_part<R: BufRead>(
@@ -292,7 +398,7 @@ pub(crate) fn read_part<R: BufRead>(
     agent: Agent,
     history: Option<(&HashSet<String>, i64)>,
     codex: &mut Codex,
-) -> io::Result<Vec<Turn>> {
+) -> io::Result<(Vec<Turn>, Option<Turn>)> {
     let mut claude = Claude::default();
     let mut retained = 0usize;
     let mut rows: Vec<Turn> = Vec::new();
@@ -379,6 +485,7 @@ pub(crate) fn read_part<R: BufRead>(
                 let Some(event) = rows.pop() else { continue };
                 item.alias = Some(event.id);
                 item.reply = event.reply;
+                item.context = event.context;
             }
             retained += item.input.len() + item.reply.as_ref().map_or(0, String::len) + 256;
             if retained > 64 * 1024 * 1024 {
@@ -387,5 +494,10 @@ pub(crate) fn read_part<R: BufRead>(
             rows.push(item)
         }
     }
-    Ok(rows)
+    let trailing = match (history, agent) {
+        (Some(_), _) => None,
+        (None, Agent::ClaudeCode) => claude.trailing(),
+        (None, Agent::Codex) => codex.trailing(),
+    };
+    Ok((rows, trailing))
 }

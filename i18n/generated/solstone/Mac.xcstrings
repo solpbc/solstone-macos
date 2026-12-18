@@ -1479,61 +1479,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "what you typed in Claude Code and the reply before it"
+            "value": "what you typed in Claude Code, the reply before it and each session's last reply"
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "what you typed in Claude Code and the reply before it"
+            "value": "what you typed in Claude Code, the reply before it and each session's last reply"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "what you typed in Claude Code and the reply before it"
+            "value": "what you typed in Claude Code, the reply before it and each session's last reply"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "what you typed in Claude Code and the reply before it"
+            "value": "what you typed in Claude Code, the reply before it and each session's last reply"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "what you typed in Claude Code and the reply before it"
+            "value": "what you typed in Claude Code, the reply before it and each session's last reply"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "what you typed in Claude Code and the reply before it"
+            "value": "what you typed in Claude Code, the reply before it and each session's last reply"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "what you typed in Claude Code and the reply before it"
+            "value": "what you typed in Claude Code, the reply before it and each session's last reply"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "what you typed in Claude Code and the reply before it"
+            "value": "what you typed in Claude Code, the reply before it and each session's last reply"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "what you typed in Claude Code and the reply before it"
+            "value": "what you typed in Claude Code, the reply before it and each session's last reply"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "what you typed in Claude Code and the reply before it"
+            "value": "what you typed in Claude Code, the reply before it and each session's last reply"
           }
         }
       }
@@ -1543,61 +1543,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "what you typed in Codex and the reply before it"
+            "value": "what you typed in Codex, the reply before it and each session's last reply"
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "what you typed in Codex and the reply before it"
+            "value": "what you typed in Codex, the reply before it and each session's last reply"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "what you typed in Codex and the reply before it"
+            "value": "what you typed in Codex, the reply before it and each session's last reply"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "what you typed in Codex and the reply before it"
+            "value": "what you typed in Codex, the reply before it and each session's last reply"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "what you typed in Codex and the reply before it"
+            "value": "what you typed in Codex, the reply before it and each session's last reply"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "what you typed in Codex and the reply before it"
+            "value": "what you typed in Codex, the reply before it and each session's last reply"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "what you typed in Codex and the reply before it"
+            "value": "what you typed in Codex, the reply before it and each session's last reply"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "what you typed in Codex and the reply before it"
+            "value": "what you typed in Codex, the reply before it and each session's last reply"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "what you typed in Codex and the reply before it"
+            "value": "what you typed in Codex, the reply before it and each session's last reply"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "what you typed in Codex and the reply before it"
+            "value": "what you typed in Codex, the reply before it and each session's last reply"
           }
         }
       }
@@ -3015,61 +3015,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app takes in what you typed in Claude Code along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies."
+            "value": "the solstone app takes in what you typed in Claude Code along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app takes in what you typed in Claude Code along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies."
+            "value": "the solstone app takes in what you typed in Claude Code along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app takes in what you typed in Claude Code along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies."
+            "value": "the solstone app takes in what you typed in Claude Code along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app takes in what you typed in Claude Code along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies."
+            "value": "the solstone app takes in what you typed in Claude Code along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app takes in what you typed in Claude Code along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies."
+            "value": "the solstone app takes in what you typed in Claude Code along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app takes in what you typed in Claude Code along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies."
+            "value": "the solstone app takes in what you typed in Claude Code along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app takes in what you typed in Claude Code along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies."
+            "value": "the solstone app takes in what you typed in Claude Code along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app takes in what you typed in Claude Code along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies."
+            "value": "the solstone app takes in what you typed in Claude Code along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app takes in what you typed in Claude Code along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies."
+            "value": "the solstone app takes in what you typed in Claude Code along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app takes in what you typed in Claude Code along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies."
+            "value": "the solstone app takes in what you typed in Claude Code along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies."
           }
         }
       }
@@ -3079,61 +3079,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app takes in what you typed in Codex along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out."
+            "value": "the solstone app takes in what you typed in Codex along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app takes in what you typed in Codex along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out."
+            "value": "the solstone app takes in what you typed in Codex along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app takes in what you typed in Codex along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out."
+            "value": "the solstone app takes in what you typed in Codex along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app takes in what you typed in Codex along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out."
+            "value": "the solstone app takes in what you typed in Codex along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app takes in what you typed in Codex along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out."
+            "value": "the solstone app takes in what you typed in Codex along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app takes in what you typed in Codex along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out."
+            "value": "the solstone app takes in what you typed in Codex along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app takes in what you typed in Codex along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out."
+            "value": "the solstone app takes in what you typed in Codex along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app takes in what you typed in Codex along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out."
+            "value": "the solstone app takes in what you typed in Codex along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app takes in what you typed in Codex along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out."
+            "value": "the solstone app takes in what you typed in Codex along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "the solstone app takes in what you typed in Codex along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out."
+            "value": "the solstone app takes in what you typed in Codex along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out."
           }
         }
       }

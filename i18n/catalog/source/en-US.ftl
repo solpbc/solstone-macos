@@ -3850,13 +3850,13 @@ macos.desktopstatuspane.whatiswaiting = what is waiting
 
 macos.desktopshellmodel.syncinglinger = syncing
 
-macos.addmore.local.claudecode = what you typed in Claude Code and the reply before it
+macos.addmore.local.claudecode = what you typed in Claude Code, the reply before it and each session's last reply
 
-macos.addmore.local.codex = what you typed in Codex and the reply before it
+macos.addmore.local.codex = what you typed in Codex, the reply before it and each session's last reply
 
-macos.agents.claudecode.takesin = the solstone app takes in what you typed in Claude Code along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies.
+macos.agents.claudecode.takesin = the solstone app takes in what you typed in Claude Code along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies.
 
-macos.agents.codex.takesin = the solstone app takes in what you typed in Codex along with the reply before it, and all of it goes into your journal. tool output and non-interactive or SDK sessions stay out.
+macos.agents.codex.takesin = the solstone app takes in what you typed in Codex along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out.
 
 macos.agents.automationwarning = use this only for sessions you type into yourself. avoid it if another tool drives or wraps { $agent } here, because automated input looks the same as yours.
 
