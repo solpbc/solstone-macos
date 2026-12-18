@@ -1020,3 +1020,32 @@ fn last_replies_held_across_slices_are_sent_once_when_the_pass_ends() {
         assert!(state.held.is_empty());
     }
 }
+#[test]
+fn a_turn_still_waiting_on_a_tool_has_no_last_reply_yet() {
+    let rows = claude_session([AT, AT, "2026-08-04T12:01:00Z"]);
+    // Said "Let me look at the timer code", then started a long command.
+    assert!(last_of(&rows[..3]).is_none());
+    assert!(last_of(&rows[..4]).is_none());
+    assert_eq!(
+        last_of(&rows).unwrap().reply.as_deref(),
+        Some("The last unit fails: beep.h is missing.")
+    );
+    let last = |rows: &[Value]| {
+        reader::read_part(
+            lines(rows).as_bytes(),
+            Codex,
+            None,
+            &mut reader::Codex::default(),
+        )
+        .unwrap()
+        .1
+    };
+    let mut rows = codex();
+    rows.push(json!({"type":"response_item","timestamp":"2026-08-04T12:01:00Z","payload":{"role":"assistant","type":"message","phase":"commentary","content":[{"type":"output_text","text":"running the tests"}]}}));
+    rows.push(json!({"type":"response_item","timestamp":"2026-08-04T12:01:00Z","payload":{"type":"function_call","name":"shell","arguments":"{}","call_id":"c1"}}));
+    assert!(last(&rows).is_none());
+    rows.push(json!({"type":"response_item","timestamp":"2026-08-04T12:40:00Z","payload":{"type":"function_call_output","call_id":"c1","output":"ok"}}));
+    assert!(last(&rows).is_none());
+    rows.push(json!({"type":"response_item","timestamp":"2026-08-04T12:41:00Z","payload":{"role":"assistant","type":"message","phase":"final_answer","content":[{"type":"output_text","text":"all pass"}]}}));
+    assert_eq!(last(&rows).unwrap().reply.as_deref(), Some("all pass"));
+}

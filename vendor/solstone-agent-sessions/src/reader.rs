@@ -92,6 +92,8 @@ struct Claude {
     // interrupted the agent.
     owned: HashSet<String>,
     breaks: HashSet<String>,
+    // The turn is waiting on a tool, so it has not ended.
+    open: bool,
     retained: usize,
 }
 impl Claude {
@@ -132,6 +134,18 @@ impl Claude {
                 .is_some_and(|s| s.starts_with("[Request interrupted by user"))
         {
             self.breaks.insert(uuid.to_owned());
+        }
+        let has = |kind: &str| {
+            m["content"]
+                .as_array()
+                .is_some_and(|a| a.iter().any(|x| x["type"] == kind))
+        };
+        if (r["type"] == "assistant" && !synthetic && has("tool_use"))
+            || (r["type"] == "user" && has("tool_result"))
+        {
+            self.open = true;
+        } else if r["type"] == "assistant" && !synthetic && has("text") {
+            self.open = false;
         }
         // A turn that ends on an error notice did not finish.
         if r["type"] == "assistant" && r["isApiErrorMessage"] == true {
@@ -213,7 +227,7 @@ impl Claude {
     // The last reply answers the owner's typed prompt when nothing else
     // started its turn and the owner did not interrupt it.
     fn trailing(&self) -> Option<Turn> {
-        if self.interactive != Some(true) {
+        if self.interactive != Some(true) || self.open {
             return None;
         }
         let mut prior = self.last.as_deref()?;
@@ -255,6 +269,8 @@ pub(crate) struct Codex {
     replace: bool,
     // The owner stopped the last turn.
     aborted: bool,
+    // The turn is waiting on a tool, so it has not ended.
+    open: bool,
 }
 impl Codex {
     fn push(&mut self, r: &Value) -> Option<Turn> {
@@ -288,8 +304,16 @@ impl Codex {
         {
             return None;
         }
+        if r["type"] == "response_item"
+            && p["type"]
+                .as_str()
+                .is_some_and(|t| t.ends_with("_call") || t.ends_with("_call_output"))
+        {
+            self.open = true;
+        }
         if r["type"] == "response_item" && p["type"] == "message" && p["role"] == "assistant" {
             self.counterpart = None;
+            self.open = false;
             let s = text_blocks(&p["content"], "output_text")?;
             self.aborted = false;
             if p["phase"] == "final_answer" {
@@ -300,6 +324,7 @@ impl Codex {
         }
         if r["type"] == "event_msg" && p["type"] == "agent_message" {
             self.counterpart = None;
+            self.open = false;
             self.aborted = false;
             self.latest = p["message"].as_str().map(|s| (s.to_owned(), instant(r)));
             return None;
@@ -379,7 +404,7 @@ impl Codex {
         format!("final/{}/{}", ms.unwrap_or(-1), digest(text))
     }
     pub(crate) fn trailing(&self) -> Option<Turn> {
-        if self.aborted {
+        if self.aborted || self.open {
             return None;
         }
         let thread = self.thread.as_deref()?;
