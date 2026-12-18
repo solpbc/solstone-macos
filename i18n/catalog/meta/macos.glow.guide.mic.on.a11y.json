@@ -1,0 +1,16 @@
+{
+  "description": "microphone on",
+  "context": "the solstone app on macOS, in glow guide. Accessibility state on the return-to-voice guide tile indicating the microphone is on in voice mode.",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 80,
+  "source_revision": "25070e2cb3ec4562b704917c3185d1f0e45d7ce660f51b549294e3b009f8b47f",
+  "risk": "routine",
+  "auto_merge": true
+}

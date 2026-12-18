@@ -1,0 +1,16 @@
+{
+  "description": "⌘G in app · menu bar",
+  "context": "the solstone app on macOS, in glow guide. Concise single-line caption under the open-a-glow tile. Keep ⌘G unchanged.",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 80,
+  "source_revision": "598fa61e9ca272b9fca256c21fee09c4dc37e3212870742805a1d50c320bdd6b",
+  "risk": "routine",
+  "auto_merge": true
+}

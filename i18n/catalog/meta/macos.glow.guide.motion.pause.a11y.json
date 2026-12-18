@@ -1,0 +1,16 @@
+{
+  "description": "pause animations",
+  "context": "the solstone app on macOS, in glow guide. Accessibility label for the header button that pauses tile animations.",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 80,
+  "source_revision": "c3e18e7bd952bd84a48e7803b5cf4dc056469ea1b9ebc6b7d7e22aa0bce0b407",
+  "risk": "routine",
+  "auto_merge": true
+}

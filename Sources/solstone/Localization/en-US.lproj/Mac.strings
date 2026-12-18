@@ -2208,12 +2208,36 @@
 	<string>in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice.</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e637461</key>
 	<string>got it</string>
-	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e676573747572657331</key>
-	<string>speak aloud, or start typing anywhere. typing mutes the microphone. click the edge to return to voice.</string>
-	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e6765737475726573322e666f637573656e6473</key>
-	<string>press esc or close the window to finish. switching away, minimizing, or locking your screen ends the glow too.</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e7469746c65</key>
 	<string>how glow works</string>
+	<key>m6d61636f732e676c6f772e67756964652e666f6f7465722e6465736b746f70</key>
+	<string>typing mutes the microphone. switching away, minimizing, or locking your screen ends the glow too.</string>
+	<key>m6d61636f732e676c6f772e67756964652e666f6f7465722e73686f7274637574732e6465736b746f70</key>
+	<string>you can also set a keyboard shortcut in glow settings to open a glow from anywhere.</string>
+	<key>m6d61636f732e676c6f772e67756964652e6d69632e6d757465642e61313179</key>
+	<string>microphone muted</string>
+	<key>m6d61636f732e676c6f772e67756964652e6d69632e6f6e2e61313179</key>
+	<string>microphone on</string>
+	<key>m6d61636f732e676c6f772e67756964652e6d6f74696f6e2e70617573652e61313179</key>
+	<string>pause animations</string>
+	<key>m6d61636f732e676c6f772e67756964652e6d6f74696f6e2e706c61792e61313179</key>
+	<string>play animations</string>
+	<key>m6d61636f732e676c6f772e67756964652e74696c652e66696e6973682e63617074696f6e2e6d6163</key>
+	<string>esc, ⌘W, or hover top-right ×</string>
+	<key>m6d61636f732e676c6f772e67756964652e74696c652e66696e6973682e7469746c65</key>
+	<string>finish</string>
+	<key>m6d61636f732e676c6f772e67756964652e74696c652e6f70656e2e63617074696f6e2e6d6163</key>
+	<string>⌘G in app · menu bar</string>
+	<key>m6d61636f732e676c6f772e67756964652e74696c652e6f70656e2e7469746c65</key>
+	<string>open a glow</string>
+	<key>m6d61636f732e676c6f772e67756964652e74696c652e747970652e63617074696f6e2e6465736b746f70</key>
+	<string>click middle or start typing</string>
+	<key>m6d61636f732e676c6f772e67756964652e74696c652e747970652e7469746c65</key>
+	<string>type instead</string>
+	<key>m6d61636f732e676c6f772e67756964652e74696c652e766f6963652e63617074696f6e2e6d6163</key>
+	<string>click edge or ⌘⇧M</string>
+	<key>m6d61636f732e676c6f772e67756964652e74696c652e766f6963652e7469746c65</key>
+	<string>return to voice</string>
 	<key>m6d61636f732e676c6f772e686f6d652e616374696f6e2e68696e742e6465736b746f70</key>
 	<string>opens a private space to speak or type into your journal</string>
 	<key>m6d61636f732e676c6f772e6d656e752e6974656d</key>

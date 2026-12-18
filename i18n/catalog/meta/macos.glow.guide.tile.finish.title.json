@@ -1,0 +1,16 @@
+{
+  "description": "finish",
+  "context": "the solstone app on macOS, in glow guide. Short title for the fourth guide tile showing how to close and finish a glow.",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 60,
+  "source_revision": "9be791af174f9980a838dcc064bceb7a242d71359d2ebf45a7b94ac3c1e20dab",
+  "risk": "routine",
+  "auto_merge": true
+}

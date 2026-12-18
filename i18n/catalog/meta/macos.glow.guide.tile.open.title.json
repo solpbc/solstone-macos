@@ -1,0 +1,16 @@
+{
+  "description": "open a glow",
+  "context": "the solstone app on macOS, in glow guide. Short title for the first guide tile showing how to open a glow.",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 60,
+  "source_revision": "10df801ad300ae8ccc6289731aaf330a38c7963bbfdfa751764fc554f221dea0",
+  "risk": "routine",
+  "auto_merge": true
+}

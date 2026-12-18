@@ -1,0 +1,16 @@
+{
+  "description": "click middle or start typing",
+  "context": "the solstone app on macOS, in glow guide. Concise single-line caption under the type-instead tile.",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 80,
+  "source_revision": "ab842fdc2e10eb7cb1881a9a31349b3e728acc90c73f4d6747131b6fb348ec54",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "play animations",
+  "context": "the solstone app on macOS, in glow guide. Accessibility label for the header button that resumes tile animations.",
+  "surfaces": [
+    "glow"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 80,
+  "source_revision": "7eeac49ea0cabbc1a353a7874b8c5d056abe41e60226c4e14ea3b7caeeacf080",
+  "risk": "routine",
+  "auto_merge": true
+}

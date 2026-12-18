@@ -75066,22 +75066,106 @@
       "locales": []
     },
     {
-      "id": "macos.glow.guide.desktop.gestures1",
-      "source": "9c24a71c87723f665ef01f2c1684242c252eeeadd035962605abd59ef1dc14f4",
-      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
-      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
-      "locales": []
-    },
-    {
-      "id": "macos.glow.guide.desktop.gestures2.focusends",
-      "source": "198214eae503b478b521783dd048ddf2af932fa5a005c307b6d2d42fa3be6067",
-      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
-      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
-      "locales": []
-    },
-    {
       "id": "macos.glow.guide.desktop.title",
       "source": "6d8993f51bc9ce07459b7fb176914dcde2a7099fae545774f2ff672f8e17cdea",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.glow.guide.footer.desktop",
+      "source": "20ac063ae1faf070886cf38ea5a995b33bd287206dd733b2f2707bf10f65cc70",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.glow.guide.footer.shortcuts.desktop",
+      "source": "b642ac10411f98d847faacba4aaceb696ae688c65434e8dd1ddc28dfeb5b7f06",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.glow.guide.mic.muted.a11y",
+      "source": "5ccc5f2e054d8611fa8d53350ff7d6f21ea485eb3858ccda086d07318d70f5f3",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.glow.guide.mic.on.a11y",
+      "source": "25070e2cb3ec4562b704917c3185d1f0e45d7ce660f51b549294e3b009f8b47f",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.glow.guide.motion.pause.a11y",
+      "source": "c3e18e7bd952bd84a48e7803b5cf4dc056469ea1b9ebc6b7d7e22aa0bce0b407",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.glow.guide.motion.play.a11y",
+      "source": "7eeac49ea0cabbc1a353a7874b8c5d056abe41e60226c4e14ea3b7caeeacf080",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.glow.guide.tile.finish.caption.mac",
+      "source": "121afa940562142867b7467261b3ecdd6162ee21e456f128217a66ede03166c9",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.glow.guide.tile.finish.title",
+      "source": "9be791af174f9980a838dcc064bceb7a242d71359d2ebf45a7b94ac3c1e20dab",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.glow.guide.tile.open.caption.mac",
+      "source": "598fa61e9ca272b9fca256c21fee09c4dc37e3212870742805a1d50c320bdd6b",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.glow.guide.tile.open.title",
+      "source": "10df801ad300ae8ccc6289731aaf330a38c7963bbfdfa751764fc554f221dea0",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.glow.guide.tile.type.caption.desktop",
+      "source": "ab842fdc2e10eb7cb1881a9a31349b3e728acc90c73f4d6747131b6fb348ec54",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.glow.guide.tile.type.title",
+      "source": "9b0414f18117b685e67f9bc85e6d53d01361feb6d168023b69d7cd5dc2dace35",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.glow.guide.tile.voice.caption.mac",
+      "source": "0748420ca43c3c0098fdd4f5390b6c6ec6b2784dc90475def6ab320851335567",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.glow.guide.tile.voice.title",
+      "source": "27179dc9740ebbb1fd224e62aab21c29e80332a88f08adde68c6c762c14f75d8",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": []
