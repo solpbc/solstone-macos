@@ -7,15 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.102] - 2026-12-19
+
 ### Changed
 
-- the Claude Code and Codex sources now also take in each session's last reply, once the session has been quiet for 30 minutes. before, a reply went into your journal only with the next thing you typed, so the answer that ended a session was left out. the last reply of a turn you stopped yourself, or of one an agent started on its own, stays out. this needs your journal to be up to date, and once it is, sessions still in Claude Code's or Codex's own logs get their last replies too. thanks @dvanduzer.
+- with the Claude Code or Codex source on, the solstone app on your mac now also takes in each session's last reply, once the session has been quiet for 30 minutes. before, a reply went into your journal only with the next thing you typed, so the answer that ended a session was left out. tool output and non-interactive or SDK sessions stay out. last replies need an updated journal, and once yours is, sessions still in Claude Code's or Codex's own logs get theirs too. thanks @dvanduzer.
+- the "how glow works" guide now shows four small scenes: open a glow, type instead, return to voice, finish. each has a line on how to do it, and the one you point at plays. you see the guide the first time you open a glow, and again from glow settings.
 
 ### Fixed
 
-- removing or updating a tile while it is open now closes it on the next status check instead of waiting until the tile next reads your journal.
-- pairing the solstone app on your mac with your journal no longer waits on macos's local network prompt to name your mac. it now takes the name you gave your mac in System Settings, so your journal's list of linked devices may show your mac under that name the next time you pair.
 - when a deleted Obsidian note is missing on two checks in a row before a five-minute segment closes, the solstone app on your mac now drops all waiting changes for it from any still-open segment (before, changes waiting in an earlier open one could still go into your journal). a note not yet in a closed segment stays out of your journal; for one already in a closed segment, only a removal notice for its last included name and folder goes into your journal instead, and earlier memories stay. segments already closed and waiting to sync are unchanged.
+- a tile that is open when you remove or update it now closes the next time the app checks on it, instead of staying open until it next reads your journal.
+- pairing the solstone app on your mac with your journal no longer waits for you to answer macos's local network prompt. the app now names your mac from the name you gave it in System Settings, so your journal's paired devices may show your mac under that name the next time you pair.
 
 ## [2.0.101] - 2026-12-18
 
