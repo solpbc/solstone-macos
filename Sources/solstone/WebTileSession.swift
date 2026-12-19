@@ -564,7 +564,7 @@ final class WebTileSession {
     private let ready: [String: Any]
     let owner: String
     private let scope: TileScope
-    private let generation: UInt64
+    let generation: UInt64
     private let currentGeneration: @MainActor () -> UInt64
     var onRecord: (@MainActor (WebTileRecordPath) -> Void)?
     var onClosed: (@MainActor (WebTileCloseReason) -> Void)?
@@ -620,6 +620,7 @@ final class WebTileSession {
     }
 
     var isOpen: Bool { closeReason == nil }
+    var isRenewing: Bool { renewal != nil }
 
     /// Block further traffic immediately, including replies to parallel reads.
     /// The renewal reports the offline notice only if this view still owns it.
@@ -876,6 +877,101 @@ final class WebTileOpenFlow {
     /// The open in progress, cancelled by a lock, tiles going off, or a newer open, so none of
     /// its requests keep running.
     private var opening: Task<WebTileOpenResult, Never>?
+    private var verifyTask: Task<Void, Never>?
+    private var verifyTicket: UInt64 = 0
+
+    nonisolated enum PackageCheckVerdict: Equatable, Sendable {
+        case keep
+        case closed
+        case refused
+    }
+
+    private nonisolated struct PackageIdentity: Decodable {
+        let tile_id: String
+        let manifest_cid: String
+    }
+
+    nonisolated static func packageCheckVerdict(
+        status: Int,
+        body: Data,
+        tileId: String,
+        manifestCID: String
+    ) -> PackageCheckVerdict {
+        if status == 403 { return .refused }
+        if status == 404 || status == 409 {
+            let object = (try? JSONSerialization.jsonObject(with: body)) as? [String: Any]
+            let reason = object?["reason_code"] as? String
+            if status == 404 && reason == "tile_not_found" { return .closed }
+            if status == 409 && reason == "invalid_state" { return .closed }
+            return .keep
+        }
+        guard status == 200,
+              let identity = try? JSONDecoder().decode(PackageIdentity.self, from: body),
+              identity.tile_id == tileId,
+              !identity.manifest_cid.isEmpty
+        else { return .keep }
+        return identity.manifest_cid == manifestCID ? .keep : .closed
+    }
+
+    private func cancelVerify() {
+        verifyTicket &+= 1
+        verifyTask?.cancel()
+        verifyTask = nil
+    }
+
+    /// Checks that the open tile is still installed at the same manifest.
+    /// Called on fresh `on` status polls after lock-revision verification; deduplicated and
+    /// cancelled on open, close, lock, or pairing change.
+    func verifyOpenTile() {
+        guard verifyTask == nil,
+              opening == nil,
+              let environment,
+              let session = current,
+              session.isOpen,
+              !session.isRenewing,
+              session.owner == environment.pairingIdentity(),
+              let transport = environment.transport()
+        else { return }
+        verifyTicket &+= 1
+        let mine = verifyTicket
+        let tileId = session.tileId
+        let manifestCID = session.descriptor.manifest_cid
+        let owner = session.owner
+        let gen = session.generation
+        verifyTask = Task { @MainActor [weak self] in
+            defer {
+                if let self, self.verifyTicket == mine {
+                    self.verifyTask = nil
+                }
+            }
+            guard let reply = try? await transport.package(tileId: tileId) else { return }
+            guard let self,
+                  !Task.isCancelled,
+                  self.verifyTicket == mine,
+                  let env = self.environment,
+                  self.current === session,
+                  session.isOpen,
+                  !session.isRenewing,
+                  self.opening == nil,
+                  self.generation == gen,
+                  env.pairingIdentity() == owner
+            else { return }
+            switch Self.packageCheckVerdict(
+                status: reply.status,
+                body: reply.body,
+                tileId: tileId,
+                manifestCID: manifestCID
+            ) {
+            case .keep: break
+            case .closed: session.close(.changed)
+            case .refused: self.tilesOff()
+            }
+        }
+    }
+
+    func waitForVerifyForTesting() async {
+        await verifyTask?.value
+    }
 
     @discardableResult
     func queueReload(tileId: String, title: String) -> Task<Void, Never> {
@@ -893,6 +989,7 @@ final class WebTileOpenFlow {
         guard WebTileID.isValid(tileId) else { return .unavailable(reason: "not_available") }
         ticket &+= 1
         let mine = ticket
+        cancelVerify()
         openingRevision = nil
         opening?.cancel()
         let task = Task { @MainActor in await self.run(tileId: tileId, title: title, entry: entry, mine: mine) }
@@ -1080,6 +1177,7 @@ final class WebTileOpenFlow {
     /// The open tile, closed by its owner: the bar, the window, or another tile replacing it.
     func close(_ reason: WebTileCloseReason) {
         ticket &+= 1
+        cancelVerify()
         openingRevision = nil
         retiringRevision = nil
         opening?.cancel()
@@ -1119,6 +1217,7 @@ final class WebTileOpenFlow {
 
     private func closed(_ session: WebTileSession, reason: WebTileCloseReason) {
         guard current === session else { return }
+        cancelVerify()
         current = nil
         environment?.tileOpenChanged(false)
         let notice: WebTileNotice
@@ -1141,6 +1240,7 @@ final class WebTileOpenFlow {
     /// non-null lock revision and the same manifest get a new session; anything else closes.
     func renew(_ session: WebTileSession) async -> WebTileRenewal {
         guard let environment else { return .failed(.sessionGone) }
+        cancelVerify()
         // Fresh, not the tiles client's last answer: a lock-policy change must not renew through.
         await environment.refreshStatus()
         guard !Task.isCancelled, session.isOpen, current === session else { return .failed(.sessionGone) }

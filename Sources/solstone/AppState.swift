@@ -2840,6 +2840,25 @@ public final class AppState {
 
     /// The owner paired a new journal, so every source starts its first setup again for it.
     /// Adopting a journal this Mac already had linked isn't a new pairing.
+    @MainActor
+    internal static func applyTilesStatus(
+        _ availability: TilesAvailability,
+        lockRevision: String?,
+        to flow: WebTileOpenFlow
+    ) {
+        switch availability {
+        case .on:
+            flow.lockRevisionChanged(to: lockRevision)
+            flow.verifyOpenTile()
+        case .unreadable:
+            flow.lockRevisionChanged(to: lockRevision)
+        case .off, .unavailable:
+            flow.tilesOff()
+        case .unknown:
+            break
+        }
+    }
+
     internal func restartSourcesFirstSetup() async {
         guard !isAdoptingSameMachineHomeAutomatically else { return }
         sharedSources?.wipe()
@@ -3331,11 +3350,11 @@ public final class AppState {
                 self?.glow?.ingest(status, route: route)
                 tiles?.ingest(status, route: route)
                 guard let tiles, tiles.route == route else { return }
-                switch tiles.availability {
-                case .on, .unreadable: WebTileOpener.shared.flow.lockRevisionChanged(to: tiles.dashboardLockRevision)
-                case .off, .unavailable: WebTileOpener.shared.flow.tilesOff()
-                case .unknown: break
-                }
+                Self.applyTilesStatus(
+                    tiles.availability,
+                    lockRevision: tiles.dashboardLockRevision,
+                    to: WebTileOpener.shared.flow
+                )
             }
             tiles.tileAccessLost = { WebTileOpener.shared.flow.tilesOff() }
             tiles.tileStatusUnavailable = { WebTileOpener.shared.flow.statusUnavailable() }

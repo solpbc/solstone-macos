@@ -105,11 +105,13 @@ private final class FakeTransport: WebTileTransport {
         await suspendStatus?()
         return result
     }
+    var suspendPackage: (@MainActor () async -> Void)?
     var suspendBlob: (@MainActor () async -> Void)?
     var suspendData: (@MainActor () async -> Void)?
     var suspendedOpen: (@MainActor (WebTileHTTPReply) async -> WebTileHTTPReply)?
     var descriptors: [WebTileHTTPReply] = [descriptor()]
     var packageCalls = 0
+    var lastPackageCancelled = false
     var packageGate: (() -> Void)?
     var blobs: [String: Data] = [cid(html, WebTileCID.raw): html]
     var blobCalls = 0
@@ -125,10 +127,15 @@ private final class FakeTransport: WebTileTransport {
     func package(tileId: String) async throws -> WebTileHTTPReply {
         packageCalls += 1
         packageStarted.finish()
-        if offline { throw URLError(.cannotConnectToHost) }
-        if packageHangs { try await Task.sleep(for: .seconds(30)) }
+        let isOffline = offline
+        let shouldHang = packageHangs
+        let reply = descriptors.count > 1 ? descriptors.removeFirst() : descriptors[0]
+        await suspendPackage?()
+        lastPackageCancelled = Task.isCancelled
+        if isOffline { throw URLError(.cannotConnectToHost) }
+        if shouldHang { try await Task.sleep(for: .seconds(30)) }
         packageGate?()
-        return descriptors.count > 1 ? descriptors.removeFirst() : descriptors[0]
+        return reply
     }
 
     func blob(cid: String) async throws -> Data {
@@ -1178,5 +1185,270 @@ struct WebTileSessionTests {
         let (otherFlow, otherSession) = try await open(other)
         otherFlow.tilesOff()
         #expect(otherSession.closeReason == .lock)
+    }
+
+    @Test func verifyOpenTileClosesOnRemovalInvalidStateOrManifestChange() async throws {
+        for next in [
+            journalError(404, "tile_not_found"),
+            journalError(409, "invalid_state"),
+            descriptor(manifest: manifestTwo),
+        ] {
+            let environment = FakeEnvironment()
+            let (flow, session) = try await open(environment)
+            defer { withExtendedLifetime(flow) {} }
+            environment.fake.descriptors = [next]
+            flow.verifyOpenTile()
+            await flow.waitForVerifyForTesting()
+            #expect(session.closeReason == .changed)
+            #expect(environment.notices == [.closed])
+        }
+    }
+
+    @Test func verifyOpenTileClosesSilentlyOn403() async throws {
+        let environment = FakeEnvironment()
+        let (flow, session) = try await open(environment)
+        defer { withExtendedLifetime(flow) {} }
+        environment.fake.descriptors = [WebTileHTTPReply(status: 403, body: Data())]
+        flow.verifyOpenTile()
+        await flow.waitForVerifyForTesting()
+        #expect(session.closeReason == .lock)
+        #expect(environment.dismissed == 1)
+        #expect(environment.notices.isEmpty)
+    }
+
+    @Test func verifyOpenTileKeepsOpenOnMatchOrTransientOrMalformedReplies() async throws {
+        let environment = FakeEnvironment()
+        let (flow, session) = try await open(environment)
+        defer { withExtendedLifetime(flow) {} }
+        let benign: [WebTileHTTPReply] = [
+            descriptor(manifest: manifestOne),
+            WebTileHTTPReply(status: 503, body: Data()),
+            WebTileHTTPReply(status: 429, body: Data()),
+            WebTileHTTPReply(status: 404, body: Data("not json".utf8)),
+            WebTileHTTPReply(status: 404, body: Data("{}".utf8)),
+            journalError(404, "invalid_state"),
+            journalError(409, "tile_not_found"),
+            journalError(409, "duplicate_tile"),
+            WebTileHTTPReply(status: 200, body: Data("not json".utf8)),
+            WebTileHTTPReply(status: 200, body: json(["tile_id": tileA, "manifest_cid": ""])),
+            descriptor(tileB, manifest: manifestTwo),
+        ]
+        var expectedCalls = environment.fake.packageCalls
+        for reply in benign {
+            environment.fake.descriptors = [reply]
+            flow.verifyOpenTile()
+            await flow.waitForVerifyForTesting()
+            expectedCalls += 1
+            #expect(environment.fake.packageCalls == expectedCalls)
+            #expect(session.isOpen)
+            #expect(environment.notices.isEmpty)
+        }
+        environment.fake.offline = true
+        flow.verifyOpenTile()
+        await flow.waitForVerifyForTesting()
+        #expect(environment.fake.packageCalls == expectedCalls + 1)
+        #expect(session.isOpen)
+    }
+
+    @Test func verifyOpenTileDeduplicatesAndIgnoresStale403AfterReplace() async throws {
+        let environment = FakeEnvironment()
+        let (flow, session) = try await open(environment)
+        defer { withExtendedLifetime(flow) {} }
+        let started = TestSignal()
+        let release = TestSignal()
+        let firstFinished = TestSignal()
+        defer { release.finish() }
+        let callsBefore = environment.fake.packageCalls
+        environment.fake.descriptors = [WebTileHTTPReply(status: 403, body: Data())]
+        var firstCall = true
+        environment.fake.suspendPackage = {
+            guard firstCall else { return }
+            firstCall = false
+            started.finish()
+            await release.wait()
+            firstFinished.finish()
+        }
+        flow.verifyOpenTile()
+        await started.wait()
+        flow.verifyOpenTile()
+        await Task.yield()
+        #expect(environment.fake.packageCalls == callsBefore + 1)
+
+        environment.fake.descriptors = [descriptor(tileB, manifest: manifestTwo)]
+        environment.fake.opens = [opened("ts_two", tileId: tileB, manifest: manifestTwo)]
+        let result = await flow.open(tileId: tileB, title: "Two", entry: .card)
+        #expect(result == .opened)
+        #expect(environment.fake.packageCalls == callsBefore + 2)
+        release.finish()
+        await firstFinished.wait()
+        await Task.yield()
+        await Task.yield()
+        #expect(environment.fake.lastPackageCancelled)
+        #expect(!session.isOpen)
+        #expect(flow.current?.tileId == tileB)
+        #expect(flow.current?.isOpen == true)
+        #expect(environment.notices.isEmpty)
+    }
+
+    @Test func verifyOpenTileSkipsWhileOpeningAndIsCancelledByRenewal() async throws {
+        let environment = FakeEnvironment()
+        let (flow, _) = try await open(environment)
+        defer { withExtendedLifetime(flow) {} }
+        let blobStarted = TestSignal()
+        let blobRelease = TestSignal()
+        defer { blobRelease.finish() }
+        environment.fake.descriptors = [descriptor(tileB, manifest: manifestTwo)]
+        environment.fake.opens = [opened("ts_two", tileId: tileB, manifest: manifestTwo)]
+        environment.fake.suspendBlob = {
+            blobStarted.finish()
+            await blobRelease.wait()
+        }
+        let openTask = Task { @MainActor in await flow.open(tileId: tileB, title: "Two", entry: .card) }
+        await blobStarted.wait()
+        let callsDuringOpen = environment.fake.packageCalls
+        flow.verifyOpenTile()
+        await Task.yield()
+        #expect(environment.fake.packageCalls == callsDuringOpen)
+        blobRelease.finish()
+        _ = await openTask.value
+
+        let env2 = FakeEnvironment()
+        let (flow2, session2) = try await open(env2)
+        defer { withExtendedLifetime(flow2) {} }
+        let verifyStarted = TestSignal()
+        let verifyRelease = TestSignal()
+        let verifyDone = TestSignal()
+        defer { verifyRelease.finish() }
+        env2.fake.descriptors = [WebTileHTTPReply(status: 403, body: Data())]
+        var interceptVerify = true
+        env2.fake.suspendPackage = {
+            guard interceptVerify else { return }
+            interceptVerify = false
+            verifyStarted.finish()
+            await verifyRelease.wait()
+            verifyDone.finish()
+        }
+        flow2.verifyOpenTile()
+        await verifyStarted.wait()
+
+        env2.fake.descriptors = [descriptor(manifest: manifestOne)]
+        env2.fake.opens = [opened("ts_two", manifest: manifestOne)]
+        env2.fake.dataReplies = [
+            journalError(404, "session_not_found"),
+            WebTileHTTPReply(status: 200, body: json(["tile_reply": ["id": "r1", "ok": true]])),
+        ]
+        _ = try await session2.relay(request)
+        #expect(session2.isOpen)
+        #expect(session2.sessionId == "ts_two")
+        verifyRelease.finish()
+        await verifyDone.wait()
+        await Task.yield()
+        await Task.yield()
+        #expect(env2.fake.lastPackageCancelled)
+        #expect(session2.isOpen)
+        #expect(env2.dismissed == 0)
+
+        let env3 = FakeEnvironment()
+        let (flow3, _) = try await open(env3)
+        defer { withExtendedLifetime(flow3) {} }
+        let v3Started = TestSignal()
+        let v3Release = TestSignal()
+        let v3Done = TestSignal()
+        defer { v3Release.finish() }
+        env3.fake.descriptors = [WebTileHTTPReply(status: 403, body: Data())]
+        var intercept3 = true
+        env3.fake.suspendPackage = {
+            guard intercept3 else { return }
+            intercept3 = false
+            v3Started.finish()
+            await v3Release.wait()
+            v3Done.finish()
+        }
+        flow3.verifyOpenTile()
+        await v3Started.wait()
+        flow3.lockFired()
+        env3.fake.descriptors = [descriptor(manifest: manifestOne)]
+        env3.fake.opens = [opened("ts_reopened", manifest: manifestOne)]
+        #expect(await flow3.open(tileId: tileA, title: "Probe", entry: .card) == .opened)
+        v3Release.finish()
+        await v3Done.wait()
+        await Task.yield()
+        await Task.yield()
+        #expect(env3.fake.lastPackageCancelled)
+        #expect(flow3.current?.isOpen == true)
+    }
+
+    @Test func appStateApplyTilesStatusWiresVerifyAndSkipsUnreadable() async throws {
+        let environment = FakeEnvironment()
+        let (flow, session) = try await open(environment, revision: "off")
+        defer { withExtendedLifetime(flow) {} }
+        let callsAfterOpen = environment.fake.packageCalls
+
+        // .unreadable skips /package and keeps tile open when lock matches.
+        AppState.applyTilesStatus(.unreadable, lockRevision: "off", to: flow)
+        await flow.waitForVerifyForTesting()
+        #expect(environment.fake.packageCalls == callsAfterOpen)
+        #expect(session.isOpen)
+
+        // .on with matching lock triggers /package and closes with notice on tile_not_found.
+        environment.fake.descriptors = [journalError(404, "tile_not_found")]
+        AppState.applyTilesStatus(.on("rev-1"), lockRevision: "off", to: flow)
+        await flow.waitForVerifyForTesting()
+        #expect(environment.fake.packageCalls == callsAfterOpen + 1)
+        #expect(session.closeReason == .changed)
+        #expect(environment.notices == [.closed])
+
+        // .on with changed lock closes silently without calling /package.
+        let envLock = FakeEnvironment()
+        let (flowLock, sessionLock) = try await open(envLock, revision: "off")
+        defer { withExtendedLifetime(flowLock) {} }
+        let lockCalls = envLock.fake.packageCalls
+        AppState.applyTilesStatus(.on("rev-1"), lockRevision: "rev-2", to: flowLock)
+        await flowLock.waitForVerifyForTesting()
+        #expect(envLock.fake.packageCalls == lockCalls)
+        #expect(sessionLock.closeReason == .lock)
+
+        // .off and .unavailable close silently without calling /package.
+        for avail in [TilesAvailability.off, .unavailable] {
+            let envOff = FakeEnvironment()
+            let (flowOff, sessionOff) = try await open(envOff, revision: "off")
+            defer { withExtendedLifetime(flowOff) {} }
+            let offCalls = envOff.fake.packageCalls
+            AppState.applyTilesStatus(avail, lockRevision: "off", to: flowOff)
+            await flowOff.waitForVerifyForTesting()
+            #expect(envOff.fake.packageCalls == offCalls)
+            #expect(sessionOff.closeReason == .lock)
+        }
+    }
+
+    @Test func verifyOpenTileSkipsWhileRenewing() async throws {
+        let environment = FakeEnvironment()
+        let (flow, session) = try await open(environment)
+        defer { withExtendedLifetime(flow) {} }
+        let renewStarted = TestSignal()
+        let renewRelease = TestSignal()
+        defer { renewRelease.finish() }
+        environment.fake.dataReplies = [
+            journalError(404, "session_not_found"),
+            WebTileHTTPReply(status: 200, body: json(["tile_reply": ["id": "r1", "ok": true]])),
+        ]
+        environment.fake.descriptors = [descriptor(manifest: manifestOne)]
+        environment.fake.opens = [opened("ts_two", manifest: manifestOne)]
+        environment.fake.suspendStatus = {
+            renewStarted.finish()
+            await renewRelease.wait()
+        }
+        let callsBefore = environment.fake.packageCalls
+        let relayTask = Task { @MainActor in _ = try await session.relay(request) }
+        await renewStarted.wait()
+        #expect(session.isRenewing)
+        let callsWhileRenewing = environment.fake.packageCalls
+        #expect(callsWhileRenewing == callsBefore + 1)
+        flow.verifyOpenTile()
+        await flow.waitForVerifyForTesting()
+        #expect(environment.fake.packageCalls == callsWhileRenewing)
+        renewRelease.finish()
+        try await relayTask.value
+        #expect(session.isOpen)
     }
 }

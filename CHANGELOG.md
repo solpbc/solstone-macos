@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- removing or updating a tile while it is open now closes it on the next status check instead of waiting until the tile next reads your journal.
 - pairing the solstone app on your mac with your journal no longer waits on macos's local network prompt to name your mac. it now takes the name you gave your mac in System Settings, so your journal's list of linked devices may show your mac under that name the next time you pair.
 - when a deleted Obsidian note is missing on two checks in a row before a five-minute segment closes, the solstone app on your mac now drops all waiting changes for it from any still-open segment (before, changes waiting in an earlier open one could still go into your journal). a note not yet in a closed segment stays out of your journal; for one already in a closed segment, only a removal notice for its last included name and folder goes into your journal instead, and earlier memories stay. segments already closed and waiting to sync are unchanged.
 
