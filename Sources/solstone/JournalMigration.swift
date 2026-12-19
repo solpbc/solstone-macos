@@ -356,7 +356,7 @@ struct JournalHandoffDependencies {
     var now: @Sendable () -> Date
     /// The fallback observer name when the config has none. Read off the main thread:
     /// see `SPLPairingDefaults.deviceLabelOffMainThread`.
-    var readHostName: @Sendable () -> String = { ProcessInfo.processInfo.hostName }
+    var readHostName: @Sendable () -> String = { SPLPairingDefaults.deviceLabel }
 
     @MainActor
     static func live(defaults: UserDefaults = .standard) -> JournalHandoffDependencies {

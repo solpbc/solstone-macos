@@ -31,7 +31,7 @@ struct OnDiskJournalAdoptionFlowDependencies {
     var discoveryCapableBuild: Int
     /// The fallback observer name when none is passed. Read off the main thread:
     /// see `SPLPairingDefaults.deviceLabelOffMainThread`.
-    var readHostName: @Sendable () -> String = { ProcessInfo.processInfo.hostName }
+    var readHostName: @Sendable () -> String = { SPLPairingDefaults.deviceLabel }
 
     @MainActor
     static func live(defaults: UserDefaults = .standard) -> OnDiskJournalAdoptionFlowDependencies {
