@@ -6374,6 +6374,86 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_local_accept() -> String {
+        render("m6d61636f732e6c6f63616c2e616363657074", [])
+    }
+
+    @usableFromInline
+    static func macos_local_added(_ time: String) -> String {
+        render("m6d61636f732e6c6f63616c2e6164646564", [time])
+    }
+
+    @usableFromInline
+    static func macos_local_connect() -> String {
+        render("m6d61636f732e6c6f63616c2e636f6e6e656374", [])
+    }
+
+    @usableFromInline
+    static func macos_local_count(_ count: Int) -> String {
+        render("m6d61636f732e6c6f63616c2e636f756e74", [Int64(count), String(count)])
+    }
+
+    @usableFromInline
+    static func macos_local_create() -> String {
+        render("m6d61636f732e6c6f63616c2e637265617465", [])
+    }
+
+    @usableFromInline
+    static func macos_local_existing() -> String {
+        render("m6d61636f732e6c6f63616c2e6578697374696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_local_find() -> String {
+        render("m6d61636f732e6c6f63616c2e66696e64", [])
+    }
+
+    @usableFromInline
+    static func macos_local_more() -> String {
+        render("m6d61636f732e6c6f63616c2e6d6f7265", [])
+    }
+
+    @usableFromInline
+    static func macos_local_range() -> String {
+        render("m6d61636f732e6c6f63616c2e72616e6765", [])
+    }
+
+    @usableFromInline
+    static func macos_local_save() -> String {
+        render("m6d61636f732e6c6f63616c2e73617665", [])
+    }
+
+    @usableFromInline
+    static func macos_local_start() -> String {
+        render("m6d61636f732e6c6f63616c2e7374617274", [])
+    }
+
+    @usableFromInline
+    static func macos_local_steps() -> String {
+        render("m6d61636f732e6c6f63616c2e7374657073", [])
+    }
+
+    @usableFromInline
+    static func macos_local_tile() -> String {
+        render("m6d61636f732e6c6f63616c2e74696c65", [])
+    }
+
+    @usableFromInline
+    static func macos_local_unknown() -> String {
+        render("m6d61636f732e6c6f63616c2e756e6b6e6f776e", [])
+    }
+
+    @usableFromInline
+    static func macos_local_waiting() -> String {
+        render("m6d61636f732e6c6f63616c2e77616974696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_local_welcome() -> String {
+        render("m6d61636f732e6c6f63616c2e77656c636f6d65", [])
+    }
+
+    @usableFromInline
     static func macos_logs_previewsubset(_ shown: String, _ total: String) -> String {
         render("m6d61636f732e6c6f67732e70726576696577737562736574", [shown, total])
     }

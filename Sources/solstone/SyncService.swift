@@ -35,7 +35,10 @@ public struct SegmentWaitingSnapshot: Equatable, Sendable {
     public var total: Int
     public var primaryCounts: [SegmentPrimarySource: Int]
 
-    public init(total: Int = 0, primaryCounts: [SegmentPrimarySource: Int] = [:]) {
+    public var unavailable: Bool
+
+    public init(total: Int = 0, primaryCounts: [SegmentPrimarySource: Int] = [:], unavailable: Bool = false) {
+        self.unavailable = unavailable
         self.total = total
         self.primaryCounts = primaryCounts
     }
@@ -407,7 +410,7 @@ public actor SyncService {
     public func scanWaitingSnapshot() -> SegmentWaitingSnapshot {
         let snapshot = discover()
         guard snapshot.failure == nil else {
-            return SegmentWaitingSnapshot()
+            return SegmentWaitingSnapshot(unavailable: true)
         }
         return computeWaitingSnapshot(
             candidatesByDay: snapshot.candidatesByDay,
@@ -442,6 +445,7 @@ public actor SyncService {
         context: JournalUploadContext?
     ) -> SegmentWaitingSnapshot {
         var total = 0
+        var unavailable = false
         var primaryCounts: [SegmentPrimarySource: Int] = [:]
         for (day, candidates) in candidatesByDay {
             for candidate in candidates {
@@ -456,7 +460,10 @@ public actor SyncService {
                     continue
                 }
                 let metadata = readSegmentMetadata(segmentURL: candidate.segmentURL, segment: segment)
-                guard metadata != .unreadable else { continue }
+                guard metadata != .unreadable else {
+                    unavailable = true
+                    continue
+                }
                 if let context {
                     let address = SegmentAddress(fingerprint: context.fingerprint.value, day: day, segment: segment)
                     if blockedSegments.contains(address) || isNonRetryableRefusalBound(for: address) {
@@ -477,7 +484,7 @@ public actor SyncService {
                 primaryCounts[primary, default: 0] += 1
             }
         }
-        return SegmentWaitingSnapshot(total: total, primaryCounts: primaryCounts)
+        return SegmentWaitingSnapshot(total: total, primaryCounts: primaryCounts, unavailable: unavailable)
     }
 
     /// Check if sync has a coherent journal upload context

@@ -183,7 +183,8 @@ func filterAddMoreCatalog(
         return AddMoreLocalRow(
             tile: tile,
             peers: peers,
-            description: AddMoreCopy.localDescription(for: tile.source),
+            description: (tile.switchDisabled || tile.source == .folders ? tile.reason : nil)
+                ?? AddMoreCopy.localDescription(for: tile.source),
             synonyms: mergedSynonyms
         )
     }

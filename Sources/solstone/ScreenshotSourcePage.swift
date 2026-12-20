@@ -16,6 +16,10 @@ extension SettingsView {
         VStack(alignment: .leading, spacing: 16) {
             paneHeader(DeckSource.screenshots.label, systemImage: DeckSource.screenshots.systemImage)
             screenshotVerdict(tile)
+            if !appState.canChooseJournalRange {
+                Text(MacStrings.macos_local_range()).font(.callout)
+                if appState.canOfferLocalJournal { localJournalActions }
+            }
             if let notice = snapshot.pageNotice {
                 Text(notice)
                     .font(.callout)
@@ -38,6 +42,7 @@ extension SettingsView {
             }
             if snapshot.showChooser {
                 screenshotChooser(snapshot, source: source)
+                    .disabled(!appState.canChooseJournalRange)
             }
             SourceTotalRows(appState: appState, source: .screenshots)
             screenshotFacts(snapshot, source: source)
@@ -81,6 +86,7 @@ extension SettingsView {
             if let on = tile.switchOn {
                 Toggle(tile.source.label, isOn: Binding(get: { on }, set: { switchSource(.screenshots, on: $0) }))
                     .toggleStyle(.switch)
+                    .disabled(tile.switchDisabled)
                     .labelsHidden()
                     .tint(SetupChromeColor.solOrange)
                     .accessibilityLabel(tile.source.label)
@@ -95,6 +101,7 @@ extension SettingsView {
         switch action {
         case .allowScreenshotFolder:
             Button(ScreenshotCopy.allow) { Task { await source?.allow() } }
+                .disabled(!appState.canChooseJournalRange)
                 .accessibilityIdentifier(AXID.Settings.Sources.screenshotsAllow)
         case .openScreenshotSettings:
             Button(ScreenshotCopy.openSystemSettings) { ScreenshotMac.openFilesSettings() }
@@ -105,6 +112,7 @@ extension SettingsView {
         case .chooseScreenshotFolder:
             HStack(spacing: 8) {
                 Button(ScreenshotCopy.chooseFolder) { chooseScreenshotFolder(source) }
+                    .disabled(!appState.canChooseJournalRange)
                     .accessibilityIdentifier(AXID.Settings.Sources.screenshotsChooseFolder)
                 Button(ScreenshotCopy.tryAgain) { Task { await source?.retryCount() } }
             }
@@ -163,6 +171,7 @@ extension SettingsView {
                     HStack {
                         Spacer(minLength: 0)
                         Button(ScreenshotCopy.chooseFolder) { chooseScreenshotFolder(source) }
+                            .disabled(!appState.canChooseJournalRange)
                             .buttonStyle(.borderless)
                             .foregroundStyle(SetupChromeColor.solOrange)
                             .accessibilityIdentifier(AXID.Settings.Sources.screenshotsChooseFolder)

@@ -744,7 +744,7 @@ final class SetupModel {
 
     private var journalPairingLinkHeld = false
 
-    private var blocksOnPairingLink: Bool {
+    var blocksOnPairingLink: Bool {
         journalPairingLinkHeld || appState?.pendingPairingLink != nil
     }
 
@@ -761,8 +761,9 @@ final class SetupModel {
         phase == .journal && continuation?.mode != .ownerComparison
     }
 
+    /// Installing Journal is independent of choosing to open it for setup.
     public func startJournalPhase() {
-        guard canRunJournalPhase else { return }
+        guard canRunJournalPhase, continuation?.pendingOutboundStep1ID != nil || isPeerSupportingSetup else { return }
         journalPollingTask?.cancel()
         journalPollingTask = Task { @MainActor [weak self] in
             guard let self else { return }
@@ -790,6 +791,38 @@ final class SetupModel {
             self.journalPollingError = nil
             await self.continueJournalPhase(journalURL: trustedURL)
         }
+    }
+
+    var canChooseLocalSetup: Bool {
+        guard phase == .journal, continuation?.accepted == nil, olderDiscoveredMark == nil else { return false }
+        guard let appState else { return true }
+        guard appState.canOfferLocalJournal else { return false }
+        switch appState.pairingCoordinator.state {
+        case .idle, .failed, .saveFailed, .switchDeclined: return true
+        default: return false
+        }
+    }
+
+    func finishLocally() -> Bool {
+        guard canChooseLocalSetup else { return false }
+        return setPhase(nil)
+    }
+
+    func chooseCreate() {
+        guard canChooseLocalSetup else { return }
+        if var cont = continuation, cont.mode == .ownerComparison {
+            cont.mode = nil
+            do {
+                try continuationStore.save(cont)
+                continuation = cont
+            } catch {
+                ownerPairingError = MacStrings.macos_local_save()
+                return
+            }
+        }
+        ownerPairingError = nil
+        setJournalPairingLinkHeld(false)
+        retryJournalPhase()
     }
 
     public func stopJournalPolling() {

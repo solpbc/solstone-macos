@@ -40,6 +40,7 @@ struct ImportListItem: Equatable, Sendable {
     var scope: ImportAttentionScope
     var inFlight: Bool
     var hasSavedProgress: Bool
+    var createdAt: Date? = nil
     var byteSize: Int64 = 0
     var resumableProgress: ImportResumableProgress? = nil
     var hasUploadSession: Bool = false
@@ -1282,6 +1283,7 @@ final class ImportCustodyStore: @unchecked Sendable {
                     scope: scope,
                     inFlight: inFlight.contains(row.id),
                     hasSavedProgress: isReview ? !expired : (row.progressPath != nil && row.progressTimestamp != nil),
+                    createdAt: row.createdAt,
                     byteSize: row.byteSize,
                     resumableProgress: resumable,
                     hasUploadSession: row.uploadID != nil && matchesInstance

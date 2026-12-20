@@ -1,0 +1,21 @@
+{
+  "description": "added { $time }",
+  "context": "Mac app before connecting a journal. Time a file was added on this Mac.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "time",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "8c98531d2bf1f984c613089ae05e58b3b37bc48d977c318ddeb6186b8ac1bfd1",
+  "risk": "routine",
+  "auto_merge": true
+}

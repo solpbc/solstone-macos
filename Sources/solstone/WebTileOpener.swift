@@ -107,6 +107,7 @@ final class WebTileOpener: WebTileOpenEnvironment {
     static let linkWait: Duration = .seconds(10)
 
     func tilesState(entry: WebTileEntry) async -> WebTilesState {
+        if entry == .link, appState?.canOfferLocalJournal == true { return .offline }
         guard let pins = appState?.tilePins else { return .off }
         if entry == .link, pins.route == nil {
             let clock = ContinuousClock()
@@ -182,7 +183,7 @@ final class WebTileOpener: WebTileOpenEnvironment {
 
     func present(notice: WebTileNotice, tileId: String, title: String) {
         let text = switch notice {
-        case .offline: MacStrings.macos_webtile_offline()
+        case .offline: appState?.canOfferLocalJournal == true ? MacStrings.macos_local_tile() : MacStrings.macos_webtile_offline()
         case .closed: MacStrings.macos_webtile_closed()
         case .busy: MacStrings.macos_webtile_busy()
         case .cantOpen: MacStrings.macos_webtile_cantopen()

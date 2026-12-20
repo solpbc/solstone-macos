@@ -8,6 +8,51 @@ import UpdateKit
 
 @Suite("Desktop shell model")
 struct DesktopShellModelTests {
+    @Test func aConfirmedOfflineJournalCanKeepTheRangeButLocalAndPendingCannot() {
+        var inputs = DeckInputs()
+        inputs.paired = false
+        let layout = deriveHomeDeckLayout(tiles: deriveDeck(inputs, sources: DeckSource.allCases))
+        #expect(layout.visibleTiles.contains { $0.source == .screenshots })
+        #expect(deriveDeckTile(.screenshots, inputs).switchDisabled)
+        #expect(deriveDeckTile(.screenshots, inputs).reason == MacStrings.macos_local_range())
+        #expect(deriveDeckTile(.folders, inputs).subline == MacStrings.macos_local_range())
+        #expect(!deriveDeckTile(.audio, inputs).switchDisabled)
+        #expect(!deriveDeckTile(.screen, inputs).switchDisabled)
+        inputs.screenshot = .running(folderLine: "Desktop")
+        #expect(!deriveDeckTile(.screenshots, inputs).switchDisabled)
+        inputs.screenshot = .notSetUp
+        inputs.paired = true
+        inputs.markConfirmed = false
+        #expect(deriveDeckTile(.screenshots, inputs).switchDisabled)
+        inputs.markConfirmed = true
+        #expect(!deriveDeckTile(.screenshots, inputs).switchDisabled)
+    }
+
+    @Test func localCountMatchesMenuAndConfirmation() {
+        var inputs = JournalPillInputs(hasJournal: false)
+        #expect(deriveJournalPill(inputs) == .notPaired)
+        #expect(inputs.confirmationWaiting == nil)
+        inputs.pending = 1
+        #expect(deriveJournalPill(inputs).text == "1 memory waiting")
+        inputs.pending = 3
+        inputs.waitingSources = [.audio, .import]
+        let pill = deriveJournalPill(inputs)
+        #expect(pill.text == "3 memories waiting")
+        #expect(pill.waiting == 3)
+        #expect(menuStatusLine(pill) == inputs.confirmationWaiting)
+        inputs.waitingUnavailable = true
+        #expect(deriveJournalPill(inputs).text == MacStrings.macos_local_unknown())
+        #expect(inputs.confirmationWaiting == MacStrings.macos_local_unknown())
+        inputs.waitingUnavailable = false
+        inputs.hasJournal = true
+        inputs.markHeld = true
+        #expect(deriveJournalPill(inputs) == .confirmMark(waiting: 3))
+        #expect(inputs.confirmationWaiting == pill.text)
+        inputs.markHeld = false
+        inputs.connection = .offline
+        #expect(deriveJournalPill(inputs) == .offline(waiting: 3))
+    }
+
     // MARK: tiles
 
     @Test func everySourceIsOnWhenItsSessionRuns() {

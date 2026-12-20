@@ -722,6 +722,18 @@ struct SnapshotTests {
         .background(Color(nsColor: .windowBackgroundColor))
     }
 
+    @Test func journalMarkSheetLocalWaiting() throws {
+        let inputs = JournalPillInputs(markHeld: true, pending: 3)
+        try render(
+            JournalMarkSheetContent(phase: .valid(.uiTestSample), waiting: inputs.confirmationWaiting,
+                                    onMismatch: {}, onConfirm: {}, onCancelPairing: {}, onContinueAnyway: {},
+                                    allowContinueAnyway: false)
+                .background(Color(nsColor: .windowBackgroundColor)),
+            size: CGSize(width: 380, height: 510),
+            to: "journal-mark-sheet-local.png"
+        )
+    }
+
     @Test func journalMarkSheetIdentified() throws {
         try render(
             markSheet(.valid(.uiTestSample)),
@@ -1378,7 +1390,8 @@ struct SnapshotTests {
         JournalMarkFont.register()
         for (name, appearance) in [("light", NSAppearance.Name.aqua), ("dark", .darkAqua)] {
             try render(
-                SetupView(model: model, appState: state, journalMarkDriver: JournalMarkConfirmationDriver(), sun: onboardingSun)
+                SetupView(model: model, appState: state, journalMarkDriver: JournalMarkConfirmationDriver(),
+                          sun: onboardingSun, connectChoiceRevealed: baseFilename == "journal-create-revealed")
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                     .environment(\.colorScheme, appearance == .darkAqua ? .dark : .light),
                 size: onboardingSize,

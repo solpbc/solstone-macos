@@ -496,6 +496,7 @@ struct SetupModelTests {
         )
 
         _ = model.setPhase(.journal)
+        model.chooseCreate()
 
         // Wait for the result, not a timing assumption about actor scheduling.
         try await waitUntil { model.journalPollingText == UICopy.SETUP_JOURNAL_STILL_BEING_SET_UP }
@@ -559,6 +560,7 @@ struct SetupModelTests {
         )
 
         _ = model.setPhase(.journal)
+        model.chooseCreate()
         try await waitUntil { polls.count >= 3 }
         #expect(model.journalPollingText == UICopy.SETUP_JOURNAL_STILL_BEING_SET_UP)
         #expect(model.journalPollingError == nil)
@@ -1590,6 +1592,33 @@ struct SetupModelTests {
         #expect(!openerCalled)
     }
 
+    @Test func localStartCompletesWithoutPermissionRequestsAndSurvivesRelaunch() throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let model = SetupModel(enabled: true, mailboxDirectory: dir,
+            requestMicrophone: { Issue.record("requested microphone") },
+            requestScreen: { Issue.record("requested screen") })
+        #expect(model.setPhase(.journal))
+        #expect(model.finishLocally())
+        let restored = SetupModel(enabled: true, mailboxDirectory: dir)
+        restored.activate()
+        #expect(restored.phase == nil)
+        #expect(restored.continuation?.completed == true)
+        #expect(!restored.finishLocally())
+    }
+
+    @Test func localStartStaysInSetupIfItCannotSave() throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let model = SetupModel(enabled: true, mailboxDirectory: dir)
+        #expect(model.setPhase(.journal))
+        try FileManager.default.removeItem(at: dir)
+        try Data().write(to: dir)
+        #expect(!model.finishLocally())
+        #expect(model.phase == .journal)
+        #expect(model.continuation?.completed == false)
+    }
+
     @Test func automaticJournalPhaseDoesNotAcquireWithoutExplicitAction() async throws {
         let dir = try makeTempDir()
         defer { try? FileManager.default.removeItem(at: dir) }
@@ -1622,7 +1651,8 @@ struct SetupModelTests {
         defer { model.stopJournalPolling() }
         _ = model.setPhase(.journal)
 
-        try await waitUntil { controller.installedChecks > 0 }
+        await Task.yield()
+        #expect(controller.installedChecks == 0)
 
         #expect(appcastClient.calls == 0)
         #expect(controller.launchCount == 0)
@@ -1772,7 +1802,7 @@ struct SetupModelTests {
         await task.value
     }
 
-    @Test func automaticJournalPhaseLaunchesTrustedInstalledBundleWithoutAcquiring() async throws {
+    @Test func trustedInstalledBundleRequiresExplicitCreate() async throws {
         let dir = try makeTempDir()
         defer { try? FileManager.default.removeItem(at: dir) }
         let bundle = try createMockBundle(capabilities: ["setup-sequence-v1"])
@@ -1805,14 +1835,25 @@ struct SetupModelTests {
         let model = SetupModel(enabled: true, mailboxDirectory: dir, freshFlow: flow)
         defer { model.stopJournalPolling() }
         _ = model.setPhase(.journal)
-
+        model.activate()
+        await Task.yield()
+        #expect(controller.installedChecks == 0)
+        #expect(controller.launchCount == 0)
+        model.chooseCreate()
         let step1File = dir.appendingPathComponent("journal-setup-handoff.json")
         try await waitUntil { controller.launchCount == 1 && FileManager.default.fileExists(atPath: step1File.path) }
         #expect(appcastClient.calls == 0)
         model.stopJournalPolling()
+        let id = try #require(model.continuation?.pendingOutboundStep1ID)
+        let restored = SetupModel(enabled: true, mailboxDirectory: dir, freshFlow: flow)
+        defer { restored.stopJournalPolling() }
+        restored.activate()
+        try await waitUntil { controller.launchCount == 2 }
+        #expect(restored.continuation?.pendingOutboundStep1ID == id)
+        #expect(appcastClient.calls == 0)
     }
 
-    @Test func automaticJournalPhaseLaunchReflectsOpeningYourJournalCaption() async throws {
+    @Test func explicitJournalPhaseLaunchReflectsOpeningYourJournalCaption() async throws {
         let dir = try makeTempDir()
         defer { try? FileManager.default.removeItem(at: dir) }
         let bundle = try createMockBundle(capabilities: nil)
@@ -1867,6 +1908,7 @@ struct SetupModelTests {
         defer { model.stopJournalPolling() }
 
         _ = model.setPhase(.journal)
+        model.chooseCreate()
 
         try await waitUntil { controller.launchCount == 1 && flow.state == .waitingForJournal }
 
@@ -1916,7 +1958,8 @@ struct SetupModelTests {
         defer { model.stopJournalPolling() }
         _ = model.setPhase(.journal)
 
-        try await waitUntil { verifier.calls > 0 }
+        await Task.yield()
+        #expect(verifier.calls == 0)
         #expect(appcastClient.calls == 0)
         #expect(controller.launchCount == 0)
         #expect(model.journalPollingText == nil)
@@ -1970,6 +2013,9 @@ struct SetupModelTests {
 
         model.setJournalPairingLinkHeld(false)
         model.startJournalPhase()
+        await Task.yield()
+        #expect(controller.launchCount == 0)
+        model.chooseCreate()
         try await waitUntil { controller.launchCount == 1 && FileManager.default.fileExists(atPath: step1File.path) }
         model.stopJournalPolling()
 
@@ -1982,7 +2028,7 @@ struct SetupModelTests {
         #expect(appcastClient.calls == 0)
     }
 
-    @Test func linkDuringAutomaticVerifyAbortsStep1AndLaunch() async throws {
+    @Test func linkDuringTrustedVerifyAbortsStep1AndLaunch() async throws {
         let dir = try makeTempDir()
         defer { try? FileManager.default.removeItem(at: dir) }
         let bundle = try createMockBundle(capabilities: ["setup-sequence-v1"])
@@ -1999,6 +2045,7 @@ struct SetupModelTests {
         let model = SetupModel(enabled: true, mailboxDirectory: dir, freshFlow: flow)
         defer { model.stopJournalPolling() }
         _ = model.setPhase(.journal)
+        model.chooseCreate()
 
         try await waitUntil { verifier.entered.count > 0 }
         model.setJournalPairingLinkHeld(true)

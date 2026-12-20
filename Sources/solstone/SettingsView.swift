@@ -388,6 +388,13 @@ struct SettingsView: View {
         .dropDestination(for: URL.self) { urls, _ in
             let files = urls.filter(\.isFileURL)
             guard !files.isEmpty, let source = appState.importSource, !source.snapshot.storeUnreadable else { return false }
+            // A drop on the untouched welcome is an explicit request to import locally.
+            let setup = appState.setupModel
+            if setup.canChooseLocalSetup, setup.continuation?.mode == nil,
+               setup.continuation?.pendingOutboundStep1ID == nil, setup.journalPollingText == nil,
+               !setup.blocksOnPairingLink {
+                guard setup.finishLocally() else { return false }
+            }
             shelf = .home
             openPane(.importPage)
             Task { await source.add(files) }
@@ -405,7 +412,14 @@ struct SettingsView: View {
     var settingsContent: some View {
         Group {
             if appState.setupModel.phase != nil {
-                SetupView(model: appState.setupModel, appState: appState, journalMarkDriver: journalMarkDriver)
+                SetupView(model: appState.setupModel, appState: appState, journalMarkDriver: journalMarkDriver) { draft in
+                    if !draft.isEmpty {
+                        pairingLink = draft
+                        showPairingFlow = true
+                    }
+                    navigate(.home)
+                    phonePushed = false
+                }
             } else {
                 shellChromeContent
                     .background {
@@ -617,6 +631,8 @@ struct SettingsView: View {
                 phonePushed = true
             } else if let tab = SettingsView.Tab(legacyRoute: pending) {
                 navigate(tab)
+                if tab == .home { phonePushed = false }
+                if tab == .status { phonePushed = true }
             }
             appState.pendingSettingsTab = nil
         }
@@ -631,6 +647,7 @@ struct SettingsView: View {
         #if SOLSTONE_SPL2
         JournalMarkSheetContent(
             phase: journalMarkDriver.phase,
+            waiting: appState.journalPillInputs.confirmationWaiting,
             onMismatch: rejectJournalMark,
             onConfirm: confirmJournalMark,
             onCancelPairing: cancelUnverifiedPairing,
@@ -641,6 +658,7 @@ struct SettingsView: View {
         #else
         JournalMarkSheetContent(
             phase: journalMarkDriver.phase,
+            waiting: appState.journalPillInputs.confirmationWaiting,
             onMismatch: rejectJournalMark,
             onConfirm: confirmJournalMark,
             onCancelPairing: cancelUnverifiedPairing,
@@ -1478,17 +1496,21 @@ struct SettingsView: View {
             Text(NoticeCopy.historyTitle)
                 .font(.subheadline)
                 .fontWeight(.medium)
-            if !door.historyBody.isEmpty {
+            if appState.canOfferLocalJournal {
+                Text(MacStrings.macos_settings_connectajournaltoopenhistory())
+                    .foregroundStyle(.secondary)
+                localJournalActions
+            } else if !door.historyBody.isEmpty {
                 Text(door.historyBody)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            Button(NoticeCopy.openHistory) {
-                appState.notices.openHistory()
+            if !appState.canOfferLocalJournal {
+                Button(NoticeCopy.openHistory) { appState.notices.openHistory() }
+                    .font(.caption)
+                    .buttonStyle(.link)
+                    .disabled(!door.historyOpenEnabled)
             }
-            .font(.caption)
-            .buttonStyle(.link)
-            .disabled(!door.historyOpenEnabled)
             if door.showsRetry || (door.connected && !door.screenLocked && !door.covered && appState.notices.deviceHistoryNeedsRetry) {
                 Button(NoticeCopy.tryAgain) {
                     appState.notices.retry()
@@ -1948,6 +1970,7 @@ struct SettingsView: View {
                         Text(MacStrings.macos_settings_foundyourjournalonthismac())
                             .font(.headline)
                         JournalMarkView(mark: mark)
+                        WaitingBeforeConfirmation(waiting: appState.journalPillInputs.confirmationWaiting)
                         AXStateCompanion(
                             id: AXID.Settings.Service.localJournalDiscoveryState,
                             value: LocalJournalDiscoveryAXState.foundRunning.axToken
@@ -2371,6 +2394,7 @@ struct SettingsView: View {
                     }
                 }
 
+                PairingLinkHelp()
                 HStack {
                     Button(MacStrings.macos_desktop_shared_setup_pair()) {
                         submitPairingLink()
@@ -5300,8 +5324,23 @@ struct PairingSwitchNotChangedPane: View {
     }
 }
 
+struct WaitingBeforeConfirmation: View {
+    let waiting: String?
+
+    var body: some View {
+        if let waiting {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(waiting).fontWeight(.medium)
+                Text(MacStrings.macos_local_accept()).foregroundStyle(.secondary)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
 struct JournalMarkSheetContent: View {
     let phase: JournalMarkConfirmationDriver.Phase
+    var waiting: String? = nil
     let onMismatch: @MainActor () -> Void
     let onConfirm: @MainActor () -> Void
     let onCancelPairing: @MainActor () -> Void
@@ -5342,6 +5381,7 @@ struct JournalMarkSheetContent: View {
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                 }
+                WaitingBeforeConfirmation(waiting: waiting)
                 pairingActions {
                     Button(UICopy.JOURNAL_MARK_MISMATCH_BUTTON) {
                         onMismatch()
@@ -5363,6 +5403,7 @@ struct JournalMarkSheetContent: View {
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                 }
+                if allowContinueAnyway { WaitingBeforeConfirmation(waiting: waiting) }
                 pairingActions {
                     Button(UICopy.JOURNAL_MARK_UNVERIFIED_CANCEL_BUTTON) {
                         onCancelPairing()

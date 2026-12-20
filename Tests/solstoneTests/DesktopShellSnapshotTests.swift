@@ -84,6 +84,10 @@ struct DesktopShellSnapshotTests {
             deck.obsidianState = .paused
         case .fresh:
             deck.paired = false
+            deck.markConfirmed = false
+            deck.microphoneOn = false
+            deck.screenOn = false
+            deck.activityEnabled = false
             deck.microphoneAccess = .notAsked
             deck.screenAccess = .notAsked
             deck.terminalOn = false
@@ -153,6 +157,19 @@ struct DesktopShellSnapshotTests {
         }
     }
 
+    @Test(arguments: [CGFloat(390), CGFloat(900), CGFloat(1160)])
+    func localHome(_ width: CGFloat) throws {
+        for dark in [false, true] {
+            let app = state(.fresh)
+            app.snapshotJournalPillInputs = JournalPillInputs(
+                hasJournal: false, pending: 3, waitingSources: [.audio, .import]
+            )
+            let view = SettingsView(appState: app, updateController: updateController(), selectedTab: .home,
+                                    initialHomePane: .status, initialStorageUsedMB: 42)
+            try render(view, size: CGSize(width: width, height: 660), to: "local-home-\(Int(width))", dark: dark)
+        }
+    }
+
     @Test(arguments: Scene.allCases)
     func deck(_ scene: Scene) throws {
         for dark in [false, true] {
@@ -171,6 +188,9 @@ struct DesktopShellSnapshotTests {
         (Scene.good, HomePane.status, "pane-status-good"),
         (Scene.fresh, HomePane.status, "pane-status-fresh"),
         (Scene.good, HomePane.addMore, "pane-add-more"),
+        (Scene.fresh, HomePane.source(.screenshots), "pane-local-screenshots"),
+        (Scene.fresh, HomePane.source(.folders), "pane-local-folders"),
+        (Scene.fresh, HomePane.addMore, "pane-local-add-more"),
     ])
     func pane(_ scene: Scene, _ pane: HomePane, _ name: String) throws {
         for dark in [false, true] {

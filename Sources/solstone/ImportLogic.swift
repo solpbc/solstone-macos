@@ -1018,6 +1018,7 @@ struct ImportRow: Equatable, Sendable, Identifiable {
     var reasonCode: String? = nil
     var reviewKind: String? = nil
     var reviewExpired: Bool = false
+    var createdAt: Date? = nil
     /// Total file size in bytes.
     var byteSize: Int64 = 0
     /// Confirmed byte progress when this item is transferring or paused via resumable chunks.

@@ -66,6 +66,9 @@ struct ShellMenuContent: View {
                 updateController.checkForUpdates()
             }
             .accessibilityIdentifier(AXID.Menubar.checkForUpdates)
+        case .status where appState.canOfferLocalJournal:
+            Button(row.title) { openSolstoneWindow(appState: appState, route: "status") }
+                .accessibilityIdentifier(AXID.Menubar.statusRowState)
         case .status:
             #if SOLSTONE_SPL2
             if appState.canResumeKeyedComparison {

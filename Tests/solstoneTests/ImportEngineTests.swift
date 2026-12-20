@@ -899,6 +899,29 @@ struct ImportEngineTests {
         #expect(transport.startCalls.count == 1)
     }
 
+    @Test func localImportKeepsItsOriginalTimeAndSizeUntilRemoval() async throws {
+        let dir = try tempDir("local")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let clock = ImportTestClock()
+        let added = clock.now()
+        let transport = FakeImportTransport()
+        let root = dir.appendingPathComponent("store")
+        let engine = makeEngine(root, transport, clock: clock)
+        let id = try addedID(await engine.add([try file(dir, "a.pdf", "local")]))
+        var local = facts
+        local.paired = false
+        local.markConfirmed = false
+        clock.advance(120)
+        let restored = makeEngine(root, transport, clock: clock)
+        let snapshot = await restored.tick(local)
+        #expect(snapshot.countsAsWaiting == 1)
+        #expect(snapshot.onDeviceRows.first?.createdAt == added)
+        #expect(snapshot.onDeviceRows.first?.byteSize == 5)
+        #expect(transport.calls == 0)
+        #expect(await restored.remove(id) == .removed(savedAtJournal: false))
+        #expect(await restored.snapshot(local).countsAsWaiting == 0)
+    }
+
     @Test func anAuthStopSendsNothingUntilItsHoldEnds() async throws {
         let dir = try tempDir("auth")
         let transport = FakeImportTransport()

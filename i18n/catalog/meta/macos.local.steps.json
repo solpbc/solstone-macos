@@ -1,0 +1,16 @@
+{
+  "description": "in the network view, scroll to devices and choose pair a device.",
+  "context": "Mac app before connecting a journal. Welcome, local status and pairing choices.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "bc7abeba21a1747b25230e6eb68c390ba11b04bef513bde2ed8e49f69afa1113",
+  "risk": "routine",
+  "auto_merge": true
+}

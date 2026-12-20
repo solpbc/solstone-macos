@@ -771,7 +771,7 @@ struct SyncStatusUnificationTests {
         #expect(!connected.pulses)
     }
 
-    @Test func statusWaitingPresentationDeduplicatesImportAndHidesWhenUnpaired() {
+    @Test func statusWaitingPresentationDeduplicatesImportAndKeepsLocalSources() {
         // Waiting-only import renders once inside "what is waiting" and not as an actionable import row.
         let waitingOnly = DesktopStatusWaitingPresentation.resolve(
             hasJournal: true,
@@ -808,7 +808,7 @@ struct SyncStatusUnificationTests {
             readyToReviewCount: 1,
             importHasFault: true
         )
-        #expect(unpaired.visibleWaitingSources.isEmpty)
+        #expect(unpaired.visibleWaitingSources == [.screen, .import])
         #expect(!unpaired.showsActionableImportRow)
     }
 
@@ -888,6 +888,32 @@ struct SyncStatusUnificationTests {
 #endif
 
     // MARK: - UploadCoordinator Startup, Journal Switch & SyncService Multi-Pass Invariants
+
+    @Test @MainActor func localSegmentCompletionPublishesWithoutAnUpload() async throws {
+        let root = try makeTempDir("coordinator-local")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let coordinator = UploadCoordinator(
+            storageManager: StorageManager(baseDirectory: root),
+            config: AppConfig(),
+            resolver: HomeBaseURLResolver { .held },
+            pairedIngestIdentity: nil,
+            automaticSyncEnabled: false,
+            lastContactStore: InMemoryLastSuccessfulJournalContactStore(),
+            lastDeliveryStore: InMemoryLastJournalDeliveryStore(),
+            journalIdentityProvider: { .absent }
+        )
+        await coordinator.refreshWaitingSnapshotFromDisk()
+        #expect(coordinator.pendingCount == 0)
+        _ = try makeSegmentDir(root: root, day: "2026-12-13", segment: "100500_300",
+                               files: ["100500_300_audio.m4a": Data("audio".utf8)])
+        coordinator.segmentCompleted()
+        for _ in 0..<100 where coordinator.pendingCount == 0 {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(!coordinator.waitingUnavailable)
+        #expect(coordinator.pendingCount == 1)
+        #expect(coordinator.waitingPrimaryCounts[.audio] == 1)
+    }
 
     @Test @MainActor func uploadCoordinatorColdStartExcludesAcknowledgedAndRefreshesOnJournalSwitch() async throws {
         let root = try makeTempDir("coordinator-cold-switch")

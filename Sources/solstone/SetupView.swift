@@ -14,7 +14,9 @@ struct SetupView: View {
     let appState: AppState
     let journalMarkDriver: JournalMarkConfirmationDriver
     var sun: SunArcBackgroundView = SunArcBackgroundView()
+    var onLocalStart: (String) -> Void = { _ in }
 
+    @State private var localSaveFailed = false
     @State private var pairingLinkInput: String = ""
     @State private var localLinkError: String?
 
@@ -34,7 +36,7 @@ struct SetupView: View {
         }
     }
     @State private var setupWindowPairingSucceeded = false
-    @State private var connectChoiceRevealed = false
+    @State var connectChoiceRevealed = false
 
     private var isRevealOpen: Bool {
         connectChoiceRevealed
@@ -206,50 +208,24 @@ struct SetupView: View {
 
         switch content {
         case .create, .omitted:
-            // One branch for both, so the pairing field keeps its identity (and focus) when a
-            // typed link turns create into omitted. With a link waiting there is no create.
-            SetupStep(
-                headline: UICopy.SETUP_WELCOME_HEADLINE,
-                explanations: [UICopy.SETUP_WELCOME_BODY_1, UICopy.SETUP_WELCOME_BODY_2]
-            ) {
-                SetupCard(heading: UICopy.SETUP_JOURNAL_CARD_HEADING) {
-                    VStack(alignment: .leading, spacing: 16) {
-                        Text(UICopy.SETUP_JOURNAL_CARD_BODY)
-                            .font(.system(size: 14))
-                            .lineSpacing(3)
-                            .foregroundStyle(SetupChromeColor.softInk(for: colorScheme))
-
-                        if content == .create {
-                            VStack(spacing: 10) {
-                                Button {
-                                    model.retryJournalPhase()
-                                } label: {
-                                    Text(UICopy.SETUP_CREATE_JOURNAL_CHOICE)
-                                        .frame(maxWidth: .infinity)
-                                }
-                                .buttonStyle(SetupSecondaryButtonStyle())
-                                .accessibilityIdentifier(AXID.Settings.Setup.Journal.create)
-
-                                Button {
-                                    connectChoiceRevealed = true
-                                } label: {
-                                    Text(UICopy.SETUP_CONNECT_JOURNAL_CHOICE)
-                                        .frame(maxWidth: .infinity)
-                                }
-                                .buttonStyle(SetupSecondaryButtonStyle())
-                            }
+            // Keep a typed or delivered link mounted while the owner considers the other choices.
+            SetupStep(headline: UICopy.SETUP_WELCOME_HEADLINE, explanations: [MacStrings.macos_local_welcome()]) {
+                SetupCard {
+                    VStack(spacing: 14) {
+                        if !isRevealOpen { WelcomeIllustration() }
+                        if model.canChooseLocalSetup {
+                            startLocallyButton
+                            createButton
                         }
-
                         if content == .omitted || isRevealOpen {
-                            if content == .create {
-                                Divider()
-                            }
                             pairingLinkBlock
+                        } else {
+                            Button(MacStrings.macos_local_existing()) { connectChoiceRevealed = true }
+                                .buttonStyle(.link)
                         }
                     }
                 }
             } footer: {
-                // Unnumbered: no progress and no primary, so no footer bar at all.
                 EmptyView()
             }
 
@@ -261,6 +237,10 @@ struct SetupView: View {
                 SetupCard {
                     VStack(alignment: .leading, spacing: 12) {
                         Text(UICopy.SETUP_CONNECT_TO_YOUR_JOURNAL).font(.headline)
+                        if model.canChooseLocalSetup {
+                            startLocallyButton
+                            createButton
+                        }
                         if showPairingBlock {
                             Divider()
                             pairingLinkBlock
@@ -360,11 +340,13 @@ struct SetupView: View {
                             JournalAppDownloadLink()
                         }
                         Button(UICopy.SETUP_TRY_AGAIN) {
-                            model.retryJournalPhase()
+                            if model.canChooseLocalSetup { model.chooseCreate() }
+                            else { model.retryJournalPhase() }
                         }
                         .buttonStyle(SetupPrimaryButtonStyle())
                         .accessibilityIdentifier(AXID.Settings.Setup.Journal.retry)
 
+                        if model.canChooseLocalSetup { startLocallyButton }
                         if showPairingBlock {
                             Divider()
                             pairingLinkBlock
@@ -392,6 +374,7 @@ struct SetupView: View {
                                     .foregroundStyle(SetupChromeColor.softInk(for: colorScheme))
                             }
                         }
+                        if model.canChooseLocalSetup { startLocallyButton }
                         if showPairingBlock {
                             Divider()
                             pairingLinkBlock
@@ -682,9 +665,32 @@ struct SetupView: View {
             || appState.pendingPairingLinkError != nil
     }
 
+    @ViewBuilder
+    private var startLocallyButton: some View {
+        Button {
+            localSaveFailed = !model.finishLocally()
+            if !localSaveFailed { onLocalStart(pairingLinkInput) }
+        } label: {
+            Text(MacStrings.macos_local_start()).frame(maxWidth: .infinity)
+        }
+        .buttonStyle(SetupPrimaryButtonStyle())
+        .keyboardShortcut(SetupReturnKey.shortcut(pairingLinkWaiting: isRevealOpen))
+        if localSaveFailed { SetupErrorText(MacStrings.macos_local_save()) }
+    }
+
+    private var createButton: some View {
+        Button {
+            model.chooseCreate()
+        } label: {
+            Text(MacStrings.macos_local_create()).frame(maxWidth: .infinity)
+        }
+        .buttonStyle(SetupSecondaryButtonStyle())
+        .accessibilityIdentifier(AXID.Settings.Setup.Journal.create)
+    }
+
     private var pairingLinkBlock: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(MacStrings.macos_setup_orpairtoajournalonanother())
+            Text(MacStrings.macos_settings_pairinglink())
                 .font(.subheadline)
                 .foregroundStyle(SetupChromeColor.softInk(for: colorScheme))
             HStack(spacing: 8) {
@@ -700,6 +706,7 @@ struct SetupView: View {
                 .accessibilityIdentifier(AXID.Settings.Service.pairingConnect)
                 .disabled(pairingLinkInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
+            PairingLinkHelp()
             if let error = model.ownerPairingError ?? appState.pendingPairingLinkError ?? localLinkError {
                 SetupErrorText(error)
             }
@@ -864,5 +871,71 @@ enum SetupMarkSlot: Equatable, View {
         case .unavailable:
             JournalMarkUnavailableView()
         }
+    }
+}
+
+struct PairingLinkHelp: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Text(MacStrings.macos_local_find())
+            Text(MacStrings.macos_local_more())
+            Text(MacStrings.macos_local_steps())
+        }
+        .font(.callout)
+        .foregroundStyle(.secondary)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// The window already carries the time-of-day sun. Keep the device and journal
+/// separate until the owner chooses to connect them.
+private struct WelcomeIllustration: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var appeared = false
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 8) {
+            VStack(spacing: 2) {
+                VStack(alignment: .leading, spacing: 5) {
+                    row("waveform", .orange, 45)
+                    row("photo", .teal, 28)
+                    row("doc.text", .indigo, 37)
+                }
+                .padding(9)
+                .background(.background, in: RoundedRectangle(cornerRadius: 7))
+                .overlay(RoundedRectangle(cornerRadius: 7).stroke(.secondary, lineWidth: 2))
+                Capsule().fill(.secondary).frame(width: 98, height: 4)
+            }
+            Path { path in
+                path.move(to: CGPoint(x: 0, y: 25))
+                path.addQuadCurve(to: CGPoint(x: 54, y: 25), control: CGPoint(x: 27, y: 0))
+            }
+            .stroke(.secondary, style: StrokeStyle(lineWidth: 2, lineCap: .round, dash: [1, 6]))
+            .frame(width: 54, height: 40)
+            ZStack {
+                RoundedRectangle(cornerRadius: 8).fill(.orange.gradient)
+                RoundedRectangle(cornerRadius: 7).fill(.background).padding(.leading, 4)
+                RoundedRectangle(cornerRadius: 7).fill(.teal.gradient).offset(y: -4)
+                HStack {
+                    Rectangle().fill(.black.opacity(0.14)).frame(width: 2)
+                    Image(systemName: "bookmark.fill").foregroundStyle(.white)
+                }
+                .offset(x: -10, y: -4)
+            }
+            .frame(width: 54, height: 72)
+            .rotationEffect(.degrees(6))
+        }
+        .frame(height: 100)
+        .offset(y: reduceMotion || appeared ? 0 : 6)
+        .onAppear { withAnimation(reduceMotion ? nil : .easeOut(duration: 0.5)) { appeared = true } }
+        .accessibilityHidden(true)
+    }
+
+    private func row(_ icon: String, _ tint: Color, _ width: CGFloat) -> some View {
+        HStack(spacing: 5) {
+            Image(systemName: icon).font(.system(size: 10)).frame(width: 13)
+            Capsule().frame(width: width, height: 5).opacity(0.6)
+        }
+        .foregroundStyle(tint)
     }
 }

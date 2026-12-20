@@ -1,0 +1,16 @@
+{
+  "description": "you can start now. your memories wait on this device until you connect your journal.",
+  "context": "Mac app before connecting a journal. Welcome, local status and pairing choices.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "41ba5036eb2a4838cc1b638a59338637f248cdeaefb64ddb06384d408161288b",
+  "risk": "routine",
+  "auto_merge": true
+}

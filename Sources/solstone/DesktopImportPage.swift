@@ -509,6 +509,7 @@ struct DesktopImportPage: View {
     var discoveryAction: (@MainActor (String, String?) async throws -> Void)? = nil
     var discoveryConfirmedMarkOverride: JournalMark? = nil
     var openUpdates: @MainActor () -> Void = {}
+    var journalActions: AnyView? = nil
     var openFilesSettings: @MainActor () -> Void = { ScreenshotMac.openFilesSettings() }
     var announce: @MainActor (String) -> Void = { message in
         NSAccessibility.post(
@@ -552,6 +553,7 @@ struct DesktopImportPage: View {
             header
 
             actionsCard(snapshot: snapshot)
+            if appState.canOfferLocalJournal { journalActions }
 
             if let intake = snapshot.intake, !snapshot.storeUnreadable {
                 intakeLines(intake)
@@ -1342,6 +1344,14 @@ struct DesktopImportPage: View {
                 )
             }
 
+            if let added = row.createdAt, !showProgressBar {
+                HStack {
+                    Text(MacStrings.macos_local_added(added.formatted(date: .abbreviated, time: .shortened)))
+                    Text(importFormatBytes(row.byteSize))
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            }
             if showProgressBar {
                 ImportProgressBar(fraction: progressFraction, active: progressActive)
                     .padding(.vertical, 2)

@@ -650,6 +650,7 @@ actor ImportEngine {
                 reasonCode: item.reasonCode,
                 reviewKind: item.kind,
                 reviewExpired: item.reviewExpired,
+                createdAt: item.createdAt,
                 byteSize: item.byteSize,
                 progress: item.resumableProgress
             )

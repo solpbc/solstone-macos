@@ -21,6 +21,7 @@ extension SettingsView {
         VStack(alignment: .leading, spacing: 16) {
             paneHeader(DeckSource.photos.label, systemImage: DeckSource.photos.systemImage)
             photosVerdict(tile)
+            if appState.canOfferLocalJournal { localJournalActions }
             if snapshot.reason != nil || snapshot.action != nil {
                 VStack(alignment: .leading, spacing: 8) {
                     if let reason = snapshot.reason {
@@ -67,6 +68,7 @@ extension SettingsView {
             if let on = tile.switchOn {
                 Toggle(tile.source.label, isOn: Binding(get: { on }, set: { switchSource(.photos, on: $0) }))
                     .toggleStyle(.switch)
+                    .disabled(tile.switchDisabled)
                     .labelsHidden()
                     .tint(SetupChromeColor.solOrange)
                     .accessibilityLabel(tile.source.label)
@@ -85,10 +87,12 @@ extension SettingsView {
         switch action {
         case .turnOnPhotos:
             Button(MacPhotosCopy.turnOn) { Task { await source?.turnOnOrScan() } }
+                .disabled(!appState.canChooseJournalRange)
                 .accessibilityHint(hint ?? "")
                 .accessibilityIdentifier(AXID.Settings.Sources.photosTurnOn)
         case .scanPhotosLibrary:
             Button(MacPhotosCopy.scanYourLibrary) { Task { await source?.turnOnOrScan() } }
+                .disabled(!appState.canChooseJournalRange)
                 .accessibilityHint(hint ?? "")
                 .accessibilityIdentifier(AXID.Settings.Sources.photosScan)
         case .choosePhotosInJournal:

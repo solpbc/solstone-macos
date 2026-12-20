@@ -156,11 +156,12 @@ struct DeckTile: Equatable, Sendable {
     var action: DeckSourceAction?
     /// Nil when the source has no switch here.
     var switchOn: Bool?
-    /// True while an in-flight action locks toggles off.
+    /// The page remains reachable even when activation is unavailable.
     var switchDisabled: Bool = false
 
     /// What VoiceOver reads after the name: the state word, then a reason the word doesn't carry.
     var accessibilityValue: String {
+        if switchDisabled, let reason { return "\(state.word). \(reason)" }
         if state == .needsAttention, let subline { return "\(state.word). \(subline)" }
         if state == .paused, let subline { return "\(state.word). \(subline)" }
         return state.word
@@ -229,6 +230,8 @@ enum DeckBrowserState: Equatable, Sendable {
 
 struct DeckInputs: Equatable, Sendable {
     var paired = true
+    var markConfirmed = true
+    var canChooseJournalRange: Bool { paired && markConfirmed }
     var ownerPaused = false
 
     var microphoneOn = true
@@ -400,9 +403,10 @@ private func derivePhotosTile(_ i: DeckInputs) -> DeckTile {
         source: .photos,
         state: photos.state,
         subline: photos.subline,
-        reason: photos.reason,
+        reason: !i.canChooseJournalRange && photos.switchOn != true ? MacPhotosCopy.unpairedReason : photos.reason,
         action: photos.action,
-        switchOn: photos.switchOn
+        switchOn: photos.switchOn,
+        switchDisabled: !i.canChooseJournalRange && photos.switchOn != true
     )
 }
 
@@ -411,8 +415,8 @@ private func deriveFoldersTile(_ i: DeckInputs) -> DeckTile {
     return DeckTile(
         source: .folders,
         state: folders.state,
-        subline: folders.subline,
-        reason: nil,
+        subline: !i.canChooseJournalRange && folders.folders.isEmpty ? MacStrings.macos_local_range() : folders.subline,
+        reason: !i.canChooseJournalRange && folders.folders.isEmpty ? MacStrings.macos_local_range() : nil,
         action: nil,
         switchOn: nil
     )
@@ -420,9 +424,11 @@ private func deriveFoldersTile(_ i: DeckInputs) -> DeckTile {
 
 private func deriveScreenshotTile(_ i: DeckInputs) -> DeckTile {
     let shot = i.screenshot
+    let blocked = !i.canChooseJournalRange && shot.switchOn != true
     return DeckTile(
-        source: .screenshots, state: shot.state, subline: shot.subline,
-        reason: shot.reason, action: shot.action, switchOn: shot.switchOn
+        source: .screenshots, state: shot.state, subline: blocked ? MacStrings.macos_local_range() : shot.subline,
+        reason: blocked ? MacStrings.macos_local_range() : shot.reason, action: shot.action,
+        switchOn: shot.switchOn, switchDisabled: blocked
     )
 }
 
@@ -647,7 +653,8 @@ struct HomeDeckLayout: Equatable, Sendable {
 
 /// Partitions local Mac tiles for the Home deck:
 /// - High-touch sources (`audio`, `screen`) always stay on Home, even when `off` or `ready to set up`.
-/// - Steady background feeders (`terminal`, `browsers`, `obsidian`, `screenshots`, `photos`, `folders`)
+/// - Screenshots stay visible before connection, with their switch disabled and the reason on the page.
+/// - Other steady background feeders (`terminal`, `browsers`, `obsidian`, `screenshots`, `photos`, `folders`)
 ///   stay in `+ add more` while `off` or `ready to set up`.
 /// - When active sources on this Mac are small (`<= 4` active and `<= 2` healthy background feeders),
 ///   all active sources render directly on the grid without folding.
@@ -662,12 +669,16 @@ func deriveHomeDeckLayout(tiles: [DeckTile]) -> HomeDeckLayout {
         tile.state == .needsAttention || tile.state == .settingUp
     }
 
-    let homeEligible = tiles.filter { $0.source.isHighTouch || isActive($0) }
+    func staysVisible(_ tile: DeckTile) -> Bool {
+        tile.source.isHighTouch || (tile.source == .screenshots && tile.switchDisabled)
+    }
+
+    let homeEligible = tiles.filter { staysVisible($0) || isActive($0) }
     let activeCount = tiles.filter(isActive).count
-    let healthyBackground = homeEligible.filter { !$0.source.isHighTouch && !isPromoted($0) }
+    let healthyBackground = homeEligible.filter { !staysVisible($0) && !isPromoted($0) }
 
     if healthyBackground.count > 2 || (activeCount >= 5 && !healthyBackground.isEmpty) {
-        let visible = homeEligible.filter { $0.source.isHighTouch || isPromoted($0) }
+        let visible = homeEligible.filter { staysVisible($0) || isPromoted($0) }
         return HomeDeckLayout(visibleTiles: visible, quietTiles: healthyBackground)
     }
 
@@ -1029,6 +1040,7 @@ enum JournalHeld: Equatable, Sendable {
 enum JournalPill: Equatable, Sendable {
     case needsNewLink
     case notPaired
+    case localWaiting(Int?)
     case confirmMark(waiting: Int)
     case syncPaused(waiting: Int)
     case pairAgain(waiting: Int)
@@ -1047,7 +1059,8 @@ enum JournalPill: Equatable, Sendable {
     var text: String {
         switch self {
         case .needsNewLink: return MacStrings.macos_app_yourjournalneedsanewlink()
-        case .notPaired: return MacStrings.macos_desktop_shared_app_notpaired()
+        case .notPaired: return MacStrings.macos_desktopstatuspane_onthisdevice()
+        case .localWaiting(let n): return n.map(MacStrings.macos_local_count) ?? MacStrings.macos_local_unknown()
         case .confirmMark(let n): return n > 0 ? MacStrings.macos_desktopshellmodel_confirmthemarkwaiting("\(n)") : MacStrings.macos_desktopstatuspane_confirmthemark()
         case .syncPaused(let n): return n > 0 ? MacStrings.macos_desktopshellmodel_syncpausedwaiting("\(n)") : MacStrings.macos_app_syncpaused()
         case .pairAgain(let n): return n > 0 ? MacStrings.macos_desktopshellmodel_pairagainwaiting("\(n)") : MacStrings.macos_desktopshellmodel_pairagain()
@@ -1072,6 +1085,7 @@ enum JournalPill: Equatable, Sendable {
     var waiting: Int {
         switch self {
         case .confirmMark(let n), .syncPaused(let n), .pairAgain(let n), .offline(let n), .syncing(let n), .waiting(let n): return max(0, n)
+        case .localWaiting(let n): return n ?? 0
         case .needsNewLink, .notPaired, .connecting, .readyToReview, .connected, .connectedHeld: return 0
         }
     }
@@ -1079,7 +1093,7 @@ enum JournalPill: Equatable, Sendable {
     var axToken: String {
         switch self {
         case .needsNewLink: return "needs_new_link"
-        case .notPaired: return "not_paired"
+        case .notPaired, .localWaiting: return "not_paired"
         case .confirmMark: return "confirm_mark"
         case .syncPaused: return "sync_paused"
         case .pairAgain: return "pair_again"
@@ -1115,6 +1129,13 @@ struct JournalPillInputs: Equatable, Sendable {
     var connection: DeckConnection = .reachable
     var upload: DeckUploadPhase = .synced
     var pending = 0
+    var waitingUnavailable = false
+
+    var confirmationWaiting: String? {
+        if waitingUnavailable { return MacStrings.macos_local_unknown() }
+        return pending > 0 ? MacStrings.macos_local_count(pending) : nil
+    }
+
     /// True only while an upload is actively in flight or within the 15 s rolling byte window.
     var activelyTransferring = false
     /// True for 1.5 s immediately after an active transfer drains to zero.
@@ -1130,7 +1151,10 @@ struct JournalPillInputs: Equatable, Sendable {
 func deriveJournalPill(_ i: JournalPillInputs) -> JournalPill {
     if i.pairingEnded { return .pairAgain(waiting: i.pending) }
     if i.bundledService { return .needsNewLink }
-    if !i.hasJournal { return .notPaired }
+    if !i.hasJournal {
+        if i.waitingUnavailable { return .localWaiting(nil) }
+        return i.pending > 0 ? .localWaiting(i.pending) : .notPaired
+    }
     if i.markHeld { return .confirmMark(waiting: i.pending) }
     if i.syncPaused { return .syncPaused(waiting: i.pending) }
     if i.pairingRefused { return .pairAgain(waiting: i.pending) }

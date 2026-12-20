@@ -3920,3 +3920,38 @@ macos.pairing.disconnectfirst = this mac is already paired. disconnect this mac 
 macos.pairing.compare = compare both pictures, their colors and angles, and both words with the mark in your journal's network app.
 
 macos.pairing.details = full mark
+
+macos.local.welcome = you can start now. your memories wait on this device until you connect your journal.
+
+macos.local.start = let's start remembering
+
+macos.local.create = create your journal
+
+macos.local.existing = i already have a journal
+
+macos.local.connect = connect your journal
+
+macos.local.waiting = your memories wait on this device until you connect your journal.
+
+macos.local.accept = when you confirm, your waiting memories will go to this journal.
+
+macos.local.range = connect your journal first so you only have to choose how far back to go once.
+
+macos.local.find = open your journal's dashboard on the computer where it runs or on any device already paired with it.
+
+macos.local.more = on a phone, start with more.
+
+macos.local.steps = in the network view, scroll to devices and choose pair a device.
+
+macos.local.save = this device couldn't save your choice. try again.
+
+macos.local.unknown = this mac couldn’t count everything waiting.
+
+macos.local.tile = connect your journal to open this tile.
+
+macos.local.added = added { $time }
+
+macos.local.count = { $count ->
+    [one] { $count } memory waiting
+   *[other] { $count } memories waiting
+}

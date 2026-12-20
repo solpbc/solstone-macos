@@ -3289,7 +3289,7 @@ public final class AppState {
                             reconciliation,
                             setLiveError: { self.errorMessage = $0 },
                             recordSetAside: { self.recordSegmentSetAside($0) },
-                            triggerSync: { self.uploadCoordinator.triggerSync() },
+                            triggerSync: { self.uploadCoordinator.segmentCompleted() },
                             incrementReconciled: { self.audioReconciledCount += $0 }
                         )
                     }

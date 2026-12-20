@@ -17,6 +17,7 @@ struct DesktopAddMorePane: View {
     let onSwitchSource: (DeckSource, Bool) -> Void
     let onOpenImportPage: () -> Void
     let onOpenJournalSettings: () -> Void
+    var journalActions: AnyView? = nil
     @Environment(\.colorScheme) private var scheme
 
     private static let sourcesFallback = JournalWindowDestination(path: "/app/sources/")
@@ -220,7 +221,7 @@ struct DesktopAddMorePane: View {
             .accessibilityLabel(row.tile.source.label)
             .accessibilityValue(
                 row.peers.isEmpty
-                    ? row.tile.state.word
+                    ? row.tile.accessibilityValue
                     : MacStrings.macos_shared_sa12(row.peers.count)
             )
             .accessibilityIdentifier(AXID.Deck.addMoreLocal(row.tile.source))
@@ -364,15 +365,11 @@ struct DesktopAddMorePane: View {
                     .font(.callout)
                     .foregroundStyle(SetupChromeColor.softInk(for: scheme))
                     .fixedSize(horizontal: false, vertical: true)
-                Button(action: onOpenJournalSettings) {
-                    Text(MacStrings.macos_desktopstatuspane_connectajournal())
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(SetupChromeColor.primaryLabel)
-                        .padding(.horizontal, 11)
-                        .padding(.vertical, 5)
-                        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(SetupChromeColor.solOrange))
+                if appState.canOfferLocalJournal, let journalActions {
+                    journalActions
+                } else {
+                    Button(MacStrings.macos_desktopstatuspane_connectajournal(), action: onOpenJournalSettings)
                 }
-                .buttonStyle(.plain)
             }
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)

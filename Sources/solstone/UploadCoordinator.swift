@@ -104,6 +104,7 @@ public final class UploadCoordinator {
     /// for a moment after the queue drains.
     internal private(set) var presentedStatus: Status = .notSynced
     public internal(set) var pendingCount: Int = 0
+    private(set) var waitingUnavailable = false
     /// Primary-origin counts for sealed segments genuinely queued to sync.
     public internal(set) var waitingPrimaryCounts: [SegmentPrimarySource: Int] = [:]
     /// Segments the journal answered it would not write. They wait on the owner, so they
@@ -339,6 +340,7 @@ public final class UploadCoordinator {
                 let snapshot = await service.scanWaitingSnapshot()
                 await MainActor.run { [weak self] in
                     guard let self, self.configGeneration == generation, !self.isActivelySyncing else { return }
+                    self.waitingUnavailable = snapshot.unavailable
                     self.pendingCount = snapshot.total
                     self.waitingPrimaryCounts = snapshot.primaryCounts
                 }
@@ -362,11 +364,22 @@ public final class UploadCoordinator {
         unwrittenJournalFingerprint = value
     }
 
+    /// A local or paused Mac has no upload pass to publish the new sealed segment.
+    func segmentCompleted() {
+        if syncPaused || !isPairedIngestReady {
+            Task { [weak self] in await self?.refreshWaitingSnapshotFromDisk() }
+        } else {
+            triggerSync()
+        }
+    }
+
     func refreshWaitingSnapshotFromDisk() async {
+        let generation = configGeneration
         let pendingConfig = configurationTask
         await pendingConfig?.value
         let snapshot = await syncService.scanWaitingSnapshot()
-        guard !isActivelySyncing else { return }
+        guard generation == configGeneration, !isActivelySyncing else { return }
+        waitingUnavailable = snapshot.unavailable
         pendingCount = snapshot.total
         waitingPrimaryCounts = snapshot.primaryCounts
     }
@@ -523,6 +536,7 @@ public final class UploadCoordinator {
 
         case .waitingSnapshot(let waiting):
             configGeneration &+= 1
+            waitingUnavailable = waiting.unavailable
             pendingCount = waiting.total
             waitingPrimaryCounts = waiting.primaryCounts
 

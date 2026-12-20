@@ -2320,6 +2320,36 @@
 	<string>⁨%1$@⁩ మరియు ⁨%2$@⁩</string>
 	<key>m6d61636f732e6c6973742e6f7270616972</key>
 	<string>⁨%1$@⁩ లేదా ⁨%2$@⁩</string>
+	<key>m6d61636f732e6c6f63616c2e616363657074</key>
+	<string>when you confirm, your waiting memories will go to this journal.</string>
+	<key>m6d61636f732e6c6f63616c2e6164646564</key>
+	<string>added ⁨%1$@⁩</string>
+	<key>m6d61636f732e6c6f63616c2e636f6e6e656374</key>
+	<string>connect your journal</string>
+	<key>m6d61636f732e6c6f63616c2e637265617465</key>
+	<string>create your journal</string>
+	<key>m6d61636f732e6c6f63616c2e6578697374696e67</key>
+	<string>i already have a journal</string>
+	<key>m6d61636f732e6c6f63616c2e66696e64</key>
+	<string>open your journal's dashboard on the computer where it runs or on any device already paired with it.</string>
+	<key>m6d61636f732e6c6f63616c2e6d6f7265</key>
+	<string>on a phone, start with more.</string>
+	<key>m6d61636f732e6c6f63616c2e72616e6765</key>
+	<string>connect your journal first so you only have to choose how far back to go once.</string>
+	<key>m6d61636f732e6c6f63616c2e73617665</key>
+	<string>this device couldn't save your choice. try again.</string>
+	<key>m6d61636f732e6c6f63616c2e7374617274</key>
+	<string>let's start remembering</string>
+	<key>m6d61636f732e6c6f63616c2e7374657073</key>
+	<string>in the network view, scroll to devices and choose pair a device.</string>
+	<key>m6d61636f732e6c6f63616c2e74696c65</key>
+	<string>connect your journal to open this tile.</string>
+	<key>m6d61636f732e6c6f63616c2e756e6b6e6f776e</key>
+	<string>this mac couldn’t count everything waiting.</string>
+	<key>m6d61636f732e6c6f63616c2e77616974696e67</key>
+	<string>your memories wait on this device until you connect your journal.</string>
+	<key>m6d61636f732e6c6f63616c2e77656c636f6d65</key>
+	<string>you can start now. your memories wait on this device until you connect your journal.</string>
 	<key>m6d61636f732e6c6f67732e70726576696577737562736574</key>
 	<string>మొత్తం ⁨%2$@⁩ నమోదుల్లో ఇటీవలి ⁨%1$@⁩ కనిపిస్తున్నాయి. సేవ్ చేస్తే అన్నీ రాయబడతాయి.</string>
 	<key>m6d61636f732e6d656e752e71756974736f6c73746f6e65</key>

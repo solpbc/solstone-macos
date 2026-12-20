@@ -28,6 +28,12 @@ extension SettingsView {
                 if !peers.isEmpty && tile.state == .off { SharedSourceCard(devices: peers) }
                 pageVerdict(tile)
                 pageReason(tile)
+                if appState.canOfferLocalJournal {
+                    if source != .browsers || tile.reason != DeckCopy.browsersNeedJournal {
+                        Text(MacStrings.macos_local_waiting()).font(.callout)
+                    }
+                    localJournalActions
+                }
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
                 if source == .browsers {
                     browserStoreOffer()

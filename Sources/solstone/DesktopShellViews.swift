@@ -189,15 +189,44 @@ extension SettingsView {
             .scrollContentBackground(.hidden)
             .onAppear { appState.tilePins?.setHomeVisible(true) }
             .onDisappear { appState.tilePins?.setHomeVisible(false) }
-            HStack {
-                Spacer()
-                DeckJournalPill(appState: appState) { navigate(.service) }
-                Spacer()
+            if appState.canOfferLocalJournal {
+                // At wider sizes the visible pane carries the same two choices.
+                if shellLayout == .phone {
+                    localJournalActions.frame(maxWidth: .infinity)
+                }
+            } else {
+                HStack {
+                    Spacer()
+                    DeckJournalPill(appState: appState) { navigate(.service) }
+                    Spacer()
+                }
             }
         }
         .padding(.horizontal, 20)
         .padding(.bottom, 20)
         .padding(.top, shellLayout == .full ? 20 : 30)
+    }
+
+    /// Journal settings checks for an existing journal before offering to create one.
+    var localJournalActions: some View {
+        VStack(spacing: 6) {
+            Button {
+                showPairingFlow = false
+                navigate(.service)
+            } label: {
+                Text(MacStrings.macos_local_create()).frame(maxWidth: .infinity)
+            }
+            .buttonStyle(SetupPrimaryButtonStyle())
+            .accessibilityIdentifier(AXID.Deck.journalPill)
+            Button {
+                showPairingFlow = true
+                navigate(.service)
+            } label: {
+                Text(MacStrings.macos_local_connect()).frame(maxWidth: .infinity)
+            }
+            .buttonStyle(SetupSecondaryButtonStyle())
+        }
+        .frame(maxWidth: 320, alignment: .leading)
     }
 
     private func selectedSource(for pane: HomePane) -> DeckSource? {
@@ -213,6 +242,7 @@ extension SettingsView {
         }
         if source == .screenshots, on {
             openPane(.source(.screenshots))
+            guard appState.canChooseJournalRange else { return }
             Task { await appState.screenshotSource?.turnOn() }
             return
         }
@@ -337,7 +367,8 @@ extension SettingsView {
                 discoveryAction: { action, id in
                     await appState.importSource?.discoveryAction(action, id: id)
                 },
-                openUpdates: { navigate(.updates) }
+                openUpdates: { navigate(.updates) },
+                journalActions: AnyView(localJournalActions)
             )
         case .addMore:
             DesktopAddMorePane(
@@ -347,7 +378,8 @@ extension SettingsView {
                 onOpenSource: { openPane(.source($0)) },
                 onSwitchSource: { source, on in switchSource(source, on: on) },
                 onOpenImportPage: { openPane(.importPage) },
-                onOpenJournalSettings: { navigate(.service) }
+                onOpenJournalSettings: { navigate(.service) },
+                journalActions: AnyView(localJournalActions)
             )
         case .source(let source):
             sourcePage(source, scrollProxy: scrollProxy)

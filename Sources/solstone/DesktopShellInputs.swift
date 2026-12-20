@@ -9,6 +9,26 @@ extension AppState {
         tunnelLifecycleOwner.pairingIdentityRead != .absent || config.isUploadConfigured
     }
 
+    var canOfferLocalJournal: Bool {
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        if let inputs = snapshotJournalPillInputs {
+            return !inputs.hasJournal && !inputs.bundledService && !inputs.pairingEnded && !inputs.markHeld
+        }
+#endif
+#if SOLSTONE_SPL2
+        if tunnelLifecycleOwner.pairingEnded || canResumeKeyedComparison { return false }
+#endif
+        return !deckHasJournal && config.serviceMode != .bundled
+    }
+
+    /// A confirmed journal may be offline. Pending comparisons cannot anchor a range.
+    var canChooseJournalRange: Bool {
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        if let snapshotDeckInputs { return snapshotDeckInputs.canChooseJournalRange }
+#endif
+        return deckHasJournal && isJournalMarkConfirmed
+    }
+
     /// Everything the deck's tiles are derived from, read off the running app.
     var deckInputs: DeckInputs {
 #if DEBUG || SOLSTONE_TEST_SUPPORT
@@ -16,6 +36,7 @@ extension AppState {
 #endif
         var i = DeckInputs()
         i.paired = deckHasJournal
+        i.markConfirmed = isJournalMarkConfirmed
         i.ownerPaused = pauseManager.isPaused
 
         i.microphoneOn = config.isMicrophoneCaptureEnabled
@@ -342,6 +363,7 @@ extension AppState {
         let bySource = waitingCountsBySource
         i.waitingSources = StatusWaitingSource.allCases.filter { (bySource[$0] ?? 0) > 0 }
         i.pending = bySource.values.reduce(0, +)
+        i.waitingUnavailable = uploadCoordinator.waitingUnavailable || importSource?.snapshot.storeUnreadable == true
         i.activelyTransferring = syncPresentationActivelyTransferring
         i.syncingLingers = syncPresentationLingers
         let imports = importSource?.snapshot

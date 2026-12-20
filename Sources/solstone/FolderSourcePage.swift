@@ -173,7 +173,8 @@ extension SettingsView {
     func foldersPage() -> some View {
         FolderSourcePaneView(
             appState: appState,
-            header: { title in AnyView(paneHeader(title, systemImage: DeckSource.folders.systemImage)) }
+            header: { title in AnyView(paneHeader(title, systemImage: DeckSource.folders.systemImage)) },
+            journalActions: AnyView(localJournalActions)
         )
         .tint(SetupChromeColor.solOrange)
         .groupBoxStyle(PageGroupBoxStyle())
@@ -197,6 +198,7 @@ struct FolderSourcePaneView: View {
     let appState: AppState
     let header: (String) -> AnyView
     private let overrideSnapshot: FoldersSnapshot?
+    private let journalActions: AnyView?
 
     @State private var selectedFolderID: String?
     @State private var pickNotice: FolderPickNotice?
@@ -208,10 +210,12 @@ struct FolderSourcePaneView: View {
         appState: AppState,
         header: @escaping (String) -> AnyView,
         initialSelectedFolderID: String? = nil,
-        overrideSnapshot: FoldersSnapshot? = nil
+        overrideSnapshot: FoldersSnapshot? = nil,
+        journalActions: AnyView? = nil
     ) {
         self.appState = appState
         self.header = header
+        self.journalActions = journalActions
         self.overrideSnapshot = overrideSnapshot
         self._selectedFolderID = State(initialValue: initialSelectedFolderID)
     }
@@ -261,9 +265,17 @@ struct FolderSourcePaneView: View {
 
     // MARK: - Level 1: folders list
 
+    @ViewBuilder private var rangeHelp: some View {
+        if !appState.canChooseJournalRange {
+            Text(MacStrings.macos_local_range()).font(.callout)
+            if appState.canOfferLocalJournal { journalActions }
+        }
+    }
+
     private var folderListView: some View {
         VStack(alignment: .leading, spacing: 16) {
             header(DeckSource.folders.label)
+            rangeHelp
 
             if snapshot.folders.isEmpty {
                 DeckStateLine(state: .readyToSetUp)
@@ -276,6 +288,7 @@ struct FolderSourcePaneView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(SetupChromeColor.solOrange)
+                .disabled(!appState.canChooseJournalRange)
                 .accessibilityIdentifier(AXID.Settings.Sources.foldersAdd)
             } else {
                 VStack(alignment: .leading, spacing: 8) {
@@ -288,6 +301,7 @@ struct FolderSourcePaneView: View {
                 Button(FolderSourceCopy.addFolder) {
                     pickNewFolder()
                 }
+                .disabled(!appState.canChooseJournalRange)
                 .accessibilityIdentifier(AXID.Settings.Sources.foldersAdd)
 
                 SourceTotalRows(appState: appState, source: .folders)
@@ -448,6 +462,7 @@ struct FolderSourcePaneView: View {
 
             header(folder.name)
             folderVerdictRow(folder)
+            rangeHelp
             folderReasonBlock(folder)
 
             Text(FolderSourceCopy.oneIntro(folder.name))
@@ -476,6 +491,7 @@ struct FolderSourcePaneView: View {
                 Button(FolderSourceCopy.bringInOlder) {
                     Task { await appState.folderSource?.startWidening(id: folder.id) }
                 }
+                .disabled(!appState.canChooseJournalRange)
                 .accessibilityIdentifier(AXID.Settings.Sources.foldersBringInOlder)
             }
 
@@ -640,6 +656,7 @@ struct FolderSourcePaneView: View {
                 .tint(SetupChromeColor.solOrange)
                 .accessibilityLabel(folder.name)
                 .accessibilityValue(folder.state.word)
+                .disabled(!isOn && !appState.canChooseJournalRange)
                 .accessibilityIdentifier(AXID.Settings.Sources.foldersSwitch)
             }
         }
@@ -809,6 +826,7 @@ struct FolderSourcePaneView: View {
                     ))
                     .toggleStyle(.switch)
                     .tint(SetupChromeColor.solOrange)
+                    .disabled(!folder.photoPathOptedIn && !appState.canChooseJournalRange)
                     .accessibilityIdentifier(AXID.Settings.Sources.foldersPhotosOptIn)
 
                     Text(photoOptInCaption(folder))
@@ -1105,6 +1123,7 @@ struct FolderSourcePaneView: View {
             .pickerStyle(.radioGroup)
             .tint(SetupChromeColor.solOrange)
             .labelsHidden()
+            .disabled(!appState.canChooseJournalRange)
             .accessibilityIdentifier(AXID.Settings.Sources.foldersSpan)
 
             previewCard(folder)
@@ -1127,7 +1146,7 @@ struct FolderSourcePaneView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(SetupChromeColor.solOrange)
-                .disabled(!folder.kinds.anySelected || folder.preview.scanning || folder.preview.scanFailed)
+                .disabled(!appState.canChooseJournalRange || !folder.kinds.anySelected || folder.preview.scanning || folder.preview.scanFailed)
                 .accessibilityIdentifier(AXID.Settings.Sources.foldersConfirm)
 
                 if folder.widening {
@@ -1230,10 +1249,7 @@ struct FolderSourcePaneView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             case .unpaired:
-                Text(FolderSourceCopy.estUnpaired)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                EmptyView()
             case .needsJournalUpdate:
                 Text(FolderSourceCopy.journalUpdate)
                     .font(.caption)
@@ -1352,6 +1368,7 @@ struct FolderSourcePaneView: View {
     }
 
     private func addPickedFolder(url: URL, allowOverlap: Bool) async {
+        guard appState.canChooseJournalRange else { return }
         guard let source = appState.folderSource else { return }
         let outcome = await source.pickFolder(url: url, allowOverlap: allowOverlap)
         switch outcome {

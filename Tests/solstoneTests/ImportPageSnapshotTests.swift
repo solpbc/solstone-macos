@@ -187,7 +187,8 @@ struct ImportPageSnapshotTests {
             s.waiting = .unpaired
             s.canOpenJournalImport = false
             s.rows = [
-                ImportRow(id: "u1", name: "journal-backup.zip", kind: .waiting, retryable: false, savedAtJournal: false),
+                ImportRow(id: "u1", name: "journal-backup.zip", kind: .waiting, retryable: false, savedAtJournal: false,
+                          createdAt: Date(timeIntervalSince1970: 1_800_000_000), byteSize: 8_388_608),
             ]
             s.countsAsWaiting = 1
         case .oldJournal:

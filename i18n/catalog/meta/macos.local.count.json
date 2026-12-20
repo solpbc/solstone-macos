@@ -1,0 +1,27 @@
+{
+  "description": "{ $count } memories waiting",
+  "context": "Mac app before connecting a journal. Count of waiting memories on this device.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped",
+      "min": 0
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 1000,
+  "source_revision": "e2affc87e60ed2db02168df2f3919a2ef7892e7a54279831f6d50cac3c434369",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

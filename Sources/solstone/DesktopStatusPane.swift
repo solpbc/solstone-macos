@@ -60,9 +60,6 @@ struct DesktopStatusWaitingPresentation: Equatable, Sendable {
         importHasFault: Bool
     ) -> DesktopStatusWaitingPresentation {
         let actionableImport = hasJournal && (readyToReviewCount > 0 || importHasFault)
-        guard hasJournal else {
-            return DesktopStatusWaitingPresentation(visibleWaitingSources: [], showsActionableImportRow: false)
-        }
         let filtered = waitingSources.filter { source in
             if source == .import && actionableImport { return false }
             return true
@@ -300,9 +297,10 @@ extension SettingsView {
                     Text(MacStrings.macos_desktopstatuspane_onthisdevice()).foregroundStyle(.secondary)
                 }
                 Button(MacStrings.macos_desktop_shared_copy_setupjournalcardheading()) { navigate(.service) }.buttonStyle(.link)
-            case .notPaired:
-                Text(MacStrings.macos_desktop_shared_app_notpaired()).font(DeckStyle.name(22))
-                Button(MacStrings.macos_desktopstatuspane_connectajournal()) { navigate(.service) }
+            case .notPaired, .localWaiting:
+                Text(pill.text).font(DeckStyle.name(22))
+                Text(MacStrings.macos_local_waiting()).foregroundStyle(.secondary)
+                localJournalActions
             case .confirmMark:
                 Text(MacStrings.macos_copy_journalmarkheld())
                 Text(MacStrings.macos_copy_journalmarkheldcaption()).foregroundStyle(.secondary)
