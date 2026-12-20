@@ -1,6 +1,6 @@
 {
-  "description": "this device continues its name and history. the selected device will lose access to your journal.",
-  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/UICopy.swift. The same sentence is on Windows as windows.desktop.shared.copy.replaceconfirmbody. Keep the two translations consistent.",
+  "description": "macOS app confirmation body. this device takes over the selected device's display name and existing history in your journal (not this device's own name). Nothing local on the selected device moves; the selected device is unpaired and loses access to your journal.",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/UICopy.swift. Twins: windows.desktop.shared.copy.replaceconfirmbody, ios.lookup.migration.replace.confirm.body, android.migration.device.continues.its.name.history. Keep translations consistent.",
   "surfaces": [
     "copy"
   ],
@@ -9,8 +9,8 @@
   ],
   "arguments": [],
   "format_intent": "text",
-  "max_length": 97,
-  "source_revision": "0367884051de386a3be2c5b9e5fc5663be6441835be07911290ebc3840140c83",
+  "max_length": 133,
+  "source_revision": "891122373bbe832df44a053401fc8b6e7ca574d05cb71de9b5c1e29c9cd733b7",
   "risk": "routine",
   "auto_merge": true
 }

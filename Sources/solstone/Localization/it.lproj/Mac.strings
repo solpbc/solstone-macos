@@ -911,7 +911,7 @@
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7069636b6572656d707479</key>
 	<string>nessun altro dispositivo abbinato</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7265706c616365636f6e6669726d626f6479</key>
-	<string>questo dispositivo eredita il nome e la cronologia di quello che sostituisce. il dispositivo selezionato perderà l'accesso al tuo diario.</string>
+	<string>this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal.</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7265706c616365636f6e6669726d7469746c652e617267756d656e74</key>
 	<string>sostituisci "⁨%1$@⁩"?</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7265706c616365636f6e6669726d7469746c6566616c6c6261636b</key>

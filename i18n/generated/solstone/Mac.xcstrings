@@ -31619,61 +31619,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "dieses Gerät übernimmt Namen und Verlauf. das gewählte Gerät verliert Zugriff auf dein Journal."
+            "value": "this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "this device continues its name and history. the selected device will lose access to your journal."
+            "value": "this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "este dispositivo hereda el nombre y el historial del que elegiste, que perderá acceso a tu diario."
+            "value": "this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "cet appareil reprend le nom et l’historique de l’appareil sélectionné. celui-ci perdra l’accès à ton journal."
+            "value": "this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इस डिवाइस का नाम और इतिहास बना रहता है। चुने गए डिवाइस की आपके जर्नल तक पहुँच खत्म हो जाएगी।"
+            "value": "this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "questo dispositivo eredita il nome e la cronologia di quello che sostituisce. il dispositivo selezionato perderà l'accesso al tuo diario."
+            "value": "this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ဤစက်က ထိုစက်၏ အမည်နှင့် မှတ်တမ်းကို ဆက်သုံးမည်။ ရွေးထားသည့်စက်က သင့်ဂျာနယ်ကို အသုံးပြုခွင့် ဆုံးရှုံးမည်။"
+            "value": "this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఎంచుకున్న పరికరం పేరు, చరిత్ర ఈ పరికరానికి వస్తాయి. ఇక ఆ పరికరానికి మీ జర్నల్ యాక్సెస్ ఉండదు."
+            "value": "this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "อุปกรณ์นี้จะใช้ชื่อและประวัติของอุปกรณ์ที่เลือกต่อ อุปกรณ์ที่เลือกจะเข้าถึง journal ของคุณไม่ได้อีก"
+            "value": "this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这台设备会继续沿用自己的名称和历史。所选设备将失去对你的 journal 的访问权限。"
+            "value": "this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal."
           }
         }
       }

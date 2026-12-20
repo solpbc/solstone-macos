@@ -911,7 +911,7 @@
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7069636b6572656d707479</key>
 	<string>没有其他已配对的设备</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7265706c616365636f6e6669726d626f6479</key>
-	<string>这台设备会继续沿用自己的名称和历史。所选设备将失去对你的 journal 的访问权限。</string>
+	<string>this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal.</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7265706c616365636f6e6669726d7469746c652e617267756d656e74</key>
 	<string>替换“⁨%1$@⁩”？</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7265706c616365636f6e6669726d7469746c6566616c6c6261636b</key>

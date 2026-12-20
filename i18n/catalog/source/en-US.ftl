@@ -698,7 +698,7 @@ macos.desktop.shared.copy.offlinebody = anything waiting to send stays on this d
 
 macos.desktop.shared.copy.pickerempty = no other paired devices
 
-macos.desktop.shared.copy.replaceconfirmbody = this device continues its name and history. the selected device will lose access to your journal.
+macos.desktop.shared.copy.replaceconfirmbody = this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal.
 
 macos.desktop.shared.copy.replaceconfirmtitlefallback = replace the selected device?
 
