@@ -108,10 +108,18 @@ struct WelcomeActionStyle: ButtonStyle {
     @Environment(\.colorScheme) private var scheme
     let primary: Bool
     let welcome: Bool
+    var quiet = false
 
     @ViewBuilder
     func makeBody(configuration: Configuration) -> some View {
-        if welcome {
+        if quiet {
+            configuration.label
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(SetupChromeColor.orangeText(for: scheme))
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .contentShape(Rectangle())
+                .opacity(configuration.isPressed ? 0.7 : 1)
+        } else if welcome {
             let shape = RoundedRectangle(cornerRadius: 15)
             configuration.label
                 .font(.system(size: 17, weight: .semibold))

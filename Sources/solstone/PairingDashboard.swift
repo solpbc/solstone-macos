@@ -8,6 +8,7 @@ import SwiftUI
 /// Never request a real invitation from the example.
 struct PairingDashboard: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    var animate = true
     @State private var stage = 3
 
     var body: some View {
@@ -52,7 +53,7 @@ struct PairingDashboard: View {
         .accessibilityHidden(true)
         .allowsHitTesting(false)
         .task(id: self.reduceMotion) {
-            guard !self.reduceMotion else { self.stage = 3; return }
+            guard self.animate, !self.reduceMotion else { self.stage = 3; return }
             self.stage = 0
             do {
                 try await Task.sleep(for: .milliseconds(1_250))

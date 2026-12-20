@@ -1392,7 +1392,8 @@ struct SnapshotTests {
             try render(
                 SetupView(model: model, appState: state, journalMarkDriver: JournalMarkConfirmationDriver(),
                           sun: onboardingSun, welcomeFrameTime: baseFilename == "journal-transfer" ? 2.35 : 4.2,
-                          connectChoiceRevealed: baseFilename == "journal-create-revealed")
+                          connectChoiceRevealed: ["journal-create-revealed", "connect", "connect-guide"].contains(baseFilename),
+                          guideExpanded: baseFilename == "connect-guide")
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                     .environment(\.colorScheme, appearance == .darkAqua ? .dark : .light),
                 size: onboardingSize,
@@ -1423,8 +1424,8 @@ struct SnapshotTests {
             )
             try renderOnboarding(model: model, state: state, to: "journal-create")
             try renderOnboarding(model: model, state: state, to: "journal-transfer")
-            try render(PairingDashboard().frame(width: 352, height: 156),
-                       size: CGSize(width: 352, height: 156), to: "pairing-dashboard.png")
+            try renderOnboarding(model: model, state: state, to: "connect")
+            try renderOnboarding(model: model, state: state, to: "connect-guide")
         }
 
         // 2. journal-create-revealed

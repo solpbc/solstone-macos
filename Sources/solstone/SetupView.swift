@@ -38,6 +38,7 @@ struct SetupView: View {
     }
     @State private var setupWindowPairingSucceeded = false
     @State var connectChoiceRevealed = false
+    @State var guideExpanded = false
 
     private var isRevealOpen: Bool {
         connectChoiceRevealed
@@ -51,7 +52,7 @@ struct SetupView: View {
 
     var body: some View {
         SetupWindow(appLabel: UICopy.SETUP_APP_LABEL, windowTitle: UICopy.SETUP_WINDOW_TITLE,
-                    background: sun, welcome: showsWelcome) {
+                    background: sun, welcome: showsEntry) {
             if let phase = model.phase {
                 AXStateCompanion(
                     id: AXID.Settings.Setup.phase,
@@ -182,6 +183,10 @@ struct SetupView: View {
 
     // MARK: - Journal Step
 
+    private var showsEntry: Bool {
+        model.phase == .journal && (journalStepContent == .create || journalStepContent == .omitted)
+    }
+
     private var showsWelcome: Bool {
         model.phase == .journal && !isRevealOpen && journalStepContent == .create
     }
@@ -251,18 +256,7 @@ struct SetupView: View {
                 .padding(28)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                // Keep a typed or delivered link mounted while the owner considers the other choices.
-                SetupStep(headline: UICopy.SETUP_WELCOME_HEADLINE, explanations: [MacStrings.macos_local_welcome()]) {
-                    SetupCard {
-                        VStack(spacing: 14) {
-                            if model.canChooseLocalSetup { startLocallyButton }
-                            if model.canChooseCreate { createButton }
-                            pairingLinkBlock
-                        }
-                    }
-                } footer: {
-                    EmptyView()
-                }
+                connectEntry
             }
 
         case .ownerComparison:
@@ -706,7 +700,7 @@ struct SetupView: View {
         } label: {
             Text(MacStrings.macos_local_start()).frame(maxWidth: .infinity)
         }
-        .buttonStyle(WelcomeActionStyle(primary: true, welcome: showsWelcome))
+        .buttonStyle(WelcomeActionStyle(primary: true, welcome: showsWelcome, quiet: showsEntry && !showsWelcome))
         .keyboardShortcut(SetupReturnKey.shortcut(pairingLinkWaiting: isRevealOpen))
         if localSaveFailed { SetupErrorText(MacStrings.macos_local_save()) }
     }
@@ -717,8 +711,61 @@ struct SetupView: View {
         } label: {
             Text(MacStrings.macos_local_create()).frame(maxWidth: .infinity)
         }
-        .buttonStyle(WelcomeActionStyle(primary: false, welcome: showsWelcome))
+        .buttonStyle(WelcomeActionStyle(primary: false, welcome: showsEntry))
         .accessibilityIdentifier(AXID.Settings.Setup.Journal.create)
+    }
+
+    /// A held link stays mounted while the owner considers their options.
+    private var connectEntry: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if connectChoiceRevealed && !hasPendingPairing && appState.pairingCoordinator.state == .idle {
+                Button {
+                    connectChoiceRevealed = false
+                    guideExpanded = false
+                } label: {
+                    Label(UICopy.SETUP_BACK, systemImage: "chevron.left")
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(SetupChromeColor.orangeText(for: colorScheme))
+                        .frame(minHeight: 44)
+                }
+                .buttonStyle(.plain)
+            }
+            HStack(spacing: 40) {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(MacStrings.macos_local_connect())
+                        .font(.custom("Comfortaa-Bold", size: 29, relativeTo: .title))
+                        .tracking(-0.8)
+                        .foregroundStyle(SetupChromeColor.ink(for: colorScheme))
+                    Text(MacStrings.macos_local_find())
+                    Text(MacStrings.macos_local_steps())
+                    Text(MacStrings.macos_local_more()).font(.system(size: 15))
+                    DisclosureGroup(isExpanded: $guideExpanded) {
+                        PairingDashboard(animate: welcomeFrameTime == nil)
+                    } label: {
+                        Text(MacStrings.macos_local_demowhere())
+                            .fontWeight(.semibold)
+                            .foregroundStyle(SetupChromeColor.orangeText(for: colorScheme))
+                    }
+                }
+                .font(.system(size: 17))
+                .lineSpacing(3)
+                .foregroundStyle(SetupChromeColor.softInk(for: colorScheme))
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+                VStack(spacing: 14) {
+                    pairingLinkBlock
+                    if model.canChooseCreate { createButton }
+                    if model.canChooseLocalSetup { startLocallyButton }
+                }
+                .padding(20)
+                .background(SetupChromeColor.sheet(for: colorScheme), in: RoundedRectangle(cornerRadius: 18))
+                .overlay(RoundedRectangle(cornerRadius: 18).stroke(SetupChromeColor.hairline(for: colorScheme)))
+                .frame(maxWidth: .infinity)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .padding(.horizontal, 30)
+        .padding(.vertical, 12)
     }
 
     private var pairingLinkBlock: some View {
@@ -739,7 +786,7 @@ struct SetupView: View {
                 .accessibilityIdentifier(AXID.Settings.Service.pairingConnect)
                 .disabled(pairingLinkInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
-            PairingLinkHelp()
+            if !showsEntry { PairingLinkHelp() }
             if let error = model.ownerPairingError ?? appState.pendingPairingLinkError ?? localLinkError {
                 SetupErrorText(error)
             }
@@ -908,6 +955,7 @@ enum SetupMarkSlot: Equatable, View {
 }
 
 struct PairingLinkHelp: View {
+    @Environment(\.colorScheme) private var scheme
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
             Text(MacStrings.macos_local_find())
@@ -918,7 +966,7 @@ struct PairingLinkHelp: View {
             }
         }
         .font(.callout)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(SetupChromeColor.softInk(for: scheme))
         .fixedSize(horizontal: false, vertical: true)
     }
 }

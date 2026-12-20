@@ -349,6 +349,7 @@
       "settings.setup.connection.retry",
       "settings.setup.journal.continue",
       "settings.setup.journal.create",
+      "settings.setup.journal.replay",
       "settings.setup.journal.retry",
       "settings.setup.microphone.continue",
       "settings.setup.microphone.notNow",
