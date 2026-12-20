@@ -49,9 +49,9 @@
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e62726f7773657273</key>
 	<string>páginas que visitas en sitios que permites</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e636c61756465636f6465</key>
-	<string>what you typed in Claude Code, the reply before it and each session's last reply</string>
+	<string>lo que escribiste en Claude Code, la respuesta anterior y la última respuesta de cada sesión</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e636f646578</key>
-	<string>what you typed in Codex, the reply before it and each session's last reply</string>
+	<string>lo que escribiste en Codex, la respuesta anterior y la última respuesta de cada sesión</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e666f6c64657273</key>
 	<string>documentos, notas, transcripciones e imágenes en carpetas elegidas</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e6f6273696469616e</key>
@@ -89,35 +89,35 @@
 	<key>m6d61636f732e6164646d6f72652e7365747570</key>
 	<string>configurar</string>
 	<key>m6d61636f732e6167656e74732e6175746f6d6174696f6e7761726e696e67</key>
-	<string>use this only for sessions you type into yourself. avoid it if another tool drives or wraps ⁨%1$@⁩ here, because automated input looks the same as yours.</string>
+	<string>usa esto solo para sesiones en las que escribes tú. evítalo si otra herramienta controla o envuelve a ⁨%1$@⁩ aquí, porque la entrada automatizada se ve igual que la tuya.</string>
 	<key>m6d61636f732e6167656e74732e636865636b696e67</key>
-	<string>checking sessions…</string>
+	<string>revisando sesiones…</string>
 	<key>m6d61636f732e6167656e74732e636865636b696e6764657461696c</key>
-	<string>checking your ⁨%1$@⁩ sessions…</string>
+	<string>revisando tus sesiones de ⁨%1$@⁩…</string>
 	<key>m6d61636f732e6167656e74732e63686f69636568656c706572</key>
-	<string>with "keep on", your existing history goes into your journal and the source stays on for new sessions. with "import once", you bring in your existing history once and it stays off.</string>
+	<string>con "mantener activado", tu historial existente pasa a tu diario y la fuente sigue activada para las sesiones nuevas. con "importar una vez", traes tu historial existente una sola vez y queda desactivada.</string>
 	<key>m6d61636f732e6167656e74732e636c61756465636f64652e74616b6573696e</key>
-	<string>the solstone app takes in what you typed in Claude Code along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies.</string>
+	<string>la app de solstone recibe lo que escribiste en Claude Code junto con la respuesta anterior y la última respuesta de cada sesión cuando la sesión lleva 30 minutos sin actividad. todo va a tu diario. la salida de herramientas y las sesiones no interactivas o de SDK quedan fuera. las indicaciones más antiguas que las transcripciones guardadas de Claude Code llegan sin respuestas.</string>
 	<key>m6d61636f732e6167656e74732e636f6465782e74616b6573696e</key>
-	<string>the solstone app takes in what you typed in Codex along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out.</string>
+	<string>la app de solstone recibe lo que escribiste en Codex junto con la respuesta anterior y la última respuesta de cada sesión cuando la sesión lleva 30 minutos sin actividad. todo va a tu diario. la salida de herramientas y las sesiones no interactivas o de SDK quedan fuera.</string>
 	<key>m6d61636f732e6167656e74732e696d706f7274696e67</key>
-	<string>importing history…</string>
+	<string>importando historial…</string>
 	<key>m6d61636f732e6167656e74732e696d706f7274696e6764657461696c</key>
-	<string>importing your ⁨%1$@⁩ history…</string>
+	<string>importando tu historial de ⁨%1$@⁩…</string>
 	<key>m6d61636f732e6167656e74732e696d706f72746f6e6365</key>
-	<string>import once</string>
+	<string>importar una vez</string>
 	<key>m6d61636f732e6167656e74732e6b6565706f6e</key>
-	<string>keep on</string>
+	<string>mantener activado</string>
 	<key>m6d61636f732e6167656e74732e706175736564</key>
-	<string>paused while the solstone app is paused.</string>
+	<string>en pausa mientras la app de solstone está en pausa.</string>
 	<key>m6d61636f732e6167656e74732e7374617973696e6a6f75726e616c</key>
-	<string>what's already in your journal stays if you turn this off.</string>
+	<string>lo que ya está en tu diario se queda si desactivas esto.</string>
 	<key>m6d61636f732e6167656e74732e74726f75626c65</key>
-	<string>trouble with your ⁨%1$@⁩ sessions. check that your ⁨%1$@⁩ session logs are readable and your journal is reachable and up to date, then try again.</string>
+	<string>hay problemas con tus sesiones de ⁨%1$@⁩. revisa que los registros de sesión de ⁨%1$@⁩ se puedan leer y que se pueda conectar con tu diario y esté actualizado; luego vuelve a intentarlo.</string>
 	<key>m6d61636f732e6167656e74732e74726f75626c65737562</key>
-	<string>couldn't finish</string>
+	<string>no se pudo terminar</string>
 	<key>m6d61636f732e6167656e74732e7475726e6f6666</key>
-	<string>turn off</string>
+	<string>desactivar</string>
 	<key>m6d61636f732e6170702e616c6c676f6f646f6e73796e636564746f</key>
 	<string>todo bien · activado, sincronizado con ⁨%1$@⁩</string>
 	<key>m6d61636f732e6170702e63616e747265616368796f75726a6f75726e616c72696768746e6f77</key>
@@ -1059,7 +1059,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e63686f6f736566696c6573</key>
 	<string>elegir archivos…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e636f756c646e7472656164696d706f7274736f6e746869736465766963656e6f7468696e676861736265656e72</key>
-	<string>couldn't read imports on this device. nothing has been removed. try again to reload them.</string>
+	<string>no se pudieron leer las importaciones en este dispositivo. no se quitó nada. vuelve a intentarlo para recargarlas.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e613131796469736d697373</key>
 	<string>descartar ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e61313179696d706f7274</key>
@@ -1145,9 +1145,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c666f6c646572</key>
 	<string>esta Mac empaqueta las entradas, fotos y audio de esta carpeta en una sola exportación para tu diario para procesarla al importar, convirtiendo fotos si hace falta. tu diario la revisa y elimina automáticamente la copia subida al terminar la importación.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c7a697073697a6564</key>
-	<string>this mac packages the entries, photos, and audio in this ⁨%1$@⁩ file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes.</string>
+	<string>esta mac empaqueta las entradas, fotos y audio de este archivo de ⁨%1$@⁩ en una sola exportación para tu diario para procesarla al importar, convirtiendo fotos si hace falta. si no es una exportación de Apple Journal o no se puede empaquetar, no se envía nada a tu diario. tu diario revisa la exportación y quita automáticamente la copia subida al terminar la importación.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c7a6970756e73697a6564</key>
-	<string>this mac packages the entries, photos, and audio in this file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes.</string>
+	<string>esta mac empaqueta las entradas, fotos y audio de este archivo en una sola exportación para tu diario para procesarla al importar, convirtiendo fotos si hace falta. si no es una exportación de Apple Journal o no se puede empaquetar, no se envía nada a tu diario. tu diario revisa la exportación y quita automáticamente la copia subida al terminar la importación.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d69786564626c6f6767657273697a6564</key>
 	<string>todo el archivo de ⁨%1$@⁩ va a tu diario para procesarlo al importar, aunque esta importación solo trae Blogger. tu diario lo revisa y elimina automáticamente la copia subida al terminar la importación.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d69786564626c6f67676572756e73697a6564</key>
@@ -1215,7 +1215,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e69737375656368616e676564</key>
 	<string>este elemento cambió desde la última revisión. revisa los detalles actualizados y vuelve a elegir.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e69737375656661696c6564</key>
-	<string>couldn't prepare this item for import. nothing went to your journal.</string>
+	<string>no se pudo preparar este elemento para importarlo. no se envió nada a tu diario.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565676f6e65</key>
 	<string>ese elemento ya no está en ⁨%1$@⁩. revisa de nuevo para actualizar la lista.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565756e617661696c61626c65</key>
@@ -1885,7 +1885,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e67</key>
 	<string>⁨%1$@⁩ sincronizando</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e676c696e676572</key>
-	<string>syncing</string>
+	<string>sincronizando</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e6370617573656477616974696e67</key>
 	<string>sincronización en pausa · ⁨%1$@⁩ en espera</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e656564736d6963726f70686f6e65616363657373</key>
@@ -1963,7 +1963,7 @@
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e77616974696e67746f73796e63</key>
 	<string>en espera de sincronizar</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e77686174697377616974696e67</key>
-	<string>what is waiting</string>
+	<string>qué está en espera</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e796f75726a6f75726e616c636f756c646e7474616b65616c6c6f6674686973</key>
 	<string>tu diario no pudo recibir todo esto.</string>
 	<key>m6d61636f732e646961676e6f73746963732e6261636b6c6f67</key>
@@ -2201,111 +2201,111 @@
 	<key>m6d61636f732e666f6c646572732e77686174636f6d6573696e</key>
 	<string>qué se recibe</string>
 	<key>m6d61636f732e676c6f772e636c6f73652e61313179</key>
-	<string>close glow</string>
+	<string>cerrar glow</string>
 	<key>m6d61636f732e676c6f772e656469746f722e706c616365686f6c6465722e61313179</key>
-	<string>typed thought</string>
+	<string>pensamiento escrito</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e626f6479</key>
-	<string>in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice.</string>
+	<string>en el modo de voz, tu micrófono está activado y lo que compartes va directo a tu diario. los glows también le enseñan a tu diario tu propia voz.</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e637461</key>
-	<string>got it</string>
+	<string>entendido</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e7469746c65</key>
-	<string>how glow works</string>
+	<string>cómo funciona glow</string>
 	<key>m6d61636f732e676c6f772e67756964652e666f6f7465722e6465736b746f70</key>
-	<string>typing mutes the microphone. switching away, minimizing, or locking your screen ends the glow too.</string>
+	<string>escribir silencia el micrófono. cambiar de ventana, minimizar o bloquear la pantalla también termina el glow.</string>
 	<key>m6d61636f732e676c6f772e67756964652e666f6f7465722e73686f7274637574732e6465736b746f70</key>
-	<string>you can also set a keyboard shortcut in glow settings to open a glow from anywhere.</string>
+	<string>también puedes definir un atajo de teclado en la configuración de glow para abrir un glow desde cualquier lugar.</string>
 	<key>m6d61636f732e676c6f772e67756964652e6d69632e6d757465642e61313179</key>
-	<string>microphone muted</string>
+	<string>micrófono silenciado</string>
 	<key>m6d61636f732e676c6f772e67756964652e6d69632e6f6e2e61313179</key>
-	<string>microphone on</string>
+	<string>micrófono activado</string>
 	<key>m6d61636f732e676c6f772e67756964652e6d6f74696f6e2e70617573652e61313179</key>
-	<string>pause animations</string>
+	<string>pausar animaciones</string>
 	<key>m6d61636f732e676c6f772e67756964652e6d6f74696f6e2e706c61792e61313179</key>
-	<string>play animations</string>
+	<string>reproducir animaciones</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e66696e6973682e63617074696f6e2e6d6163</key>
-	<string>esc, ⌘W, or hover top-right ×</string>
+	<string>esc, ⌘W o pasa el cursor por × arriba a la derecha</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e66696e6973682e7469746c65</key>
-	<string>finish</string>
+	<string>terminar</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e6f70656e2e63617074696f6e2e6d6163</key>
-	<string>⌘G in app · menu bar</string>
+	<string>⌘G en app · barra de menús</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e6f70656e2e7469746c65</key>
-	<string>open a glow</string>
+	<string>abrir un glow</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e747970652e63617074696f6e2e6465736b746f70</key>
-	<string>click middle or start typing</string>
+	<string>haz clic en el centro o empieza a escribir</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e747970652e7469746c65</key>
-	<string>type instead</string>
+	<string>escribir en su lugar</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e766f6963652e63617074696f6e2e6d6163</key>
-	<string>click edge or ⌘⇧M</string>
+	<string>haz clic en el borde o ⌘⇧M</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e766f6963652e7469746c65</key>
-	<string>return to voice</string>
+	<string>volver a voz</string>
 	<key>m6d61636f732e676c6f772e686f6d652e616374696f6e2e68696e742e6465736b746f70</key>
-	<string>opens a private space to speak or type into your journal</string>
+	<string>abre un espacio privado para hablar o escribir en tu diario</string>
 	<key>m6d61636f732e676c6f772e6d656e752e6974656d</key>
-	<string>open glow</string>
+	<string>abrir glow</string>
 	<key>m6d61636f732e676c6f772e6d6f64652e747970652e61313179</key>
-	<string>switch to typing</string>
+	<string>cambiar a escritura</string>
 	<key>m6d61636f732e676c6f772e6d6f64652e766f6963652e61313179</key>
-	<string>switch to voice</string>
+	<string>cambiar a voz</string>
 	<key>m6d61636f732e676c6f772e6e616d65</key>
 	<string>glow</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e67756964652e627574746f6e</key>
-	<string>show how glow works</string>
+	<string>mostrar cómo funciona glow</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e696e707574732e68656164696e67</key>
-	<string>inputs</string>
+	<string>entradas</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e64656661756c74</key>
-	<string>system default</string>
+	<string>predeterminado del sistema</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e64656e696564</key>
-	<string>microphone access is off</string>
+	<string>el acceso al micrófono está desactivado</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e6c6162656c</key>
-	<string>microphone</string>
+	<string>micrófono</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e6c6973746661696c6564</key>
-	<string>couldn't list microphones</string>
+	<string>no se pudieron listar los micrófonos</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e6e6f6e65</key>
-	<string>no microphone found</string>
+	<string>no se encontró ningún micrófono</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e73656c65637465646d697373696e67</key>
-	<string>⁨%1$@⁩ isn't connected</string>
+	<string>⁨%1$@⁩ no está conectado</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6f70656e6f7373657474696e6773</key>
-	<string>open settings</string>
+	<string>abrir configuración</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e736176656661696c6564</key>
-	<string>couldn't save your glow settings. try again in a moment.</string>
+	<string>no se pudo guardar la configuración de glow. vuelve a intentarlo en un momento.</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e7363656e652e67617264656e</key>
-	<string>garden</string>
+	<string>jardín</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e7363656e652e68656164696e67</key>
-	<string>scene</string>
+	<string>escena</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e7363656e652e7374617273</key>
-	<string>stars</string>
+	<string>estrellas</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e68656164696e67</key>
-	<string>voice sensitivity</string>
+	<string>sensibilidad de voz</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e68656c70</key>
-	<string>how strongly the scene responds to a quiet voice.</string>
+	<string>con qué intensidad responde la escena a una voz baja.</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e7265736574</key>
-	<string>reset to 3x</string>
+	<string>restablecer a 3x</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e73686f72746375742e68656164696e67</key>
-	<string>keyboard shortcut</string>
+	<string>atajo de teclado</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e73686f72746375742e68656c70</key>
-	<string>open a glow from anywhere on this computer.</string>
+	<string>abre un glow desde cualquier lugar en esta computadora.</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e7469746c65</key>
 	<string>glow</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d696364656e6965642e6465736b746f70</key>
-	<string>microphone is off · typing only</string>
+	<string>micrófono desactivado · solo escritura</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d69636c6f7374</key>
-	<string>microphone disconnected · switched to typing</string>
+	<string>micrófono desconectado · cambió a escritura</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d69636d697373696e67</key>
-	<string>no microphone found · typing only</string>
+	<string>no se encontró ningún micrófono · solo escritura</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d696373656c65637465646d697373696e67</key>
-	<string>selected microphone isn't connected · typing only</string>
+	<string>el micrófono elegido no está conectado · solo escritura</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d6963756e617661696c61626c65</key>
-	<string>microphone isn't available · typing only</string>
+	<string>el micrófono no está disponible · solo escritura</string>
 	<key>m6d61636f732e676c6f772e73746174652e6e6f747265616479</key>
-	<string>glow isn't ready on this device yet. it still needs to finish setting up from your journal.</string>
+	<string>glow todavía no está listo en este dispositivo. todavía falta terminar de configurarlo desde tu diario.</string>
 	<key>m6d61636f732e676c6f772e73746174652e6f70656e6661696c6564</key>
-	<string>glow couldn't open right now. try again in a moment.</string>
+	<string>no se pudo abrir glow ahora mismo. vuelve a intentarlo en un momento.</string>
 	<key>m6d61636f732e676c6f772e73746174652e736176656661696c65642e67656e65726963</key>
-	<string>a glow couldn't be saved on this device. try again in a moment.</string>
+	<string>no se pudo guardar un glow en este dispositivo. vuelve a intentarlo en un momento.</string>
 	<key>m6d61636f732e676c6f772e73746174652e736176656661696c65642e73746f7261676566756c6c</key>
-	<string>a glow couldn't be saved because storage is full. free up space on this device and try again.</string>
+	<string>no se pudo guardar un glow porque el almacenamiento está lleno. libera espacio en este dispositivo y vuelve a intentarlo.</string>
 	<key>m6d61636f732e676c6f772e73746174652e73656e64636f6e666c696374</key>
-	<string>a glow couldn't be added to your journal and stayed on this device.</string>
+	<string>no se pudo agregar un glow a tu diario y se quedó en este dispositivo.</string>
 	<key>m6d61636f732e696d706f72746c6f6769632e796f75726a6f75726e616c636f756c646e7461636365707474686973</key>
 	<string>tu diario no pudo aceptar esto.</string>
 	<key>m6d61636f732e6a6f75726e616c696d706f7274686f73742e616c6c66696c6573</key>
@@ -2321,47 +2321,47 @@
 	<key>m6d61636f732e6c6973742e6f7270616972</key>
 	<string>⁨%1$@⁩ o ⁨%2$@⁩</string>
 	<key>m6d61636f732e6c6f63616c2e616363657074</key>
-	<string>when you confirm, your waiting memories will go to this journal.</string>
+	<string>al confirmar, tus recuerdos en espera irán a este diario.</string>
 	<key>m6d61636f732e6c6f63616c2e6164646564</key>
-	<string>added ⁨%1$@⁩</string>
+	<string>agregado (⁨%1$@⁩)</string>
 	<key>m6d61636f732e6c6f63616c2e636f6e6e656374</key>
-	<string>connect your journal</string>
+	<string>conectar tu diario</string>
 	<key>m6d61636f732e6c6f63616c2e637265617465</key>
-	<string>create your journal</string>
+	<string>crear tu diario</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f64657669636573</key>
-	<string>devices</string>
+	<string>dispositivos</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f6e6574776f726b</key>
-	<string>network</string>
+	<string>red</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f70616972</key>
-	<string>pair a device</string>
+	<string>vincular un dispositivo</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f7768657265</key>
-	<string>show me where</string>
+	<string>muéstrame dónde</string>
 	<key>m6d61636f732e6c6f63616c2e6578697374696e67</key>
-	<string>i already have a journal</string>
+	<string>ya tengo un diario</string>
 	<key>m6d61636f732e6c6f63616c2e66696e64</key>
-	<string>open your journal's dashboard on the computer where it runs or on any device already paired with it.</string>
+	<string>abre el panel de tu diario en la computadora donde funciona o en cualquier dispositivo ya vinculado con tu diario.</string>
 	<key>m6d61636f732e6c6f63616c2e696e6a6f75726e616c</key>
-	<string>in your journal</string>
+	<string>en tu diario</string>
 	<key>m6d61636f732e6c6f63616c2e6d6f7265</key>
-	<string>on a phone, start with more.</string>
+	<string>en un teléfono, empieza con más.</string>
 	<key>m6d61636f732e6c6f63616c2e72616e6765</key>
-	<string>connect your journal first so you only have to choose how far back to go once.</string>
+	<string>conecta primero tu diario para elegir una sola vez hasta dónde retroceder.</string>
 	<key>m6d61636f732e6c6f63616c2e7265706c6179</key>
-	<string>replay animation</string>
+	<string>volver a reproducir la animación</string>
 	<key>m6d61636f732e6c6f63616c2e73617665</key>
-	<string>this device couldn't save your choice. try again.</string>
+	<string>este dispositivo no pudo guardar tu elección. vuelve a intentarlo.</string>
 	<key>m6d61636f732e6c6f63616c2e7374617274</key>
-	<string>let's start remembering</string>
+	<string>empecemos a recordar</string>
 	<key>m6d61636f732e6c6f63616c2e7374657073</key>
-	<string>in the network view, scroll to devices and choose pair a device.</string>
+	<string>en la vista de red, desplázate hasta dispositivos y elige vincular un dispositivo.</string>
 	<key>m6d61636f732e6c6f63616c2e74696c65</key>
-	<string>connect your journal to open this tile.</string>
+	<string>conecta tu diario para abrir este mosaico.</string>
 	<key>m6d61636f732e6c6f63616c2e756e6b6e6f776e</key>
-	<string>this mac couldn't count everything waiting.</string>
+	<string>esta mac no pudo contar todo lo que está en espera.</string>
 	<key>m6d61636f732e6c6f63616c2e77616974696e67</key>
-	<string>your memories wait on this device until you connect your journal.</string>
+	<string>tus recuerdos esperan en este dispositivo hasta que conectes tu diario.</string>
 	<key>m6d61636f732e6c6f63616c2e77656c636f6d65</key>
-	<string>you can start now. your memories wait on this device until you connect your journal.</string>
+	<string>puedes empezar ahora. tus recuerdos esperan en este dispositivo hasta que conectes tu diario.</string>
 	<key>m6d61636f732e6c6f67732e70726576696577737562736574</key>
 	<string>se muestran las ⁨%1$@⁩ entradas más recientes de ⁨%2$@⁩. al guardar se incluyen todas.</string>
 	<key>m6d61636f732e6d656e752e71756974736f6c73746f6e65</key>
@@ -2487,7 +2487,7 @@
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7363616e</key>
 	<string>examinar tu fototeca</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6666</key>
-	<string>turn off photos</string>
+	<string>desactivar fotos</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6e</key>
 	<string>activar fotos</string>
 	<key>m6d61636f732e70686f746f732e666163742e6b656570737768617473696e</key>
@@ -2569,9 +2569,9 @@
 	<key>m6d61636f732e70686f746f732e74696c652e756e617661696c61626c65</key>
 	<string>no se puede abrir tu fototeca.</string>
 	<key>m6d61636f732e70686f746f732e7475726e6f66662e626f6479</key>
-	<string>this stops photos for your journal and removes the scanned library details. photos already in your journal stay, and nothing changes in your photo library.</string>
+	<string>esto detiene fotos para tu diario y quita los detalles de la fototeca examinada. las fotos que ya están en tu diario se quedan y no cambia nada en tu fototeca.</string>
 	<key>m6d61636f732e70686f746f732e7475726e6f66662e7469746c65</key>
-	<string>turn off photos?</string>
+	<string>¿desactivar fotos?</string>
 	<key>m6d61636f732e73637265656e73686f742e616363657373746f796f7572666f6c646572</key>
 	<string>el acceso a tu carpeta ⁨%1$@⁩ está desactivado para la app de solstone.</string>
 	<key>m6d61636f732e73637265656e73686f742e616c6c6f666974</key>
@@ -2593,7 +2593,7 @@
 	<key>m6d61636f732e73637265656e73686f742e666f6c646572</key>
 	<string>carpeta</string>
 	<key>m6d61636f732e73637265656e73686f742e666f6c646572756e7265616461626c65</key>
-	<string>can't read your ⁨%1$@⁩ folder right now.</string>
+	<string>no se puede leer tu carpeta ⁨%1$@⁩ ahora mismo.</string>
 	<key>m6d61636f732e73637265656e73686f742e66726f6d</key>
 	<string>desde ⁨%1$@⁩</string>
 	<key>m6d61636f732e73637265656e73686f742e66726f6d6265666f7265746f646179</key>
@@ -2657,9 +2657,9 @@
 	<key>m6d61636f732e73657474696e67732e6167656e74696e737472756374696f6e73</key>
 	<string>instrucciones del agente</string>
 	<key>m6d61636f732e73657474696e67732e616c657274736172656f6666686973746f7279737461797368657265</key>
-	<string>alerts are off. history stays here.</string>
+	<string>las alertas están desactivadas. el historial se queda aquí.</string>
 	<key>m6d61636f732e73657474696e67732e616c65727473666f726e65776e6f746573</key>
-	<string>alerts for new notes</string>
+	<string>alertas para notas nuevas</string>
 	<key>m6d61636f732e73657474696e67732e616c7265616479616c6c6f77656472656f70656e736f6c73746f6e65</key>
 	<string>¿ya lo permitiste? vuelve a abrir solstone</string>
 	<key>m6d61636f732e73657474696e67732e616c7265616479706169726564</key>
@@ -2683,7 +2683,7 @@
 	<key>m6d61636f732e73657474696e67732e636f6e6e656374</key>
 	<string>conectar</string>
 	<key>m6d61636f732e73657474696e67732e636f6e6e656374616a6f75726e616c746f6f70656e686973746f7279</key>
-	<string>connect a journal to open history.</string>
+	<string>conecta un diario para abrir el historial.</string>
 	<key>m6d61636f732e73657474696e67732e63757272656e746c796f70656e61707073</key>
 	<string>apps abiertas ahora</string>
 	<key>m6d61636f732e73657474696e67732e63757272656e746c797573696e67</key>
@@ -2691,7 +2691,7 @@
 	<key>m6d61636f732e73657474696e67732e6465627567</key>
 	<string>depuración</string>
 	<key>m6d61636f732e73657474696e67732e64656c69766572656471756965746c79746f6e6f74696669636174696f6e63656e7465727475726e6f6e62616e6e657273616e64736f756e646966796f7577616e747468656d6f6e73637265656e</key>
-	<string>delivered quietly to Notification Center. turn on banners and sound if you want them on screen.</string>
+	<string>se entregan en silencio al Centro de notificaciones. activa las tiras y el sonido si quieres verlas en pantalla.</string>
 	<key>m6d61636f732e73657474696e67732e64657461696c73</key>
 	<string>detalles</string>
 	<key>m6d61636f732e73657474696e67732e646973636f6e6e656374</key>
@@ -2711,15 +2711,15 @@
 	<key>m6d61636f732e73657474696e67732e6869646577696e646f777377686f73657469746c65636f6e7461696e7374686573656b6579776f726473</key>
 	<string>oculta las ventanas cuyo título contiene estas palabras clave.</string>
 	<key>m6d61636f732e73657474696e67732e686973746f7279</key>
-	<string>history</string>
+	<string>historial</string>
 	<key>m6d61636f732e73657474696e67732e686973746f727969736e747265616479696e746869736a6f75726e616c796574</key>
-	<string>history isn't ready in this journal yet.</string>
+	<string>el historial todavía no está listo en este diario.</string>
 	<key>m6d61636f732e73657474696e67732e68747470736c696e6b736f6c73746f6e65617070</key>
 	<string>https://link.solstone.app</string>
 	<key>m6d61636f732e73657474696e67732e69636f6e737461746573</key>
 	<string>estados del ícono</string>
 	<key>m6d61636f732e73657474696e67732e69666970686f6e656d6972726f72696e6769736f6e6d61636f736d6179616c736f6d6972726f72616c6572747366726f6d796f75726970686f6e65</key>
-	<string>if iPhone Mirroring is on, macos may also mirror alerts from your iphone.</string>
+	<string>si Duplicación del iPhone está activada, macos también puede duplicar las alertas de tu iphone.</string>
 	<key>m6d61636f732e73657474696e67732e69666974636f6e6e65637473616761696e6974636f6d65736261636b</key>
 	<string>si el micrófono vuelve a conectarse, usará la configuración predeterminada. para dejarlo desactivado, desactívalo en vez de quitarlo.</string>
 	<key>m6d61636f732e73657474696e67732e6966736f6c73746f6e6569736f6e696e73797374656d73657474696e6773</key>
@@ -2743,7 +2743,7 @@
 	<key>m6d61636f732e73657474696e67732e6c6f6f6b696e67666f72796f75726a6f75726e616c6f6e746869736d6163</key>
 	<string>buscando tu diario en esta mac</string>
 	<key>m6d61636f732e73657474696e67732e6d61636f736973626c6f636b696e67616c65727473686973746f7279737461797368657265</key>
-	<string>macos is blocking alerts. history stays here.</string>
+	<string>macos está bloqueando las alertas. el historial se queda aquí.</string>
 	<key>m6d61636f732e73657474696e67732e6d61636f736973626c6f636b696e677468657365796f7563616e7475726e</key>
 	<string>macOS bloquea las notificaciones. puedes reactivarlas cuando quieras.</string>
 	<key>m6d61636f732e73657474696e67732e6d62</key>
@@ -2771,19 +2771,19 @@
 	<key>m6d61636f732e73657474696e67732e6e6f7468696e676d6f766564796f75726a6f75726e616c776173616c7761797368657265</key>
 	<string>no se movió nada. tu diario siempre estuvo aquí. lo reconoces por su marca.</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e686973746f7279</key>
-	<string>notification history</string>
+	<string>historial de notificaciones</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e686973746f727969736e747265616479696e796f75726a6f75726e616c796574757064617465796f75726a6f75726e616c746f6f70656e697468657265</key>
-	<string>notification history isn't ready in your journal yet. update your journal to open it here.</string>
+	<string>el historial de notificaciones todavía no está listo en tu diario. actualiza tu diario para abrirlo aquí.</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e73</key>
 	<string>notificaciones</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172656f6666696e6d61636f7373797374656d73657474696e67736f70656e73797374656d73657474696e67736e6f74696669636174696f6e73736f6c73746f6e65746f616c6c6f777468656d</key>
-	<string>notifications are off in macos system settings. open System Settings &gt; Notifications &gt; solstone to allow them.</string>
+	<string>las notificaciones están desactivadas en la configuración del sistema de macos. abre Configuración del Sistema &gt; Notificaciones &gt; solstone para permitirlas.</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172656f6e666f72746869736d6163</key>
-	<string>notifications are on for this mac.</string>
+	<string>las notificaciones están activadas para esta mac.</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172657475726e65646f6666666f72736f6c73746f6e65</key>
 	<string>las notificaciones están desactivadas para solstone</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736f6e746869736d6163</key>
-	<string>notifications on this mac</string>
+	<string>notificaciones en esta mac</string>
 	<key>m6d61636f732e73657474696e67732e6e6f77656273697465736c6566746f7574</key>
 	<string>ningún sitio web excluido</string>
 	<key>m6d61636f732e73657474696e67732e6f6e736f6c73746f6e6563616e72656164746865736562726f777365727377696e646f77</key>
@@ -2791,17 +2791,17 @@
 	<key>m6d61636f732e73657474696e67732e6f70656e696e66696e646572</key>
 	<string>abrir en Finder</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e6d61636f7373797374656d73657474696e6773</key>
-	<string>open macos system settings</string>
+	<string>abrir configuración del sistema de macos</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e6e6f74696669636174696f6e686973746f7279</key>
-	<string>open notification history</string>
+	<string>abrir historial de notificaciones</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e6e6f74696669636174696f6e73657474696e6773</key>
 	<string>abrir la configuración de notificaciones</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e73797374656d73657474696e6773</key>
 	<string>abrir Configuración del Sistema</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e796f75726a6f75726e616c746f7265616470617374616e64756e726561646e6f74696669636174696f6e73</key>
-	<string>open your journal to read past and unread notifications.</string>
+	<string>abre tu diario para leer notificaciones pasadas y sin leer.</string>
 	<key>m6d61636f732e73657474696e67732e70616972616a6f75726e616c6669727374746f726561646e6f74696669636174696f6e686973746f7279</key>
-	<string>pair a journal first to read notification history.</string>
+	<string>vincula un diario primero para leer el historial de notificaciones.</string>
 	<key>m6d61636f732e73657474696e67732e706169726564</key>
 	<string>vinculado ✓</string>
 	<key>m6d61636f732e73657474696e67732e70616972696e67</key>
@@ -2839,7 +2839,7 @@
 	<key>m6d61636f732e73657474696e67732e7365676d656e74736172656b6570746f6e746869736d6163756e74696c</key>
 	<string>los segmentos se conservan en esta mac hasta que tu diario vuelva</string>
 	<key>m6d61636f732e73657474696e67732e73656e64746573746e6f74696669636174696f6e</key>
-	<string>send test notification</string>
+	<string>enviar notificación de prueba</string>
 	<key>m6d61636f732e73657474696e67732e73657475706775696465736f6c73746f6e65617070696e7374616c6c</key>
 	<string>guía de configuración inicial: solstone.app/install</string>
 	<key>m6d61636f732e73657474696e67732e736574757074686570616964706c616e</key>
@@ -2869,7 +2869,7 @@
 	<key>m6d61636f732e73657474696e67732e74657374636f6e6e656374696f6e</key>
 	<string>probar la conexión</string>
 	<key>m6d61636f732e73657474696e67732e74657374726571756573746564666f72746869736d6163</key>
-	<string>test requested for this mac.</string>
+	<string>prueba solicitada para esta mac.</string>
 	<key>m6d61636f732e73657474696e67732e74686569727072697661746577696e646f77737265616368796f75726a6f75726e616c</key>
 	<string>sus ventanas privadas llegan a tu diario.</string>
 	<key>m6d61636f732e73657474696e67732e746869736973736f6c73746f6e65666f726d61636f73746865736f6c73746f6e65</key>
@@ -2884,7 +2884,7 @@ si la recepción no está en ejecución, revisa configuración → permisos.
 si no está sincronizando, revisa configuración → diario.
 fuente: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e67732e746869736a6f75726e616c646f65736e7468617665686973746f7279796574</key>
-	<string>this journal doesn't have history yet.</string>
+	<string>este diario todavía no tiene historial.</string>
 	<key>m6d61636f732e73657474696e67732e746869736c696e6b6973666f7261646966666572656e746a6f75726e616c</key>
 	<string>este enlace es para otro diario. ¿quieres cambiar de diario?</string>
 	<key>m6d61636f732e73657474696e67732e74686973726561647374686577696e646f777469746c65616e646b65657073</key>
@@ -2892,17 +2892,17 @@ fuente: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e67732e7469746c657061747465726e73</key>
 	<string>patrones de título</string>
 	<key>m6d61636f732e73657474696e67732e747279616761696e</key>
-	<string>try again</string>
+	<string>reintentar</string>
 	<key>m6d61636f732e73657474696e67732e7475726e6f6e62616e6e657273</key>
 	<string>activar tiras</string>
 	<key>m6d61636f732e73657474696e67732e7475726e6f6e62616e6e657273616e64736f756e64</key>
-	<string>turn on banners and sound</string>
+	<string>activar tiras y sonido</string>
 	<key>m6d61636f732e73657474696e67732e756e6c6f636b746869736d6163746f6f70656e6974</key>
-	<string>unlock this mac to open it.</string>
+	<string>desbloquea esta mac para abrirlo.</string>
 	<key>m6d61636f732e73657474696e67732e756e73796e6365647365676d656e74736172656e6576657264656c65746564</key>
 	<string>los segmentos no sincronizados nunca se eliminan.</string>
 	<key>m6d61636f732e73657474696e67732e757064617465796f75726a6f75726e616c746f726561646e6f74696669636174696f6e686973746f7279</key>
-	<string>update your journal to read notification history.</string>
+	<string>actualiza tu diario para leer el historial de notificaciones.</string>
 	<key>m6d61636f732e73657474696e67732e757365316d696e7574657365676d656e7473696e73746561646f6635</key>
 	<string>usar segmentos de 1 minuto en lugar de segmentos de 5 minutos para pruebas</string>
 	<key>m6d61636f732e73657474696e67732e76696577737461747573</key>
@@ -2928,7 +2928,7 @@ fuente: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e67732e796f75726a6f75726e616c697367657474696e676974736f776e617070</key>
 	<string>tu diario va a tener su propia app</string>
 	<key>m6d61636f732e73657474696e67732e796f75726a6f75726e616c69736e74726561636861626c6572696768746e6f77796f75726c6f63616c616c657274707265666572656e636562656c6f7769737374696c6c7361766564</key>
-	<string>your journal isn't reachable right now. your local alert preference below is still saved.</string>
+	<string>no se puede conectar con tu diario ahora mismo. tu preferencia local de alertas de abajo sigue guardada.</string>
 	<key>m6d61636f732e73657474696e67732e796f75726d656d6f7269657361726573656e746f6e6c79746f796f7572</key>
 	<string>tus recuerdos se envían solo al diario que configuraste. nada más, a ningún otro lugar.</string>
 	<key>m6d61636f732e73657474696e6773766965772e61637469766974796b65657073676f696e677768656e796f757061757365616e647768656e73637265656e616e</key>
@@ -3070,9 +3070,9 @@ fuente: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73746f726167652e6e65787473617665</key>
 	<string>siguiente guardado en ⁨%1$@⁩:⁨%2$@⁩</string>
 	<key>m6d61636f732e7465726d696e616c2e68656c7065726661696c6564</key>
-	<string>terminal intake stopped and couldn't start again on its own.</string>
+	<string>la recepción de terminal se detuvo y no pudo volver a iniciarse por sí sola.</string>
 	<key>m6d61636f732e7465726d696e616c2e6d6f76656f6c64617070</key>
-	<string>move solstone for tmux in</string>
+	<string>mover solstone para tmux a esta app</string>
 	<key>m6d61636f732e7465726d696e616c636f6e74696e75697479706c616e2e737461747573</key>
 	<string>estado ⁨%1$@⁩</string>
 	<key>m6d61636f732e7465726d696e616c74616b656f7665722e6a6f75726e616c756e726561636861626c65</key>
@@ -3366,20 +3366,20 @@ para los comandos del diario, elige "abrir terminal de administración" en el me
 	<key>m6d61636f732e76657273696f6e2e756e6b6e6f776e</key>
 	<string>desconocido</string>
 	<key>m6d61636f732e77656274696c652e6261722e6d6f7265</key>
-	<string>more options</string>
+	<string>más opciones</string>
 	<key>m6d61636f732e77656274696c652e6261722e72656c6f6164</key>
-	<string>reload</string>
+	<string>recargar</string>
 	<key>m6d61636f732e77656274696c652e62757379</key>
-	<string>too many tiles are open on your journal. close one you're not using, or try again later.</string>
+	<string>hay demasiados mosaicos abiertos en tu diario. cierra uno que no estés usando o vuelve a intentarlo más tarde.</string>
 	<key>m6d61636f732e77656274696c652e63616e746f70656e</key>
-	<string>this tile can't open right now. try again in a moment.</string>
+	<string>este mosaico no se puede abrir ahora mismo. vuelve a intentarlo en un momento.</string>
 	<key>m6d61636f732e77656274696c652e636c6f736564</key>
-	<string>this tile closed. open it again from home if it's still there.</string>
+	<string>este mosaico se cerró. vuelve a abrirlo desde inicio si todavía está ahí.</string>
 	<key>m6d61636f732e77656274696c652e6d656e752e6d616e616765</key>
-	<string>manage in tiles</string>
+	<string>administrar en mosaicos</string>
 	<key>m6d61636f732e77656274696c652e6d656e752e72656c6f6164</key>
-	<string>reload tile</string>
+	<string>recargar mosaico</string>
 	<key>m6d61636f732e77656274696c652e6f66666c696e65</key>
-	<string>your journal isn't reachable right now. reconnect to open this tile.</string>
+	<string>no se puede conectar con tu diario ahora mismo. vuelve a conectarte para abrir este mosaico.</string>
 </dict>
 </plist>

@@ -3922,7 +3922,7 @@ macos.glow.state.savefailed.storagefull = no se pudo guardar un glow porque el a
 macos.glow.state.sendconflict = no se pudo agregar un glow a tu diario y se quedó en este dispositivo.
 macos.local.accept = al confirmar, tus recuerdos en espera irán a este diario.
 macos.local.added = agregado ({ $time })
-macos.local.connect = conecta tu diario
+macos.local.connect = conectar tu diario
 macos.local.count = { $count ->
     [one] { $count } recuerdo en espera
     [many] { $count } de recuerdos en espera
@@ -3937,7 +3937,7 @@ macos.local.existing = ya tengo un diario
 macos.local.find = abre el panel de tu diario en la computadora donde funciona o en cualquier dispositivo ya vinculado con tu diario.
 macos.local.injournal = en tu diario
 macos.local.more = en un teléfono, empieza con más.
-macos.local.range = conecta primero tu diario para elegir una sola vez cuánto hacia atrás ir.
+macos.local.range = conecta primero tu diario para elegir una sola vez hasta dónde retroceder.
 macos.local.replay = volver a reproducir la animación
 macos.local.save = este dispositivo no pudo guardar tu elección. vuelve a intentarlo.
 macos.local.start = empecemos a recordar
@@ -3976,7 +3976,7 @@ macos.settings.unlockthismactoopenit = desbloquea esta mac para abrirlo.
 macos.settings.updateyourjournaltoreadnotificationhistory = actualiza tu diario para leer el historial de notificaciones.
 macos.settings.yourjournalisntreachablerightnowyourlocalalertpreferencebelowisstillsaved = no se puede conectar con tu diario ahora mismo. tu preferencia local de alertas de abajo sigue guardada.
 macos.terminal.helperfailed = la recepción de terminal se detuvo y no pudo volver a iniciarse por sí sola.
-macos.terminal.moveoldapp = integrar solstone para tmux
+macos.terminal.moveoldapp = mover solstone para tmux a esta app
 macos.webtile.bar.more = más opciones
 macos.webtile.bar.reload = recargar
 macos.webtile.busy = hay demasiados mosaicos abiertos en tu diario. cierra uno que no estés usando o vuelve a intentarlo más tarde.

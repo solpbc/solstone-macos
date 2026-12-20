@@ -49,9 +49,9 @@
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e62726f7773657273</key>
 	<string>ခွင့်ပြုထားသည့် ဝဘ်ဆိုက်များတွင် ဝင်ကြည့်သည့် စာမျက်နှာများ</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e636c61756465636f6465</key>
-	<string>what you typed in Claude Code, the reply before it and each session's last reply</string>
+	<string>Claude Code တွင် ရိုက်ထည့်ခဲ့သည်များ၊ ၎င်းမတိုင်မီ အဖြေနှင့် ဆက်ရှင်တစ်ခုစီ၏ နောက်ဆုံးအဖြေ</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e636f646578</key>
-	<string>what you typed in Codex, the reply before it and each session's last reply</string>
+	<string>Codex တွင် ရိုက်ထည့်ခဲ့သည်များ၊ ၎င်းမတိုင်မီ အဖြေနှင့် ဆက်ရှင်တစ်ခုစီ၏ နောက်ဆုံးအဖြေ</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e666f6c64657273</key>
 	<string>ရွေးထားသည့် ဖိုင်တွဲများမှ စာရွက်စာတမ်းများ၊ မှတ်စုများ၊ အသံမှ ကူးထားသည့်စာများနှင့် ပုံများ</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e6f6273696469616e</key>
@@ -89,35 +89,35 @@
 	<key>m6d61636f732e6164646d6f72652e7365747570</key>
 	<string>စီစဉ်သတ်မှတ်</string>
 	<key>m6d61636f732e6167656e74732e6175746f6d6174696f6e7761726e696e67</key>
-	<string>use this only for sessions you type into yourself. avoid it if another tool drives or wraps ⁨%1$@⁩ here, because automated input looks the same as yours.</string>
+	<string>ကိုယ်တိုင် ရိုက်ထည့်သည့် ဆက်ရှင်များအတွက်သာ ဤအရာကို သုံးပါ။ ဤနေရာတွင် အခြားကိရိယာတစ်ခုက ⁨%1$@⁩ ကို မောင်းနှင် သို့မဟုတ် ကြားခံထိန်းချုပ်နေပါက အလိုအလျောက် အဝင်ဒေတာသည် သင့်အဝင်ဒေတာနှင့် တူညီနေမည်ဖြစ်သဖြင့် ရှောင်ပါ။</string>
 	<key>m6d61636f732e6167656e74732e636865636b696e67</key>
-	<string>checking sessions…</string>
+	<string>ဆက်ရှင်များ စစ်ဆေးနေသည်…</string>
 	<key>m6d61636f732e6167656e74732e636865636b696e6764657461696c</key>
-	<string>checking your ⁨%1$@⁩ sessions…</string>
+	<string>သင့် ⁨%1$@⁩ ဆက်ရှင်များကို စစ်ဆေးနေသည်…</string>
 	<key>m6d61636f732e6167656e74732e63686f69636568656c706572</key>
-	<string>with "keep on", your existing history goes into your journal and the source stays on for new sessions. with "import once", you bring in your existing history once and it stays off.</string>
+	<string>"ဆက်ဖွင့်ထား" ဖြင့် ရှိပြီးသား ယခင်မှတ်တမ်းသည် သင့်ဂျာနယ်ထဲသို့ ရောက်မည်ဖြစ်ပြီး ဆက်ရှင်အသစ်များအတွက် ရင်းမြစ်ကို ဆက်ဖွင့်ထားမည်။ "တစ်ကြိမ် ထည့်သွင်း" ဖြင့် ရှိပြီးသား ယခင်မှတ်တမ်းကို တစ်ကြိမ် ထည့်သွင်းမည်ဖြစ်ပြီး ရင်းမြစ် ပိတ်ထားဆဲ ဖြစ်မည်။</string>
 	<key>m6d61636f732e6167656e74732e636c61756465636f64652e74616b6573696e</key>
-	<string>the solstone app takes in what you typed in Claude Code along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies.</string>
+	<string>solstone အက်ပ်သည် Claude Code တွင် ရိုက်ထည့်ခဲ့သည်များ၊ ၎င်းမတိုင်မီ အဖြေနှင့် ဆက်ရှင်တစ်ခုစီ မိနစ် 30 ကြာ တိတ်ဆိတ်ပြီးနောက် ၎င်း၏ နောက်ဆုံးအဖြေတို့ကို လက်ခံသည်။ အားလုံး သင့်ဂျာနယ်ထဲသို့ ရောက်သည်။ ကိရိယာ အထွက်နှင့် အပြန်အလှန် မပါသည့် သို့မဟုတ် SDK ဆက်ရှင်များ မပါဝင်ပါ။ Claude Code က သိမ်းထားသည့် စာသားမှတ်တမ်းများထက် ပိုဟောင်းသော ညွှန်ကြားချက်များသည် အဖြေမပါဘဲ ရောက်ရှိသည်။</string>
 	<key>m6d61636f732e6167656e74732e636f6465782e74616b6573696e</key>
-	<string>the solstone app takes in what you typed in Codex along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out.</string>
+	<string>solstone အက်ပ်သည် Codex တွင် ရိုက်ထည့်ခဲ့သည်များ၊ ၎င်းမတိုင်မီ အဖြေနှင့် ဆက်ရှင်တစ်ခုစီ မိနစ် 30 ကြာ တိတ်ဆိတ်ပြီးနောက် ၎င်း၏ နောက်ဆုံးအဖြေတို့ကို လက်ခံသည်။ အားလုံး သင့်ဂျာနယ်ထဲသို့ ရောက်သည်။ ကိရိယာ အထွက်နှင့် အပြန်အလှန် မပါသည့် သို့မဟုတ် SDK ဆက်ရှင်များ မပါဝင်ပါ။</string>
 	<key>m6d61636f732e6167656e74732e696d706f7274696e67</key>
-	<string>importing history…</string>
+	<string>ယခင်မှတ်တမ်း ထည့်သွင်းနေသည်…</string>
 	<key>m6d61636f732e6167656e74732e696d706f7274696e6764657461696c</key>
-	<string>importing your ⁨%1$@⁩ history…</string>
+	<string>သင့် ⁨%1$@⁩ ယခင်မှတ်တမ်းကို ထည့်သွင်းနေသည်…</string>
 	<key>m6d61636f732e6167656e74732e696d706f72746f6e6365</key>
-	<string>import once</string>
+	<string>တစ်ကြိမ် ထည့်သွင်း</string>
 	<key>m6d61636f732e6167656e74732e6b6565706f6e</key>
-	<string>keep on</string>
+	<string>ဆက်ဖွင့်ထား</string>
 	<key>m6d61636f732e6167656e74732e706175736564</key>
-	<string>paused while the solstone app is paused.</string>
+	<string>solstone အက်ပ် ခဏရပ်ထားစဉ် ခဏရပ်ထားသည်။</string>
 	<key>m6d61636f732e6167656e74732e7374617973696e6a6f75726e616c</key>
-	<string>what's already in your journal stays if you turn this off.</string>
+	<string>ဤအရာကို ပိတ်လိုက်လျှင် သင့်ဂျာနယ်ထဲတွင် ရှိပြီးသားအရာများ ဆက်ရှိနေမည်။</string>
 	<key>m6d61636f732e6167656e74732e74726f75626c65</key>
-	<string>trouble with your ⁨%1$@⁩ sessions. check that your ⁨%1$@⁩ session logs are readable and your journal is reachable and up to date, then try again.</string>
+	<string>သင့် ⁨%1$@⁩ ဆက်ရှင်များတွင် ပြဿနာရှိနေသည်။ သင့် ⁨%1$@⁩ ဆက်ရှင် လုပ်ဆောင်မှုမှတ်တမ်းများကို ဖတ်နိုင်ကြောင်းနှင့် သင့်ဂျာနယ်သို့ ချိတ်ဆက်နိုင်ကာ နောက်ဆုံးအခြေအနေ ဖြစ်နေကြောင်း စစ်ဆေးပြီး ထပ်စမ်းပါ။</string>
 	<key>m6d61636f732e6167656e74732e74726f75626c65737562</key>
-	<string>couldn't finish</string>
+	<string>အပြီးသတ်မရပါ</string>
 	<key>m6d61636f732e6167656e74732e7475726e6f6666</key>
-	<string>turn off</string>
+	<string>ပိတ်</string>
 	<key>m6d61636f732e6170702e616c6c676f6f646f6e73796e636564746f</key>
 	<string>အားလုံး အဆင်ပြေ · ဖွင့်ထား · ⁨%1$@⁩ နှင့် ထပ်တူညှိပြီး</string>
 	<key>m6d61636f732e6170702e63616e747265616368796f75726a6f75726e616c72696768746e6f77</key>
@@ -1059,7 +1059,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e63686f6f736566696c6573</key>
 	<string>ဖိုင်များ ရွေး…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e636f756c646e7472656164696d706f7274736f6e746869736465766963656e6f7468696e676861736265656e72</key>
-	<string>couldn't read imports on this device. nothing has been removed. try again to reload them.</string>
+	<string>ဤစက်ပေါ်ရှိ ထည့်သွင်းမှုများကို ဖတ်မရပါ။ မည်သည်ကိုမျှ မဖယ်ရှားထားပါ။ ၎င်းတို့ကို ပြန်ဖွင့်ရန် ထပ်စမ်းပါ။</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e613131796469736d697373</key>
 	<string>⁨%1$@⁩ ဖယ်ရှား</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e61313179696d706f7274</key>
@@ -1145,9 +1145,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c666f6c646572</key>
 	<string>ဤ Mac သည် ဤဖိုင်တွဲထဲရှိ မှတ်တမ်းများ၊ ဓာတ်ပုံများနှင့် အသံဖိုင်များကို လိုအပ်ပါက ဓာတ်ပုံပြောင်းလဲလျက် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်အတွက် ထုတ်ယူဖိုင်တစ်ခုအဖြစ် ထုပ်ပိုးပေးမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c7a697073697a6564</key>
-	<string>this mac packages the entries, photos, and audio in this ⁨%1$@⁩ file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes.</string>
+	<string>ဤ mac သည် ဤ ⁨%1$@⁩ ဖိုင်ထဲရှိ ထည့်သွင်းချက်များ၊ ဓာတ်ပုံများနှင့် အသံဖိုင်များကို လိုအပ်ပါက ဓာတ်ပုံပြောင်းလဲလျက် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်အတွက် ထုတ်ယူဖိုင်တစ်ခုအဖြစ် ထုပ်ပိုးပေးမည်။ Apple Journal ထုတ်ယူဖိုင် မဟုတ်ပါက သို့မဟုတ် ထုပ်ပိုးမရပါက သင့်ဂျာနယ်ထံ ဘာမျှ မသွားပါ။ သင့်ဂျာနယ်က ထုတ်ယူဖိုင်ကို စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c7a6970756e73697a6564</key>
-	<string>this mac packages the entries, photos, and audio in this file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes.</string>
+	<string>ဤ mac သည် ဤဖိုင်ထဲရှိ ထည့်သွင်းချက်များ၊ ဓာတ်ပုံများနှင့် အသံဖိုင်များကို လိုအပ်ပါက ဓာတ်ပုံပြောင်းလဲလျက် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်အတွက် ထုတ်ယူဖိုင်တစ်ခုအဖြစ် ထုပ်ပိုးပေးမည်။ Apple Journal ထုတ်ယူဖိုင် မဟုတ်ပါက သို့မဟုတ် ထုပ်ပိုးမရပါက သင့်ဂျာနယ်ထံ ဘာမျှ မသွားပါ။ သင့်ဂျာနယ်က ထုတ်ယူဖိုင်ကို စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d69786564626c6f6767657273697a6564</key>
 	<string>ဤထည့်သွင်းမှုက Blogger ကိုသာ ယူသော်လည်း ⁨%1$@⁩ ဖိုင်တစ်ခုလုံး ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d69786564626c6f67676572756e73697a6564</key>
@@ -1215,7 +1215,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e69737375656368616e676564</key>
 	<string>နောက်ဆုံးစစ်ဆေးပြီးနောက် ဤအရာ ပြောင်းလဲသွားသည်။ အသစ်ပြင်ထားသော အချက်အလက်များကို စစ်ဆေးပြီး ထပ်ရွေးပါ။</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e69737375656661696c6564</key>
-	<string>couldn't prepare this item for import. nothing went to your journal.</string>
+	<string>ဤအရာကို ထည့်သွင်းရန် မပြင်ဆင်နိုင်ခဲ့ပါ။ သင့်ဂျာနယ်ထံ ဘာမျှ မရောက်ခဲ့ပါ။</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565676f6e65</key>
 	<string>ထိုအရာသည် ⁨%1$@⁩ ထဲတွင် မရှိတော့ပါ။ စာရင်းအသစ်ပြန်ယူရန် ထပ်စစ်ဆေးပါ။</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565756e617661696c61626c65</key>
@@ -1885,7 +1885,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e67</key>
 	<string>⁨%1$@⁩ ခု ထပ်တူညှိနေသည်</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e676c696e676572</key>
-	<string>syncing</string>
+	<string>ထပ်တူညှိနေသည်</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e6370617573656477616974696e67</key>
 	<string>ထပ်တူညှိမှု ခဏရပ်ထား · ⁨%1$@⁩ ခု စောင့်နေသည်</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e656564736d6963726f70686f6e65616363657373</key>
@@ -1963,7 +1963,7 @@
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e77616974696e67746f73796e63</key>
 	<string>ထပ်တူညှိရန် စောင့်နေသည်</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e77686174697377616974696e67</key>
-	<string>what is waiting</string>
+	<string>စောင့်နေသည့်အရာများ</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e796f75726a6f75726e616c636f756c646e7474616b65616c6c6f6674686973</key>
 	<string>ဂျာနယ်က ယင်းအားလုံးကို လက်မခံနိုင်ခဲ့ပါ။</string>
 	<key>m6d61636f732e646961676e6f73746963732e6261636b6c6f67</key>
@@ -2201,111 +2201,111 @@
 	<key>m6d61636f732e666f6c646572732e77686174636f6d6573696e</key>
 	<string>ဝင်လာမည့် အရာများ</string>
 	<key>m6d61636f732e676c6f772e636c6f73652e61313179</key>
-	<string>close glow</string>
+	<string>glow ပိတ်</string>
 	<key>m6d61636f732e676c6f772e656469746f722e706c616365686f6c6465722e61313179</key>
-	<string>typed thought</string>
+	<string>ရိုက်ထည့်ထားသည့် စဉ်းစားချက်</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e626f6479</key>
-	<string>in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice.</string>
+	<string>အသံမုဒ်တွင် မိုက်ခရိုဖုန်း ဖွင့်ထားပြီး မျှဝေသည့်အရာများသည် သင့်ဂျာနယ်ထဲသို့ တိုက်ရိုက် ရောက်သည်။ glow များသည် သင့်ကိုယ်ပိုင် အသံကိုလည်း သင့်ဂျာနယ်အား သင်ပေးသည်။</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e637461</key>
-	<string>got it</string>
+	<string>နားလည်ပြီ</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e7469746c65</key>
-	<string>how glow works</string>
+	<string>glow အလုပ်လုပ်ပုံ</string>
 	<key>m6d61636f732e676c6f772e67756964652e666f6f7465722e6465736b746f70</key>
-	<string>typing mutes the microphone. switching away, minimizing, or locking your screen ends the glow too.</string>
+	<string>စာရိုက်ခြင်းက မိုက်ခရိုဖုန်းကို အသံပိတ်သည်။ အခြားသို့ ပြောင်းခြင်း၊ ဝင်းဒိုးကို ချုံ့ခြင်း သို့မဟုတ် မျက်နှာပြင်ကို သော့ခတ်ခြင်းကလည်း glow ကို အဆုံးသတ်သည်။</string>
 	<key>m6d61636f732e676c6f772e67756964652e666f6f7465722e73686f7274637574732e6465736b746f70</key>
-	<string>you can also set a keyboard shortcut in glow settings to open a glow from anywhere.</string>
+	<string>မည်သည့်နေရာမှမဆို glow ဖွင့်ရန် glow ဆက်တင်များတွင် ကီးဘုတ် ဖြတ်လမ်းတစ်ခုလည်း သတ်မှတ်နိုင်သည်။</string>
 	<key>m6d61636f732e676c6f772e67756964652e6d69632e6d757465642e61313179</key>
-	<string>microphone muted</string>
+	<string>မိုက်ခရိုဖုန်း အသံပိတ်ထားသည်</string>
 	<key>m6d61636f732e676c6f772e67756964652e6d69632e6f6e2e61313179</key>
-	<string>microphone on</string>
+	<string>မိုက်ခရိုဖုန်း ဖွင့်ထားသည်</string>
 	<key>m6d61636f732e676c6f772e67756964652e6d6f74696f6e2e70617573652e61313179</key>
-	<string>pause animations</string>
+	<string>လှုပ်ရှားမှုပုံများ ခဏရပ်</string>
 	<key>m6d61636f732e676c6f772e67756964652e6d6f74696f6e2e706c61792e61313179</key>
-	<string>play animations</string>
+	<string>လှုပ်ရှားမှုပုံများ ဖွင့်</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e66696e6973682e63617074696f6e2e6d6163</key>
-	<string>esc, ⌘W, or hover top-right ×</string>
+	<string>esc၊ ⌘W သို့မဟုတ် ညာဘက်အပေါ် × ပေါ် မောက်စ်တင်</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e66696e6973682e7469746c65</key>
-	<string>finish</string>
+	<string>အပြီးသတ်</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e6f70656e2e63617074696f6e2e6d6163</key>
-	<string>⌘G in app · menu bar</string>
+	<string>အက်ပ်တွင် ⌘G · မီနူးဘား</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e6f70656e2e7469746c65</key>
-	<string>open a glow</string>
+	<string>glow ဖွင့်</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e747970652e63617074696f6e2e6465736b746f70</key>
-	<string>click middle or start typing</string>
+	<string>အလယ်ကို နှိပ် သို့မဟုတ် စာစရိုက်</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e747970652e7469746c65</key>
-	<string>type instead</string>
+	<string>အစား စာရိုက်</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e766f6963652e63617074696f6e2e6d6163</key>
-	<string>click edge or ⌘⇧M</string>
+	<string>အစွန်းကို နှိပ် သို့မဟုတ် ⌘⇧M</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e766f6963652e7469746c65</key>
-	<string>return to voice</string>
+	<string>အသံသို့ ပြန်သွား</string>
 	<key>m6d61636f732e676c6f772e686f6d652e616374696f6e2e68696e742e6465736b746f70</key>
-	<string>opens a private space to speak or type into your journal</string>
+	<string>သင့်ဂျာနယ်ထဲသို့ စကားပြောရန် သို့မဟုတ် စာရိုက်ရန် သီးသန့် နေရာတစ်ခု ဖွင့်သည်</string>
 	<key>m6d61636f732e676c6f772e6d656e752e6974656d</key>
-	<string>open glow</string>
+	<string>glow ဖွင့်</string>
 	<key>m6d61636f732e676c6f772e6d6f64652e747970652e61313179</key>
-	<string>switch to typing</string>
+	<string>စာရိုက်မုဒ်သို့ ပြောင်း</string>
 	<key>m6d61636f732e676c6f772e6d6f64652e766f6963652e61313179</key>
-	<string>switch to voice</string>
+	<string>အသံမုဒ်သို့ ပြောင်း</string>
 	<key>m6d61636f732e676c6f772e6e616d65</key>
 	<string>glow</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e67756964652e627574746f6e</key>
-	<string>show how glow works</string>
+	<string>glow အလုပ်လုပ်ပုံ ပြ</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e696e707574732e68656164696e67</key>
-	<string>inputs</string>
+	<string>အဝင်များ</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e64656661756c74</key>
-	<string>system default</string>
+	<string>စနစ် မူလသတ်မှတ်ချက်</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e64656e696564</key>
-	<string>microphone access is off</string>
+	<string>မိုက်ခရိုဖုန်း ဝင်ရောက်အသုံးပြုခွင့် ပိတ်ထားသည်</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e6c6162656c</key>
-	<string>microphone</string>
+	<string>မိုက်ခရိုဖုန်း</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e6c6973746661696c6564</key>
-	<string>couldn't list microphones</string>
+	<string>မိုက်ခရိုဖုန်းများ စာရင်းပြမရပါ</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e6e6f6e65</key>
-	<string>no microphone found</string>
+	<string>မိုက်ခရိုဖုန်း မတွေ့ပါ</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e73656c65637465646d697373696e67</key>
-	<string>⁨%1$@⁩ isn't connected</string>
+	<string>⁨%1$@⁩ ချိတ်ဆက်မထားပါ</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6f70656e6f7373657474696e6773</key>
-	<string>open settings</string>
+	<string>ဆက်တင်များ ဖွင့်</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e736176656661696c6564</key>
-	<string>couldn't save your glow settings. try again in a moment.</string>
+	<string>glow ဆက်တင်များကို သိမ်းမရပါ။ ခဏနေ ထပ်စမ်းပါ။</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e7363656e652e67617264656e</key>
-	<string>garden</string>
+	<string>ဥယျာဉ်</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e7363656e652e68656164696e67</key>
-	<string>scene</string>
+	<string>မြင်ကွင်း</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e7363656e652e7374617273</key>
-	<string>stars</string>
+	<string>ကြယ်များ</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e68656164696e67</key>
-	<string>voice sensitivity</string>
+	<string>အသံ တုံ့ပြန်နိုင်စွမ်း</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e68656c70</key>
-	<string>how strongly the scene responds to a quiet voice.</string>
+	<string>အသံတိုးတိုးကို မြင်ကွင်းက မည်မျှ အားကောင်းစွာ တုံ့ပြန်သည်။</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e7265736574</key>
-	<string>reset to 3x</string>
+	<string>3x သို့ ပြန်ထား</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e73686f72746375742e68656164696e67</key>
-	<string>keyboard shortcut</string>
+	<string>ကီးဘုတ် ဖြတ်လမ်း</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e73686f72746375742e68656c70</key>
-	<string>open a glow from anywhere on this computer.</string>
+	<string>ဤကွန်ပျူတာရှိ မည်သည့်နေရာမှမဆို glow ဖွင့်သည်။</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e7469746c65</key>
 	<string>glow</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d696364656e6965642e6465736b746f70</key>
-	<string>microphone is off · typing only</string>
+	<string>မိုက်ခရိုဖုန်း ပိတ်ထားသည် · စာရိုက်သာ</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d69636c6f7374</key>
-	<string>microphone disconnected · switched to typing</string>
+	<string>မိုက်ခရိုဖုန်း ချိတ်ဆက်မှု ပြတ်သွားသည် · စာရိုက်မုဒ်သို့ ပြောင်းပြီး</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d69636d697373696e67</key>
-	<string>no microphone found · typing only</string>
+	<string>မိုက်ခရိုဖုန်း မတွေ့ပါ · စာရိုက်သာ</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d696373656c65637465646d697373696e67</key>
-	<string>selected microphone isn't connected · typing only</string>
+	<string>ရွေးထားသည့် မိုက်ခရိုဖုန်း ချိတ်ဆက်မထားပါ · စာရိုက်သာ</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d6963756e617661696c61626c65</key>
-	<string>microphone isn't available · typing only</string>
+	<string>မိုက်ခရိုဖုန်း မရနိုင်ပါ · စာရိုက်သာ</string>
 	<key>m6d61636f732e676c6f772e73746174652e6e6f747265616479</key>
-	<string>glow isn't ready on this device yet. it still needs to finish setting up from your journal.</string>
+	<string>glow သည် ဤစက်တွင် အဆင်သင့် မဖြစ်သေးပါ။ သင့်ဂျာနယ်မှ စီစဉ်သတ်မှတ်မှု ပြီးဆုံးရန် လိုသေးသည်။</string>
 	<key>m6d61636f732e676c6f772e73746174652e6f70656e6661696c6564</key>
-	<string>glow couldn't open right now. try again in a moment.</string>
+	<string>glow ကို ယခု ဖွင့်မရပါ။ ခဏနေ ထပ်စမ်းပါ။</string>
 	<key>m6d61636f732e676c6f772e73746174652e736176656661696c65642e67656e65726963</key>
-	<string>a glow couldn't be saved on this device. try again in a moment.</string>
+	<string>glow ကို ဤစက်တွင် သိမ်းမရပါ။ ခဏနေ ထပ်စမ်းပါ။</string>
 	<key>m6d61636f732e676c6f772e73746174652e736176656661696c65642e73746f7261676566756c6c</key>
-	<string>a glow couldn't be saved because storage is full. free up space on this device and try again.</string>
+	<string>သိုလှောင်မှု ပြည့်နေသဖြင့် glow ကို သိမ်းမရပါ။ ဤစက်တွင် နေရာလွတ်အောင် လုပ်ပြီး ထပ်စမ်းပါ။</string>
 	<key>m6d61636f732e676c6f772e73746174652e73656e64636f6e666c696374</key>
-	<string>a glow couldn't be added to your journal and stayed on this device.</string>
+	<string>glow ကို သင့်ဂျာနယ်ထဲ ထည့်မရသဖြင့် ဤစက်တွင် ကျန်ရှိနေသည်။</string>
 	<key>m6d61636f732e696d706f72746c6f6769632e796f75726a6f75726e616c636f756c646e7461636365707474686973</key>
 	<string>ယင်းကို ဂျာနယ်က လက်မခံနိုင်ခဲ့ပါ။</string>
 	<key>m6d61636f732e6a6f75726e616c696d706f7274686f73742e616c6c66696c6573</key>
@@ -2321,47 +2321,47 @@
 	<key>m6d61636f732e6c6973742e6f7270616972</key>
 	<string>⁨%1$@⁩ သို့မဟုတ် ⁨%2$@⁩</string>
 	<key>m6d61636f732e6c6f63616c2e616363657074</key>
-	<string>when you confirm, your waiting memories will go to this journal.</string>
+	<string>အတည်ပြုလိုက်သည့်အခါ စောင့်နေသည့် သင့်အမှတ်တရများ ဤဂျာနယ်သို့ ရောက်သွားမည်။</string>
 	<key>m6d61636f732e6c6f63616c2e6164646564</key>
-	<string>added ⁨%1$@⁩</string>
+	<string>⁨%1$@⁩ တွင် ထည့်ထားသည်</string>
 	<key>m6d61636f732e6c6f63616c2e636f6e6e656374</key>
-	<string>connect your journal</string>
+	<string>သင့်ဂျာနယ် ချိတ်ဆက်</string>
 	<key>m6d61636f732e6c6f63616c2e637265617465</key>
-	<string>create your journal</string>
+	<string>သင့်ဂျာနယ် ဖန်တီး</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f64657669636573</key>
-	<string>devices</string>
+	<string>စက်များ</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f6e6574776f726b</key>
-	<string>network</string>
+	<string>ကွန်ရက်</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f70616972</key>
-	<string>pair a device</string>
+	<string>စက် တွဲချိတ်</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f7768657265</key>
-	<string>show me where</string>
+	<string>နေရာ ပြ</string>
 	<key>m6d61636f732e6c6f63616c2e6578697374696e67</key>
-	<string>i already have a journal</string>
+	<string>ဂျာနယ် ရှိပြီးသား</string>
 	<key>m6d61636f732e6c6f63616c2e66696e64</key>
-	<string>open your journal's dashboard on the computer where it runs or on any device already paired with it.</string>
+	<string>ဂျာနယ် လည်ပတ်နေသည့် ကွန်ပျူတာတွင် သို့မဟုတ် တွဲချိတ်ထားပြီးသား စက်တစ်ခုခုတွင် သင့်ဂျာနယ်၏ ဒက်ရှ်ဘုတ်ကို ဖွင့်ပါ။</string>
 	<key>m6d61636f732e6c6f63616c2e696e6a6f75726e616c</key>
-	<string>in your journal</string>
+	<string>သင့်ဂျာနယ်ထဲတွင်</string>
 	<key>m6d61636f732e6c6f63616c2e6d6f7265</key>
-	<string>on a phone, start with more.</string>
+	<string>ဖုန်းတွင် နောက်ထပ်မှ စတင်ပါ။</string>
 	<key>m6d61636f732e6c6f63616c2e72616e6765</key>
-	<string>connect your journal first so you only have to choose how far back to go once.</string>
+	<string>မည်မျှ ယခင်အထိ ယူမည်ကို တစ်ကြိမ်သာ ရွေးရန် သင့်ဂျာနယ်ကို အရင် ချိတ်ဆက်ပါ။</string>
 	<key>m6d61636f732e6c6f63616c2e7265706c6179</key>
-	<string>replay animation</string>
+	<string>လှုပ်ရှားမှုပုံ ပြန်ဖွင့်</string>
 	<key>m6d61636f732e6c6f63616c2e73617665</key>
-	<string>this device couldn't save your choice. try again.</string>
+	<string>ဤစက်က သင့်ရွေးချယ်မှုကို သိမ်းမရပါ။ ထပ်စမ်းပါ။</string>
 	<key>m6d61636f732e6c6f63616c2e7374617274</key>
-	<string>let's start remembering</string>
+	<string>စတင်မှတ်ထား</string>
 	<key>m6d61636f732e6c6f63616c2e7374657073</key>
-	<string>in the network view, scroll to devices and choose pair a device.</string>
+	<string>ကွန်ရက် မြင်ကွင်းတွင် စက်များသို့ ဆင်းပြီး "စက် တွဲချိတ်" ကို ရွေးပါ။</string>
 	<key>m6d61636f732e6c6f63616c2e74696c65</key>
-	<string>connect your journal to open this tile.</string>
+	<string>ဤ tile ကို ဖွင့်ရန် သင့်ဂျာနယ်ကို ချိတ်ဆက်ပါ။</string>
 	<key>m6d61636f732e6c6f63616c2e756e6b6e6f776e</key>
-	<string>this mac couldn't count everything waiting.</string>
+	<string>ဤ mac သည် စောင့်နေသမျှအားလုံးကို မရေတွက်နိုင်ခဲ့ပါ။</string>
 	<key>m6d61636f732e6c6f63616c2e77616974696e67</key>
-	<string>your memories wait on this device until you connect your journal.</string>
+	<string>သင့်ဂျာနယ်ကို မချိတ်ဆက်မချင်း သင့်အမှတ်တရများ ဤစက်တွင် စောင့်နေမည်။</string>
 	<key>m6d61636f732e6c6f63616c2e77656c636f6d65</key>
-	<string>you can start now. your memories wait on this device until you connect your journal.</string>
+	<string>ယခု စတင်နိုင်သည်။ သင့်ဂျာနယ်ကို မချိတ်ဆက်မချင်း သင့်အမှတ်တရများ ဤစက်တွင် စောင့်နေမည်။</string>
 	<key>m6d61636f732e6c6f67732e70726576696577737562736574</key>
 	<string>နောက်ဆုံး ⁨%1$@⁩ ခုကို ပြနေသည်၊ စုစုပေါင်း ⁨%2$@⁩ ခု ရှိသည်။ သိမ်းလျှင် အားလုံးကို သိမ်းမည်။</string>
 	<key>m6d61636f732e6d656e752e71756974736f6c73746f6e65</key>
@@ -2487,7 +2487,7 @@
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7363616e</key>
 	<string>သင့်ဓာတ်ပုံစု စကင်ဖတ်</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6666</key>
-	<string>turn off photos</string>
+	<string>ဓာတ်ပုံများ ပိတ်</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6e</key>
 	<string>ဓာတ်ပုံများ ဖွင့်</string>
 	<key>m6d61636f732e70686f746f732e666163742e6b656570737768617473696e</key>
@@ -2569,9 +2569,9 @@
 	<key>m6d61636f732e70686f746f732e74696c652e756e617661696c61626c65</key>
 	<string>သင့်ဓာတ်ပုံစုကို ဖွင့်မရပါ။</string>
 	<key>m6d61636f732e70686f746f732e7475726e6f66662e626f6479</key>
-	<string>this stops photos for your journal and removes the scanned library details. photos already in your journal stay, and nothing changes in your photo library.</string>
+	<string>ဤလုပ်ဆောင်မှုက သင့်ဂျာနယ်အတွက် ဓာတ်ပုံများကို ရပ်ပြီး စကင်ဖတ်ထားသည့် ဓာတ်ပုံစု အသေးစိတ်ကို ဖယ်ရှားသည်။ သင့်ဂျာနယ်ထဲတွင် ရှိပြီးသား ဓာတ်ပုံများ ဆက်ရှိနေပြီး သင့်ဓာတ်ပုံစုတွင် မည်သည့်အရာမျှ မပြောင်းလဲပါ။</string>
 	<key>m6d61636f732e70686f746f732e7475726e6f66662e7469746c65</key>
-	<string>turn off photos?</string>
+	<string>ဓာတ်ပုံများ ပိတ်မည်လား။</string>
 	<key>m6d61636f732e73637265656e73686f742e616363657373746f796f7572666f6c646572</key>
 	<string>solstone အက်ပ်အတွက် ⁨%1$@⁩ ဖိုင်တွဲ အသုံးပြုခွင့် ပိတ်ထားသည်။</string>
 	<key>m6d61636f732e73637265656e73686f742e616c6c6f666974</key>
@@ -2593,7 +2593,7 @@
 	<key>m6d61636f732e73637265656e73686f742e666f6c646572</key>
 	<string>ဖိုင်တွဲ</string>
 	<key>m6d61636f732e73637265656e73686f742e666f6c646572756e7265616461626c65</key>
-	<string>can't read your ⁨%1$@⁩ folder right now.</string>
+	<string>သင့် ⁨%1$@⁩ ဖိုင်တွဲကို ယခု ဖတ်မရပါ။</string>
 	<key>m6d61636f732e73637265656e73686f742e66726f6d</key>
 	<string>⁨%1$@⁩ မှ</string>
 	<key>m6d61636f732e73637265656e73686f742e66726f6d6265666f7265746f646179</key>
@@ -2657,9 +2657,9 @@
 	<key>m6d61636f732e73657474696e67732e6167656e74696e737472756374696f6e73</key>
 	<string>အေးဂျင့် လမ်းညွှန်ချက်များ</string>
 	<key>m6d61636f732e73657474696e67732e616c657274736172656f6666686973746f7279737461797368657265</key>
-	<string>alerts are off. history stays here.</string>
+	<string>အချက်ပေးချက်များ ပိတ်ထားသည်။ ယခင်မှတ်တမ်း ဤနေရာတွင် ဆက်ရှိသည်။</string>
 	<key>m6d61636f732e73657474696e67732e616c65727473666f726e65776e6f746573</key>
-	<string>alerts for new notes</string>
+	<string>မှတ်စုအသစ်များအတွက် အချက်ပေးချက်များ</string>
 	<key>m6d61636f732e73657474696e67732e616c7265616479616c6c6f77656472656f70656e736f6c73746f6e65</key>
 	<string>ခွင့်ပြုပြီးပါပြီလား။ solstone ပြန်ဖွင့်ပါ</string>
 	<key>m6d61636f732e73657474696e67732e616c7265616479706169726564</key>
@@ -2683,7 +2683,7 @@
 	<key>m6d61636f732e73657474696e67732e636f6e6e656374</key>
 	<string>ချိတ်ဆက်</string>
 	<key>m6d61636f732e73657474696e67732e636f6e6e656374616a6f75726e616c746f6f70656e686973746f7279</key>
-	<string>connect a journal to open history.</string>
+	<string>ယခင်မှတ်တမ်းကို ဖွင့်ရန် ဂျာနယ် ချိတ်ဆက်ပါ။</string>
 	<key>m6d61636f732e73657474696e67732e63757272656e746c796f70656e61707073</key>
 	<string>လက်ရှိ ဖွင့်ထားသည့် အက်ပ်များ</string>
 	<key>m6d61636f732e73657474696e67732e63757272656e746c797573696e67</key>
@@ -2691,7 +2691,7 @@
 	<key>m6d61636f732e73657474696e67732e6465627567</key>
 	<string>အမှားရှာဖွေမှု</string>
 	<key>m6d61636f732e73657474696e67732e64656c69766572656471756965746c79746f6e6f74696669636174696f6e63656e7465727475726e6f6e62616e6e657273616e64736f756e646966796f7577616e747468656d6f6e73637265656e</key>
-	<string>delivered quietly to Notification Center. turn on banners and sound if you want them on screen.</string>
+	<string>Notification Center သို့ အသံတိတ် ပေးပို့ထားသည်။ မျက်နှာပြင်ပေါ်တွင် လိုချင်ပါက အသိပေးဘောင်များနှင့် အသံကို ဖွင့်ပါ။</string>
 	<key>m6d61636f732e73657474696e67732e64657461696c73</key>
 	<string>အသေးစိတ်</string>
 	<key>m6d61636f732e73657474696e67732e646973636f6e6e656374</key>
@@ -2711,15 +2711,15 @@
 	<key>m6d61636f732e73657474696e67732e6869646577696e646f777377686f73657469746c65636f6e7461696e7374686573656b6579776f726473</key>
 	<string>ဤစကားလုံးများ ပါသည့် ခေါင်းစဉ်ရှိ ဝင်းဒိုးများကို ဝှက်ထားပါ။</string>
 	<key>m6d61636f732e73657474696e67732e686973746f7279</key>
-	<string>history</string>
+	<string>ယခင်မှတ်တမ်း</string>
 	<key>m6d61636f732e73657474696e67732e686973746f727969736e747265616479696e746869736a6f75726e616c796574</key>
-	<string>history isn't ready in this journal yet.</string>
+	<string>ဤဂျာနယ်တွင် ယခင်မှတ်တမ်း အဆင်သင့် မဖြစ်သေးပါ။</string>
 	<key>m6d61636f732e73657474696e67732e68747470736c696e6b736f6c73746f6e65617070</key>
 	<string>https://link.solstone.app</string>
 	<key>m6d61636f732e73657474696e67732e69636f6e737461746573</key>
 	<string>အိုင်ကွန် အခြေအနေများ</string>
 	<key>m6d61636f732e73657474696e67732e69666970686f6e656d6972726f72696e6769736f6e6d61636f736d6179616c736f6d6972726f72616c6572747366726f6d796f75726970686f6e65</key>
-	<string>if iPhone Mirroring is on, macos may also mirror alerts from your iphone.</string>
+	<string>iPhone Mirroring ဖွင့်ထားပါက macos သည် သင့် iphone မှ အချက်ပေးချက်များကိုလည်း ထင်ဟပ်ပြသနိုင်သည်။</string>
 	<key>m6d61636f732e73657474696e67732e69666974636f6e6e65637473616761696e6974636f6d65736261636b</key>
 	<string>ပြန်ချိတ်ဆက်ပါက မူလဆက်တင်နှင့် ပြန်ပေါ်မည်။ ဆက်ပိတ်ထားလိုလျှင် ဖယ်ရှားမည့်အစား ပိတ်ပါ။</string>
 	<key>m6d61636f732e73657474696e67732e6966736f6c73746f6e6569736f6e696e73797374656d73657474696e6773</key>
@@ -2743,7 +2743,7 @@
 	<key>m6d61636f732e73657474696e67732e6c6f6f6b696e67666f72796f75726a6f75726e616c6f6e746869736d6163</key>
 	<string>ဤ mac ပေါ်ရှိ ဂျာနယ်ကို ရှာနေသည်</string>
 	<key>m6d61636f732e73657474696e67732e6d61636f736973626c6f636b696e67616c65727473686973746f7279737461797368657265</key>
-	<string>macos is blocking alerts. history stays here.</string>
+	<string>macos က အချက်ပေးချက်များကို ပိတ်ဆို့ထားသည်။ ယခင်မှတ်တမ်း ဤနေရာတွင် ဆက်ရှိသည်။</string>
 	<key>m6d61636f732e73657474696e67732e6d61636f736973626c6f636b696e677468657365796f7563616e7475726e</key>
 	<string>macOS က ယင်းတို့ကို ပိတ်ဆို့ထားသည်။ အချိန်မရွေး ပြန်ဖွင့်နိုင်သည်။</string>
 	<key>m6d61636f732e73657474696e67732e6d62</key>
@@ -2771,19 +2771,19 @@
 	<key>m6d61636f732e73657474696e67732e6e6f7468696e676d6f766564796f75726a6f75726e616c776173616c7761797368657265</key>
 	<string>ဘာတစ်ခုမှ နေရာမရွှေ့ပါ။ ဂျာနယ်က ဤနေရာတွင်ပင် အမြဲရှိခဲ့သည်။ အမှတ်အသားဖြင့် ခွဲသိနိုင်သည်။</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e686973746f7279</key>
-	<string>notification history</string>
+	<string>အသိပေးချက် ယခင်မှတ်တမ်း</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e686973746f727969736e747265616479696e796f75726a6f75726e616c796574757064617465796f75726a6f75726e616c746f6f70656e697468657265</key>
-	<string>notification history isn't ready in your journal yet. update your journal to open it here.</string>
+	<string>သင့်ဂျာနယ်တွင် အသိပေးချက် ယခင်မှတ်တမ်း အဆင်သင့် မဖြစ်သေးပါ။ ဤနေရာတွင် ဖွင့်ရန် သင့်ဂျာနယ်ကို အပ်ဒိတ်လုပ်ပါ။</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e73</key>
 	<string>အသိပေးချက်များ</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172656f6666696e6d61636f7373797374656d73657474696e67736f70656e73797374656d73657474696e67736e6f74696669636174696f6e73736f6c73746f6e65746f616c6c6f777468656d</key>
-	<string>notifications are off in macos system settings. open System Settings &gt; Notifications &gt; solstone to allow them.</string>
+	<string>macos System Settings တွင် အသိပေးချက်များ ပိတ်ထားသည်။ ခွင့်ပြုရန် System Settings &gt; Notifications &gt; solstone ကို ဖွင့်ပါ။</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172656f6e666f72746869736d6163</key>
-	<string>notifications are on for this mac.</string>
+	<string>ဤ mac အတွက် အသိပေးချက်များ ဖွင့်ထားသည်။</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172657475726e65646f6666666f72736f6c73746f6e65</key>
 	<string>solstone အတွက် အသိပေးချက်များ ပိတ်ထားသည်</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736f6e746869736d6163</key>
-	<string>notifications on this mac</string>
+	<string>ဤ mac ပေါ်ရှိ အသိပေးချက်များ</string>
 	<key>m6d61636f732e73657474696e67732e6e6f77656273697465736c6566746f7574</key>
 	<string>ချန်ထားသည့် ဝဘ်ဆိုက် မရှိပါ</string>
 	<key>m6d61636f732e73657474696e67732e6f6e736f6c73746f6e6563616e72656164746865736562726f777365727377696e646f77</key>
@@ -2791,17 +2791,17 @@
 	<key>m6d61636f732e73657474696e67732e6f70656e696e66696e646572</key>
 	<string>Finder တွင် ဖွင့်</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e6d61636f7373797374656d73657474696e6773</key>
-	<string>open macos system settings</string>
+	<string>macos System Settings ဖွင့်</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e6e6f74696669636174696f6e686973746f7279</key>
-	<string>open notification history</string>
+	<string>အသိပေးချက် ယခင်မှတ်တမ်း ဖွင့်</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e6e6f74696669636174696f6e73657474696e6773</key>
 	<string>အသိပေးချက် ဆက်တင်များ ဖွင့်</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e73797374656d73657474696e6773</key>
 	<string>System Settings ဖွင့်</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e796f75726a6f75726e616c746f7265616470617374616e64756e726561646e6f74696669636174696f6e73</key>
-	<string>open your journal to read past and unread notifications.</string>
+	<string>ယခင်နှင့် မဖတ်ရသေးသည့် အသိပေးချက်များကို ဖတ်ရန် သင့်ဂျာနယ်ကို ဖွင့်ပါ။</string>
 	<key>m6d61636f732e73657474696e67732e70616972616a6f75726e616c6669727374746f726561646e6f74696669636174696f6e686973746f7279</key>
-	<string>pair a journal first to read notification history.</string>
+	<string>အသိပေးချက် ယခင်မှတ်တမ်းကို ဖတ်ရန် ဂျာနယ် အရင် တွဲချိတ်ပါ။</string>
 	<key>m6d61636f732e73657474696e67732e706169726564</key>
 	<string>တွဲချိတ်ထား ✓</string>
 	<key>m6d61636f732e73657474696e67732e70616972696e67</key>
@@ -2839,7 +2839,7 @@
 	<key>m6d61636f732e73657474696e67732e7365676d656e74736172656b6570746f6e746869736d6163756e74696c</key>
 	<string>ဂျာနယ် ပြန်မရမချင်း အပိုင်းများကို ဤ mac ပေါ်တွင် သိမ်းထားသည်</string>
 	<key>m6d61636f732e73657474696e67732e73656e64746573746e6f74696669636174696f6e</key>
-	<string>send test notification</string>
+	<string>စမ်းသပ် အသိပေးချက် ပို့</string>
 	<key>m6d61636f732e73657474696e67732e73657475706775696465736f6c73746f6e65617070696e7374616c6c</key>
 	<string>ကနဦး စီစဉ်သတ်မှတ်ရန် လမ်းညွှန်: solstone.app/install</string>
 	<key>m6d61636f732e73657474696e67732e736574757074686570616964706c616e</key>
@@ -2869,7 +2869,7 @@
 	<key>m6d61636f732e73657474696e67732e74657374636f6e6e656374696f6e</key>
 	<string>ချိတ်ဆက်မှု စမ်းသပ်</string>
 	<key>m6d61636f732e73657474696e67732e74657374726571756573746564666f72746869736d6163</key>
-	<string>test requested for this mac.</string>
+	<string>ဤ mac အတွက် စမ်းသပ်ချက် တောင်းဆိုပြီး။</string>
 	<key>m6d61636f732e73657474696e67732e74686569727072697661746577696e646f77737265616368796f75726a6f75726e616c</key>
 	<string>၎င်းတို့၏ သီးသန့်ဝင်းဒိုးများ ဂျာနယ်ထဲ ရောက်သည်။</string>
 	<key>m6d61636f732e73657474696e67732e746869736973736f6c73746f6e65666f726d61636f73746865736f6c73746f6e65</key>
@@ -2884,7 +2884,7 @@ solstone အက်ပ်က မျှဝေသည့်အရာများက�
 ထပ်တူ မညှိလျှင် ဆက်တင်များ → ဂျာနယ်တွင် စစ်ဆေးပါ။
 အရင်းအမြစ်: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e67732e746869736a6f75726e616c646f65736e7468617665686973746f7279796574</key>
-	<string>this journal doesn't have history yet.</string>
+	<string>ဤဂျာနယ်တွင် ယခင်မှတ်တမ်း မရှိသေးပါ။</string>
 	<key>m6d61636f732e73657474696e67732e746869736c696e6b6973666f7261646966666572656e746a6f75726e616c</key>
 	<string>ဤလင့်ခ်က အခြားဂျာနယ်အတွက် ဖြစ်သည်။ ထိုဂျာနယ်ကို ပြောင်းချိတ်မည်လား။</string>
 	<key>m6d61636f732e73657474696e67732e74686973726561647374686577696e646f777469746c65616e646b65657073</key>
@@ -2892,17 +2892,17 @@ solstone အက်ပ်က မျှဝေသည့်အရာများက�
 	<key>m6d61636f732e73657474696e67732e7469746c657061747465726e73</key>
 	<string>ခေါင်းစဉ် ပုံစံများ</string>
 	<key>m6d61636f732e73657474696e67732e747279616761696e</key>
-	<string>try again</string>
+	<string>ထပ်စမ်းပါ</string>
 	<key>m6d61636f732e73657474696e67732e7475726e6f6e62616e6e657273</key>
 	<string>အသိပေးဘောင်များ ဖွင့်</string>
 	<key>m6d61636f732e73657474696e67732e7475726e6f6e62616e6e657273616e64736f756e64</key>
-	<string>turn on banners and sound</string>
+	<string>အသိပေးဘောင်များနှင့် အသံ ဖွင့်</string>
 	<key>m6d61636f732e73657474696e67732e756e6c6f636b746869736d6163746f6f70656e6974</key>
-	<string>unlock this mac to open it.</string>
+	<string>ဖွင့်ရန် ဤ mac ကို သော့ဖွင့်ပါ။</string>
 	<key>m6d61636f732e73657474696e67732e756e73796e6365647365676d656e74736172656e6576657264656c65746564</key>
 	<string>ထပ်တူမညှိရသေးသည့် အပိုင်းများကို ဘယ်တော့မှ မဖျက်ပါ။</string>
 	<key>m6d61636f732e73657474696e67732e757064617465796f75726a6f75726e616c746f726561646e6f74696669636174696f6e686973746f7279</key>
-	<string>update your journal to read notification history.</string>
+	<string>အသိပေးချက် ယခင်မှတ်တမ်းကို ဖတ်ရန် သင့်ဂျာနယ်ကို အပ်ဒိတ်လုပ်ပါ။</string>
 	<key>m6d61636f732e73657474696e67732e757365316d696e7574657365676d656e7473696e73746561646f6635</key>
 	<string>စမ်းသပ်ရန် 5 မိနစ်စီအစား 1 မိနစ်စီ အပိုင်းများ သုံး</string>
 	<key>m6d61636f732e73657474696e67732e76696577737461747573</key>
@@ -2928,7 +2928,7 @@ solstone အက်ပ်က မျှဝေသည့်အရာများက�
 	<key>m6d61636f732e73657474696e67732e796f75726a6f75726e616c697367657474696e676974736f776e617070</key>
 	<string>ဂျာနယ်အတွက် သီးသန့်အက်ပ် ရလာမည်</string>
 	<key>m6d61636f732e73657474696e67732e796f75726a6f75726e616c69736e74726561636861626c6572696768746e6f77796f75726c6f63616c616c657274707265666572656e636562656c6f7769737374696c6c7361766564</key>
-	<string>your journal isn't reachable right now. your local alert preference below is still saved.</string>
+	<string>သင့်ဂျာနယ်သို့ ယခု ချိတ်ဆက်မရပါ။ အောက်ရှိ စက်တွင်း အချက်ပေးချက် ဆက်တင်ကို သိမ်းထားဆဲ ဖြစ်သည်။</string>
 	<key>m6d61636f732e73657474696e67732e796f75726d656d6f7269657361726573656e746f6e6c79746f796f7572</key>
 	<string>အမှတ်တရများကို သတ်မှတ်ထားသည့် ဂျာနယ်ဆီသာ ပို့သည်။ အခြားအရာ မပို့ပါ။ အခြားနေရာကိုလည်း မပို့ပါ။</string>
 	<key>m6d61636f732e73657474696e6773766965772e61637469766974796b65657073676f696e677768656e796f757061757365616e647768656e73637265656e616e</key>
@@ -3070,9 +3070,9 @@ solstone အက်ပ်က မျှဝေသည့်အရာများက�
 	<key>m6d61636f732e73746f726167652e6e65787473617665</key>
 	<string>⁨%1$@⁩:⁨%2$@⁩ အကြာတွင် ထပ်သိမ်းမည်</string>
 	<key>m6d61636f732e7465726d696e616c2e68656c7065726661696c6564</key>
-	<string>terminal intake stopped and couldn't start again on its own.</string>
+	<string>တာမီနယ် လက်ခံရရှိမှု ရပ်သွားပြီး အလိုအလျောက် ပြန်မစတင်နိုင်ခဲ့ပါ။</string>
 	<key>m6d61636f732e7465726d696e616c2e6d6f76656f6c64617070</key>
-	<string>move solstone for tmux in</string>
+	<string>solstone for tmux ကို ရွှေ့ထည့်</string>
 	<key>m6d61636f732e7465726d696e616c636f6e74696e75697479706c616e2e737461747573</key>
 	<string>အခြေအနေ ⁨%1$@⁩</string>
 	<key>m6d61636f732e7465726d696e616c74616b656f7665722e6a6f75726e616c756e726561636861626c65</key>
@@ -3366,20 +3366,20 @@ solstone အက်ပ်က မျှဝေသည့်အရာများက�
 	<key>m6d61636f732e76657273696f6e2e756e6b6e6f776e</key>
 	<string>မသိရသေးပါ</string>
 	<key>m6d61636f732e77656274696c652e6261722e6d6f7265</key>
-	<string>more options</string>
+	<string>နောက်ထပ် ရွေးစရာများ</string>
 	<key>m6d61636f732e77656274696c652e6261722e72656c6f6164</key>
-	<string>reload</string>
+	<string>ပြန်ဖွင့်</string>
 	<key>m6d61636f732e77656274696c652e62757379</key>
-	<string>too many tiles are open on your journal. close one you're not using, or try again later.</string>
+	<string>သင့်ဂျာနယ်တွင် tile များ အလွန်များစွာ ဖွင့်ထားသည်။ အသုံးမပြုသည့် တစ်ခုကို ပိတ်ပါ သို့မဟုတ် နောက်မှ ထပ်စမ်းပါ။</string>
 	<key>m6d61636f732e77656274696c652e63616e746f70656e</key>
-	<string>this tile can't open right now. try again in a moment.</string>
+	<string>ဤ tile ကို ယခု ဖွင့်မရပါ။ ခဏနေ ထပ်စမ်းပါ။</string>
 	<key>m6d61636f732e77656274696c652e636c6f736564</key>
-	<string>this tile closed. open it again from home if it's still there.</string>
+	<string>ဤ tile ပိတ်သွားသည်။ ရှိနေသေးပါက ပင်မမှ ပြန်ဖွင့်ပါ။</string>
 	<key>m6d61636f732e77656274696c652e6d656e752e6d616e616765</key>
-	<string>manage in tiles</string>
+	<string>tiles တွင် စီမံ</string>
 	<key>m6d61636f732e77656274696c652e6d656e752e72656c6f6164</key>
-	<string>reload tile</string>
+	<string>tile ပြန်ဖွင့်</string>
 	<key>m6d61636f732e77656274696c652e6f66666c696e65</key>
-	<string>your journal isn't reachable right now. reconnect to open this tile.</string>
+	<string>သင့်ဂျာနယ်သို့ ယခု ချိတ်ဆက်မရပါ။ ဤ tile ကို ဖွင့်ရန် ပြန်ချိတ်ဆက်ပါ။</string>
 </dict>
 </plist>

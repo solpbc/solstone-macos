@@ -49,9 +49,9 @@
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e62726f7773657273</key>
 	<string>మీరు అనుమతించిన సైట్‌లలో మీరు వెళ్ళే పేజీలు</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e636c61756465636f6465</key>
-	<string>what you typed in Claude Code, the reply before it and each session's last reply</string>
+	<string>Claude Code లో మీరు టైప్ చేసినది, దానికి ముందరి జవాబు, ప్రతి సెషన్ చివరి జవాబు</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e636f646578</key>
-	<string>what you typed in Codex, the reply before it and each session's last reply</string>
+	<string>Codex లో మీరు టైప్ చేసినది, దానికి ముందరి జవాబు, ప్రతి సెషన్ చివరి జవాబు</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e666f6c64657273</key>
 	<string>ఎంచుకున్న ఫోల్డర్‌లలోని డాక్యుమెంట్‌లు, నోట్‌లు, ట్రాన్స్క్రిప్ట్‌లు, చిత్రాలు</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e6f6273696469616e</key>
@@ -89,35 +89,35 @@
 	<key>m6d61636f732e6164646d6f72652e7365747570</key>
 	<string>సెటప్ చేయండి</string>
 	<key>m6d61636f732e6167656e74732e6175746f6d6174696f6e7761726e696e67</key>
-	<string>use this only for sessions you type into yourself. avoid it if another tool drives or wraps ⁨%1$@⁩ here, because automated input looks the same as yours.</string>
+	<string>మీరు స్వయంగా టైప్ చేసే సెషన్‌లకు మాత్రమే దీన్ని వాడండి. ఇక్కడ వేరే టూల్ ⁨%1$@⁩ ను నడుపుతుంటే లేదా దాన్ని ర్యాపర్‌లో ఉంచుతుంటే దీన్ని వాడకండి, ఎందుకంటే ఆటోమేటెడ్ ఇన్‌పుట్ మీ ఇన్‌పుట్ లాగే కనిపిస్తుంది.</string>
 	<key>m6d61636f732e6167656e74732e636865636b696e67</key>
-	<string>checking sessions…</string>
+	<string>సెషన్‌లు సరిచూస్తోంది…</string>
 	<key>m6d61636f732e6167656e74732e636865636b696e6764657461696c</key>
-	<string>checking your ⁨%1$@⁩ sessions…</string>
+	<string>మీ ⁨%1$@⁩ సెషన్‌లను సరిచూస్తోంది…</string>
 	<key>m6d61636f732e6167656e74732e63686f69636568656c706572</key>
-	<string>with "keep on", your existing history goes into your journal and the source stays on for new sessions. with "import once", you bring in your existing history once and it stays off.</string>
+	<string>"ఆన్‌లోనే ఉంచండి" ఎంచుకుంటే, మీ ప్రస్తుత చరిత్ర మీ జర్నల్‌లోకి వెళ్తుంది, కొత్త సెషన్‌ల కోసం ఆ మూలం ఆన్‌లోనే ఉంటుంది. "ఒక్కసారి దిగుమతి చేయండి" ఎంచుకుంటే, మీ ప్రస్తుత చరిత్రను ఒక్కసారి తీసుకువస్తారు, ఆ మూలం ఆఫ్‌లోనే ఉంటుంది.</string>
 	<key>m6d61636f732e6167656e74732e636c61756465636f64652e74616b6573696e</key>
-	<string>the solstone app takes in what you typed in Claude Code along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies.</string>
+	<string>Claude Code లో మీరు టైప్ చేసినదాన్నీ, దానికి ముందరి జవాబునూ, సెషన్ 30 నిమిషాలు పని లేకుండా ఉన్న తర్వాత ప్రతి సెషన్ చివరి జవాబునూ solstone యాప్ స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది. టూల్ అవుట్‌పుట్, నాన్-ఇంటరాక్టివ్ లేదా SDK సెషన్‌లు మినహాయించబడతాయి. Claude Code ఉంచిన ట్రాన్స్క్రిప్ట్‌ల కంటే పాత ప్రాంప్ట్‌లు జవాబులు లేకుండా వస్తాయి.</string>
 	<key>m6d61636f732e6167656e74732e636f6465782e74616b6573696e</key>
-	<string>the solstone app takes in what you typed in Codex along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out.</string>
+	<string>Codex లో మీరు టైప్ చేసినదాన్నీ, దానికి ముందరి జవాబునూ, సెషన్ 30 నిమిషాలు పని లేకుండా ఉన్న తర్వాత ప్రతి సెషన్ చివరి జవాబునూ solstone యాప్ స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది. టూల్ అవుట్‌పుట్, నాన్-ఇంటరాక్టివ్ లేదా SDK సెషన్‌లు మినహాయించబడతాయి.</string>
 	<key>m6d61636f732e6167656e74732e696d706f7274696e67</key>
-	<string>importing history…</string>
+	<string>చరిత్ర దిగుమతి అవుతోంది…</string>
 	<key>m6d61636f732e6167656e74732e696d706f7274696e6764657461696c</key>
-	<string>importing your ⁨%1$@⁩ history…</string>
+	<string>మీ ⁨%1$@⁩ చరిత్ర దిగుమతి అవుతోంది…</string>
 	<key>m6d61636f732e6167656e74732e696d706f72746f6e6365</key>
-	<string>import once</string>
+	<string>ఒక్కసారి దిగుమతి చేయండి</string>
 	<key>m6d61636f732e6167656e74732e6b6565706f6e</key>
-	<string>keep on</string>
+	<string>ఆన్‌లోనే ఉంచండి</string>
 	<key>m6d61636f732e6167656e74732e706175736564</key>
-	<string>paused while the solstone app is paused.</string>
+	<string>solstone యాప్ పాజ్ అయి ఉన్నప్పుడు ఇది పాజ్ అయి ఉంటుంది.</string>
 	<key>m6d61636f732e6167656e74732e7374617973696e6a6f75726e616c</key>
-	<string>what's already in your journal stays if you turn this off.</string>
+	<string>మీరు దీన్ని ఆఫ్ చేస్తే, ఇప్పటికే మీ జర్నల్‌లో ఉన్నది అలాగే ఉంటుంది.</string>
 	<key>m6d61636f732e6167656e74732e74726f75626c65</key>
-	<string>trouble with your ⁨%1$@⁩ sessions. check that your ⁨%1$@⁩ session logs are readable and your journal is reachable and up to date, then try again.</string>
+	<string>మీ ⁨%1$@⁩ సెషన్‌లలో సమస్య ఉంది. మీ ⁨%1$@⁩ సెషన్ లాగ్‌లు చదవగలిగేలా ఉన్నాయో, మీ జర్నల్‌తో కనెక్ట్ అవ్వగలదో, అది తాజాగా ఉందో సరిచూసి మళ్ళీ ప్రయత్నించండి.</string>
 	<key>m6d61636f732e6167656e74732e74726f75626c65737562</key>
-	<string>couldn't finish</string>
+	<string>పూర్తి చేయడం సాధ్యం కాలేదు</string>
 	<key>m6d61636f732e6167656e74732e7475726e6f6666</key>
-	<string>turn off</string>
+	<string>ఆఫ్ చేయండి</string>
 	<key>m6d61636f732e6170702e616c6c676f6f646f6e73796e636564746f</key>
 	<string>అంతా బాగుంది · ఆన్, సింక్ అయింది: ⁨%1$@⁩</string>
 	<key>m6d61636f732e6170702e63616e747265616368796f75726a6f75726e616c72696768746e6f77</key>
@@ -1059,7 +1059,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e63686f6f736566696c6573</key>
 	<string>ఫైల్‌లు ఎంచుకోండి…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e636f756c646e7472656164696d706f7274736f6e746869736465766963656e6f7468696e676861736265656e72</key>
-	<string>couldn't read imports on this device. nothing has been removed. try again to reload them.</string>
+	<string>ఈ పరికరంలోని దిగుమతులను చదవడం సాధ్యం కాలేదు. ఏదీ తీసివేయబడలేదు. వాటిని మళ్ళీ లోడ్ చేయడానికి మళ్ళీ ప్రయత్నించండి.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e613131796469736d697373</key>
 	<string>⁨%1$@⁩ తీసివేయండి</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e61313179696d706f7274</key>
@@ -1885,7 +1885,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e67</key>
 	<string>⁨%1$@⁩ సింక్ అవుతున్నవి</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e676c696e676572</key>
-	<string>syncing</string>
+	<string>సింక్ అవుతోంది</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e6370617573656477616974696e67</key>
 	<string>సింక్ పాజ్ అయి ఉంది · ⁨%1$@⁩ వేచి ఉన్నవి</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e656564736d6963726f70686f6e65616363657373</key>
@@ -1963,7 +1963,7 @@
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e77616974696e67746f73796e63</key>
 	<string>సింక్ కోసం వేచి ఉంది</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e77686174697377616974696e67</key>
-	<string>what is waiting</string>
+	<string>ఏది వేచి ఉంది</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e796f75726a6f75726e616c636f756c646e7474616b65616c6c6f6674686973</key>
 	<string>మీ జర్నల్ దీనంతటినీ స్వీకరించలేకపోయింది.</string>
 	<key>m6d61636f732e646961676e6f73746963732e6261636b6c6f67</key>
@@ -2201,111 +2201,111 @@
 	<key>m6d61636f732e666f6c646572732e77686174636f6d6573696e</key>
 	<string>స్వీకరించేవి</string>
 	<key>m6d61636f732e676c6f772e636c6f73652e61313179</key>
-	<string>close glow</string>
+	<string>గ్లో మూసివేయండి</string>
 	<key>m6d61636f732e676c6f772e656469746f722e706c616365686f6c6465722e61313179</key>
-	<string>typed thought</string>
+	<string>టైప్ చేసిన ఆలోచన</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e626f6479</key>
-	<string>in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice.</string>
+	<string>వాయిస్ మోడ్‌లో మీ మైక్రోఫోన్ ఆన్‌లో ఉంటుంది, మీరు పంచుకునేది నేరుగా మీ జర్నల్‌కు వెళ్తుంది. గ్లోలు మీ జర్నల్‌కు మీ సొంత గొంతును కూడా నేర్పుతాయి.</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e637461</key>
-	<string>got it</string>
+	<string>అర్థమైంది</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e7469746c65</key>
-	<string>how glow works</string>
+	<string>గ్లో ఎలా పనిచేస్తుంది</string>
 	<key>m6d61636f732e676c6f772e67756964652e666f6f7465722e6465736b746f70</key>
-	<string>typing mutes the microphone. switching away, minimizing, or locking your screen ends the glow too.</string>
+	<string>టైప్ చేయడం మైక్రోఫోన్‌ను మ్యూట్ చేస్తుంది. వేరే విండోకు మారడం, మినిమైజ్ చేయడం లేదా మీ స్క్రీన్ లాక్ చేయడం కూడా గ్లోను ముగిస్తుంది.</string>
 	<key>m6d61636f732e676c6f772e67756964652e666f6f7465722e73686f7274637574732e6465736b746f70</key>
-	<string>you can also set a keyboard shortcut in glow settings to open a glow from anywhere.</string>
+	<string>ఎక్కడి నుండైనా గ్లో తెరవడానికి మీరు గ్లో సెట్టింగ్‌లలో కీబోర్డ్ షార్ట్‌కట్ కూడా సెట్ చేయవచ్చు.</string>
 	<key>m6d61636f732e676c6f772e67756964652e6d69632e6d757465642e61313179</key>
-	<string>microphone muted</string>
+	<string>మైక్రోఫోన్ మ్యూట్ అయి ఉంది</string>
 	<key>m6d61636f732e676c6f772e67756964652e6d69632e6f6e2e61313179</key>
-	<string>microphone on</string>
+	<string>మైక్రోఫోన్ ఆన్‌లో ఉంది</string>
 	<key>m6d61636f732e676c6f772e67756964652e6d6f74696f6e2e70617573652e61313179</key>
-	<string>pause animations</string>
+	<string>యానిమేషన్‌లను పాజ్ చేయండి</string>
 	<key>m6d61636f732e676c6f772e67756964652e6d6f74696f6e2e706c61792e61313179</key>
-	<string>play animations</string>
+	<string>యానిమేషన్‌లను ప్లే చేయండి</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e66696e6973682e63617074696f6e2e6d6163</key>
-	<string>esc, ⌘W, or hover top-right ×</string>
+	<string>esc, ⌘W, లేదా కుడి పై × పై ఉంచండి</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e66696e6973682e7469746c65</key>
-	<string>finish</string>
+	<string>ముగించండి</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e6f70656e2e63617074696f6e2e6d6163</key>
-	<string>⌘G in app · menu bar</string>
+	<string>యాప్‌లో ⌘G · మెనూ బార్</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e6f70656e2e7469746c65</key>
-	<string>open a glow</string>
+	<string>గ్లో తెరవండి</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e747970652e63617074696f6e2e6465736b746f70</key>
-	<string>click middle or start typing</string>
+	<string>మధ్యలో క్లిక్ చేయండి లేదా టైప్ చేయండి</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e747970652e7469746c65</key>
-	<string>type instead</string>
+	<string>బదులుగా టైప్ చేయండి</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e766f6963652e63617074696f6e2e6d6163</key>
-	<string>click edge or ⌘⇧M</string>
+	<string>అంచున క్లిక్ చేయండి లేదా ⌘⇧M</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e766f6963652e7469746c65</key>
-	<string>return to voice</string>
+	<string>తిరిగి వాయిస్‌కు రండి</string>
 	<key>m6d61636f732e676c6f772e686f6d652e616374696f6e2e68696e742e6465736b746f70</key>
-	<string>opens a private space to speak or type into your journal</string>
+	<string>మీ జర్నల్‌లోకి మాట్లాడటానికి లేదా టైప్ చేయడానికి ప్రైవేట్ స్థలాన్ని తెరుస్తుంది</string>
 	<key>m6d61636f732e676c6f772e6d656e752e6974656d</key>
-	<string>open glow</string>
+	<string>గ్లో తెరవండి</string>
 	<key>m6d61636f732e676c6f772e6d6f64652e747970652e61313179</key>
-	<string>switch to typing</string>
+	<string>టైపింగ్‌కు మారండి</string>
 	<key>m6d61636f732e676c6f772e6d6f64652e766f6963652e61313179</key>
-	<string>switch to voice</string>
+	<string>వాయిస్‌కు మారండి</string>
 	<key>m6d61636f732e676c6f772e6e616d65</key>
-	<string>glow</string>
+	<string>గ్లో</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e67756964652e627574746f6e</key>
-	<string>show how glow works</string>
+	<string>గ్లో ఎలా పనిచేస్తుందో చూపండి</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e696e707574732e68656164696e67</key>
-	<string>inputs</string>
+	<string>ఇన్‌పుట్‌లు</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e64656661756c74</key>
-	<string>system default</string>
+	<string>సిస్టమ్ డిఫాల్ట్</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e64656e696564</key>
-	<string>microphone access is off</string>
+	<string>మైక్రోఫోన్ యాక్సెస్ ఆఫ్‌లో ఉంది</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e6c6162656c</key>
-	<string>microphone</string>
+	<string>మైక్రోఫోన్</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e6c6973746661696c6564</key>
-	<string>couldn't list microphones</string>
+	<string>మైక్రోఫోన్‌ల జాబితా చూపడం సాధ్యం కాలేదు</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e6e6f6e65</key>
-	<string>no microphone found</string>
+	<string>మైక్రోఫోన్ ఏదీ కనిపించలేదు</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e73656c65637465646d697373696e67</key>
-	<string>⁨%1$@⁩ isn't connected</string>
+	<string>⁨%1$@⁩ కనెక్ట్ కాలేదు</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6f70656e6f7373657474696e6773</key>
-	<string>open settings</string>
+	<string>సెట్టింగ్‌లు తెరవండి</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e736176656661696c6564</key>
-	<string>couldn't save your glow settings. try again in a moment.</string>
+	<string>మీ గ్లో సెట్టింగ్‌లను సేవ్ చేయడం సాధ్యం కాలేదు. కాసేపట్లో మళ్ళీ ప్రయత్నించండి.</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e7363656e652e67617264656e</key>
-	<string>garden</string>
+	<string>తోట</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e7363656e652e68656164696e67</key>
-	<string>scene</string>
+	<string>దృశ్యం</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e7363656e652e7374617273</key>
-	<string>stars</string>
+	<string>నక్షత్రాలు</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e68656164696e67</key>
-	<string>voice sensitivity</string>
+	<string>గొంతు సున్నితత్వం</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e68656c70</key>
-	<string>how strongly the scene responds to a quiet voice.</string>
+	<string>తక్కువ గొంతుకు దృశ్యం ఎంత బలంగా స్పందిస్తుంది.</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e7265736574</key>
-	<string>reset to 3x</string>
+	<string>3x కు రీసెట్ చేయండి</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e73686f72746375742e68656164696e67</key>
-	<string>keyboard shortcut</string>
+	<string>కీబోర్డ్ షార్ట్‌కట్</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e73686f72746375742e68656c70</key>
-	<string>open a glow from anywhere on this computer.</string>
+	<string>ఈ కంప్యూటర్‌లో ఎక్కడి నుండైనా గ్లో తెరవండి.</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e7469746c65</key>
-	<string>glow</string>
+	<string>గ్లో</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d696364656e6965642e6465736b746f70</key>
-	<string>microphone is off · typing only</string>
+	<string>మైక్రోఫోన్ ఆఫ్‌లో ఉంది · టైపింగ్ మాత్రమే</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d69636c6f7374</key>
-	<string>microphone disconnected · switched to typing</string>
+	<string>మైక్రోఫోన్ డిస్‌కనెక్ట్ అయింది · టైపింగ్‌కు మారింది</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d69636d697373696e67</key>
-	<string>no microphone found · typing only</string>
+	<string>మైక్రోఫోన్ ఏదీ కనిపించలేదు · టైపింగ్ మాత్రమే</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d696373656c65637465646d697373696e67</key>
-	<string>selected microphone isn't connected · typing only</string>
+	<string>ఎంచుకున్న మైక్రోఫోన్ కనెక్ట్ కాలేదు · టైపింగ్ మాత్రమే</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d6963756e617661696c61626c65</key>
-	<string>microphone isn't available · typing only</string>
+	<string>మైక్రోఫోన్ అందుబాటులో లేదు · టైపింగ్ మాత్రమే</string>
 	<key>m6d61636f732e676c6f772e73746174652e6e6f747265616479</key>
-	<string>glow isn't ready on this device yet. it still needs to finish setting up from your journal.</string>
+	<string>ఈ పరికరంలో గ్లో ఇంకా సిద్ధంగా లేదు. మీ జర్నల్ నుండి సెటప్ పూర్తి కావాలి.</string>
 	<key>m6d61636f732e676c6f772e73746174652e6f70656e6661696c6564</key>
-	<string>glow couldn't open right now. try again in a moment.</string>
+	<string>ప్రస్తుతం గ్లో తెరవడం సాధ్యం కాలేదు. కాసేపట్లో మళ్ళీ ప్రయత్నించండి.</string>
 	<key>m6d61636f732e676c6f772e73746174652e736176656661696c65642e67656e65726963</key>
-	<string>a glow couldn't be saved on this device. try again in a moment.</string>
+	<string>ఈ పరికరంలో గ్లోను సేవ్ చేయడం సాధ్యం కాలేదు. కాసేపట్లో మళ్ళీ ప్రయత్నించండి.</string>
 	<key>m6d61636f732e676c6f772e73746174652e736176656661696c65642e73746f7261676566756c6c</key>
-	<string>a glow couldn't be saved because storage is full. free up space on this device and try again.</string>
+	<string>నిల్వ నిండినందున గ్లోను సేవ్ చేయడం సాధ్యం కాలేదు. ఈ పరికరంలో చోటు ఖాళీ చేసి మళ్ళీ ప్రయత్నించండి.</string>
 	<key>m6d61636f732e676c6f772e73746174652e73656e64636f6e666c696374</key>
-	<string>a glow couldn't be added to your journal and stayed on this device.</string>
+	<string>గ్లోను మీ జర్నల్‌కు చేర్చడం సాధ్యం కాలేదు, అది ఈ పరికరంలోనే ఉంది.</string>
 	<key>m6d61636f732e696d706f72746c6f6769632e796f75726a6f75726e616c636f756c646e7461636365707474686973</key>
 	<string>మీ జర్నల్ దీన్ని అంగీకరించలేకపోయింది.</string>
 	<key>m6d61636f732e6a6f75726e616c696d706f7274686f73742e616c6c66696c6573</key>
@@ -2321,47 +2321,47 @@
 	<key>m6d61636f732e6c6973742e6f7270616972</key>
 	<string>⁨%1$@⁩ లేదా ⁨%2$@⁩</string>
 	<key>m6d61636f732e6c6f63616c2e616363657074</key>
-	<string>when you confirm, your waiting memories will go to this journal.</string>
+	<string>మీరు నిర్ధారించినప్పుడు, వేచి ఉన్న మీ జ్ఞాపకాలు ఈ జర్నల్‌కు వెళ్తాయి.</string>
 	<key>m6d61636f732e6c6f63616c2e6164646564</key>
-	<string>added ⁨%1$@⁩</string>
+	<string>చేర్చినది ⁨%1$@⁩</string>
 	<key>m6d61636f732e6c6f63616c2e636f6e6e656374</key>
-	<string>connect your journal</string>
+	<string>మీ జర్నల్‌ను కనెక్ట్ చేయండి</string>
 	<key>m6d61636f732e6c6f63616c2e637265617465</key>
-	<string>create your journal</string>
+	<string>మీ జర్నల్‌ను సృష్టించండి</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f64657669636573</key>
-	<string>devices</string>
+	<string>పరికరాలు</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f6e6574776f726b</key>
-	<string>network</string>
+	<string>నెట్‌వర్క్</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f70616972</key>
-	<string>pair a device</string>
+	<string>పరికరాన్ని పెయిరింగ్ చేయండి</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f7768657265</key>
-	<string>show me where</string>
+	<string>ఎక్కడ ఉందో చూపండి</string>
 	<key>m6d61636f732e6c6f63616c2e6578697374696e67</key>
-	<string>i already have a journal</string>
+	<string>నాకు ఇప్పటికే జర్నల్ ఉంది</string>
 	<key>m6d61636f732e6c6f63616c2e66696e64</key>
-	<string>open your journal's dashboard on the computer where it runs or on any device already paired with it.</string>
+	<string>మీ జర్నల్ నడుస్తున్న కంప్యూటర్‌లో లేదా ఇప్పటికే దానితో పెయిర్ అయిన ఏ పరికరంలోనైనా మీ జర్నల్ డాష్‌బోర్డ్ తెరవండి.</string>
 	<key>m6d61636f732e6c6f63616c2e696e6a6f75726e616c</key>
-	<string>in your journal</string>
+	<string>మీ జర్నల్‌లో</string>
 	<key>m6d61636f732e6c6f63616c2e6d6f7265</key>
-	<string>on a phone, start with more.</string>
+	<string>ఫోన్‌లో, ముందుగా మరిన్ని ఎంచుకోండి.</string>
 	<key>m6d61636f732e6c6f63616c2e72616e6765</key>
-	<string>connect your journal first so you only have to choose how far back to go once.</string>
+	<string>ముందుగా మీ జర్నల్‌ను కనెక్ట్ చేయండి, అప్పుడు ఎంత వెనుకకు వెళ్ళాలో ఒక్కసారే ఎంచుకుంటే చాలు.</string>
 	<key>m6d61636f732e6c6f63616c2e7265706c6179</key>
-	<string>replay animation</string>
+	<string>యానిమేషన్ మళ్ళీ ప్లే చేయండి</string>
 	<key>m6d61636f732e6c6f63616c2e73617665</key>
-	<string>this device couldn't save your choice. try again.</string>
+	<string>ఈ పరికరం మీ ఎంపికను సేవ్ చేయలేకపోయింది. మళ్ళీ ప్రయత్నించండి.</string>
 	<key>m6d61636f732e6c6f63616c2e7374617274</key>
-	<string>let's start remembering</string>
+	<string>గుర్తుంచుకోవడం మొదలుపెడదాం</string>
 	<key>m6d61636f732e6c6f63616c2e7374657073</key>
-	<string>in the network view, scroll to devices and choose pair a device.</string>
+	<string>నెట్‌వర్క్ వీక్షణలో పరికరాలు విభాగానికి స్క్రోల్ చేసి, పరికరాన్ని పెయిరింగ్ చేయండి ఎంచుకోండి.</string>
 	<key>m6d61636f732e6c6f63616c2e74696c65</key>
-	<string>connect your journal to open this tile.</string>
+	<string>ఈ టైల్ తెరవడానికి మీ జర్నల్‌ను కనెక్ట్ చేయండి.</string>
 	<key>m6d61636f732e6c6f63616c2e756e6b6e6f776e</key>
-	<string>this mac couldn't count everything waiting.</string>
+	<string>వేచి ఉన్నవన్నీ లెక్కించడం ఈ mac కు సాధ్యం కాలేదు.</string>
 	<key>m6d61636f732e6c6f63616c2e77616974696e67</key>
-	<string>your memories wait on this device until you connect your journal.</string>
+	<string>మీ జర్నల్‌ను కనెక్ట్ చేసే వరకు మీ జ్ఞాపకాలు ఈ పరికరంలో వేచి ఉంటాయి.</string>
 	<key>m6d61636f732e6c6f63616c2e77656c636f6d65</key>
-	<string>you can start now. your memories wait on this device until you connect your journal.</string>
+	<string>మీరు ఇప్పుడే స్టార్ట్ చేయవచ్చు. మీ జర్నల్‌ను కనెక్ట్ చేసే వరకు మీ జ్ఞాపకాలు ఈ పరికరంలో వేచి ఉంటాయి.</string>
 	<key>m6d61636f732e6c6f67732e70726576696577737562736574</key>
 	<string>మొత్తం ⁨%2$@⁩ నమోదుల్లో ఇటీవలి ⁨%1$@⁩ కనిపిస్తున్నాయి. సేవ్ చేస్తే అన్నీ రాయబడతాయి.</string>
 	<key>m6d61636f732e6d656e752e71756974736f6c73746f6e65</key>
@@ -2487,7 +2487,7 @@
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7363616e</key>
 	<string>మీ లైబ్రరీని స్కాన్ చేయండి</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6666</key>
-	<string>turn off photos</string>
+	<string>ఫోటోలను ఆఫ్ చేయండి</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6e</key>
 	<string>ఫోటోలను ఆన్ చేయండి</string>
 	<key>m6d61636f732e70686f746f732e666163742e6b656570737768617473696e</key>
@@ -2569,9 +2569,9 @@
 	<key>m6d61636f732e70686f746f732e74696c652e756e617661696c61626c65</key>
 	<string>మీ ఫోటో లైబ్రరీని తెరవలేకపోతోంది.</string>
 	<key>m6d61636f732e70686f746f732e7475726e6f66662e626f6479</key>
-	<string>this stops photos for your journal and removes the scanned library details. photos already in your journal stay, and nothing changes in your photo library.</string>
+	<string>ఇది మీ జర్నల్ కోసం ఫోటోలను ఆపుతుంది, స్కాన్ చేసిన లైబ్రరీ వివరాలను తీసివేస్తుంది. ఇప్పటికే మీ జర్నల్‌లో ఉన్న ఫోటోలు అలాగే ఉంటాయి, మీ ఫోటో లైబ్రరీలో ఏదీ మారదు.</string>
 	<key>m6d61636f732e70686f746f732e7475726e6f66662e7469746c65</key>
-	<string>turn off photos?</string>
+	<string>ఫోటోలను ఆఫ్ చేయాలా?</string>
 	<key>m6d61636f732e73637265656e73686f742e616363657373746f796f7572666f6c646572</key>
 	<string>solstone యాప్‌కు మీ ⁨%1$@⁩ ఫోల్డర్ యాక్సెస్ ఆఫ్‌లో ఉంది.</string>
 	<key>m6d61636f732e73637265656e73686f742e616c6c6f666974</key>
@@ -2593,7 +2593,7 @@
 	<key>m6d61636f732e73637265656e73686f742e666f6c646572</key>
 	<string>ఫోల్డర్</string>
 	<key>m6d61636f732e73637265656e73686f742e666f6c646572756e7265616461626c65</key>
-	<string>can't read your ⁨%1$@⁩ folder right now.</string>
+	<string>ప్రస్తుతం మీ ⁨%1$@⁩ ఫోల్డర్‌ను చదవడం సాధ్యం కాలేదు.</string>
 	<key>m6d61636f732e73637265656e73686f742e66726f6d</key>
 	<string>⁨%1$@⁩ నుండి</string>
 	<key>m6d61636f732e73637265656e73686f742e66726f6d6265666f7265746f646179</key>
@@ -2657,9 +2657,9 @@
 	<key>m6d61636f732e73657474696e67732e6167656e74696e737472756374696f6e73</key>
 	<string>ఏజెంట్ సూచనలు</string>
 	<key>m6d61636f732e73657474696e67732e616c657274736172656f6666686973746f7279737461797368657265</key>
-	<string>alerts are off. history stays here.</string>
+	<string>అలర్ట్‌లు ఆఫ్‌లో ఉన్నాయి. చరిత్ర ఇక్కడే ఉంటుంది.</string>
 	<key>m6d61636f732e73657474696e67732e616c65727473666f726e65776e6f746573</key>
-	<string>alerts for new notes</string>
+	<string>కొత్త నోట్‌లకు అలర్ట్‌లు</string>
 	<key>m6d61636f732e73657474696e67732e616c7265616479616c6c6f77656472656f70656e736f6c73746f6e65</key>
 	<string>ఇప్పటికే అనుమతించారా? solstone‌ను మళ్ళీ తెరవండి</string>
 	<key>m6d61636f732e73657474696e67732e616c7265616479706169726564</key>
@@ -2683,7 +2683,7 @@
 	<key>m6d61636f732e73657474696e67732e636f6e6e656374</key>
 	<string>కనెక్ట్ చేయండి</string>
 	<key>m6d61636f732e73657474696e67732e636f6e6e656374616a6f75726e616c746f6f70656e686973746f7279</key>
-	<string>connect a journal to open history.</string>
+	<string>చరిత్ర తెరవడానికి జర్నల్‌ను కనెక్ట్ చేయండి.</string>
 	<key>m6d61636f732e73657474696e67732e63757272656e746c796f70656e61707073</key>
 	<string>ప్రస్తుతం తెరిచి ఉన్న యాప్‌లు</string>
 	<key>m6d61636f732e73657474696e67732e63757272656e746c797573696e67</key>
@@ -2691,7 +2691,7 @@
 	<key>m6d61636f732e73657474696e67732e6465627567</key>
 	<string>డీబగ్</string>
 	<key>m6d61636f732e73657474696e67732e64656c69766572656471756965746c79746f6e6f74696669636174696f6e63656e7465727475726e6f6e62616e6e657273616e64736f756e646966796f7577616e747468656d6f6e73637265656e</key>
-	<string>delivered quietly to Notification Center. turn on banners and sound if you want them on screen.</string>
+	<string>Notification Center కు నిశ్శబ్దంగా చేరవేత అవుతుంది. అవి స్క్రీన్‌పై కావాలంటే బ్యానర్‌లు, ధ్వని ఆన్ చేయండి.</string>
 	<key>m6d61636f732e73657474696e67732e64657461696c73</key>
 	<string>వివరాలు</string>
 	<key>m6d61636f732e73657474696e67732e646973636f6e6e656374</key>
@@ -2711,15 +2711,15 @@
 	<key>m6d61636f732e73657474696e67732e6869646577696e646f777377686f73657469746c65636f6e7461696e7374686573656b6579776f726473</key>
 	<string>టైటిల్‌లో ఈ కీవర్డ్‌లు ఉన్న విండోలను దాచండి.</string>
 	<key>m6d61636f732e73657474696e67732e686973746f7279</key>
-	<string>history</string>
+	<string>చరిత్ర</string>
 	<key>m6d61636f732e73657474696e67732e686973746f727969736e747265616479696e746869736a6f75726e616c796574</key>
-	<string>history isn't ready in this journal yet.</string>
+	<string>ఈ జర్నల్‌లో చరిత్ర ఇంకా సిద్ధంగా లేదు.</string>
 	<key>m6d61636f732e73657474696e67732e68747470736c696e6b736f6c73746f6e65617070</key>
 	<string>https://link.solstone.app</string>
 	<key>m6d61636f732e73657474696e67732e69636f6e737461746573</key>
 	<string>ఐకాన్ స్థితులు</string>
 	<key>m6d61636f732e73657474696e67732e69666970686f6e656d6972726f72696e6769736f6e6d61636f736d6179616c736f6d6972726f72616c6572747366726f6d796f75726970686f6e65</key>
-	<string>if iPhone Mirroring is on, macos may also mirror alerts from your iphone.</string>
+	<string>iPhone Mirroring ఆన్‌లో ఉంటే, మీ iphone నుండి వచ్చే అలర్ట్‌లను macos కూడా చూపవచ్చు.</string>
 	<key>m6d61636f732e73657474696e67732e69666974636f6e6e65637473616761696e6974636f6d65736261636b</key>
 	<string>మైక్రోఫోన్ మళ్ళీ కనెక్ట్ అయితే డిఫాల్ట్ సెట్టింగ్‌తో తిరిగి వస్తుంది. ఆఫ్‌లోనే ఉంచాలంటే తీసివేయకుండా ఆఫ్ చేయండి.</string>
 	<key>m6d61636f732e73657474696e67732e6966736f6c73746f6e6569736f6e696e73797374656d73657474696e6773</key>
@@ -2743,7 +2743,7 @@
 	<key>m6d61636f732e73657474696e67732e6c6f6f6b696e67666f72796f75726a6f75726e616c6f6e746869736d6163</key>
 	<string>ఈ mac‌లో మీ జర్నల్ కోసం వెతుకుతోంది</string>
 	<key>m6d61636f732e73657474696e67732e6d61636f736973626c6f636b696e67616c65727473686973746f7279737461797368657265</key>
-	<string>macos is blocking alerts. history stays here.</string>
+	<string>macos అలర్ట్‌లను బ్లాక్ చేస్తోంది. చరిత్ర ఇక్కడే ఉంటుంది.</string>
 	<key>m6d61636f732e73657474696e67732e6d61636f736973626c6f636b696e677468657365796f7563616e7475726e</key>
 	<string>macOS నోటిఫికేషన్‌లను అడ్డుకుంటోంది. మీరు వాటిని ఎప్పుడైనా మళ్ళీ ఆన్ చేయవచ్చు.</string>
 	<key>m6d61636f732e73657474696e67732e6d62</key>
@@ -2771,19 +2771,19 @@
 	<key>m6d61636f732e73657474696e67732e6e6f7468696e676d6f766564796f75726a6f75726e616c776173616c7761797368657265</key>
 	<string>ఏదీ తరలించబడలేదు. మీ జర్నల్ ఎప్పుడూ ఇక్కడే ఉంది. అది మీ జర్నల్ అని దాని మార్క్‌తో గుర్తించవచ్చు.</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e686973746f7279</key>
-	<string>notification history</string>
+	<string>నోటిఫికేషన్ చరిత్ర</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e686973746f727969736e747265616479696e796f75726a6f75726e616c796574757064617465796f75726a6f75726e616c746f6f70656e697468657265</key>
-	<string>notification history isn't ready in your journal yet. update your journal to open it here.</string>
+	<string>మీ జర్నల్‌లో నోటిఫికేషన్ చరిత్ర ఇంకా సిద్ధంగా లేదు. ఇక్కడ తెరవడానికి మీ జర్నల్‌ను అప్‌డేట్ చేయండి.</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e73</key>
 	<string>నోటిఫికేషన్‌లు</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172656f6666696e6d61636f7373797374656d73657474696e67736f70656e73797374656d73657474696e67736e6f74696669636174696f6e73736f6c73746f6e65746f616c6c6f777468656d</key>
-	<string>notifications are off in macos system settings. open System Settings &gt; Notifications &gt; solstone to allow them.</string>
+	<string>macos సిస్టమ్ సెట్టింగ్‌లలో నోటిఫికేషన్‌లు ఆఫ్‌లో ఉన్నాయి. వాటిని అనుమతించడానికి System Settings &gt; Notifications &gt; solstone తెరవండి.</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172656f6e666f72746869736d6163</key>
-	<string>notifications are on for this mac.</string>
+	<string>ఈ mac కోసం నోటిఫికేషన్‌లు ఆన్‌లో ఉన్నాయి.</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172657475726e65646f6666666f72736f6c73746f6e65</key>
 	<string>solstone కోసం నోటిఫికేషన్‌లు ఆఫ్‌లో ఉన్నాయి</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736f6e746869736d6163</key>
-	<string>notifications on this mac</string>
+	<string>ఈ mac లో నోటిఫికేషన్‌లు</string>
 	<key>m6d61636f732e73657474696e67732e6e6f77656273697465736c6566746f7574</key>
 	<string>మినహాయించిన వెబ్‌సైట్‌లు లేవు</string>
 	<key>m6d61636f732e73657474696e67732e6f6e736f6c73746f6e6563616e72656164746865736562726f777365727377696e646f77</key>
@@ -2791,17 +2791,17 @@
 	<key>m6d61636f732e73657474696e67732e6f70656e696e66696e646572</key>
 	<string>Finder లో తెరవండి</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e6d61636f7373797374656d73657474696e6773</key>
-	<string>open macos system settings</string>
+	<string>macos సిస్టమ్ సెట్టింగ్‌లు తెరవండి</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e6e6f74696669636174696f6e686973746f7279</key>
-	<string>open notification history</string>
+	<string>నోటిఫికేషన్ చరిత్ర తెరవండి</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e6e6f74696669636174696f6e73657474696e6773</key>
 	<string>నోటిఫికేషన్ సెట్టింగ్‌లు తెరవండి</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e73797374656d73657474696e6773</key>
 	<string>System Settings తెరవండి</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e796f75726a6f75726e616c746f7265616470617374616e64756e726561646e6f74696669636174696f6e73</key>
-	<string>open your journal to read past and unread notifications.</string>
+	<string>గత నోటిఫికేషన్‌లనూ, చదవని వాటినీ చదవడానికి మీ జర్నల్‌ను తెరవండి.</string>
 	<key>m6d61636f732e73657474696e67732e70616972616a6f75726e616c6669727374746f726561646e6f74696669636174696f6e686973746f7279</key>
-	<string>pair a journal first to read notification history.</string>
+	<string>నోటిఫికేషన్ చరిత్రను చదవడానికి ముందుగా జర్నల్‌ను పెయిరింగ్ చేయండి.</string>
 	<key>m6d61636f732e73657474696e67732e706169726564</key>
 	<string>పెయిర్ అయింది ✓</string>
 	<key>m6d61636f732e73657474696e67732e70616972696e67</key>
@@ -2839,7 +2839,7 @@
 	<key>m6d61636f732e73657474696e67732e7365676d656e74736172656b6570746f6e746869736d6163756e74696c</key>
 	<string>మీ జర్నల్ తిరిగి వచ్చే వరకు సెగ్మెంట్‌లు ఈ mac‌లో ఉంచబడతాయి</string>
 	<key>m6d61636f732e73657474696e67732e73656e64746573746e6f74696669636174696f6e</key>
-	<string>send test notification</string>
+	<string>పరీక్ష నోటిఫికేషన్ పంపండి</string>
 	<key>m6d61636f732e73657474696e67732e73657475706775696465736f6c73746f6e65617070696e7374616c6c</key>
 	<string>సెటప్ గైడ్: solstone.app/install</string>
 	<key>m6d61636f732e73657474696e67732e736574757074686570616964706c616e</key>
@@ -2869,7 +2869,7 @@
 	<key>m6d61636f732e73657474696e67732e74657374636f6e6e656374696f6e</key>
 	<string>కనెక్షన్‌ను పరీక్షించండి</string>
 	<key>m6d61636f732e73657474696e67732e74657374726571756573746564666f72746869736d6163</key>
-	<string>test requested for this mac.</string>
+	<string>ఈ mac కోసం పరీక్ష అభ్యర్థించబడింది.</string>
 	<key>m6d61636f732e73657474696e67732e74686569727072697661746577696e646f77737265616368796f75726a6f75726e616c</key>
 	<string>వాటి ప్రైవేట్ విండోలు మీ జర్నల్‌కు చేరతాయి.</string>
 	<key>m6d61636f732e73657474696e67732e746869736973736f6c73746f6e65666f726d61636f73746865736f6c73746f6e65</key>
@@ -2884,7 +2884,7 @@ solstone యాప్ మీరు పంచుకున్నదాన్ని
 సింక్ కాకపోతే, సెట్టింగ్‌లు → జర్నల్ సరిచూడండి.
 సోర్స్: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e67732e746869736a6f75726e616c646f65736e7468617665686973746f7279796574</key>
-	<string>this journal doesn't have history yet.</string>
+	<string>ఈ జర్నల్‌లో ఇంకా చరిత్ర లేదు.</string>
 	<key>m6d61636f732e73657474696e67732e746869736c696e6b6973666f7261646966666572656e746a6f75726e616c</key>
 	<string>ఈ లింక్ మరో జర్నల్ కోసం. దానికి మార్చాలా?</string>
 	<key>m6d61636f732e73657474696e67732e74686973726561647374686577696e646f777469746c65616e646b65657073</key>
@@ -2892,17 +2892,17 @@ solstone యాప్ మీరు పంచుకున్నదాన్ని
 	<key>m6d61636f732e73657474696e67732e7469746c657061747465726e73</key>
 	<string>టైటిల్ నమూనాలు</string>
 	<key>m6d61636f732e73657474696e67732e747279616761696e</key>
-	<string>try again</string>
+	<string>మళ్ళీ ప్రయత్నించండి</string>
 	<key>m6d61636f732e73657474696e67732e7475726e6f6e62616e6e657273</key>
 	<string>బ్యానర్‌లను ఆన్ చేయండి</string>
 	<key>m6d61636f732e73657474696e67732e7475726e6f6e62616e6e657273616e64736f756e64</key>
-	<string>turn on banners and sound</string>
+	<string>బ్యానర్‌లు, ధ్వని ఆన్ చేయండి</string>
 	<key>m6d61636f732e73657474696e67732e756e6c6f636b746869736d6163746f6f70656e6974</key>
-	<string>unlock this mac to open it.</string>
+	<string>దీన్ని తెరవడానికి ఈ mac ను అన్‌లాక్ చేయండి.</string>
 	<key>m6d61636f732e73657474696e67732e756e73796e6365647365676d656e74736172656e6576657264656c65746564</key>
 	<string>సింక్ కాని సెగ్మెంట్‌లు ఎప్పుడూ తొలగించబడవు.</string>
 	<key>m6d61636f732e73657474696e67732e757064617465796f75726a6f75726e616c746f726561646e6f74696669636174696f6e686973746f7279</key>
-	<string>update your journal to read notification history.</string>
+	<string>నోటిఫికేషన్ చరిత్రను చదవడానికి మీ జర్నల్‌ను అప్‌డేట్ చేయండి.</string>
 	<key>m6d61636f732e73657474696e67732e757365316d696e7574657365676d656e7473696e73746561646f6635</key>
 	<string>పరీక్ష కోసం 5 ని బదులు 1 ని సెగ్మెంట్‌లను వాడండి</string>
 	<key>m6d61636f732e73657474696e67732e76696577737461747573</key>
@@ -2928,7 +2928,7 @@ solstone యాప్ మీరు పంచుకున్నదాన్ని
 	<key>m6d61636f732e73657474696e67732e796f75726a6f75726e616c697367657474696e676974736f776e617070</key>
 	<string>మీ జర్నల్‌కు సొంత యాప్ వస్తోంది</string>
 	<key>m6d61636f732e73657474696e67732e796f75726a6f75726e616c69736e74726561636861626c6572696768746e6f77796f75726c6f63616c616c657274707265666572656e636562656c6f7769737374696c6c7361766564</key>
-	<string>your journal isn't reachable right now. your local alert preference below is still saved.</string>
+	<string>మీ జర్నల్‌తో ప్రస్తుతం కనెక్ట్ కాలేదు. కింద ఉన్న మీ లోకల్ అలర్ట్ ఎంపిక అలాగే సేవ్ అయి ఉంది.</string>
 	<key>m6d61636f732e73657474696e67732e796f75726d656d6f7269657361726573656e746f6e6c79746f796f7572</key>
 	<string>మీ జ్ఞాపకాలు మీరు కాన్ఫిగర్ చేసిన జర్నల్‌కు మాత్రమే పంపబడతాయి. మరేదీ కాదు, మరెక్కడా కాదు.</string>
 	<key>m6d61636f732e73657474696e6773766965772e61637469766974796b65657073676f696e677768656e796f757061757365616e647768656e73637265656e616e</key>
@@ -3070,9 +3070,9 @@ solstone యాప్ మీరు పంచుకున్నదాన్ని
 	<key>m6d61636f732e73746f726167652e6e65787473617665</key>
 	<string>తర్వాతి సేవ్ ⁨%1$@⁩:⁨%2$@⁩ లో</string>
 	<key>m6d61636f732e7465726d696e616c2e68656c7065726661696c6564</key>
-	<string>terminal intake stopped and couldn't start again on its own.</string>
+	<string>టర్మినల్ స్వీకరణ ఆగిపోయింది, తనంతట తానే మళ్ళీ స్టార్ట్ కాలేకపోయింది.</string>
 	<key>m6d61636f732e7465726d696e616c2e6d6f76656f6c64617070</key>
-	<string>move solstone for tmux in</string>
+	<string>solstone for tmux లోపలికి తరలించండి</string>
 	<key>m6d61636f732e7465726d696e616c636f6e74696e75697479706c616e2e737461747573</key>
 	<string>స్థితి ⁨%1$@⁩</string>
 	<key>m6d61636f732e7465726d696e616c74616b656f7665722e6a6f75726e616c756e726561636861626c65</key>
@@ -3366,20 +3366,20 @@ solstone యాప్ మీరు పంచుకున్నదాన్ని
 	<key>m6d61636f732e76657273696f6e2e756e6b6e6f776e</key>
 	<string>తెలియదు</string>
 	<key>m6d61636f732e77656274696c652e6261722e6d6f7265</key>
-	<string>more options</string>
+	<string>మరిన్ని ఆప్షన్‌లు</string>
 	<key>m6d61636f732e77656274696c652e6261722e72656c6f6164</key>
-	<string>reload</string>
+	<string>మళ్ళీ లోడ్ చేయండి</string>
 	<key>m6d61636f732e77656274696c652e62757379</key>
-	<string>too many tiles are open on your journal. close one you're not using, or try again later.</string>
+	<string>మీ జర్నల్‌లో చాలా టైల్‌లు తెరిచి ఉన్నాయి. మీరు వాడనిదాన్ని మూసివేయండి, లేదా తర్వాత మళ్ళీ ప్రయత్నించండి.</string>
 	<key>m6d61636f732e77656274696c652e63616e746f70656e</key>
-	<string>this tile can't open right now. try again in a moment.</string>
+	<string>ఈ టైల్ ప్రస్తుతం తెరవడం సాధ్యం కాలేదు. కాసేపట్లో మళ్ళీ ప్రయత్నించండి.</string>
 	<key>m6d61636f732e77656274696c652e636c6f736564</key>
-	<string>this tile closed. open it again from home if it's still there.</string>
+	<string>ఈ టైల్ మూసుకుపోయింది. అది ఇంకా హోమ్‌లో ఉంటే మళ్ళీ తెరవండి.</string>
 	<key>m6d61636f732e77656274696c652e6d656e752e6d616e616765</key>
-	<string>manage in tiles</string>
+	<string>టైల్‌లలో నిర్వహించండి</string>
 	<key>m6d61636f732e77656274696c652e6d656e752e72656c6f6164</key>
-	<string>reload tile</string>
+	<string>టైల్ మళ్ళీ లోడ్ చేయండి</string>
 	<key>m6d61636f732e77656274696c652e6f66666c696e65</key>
-	<string>your journal isn't reachable right now. reconnect to open this tile.</string>
+	<string>మీ జర్నల్‌తో ప్రస్తుతం కనెక్ట్ కాలేదు. ఈ టైల్ తెరవడానికి మళ్ళీ కనెక్ట్ చేయండి.</string>
 </dict>
 </plist>

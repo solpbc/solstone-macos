@@ -49,9 +49,9 @@
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e62726f7773657273</key>
 	<string>หน้าที่คุณเปิดดูในเว็บไซต์ที่คุณอนุญาต</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e636c61756465636f6465</key>
-	<string>what you typed in Claude Code, the reply before it and each session's last reply</string>
+	<string>สิ่งที่คุณพิมพ์ใน Claude Code คำตอบก่อนหน้า และคำตอบสุดท้ายของแต่ละเซสชัน</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e636f646578</key>
-	<string>what you typed in Codex, the reply before it and each session's last reply</string>
+	<string>สิ่งที่คุณพิมพ์ใน Codex คำตอบก่อนหน้า และคำตอบสุดท้ายของแต่ละเซสชัน</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e666f6c64657273</key>
 	<string>เอกสาร โน้ต ข้อความถอดเสียง และรูปภาพในโฟลเดอร์ที่เลือก</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e6f6273696469616e</key>
@@ -89,35 +89,35 @@
 	<key>m6d61636f732e6164646d6f72652e7365747570</key>
 	<string>ตั้งค่า</string>
 	<key>m6d61636f732e6167656e74732e6175746f6d6174696f6e7761726e696e67</key>
-	<string>use this only for sessions you type into yourself. avoid it if another tool drives or wraps ⁨%1$@⁩ here, because automated input looks the same as yours.</string>
+	<string>ใช้เฉพาะกับเซสชันที่คุณพิมพ์ด้วยตัวเองเท่านั้น หลีกเลี่ยงการใช้หากมีเครื่องมืออื่นควบคุมหรือครอบ ⁨%1$@⁩ อยู่ตรงนี้ เพราะข้อมูลป้อนเข้าอัตโนมัติมีลักษณะเหมือนที่คุณพิมพ์</string>
 	<key>m6d61636f732e6167656e74732e636865636b696e67</key>
-	<string>checking sessions…</string>
+	<string>กำลังตรวจสอบเซสชัน…</string>
 	<key>m6d61636f732e6167656e74732e636865636b696e6764657461696c</key>
-	<string>checking your ⁨%1$@⁩ sessions…</string>
+	<string>กำลังตรวจสอบเซสชัน ⁨%1$@⁩ ของคุณ…</string>
 	<key>m6d61636f732e6167656e74732e63686f69636568656c706572</key>
-	<string>with "keep on", your existing history goes into your journal and the source stays on for new sessions. with "import once", you bring in your existing history once and it stays off.</string>
+	<string>เมื่อเลือก "เปิดไว้ต่อ" ประวัติที่มีอยู่จะเข้า journal ของคุณและแหล่งข้อมูลจะยังเปิดไว้สำหรับเซสชันใหม่ เมื่อเลือก "นำเข้าครั้งเดียว" คุณจะนำเข้าประวัติที่มีอยู่ครั้งเดียวแล้วแหล่งข้อมูลจะยังปิดอยู่</string>
 	<key>m6d61636f732e6167656e74732e636c61756465636f64652e74616b6573696e</key>
-	<string>the solstone app takes in what you typed in Claude Code along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out. prompts older than Claude Code's kept transcripts arrive without replies.</string>
+	<string>แอป solstone รับสิ่งที่คุณพิมพ์ใน Claude Code พร้อมคำตอบก่อนหน้า และคำตอบสุดท้ายของแต่ละเซสชันเมื่อเซสชันเงียบครบ 30 นาที ทั้งหมดจะเข้า journal ของคุณ ผลลัพธ์จากเครื่องมือและเซสชันที่ไม่โต้ตอบหรือ SDK จะเว้นไว้ พรอมต์ที่เก่ากว่าข้อความถอดเสียงที่ Claude Code เก็บไว้จะเข้ามาโดยไม่มีคำตอบ</string>
 	<key>m6d61636f732e6167656e74732e636f6465782e74616b6573696e</key>
-	<string>the solstone app takes in what you typed in Codex along with the reply before it, and each session's last reply once the session has been quiet for 30 minutes. all of it goes into your journal. tool output and non-interactive or SDK sessions stay out.</string>
+	<string>แอป solstone รับสิ่งที่คุณพิมพ์ใน Codex พร้อมคำตอบก่อนหน้า และคำตอบสุดท้ายของแต่ละเซสชันเมื่อเซสชันเงียบครบ 30 นาที ทั้งหมดจะเข้า journal ของคุณ ผลลัพธ์จากเครื่องมือและเซสชันที่ไม่โต้ตอบหรือ SDK จะเว้นไว้</string>
 	<key>m6d61636f732e6167656e74732e696d706f7274696e67</key>
-	<string>importing history…</string>
+	<string>กำลังนำเข้าประวัติ…</string>
 	<key>m6d61636f732e6167656e74732e696d706f7274696e6764657461696c</key>
-	<string>importing your ⁨%1$@⁩ history…</string>
+	<string>กำลังนำเข้าประวัติ ⁨%1$@⁩ ของคุณ…</string>
 	<key>m6d61636f732e6167656e74732e696d706f72746f6e6365</key>
-	<string>import once</string>
+	<string>นำเข้าครั้งเดียว</string>
 	<key>m6d61636f732e6167656e74732e6b6565706f6e</key>
-	<string>keep on</string>
+	<string>เปิดไว้ต่อ</string>
 	<key>m6d61636f732e6167656e74732e706175736564</key>
-	<string>paused while the solstone app is paused.</string>
+	<string>หยุดไว้ชั่วคราวขณะที่แอป solstone พักอยู่</string>
 	<key>m6d61636f732e6167656e74732e7374617973696e6a6f75726e616c</key>
-	<string>what's already in your journal stays if you turn this off.</string>
+	<string>สิ่งที่อยู่ใน journal ของคุณแล้วจะยังอยู่หากคุณปิดตัวเลือกนี้</string>
 	<key>m6d61636f732e6167656e74732e74726f75626c65</key>
-	<string>trouble with your ⁨%1$@⁩ sessions. check that your ⁨%1$@⁩ session logs are readable and your journal is reachable and up to date, then try again.</string>
+	<string>เกิดปัญหากับเซสชัน ⁨%1$@⁩ ของคุณ ตรวจสอบว่าอ่านบันทึกระบบของเซสชัน ⁨%1$@⁩ ได้ และเชื่อมต่อกับ journal ของคุณได้และเป็นปัจจุบัน แล้วลองอีกครั้ง</string>
 	<key>m6d61636f732e6167656e74732e74726f75626c65737562</key>
-	<string>couldn't finish</string>
+	<string>ทำไม่เสร็จ</string>
 	<key>m6d61636f732e6167656e74732e7475726e6f6666</key>
-	<string>turn off</string>
+	<string>ปิด</string>
 	<key>m6d61636f732e6170702e616c6c676f6f646f6e73796e636564746f</key>
 	<string>ทุกอย่างเรียบร้อย · เปิดอยู่ ซิงก์ไปยัง ⁨%1$@⁩ แล้ว</string>
 	<key>m6d61636f732e6170702e63616e747265616368796f75726a6f75726e616c72696768746e6f77</key>
@@ -1059,7 +1059,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e63686f6f736566696c6573</key>
 	<string>เลือกไฟล์…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e636f756c646e7472656164696d706f7274736f6e746869736465766963656e6f7468696e676861736265656e72</key>
-	<string>couldn't read imports on this device. nothing has been removed. try again to reload them.</string>
+	<string>อ่านรายการนำเข้าบนอุปกรณ์นี้ไม่ได้ ยังไม่มีรายการใดถูกนำออก ลองอีกครั้งเพื่อโหลดใหม่</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e613131796469736d697373</key>
 	<string>ปิด ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e61313179696d706f7274</key>
@@ -1145,9 +1145,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c666f6c646572</key>
 	<string>Mac เครื่องนี้จะแพ็กเกจรายการ รูปภาพ และเสียงในโฟลเดอร์นี้เป็นไฟล์ส่งออกเดียวสำหรับ journal ของคุณเพื่อประมวลผลการนำเข้า โดยแปลงรูปภาพหากจำเป็น journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c7a697073697a6564</key>
-	<string>this mac packages the entries, photos, and audio in this ⁨%1$@⁩ file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes.</string>
+	<string>mac เครื่องนี้จะรวมรายการ รูปภาพ และเสียงในไฟล์ขนาด ⁨%1$@⁩ นี้เป็นไฟล์ส่งออกเดียวสำหรับ journal ของคุณเพื่อประมวลผลการนำเข้า โดยแปลงรูปภาพหากจำเป็น หากไม่ใช่ไฟล์ส่งออก Apple Journal หรือรวมไม่ได้ จะไม่มีอะไรส่งไปยัง journal ของคุณ journal จะตรวจสอบไฟล์ส่งออกและนำสำเนาที่อัปโหลดออกโดยอัตโนมัติเมื่อนำเข้าเสร็จ</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d61636a6f75726e616c7a6970756e73697a6564</key>
-	<string>this mac packages the entries, photos, and audio in this file into one export for your journal for import processing, converting photos if needed. if it isn't an Apple Journal export or can't be packaged, nothing goes to your journal. your journal checks the export and removes the uploaded copy automatically once import finishes.</string>
+	<string>mac เครื่องนี้จะรวมรายการ รูปภาพ และเสียงในไฟล์นี้เป็นไฟล์ส่งออกเดียวสำหรับ journal ของคุณเพื่อประมวลผลการนำเข้า โดยแปลงรูปภาพหากจำเป็น หากไม่ใช่ไฟล์ส่งออก Apple Journal หรือรวมไม่ได้ จะไม่มีอะไรส่งไปยัง journal ของคุณ journal จะตรวจสอบไฟล์ส่งออกและนำสำเนาที่อัปโหลดออกโดยอัตโนมัติเมื่อนำเข้าเสร็จ</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d69786564626c6f6767657273697a6564</key>
 	<string>ไฟล์ขนาด ⁨%1$@⁩ ทั้งหมดจะส่งไปยัง journal ของคุณเพื่อประมวลผลการนำเข้า แม้ว่าการนำเข้านี้จะนำเข้าเฉพาะ Blogger ก็ตาม journal ของคุณจะตรวจสอบและลบสำเนาที่อัปโหลดโดยอัตโนมัติเมื่อนำเข้าเสร็จ</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d6d69786564626c6f67676572756e73697a6564</key>
@@ -1215,7 +1215,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e69737375656368616e676564</key>
 	<string>รายการนี้เปลี่ยนไปตั้งแต่การตรวจสอบครั้งล่าสุด ตรวจดูรายละเอียดที่อัปเดตแล้วเลือกอีกครั้ง</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e69737375656661696c6564</key>
-	<string>couldn't prepare this item for import. nothing went to your journal.</string>
+	<string>เตรียมรายการนี้เพื่อนำเข้าไม่ได้ ไม่มีการส่งอะไรไปยัง journal ของคุณ</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565676f6e65</key>
 	<string>รายการนั้นไม่ได้อยู่ใน ⁨%1$@⁩ แล้ว ตรวจสอบอีกครั้งเพื่อรีเฟรชรายการ</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6973737565756e617661696c61626c65</key>
@@ -1885,7 +1885,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e67</key>
 	<string>⁨%1$@⁩ รายการกำลังซิงก์</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e676c696e676572</key>
-	<string>syncing</string>
+	<string>กำลังซิงก์</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e6370617573656477616974696e67</key>
 	<string>พักการซิงก์ไว้ · ⁨%1$@⁩ รายการรออยู่</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e746865736f6c73746f6e656170706e656564736d6963726f70686f6e65616363657373</key>
@@ -1963,7 +1963,7 @@
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e77616974696e67746f73796e63</key>
 	<string>รอซิงก์</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e77686174697377616974696e67</key>
-	<string>what is waiting</string>
+	<string>รายการที่รออยู่</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e796f75726a6f75726e616c636f756c646e7474616b65616c6c6f6674686973</key>
 	<string>journal ของคุณรับรายการนี้ได้ไม่ครบ</string>
 	<key>m6d61636f732e646961676e6f73746963732e6261636b6c6f67</key>
@@ -2201,111 +2201,111 @@
 	<key>m6d61636f732e666f6c646572732e77686174636f6d6573696e</key>
 	<string>ข้อมูลที่จะรับ</string>
 	<key>m6d61636f732e676c6f772e636c6f73652e61313179</key>
-	<string>close glow</string>
+	<string>ปิด glow</string>
 	<key>m6d61636f732e676c6f772e656469746f722e706c616365686f6c6465722e61313179</key>
-	<string>typed thought</string>
+	<string>ข้อความที่พิมพ์</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e626f6479</key>
-	<string>in voice mode, your microphone is on, and what you share goes straight to your journal. glows also teach your journal your own voice.</string>
+	<string>ในโหมดเสียง ไมโครโฟนจะเปิดอยู่ และสิ่งที่คุณแชร์จะเข้า journal ของคุณโดยตรง glow ยังช่วยสอนให้ journal รู้จักเสียงของคุณด้วย</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e637461</key>
-	<string>got it</string>
+	<string>เข้าใจแล้ว</string>
 	<key>m6d61636f732e676c6f772e67756964652e6465736b746f702e7469746c65</key>
-	<string>how glow works</string>
+	<string>วิธีทำงานของ glow</string>
 	<key>m6d61636f732e676c6f772e67756964652e666f6f7465722e6465736b746f70</key>
-	<string>typing mutes the microphone. switching away, minimizing, or locking your screen ends the glow too.</string>
+	<string>การพิมพ์จะปิดเสียงไมโครโฟน การสลับไปที่อื่น ย่อหน้าต่าง หรือล็อกหน้าจอจะสิ้นสุด glow ด้วย</string>
 	<key>m6d61636f732e676c6f772e67756964652e666f6f7465722e73686f7274637574732e6465736b746f70</key>
-	<string>you can also set a keyboard shortcut in glow settings to open a glow from anywhere.</string>
+	<string>คุณยังตั้งแป้นพิมพ์ลัดในการตั้งค่า glow เพื่อเปิด glow จากที่ใดก็ได้ด้วย</string>
 	<key>m6d61636f732e676c6f772e67756964652e6d69632e6d757465642e61313179</key>
-	<string>microphone muted</string>
+	<string>ปิดเสียงไมโครโฟนอยู่</string>
 	<key>m6d61636f732e676c6f772e67756964652e6d69632e6f6e2e61313179</key>
-	<string>microphone on</string>
+	<string>เปิดไมโครโฟนอยู่</string>
 	<key>m6d61636f732e676c6f772e67756964652e6d6f74696f6e2e70617573652e61313179</key>
-	<string>pause animations</string>
+	<string>พักแอนิเมชัน</string>
 	<key>m6d61636f732e676c6f772e67756964652e6d6f74696f6e2e706c61792e61313179</key>
-	<string>play animations</string>
+	<string>เล่นแอนิเมชัน</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e66696e6973682e63617074696f6e2e6d6163</key>
-	<string>esc, ⌘W, or hover top-right ×</string>
+	<string>esc, ⌘W หรือวางเมาส์มุมขวาบน ×</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e66696e6973682e7469746c65</key>
-	<string>finish</string>
+	<string>เสร็จสิ้น</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e6f70656e2e63617074696f6e2e6d6163</key>
-	<string>⌘G in app · menu bar</string>
+	<string>⌘G ในแอป · แถบเมนู</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e6f70656e2e7469746c65</key>
-	<string>open a glow</string>
+	<string>เปิด glow</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e747970652e63617074696f6e2e6465736b746f70</key>
-	<string>click middle or start typing</string>
+	<string>คลิกตรงกลางหรือเริ่มพิมพ์</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e747970652e7469746c65</key>
-	<string>type instead</string>
+	<string>พิมพ์แทน</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e766f6963652e63617074696f6e2e6d6163</key>
-	<string>click edge or ⌘⇧M</string>
+	<string>คลิกขอบหรือ ⌘⇧M</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e766f6963652e7469746c65</key>
-	<string>return to voice</string>
+	<string>กลับไปใช้เสียง</string>
 	<key>m6d61636f732e676c6f772e686f6d652e616374696f6e2e68696e742e6465736b746f70</key>
-	<string>opens a private space to speak or type into your journal</string>
+	<string>เปิดพื้นที่ส่วนตัวสำหรับพูดหรือพิมพ์ลงใน journal ของคุณ</string>
 	<key>m6d61636f732e676c6f772e6d656e752e6974656d</key>
-	<string>open glow</string>
+	<string>เปิด glow</string>
 	<key>m6d61636f732e676c6f772e6d6f64652e747970652e61313179</key>
-	<string>switch to typing</string>
+	<string>สลับเป็นโหมดพิมพ์</string>
 	<key>m6d61636f732e676c6f772e6d6f64652e766f6963652e61313179</key>
-	<string>switch to voice</string>
+	<string>สลับเป็นโหมดเสียง</string>
 	<key>m6d61636f732e676c6f772e6e616d65</key>
 	<string>glow</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e67756964652e627574746f6e</key>
-	<string>show how glow works</string>
+	<string>ดูวิธีทำงานของ glow</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e696e707574732e68656164696e67</key>
-	<string>inputs</string>
+	<string>อุปกรณ์รับเข้า</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e64656661756c74</key>
-	<string>system default</string>
+	<string>ค่าเริ่มต้นของระบบ</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e64656e696564</key>
-	<string>microphone access is off</string>
+	<string>ปิดสิทธิ์เข้าถึงไมโครโฟนอยู่</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e6c6162656c</key>
-	<string>microphone</string>
+	<string>ไมโครโฟน</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e6c6973746661696c6564</key>
-	<string>couldn't list microphones</string>
+	<string>แสดงรายการไมโครโฟนไม่ได้</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e6e6f6e65</key>
-	<string>no microphone found</string>
+	<string>ไม่พบไมโครโฟน</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e73656c65637465646d697373696e67</key>
-	<string>⁨%1$@⁩ isn't connected</string>
+	<string>⁨%1$@⁩ ไม่ได้เชื่อมต่อ</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6f70656e6f7373657474696e6773</key>
-	<string>open settings</string>
+	<string>เปิดการตั้งค่า</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e736176656661696c6564</key>
-	<string>couldn't save your glow settings. try again in a moment.</string>
+	<string>บันทึกการตั้งค่า glow ของคุณไม่ได้ ลองอีกครั้งในอีกสักครู่</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e7363656e652e67617264656e</key>
-	<string>garden</string>
+	<string>สวน</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e7363656e652e68656164696e67</key>
-	<string>scene</string>
+	<string>ฉาก</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e7363656e652e7374617273</key>
-	<string>stars</string>
+	<string>ดวงดาว</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e68656164696e67</key>
-	<string>voice sensitivity</string>
+	<string>ความไวต่อเสียง</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e68656c70</key>
-	<string>how strongly the scene responds to a quiet voice.</string>
+	<string>ระดับที่ฉากตอบสนองต่อเสียงเบา</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e73656e73697469766974792e7265736574</key>
-	<string>reset to 3x</string>
+	<string>รีเซ็ตเป็น 3x</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e73686f72746375742e68656164696e67</key>
-	<string>keyboard shortcut</string>
+	<string>แป้นพิมพ์ลัด</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e73686f72746375742e68656c70</key>
-	<string>open a glow from anywhere on this computer.</string>
+	<string>เปิด glow จากที่ใดก็ได้บนคอมพิวเตอร์เครื่องนี้</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e7469746c65</key>
 	<string>glow</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d696364656e6965642e6465736b746f70</key>
-	<string>microphone is off · typing only</string>
+	<string>ปิดไมโครโฟนอยู่ · พิมพ์เท่านั้น</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d69636c6f7374</key>
-	<string>microphone disconnected · switched to typing</string>
+	<string>ตัดการเชื่อมต่อไมโครโฟนแล้ว · สลับเป็นพิมพ์</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d69636d697373696e67</key>
-	<string>no microphone found · typing only</string>
+	<string>ไม่พบไมโครโฟน · พิมพ์เท่านั้น</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d696373656c65637465646d697373696e67</key>
-	<string>selected microphone isn't connected · typing only</string>
+	<string>ไมโครโฟนที่เลือกไม่ได้เชื่อมต่อ · พิมพ์เท่านั้น</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d6963756e617661696c61626c65</key>
-	<string>microphone isn't available · typing only</string>
+	<string>ใช้ไมโครโฟนไม่ได้ · พิมพ์เท่านั้น</string>
 	<key>m6d61636f732e676c6f772e73746174652e6e6f747265616479</key>
-	<string>glow isn't ready on this device yet. it still needs to finish setting up from your journal.</string>
+	<string>glow ยังไม่พร้อมบนอุปกรณ์นี้ ต้องตั้งค่าให้เสร็จจาก journal ของคุณก่อน</string>
 	<key>m6d61636f732e676c6f772e73746174652e6f70656e6661696c6564</key>
-	<string>glow couldn't open right now. try again in a moment.</string>
+	<string>ตอนนี้เปิด glow ไม่ได้ ลองอีกครั้งในอีกสักครู่</string>
 	<key>m6d61636f732e676c6f772e73746174652e736176656661696c65642e67656e65726963</key>
-	<string>a glow couldn't be saved on this device. try again in a moment.</string>
+	<string>บันทึก glow บนอุปกรณ์นี้ไม่ได้ ลองอีกครั้งในอีกสักครู่</string>
 	<key>m6d61636f732e676c6f772e73746174652e736176656661696c65642e73746f7261676566756c6c</key>
-	<string>a glow couldn't be saved because storage is full. free up space on this device and try again.</string>
+	<string>บันทึก glow ไม่ได้เพราะพื้นที่จัดเก็บเต็ม เพิ่มพื้นที่ว่างบนอุปกรณ์นี้แล้วลองอีกครั้ง</string>
 	<key>m6d61636f732e676c6f772e73746174652e73656e64636f6e666c696374</key>
-	<string>a glow couldn't be added to your journal and stayed on this device.</string>
+	<string>เพิ่ม glow ลงใน journal ของคุณไม่ได้ และเก็บไว้บนอุปกรณ์นี้แล้ว</string>
 	<key>m6d61636f732e696d706f72746c6f6769632e796f75726a6f75726e616c636f756c646e7461636365707474686973</key>
 	<string>journal ของคุณรับรายการนี้ไม่ได้</string>
 	<key>m6d61636f732e6a6f75726e616c696d706f7274686f73742e616c6c66696c6573</key>
@@ -2321,47 +2321,47 @@
 	<key>m6d61636f732e6c6973742e6f7270616972</key>
 	<string>⁨%1$@⁩ หรือ ⁨%2$@⁩</string>
 	<key>m6d61636f732e6c6f63616c2e616363657074</key>
-	<string>when you confirm, your waiting memories will go to this journal.</string>
+	<string>เมื่อคุณยืนยัน ความทรงจำที่รออยู่จะส่งไปยัง journal นี้</string>
 	<key>m6d61636f732e6c6f63616c2e6164646564</key>
-	<string>added ⁨%1$@⁩</string>
+	<string>เพิ่มเมื่อ ⁨%1$@⁩</string>
 	<key>m6d61636f732e6c6f63616c2e636f6e6e656374</key>
-	<string>connect your journal</string>
+	<string>เชื่อมต่อกับ journal ของคุณ</string>
 	<key>m6d61636f732e6c6f63616c2e637265617465</key>
-	<string>create your journal</string>
+	<string>สร้าง journal ของคุณ</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f64657669636573</key>
-	<string>devices</string>
+	<string>อุปกรณ์</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f6e6574776f726b</key>
-	<string>network</string>
+	<string>เครือข่าย</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f70616972</key>
-	<string>pair a device</string>
+	<string>จับคู่อุปกรณ์</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f7768657265</key>
-	<string>show me where</string>
+	<string>แสดงให้ดูว่าอยู่ที่ไหน</string>
 	<key>m6d61636f732e6c6f63616c2e6578697374696e67</key>
-	<string>i already have a journal</string>
+	<string>ฉันมี journal อยู่แล้ว</string>
 	<key>m6d61636f732e6c6f63616c2e66696e64</key>
-	<string>open your journal's dashboard on the computer where it runs or on any device already paired with it.</string>
+	<string>เปิดแดชบอร์ดของ journal บนคอมพิวเตอร์ที่ journal ทำงานอยู่ หรือบนอุปกรณ์ที่จับคู่ไว้แล้ว</string>
 	<key>m6d61636f732e6c6f63616c2e696e6a6f75726e616c</key>
-	<string>in your journal</string>
+	<string>ใน journal ของคุณ</string>
 	<key>m6d61636f732e6c6f63616c2e6d6f7265</key>
-	<string>on a phone, start with more.</string>
+	<string>บนโทรศัพท์ ให้เริ่มจากหน้าเพิ่มเติม</string>
 	<key>m6d61636f732e6c6f63616c2e72616e6765</key>
-	<string>connect your journal first so you only have to choose how far back to go once.</string>
+	<string>เชื่อมต่อกับ journal ของคุณก่อน เพื่อจะได้เลือกเพียงครั้งเดียวว่าจะย้อนกลับไปนานแค่ไหน</string>
 	<key>m6d61636f732e6c6f63616c2e7265706c6179</key>
-	<string>replay animation</string>
+	<string>เล่นแอนิเมชันอีกครั้ง</string>
 	<key>m6d61636f732e6c6f63616c2e73617665</key>
-	<string>this device couldn't save your choice. try again.</string>
+	<string>อุปกรณ์นี้บันทึกตัวเลือกของคุณไม่ได้ ลองอีกครั้ง</string>
 	<key>m6d61636f732e6c6f63616c2e7374617274</key>
-	<string>let's start remembering</string>
+	<string>มาเริ่มจดจำกัน</string>
 	<key>m6d61636f732e6c6f63616c2e7374657073</key>
-	<string>in the network view, scroll to devices and choose pair a device.</string>
+	<string>ในมุมมองเครือข่าย เลื่อนไปที่อุปกรณ์ แล้วเลือก "จับคู่อุปกรณ์"</string>
 	<key>m6d61636f732e6c6f63616c2e74696c65</key>
-	<string>connect your journal to open this tile.</string>
+	<string>เชื่อมต่อกับ journal ของคุณเพื่อเปิดไทล์นี้</string>
 	<key>m6d61636f732e6c6f63616c2e756e6b6e6f776e</key>
-	<string>this mac couldn't count everything waiting.</string>
+	<string>mac เครื่องนี้นับรายการที่รออยู่ทั้งหมดไม่ได้</string>
 	<key>m6d61636f732e6c6f63616c2e77616974696e67</key>
-	<string>your memories wait on this device until you connect your journal.</string>
+	<string>ความทรงจำของคุณจะรออยู่บนอุปกรณ์นี้จนกว่าจะเชื่อมต่อกับ journal</string>
 	<key>m6d61636f732e6c6f63616c2e77656c636f6d65</key>
-	<string>you can start now. your memories wait on this device until you connect your journal.</string>
+	<string>คุณเริ่มได้เลย ความทรงจำของคุณจะรออยู่บนอุปกรณ์นี้จนกว่าจะเชื่อมต่อกับ journal</string>
 	<key>m6d61636f732e6c6f67732e70726576696577737562736574</key>
 	<string>แสดง ⁨%1$@⁩ รายการล่าสุดจากทั้งหมด ⁨%2$@⁩ รายการ เมื่อบันทึกจะได้ทุกรายการ</string>
 	<key>m6d61636f732e6d656e752e71756974736f6c73746f6e65</key>
@@ -2487,7 +2487,7 @@
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7363616e</key>
 	<string>สแกนคลังรูปภาพของคุณ</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6666</key>
-	<string>turn off photos</string>
+	<string>ปิดรูปภาพ</string>
 	<key>m6d61636f732e70686f746f732e616374696f6e2e7475726e6f6e</key>
 	<string>เปิดรูปภาพ</string>
 	<key>m6d61636f732e70686f746f732e666163742e6b656570737768617473696e</key>
@@ -2569,9 +2569,9 @@
 	<key>m6d61636f732e70686f746f732e74696c652e756e617661696c61626c65</key>
 	<string>เปิดคลังรูปภาพของคุณไม่ได้</string>
 	<key>m6d61636f732e70686f746f732e7475726e6f66662e626f6479</key>
-	<string>this stops photos for your journal and removes the scanned library details. photos already in your journal stay, and nothing changes in your photo library.</string>
+	<string>การดำเนินการนี้จะหยุดรูปภาพสำหรับ journal ของคุณ และนำรายละเอียดคลังรูปภาพที่สแกนออก รูปภาพที่อยู่ใน journal ของคุณแล้วจะยังอยู่ และไม่มีอะไรเปลี่ยนในคลังรูปภาพ</string>
 	<key>m6d61636f732e70686f746f732e7475726e6f66662e7469746c65</key>
-	<string>turn off photos?</string>
+	<string>ปิดรูปภาพไหม?</string>
 	<key>m6d61636f732e73637265656e73686f742e616363657373746f796f7572666f6c646572</key>
 	<string>แอป solstone ไม่มีสิทธิ์เข้าถึงโฟลเดอร์ ⁨%1$@⁩ ของคุณ</string>
 	<key>m6d61636f732e73637265656e73686f742e616c6c6f666974</key>
@@ -2593,7 +2593,7 @@
 	<key>m6d61636f732e73637265656e73686f742e666f6c646572</key>
 	<string>โฟลเดอร์</string>
 	<key>m6d61636f732e73637265656e73686f742e666f6c646572756e7265616461626c65</key>
-	<string>can't read your ⁨%1$@⁩ folder right now.</string>
+	<string>ตอนนี้อ่านโฟลเดอร์ ⁨%1$@⁩ ของคุณไม่ได้</string>
 	<key>m6d61636f732e73637265656e73686f742e66726f6d</key>
 	<string>จาก ⁨%1$@⁩</string>
 	<key>m6d61636f732e73637265656e73686f742e66726f6d6265666f7265746f646179</key>
@@ -2657,9 +2657,9 @@
 	<key>m6d61636f732e73657474696e67732e6167656e74696e737472756374696f6e73</key>
 	<string>คำแนะนำสำหรับเอเจนต์</string>
 	<key>m6d61636f732e73657474696e67732e616c657274736172656f6666686973746f7279737461797368657265</key>
-	<string>alerts are off. history stays here.</string>
+	<string>ปิดการแจ้งเตือนอยู่ ประวัติยังอยู่ที่นี่</string>
 	<key>m6d61636f732e73657474696e67732e616c65727473666f726e65776e6f746573</key>
-	<string>alerts for new notes</string>
+	<string>การแจ้งเตือนสำหรับโน้ตใหม่</string>
 	<key>m6d61636f732e73657474696e67732e616c7265616479616c6c6f77656472656f70656e736f6c73746f6e65</key>
 	<string>อนุญาตแล้วใช่ไหม? เปิด solstone อีกครั้ง</string>
 	<key>m6d61636f732e73657474696e67732e616c7265616479706169726564</key>
@@ -2683,7 +2683,7 @@
 	<key>m6d61636f732e73657474696e67732e636f6e6e656374</key>
 	<string>เชื่อมต่อ</string>
 	<key>m6d61636f732e73657474696e67732e636f6e6e656374616a6f75726e616c746f6f70656e686973746f7279</key>
-	<string>connect a journal to open history.</string>
+	<string>เชื่อมต่อกับ journal เพื่อเปิดประวัติ</string>
 	<key>m6d61636f732e73657474696e67732e63757272656e746c796f70656e61707073</key>
 	<string>แอปที่เปิดอยู่</string>
 	<key>m6d61636f732e73657474696e67732e63757272656e746c797573696e67</key>
@@ -2691,7 +2691,7 @@
 	<key>m6d61636f732e73657474696e67732e6465627567</key>
 	<string>ดีบัก</string>
 	<key>m6d61636f732e73657474696e67732e64656c69766572656471756965746c79746f6e6f74696669636174696f6e63656e7465727475726e6f6e62616e6e657273616e64736f756e646966796f7577616e747468656d6f6e73637265656e</key>
-	<string>delivered quietly to Notification Center. turn on banners and sound if you want them on screen.</string>
+	<string>ส่งแบบเงียบไปยังศูนย์การแจ้งเตือน เปิดแบนเนอร์และเสียงหากต้องการให้แสดงบนหน้าจอ</string>
 	<key>m6d61636f732e73657474696e67732e64657461696c73</key>
 	<string>รายละเอียด</string>
 	<key>m6d61636f732e73657474696e67732e646973636f6e6e656374</key>
@@ -2711,15 +2711,15 @@
 	<key>m6d61636f732e73657474696e67732e6869646577696e646f777377686f73657469746c65636f6e7461696e7374686573656b6579776f726473</key>
 	<string>ซ่อนหน้าต่างที่มีคำเหล่านี้ในชื่อ</string>
 	<key>m6d61636f732e73657474696e67732e686973746f7279</key>
-	<string>history</string>
+	<string>ประวัติ</string>
 	<key>m6d61636f732e73657474696e67732e686973746f727969736e747265616479696e746869736a6f75726e616c796574</key>
-	<string>history isn't ready in this journal yet.</string>
+	<string>ประวัติยังไม่พร้อมใน journal นี้</string>
 	<key>m6d61636f732e73657474696e67732e68747470736c696e6b736f6c73746f6e65617070</key>
 	<string>https://link.solstone.app</string>
 	<key>m6d61636f732e73657474696e67732e69636f6e737461746573</key>
 	<string>สถานะไอคอน</string>
 	<key>m6d61636f732e73657474696e67732e69666970686f6e656d6972726f72696e6769736f6e6d61636f736d6179616c736f6d6972726f72616c6572747366726f6d796f75726970686f6e65</key>
-	<string>if iPhone Mirroring is on, macos may also mirror alerts from your iphone.</string>
+	<string>หากเปิดใช้การสะท้อนหน้าจอ iPhone อยู่ macos อาจสะท้อนการแจ้งเตือนจาก iphone ของคุณด้วย</string>
 	<key>m6d61636f732e73657474696e67732e69666974636f6e6e65637473616761696e6974636f6d65736261636b</key>
 	<string>หากเชื่อมต่ออีกครั้ง จะกลับมาใช้ค่าเริ่มต้น หากต้องการให้ปิดไว้ ให้ปิดโดยตรง</string>
 	<key>m6d61636f732e73657474696e67732e6966736f6c73746f6e6569736f6e696e73797374656d73657474696e6773</key>
@@ -2743,7 +2743,7 @@
 	<key>m6d61636f732e73657474696e67732e6c6f6f6b696e67666f72796f75726a6f75726e616c6f6e746869736d6163</key>
 	<string>กำลังค้นหา journal ของคุณบน mac เครื่องนี้</string>
 	<key>m6d61636f732e73657474696e67732e6d61636f736973626c6f636b696e67616c65727473686973746f7279737461797368657265</key>
-	<string>macos is blocking alerts. history stays here.</string>
+	<string>macos บล็อกการแจ้งเตือนอยู่ ประวัติยังอยู่ที่นี่</string>
 	<key>m6d61636f732e73657474696e67732e6d61636f736973626c6f636b696e677468657365796f7563616e7475726e</key>
 	<string>macOS บล็อกรายการเหล่านี้อยู่ คุณเปิดใหม่ได้ทุกเมื่อ</string>
 	<key>m6d61636f732e73657474696e67732e6d62</key>
@@ -2771,19 +2771,19 @@
 	<key>m6d61636f732e73657474696e67732e6e6f7468696e676d6f766564796f75726a6f75726e616c776173616c7761797368657265</key>
 	<string>ไม่มีการย้ายข้อมูล journal ของคุณอยู่ที่นี่ตั้งแต่แรก คุณจำได้จากเครื่องหมาย</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e686973746f7279</key>
-	<string>notification history</string>
+	<string>ประวัติการแจ้งเตือน</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e686973746f727969736e747265616479696e796f75726a6f75726e616c796574757064617465796f75726a6f75726e616c746f6f70656e697468657265</key>
-	<string>notification history isn't ready in your journal yet. update your journal to open it here.</string>
+	<string>ประวัติการแจ้งเตือนยังไม่พร้อมใน journal ของคุณ อัปเดต journal เพื่อเปิดที่นี่</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e73</key>
 	<string>การแจ้งเตือน</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172656f6666696e6d61636f7373797374656d73657474696e67736f70656e73797374656d73657474696e67736e6f74696669636174696f6e73736f6c73746f6e65746f616c6c6f777468656d</key>
-	<string>notifications are off in macos system settings. open System Settings &gt; Notifications &gt; solstone to allow them.</string>
+	<string>ปิดการแจ้งเตือนอยู่ในการตั้งค่าระบบของ macos เปิดการตั้งค่าระบบ &gt; การแจ้งเตือน &gt; solstone เพื่ออนุญาต</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172656f6e666f72746869736d6163</key>
-	<string>notifications are on for this mac.</string>
+	<string>การแจ้งเตือนสำหรับ mac เครื่องนี้เปิดอยู่</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172657475726e65646f6666666f72736f6c73746f6e65</key>
 	<string>การแจ้งเตือนของ solstone ปิดอยู่</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736f6e746869736d6163</key>
-	<string>notifications on this mac</string>
+	<string>การแจ้งเตือนบน mac เครื่องนี้</string>
 	<key>m6d61636f732e73657474696e67732e6e6f77656273697465736c6566746f7574</key>
 	<string>ไม่มีเว็บไซต์ที่เว้นไว้</string>
 	<key>m6d61636f732e73657474696e67732e6f6e736f6c73746f6e6563616e72656164746865736562726f777365727377696e646f77</key>
@@ -2791,17 +2791,17 @@
 	<key>m6d61636f732e73657474696e67732e6f70656e696e66696e646572</key>
 	<string>เปิดใน Finder</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e6d61636f7373797374656d73657474696e6773</key>
-	<string>open macos system settings</string>
+	<string>เปิดการตั้งค่าระบบของ macos</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e6e6f74696669636174696f6e686973746f7279</key>
-	<string>open notification history</string>
+	<string>เปิดประวัติการแจ้งเตือน</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e6e6f74696669636174696f6e73657474696e6773</key>
 	<string>เปิดการตั้งค่าการแจ้งเตือน</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e73797374656d73657474696e6773</key>
 	<string>เปิดการตั้งค่าระบบ</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e796f75726a6f75726e616c746f7265616470617374616e64756e726561646e6f74696669636174696f6e73</key>
-	<string>open your journal to read past and unread notifications.</string>
+	<string>เปิด journal ของคุณเพื่ออ่านการแจ้งเตือนที่ผ่านมาและที่ยังไม่ได้อ่าน</string>
 	<key>m6d61636f732e73657474696e67732e70616972616a6f75726e616c6669727374746f726561646e6f74696669636174696f6e686973746f7279</key>
-	<string>pair a journal first to read notification history.</string>
+	<string>จับคู่กับ journal ก่อนเพื่ออ่านประวัติการแจ้งเตือน</string>
 	<key>m6d61636f732e73657474696e67732e706169726564</key>
 	<string>จับคู่แล้ว ✓</string>
 	<key>m6d61636f732e73657474696e67732e70616972696e67</key>
@@ -2839,7 +2839,7 @@
 	<key>m6d61636f732e73657474696e67732e7365676d656e74736172656b6570746f6e746869736d6163756e74696c</key>
 	<string>ช่วงจะเก็บไว้บน mac เครื่องนี้จนกว่า journal ของคุณจะกลับมา</string>
 	<key>m6d61636f732e73657474696e67732e73656e64746573746e6f74696669636174696f6e</key>
-	<string>send test notification</string>
+	<string>ส่งการแจ้งเตือนทดสอบ</string>
 	<key>m6d61636f732e73657474696e67732e73657475706775696465736f6c73746f6e65617070696e7374616c6c</key>
 	<string>คู่มือการตั้งค่า: solstone.app/install</string>
 	<key>m6d61636f732e73657474696e67732e736574757074686570616964706c616e</key>
@@ -2869,7 +2869,7 @@
 	<key>m6d61636f732e73657474696e67732e74657374636f6e6e656374696f6e</key>
 	<string>ทดสอบการเชื่อมต่อ</string>
 	<key>m6d61636f732e73657474696e67732e74657374726571756573746564666f72746869736d6163</key>
-	<string>test requested for this mac.</string>
+	<string>ส่งคำขอทดสอบสำหรับ mac เครื่องนี้แล้ว</string>
 	<key>m6d61636f732e73657474696e67732e74686569727072697661746577696e646f77737265616368796f75726a6f75726e616c</key>
 	<string>หน้าต่างส่วนตัวของเบราว์เซอร์เหล่านั้นจะเข้าสู่ journal ของคุณ</string>
 	<key>m6d61636f732e73657474696e67732e746869736973736f6c73746f6e65666f726d61636f73746865736f6c73746f6e65</key>
@@ -2884,7 +2884,7 @@
 หากไม่ซิงก์ ให้ตรวจสอบ "การตั้งค่า" → "journal"
 ซอร์ส: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e67732e746869736a6f75726e616c646f65736e7468617665686973746f7279796574</key>
-	<string>this journal doesn't have history yet.</string>
+	<string>journal นี้ยังไม่มีประวัติ</string>
 	<key>m6d61636f732e73657474696e67732e746869736c696e6b6973666f7261646966666572656e746a6f75726e616c</key>
 	<string>ลิงก์นี้ใช้กับ journal อื่น สลับไปยัง journal นั้นไหม?</string>
 	<key>m6d61636f732e73657474696e67732e74686973726561647374686577696e646f777469746c65616e646b65657073</key>
@@ -2892,17 +2892,17 @@
 	<key>m6d61636f732e73657474696e67732e7469746c657061747465726e73</key>
 	<string>รูปแบบชื่อ</string>
 	<key>m6d61636f732e73657474696e67732e747279616761696e</key>
-	<string>try again</string>
+	<string>ลองอีกครั้ง</string>
 	<key>m6d61636f732e73657474696e67732e7475726e6f6e62616e6e657273</key>
 	<string>เปิดแบนเนอร์</string>
 	<key>m6d61636f732e73657474696e67732e7475726e6f6e62616e6e657273616e64736f756e64</key>
-	<string>turn on banners and sound</string>
+	<string>เปิดแบนเนอร์และเสียง</string>
 	<key>m6d61636f732e73657474696e67732e756e6c6f636b746869736d6163746f6f70656e6974</key>
-	<string>unlock this mac to open it.</string>
+	<string>ปลดล็อก mac เครื่องนี้เพื่อเปิด</string>
 	<key>m6d61636f732e73657474696e67732e756e73796e6365647365676d656e74736172656e6576657264656c65746564</key>
 	<string>ช่วงที่ยังไม่ซิงก์จะไม่ถูกลบ</string>
 	<key>m6d61636f732e73657474696e67732e757064617465796f75726a6f75726e616c746f726561646e6f74696669636174696f6e686973746f7279</key>
-	<string>update your journal to read notification history.</string>
+	<string>อัปเดต journal ของคุณเพื่ออ่านประวัติการแจ้งเตือน</string>
 	<key>m6d61636f732e73657474696e67732e757365316d696e7574657365676d656e7473696e73746561646f6635</key>
 	<string>ใช้ช่วงละ 1 นาทีแทน 5 นาทีเพื่อทดสอบ</string>
 	<key>m6d61636f732e73657474696e67732e76696577737461747573</key>
@@ -2928,7 +2928,7 @@
 	<key>m6d61636f732e73657474696e67732e796f75726a6f75726e616c697367657474696e676974736f776e617070</key>
 	<string>journal ของคุณกำลังจะมีแอปของตัวเอง</string>
 	<key>m6d61636f732e73657474696e67732e796f75726a6f75726e616c69736e74726561636861626c6572696768746e6f77796f75726c6f63616c616c657274707265666572656e636562656c6f7769737374696c6c7361766564</key>
-	<string>your journal isn't reachable right now. your local alert preference below is still saved.</string>
+	<string>ตอนนี้เชื่อมต่อกับ journal ของคุณไม่ได้ ค่ากำหนดการแจ้งเตือนบนเครื่องด้านล่างยังบันทึกอยู่</string>
 	<key>m6d61636f732e73657474696e67732e796f75726d656d6f7269657361726573656e746f6e6c79746f796f7572</key>
 	<string>ความทรงจำของคุณจะถูกส่งไปยัง journal ที่คุณตั้งค่าไว้เท่านั้น จะไม่ส่งข้อมูลอื่นหรือส่งไปที่อื่น</string>
 	<key>m6d61636f732e73657474696e6773766965772e61637469766974796b65657073676f696e677768656e796f757061757365616e647768656e73637265656e616e</key>
@@ -3070,9 +3070,9 @@
 	<key>m6d61636f732e73746f726167652e6e65787473617665</key>
 	<string>จะบันทึกครั้งถัดไปใน ⁨%1$@⁩:⁨%2$@⁩</string>
 	<key>m6d61636f732e7465726d696e616c2e68656c7065726661696c6564</key>
-	<string>terminal intake stopped and couldn't start again on its own.</string>
+	<string>การรับข้อมูลเทอร์มินัลหยุดลง และเริ่มใหม่เองไม่ได้</string>
 	<key>m6d61636f732e7465726d696e616c2e6d6f76656f6c64617070</key>
-	<string>move solstone for tmux in</string>
+	<string>ย้าย solstone สำหรับ tmux เข้ามา</string>
 	<key>m6d61636f732e7465726d696e616c636f6e74696e75697479706c616e2e737461747573</key>
 	<string>สถานะ ⁨%1$@⁩</string>
 	<key>m6d61636f732e7465726d696e616c74616b656f7665722e6a6f75726e616c756e726561636861626c65</key>
@@ -3366,20 +3366,20 @@
 	<key>m6d61636f732e76657273696f6e2e756e6b6e6f776e</key>
 	<string>ไม่ทราบ</string>
 	<key>m6d61636f732e77656274696c652e6261722e6d6f7265</key>
-	<string>more options</string>
+	<string>ตัวเลือกเพิ่มเติม</string>
 	<key>m6d61636f732e77656274696c652e6261722e72656c6f6164</key>
-	<string>reload</string>
+	<string>โหลดใหม่</string>
 	<key>m6d61636f732e77656274696c652e62757379</key>
-	<string>too many tiles are open on your journal. close one you're not using, or try again later.</string>
+	<string>เปิดไทล์ไว้ใน journal ของคุณมากเกินไป ปิดไทล์ที่ไม่ได้ใช้ หรือลองอีกครั้งภายหลัง</string>
 	<key>m6d61636f732e77656274696c652e63616e746f70656e</key>
-	<string>this tile can't open right now. try again in a moment.</string>
+	<string>ตอนนี้ไทล์นี้เปิดไม่ได้ ลองอีกครั้งในอีกสักครู่</string>
 	<key>m6d61636f732e77656274696c652e636c6f736564</key>
-	<string>this tile closed. open it again from home if it's still there.</string>
+	<string>ไทล์นี้ปิดลง เปิดอีกครั้งจากหน้าหลักหากยังอยู่</string>
 	<key>m6d61636f732e77656274696c652e6d656e752e6d616e616765</key>
-	<string>manage in tiles</string>
+	<string>จัดการในไทล์</string>
 	<key>m6d61636f732e77656274696c652e6d656e752e72656c6f6164</key>
-	<string>reload tile</string>
+	<string>โหลดไทล์ใหม่</string>
 	<key>m6d61636f732e77656274696c652e6f66666c696e65</key>
-	<string>your journal isn't reachable right now. reconnect to open this tile.</string>
+	<string>ตอนนี้เชื่อมต่อกับ journal ของคุณไม่ได้ เชื่อมต่อใหม่เพื่อเปิดไทล์นี้</string>
 </dict>
 </plist>

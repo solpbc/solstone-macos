@@ -12,10 +12,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ en espera de sincronización</string>
 			<key>one</key>
-			<string>1 waiting to sync</string>
+			<string>1 en espera de sincronización</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ waiting to sync</string>
+			<string>⁨%2$@⁩ en espera de sincronización</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6170702e7365676d656e746b6570746f6e746869736d61632e6e61746976652e706c7572616c</key>
@@ -1936,10 +1938,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
+			<key>many</key>
+			<string>⁨%2$@⁩ de recuerdos en espera</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ memory waiting</string>
+			<string>⁨%2$@⁩ recuerdo en espera</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ memories waiting</string>
+			<string>⁨%2$@⁩ recuerdos en espera</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70617573652e6465636b686f757273</key>

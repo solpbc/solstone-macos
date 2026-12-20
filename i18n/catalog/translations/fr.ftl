@@ -838,7 +838,7 @@ macos.desktopimportpage.choosefiles = choisir des fichiers…
 
 macos.desktopimportpage.moreimports = autres importations
 
-macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = impossible de lire les importations sur cet appareil. rien n’a été supprimé. réessaie pour les recharger.
+macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = impossible de lire les importations sur cet appareil. rien n’a été retiré. réessaie pour les recharger.
 
 macos.desktopimportpage.files = fichiers
 
@@ -3923,7 +3923,7 @@ macos.glow.state.miclost = microphone déconnecté · passage en saisie
 macos.glow.state.micmissing = aucun microphone trouvé · saisie uniquement
 macos.glow.state.micselectedmissing = microphone sélectionné non connecté · saisie uniquement
 macos.glow.state.micunavailable = microphone indisponible · saisie uniquement
-macos.glow.state.notready = lueur pas encore prête sur cet appareil. sa configuration depuis ton journal doit encore se terminer.
+macos.glow.state.notready = la lueur n’est pas encore prête sur cet appareil. sa configuration depuis ton journal doit encore se terminer.
 macos.glow.state.openfailed = impossible d’ouvrir la lueur pour le moment. réessaie dans un instant.
 macos.glow.state.savefailed.generic = impossible d’enregistrer une lueur sur cet appareil. réessaie dans un instant.
 macos.glow.state.savefailed.storagefull = impossible d’enregistrer une lueur, car l’espace de stockage est plein. libère de l’espace sur cet appareil et réessaie.
@@ -3964,7 +3964,7 @@ macos.settings.connectajournaltoopenhistory = connecte un journal pour ouvrir l�
 macos.settings.deliveredquietlytonotificationcenterturnonbannersandsoundifyouwantthemonscreen = distribuées discrètement dans le Centre de notifications. active les bannières et les sons si tu veux les voir à l’écran.
 macos.settings.history = historique
 macos.settings.historyisntreadyinthisjournalyet = l’historique n’est pas encore prêt dans ce journal.
-macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = si Recopie de l’iPhone est activé, macos peut aussi afficher les alertes de ton iphone.
+macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = si la Recopie de l’iPhone est activée, macos peut aussi afficher les alertes de ton iphone.
 macos.settings.macosisblockingalertshistorystayshere = macos bloque les alertes. l’historique reste ici.
 macos.settings.notificationhistory = historique des notifications
 macos.settings.notificationhistoryisntreadyinyourjournalyetupdateyourjournaltoopenithere = l’historique des notifications n’est pas encore prêt dans ton journal. mets à jour ton journal pour l’ouvrir ici.
@@ -3984,10 +3984,10 @@ macos.settings.unlockthismactoopenit = déverrouille ce mac pour l’ouvrir.
 macos.settings.updateyourjournaltoreadnotificationhistory = mets à jour ton journal pour lire l’historique des notifications.
 macos.settings.yourjournalisntreachablerightnowyourlocalalertpreferencebelowisstillsaved = ton journal n’est pas joignable pour le moment. ta préférence d’alerte locale ci-dessous reste enregistrée.
 macos.terminal.helperfailed = la réception du terminal s’est arrêtée et n’a pas pu redémarrer toute seule.
-macos.terminal.moveoldapp = transférer solstone for tmux
+macos.terminal.moveoldapp = transférer solstone pour tmux dans cette app
 macos.webtile.bar.more = plus d’options
 macos.webtile.bar.reload = recharger
-macos.webtile.busy = trop de tuiles sont ouvertes sur ton journal. ferme-en une que tu n’utilises pas ou réessaie plus tard.
+macos.webtile.busy = trop de tuiles sont ouvertes sur ton journal. fermes-en une que tu n’utilises pas ou réessaie plus tard.
 macos.webtile.cantopen = impossible d’ouvrir cette tuile pour le moment. réessaie dans un instant.
 macos.webtile.closed = cette tuile s’est fermée. rouvre-la depuis l’accueil si elle y est encore.
 macos.webtile.menu.manage = gérer dans les tuiles
