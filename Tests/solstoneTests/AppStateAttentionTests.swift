@@ -167,14 +167,6 @@ struct AppStateAttentionTests {
         #expect(!eval(pairingIdentityRead: .failed))
         #expect(!eval(needsJournalMarkConfirmation: true))
         #expect(!eval(canResumeKeyedComparison: true))
-
-        #if SOLSTONE_SPL2
-        // Under SOLSTONE_SPL2=1, live AppState.isNeverPairedLocalOnly honors canResumeKeyedComparison too.
-        let freshSPL2 = makeState(config: AppConfig(serviceMode: nil))
-        #expect(!freshSPL2.canResumeKeyedComparison)
-        #expect(freshSPL2.isNeverPairedLocalOnly)
-        #expect(!eval(canResumeKeyedComparison: true))
-        #endif
     }
 
     @Test func serviceNeedsAttentionFalseWhenExternalUploadConfigPresent() {

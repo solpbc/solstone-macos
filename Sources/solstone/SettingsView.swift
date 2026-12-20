@@ -475,13 +475,15 @@ struct SettingsView: View {
                 }
                 journalMarkDriver.startIfUnconfirmed(appState: appState)
             }
-            freshFlow.armWaitingProbe()
-            if let mark = freshFlow.discoveredJournalMark {
-                applyDiscoveredFreshJournalMark(mark)
+            if !appState.deckHasJournal && !appState.showsConfiguredJournal {
+                freshFlow.armWaitingProbe()
+                if let mark = freshFlow.discoveredJournalMark {
+                    applyDiscoveredFreshJournalMark(mark)
+                }
             }
         }
         .onChange(of: freshFlow.state) { _, newState in
-            if newState == .waitingForJournal {
+            if newState == .waitingForJournal, !appState.deckHasJournal && !appState.showsConfiguredJournal {
                 freshFlow.armWaitingProbe()
             } else {
                 freshFlow.cancelWaitingProbe()
@@ -596,6 +598,13 @@ struct SettingsView: View {
     }
 
     private func applyDiscoveredFreshJournalMark(_ mark: JournalMark) {
+        guard !appState.deckHasJournal,
+              !appState.showsConfiguredJournal,
+              !appState.tunnelLifecycleOwner.hasPersistedPairing
+        else {
+            freshFlow.cancelWaitingProbe()
+            return
+        }
         localJournalMark = mark
         localDiscoveryCompleted = true
         if shelf == .home {
@@ -697,6 +706,7 @@ struct SettingsView: View {
         }
         switch state {
         case .paired, .alreadyConnected, .switched:
+            freshFlow.cancelWaitingProbe()
             showPairingFlow = false
             relinkNeedsPairingLink = false
             pairingLink = ""

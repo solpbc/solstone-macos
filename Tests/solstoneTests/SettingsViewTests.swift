@@ -598,12 +598,28 @@ struct SettingsViewTests {
         let contentSection = try extractSection(from: settingsSource, named: "settingsContent")
         let serviceTabSection = try extractSection(from: settingsSource, named: "serviceTab")
 
-        // Single owner on settingsContent: arms on appear, consumes discovered mark, reacts to changes, cancels on disappear.
+        // Single owner on settingsContent: arms on appear (unpaired only), consumes discovered mark, reacts to changes, cancels on disappear.
+        #expect(contentSection.contains("!appState.deckHasJournal && !appState.showsConfiguredJournal"))
         #expect(contentSection.contains("freshFlow.armWaitingProbe()"))
         #expect(contentSection.contains("if let mark = freshFlow.discoveredJournalMark"))
         #expect(contentSection.contains(".onChange(of: freshFlow.state)"))
         #expect(contentSection.contains(".onChange(of: freshFlow.discoveredJournalMark)"))
         #expect(contentSection.contains("freshFlow.cancelWaitingProbe()"))
+
+        // Already-paired guard on applyDiscoveredFreshJournalMark & handlePairingStateChange cancels any stale waiting probe.
+        let applyStart = try #require(settingsSource.range(of: "private func applyDiscoveredFreshJournalMark"))
+        let applyEnd = try #require(settingsSource[applyStart.lowerBound...].range(of: "func detailContent"))
+        let applySection = settingsSource[applyStart.lowerBound..<applyEnd.lowerBound]
+        #expect(applySection.contains("!appState.deckHasJournal"))
+        #expect(applySection.contains("!appState.showsConfiguredJournal"))
+        #expect(applySection.contains("!appState.tunnelLifecycleOwner.hasPersistedPairing"))
+        #expect(applySection.contains("freshFlow.cancelWaitingProbe()"))
+
+        let pairingStart = try #require(settingsSource.range(of: "func handlePairingStateChange"))
+        let pairingEnd = try #require(settingsSource[pairingStart.lowerBound...].range(of: "func confirmJournalMark"))
+        let pairingSection = settingsSource[pairingStart.lowerBound..<pairingEnd.lowerBound]
+        #expect(pairingSection.contains("case .paired, .alreadyConnected, .switched:"))
+        #expect(pairingSection.contains("freshFlow.cancelWaitingProbe()"))
 
         // No duplicate lifecycle hooks or tab-switch cancellations in serviceTab or DesktopShellViews.
         #expect(!serviceTabSection.contains(".onChange(of: freshFlow"))

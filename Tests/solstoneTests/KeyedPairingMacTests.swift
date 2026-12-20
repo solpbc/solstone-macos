@@ -627,6 +627,8 @@ struct KeyedPairingMacTests {
         #expect(owner.cachedKeyedPhase == nil)
         #expect(owner.connectionVerdict.failureCause == .revoked)
         #expect(!appState.canResumeKeyedComparison)
+        #expect(!appState.isNeverPairedLocalOnly)
+        #expect(appState.serviceNeedsAttention)
         if case .pairAgain = appState.journalPill {} else { Issue.record("revocation lost after slot removal") }
         #expect(transport.disconnectCount >= 1)
         await owner.stop()
@@ -1094,6 +1096,8 @@ struct KeyedPairingMacTests {
             model.keyedComparisonClosed()
             #expect(model.connectionStepState == .idle)
             #expect(state.canResumeKeyedComparison)
+            #expect(!state.isNeverPairedLocalOnly)
+            #expect(state.journalPill == .confirmMark(waiting: 0))
             let driver = JournalMarkConfirmationDriver()
             driver.reaskUnconfirmed(appState: state)
             try await waitUntil { driver.phase == .valid(mark) }
