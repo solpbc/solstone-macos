@@ -443,6 +443,7 @@ enum AXContract {
         AXID.Settings.Setup.Journal.continue,
         AXID.Settings.Setup.Journal.retry,
         AXID.Settings.Setup.Journal.create,
+        AXID.Settings.Setup.Journal.replay,
         AXID.About.logo,
         AXID.About.title,
         AXID.About.aboutState,
