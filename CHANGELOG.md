@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.103] - 2026-12-20
+
 ### Changed
 
 - you can now start using the solstone app on your mac before you connect a journal. choose what to share, then see how many memories are waiting on this mac.
