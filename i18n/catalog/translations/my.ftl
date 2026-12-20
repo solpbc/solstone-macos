@@ -838,7 +838,7 @@ macos.desktopimportpage.choosefiles = ဖိုင်များ ရွေး�
 
 macos.desktopimportpage.moreimports = နောက်ထပ် ထည့်သွင်းမှုများ
 
-macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = ဤစက်ပေါ်ရှိ ထည့်သွင်းမှုများကို ဖတ်မရပါ။ မည်သည်ကိုမျှ မဖယ်ရှားထားပါ။ ထပ်စမ်းရန် solstone အက်ပ်ကို ပြန်စတင်ပါ။
+macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = ဤစက်ပေါ်ရှိ ထည့်သွင်းမှုများကို ဖတ်မရပါ။ မည်သည်ကိုမျှ မဖယ်ရှားထားပါ။ ၎င်းတို့ကို ပြန်ဖွင့်ရန် ထပ်စမ်းပါ။
 
 macos.desktopimportpage.files = ဖိုင်များ
 
@@ -3131,9 +3131,9 @@ macos.desktopimportpage.discovery.confirmhealthunsized = ဖိုင်တစ�
 
 macos.desktopimportpage.discovery.confirmmacjournalfolder = ဤ Mac သည် ဤဖိုင်တွဲထဲရှိ မှတ်တမ်းများ၊ ဓာတ်ပုံများနှင့် အသံဖိုင်များကို လိုအပ်ပါက ဓာတ်ပုံပြောင်းလဲလျက် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်အတွက် ထုတ်ယူဖိုင်တစ်ခုအဖြစ် ထုပ်ပိုးပေးမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
 
-macos.desktopimportpage.discovery.confirmmacjournalzipsized = ဤ Mac သည် ဤ { $size } ဖိုင်ထဲရှိ မှတ်တမ်းများ၊ ဓာတ်ပုံများနှင့် အသံဖိုင်များကို လိုအပ်ပါက ဓာတ်ပုံပြောင်းလဲလျက် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်အတွက် ထုတ်ယူဖိုင်တစ်ခုအဖြစ် ထုပ်ပိုးပေးမည်။ Apple Journal ထုတ်ယူဖိုင် မဟုတ်ပါက သို့မဟုတ် ထုပ်ပိုးမရပါက သင့်ဂျာနယ်ထံ ဘာမျှ မသွားပါ။ သင့်ဂျာနယ်က ထုတ်ယူဖိုင်ကို စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = ဤ mac သည် ဤ { $size } ဖိုင်ထဲရှိ ထည့်သွင်းချက်များ၊ ဓာတ်ပုံများနှင့် အသံဖိုင်များကို လိုအပ်ပါက ဓာတ်ပုံပြောင်းလဲလျက် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်အတွက် ထုတ်ယူဖိုင်တစ်ခုအဖြစ် ထုပ်ပိုးပေးမည်။ Apple Journal ထုတ်ယူဖိုင် မဟုတ်ပါက သို့မဟုတ် ထုပ်ပိုးမရပါက သင့်ဂျာနယ်ထံ ဘာမျှ မသွားပါ။ သင့်ဂျာနယ်က ထုတ်ယူဖိုင်ကို စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။
 
-macos.desktopimportpage.discovery.confirmmacjournalzipunsized = ဤ Mac သည် ဤဖိုင်ထဲရှိ မှတ်တမ်းများ၊ ဓာတ်ပုံများနှင့် အသံဖိုင်များကို လိုအပ်ပါက ဓာတ်ပုံပြောင်းလဲလျက် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်အတွက် ထုတ်ယူဖိုင်တစ်ခုအဖြစ် ထုပ်ပိုးပေးမည်။ Apple Journal ထုတ်ယူဖိုင် မဟုတ်ပါက သို့မဟုတ် ထုပ်ပိုးမရပါက သင့်ဂျာနယ်ထံ ဘာမျှ မသွားပါ။ သင့်ဂျာနယ်က ထုတ်ယူဖိုင်ကို စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = ဤ mac သည် ဤဖိုင်ထဲရှိ ထည့်သွင်းချက်များ၊ ဓာတ်ပုံများနှင့် အသံဖိုင်များကို လိုအပ်ပါက ဓာတ်ပုံပြောင်းလဲလျက် ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်အတွက် ထုတ်ယူဖိုင်တစ်ခုအဖြစ် ထုပ်ပိုးပေးမည်။ Apple Journal ထုတ်ယူဖိုင် မဟုတ်ပါက သို့မဟုတ် ထုပ်ပိုးမရပါက သင့်ဂျာနယ်ထံ ဘာမျှ မသွားပါ။ သင့်ဂျာနယ်က ထုတ်ယူဖိုင်ကို စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖယ်ရှားမည်။
 
 macos.desktopimportpage.discovery.confirmmixedbloggersized = ဤထည့်သွင်းမှုက Blogger ကိုသာ ယူသော်လည်း { $size } ဖိုင်တစ်ခုလုံး ထည့်သွင်းလုပ်ဆောင်ရန် သင့်ဂျာနယ်ထံ သွားမည်။ သင့်ဂျာနယ်က စစ်ဆေးပြီး ထည့်သွင်းမှု ပြီးဆုံးသည်နှင့် တင်ထားသော မိတ္တူကို အလိုအလျောက် ဖျက်ပစ်မည်။
 
@@ -3189,7 +3189,7 @@ macos.desktopimportpage.discovery.issueaccess = solstone အက်ပ်သည�
 
 macos.desktopimportpage.discovery.issuechanged = နောက်ဆုံးစစ်ဆေးပြီးနောက် ဤအရာ ပြောင်းလဲသွားသည်။ အသစ်ပြင်ထားသော အချက်အလက်များကို စစ်ဆေးပြီး ထပ်ရွေးပါ။
 
-macos.desktopimportpage.discovery.issuefailed = ဤအရာကို ထည့်သွင်းရန် မပြင်ဆင်နိုင်ခဲ့ပါ။ သင့်ဂျာနယ်ထံ ဘာမျှ မပို့ခဲ့ပါ။
+macos.desktopimportpage.discovery.issuefailed = ဤအရာကို ထည့်သွင်းရန် မပြင်ဆင်နိုင်ခဲ့ပါ။ သင့်ဂျာနယ်ထံ ဘာမျှ မရောက်ခဲ့ပါ။
 
 macos.desktopimportpage.discovery.issuegone = ထိုအရာသည် { $folder } ထဲတွင် မရှိတော့ပါ။ စာရင်းအသစ်ပြန်ယူရန် ထပ်စစ်ဆေးပါ။
 
@@ -3663,3 +3663,141 @@ macos.pairing.alreadypaired = ဤ mac သည် တွဲချိတ်ထာ�
 macos.pairing.disconnectfirst = ဤ mac သည် တွဲချိတ်ထားပြီးသား ဖြစ်သည်။ ဂျာနယ်အသစ် တွဲချိတ်ရန် ဤ mac ၏ ချိတ်ဆက်မှုကို ဦးစွာ ဖြတ်ပါ။ သင့်လက်ရှိ တွဲချိတ်မှု မပြောင်းလဲပါ။
 macos.pairing.compare = ပုံနှစ်ပုံလုံး၊ ၎င်းတို့၏ အရောင်နှင့် ထောင့်များ၊ စကားလုံးနှစ်လုံးလုံးကို သင့်ဂျာနယ်၏ ကွန်ရက်အက်ပ်ရှိ အမှတ်အသားနှင့် နှိုင်းယှဉ်ပါ။
 macos.pairing.details = အမှတ်အသား အပြည့်အစုံ
+macos.addmore.local.claudecode = Claude Code တွင် ရိုက်ထည့်ခဲ့သည်များ၊ ၎င်းမတိုင်မီ အဖြေနှင့် ဆက်ရှင်တစ်ခုစီ၏ နောက်ဆုံးအဖြေ
+macos.addmore.local.codex = Codex တွင် ရိုက်ထည့်ခဲ့သည်များ၊ ၎င်းမတိုင်မီ အဖြေနှင့် ဆက်ရှင်တစ်ခုစီ၏ နောက်ဆုံးအဖြေ
+macos.agents.automationwarning = ကိုယ်တိုင် ရိုက်ထည့်သည့် ဆက်ရှင်များအတွက်သာ ဤအရာကို သုံးပါ။ ဤနေရာတွင် အခြားကိရိယာတစ်ခုက { $agent } ကို မောင်းနှင် သို့မဟုတ် ကြားခံထိန်းချုပ်နေပါက အလိုအလျောက် အဝင်ဒေတာသည် သင့်အဝင်ဒေတာနှင့် တူညီနေမည်ဖြစ်သဖြင့် ရှောင်ပါ။
+macos.agents.checking = ဆက်ရှင်များ စစ်ဆေးနေသည်…
+macos.agents.checkingdetail = သင့် { $agent } ဆက်ရှင်များကို စစ်ဆေးနေသည်…
+macos.agents.choicehelper = "ဆက်ဖွင့်ထား" ဖြင့် ရှိပြီးသား ယခင်မှတ်တမ်းသည် သင့်ဂျာနယ်ထဲသို့ ဝင်ရောက်မည်ဖြစ်ပြီး ဆက်ရှင်အသစ်များအတွက် ရင်းမြစ်ကို ဆက်ဖွင့်ထားမည်။ "တစ်ကြိမ် ထည့်သွင်း" ဖြင့် ရှိပြီးသား ယခင်မှတ်တမ်းကို တစ်ကြိမ် ထည့်သွင်းမည်ဖြစ်ပြီး ရင်းမြစ် ပိတ်ထားဆဲ ဖြစ်မည်။
+macos.agents.claudecode.takesin = solstone အက်ပ်သည် Claude Code တွင် ရိုက်ထည့်ခဲ့သည်များ၊ ၎င်းမတိုင်မီ အဖြေနှင့် ဆက်ရှင် မိနစ် 30 တိတ်ဆိတ်ပြီးနောက် ဆက်ရှင်တစ်ခုစီ၏ နောက်ဆုံးအဖြေတို့ကို လက်ခံသည်။ အားလုံး သင့်ဂျာနယ်ထဲသို့ ရောက်သည်။ ကိရိယာ အထွက်နှင့် အပြန်အလှန် မပါသည့် သို့မဟုတ် SDK ဆက်ရှင်များ မပါဝင်ပါ။ Claude Code က သိမ်းထားသည့် စာသားမှတ်တမ်းများထက် ပိုဟောင်းသော မေးခွန်းများသည် အဖြေမပါဘဲ ရောက်ရှိမည်။
+macos.agents.codex.takesin = solstone အက်ပ်သည် Codex တွင် ရိုက်ထည့်ခဲ့သည်များ၊ ၎င်းမတိုင်မီ အဖြေနှင့် ဆက်ရှင် မိနစ် 30 တိတ်ဆိတ်ပြီးနောက် ဆက်ရှင်တစ်ခုစီ၏ နောက်ဆုံးအဖြေတို့ကို လက်ခံသည်။ အားလုံး သင့်ဂျာနယ်ထဲသို့ ရောက်သည်။ ကိရိယာ အထွက်နှင့် အပြန်အလှန် မပါသည့် သို့မဟုတ် SDK ဆက်ရှင်များ မပါဝင်ပါ။
+macos.agents.importing = ယခင်မှတ်တမ်း ထည့်သွင်းနေသည်…
+macos.agents.importingdetail = သင့် { $agent } ယခင်မှတ်တမ်းကို ထည့်သွင်းနေသည်…
+macos.agents.importonce = တစ်ကြိမ် ထည့်သွင်း
+macos.agents.keepon = ဆက်ဖွင့်ထား
+macos.agents.paused = solstone အက်ပ် ခဏရပ်ထားစဉ် ခဏရပ်ထားသည်။
+macos.agents.staysinjournal = ဤအရာကို ပိတ်လိုက်လျှင် သင့်ဂျာနယ်ထဲတွင် ရှိပြီးသားအရာများ ဆက်ရှိနေမည်။
+macos.agents.trouble = သင့် { $agent } ဆက်ရှင်များတွင် ပြဿနာရှိနေသည်။ သင့် { $agent } ဆက်ရှင် လုပ်ဆောင်မှုမှတ်တမ်းများကို ဖတ်နိုင်ကြောင်းနှင့် သင့်ဂျာနယ်သို့ ချိတ်ဆက်နိုင်ကာ နောက်ဆုံးဗားရှင်း ဖြစ်နေကြောင်း စစ်ဆေးပြီး ထပ်စမ်းပါ။
+macos.agents.troublesub = အပြီးသတ်မရပါ
+macos.agents.turnoff = ပိတ်
+macos.agents.waiting = { $count ->
+    *[other] { $display } ခု ထပ်တူညှိရန် စောင့်နေသည်
+}
+macos.desktopshellmodel.syncinglinger = ထပ်တူညှိနေသည်
+macos.desktopstatuspane.whatiswaiting = စောင့်နေသည့်အရာများ
+macos.glow.close.a11y = glow ပိတ်
+macos.glow.editor.placeholder.a11y = ရိုက်ထည့်ထားသည့် စဉ်းစားချက်
+macos.glow.guide.desktop.body = အသံမုဒ်တွင် မိုက်ခရိုဖုန်း ဖွင့်ထားပြီး မျှဝေသည့်အရာများသည် သင့်ဂျာနယ်ထဲသို့ တိုက်ရိုက် ရောက်သည်။ glow များသည် သင့်ကိုယ်ပိုင် အသံကိုလည်း သင့်ဂျာနယ်အား သင်ပေးသည်။
+macos.glow.guide.desktop.cta = နားလည်ပြီ
+macos.glow.guide.desktop.title = glow အလုပ်လုပ်ပုံ
+macos.glow.guide.footer.desktop = စာရိုက်ခြင်းက မိုက်ခရိုဖုန်းကို အသံပိတ်သည်။ အခြားဝင်းဒိုးသို့ ပြောင်းခြင်း၊ အရွယ်ချုံ့ခြင်း သို့မဟုတ် မျက်နှာပြင်ကို သော့ခတ်ခြင်းကလည်း glow ကို အဆုံးသတ်သည်။
+macos.glow.guide.footer.shortcuts.desktop = မည်သည့်နေရာမှမဆို glow ဖွင့်ရန် glow ဆက်တင်များတွင် ကီးဘုတ် ဖြတ်လမ်းတစ်ခုလည်း သတ်မှတ်နိုင်သည်။
+macos.glow.guide.mic.muted.a11y = မိုက်ခရိုဖုန်း အသံပိတ်ထားသည်
+macos.glow.guide.mic.on.a11y = မိုက်ခရိုဖုန်း ဖွင့်ထားသည်
+macos.glow.guide.motion.pause.a11y = လှုပ်ရှားမှုပုံများ ခဏရပ်
+macos.glow.guide.motion.play.a11y = လှုပ်ရှားမှုပုံများ ဖွင့်
+macos.glow.guide.tile.finish.caption.mac = esc၊ ⌘W သို့မဟုတ် ညာဘက်အပေါ် × ပေါ် မောက်စ်တင်
+macos.glow.guide.tile.finish.title = အပြီးသတ်
+macos.glow.guide.tile.open.caption.mac = အက်ပ်တွင် ⌘G · မီနူးဘား
+macos.glow.guide.tile.open.title = glow ဖွင့်
+macos.glow.guide.tile.type.caption.desktop = အလယ်ကို နှိပ် သို့မဟုတ် စာစရိုက်
+macos.glow.guide.tile.type.title = စာရိုက်မည်
+macos.glow.guide.tile.voice.caption.mac = အစွန်းကို နှိပ် သို့မဟုတ် ⌘⇧M
+macos.glow.guide.tile.voice.title = အသံသို့ ပြန်သွား
+macos.glow.home.action.hint.desktop = သင့်ဂျာနယ်ထဲသို့ စကားပြောရန် သို့မဟုတ် စာရိုက်ရန် သီးသန့် နေရာတစ်ခု ဖွင့်သည်
+macos.glow.menu.item = glow ဖွင့်
+macos.glow.mode.type.a11y = စာရိုက်မုဒ်သို့ ပြောင်း
+macos.glow.mode.voice.a11y = အသံမုဒ်သို့ ပြောင်း
+macos.glow.name = glow
+macos.glow.settings.guide.button = glow အလုပ်လုပ်ပုံ ပြ
+macos.glow.settings.inputs.heading = အဝင်များ
+macos.glow.settings.mic.default = စနစ် မူလသတ်မှတ်ချက်
+macos.glow.settings.mic.denied = မိုက်ခရိုဖုန်း ဝင်ရောက်အသုံးပြုခွင့် ပိတ်ထားသည်
+macos.glow.settings.mic.label = မိုက်ခရိုဖုန်း
+macos.glow.settings.mic.listfailed = မိုက်ခရိုဖုန်းများ စာရင်းပြမရပါ
+macos.glow.settings.mic.none = မိုက်ခရိုဖုန်း မတွေ့ပါ
+macos.glow.settings.mic.selectedmissing = { $name } ချိတ်ဆက်မထားပါ
+macos.glow.settings.openossettings = ဆက်တင်များ ဖွင့်
+macos.glow.settings.savefailed = glow ဆက်တင်များကို သိမ်းမရပါ။ ခဏနေ ထပ်စမ်းပါ။
+macos.glow.settings.scene.garden = ဥယျာဉ်
+macos.glow.settings.scene.heading = မြင်ကွင်း
+macos.glow.settings.scene.stars = ကြယ်များ
+macos.glow.settings.sensitivity.heading = အသံ တုံ့ပြန်နိုင်စွမ်း
+macos.glow.settings.sensitivity.help = အသံတိုးတိုးကို မြင်ကွင်းက မည်မျှ ပြင်းထန်စွာ တုံ့ပြန်မည်နည်း။
+macos.glow.settings.sensitivity.reset = 3x သို့ ပြန်ထား
+macos.glow.settings.shortcut.heading = ကီးဘုတ် ဖြတ်လမ်း
+macos.glow.settings.shortcut.help = ဤကွန်ပျူတာရှိ မည်သည့်နေရာမှမဆို glow ဖွင့်ပါ။
+macos.glow.settings.title = glow
+macos.glow.state.micdenied.desktop = မိုက်ခရိုဖုန်း ပိတ်ထားသည် · စာရိုက်သာ
+macos.glow.state.miclost = မိုက်ခရိုဖုန်း ချိတ်ဆက်မှု ပြတ်သွားသည် · စာရိုက်မုဒ်သို့ ပြောင်းပြီး
+macos.glow.state.micmissing = မိုက်ခရိုဖုန်း မတွေ့ပါ · စာရိုက်သာ
+macos.glow.state.micselectedmissing = ရွေးထားသည့် မိုက်ခရိုဖုန်း ချိတ်ဆက်မထားပါ · စာရိုက်သာ
+macos.glow.state.micunavailable = မိုက်ခရိုဖုန်း မရနိုင်ပါ · စာရိုက်သာ
+macos.glow.state.notready = glow သည် ဤစက်တွင် အဆင်သင့် မဖြစ်သေးပါ။ သင့်ဂျာနယ်မှ စီစဉ်သတ်မှတ်မှု ပြီးဆုံးရန် လိုသေးသည်။
+macos.glow.state.openfailed = glow ကို ယခု ဖွင့်မရပါ။ ခဏနေ ထပ်စမ်းပါ။
+macos.glow.state.savefailed.generic = glow ကို ဤစက်တွင် သိမ်းမရပါ။ ခဏနေ ထပ်စမ်းပါ။
+macos.glow.state.savefailed.storagefull = သိုလှောင်မှု ပြည့်နေသဖြင့် glow ကို သိမ်းမရပါ။ ဤစက်တွင် နေရာလွတ်အောင် လုပ်ပြီး ထပ်စမ်းပါ။
+macos.glow.state.sendconflict = glow ကို သင့်ဂျာနယ်ထဲ ထည့်မရသဖြင့် ဤစက်တွင် ကျန်ရှိနေသည်။
+macos.local.accept = အတည်ပြုလိုက်သည့်အခါ စောင့်နေသည့် သင့်အမှတ်တရများ ဤဂျာနယ်သို့ ရောက်သွားမည်။
+macos.local.added = { $time } တွင် ထည့်ထားသည်
+macos.local.connect = သင့်ဂျာနယ် ချိတ်ဆက်
+macos.local.count = { $count ->
+    *[other] အမှတ်တရ { $count } ခု စောင့်နေသည်
+}
+macos.local.create = သင့်ဂျာနယ် ဖန်တီး
+macos.local.demodevices = စက်များ
+macos.local.demonetwork = ကွန်ရက်
+macos.local.demopair = စက် တွဲချိတ်
+macos.local.demowhere = နေရာ ပြ
+macos.local.existing = ဂျာနယ် ရှိပြီးသား
+macos.local.find = ဂျာနယ် လည်ပတ်နေသည့် ကွန်ပျူတာတွင် သို့မဟုတ် တွဲချိတ်ထားပြီးသား စက်တစ်ခုခုတွင် သင့်ဂျာနယ်၏ ဒက်ရှ်ဘုတ်ကို ဖွင့်ပါ။
+macos.local.injournal = သင့်ဂျာနယ်ထဲတွင်
+macos.local.more = ဖုန်းတွင် နောက်ထပ်မှ စတင်ပါ။
+macos.local.range = မည်မျှ ယခင်အထိ ယူမည်ကို တစ်ကြိမ်သာ ရွေးရန် သင့်ဂျာနယ်ကို အရင် ချိတ်ဆက်ပါ။
+macos.local.replay = လှုပ်ရှားမှုပုံ ပြန်ဖွင့်
+macos.local.save = ဤစက်က သင့်ရွေးချယ်မှုကို သိမ်းမရပါ။ ထပ်စမ်းပါ။
+macos.local.start = စတင်မှတ်ထား
+macos.local.steps = ကွန်ရက် မြင်ကွင်းတွင် စက်များသို့ ဆင်းပြီး "စက် တွဲချိတ်" ကို ရွေးပါ။
+macos.local.tile = ဤ tile ကို ဖွင့်ရန် သင့်ဂျာနယ်ကို ချိတ်ဆက်ပါ။
+macos.local.unknown = ဤ mac သည် စောင့်နေသမျှအားလုံးကို မရေတွက်နိုင်ခဲ့ပါ။
+macos.local.waiting = သင့်ဂျာနယ်ကို မချိတ်ဆက်မချင်း သင့်အမှတ်တရများ ဤစက်တွင် စောင့်နေမည်။
+macos.local.welcome = ယခု စတင်နိုင်သည်။ သင့်ဂျာနယ်ကို မချိတ်ဆက်မချင်း သင့်အမှတ်တရများ ဤစက်တွင် စောင့်နေမည်။
+macos.photos.action.turnoff = ဓာတ်ပုံများ ပိတ်
+macos.photos.turnoff.body = ဤလုပ်ဆောင်မှုက သင့်ဂျာနယ်အတွက် ဓာတ်ပုံများကို ရပ်ပြီး စကင်ဖတ်ထားသည့် ဓာတ်ပုံစု အသေးစိတ်ကို ဖယ်ရှားသည်။ သင့်ဂျာနယ်ထဲတွင် ရှိပြီးသား ဓာတ်ပုံများ ဆက်ရှိနေပြီး သင့်ဓာတ်ပုံစုတွင် မည်သည့်အရာမျှ မပြောင်းလဲပါ။
+macos.photos.turnoff.title = ဓာတ်ပုံများ ပိတ်မည်လား။
+macos.screenshot.folderunreadable = သင့် { $name } ဖိုင်တွဲကို ယခု ဖတ်မရပါ။
+macos.settings.alertsareoffhistorystayshere = အချက်ပေးချက်များ ပိတ်ထားသည်။ ယခင်မှတ်တမ်း ဤနေရာတွင် ဆက်ရှိသည်။
+macos.settings.alertsfornewnotes = မှတ်စုအသစ်များအတွက် အချက်ပေးချက်များ
+macos.settings.connectajournaltoopenhistory = ယခင်မှတ်တမ်းကို ဖွင့်ရန် ဂျာနယ် ချိတ်ဆက်ပါ။
+macos.settings.deliveredquietlytonotificationcenterturnonbannersandsoundifyouwantthemonscreen = Notification Center သို့ အသံတိတ် ပေးပို့ထားသည်။ မျက်နှာပြင်ပေါ်တွင် လိုချင်ပါက အသိပေးဘောင်များနှင့် အသံကို ဖွင့်ပါ။
+macos.settings.history = ယခင်မှတ်တမ်း
+macos.settings.historyisntreadyinthisjournalyet = ဤဂျာနယ်တွင် ယခင်မှတ်တမ်း အဆင်သင့် မဖြစ်သေးပါ။
+macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = iPhone Mirroring ဖွင့်ထားပါက macos သည် သင့် iphone မှ အချက်ပေးချက်များကိုလည်း ထင်ဟပ်ပြသနိုင်သည်။
+macos.settings.macosisblockingalertshistorystayshere = macos က အချက်ပေးချက်များကို ပိတ်ဆို့ထားသည်။ ယခင်မှတ်တမ်း ဤနေရာတွင် ဆက်ရှိသည်။
+macos.settings.notificationhistory = အသိပေးချက် ယခင်မှတ်တမ်း
+macos.settings.notificationhistoryisntreadyinyourjournalyetupdateyourjournaltoopenithere = သင့်ဂျာနယ်တွင် အသိပေးချက် ယခင်မှတ်တမ်း အဆင်သင့် မဖြစ်သေးပါ။ ဤနေရာတွင် ဖွင့်ရန် သင့်ဂျာနယ်ကို အပ်ဒိတ်လုပ်ပါ။
+macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = macos စနစ်ဆက်တင်များတွင် အသိပေးချက်များ ပိတ်ထားသည်။ ခွင့်ပြုရန် System Settings > Notifications > solstone ကို ဖွင့်ပါ။
+macos.settings.notificationsareonforthismac = ဤ mac အတွက် အသိပေးချက်များ ဖွင့်ထားသည်။
+macos.settings.notificationsonthismac = ဤ mac ပေါ်ရှိ အသိပေးချက်များ
+macos.settings.openmacossystemsettings = macos System Settings ဖွင့်
+macos.settings.opennotificationhistory = အသိပေးချက် ယခင်မှတ်တမ်း ဖွင့်
+macos.settings.openyourjournaltoreadpastandunreadnotifications = ယခင်နှင့် မဖတ်ရသေးသည့် အသိပေးချက်များကို ဖတ်ရန် သင့်ဂျာနယ်ကို ဖွင့်ပါ။
+macos.settings.pairajournalfirsttoreadnotificationhistory = အသိပေးချက် ယခင်မှတ်တမ်းကို ဖတ်ရန် ဂျာနယ် အရင် တွဲချိတ်ပါ။
+macos.settings.sendtestnotification = စမ်းသပ် အသိပေးချက် ပို့
+macos.settings.testrequestedforthismac = ဤ mac အတွက် စမ်းသပ်ချက် တောင်းဆိုပြီး။
+macos.settings.thisjournaldoesnthavehistoryyet = ဤဂျာနယ်တွင် ယခင်မှတ်တမ်း မရှိသေးပါ။
+macos.settings.tryagain = ထပ်စမ်းပါ
+macos.settings.turnonbannersandsound = အသိပေးဘောင်များနှင့် အသံ ဖွင့်
+macos.settings.unlockthismactoopenit = ဖွင့်ရန် ဤ mac ကို သော့ဖွင့်ပါ။
+macos.settings.updateyourjournaltoreadnotificationhistory = အသိပေးချက် ယခင်မှတ်တမ်းကို ဖတ်ရန် သင့်ဂျာနယ်ကို အပ်ဒိတ်လုပ်ပါ။
+macos.settings.yourjournalisntreachablerightnowyourlocalalertpreferencebelowisstillsaved = သင့်ဂျာနယ်သို့ ယခု ချိတ်ဆက်မရပါ။ အောက်ရှိ စက်တွင်း အချက်ပေးချက် ဆက်တင်ကို သိမ်းထားဆဲ ဖြစ်သည်။
+macos.terminal.helperfailed = တာမီနယ် လက်ခံရရှိမှု ရပ်သွားပြီး အလိုအလျောက် ပြန်မစတင်နိုင်ခဲ့ပါ။
+macos.terminal.moveoldapp = solstone for tmux ကို ရွှေ့ထည့်
+macos.webtile.bar.more = နောက်ထပ် ရွေးစရာများ
+macos.webtile.bar.reload = ပြန်ဖွင့်
+macos.webtile.busy = သင့်ဂျာနယ်တွင် tile များ အလွန်များစွာ ဖွင့်ထားသည်။ အသုံးမပြုသည့် တစ်ခုကို ပိတ်ပါ သို့မဟုတ် နောက်မှ ထပ်စမ်းပါ။
+macos.webtile.cantopen = ဤ tile ကို ယခု ဖွင့်မရပါ။ ခဏနေ ထပ်စမ်းပါ။
+macos.webtile.closed = ဤ tile ပိတ်သွားသည်။ ရှိနေသေးပါက ပင်မမှ ပြန်ဖွင့်ပါ။
+macos.webtile.menu.manage = tiles တွင် စီမံ
+macos.webtile.menu.reload = tile ပြန်ဖွင့်
+macos.webtile.offline = သင့်ဂျာနယ်သို့ ယခု ချိတ်ဆက်မရပါ။ ဤ tile ကို ဖွင့်ရန် ပြန်ချိတ်ဆက်ပါ။

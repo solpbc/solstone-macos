@@ -1090,7 +1090,7 @@ macos.desktopimportpage.checkingyourjournal = dein Journal wird geprüft.
 
 macos.desktopimportpage.choosefiles = Dateien wählen…
 
-macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = die Importe auf diesem Gerät konnten nicht gelesen werden. nichts wurde entfernt. starte die solstone-App neu, um es noch einmal zu versuchen.
+macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = die Importe auf diesem Gerät konnten nicht gelesen werden. nichts wurde entfernt. versuch es noch einmal, um sie neu zu laden.
 
 macos.desktopimportpage.expired = abgelaufen
 
@@ -3153,9 +3153,9 @@ macos.desktopimportpage.discovery.confirmhealthunsized = die gesamte Datei geht 
 
 macos.desktopimportpage.discovery.confirmmacjournalfolder = dieser Mac verpackt Einträge, Fotos und Audio in diesem Ordner zu einem Export zur Importverarbeitung für dein Journal und wandelt Fotos bei Bedarf um. dein Journal prüft ihn und entfernt die hochgeladene Kopie nach dem Import automatisch.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipsized = dieser Mac verpackt Einträge, Fotos und Audio in dieser Datei ({ $size }) zu einem Export zur Importverarbeitung für dein Journal und wandelt Fotos bei Bedarf um. ist es kein Apple Journal-Export oder lässt es sich nicht verpacken, geht nichts an dein Journal. dein Journal prüft den Export und entfernt die hochgeladene Kopie nach dem Import automatisch.
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = dieser Mac verpackt die Einträge, Fotos und Audio in dieser Datei ({ $size }) zu einem Export zur Importverarbeitung für dein Journal und wandelt Fotos bei Bedarf um. ist es kein Export aus Apple Journal oder lässt sich die Datei nicht verpacken, geht nichts an dein Journal. dein Journal prüft den Export und entfernt die hochgeladene Kopie automatisch, sobald der Import abgeschlossen ist.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipunsized = dieser Mac verpackt Einträge, Fotos und Audio in dieser Datei zu einem Export zur Importverarbeitung für dein Journal und wandelt Fotos bei Bedarf um. ist es kein Apple Journal-Export oder lässt es sich nicht verpacken, geht nichts an dein Journal. dein Journal prüft den Export und entfernt die hochgeladene Kopie nach dem Import automatisch.
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = dieser Mac verpackt die Einträge, Fotos und Audio in dieser Datei zu einem Export zur Importverarbeitung für dein Journal und wandelt Fotos bei Bedarf um. ist es kein Export aus Apple Journal oder lässt sich die Datei nicht verpacken, geht nichts an dein Journal. dein Journal prüft den Export und entfernt die hochgeladene Kopie automatisch, sobald der Import abgeschlossen ist.
 
 macos.desktopimportpage.discovery.confirmmixedbloggersized = die gesamte Datei ({ $size }) geht zur Importverarbeitung an dein Journal, auch wenn dieser Import nur Blogger übernimmt. dein Journal prüft sie und entfernt die hochgeladene Kopie nach dem Import automatisch.
 
@@ -3211,7 +3211,7 @@ macos.desktopimportpage.discovery.issueaccess = die solstone-App konnte dieses E
 
 macos.desktopimportpage.discovery.issuechanged = dieses Element hat sich seit der letzten Prüfung geändert. prüfe die aktualisierten Angaben und wähle es erneut.
 
-macos.desktopimportpage.discovery.issuefailed = dieses Element konnte nicht für den Import vorbereitet werden. es wurde nichts an dein Journal gesendet.
+macos.desktopimportpage.discovery.issuefailed = dieses Element konnte nicht für den Import vorbereitet werden. nichts ging an dein Journal.
 
 macos.desktopimportpage.discovery.issuegone = dieses Element ist nicht mehr in { $folder }. prüfe erneut, um die Liste zu aktualisieren.
 
@@ -3736,3 +3736,143 @@ macos.pairing.alreadypaired = dieser Mac ist schon gekoppelt. deine aktuelle Kop
 macos.pairing.disconnectfirst = dieser Mac ist schon gekoppelt. trenne diesen Mac zuerst, um ein neues Journal zu koppeln. deine aktuelle Kopplung hat sich nicht geändert.
 macos.pairing.compare = vergleiche beide Bilder, ihre Farben und Winkel sowie beide Wörter mit der mark in der Netzwerk-App deines Journals.
 macos.pairing.details = vollständige mark
+macos.addmore.local.claudecode = was du in Claude Code getippt hast, die Antwort davor und die letzte Antwort jeder Sitzung
+macos.addmore.local.codex = was du in Codex getippt hast, die Antwort davor und die letzte Antwort jeder Sitzung
+macos.agents.automationwarning = nutze das nur für Sitzungen, in die du selbst tippst. vermeide es, wenn ein anderes Tool { $agent } hier steuert oder einbettet, da automatisierte Eingaben genauso aussehen wie deine.
+macos.agents.checking = Sitzungen werden geprüft…
+macos.agents.checkingdetail = deine { $agent }-Sitzungen werden geprüft…
+macos.agents.choicehelper = mit "eingeschaltet lassen" geht dein vorhandener Verlauf in dein Journal, und die Quelle bleibt für neue Sitzungen an. mit "einmal importieren" holst du deinen vorhandenen Verlauf einmal herein, und sie bleibt aus.
+macos.agents.claudecode.takesin = die solstone-App nimmt entgegen, was du in Claude Code getippt hast, zusammen mit der Antwort davor sowie der letzten Antwort jeder Sitzung, sobald die Sitzung 30 Minuten lang ruhig war. all das geht in dein Journal. Tool-Ausgaben sowie nicht interaktive oder SDK-Sitzungen bleiben draußen. Prompts, die älter sind als die aufbewahrten Transkripte von Claude Code, kommen ohne Antworten an.
+macos.agents.codex.takesin = die solstone-App nimmt entgegen, was du in Codex getippt hast, zusammen mit der Antwort davor sowie der letzten Antwort jeder Sitzung, sobald die Sitzung 30 Minuten lang ruhig war. all das geht in dein Journal. Tool-Ausgaben sowie nicht interaktive oder SDK-Sitzungen bleiben draußen.
+macos.agents.importing = Verlauf wird importiert…
+macos.agents.importingdetail = dein { $agent }-Verlauf wird importiert…
+macos.agents.importonce = einmal importieren
+macos.agents.keepon = eingeschaltet lassen
+macos.agents.paused = pausiert, solange die solstone-App pausiert ist.
+macos.agents.staysinjournal = was bereits in deinem Journal ist, bleibt dort, wenn du das ausschaltest.
+macos.agents.trouble = Probleme mit deinen { $agent }-Sitzungen. prüfe, ob deine { $agent }-Sitzungsprotokolle lesbar sind und dein Journal erreichbar sowie auf dem neuesten Stand ist, und versuch es dann noch einmal.
+macos.agents.troublesub = konnte nicht abgeschlossen werden
+macos.agents.turnoff = ausschalten
+macos.agents.waiting = { $count ->
+    [one] 1 wartet auf den Abgleich
+   *[other] { $display } warten auf den Abgleich
+}
+macos.desktopshellmodel.syncinglinger = wird abgeglichen
+macos.desktopstatuspane.whatiswaiting = was wartet
+macos.glow.close.a11y = Glow schließen
+macos.glow.editor.placeholder.a11y = getippter Gedanke
+macos.glow.guide.desktop.body = im Sprachmodus ist dein Mikrofon an, und was du teilst, geht direkt in dein Journal. Glows bringen deinem Journal außerdem deine eigene Stimme bei.
+macos.glow.guide.desktop.cta = verstanden
+macos.glow.guide.desktop.title = so funktioniert Glow
+macos.glow.guide.footer.desktop = Tippen schaltet das Mikrofon stumm. Wegwechseln, Minimieren oder Sperren des Bildschirms beendet den Glow ebenfalls.
+macos.glow.guide.footer.shortcuts.desktop = du kannst in den Glow-Einstellungen auch ein Tastenkürzel festlegen, um einen Glow von überall zu öffnen.
+macos.glow.guide.mic.muted.a11y = Mikrofon stummgeschaltet
+macos.glow.guide.mic.on.a11y = Mikrofon an
+macos.glow.guide.motion.pause.a11y = Animationen pausieren
+macos.glow.guide.motion.play.a11y = Animationen abspielen
+macos.glow.guide.tile.finish.caption.mac = esc, ⌘W oder oben rechts auf × zeigen
+macos.glow.guide.tile.finish.title = fertig
+macos.glow.guide.tile.open.caption.mac = ⌘G in der App · Menüleiste
+macos.glow.guide.tile.open.title = Glow öffnen
+macos.glow.guide.tile.type.caption.desktop = in die Mitte klicken oder lostippen
+macos.glow.guide.tile.type.title = stattdessen tippen
+macos.glow.guide.tile.voice.caption.mac = auf den Rand klicken oder ⌘⇧M
+macos.glow.guide.tile.voice.title = zurück zur Sprache
+macos.glow.home.action.hint.desktop = öffnet einen privaten Bereich zum Sprechen oder Tippen in dein Journal
+macos.glow.menu.item = Glow öffnen
+macos.glow.mode.type.a11y = zum Tippen wechseln
+macos.glow.mode.voice.a11y = zur Sprache wechseln
+macos.glow.name = Glow
+macos.glow.settings.guide.button = zeigen, wie Glow funktioniert
+macos.glow.settings.inputs.heading = Eingänge
+macos.glow.settings.mic.default = Systemstandard
+macos.glow.settings.mic.denied = Mikrofonzugriff ist aus
+macos.glow.settings.mic.label = Mikrofon
+macos.glow.settings.mic.listfailed = Mikrofone konnten nicht aufgelistet werden
+macos.glow.settings.mic.none = kein Mikrofon gefunden
+macos.glow.settings.mic.selectedmissing = { $name } ist nicht verbunden
+macos.glow.settings.openossettings = Einstellungen öffnen
+macos.glow.settings.savefailed = deine Glow-Einstellungen konnten nicht gespeichert werden. versuch es in einem Moment noch einmal.
+macos.glow.settings.scene.garden = Garten
+macos.glow.settings.scene.heading = Szene
+macos.glow.settings.scene.stars = Sterne
+macos.glow.settings.sensitivity.heading = Sprachempfindlichkeit
+macos.glow.settings.sensitivity.help = wie stark die Szene auf eine leise Stimme reagiert.
+macos.glow.settings.sensitivity.reset = auf 3x zurücksetzen
+macos.glow.settings.shortcut.heading = Tastenkürzel
+macos.glow.settings.shortcut.help = öffne einen Glow von überall auf diesem Computer.
+macos.glow.settings.title = Glow
+macos.glow.state.micdenied.desktop = Mikrofon ist aus · nur Tippen
+macos.glow.state.miclost = Mikrofon getrennt · zu Tippen gewechselt
+macos.glow.state.micmissing = kein Mikrofon gefunden · nur Tippen
+macos.glow.state.micselectedmissing = gewähltes Mikrofon nicht verbunden · nur Tippen
+macos.glow.state.micunavailable = Mikrofon nicht verfügbar · nur Tippen
+macos.glow.state.notready = Glow ist auf diesem Gerät noch nicht bereit. er muss noch die Einrichtung aus deinem Journal abschließen.
+macos.glow.state.openfailed = Glow konnte gerade nicht geöffnet werden. versuch es in einem Moment noch einmal.
+macos.glow.state.savefailed.generic = ein Glow konnte auf diesem Gerät nicht gespeichert werden. versuch es in einem Moment noch einmal.
+macos.glow.state.savefailed.storagefull = ein Glow konnte nicht gespeichert werden, weil der Speicher voll ist. gib auf diesem Gerät Speicherplatz frei und versuch es noch einmal.
+macos.glow.state.sendconflict = ein Glow konnte nicht zu deinem Journal hinzugefügt werden und blieb auf diesem Gerät.
+macos.local.accept = wenn du bestätigst, gehen deine wartenden Erinnerungen in dieses Journal.
+macos.local.added = hinzugefügt: { $time }
+macos.local.connect = dein Journal verbinden
+macos.local.count = { $count ->
+    [one] { $count } Erinnerung wartet
+   *[other] { $count } Erinnerungen warten
+}
+macos.local.create = dein Journal erstellen
+macos.local.demodevices = Geräte
+macos.local.demonetwork = Netzwerk
+macos.local.demopair = Gerät koppeln
+macos.local.demowhere = zeig mir, wo
+macos.local.existing = ich habe schon ein Journal
+macos.local.find = öffne das Dashboard deines Journals auf dem Computer, auf dem es läuft, oder auf einem bereits damit gekoppelten Gerät.
+macos.local.injournal = in deinem Journal
+macos.local.more = auf einem Telefon starte über "mehr".
+macos.local.range = verbinde zuerst dein Journal, damit du nur einmal wählen musst, wie weit es zurückgehen soll.
+macos.local.replay = Animation erneut abspielen
+macos.local.save = deine Auswahl konnte auf diesem Gerät nicht gespeichert werden. versuch es noch einmal.
+macos.local.start = lass uns mit dem Erinnern beginnen
+macos.local.steps = scrolle in der Ansicht Netzwerk zu Geräte und wähle "Gerät koppeln".
+macos.local.tile = verbinde dein Journal, um diese Kachel zu öffnen.
+macos.local.unknown = dieser Mac konnte nicht alles zählen, was wartet.
+macos.local.waiting = deine Erinnerungen warten auf diesem Gerät, bis du dein Journal verbindest.
+macos.local.welcome = du kannst jetzt starten. deine Erinnerungen warten auf diesem Gerät, bis du dein Journal verbindest.
+macos.photos.action.turnoff = Fotos ausschalten
+macos.photos.turnoff.body = dadurch wird Fotos für dein Journal gestoppt und die gescannten Mediathekdetails werden entfernt. Fotos, die bereits in deinem Journal sind, bleiben dort, und in deiner Fotomediathek ändert sich nichts.
+macos.photos.turnoff.title = Fotos ausschalten?
+macos.screenshot.folderunreadable = dein Ordner { $name } kann gerade nicht gelesen werden.
+macos.settings.alertsareoffhistorystayshere = Hinweise sind aus. der Verlauf bleibt hier.
+macos.settings.alertsfornewnotes = Hinweise für neue Notizen
+macos.settings.connectajournaltoopenhistory = verbinde ein Journal, um den Verlauf zu öffnen.
+macos.settings.deliveredquietlytonotificationcenterturnonbannersandsoundifyouwantthemonscreen = still in die Mitteilungszentrale zugestellt. schalte Banner und Ton ein, wenn sie auf dem Bildschirm erscheinen sollen.
+macos.settings.history = Verlauf
+macos.settings.historyisntreadyinthisjournalyet = der Verlauf ist in diesem Journal noch nicht bereit.
+macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = wenn die iPhone-Synchronisierung an ist, spiegelt macOS möglicherweise auch Hinweise von deinem iPhone.
+macos.settings.macosisblockingalertshistorystayshere = macOS blockiert Hinweise. der Verlauf bleibt hier.
+macos.settings.notificationhistory = Benachrichtigungsverlauf
+macos.settings.notificationhistoryisntreadyinyourjournalyetupdateyourjournaltoopenithere = der Benachrichtigungsverlauf ist in deinem Journal noch nicht bereit. aktualisiere dein Journal, um ihn hier zu öffnen.
+macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = Benachrichtigungen sind in den macOS-Systemeinstellungen aus. öffne Systemeinstellungen > Mitteilungen > solstone, um sie zu erlauben.
+macos.settings.notificationsareonforthismac = Benachrichtigungen sind für diesen Mac an.
+macos.settings.notificationsonthismac = Benachrichtigungen auf diesem Mac
+macos.settings.openmacossystemsettings = macOS-Systemeinstellungen öffnen
+macos.settings.opennotificationhistory = Benachrichtigungsverlauf öffnen
+macos.settings.openyourjournaltoreadpastandunreadnotifications = öffne dein Journal, um frühere und ungelesene Benachrichtigungen zu lesen.
+macos.settings.pairajournalfirsttoreadnotificationhistory = kopple zuerst ein Journal, um den Benachrichtigungsverlauf zu lesen.
+macos.settings.sendtestnotification = Testbenachrichtigung senden
+macos.settings.testrequestedforthismac = Test für diesen Mac angefordert.
+macos.settings.thisjournaldoesnthavehistoryyet = dieses Journal hat noch keinen Verlauf.
+macos.settings.tryagain = erneut versuchen
+macos.settings.turnonbannersandsound = Banner und Ton einschalten
+macos.settings.unlockthismactoopenit = entsperre diesen Mac, um ihn zu öffnen.
+macos.settings.updateyourjournaltoreadnotificationhistory = aktualisiere dein Journal, um den Benachrichtigungsverlauf zu lesen.
+macos.settings.yourjournalisntreachablerightnowyourlocalalertpreferencebelowisstillsaved = dein Journal ist gerade nicht erreichbar. deine lokale Hinweiseinstellung unten bleibt gespeichert.
+macos.terminal.helperfailed = die Terminal-Annahme wurde gestoppt und konnte nicht von selbst neu starten.
+macos.terminal.moveoldapp = solstone für tmux hereinholen
+macos.webtile.bar.more = weitere Optionen
+macos.webtile.bar.reload = neu laden
+macos.webtile.busy = zu viele Kacheln sind in deinem Journal offen. schließe eine, die du nicht nutzt, oder versuch es später noch einmal.
+macos.webtile.cantopen = diese Kachel kann gerade nicht geöffnet werden. versuch es in einem Moment noch einmal.
+macos.webtile.closed = diese Kachel wurde geschlossen. öffne sie erneut auf Start, wenn sie noch dort ist.
+macos.webtile.menu.manage = in Kacheln verwalten
+macos.webtile.menu.reload = Kachel neu laden
+macos.webtile.offline = dein Journal ist gerade nicht erreichbar. verbinde dich erneut, um diese Kachel zu öffnen.

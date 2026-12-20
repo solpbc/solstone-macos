@@ -838,7 +838,7 @@ macos.desktopimportpage.choosefiles = फ़ाइलें चुनें…
 
 macos.desktopimportpage.moreimports = इंपोर्ट के और विकल्प
 
-macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = इस डिवाइस पर इंपोर्ट पढ़े नहीं जा सके। कुछ भी हटाया नहीं गया है। फिर कोशिश करने के लिए solstone ऐप दोबारा शुरू करें।
+macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = इस डिवाइस पर इंपोर्ट पढ़े नहीं जा सके। कुछ भी हटाया नहीं गया है। उन्हें फिर से लोड करने के लिए फिर कोशिश करें।
 
 macos.desktopimportpage.files = फ़ाइलें
 
@@ -3136,9 +3136,9 @@ macos.desktopimportpage.discovery.confirmhealthunsized = पूरी फ़ा�
 
 macos.desktopimportpage.discovery.confirmmacjournalfolder = यह Mac इस फ़ोल्डर की एंट्रियों, फ़ोटो और ऑडियो को इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल हेतु एक एक्सपोर्ट में पैकेज करता है, ज़रूरत पड़ने पर फ़ोटो रूपांतरित करते हुए। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
 
-macos.desktopimportpage.discovery.confirmmacjournalzipsized = यह Mac इस { $size } फ़ाइल की एंट्रियों, फ़ोटो और ऑडियो को इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल हेतु एक एक्सपोर्ट में पैकेज करता है, ज़रूरत पड़ने पर फ़ोटो रूपांतरित करते हुए। यदि यह Apple Journal एक्सपोर्ट नहीं है या पैकेज नहीं किया जा सकता, तो आपके जर्नल में कुछ नहीं जाता। आपका जर्नल एक्सपोर्ट को जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = इंपोर्ट प्रोसेसिंग के लिए यह Mac इस { $size } फ़ाइल की प्रविष्टियों, फ़ोटो और ऑडियो को आपके जर्नल के एक एक्सपोर्ट में पैकेज करता है, और ज़रूरत पड़ने पर फ़ोटो का फ़ॉर्मैट बदलता है। अगर यह Apple Journal एक्सपोर्ट नहीं है या पैकेज नहीं किया जा सकता, तो आपके जर्नल में कुछ नहीं जाता। आपका जर्नल एक्सपोर्ट को जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
 
-macos.desktopimportpage.discovery.confirmmacjournalzipunsized = यह Mac इस फ़ाइल की एंट्रियों, फ़ोटो और ऑडियो को इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल हेतु एक एक्सपोर्ट में पैकेज करता है, ज़रूरत पड़ने पर फ़ोटो रूपांतरित करते हुए। यदि यह Apple Journal एक्सपोर्ट नहीं है या पैकेज नहीं किया जा सकता, तो आपके जर्नल में कुछ नहीं जाता। आपका जर्नल एक्सपोर्ट को जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = इंपोर्ट प्रोसेसिंग के लिए यह Mac इस फ़ाइल की प्रविष्टियों, फ़ोटो और ऑडियो को आपके जर्नल के एक एक्सपोर्ट में पैकेज करता है, और ज़रूरत पड़ने पर फ़ोटो का फ़ॉर्मैट बदलता है। अगर यह Apple Journal एक्सपोर्ट नहीं है या पैकेज नहीं किया जा सकता, तो आपके जर्नल में कुछ नहीं जाता। आपका जर्नल एक्सपोर्ट को जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
 
 macos.desktopimportpage.discovery.confirmmixedbloggersized = पूरी { $size } फ़ाइल इंपोर्ट प्रोसेसिंग के लिए आपके जर्नल में जाती है, भले ही यह इंपोर्ट केवल Blogger लेता हो। आपका जर्नल इसे जाँचता है और इंपोर्ट पूरा होने पर अपलोड की गई प्रति अपने आप हटा देता है।
 
@@ -3194,7 +3194,7 @@ macos.desktopimportpage.discovery.issueaccess = solstone ऐप यह आइट
 
 macos.desktopimportpage.discovery.issuechanged = पिछली जाँच के बाद यह आइटम बदल गया। अपडेट किए विवरण देखें और फिर से चुनें।
 
-macos.desktopimportpage.discovery.issuefailed = इस आइटम को इंपोर्ट के लिए तैयार नहीं किया जा सका। आपके जर्नल में कुछ नहीं भेजा गया।
+macos.desktopimportpage.discovery.issuefailed = इस आइटम को इंपोर्ट के लिए तैयार नहीं किया जा सका। आपके जर्नल में कुछ नहीं गया।
 
 macos.desktopimportpage.discovery.issuegone = वह आइटम अब { $folder } में नहीं है। सूची ताज़ा करने के लिए फिर जाँचें।
 
@@ -3719,3 +3719,143 @@ macos.pairing.alreadypaired = इस Mac की जोड़ी पहले स
 macos.pairing.disconnectfirst = इस Mac की जोड़ी पहले से बनी है। नए जर्नल से जोड़ी बनाने के लिए पहले इस Mac का कनेक्शन तोड़ें। आपकी मौजूदा जोड़ी में कोई बदलाव नहीं हुआ है।
 macos.pairing.compare = दोनों तस्वीरों, उनके रंगों और कोणों, और दोनों शब्दों की तुलना अपने जर्नल के नेटवर्क ऐप के निशान से करें।
 macos.pairing.details = पूरा निशान
+macos.addmore.local.claudecode = Claude Code में आपने जो टाइप किया, उससे पहले वाला जवाब और हर सत्र का आखिरी जवाब
+macos.addmore.local.codex = Codex में आपने जो टाइप किया, उससे पहले वाला जवाब और हर सत्र का आखिरी जवाब
+macos.agents.automationwarning = इसका इस्तेमाल सिर्फ़ उन्हीं सत्रों के लिए करें जिनमें आप खुद टाइप करते हैं। अगर कोई दूसरा टूल यहाँ { $agent } को चलाता या रैप करता है, तो इससे बचें, क्योंकि अपने आप आने वाला इनपुट आपके जैसा ही दिखता है।
+macos.agents.checking = सत्रों की जाँच जारी है…
+macos.agents.checkingdetail = आपके { $agent } सत्रों की जाँच जारी है…
+macos.agents.choicehelper = "चालू रखें" से आपका मौजूदा इतिहास आपके जर्नल में जाता है और नए सत्रों के लिए यह स्रोत चालू रहता है। "एक बार इंपोर्ट करें" से मौजूदा इतिहास एक बार आता है और स्रोत बंद रहता है।
+macos.agents.claudecode.takesin = Claude Code में आपने जो टाइप किया, उसके पहले वाला जवाब और सत्र के 30 मिनट शांत रहने के बाद हर सत्र का आखिरी जवाब, solstone ऐप इसे लेता है और यह सब आपके जर्नल में जाता है। टूल आउटपुट और बिना बातचीत वाले या SDK सत्र बाहर रहते हैं। Claude Code में सहेजे गए बातचीत के टेक्स्ट से पुराने प्रॉम्प्ट बिना जवाब के आते हैं।
+macos.agents.codex.takesin = Codex में आपने जो टाइप किया, उसके पहले वाला जवाब और सत्र के 30 मिनट शांत रहने के बाद हर सत्र का आखिरी जवाब, solstone ऐप इसे लेता है और यह सब आपके जर्नल में जाता है। टूल आउटपुट और बिना बातचीत वाले या SDK सत्र बाहर रहते हैं।
+macos.agents.importing = इतिहास इंपोर्ट हो रहा है…
+macos.agents.importingdetail = आपका { $agent } इतिहास इंपोर्ट हो रहा है…
+macos.agents.importonce = एक बार इंपोर्ट करें
+macos.agents.keepon = चालू रखें
+macos.agents.paused = solstone ऐप रुका होने के दौरान यह भी रुका है।
+macos.agents.staysinjournal = इसे बंद करने पर आपके जर्नल में पहले से मौजूद डेटा बना रहता है।
+macos.agents.trouble = आपके { $agent } सत्रों में समस्या है। जाँचें कि आपके { $agent } सत्र लॉग पढ़े जा सकते हैं और आपके जर्नल से कनेक्शन बन सकता है व वह अपडेट है, फिर कोशिश करें।
+macos.agents.troublesub = पूरा नहीं हो सका
+macos.agents.turnoff = बंद करें
+macos.agents.waiting = { $count ->
+    [one] { $display } सिंक होने की प्रतीक्षा में
+   *[other] { $display } सिंक होने की प्रतीक्षा में
+}
+macos.desktopshellmodel.syncinglinger = सिंक हो रहा है
+macos.desktopstatuspane.whatiswaiting = क्या प्रतीक्षा में है
+macos.glow.close.a11y = ग्लो बंद करें
+macos.glow.editor.placeholder.a11y = टाइप किया गया विचार
+macos.glow.guide.desktop.body = वॉइस मोड में आपका माइक्रोफ़ोन चालू रहता है, और आप जो साझा करें, वह सीधे आपके जर्नल में जाता है। ग्लो आपके जर्नल को आपकी अपनी आवाज़ भी सिखाते हैं।
+macos.glow.guide.desktop.cta = समझ आ गया
+macos.glow.guide.desktop.title = ग्लो कैसे काम करता है
+macos.glow.guide.footer.desktop = टाइप करने पर माइक्रोफ़ोन म्यूट हो जाता है। दूसरी विंडो पर जाने, मिनिमाइज़ करने या स्क्रीन लॉक करने पर भी ग्लो बंद हो जाता है।
+macos.glow.guide.footer.shortcuts.desktop = कहीं से भी ग्लो खोलने के लिए ग्लो सेटिंग्स में कीबोर्ड शॉर्टकट भी सेट किया जा सकता है।
+macos.glow.guide.mic.muted.a11y = माइक्रोफ़ोन म्यूट है
+macos.glow.guide.mic.on.a11y = माइक्रोफ़ोन चालू है
+macos.glow.guide.motion.pause.a11y = ऐनिमेशन रोकें
+macos.glow.guide.motion.play.a11y = ऐनिमेशन चलाएँ
+macos.glow.guide.tile.finish.caption.mac = esc, ⌘W या ऊपर-दाएँ × पर कर्सर रखें
+macos.glow.guide.tile.finish.title = पूरा करें
+macos.glow.guide.tile.open.caption.mac = ऐप में ⌘G · मेनू बार
+macos.glow.guide.tile.open.title = ग्लो खोलें
+macos.glow.guide.tile.type.caption.desktop = बीच में क्लिक करें या टाइप करना शुरू करें
+macos.glow.guide.tile.type.title = इसके बजाय टाइप करें
+macos.glow.guide.tile.voice.caption.mac = किनारे पर क्लिक करें या ⌘⇧M
+macos.glow.guide.tile.voice.title = वॉइस मोड पर लौटें
+macos.glow.home.action.hint.desktop = अपने जर्नल में बोलने या टाइप करने के लिए एक निजी जगह खोलता है
+macos.glow.menu.item = ग्लो खोलें
+macos.glow.mode.type.a11y = टाइपिंग पर जाएँ
+macos.glow.mode.voice.a11y = वॉइस मोड पर जाएँ
+macos.glow.name = ग्लो
+macos.glow.settings.guide.button = दिखाएँ कि ग्लो कैसे काम करता है
+macos.glow.settings.inputs.heading = इनपुट
+macos.glow.settings.mic.default = सिस्टम डिफ़ॉल्ट
+macos.glow.settings.mic.denied = माइक्रोफ़ोन की अनुमति बंद है
+macos.glow.settings.mic.label = माइक्रोफ़ोन
+macos.glow.settings.mic.listfailed = माइक्रोफ़ोन की सूची नहीं मिल सकी
+macos.glow.settings.mic.none = कोई माइक्रोफ़ोन नहीं मिला
+macos.glow.settings.mic.selectedmissing = { $name } कनेक्ट नहीं है
+macos.glow.settings.openossettings = सेटिंग्स खोलें
+macos.glow.settings.savefailed = आपकी ग्लो सेटिंग्स सहेजी नहीं जा सकीं। थोड़ी देर में फिर कोशिश करें।
+macos.glow.settings.scene.garden = बगीचा
+macos.glow.settings.scene.heading = दृश्य
+macos.glow.settings.scene.stars = तारे
+macos.glow.settings.sensitivity.heading = आवाज़ की संवेदनशीलता
+macos.glow.settings.sensitivity.help = धीमी आवाज़ पर दृश्य कितनी मज़बूती से प्रतिक्रिया देता है।
+macos.glow.settings.sensitivity.reset = 3x पर रीसेट करें
+macos.glow.settings.shortcut.heading = कीबोर्ड शॉर्टकट
+macos.glow.settings.shortcut.help = इस कंप्यूटर पर कहीं से भी ग्लो खोलें।
+macos.glow.settings.title = ग्लो
+macos.glow.state.micdenied.desktop = माइक्रोफ़ोन बंद है · सिर्फ़ टाइपिंग
+macos.glow.state.miclost = माइक्रोफ़ोन का कनेक्शन टूट गया · टाइपिंग पर स्विच हुआ
+macos.glow.state.micmissing = कोई माइक्रोफ़ोन नहीं मिला · सिर्फ़ टाइपिंग
+macos.glow.state.micselectedmissing = चुना हुआ माइक्रोफ़ोन कनेक्ट नहीं है · सिर्फ़ टाइपिंग
+macos.glow.state.micunavailable = माइक्रोफ़ोन उपलब्ध नहीं है · सिर्फ़ टाइपिंग
+macos.glow.state.notready = इस डिवाइस पर ग्लो अभी तैयार नहीं है। आपके जर्नल से इसका शुरुआती सेटअप पूरा होना बाकी है।
+macos.glow.state.openfailed = अभी ग्लो खुल नहीं सका। थोड़ी देर में फिर कोशिश करें।
+macos.glow.state.savefailed.generic = इस डिवाइस पर ग्लो सहेजा नहीं जा सका। थोड़ी देर में फिर कोशिश करें।
+macos.glow.state.savefailed.storagefull = स्टोरेज भर जाने से ग्लो सहेजा नहीं जा सका। इस डिवाइस पर जगह खाली करके फिर कोशिश करें।
+macos.glow.state.sendconflict = ग्लो आपके जर्नल में जोड़ा नहीं जा सका और इस डिवाइस पर बना रहा।
+macos.local.accept = पुष्टि करने पर, प्रतीक्षा में मौजूद आपकी यादें इस जर्नल में जाएँगी।
+macos.local.added = जोड़ा गया: { $time }
+macos.local.connect = अपना जर्नल कनेक्ट करें
+macos.local.count = { $count ->
+    [one] { $count } याद प्रतीक्षा में
+   *[other] { $count } यादें प्रतीक्षा में
+}
+macos.local.create = अपना जर्नल बनाएँ
+macos.local.demodevices = डिवाइस
+macos.local.demonetwork = नेटवर्क
+macos.local.demopair = डिवाइस की जोड़ी बनाएँ
+macos.local.demowhere = दिखाएँ कहाँ है
+macos.local.existing = मेरे पास पहले से जर्नल है
+macos.local.find = जिस कंप्यूटर पर आपका जर्नल चलता है, या उससे पहले से जोड़ी बने किसी भी डिवाइस पर अपने जर्नल का डैशबोर्ड खोलें।
+macos.local.injournal = आपके जर्नल में
+macos.local.more = फ़ोन पर ज़्यादा विकल्पों के साथ शुरू करें।
+macos.local.range = पहले अपना जर्नल कनेक्ट करें, ताकि कितना पीछे तक जाना है यह सिर्फ़ एक बार चुनना पड़े।
+macos.local.replay = ऐनिमेशन फिर चलाएँ
+macos.local.save = यह डिवाइस आपका चुनाव सहेज नहीं सका। फिर कोशिश करें।
+macos.local.start = आइए, याद रखना शुरू करें
+macos.local.steps = नेटवर्क व्यू में "डिवाइस" तक स्क्रॉल करें और "डिवाइस की जोड़ी बनाएँ" चुनें।
+macos.local.tile = यह टाइल खोलने के लिए अपना जर्नल कनेक्ट करें।
+macos.local.unknown = यह Mac प्रतीक्षा में मौजूद सब कुछ गिन नहीं सका।
+macos.local.waiting = अपना जर्नल कनेक्ट करने तक आपकी यादें इस डिवाइस पर प्रतीक्षा में रहती हैं।
+macos.local.welcome = अभी शुरुआत करें। अपना जर्नल कनेक्ट करने तक आपकी यादें इस डिवाइस पर प्रतीक्षा में रहती हैं।
+macos.photos.action.turnoff = फ़ोटो बंद करें
+macos.photos.turnoff.body = इससे आपके जर्नल के लिए फ़ोटो बंद हो जाता है और स्कैन की गई लाइब्रेरी का विवरण हट जाता है। आपके जर्नल में पहले से मौजूद फ़ोटो बनी रहती हैं और आपकी फ़ोटो लाइब्रेरी में कोई बदलाव नहीं होता।
+macos.photos.turnoff.title = फ़ोटो बंद करें?
+macos.screenshot.folderunreadable = अभी आपका { $name } फ़ोल्डर पढ़ा नहीं जा सका।
+macos.settings.alertsareoffhistorystayshere = अलर्ट बंद हैं। इतिहास यहाँ रहता है।
+macos.settings.alertsfornewnotes = नए नोट के अलर्ट
+macos.settings.connectajournaltoopenhistory = इतिहास खोलने के लिए जर्नल कनेक्ट करें।
+macos.settings.deliveredquietlytonotificationcenterturnonbannersandsoundifyouwantthemonscreen = सूचना केंद्र में बिना आवाज़ के पहुँचाया जाता है। अगर इन्हें स्क्रीन पर दिखाना हो, तो बैनर और आवाज़ चालू करें।
+macos.settings.history = इतिहास
+macos.settings.historyisntreadyinthisjournalyet = इस जर्नल में इतिहास अभी तैयार नहीं है।
+macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = अगर iPhone Mirroring चालू है, तो macOS आपके iPhone के अलर्ट भी यहाँ दिखा सकता है।
+macos.settings.macosisblockingalertshistorystayshere = macOS अलर्ट रोक रहा है। इतिहास यहाँ रहता है।
+macos.settings.notificationhistory = सूचना इतिहास
+macos.settings.notificationhistoryisntreadyinyourjournalyetupdateyourjournaltoopenithere = आपके जर्नल में सूचना इतिहास अभी तैयार नहीं है। इसे यहाँ खोलने के लिए अपना जर्नल अपडेट करें।
+macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = macOS सिस्टम सेटिंग्ज़ में सूचनाएँ बंद हैं। अनुमति देने के लिए सिस्टम सेटिंग्ज़ > सूचनाएँ > solstone खोलें।
+macos.settings.notificationsareonforthismac = इस Mac के लिए सूचनाएँ चालू हैं।
+macos.settings.notificationsonthismac = इस Mac पर सूचनाएँ
+macos.settings.openmacossystemsettings = macOS सिस्टम सेटिंग्ज़ खोलें
+macos.settings.opennotificationhistory = सूचना इतिहास खोलें
+macos.settings.openyourjournaltoreadpastandunreadnotifications = पुरानी और अपठित सूचनाएँ पढ़ने के लिए अपना जर्नल खोलें।
+macos.settings.pairajournalfirsttoreadnotificationhistory = सूचना इतिहास पढ़ने के लिए पहले जर्नल की जोड़ी बनाएँ।
+macos.settings.sendtestnotification = जाँच सूचना भेजें
+macos.settings.testrequestedforthismac = इस Mac के लिए जाँच का अनुरोध भेजा गया।
+macos.settings.thisjournaldoesnthavehistoryyet = इस जर्नल में अभी तक इतिहास नहीं है।
+macos.settings.tryagain = फिर कोशिश करें
+macos.settings.turnonbannersandsound = बैनर और आवाज़ चालू करें
+macos.settings.unlockthismactoopenit = इसे खोलने के लिए यह Mac अनलॉक करें।
+macos.settings.updateyourjournaltoreadnotificationhistory = सूचना इतिहास पढ़ने के लिए अपना जर्नल अपडेट करें।
+macos.settings.yourjournalisntreachablerightnowyourlocalalertpreferencebelowisstillsaved = अभी आपके जर्नल से कनेक्शन नहीं बन सकता। नीचे दी गई आपकी स्थानीय अलर्ट प्राथमिकता अब भी सहेजी हुई है।
+macos.terminal.helperfailed = टर्मिनल का डेटा लेना रुक गया और यह अपने आप फिर शुरू नहीं हो सका।
+macos.terminal.moveoldapp = solstone for tmux को यहाँ लाएँ
+macos.webtile.bar.more = और विकल्प
+macos.webtile.bar.reload = फिर लोड करें
+macos.webtile.busy = आपके जर्नल पर बहुत ज़्यादा टाइलें खुली हैं। कोई बिना इस्तेमाल वाली टाइल बंद करें या बाद में फिर कोशिश करें।
+macos.webtile.cantopen = यह टाइल अभी नहीं खुल सकती। थोड़ी देर में फिर कोशिश करें।
+macos.webtile.closed = यह टाइल बंद हो गई। अगर यह अभी भी होम पर है, तो इसे वहाँ से फिर खोलें।
+macos.webtile.menu.manage = "टाइलें" में प्रबंधित करें
+macos.webtile.menu.reload = टाइल फिर लोड करें
+macos.webtile.offline = अभी आपके जर्नल से कनेक्शन नहीं बन सकता। यह टाइल खोलने के लिए फिर कनेक्ट करें।

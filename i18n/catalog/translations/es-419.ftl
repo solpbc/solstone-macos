@@ -838,7 +838,7 @@ macos.desktopimportpage.choosefiles = elegir archivos…
 
 macos.desktopimportpage.moreimports = más importaciones
 
-macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = no se pudieron leer las importaciones en este dispositivo. no se quitó nada. reinicia la app de solstone para volver a intentarlo.
+macos.desktopimportpage.couldntreadimportsonthisdevicenothinghasbeenr = no se pudieron leer las importaciones en este dispositivo. no se quitó nada. vuelve a intentarlo para recargarlas.
 
 macos.desktopimportpage.files = archivos
 
@@ -3209,9 +3209,9 @@ macos.desktopimportpage.discovery.confirmhealthunsized = todo el archivo va a tu
 
 macos.desktopimportpage.discovery.confirmmacjournalfolder = esta Mac empaqueta las entradas, fotos y audio de esta carpeta en una sola exportación para tu diario para procesarla al importar, convirtiendo fotos si hace falta. tu diario la revisa y elimina automáticamente la copia subida al terminar la importación.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipsized = esta Mac empaqueta las entradas, fotos y audio de este archivo de { $size } en una sola exportación para tu diario para procesarla al importar, convirtiendo fotos si hace falta. si no es una exportación de Apple Journal o no se puede empaquetar, no se envía nada a tu diario. tu diario revisa la exportación y elimina automáticamente la copia subida al terminar la importación.
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = esta mac empaqueta las entradas, fotos y audio de este archivo de { $size } en una sola exportación para tu diario para procesarla al importar, convirtiendo fotos si hace falta. si no es una exportación de Apple Journal o no se puede empaquetar, no se envía nada a tu diario. tu diario revisa la exportación y quita automáticamente la copia subida al terminar la importación.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipunsized = esta Mac empaqueta las entradas, fotos y audio de este archivo en una sola exportación para tu diario para procesarla al importar, convirtiendo fotos si hace falta. si no es una exportación de Apple Journal o no se puede empaquetar, no se envía nada a tu diario. tu diario revisa la exportación y elimina automáticamente la copia subida al terminar la importación.
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = esta mac empaqueta las entradas, fotos y audio de este archivo en una sola exportación para tu diario para procesarla al importar, convirtiendo fotos si hace falta. si no es una exportación de Apple Journal o no se puede empaquetar, no se envía nada a tu diario. tu diario revisa la exportación y quita automáticamente la copia subida al terminar la importación.
 
 macos.desktopimportpage.discovery.confirmmixedbloggersized = todo el archivo de { $size } va a tu diario para procesarlo al importar, aunque esta importación solo trae Blogger. tu diario lo revisa y elimina automáticamente la copia subida al terminar la importación.
 
@@ -3843,3 +3843,145 @@ macos.pairing.alreadypaired = esta mac ya está vinculada. tu vinculación actua
 macos.pairing.disconnectfirst = esta mac ya está vinculada. primero desconecta esta mac para vincular un nuevo diario. tu vinculación actual no cambió.
 macos.pairing.compare = compara ambas imágenes, sus colores y ángulos, y ambas palabras con la marca en la app de red de tu diario.
 macos.pairing.details = marca completa
+macos.addmore.local.claudecode = lo que escribiste en Claude Code, la respuesta anterior y la última respuesta de cada sesión
+macos.addmore.local.codex = lo que escribiste en Codex, la respuesta anterior y la última respuesta de cada sesión
+macos.agents.automationwarning = usa esto solo para sesiones en las que escribes tú. evítalo si otra herramienta controla o envuelve a { $agent } aquí, porque la entrada automatizada se ve igual que la tuya.
+macos.agents.checking = revisando sesiones…
+macos.agents.checkingdetail = revisando tus sesiones de { $agent }…
+macos.agents.choicehelper = con "mantener activado", tu historial existente pasa a tu diario y la fuente sigue activada para las sesiones nuevas. con "importar una vez", traes tu historial existente una sola vez y queda desactivada.
+macos.agents.claudecode.takesin = la app de solstone recibe lo que escribiste en Claude Code junto con la respuesta anterior y la última respuesta de cada sesión cuando la sesión lleva 30 minutos sin actividad. todo va a tu diario. la salida de herramientas y las sesiones no interactivas o de SDK quedan fuera. las indicaciones más antiguas que las transcripciones guardadas de Claude Code llegan sin respuestas.
+macos.agents.codex.takesin = la app de solstone recibe lo que escribiste en Codex junto con la respuesta anterior y la última respuesta de cada sesión cuando la sesión lleva 30 minutos sin actividad. todo va a tu diario. la salida de herramientas y las sesiones no interactivas o de SDK quedan fuera.
+macos.agents.importing = importando historial…
+macos.agents.importingdetail = importando tu historial de { $agent }…
+macos.agents.importonce = importar una vez
+macos.agents.keepon = mantener activado
+macos.agents.paused = en pausa mientras la app de solstone está en pausa.
+macos.agents.staysinjournal = lo que ya está en tu diario se queda si desactivas esto.
+macos.agents.trouble = hay problemas con tus sesiones de { $agent }. revisa que los registros de sesión de { $agent } se puedan leer y que se pueda conectar con tu diario y esté actualizado; luego vuelve a intentarlo.
+macos.agents.troublesub = no se pudo terminar
+macos.agents.turnoff = desactivar
+macos.agents.waiting = { $count ->
+    [one] 1 en espera de sincronización
+    [many] { $display } en espera de sincronización
+   *[other] { $display } en espera de sincronización
+}
+macos.desktopshellmodel.syncinglinger = sincronizando
+macos.desktopstatuspane.whatiswaiting = qué está en espera
+macos.glow.close.a11y = cerrar glow
+macos.glow.editor.placeholder.a11y = pensamiento escrito
+macos.glow.guide.desktop.body = en el modo de voz, tu micrófono está activado y lo que compartes va directo a tu diario. los glows también le enseñan a tu diario tu propia voz.
+macos.glow.guide.desktop.cta = entendido
+macos.glow.guide.desktop.title = cómo funciona glow
+macos.glow.guide.footer.desktop = escribir silencia el micrófono. cambiar de ventana, minimizar o bloquear la pantalla también termina el glow.
+macos.glow.guide.footer.shortcuts.desktop = también puedes definir un atajo de teclado en la configuración de glow para abrir un glow desde cualquier lugar.
+macos.glow.guide.mic.muted.a11y = micrófono silenciado
+macos.glow.guide.mic.on.a11y = micrófono activado
+macos.glow.guide.motion.pause.a11y = pausar animaciones
+macos.glow.guide.motion.play.a11y = reproducir animaciones
+macos.glow.guide.tile.finish.caption.mac = esc, ⌘W o pasa el cursor por × arriba a la derecha
+macos.glow.guide.tile.finish.title = terminar
+macos.glow.guide.tile.open.caption.mac = ⌘G en app · barra de menús
+macos.glow.guide.tile.open.title = abrir un glow
+macos.glow.guide.tile.type.caption.desktop = haz clic en el centro o empieza a escribir
+macos.glow.guide.tile.type.title = escribir en su lugar
+macos.glow.guide.tile.voice.caption.mac = haz clic en el borde o ⌘⇧M
+macos.glow.guide.tile.voice.title = volver a voz
+macos.glow.home.action.hint.desktop = abre un espacio privado para hablar o escribir en tu diario
+macos.glow.menu.item = abrir glow
+macos.glow.mode.type.a11y = cambiar a escritura
+macos.glow.mode.voice.a11y = cambiar a voz
+macos.glow.name = glow
+macos.glow.settings.guide.button = mostrar cómo funciona glow
+macos.glow.settings.inputs.heading = entradas
+macos.glow.settings.mic.default = predeterminado del sistema
+macos.glow.settings.mic.denied = el acceso al micrófono está desactivado
+macos.glow.settings.mic.label = micrófono
+macos.glow.settings.mic.listfailed = no se pudieron listar los micrófonos
+macos.glow.settings.mic.none = no se encontró ningún micrófono
+macos.glow.settings.mic.selectedmissing = { $name } no está conectado
+macos.glow.settings.openossettings = abrir configuración
+macos.glow.settings.savefailed = no se pudo guardar la configuración de glow. vuelve a intentarlo en un momento.
+macos.glow.settings.scene.garden = jardín
+macos.glow.settings.scene.heading = escena
+macos.glow.settings.scene.stars = estrellas
+macos.glow.settings.sensitivity.heading = sensibilidad de voz
+macos.glow.settings.sensitivity.help = con qué intensidad responde la escena a una voz baja.
+macos.glow.settings.sensitivity.reset = restablecer a 3x
+macos.glow.settings.shortcut.heading = atajo de teclado
+macos.glow.settings.shortcut.help = abre un glow desde cualquier lugar en esta computadora.
+macos.glow.settings.title = glow
+macos.glow.state.micdenied.desktop = micrófono desactivado · solo escritura
+macos.glow.state.miclost = micrófono desconectado · cambió a escritura
+macos.glow.state.micmissing = no se encontró ningún micrófono · solo escritura
+macos.glow.state.micselectedmissing = el micrófono elegido no está conectado · solo escritura
+macos.glow.state.micunavailable = el micrófono no está disponible · solo escritura
+macos.glow.state.notready = glow todavía no está listo en este dispositivo. todavía falta terminar de configurarlo desde tu diario.
+macos.glow.state.openfailed = no se pudo abrir glow ahora mismo. vuelve a intentarlo en un momento.
+macos.glow.state.savefailed.generic = no se pudo guardar un glow en este dispositivo. vuelve a intentarlo en un momento.
+macos.glow.state.savefailed.storagefull = no se pudo guardar un glow porque el almacenamiento está lleno. libera espacio en este dispositivo y vuelve a intentarlo.
+macos.glow.state.sendconflict = no se pudo agregar un glow a tu diario y se quedó en este dispositivo.
+macos.local.accept = al confirmar, tus recuerdos en espera irán a este diario.
+macos.local.added = agregado ({ $time })
+macos.local.connect = conecta tu diario
+macos.local.count = { $count ->
+    [one] { $count } recuerdo en espera
+    [many] { $count } de recuerdos en espera
+   *[other] { $count } recuerdos en espera
+}
+macos.local.create = crear tu diario
+macos.local.demodevices = dispositivos
+macos.local.demonetwork = red
+macos.local.demopair = vincular un dispositivo
+macos.local.demowhere = muéstrame dónde
+macos.local.existing = ya tengo un diario
+macos.local.find = abre el panel de tu diario en la computadora donde funciona o en cualquier dispositivo ya vinculado con tu diario.
+macos.local.injournal = en tu diario
+macos.local.more = en un teléfono, empieza con más.
+macos.local.range = conecta primero tu diario para elegir una sola vez cuánto hacia atrás ir.
+macos.local.replay = volver a reproducir la animación
+macos.local.save = este dispositivo no pudo guardar tu elección. vuelve a intentarlo.
+macos.local.start = empecemos a recordar
+macos.local.steps = en la vista de red, desplázate hasta dispositivos y elige vincular un dispositivo.
+macos.local.tile = conecta tu diario para abrir este mosaico.
+macos.local.unknown = esta mac no pudo contar todo lo que está en espera.
+macos.local.waiting = tus recuerdos esperan en este dispositivo hasta que conectes tu diario.
+macos.local.welcome = puedes empezar ahora. tus recuerdos esperan en este dispositivo hasta que conectes tu diario.
+macos.photos.action.turnoff = desactivar fotos
+macos.photos.turnoff.body = esto detiene fotos para tu diario y quita los detalles de la fototeca examinada. las fotos que ya están en tu diario se quedan y no cambia nada en tu fototeca.
+macos.photos.turnoff.title = ¿desactivar fotos?
+macos.screenshot.folderunreadable = no se puede leer tu carpeta { $name } ahora mismo.
+macos.settings.alertsareoffhistorystayshere = las alertas están desactivadas. el historial se queda aquí.
+macos.settings.alertsfornewnotes = alertas para notas nuevas
+macos.settings.connectajournaltoopenhistory = conecta un diario para abrir el historial.
+macos.settings.deliveredquietlytonotificationcenterturnonbannersandsoundifyouwantthemonscreen = se entregan en silencio al Centro de notificaciones. activa las tiras y el sonido si quieres verlas en pantalla.
+macos.settings.history = historial
+macos.settings.historyisntreadyinthisjournalyet = el historial todavía no está listo en este diario.
+macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = si Duplicación del iPhone está activada, macos también puede duplicar las alertas de tu iphone.
+macos.settings.macosisblockingalertshistorystayshere = macos está bloqueando las alertas. el historial se queda aquí.
+macos.settings.notificationhistory = historial de notificaciones
+macos.settings.notificationhistoryisntreadyinyourjournalyetupdateyourjournaltoopenithere = el historial de notificaciones todavía no está listo en tu diario. actualiza tu diario para abrirlo aquí.
+macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = las notificaciones están desactivadas en la configuración del sistema de macos. abre Configuración del Sistema > Notificaciones > solstone para permitirlas.
+macos.settings.notificationsareonforthismac = las notificaciones están activadas para esta mac.
+macos.settings.notificationsonthismac = notificaciones en esta mac
+macos.settings.openmacossystemsettings = abrir configuración del sistema de macos
+macos.settings.opennotificationhistory = abrir historial de notificaciones
+macos.settings.openyourjournaltoreadpastandunreadnotifications = abre tu diario para leer notificaciones pasadas y sin leer.
+macos.settings.pairajournalfirsttoreadnotificationhistory = vincula un diario primero para leer el historial de notificaciones.
+macos.settings.sendtestnotification = enviar notificación de prueba
+macos.settings.testrequestedforthismac = prueba solicitada para esta mac.
+macos.settings.thisjournaldoesnthavehistoryyet = este diario todavía no tiene historial.
+macos.settings.tryagain = reintentar
+macos.settings.turnonbannersandsound = activar tiras y sonido
+macos.settings.unlockthismactoopenit = desbloquea esta mac para abrirlo.
+macos.settings.updateyourjournaltoreadnotificationhistory = actualiza tu diario para leer el historial de notificaciones.
+macos.settings.yourjournalisntreachablerightnowyourlocalalertpreferencebelowisstillsaved = no se puede conectar con tu diario ahora mismo. tu preferencia local de alertas de abajo sigue guardada.
+macos.terminal.helperfailed = la recepción de terminal se detuvo y no pudo volver a iniciarse por sí sola.
+macos.terminal.moveoldapp = integrar solstone para tmux
+macos.webtile.bar.more = más opciones
+macos.webtile.bar.reload = recargar
+macos.webtile.busy = hay demasiados mosaicos abiertos en tu diario. cierra uno que no estés usando o vuelve a intentarlo más tarde.
+macos.webtile.cantopen = este mosaico no se puede abrir ahora mismo. vuelve a intentarlo en un momento.
+macos.webtile.closed = este mosaico se cerró. vuelve a abrirlo desde inicio si todavía está ahí.
+macos.webtile.menu.manage = administrar en mosaicos
+macos.webtile.menu.reload = recargar mosaico
+macos.webtile.offline = no se puede conectar con tu diario ahora mismo. vuelve a conectarte para abrir este mosaico.
