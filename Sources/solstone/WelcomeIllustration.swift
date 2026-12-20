@@ -107,7 +107,6 @@ struct WelcomeIllustration: View {
 struct WelcomeActionStyle: ButtonStyle {
     @Environment(\.colorScheme) private var scheme
     let primary: Bool
-    let welcome: Bool
     var quiet = false
 
     @ViewBuilder
@@ -119,7 +118,7 @@ struct WelcomeActionStyle: ButtonStyle {
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .contentShape(Rectangle())
                 .opacity(configuration.isPressed ? 0.7 : 1)
-        } else if welcome {
+        } else {
             let shape = RoundedRectangle(cornerRadius: 15)
             configuration.label
                 .font(.system(size: 17, weight: .semibold))
@@ -131,10 +130,6 @@ struct WelcomeActionStyle: ButtonStyle {
                 .overlay(shape.stroke(primary ? .clear : SetupChromeColor.hairline2(for: scheme)))
                 .contentShape(shape)
                 .opacity(configuration.isPressed ? 0.7 : 1)
-        } else if primary {
-            SetupPrimaryButtonStyle().makeBody(configuration: configuration)
-        } else {
-            SetupSecondaryButtonStyle().makeBody(configuration: configuration)
         }
     }
 }

@@ -694,25 +694,34 @@ struct SetupView: View {
 
     @ViewBuilder
     private var startLocallyButton: some View {
-        Button {
+        let action = Button {
             localSaveFailed = !model.finishLocally()
             if !localSaveFailed { onLocalStart(pairingLinkInput) }
         } label: {
             Text(MacStrings.macos_local_start()).frame(maxWidth: .infinity)
         }
-        .buttonStyle(WelcomeActionStyle(primary: true, welcome: showsWelcome, quiet: showsEntry && !showsWelcome))
         .keyboardShortcut(SetupReturnKey.shortcut(pairingLinkWaiting: isRevealOpen))
+        if showsEntry {
+            action.buttonStyle(WelcomeActionStyle(primary: true, quiet: !showsWelcome))
+        } else {
+            action.buttonStyle(SetupPrimaryButtonStyle())
+        }
         if localSaveFailed { SetupErrorText(MacStrings.macos_local_save()) }
     }
 
+    @ViewBuilder
     private var createButton: some View {
-        Button {
+        let action = Button {
             model.chooseCreate()
         } label: {
             Text(MacStrings.macos_local_create()).frame(maxWidth: .infinity)
         }
-        .buttonStyle(WelcomeActionStyle(primary: false, welcome: showsEntry))
         .accessibilityIdentifier(AXID.Settings.Setup.Journal.create)
+        if showsEntry {
+            action.buttonStyle(WelcomeActionStyle(primary: false))
+        } else {
+            action.buttonStyle(SetupSecondaryButtonStyle())
+        }
     }
 
     /// A held link stays mounted while the owner considers their options.
