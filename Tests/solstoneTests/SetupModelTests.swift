@@ -1846,7 +1846,7 @@ struct SetupModelTests {
         model.stopJournalPolling()
         let id = try #require(model.continuation?.pendingOutboundStep1ID)
         let restored = SetupModel(enabled: true, mailboxDirectory: dir, freshFlow: flow,
-                                  resolveIdentity: { _, _ in .uncommitted }, sleepDuration: .milliseconds(10))
+                                  resolveIdentity: { _, _ in .uncommitted(instanceID: "fixture-instance") }, sleepDuration: .milliseconds(10))
         defer { restored.stopJournalPolling() }
         restored.activate()
         try await waitUntil { controller.launchCount == 2 }
@@ -1859,7 +1859,7 @@ struct SetupModelTests {
         restored.stopJournalPolling()
 
         let waiting = SetupModel(enabled: true, mailboxDirectory: dir, freshFlow: flow,
-                                 resolveIdentity: { _, _ in .uncommitted }, sleepDuration: .milliseconds(10))
+                                 resolveIdentity: { _, _ in .uncommitted(instanceID: "fixture-instance") }, sleepDuration: .milliseconds(10))
         defer { waiting.stopJournalPolling() }
         waiting.activate()
         #expect(!waiting.finishLocally())
