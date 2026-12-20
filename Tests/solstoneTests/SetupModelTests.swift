@@ -32,7 +32,11 @@ private final class TestRunningJournalController: RunningJournalController {
     }
 
     func launchJournal(at url: URL) throws {}
-    func launchJournalActivating(at url: URL) throws { launchCount += 1 }
+    var failLaunch = false
+    func launchJournalActivating(at url: URL) throws {
+        launchCount += 1
+        if failLaunch { throw CocoaError(.fileNoSuchFile) }
+    }
 }
 
 @MainActor
@@ -1845,16 +1849,31 @@ struct SetupModelTests {
         #expect(appcastClient.calls == 0)
         model.stopJournalPolling()
         let id = try #require(model.continuation?.pendingOutboundStep1ID)
-        #expect(model.switchToOwnerComparison())
+        // Relaunch must resume a published step without another tap.
+        controller.failLaunch = true
+        let resumed = SetupModel(enabled: true, mailboxDirectory: dir, freshFlow: flow)
+        resumed.activate()
+        try await waitUntil { controller.launchCount == 2 && resumed.journalPollingError != nil }
+        #expect(resumed.continuation?.pendingOutboundStep1ID == id)
+        #expect(!resumed.finishLocally())
+        resumed.setJournalPairingLinkHeld(true)
+        #expect(resumed.switchToOwnerComparison())
+        controller.failLaunch = false
+
+        let app = AppState.forSnapshot()
+        app.snapshotJournalPillInputs = JournalPillInputs(hasJournal: false)
         let restored = SetupModel(enabled: true, mailboxDirectory: dir, freshFlow: flow,
-                                  resolveIdentity: { _, _ in .uncommitted(instanceID: "fixture-instance") }, sleepDuration: .milliseconds(10))
+                                  resolveIdentity: { _, _ in .uncommitted(instanceID: "fixture-instance") },
+                                  sleepDuration: .milliseconds(10), appState: app)
         defer { restored.stopJournalPolling() }
         restored.activate()
         #expect(restored.journalPollingTask == nil)
+        restored.setJournalPairingLinkHeld(true)
+        app.pairingCoordinator.recordInvalidLink(reason: "fixture")
         #expect(!restored.finishLocally())
         #expect(restored.canChooseCreate)
         restored.chooseCreate()
-        try await waitUntil { controller.launchCount == 2 }
+        try await waitUntil { controller.launchCount == 3 }
         #expect(restored.continuation?.pendingOutboundStep1ID == id)
         #expect(!restored.finishLocally())
         let mailbox = SetupMailboxStore(directory: dir)
@@ -1868,7 +1887,7 @@ struct SetupModelTests {
         defer { waiting.stopJournalPolling() }
         waiting.activate()
         #expect(!waiting.finishLocally())
-        try await waitUntil { controller.launchCount == 3 }
+        try await waitUntil { controller.launchCount == 4 }
         #expect(mailbox.loadStep1() == .missing)
         #expect(waiting.phase == .journal)
         #expect(!waiting.isPeerSupportingSetup)
