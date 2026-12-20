@@ -475,6 +475,21 @@ struct SettingsView: View {
                 }
                 journalMarkDriver.startIfUnconfirmed(appState: appState)
             }
+            freshFlow.armWaitingProbe()
+            if let mark = freshFlow.discoveredJournalMark {
+                applyDiscoveredFreshJournalMark(mark)
+            }
+        }
+        .onChange(of: freshFlow.state) { _, newState in
+            if newState == .waitingForJournal {
+                freshFlow.armWaitingProbe()
+            } else {
+                freshFlow.cancelWaitingProbe()
+            }
+        }
+        .onChange(of: freshFlow.discoveredJournalMark) { _, mark in
+            guard let mark else { return }
+            applyDiscoveredFreshJournalMark(mark)
         }
         .onChange(of: appState.pairingCoordinator.state) { _, newValue in
             handlePairingStateChange(newValue)
@@ -561,6 +576,7 @@ struct SettingsView: View {
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
             appState.browserPendingDiscard.closeSettings()
 #endif
+            freshFlow.cancelWaitingProbe()
             journalMarkDriver.closeQuestion(appState: appState)
             appState.pairingCoordinator.clearSwitchDeclined()
             journalMarkRederiveTask?.cancel()
@@ -576,6 +592,14 @@ struct SettingsView: View {
             } else {
                 dismiss()
             }
+        }
+    }
+
+    private func applyDiscoveredFreshJournalMark(_ mark: JournalMark) {
+        localJournalMark = mark
+        localDiscoveryCompleted = true
+        if shelf == .home {
+            navigate(.service)
         }
     }
 
@@ -1640,7 +1664,6 @@ struct SettingsView: View {
             if observerURL.isEmpty { observerURL = appState.config.serverURL ?? "" }
             if observerKey.isEmpty { observerKey = appState.config.serverKey ?? "" }
             refreshLocalJournalDiscoveryIfNeeded()
-            freshFlow.armWaitingProbe()
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             reprobeLocalJournalOnReturn()
@@ -1652,18 +1675,6 @@ struct SettingsView: View {
                 return
             }
             reprobeLocalJournalOnReturn()
-        }
-        .onChange(of: freshFlow.state) { _, newState in
-            if newState == .waitingForJournal {
-                freshFlow.armWaitingProbe()
-            } else {
-                freshFlow.cancelWaitingProbe()
-            }
-        }
-        .onChange(of: freshFlow.discoveredJournalMark) { _, mark in
-            guard let mark else { return }
-            localJournalMark = mark
-            localDiscoveryCompleted = true
         }
         .onChange(of: appState.config.serverURL) { _, _ in
             observerURL = appState.config.serverURL ?? ""
@@ -1682,7 +1693,6 @@ struct SettingsView: View {
         .onDisappear {
             localDiscoveryTask?.cancel()
             localDiscoveryInFlight = false
-            freshFlow.cancelWaitingProbe()
         }
     }
 

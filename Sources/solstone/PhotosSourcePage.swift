@@ -8,13 +8,22 @@ import SwiftUI
 extension SettingsView {
     private static let photosJournalFallback = JournalWindowDestination(path: "/app/sources/")
 
-    /// True when Photos has never been enabled on this Mac and cannot choose a journal range yet.
-    /// Previously-enabled Photos keeps its turn-off, fault, and status controls.
+    /// True when Photos has never been enabled on this Mac, no journal is on record yet
+    /// (`canOfferLocalJournal`), and no permission-recovery or non-setup action is waiting.
+    /// Matches `derivePhotosTile`'s `needsJournal` check so declined Photos permission
+    /// (`action == .openPhotosSettings`) or a mark-pending journal never gets overwritten
+    /// with `"connect your journal first..."` or hides its recovery action.
     static func showsUnpairedMinimalPhotosPage(
         canChooseJournalRange: Bool,
+        canOfferLocalJournal: Bool,
         snapshot: MacPhotosSnapshot
     ) -> Bool {
-        !canChooseJournalRange
+        let needsJournalAction = snapshot.action == nil
+            || snapshot.action == .turnOnPhotos
+            || snapshot.action == .scanPhotosLibrary
+        return !canChooseJournalRange
+            && canOfferLocalJournal
+            && needsJournalAction
             && !snapshot.everEnabled
             && snapshot.switchOn != true
             && !snapshot.showsTurnOff
@@ -35,6 +44,7 @@ extension SettingsView {
         let snapshot = source?.snapshot ?? appState.deckInputs.photos
         let minimalUnpaired = Self.showsUnpairedMinimalPhotosPage(
             canChooseJournalRange: appState.canChooseJournalRange,
+            canOfferLocalJournal: appState.canOfferLocalJournal,
             snapshot: snapshot
         )
         VStack(alignment: .leading, spacing: 16) {

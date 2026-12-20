@@ -100,6 +100,16 @@ struct AppStateAttentionTests {
         #expect(!markHeld.isNeverPairedLocalOnly)
         #expect(markHeld.serviceNeedsAttention)
 
+        let refused = makeState(config: AppConfig(serviceMode: nil))
+        refused.snapshotJournalPillInputs = JournalPillInputs(hasJournal: false, pairingRefused: true)
+        #expect(!refused.isNeverPairedLocalOnly)
+        #expect(refused.serviceNeedsAttention)
+
+        // Real AppState with persisted pairing (no snapshotJournalPillInputs override) hits production branch
+        let pairedDisconnected = AppState.forSnapshot(initialTunnelPairing: pairing())
+        #expect(!pairedDisconnected.isNeverPairedLocalOnly)
+        #expect(pairedDisconnected.serviceNeedsAttention)
+
         // Paired install shows DashboardLockSettings; revoked with pre-enabled lock also lets owner turn it off
         #expect(SettingsView.showsDashboardLockSettings(
             isNeverPairedLocalOnly: false,
@@ -116,6 +126,55 @@ struct AppStateAttentionTests {
             deckHasJournal: false,
             lockEnabled: false
         ))
+    }
+
+    @Test func evaluateNeverPairedLocalOnlyFalsifiesEveryProductionClause() {
+        func eval(
+            deckHasJournal: Bool = false,
+            serviceMode: ServiceMode? = nil,
+            pairingEnded: Bool = false,
+            failureCause: JournalConnectionFailureCause? = nil,
+            pairingIdentityRead: PairingIdentityRead = .absent,
+            needsJournalMarkConfirmation: Bool = false,
+            canResumeKeyedComparison: Bool = false
+        ) -> Bool {
+            AppState.evaluateNeverPairedLocalOnly(
+                deckHasJournal: deckHasJournal,
+                serviceMode: serviceMode,
+                pairingEnded: pairingEnded,
+                failureCause: failureCause,
+                pairingIdentityRead: pairingIdentityRead,
+                needsJournalMarkConfirmation: needsJournalMarkConfirmation,
+                canResumeKeyedComparison: canResumeKeyedComparison
+            )
+        }
+
+        // Baseline: fresh never-paired Mac (nil or .external mode)
+        #expect(eval())
+        #expect(eval(serviceMode: .external))
+
+        // Every single clause independently falsifies never-paired local-only
+        #expect(!eval(deckHasJournal: true))
+        #expect(!eval(serviceMode: .bundled))
+        #expect(!eval(pairingEnded: true))
+        for cause: JournalConnectionFailureCause in [
+            .revoked, .keychainUnavailable, .notEntitled, .loopbackUnavailable, .mismatch,
+            .noRoute, .unreachable(nil), .unreachable("timeout"), .notServing,
+        ] {
+            #expect(!eval(failureCause: cause), "failureCause \(cause) must falsify never-paired")
+        }
+        #expect(!eval(pairingIdentityRead: .found(TunnelPairingIdentity(instanceID: "inst-1", fingerprint: "fp-1"))))
+        #expect(!eval(pairingIdentityRead: .failed))
+        #expect(!eval(needsJournalMarkConfirmation: true))
+        #expect(!eval(canResumeKeyedComparison: true))
+
+        #if SOLSTONE_SPL2
+        // Under SOLSTONE_SPL2=1, live AppState.isNeverPairedLocalOnly honors canResumeKeyedComparison too.
+        let freshSPL2 = makeState(config: AppConfig(serviceMode: nil))
+        #expect(!freshSPL2.canResumeKeyedComparison)
+        #expect(freshSPL2.isNeverPairedLocalOnly)
+        #expect(!eval(canResumeKeyedComparison: true))
+        #endif
     }
 
     @Test func serviceNeedsAttentionFalseWhenExternalUploadConfigPresent() {

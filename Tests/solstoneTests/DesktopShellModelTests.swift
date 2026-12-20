@@ -1371,30 +1371,59 @@ struct DesktopShellModelTests {
         // Photos: fresh never-enabled while unpaired -> minimal clean page
         #expect(SettingsView.showsUnpairedMinimalPhotosPage(
             canChooseJournalRange: false,
+            canOfferLocalJournal: true,
             snapshot: .notSetUp
         ))
+        // Turn-on / scan setup actions while never-enabled & unpaired still qualify for minimal page
+        for setupAction: DeckSourceAction in [.turnOnPhotos, .scanPhotosLibrary] {
+            var setupPhotos = MacPhotosSnapshot.notSetUp
+            setupPhotos.action = setupAction
+            #expect(SettingsView.showsUnpairedMinimalPhotosPage(
+                canChooseJournalRange: false,
+                canOfferLocalJournal: true,
+                snapshot: setupPhotos
+            ))
+        }
         // Paired -> full page
         #expect(!SettingsView.showsUnpairedMinimalPhotosPage(
             canChooseJournalRange: true,
+            canOfferLocalJournal: false,
             snapshot: .notSetUp
+        ))
+        // Paired journal awaiting mark confirmation (or journal too old): canOfferLocalJournal == false -> never overwrite with unpaired copy
+        #expect(!SettingsView.showsUnpairedMinimalPhotosPage(
+            canChooseJournalRange: false,
+            canOfferLocalJournal: false,
+            snapshot: .notSetUp
+        ))
+        // Declined Photos permission (action == .openPhotosSettings) preserves recovery action even while unpaired
+        var declinedPhotos = MacPhotosSnapshot.notSetUp
+        declinedPhotos.action = .openPhotosSettings
+        #expect(!SettingsView.showsUnpairedMinimalPhotosPage(
+            canChooseJournalRange: false,
+            canOfferLocalJournal: true,
+            snapshot: declinedPhotos
         ))
         // Previously enabled / showsTurnOff / faulted while disconnected -> full page (preserves turn-off & fault controls)
         var prevEnabledPhotos = MacPhotosSnapshot.notSetUp
         prevEnabledPhotos.everEnabled = true
         #expect(!SettingsView.showsUnpairedMinimalPhotosPage(
             canChooseJournalRange: false,
+            canOfferLocalJournal: true,
             snapshot: prevEnabledPhotos
         ))
         var turnOffPhotos = MacPhotosSnapshot.notSetUp
         turnOffPhotos.showsTurnOff = true
         #expect(!SettingsView.showsUnpairedMinimalPhotosPage(
             canChooseJournalRange: false,
+            canOfferLocalJournal: true,
             snapshot: turnOffPhotos
         ))
         var faultedPhotos = MacPhotosSnapshot.notSetUp
         faultedPhotos.state = .needsAttention
         #expect(!SettingsView.showsUnpairedMinimalPhotosPage(
             canChooseJournalRange: false,
+            canOfferLocalJournal: true,
             snapshot: faultedPhotos
         ))
     }

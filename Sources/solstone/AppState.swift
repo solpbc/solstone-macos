@@ -1097,6 +1097,26 @@ public final class AppState {
         return nil
     }
 
+    /// Pure production-branch evaluator for `isNeverPairedLocalOnly`, extracted so unit tests
+    /// can falsify every clause directly under both `SOLSTONE_SPL2=0` and `SOLSTONE_SPL2=1`.
+    internal static func evaluateNeverPairedLocalOnly(
+        deckHasJournal: Bool,
+        serviceMode: ServiceMode?,
+        pairingEnded: Bool,
+        failureCause: JournalConnectionFailureCause?,
+        pairingIdentityRead: PairingIdentityRead,
+        needsJournalMarkConfirmation: Bool,
+        canResumeKeyedComparison: Bool = false
+    ) -> Bool {
+        !deckHasJournal
+            && serviceMode != .bundled
+            && !pairingEnded
+            && failureCause == nil
+            && pairingIdentityRead == .absent
+            && !needsJournalMarkConfirmation
+            && !canResumeKeyedComparison
+    }
+
     /// True when this Mac has never been paired with a journal and has no journal fault,
     /// revoked/ended pairing, bundled migration, or held mark confirmation.
     /// Shared by `serviceNeedsAttention`, Home's default two-door journal pane, and
@@ -1113,15 +1133,21 @@ public final class AppState {
                 && tunnelLifecycleOwner.pairingIdentityRead == .absent
         }
 #endif
+        let keyedComparisonResumable: Bool
 #if SOLSTONE_SPL2
-        if canResumeKeyedComparison { return false }
+        keyedComparisonResumable = canResumeKeyedComparison
+#else
+        keyedComparisonResumable = false
 #endif
-        return !deckHasJournal
-            && config.serviceMode != .bundled
-            && !tunnelLifecycleOwner.pairingEnded
-            && tunnelLifecycleOwner.connectionVerdict.failureCause == nil
-            && tunnelLifecycleOwner.pairingIdentityRead == .absent
-            && !needsJournalMarkConfirmation
+        return Self.evaluateNeverPairedLocalOnly(
+            deckHasJournal: deckHasJournal,
+            serviceMode: config.serviceMode,
+            pairingEnded: tunnelLifecycleOwner.pairingEnded,
+            failureCause: tunnelLifecycleOwner.connectionVerdict.failureCause,
+            pairingIdentityRead: tunnelLifecycleOwner.pairingIdentityRead,
+            needsJournalMarkConfirmation: needsJournalMarkConfirmation,
+            canResumeKeyedComparison: keyedComparisonResumable
+        )
     }
 
     public var serviceNeedsAttention: Bool {

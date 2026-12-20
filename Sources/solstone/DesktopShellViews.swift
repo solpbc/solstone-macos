@@ -429,19 +429,6 @@ extension SettingsView {
                 }
             )
         }
-        .onChange(of: freshFlow.state) { _, newState in
-            if newState == .waitingForJournal {
-                freshFlow.armWaitingProbe()
-            } else {
-                freshFlow.cancelWaitingProbe()
-            }
-        }
-        .onChange(of: freshFlow.discoveredJournalMark) { _, mark in
-            guard let mark else { return }
-            localJournalMark = mark
-            localDiscoveryCompleted = true
-            navigate(.service)
-        }
     }
 
     /// A pane's title row. Status has no `×`, because the pane always shows it; at phone width

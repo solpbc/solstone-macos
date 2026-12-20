@@ -590,6 +590,30 @@ struct SettingsViewTests {
             #expect(app.pendingPairingLink == nil)
         }
     }
+
+    @Test func freshFlowWaitingProbeHasSingleSettingsContentOwner() throws {
+        let settingsSource = try readWireUpSource("Sources/solstone/SettingsView.swift")
+        let shellSource = try readWireUpSource("Sources/solstone/DesktopShellViews.swift")
+
+        let contentSection = try extractSection(from: settingsSource, named: "settingsContent")
+        let serviceTabSection = try extractSection(from: settingsSource, named: "serviceTab")
+
+        // Single owner on settingsContent: arms on appear, consumes discovered mark, reacts to changes, cancels on disappear.
+        #expect(contentSection.contains("freshFlow.armWaitingProbe()"))
+        #expect(contentSection.contains("if let mark = freshFlow.discoveredJournalMark"))
+        #expect(contentSection.contains(".onChange(of: freshFlow.state)"))
+        #expect(contentSection.contains(".onChange(of: freshFlow.discoveredJournalMark)"))
+        #expect(contentSection.contains("freshFlow.cancelWaitingProbe()"))
+
+        // No duplicate lifecycle hooks or tab-switch cancellations in serviceTab or DesktopShellViews.
+        #expect(!serviceTabSection.contains(".onChange(of: freshFlow"))
+        #expect(!serviceTabSection.contains("freshFlow.armWaitingProbe()"))
+        #expect(!serviceTabSection.contains("freshFlow.cancelWaitingProbe()"))
+        #expect(serviceTabSection.contains("localDiscoveryTask?.cancel()"))
+        #expect(!shellSource.contains(".onChange(of: freshFlow"))
+        #expect(!shellSource.contains("freshFlow.armWaitingProbe()"))
+        #expect(!shellSource.contains("freshFlow.cancelWaitingProbe()"))
+    }
 }
 
 private func extractSection(from source: String, named sectionName: String) throws -> String {
