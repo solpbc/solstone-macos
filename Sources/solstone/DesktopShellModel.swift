@@ -417,7 +417,7 @@ private func deriveFoldersTile(_ i: DeckInputs) -> DeckTile {
     return DeckTile(
         source: .folders,
         state: folders.state,
-        subline: !i.canChooseJournalRange && folders.folders.isEmpty ? MacStrings.macos_local_range() : folders.subline,
+        subline: !i.canChooseJournalRange && folders.folders.isEmpty ? MacStrings.macos_local_connect() : folders.subline,
         reason: !i.canChooseJournalRange && folders.folders.isEmpty ? MacStrings.macos_local_range() : nil,
         action: nil,
         switchOn: nil
@@ -428,7 +428,7 @@ private func deriveScreenshotTile(_ i: DeckInputs) -> DeckTile {
     let shot = i.screenshot
     let blocked = !i.canChooseJournalRange && shot.switchOn != true
     return DeckTile(
-        source: .screenshots, state: shot.state, subline: blocked ? MacStrings.macos_local_range() : shot.subline,
+        source: .screenshots, state: shot.state, subline: blocked ? MacStrings.macos_local_connect() : shot.subline,
         reason: blocked ? MacStrings.macos_local_range() : shot.reason, action: shot.action,
         switchOn: shot.switchOn, switchDisabled: blocked
     )
