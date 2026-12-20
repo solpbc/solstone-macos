@@ -3925,6 +3925,14 @@ macos.local.replay = replay animation
 
 macos.local.injournal = in your journal
 
+macos.local.demonetwork = network
+
+macos.local.demodevices = devices
+
+macos.local.demopair = pair a device
+
+macos.local.demowhere = show me where
+
 macos.local.welcome = you can start now. your memories wait on this device until you connect your journal.
 
 macos.local.start = let's start remembering

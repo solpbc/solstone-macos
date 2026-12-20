@@ -1,0 +1,16 @@
+{
+  "description": "devices",
+  "context": "Label in an illustrated guide to finding the pairing action in the journal dashboard.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 40,
+  "source_revision": "d48e648e6c0b144d6fde462418c0bf77f0b6a2b5e66a080b8b883d534291feff",
+  "risk": "routine",
+  "auto_merge": true
+}

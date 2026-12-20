@@ -1391,7 +1391,8 @@ struct SnapshotTests {
         for (name, appearance) in [("light", NSAppearance.Name.aqua), ("dark", .darkAqua)] {
             try render(
                 SetupView(model: model, appState: state, journalMarkDriver: JournalMarkConfirmationDriver(),
-                          sun: onboardingSun, connectChoiceRevealed: baseFilename == "journal-create-revealed")
+                          sun: onboardingSun, welcomeFrameTime: baseFilename == "journal-transfer" ? 2.35 : 4.2,
+                          connectChoiceRevealed: baseFilename == "journal-create-revealed")
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                     .environment(\.colorScheme, appearance == .darkAqua ? .dark : .light),
                 size: onboardingSize,
@@ -1421,6 +1422,9 @@ struct SnapshotTests {
                 setupModel: model
             )
             try renderOnboarding(model: model, state: state, to: "journal-create")
+            try renderOnboarding(model: model, state: state, to: "journal-transfer")
+            try render(PairingDashboard().frame(width: 352, height: 156),
+                       size: CGSize(width: 352, height: 156), to: "pairing-dashboard.png")
         }
 
         // 2. journal-create-revealed

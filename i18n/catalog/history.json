@@ -21973,6 +21973,54 @@
       "selector": null
     },
     {
+      "id": "macos.local.demodevices",
+      "resource": "m6d61636f732e6c6f63616c2e64656d6f64657669636573",
+      "namespace": "macos.local",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.local.demonetwork",
+      "resource": "m6d61636f732e6c6f63616c2e64656d6f6e6574776f726b",
+      "namespace": "macos.local",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.local.demopair",
+      "resource": "m6d61636f732e6c6f63616c2e64656d6f70616972",
+      "namespace": "macos.local",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.local.demowhere",
+      "resource": "m6d61636f732e6c6f63616c2e64656d6f7768657265",
+      "namespace": "macos.local",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.local.existing",
       "resource": "m6d61636f732e6c6f63616c2e6578697374696e67",
       "namespace": "macos.local",

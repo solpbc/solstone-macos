@@ -9,6 +9,7 @@ import SwiftUI
 struct WelcomeIllustration: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    var frameTime: TimeInterval?
     @State private var start: Date?
     @State private var replay = 0
 
@@ -16,7 +17,7 @@ struct WelcomeIllustration: View {
         VStack(spacing: 0) {
             TimelineView(.animation(minimumInterval: 1 / 60, paused: self.start == nil || self.reduceMotion)) { tick in
                 let time = self.start.map { tick.date.timeIntervalSince($0) } ?? 5
-                self.scene(self.reduceMotion ? 5 : time)
+                self.scene(self.reduceMotion ? 5 : self.frameTime ?? time)
             }
             .aspectRatio(325 / 187, contentMode: .fit)
             .accessibilityHidden(true)
@@ -33,7 +34,7 @@ struct WelcomeIllustration: View {
                     .buttonStyle(.plain)
                     .foregroundStyle(SetupChromeColor.softInk(for: scheme))
                     .accessibilityLabel(MacStrings.macos_local_replay())
-                    .accessibilityIdentifier("welcome.replay")
+                    .accessibilityIdentifier(AXID.Settings.Setup.Journal.replay)
                 }
             }
             HStack(alignment: .top, spacing: 8) {
@@ -46,7 +47,7 @@ struct WelcomeIllustration: View {
         }
         .frame(maxWidth: 410)
         .task(id: self.replay) {
-            guard !self.reduceMotion else { return }
+            guard self.frameTime == nil, !self.reduceMotion else { return }
             self.start = Date()
             try? await Task.sleep(for: .milliseconds(4_200))
             if !Task.isCancelled { self.start = nil }

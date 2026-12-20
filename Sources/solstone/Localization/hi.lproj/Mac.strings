@@ -2328,6 +2328,14 @@
 	<string>connect your journal</string>
 	<key>m6d61636f732e6c6f63616c2e637265617465</key>
 	<string>create your journal</string>
+	<key>m6d61636f732e6c6f63616c2e64656d6f64657669636573</key>
+	<string>devices</string>
+	<key>m6d61636f732e6c6f63616c2e64656d6f6e6574776f726b</key>
+	<string>network</string>
+	<key>m6d61636f732e6c6f63616c2e64656d6f70616972</key>
+	<string>pair a device</string>
+	<key>m6d61636f732e6c6f63616c2e64656d6f7768657265</key>
+	<string>show me where</string>
 	<key>m6d61636f732e6c6f63616c2e6578697374696e67</key>
 	<string>i already have a journal</string>
 	<key>m6d61636f732e6c6f63616c2e66696e64</key>

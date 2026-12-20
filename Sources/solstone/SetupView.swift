@@ -14,6 +14,7 @@ struct SetupView: View {
     let appState: AppState
     let journalMarkDriver: JournalMarkConfirmationDriver
     var sun: SunArcBackgroundView = SunArcBackgroundView()
+    var welcomeFrameTime: TimeInterval?
     var onLocalStart: (String) -> Void = { _ in }
 
     @State private var localSaveFailed = false
@@ -217,7 +218,7 @@ struct SetupView: View {
         case .create, .omitted:
             if showsWelcome {
                 HStack(spacing: 44) {
-                    WelcomeIllustration()
+                    WelcomeIllustration(frameTime: welcomeFrameTime)
                     VStack(alignment: .leading, spacing: 16) {
                         Text(UICopy.SETUP_WELCOME_HEADLINE)
                             .font(JournalMarkFont.isRegistered
@@ -910,8 +911,11 @@ struct PairingLinkHelp: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
             Text(MacStrings.macos_local_find())
-            Text(MacStrings.macos_local_more())
-            Text(MacStrings.macos_local_steps())
+            DisclosureGroup(MacStrings.macos_local_demowhere()) {
+                PairingDashboard()
+                Text(MacStrings.macos_local_more())
+                Text(MacStrings.macos_local_steps())
+            }
         }
         .font(.callout)
         .foregroundStyle(.secondary)

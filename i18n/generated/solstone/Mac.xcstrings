@@ -105874,6 +105874,262 @@
         }
       }
     },
+    "m6d61636f732e6c6f63616c2e64656d6f6e6574776f726b": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "network"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "network"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "network"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "network"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "network"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "network"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "network"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "network"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "network"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "network"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6c6f63616c2e64656d6f64657669636573": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "devices"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "devices"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "devices"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "devices"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "devices"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "devices"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "devices"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "devices"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "devices"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "devices"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6c6f63616c2e64656d6f70616972": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pair a device"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pair a device"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pair a device"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pair a device"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pair a device"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pair a device"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pair a device"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pair a device"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pair a device"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pair a device"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6c6f63616c2e64656d6f7768657265": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show me where"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show me where"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show me where"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show me where"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show me where"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show me where"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show me where"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show me where"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show me where"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show me where"
+          }
+        }
+      }
+    },
     "m6d61636f732e6c6f63616c2e77656c636f6d65": {
       "localizations": {
         "de": {
