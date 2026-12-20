@@ -6,6 +6,23 @@ import SetupChrome
 import SwiftUI
 
 extension SettingsView {
+    /// True when screenshots have never been consented/enabled and this Mac cannot choose a
+    /// journal range yet. Previously-enabled sources keep their switch, faults, and facts.
+    static func showsUnpairedMinimalScreenshotsPage(
+        canChooseJournalRange: Bool,
+        snapshot: ScreenshotSnapshot
+    ) -> Bool {
+        !canChooseJournalRange
+            && snapshot.neverEnabled
+            && !snapshot.switchOn
+            && snapshot.state == .readyToSetUp
+            && !snapshot.showChooser
+            && snapshot.lastChecked == nil
+            && snapshot.waiting == 0
+            && snapshot.refusedLine == nil
+            && snapshot.unreadableLine == nil
+    }
+
     @ViewBuilder
     func screenshotPage() -> some View {
         let tile = deriveDeckTile(.screenshots, appState.deckInputs)
@@ -13,66 +30,81 @@ extension SettingsView {
         // A live source publishes the snapshot. The render harness has none, and the deck input
         // is that same snapshot, so the page draws it.
         let snapshot = source?.snapshot ?? appState.deckInputs.screenshot
+        let minimalUnpaired = Self.showsUnpairedMinimalScreenshotsPage(
+            canChooseJournalRange: appState.canChooseJournalRange,
+            snapshot: snapshot
+        )
         VStack(alignment: .leading, spacing: 16) {
             paneHeader(DeckSource.screenshots.label, systemImage: DeckSource.screenshots.systemImage)
-            screenshotVerdict(tile)
-            if !appState.canChooseJournalRange {
-                Text(MacStrings.macos_local_range()).font(.callout)
+            if minimalUnpaired {
+                Text(MacStrings.macos_local_range())
+                    .font(.callout)
+                    .fixedSize(horizontal: false, vertical: true)
                 if appState.canOfferLocalJournal { localJournalActions }
-            }
-            if let notice = snapshot.pageNotice {
-                Text(notice)
-                    .font(.callout)
-                    .foregroundStyle(tile.state == .needsAttention ? DeckStyle.attentionInk : Color.primary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier(AXID.Settings.Sources.screenshotsProgress)
-            }
-            ForEach(snapshot.pageActions, id: \.self) { action in
-                screenshotAction(action, source: source)
-            }
-            Text(snapshot.takesIn)
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            if let leaves = snapshot.leavesAlone {
-                Text(leaves)
+                Text(snapshot.takesIn)
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-            }
-            if snapshot.showChooser {
-                screenshotChooser(snapshot, source: source)
-                    .disabled(!appState.canChooseJournalRange)
-            }
-            SourceTotalRows(appState: appState, source: .screenshots)
-            screenshotFacts(snapshot, source: source)
-            if let refused = snapshot.refusedLine {
-                Text(refused)
+            } else {
+                screenshotVerdict(tile)
+                if !appState.canChooseJournalRange {
+                    Text(MacStrings.macos_local_range()).font(.callout)
+                    if appState.canOfferLocalJournal { localJournalActions }
+                }
+                if let notice = snapshot.pageNotice {
+                    Text(notice)
+                        .font(.callout)
+                        .foregroundStyle(tile.state == .needsAttention ? DeckStyle.attentionInk : Color.primary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier(AXID.Settings.Sources.screenshotsProgress)
+                }
+                ForEach(snapshot.pageActions, id: \.self) { action in
+                    screenshotAction(action, source: source)
+                }
+                Text(snapshot.takesIn)
                     .font(.callout)
                     .foregroundStyle(.secondary)
-                    .accessibilityIdentifier(AXID.Settings.Sources.screenshotsRefused)
-            }
-            if let unreadable = snapshot.unreadableLine {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(unreadable)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let leaves = snapshot.leavesAlone {
+                    Text(leaves)
                         .font(.callout)
                         .foregroundStyle(.secondary)
-                    Button(ScreenshotCopy.tryAgain) {
-                        guard let source else { return }
-                        Task { await source.retryUnreadable() }
-                    }
-                    .accessibilityIdentifier(AXID.Settings.Sources.screenshotsRetry)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                .accessibilityIdentifier(AXID.Settings.Sources.screenshotsUnreadable)
+                if snapshot.showChooser {
+                    screenshotChooser(snapshot, source: source)
+                        .disabled(!appState.canChooseJournalRange)
+                }
+                SourceTotalRows(appState: appState, source: .screenshots)
+                screenshotFacts(snapshot, source: source)
+                if let refused = snapshot.refusedLine {
+                    Text(refused)
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier(AXID.Settings.Sources.screenshotsRefused)
+                }
+                if let unreadable = snapshot.unreadableLine {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(unreadable)
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                        Button(ScreenshotCopy.tryAgain) {
+                            guard let source else { return }
+                            Task { await source.retryUnreadable() }
+                        }
+                        .accessibilityIdentifier(AXID.Settings.Sources.screenshotsRetry)
+                    }
+                    .accessibilityIdentifier(AXID.Settings.Sources.screenshotsUnreadable)
+                }
+                DisclosureGroup(ScreenshotCopy.moreAboutThis) {
+                    Text(ScreenshotCopy.clipboard)
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .font(.callout)
+                .accessibilityIdentifier(AXID.Settings.Sources.screenshotsDetail)
             }
-            DisclosureGroup(ScreenshotCopy.moreAboutThis) {
-                Text(ScreenshotCopy.clipboard)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .font(.callout)
-            .accessibilityIdentifier(AXID.Settings.Sources.screenshotsDetail)
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(AXID.Deck.page(.screenshots))

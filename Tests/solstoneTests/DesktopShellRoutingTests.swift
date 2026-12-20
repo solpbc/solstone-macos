@@ -63,4 +63,67 @@ struct DesktopShellRoutingTests {
         #expect(SettingsView.Tab.status.rawValue == "status")
         #expect(SettingsView.Tab.permissions.rawValue == "permissions")
     }
+
+    @Test func resolveHomePaneDistinguishesDefaultFromExplicitStatusAndWaitingStates() {
+        let sources: Set<DeckSource> = [.audio, .screen]
+
+        // Fresh never-paired with 0 waiting and readable count -> defaults to two-door your journal
+        #expect(resolveHomePane(
+            explicit: nil,
+            visibleSources: sources,
+            isNeverPairedLocalOnly: true,
+            waitingPending: 0,
+            waitingUnavailable: false
+        ) == .localJournalSetup)
+
+        // Explicit `.status` ALWAYS opens Status even when never-paired with 0 waiting (automation & pill click)
+        #expect(resolveHomePane(
+            explicit: .status,
+            visibleSources: sources,
+            isNeverPairedLocalOnly: true,
+            waitingPending: 0,
+            waitingUnavailable: false
+        ) == .status)
+
+        // Auto-switches to Status as soon as memories are waiting or count is unavailable
+        #expect(resolveHomePane(
+            explicit: nil,
+            visibleSources: sources,
+            isNeverPairedLocalOnly: true,
+            waitingPending: 1,
+            waitingUnavailable: false
+        ) == .status)
+        #expect(resolveHomePane(
+            explicit: nil,
+            visibleSources: sources,
+            isNeverPairedLocalOnly: true,
+            waitingPending: 0,
+            waitingUnavailable: true
+        ) == .status)
+
+        // Paired or faulted install always defaults to Status
+        #expect(resolveHomePane(
+            explicit: nil,
+            visibleSources: sources,
+            isNeverPairedLocalOnly: false,
+            waitingPending: 0,
+            waitingUnavailable: false
+        ) == .status)
+
+        // Explicit source stays open when visible; falls back to default when hidden
+        #expect(resolveHomePane(
+            explicit: .source(.audio),
+            visibleSources: sources,
+            isNeverPairedLocalOnly: true,
+            waitingPending: 0,
+            waitingUnavailable: false
+        ) == .source(.audio))
+        #expect(resolveHomePane(
+            explicit: .source(.terminal),
+            visibleSources: sources,
+            isNeverPairedLocalOnly: true,
+            waitingPending: 0,
+            waitingUnavailable: false
+        ) == .localJournalSetup)
+    }
 }

@@ -1,0 +1,16 @@
+{
+  "description": "needs a journal",
+  "context": "Quiet cue on a journal-gated local mac source row in + add more before connecting a journal.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "4ee5a36bb9841c1ef63d2d52ffd149fb9bd6eed69e77a9340fa365f5a2f08a76",
+  "risk": "routine",
+  "auto_merge": true
+}

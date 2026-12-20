@@ -23,6 +23,43 @@ enum HomePane: Hashable, Sendable {
     case addMore
 }
 
+/// What the right-hand pane beside the Home deck actually renders.
+enum ResolvedHomePane: Hashable, Sendable {
+    case status
+    case localJournalSetup
+    case source(DeckSource)
+    case importPage
+    case addMore
+}
+
+/// Resolves the active right-hand pane on Home.
+/// Default (`explicit == nil`) opens the two-door `your journal` setup pane when the Mac is
+/// freshly never-paired with 0 waiting memories and a readable count; explicit `.status`,
+/// waiting memories (`pending > 0`), or an unreadable waiting count ALWAYS open Status.
+func resolveHomePane(
+    explicit: HomePane?,
+    visibleSources: Set<DeckSource>,
+    isNeverPairedLocalOnly: Bool,
+    waitingPending: Int,
+    waitingUnavailable: Bool
+) -> ResolvedHomePane {
+    let defaultPane: ResolvedHomePane =
+        (isNeverPairedLocalOnly && waitingPending == 0 && !waitingUnavailable)
+        ? .localJournalSetup
+        : .status
+    guard let explicit else { return defaultPane }
+    switch explicit {
+    case .status:
+        return .status
+    case .importPage:
+        return .importPage
+    case .addMore:
+        return .addMore
+    case .source(let source):
+        return visibleSources.contains(source) ? .source(source) : defaultPane
+    }
+}
+
 /// Where a request to open the window lands.
 struct ShellRoute: Equatable {
     var shelf: ShelfRow

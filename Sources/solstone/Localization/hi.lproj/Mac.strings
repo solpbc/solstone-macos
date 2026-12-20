@@ -43,7 +43,7 @@
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e6f70656e736f7572636573</key>
 	<string>अपने जर्नल में डेटा स्रोत खोलें</string>
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e756e706169726564</key>
-	<string>ईमेल और दूसरे जर्नल सिंक जोड़ने के लिए जर्नल जोड़ें।</string>
+	<string>connect your journal to add email and other journal syncs.</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e617564696f</key>
 	<string>आपके माइक्रोफ़ोन की आवाज़</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e62726f7773657273</key>
@@ -64,6 +64,8 @@
 	<string>इस Mac पर सहेजे गए स्क्रीनशॉट</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e7465726d696e616c</key>
 	<string>आपके tmux सत्र</string>
+	<key>m6d61636f732e6164646d6f72652e6e656564736a6f75726e616c</key>
+	<string>needs a journal</string>
 	<key>m6d61636f732e6164646d6f72652e6f70656e73696e6a6f75726e616c</key>
 	<string>आपके जर्नल में खुलता है</string>
 	<key>m6d61636f732e6164646d6f72652e6f746865722e757365646f6e</key>
@@ -2336,6 +2338,12 @@
 	<string>डिवाइस की जोड़ी बनाएँ</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f7768657265</key>
 	<string>दिखाएँ कहाँ है</string>
+	<key>m6d61636f732e6c6f63616c2e646f6f72637265617465</key>
+	<string>set up a journal</string>
+	<key>m6d61636f732e6c6f63616c2e646f6f72686176656f6e65</key>
+	<string>i already have one</string>
+	<key>m6d61636f732e6c6f63616c2e646f6f72686176656f6e65737562</key>
+	<string>paste a pairing link from your journal</string>
 	<key>m6d61636f732e6c6f63616c2e6578697374696e67</key>
 	<string>मेरे पास पहले से जर्नल है</string>
 	<key>m6d61636f732e6c6f63616c2e66696e64</key>
@@ -2541,7 +2549,7 @@
 	<key>m6d61636f732e70686f746f732e726561736f6e2e756e617661696c61626c65</key>
 	<string>solstone ऐप आपकी फ़ोटो लाइब्रेरी नहीं खोल सकता, इसलिए इस Mac से नया कुछ नहीं आता। फ़ोटो ऐप में आपकी सिस्टम फ़ोटो लाइब्रेरी खुलते ही यह फिर शुरू हो जाता है।</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e756e706169726564</key>
-	<string>अपनी लाइब्रेरी स्कैन करने और कौन-सी फ़ोटो आएँ यह चुनने के लिए पहले जर्नल से कनेक्ट करें।</string>
+	<string>connect your journal first to scan your library and choose which photos come in.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e6163636573736f6666</key>
 	<string>फ़ोटो तक पहुँच बंद है।</string>
 	<key>m6d61636f732e70686f746f732e74696c652e616c62756d636865636b</key>

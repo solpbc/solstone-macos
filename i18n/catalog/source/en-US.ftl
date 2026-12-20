@@ -2849,6 +2849,8 @@ macos.addmore.section.otherdevices = available on your other devices
 
 macos.addmore.setup = set up
 
+macos.addmore.needsjournal = needs a journal
+
 macos.addmore.opensinjournal = opens in your journal
 
 macos.addmore.local.audio = sound from your microphone
@@ -2867,7 +2869,7 @@ macos.addmore.local.folders = documents, notes, transcripts, and images in chose
 
 macos.addmore.journal.loading = loading journal sources…
 
-macos.addmore.journal.unpaired = connect a journal to add email and other journal syncs.
+macos.addmore.journal.unpaired = connect your journal to add email and other journal syncs.
 
 macos.addmore.journal.notready = finish connecting this mac under your journal to add journal syncs.
 
@@ -3069,7 +3071,7 @@ macos.photos.fact.staysifdeleted = a photo already in your journal stays there i
 
 macos.photos.fact.keepswhatsin = what's already in your journal stays when you pause or turn this off.
 
-macos.photos.reason.unpaired = connect a journal first to scan your library and choose which photos come in.
+macos.photos.reason.unpaired = connect your journal first to scan your library and choose which photos come in.
 
 macos.photos.reason.journaltooold = waiting for a journal update.
 
@@ -3938,6 +3940,12 @@ macos.local.welcome = you can start now. your memories wait on this device until
 macos.local.start = let's start remembering
 
 macos.local.create = create your journal
+
+macos.local.doorcreate = set up a journal
+
+macos.local.doorhaveone = i already have one
+
+macos.local.doorhaveonesub = paste a pairing link from your journal
 
 macos.local.existing = i already have a journal
 

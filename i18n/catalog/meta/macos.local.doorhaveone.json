@@ -1,0 +1,16 @@
+{
+  "description": "i already have one",
+  "context": "Title of the second option card in the unpaired two-door journal setup pane and settings view.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "62ada20cd5af54512347fb690a96654688b8a97891d397bd134d10649a063b56",
+  "risk": "routine",
+  "auto_merge": true
+}

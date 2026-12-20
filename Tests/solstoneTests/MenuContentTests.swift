@@ -59,7 +59,7 @@ struct MenuContentTests {
         defer { isolatedDefaults.clear() }
         let config = AppConfig(isScreenCaptureEnabled: false, isMicrophoneCaptureEnabled: false,
                                isBrowserIntakeEnabled: true)
-        let state = AppState.forSnapshot(config: config)
+        let state = AppState.forSnapshot(config: config, initialTunnelPairing: pairing())
         let updateController = UpdateController(log: Logger.setup,
             errorDomain: "app.solstone.observer.updates", defaults: isolatedDefaults.defaults)
         #expect(!state.isRecording)
@@ -77,6 +77,23 @@ struct MenuContentTests {
         #expect(state.browserRowPermitted)
         state.browserHostSnapshot.publish(BrowserHostSnapshotValue(capture: "permitted", listener: .unavailable))
         #expect(!state.browserRowPermitted)
+    }
+
+    @Test @MainActor func unpairedMacWithAllLocalSourcesOffHidesPauseEvenWhenBrowserFlagDefaultsOn() {
+        let isolatedDefaults = IsolatedUserDefaults()
+        defer { isolatedDefaults.clear() }
+        let config = AppConfig(isScreenCaptureEnabled: false, isMicrophoneCaptureEnabled: false,
+                               isBrowserIntakeEnabled: true)
+        let state = AppState.forSnapshot(config: config)
+        let updateController = UpdateController(log: Logger.setup,
+            errorDomain: "app.solstone.observer.updates", defaults: isolatedDefaults.defaults)
+        #expect(!state.deckHasJournal)
+        #expect(!state.isRecording)
+        #expect(!state.browserPauseEnabled)
+        #expect(!state.browserRowPaused)
+        #expect(!MenuContent(appState: state, updateController: updateController).hasPauseResumeControl)
+        state.pauseManager.pause(for: .indefinite)
+        #expect(!state.browserRowPaused)
     }
 #endif
 

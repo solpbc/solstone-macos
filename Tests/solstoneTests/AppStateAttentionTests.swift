@@ -46,18 +46,76 @@ struct AppStateAttentionTests {
         #expect(!state.permissionsNeedAttention)
     }
 
-    @Test func serviceNeedsAttentionTrueWhenModeUnsetBecauseUploadConfigMissing() {
-        let state = makeState(config: AppConfig(serviceMode: nil))
+    @Test func neverPairedLocalOnlySuppressesServiceAttentionWhileNotDone() {
+        for mode in [ServiceMode?.none, .some(.external)] {
+            let state = makeState(config: AppConfig(serviceMode: mode))
 
-        #expect(state.serviceNeedsAttention)
-        #expect(!state.serviceIsDone)
+            #expect(state.isNeverPairedLocalOnly)
+            #expect(!state.serviceNeedsAttention)
+            #expect(!state.serviceIsDone)
+            #expect(!SettingsView.showsServiceHealthSummary(
+                hasPersistedPairing: state.tunnelLifecycleOwner.hasPersistedPairing,
+                isNeverPairedLocalOnly: state.isNeverPairedLocalOnly
+            ))
+            #expect(!SettingsView.showsDashboardLockSettings(
+                isNeverPairedLocalOnly: state.isNeverPairedLocalOnly,
+                deckHasJournal: state.deckHasJournal,
+                lockEnabled: false
+            ))
+            let presentation = state.menubarPresentation(durableUpdateStatus: .idle)
+            #expect(presentation.attention == nil)
+            #expect(!presentation.showsAttentionBadge)
+        }
     }
 
-    @Test func serviceNeedsAttentionTrueWhenExternalUploadConfigMissing() {
-        let state = makeState(config: AppConfig(serviceMode: .external))
+    @Test func realJournalFaultsKeepAttentionAndSettingsControlsIntact() {
+        // Bundled migration
+        let bundled = makeState(config: AppConfig(serviceMode: .bundled))
+        #expect(!bundled.isNeverPairedLocalOnly)
+        #expect(bundled.serviceNeedsAttention)
+        #expect(!bundled.serviceIsDone)
+        #expect(SettingsView.showsServiceHealthSummary(
+            hasPersistedPairing: bundled.tunnelLifecycleOwner.hasPersistedPairing,
+            isNeverPairedLocalOnly: bundled.isNeverPairedLocalOnly
+        ))
 
-        #expect(state.serviceNeedsAttention)
-        #expect(!state.serviceIsDone)
+        // Failed / unreadable pairing load
+        struct LoadErr: Error {}
+        let failedLoad = AppState.forSnapshot(pairingLoad: { throw LoadErr() })
+        #expect(!failedLoad.isNeverPairedLocalOnly)
+        #expect(failedLoad.serviceNeedsAttention)
+
+        // Snapshot pill override for ended pairing, refused pairing, and held mark confirmation
+        let ended = makeState(config: AppConfig(serviceMode: nil))
+        ended.snapshotJournalPillInputs = JournalPillInputs(hasJournal: false, pairingEnded: true)
+        #expect(!ended.isNeverPairedLocalOnly)
+        #expect(ended.serviceNeedsAttention)
+        #expect(SettingsView.showsServiceHealthSummary(
+            hasPersistedPairing: false,
+            isNeverPairedLocalOnly: ended.isNeverPairedLocalOnly
+        ))
+
+        let markHeld = makeState(config: AppConfig(serviceMode: nil))
+        markHeld.snapshotJournalPillInputs = JournalPillInputs(hasJournal: false, markHeld: true)
+        #expect(!markHeld.isNeverPairedLocalOnly)
+        #expect(markHeld.serviceNeedsAttention)
+
+        // Paired install shows DashboardLockSettings; revoked with pre-enabled lock also lets owner turn it off
+        #expect(SettingsView.showsDashboardLockSettings(
+            isNeverPairedLocalOnly: false,
+            deckHasJournal: true,
+            lockEnabled: false
+        ))
+        #expect(SettingsView.showsDashboardLockSettings(
+            isNeverPairedLocalOnly: false,
+            deckHasJournal: false,
+            lockEnabled: true
+        ))
+        #expect(!SettingsView.showsDashboardLockSettings(
+            isNeverPairedLocalOnly: false,
+            deckHasJournal: false,
+            lockEnabled: false
+        ))
     }
 
     @Test func serviceNeedsAttentionFalseWhenExternalUploadConfigPresent() {

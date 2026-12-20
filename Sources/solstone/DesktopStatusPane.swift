@@ -71,6 +71,25 @@ struct DesktopStatusWaitingPresentation: Equatable, Sendable {
     }
 }
 
+/// Resolves visibility of the `"your journal"` facts section and the standalone `"kept on this mac"`
+/// storage row in `DesktopStatusPane`.
+struct DesktopStatusJournalSectionPresentation: Equatable, Sendable {
+    var showsYourJournalSection: Bool
+    var showsKeptOnThisMac: Bool
+
+    static func resolve(
+        hasJournal: Bool,
+        hasSnapshotJournalFacts: Bool,
+        serviceModeIsExternal: Bool,
+        storageUsedMB: Int?
+    ) -> DesktopStatusJournalSectionPresentation {
+        DesktopStatusJournalSectionPresentation(
+            showsYourJournalSection: hasJournal || hasSnapshotJournalFacts,
+            showsKeptOnThisMac: serviceModeIsExternal && (storageUsedMB ?? 0) > 0
+        )
+    }
+}
+
 /// Adaptive-color status line for `.syncing` and `.waiting` leads.
 private struct DesktopStatusActiveLine: View {
     let syncing: Bool
@@ -187,25 +206,36 @@ extension SettingsView {
 
             StatusSourceRows(appState: appState)
 
-            VStack(alignment: .leading, spacing: 8) {
-                Text(MacStrings.macos_desktop_shared_copy_setupjournalcardheading())
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(.secondary)
-                if let facts = snapshotJournalFacts {
-                    ForEach(facts, id: \.self) { fact in
-                        StatusFactRow(label: fact[0], value: fact[1])
+            let journalSection = DesktopStatusJournalSectionPresentation.resolve(
+                hasJournal: appState.deckHasJournal,
+                hasSnapshotJournalFacts: snapshotJournalFacts != nil,
+                serviceModeIsExternal: resolvedServiceMode(for: appState.config) == .external,
+                storageUsedMB: storageUsedMB
+            )
+
+            if journalSection.showsYourJournalSection {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(MacStrings.macos_desktop_shared_copy_setupjournalcardheading())
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(.secondary)
+                    if let facts = snapshotJournalFacts {
+                        ForEach(facts, id: \.self) { fact in
+                            StatusFactRow(label: fact[0], value: fact[1])
+                        }
+                    } else if appState.deckHasJournal {
+                        StatusFactRow(label: MacStrings.macos_desktopstatuspane_connection(), value: statusConnectionValue(
+                            pill, connectionLine: appState.tunnelLifecycleOwner.connectionVerdict.message
+                        ))
+                        statusLastDeliveryRow
                     }
-                } else if appState.deckHasJournal {
-                    StatusFactRow(label: MacStrings.macos_desktopstatuspane_connection(), value: statusConnectionValue(
-                        pill, connectionLine: appState.tunnelLifecycleOwner.connectionVerdict.message
-                    ))
-                    statusLastDeliveryRow
                 }
-                if resolvedServiceMode(for: appState.config) == .external {
-                    StatusFactRow(label: MacStrings.macos_settings_keptonthismac(), value: storageGlanceText)
-                }
+                .font(.callout)
             }
-            .font(.callout)
+
+            if journalSection.showsKeptOnThisMac {
+                StatusFactRow(label: MacStrings.macos_settings_keptonthismac(), value: storageGlanceText)
+                    .font(.callout)
+            }
 
             DisclosureGroup(MacStrings.macos_desktop_shared_copy_technicaldetails(), isExpanded: effectiveTechnicalDetailsExpanded) {
                 VStack(alignment: .leading, spacing: 12) {
@@ -365,35 +395,39 @@ struct StatusSourceRows: View {
     var body: some View {
         TimelineView(.periodic(from: .now, by: 30)) { context in
             let view = appState.sourceTotalsView
-            VStack(alignment: .leading, spacing: 6) {
-                HStack {
-                    Text(MacStrings.macos_desktop_shared_app_sourcestitle())
-                    Spacer()
-                    Text(MacStrings.macos_desktopsource_sofar()).frame(width: 92, alignment: .trailing)
-                    Text(MacStrings.macos_desktopsource_lasttakenin()).frame(width: 92, alignment: .trailing)
-                }
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(.secondary)
-                let statusSources = visibleDeckSources(appState.deckInputs).filter {
-                    $0 != .claudeCode && $0 != .codex
-                }
-                ForEach(statusSources, id: \.self) { source in
-                    let row = statusSourceRow(view, source: source, now: context.date)
+            let statusSources = statusVisibleSources(
+                visibleDeckSources: visibleDeckSources(appState.deckInputs),
+                totals: view,
+                hasJournal: appState.journalPillInputs.hasJournal
+            )
+            if !statusSources.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
                     HStack {
-                        Image(systemName: source.systemImage)
-                            .font(.system(size: 12))
-                            .frame(width: 18)
-                            .accessibilityHidden(true)
-                        Text(source.label)
+                        Text(MacStrings.macos_desktop_shared_app_sourcestitle())
                         Spacer()
-                        Text(row.soFar)
-                            .foregroundStyle(row.lastTakenIn == nil ? .secondary : .primary)
-                            .frame(width: 92, alignment: .trailing)
-                        Text(row.lastTakenIn ?? "")
-                            .frame(width: 92, alignment: .trailing)
+                        Text(MacStrings.macos_desktopsource_sofar()).frame(width: 92, alignment: .trailing)
+                        Text(MacStrings.macos_desktopsource_lasttakenin()).frame(width: 92, alignment: .trailing)
                     }
-                    .font(.callout)
-                    .accessibilityElement(children: .combine)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.secondary)
+                    ForEach(statusSources, id: \.self) { source in
+                        let row = statusSourceRow(view, source: source, now: context.date)
+                        HStack {
+                            Image(systemName: source.systemImage)
+                                .font(.system(size: 12))
+                                .frame(width: 18)
+                                .accessibilityHidden(true)
+                            Text(source.label)
+                            Spacer()
+                            Text(row.soFar)
+                                .foregroundStyle(row.lastTakenIn == nil ? .secondary : .primary)
+                                .frame(width: 92, alignment: .trailing)
+                            Text(row.lastTakenIn ?? "")
+                                .frame(width: 92, alignment: .trailing)
+                        }
+                        .font(.callout)
+                        .accessibilityElement(children: .combine)
+                    }
                 }
             }
         }

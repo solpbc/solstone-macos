@@ -394,6 +394,8 @@ struct ScreenshotSnapshot: Equatable, Sendable {
     var lastChecked: Date?
     var waiting = 0
     var busy = false
+    /// True when screenshots have never been consented, enabled, or confirmed on this Mac.
+    var neverEnabled = true
 
     /// The page's one action for this state (desktop-shell § 2.7). Choosing another folder is
     /// not one of them: it sits with the `folder` fact.
@@ -414,6 +416,7 @@ struct ScreenshotSnapshot: Equatable, Sendable {
         snapshot.subline = ScreenshotCopy.fromFolder(folderLine)
         snapshot.switchOn = true
         snapshot.leavesAlone = ScreenshotCopy.desktopStays("Desktop")
+        snapshot.neverEnabled = false
         return snapshot
     }
 }
@@ -449,6 +452,7 @@ struct ScreenshotFacts: Equatable, Sendable {
 func presentScreenshots(_ facts: ScreenshotFacts) -> ScreenshotSnapshot {
     var snapshot = ScreenshotSnapshot()
     snapshot.configuredForDeclaration = facts.consented && facts.enabled && facts.confirmed
+    snapshot.neverEnabled = !facts.consented && !facts.enabled && !facts.confirmed
     snapshot.span = facts.span
     snapshot.takesIn = ScreenshotCopy.takesIn
     // The folder is a fact in every state, so choosing another folder is reachable from it
@@ -507,11 +511,10 @@ func presentScreenshots(_ facts: ScreenshotFacts) -> ScreenshotSnapshot {
         return snapshot
     }
     if !facts.enabled {
-        let line = facts.paired ? DeckCopy.offPaired : DeckCopy.offUnpaired
         snapshot.state = .off
-        snapshot.subline = line
-        snapshot.reason = line
-        snapshot.pageNotice = line
+        snapshot.subline = AddMoreCopy.localDescription(for: .screenshots)
+        snapshot.reason = nil
+        snapshot.pageNotice = nil
         snapshot.switchOn = false
         return snapshot
     }

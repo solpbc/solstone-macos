@@ -9,13 +9,16 @@ struct AddMoreLocalRow: Equatable, Sendable, Identifiable {
     let peers: [SharedSourceDevice]
     let description: String
     let synonyms: [String]
+    var needsJournal: Bool = false
 
     var id: DeckSource { tile.source }
 
     /// Direct 0-hop switch is only shown for sources that toggle immediately without a setup flow.
     /// Sources in `.readyToSetUp` carry `tile.switchOn == true` in `DesktopShellModel`, so showing
     /// a toggle there would render an already-ON switch; they present a setup cue instead.
+    /// Journal-gated rows while unpaired never offer a direct toggle either.
     var showsDirectSwitch: Bool {
+        guard !needsJournal else { return false }
         switch tile.source {
         case .audio, .screen, .terminal, .browsers:
             return tile.switchOn != nil && tile.state != .readyToSetUp
@@ -163,7 +166,9 @@ func filterAddMoreCatalog(
     obsidianPeers: [SharedSourceDevice],
     catalog: JournalDiscoveryCatalog?,
     selfClientID: String?,
-    localMacSlugs: Set<String> = Set(DeckSource.available.map(\.wireSlug))
+    localMacSlugs: Set<String> = Set(DeckSource.available.map(\.wireSlug)),
+    hasJournal: Bool = true,
+    canChooseJournalRange: Bool = true
 ) -> AddMoreFilteredSections {
     let tokens = query
         .trimmingCharacters(in: .whitespacesAndNewlines)
@@ -180,12 +185,25 @@ func filterAddMoreCatalog(
     let unsortedLocal: [AddMoreLocalRow] = tiles.map { tile in
         let peers = tile.source == .obsidian && tile.state == .off ? obsidianPeers : []
         let mergedSynonyms = AddMoreCopy.localSynonyms(for: tile.source) + (catalogDeviceSynonyms[tile.source.wireSlug] ?? [])
+        let isInactive = tile.state == .off || tile.state == .readyToSetUp
+        let needsJournal: Bool = {
+            guard isInactive else { return false }
+            switch tile.source {
+            case .screenshots, .photos, .folders:
+                return !canChooseJournalRange
+            case .browsers:
+                return !hasJournal || tile.reason == DeckCopy.browsersNeedJournal
+            case .audio, .screen, .terminal, .obsidian, .claudeCode, .codex:
+                return false
+            }
+        }()
         return AddMoreLocalRow(
             tile: tile,
             peers: peers,
             description: (tile.switchDisabled || tile.source == .folders ? tile.reason : nil)
                 ?? AddMoreCopy.localDescription(for: tile.source),
-            synonyms: mergedSynonyms
+            synonyms: mergedSynonyms,
+            needsJournal: needsJournal
         )
     }
 

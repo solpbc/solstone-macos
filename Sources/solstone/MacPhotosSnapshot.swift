@@ -34,6 +34,8 @@ struct MacPhotosSnapshot: Equatable, Sendable {
     var photosWaiting: Int = 0
     /// True when the source page should offer confirmed turn off photos.
     var showsTurnOff: Bool = false
+    /// True once Photos has ever been enabled on this Mac.
+    var everEnabled: Bool = false
 
     static let notSetUp = MacPhotosSnapshot(
         state: .readyToSetUp,
@@ -48,7 +50,8 @@ struct MacPhotosSnapshot: Equatable, Sendable {
         configuredForDeclaration: false,
         busy: false,
         photosWaiting: 0,
-        showsTurnOff: false
+        showsTurnOff: false,
+        everEnabled: false
     )
 
     static func resolve(
@@ -129,7 +132,8 @@ struct MacPhotosSnapshot: Equatable, Sendable {
                             pausedForMac: false,
                             configuredForDeclaration: false,
                             busy: true,
-                            showsTurnOff: true
+                            showsTurnOff: true,
+                            everEnabled: true
                         ),
                         ownerPaused: ownerPaused
                     )
@@ -149,7 +153,8 @@ struct MacPhotosSnapshot: Equatable, Sendable {
                         pausedForMac: false,
                         configuredForDeclaration: false,
                         busy: true,
-                        showsTurnOff: true
+                        showsTurnOff: true,
+                        everEnabled: true
                     ),
                     ownerPaused: ownerPaused
                 )
@@ -168,7 +173,8 @@ struct MacPhotosSnapshot: Equatable, Sendable {
                         pausedForMac: false,
                         configuredForDeclaration: true,
                         busy: false,
-                        showsTurnOff: true
+                        showsTurnOff: true,
+                        everEnabled: true
                     ),
                     ownerPaused: ownerPaused
                 )
@@ -187,7 +193,8 @@ struct MacPhotosSnapshot: Equatable, Sendable {
                         pausedForMac: false,
                         configuredForDeclaration: true,
                         busy: false,
-                        showsTurnOff: true
+                        showsTurnOff: true,
+                        everEnabled: true
                     ),
                     ownerPaused: ownerPaused
                 )
@@ -294,7 +301,8 @@ struct MacPhotosSnapshot: Equatable, Sendable {
             configuredForDeclaration: configuredForDeclaration,
             busy: busy && state != .paused && state != .off && state != .readyToSetUp,
             photosWaiting: deliverable ? max(0, outboxWaitingCount) : 0,
-            showsTurnOff: state != .readyToSetUp && base.showsTurnOff
+            showsTurnOff: state != .readyToSetUp && base.showsTurnOff,
+            everEnabled: document.everEnabled || document.enabled
         )
         return applyWholeComputerPause(resolved, ownerPaused: ownerPaused)
     }

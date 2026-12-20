@@ -2,35 +2,38 @@
 // Copyright (c) 2026 sol pbc
 
 import AppKit
+import JournalMarkKit
 import SetupChrome
 import SolstoneCore
 import SwiftUI
 
-// The window's home: the deck on the warm ground, and the pane beside it, always open with
-// status by default. At phone width it becomes one column that pushes like the iPhone.
+// The window's home: the deck on the warm ground, and the pane beside it, defaulting to two-door
+// journal setup before first pairing with 0 waiting memories, and to status once memories wait or
+// a journal is connected. At phone width it becomes one column that pushes like the iPhone.
 extension SettingsView {
     @ViewBuilder
     func deskHome(scrollProxy: ScrollViewProxy) -> some View {
         let visibleSources = Set(visibleDeckSources(appState.deckInputs))
-        let rawPane = homePane ?? .status
-        let pane: HomePane = {
-            if case .source(let source) = rawPane, !visibleSources.contains(source) {
-                return .status
-            }
-            return rawPane
-        }()
+        let pillInputs = appState.journalPillInputs
+        let pane = resolveHomePane(
+            explicit: homePane,
+            visibleSources: visibleSources,
+            isNeverPairedLocalOnly: appState.isNeverPairedLocalOnly,
+            waitingPending: pillInputs.pending,
+            waitingUnavailable: pillInputs.waitingUnavailable
+        )
         Group {
             if shellLayout == .phone {
                 if phonePushed {
                     paneScroll(pane, scrollProxy: scrollProxy)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
-                    deckColumn
+                    deckColumn(resolvedPane: pane)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             } else {
                 HStack(spacing: 0) {
-                    deckColumn
+                    deckColumn(resolvedPane: pane)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                     Divider()
                     paneScroll(pane, scrollProxy: scrollProxy)
@@ -47,7 +50,7 @@ extension SettingsView {
         }
     }
 
-    private func paneScroll(_ pane: HomePane, scrollProxy: ScrollViewProxy) -> some View {
+    private func paneScroll(_ pane: ResolvedHomePane, scrollProxy: ScrollViewProxy) -> some View {
         ScrollView {
             paneContent(pane, scrollProxy: scrollProxy)
                 .padding(20)
@@ -59,11 +62,11 @@ extension SettingsView {
 
     /// Opens a pane: a source's page, status or add more. At phone width it pushes.
     func openPane(_ pane: HomePane) {
-        homePane = pane == .status ? nil : pane
+        homePane = pane
         if shellLayout == .phone { phonePushed = true }
     }
 
-    /// Back to status at the wider widths, back to the deck at phone width.
+    /// Back to the default pane at the wider widths, back to the deck at phone width.
     func closePane() {
         if shellLayout == .phone {
             phonePushed = false
@@ -72,7 +75,7 @@ extension SettingsView {
         }
     }
 
-    private var deckColumn: some View {
+    private func deckColumn(resolvedPane pane: ResolvedHomePane) -> some View {
         let layout = deriveHomeDeckLayout(tiles: appState.deckTiles)
         let tilesLit = appState.homeTilesLit
         let cards = deriveHomeCards(
@@ -84,7 +87,6 @@ extension SettingsView {
         let order = cards.map(\.key)
         let tilesOffline = appState.homeTilesOffline
         let columns = Array(repeating: GridItem(.flexible(), spacing: 12), count: shellLayout.deckColumns)
-        let pane = homePane ?? .status
         let paused = appState.pauseManager.isPaused
         let journalOnlyReviews = appState.journalOnlyStagedReviews
         return VStack(alignment: .leading, spacing: 14) {
@@ -192,7 +194,7 @@ extension SettingsView {
             if appState.canOfferLocalJournal {
                 // At wider sizes the visible pane carries the same two choices.
                 if shellLayout == .phone {
-                    localJournalActions.frame(maxWidth: .infinity)
+                    compactLocalJournalFooter.frame(maxWidth: .infinity)
                 }
             } else {
                 HStack {
@@ -205,6 +207,29 @@ extension SettingsView {
         .padding(.horizontal, 20)
         .padding(.bottom, 20)
         .padding(.top, shellLayout == .full ? 20 : 30)
+    }
+
+    /// Compact phone-width Home footer matching Welcome wording (`create your journal` +
+    /// `i already have a journal`), kept separate from `localJournalActions` for all other callers.
+    var compactLocalJournalFooter: some View {
+        VStack(spacing: 6) {
+            Button {
+                showPairingFlow = false
+                navigate(.service)
+            } label: {
+                Text(MacStrings.macos_local_create()).frame(maxWidth: .infinity)
+            }
+            .buttonStyle(SetupPrimaryButtonStyle())
+            .accessibilityIdentifier(AXID.Deck.journalPill)
+            Button {
+                showPairingFlow = true
+                navigate(.service)
+            } label: {
+                Text(MacStrings.macos_local_existing()).frame(maxWidth: .infinity)
+            }
+            .buttonStyle(SetupSecondaryButtonStyle())
+        }
+        .frame(maxWidth: 320, alignment: .leading)
     }
 
     /// Journal settings checks for an existing journal before offering to create one.
@@ -229,7 +254,7 @@ extension SettingsView {
         .frame(maxWidth: 320, alignment: .leading)
     }
 
-    private func selectedSource(for pane: HomePane) -> DeckSource? {
+    private func selectedSource(for pane: ResolvedHomePane) -> DeckSource? {
         if case .source(let source) = pane { return source }
         return nil
     }
@@ -254,7 +279,7 @@ extension SettingsView {
     /// One movable card: a source, or a pinned tile. Arranging exists only while tiles are lit, so
     /// with tiles dark the deck is exactly what it was.
     @ViewBuilder
-    private func homeCard(_ card: HomeCard, order: [HomeCardKey], arranging: Bool, offline: Bool, pane: HomePane) -> some View {
+    private func homeCard(_ card: HomeCard, order: [HomeCardKey], arranging: Bool, offline: Bool, pane: ResolvedHomePane) -> some View {
         let key = card.key
         let arrange = arranging ? homeCardArrange(key, order: order) : nil
         switch card {
@@ -350,7 +375,7 @@ extension SettingsView {
     // MARK: - the pane
 
     @ViewBuilder
-    func paneContent(_ pane: HomePane, scrollProxy: ScrollViewProxy) -> some View {
+    func paneContent(_ pane: ResolvedHomePane, scrollProxy: ScrollViewProxy) -> some View {
         switch pane {
         case .status:
             statusPane
@@ -358,6 +383,8 @@ extension SettingsView {
                     appState.markSettingsTabVisited(.status)
                     refreshSetupProbes()
                 }
+        case .localJournalSetup:
+            localJournalSetupPane
         case .importPage:
             DesktopImportPage(
                 appState: appState,
@@ -384,6 +411,36 @@ extension SettingsView {
         case .source(let source):
             sourcePage(source, scrollProxy: scrollProxy)
                 .id(source)
+        }
+    }
+
+    private var localJournalSetupPane: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            paneHeader(MacStrings.macos_desktop_shared_copy_setupjournalcardheading(), closable: false)
+            LocalJournalTwoDoorSetup(
+                freshFlowState: freshFlow.state,
+                freshStatusColor: freshJournalStatusColor(for: freshFlow.state),
+                createAccessibilityID: AXID.Deck.journalPill,
+                connectAccessibilityID: nil,
+                onCreate: { freshFlow.start() },
+                onConnect: {
+                    showPairingFlow = true
+                    navigate(.service)
+                }
+            )
+        }
+        .onChange(of: freshFlow.state) { _, newState in
+            if newState == .waitingForJournal {
+                freshFlow.armWaitingProbe()
+            } else {
+                freshFlow.cancelWaitingProbe()
+            }
+        }
+        .onChange(of: freshFlow.discoveredJournalMark) { _, mark in
+            guard let mark else { return }
+            localJournalMark = mark
+            localDiscoveryCompleted = true
+            navigate(.service)
         }
     }
 
@@ -702,4 +759,105 @@ struct AddMoreTile: View {
 struct DeckPaneGround: View {
     @Environment(\.colorScheme) private var scheme
     var body: some View { SetupChromeColor.sheet(for: scheme) }
+}
+
+/// Shared warm two-door journal setup used on the unpaired wide Home right pane (at 0 waiting)
+/// and in `your journal` settings when no local journal is discovered.
+struct LocalJournalTwoDoorSetup: View {
+    let freshFlowState: FreshJournalState
+    let freshStatusColor: Color
+    let createAccessibilityID: String?
+    let connectAccessibilityID: String?
+    let onCreate: () -> Void
+    let onConnect: () -> Void
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            // journal-mark.md section 4.3 — generic paper-backed mark ("your · journal").
+            JournalMarkView(mark: nil)
+
+            Text(MacStrings.macos_local_waiting())
+                .font(.callout)
+                .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                .fixedSize(horizontal: false, vertical: true)
+
+            doorCard {
+                Text(MacStrings.macos_local_doorcreate())
+                    .font(DeckStyle.name(15))
+                    .foregroundStyle(SetupChromeColor.ink(for: scheme))
+
+                createButton
+
+                if freshFlowState != .idle {
+                    Text(freshFlowState.ownerStatusMessage)
+                        .font(.caption)
+                        .foregroundStyle(freshStatusColor)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if freshFlowState.offersJournalAppDownload {
+                        JournalAppDownloadLink()
+                    }
+                }
+            }
+
+            doorCard {
+                Text(MacStrings.macos_local_doorhaveone())
+                    .font(DeckStyle.name(15))
+                    .foregroundStyle(SetupChromeColor.ink(for: scheme))
+
+                Text(MacStrings.macos_local_doorhaveonesub())
+                    .font(.caption)
+                    .foregroundStyle(SetupChromeColor.softInk(for: scheme))
+                    .fixedSize(horizontal: false, vertical: true)
+
+                connectButton
+            }
+        }
+        .frame(maxWidth: 420, alignment: .leading)
+    }
+
+    @ViewBuilder
+    private var createButton: some View {
+        let button = Button(action: onCreate) {
+            Text(MacStrings.macos_local_create()).frame(maxWidth: .infinity)
+        }
+        .buttonStyle(SetupPrimaryButtonStyle())
+        .disabled(freshFlowState.isBusy)
+
+        if let id = createAccessibilityID {
+            button.accessibilityIdentifier(id)
+        } else {
+            button
+        }
+    }
+
+    @ViewBuilder
+    private var connectButton: some View {
+        let button = Button(action: onConnect) {
+            Text(MacStrings.macos_settings_connect()).frame(maxWidth: .infinity)
+        }
+        .buttonStyle(SetupSecondaryButtonStyle())
+
+        if let id = connectAccessibilityID {
+            button.accessibilityIdentifier(id)
+        } else {
+            button
+        }
+    }
+
+    private func doorCard<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            content()
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .fill(SetupChromeColor.card(for: scheme))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .stroke(SetupChromeColor.hairline(for: scheme), lineWidth: 1)
+        )
+    }
 }

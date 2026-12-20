@@ -169,8 +169,6 @@ struct DeckTile: Equatable, Sendable {
 }
 
 enum DeckCopy {
-    static let offPaired = MacStrings.macos_desktopshellmodel_turnitonanytime()
-    static let offUnpaired = MacStrings.macos_desktopshellmodel_turnitonanytime()
     static let screenWithActivity = MacStrings.macos_desktopshellmodel_withcomputersoundandactivity()
     static let screenWithoutActivity = MacStrings.macos_desktopshellmodel_withcomputersound()
     static let activityStillOn = MacStrings.macos_desktopshellmodel_activityisstillon()
@@ -439,8 +437,14 @@ func deriveDeck(_ i: DeckInputs, sources: [DeckSource] = DeckSource.available) -
 }
 
 private func offTile(_ source: DeckSource, _ i: DeckInputs, subline: String? = nil) -> DeckTile {
-    let line = i.paired ? DeckCopy.offPaired : DeckCopy.offUnpaired
-    return DeckTile(source: source, state: .off, subline: subline ?? line, reason: line, action: nil, switchOn: false)
+    DeckTile(
+        source: source,
+        state: .off,
+        subline: subline ?? AddMoreCopy.localDescription(for: source),
+        reason: nil,
+        action: nil,
+        switchOn: false
+    )
 }
 
 private func deriveAudioTile(_ i: DeckInputs) -> DeckTile {
@@ -613,7 +617,14 @@ func deckBrowserStatePausing(_ state: DeckBrowserState, ownerPaused: Bool) -> De
 private func deriveObsidianTile(_ i: DeckInputs) -> DeckTile {
     switch i.obsidianState {
     case .off, .unknown:
-        return DeckTile(source: .obsidian, state: .off, subline: i.paired ? DeckCopy.offPaired : DeckCopy.offUnpaired, reason: DeckCopy.chooseVault, action: .chooseVault, switchOn: false)
+        return DeckTile(
+            source: .obsidian,
+            state: .off,
+            subline: AddMoreCopy.localDescription(for: .obsidian),
+            reason: DeckCopy.chooseVault,
+            action: .chooseVault,
+            switchOn: false
+        )
     case .needsAttention:
         let line = i.obsidianAttentionLine ?? MacStrings.macos_ui_somenotescouldnt()
         return DeckTile(source: .obsidian, state: .needsAttention, subline: line, reason: line, action: nil, switchOn: true)
@@ -655,9 +666,8 @@ struct HomeDeckLayout: Equatable, Sendable {
 
 /// Partitions local Mac tiles for the Home deck:
 /// - High-touch sources (`audio`, `screen`) always stay on Home, even when `off` or `ready to set up`.
-/// - Screenshots stay visible before connection, with their switch disabled and the reason on the page.
-/// - Other steady background feeders (`terminal`, `browsers`, `obsidian`, `screenshots`, `photos`, `folders`)
-///   stay in `+ add more` while `off` or `ready to set up`.
+/// - Steady background feeders (`terminal`, `browsers`, `obsidian`, `screenshots`, `photos`, `folders`)
+///   stay in `+ add more` while `off` or `ready to set up` (including unpaired `screenshots`).
 /// - When active sources on this Mac are small (`<= 4` active and `<= 2` healthy background feeders),
 ///   all active sources render directly on the grid without folding.
 /// - Once healthy background feeders exceed 2 or total active sources reach 5+, healthy steady
@@ -672,7 +682,7 @@ func deriveHomeDeckLayout(tiles: [DeckTile]) -> HomeDeckLayout {
     }
 
     func staysVisible(_ tile: DeckTile) -> Bool {
-        tile.source.isHighTouch || (tile.source == .screenshots && tile.switchDisabled)
+        tile.source.isHighTouch
     }
 
     let homeEligible = tiles.filter { staysVisible($0) || isActive($0) }
@@ -1473,6 +1483,38 @@ func shellMenuRows(
 }
 
 // MARK: - status rows
+
+/// Structured non-empty check on a source's totals record (`amount > 0 || lastDate != nil`).
+/// Never inspects localized display strings.
+func sourceTotalHasActivity(_ view: SourceTotals.View?, source: DeckSource) -> Bool {
+    guard let view else { return false }
+    let amount: Int
+    let last: String?
+    switch source {
+    case .audio: (amount, last) = (view.audioSeconds, view.audioLast)
+    case .screen: (amount, last) = (view.screenSeconds, view.screenLast)
+    case .terminal: (amount, last) = (view.terminalSeconds, view.terminalLast)
+    case .browsers: (amount, last) = (view.browsersTotal, view.browsersLast)
+    case .obsidian: (amount, last) = (view.obsidianTotal, view.obsidianLast)
+    case .screenshots: (amount, last) = (view.screenshotsTotal, view.screenshotsLast)
+    case .photos: (amount, last) = (view.photosTotal, view.photosLast)
+    case .folders: (amount, last) = (view.foldersTotal, view.foldersLast)
+    case .claudeCode, .codex: return false
+    }
+    return amount > 0 || last.flatMap(SourceTotals.parseInstant) != nil
+}
+
+/// Sources shown in `StatusSourceRows`. Paired journals show all visible non-agent sources;
+/// unpaired Macs omit empty sources (and hide the header when empty, including when `totals == nil`).
+func statusVisibleSources(
+    visibleDeckSources: [DeckSource],
+    totals: SourceTotals.View?,
+    hasJournal: Bool
+) -> [DeckSource] {
+    let base = visibleDeckSources.filter { $0 != .claudeCode && $0 != .codex }
+    if hasJournal { return base }
+    return base.filter { sourceTotalHasActivity(totals, source: $0) }
+}
 
 /// The status pane's row for one source, always present: the total and the time, or `nothing yet`
 /// under `so far` with `last taken in` empty, whether or not the record could be read.

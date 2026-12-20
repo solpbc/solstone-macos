@@ -12,7 +12,7 @@ struct DesktopShellModelTests {
         var inputs = DeckInputs()
         inputs.paired = false
         let layout = deriveHomeDeckLayout(tiles: deriveDeck(inputs, sources: DeckSource.allCases))
-        #expect(layout.visibleTiles.contains { $0.source == .screenshots })
+        #expect(!layout.visibleTiles.contains { $0.source == .screenshots })
         #expect(deriveDeckTile(.screenshots, inputs).switchDisabled)
         #expect(deriveDeckTile(.screenshots, inputs).reason == MacStrings.macos_local_range())
         #expect(deriveDeckTile(.screenshots, inputs).subline == MacStrings.macos_local_connect())
@@ -935,7 +935,7 @@ struct DesktopShellModelTests {
         fresh.screenshot = .notSetUp
         fresh.folders = .empty
         let freshLayout = deriveHomeDeckLayout(tiles: deriveDeck(fresh, sources: DeckSource.allCases))
-        #expect(freshLayout.visibleTiles.map(\.source) == [.audio, .screen, .screenshots])
+        #expect(freshLayout.visibleTiles.map(\.source) == [.audio, .screen])
         #expect(freshLayout.quietTiles.isEmpty)
 
         // Small active deck (<= 4 active, <= 2 healthy background): no quiet fold
@@ -1164,6 +1164,239 @@ struct DesktopShellModelTests {
             selfClientID: "sha256:self-mac"
         )
         #expect(diarySearch.importers.map(\.id) == ["day_one"])
+    }
+
+    @Test func offTilesDescribeWhatTheyCaptureAndPreserveActivityStillOn() {
+        var inputs = DeckInputs()
+        inputs.paired = false
+        inputs.microphoneOn = false
+        inputs.screenOn = false
+        inputs.activityEnabled = false
+        inputs.activityGoingIn = false
+        inputs.terminalOn = false
+        inputs.browsersOn = false
+        inputs.obsidianState = .off
+
+        let audio = deriveDeckTile(.audio, inputs)
+        #expect(audio.state == .off)
+        #expect(audio.subline == AddMoreCopy.localDescription(for: .audio))
+        #expect(audio.reason == nil)
+        #expect(audio.subline != "turn it on any time.")
+
+        let screen = deriveDeckTile(.screen, inputs)
+        #expect(screen.state == .off)
+        #expect(screen.subline == AddMoreCopy.localDescription(for: .screen))
+        #expect(screen.reason == nil)
+
+        inputs.activityEnabled = true
+        inputs.activityGoingIn = true
+        let screenWithActivity = deriveDeckTile(.screen, inputs)
+        #expect(screenWithActivity.state == .off)
+        #expect(screenWithActivity.subline == DeckCopy.activityStillOn)
+        #expect(screenWithActivity.reason == nil)
+
+        let terminal = deriveDeckTile(.terminal, inputs)
+        #expect(terminal.subline == AddMoreCopy.localDescription(for: .terminal))
+        #expect(terminal.reason == nil)
+
+        let browsers = deriveDeckTile(.browsers, inputs)
+        #expect(browsers.subline == AddMoreCopy.localDescription(for: .browsers))
+        #expect(browsers.reason == nil)
+
+        let obsidian = deriveDeckTile(.obsidian, inputs)
+        #expect(obsidian.subline == AddMoreCopy.localDescription(for: .obsidian))
+        #expect(obsidian.reason == DeckCopy.chooseVault)
+
+        var shotFacts = ScreenshotFacts()
+        shotFacts.consented = true
+        shotFacts.enabled = false
+        shotFacts.paired = false
+        let offShot = presentScreenshots(shotFacts)
+        #expect(offShot.state == .off)
+        #expect(offShot.subline == AddMoreCopy.localDescription(for: .screenshots))
+        #expect(offShot.reason == nil)
+        #expect(offShot.pageNotice == nil)
+        #expect(!offShot.neverEnabled)
+    }
+
+    @Test func addMoreMarksAllJournalGatedInactiveRowsAsNeedsJournalWhenUnpaired() {
+        // Test both browsers `.readyToSetUp` (on + notPaired) and `.off` (switched off) while unpaired.
+        for browsersOn in [true, false] {
+            var inputs = DeckInputs()
+            inputs.paired = false
+            inputs.markConfirmed = false
+            inputs.microphoneOn = false
+            inputs.screenOn = false
+            inputs.browsersOn = browsersOn
+            inputs.browserState = .notPaired
+            inputs.obsidianState = .off
+            inputs.screenshot = .notSetUp
+            inputs.photos = .notSetUp
+            inputs.folders = .empty
+
+            let tiles = deriveDeck(inputs, sources: DeckSource.allCases)
+            let sections = filterAddMoreCatalog(
+                query: "",
+                tiles: tiles,
+                obsidianPeers: [],
+                catalog: nil,
+                selfClientID: nil,
+                hasJournal: false,
+                canChooseJournalRange: false
+            )
+            let bySource = Dictionary(uniqueKeysWithValues: sections.local.map { ($0.tile.source, $0) })
+
+            for gated in [DeckSource.screenshots, .photos, .folders, .browsers] {
+                let row = bySource[gated]
+                #expect(row?.needsJournal == true, "expected \(gated) needsJournal when browsersOn=\(browsersOn)")
+                #expect(row?.showsDirectSwitch == false, "expected \(gated) no direct switch when browsersOn=\(browsersOn)")
+            }
+            for local in [DeckSource.audio, .screen, .obsidian] {
+                #expect(bySource[local]?.needsJournal == false, "expected \(local) not journal-gated")
+            }
+        }
+
+        // Once paired and mark confirmed, journal-gated rows drop `needsJournal` and off browsers restores its switch.
+        var pairedInputs = DeckInputs()
+        pairedInputs.browsersOn = false
+        let pairedSections = filterAddMoreCatalog(
+            query: "",
+            tiles: deriveDeck(pairedInputs, sources: DeckSource.allCases),
+            obsidianPeers: [],
+            catalog: nil,
+            selfClientID: nil,
+            hasJournal: true,
+            canChooseJournalRange: true
+        )
+        let pairedBySource = Dictionary(uniqueKeysWithValues: pairedSections.local.map { ($0.tile.source, $0) })
+        for gated in [DeckSource.screenshots, .photos, .folders, .browsers] {
+            #expect(pairedBySource[gated]?.needsJournal == false)
+        }
+        #expect(pairedBySource[.browsers]?.showsDirectSwitch == true)
+    }
+
+    @Test func statusSourceFilteringAndJournalSectionVisibility() {
+        let allSources: [DeckSource] = [.audio, .screen, .terminal, .browsers, .obsidian, .screenshots, .photos, .folders, .claudeCode, .codex]
+        let emptyTotals = SourceTotals.View(
+            audioSeconds: 0, audioRemainderMs: 0, audioLast: nil, audioSegments: [], audioStarted: "2026-03-03",
+            screenSeconds: 0, screenRemainderMs: 0, screenLast: nil, screenSegments: [], screenStarted: "2026-03-03",
+            terminalSeconds: 0, terminalLast: nil, terminalCarried: false, terminalStarted: "2026-03-03",
+            browsersTotal: 0, browsersLast: nil, browsersTabs: [:], browsersStarted: "2026-03-03",
+            obsidianTotal: 0, obsidianLast: nil, obsidianNotes: [], obsidianBaseline: true, obsidianStarted: "2026-03-03"
+        )
+
+        // Unpaired with nil or all-zero totals hides all rows (so StatusSourceRows hides the header too).
+        #expect(statusVisibleSources(visibleDeckSources: allSources, totals: nil, hasJournal: false).isEmpty)
+        #expect(statusVisibleSources(visibleDeckSources: allSources, totals: emptyTotals, hasJournal: false).isEmpty)
+
+        // Unpaired with structured activity on audio (amount > 0) or screen (valid lastDate) shows ONLY those rows.
+        var partial = emptyTotals
+        partial.audioSeconds = 120
+        partial.screenLast = "2026-12-20T12:00:00Z"
+        #expect(statusVisibleSources(visibleDeckSources: allSources, totals: partial, hasJournal: false) == [.audio, .screen])
+
+        // Paired always shows all non-agent visible sources even when totals are empty or unreadable.
+        #expect(statusVisibleSources(visibleDeckSources: allSources, totals: nil, hasJournal: true)
+            == [.audio, .screen, .terminal, .browsers, .obsidian, .screenshots, .photos, .folders])
+
+        // Journal section & "kept on this mac" visibility rules.
+        let unpairedZero = DesktopStatusJournalSectionPresentation.resolve(
+            hasJournal: false, hasSnapshotJournalFacts: false, serviceModeIsExternal: true, storageUsedMB: 0
+        )
+        #expect(!unpairedZero.showsYourJournalSection)
+        #expect(!unpairedZero.showsKeptOnThisMac)
+
+        let unpairedNil = DesktopStatusJournalSectionPresentation.resolve(
+            hasJournal: false, hasSnapshotJournalFacts: false, serviceModeIsExternal: true, storageUsedMB: nil
+        )
+        #expect(!unpairedNil.showsYourJournalSection)
+        #expect(!unpairedNil.showsKeptOnThisMac)
+
+        let unpairedUsed = DesktopStatusJournalSectionPresentation.resolve(
+            hasJournal: false, hasSnapshotJournalFacts: false, serviceModeIsExternal: true, storageUsedMB: 14
+        )
+        #expect(!unpairedUsed.showsYourJournalSection)
+        #expect(unpairedUsed.showsKeptOnThisMac)
+
+        let pairedZero = DesktopStatusJournalSectionPresentation.resolve(
+            hasJournal: true, hasSnapshotJournalFacts: false, serviceModeIsExternal: true, storageUsedMB: 0
+        )
+        #expect(pairedZero.showsYourJournalSection)
+        #expect(!pairedZero.showsKeptOnThisMac)
+
+        let pairedUsed = DesktopStatusJournalSectionPresentation.resolve(
+            hasJournal: true, hasSnapshotJournalFacts: false, serviceModeIsExternal: true, storageUsedMB: 42
+        )
+        #expect(pairedUsed.showsYourJournalSection)
+        #expect(pairedUsed.showsKeptOnThisMac)
+    }
+
+    @Test @MainActor func screenshotsAndPhotosMinimalUnpairedGatePreservesPreviouslyEnabledSources() {
+        // Screenshots: fresh never-enabled while unpaired -> minimal clean page
+        #expect(SettingsView.showsUnpairedMinimalScreenshotsPage(
+            canChooseJournalRange: false,
+            snapshot: .notSetUp
+        ))
+        #expect(SettingsView.showsUnpairedMinimalScreenshotsPage(
+            canChooseJournalRange: false,
+            snapshot: presentScreenshots(ScreenshotFacts())
+        ))
+        // Paired -> full page
+        #expect(!SettingsView.showsUnpairedMinimalScreenshotsPage(
+            canChooseJournalRange: true,
+            snapshot: .notSetUp
+        ))
+        // Previously enabled / running / faulted while disconnected -> full page (preserves turn-off & fault controls)
+        #expect(!SettingsView.showsUnpairedMinimalScreenshotsPage(
+            canChooseJournalRange: false,
+            snapshot: .running(folderLine: "Desktop")
+        ))
+        var revokedShot = ScreenshotFacts()
+        revokedShot.consented = true
+        revokedShot.enabled = true
+        revokedShot.access = .denied
+        revokedShot.accessHeld = true
+        #expect(!SettingsView.showsUnpairedMinimalScreenshotsPage(
+            canChooseJournalRange: false,
+            snapshot: presentScreenshots(revokedShot)
+        ))
+        var disabledLaterShot = ScreenshotFacts()
+        disabledLaterShot.consented = true
+        disabledLaterShot.enabled = false
+        #expect(!SettingsView.showsUnpairedMinimalScreenshotsPage(
+            canChooseJournalRange: false,
+            snapshot: presentScreenshots(disabledLaterShot)
+        ))
+
+        // Photos: fresh never-enabled while unpaired -> minimal clean page
+        #expect(SettingsView.showsUnpairedMinimalPhotosPage(
+            canChooseJournalRange: false,
+            snapshot: .notSetUp
+        ))
+        // Paired -> full page
+        #expect(!SettingsView.showsUnpairedMinimalPhotosPage(
+            canChooseJournalRange: true,
+            snapshot: .notSetUp
+        ))
+        // Previously enabled / showsTurnOff / faulted while disconnected -> full page (preserves turn-off & fault controls)
+        var prevEnabledPhotos = MacPhotosSnapshot.notSetUp
+        prevEnabledPhotos.everEnabled = true
+        #expect(!SettingsView.showsUnpairedMinimalPhotosPage(
+            canChooseJournalRange: false,
+            snapshot: prevEnabledPhotos
+        ))
+        var turnOffPhotos = MacPhotosSnapshot.notSetUp
+        turnOffPhotos.showsTurnOff = true
+        #expect(!SettingsView.showsUnpairedMinimalPhotosPage(
+            canChooseJournalRange: false,
+            snapshot: turnOffPhotos
+        ))
+        var faultedPhotos = MacPhotosSnapshot.notSetUp
+        faultedPhotos.state = .needsAttention
+        #expect(!SettingsView.showsUnpairedMinimalPhotosPage(
+            canChooseJournalRange: false,
+            snapshot: faultedPhotos
+        ))
     }
 
     @Test func wave3SignalInvariantsAcrossAudioScreenBrowsersObsidianTerminalAndImport() {

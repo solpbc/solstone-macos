@@ -1287,61 +1287,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "verbinde ein Journal, um E-Mail und andere Journal-Abgleiche hinzuzufügen."
+            "value": "connect your journal to add email and other journal syncs."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect a journal to add email and other journal syncs."
+            "value": "connect your journal to add email and other journal syncs."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "conecta un diario para agregar correo y otras sincronizaciones del diario."
+            "value": "connect your journal to add email and other journal syncs."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "connecte un journal pour ajouter les e-mails et autres synchronisations du journal."
+            "value": "connect your journal to add email and other journal syncs."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ईमेल और दूसरे जर्नल सिंक जोड़ने के लिए जर्नल जोड़ें।"
+            "value": "connect your journal to add email and other journal syncs."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "connetti un diario per aggiungere email e altre sincronizzazioni del diario."
+            "value": "connect your journal to add email and other journal syncs."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "အီးမေးလ်နှင့် အခြား ဂျာနယ် ထပ်တူညှိမှုများ ထည့်ရန် ဂျာနယ်တစ်ခု ချိတ်ဆက်ပါ။"
+            "value": "connect your journal to add email and other journal syncs."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఈమెయిల్, ఇతర జర్నల్ సింక్‌లను చేర్చడానికి జర్నల్‌ను కనెక్ట్ చేయండి."
+            "value": "connect your journal to add email and other journal syncs."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เชื่อมต่อ journal เพื่อเพิ่มอีเมลและการซิงก์อื่นของ journal"
+            "value": "connect your journal to add email and other journal syncs."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连接 journal，来添加电子邮件和其他 journal 同步。"
+            "value": "connect your journal to add email and other journal syncs."
           }
         }
       }
@@ -1982,6 +1982,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "你的 tmux 会话"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6164646d6f72652e6e656564736a6f75726e616c": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "needs a journal"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "needs a journal"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "needs a journal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "needs a journal"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "needs a journal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "needs a journal"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "needs a journal"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "needs a journal"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "needs a journal"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "needs a journal"
           }
         }
       }
@@ -105106,6 +105170,198 @@
         }
       }
     },
+    "m6d61636f732e6c6f63616c2e646f6f72637265617465": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "set up a journal"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "set up a journal"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "set up a journal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "set up a journal"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "set up a journal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "set up a journal"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "set up a journal"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "set up a journal"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "set up a journal"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "set up a journal"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6c6f63616c2e646f6f72686176656f6e65": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "i already have one"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "i already have one"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "i already have one"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "i already have one"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "i already have one"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "i already have one"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "i already have one"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "i already have one"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "i already have one"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "i already have one"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6c6f63616c2e646f6f72686176656f6e65737562": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paste a pairing link from your journal"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paste a pairing link from your journal"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paste a pairing link from your journal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paste a pairing link from your journal"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paste a pairing link from your journal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paste a pairing link from your journal"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paste a pairing link from your journal"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paste a pairing link from your journal"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paste a pairing link from your journal"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paste a pairing link from your journal"
+          }
+        }
+      }
+    },
     "m6d61636f732e6c6f63616c2e6578697374696e67": {
       "localizations": {
         "de": {
@@ -112747,61 +113003,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "verbinde zuerst ein Journal, um deine Fotomediathek zu prüfen und zu wählen, welche Fotos hereinkommen."
+            "value": "connect your journal first to scan your library and choose which photos come in."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect a journal first to scan your library and choose which photos come in."
+            "value": "connect your journal first to scan your library and choose which photos come in."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "conecta primero un diario para examinar tu fototeca y elegir qué fotos entran."
+            "value": "connect your journal first to scan your library and choose which photos come in."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "connecte d’abord un journal pour analyser ta photothèque et choisir quelles photos entrent."
+            "value": "connect your journal first to scan your library and choose which photos come in."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अपनी लाइब्रेरी स्कैन करने और कौन-सी फ़ोटो आएँ यह चुनने के लिए पहले जर्नल से कनेक्ट करें।"
+            "value": "connect your journal first to scan your library and choose which photos come in."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "connetti prima un diario per scansionare la tua libreria e scegliere quali foto arrivano."
+            "value": "connect your journal first to scan your library and choose which photos come in."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "သင့်ဓာတ်ပုံစုကို စကင်ဖတ်ပြီး မည်သည့်ဓာတ်ပုံများ ဝင်လာမည်ကို ရွေးရန် ဂျာနယ် ဦးစွာ ချိတ်ဆက်ပါ။"
+            "value": "connect your journal first to scan your library and choose which photos come in."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మీ లైబ్రరీని స్కాన్ చేసి ఏ ఫోటోలు రావాలో ఎంచుకోవడానికి ముందు జర్నల్‌ను కనెక్ట్ చేయండి."
+            "value": "connect your journal first to scan your library and choose which photos come in."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เชื่อมต่อกับ journal ก่อนเพื่อสแกนคลังรูปภาพของคุณและเลือกว่าจะนำเข้ารูปภาพใด"
+            "value": "connect your journal first to scan your library and choose which photos come in."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "先连接 journal，再扫描你的图库并选择要导入的照片。"
+            "value": "connect your journal first to scan your library and choose which photos come in."
           }
         }
       }

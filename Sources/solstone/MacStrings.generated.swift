@@ -199,6 +199,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_addmore_needsjournal() -> String {
+        render("m6d61636f732e6164646d6f72652e6e656564736a6f75726e616c", [])
+    }
+
+    @usableFromInline
     static func macos_addmore_opensinjournal() -> String {
         render("m6d61636f732e6164646d6f72652e6f70656e73696e6a6f75726e616c", [])
     }
@@ -6396,6 +6401,21 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_local_create() -> String {
         render("m6d61636f732e6c6f63616c2e637265617465", [])
+    }
+
+    @usableFromInline
+    static func macos_local_doorcreate() -> String {
+        render("m6d61636f732e6c6f63616c2e646f6f72637265617465", [])
+    }
+
+    @usableFromInline
+    static func macos_local_doorhaveone() -> String {
+        render("m6d61636f732e6c6f63616c2e646f6f72686176656f6e65", [])
+    }
+
+    @usableFromInline
+    static func macos_local_doorhaveonesub() -> String {
+        render("m6d61636f732e6c6f63616c2e646f6f72686176656f6e65737562", [])
     }
 
     @usableFromInline

@@ -682,6 +682,18 @@
       "selector": null
     },
     {
+      "id": "macos.addmore.needsjournal",
+      "resource": "m6d61636f732e6164646d6f72652e6e656564736a6f75726e616c",
+      "namespace": "macos.addmore",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.addmore.opensinjournal",
       "resource": "m6d61636f732e6164646d6f72652e6f70656e73696e6a6f75726e616c",
       "namespace": "macos.addmore",
@@ -22011,6 +22023,42 @@
     {
       "id": "macos.local.demowhere",
       "resource": "m6d61636f732e6c6f63616c2e64656d6f7768657265",
+      "namespace": "macos.local",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.local.doorcreate",
+      "resource": "m6d61636f732e6c6f63616c2e646f6f72637265617465",
+      "namespace": "macos.local",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.local.doorhaveone",
+      "resource": "m6d61636f732e6c6f63616c2e646f6f72686176656f6e65",
+      "namespace": "macos.local",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.local.doorhaveonesub",
+      "resource": "m6d61636f732e6c6f63616c2e646f6f72686176656f6e65737562",
       "namespace": "macos.local",
       "owner": "macos",
       "tombstone": false,

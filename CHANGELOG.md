@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- before you connect a journal, wide home windows now open to options to create or connect your journal until memories are waiting, and turned-off sources show what each source takes in for your journal instead of "turn it on any time."
+- screenshots now lives under "add more" before you connect a journal, and the app no longer shows orange warning badges if you've never connected one.
+
+### Fixed
+
+- the "your journal" settings view no longer shows a re-link warning or dashboard lock before a journal is connected.
+- before a journal is connected, disabled folder controls no longer appear on the screenshots screen and "0 MB" no longer appears under "your journal".
+- "pause" stays hidden in the menu bar when no source is running, and the "show me where" preview now adapts to dark mode.
+
 ## [2.0.103] - 2026-12-20
 
 ### Changed

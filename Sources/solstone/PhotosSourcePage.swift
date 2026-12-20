@@ -8,6 +8,21 @@ import SwiftUI
 extension SettingsView {
     private static let photosJournalFallback = JournalWindowDestination(path: "/app/sources/")
 
+    /// True when Photos has never been enabled on this Mac and cannot choose a journal range yet.
+    /// Previously-enabled Photos keeps its turn-off, fault, and status controls.
+    static func showsUnpairedMinimalPhotosPage(
+        canChooseJournalRange: Bool,
+        snapshot: MacPhotosSnapshot
+    ) -> Bool {
+        !canChooseJournalRange
+            && !snapshot.everEnabled
+            && snapshot.switchOn != true
+            && !snapshot.showsTurnOff
+            && snapshot.state == .readyToSetUp
+            && snapshot.lastCheckedAt == nil
+            && snapshot.photosWaiting == 0
+    }
+
     /// Mac Photo Library source page.
     /// Order: verdict -> reason + one action -> what it takes in (MP8, MP9) -> facts (`so far`,
     /// `last taken in`, `last checked` when known, MP27, MP28). No `SharedSourceCard`, no cadence line,
@@ -18,38 +33,60 @@ extension SettingsView {
         let source = appState.photosSource
         // Live source publishes the snapshot; the render harness feeds `deckInputs.photos` directly.
         let snapshot = source?.snapshot ?? appState.deckInputs.photos
+        let minimalUnpaired = Self.showsUnpairedMinimalPhotosPage(
+            canChooseJournalRange: appState.canChooseJournalRange,
+            snapshot: snapshot
+        )
         VStack(alignment: .leading, spacing: 16) {
             paneHeader(DeckSource.photos.label, systemImage: DeckSource.photos.systemImage)
-            photosVerdict(tile)
-            if appState.canOfferLocalJournal { localJournalActions }
-            if tile.reason != nil || snapshot.action != nil {
+            if minimalUnpaired {
+                Text(MacPhotosCopy.unpairedReason)
+                    .font(.callout)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier(AXID.Settings.Sources.photosReason)
+                if appState.canOfferLocalJournal { localJournalActions }
                 VStack(alignment: .leading, spacing: 8) {
-                    if let reason = tile.reason {
-                        Text(reason)
-                            .font(.callout)
-                            .foregroundStyle(tile.state == .needsAttention ? DeckStyle.attentionInk : Color.primary)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityIdentifier(AXID.Settings.Sources.photosReason)
-                    }
-                    if let action = snapshot.action {
-                        photosAction(action, hint: snapshot.actionHint, source: source)
+                    Text(MacPhotosCopy.whatItTakesIn)
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(MacPhotosCopy.systemLibrary)
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            } else {
+                photosVerdict(tile)
+                if appState.canOfferLocalJournal { localJournalActions }
+                if tile.reason != nil || snapshot.action != nil {
+                    VStack(alignment: .leading, spacing: 8) {
+                        if let reason = tile.reason {
+                            Text(reason)
+                                .font(.callout)
+                                .foregroundStyle(tile.state == .needsAttention ? DeckStyle.attentionInk : Color.primary)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .accessibilityIdentifier(AXID.Settings.Sources.photosReason)
+                        }
+                        if let action = snapshot.action {
+                            photosAction(action, hint: snapshot.actionHint, source: source)
+                        }
                     }
                 }
-            }
-            VStack(alignment: .leading, spacing: 8) {
-                Text(MacPhotosCopy.whatItTakesIn)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text(MacPhotosCopy.systemLibrary)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            SourceTotalRows(appState: appState, source: .photos)
-            photosFacts(snapshot)
-            if snapshot.showsTurnOff {
-                PhotosTurnOffSection(source: source)
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(MacPhotosCopy.whatItTakesIn)
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(MacPhotosCopy.systemLibrary)
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                SourceTotalRows(appState: appState, source: .photos)
+                photosFacts(snapshot)
+                if snapshot.showsTurnOff {
+                    PhotosTurnOffSection(source: source)
+                }
             }
         }
         .tint(SetupChromeColor.solOrange)

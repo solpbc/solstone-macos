@@ -31,7 +31,9 @@ struct DesktopAddMorePane: View {
             tiles: appState.deckTiles,
             obsidianPeers: appState.otherObsidianDevices,
             catalog: catalog,
-            selfClientID: appState.selfClientID
+            selfClientID: appState.selfClientID,
+            hasJournal: appState.journalPillInputs.hasJournal,
+            canChooseJournalRange: appState.canChooseJournalRange
         )
         let canOpenJournal = appState.canOpenJournalForImport
             || catalogState == .unsupported
@@ -239,7 +241,11 @@ struct DesktopAddMorePane: View {
                     onOpenSource(row.tile.source)
                 } label: {
                     HStack(spacing: 5) {
-                        if row.tile.state == .off || row.tile.state == .readyToSetUp {
+                        if row.needsJournal {
+                            Text(MacStrings.macos_addmore_needsjournal())
+                                .font(.system(size: 11.5, weight: .medium))
+                                .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                        } else if row.tile.state == .off || row.tile.state == .readyToSetUp {
                             Text(MacStrings.macos_addmore_setup())
                                 .font(.system(size: 11.5, weight: .semibold))
                                 .foregroundStyle(SetupChromeColor.orangeText(for: scheme))

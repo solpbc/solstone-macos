@@ -1,5 +1,5 @@
 {
-  "description": "connect a journal first to scan your library and choose which photos come in.",
+  "description": "connect your journal first to scan your library and choose which photos come in.",
   "context": "Mac Photo Library source in solstone-macos.",
   "surfaces": [
     "native-app"
@@ -10,7 +10,7 @@
   "arguments": [],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "04737121d4f65d1e1042cb279bcb24e15dbeebaef63092a9cb14a9d738e937e2",
+  "source_revision": "70617ca6c873736548f3656bf605971dc66283f3974b076dda0ef8edc8d1337f",
   "risk": "routine",
   "auto_merge": true
 }

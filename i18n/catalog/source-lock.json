@@ -1677,7 +1677,7 @@
     },
     {
       "id": "macos.addmore.journal.unpaired",
-      "source": "dcf85a4988f7b45f025f5f93cea81583eac4172b708a6287548fea9efc83761f",
+      "source": "71a7e9a69ade5eb94bbdec6fbc922d64d78435c63ccf33f847e5c7e654eaea5c",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
@@ -2356,6 +2356,13 @@
           "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
         }
       ]
+    },
+    {
+      "id": "macos.addmore.needsjournal",
+      "source": "4ee5a36bb9841c1ef63d2d52ffd149fb9bd6eed69e77a9340fa365f5a2f08a76",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
     },
     {
       "id": "macos.addmore.opensinjournal",
@@ -81842,6 +81849,27 @@
       ]
     },
     {
+      "id": "macos.local.doorcreate",
+      "source": "cb86952cc5421d1eed5b311c533bf8b004aeac96b84bb7d48bfee47f714e153e",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.local.doorhaveone",
+      "source": "62ada20cd5af54512347fb690a96654688b8a97891d397bd134d10649a063b56",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.local.doorhaveonesub",
+      "source": "c2cfad5033315a878173325b9559fecaf796a3da555991c58bb0fdf7dc8f9404",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.local.existing",
       "source": "7beff308ebbee30337cdf2f4e65c5b2a26d91555284a96c15c7ee28d65c0c01c",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
@@ -88415,7 +88443,7 @@
     },
     {
       "id": "macos.photos.reason.unpaired",
-      "source": "04737121d4f65d1e1042cb279bcb24e15dbeebaef63092a9cb14a9d738e937e2",
+      "source": "70617ca6c873736548f3656bf605971dc66283f3974b076dda0ef8edc8d1337f",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [

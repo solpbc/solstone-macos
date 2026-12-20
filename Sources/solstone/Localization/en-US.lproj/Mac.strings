@@ -43,7 +43,7 @@
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e6f70656e736f7572636573</key>
 	<string>open sources in your journal</string>
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e756e706169726564</key>
-	<string>connect a journal to add email and other journal syncs.</string>
+	<string>connect your journal to add email and other journal syncs.</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e617564696f</key>
 	<string>sound from your microphone</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e62726f7773657273</key>
@@ -64,6 +64,8 @@
 	<string>screenshots saved on this mac</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e7465726d696e616c</key>
 	<string>your tmux sessions</string>
+	<key>m6d61636f732e6164646d6f72652e6e656564736a6f75726e616c</key>
+	<string>needs a journal</string>
 	<key>m6d61636f732e6164646d6f72652e6f70656e73696e6a6f75726e616c</key>
 	<string>opens in your journal</string>
 	<key>m6d61636f732e6164646d6f72652e6f746865722e757365646f6e</key>
@@ -2336,6 +2338,12 @@
 	<string>pair a device</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f7768657265</key>
 	<string>show me where</string>
+	<key>m6d61636f732e6c6f63616c2e646f6f72637265617465</key>
+	<string>set up a journal</string>
+	<key>m6d61636f732e6c6f63616c2e646f6f72686176656f6e65</key>
+	<string>i already have one</string>
+	<key>m6d61636f732e6c6f63616c2e646f6f72686176656f6e65737562</key>
+	<string>paste a pairing link from your journal</string>
 	<key>m6d61636f732e6c6f63616c2e6578697374696e67</key>
 	<string>i already have a journal</string>
 	<key>m6d61636f732e6c6f63616c2e66696e64</key>
@@ -2541,7 +2549,7 @@
 	<key>m6d61636f732e70686f746f732e726561736f6e2e756e617661696c61626c65</key>
 	<string>the solstone app can't open your photo library, so nothing new comes in from this mac. it picks up again once your System Photo Library opens in Photos.</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e756e706169726564</key>
-	<string>connect a journal first to scan your library and choose which photos come in.</string>
+	<string>connect your journal first to scan your library and choose which photos come in.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e6163636573736f6666</key>
 	<string>photo access is off.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e616c62756d636865636b</key>

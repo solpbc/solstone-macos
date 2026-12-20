@@ -1,0 +1,16 @@
+{
+  "description": "paste a pairing link from your journal",
+  "context": "Sub-line of the second option card in the unpaired two-door journal setup pane and settings view.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "c2cfad5033315a878173325b9559fecaf796a3da555991c58bb0fdf7dc8f9404",
+  "risk": "routine",
+  "auto_merge": true
+}

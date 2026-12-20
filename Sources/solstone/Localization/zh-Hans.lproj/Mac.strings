@@ -43,7 +43,7 @@
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e6f70656e736f7572636573</key>
 	<string>打开你的 journal 里的来源</string>
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e756e706169726564</key>
-	<string>连接 journal，来添加电子邮件和其他 journal 同步。</string>
+	<string>connect your journal to add email and other journal syncs.</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e617564696f</key>
 	<string>来自麦克风的声音</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e62726f7773657273</key>
@@ -64,6 +64,8 @@
 	<string>保存在这台 mac 上的截图</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e7465726d696e616c</key>
 	<string>你的 tmux 会话</string>
+	<key>m6d61636f732e6164646d6f72652e6e656564736a6f75726e616c</key>
+	<string>needs a journal</string>
 	<key>m6d61636f732e6164646d6f72652e6f70656e73696e6a6f75726e616c</key>
 	<string>在你的 journal 里打开</string>
 	<key>m6d61636f732e6164646d6f72652e6f746865722e757365646f6e</key>
@@ -2336,6 +2338,12 @@
 	<string>配对设备</string>
 	<key>m6d61636f732e6c6f63616c2e64656d6f7768657265</key>
 	<string>看看在哪里</string>
+	<key>m6d61636f732e6c6f63616c2e646f6f72637265617465</key>
+	<string>set up a journal</string>
+	<key>m6d61636f732e6c6f63616c2e646f6f72686176656f6e65</key>
+	<string>i already have one</string>
+	<key>m6d61636f732e6c6f63616c2e646f6f72686176656f6e65737562</key>
+	<string>paste a pairing link from your journal</string>
 	<key>m6d61636f732e6c6f63616c2e6578697374696e67</key>
 	<string>我已经有 journal 了</string>
 	<key>m6d61636f732e6c6f63616c2e66696e64</key>
@@ -2541,7 +2549,7 @@
 	<key>m6d61636f732e70686f746f732e726561736f6e2e756e617661696c61626c65</key>
 	<string>solstone 应用无法打开你的照片图库，因此不会有新内容从这台 mac 进来。你的系统照片图库在“照片”中打开后，就会恢复。</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e756e706169726564</key>
-	<string>先连接 journal，再扫描你的图库并选择要导入的照片。</string>
+	<string>connect your journal first to scan your library and choose which photos come in.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e6163636573736f6666</key>
 	<string>照片访问权限已关闭。</string>
 	<key>m6d61636f732e70686f746f732e74696c652e616c62756d636865636b</key>

@@ -170,6 +170,52 @@ struct DesktopShellSnapshotTests {
         }
     }
 
+    @Test func unpairedNormalizationSurfaces() throws {
+        for dark in [false, true] {
+            // Wide Home at 0 waiting defaults to two-door your journal; compact 420x640 uses clean footer
+            let freshApp = state(.fresh)
+            try render(
+                SettingsView(appState: freshApp, updateController: updateController(), selectedTab: .home, initialStorageUsedMB: 0),
+                size: CGSize(width: 1160, height: 700),
+                to: "unpaired-home-wide-zero",
+                dark: dark
+            )
+            try render(
+                SettingsView(appState: freshApp, updateController: updateController(), selectedTab: .home, initialStorageUsedMB: 0),
+                size: CGSize(width: 420, height: 640),
+                to: "unpaired-home-phone-zero",
+                dark: dark
+            )
+            // Explicit Status at 0 waiting hides empty source table and hides 0 MB / your journal section
+            try render(
+                SettingsView(appState: freshApp, updateController: updateController(), selectedTab: .home, initialHomePane: .status, initialStorageUsedMB: 0),
+                size: CGSize(width: 1160, height: 700),
+                to: "unpaired-status-zero",
+                dark: dark
+            )
+            // Unpaired your journal settings (.none discovery) shows warm two-door setup, no re-link card or dashboard lock
+            try render(
+                SettingsView(
+                    appState: freshApp,
+                    updateController: updateController(),
+                    selectedTab: .service,
+                    initialStorageUsedMB: 0,
+                    initialLocalDiscoveryCompleted: true
+                ),
+                size: CGSize(width: 1040, height: 760),
+                to: "unpaired-service-none",
+                dark: dark
+            )
+            // PairingDashboard dark-mode adaptation
+            try render(
+                PairingDashboard(animate: false).padding(20),
+                size: CGSize(width: 400, height: 200),
+                to: "pairing-dashboard",
+                dark: dark
+            )
+        }
+    }
+
     @Test(arguments: Scene.allCases)
     func deck(_ scene: Scene) throws {
         for dark in [false, true] {

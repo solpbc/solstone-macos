@@ -1097,8 +1097,36 @@ public final class AppState {
         return nil
     }
 
+    /// True when this Mac has never been paired with a journal and has no journal fault,
+    /// revoked/ended pairing, bundled migration, or held mark confirmation.
+    /// Shared by `serviceNeedsAttention`, Home's default two-door journal pane, and
+    /// `SettingsView`'s `your journal` tab while keeping `serviceIsDone == false`.
+    public var isNeverPairedLocalOnly: Bool {
+#if DEBUG || SOLSTONE_TEST_SUPPORT
+        if let inputs = snapshotJournalPillInputs {
+            return !inputs.hasJournal
+                && !inputs.bundledService
+                && !inputs.pairingEnded
+                && !inputs.markHeld
+                && !inputs.pairingRefused
+                && tunnelLifecycleOwner.connectionVerdict.failureCause == nil
+                && tunnelLifecycleOwner.pairingIdentityRead == .absent
+        }
+#endif
+#if SOLSTONE_SPL2
+        if canResumeKeyedComparison { return false }
+#endif
+        return !deckHasJournal
+            && config.serviceMode != .bundled
+            && !tunnelLifecycleOwner.pairingEnded
+            && tunnelLifecycleOwner.connectionVerdict.failureCause == nil
+            && tunnelLifecycleOwner.pairingIdentityRead == .absent
+            && !needsJournalMarkConfirmation
+    }
+
     public var serviceNeedsAttention: Bool {
-        !serviceIsDone || tunnelLifecycleOwner.connectionVerdict.failureCause != nil
+        if isNeverPairedLocalOnly { return false }
+        return !serviceIsDone || tunnelLifecycleOwner.connectionVerdict.failureCause != nil
     }
 
     /// Keep pairing recovery visible even when the saved identity cannot be read.
@@ -1814,7 +1842,7 @@ public final class AppState {
 
     var browserPauseEnabled: Bool {
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        config.isBrowserIntakeEnabled && !browserHostSnapshot.value.shutdown && !browserHostSnapshot.value.quiescence
+        deckHasJournal && config.isBrowserIntakeEnabled && !browserHostSnapshot.value.shutdown && !browserHostSnapshot.value.quiescence
 #else
         false
 #endif
@@ -1822,7 +1850,7 @@ public final class AppState {
 
     var browserRowPaused: Bool {
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
-        pauseManager.isPaused && config.isBrowserIntakeEnabled && !isRecording
+        deckHasJournal && pauseManager.isPaused && config.isBrowserIntakeEnabled && !isRecording
 #else
         false
 #endif
