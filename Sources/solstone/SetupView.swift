@@ -49,7 +49,8 @@ struct SetupView: View {
     }
 
     var body: some View {
-        SetupWindow(appLabel: UICopy.SETUP_APP_LABEL, windowTitle: UICopy.SETUP_WINDOW_TITLE, background: sun) {
+        SetupWindow(appLabel: UICopy.SETUP_APP_LABEL, windowTitle: UICopy.SETUP_WINDOW_TITLE,
+                    background: sun, welcome: showsWelcome) {
             if let phase = model.phase {
                 AXStateCompanion(
                     id: AXID.Settings.Setup.phase,
@@ -180,21 +181,27 @@ struct SetupView: View {
 
     // MARK: - Journal Step
 
-    private var journalStepView: some View {
-        let linkWaiting = !pairingLinkInput.isEmpty || appState.pendingPairingLink != nil
-        let statusCaption = SetupJournalStatus.caption(
-            flowState: model.freshFlow.state,
-            journalPollingText: model.journalPollingText
-        )
-        let content = SetupJournalStep.content(
+    private var showsWelcome: Bool {
+        model.phase == .journal && !isRevealOpen && journalStepContent == .create
+    }
+
+    private var statusCaption: String? {
+        SetupJournalStatus.caption(flowState: model.freshFlow.state, journalPollingText: model.journalPollingText)
+    }
+
+    private var journalStepContent: SetupJournalStepContent {
+        SetupJournalStep.content(
             isOwnerComparison: model.continuation?.mode == .ownerComparison && appState.confirmedMark == nil,
             isPeerSupporting: model.isPeerSupportingSetup,
             hasMark: (appState.confirmedMark ?? model.olderDiscoveredMark) != nil,
             hasError: model.journalPollingError != nil,
             hasStatus: statusCaption != nil,
-            linkWaiting: linkWaiting
+            linkWaiting: !pairingLinkInput.isEmpty || appState.pendingPairingLink != nil
         )
-        return journalStepView(content: content, statusCaption: statusCaption)
+    }
+
+    private var journalStepView: some View {
+        journalStepView(content: journalStepContent, statusCaption: statusCaption)
     }
 
     @ViewBuilder
@@ -208,23 +215,53 @@ struct SetupView: View {
 
         switch content {
         case .create, .omitted:
-            // Keep a typed or delivered link mounted while the owner considers the other choices.
-            SetupStep(headline: UICopy.SETUP_WELCOME_HEADLINE, explanations: [MacStrings.macos_local_welcome()]) {
-                SetupCard {
-                    VStack(spacing: 14) {
-                        if !isRevealOpen { WelcomeIllustration() }
-                        if model.canChooseLocalSetup { startLocallyButton }
-                        if model.canChooseCreate { createButton }
-                        if content == .omitted || isRevealOpen {
+            if showsWelcome {
+                HStack(spacing: 44) {
+                    WelcomeIllustration()
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text(UICopy.SETUP_WELCOME_HEADLINE)
+                            .font(JournalMarkFont.isRegistered
+                                ? .custom("Comfortaa-Bold", size: 34, relativeTo: .largeTitle)
+                                : .system(size: 34, weight: .bold, design: .rounded))
+                            .tracking(-1)
+                            .foregroundStyle(SetupChromeColor.ink(for: colorScheme))
+                        Text(MacStrings.macos_local_welcome())
+                            .font(.system(size: 17))
+                            .lineSpacing(4)
+                            .foregroundStyle(SetupChromeColor.softInk(for: colorScheme))
+                            .fixedSize(horizontal: false, vertical: true)
+                        VStack(spacing: 14) {
+                            if model.canChooseLocalSetup { startLocallyButton }
+                            if model.canChooseCreate { createButton }
+                            Button { connectChoiceRevealed = true } label: {
+                                Text(MacStrings.macos_local_existing())
+                                    .font(.system(size: 17, weight: .semibold))
+                                    .foregroundStyle(SetupChromeColor.orangeText(for: colorScheme))
+                                    .frame(maxWidth: .infinity, minHeight: 44)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        .frame(maxWidth: 372)
+                        .padding(.top, 12)
+                    }
+                    .frame(maxWidth: 410, alignment: .leading)
+                }
+                .padding(28)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                // Keep a typed or delivered link mounted while the owner considers the other choices.
+                SetupStep(headline: UICopy.SETUP_WELCOME_HEADLINE, explanations: [MacStrings.macos_local_welcome()]) {
+                    SetupCard {
+                        VStack(spacing: 14) {
+                            if model.canChooseLocalSetup { startLocallyButton }
+                            if model.canChooseCreate { createButton }
                             pairingLinkBlock
-                        } else {
-                            Button(MacStrings.macos_local_existing()) { connectChoiceRevealed = true }
-                                .buttonStyle(.link)
                         }
                     }
+                } footer: {
+                    EmptyView()
                 }
-            } footer: {
-                EmptyView()
             }
 
         case .ownerComparison:
@@ -668,7 +705,7 @@ struct SetupView: View {
         } label: {
             Text(MacStrings.macos_local_start()).frame(maxWidth: .infinity)
         }
-        .buttonStyle(SetupPrimaryButtonStyle())
+        .buttonStyle(WelcomeActionStyle(primary: true, welcome: showsWelcome))
         .keyboardShortcut(SetupReturnKey.shortcut(pairingLinkWaiting: isRevealOpen))
         if localSaveFailed { SetupErrorText(MacStrings.macos_local_save()) }
     }
@@ -679,7 +716,7 @@ struct SetupView: View {
         } label: {
             Text(MacStrings.macos_local_create()).frame(maxWidth: .infinity)
         }
-        .buttonStyle(SetupSecondaryButtonStyle())
+        .buttonStyle(WelcomeActionStyle(primary: false, welcome: showsWelcome))
         .accessibilityIdentifier(AXID.Settings.Setup.Journal.create)
     }
 
@@ -879,58 +916,5 @@ struct PairingLinkHelp: View {
         .font(.callout)
         .foregroundStyle(.secondary)
         .fixedSize(horizontal: false, vertical: true)
-    }
-}
-
-/// The window already carries the time-of-day sun. Keep the device and journal
-/// separate until the owner chooses to connect them.
-private struct WelcomeIllustration: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var appeared = false
-
-    var body: some View {
-        HStack(alignment: .center, spacing: 8) {
-            VStack(spacing: 2) {
-                VStack(alignment: .leading, spacing: 5) {
-                    row("waveform", .orange, 45)
-                    row("photo", .teal, 28)
-                    row("doc.text", .indigo, 37)
-                }
-                .padding(9)
-                .background(.background, in: RoundedRectangle(cornerRadius: 7))
-                .overlay(RoundedRectangle(cornerRadius: 7).stroke(.secondary, lineWidth: 2))
-                Capsule().fill(.secondary).frame(width: 98, height: 4)
-            }
-            Path { path in
-                path.move(to: CGPoint(x: 0, y: 25))
-                path.addQuadCurve(to: CGPoint(x: 54, y: 25), control: CGPoint(x: 27, y: 0))
-            }
-            .stroke(.secondary, style: StrokeStyle(lineWidth: 2, lineCap: .round, dash: [1, 6]))
-            .frame(width: 54, height: 40)
-            ZStack {
-                RoundedRectangle(cornerRadius: 8).fill(.orange.gradient)
-                RoundedRectangle(cornerRadius: 7).fill(.background).padding(.leading, 4)
-                RoundedRectangle(cornerRadius: 7).fill(.teal.gradient).offset(y: -4)
-                HStack {
-                    Rectangle().fill(.black.opacity(0.14)).frame(width: 2)
-                    Image(systemName: "bookmark.fill").foregroundStyle(.white)
-                }
-                .offset(x: -10, y: -4)
-            }
-            .frame(width: 54, height: 72)
-            .rotationEffect(.degrees(6))
-        }
-        .frame(height: 100)
-        .offset(y: reduceMotion || appeared ? 0 : 6)
-        .onAppear { withAnimation(reduceMotion ? nil : .easeOut(duration: 0.5)) { appeared = true } }
-        .accessibilityHidden(true)
-    }
-
-    private func row(_ icon: String, _ tint: Color, _ width: CGFloat) -> some View {
-        HStack(spacing: 5) {
-            Image(systemName: icon).font(.system(size: 10)).frame(width: 13)
-            Capsule().frame(width: width, height: 5).opacity(0.6)
-        }
-        .foregroundStyle(tint)
     }
 }

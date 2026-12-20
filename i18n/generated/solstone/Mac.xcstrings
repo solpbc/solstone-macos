@@ -105746,6 +105746,134 @@
         }
       }
     },
+    "m6d61636f732e6c6f63616c2e7265706c6179": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "replay animation"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "replay animation"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "replay animation"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "replay animation"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "replay animation"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "replay animation"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "replay animation"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "replay animation"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "replay animation"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "replay animation"
+          }
+        }
+      }
+    },
+    "m6d61636f732e6c6f63616c2e696e6a6f75726e616c": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in your journal"
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in your journal"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in your journal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in your journal"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in your journal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in your journal"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in your journal"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in your journal"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in your journal"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in your journal"
+          }
+        }
+      }
+    },
     "m6d61636f732e6c6f63616c2e77656c636f6d65": {
       "localizations": {
         "de": {

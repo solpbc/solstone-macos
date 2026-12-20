@@ -38,6 +38,7 @@ public struct SetupWindow<Content: View>: View {
     private let appLabel: String
     private let windowTitle: String?
     private let background: SunArcBackgroundView
+    private let welcome: Bool
     private let content: Content
 
     /// `windowTitle` is the window's title while setup shows (it names the window in the Window
@@ -46,15 +47,49 @@ public struct SetupWindow<Content: View>: View {
         appLabel: String,
         windowTitle: String? = nil,
         background: SunArcBackgroundView = SunArcBackgroundView(),
+        welcome: Bool = false,
         @ViewBuilder content: () -> Content
     ) {
         self.appLabel = appLabel
         self.windowTitle = windowTitle
         self.background = background
+        self.welcome = welcome
         self.content = content()
     }
 
     public var body: some View {
+        Group {
+            if welcome {
+                VStack(spacing: 0) {
+                    if let image = lockupImage {
+                        Image(nsImage: image)
+                            .resizable().scaledToFit().frame(width: 128)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.leading, 36).padding(.top, 18)
+                            .accessibilityHidden(true)
+                    }
+                    ZStack(alignment: .topLeading) { content }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+                .background(SetupChromeColor.footer(for: colorScheme).ignoresSafeArea())
+            } else {
+                setupPanel
+            }
+        }
+        // The sun runs up under the window controls. A SwiftUI window scene owns its title
+        // bar's transparency (its bar appearance bridge writes it back to opaque on scene
+        // updates: activation, the Dock menu, ordering), so setting it on the NSWindow alone
+        // does not hold. Declaring the window toolbar's background hidden makes SwiftUI keep it
+        // transparent for as long as the setup window is on screen. Once SwiftUI owns the bar
+        // it also writes the title and its visibility (macOS 27 writes the scene's title back
+        // on screen), so the setup window declares those too: no title on screen, and its own
+        // title for the Window menu and app switchers.
+        .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
+        .toolbar(removing: .title)
+        .modifier(SetupWindowTitle(title: windowTitle))
+    }
+
+    private var setupPanel: some View {
         ZStack(alignment: .topLeading) {
             background
                 .ignoresSafeArea()
@@ -97,17 +132,6 @@ public struct SetupWindow<Content: View>: View {
                     .padding([.leading, .trailing, .bottom], 18)
             }
         }
-        // The sun runs up under the window controls. A SwiftUI window scene owns its title
-        // bar's transparency (its bar appearance bridge writes it back to opaque on scene
-        // updates: activation, the Dock menu, ordering), so setting it on the NSWindow alone
-        // does not hold. Declaring the window toolbar's background hidden makes SwiftUI keep it
-        // transparent for as long as the setup window is on screen. Once SwiftUI owns the bar
-        // it also writes the title and its visibility (macOS 27 writes the scene's title back
-        // on screen), so the setup window declares those too: no title on screen, and its own
-        // title for the Window menu and app switchers.
-        .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
-        .toolbar(removing: .title)
-        .modifier(SetupWindowTitle(title: windowTitle))
     }
 }
 

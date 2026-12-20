@@ -3921,6 +3921,10 @@ macos.pairing.compare = compare both pictures, their colors and angles, and both
 
 macos.pairing.details = full mark
 
+macos.local.replay = replay animation
+
+macos.local.injournal = in your journal
+
 macos.local.welcome = you can start now. your memories wait on this device until you connect your journal.
 
 macos.local.start = let's start remembering

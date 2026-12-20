@@ -6449,6 +6449,16 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_local_replay() -> String {
+        render("m6d61636f732e6c6f63616c2e7265706c6179", [])
+    }
+
+    @usableFromInline
+    static func macos_local_injournal() -> String {
+        render("m6d61636f732e6c6f63616c2e696e6a6f75726e616c", [])
+    }
+
+    @usableFromInline
     static func macos_local_welcome() -> String {
         render("m6d61636f732e6c6f63616c2e77656c636f6d65", [])
     }

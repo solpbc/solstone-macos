@@ -1,0 +1,16 @@
+{
+  "description": "replay animation",
+  "context": "Welcome illustration. Accessible name of the replay button.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 40,
+  "source_revision": "bfa34ceec36a5b1dfe4d0c26788aabac8d32ce47cb9863dbc21e742176ba9a48",
+  "risk": "routine",
+  "auto_merge": true
+}

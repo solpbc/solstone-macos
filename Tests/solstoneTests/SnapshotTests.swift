@@ -1401,6 +1401,13 @@ struct SnapshotTests {
         }
     }
 
+    @Test func welcomeVectorsHaveMatchingArtboards() throws {
+        #expect(WelcomeIllustration.layers.count == 7)
+        for image in WelcomeIllustration.layers.values {
+            #expect(image.size == CGSize(width: 325, height: 187))
+        }
+    }
+
     @Test func onboardingJournalStates() throws {
         // 1. journal-create
         do {

@@ -1385,6 +1385,8 @@
       "macos.local.tile",
       "macos.local.unknown",
       "macos.local.waiting",
+      "macos.local.replay",
+      "macos.local.injournal",
       "macos.local.welcome",
       "macos.logs.previewsubset",
       "macos.menu.quitsolstone",

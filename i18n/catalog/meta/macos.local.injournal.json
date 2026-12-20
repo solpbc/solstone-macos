@@ -1,0 +1,16 @@
+{
+  "description": "in your journal",
+  "context": "Welcome illustration. Caption below the open book.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 40,
+  "source_revision": "e2084d849f1028b794dfc720cc372588fc99ab97fe5e53393db80b4980e6098d",
+  "risk": "routine",
+  "auto_merge": true
+}
