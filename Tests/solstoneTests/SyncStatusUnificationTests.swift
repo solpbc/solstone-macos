@@ -998,9 +998,14 @@ struct SyncStatusUnificationTests {
             journalIdentityProvider: { currentRead.withLock { $0 } }
         )
 
+        var initial = JournalPillInputs()
+        initial.waitingUnavailable = coordinator.waitingUnavailable
+        initial.pending = coordinator.pendingCount
+        #expect(initial.confirmationWaiting == MacStrings.macos_local_unknown())
         currentRead.withLock { $0 = .identified(fpA) }
         coordinator.updatePairedIngestIdentity(idA)
         await coordinator.refreshWaitingSnapshotFromDisk()
+        #expect(!coordinator.waitingUnavailable)
 
         // Already-acknowledged screen segment must be excluded even while syncPaused/offline.
         #expect(coordinator.pendingCount == 1)

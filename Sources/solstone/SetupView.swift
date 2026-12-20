@@ -213,10 +213,8 @@ struct SetupView: View {
                 SetupCard {
                     VStack(spacing: 14) {
                         if !isRevealOpen { WelcomeIllustration() }
-                        if model.canChooseLocalSetup {
-                            startLocallyButton
-                            createButton
-                        }
+                        if model.canChooseLocalSetup { startLocallyButton }
+                        if model.canChooseCreate { createButton }
                         if content == .omitted || isRevealOpen {
                             pairingLinkBlock
                         } else {
@@ -237,10 +235,8 @@ struct SetupView: View {
                 SetupCard {
                     VStack(alignment: .leading, spacing: 12) {
                         Text(UICopy.SETUP_CONNECT_TO_YOUR_JOURNAL).font(.headline)
-                        if model.canChooseLocalSetup {
-                            startLocallyButton
-                            createButton
-                        }
+                        if model.canChooseLocalSetup { startLocallyButton }
+                        if model.canChooseCreate { createButton }
                         if showPairingBlock {
                             Divider()
                             pairingLinkBlock
@@ -340,7 +336,7 @@ struct SetupView: View {
                             JournalAppDownloadLink()
                         }
                         Button(UICopy.SETUP_TRY_AGAIN) {
-                            if model.canChooseLocalSetup { model.chooseCreate() }
+                            if model.canChooseCreate { model.chooseCreate() }
                             else { model.retryJournalPhase() }
                         }
                         .buttonStyle(SetupPrimaryButtonStyle())

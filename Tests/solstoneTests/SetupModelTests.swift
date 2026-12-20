@@ -1651,7 +1651,7 @@ struct SetupModelTests {
         defer { model.stopJournalPolling() }
         _ = model.setPhase(.journal)
 
-        await Task.yield()
+        #expect(model.journalPollingTask == nil)
         #expect(controller.installedChecks == 0)
 
         #expect(appcastClient.calls == 0)
@@ -1836,7 +1836,7 @@ struct SetupModelTests {
         defer { model.stopJournalPolling() }
         _ = model.setPhase(.journal)
         model.activate()
-        await Task.yield()
+        #expect(model.journalPollingTask == nil)
         #expect(controller.installedChecks == 0)
         #expect(controller.launchCount == 0)
         model.chooseCreate()
@@ -1845,10 +1845,15 @@ struct SetupModelTests {
         #expect(appcastClient.calls == 0)
         model.stopJournalPolling()
         let id = try #require(model.continuation?.pendingOutboundStep1ID)
+        #expect(model.switchToOwnerComparison())
         let restored = SetupModel(enabled: true, mailboxDirectory: dir, freshFlow: flow,
                                   resolveIdentity: { _, _ in .uncommitted(instanceID: "fixture-instance") }, sleepDuration: .milliseconds(10))
         defer { restored.stopJournalPolling() }
         restored.activate()
+        #expect(restored.journalPollingTask == nil)
+        #expect(!restored.finishLocally())
+        #expect(restored.canChooseCreate)
+        restored.chooseCreate()
         try await waitUntil { controller.launchCount == 2 }
         #expect(restored.continuation?.pendingOutboundStep1ID == id)
         #expect(!restored.finishLocally())

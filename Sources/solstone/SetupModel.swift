@@ -107,7 +107,7 @@ final class SetupModel {
     }
 
     @ObservationIgnored
-    private var journalPollingTask: Task<Void, Never>?
+    private(set) var journalPollingTask: Task<Void, Never>?
     @ObservationIgnored
     private var connectionTask: Task<Void, Never>?
     @ObservationIgnored
@@ -795,8 +795,13 @@ final class SetupModel {
     }
 
     var canChooseLocalSetup: Bool {
+        canChooseCreate && continuation?.pendingOutboundStep1ID == nil
+    }
+
+    // A failed link may interrupt a published handoff. Resume it with the same ID.
+    var canChooseCreate: Bool {
         guard phase == .journal, continuation?.accepted == nil, olderDiscoveredMark == nil,
-              continuation?.pendingOutboundStep1ID == nil, continuation?.mode != .supporting,
+              continuation?.mode != .supporting,
               journalPollingText == nil else { return false }
         guard let appState else { return true }
         guard appState.canOfferLocalJournal else { return false }
@@ -812,7 +817,7 @@ final class SetupModel {
     }
 
     func chooseCreate() {
-        guard canChooseLocalSetup else { return }
+        guard canChooseCreate else { return }
         if var cont = continuation, cont.mode == .ownerComparison {
             cont.mode = nil
             do {

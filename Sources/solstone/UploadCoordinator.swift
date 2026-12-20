@@ -326,7 +326,10 @@ public final class UploadCoordinator {
     ) {
         let previousTask = configurationTask
         // Only a replacement snapshot supersedes an in-flight count.
-        if rescanWaiting { configGeneration &+= 1 }
+        if rescanWaiting {
+            configGeneration &+= 1
+            waitingUnavailable = true
+        }
         let generation = configGeneration
         let service = syncService
         configurationTask = Task { [weak self] in

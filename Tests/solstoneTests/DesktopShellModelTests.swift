@@ -933,7 +933,7 @@ struct DesktopShellModelTests {
         fresh.screenshot = .notSetUp
         fresh.folders = .empty
         let freshLayout = deriveHomeDeckLayout(tiles: deriveDeck(fresh, sources: DeckSource.allCases))
-        #expect(freshLayout.visibleTiles.map(\.source) == [.audio, .screen])
+        #expect(freshLayout.visibleTiles.map(\.source) == [.audio, .screen, .screenshots])
         #expect(freshLayout.quietTiles.isEmpty)
 
         // Small active deck (<= 4 active, <= 2 healthy background): no quiet fold
