@@ -1845,11 +1845,34 @@ struct SetupModelTests {
         #expect(appcastClient.calls == 0)
         model.stopJournalPolling()
         let id = try #require(model.continuation?.pendingOutboundStep1ID)
-        let restored = SetupModel(enabled: true, mailboxDirectory: dir, freshFlow: flow)
+        let restored = SetupModel(enabled: true, mailboxDirectory: dir, freshFlow: flow,
+                                  resolveIdentity: { _, _ in .uncommitted }, sleepDuration: .milliseconds(10))
         defer { restored.stopJournalPolling() }
         restored.activate()
         try await waitUntil { controller.launchCount == 2 }
         #expect(restored.continuation?.pendingOutboundStep1ID == id)
+        #expect(!restored.finishLocally())
+        let mailbox = SetupMailboxStore(directory: dir)
+        _ = try mailbox.commitStep1(loadedID: id, alreadyAccepted: false, refuseNewAcceptance: false, storeProgress: {})
+        try await waitUntil { restored.continuation?.pendingOutboundStep1ID == nil }
+        #expect(!restored.finishLocally())
+        restored.stopJournalPolling()
+
+        let waiting = SetupModel(enabled: true, mailboxDirectory: dir, freshFlow: flow,
+                                 resolveIdentity: { _, _ in .uncommitted }, sleepDuration: .milliseconds(10))
+        defer { waiting.stopJournalPolling() }
+        waiting.activate()
+        #expect(!waiting.finishLocally())
+        try await waitUntil { controller.launchCount == 3 }
+        #expect(mailbox.loadStep1() == .missing)
+        #expect(waiting.phase == .journal)
+        #expect(!waiting.isPeerSupportingSetup)
+        let handoff = SetupHandoff(handoffID: UUID(), stepIndex: 5, journalRootPath: "/fixture/journal",
+                                   expectedInstanceID: "fixture-instance", expectedCAFingerprint: sampleFingerprint)
+        try mailbox.writeStep5(handoff)
+        try await waitUntil { waiting.phase == .microphone }
+        #expect(waiting.isPeerSupportingSetup)
+        #expect(try mailbox.readStep5Receipt()?.handoffID == handoff.handoffID)
         #expect(appcastClient.calls == 0)
     }
 

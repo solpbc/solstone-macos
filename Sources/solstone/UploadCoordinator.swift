@@ -325,7 +325,8 @@ public final class UploadCoordinator {
         triggerSyncAfter: Bool
     ) {
         let previousTask = configurationTask
-        configGeneration &+= 1
+        // Only a replacement snapshot supersedes an in-flight count.
+        if rescanWaiting { configGeneration &+= 1 }
         let generation = configGeneration
         let service = syncService
         configurationTask = Task { [weak self] in
@@ -365,11 +366,23 @@ public final class UploadCoordinator {
     }
 
     /// A local or paused Mac has no upload pass to publish the new sealed segment.
-    func segmentCompleted() {
-        if syncPaused || !isPairedIngestReady {
-            Task { [weak self] in await self?.refreshWaitingSnapshotFromDisk() }
-        } else {
+    func segmentCompleted(at directory: URL) {
+        guard syncPaused || !isPairedIngestReady else {
             triggerSync()
+            return
+        }
+        let previousTask = configurationTask
+        let generation = configGeneration
+        let service = syncService
+        configurationTask = Task { [weak self] in
+            await previousTask?.value
+            let delta = await service.sealedWaitingDelta(at: directory)
+            guard let self, self.configGeneration == generation else { return }
+            if delta.unavailable { self.waitingUnavailable = true }
+            self.pendingCount += delta.total
+            for (source, count) in delta.primaryCounts {
+                self.waitingPrimaryCounts[source, default: 0] += count
+            }
         }
     }
 

@@ -3945,7 +3945,7 @@ macos.local.steps = in the network view, scroll to devices and choose pair a dev
 
 macos.local.save = this device couldn't save your choice. try again.
 
-macos.local.unknown = this mac couldn’t count everything waiting.
+macos.local.unknown = this mac couldn't count everything waiting.
 
 macos.local.tile = connect your journal to open this tile.
 

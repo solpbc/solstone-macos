@@ -22,9 +22,9 @@ extension SettingsView {
             paneHeader(DeckSource.photos.label, systemImage: DeckSource.photos.systemImage)
             photosVerdict(tile)
             if appState.canOfferLocalJournal { localJournalActions }
-            if snapshot.reason != nil || snapshot.action != nil {
+            if tile.reason != nil || snapshot.action != nil {
                 VStack(alignment: .leading, spacing: 8) {
-                    if let reason = snapshot.reason {
+                    if let reason = tile.reason {
                         Text(reason)
                             .font(.callout)
                             .foregroundStyle(tile.state == .needsAttention ? DeckStyle.attentionInk : Color.primary)

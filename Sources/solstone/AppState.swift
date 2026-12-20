@@ -3282,14 +3282,14 @@ public final class AppState {
         if automaticObservationPipelineEnabled {
             // Single segment-completion nudge for rotation, recovery, stop/pause, sleep, and lock.
             Task {
-                await RemixQueue.shared.setOnSegmentComplete { [weak self] _, reconciliation in
+                await RemixQueue.shared.setOnSegmentComplete { [weak self] directory, reconciliation in
                     await MainActor.run {
                         guard let self else { return }
                         applySegmentReconciliation(
                             reconciliation,
                             setLiveError: { self.errorMessage = $0 },
                             recordSetAside: { self.recordSegmentSetAside($0) },
-                            triggerSync: { self.uploadCoordinator.segmentCompleted() },
+                            triggerSync: { self.uploadCoordinator.segmentCompleted(at: directory) },
                             incrementReconciled: { self.audioReconciledCount += $0 }
                         )
                     }

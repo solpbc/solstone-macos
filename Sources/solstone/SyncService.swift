@@ -407,7 +407,10 @@ public actor SyncService {
     }
 
     /// Read-only waiting snapshot of sealed segments genuinely queued to sync.
+    private var countedSegments = Set<UnwrittenSegment>()
+
     public func scanWaitingSnapshot() -> SegmentWaitingSnapshot {
+        countedSegments.removeAll(keepingCapacity: true)
         let snapshot = discover()
         guard snapshot.failure == nil else {
             return SegmentWaitingSnapshot(unavailable: true)
@@ -418,6 +421,26 @@ public actor SyncService {
             unprovableKeys: [],
             context: journalContext
         )
+    }
+
+    /// RemixQueue can seal a segment while startup discovery is reading it.
+    /// Apply the same eligibility checks to that directory alone, at most once.
+    func sealedWaitingDelta(at url: URL) -> SegmentWaitingSnapshot {
+        let (day, segment) = convertSegmentPath(url)
+        let key = UnwrittenSegment(day: day, segment: segment)
+        guard !countedSegments.contains(key) else { return SegmentWaitingSnapshot() }
+        let parent = url.deletingLastPathComponent()
+        var failed = false
+        guard parent.deletingLastPathComponent().standardizedFileURL.path == storageManager.baseDirectory.standardizedFileURL.path,
+              !segment.hasSuffix(".failed"), !segment.hasSuffix(".incomplete"),
+              (try? classifyEntry(parent)) == .directory,
+              (try? classifyEntry(url)) == .directory,
+              let media = uploadMedia(in: url, onFailure: { _ in failed = true }), !failed else {
+            return SegmentWaitingSnapshot(unavailable: true)
+        }
+        let candidate = DiscoveredCandidate(day: day, segmentURL: url, media: media)
+        return computeWaitingSnapshot(candidatesByDay: [day: [candidate]], settledKeys: [],
+                                      unprovableKeys: [], context: journalContext)
     }
 
     private func isNonRetryableRefusalBound(for address: SegmentAddress) -> Bool {
@@ -480,6 +503,7 @@ public actor SyncService {
                         continue
                     }
                 }
+                guard countedSegments.insert(key).inserted else { continue }
                 total += 1
                 primaryCounts[primary, default: 0] += 1
             }
@@ -1127,6 +1151,7 @@ public actor SyncService {
             }
         }
 
+        countedSegments = Set(queuedPrimaryByKey.keys)
         let finalWaiting = makeWaitingSnapshot(from: queuedPrimaryByKey)
         emitProgress(.waitingSnapshot(finalWaiting))
 

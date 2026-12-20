@@ -374,7 +374,6 @@ struct SetupView: View {
                                     .foregroundStyle(SetupChromeColor.softInk(for: colorScheme))
                             }
                         }
-                        if model.canChooseLocalSetup { startLocallyButton }
                         if showPairingBlock {
                             Divider()
                             pairingLinkBlock

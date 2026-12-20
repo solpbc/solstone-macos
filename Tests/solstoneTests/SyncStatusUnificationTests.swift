@@ -904,14 +904,25 @@ struct SyncStatusUnificationTests {
         )
         await coordinator.refreshWaitingSnapshotFromDisk()
         #expect(coordinator.pendingCount == 0)
-        _ = try makeSegmentDir(root: root, day: "2026-12-13", segment: "100500_300",
-                               files: ["100500_300_audio.m4a": Data("audio".utf8)])
-        coordinator.segmentCompleted()
-        for _ in 0..<100 where coordinator.pendingCount == 0 {
+        let audio = try makeSegmentDir(root: root, day: "2026-12-13", segment: "100500_300",
+                                       files: ["100500_300_audio.m4a": Data("audio".utf8)])
+        let screen = try makeSegmentDir(root: root, day: "2026-12-13", segment: "101000_300",
+                                        files: ["101000_300_screen.mp4": Data("screen".utf8)])
+        // A disk walk would incorrectly include this unrelated directory.
+        _ = try makeSegmentDir(root: root, day: "2026-12-13", segment: "101500_300",
+                               files: ["101500_300_audio.m4a": Data("other".utf8)])
+        coordinator.segmentCompleted(at: audio)
+        coordinator.segmentCompleted(at: audio)
+        var updated = AppConfig()
+        updated.isMicrophoneCaptureEnabled.toggle()
+        coordinator.updateConfig(updated)
+        coordinator.segmentCompleted(at: screen)
+        for _ in 0..<100 where coordinator.pendingCount < 2 {
             try await Task.sleep(for: .milliseconds(10))
         }
         #expect(!coordinator.waitingUnavailable)
-        #expect(coordinator.pendingCount == 1)
+        #expect(coordinator.pendingCount == 2)
+        #expect(coordinator.waitingPrimaryCounts[.screen] == 1)
         #expect(coordinator.waitingPrimaryCounts[.audio] == 1)
     }
 

@@ -763,7 +763,8 @@ final class SetupModel {
 
     /// Installing Journal is independent of choosing to open it for setup.
     public func startJournalPhase() {
-        guard canRunJournalPhase, continuation?.pendingOutboundStep1ID != nil || isPeerSupportingSetup else { return }
+        guard canRunJournalPhase, continuation?.pendingOutboundStep1ID != nil || continuation?.mode == .supporting else { return }
+        if !blocksOnPairingLink { journalPollingText = UICopy.SETUP_OPENING_YOUR_JOURNAL }
         journalPollingTask?.cancel()
         journalPollingTask = Task { @MainActor [weak self] in
             guard let self else { return }
@@ -784,7 +785,7 @@ final class SetupModel {
             }
             guard let trustedURL else {
                 self.journalPollingText = nil
-                self.journalPollingError = nil
+                self.journalPollingError = UICopy.SETUP_COULDNT_REACH_YOUR_JOURNAL
                 return
             }
             self.journalPollingText = UICopy.SETUP_OPENING_YOUR_JOURNAL
@@ -794,7 +795,9 @@ final class SetupModel {
     }
 
     var canChooseLocalSetup: Bool {
-        guard phase == .journal, continuation?.accepted == nil, olderDiscoveredMark == nil else { return false }
+        guard phase == .journal, continuation?.accepted == nil, olderDiscoveredMark == nil,
+              continuation?.pendingOutboundStep1ID == nil, continuation?.mode != .supporting,
+              journalPollingText == nil else { return false }
         guard let appState else { return true }
         guard appState.canOfferLocalJournal else { return false }
         switch appState.pairingCoordinator.state {
@@ -894,6 +897,17 @@ final class SetupModel {
         failure == .httpStatus(302)
     }
 
+    /// Journal has started setup. Keep waiting across relaunch without posting
+    /// step 1 again. Only an accepted step 5 can advance to permissions.
+    private func acknowledgeStep1IfNeeded() throws {
+        guard var cont = continuation, let id = cont.pendingOutboundStep1ID,
+              try mailboxStore.readStep1Receipt()?.handoffID == id else { return }
+        cont.pendingOutboundStep1ID = nil
+        cont.mode = .supporting
+        try continuationStore.save(cont)
+        continuation = cont
+    }
+
     private func continueJournalPhase(journalURL: URL) async {
         guard let bundle = Bundle(url: journalURL) else {
             journalPollingText = nil
@@ -905,33 +919,18 @@ final class SetupModel {
         let isSupporting = journalSupportsSetupSequence(capabilities)
 
         if isSupporting {
-            var cont = continuation ?? SetupContinuation(phase: .journal)
-            let outboundID: UUID
-            if let existing = cont.pendingOutboundStep1ID {
-                outboundID = existing
-            } else {
-                let newID = UUID()
-                cont.pendingOutboundStep1ID = newID
-                do {
-                    try continuationStore.save(cont)
-                    self.continuation = cont
-                } catch {
-                    journalPollingText = nil
-                    journalPollingError = UICopy.SETUP_COULDNT_REACH_YOUR_JOURNAL
-                    return
+            do {
+                try acknowledgeStep1IfNeeded()
+                var cont = continuation ?? SetupContinuation(phase: .journal)
+                if cont.mode != .supporting {
+                    let id = cont.pendingOutboundStep1ID ?? UUID()
+                    if cont.pendingOutboundStep1ID == nil {
+                        cont.pendingOutboundStep1ID = id
+                        try continuationStore.save(cont)
+                        continuation = cont
+                    }
+                    try mailboxStore.writeStep1(handoffID: id)
                 }
-                outboundID = newID
-            }
-
-            do {
-                try mailboxStore.writeStep1(handoffID: outboundID)
-            } catch {
-                journalPollingText = nil
-                journalPollingError = UICopy.SETUP_COULDNT_REACH_YOUR_JOURNAL
-                return
-            }
-
-            do {
                 try await freshFlow.launchTrustedJournal(at: journalURL)
             } catch {
                 journalPollingText = nil
@@ -943,14 +942,7 @@ final class SetupModel {
             journalPollingError = nil
 
             while !Task.isCancelled && canRunJournalPhase && !blocksOnPairingLink {
-                if let receipt = try? mailboxStore.readStep1Receipt() {
-                    if var currentCont = self.continuation, currentCont.pendingOutboundStep1ID == receipt.handoffID {
-                        currentCont.pendingOutboundStep1ID = nil
-                        if (try? continuationStore.save(currentCont)) != nil {
-                            self.continuation = currentCont
-                        }
-                    }
-                }
+                try? acknowledgeStep1IfNeeded()
 
                 ingestStep5IfNeeded()
                 if phase != .journal {

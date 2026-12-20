@@ -1,5 +1,5 @@
 {
-  "description": "this mac couldn’t count everything waiting.",
+  "description": "this mac couldn't count everything waiting.",
   "context": "Mac app before connecting a journal. The local queue could not be read.",
   "surfaces": [
     "native-app"
@@ -10,7 +10,7 @@
   "arguments": [],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "71918e28ef9b52f84599ecb258d59201b7dd950af7d2f36b344e3b9a8eb487a3",
+  "source_revision": "b120de0fc78f9106cb07312d989e2bc586aa5b0e098748c587e97a2de5e59de9",
   "risk": "routine",
   "auto_merge": true
 }

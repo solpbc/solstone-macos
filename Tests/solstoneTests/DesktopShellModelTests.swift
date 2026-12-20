@@ -24,6 +24,12 @@ struct DesktopShellModelTests {
         inputs.paired = true
         inputs.markConfirmed = false
         #expect(deriveDeckTile(.screenshots, inputs).switchDisabled)
+        inputs.photos.action = .turnOnPhotos
+        inputs.photos.reason = "turn on"
+        #expect(deriveDeckTile(.photos, inputs).reason == MacPhotosCopy.unpairedReason)
+        inputs.photos.action = .openPhotosSettings
+        inputs.photos.reason = "recover access"
+        #expect(deriveDeckTile(.photos, inputs).reason == "recover access")
         inputs.markConfirmed = true
         #expect(!deriveDeckTile(.screenshots, inputs).switchDisabled)
     }

@@ -21948,7 +21948,7 @@
           "name": "count",
           "type": "cardinal",
           "numeric_style": "ungrouped",
-          "min": 0,
+          "min": 0.0,
           "max": null
         }
       ],

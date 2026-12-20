@@ -399,14 +399,16 @@ private func deriveAgentSessionTile(_ source: DeckSource, _ i: DeckInputs) -> De
 
 private func derivePhotosTile(_ i: DeckInputs) -> DeckTile {
     let photos = i.photos
+    let blocked = !i.canChooseJournalRange && photos.switchOn != true
+    let needsJournal = blocked && (photos.action == .turnOnPhotos || photos.action == .scanPhotosLibrary || photos.action == nil)
     return DeckTile(
         source: .photos,
         state: photos.state,
         subline: photos.subline,
-        reason: !i.canChooseJournalRange && photos.switchOn != true ? MacPhotosCopy.unpairedReason : photos.reason,
+        reason: needsJournal ? MacPhotosCopy.unpairedReason : photos.reason,
         action: photos.action,
         switchOn: photos.switchOn,
-        switchDisabled: !i.canChooseJournalRange && photos.switchOn != true
+        switchDisabled: blocked
     )
 }
 
