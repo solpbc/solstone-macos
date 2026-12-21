@@ -128,7 +128,7 @@
 	<key>m6d61636f732e757064617465732e6c6f6f6b696e67666f727468656c617465737476657273696f6e6e6f77</key>
 	<string>सबसे नया वर्शन अभी ढूँढा जा रहा है।</string>
 	<key>m6d61636f732e757064617465732e6e6f75736167656461746169736576657273656e74757064617465</key>
-	<string>इस्तेमाल का कोई डेटा कभी नहीं भेजा जाता। अपडेट की जाँच में वर्शन की सूची मँगाई जाती है, फिर अपडेट बैकग्राउंड में डाउनलोड होता है।</string>
+	<string>update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent.</string>
 	<key>m6d61636f732e757064617465732e6f66646f776e6c6f61646564</key>
 	<string>⁨%2$@⁩ में से ⁨%1$@⁩ डाउनलोड हो गया।</string>
 	<key>m6d61636f732e757064617465732e707265706172696e67746865646f776e6c6f61646564757064617465</key>

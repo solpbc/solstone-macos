@@ -79,7 +79,10 @@ struct UpdatesCopyTests {
     }
 
     @Test func privacyFootnoteString() {
-        #expect(UpdatesCopy(provider: .solstone).privacyFootnote == "no usage data is ever sent. update checks fetch the version list, then download the update itself in the background.")
+        let footnote = UpdatesCopy(provider: .solstone).privacyFootnote
+        #expect(!footnote.isEmpty)
+        #expect(footnote == MacStrings.macos_updates_nousagedataiseversentupdate())
+        #expect(UpdatesCopy(provider: .journal).privacyFootnote == footnote)
     }
 
     @Test func releaseNotesOnlineLinkLabelString() {

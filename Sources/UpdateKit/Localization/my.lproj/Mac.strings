@@ -128,7 +128,7 @@
 	<key>m6d61636f732e757064617465732e6c6f6f6b696e67666f727468656c617465737476657273696f6e6e6f77</key>
 	<string>ယခု နောက်ဆုံးဗားရှင်းကို ရှာနေသည်။</string>
 	<key>m6d61636f732e757064617465732e6e6f75736167656461746169736576657273656e74757064617465</key>
-	<string>အသုံးပြုမှုအချက်အလက်ကို ဘယ်တော့မှ မပို့ပါ။ အပ်ဒိတ် စစ်ဆေးချိန်တွင် ဗားရှင်းစာရင်းကို ရယူပြီး အပ်ဒိတ်ကို နောက်ကွယ်တွင် ဒေါင်းလုဒ်လုပ်သည်။</string>
+	<string>update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent.</string>
 	<key>m6d61636f732e757064617465732e6f66646f776e6c6f61646564</key>
 	<string>⁨%2$@⁩ အနက် ⁨%1$@⁩ ဒေါင်းလုဒ်လုပ်ပြီးပါပြီ။</string>
 	<key>m6d61636f732e757064617465732e707265706172696e67746865646f776e6c6f61646564757064617465</key>

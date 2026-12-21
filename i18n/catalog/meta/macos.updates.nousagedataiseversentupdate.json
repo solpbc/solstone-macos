@@ -1,5 +1,5 @@
 {
-  "description": "no usage data is ever sent. update checks fetch the version list, then download the update itself in the background.",
+  "description": "update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent.",
   "context": "the solstone app on macOS, shown to the owner. source: Sources/UpdateKit/UpdatesCopy.swift.",
   "surfaces": [
     "updates"
@@ -9,8 +9,8 @@
   ],
   "arguments": [],
   "format_intent": "text",
-  "max_length": 116,
-  "source_revision": "90117aef6dc0c7c3b788422bba1c41bf940a57489ca02eb7f0f762a29b07f625",
+  "max_length": 180,
+  "source_revision": "1ca886b17a7ce4321220ed8800ec0566c33990e62b0bce23d6d5d33185e291ba",
   "risk": "routine",
   "auto_merge": true
 }

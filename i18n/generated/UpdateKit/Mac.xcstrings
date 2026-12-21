@@ -3591,61 +3591,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "es werden nie Nutzungsdaten gesendet. Prüfungen auf Aktualisierungen holen die Versionsliste, dann laden sie die Aktualisierung selbst im Hintergrund herunter."
+            "value": "update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "no usage data is ever sent. update checks fetch the version list, then download the update itself in the background."
+            "value": "update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "nunca se envían datos de uso. al buscar actualizaciones, se obtiene la lista de versiones y luego se descarga la actualización en segundo plano."
+            "value": "update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "aucune donnée d’utilisation n’est jamais envoyée. la vérification récupère la liste des versions, puis télécharge la mise à jour en arrière-plan."
+            "value": "update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इस्तेमाल का कोई डेटा कभी नहीं भेजा जाता। अपडेट की जाँच में वर्शन की सूची मँगाई जाती है, फिर अपडेट बैकग्राउंड में डाउनलोड होता है।"
+            "value": "update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "non vengono mai inviati dati di utilizzo. le ricerche di aggiornamenti recuperano l'elenco delle versioni, poi scaricano l'aggiornamento stesso in secondo piano."
+            "value": "update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "အသုံးပြုမှုအချက်အလက်ကို ဘယ်တော့မှ မပို့ပါ။ အပ်ဒိတ် စစ်ဆေးချိန်တွင် ဗားရှင်းစာရင်းကို ရယူပြီး အပ်ဒိတ်ကို နောက်ကွယ်တွင် ဒေါင်းလုဒ်လုပ်သည်။"
+            "value": "update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "వినియోగ డేటా ఎప్పుడూ పంపబడదు. అప్‌డేట్‌ల కోసం సరిచూసేటప్పుడు వెర్షన్‌ల జాబితాను తెచ్చుకుంటుంది. ఆ తర్వాత అప్‌డేట్‌ బ్యాక్‌గ్రౌండ్‌లో డౌన్‌లోడ్ అవుతుంది."
+            "value": "update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ไม่มีการส่งข้อมูลการใช้งาน การตรวจสอบการอัปเดตจะดึงรายการเวอร์ชัน แล้วดาวน์โหลดตัวอัปเดตในเบื้องหลัง"
+            "value": "update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "从不发送任何使用数据。更新检查会获取版本列表，然后在后台下载更新本身。"
+            "value": "update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent."
           }
         }
       }

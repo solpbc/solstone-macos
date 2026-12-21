@@ -1953,7 +1953,7 @@ macos.updates.launcherror2 = couldn't open the journal app. follow journal updat
 
 macos.updates.lookingforthelatestversionnow = looking for the latest version now.
 
-macos.updates.nousagedataiseversentupdate = no usage data is ever sent. update checks fetch the version list, then download the update itself in the background.
+macos.updates.nousagedataiseversentupdate = update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent.
 
 macos.updates.ofdownloaded = { $received } of { $total } downloaded.
 

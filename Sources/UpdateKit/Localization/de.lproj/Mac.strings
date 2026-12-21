@@ -128,7 +128,7 @@
 	<key>m6d61636f732e757064617465732e6c6f6f6b696e67666f727468656c617465737476657273696f6e6e6f77</key>
 	<string>sucht gerade nach der neuesten Version.</string>
 	<key>m6d61636f732e757064617465732e6e6f75736167656461746169736576657273656e74757064617465</key>
-	<string>es werden nie Nutzungsdaten gesendet. Prüfungen auf Aktualisierungen holen die Versionsliste, dann laden sie die Aktualisierung selbst im Hintergrund herunter.</string>
+	<string>update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent.</string>
 	<key>m6d61636f732e757064617465732e6f66646f776e6c6f61646564</key>
 	<string>⁨%1$@⁩ von ⁨%2$@⁩ heruntergeladen.</string>
 	<key>m6d61636f732e757064617465732e707265706172696e67746865646f776e6c6f61646564757064617465</key>
