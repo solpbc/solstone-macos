@@ -206,12 +206,14 @@ struct JournalAuthHostTests {
             request: "GET /auth/callback?code=c1&state=state_abc_123&state=other HTTP/1.1\r\nHost: 127.0.0.1:\(port)\r\n\r\n"
         )
         #expect(dupQuery.hasPrefix("HTTP/1.1 400 "))
+        #expect(dupQuery.hasSuffix("\r\n\r\n" + JournalAuthValidation.unusableCallbackBody))
 
         let wrongState = try sendRawLoopbackHTTP(
             port: port,
             request: "GET /auth/callback?code=c1&state=wrong_state HTTP/1.1\r\nHost: 127.0.0.1:\(port)\r\n\r\n"
         )
         #expect(wrongState.hasPrefix("HTTP/1.1 400 "))
+        #expect(wrongState.hasSuffix("\r\n\r\n" + JournalAuthValidation.unusableCallbackBody))
 
         // Valid callback still succeeds after all five rejected probes.
         let okResponse = try sendRawLoopbackHTTP(
@@ -227,6 +229,18 @@ struct JournalAuthHostTests {
         #expect(authReply["id"] as? String == "auth-1")
         #expect(authReply["outcome"] as? String == "callback")
         #expect(authReply["callback_url"] as? String == "http://127.0.0.1:\(port)/auth/callback?code=secret_code_42&state=state_abc_123")
+    }
+
+    @Test func responseLengthCountsUTF8BytesInAnyScript() throws {
+        for body in ["plain", "à la française", "यह टैब बंद करें", "ဤတက်ဘ်ကို ပိတ်ပါ", "关闭此标签页"] {
+            let data = JournalAuthValidation.httpResponseData(statusCode: 200, statusText: "OK", body: body)
+            let split = try #require(data.range(of: Data("\r\n\r\n".utf8)))
+            let header = try #require(String(data: data[..<split.lowerBound], encoding: .ascii))
+            let sent = data[split.upperBound...]
+            #expect(header.contains("\r\nContent-Type: text/plain; charset=utf-8\r\n"))
+            #expect(header.contains("\r\nContent-Length: \(sent.count)\r\n"))
+            #expect(String(data: sent, encoding: .utf8) == body)
+        }
     }
 
     @Test func localhostPreferenceUsesLocalhostInRedirectAndHostCheck() async throws {

@@ -285,6 +285,8 @@ final class TilePins {
     @ObservationIgnored var tileStatusUnavailable: (() -> Void)?
     private(set) var availability: TilesAvailability = .unknown
     private(set) var seenTilesOn = false
+    /// `home` says the last try at removing a tile failed. The next try clears it.
+    var unpinFailed = false
     /// Passed through from status for the tile view; `home` doesn't change with it.
     private(set) var dashboardLockRevision: String?
     private(set) var stored: Stored?
@@ -386,6 +388,7 @@ final class TilePins {
         if next != identity {
             identity = next
             hidden = []
+            unpinFailed = false
             dashboardLockRevision = nil
             if let next, stored?.identity == next {
                 seenTilesOn = true
@@ -414,6 +417,7 @@ final class TilePins {
         identity = nil
         route = nil
         hidden = []
+        unpinFailed = false
         seenTilesOn = false
         availability = .off
         dashboardLockRevision = nil

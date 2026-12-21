@@ -1,0 +1,16 @@
+{
+  "description": "this page couldn't finish a sign-in. return to your journal to see where it stands, or start again there.",
+  "context": "The whole plain-text page in the owner's web browser when a sign-in to an outside service comes back but can't be used: it belongs to an earlier attempt, has already ended, or is incomplete. Someone who was signing in reads it.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "c7e11a9483256cb5f74f0a5369ef1141298c5c8149f495562aec55858fdce653",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -4035,3 +4035,7 @@ macos.terminal.unreadable = the record of moving solstone for tmux couldn't be r
 macos.ui.ok = ok
 
 macos.terminal.reason.unknown = reason unavailable
+
+macos.journalauth.callback.received = you can close this tab and return to your journal to see the result.
+
+macos.journalauth.callback.rejected = this page couldn't finish a sign-in. return to your journal to see where it stands, or start again there.

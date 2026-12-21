@@ -1,0 +1,16 @@
+{
+  "description": "you can close this tab and return to your journal to see the result.",
+  "context": "The whole plain-text page in the owner's web browser after signing in to an outside service for their journal. The app has only received the answer; the journal finishes the sign-in afterwards, so don't say that it worked. 'this tab' is the browser tab.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "ec1b16b37ed4833e6de747c6970486bee6a7776f00eeb63d638519d40d4844f6",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -105014,6 +105014,134 @@
         }
       }
     },
+    "m6d61636f732e6a6f75726e616c617574682e63616c6c6261636b2e7265636569766564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "you can close this tab and return to your journal to see the result."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "you can close this tab and return to your journal to see the result."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "you can close this tab and return to your journal to see the result."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "you can close this tab and return to your journal to see the result."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "you can close this tab and return to your journal to see the result."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "you can close this tab and return to your journal to see the result."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "you can close this tab and return to your journal to see the result."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "you can close this tab and return to your journal to see the result."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "you can close this tab and return to your journal to see the result."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "you can close this tab and return to your journal to see the result."
+          }
+        }
+      }
+    },
+    "m6d61636f732e6a6f75726e616c617574682e63616c6c6261636b2e72656a6563746564": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this page couldn't finish a sign-in. return to your journal to see where it stands, or start again there."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this page couldn't finish a sign-in. return to your journal to see where it stands, or start again there."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this page couldn't finish a sign-in. return to your journal to see where it stands, or start again there."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this page couldn't finish a sign-in. return to your journal to see where it stands, or start again there."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this page couldn't finish a sign-in. return to your journal to see where it stands, or start again there."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this page couldn't finish a sign-in. return to your journal to see where it stands, or start again there."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this page couldn't finish a sign-in. return to your journal to see where it stands, or start again there."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this page couldn't finish a sign-in. return to your journal to see where it stands, or start again there."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this page couldn't finish a sign-in. return to your journal to see where it stands, or start again there."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this page couldn't finish a sign-in. return to your journal to see where it stands, or start again there."
+          }
+        }
+      }
+    },
     "m6d61636f732e6a6f75726e616c696d706f7274686f73742e616c6c66696c6573": {
       "localizations": {
         "de": {

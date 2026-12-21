@@ -103,7 +103,7 @@ extension SettingsView {
                     openPane(.status)
                 }
             }
-            if unpinError {
+            if appState.tilePins?.unpinFailed == true {
                 Text(MacStrings.macos_deck_unpinfailed())
                     .font(.caption)
                     .foregroundStyle(.red)
@@ -343,10 +343,10 @@ extension SettingsView {
         var remove: (() -> Void)?
         if case .tile(let id) = key {
             remove = {
-                unpinError = false
+                guard let pins = appState.tilePins else { return }
+                pins.unpinFailed = false
                 Task {
-                    let result = await appState.tilePins?.unpin(tileId: id)
-                    if result == .failed { unpinError = true }
+                    if await pins.unpin(tileId: id) == .failed { pins.unpinFailed = true }
                 }
             }
         }

@@ -1,6 +1,6 @@
 {
   "description": "couldn't remove this tile. try again.",
-  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/DesktopShellViews.swift.",
+  "context": "Shown after removing a tile from home failed: under the greeting on home, or above the tile in the tile's own window.",
   "surfaces": [
     "status"
   ],

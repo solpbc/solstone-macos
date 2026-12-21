@@ -446,6 +446,8 @@ struct PseudoLocaleTests {
         r.record("discovery.never", solstone.MacStrings.macos_desktopimportpage_discovery_neverchecked())
         r.record("pairing.mismatch", solstone.MacStrings.macos_app_pairingmismatch())
         r.record("unpin.failed", solstone.MacStrings.macos_deck_unpinfailed())
+        r.record("auth.callback.received", JournalAuthValidation.successBody)
+        r.record("auth.callback.rejected", JournalAuthValidation.unusableCallbackBody)
         r.record("unwritten.failed", solstone.MacStrings.macos_desktopstatuspane_unwrittenremovefailed())
         r.record("unknown.relink", solstone.MacStrings.macos_unknownjournalnotice_relink())
 

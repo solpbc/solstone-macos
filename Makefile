@@ -248,6 +248,7 @@ snapshot:
 
 # Run the dev/test-only en-XA pseudo-locale sweep against a staged clone of the test bundle.
 pseudo-locale:
+	python3 scripts/pseudo_locale.py --self-test
 	python3 scripts/pseudo_locale.py --strict
 
 check-dev-deps:

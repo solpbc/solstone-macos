@@ -202,7 +202,6 @@ struct SettingsView: View {
     @FocusState var focusedTile: DeckTileFocus?
     /// The card a dragged card is over, drawn with the dashed slot where it will land.
     @State var homeDropTarget: HomeCardKey?
-    @State var unpinError = false
     @Environment(\.dismiss) private var dismiss
 
     @State var storageUsedMB: Int?

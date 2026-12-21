@@ -81036,6 +81036,20 @@
       ]
     },
     {
+      "id": "macos.journalauth.callback.received",
+      "source": "ec1b16b37ed4833e6de747c6970486bee6a7776f00eeb63d638519d40d4844f6",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
+      "id": "macos.journalauth.callback.rejected",
+      "source": "c7e11a9483256cb5f74f0a5369ef1141298c5c8149f495562aec55858fdce653",
+      "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "macos.journalimporthost.allfiles",
       "source": "f48d3b266c6a9703d2fcac110548419a52cc2842b9bd528af05294bd6ce1a390",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",

@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - the updates settings screen now explains that update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website.
+- choosing "remove from home" in a tile's own window now tells you if the tile couldn't be removed.
 
 ## [2.0.104] - 2026-12-21
 

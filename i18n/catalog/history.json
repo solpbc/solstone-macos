@@ -21774,6 +21774,30 @@
       "selector": null
     },
     {
+      "id": "macos.journalauth.callback.received",
+      "resource": "m6d61636f732e6a6f75726e616c617574682e63616c6c6261636b2e7265636569766564",
+      "namespace": "macos.journalauth",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.journalauth.callback.rejected",
+      "resource": "m6d61636f732e6a6f75726e616c617574682e63616c6c6261636b2e72656a6563746564",
+      "namespace": "macos.journalauth",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.journalimporthost.allfiles",
       "resource": "m6d61636f732e6a6f75726e616c696d706f7274686f73742e616c6c66696c6573",
       "namespace": "macos.journalimporthost",

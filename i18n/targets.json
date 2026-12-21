@@ -1377,6 +1377,8 @@
       "macos.glow.state.savefailed.storagefull",
       "macos.glow.state.sendconflict",
       "macos.importlogic.yourjournalcouldntacceptthis",
+      "macos.journalauth.callback.received",
+      "macos.journalauth.callback.rejected",
       "macos.journalimporthost.allfiles",
       "macos.journalimporthost.filetypefilter",
       "macos.journalupdatedestinationview.openingjournal",

@@ -6409,6 +6409,16 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_journalauth_callback_received() -> String {
+        render("m6d61636f732e6a6f75726e616c617574682e63616c6c6261636b2e7265636569766564", [])
+    }
+
+    @usableFromInline
+    static func macos_journalauth_callback_rejected() -> String {
+        render("m6d61636f732e6a6f75726e616c617574682e63616c6c6261636b2e72656a6563746564", [])
+    }
+
+    @usableFromInline
     static func macos_journalimporthost_allfiles() -> String {
         render("m6d61636f732e6a6f75726e616c696d706f7274686f73742e616c6c66696c6573", [])
     }

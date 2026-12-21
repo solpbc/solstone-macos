@@ -574,6 +574,44 @@ struct TilePinsTests {
         #expect(await rig.store.unpin(tileId: "../etc") == .failed)
     }
 
+    @Test func failedUnpinShowsInTheTilesWindowOrElseOnHome() async throws {
+        let rig = TilesRig()
+        defer { rig.clean() }
+        rig.journal.snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [item(tileA, name: "a", at: 1)])
+        await rig.connect()
+        let controller = WebTileWindowController(lock: nil)
+        defer { controller.dismiss() }
+        let line = controller.unpinFailureForTesting
+        let container = controller.containerForTesting
+        controller.show(notice: "waiting", tileId: tileA, title: "a")
+        let content = try #require(controller.window.contentView)
+        content.layoutSubtreeIfNeeded()
+        #expect(line.isHidden)
+        #expect(container.frame.size == content.bounds.size)
+
+        // The window still shows the tile: the line takes its own room above it.
+        WebTileOpener.showUnpinFailure(tileId: tileA, window: controller, pins: rig.store)
+        content.layoutSubtreeIfNeeded()
+        #expect(!line.isHidden && line.frame.height > 0)
+        #expect(container.frame.width == content.bounds.width)
+        #expect(abs(container.frame.height + line.frame.height - content.bounds.height) < 1)
+        #expect(!rig.store.unpinFailed)
+
+        // The window moved on to another tile: home says it.
+        controller.show(notice: "waiting", tileId: tileB, title: "b")
+        #expect(line.isHidden)
+        WebTileOpener.showUnpinFailure(tileId: tileA, window: controller, pins: rig.store)
+        #expect(line.isHidden)
+        #expect(rig.store.unpinFailed)
+
+        // The window closed: home says it, but only about a card home still has.
+        rig.store.unpinFailed = false
+        WebTileOpener.showUnpinFailure(tileId: tileA, window: nil, pins: rig.store)
+        #expect(rig.store.unpinFailed)
+        WebTileOpener.showUnpinFailure(tileId: tileB, window: nil, pins: rig.store)
+        #expect(!rig.store.unpinFailed)
+    }
+
     // MARK: the wire
 
     @Test func tilesRequestsMatchTheJournal() async throws {

@@ -304,46 +304,61 @@ def transform_stringsdict_plist(data: bytes) -> tuple[bytes, int]:
     return plistlib.dumps(transformed, fmt=plistlib.FMT_XML), len(transformed)
 
 
+def load_shipped_templates(root: Path) -> dict[str, list[str]]:
+    """Every en-US template a message id ships as, keyed by message id."""
+    config = json.loads((root / "i18n/targets.json").read_text())
+    shipped: dict[str, list[str]] = {}
+    for target, ids in config["targets"].items():
+        table: dict[str, str] = {}
+        en_dir = root / "Sources" / target / "Localization/en-US.lproj"
+        strings_path = en_dir / "Mac.strings"
+        if strings_path.is_file():
+            table.update(plistlib.loads(strings_path.read_bytes()))
+        sd_path = en_dir / "Mac.stringsdict"
+        if sd_path.is_file():
+            for key, value in plistlib.loads(sd_path.read_bytes()).items():
+                table[key] = json.dumps(value, ensure_ascii=False)
+        for msg_id in ids:
+            value = table.get("m" + msg_id.encode("utf-8").hex())
+            if value is not None:
+                shipped.setdefault(msg_id, []).append(value)
+
+    # The Info.plist tables are keyed by plist name, so targets.json names the message.
+    for section, rel in (
+        ("info", "i18n/generated/InfoPlist.xcstrings"),
+        ("extension_info", "i18n/generated/Extension/InfoPlist.xcstrings"),
+    ):
+        path = root / rel
+        entries = json.loads(path.read_text()).get("strings", {}) if path.is_file() else {}
+        for plist_key, msg_id in config[section].items():
+            unit = entries.get(plist_key, {}).get("localizations", {}).get("en-US", {}).get("stringUnit", {})
+            if isinstance(unit.get("value"), str):
+                shipped.setdefault(msg_id, []).append(unit["value"])
+    return shipped
+
+
 def check_protected_slots(root: Path) -> list[str]:
     """Verify every non-whitespace protected_slots literal survives unmutated in en-XA."""
-    meta_dir = root / "i18n/catalog/meta"
-    catalog_strings: dict[str, str] = {}
-    for target in LOCALIZED_TARGETS:
-        p = root / "Sources" / target / "Localization/en-US.lproj/Mac.strings"
-        if p.is_file():
-            for k, v in plistlib.loads(p.read_bytes()).items():
-                catalog_strings[k] = v
-        sd = root / "Sources" / target / "Localization/en-US.lproj/Mac.stringsdict"
-        if sd.is_file():
-            for k, v in plistlib.loads(sd.read_bytes()).items():
-                catalog_strings[k] = json.dumps(v)
-
-    # Also check Info.plist generated xcstrings entries for protected slots.
-    for rel in ("i18n/generated/InfoPlist.xcstrings", "i18n/generated/Extension/InfoPlist.xcstrings"):
-        xp = root / rel
-        if xp.is_file():
-            xc = json.loads(xp.read_text())
-            for k, entry in xc.get("strings", {}).items():
-                val = entry.get("localizations", {}).get("en-US", {}).get("stringUnit", {}).get("value")
-                if isinstance(val, str):
-                    catalog_strings[k] = val
-
+    shipped = load_shipped_templates(root)
     failures: list[str] = []
-    for meta_path in sorted(meta_dir.glob("*.json")):
+    for meta_path in sorted((root / "i18n/catalog/meta").glob("*.json")):
         meta = json.loads(meta_path.read_text())
         slots = [s for s in meta.get("protected_slots", []) if s.get("kind") != "whitespace"]
         if not slots:
             continue
         msg_id = meta_path.stem
-        res_key = "m" + msg_id.encode("utf-8").hex()
-        source = catalog_strings.get(res_key)
-        if source is None:
+        sources = shipped.get(msg_id)
+        if not sources:
+            failures.append(f"{msg_id}: has protected slots but no generated en-US string to check")
             continue
-        xa = pseudo_localize_template(source)
-        for slot in slots:
-            val = slot.get("value", "")
-            if val and val in source and val not in xa:
-                failures.append(f"{msg_id}: protected slot {slot.get('name')}={val!r} mutated in {xa!r}")
+        for source in sources:
+            xa = pseudo_localize_template(source)
+            for slot in slots:
+                val = slot.get("value", "")
+                if val and val not in source:
+                    failures.append(f"{msg_id}: protected slot {slot.get('name')}={val!r} missing from {source!r}")
+                elif val and val not in xa:
+                    failures.append(f"{msg_id}: protected slot {slot.get('name')}={val!r} mutated in {xa!r}")
     return failures
 
 
@@ -427,6 +442,40 @@ def resolve_testing_helper() -> Path:
     return helper
 
 
+def self_test_protected_slots() -> None:
+    """Protected slots are checked in both Info.plist tables, and an unresolved one fails."""
+    def slot(value: str) -> dict[str, object]:
+        return {"protected_slots": [{"name": "company", "kind": "mark-word", "value": value}]}
+
+    def table(key: str, value: str) -> str:
+        unit = {"state": "translated", "value": value}
+        return json.dumps({"strings": {key: {"localizations": {"en-US": {"stringUnit": unit}}}}})
+
+    with tempfile.TemporaryDirectory(prefix="solstone-pseudo-selftest-") as temp:
+        root = Path(temp)
+        files = {
+            "i18n/targets.json": json.dumps({
+                "targets": {},
+                "info": {"NSHumanReadableCopyright": "fx.info.kept"},
+                "extension_info": {"NSHumanReadableCopyright": "fx.extension.mutated"},
+            }),
+            "i18n/generated/InfoPlist.xcstrings": table("NSHumanReadableCopyright", "made by sol pbc"),
+            "i18n/generated/Extension/InfoPlist.xcstrings": table("NSHumanReadableCopyright", "made by fixture co"),
+            "i18n/catalog/meta/fx.info.kept.json": json.dumps(slot("sol pbc")),
+            "i18n/catalog/meta/fx.extension.mutated.json": json.dumps(slot("fixture co")),
+            "i18n/catalog/meta/fx.unresolved.json": json.dumps(slot("sol pbc")),
+            "i18n/catalog/meta/fx.noslots.json": json.dumps({}),
+        }
+        for rel, text in files.items():
+            path = root / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text)
+        failures = check_protected_slots(root)
+        assert len(failures) == 2, failures
+        assert failures[0].startswith("fx.extension.mutated:") and "mutated in" in failures[0], failures
+        assert failures[1].startswith("fx.unresolved:") and "no generated en-US string" in failures[1], failures
+
+
 def self_test() -> int:
     # Template wrapping occurs BEFORE placeholder interpolation.
     sample = pseudo_localize_template("no answer: %1$@")
@@ -437,7 +486,7 @@ def self_test() -> int:
     # Fixed marks stay verbatim inside brackets; plural keys leave metadata intact.
     brand = pseudo_localize_template("the solstone app by sol pbc")
     assert "solstone" in brand and "sol pbc" in brand and brand.startswith("⟦") and brand.endswith("⟧"), brand
-    assert find_unbracketed_hits("⟦chóóséé⟧ Google Takeout ⟦óór⟧ FxVault") == []
+    assert find_unbracketed_hits("⟦chóóséé⟧ Google Takeout ⟦óór⟧ FxVault") == ["Google", "Takeout"]
     assert find_unbracketed_hits("status") == ["status"]
     assert find_unbracketed_hits("unavailable") == ["unavailable"]
     assert find_unbracketed_hits("running") == ["running"]
@@ -457,6 +506,7 @@ def self_test() -> int:
         if sdp.is_file():
             _, n = transform_stringsdict_plist(sdp.read_bytes())
             total_sd += n
+    self_test_protected_slots()
     ps_failures = check_protected_slots(ROOT)
     assert not ps_failures, "protected slot failures:\n" + "\n".join(ps_failures)
     print(f"pseudo-locale self-test ok: strings={total_strings} stringsdict={total_sd} protected_slots=ok")

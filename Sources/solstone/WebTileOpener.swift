@@ -232,10 +232,23 @@ final class WebTileOpener: WebTileOpenEnvironment {
             bringJournalWindowToFront()
         }
         controller.onUnpin = { [weak self] tileId in
-            Task { @MainActor in _ = await self?.appState?.tilePins?.unpin(tileId: tileId) }
+            Task { @MainActor in
+                guard let pins = self?.appState?.tilePins else { return }
+                self?.window?.hideUnpinFailure()
+                pins.unpinFailed = false
+                guard await pins.unpin(tileId: tileId) == .failed else { return }
+                Self.showUnpinFailure(tileId: tileId, window: self?.window, pins: pins)
+            }
         }
         window = controller
         return controller
+    }
+
+    /// The window may have closed, or moved on to another tile, before the journal answered. Then
+    /// `home` says it, as long as the tile's card is still there to try again.
+    static func showUnpinFailure(tileId: String, window: WebTileWindowController?, pins: TilePins) {
+        if window?.showUnpinFailure(tileId: tileId) == true { return }
+        pins.unpinFailed = pins.pins.contains { $0.tile_id == tileId }
     }
 }
 
@@ -257,6 +270,8 @@ final class WebTileWindowController: NSObject, NSWindowDelegate, NSToolbarDelega
 
     let window: NSWindow
     private let container = NSView()
+    /// Our own line above the tile, there only after removing the tile from `home` failed.
+    private let unpinFailure = NSView()
     private weak var lock: DashboardDeviceLock?
     private var session: WebTileSession?
     private var tileId = ""
@@ -291,6 +306,8 @@ final class WebTileWindowController: NSObject, NSWindowDelegate, NSToolbarDelega
 
 #if DEBUG || SOLSTONE_TEST_SUPPORT
     internal var isIdleTimerActiveForTesting: Bool { idleTimer != nil }
+    internal var unpinFailureForTesting: NSView { unpinFailure }
+    internal var containerForTesting: NSView { container }
 #endif
 
     var onOwnerClose: (() -> Void)?
@@ -316,7 +333,7 @@ final class WebTileWindowController: NSObject, NSWindowDelegate, NSToolbarDelega
         window.collectionBehavior.insert(.fullScreenPrimary)
         window.minSize = NSSize(width: 320, height: 240)
         window.setFrameAutosaveName("")
-        window.contentView = container
+        window.contentView = contentStack()
         window.delegate = self
         let toolbar = NSToolbar(identifier: "solstone.webtile.toolbar")
         toolbar.delegate = self
@@ -326,6 +343,40 @@ final class WebTileWindowController: NSObject, NSWindowDelegate, NSToolbarDelega
         window.toolbarStyle = .unified
         window.center()
         watchLock()
+    }
+
+    private func contentStack() -> NSView {
+        let label = NSTextField(wrappingLabelWithString: MacStrings.macos_deck_unpinfailed())
+        label.font = .preferredFont(forTextStyle: .caption1)
+        label.textColor = .systemRed
+        label.translatesAutoresizingMaskIntoConstraints = false
+        unpinFailure.addSubview(label)
+        unpinFailure.isHidden = true
+        let stack = NSStackView(views: [unpinFailure, container])
+        stack.orientation = .vertical
+        stack.alignment = .leading
+        stack.distribution = .fill
+        stack.spacing = 0
+        NSLayoutConstraint.activate([
+            label.topAnchor.constraint(equalTo: unpinFailure.topAnchor, constant: 8),
+            label.bottomAnchor.constraint(equalTo: unpinFailure.bottomAnchor, constant: -8),
+            label.leadingAnchor.constraint(equalTo: unpinFailure.leadingAnchor, constant: 16),
+            label.trailingAnchor.constraint(equalTo: unpinFailure.trailingAnchor, constant: -16),
+            unpinFailure.widthAnchor.constraint(equalTo: stack.widthAnchor),
+            container.widthAnchor.constraint(equalTo: stack.widthAnchor),
+        ])
+        return stack
+    }
+
+    /// False when this window isn't showing that tile any more, so nothing was said.
+    func showUnpinFailure(tileId: String) -> Bool {
+        guard !dismissing, tileId == self.tileId else { return false }
+        unpinFailure.isHidden = false
+        return true
+    }
+
+    func hideUnpinFailure() {
+        unpinFailure.isHidden = true
     }
 
     func show(_ session: WebTileSession) {
@@ -381,12 +432,14 @@ final class WebTileWindowController: NSObject, NSWindowDelegate, NSToolbarDelega
     }
 
     private func present() {
+        window.contentView?.layoutSubtreeIfNeeded()
         window.makeKeyAndOrderFront(nil)
         lastActivity = Date()
         idle.input()
     }
 
     private func clearContent() {
+        hideUnpinFailure()
         container.subviews.forEach { $0.removeFromSuperview() }
     }
 

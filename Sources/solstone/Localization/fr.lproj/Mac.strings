@@ -2334,6 +2334,10 @@
 	<string>une lueur n’a pas pu être ajoutée à ton journal et est restée sur cet appareil.</string>
 	<key>m6d61636f732e696d706f72746c6f6769632e796f75726a6f75726e616c636f756c646e7461636365707474686973</key>
 	<string>ton journal n’a pas pu accepter cet élément.</string>
+	<key>m6d61636f732e6a6f75726e616c617574682e63616c6c6261636b2e7265636569766564</key>
+	<string>you can close this tab and return to your journal to see the result.</string>
+	<key>m6d61636f732e6a6f75726e616c617574682e63616c6c6261636b2e72656a6563746564</key>
+	<string>this page couldn't finish a sign-in. return to your journal to see where it stands, or start again there.</string>
 	<key>m6d61636f732e6a6f75726e616c696d706f7274686f73742e616c6c66696c6573</key>
 	<string>tous les fichiers</string>
 	<key>m6d61636f732e6a6f75726e616c696d706f7274686f73742e66696c657479706566696c746572</key>

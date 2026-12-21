@@ -92,7 +92,12 @@ enum JournalAuthValidation {
     static let minTimeoutSeconds: TimeInterval = 1
     static let maxTimeoutSeconds: TimeInterval = 600
     static let defaultTimeoutSeconds: TimeInterval = 600
-    static let successBody = "you can close this tab and return to your journal to see the result."
+    /// Shown in the owner's browser once the callback is claimed. The journal finishes the sign-in
+    /// afterwards, so this never says that it worked.
+    static var successBody: String { MacStrings.macos_journalauth_callback_received() }
+    /// Shown in the owner's browser when a sign-in comes back but can't be used: it belongs to an
+    /// earlier attempt, has ended, or is missing or repeating what the callback needs.
+    static var unusableCallbackBody: String { MacStrings.macos_journalauth_callback_rejected() }
 
     static func validID(_ raw: Any?) -> String? {
         guard let id = raw as? String, !id.isEmpty, id.utf8.count <= maxIDLength else { return nil }
@@ -290,6 +295,7 @@ enum JournalAuthValidation {
         expectedPath: String,
         expectedState: String?
     ) -> LoopbackCallbackVerdict {
+        // Protocol replies to stray or malformed local requests stay in English.
         let badRequest = LoopbackCallbackVerdict.reject(statusCode: 400, statusText: "Bad Request", body: "bad request")
         let notFound = LoopbackCallbackVerdict.reject(statusCode: 404, statusText: "Not Found", body: "not found")
         guard rawBytes.count <= maxRequestHeaderBytes,
@@ -339,10 +345,12 @@ enum JournalAuthValidation {
         }
 
         guard pathPart == expectedPath else { return notFound }
-        guard let expectedState, let queryPart, !queryPart.isEmpty else { return badRequest }
-        guard let params = parseQueryRefusingDuplicates(queryPart) else { return badRequest }
-        guard let state = params["state"], constantTimeEqual(state, expectedState) else { return badRequest }
-        guard params["code"] != nil || params["error"] != nil else { return badRequest }
+        // From here the request reached the callback address itself, so a person may be reading.
+        let unusable = LoopbackCallbackVerdict.reject(statusCode: 400, statusText: "Bad Request", body: unusableCallbackBody)
+        guard let expectedState, let queryPart, !queryPart.isEmpty else { return unusable }
+        guard let params = parseQueryRefusingDuplicates(queryPart) else { return unusable }
+        guard let state = params["state"], constantTimeEqual(state, expectedState) else { return unusable }
+        guard params["code"] != nil || params["error"] != nil else { return unusable }
 
         return .matched(callbackURL: "http://\(expectedHost):\(boundPort)\(target)")
     }
@@ -576,7 +584,12 @@ final class LoopbackOAuthListener: LoopbackAuthListening, @unchecked Sendable {
         _ = setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &tv, socklen_t(MemoryLayout<timeval>.size))
 
         guard let requestBytes = Self.readRequestHeaders(fd: fd, limit: JournalAuthValidation.maxRequestHeaderBytes) else {
-            let response = JournalAuthValidation.httpResponseData(statusCode: 400, statusText: "Bad Request", body: "bad request")
+            // A browser holding many cookies for this host can send a real callback past the limit.
+            let response = JournalAuthValidation.httpResponseData(
+                statusCode: 400,
+                statusText: "Bad Request",
+                body: JournalAuthValidation.unusableCallbackBody
+            )
             Self.writeAll(fd: fd, data: response)
             return
         }
@@ -618,7 +631,11 @@ final class LoopbackOAuthListener: LoopbackAuthListening, @unchecked Sendable {
                 stop()
                 deliver(callbackURL)
             } else {
-                let response = JournalAuthValidation.httpResponseData(statusCode: 400, statusText: "Bad Request", body: "bad request")
+                let response = JournalAuthValidation.httpResponseData(
+                    statusCode: 400,
+                    statusText: "Bad Request",
+                    body: JournalAuthValidation.unusableCallbackBody
+                )
                 Self.writeAll(fd: fd, data: response)
             }
         }
