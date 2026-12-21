@@ -1528,6 +1528,7 @@ struct ObsidianDeliveryTests {
         let harness = try await makeHarness()
         harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]
         await harness.source.turnOn(harness.fixture.root)
+        await harness.engine.setFirstSendCleared()
         harness.held.value = true
         harness.advance(600)
         await harness.source.tick()
@@ -1553,6 +1554,7 @@ struct ObsidianDeliveryTests {
         let harness = try await makeHarness()
         harness.journal.capabilitiesAnswer.value = []
         await harness.source.turnOn(harness.fixture.root)
+        await harness.engine.setFirstSendCleared()
         await harness.source.tick()
         await harness.source.turnOff()
         #expect(harness.source.phase == .off)
@@ -1756,13 +1758,301 @@ struct ObsidianDeliveryTests {
         await harness.source.tick()
         #expect(harness.source.alreadySynced?.vault == "Other")
         #expect(await harness.engine.outboxFiles() == waiting)
-        #expect(harness.source.snapshot.waiting == 2)
+        #expect(harness.source.snapshot.waiting == 1)
 
         await harness.source.cancelAfterAlreadySynced()
         #expect(harness.source.phase == .off)
         #expect(await harness.engine.outboxFiles() == waiting)
         #expect(await harness.engine.snapshot().waiting == 1)
         #expect(try harness.fixture.pendingEntryFiles().isEmpty)
+    }
+
+    private func makeVault(_ fixture: Fixture, _ relative: String, note: String, text: String) throws -> URL {
+        let vault = fixture.base.appendingPathComponent(relative, isDirectory: true)
+        try FileManager.default.createDirectory(at: vault.appendingPathComponent(".obsidian"), withIntermediateDirectories: true)
+        let url = vault.appendingPathComponent(note)
+        try Data(text.utf8).write(to: url)
+        try FileManager.default.setAttributes([.modificationDate: date("2026-11-08T09:41:00-07:00")], ofItemAtPath: url.path)
+        return vault
+    }
+
+    @Test func aVaultSwitchedAwayBeforeItsFirstSendIsClearedDoesNotGoWithTheNext() async throws {
+        let harness = try await makeHarness()
+        // The journal can't take notes yet, so the first vault isn't cleared.
+        harness.journal.capabilitiesAnswer.value = []
+        await harness.source.turnOn(harness.fixture.root)
+        await harness.source.tick()
+        #expect(harness.source.snapshot.waiting == 0)
+        await harness.source.turnOff()
+
+        let other = try makeVault(harness.fixture, "Other", note: "second.md", text: "second vault")
+        harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]
+        harness.journal.outcomes.value = [.retry]
+        await harness.source.turnOn(other)
+        harness.advance(3600)
+        await harness.source.tick()
+        #expect(await harness.engine.currentState().firstSendCleared)
+        #expect(try await outboxVaults(harness) == ["Other"])
+
+        // Turned on again, the first vault goes behind its own check.
+        harness.journal.outcomes.value = [.retry]
+        await harness.source.turnOn(harness.fixture.root)
+        harness.advance(3600)
+        await harness.source.tick()
+        #expect(try await outboxVaults(harness) == ["Notes", "Other"])
+    }
+
+    private func outboxVaults(_ harness: Harness) async throws -> [String] {
+        try await harness.fixture.outboxLines(harness.engine).compactMap { $0["vault"] as? String }.sorted()
+    }
+
+    @Test func aDeclinedVaultDoesNotGoWithTheNextAndContinuingSendsIt() async throws {
+        let harness = try await makeHarness()
+        let other = try makeVault(harness.fixture, "Other", note: "second.md", text: "second vault")
+        harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]
+        harness.journal.outcomes.value = [.retry]
+        harness.journal.vaultsAnswer.value = ["Notes", "Other"].map { ObsidianJournalVault(vault: $0, device: "studio", lastSyncedAt: nil) }
+        harness.advance(3600)
+        await harness.source.turnOn(harness.fixture.root)
+        await harness.source.tick()
+        #expect(harness.source.alreadySynced?.vault == "Notes")
+        await harness.source.cancelAfterAlreadySynced()
+
+        await harness.source.turnOn(other)
+        await harness.source.tick()
+        #expect(harness.source.alreadySynced?.vault == "Other")
+        #expect(await harness.engine.outboxFiles().isEmpty)
+        await harness.source.continueAfterAlreadySynced()
+        await harness.source.tick()
+        #expect(try await outboxVaults(harness) == ["Other"])
+    }
+
+    @Test func whatAClearedVaultLeftWaitingGoesAfterASwitchAndANewPairing() async throws {
+        let harness = try await makeHarness()
+        let other = try makeVault(harness.fixture, "Other", note: "second.md", text: "second vault")
+        await harness.source.turnOn(harness.fixture.root)
+        await harness.engine.setFirstSendCleared()
+        await harness.engine.scan(now: harness.clock.value)
+        await harness.source.turnOn(other)
+        await harness.source.restartFirstSetup()
+        #expect(try harness.fixture.pendingEntryFiles().count == 1)
+        harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]
+        harness.journal.outcomes.value = [.retry]
+        harness.advance(3600)
+        await harness.source.tick()
+        #expect(try await outboxVaults(harness) == ["Notes", "Other"])
+    }
+
+    @Test func aSwitchThatCantBeSavedLeavesTheFirstVaultOnWithItsWarning() async throws {
+        let harness = try await makeHarness()
+        let other = try makeVault(harness.fixture, "Other", note: "second.md", text: "second vault")
+        harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]
+        harness.journal.vaultsAnswer.value = [ObsidianJournalVault(vault: "Notes", device: "studio", lastSyncedAt: nil)]
+        await harness.source.turnOn(harness.fixture.root)
+        await harness.source.tick()
+        #expect(harness.source.phase == .needsConfirmation)
+
+        try setStoreMode(harness.fixture, 0o500)
+        await harness.source.turnOn(other)
+        try setStoreMode(harness.fixture, 0o700)
+        #expect(harness.source.refusal == .notSaved)
+        #expect(harness.source.phase == .needsConfirmation)
+        #expect(harness.source.alreadySynced?.vault == "Notes")
+        #expect(await harness.engine.currentState().vaultPath == harness.fixture.root.path)
+
+        await harness.source.turnOn(other)
+        #expect(harness.source.refusal == nil)
+        #expect(await harness.engine.currentState().vaultPath == other.path)
+    }
+
+    @Test func turningOnOrOffWithoutASaveSaysSo() async throws {
+        let harness = try await makeHarness()
+        try setStoreMode(harness.fixture, 0o500)
+        await harness.source.turnOn(harness.fixture.root)
+        try setStoreMode(harness.fixture, 0o700)
+        #expect(harness.source.phase == .off)
+        #expect(harness.source.refusal == .notSaved)
+
+        await harness.source.turnOn(harness.fixture.root)
+        #expect(harness.source.phase == .settingUp)
+        #expect(harness.source.refusal == nil)
+        try setStoreMode(harness.fixture, 0o500)
+        await harness.source.turnOff()
+        try setStoreMode(harness.fixture, 0o700)
+        #expect(harness.source.phase == .off)
+        #expect(harness.source.offUnsaved)
+        #expect(await harness.fixture.makeEngine().currentState().enabled)
+
+        // The same button again, once saving works.
+        await harness.source.turnOff()
+        #expect(!harness.source.offUnsaved)
+        #expect(harness.source.refusal == nil)
+        #expect(await harness.fixture.makeEngine().currentState().enabled == false)
+    }
+
+    @Test func anUnclearedVaultIsNotReadAndSaysItIsSettingUp() async throws {
+        let harness = try await makeHarness()
+        harness.journal.capabilityFails.value = true
+        await harness.source.turnOn(harness.fixture.root)
+        await harness.source.tick()
+        #expect(harness.source.phase == .settingUp)
+        #expect(await harness.engine.scanIfCleared(now: harness.clock.value) == nil)
+        #expect(try harness.fixture.pendingEntryFiles().isEmpty)
+
+        // Cleared on its own, it's read before a window closes and goes in the same pass.
+        harness.journal.capabilityFails.value = false
+        harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]
+        harness.advance(3600)
+        await harness.source.tick()
+        #expect(harness.source.phase == .on)
+        #expect(harness.journal.sent.value.count == 1)
+    }
+
+    @Test func aClearThatDoesNotTakeEffectEndsThePass() async throws {
+        let harness = try await makeHarness()
+        harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]
+        await harness.source.turnOn(harness.fixture.root)
+        let asked = Locked(0)
+        let commit = harness.fixture.store.appendingPathComponent("commit.json")
+        harness.journal.vaultsHook.value = {
+            asked.mutate { $0 += 1 }
+            try? Data("not a commit".utf8).write(to: commit)
+        }
+        await harness.source.tick()
+        #expect(asked.value == 1)
+        #expect(await harness.engine.currentState().firstSendCleared == false)
+    }
+
+    @Test func aNewPairingThatCantBeSavedSendsNothingUntilItIs() async throws {
+        let harness = try await makeHarness()
+        harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]
+        await harness.source.turnOn(harness.fixture.root)
+        await harness.source.tick()
+        #expect(await harness.engine.currentState().firstSendCleared)
+        let sentBefore = harness.journal.sent.value.count
+        try harness.fixture.write("b.md", "after the new pairing", at: harness.clock.value)
+
+        harness.journal.vaultsAnswer.value = [ObsidianJournalVault(vault: "Notes", device: "studio", lastSyncedAt: nil)]
+        try setStoreMode(harness.fixture, 0o500)
+        await harness.source.restartFirstSetup()
+        harness.advance(3600)
+        await harness.source.tick()
+        #expect(harness.journal.sent.value.count == sentBefore)
+        #expect(harness.source.phase == .settingUp)
+
+        try setStoreMode(harness.fixture, 0o700)
+        await harness.source.tick()
+        #expect(harness.source.phase == .needsConfirmation)
+        #expect(harness.journal.sent.value.count == sentBefore)
+    }
+
+    @Test func aNewPairingThatCantBeSavedStopsThePassAlreadyRunning() async throws {
+        let harness = try await makeHarness()
+        harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]
+        harness.journal.outcomes.value = [.retry]
+        await harness.source.turnOn(harness.fixture.root)
+        await harness.source.tick()
+        #expect(harness.journal.sent.value.count == 1)
+
+        // The pairing lands while the scan holds the engine, so its restart waits behind it.
+        let source = harness.source
+        let store = harness.fixture.store.path
+        let pairing = Locked<Task<Void, Never>?>(nil)
+        harness.fixture.walkHook.value = { _ in
+            guard pairing.value == nil else { return }
+            try? FileManager.default.setAttributes([.posixPermissions: 0o500], ofItemAtPath: store)
+            let started = DispatchSemaphore(value: 0)
+            pairing.value = Task { @MainActor in
+                started.signal()
+                await source.restartFirstSetup()
+            }
+            _ = started.wait(timeout: .now() + 5)
+        }
+        harness.advance(3600)
+        await harness.source.tick()
+        await pairing.value?.value
+        try setStoreMode(harness.fixture, 0o700)
+        #expect(pairing.value != nil)
+        #expect(harness.journal.sent.value.count == 1)
+    }
+
+    @Test func aTableLeftFromBeforeANewPairingIsNotUsed() async throws {
+        let harness = try await makeHarness()
+        let tables = harness.fixture.store.appendingPathComponent("tables")
+        let kept = harness.fixture.base.appendingPathComponent("kept-tables")
+        await harness.source.turnOn(harness.fixture.root)
+        await harness.engine.setFirstSendCleared()
+        await harness.engine.scan(now: harness.clock.value)
+        try FileManager.default.copyItem(at: tables, to: kept)
+        await harness.engine.restartFirstSetup()
+        for url in try harness.fixture.pendingEntryFiles() { try FileManager.default.removeItem(at: url) }
+        try FileManager.default.removeItem(at: tables)
+        try FileManager.default.moveItem(at: kept, to: tables)
+
+        let relaunched = await harness.fixture.makeEngine()
+        await relaunched.setFirstSendCleared()
+        await relaunched.scan(now: harness.clock.value)
+        #expect(try harness.fixture.pendingEntryFiles().count == 1)
+    }
+
+    @Test func turningOffWhileATurnOnIsUnderWayLeavesItOff() async throws {
+        let harness = try await makeHarness()
+        let source = harness.source
+        let root = harness.fixture.root
+        let turningOn = Task { @MainActor in await source.turnOn(root) }
+        await Task.yield()
+        await source.turnOff()
+        await turningOn.value
+        #expect(!source.isOn)
+        #expect(source.phase == .off)
+        #expect(await harness.fixture.makeEngine().currentState().enabled == false)
+    }
+
+    @Test func aNewPairingWhileTheVaultCantBeReadStillAsksAboutItsName() async throws {
+        let harness = try await makeHarness()
+        harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]
+        await harness.source.turnOn(harness.fixture.root)
+        await harness.source.tick()
+        let aside = harness.fixture.base.appendingPathComponent("moved")
+        try FileManager.default.moveItem(at: harness.fixture.root, to: aside)
+        harness.advance(600)
+        await harness.source.tick()
+        #expect(harness.source.phase == .needsAttention)
+
+        harness.journal.vaultsAnswer.value = [ObsidianJournalVault(vault: "Notes", device: "studio", lastSyncedAt: nil)]
+        await harness.source.restartFirstSetup()
+        try FileManager.default.moveItem(at: aside, to: harness.fixture.root)
+        await harness.source.tick()
+        #expect(harness.source.phase == .needsConfirmation)
+    }
+
+    @Test func decliningAVaultKeepsWhatAClearedOneOfTheSameNameHasWaiting() async throws {
+        let harness = try await makeHarness()
+        let twin = try makeVault(harness.fixture, "elsewhere/Notes", note: "twin.md", text: "the other one")
+        await harness.source.turnOn(harness.fixture.root)
+        await harness.engine.setFirstSendCleared()
+        await harness.engine.scan(now: harness.clock.value)
+        #expect(try harness.fixture.pendingEntryFiles().count == 1)
+
+        harness.journal.capabilitiesAnswer.value = ["obsidian_notes"]
+        harness.journal.vaultsAnswer.value = [ObsidianJournalVault(vault: "Notes", device: "studio", lastSyncedAt: nil)]
+        await harness.source.turnOn(twin)
+        await harness.source.tick()
+        #expect(harness.source.phase == .needsConfirmation)
+        await harness.source.cancelAfterAlreadySynced()
+        #expect(try harness.fixture.pendingEntryFiles().count == 1)
+    }
+
+    @Test func aCommitThatCantBeReadRefusesTurnOn() async throws {
+        let harness = try await makeHarness()
+        try Data("not a commit".utf8).write(to: harness.fixture.store.appendingPathComponent("commit.json"))
+        await harness.source.turnOn(harness.fixture.root)
+        #expect(harness.source.phase == .off)
+        #expect(harness.source.refusal == .notSaved)
+    }
+
+    private func setStoreMode(_ fixture: Fixture, _ mode: Int) throws {
+        try FileManager.default.setAttributes([.posixPermissions: mode], ofItemAtPath: fixture.store.path)
     }
 
     @Test func aFileSetAsideIsTriedAgainOnTurnOnAndAtLaunch() async throws {
@@ -1805,6 +2095,8 @@ struct ObsidianDeliveryTests {
         #expect(state.captureSourcesStatusText == UICopy.SOURCES_NONE)
 
         await harness.source.turnOn(harness.fixture.root)
+        #expect(state.captureSourcesStatusText == UICopy.Obsidian.stateLine(.settingUp, vaultName: "Notes"))
+        await harness.source.tick()
         #expect(state.captureSourcesStatusText == "Obsidian is on · Notes")
         #expect(state.obsidianOnlyStatusText == "Obsidian is on · Notes")
         #expect(state.observationRowState == .observing)
@@ -3546,6 +3838,8 @@ struct ObsidianCrossWindowDeletionTests {
         // continueAfterAlreadySynced() while now < nextScanAt also scans before closeDueWindows.
         let f2 = try Fixture()
         try f2.write("a.md", "drop before continue", at: date("2026-11-08T09:40:05-07:00"))
+        let walks2 = Locked(0)
+        f2.walkHook.value = { _ in walks2.mutate { $0 += 1 } }
         let e2 = await f2.makeEngine()
         let j2 = FakeJournal()
         j2.capabilitiesAnswer.value = ["obsidian_notes"]
@@ -3564,8 +3858,10 @@ struct ObsidianCrossWindowDeletionTests {
         clock2.value = date("2026-11-08T09:46:10-07:00")
         await s2.tick()
         clock2.value = date("2026-11-08T09:46:40-07:00")
+        #expect(walks2.value == 0)
         await s2.continueAfterAlreadySynced()
         await s2.tick()
+        #expect(walks2.value == 1)
         #expect(j2.sent.value.isEmpty)
         #expect(await e2.outboxFiles().isEmpty)
 
@@ -3599,7 +3895,7 @@ struct ObsidianCrossWindowDeletionTests {
         #expect(await e3.outboxFiles().isEmpty)
         #expect(try f3.pendingEntryFiles().count == 1)
 
-        // Auto-clearing firstSendCleared on a tick that did not scan triggers one scan before closeDueWindows.
+        // A vault isn't read until its first send is cleared; clearing it scans before closeDueWindows.
         let f4 = try Fixture()
         try f4.write("a.md", "drop before auto clear", at: date("2026-11-08T09:40:05-07:00"))
         let walks4 = Locked(0)
@@ -3621,12 +3917,12 @@ struct ObsidianCrossWindowDeletionTests {
         try f4.delete("a.md")
         clock4.value = date("2026-11-08T09:46:10-07:00")
         await s4.tick()
-        #expect(walks4.value == 2)
+        #expect(walks4.value == 0)
         j4.capabilityFails.value = false
         clock4.value = date("2026-11-08T09:46:40-07:00")
         await s4.tick()
         #expect(await e4.currentState().firstSendCleared)
-        #expect(walks4.value == 3)
+        #expect(walks4.value == 1)
         #expect(j4.sent.value.isEmpty)
         #expect(await e4.outboxFiles().isEmpty)
         #expect(try f4.pendingEntryFiles().isEmpty)

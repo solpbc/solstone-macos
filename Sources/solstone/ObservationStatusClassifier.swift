@@ -356,7 +356,7 @@ extension AppState {
         if let obsidianSource, obsidianSource.isOn {
             switch obsidianSource.phase {
             case .paused: states.append(.paused)
-            case .needsConfirmation: states.append(.starting)
+            case .settingUp, .needsConfirmation: states.append(.starting)
             case .off, .needsAttention: states.append(.off)
             case .on, .waitingForJournalUpdate: states.append(.active)
             }

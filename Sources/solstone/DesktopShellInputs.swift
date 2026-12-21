@@ -115,7 +115,7 @@ extension AppState {
             case .off: i.obsidianState = .off
             case .on: i.obsidianState = .on
             case .paused: i.obsidianState = .paused
-            case .needsConfirmation: i.obsidianState = .needsConfirmation
+            case .settingUp, .needsConfirmation: i.obsidianState = .needsConfirmation
             case .waitingForJournalUpdate: i.obsidianState = .waitingForJournalUpdate
             case .needsAttention: i.obsidianState = .needsAttention
             }
@@ -372,6 +372,11 @@ extension AppState {
             i.held = .importsNeedYou
         }
         return i
+    }
+
+    /// The line above every page while a change the owner made isn't saved.
+    var saveErrorLine: String? {
+        configSaveError ?? (obsidianSource?.offUnsaved == true ? UICopy.ERROR_SAVE_CONFIG : nil)
     }
 
     var journalPill: JournalPill { deriveJournalPill(journalPillInputs) }

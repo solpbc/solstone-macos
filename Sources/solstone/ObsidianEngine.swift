@@ -269,7 +269,9 @@ actor ObsidianEngine {
         if let data = try? Data(contentsOf: stateURL), let decoded = try? decoder.decode(ObsidianSourceState.self, from: data) {
             state = decoded
         }
-        if let path = state.vaultPath {
+        // The first scan saves its table and this flag together. A table without it is left from
+        // before a new pairing, and would keep notes from the journal paired now.
+        if let path = state.vaultPath, state.firstScanDone {
             table = loadTable(forVaultAt: path)
         } else {
             table = [:]
@@ -445,9 +447,13 @@ actor ObsidianEngine {
     }
 
     /// Turns the source on for a vault. A different vault than last time starts a fresh table;
-    /// what's already waiting stays and still goes.
-    func adoptVault(root: URL, name: String) {
-        guard ensureRecovered() else { return }
+    /// what's already waiting stays and still goes, because a vault isn't read until its first
+    /// send is cleared. Returns false, with the source as it was,
+    /// if that couldn't be saved.
+    @discardableResult
+    func adoptVault(root: URL, name: String) -> Bool {
+        guard ensureRecovered() else { return false }
+        let previous = state
         if setAsideCount > 0 {
             returnSetAsideFiles()
             outboxLines = Self.outboxLineTotal(outboxRoot)
@@ -475,53 +481,78 @@ actor ObsidianEngine {
             state.lastScanMs = memo?.lastScanMs
             state.baselineSeeded = memo?.baselineSeeded
             state.baselinePendingDirs = memo?.baselinePendingDirs
-            table = loadTable(forVaultAt: root.path)
+        }
+        state.vaultName = name
+        state.enabled = true
+        guard saveState() else {
+            state = previous
+            return false
+        }
+        if previous.vaultPath != root.path {
+            table = state.firstScanDone ? loadTable(forVaultAt: root.path) : [:]
             partUnreadable = false
             notOnDevice = 0
             tooLarge = 0
             lastCheckedMs = nil
         }
-        state.vaultName = name
-        state.enabled = true
         vaultUnreadable = false
-        saveState()
+        return true
     }
 
-    func setEnabled(_ enabled: Bool) {
-        guard ensureRecovered() else { return }
+    /// Returns false if the choice couldn't be saved, so the next launch may not have it.
+    @discardableResult
+    func setEnabled(_ enabled: Bool) -> Bool {
+        guard ensureRecovered() else { return false }
         state.enabled = enabled
-        saveState()
+        return saveState()
     }
 
-    func setFirstSendCleared() {
-        guard ensureRecovered() else { return }
+    /// Returns false if it didn't take effect.
+    @discardableResult
+    func setFirstSendCleared() -> Bool {
+        guard ensureRecovered() else { return false }
         state.firstSendCleared = true
         saveState()
+        return true
     }
 
     /// A new pairing: the next scan sends the vault's current notes once, after the same-name
     /// check. Every vault's table and memo goes, so turning another on later starts the same way.
     /// The vault, the switch and everything waiting stay; what's waiting goes to the journal
-    /// paired now.
-    func restartFirstSetup() {
-        guard ensureRecovered() else { return }
+    /// paired now. Returns false, with nothing changed, if it couldn't be saved.
+    @discardableResult
+    func restartFirstSetup() -> Bool {
+        guard ensureRecovered() else { return false }
+        let previous = state
+        state = ObsidianSourceState(enabled: state.enabled, vaultPath: state.vaultPath, vaultName: state.vaultName)
+        guard saveState() else {
+            state = previous
+            return false
+        }
         table = [:]
         try? fileManager.removeItem(at: tablesRoot)
         try? fileManager.createDirectory(at: tablesRoot, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
         lastCheckedMs = nil
+        vaultUnreadable = false
         partUnreadable = false
         notOnDevice = 0
         tooLarge = 0
-        state = ObsidianSourceState(enabled: state.enabled, vaultPath: state.vaultPath, vaultName: state.vaultName)
-        saveState()
+        return true
     }
 
     /// Declining the first-send warning leaves the source off. Only this vault's unsent
     /// changes go: its windows never reached the outbox, and what's there is another's.
-    func discardUnsentVault() {
-        guard ensureRecovered() else { return }
+    /// Returns false if that couldn't be saved.
+    @discardableResult
+    func discardUnsentVault() -> Bool {
+        guard ensureRecovered() else { return false }
         let vault = state.vaultName
-        for window in directoryNames(pendingRoot) {
+        // Waiting changes carry only the vault's name. A cleared vault of the same name owns
+        // them: this one hasn't been read since the last pairing.
+        let anothers = (state.knownVaults ?? [:]).contains { path, memo in
+            memo.firstSendCleared && URL(fileURLWithPath: path).lastPathComponent == vault
+        }
+        for window in anothers ? [] : directoryNames(pendingRoot) {
             let directory = pendingRoot.appendingPathComponent(window, isDirectory: true)
             for name in directoryNames(directory) where name.hasSuffix(".json") {
                 let url = directory.appendingPathComponent(name)
@@ -537,7 +568,7 @@ actor ObsidianEngine {
         notOnDevice = 0
         tooLarge = 0
         state = ObsidianSourceState(knownVaults: state.knownVaults)
-        saveState()
+        return saveState()
     }
 
     // MARK: - Scan
@@ -626,6 +657,13 @@ actor ObsidianEngine {
             return ObsidianStamp(milliseconds: last, timeZone: zone)
         }
         return candidate
+    }
+
+    /// Scans only a vault whose first send is cleared, or returns nil. One the owner leaves or
+    /// declines before then has nothing waiting that could go with the next vault's. The check
+    /// is here so a vault can't be switched between it and the scan.
+    func scanIfCleared(now: Date) -> ObsidianEngineSnapshot? {
+        state.firstSendCleared ? scan(now: now) : nil
     }
 
     /// Walks the vault and turns what it finds into waiting changes.
@@ -2068,8 +2106,8 @@ actor ObsidianEngine {
         directoryNames(pendingRoot).compactMap(ObsidianWindow.init(key:)).sorted()
     }
 
-    /// Windows that have closed become outbox files; their pending entries go. A vault's
-    /// windows wait here until its first send is cleared, so cancelling can take them back.
+    /// Windows that have closed become outbox files; their pending entries go. None
+    /// close while the current vault's first send isn't cleared.
     @discardableResult
     func closeDueWindows(now: Date) -> ObsidianEngineSnapshot {
         guard ensureRecovered() else { return makeSnapshot(sealedOutbox: 0) }
@@ -2556,12 +2594,14 @@ actor ObsidianEngine {
         fsync(descriptor)
     }
 
-    private func saveState() {
-        guard let data = try? encoder.encode(state) else { return }
+    @discardableResult
+    private func saveState() -> Bool {
         do {
-            try writeDurably(data, to: stateURL)
+            try writeDurably(encoder.encode(state), to: stateURL)
+            return true
         } catch {
             Logger.upload.error("Obsidian state not saved: \(error.localizedDescription, privacy: .public)")
+            return false
         }
     }
 

@@ -29,7 +29,15 @@ struct ObsidianSourceSettingsView: View {
                 offSection
             }
 
-            if let refusal = source.refusal {
+            if source.offUnsaved {
+                Button(UICopy.Obsidian.TURN_OFF) {
+                    Task { await source.turnOff() }
+                }
+                .accessibilityIdentifier(AXID.Settings.Sources.obsidianTurnOff)
+            }
+
+            // The page's own save line already covers an unsaved off.
+            if let refusal = source.refusal, !(source.offUnsaved && refusal == .notSaved) {
                 Text(refusalText(refusal))
                     .foregroundStyle(.secondary)
                     .accessibilityIdentifier(AXID.Settings.Sources.obsidianRefusal)
@@ -152,6 +160,7 @@ struct ObsidianSourceSettingsView: View {
         case .notAVault: return UICopy.Obsidian.REFUSED_NOT_A_VAULT
         case .unreadable: return UICopy.Obsidian.REFUSED_UNREADABLE
         case .unusableName: return UICopy.Obsidian.REFUSED_UNUSABLE_NAME
+        case .notSaved: return UICopy.ERROR_SAVE_CONFIG
         }
     }
 

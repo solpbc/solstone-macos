@@ -127,11 +127,12 @@ enum ObsidianVaultLocator {
 @MainActor @Observable
 final class ObsidianVaultSource {
     enum Phase: Equatable, Sendable {
-        case off, on, paused, needsConfirmation, waitingForJournalUpdate, needsAttention
+        /// `settingUp`: on, but not read until the journal has been asked about the vault's name.
+        case off, on, paused, settingUp, needsConfirmation, waitingForJournalUpdate, needsAttention
     }
 
     enum Refusal: Equatable, Sendable {
-        case notAVault, unreadable, unusableName
+        case notAVault, unreadable, unusableName, notSaved
     }
 
     struct AlreadySynced: Equatable, Sendable {
@@ -145,9 +146,16 @@ final class ObsidianVaultSource {
     private(set) var foundVaults: [ObsidianFoundVault] = []
     private(set) var alreadySynced: AlreadySynced?
     var refusal: Refusal?
+    /// The owner turned it off, but that wasn't saved, so the next launch would turn it on.
+    private(set) var offUnsaved = false
+    /// A new pairing's fresh start that isn't saved yet. Each pass tries again first, and
+    /// nothing is delivered until it is.
+    private var restartOwed = false
+    /// Goes up each time the owner turns it off, so a turn-on still under way stops there.
+    private var offCount = 0
 
     var isOn: Bool { active }
-    var vaultConfirmed: Bool { active && alreadySynced == nil && snapshot.state.firstSendCleared }
+    var vaultConfirmed: Bool { active && alreadySynced == nil && !restartOwed && snapshot.state.firstSendCleared }
     /// True once the owner has configured a vault on this Mac, even after turning Obsidian off.
     var hasEverBeenConfigured: Bool { snapshot.state.vaultPath != nil }
 #if DEBUG || SOLSTONE_TEST_SUPPORT
@@ -247,7 +255,9 @@ final class ObsidianVaultSource {
 
     func turnOn(_ url: URL) async {
         // Off the main thread: the first read of a protected folder can wait on a macOS prompt.
+        let offs = offCount
         let choice = await Task.detached { ObsidianVaultChoice.evaluate(url) }.value
+        guard offs == offCount else { return }
         switch choice {
         case .refusedNotAVault:
             refusal = .notAVault
@@ -260,9 +270,19 @@ final class ObsidianVaultSource {
             return
         case .accepted(let name):
             setupGeneration += 1
+            let generation = setupGeneration
+            let warning = alreadySynced
             refusal = nil
             alreadySynced = nil
-            await engine.adoptVault(root: url, name: name)
+            guard await engine.adoptVault(root: url, name: name) else {
+                refusal = .notSaved
+                if active && generation == setupGeneration { alreadySynced = warning }
+                refreshPhase()
+                return
+            }
+            if restartOwed { restartOwed = await !engine.restartFirstSetup() }
+            guard offs == offCount else { return }
+            offUnsaved = false
             active = true
             wasHeld = isHeld()
             lastScanSucceeded = true
@@ -276,30 +296,39 @@ final class ObsidianVaultSource {
 
     /// Stops scanning and delivery. Nothing is removed from the journal, and what's waiting stays.
     func turnOff() async {
+        offCount += 1
         active = false
         stopLoop()
         alreadySynced = nil
-        await engine.setEnabled(false)
+        offUnsaved = await !engine.setEnabled(false)
+        refusal = offUnsaved ? .notSaved : nil
         snapshot = await engine.snapshot()
         refreshPhase()
     }
 
     /// The owner goes ahead although the journal has this vault from elsewhere.
     func continueAfterAlreadySynced() async {
+        let warning = alreadySynced
+        let generation = setupGeneration
         alreadySynced = nil
-        await engine.setFirstSendCleared()
+        let cleared = await engine.setFirstSendCleared()
+        refusal = cleared ? nil : .notSaved
+        if !cleared && active && generation == setupGeneration { alreadySynced = warning }
         nextScanAt = .distantPast
         if tickRunning { retryPending = true }
+        snapshot = await engine.snapshot()
         refreshPhase()
         nudge()
     }
 
     /// The owner declines: the source stays off and nothing it read is kept.
     func cancelAfterAlreadySynced() async {
+        offCount += 1
         alreadySynced = nil
         active = false
         stopLoop()
-        await engine.discardUnsentVault()
+        offUnsaved = await !engine.discardUnsentVault()
+        refusal = offUnsaved ? .notSaved : nil
         snapshot = await engine.snapshot()
         refreshPhase()
     }
@@ -311,8 +340,14 @@ final class ObsidianVaultSource {
         capability.reset()
         nextScanAt = .distantPast
         backoff.reset()
-        await engine.restartFirstSetup()
+        restartOwed = true
+        restartOwed = await !engine.restartFirstSetup()
         snapshot = await engine.snapshot()
+        if offUnsaved && !restartOwed && !snapshot.state.enabled {
+            // That save carried the off with it.
+            offUnsaved = false
+            refusal = nil
+        }
         refreshPhase()
         nudge()
     }
@@ -378,10 +413,21 @@ final class ObsidianVaultSource {
             let forcedScan = retryPending
             retryPending = false
             let now = clock()
-            let didScan = forcedScan || now >= nextScanAt
-            if didScan {
-                let generation = setupGeneration
-                snapshot = await engine.scan(now: now)
+            if restartOwed {
+                let restarted = await engine.restartFirstSetup()
+                snapshot = await engine.snapshot()
+                restartOwed = !restarted
+                // Nothing goes to a new journal as if it were the last one.
+                if restartOwed {
+                    refreshPhase()
+                    return
+                }
+            }
+            let generation = setupGeneration
+            let scanned = forcedScan || now >= nextScanAt ? await engine.scanIfCleared(now: now) : nil
+            let didScan = scanned != nil
+            if let scanned {
+                snapshot = scanned
                 lastScanSucceeded = await engine.lastScanSucceeded
                 if generation == setupGeneration && !retryPending {
                     nextScanAt = now.addingTimeInterval(Self.scanInterval(afterScanTaking: snapshot.lastWalkSeconds))
@@ -420,6 +466,8 @@ final class ObsidianVaultSource {
             phase = .paused
         } else if capability.supported == false {
             phase = .waitingForJournalUpdate
+        } else if restartOwed || !snapshot.state.firstSendCleared {
+            phase = .settingUp
         } else {
             phase = .on
         }
@@ -451,7 +499,7 @@ final class ObsidianVaultSource {
                     alreadySynced = AlreadySynced(vault: match.vault, device: match.device, lastSyncedAt: match.lastSyncedAt)
                     return nil
                 }
-                await engine.setFirstSendCleared()
+                guard await engine.setFirstSendCleared() else { return nil }
                 if !didScan && deliveryIsCurrent(generation) {
                     nextScanAt = .distantPast
                     retryPending = true
@@ -466,7 +514,7 @@ final class ObsidianVaultSource {
     }
 
     private func deliveryIsCurrent(_ generation: Int) -> Bool {
-        active && generation == setupGeneration && !isHeld() && !Task.isCancelled
+        active && !restartOwed && generation == setupGeneration && !isHeld() && !Task.isCancelled
     }
 
     private func sendOutbox(serverURL: String, generation: Int, now: Date) async {
@@ -508,7 +556,7 @@ extension ObsidianVaultSource {
     var axState: ObsidianSourceAXState {
         switch phase {
         case .off: return .off
-        case .on: return .on
+        case .on, .settingUp: return .on
         case .paused: return .paused
         case .needsConfirmation: return .confirming
         case .waitingForJournalUpdate: return .waitingForJournalUpdate

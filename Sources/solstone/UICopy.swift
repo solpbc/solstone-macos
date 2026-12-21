@@ -162,7 +162,7 @@ public enum UICopy {
                 if let vaultName { return MacStrings.macos_ui_obsidianison("\(vaultName)") }
                 return MacStrings.macos_ui_obsidianison2()
             case .paused: return MacStrings.macos_ui_obsidianispausedyour()
-            case .needsConfirmation: return MacStrings.macos_desktopshellmodel_settingup()
+            case .settingUp, .needsConfirmation: return MacStrings.macos_desktopshellmodel_settingup()
             case .waitingForJournalUpdate: return MacStrings.macos_ui_waitingforajournal()
             case .needsAttention: return MacStrings.macos_ui_obsidianneedsattention()
             }

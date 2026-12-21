@@ -13,9 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- if you switch from one Obsidian vault to another before the first one has finished setting up, the first vault's notes now stay on your mac. before, they could go into your journal with the second vault's.
 - if the solstone app can't read its saved list of folders, it now starts a new list and keeps the old file beside it.
 - the updates settings screen now explains that update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website.
 - choosing "remove from home" in a tile's own window now tells you if the tile couldn't be removed.
+- turning Obsidian on or off now tells you if the change couldn't be saved.
 
 ## [2.0.104] - 2026-12-21
 

@@ -93,7 +93,7 @@ extension SettingsView {
         ScrollViewReader { proxy in
             if shelf == .home {
                 VStack(alignment: .leading, spacing: 0) {
-                    if let error = appState.configSaveError {
+                    if let error = appState.saveErrorLine {
                         Text(error)
                             .font(.caption)
                             .foregroundStyle(.red)
@@ -106,7 +106,7 @@ extension SettingsView {
             } else {
                 let body = ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
-                        if let error = appState.configSaveError {
+                        if let error = appState.saveErrorLine {
                             Text(error)
                                 .font(.caption)
                                 .foregroundStyle(.red)
