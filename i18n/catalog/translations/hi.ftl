@@ -698,7 +698,7 @@ macos.desktop.shared.copy.offlinebody = भेजने की प्रती�
 
 macos.desktop.shared.copy.pickerempty = किसी और डिवाइस की जोड़ी नहीं बनी है
 
-macos.desktop.shared.copy.replaceconfirmbody = इस डिवाइस का नाम और इतिहास बना रहता है। चुने गए डिवाइस की आपके जर्नल तक पहुँच खत्म हो जाएगी।
+macos.desktop.shared.copy.replaceconfirmbody = यह डिवाइस आपके जर्नल में चुने गए डिवाइस का नाम और उसका इतिहास ले लेता है। चुने गए डिवाइस की आपके जर्नल तक पहुँच खत्म हो जाएगी।
 
 macos.desktop.shared.copy.replaceconfirmtitlefallback = चुने हुए डिवाइस की जगह यह डिवाइस रखें?
 
@@ -1466,7 +1466,7 @@ macos.settings.testconnection = कनेक्शन जाँचें
 
 macos.settings.theirprivatewindowsreachyourjournal = उनकी निजी विंडो आपके जर्नल तक पहुँचती हैं।
 
-macos.settings.thisissolstoneformacosthesolstone = यह macOS के लिए solstone है।{ $ws }आप जो साझा करें, solstone ऐप उसे लेता है। वह सब आपके जर्नल में जाता है।{ $ws }इंस्टॉल की जगह: { $value }{ $ws }फ़ाइलें: { $path }{ $ws }लॉग: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }आपके जर्नल का पता: { $value3 }{ $ws2 }अगर डेटा लेना चालू नहीं है, तो सेटिंग → अनुमतियाँ देखें।{ $ws }अगर सिंक नहीं हो रहा, तो सेटिंग → जर्नल देखें।{ $ws }सोर्स: { $url }
+macos.settings.thisissolstoneformacosthesolstone = यह macOS के लिए solstone है।{ $ws }आप जो साझा करें, solstone ऐप उसे लेता है और वह सब आपके जर्नल में जाता है।{ $ws }इंस्टॉल की जगह: { $value }{ $ws }फ़ाइलें: { $path }{ $ws }लॉग: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }आपके जर्नल का पता: { $value3 }{ $ws2 }अगर डेटा लेना चालू नहीं है, तो होम देखें।{ $ws }अगर सिंक नहीं हो रहा, तो अपना जर्नल देखें।{ $ws }सोर्स: { $url }
 
 macos.settings.thislinkisforadifferentjournal = यह लिंक किसी और जर्नल के लिए है। उस जर्नल पर जाएँ?
 
@@ -1842,7 +1842,7 @@ macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = अगर आपक
 
 macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = { $value0 }{ $slot0 }से स्क्रीन गतिविधि आपके जर्नल में ब्राउज़र के पते जोड़ सकती है। स्क्रीन रिकॉर्डिंग उपलब्ध न हो तो विंडो के शीर्षक भी जोड़ सकती है। जिन वेबसाइटों को आपने बाहर रखा है, उनके लिए ब्राउज़र की जाँच इसी अनुमति का इस्तेमाल करती है, चाहे यह सेटिंग चालू हो या बंद।
 
-macos.unknownjournalnotice.relink = फिर जोड़ें
+macos.unknownjournalnotice.relink = फिर जोड़ी बनाएँ
 
 macos.updatecontroller.theupdatercouldntstart = अपडेट करने वाला घटक शुरू नहीं हो सका।
 
@@ -2839,7 +2839,7 @@ macos.addmore.local.folders = चुने गए फ़ोल्डरों �
 
 macos.addmore.journal.loading = जर्नल के डेटा स्रोत लोड हो रहे हैं…
 
-macos.addmore.journal.unpaired = ईमेल और दूसरे जर्नल सिंक जोड़ने के लिए जर्नल जोड़ें।
+macos.addmore.journal.unpaired = ईमेल और दूसरे जर्नल सिंक जोड़ने के लिए अपने जर्नल से कनेक्ट करें।
 
 macos.addmore.journal.notready = जर्नल सिंक जोड़ने के लिए अपने जर्नल में इस Mac का कनेक्शन पूरा करें।
 
@@ -3021,7 +3021,7 @@ macos.photos.fact.staysifdeleted = जो फ़ोटो पहले से �
 
 macos.photos.fact.keepswhatsin = इसे रोकने या बंद करने पर आपके जर्नल में पहले से मौजूद डेटा वहीं रहता है।
 
-macos.photos.reason.unpaired = अपनी लाइब्रेरी स्कैन करने और कौन-सी फ़ोटो आएँ यह चुनने के लिए पहले जर्नल से कनेक्ट करें।
+macos.photos.reason.unpaired = अपनी लाइब्रेरी स्कैन करने और यह चुनने के लिए कि कौन-सी फ़ोटो आएँ, पहले अपने जर्नल से कनेक्ट करें।
 
 macos.photos.reason.journaltooold = जर्नल के अपडेट की प्रतीक्षा है।
 
@@ -3744,7 +3744,7 @@ macos.desktopshellmodel.syncinglinger = सिंक हो रहा है
 macos.desktopstatuspane.whatiswaiting = क्या प्रतीक्षा में है
 macos.glow.close.a11y = ग्लो बंद करें
 macos.glow.editor.placeholder.a11y = टाइप किया गया विचार
-macos.glow.guide.desktop.body = वॉइस मोड में आपका माइक्रोफ़ोन चालू रहता है, और आप जो साझा करें, वह सीधे आपके जर्नल में जाता है। ग्लो आपके जर्नल को आपकी अपनी आवाज़ भी सिखाते हैं।
+macos.glow.guide.desktop.body = आवाज़ मोड में आपका माइक्रोफ़ोन चालू रहता है, और आप जो साझा करें, वह सीधे आपके जर्नल में जाता है। ग्लो आपके जर्नल को आपकी अपनी आवाज़ भी सिखाते हैं।
 macos.glow.guide.desktop.cta = समझ आ गया
 macos.glow.guide.desktop.title = ग्लो कैसे काम करता है
 macos.glow.guide.footer.desktop = टाइप करने पर माइक्रोफ़ोन म्यूट हो जाता है। दूसरी विंडो पर जाने, मिनिमाइज़ करने या स्क्रीन लॉक करने पर भी ग्लो बंद हो जाता है।
@@ -3760,11 +3760,11 @@ macos.glow.guide.tile.open.title = ग्लो खोलें
 macos.glow.guide.tile.type.caption.desktop = बीच में क्लिक करें या टाइप करना शुरू करें
 macos.glow.guide.tile.type.title = इसके बजाय टाइप करें
 macos.glow.guide.tile.voice.caption.mac = किनारे पर क्लिक करें या ⌘⇧M
-macos.glow.guide.tile.voice.title = वॉइस मोड पर लौटें
+macos.glow.guide.tile.voice.title = आवाज़ मोड पर लौटें
 macos.glow.home.action.hint.desktop = अपने जर्नल में बोलने या टाइप करने के लिए एक निजी जगह खोलता है
 macos.glow.menu.item = ग्लो खोलें
 macos.glow.mode.type.a11y = टाइपिंग पर जाएँ
-macos.glow.mode.voice.a11y = वॉइस मोड पर जाएँ
+macos.glow.mode.voice.a11y = आवाज़ मोड पर जाएँ
 macos.glow.name = ग्लो
 macos.glow.settings.guide.button = दिखाएँ कि ग्लो कैसे काम करता है
 macos.glow.settings.inputs.heading = इनपुट
@@ -3834,7 +3834,7 @@ macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = अ
 macos.settings.macosisblockingalertshistorystayshere = macOS अलर्ट रोक रहा है। इतिहास यहाँ रहता है।
 macos.settings.notificationhistory = सूचना इतिहास
 macos.settings.notificationhistoryisntreadyinyourjournalyetupdateyourjournaltoopenithere = आपके जर्नल में सूचना इतिहास अभी तैयार नहीं है। इसे यहाँ खोलने के लिए अपना जर्नल अपडेट करें।
-macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = macOS सिस्टम सेटिंग्ज़ में सूचनाएँ बंद हैं। अनुमति देने के लिए सिस्टम सेटिंग्ज़ > सूचनाएँ > solstone खोलें।
+macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = macOS सिस्टम सेटिंग्ज़ में सूचनाएँ बंद हैं। उन्हें अनुमति देने के लिए सिस्टम सेटिंग्ज़ > सूचनाएँ > solstone खोलें।
 macos.settings.notificationsareonforthismac = इस Mac के लिए सूचनाएँ चालू हैं।
 macos.settings.notificationsonthismac = इस Mac पर सूचनाएँ
 macos.settings.openmacossystemsettings = macOS सिस्टम सेटिंग्ज़ खोलें
@@ -3859,3 +3859,38 @@ macos.webtile.closed = यह टाइल बंद हो गई। अगर 
 macos.webtile.menu.manage = "टाइलें" में प्रबंधित करें
 macos.webtile.menu.reload = टाइल फिर लोड करें
 macos.webtile.offline = अभी आपके जर्नल से कनेक्शन नहीं बन सकता। यह टाइल खोलने के लिए फिर कनेक्ट करें।
+
+macos.addmore.needsjournal = जर्नल चाहिए
+macos.agents.syncpausedsubline = सिंक रुका है
+macos.app.pairingmismatch = यह उस जर्नल से मेल नहीं खाता जिससे आपने जोड़ी बनाई है
+macos.dashboardlock.note.notouchid = इस Mac पर solstone ऐप में जर्नल विंडो के लिए चालू है। आपके Mac पासवर्ड का इस्तेमाल होता है। ब्राउज़र में खोले गए पेज तभी लॉक होते हैं जब आप जर्नल PIN भी सेट करें।
+macos.dashboardlock.togglefailed = डैशबोर्ड लॉक बदला नहीं जा सका। फिर कोशिश करें।
+macos.deck.unpinfailed = यह टाइल हटाई नहीं जा सकी। फिर कोशिश करें।
+macos.desktopimportpage.discovery.neverchecked = अभी तक जाँचा नहीं गया
+macos.desktopshellmodel.syncblocked = आपका जर्नल अभी नए आइटम नहीं ले रहा है
+macos.desktopstatuspane.cantcheckwaiting = अभी यह नहीं जाँचा जा सका कि इस डिवाइस पर क्या प्रतीक्षा में है
+macos.desktopstatuspane.status = स्थिति
+macos.desktopstatuspane.unwrittenremovefailed = इस डिवाइस से यह कॉपी हटाई नहीं जा सकी। फिर कोशिश करें।
+macos.desktopstatuspane.waitingonthisdevice = इस डिवाइस पर प्रतीक्षा में
+macos.folders.repointfailed = उस फ़ोल्डर पर बदला नहीं जा सका। फिर कोशिश करें।
+macos.local.doorcreate = जर्नल सेट अप करें
+macos.local.doorhaveone = मेरे पास पहले से एक है
+macos.local.doorhaveonesub = अपने जर्नल से जोड़ी बनाने का लिंक पेस्ट करें
+macos.logs.exportfailed = इस Mac पर हाल के लॉग पढ़े नहीं जा सके। फिर कोशिश करें।
+macos.terminal.movefailed = अभी solstone for tmux को ले जाया नहीं जा सका। फिर कोशिश करें।
+macos.terminal.reason.differentjournal = अलग जर्नल
+macos.terminal.reason.forbidden = जर्नल ने अनुमति नहीं दी
+macos.terminal.reason.httpstatus = जर्नल ने त्रुटि भेजी
+macos.terminal.reason.journaltooold = जर्नल बहुत पुराना है
+macos.terminal.reason.nooldpairing = कोई पुरानी जोड़ी नहीं मिली
+macos.terminal.reason.operationconflict = जाँचने लायक टकराव
+macos.terminal.reason.other = फिर कोशिश होगी
+macos.terminal.reason.paireddevicenotfound = पुरानी जोड़ी नहीं मिली
+macos.terminal.reason.protocolunsupported = जर्नल को अपडेट चाहिए
+macos.terminal.reason.replayforbidden = पहले से इस्तेमाल हो चुका
+macos.terminal.reason.requestinvalid = अनुरोध स्वीकार नहीं हुआ
+macos.terminal.reason.selfreplacement = वही जोड़ी
+macos.terminal.reason.targetconflict = पहले से बदला जा चुका
+macos.terminal.reason.unknown = कारण उपलब्ध नहीं
+macos.terminal.unreadable = solstone for tmux को ले जाने का रिकॉर्ड पढ़ा नहीं जा सका। कृपया सहायता टीम से संपर्क करें और इसे मिटाएँ नहीं।
+macos.ui.ok = ठीक है

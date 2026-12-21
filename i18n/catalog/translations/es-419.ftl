@@ -698,7 +698,7 @@ macos.desktop.shared.copy.offlinebody = todo lo que espera enviarse se queda en 
 
 macos.desktop.shared.copy.pickerempty = no hay otros dispositivos vinculados
 
-macos.desktop.shared.copy.replaceconfirmbody = este dispositivo hereda el nombre y el historial del que elegiste, que perderá acceso a tu diario.
+macos.desktop.shared.copy.replaceconfirmbody = este dispositivo asume el nombre y el historial del dispositivo elegido en tu diario. el dispositivo elegido perderá el acceso a tu diario.
 
 macos.desktop.shared.copy.replaceconfirmtitlefallback = ¿reemplazar el dispositivo seleccionado?
 
@@ -1466,7 +1466,7 @@ macos.settings.testconnection = probar la conexión
 
 macos.settings.theirprivatewindowsreachyourjournal = sus ventanas privadas llegan a tu diario.
 
-macos.settings.thisissolstoneformacosthesolstone = esto es solstone para macos.{ $ws }la app de solstone recibe lo que compartes con ella, y todo va a tu diario.{ $ws }instalado en: { $value }{ $ws }archivos: { $path }{ $ws }registros: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }dirección de tu diario: { $value3 }{ $ws2 }si la recepción no está en ejecución, revisa configuración → permisos.{ $ws }si no está sincronizando, revisa configuración → diario.{ $ws }fuente: { $url }
+macos.settings.thisissolstoneformacosthesolstone = esto es solstone para macos.{ $ws }la app de solstone recibe lo que compartes con ella, y todo va a tu diario.{ $ws }instalado en: { $value }{ $ws }archivos: { $path }{ $ws }registros: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }dirección de tu diario: { $value3 }{ $ws2 }si la recepción no está en ejecución, revisa inicio.{ $ws }si no está sincronizando, revisa tu diario.{ $ws }fuente: { $url }
 
 macos.settings.thislinkisforadifferentjournal = este enlace es para otro diario. ¿quieres cambiar de diario?
 
@@ -2904,7 +2904,7 @@ macos.addmore.local.folders = documentos, notas, transcripciones e imágenes en 
 
 macos.addmore.journal.loading = cargando fuentes del diario…
 
-macos.addmore.journal.unpaired = conecta un diario para agregar correo y otras sincronizaciones del diario.
+macos.addmore.journal.unpaired = conecta tu diario para agregar correo y otras sincronizaciones del diario.
 
 macos.addmore.journal.notready = termina de conectar esta mac en tu diario para agregar sincronizaciones del diario.
 
@@ -3093,7 +3093,7 @@ macos.photos.fact.staysifdeleted = una foto que ya está en tu diario se queda a
 
 macos.photos.fact.keepswhatsin = lo que ya está en tu diario se queda cuando pausas o desactivas esto.
 
-macos.photos.reason.unpaired = conecta primero un diario para examinar tu fototeca y elegir qué fotos entran.
+macos.photos.reason.unpaired = conecta primero tu diario para revisar tu fototeca y elegir qué fotos entran.
 
 macos.photos.reason.journaltooold = en espera de una actualización del diario.
 
@@ -3960,10 +3960,10 @@ macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = si 
 macos.settings.macosisblockingalertshistorystayshere = macos está bloqueando las alertas. el historial se queda aquí.
 macos.settings.notificationhistory = historial de notificaciones
 macos.settings.notificationhistoryisntreadyinyourjournalyetupdateyourjournaltoopenithere = el historial de notificaciones todavía no está listo en tu diario. actualiza tu diario para abrirlo aquí.
-macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = las notificaciones están desactivadas en la configuración del sistema de macos. abre Configuración del Sistema > Notificaciones > solstone para permitirlas.
+macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = las notificaciones están desactivadas en Configuración del Sistema de macos. abre Configuración del Sistema > Notificaciones > solstone para permitirlas.
 macos.settings.notificationsareonforthismac = las notificaciones están activadas para esta mac.
 macos.settings.notificationsonthismac = notificaciones en esta mac
-macos.settings.openmacossystemsettings = abrir configuración del sistema de macos
+macos.settings.openmacossystemsettings = abrir Configuración del Sistema de macos
 macos.settings.opennotificationhistory = abrir historial de notificaciones
 macos.settings.openyourjournaltoreadpastandunreadnotifications = abre tu diario para leer notificaciones pasadas y sin leer.
 macos.settings.pairajournalfirsttoreadnotificationhistory = vincula un diario primero para leer el historial de notificaciones.
@@ -3985,3 +3985,38 @@ macos.webtile.closed = este mosaico se cerró. vuelve a abrirlo desde inicio si 
 macos.webtile.menu.manage = administrar en mosaicos
 macos.webtile.menu.reload = recargar mosaico
 macos.webtile.offline = no se puede conectar con tu diario ahora mismo. vuelve a conectarte para abrir este mosaico.
+
+macos.addmore.needsjournal = necesita un diario
+macos.agents.syncpausedsubline = sincronización en pausa
+macos.app.pairingmismatch = esto no coincide con el diario con el que te vinculaste
+macos.dashboardlock.note.notouchid = activado para la ventana del diario en la app de solstone en esta mac. usa la contraseña de tu mac. las páginas que abres en tu navegador solo se bloquean si también configuras un PIN del diario.
+macos.dashboardlock.togglefailed = no se pudo cambiar el bloqueo del panel. vuelve a intentarlo.
+macos.deck.unpinfailed = no se pudo quitar este mosaico. vuelve a intentarlo.
+macos.desktopimportpage.discovery.neverchecked = sin revisar todavía
+macos.desktopshellmodel.syncblocked = tu diario no está recibiendo elementos nuevos en este momento
+macos.desktopstatuspane.cantcheckwaiting = no se puede revisar lo que espera en este dispositivo ahora
+macos.desktopstatuspane.status = estado
+macos.desktopstatuspane.unwrittenremovefailed = no se pudo quitar esta copia de este dispositivo. vuelve a intentarlo.
+macos.desktopstatuspane.waitingonthisdevice = en espera en este dispositivo
+macos.folders.repointfailed = no se pudo cambiar a esa carpeta. vuelve a intentarlo.
+macos.local.doorcreate = configurar un diario
+macos.local.doorhaveone = ya tengo uno
+macos.local.doorhaveonesub = pega un enlace de vinculación de tu diario
+macos.logs.exportfailed = no se pudieron leer los registros recientes en esta mac. vuelve a intentarlo.
+macos.terminal.movefailed = no se pudo mover solstone para tmux ahora. vuelve a intentarlo.
+macos.terminal.reason.differentjournal = otro diario
+macos.terminal.reason.forbidden = tu diario no lo permitió
+macos.terminal.reason.httpstatus = el diario devolvió un error
+macos.terminal.reason.journaltooold = el diario es muy antiguo
+macos.terminal.reason.nooldpairing = no se encontró una vinculación anterior
+macos.terminal.reason.operationconflict = conflicto por revisar
+macos.terminal.reason.other = se volverá a intentar
+macos.terminal.reason.paireddevicenotfound = no se encontró la vinculación anterior
+macos.terminal.reason.protocolunsupported = el diario necesita una actualización
+macos.terminal.reason.replayforbidden = ya se usó
+macos.terminal.reason.requestinvalid = no se aceptó la solicitud
+macos.terminal.reason.selfreplacement = misma vinculación
+macos.terminal.reason.targetconflict = ya se reemplazó
+macos.terminal.reason.unknown = motivo no disponible
+macos.terminal.unreadable = no se pudo leer el registro del traslado de solstone para tmux. por favor contacta a soporte y no lo elimines.
+macos.ui.ok = aceptar

@@ -698,7 +698,7 @@ macos.desktop.shared.copy.offlinebody = tout ce qui est en attente d’envoi res
 
 macos.desktop.shared.copy.pickerempty = aucun autre appareil associé
 
-macos.desktop.shared.copy.replaceconfirmbody = cet appareil reprend le nom et l’historique de l’appareil sélectionné. celui-ci perdra l’accès à ton journal.
+macos.desktop.shared.copy.replaceconfirmbody = cet appareil reprend le nom et l’historique de l’appareil sélectionné dans ton journal. l’appareil sélectionné perdra l’accès à ton journal.
 
 macos.desktop.shared.copy.replaceconfirmtitlefallback = remplacer l’appareil sélectionné ?
 
@@ -1466,7 +1466,7 @@ macos.settings.testconnection = tester la connexion
 
 macos.settings.theirprivatewindowsreachyourjournal = leurs fenêtres privées parviennent à ton journal.
 
-macos.settings.thisissolstoneformacosthesolstone = voici solstone pour macos.{ $ws }l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal.{ $ws }installation : { $value }{ $ws }fichiers : { $path }{ $ws }logs : { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }adresse de ton journal : { $value3 }{ $ws2 }si la réception ne tourne pas, vérifie paramètres → autorisations.{ $ws }si la synchronisation ne se fait pas, vérifie paramètres → journal.{ $ws }source : { $url }
+macos.settings.thisissolstoneformacosthesolstone = voici solstone pour macos.{ $ws }l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal.{ $ws }installation : { $value }{ $ws }fichiers : { $path }{ $ws }logs : { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }adresse de ton journal : { $value3 }{ $ws2 }si la réception ne tourne pas, vérifie accueil.{ $ws }si la synchronisation ne se fait pas, vérifie ton journal.{ $ws }source : { $url }
 
 macos.settings.thislinkisforadifferentjournal = ce lien correspond à un autre journal. basculer vers ce journal ?
 
@@ -1842,7 +1842,7 @@ macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = tant qu’un site q
 
 macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = avec{ $slot0 }{ $value0 }, l’activité peut ajouter les adresses du navigateur à ton journal, ainsi que les titres des fenêtres quand l’enregistrement de l’écran est indisponible. la vérification des sites que tu exclus s’appuie sur le même accès, que ce réglage soit activé ou non.
 
-macos.unknownjournalnotice.relink = refaire l’association
+macos.unknownjournalnotice.relink = associer de nouveau
 
 macos.updatecontroller.theupdatercouldntstart = l’outil de mise à jour n’a pas pu démarrer.
 
@@ -2902,7 +2902,7 @@ macos.addmore.local.folders = documents, notes, transcriptions et images de doss
 
 macos.addmore.journal.loading = chargement des sources du journal…
 
-macos.addmore.journal.unpaired = connecte un journal pour ajouter les e-mails et autres synchronisations du journal.
+macos.addmore.journal.unpaired = connecte ton journal pour ajouter les e-mails et autres synchronisations du journal.
 
 macos.addmore.journal.notready = termine la connexion de ce mac dans ton journal pour ajouter des synchronisations du journal.
 
@@ -3101,7 +3101,7 @@ macos.photos.fact.staysifdeleted = une photo déjà dans ton journal y reste si 
 
 macos.photos.fact.keepswhatsin = ce qui est déjà dans ton journal y reste quand tu mets cette source en pause ou que tu la désactives.
 
-macos.photos.reason.unpaired = connecte d’abord un journal pour analyser ta photothèque et choisir quelles photos entrent.
+macos.photos.reason.unpaired = connecte d’abord ton journal pour analyser ta photothèque et choisir quelles photos entrent.
 
 macos.photos.reason.journaltooold = en attente d’une mise à jour du journal.
 
@@ -3968,7 +3968,7 @@ macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = si 
 macos.settings.macosisblockingalertshistorystayshere = macos bloque les alertes. l’historique reste ici.
 macos.settings.notificationhistory = historique des notifications
 macos.settings.notificationhistoryisntreadyinyourjournalyetupdateyourjournaltoopenithere = l’historique des notifications n’est pas encore prêt dans ton journal. mets à jour ton journal pour l’ouvrir ici.
-macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = les notifications sont désactivées dans les réglages système de macos. ouvre Réglages Système > Notifications > solstone pour les autoriser.
+macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = les notifications sont désactivées dans Réglages Système de macos. ouvre Réglages Système > Notifications > solstone pour les autoriser.
 macos.settings.notificationsareonforthismac = les notifications sont activées pour ce mac.
 macos.settings.notificationsonthismac = notifications sur ce mac
 macos.settings.openmacossystemsettings = ouvrir Réglages Système de macos
@@ -3993,3 +3993,38 @@ macos.webtile.closed = cette tuile s’est fermée. rouvre-la depuis l’accueil
 macos.webtile.menu.manage = gérer dans les tuiles
 macos.webtile.menu.reload = recharger la tuile
 macos.webtile.offline = ton journal n’est pas joignable pour le moment. reconnecte-toi pour ouvrir cette tuile.
+
+macos.addmore.needsjournal = nécessite un journal
+macos.agents.syncpausedsubline = synchronisation en pause
+macos.app.pairingmismatch = cela ne correspond pas au journal que tu as associé
+macos.dashboardlock.note.notouchid = activé pour la fenêtre du journal dans l’app solstone sur ce mac. utilise le mot de passe de ton mac. les pages ouvertes dans ton navigateur ne se verrouillent que si tu définis aussi un code PIN du journal.
+macos.dashboardlock.togglefailed = impossible de modifier le verrouillage du tableau de bord. réessaie.
+macos.deck.unpinfailed = impossible de retirer cette tuile. réessaie.
+macos.desktopimportpage.discovery.neverchecked = pas encore vérifié
+macos.desktopshellmodel.syncblocked = ton journal n’accepte pas de nouveaux éléments pour l’instant
+macos.desktopstatuspane.cantcheckwaiting = impossible de vérifier ce qui attend sur cet appareil pour l’instant
+macos.desktopstatuspane.status = état
+macos.desktopstatuspane.unwrittenremovefailed = impossible de retirer cette copie de cet appareil. réessaie.
+macos.desktopstatuspane.waitingonthisdevice = en attente sur cet appareil
+macos.folders.repointfailed = impossible de passer à ce dossier. réessaie.
+macos.local.doorcreate = configurer un journal
+macos.local.doorhaveone = j’en ai déjà un
+macos.local.doorhaveonesub = coller un lien d’association depuis ton journal
+macos.logs.exportfailed = impossible de lire les logs récents sur ce mac. réessaie.
+macos.terminal.movefailed = impossible de déplacer solstone for tmux pour l’instant. réessaie.
+macos.terminal.reason.differentjournal = journal différent
+macos.terminal.reason.forbidden = non autorisé par le journal
+macos.terminal.reason.httpstatus = erreur renvoyée par le journal
+macos.terminal.reason.journaltooold = journal trop ancien
+macos.terminal.reason.nooldpairing = aucune ancienne association trouvée
+macos.terminal.reason.operationconflict = conflit à vérifier
+macos.terminal.reason.other = nouvelle tentative prévue
+macos.terminal.reason.paireddevicenotfound = ancienne association introuvable
+macos.terminal.reason.protocolunsupported = mise à jour du journal nécessaire
+macos.terminal.reason.replayforbidden = déjà utilisé
+macos.terminal.reason.requestinvalid = requête refusée
+macos.terminal.reason.selfreplacement = même association
+macos.terminal.reason.targetconflict = déjà remplacé
+macos.terminal.reason.unknown = raison indisponible
+macos.terminal.unreadable = impossible de lire l’enregistrement du déplacement de solstone for tmux. contacte l’assistance et ne le supprime pas.
+macos.ui.ok = OK

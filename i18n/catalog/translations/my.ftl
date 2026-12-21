@@ -698,7 +698,7 @@ macos.desktop.shared.copy.offlinebody = ပို့ရန် စောင့်
 
 macos.desktop.shared.copy.pickerempty = တွဲချိတ်ထားသည့် အခြားစက် မရှိပါ
 
-macos.desktop.shared.copy.replaceconfirmbody = ဤစက်က ထိုစက်၏ အမည်နှင့် မှတ်တမ်းကို ဆက်သုံးမည်။ ရွေးထားသည့်စက်က သင့်ဂျာနယ်ကို အသုံးပြုခွင့် ဆုံးရှုံးမည်။
+macos.desktop.shared.copy.replaceconfirmbody = ဤစက်သည် ရွေးထားသည့် စက်၏ သင့်ဂျာနယ်ထဲရှိ အမည်နှင့် ယခင်မှတ်တမ်းကို ဆက်လက်ရယူသုံးမည်။ ရွေးထားသည့် စက်သည် သင့်ဂျာနယ်သို့ ဝင်ရောက်အသုံးပြုခွင့် ဆုံးရှုံးမည်။
 
 macos.desktop.shared.copy.replaceconfirmtitlefallback = ရွေးထားသည့် စက်ကို အစားထိုးမည်လား။
 
@@ -1466,7 +1466,7 @@ macos.settings.testconnection = ချိတ်ဆက်မှု စမ်း�
 
 macos.settings.theirprivatewindowsreachyourjournal = ၎င်းတို့၏ သီးသန့်ဝင်းဒိုးများ ဂျာနယ်ထဲ ရောက်သည်။
 
-macos.settings.thisissolstoneformacosthesolstone = ဤသည်မှာ macos အတွက် solstone ဖြစ်သည်။{ $ws }solstone အက်ပ်က မျှဝေသည့်အရာများကို လက်ခံသည်။ အားလုံး ဂျာနယ်ထဲ ရောက်သည်။{ $ws }ထည့်သွင်းထားရာ: { $value }{ $ws }ဖိုင်များ: { $path }{ $ws }လုပ်ဆောင်မှုမှတ်တမ်းများ: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }သင့်ဂျာနယ်လိပ်စာ: { $value3 }{ $ws2 }လက်ခံရရှိမှု မလုပ်ဆောင်လျှင် ဆက်တင်များ → စနစ်ခွင့်ပြုချက်များတွင် စစ်ဆေးပါ။{ $ws }ထပ်တူ မညှိလျှင် ဆက်တင်များ → ဂျာနယ်တွင် စစ်ဆေးပါ။{ $ws }အရင်းအမြစ်: { $url }
+macos.settings.thisissolstoneformacosthesolstone = ဤသည်မှာ macos အတွက် solstone ဖြစ်သည်။{ $ws }solstone အက်ပ်သည် သင်မျှဝေသည့်အရာများကို လက်ခံပြီး အားလုံးသည် သင့်ဂျာနယ်ထဲသို့ ရောက်သွားသည်။{ $ws }ထည့်သွင်းထားရာ : { $value }{ $ws }ဖိုင်များ : { $path }{ $ws }လုပ်ဆောင်မှုမှတ်တမ်းများ : { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }သင့်ဂျာနယ်လိပ်စာ : { $value3 }{ $ws2 }လက်ခံရရှိမှု မလည်ပတ်နေပါက ပင်မတွင် စစ်ဆေးပါ။{ $ws }ထပ်တူမညှိနေပါက သင့်ဂျာနယ်တွင် စစ်ဆေးပါ။{ $ws }ကုဒ်ရင်းမြစ် : { $url }
 
 macos.settings.thislinkisforadifferentjournal = ဤလင့်ခ်က အခြားဂျာနယ်အတွက် ဖြစ်သည်။ ထိုဂျာနယ်ကို ပြောင်းချိတ်မည်လား။
 
@@ -1842,7 +1842,7 @@ macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = ချန်ထာ�
 
 macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = { $value0 }{ $slot0 }ရှိလျှင် မျက်နှာပြင်အသုံးပြုမှုက ဘရောက်ဇာလိပ်စာများကို ဂျာနယ်ထဲ ထည့်နိုင်သည်။ မျက်နှာပြင်မှတ်တမ်း မရသည့်အခါ ဝင်းဒိုးခေါင်းစဉ်များကိုပါ ထည့်နိုင်သည်။ ဤဆက်တင်ကို ဖွင့်ထားသည်ဖြစ်စေ၊ ပိတ်ထားသည်ဖြစ်စေ ချန်ထားသည့် ဝဘ်ဆိုက်များအတွက် ဘရောက်ဇာများကို စစ်ဆေးရာတွင် တူညီသည့် အသုံးပြုခွင့်ကို သုံးသည်။
 
-macos.unknownjournalnotice.relink = ပြန်ချိတ်ဆက်
+macos.unknownjournalnotice.relink = ပြန်တွဲချိတ်
 
 macos.updatecontroller.theupdatercouldntstart = အပ်ဒိတ်လုပ်ပေးသည့် ပရိုဂရမ်ကို စတင်မရပါ။
 
@@ -2832,7 +2832,7 @@ macos.addmore.local.folders = ရွေးထားသည့် ဖိုင်�
 
 macos.addmore.journal.loading = ဂျာနယ် ရင်းမြစ်များ ဖွင့်နေသည်…
 
-macos.addmore.journal.unpaired = အီးမေးလ်နှင့် အခြား ဂျာနယ် ထပ်တူညှိမှုများ ထည့်ရန် ဂျာနယ်တစ်ခု ချိတ်ဆက်ပါ။
+macos.addmore.journal.unpaired = အီးမေးလ်နှင့် အခြား ဂျာနယ် ထပ်တူညှိမှုများ ထည့်ရန် သင့်ဂျာနယ်ကို ချိတ်ဆက်ပါ။
 
 macos.addmore.journal.notready = ဂျာနယ် ထပ်တူညှိမှုများ ထည့်ရန် ဂျာနယ်အောက်တွင် ဤ mac ချိတ်ဆက်ခြင်းကို အပြီးသတ်ပါ။
 
@@ -3017,7 +3017,7 @@ macos.photos.fact.staysifdeleted = ဂျာနယ်ထဲ ရှိပြီ�
 
 macos.photos.fact.keepswhatsin = ခဏရပ်လျှင် သို့မဟုတ် ယင်းကို ပိတ်လျှင် ဂျာနယ်ထဲ ရှိပြီးသားအရာများ ဆက်ရှိနေမည်။
 
-macos.photos.reason.unpaired = သင့်ဓာတ်ပုံစုကို စကင်ဖတ်ပြီး မည်သည့်ဓာတ်ပုံများ ဝင်လာမည်ကို ရွေးရန် ဂျာနယ် ဦးစွာ ချိတ်ဆက်ပါ။
+macos.photos.reason.unpaired = သင့်ဓာတ်ပုံစုကို စကင်ဖတ်ပြီး မည်သည့်ဓာတ်ပုံများ ဝင်လာမည်ကို ရွေးရန် သင့်ဂျာနယ်ကို ဦးစွာ ချိတ်ဆက်ပါ။
 
 macos.photos.reason.journaltooold = ဂျာနယ် အပ်ဒိတ်ကို စောင့်နေသည်။
 
@@ -3779,7 +3779,7 @@ macos.settings.notificationhistoryisntreadyinyourjournalyetupdateyourjournaltoop
 macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = macos System Settings တွင် အသိပေးချက်များ ပိတ်ထားသည်။ ခွင့်ပြုရန် System Settings > Notifications > solstone ကို ဖွင့်ပါ။
 macos.settings.notificationsareonforthismac = ဤ mac အတွက် အသိပေးချက်များ ဖွင့်ထားသည်။
 macos.settings.notificationsonthismac = ဤ mac ပေါ်ရှိ အသိပေးချက်များ
-macos.settings.openmacossystemsettings = macos System Settings ဖွင့်
+macos.settings.openmacossystemsettings = macos System Settings ကို ဖွင့်
 macos.settings.opennotificationhistory = အသိပေးချက် ယခင်မှတ်တမ်း ဖွင့်
 macos.settings.openyourjournaltoreadpastandunreadnotifications = ယခင်နှင့် မဖတ်ရသေးသည့် အသိပေးချက်များကို ဖတ်ရန် သင့်ဂျာနယ်ကို ဖွင့်ပါ။
 macos.settings.pairajournalfirsttoreadnotificationhistory = အသိပေးချက် ယခင်မှတ်တမ်းကို ဖတ်ရန် ဂျာနယ် အရင် တွဲချိတ်ပါ။
@@ -3801,3 +3801,38 @@ macos.webtile.closed = ဤ tile ပိတ်သွားသည်။ ရှိ�
 macos.webtile.menu.manage = tiles တွင် စီမံ
 macos.webtile.menu.reload = tile ပြန်ဖွင့်
 macos.webtile.offline = သင့်ဂျာနယ်သို့ ယခု ချိတ်ဆက်မရပါ။ ဤ tile ကို ဖွင့်ရန် ပြန်ချိတ်ဆက်ပါ။
+
+macos.addmore.needsjournal = ဂျာနယ် လိုအပ်သည်
+macos.agents.syncpausedsubline = ထပ်တူညှိမှု ခဏရပ်ထားသည်
+macos.app.pairingmismatch = ဤအရာသည် တွဲချိတ်ထားသည့် ဂျာနယ်နှင့် မကိုက်ညီပါ
+macos.dashboardlock.note.notouchid = ဤ mac ပေါ်ရှိ solstone အက်ပ်၏ ဂျာနယ် ဝင်းဒိုးအတွက် ဖွင့်ထားသည်။ သင့် mac စကားဝှက်ကို သုံးသည်။ ဘရောက်ဇာတွင် ဖွင့်သည့် စာမျက်နှာများသည် ဂျာနယ် PIN သတ်မှတ်ထားမှသာ သော့ခတ်မည်။
+macos.dashboardlock.togglefailed = ဒက်ရှ်ဘုတ် သော့ခတ်မှုကို ပြောင်းမရပါ။ ထပ်စမ်းပါ။
+macos.deck.unpinfailed = ဤ tile ကို ဖယ်ရှားမရပါ။ ထပ်စမ်းပါ။
+macos.desktopimportpage.discovery.neverchecked = မစစ်ဆေးရသေးပါ
+macos.desktopshellmodel.syncblocked = သင့်ဂျာနယ်သည် ယခု အရာအသစ်များကို လက်မခံနေပါ
+macos.desktopstatuspane.cantcheckwaiting = ဤစက်တွင် စောင့်နေသည့်အရာများကို ယခု စစ်ဆေးမရပါ
+macos.desktopstatuspane.status = အခြေအနေ
+macos.desktopstatuspane.unwrittenremovefailed = ဤမိတ္တူကို ဤစက်မှ ဖယ်ရှားမရပါ။ ထပ်စမ်းပါ။
+macos.desktopstatuspane.waitingonthisdevice = ဤစက်တွင် စောင့်နေသည်
+macos.folders.repointfailed = ထိုဖိုင်တွဲသို့ ပြောင်းမရပါ။ ထပ်စမ်းပါ။
+macos.local.doorcreate = ဂျာနယ် စီစဉ်သတ်မှတ်
+macos.local.doorhaveone = ဂျာနယ် ရှိပြီးသားဖြစ်သည်
+macos.local.doorhaveonesub = သင့်ဂျာနယ်မှ တွဲချိတ်လင့်ခ် ကူးထည့်
+macos.logs.exportfailed = ဤ mac ပေါ်ရှိ လတ်တလော လုပ်ဆောင်မှုမှတ်တမ်းများကို ဖတ်မရပါ။ ထပ်စမ်းပါ။
+macos.terminal.movefailed = solstone for tmux ကို ယခု ရွှေ့မရပါ။ ထပ်စမ်းပါ။
+macos.terminal.reason.differentjournal = မတူသည့် ဂျာနယ်
+macos.terminal.reason.forbidden = ဂျာနယ်က ခွင့်မပြုခဲ့ပါ
+macos.terminal.reason.httpstatus = ဂျာနယ်မှ အမှား ပြန်ပို့ခဲ့သည်
+macos.terminal.reason.journaltooold = ဂျာနယ် ဗားရှင်း ဟောင်းလွန်းသည်
+macos.terminal.reason.nooldpairing = တွဲချိတ်မှုအဟောင်း မတွေ့ပါ
+macos.terminal.reason.operationconflict = စစ်ဆေးရန် ထပ်တိုက်မှု ရှိသည်
+macos.terminal.reason.other = ထပ်စမ်းမည်
+macos.terminal.reason.paireddevicenotfound = တွဲချိတ်မှုအဟောင်းကို ရှာမတွေ့ခဲ့ပါ
+macos.terminal.reason.protocolunsupported = ဂျာနယ်ကို အပ်ဒိတ်လုပ်ရန် လိုသည်
+macos.terminal.reason.replayforbidden = အသုံးပြုပြီးသား ဖြစ်သည်
+macos.terminal.reason.requestinvalid = တောင်းဆိုချက်ကို လက်မခံခဲ့ပါ
+macos.terminal.reason.selfreplacement = တူညီသည့် တွဲချိတ်မှု
+macos.terminal.reason.targetconflict = အစားထိုးပြီးသား ဖြစ်သည်
+macos.terminal.reason.unknown = အကြောင်းရင်း မရနိုင်ပါ
+macos.terminal.unreadable = solstone for tmux ရွှေ့ပြောင်းမှု မှတ်တမ်းကို ဖတ်မရခဲ့ပါ။ ပံ့ပိုးကူညီမှုထံ ဆက်သွယ်ပါ။ ၎င်းကို မဖျက်ပါနှင့်။
+macos.ui.ok = အိုကေ

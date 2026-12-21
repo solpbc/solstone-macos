@@ -52,7 +52,7 @@ macos.addmore.journal.notready = schließ die Verbindung dieses Macs unter deine
 
 macos.addmore.journal.opensources = Quellen in deinem Journal öffnen
 
-macos.addmore.journal.unpaired = verbinde ein Journal, um E-Mail und andere Journal-Abgleiche hinzuzufügen.
+macos.addmore.journal.unpaired = verbinde dein Journal, um E-Mail und andere Journal-Abgleiche hinzuzufügen.
 
 macos.addmore.local.audio = Ton von deinem Mikrofon
 
@@ -904,7 +904,7 @@ macos.desktop.shared.copy.offlinebody = was auf das Senden wartet, bleibt auf di
 
 macos.desktop.shared.copy.pickerempty = keine anderen gekoppelten Geräte
 
-macos.desktop.shared.copy.replaceconfirmbody = dieses Gerät übernimmt Namen und Verlauf. das gewählte Gerät verliert Zugriff auf dein Journal.
+macos.desktop.shared.copy.replaceconfirmbody = dieses Gerät übernimmt den Namen und Verlauf des gewählten Geräts in deinem Journal. das gewählte Gerät verliert den Zugriff auf dein Journal.
 
 macos.desktop.shared.copy.replaceconfirmtitle.argument = "{ $selecteddevicelabel }" ersetzen?
 
@@ -2240,7 +2240,7 @@ macos.settings.testconnection = Verbindung testen
 
 macos.settings.theirprivatewindowsreachyourjournal = ihre privaten Fenster erreichen dein Journal.
 
-macos.settings.thisissolstoneformacosthesolstone = das ist solstone für den Mac.{ $ws }die solstone-App nimmt entgegen, was du mit ihr teilst, und all das geht in dein Journal.{ $ws }installiert unter: { $value }{ $ws }Dateien: { $path }{ $ws }Protokolle: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }Adresse deines Journals: { $value3 }{ $ws2 }wenn die Annahme nicht läuft, prüfe Einstellungen → Berechtigungen.{ $ws }wenn nicht abgeglichen wird, prüfe Einstellungen → Journal.{ $ws }Quelle: { $url }
+macos.settings.thisissolstoneformacosthesolstone = das ist solstone für den Mac.{ $ws }die solstone-App nimmt entgegen, was du mit ihr teilst, und all das geht in dein Journal.{ $ws }installiert unter: { $value }{ $ws }Dateien: { $path }{ $ws }Protokolle: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }Adresse deines Journals: { $value3 }{ $ws2 }wenn die Annahme nicht läuft, prüfe Start.{ $ws }wenn nicht abgeglichen wird, prüfe dein Journal.{ $ws }Quelle: { $url }
 
 macos.settings.thislinkisforadifferentjournal = dieser Link ist für ein anderes Journal. dazu wechseln?
 
@@ -2726,7 +2726,7 @@ macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = solange eine Websit
 
 macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = mit{ $slot0 }{ $value0 } kann die Bildschirmaktivität Browseradressen deinem Journal hinzufügen, und Fenstertitel, wenn die Bildschirmaufnahme nicht verfügbar ist. Browser auf die Websites zu prüfen, die du auslässt, nutzt denselben Zugriff, ob diese Einstellung an oder aus ist.
 
-macos.unknownjournalnotice.relink = erneut verknüpfen
+macos.unknownjournalnotice.relink = erneut koppeln
 
 macos.updatecontroller.theupdatercouldntstart = das Aktualisierungsprogramm konnte nicht starten.
 
@@ -3038,7 +3038,7 @@ macos.photos.fact.staysifdeleted = ein Foto, das schon in deinem Journal ist, bl
 
 macos.photos.fact.keepswhatsin = was schon in deinem Journal ist, bleibt, wenn du pausierst oder das ausschaltest.
 
-macos.photos.reason.unpaired = verbinde zuerst ein Journal, um deine Fotomediathek zu prüfen und zu wählen, welche Fotos hereinkommen.
+macos.photos.reason.unpaired = verbinde zuerst dein Journal, um deine Fotomediathek zu prüfen und zu wählen, welche Fotos hereinkommen.
 
 macos.photos.reason.journaltooold = wartet auf eine Aktualisierung des Journals.
 
@@ -3876,3 +3876,38 @@ macos.webtile.closed = diese Kachel wurde geschlossen. öffne sie erneut auf Sta
 macos.webtile.menu.manage = in Kacheln verwalten
 macos.webtile.menu.reload = Kachel neu laden
 macos.webtile.offline = dein Journal ist gerade nicht erreichbar. verbinde dich erneut, um diese Kachel zu öffnen.
+
+macos.addmore.needsjournal = braucht ein Journal
+macos.agents.syncpausedsubline = Abgleich pausiert
+macos.app.pairingmismatch = das stimmt nicht mit dem Journal überein, mit dem du gekoppelt bist
+macos.dashboardlock.note.notouchid = an für das Journal-Fenster in der solstone-App auf diesem Mac. nutzt dein Mac-Passwort. Seiten, die in deinem Browser geöffnet werden, werden nur gesperrt, wenn du auch eine Journal-PIN festlegst.
+macos.dashboardlock.togglefailed = die Dashboard-Sperre konnte nicht geändert werden. versuch es noch einmal.
+macos.deck.unpinfailed = diese Kachel konnte nicht entfernt werden. versuch es noch einmal.
+macos.desktopimportpage.discovery.neverchecked = noch nicht geprüft
+macos.desktopshellmodel.syncblocked = dein Journal nimmt gerade keine neuen Elemente entgegen
+macos.desktopstatuspane.cantcheckwaiting = gerade kann nicht geprüft werden, was auf diesem Gerät wartet
+macos.desktopstatuspane.status = Status
+macos.desktopstatuspane.unwrittenremovefailed = diese Kopie konnte nicht von diesem Gerät entfernt werden. versuch es noch einmal.
+macos.desktopstatuspane.waitingonthisdevice = wartet auf diesem Gerät
+macos.folders.repointfailed = zu diesem Ordner konnte nicht gewechselt werden. versuch es noch einmal.
+macos.local.doorcreate = Journal einrichten
+macos.local.doorhaveone = ich habe schon eins
+macos.local.doorhaveonesub = Kopplungslink aus deinem Journal einfügen
+macos.logs.exportfailed = die letzten Protokolle auf diesem Mac konnten nicht gelesen werden. versuch es noch einmal.
+macos.terminal.movefailed = solstone für tmux konnte gerade nicht verschoben werden. versuch es noch einmal.
+macos.terminal.reason.differentjournal = anderes Journal
+macos.terminal.reason.forbidden = Journal hat es nicht erlaubt
+macos.terminal.reason.httpstatus = Journal hat einen Fehler zurückgegeben
+macos.terminal.reason.journaltooold = Journal ist zu alt
+macos.terminal.reason.nooldpairing = keine alte Kopplung gefunden
+macos.terminal.reason.operationconflict = Konflikt zu prüfen
+macos.terminal.reason.other = wird erneut versucht
+macos.terminal.reason.paireddevicenotfound = die alte Kopplung wurde nicht gefunden
+macos.terminal.reason.protocolunsupported = Journal braucht eine Aktualisierung
+macos.terminal.reason.replayforbidden = bereits verwendet
+macos.terminal.reason.requestinvalid = Anfrage wurde nicht angenommen
+macos.terminal.reason.selfreplacement = selbe Kopplung
+macos.terminal.reason.targetconflict = bereits ersetzt
+macos.terminal.reason.unknown = Grund nicht verfügbar
+macos.terminal.unreadable = der Datensatz zum Verschieben von solstone für tmux konnte nicht gelesen werden. bitte wende dich an den Support und lösche ihn nicht.
+macos.ui.ok = ok

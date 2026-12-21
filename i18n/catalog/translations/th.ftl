@@ -52,7 +52,7 @@ macos.addmore.journal.notready = เชื่อมต่อ mac เครื่
 
 macos.addmore.journal.opensources = เปิดแหล่งข้อมูลใน journal ของคุณ
 
-macos.addmore.journal.unpaired = เชื่อมต่อ journal เพื่อเพิ่มอีเมลและการซิงก์อื่นของ journal
+macos.addmore.journal.unpaired = เชื่อมต่อกับ journal ของคุณเพื่อเพิ่มอีเมลและการซิงก์อื่น ๆ ของ journal
 
 macos.addmore.local.audio = เสียงจากไมโครโฟนของคุณ
 
@@ -899,7 +899,7 @@ macos.desktop.shared.copy.offlinebody = รายการที่รอส่�
 
 macos.desktop.shared.copy.pickerempty = ไม่มีอุปกรณ์อื่นที่จับคู่แล้ว
 
-macos.desktop.shared.copy.replaceconfirmbody = อุปกรณ์นี้จะใช้ชื่อและประวัติของอุปกรณ์ที่เลือกต่อ อุปกรณ์ที่เลือกจะเข้าถึง journal ของคุณไม่ได้อีก
+macos.desktop.shared.copy.replaceconfirmbody = อุปกรณ์นี้จะรับช่วงชื่อและประวัติของอุปกรณ์ที่เลือกใน journal ของคุณ ส่วนอุปกรณ์ที่เลือกจะเข้าถึง journal ของคุณไม่ได้อีก
 
 macos.desktop.shared.copy.replaceconfirmtitle.argument = แทนที่ "{ $selecteddevicelabel }" ไหม?
 
@@ -2167,7 +2167,7 @@ macos.settings.testconnection = ทดสอบการเชื่อมต่
 
 macos.settings.theirprivatewindowsreachyourjournal = หน้าต่างส่วนตัวของเบราว์เซอร์เหล่านั้นจะเข้าสู่ journal ของคุณ
 
-macos.settings.thisissolstoneformacosthesolstone = นี่คือ solstone สำหรับ macos{ $ws }แอป solstone รับสิ่งที่คุณแชร์ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ{ $ws }ตำแหน่งที่ติดตั้ง: { $value }{ $ws }ไฟล์: { $path }{ $ws }บันทึกระบบ: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }ที่อยู่ของ journal ของคุณ: { $value3 }{ $ws2 }หากการรับข้อมูลไม่ทำงาน ให้ตรวจสอบ "การตั้งค่า" → "สิทธิ์"{ $ws }หากไม่ซิงก์ ให้ตรวจสอบ "การตั้งค่า" → "journal"{ $ws }ซอร์ส: { $url }
+macos.settings.thisissolstoneformacosthesolstone = นี่คือ solstone สำหรับ macos{ $ws }แอป solstone รับสิ่งที่คุณแชร์ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ{ $ws }ตำแหน่งที่ติดตั้ง: { $value }{ $ws }ไฟล์: { $path }{ $ws }บันทึกระบบ: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }ที่อยู่ของ journal ของคุณ: { $value3 }{ $ws2 }หากการรับข้อมูลไม่ทำงาน ให้ตรวจสอบหน้าหลัก{ $ws }หากไม่ซิงก์ ให้ตรวจสอบ journal ของคุณ{ $ws }ที่เก็บโค้ด: { $url }
 
 macos.settings.thislinkisforadifferentjournal = ลิงก์นี้ใช้กับ journal อื่น สลับไปยัง journal นั้นไหม?
 
@@ -2641,7 +2641,7 @@ macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = ขณะที่�
 
 macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = เมื่อมี{ $slot0 }{ $value0 }กิจกรรมบนหน้าจอจะเพิ่มที่อยู่เบราว์เซอร์ใน journal ของคุณได้ รวมถึงชื่อหน้าต่างเมื่อบันทึกหน้าจอไม่ได้ การตรวจสอบเว็บไซต์ที่คุณเว้นใช้สิทธิ์เดียวกันไม่ว่าการตั้งค่านี้จะเปิดหรือปิด
 
-macos.unknownjournalnotice.relink = เชื่อมโยงใหม่
+macos.unknownjournalnotice.relink = จับคู่อีกครั้ง
 
 macos.updatecontroller.theupdatercouldntstart = เริ่มตัวอัปเดตไม่ได้
 
@@ -2947,7 +2947,7 @@ macos.photos.fact.staysifdeleted = รูปภาพที่อยู่ใน
 
 macos.photos.fact.keepswhatsin = สิ่งที่อยู่ใน journal ของคุณแล้วจะยังอยู่เมื่อคุณพักหรือปิดตัวเลือกนี้
 
-macos.photos.reason.unpaired = เชื่อมต่อกับ journal ก่อนเพื่อสแกนคลังรูปภาพของคุณและเลือกว่าจะนำเข้ารูปภาพใด
+macos.photos.reason.unpaired = เชื่อมต่อกับ journal ของคุณก่อนเพื่อสแกนคลังรูปภาพและเลือกว่าจะนำเข้ารูปภาพใด
 
 macos.photos.reason.journaltooold = กำลังรอการอัปเดต journal
 
@@ -3731,3 +3731,38 @@ macos.webtile.closed = ไทล์นี้ปิดลง เปิดอี�
 macos.webtile.menu.manage = จัดการในไทล์
 macos.webtile.menu.reload = โหลดไทล์ใหม่
 macos.webtile.offline = ตอนนี้เชื่อมต่อกับ journal ของคุณไม่ได้ เชื่อมต่อใหม่เพื่อเปิดไทล์นี้
+
+macos.addmore.needsjournal = ต้องมี journal
+macos.agents.syncpausedsubline = พักการซิงก์อยู่
+macos.app.pairingmismatch = ไม่ตรงกับ journal ที่คุณจับคู่ไว้
+macos.dashboardlock.note.notouchid = เปิดอยู่สำหรับหน้าต่าง journal ในแอป solstone บน mac เครื่องนี้ โดยใช้รหัสผ่าน mac ของคุณ หน้าที่เปิดในเบราว์เซอร์จะล็อกเฉพาะเมื่อคุณตั้ง PIN ของ journal ด้วย
+macos.dashboardlock.togglefailed = เปลี่ยนการล็อกแดชบอร์ดไม่ได้ ลองอีกครั้ง
+macos.deck.unpinfailed = นำไทล์นี้ออกไม่ได้ ลองอีกครั้ง
+macos.desktopimportpage.discovery.neverchecked = ยังไม่เคยตรวจสอบ
+macos.desktopshellmodel.syncblocked = ตอนนี้ journal ของคุณยังไม่รับรายการใหม่
+macos.desktopstatuspane.cantcheckwaiting = ตอนนี้ตรวจสอบรายการที่รออยู่บนอุปกรณ์นี้ไม่ได้
+macos.desktopstatuspane.status = สถานะ
+macos.desktopstatuspane.unwrittenremovefailed = นำสำเนานี้ออกจากอุปกรณ์นี้ไม่ได้ ลองอีกครั้ง
+macos.desktopstatuspane.waitingonthisdevice = รออยู่บนอุปกรณ์นี้
+macos.folders.repointfailed = สลับไปใช้โฟลเดอร์นั้นไม่ได้ ลองอีกครั้ง
+macos.local.doorcreate = ตั้งค่า journal
+macos.local.doorhaveone = มีอยู่แล้ว
+macos.local.doorhaveonesub = วางลิงก์จับคู่จาก journal ของคุณ
+macos.logs.exportfailed = อ่านบันทึกระบบล่าสุดบน mac เครื่องนี้ไม่ได้ ลองอีกครั้ง
+macos.terminal.movefailed = ตอนนี้ย้าย solstone สำหรับ tmux ไม่ได้ ลองอีกครั้ง
+macos.terminal.reason.differentjournal = คนละ journal
+macos.terminal.reason.forbidden = journal ไม่อนุญาต
+macos.terminal.reason.httpstatus = journal ส่งข้อผิดพลาดกลับมา
+macos.terminal.reason.journaltooold = journal เวอร์ชันเก่าเกินไป
+macos.terminal.reason.nooldpairing = ไม่พบการจับคู่เดิม
+macos.terminal.reason.operationconflict = มีความขัดแย้งที่ต้องตรวจสอบ
+macos.terminal.reason.other = จะลองอีกครั้ง
+macos.terminal.reason.paireddevicenotfound = ไม่พบการจับคู่เดิม
+macos.terminal.reason.protocolunsupported = ต้องอัปเดต journal
+macos.terminal.reason.replayforbidden = ถูกใช้ไปแล้ว
+macos.terminal.reason.requestinvalid = คำขอไม่ได้รับการยอมรับ
+macos.terminal.reason.selfreplacement = การจับคู่เดียวกัน
+macos.terminal.reason.targetconflict = แทนที่แล้ว
+macos.terminal.reason.unknown = ไม่ทราบสาเหตุ
+macos.terminal.unreadable = อ่านบันทึกการย้าย solstone สำหรับ tmux ไม่ได้ ติดต่อฝ่ายช่วยเหลือ และอย่าลบบันทึกนี้
+macos.ui.ok = ตกลง

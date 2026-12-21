@@ -790,7 +790,7 @@ macos.desktop.shared.copy.offlinebody = ciò che è in attesa di invio resta su 
 
 macos.desktop.shared.copy.pickerempty = nessun altro dispositivo abbinato
 
-macos.desktop.shared.copy.replaceconfirmbody = questo dispositivo eredita il nome e la cronologia di quello che sostituisce. il dispositivo selezionato perderà l'accesso al tuo diario.
+macos.desktop.shared.copy.replaceconfirmbody = questo dispositivo assume il nome e la cronologia del dispositivo selezionato nel tuo diario. il dispositivo selezionato perderà l'accesso al tuo diario.
 
 macos.desktop.shared.copy.replaceconfirmtitle.argument = sostituisci "{ $selecteddevicelabel }"?
 
@@ -1732,7 +1732,7 @@ macos.settings.testconnection = prova la connessione
 
 macos.settings.theirprivatewindowsreachyourjournal = le loro finestre private arrivano nel tuo diario.
 
-macos.settings.thisissolstoneformacosthesolstone = questo è solstone per macos.{ $ws }l'app di solstone prende ciò che condividi con lei, e tutto va nel tuo diario.{ $ws }installato in: { $value }{ $ws }file: { $path }{ $ws }registri: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }indirizzo del tuo diario: { $value3 }{ $ws2 }se la ricezione non è attiva, controlla impostazioni → permessi.{ $ws }se la sincronizzazione non funziona, controlla impostazioni → diario.{ $ws }fonte: { $url }
+macos.settings.thisissolstoneformacosthesolstone = questo è solstone per macos.{ $ws }l'app di solstone prende ciò che condividi con lei, e tutto va nel tuo diario.{ $ws }installato in: { $value }{ $ws }file: { $path }{ $ws }registri: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }indirizzo del tuo diario: { $value3 }{ $ws2 }se la ricezione non è in esecuzione, controlla inizio.{ $ws }se non si sincronizza, controlla il tuo diario.{ $ws }fonte: { $url }
 
 macos.settings.thislinkisforadifferentjournal = questo link rimanda a un altro diario. vuoi passare a quello?
 
@@ -2212,7 +2212,7 @@ macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = finché un sito che
 
 macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = con{ $slot0 }{ $value0 }, l'attività può aggiungere gli indirizzi del browser al tuo diario, e i titoli delle finestre quando la registrazione dello schermo non è disponibile. il controllo dei browser per i siti che lasci fuori usa lo stesso accesso, che questa impostazione sia attiva o disattiva.
 
-macos.unknownjournalnotice.relink = ricollega
+macos.unknownjournalnotice.relink = abbina di nuovo
 
 macos.updatecontroller.theupdatercouldntstart = non è stato possibile avviare l'aggiornatore.
 
@@ -2754,7 +2754,7 @@ macos.addmore.journal.notready = termina di connettere questo mac al tuo diario 
 
 macos.addmore.journal.opensources = apri fonti nel tuo diario
 
-macos.addmore.journal.unpaired = connetti un diario per aggiungere email e altre sincronizzazioni del diario.
+macos.addmore.journal.unpaired = connetti il tuo diario per aggiungere email e altre sincronizzazioni del diario.
 
 macos.addmore.local.audio = audio dal tuo microfono
 
@@ -3103,7 +3103,7 @@ macos.photos.fact.staysifdeleted = una foto già nel tuo diario resta lì se la 
 
 macos.photos.fact.keepswhatsin = ciò che è già nel tuo diario resta quando metti in pausa o disattivi.
 
-macos.photos.reason.unpaired = connetti prima un diario per scansionare la tua libreria e scegliere quali foto arrivano.
+macos.photos.reason.unpaired = connetti prima il tuo diario per scansionare la tua libreria e scegliere quali foto entrano.
 
 macos.photos.reason.journaltooold = in attesa di un aggiornamento del diario.
 
@@ -3970,7 +3970,7 @@ macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = se 
 macos.settings.macosisblockingalertshistorystayshere = macos sta bloccando gli avvisi. la cronologia resta qui.
 macos.settings.notificationhistory = cronologia delle notifiche
 macos.settings.notificationhistoryisntreadyinyourjournalyetupdateyourjournaltoopenithere = la cronologia delle notifiche non è ancora pronta nel tuo diario. aggiorna il tuo diario per aprirla qui.
-macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = le notifiche sono disattive nelle impostazioni di sistema di macos. apri Impostazioni di Sistema > Notifiche > solstone per consentirle.
+macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = le notifiche sono disattive nelle Impostazioni di Sistema di macos. apri Impostazioni di Sistema > Notifiche > solstone per consentirle.
 macos.settings.notificationsareonforthismac = le notifiche sono attive per questo mac.
 macos.settings.notificationsonthismac = notifiche su questo mac
 macos.settings.openmacossystemsettings = apri Impostazioni di Sistema di macos
@@ -3995,3 +3995,38 @@ macos.webtile.closed = questo riquadro si è chiuso. riaprilo da inizio se è an
 macos.webtile.menu.manage = gestisci in riquadri
 macos.webtile.menu.reload = ricarica riquadro
 macos.webtile.offline = non è possibile connettersi al tuo diario in questo momento. riconnettiti per aprire questo riquadro.
+
+macos.addmore.needsjournal = serve un diario
+macos.agents.syncpausedsubline = sincronizzazione in pausa
+macos.app.pairingmismatch = non corrisponde al diario con cui hai fatto l'abbinamento
+macos.dashboardlock.note.notouchid = attivo per la finestra di journal nell'app di solstone su questo mac. usa la password del mac. le pagine aperte nel browser si bloccano solo se imposti anche un PIN del diario.
+macos.dashboardlock.togglefailed = non è stato possibile modificare il blocco del pannello. riprova.
+macos.deck.unpinfailed = non è stato possibile rimuovere questo riquadro. riprova.
+macos.desktopimportpage.discovery.neverchecked = non ancora controllato
+macos.desktopshellmodel.syncblocked = il tuo diario non sta ricevendo nuovi elementi in questo momento
+macos.desktopstatuspane.cantcheckwaiting = non è stato possibile controllare cosa è in attesa su questo dispositivo ora
+macos.desktopstatuspane.status = stato
+macos.desktopstatuspane.unwrittenremovefailed = non è stato possibile rimuovere questa copia da questo dispositivo. riprova.
+macos.desktopstatuspane.waitingonthisdevice = in attesa su questo dispositivo
+macos.folders.repointfailed = non è stato possibile passare a quella cartella. riprova.
+macos.local.doorcreate = configura un diario
+macos.local.doorhaveone = ne ho già uno
+macos.local.doorhaveonesub = incolla un link di abbinamento dal tuo diario
+macos.logs.exportfailed = non è stato possibile leggere i registri recenti su questo mac. riprova.
+macos.terminal.movefailed = non è stato possibile spostare solstone for tmux in questo momento. riprova.
+macos.terminal.reason.differentjournal = diario diverso
+macos.terminal.reason.forbidden = il diario non lo ha consentito
+macos.terminal.reason.httpstatus = il diario ha restituito un errore
+macos.terminal.reason.journaltooold = il diario è troppo vecchio
+macos.terminal.reason.nooldpairing = nessun vecchio abbinamento trovato
+macos.terminal.reason.operationconflict = conflitto da controllare
+macos.terminal.reason.other = riproverà
+macos.terminal.reason.paireddevicenotfound = il vecchio abbinamento non è stato trovato
+macos.terminal.reason.protocolunsupported = il diario ha bisogno di un aggiornamento
+macos.terminal.reason.replayforbidden = già usato
+macos.terminal.reason.requestinvalid = richiesta non accettata
+macos.terminal.reason.selfreplacement = stesso abbinamento
+macos.terminal.reason.targetconflict = già sostituito
+macos.terminal.reason.unknown = motivo non disponibile
+macos.terminal.unreadable = non è stato possibile leggere il registro dello spostamento di solstone for tmux. per favore contatta il supporto e non eliminarlo.
+macos.ui.ok = ok

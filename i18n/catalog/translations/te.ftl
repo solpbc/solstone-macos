@@ -698,7 +698,7 @@ macos.desktop.shared.copy.offlinebody = పంపడానికి వేచి
 
 macos.desktop.shared.copy.pickerempty = పెయిర్ అయిన ఇతర పరికరాలు లేవు
 
-macos.desktop.shared.copy.replaceconfirmbody = ఎంచుకున్న పరికరం పేరు, చరిత్ర ఈ పరికరానికి వస్తాయి. ఇక ఆ పరికరానికి మీ జర్నల్ యాక్సెస్ ఉండదు.
+macos.desktop.shared.copy.replaceconfirmbody = మీ జర్నల్‌లో ఎంచుకున్న పరికరం పేరు, చరిత్ర ఈ పరికరానికి వస్తాయి. ఆ పరికరం మీ జర్నల్ యాక్సెస్‌ను కోల్పోతుంది.
 
 macos.desktop.shared.copy.replaceconfirmtitlefallback = ఎంచుకున్న పరికరాన్ని భర్తీ చేయాలా?
 
@@ -1466,7 +1466,7 @@ macos.settings.testconnection = కనెక్షన్‌ను పరీక�
 
 macos.settings.theirprivatewindowsreachyourjournal = వాటి ప్రైవేట్ విండోలు మీ జర్నల్‌కు చేరతాయి.
 
-macos.settings.thisissolstoneformacosthesolstone = ఇది macos కోసం solstone.{ $ws }solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది, అంతా మీ జర్నల్‌లోకి వెళ్తుంది.{ $ws }ఇన్‌స్టాల్ అయిన స్థానం: { $value }{ $ws }ఫైళ్లు: { $path }{ $ws }లాగ్‌లు: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }మీ జర్నల్ చిరునామా: { $value3 }{ $ws2 }స్వీకరణ నడవకపోతే, సెట్టింగ్‌లు → అనుమతులు సరిచూడండి.{ $ws }సింక్ కాకపోతే, సెట్టింగ్‌లు → జర్నల్ సరిచూడండి.{ $ws }సోర్స్: { $url }
+macos.settings.thisissolstoneformacosthesolstone = ఇది macos కోసం solstone.{ $ws }solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది, అంతా మీ జర్నల్‌లోకి వెళ్తుంది.{ $ws }ఇన్‌స్టాల్ అయిన స్థానం: { $value }{ $ws }ఫైల్‌లు: { $path }{ $ws }లాగ్‌లు: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }మీ జర్నల్ చిరునామా: { $value3 }{ $ws2 }స్వీకరణ నడవకపోతే, హోమ్ సరిచూడండి.{ $ws }సింక్ కాకపోతే, మీ జర్నల్‌ను సరిచూడండి.{ $ws }సోర్స్: { $url }
 
 macos.settings.thislinkisforadifferentjournal = ఈ లింక్ మరో జర్నల్ కోసం. దానికి మార్చాలా?
 
@@ -1842,7 +1842,7 @@ macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = మీరు మి
 
 macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = { $slot0 }{ $value0 }తో, కార్యకలాపం బ్రౌజర్ చిరునామాలను మీ జర్నల్‌కు చేర్చగలదు, స్క్రీన్ రికార్డింగ్ అందుబాటులో లేనప్పుడు విండో టైటిల్‌లు కూడా. మీరు మినహాయించిన వెబ్‌సైట్‌ల కోసం బ్రౌజర్‌లను సరిచూడటం అదే యాక్సెస్‌ను వాడుతుంది, ఈ సెట్టింగ్ ఆన్‌లో ఉన్నా ఆఫ్‌లో ఉన్నా.
 
-macos.unknownjournalnotice.relink = మళ్ళీ లింక్ చేయండి
+macos.unknownjournalnotice.relink = మళ్ళీ పెయిరింగ్ చేయండి
 
 macos.updatecontroller.theupdatercouldntstart = అప్‌డేటర్ స్టార్ట్ కాలేదు.
 
@@ -2719,7 +2719,7 @@ macos.addmore.journal.notready = జర్నల్ సింక్‌లను 
 
 macos.addmore.journal.opensources = మీ జర్నల్‌లో మూలాలు తెరవండి
 
-macos.addmore.journal.unpaired = ఈమెయిల్, ఇతర జర్నల్ సింక్‌లను చేర్చడానికి జర్నల్‌ను కనెక్ట్ చేయండి.
+macos.addmore.journal.unpaired = ఈమెయిల్, ఇతర జర్నల్ సింక్‌లను చేర్చడానికి మీ జర్నల్‌ను కనెక్ట్ చేయండి.
 
 macos.addmore.local.audio = మీ మైక్రోఫోన్ నుండి ధ్వని
 
@@ -3056,7 +3056,7 @@ macos.photos.fact.staysifdeleted = మీరు Photos నుండి ఫోట
 
 macos.photos.fact.keepswhatsin = మీరు పాజ్ చేసినా, లేదా దీన్ని ఆఫ్ చేసినా, మీ జర్నల్‌లో ఇప్పటికే ఉన్నది అలాగే ఉంటుంది.
 
-macos.photos.reason.unpaired = మీ లైబ్రరీని స్కాన్ చేసి ఏ ఫోటోలు రావాలో ఎంచుకోవడానికి ముందు జర్నల్‌ను కనెక్ట్ చేయండి.
+macos.photos.reason.unpaired = మీ లైబ్రరీని స్కాన్ చేసి ఏ ఫోటోలు రావాలో ఎంచుకోవడానికి ముందు మీ జర్నల్‌ను కనెక్ట్ చేయండి.
 
 macos.photos.reason.journaltooold = జర్నల్ అప్‌డేట్ కోసం వేచి ఉంది.
 
@@ -3869,10 +3869,10 @@ macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = iPh
 macos.settings.macosisblockingalertshistorystayshere = macos అలర్ట్‌లను బ్లాక్ చేస్తోంది. చరిత్ర ఇక్కడే ఉంటుంది.
 macos.settings.notificationhistory = నోటిఫికేషన్ చరిత్ర
 macos.settings.notificationhistoryisntreadyinyourjournalyetupdateyourjournaltoopenithere = మీ జర్నల్‌లో నోటిఫికేషన్ చరిత్ర ఇంకా సిద్ధంగా లేదు. ఇక్కడ తెరవడానికి మీ జర్నల్‌ను అప్‌డేట్ చేయండి.
-macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = macos సిస్టమ్ సెట్టింగ్‌లలో నోటిఫికేషన్‌లు ఆఫ్‌లో ఉన్నాయి. వాటిని అనుమతించడానికి System Settings > Notifications > solstone తెరవండి.
+macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = macos System Settingsలో నోటిఫికేషన్‌లు ఆఫ్‌లో ఉన్నాయి. వాటిని అనుమతించడానికి System Settings > Notifications > solstone తెరవండి.
 macos.settings.notificationsareonforthismac = ఈ mac కోసం నోటిఫికేషన్‌లు ఆన్‌లో ఉన్నాయి.
 macos.settings.notificationsonthismac = ఈ mac లో నోటిఫికేషన్‌లు
-macos.settings.openmacossystemsettings = macos సిస్టమ్ సెట్టింగ్‌లు తెరవండి
+macos.settings.openmacossystemsettings = macos System Settings తెరవండి
 macos.settings.opennotificationhistory = నోటిఫికేషన్ చరిత్ర తెరవండి
 macos.settings.openyourjournaltoreadpastandunreadnotifications = గత నోటిఫికేషన్‌లనూ, చదవని వాటినీ చదవడానికి మీ జర్నల్‌ను తెరవండి.
 macos.settings.pairajournalfirsttoreadnotificationhistory = నోటిఫికేషన్ చరిత్రను చదవడానికి ముందుగా జర్నల్‌ను పెయిరింగ్ చేయండి.
@@ -3894,3 +3894,38 @@ macos.webtile.closed = ఈ టైల్ మూసుకుపోయింది.
 macos.webtile.menu.manage = టైల్‌లలో నిర్వహించండి
 macos.webtile.menu.reload = టైల్ మళ్ళీ లోడ్ చేయండి
 macos.webtile.offline = మీ జర్నల్‌తో ప్రస్తుతం కనెక్ట్ కాలేదు. ఈ టైల్ తెరవడానికి మళ్ళీ కనెక్ట్ చేయండి.
+
+macos.addmore.needsjournal = జర్నల్ అవసరం
+macos.agents.syncpausedsubline = సింక్ పాజ్ అయింది
+macos.app.pairingmismatch = ఇది మీరు పెయిర్ అయిన జర్నల్‌తో సరిపోలడం లేదు
+macos.dashboardlock.note.notouchid = ఈ macలోని solstone యాప్‌లో ఉన్న journal విండోకు ఆన్‌లో ఉంది. మీ mac పాస్‌వర్డ్‌ను వాడుతుంది. మీరు జర్నల్ PIN కూడా సెట్ చేస్తేనే మీ బ్రౌజర్‌లో తెరిచిన పేజీలు లాక్ అవుతాయి.
+macos.dashboardlock.togglefailed = డాష్‌బోర్డ్ లాక్ మార్చడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి.
+macos.deck.unpinfailed = ఈ టైల్‌ను తీసివేయడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి.
+macos.desktopimportpage.discovery.neverchecked = ఇంకా సరిచూడలేదు
+macos.desktopshellmodel.syncblocked = మీ జర్నల్ ప్రస్తుతం కొత్త అంశాలను స్వీకరించడం లేదు
+macos.desktopstatuspane.cantcheckwaiting = ఈ పరికరంలో ఏవి వేచి ఉన్నాయో ప్రస్తుతం సరిచూడటం సాధ్యం కాదు
+macos.desktopstatuspane.status = స్థితి
+macos.desktopstatuspane.unwrittenremovefailed = ఈ పరికరం నుండి ఈ కాపీని తీసివేయడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి.
+macos.desktopstatuspane.waitingonthisdevice = ఈ పరికరంలో వేచి ఉన్నాయి
+macos.folders.repointfailed = ఆ ఫోల్డర్‌కు మారడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి.
+macos.local.doorcreate = జర్నల్‌ను సెటప్ చేయండి
+macos.local.doorhaveone = నా వద్ద ఇప్పటికే ఒకటి ఉంది
+macos.local.doorhaveonesub = మీ జర్నల్ నుండి పెయిరింగ్ లింక్‌ను పేస్ట్ చేయండి
+macos.logs.exportfailed = ఈ macలో ఇటీవలి లాగ్‌లను చదవడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి.
+macos.terminal.movefailed = ప్రస్తుతం solstone for tmux సాధనాన్ని తరలించడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి.
+macos.terminal.reason.differentjournal = వేరే జర్నల్
+macos.terminal.reason.forbidden = జర్నల్ అనుమతించలేదు
+macos.terminal.reason.httpstatus = జర్నల్ లోపం పంపింది
+macos.terminal.reason.journaltooold = జర్నల్ చాలా పాతది
+macos.terminal.reason.nooldpairing = పాత పెయిరింగ్ కనిపించలేదు
+macos.terminal.reason.operationconflict = సరిచూడాల్సిన కాన్ఫ్లిక్ట్
+macos.terminal.reason.other = మళ్ళీ ప్రయత్నిస్తుంది
+macos.terminal.reason.paireddevicenotfound = పాత పెయిరింగ్ కనిపించలేదు
+macos.terminal.reason.protocolunsupported = జర్నల్‌కు అప్‌డేట్ అవసరం
+macos.terminal.reason.replayforbidden = ఇప్పటికే వాడారు
+macos.terminal.reason.requestinvalid = అభ్యర్థన అంగీకరించలేదు
+macos.terminal.reason.selfreplacement = అదే పెయిరింగ్
+macos.terminal.reason.targetconflict = ఇప్పటికే భర్తీ అయింది
+macos.terminal.reason.unknown = కారణం అందుబాటులో లేదు
+macos.terminal.unreadable = solstone for tmux తరలింపు నమోదును చదవడం సాధ్యం కాలేదు. దయచేసి సపోర్ట్‌ను సంప్రదించండి, దాన్ని తొలగించకండి.
+macos.ui.ok = సరే

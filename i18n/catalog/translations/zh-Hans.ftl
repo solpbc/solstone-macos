@@ -698,7 +698,7 @@ macos.desktop.shared.copy.offlinebody = 等待发送的内容会留在这台设�
 
 macos.desktop.shared.copy.pickerempty = 没有其他已配对的设备
 
-macos.desktop.shared.copy.replaceconfirmbody = 这台设备会继续沿用自己的名称和历史。所选设备将失去对你的 journal 的访问权限。
+macos.desktop.shared.copy.replaceconfirmbody = 这台设备会接管所选设备在你的 journal 中的名称和历史。所选设备将失去对你的 journal 的访问权限。
 
 macos.desktop.shared.copy.replaceconfirmtitlefallback = 替换所选设备？
 
@@ -1466,7 +1466,7 @@ macos.settings.testconnection = 测试连接
 
 macos.settings.theirprivatewindowsreachyourjournal = 它们的隐私窗口会送到你的 journal。
 
-macos.settings.thisissolstoneformacosthesolstone = 这是用于 macos 的 solstone。{ $ws }solstone 应用收下你分享给它的内容，全部进入你的 journal。{ $ws }安装位置：{ $value }{ $ws }文件：{ $path }{ $ws }日志：{ $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }你的 journal 的地址：{ $value3 }{ $ws2 }如果接收没有在运行，检查设置 → 权限。{ $ws }如果没有在同步，检查设置 → journal。{ $ws }来源：{ $url }
+macos.settings.thisissolstoneformacosthesolstone = 这是用于 macos 的 solstone。{ $ws }solstone 应用收下你分享给它的内容，全部进入你的 journal。{ $ws }安装位置：{ $value }{ $ws }文件：{ $path }{ $ws }日志：{ $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }你的 journal 的地址：{ $value3 }{ $ws2 }如果接收没有在运行，检查主页。{ $ws }如果没有在同步，检查你的 journal。{ $ws }来源：{ $url }
 
 macos.settings.thislinkisforadifferentjournal = 此链接属于另一个 journal。切换到它？
 
@@ -1842,7 +1842,7 @@ macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = 你排除的网站�
 
 macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = 借助{ $slot0 }{ $value0 }，活动可以把浏览器地址加入你的 journal，并在屏幕录制不可用时加入窗口标题。检查你排除的网站时使用同样的访问权限，无论这项设置是开还是关。
 
-macos.unknownjournalnotice.relink = 重新关联
+macos.unknownjournalnotice.relink = 重新配对
 
 macos.updatecontroller.theupdatercouldntstart = 更新程序无法启动。
 
@@ -2772,7 +2772,7 @@ macos.addmore.local.folders = 所选文件夹中的文档、笔记、转写和�
 
 macos.addmore.journal.loading = 正在加载 journal 来源…
 
-macos.addmore.journal.unpaired = 连接 journal，来添加电子邮件和其他 journal 同步。
+macos.addmore.journal.unpaired = 连接你的 journal 即可添加电子邮件和其他 journal 同步。
 
 macos.addmore.journal.notready = 在你的 journal 里完成这台 mac 的连接，来添加 journal 同步。
 
@@ -2947,7 +2947,7 @@ macos.photos.fact.staysifdeleted = 已经在你的 journal 里的照片，即使
 
 macos.photos.fact.keepswhatsin = 暂停或关闭此项时，已经在你的 journal 里的内容会留着。
 
-macos.photos.reason.unpaired = 先连接 journal，再扫描你的图库并选择要导入的照片。
+macos.photos.reason.unpaired = 先连接你的 journal，再扫描图库并选择要导入的照片。
 
 macos.photos.reason.journaltooold = 正在等待 journal 更新。
 
@@ -3706,7 +3706,7 @@ macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = 如
 macos.settings.macosisblockingalertshistorystayshere = macos 正在拦截提醒。历史记录仍保留在这里。
 macos.settings.notificationhistory = 通知历史
 macos.settings.notificationhistoryisntreadyinyourjournalyetupdateyourjournaltoopenithere = 你的 journal 中的通知历史尚未就绪。更新你的 journal 后即可在这里打开。
-macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = macos 系统设置中已关闭通知。前往“系统设置”›“通知”›“solstone”允许通知。
+macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = macos 系统设置中已关闭通知。打开“系统设置”›“通知”›“solstone”即可允许通知。
 macos.settings.notificationsareonforthismac = 这台 mac 的通知已开启。
 macos.settings.notificationsonthismac = 这台 mac 上的通知
 macos.settings.openmacossystemsettings = 打开 macos 系统设置
@@ -3731,3 +3731,38 @@ macos.webtile.closed = 这张卡片已关闭。如果仍在主页上，可从主
 macos.webtile.menu.manage = 在卡片中管理
 macos.webtile.menu.reload = 重新加载卡片
 macos.webtile.offline = 目前连不上你的 journal。重新连接即可打开这张卡片。
+
+macos.addmore.needsjournal = 需要 journal
+macos.agents.syncpausedsubline = 同步已暂停
+macos.app.pairingmismatch = 这与你配对的 journal 不一致
+macos.dashboardlock.note.notouchid = 已为这台 mac 上 solstone 应用内的 journal 窗口开启，使用你的 mac 密码。在浏览器中打开的页面只有在同时设置了 journal PIN 时才会锁定。
+macos.dashboardlock.togglefailed = 无法更改仪表盘锁定设置。重试。
+macos.deck.unpinfailed = 无法移除这张卡片。重试。
+macos.desktopimportpage.discovery.neverchecked = 尚未检查
+macos.desktopshellmodel.syncblocked = 你的 journal 目前不接收新内容
+macos.desktopstatuspane.cantcheckwaiting = 目前无法检查这台设备上等待发送的内容
+macos.desktopstatuspane.status = 状态
+macos.desktopstatuspane.unwrittenremovefailed = 无法从这台设备移除这份副本。重试。
+macos.desktopstatuspane.waitingonthisdevice = 在这台设备上等待
+macos.folders.repointfailed = 无法切换到该文件夹。重试。
+macos.local.doorcreate = 设置 journal
+macos.local.doorhaveone = 我已有一个
+macos.local.doorhaveonesub = 粘贴来自 journal 的配对链接
+macos.logs.exportfailed = 无法读取这台 mac 上的近期日志。重试。
+macos.terminal.movefailed = 目前无法移动 solstone for tmux。重试。
+macos.terminal.reason.differentjournal = 不同的 journal
+macos.terminal.reason.forbidden = journal 未允许
+macos.terminal.reason.httpstatus = journal 返回了错误
+macos.terminal.reason.journaltooold = journal 版本过旧
+macos.terminal.reason.nooldpairing = 未找到旧配对
+macos.terminal.reason.operationconflict = 需要检查冲突
+macos.terminal.reason.other = 会重试
+macos.terminal.reason.paireddevicenotfound = 未找到旧配对记录
+macos.terminal.reason.protocolunsupported = journal 需要更新
+macos.terminal.reason.replayforbidden = 已被使用
+macos.terminal.reason.requestinvalid = 请求未被接受
+macos.terminal.reason.selfreplacement = 同一配对
+macos.terminal.reason.targetconflict = 已被替换
+macos.terminal.reason.unknown = 原因不可用
+macos.terminal.unreadable = 无法读取移动 solstone for tmux 的记录。请联系支持，不要删除它。
+macos.ui.ok = 确定
