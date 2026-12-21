@@ -85,6 +85,9 @@ brand-sync:
 	# sizes — no per-size hand-tuned 16/32 variants; `make icons` renders icon-app.svg
 	# at every iconset size.
 	cp "$(BRAND_DIR)/app-icon/app-icon-macos.svg" assets/icon-app.svg
+	# The layered icon macOS 26 and later draws: two flat vector layers over a light and a
+	# dark ground set in icon.json. solstone-swift carries the same file in Sources/.
+	cp "$(BRAND_DIR)/app-icon/icon-composer/beams.svg" "$(BRAND_DIR)/app-icon/icon-composer/ring.svg" assets/AppIcon.icon/Assets/
 	@echo "brand: synced from $(BRAND_DIR)"
 
 SOLSTONE_SPL2 ?= 0
@@ -392,8 +395,21 @@ terminal-helper:
 		$(TERMINAL_HELPER_DIR)/aarch64-apple-darwin/bin/solstone-terminal \
 		$(TERMINAL_HELPER_DIR)/x86_64-apple-darwin/bin/solstone-terminal
 
+# Compile the layered app icon. The result is built, not committed: actool's output is not
+# byte-stable. AppIcon.icns stays the fallback and the About window's artwork.
+APP_ICON_BUILD := .build/app-icon
+
+.PHONY: app-icon
+app-icon:
+	@rm -rf "$(APP_ICON_BUILD)" && mkdir -p "$(APP_ICON_BUILD)"
+	@xcrun actool assets/AppIcon.icon --compile "$(APP_ICON_BUILD)" --app-icon AppIcon \
+		--platform macosx --minimum-deployment-target 15.0 --errors --warnings \
+		--output-format human-readable-text --output-partial-info-plist "$(APP_ICON_BUILD)/partial.plist"
+	@xcrun assetutil --info "$(APP_ICON_BUILD)/Assets.car" > "$(APP_ICON_BUILD)/assets.json"
+	@grep -q IconImageStack "$(APP_ICON_BUILD)/assets.json" || { echo "error: actool did not produce a layered AppIcon" >&2; exit 1; }
+
 .PHONY: assemble-dist-bundle
-assemble-dist-bundle: terminal-helper
+assemble-dist-bundle: terminal-helper app-icon
 	@test -n "$(SWIFT_PRODUCTS_DIR)" && test -d "$(SWIFT_PRODUCTS_DIR)" || { echo "error: Swift build products directory is missing" >&2; exit 1; }
 	@echo "Creating distribution app bundle..."
 	@rm -rf solstone.app
@@ -407,6 +423,7 @@ assemble-dist-bundle: terminal-helper
 	@# before the app is signed so it is sealed into the signature.
 	@cp Sources/solstone/embedded.provisionprofile solstone.app/Contents/embedded.provisionprofile
 	@cp Sources/solstone/Resources/AppIcon.icns solstone.app/Contents/Resources/
+	@cp "$(APP_ICON_BUILD)/Assets.car" solstone.app/Contents/Resources/
 	@cp $(APP_NOTICE_FILES) solstone.app/Contents/Resources/
 	@mkdir -p solstone.app/Contents/Library/LaunchAgents
 	@cp Sources/solstone/app.solstone.observer.watchdog.plist solstone.app/Contents/Library/LaunchAgents/
@@ -516,7 +533,7 @@ bundle-adhoc: release-universal-adhoc
 		$(MAKE) --no-print-directory assemble-adhoc-bundle SWIFT_PRODUCTS_DIR="$$products"
 
 .PHONY: assemble-adhoc-bundle
-assemble-adhoc-bundle: terminal-helper
+assemble-adhoc-bundle: terminal-helper app-icon
 	@test -n "$(SWIFT_PRODUCTS_DIR)" && test -d "$(SWIFT_PRODUCTS_DIR)" || { echo "error: Swift build products directory is missing" >&2; exit 1; }
 	@echo "Creating local ad-hoc app bundle..."
 	@rm -rf solstone.app
@@ -526,6 +543,7 @@ assemble-adhoc-bundle: terminal-helper
 	@cp "$(TERMINAL_HELPER_DIR)/solstone-terminal" solstone.app/Contents/MacOS/
 	@cp Sources/solstone/Info.plist solstone.app/Contents/
 	@cp Sources/solstone/Resources/AppIcon.icns solstone.app/Contents/Resources/
+	@cp "$(APP_ICON_BUILD)/Assets.car" solstone.app/Contents/Resources/
 	@cp $(APP_NOTICE_FILES) solstone.app/Contents/Resources/
 	@mkdir -p solstone.app/Contents/Library/LaunchAgents
 	@cp Sources/solstone/app.solstone.observer.watchdog.plist solstone.app/Contents/Library/LaunchAgents/
@@ -952,8 +970,8 @@ check-icons-deps:
 # Fails when a committed generated brand asset (AppIcon.icns or the menubar
 # template PDFs) no longer matches what `make icons` produces from its current
 # source. Wired into `make ci` via scripts/run-ci.sh so staleness fails the
-# routine gate instead of waiting for someone to notice.
-check-brand-assets-fresh: check-icons-deps
+# routine gate instead of waiting for someone to notice. It also compiles the layered icon.
+check-brand-assets-fresh: check-icons-deps app-icon
 	@./scripts/check-brand-assets-fresh.sh Sources/solstone/Resources Sources/SetupChrome/Resources
 
 # ────────────────────────────────────────────────────────────────

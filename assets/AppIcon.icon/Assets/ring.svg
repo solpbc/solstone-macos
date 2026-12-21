@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="solstone — Icon Composer ring layer">
+  <title>solstone — Icon Composer ring layer</title>
+  <!-- GENERATED — do not hand-edit. This file is emitted by the solstone mark
+       generator; edit the generator and re-run. It is the one place the
+       construction is defined.
+
+       geometry  ring r=6.5 stroke=1.736067977 (2/phi+1/2) · ten beams at
+                 36 deg, tip r=13.5, base r=9.118033989 (8.5+1/phi),
+                 beam 33 deg + 3 deg air, inward bow 0.135, gap 1.75=7/4
+       palette   gold #FFCC33 (hue 45.0) · orange #E8913A (hue 30.0)
+       decisions 260815 geometry · 260819 G1 palette · G2 beams-and-ring-only
+                 · G3 six states
+       FLATTENED on purpose — the ten beams are one path, with no defs/use
+       indirection. Consumers lift the mark with a naive non-greedy group
+       regex, which leaves a defs block behind and renders an empty tile.
+       This comment deliberately contains no SVG tag text, for the same reason.
+       RENDERING RULE: render from this SVG at each target size; never
+       downsample and never upsample.
+
+       Apple Icon Composer 2 foreground layer 2 (ring only) @ 97% on transparent 1024x1024.
+       Pair with icon-composer/beams.svg over #FCF3E4 (Default Light) and #221C19
+       (Dark Mode). In Mono (Clear/Tinted), set ring opacity ~72% vs beams 100%. -->
+  <g transform="translate(512,512) scale(36.788148148) translate(-16,-16)">
+    <circle cx="16" cy="16" r="6.5" fill="none" stroke="#E8913A" stroke-width="1.736067977"/>
+  </g>
+</svg>

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- the solstone app icon is now a flat sun on a plain cream background. on macos 26 and later it also has a dark version and follows your clear and tinted icon settings.
+
 ## [2.0.104] - 2026-12-21
 
 ### Changed
