@@ -1,4 +1,4 @@
-.PHONY: check-app-notices build release release-universal safari-appex debug-universal release-universal-adhoc release-browser-preview run clean test ax-contract snapshot integration-native install setup reset reset-full icons check-icons-deps check-brand-assets-fresh check-dev-deps ci \
+.PHONY: check-app-notices build release release-universal safari-appex debug-universal release-universal-adhoc release-browser-preview run clean test ax-contract snapshot pseudo-locale integration-native install setup reset reset-full icons check-icons-deps check-brand-assets-fresh check-dev-deps ci \
         signing-check notary-restore unlock-signing bundle-dist bundle-dist-debug bundle-adhoc bundle-adhoc-debug dmg dmg-both notarize notarize-both staple staple-both verify-notarization verify-notarization-both release-dmg seal-both \
         supply-chain-check audit release-dmg-smoke both-resolve both-compose both-verify both-publish brand-sync \
         release-preflight bump-release publish-preflight publish-appcast publish-appcast-staging github-release
@@ -243,6 +243,10 @@ integration-native:
 # Render view snapshots
 snapshot:
 	./scripts/with-import-reader test --filter Snapshot
+
+# Run the dev/test-only en-XA pseudo-locale sweep against a staged clone of the test bundle.
+pseudo-locale:
+	python3 scripts/pseudo_locale.py --strict
 
 check-dev-deps:
 	@xcodebuild -version > /dev/null 2>&1 || \
