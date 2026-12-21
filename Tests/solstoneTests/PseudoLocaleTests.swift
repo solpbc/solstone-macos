@@ -387,7 +387,7 @@ struct PseudoLocaleTests {
         r.record("browser.menu.off", menubarBrowserRowTitle(snapshot: offSnap, now: Date()))
         let diagRows = buildBrowserDiagnosticRows(snapshot: liveSnap, repair: BrowserRepairController(), now: Date())
         for (i, row) in diagRows.enumerated() {
-            r.record("browser.diag.\(i)", row.humanValue, scope: "diagnostic_raw")
+            r.record("browser.diag.\(i)", row.humanValue)
         }
         #endif
 
@@ -436,7 +436,12 @@ struct PseudoLocaleTests {
         r.record("logs.exportfailed", solstone.MacStrings.macos_logs_exportfailed())
         r.record("terminal.unreadable", UICopy.Terminal.unreadableRecord("/Users/FxOwner/private/record.json"))
         r.record("terminal.reason", UICopy.Terminal.continuityReason("paired_device_not_found"))
-        r.record("terminal.retry", UICopy.Terminal.retryAnswer("status 503"))
+        r.record("terminal.retry", UICopy.Terminal.retryAnswer(solstone.MacStrings.macos_terminalcontinuityplan_status("503")))
+        #expect(UICopy.Terminal.retryAnswer(solstone.MacStrings.macos_terminalcontinuityplan_status("503")) == solstone.MacStrings.macos_terminal_reason_httpstatus())
+        #expect(UICopy.Terminal.retryAnswer(UICopy.Terminal.waitingForPairing) == UICopy.Terminal.waitingForPairing)
+        #expect(UICopy.Terminal.retryAnswer(UICopy.Terminal.waitingForMark) == UICopy.Terminal.waitingForMark)
+        #expect(UICopy.Terminal.retryAnswer(UICopy.Terminal.plistNotOurs) == UICopy.Terminal.plistNotOurs)
+        #expect(UICopy.Terminal.retryAnswer(solstone.MacStrings.macos_terminaltakeover_journalunreachable()) == solstone.MacStrings.macos_terminaltakeover_journalunreachable())
         r.record("repoint.failed", solstone.MacStrings.macos_folders_repointfailed())
         r.record("discovery.never", solstone.MacStrings.macos_desktopimportpage_discovery_neverchecked())
         r.record("pairing.mismatch", solstone.MacStrings.macos_app_pairingmismatch())

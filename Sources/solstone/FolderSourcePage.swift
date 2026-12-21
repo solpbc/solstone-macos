@@ -461,6 +461,7 @@ struct FolderSourcePaneView: View {
     private func folderDetailView(_ folder: FolderSummary) -> some View {
         VStack(alignment: .leading, spacing: 16) {
             Button {
+                pickNotice = nil
                 selectedFolderID = nil
             } label: {
                 Text("‹ \(FolderSourceCopy.label)")
@@ -474,6 +475,10 @@ struct FolderSourcePaneView: View {
             folderVerdictRow(folder)
             rangeHelp
             folderReasonBlock(folder)
+
+            if let pickNotice {
+                pickNoticeCard(pickNotice)
+            }
 
             Text(FolderSourceCopy.oneIntro(folder.name))
                 .font(.callout)

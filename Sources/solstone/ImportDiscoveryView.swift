@@ -1594,18 +1594,21 @@ struct ImportDiscoveryCard: View {
         repeatFolderName: String?
     ) -> some View {
         TimelineView(.periodic(from: .now, by: 30)) { context in
-            let when = check.lastSuccess.map { ImportDiscoveryLogic.formatRelative($0, now: context.date) }
-                ?? MacStrings.macos_desktopimportpage_discovery_neverchecked()
+            let metaLine: String = {
+                if let lastSuccess = check.lastSuccess {
+                    let when = ImportDiscoveryLogic.formatRelative(lastSuccess, now: context.date)
+                    return check.phase == .partial
+                        ? MacStrings.macos_desktopimportpage_discovery_repeatmetapartial(when)
+                        : MacStrings.macos_desktopimportpage_discovery_repeatmeta(when)
+                }
+                return MacStrings.macos_desktopimportpage_discovery_neverchecked()
+            }()
             if isRepeat {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(MacStrings.macos_desktopimportpage_discovery_repeatactiveidle(folder))
                         .font(.callout.weight(.semibold))
                         .fixedSize(horizontal: false, vertical: true)
-                    Text(
-                        check.phase == .partial
-                            ? MacStrings.macos_desktopimportpage_discovery_repeatmetapartial(when)
-                            : MacStrings.macos_desktopimportpage_discovery_repeatmeta(when)
-                    )
+                    Text(metaLine)
                     .font(.caption)
                     .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
                     .fixedSize(horizontal: false, vertical: true)
@@ -1647,8 +1650,15 @@ struct ImportDiscoveryCard: View {
                     }
                 }
             } else {
+                let checkedHeaderLine: String = {
+                    if let lastSuccess = check.lastSuccess {
+                        let when = ImportDiscoveryLogic.formatRelative(lastSuccess, now: context.date)
+                        return MacStrings.macos_desktopimportpage_discovery_checkedheader(folder, when)
+                    }
+                    return MacStrings.macos_desktopimportpage_discovery_otherheader(folder)
+                }()
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(MacStrings.macos_desktopimportpage_discovery_checkedheader(folder, when))
+                    Text(checkedHeaderLine)
                         .font(.callout.weight(.semibold))
                         .fixedSize(horizontal: false, vertical: true)
                     DiscoveryFlowLayout(spacing: 8, lineSpacing: 8) {

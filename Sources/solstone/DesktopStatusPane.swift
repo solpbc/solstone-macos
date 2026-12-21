@@ -33,7 +33,7 @@ struct DesktopStatusLeadPresentation: Equatable, Sendable {
                 showsConnectedLine: true,
                 pulses: false
             )
-        case .syncPaused(let n), .confirmMark(let n), .pairAgain(let n):
+        case .syncPaused(let n), .confirmMark(let n), .pairAgain(let n), .blocked(let n):
             return DesktopStatusLeadPresentation(
                 showsCount: n > 0,
                 count: max(0, n),

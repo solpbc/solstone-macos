@@ -767,10 +767,16 @@ extension ImportSource {
             ? (discoveryStore == nil || (try? discoveryStore?.load()) == nil ? "unpaired" : "mark_unconfirmed")
             : "service_unavailable"
         discovery = ImportDiscoveryState()
-        takeoutPhotosData = Data()
         // A temporarily unavailable mark is not an unpair. Keep the grant inaccessible
         // until the stored pairing is readable and its destination has been confirmed.
         if discoveryPair.isEmpty {
+            let offlinePhotos: [String: Any] = [
+                "destination_mark": NSNull(),
+                "service_available": true,
+                "availability": photosUnavailable,
+                "phase": ["kind": "idle"],
+            ]
+            takeoutPhotosData = (try? JSONSerialization.data(withJSONObject: offlinePhotos)) ?? Data()
             guard let store = discoveryStore else { return }
             do {
                 let stored = try store.load()
@@ -782,6 +788,7 @@ extension ImportSource {
             }
             return
         }
+        takeoutPhotosData = Data()
         let value = message("update", ["locked": discoveryLocked, "mark": facts().discoveryMark?.words.joined(separator: " · ") ?? ""])
         renderDiscovery(Self.invoke(value))
         if !wasReady && discovery.repeatCheck != nil && !discoveryLocked {
@@ -804,6 +811,7 @@ extension ImportSource {
             update["catalog"] = catalog
             // Rust validates the exact dashboard capability for both listing and scan.
         } else if status == 200 {
+            update["catalog"] = NSNull()
             photosUnavailable = "service_unavailable"
             photosReady = false
         } else if status != 0 {

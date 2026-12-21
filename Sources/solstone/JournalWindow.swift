@@ -682,9 +682,9 @@ private struct JournalWindowView: View {
     @ViewBuilder
     private var honestyOverlay: some View {
         let headline = session.headline(routeRevoked: routeRevoked)
-        let caption = session.caption
-        let overlayAction = session.overlayAction
-        let overlayButtonTitle = session.overlayButtonTitle
+        let caption = session.caption(routeRevoked: routeRevoked)
+        let overlayAction = session.overlayAction(routeRevoked: routeRevoked)
+        let overlayButtonTitle = session.overlayButtonTitle(routeRevoked: routeRevoked)
         let retryEnabled = session.retryEnabled
         let isPairingBusy = session.isPairingBusy
 

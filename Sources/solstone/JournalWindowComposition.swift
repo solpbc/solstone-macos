@@ -714,13 +714,20 @@ internal final class JournalWindowSession {
         return liveVerdict.message
     }
     var headline: String { headline(routeRevoked: false) }
-    var caption: String? { isMarkHeld ? MacStrings.macos_copy_journalmarkheldcaption() : liveVerdict.caption }
-    var overlayAction: JournalWindowOverlayAction {
+    func caption(routeRevoked: Bool) -> String? {
+        if isMarkHeld { return MacStrings.macos_copy_journalmarkheldcaption() }
+        if routeRevoked && isTransientConnectingVerdict { return nil }
+        return liveVerdict.caption
+    }
+    var caption: String? { caption(routeRevoked: false) }
+    func overlayAction(routeRevoked: Bool) -> JournalWindowOverlayAction {
         if isMarkHeld { return .confirmMark }
+        if routeRevoked && isTransientConnectingVerdict { return .openSettings }
         return journalWindowOverlayAction(failureCause: liveVerdict.failureCause, axToken: liveVerdict.axToken)
     }
-    var overlayButtonTitle: String? {
-        switch overlayAction {
+    var overlayAction: JournalWindowOverlayAction { overlayAction(routeRevoked: false) }
+    func overlayButtonTitle(routeRevoked: Bool) -> String? {
+        switch overlayAction(routeRevoked: routeRevoked) {
         case .none:
             return nil
         case .retry:
@@ -733,6 +740,7 @@ internal final class JournalWindowSession {
             return MacStrings.macos_desktopstatuspane_confirmthemark()
         }
     }
+    var overlayButtonTitle: String? { overlayButtonTitle(routeRevoked: false) }
     var isPairingBusy: Bool { pairingBusy() }
     var retryEnabled: Bool { overlayAction == .retry && !isPairingBusy }
     var isTransientConnectingVerdict: Bool {

@@ -582,16 +582,11 @@ public func menubarBrowserRowTitle(snapshot: BrowserHostSnapshotValue, now: Date
     )
     switch verdict.lead {
     case .notPaired:
-        return MacStrings.macos_desktopimportpage_waitingforjournal()
-    case .custodyFull:
-        return MacStrings.macos_browser_held()
+        return UICopy.menubarBrowsersLive(MacStrings.macos_desktopimportpage_waitingforjournal())
+    case .custodyFull, .hold:
+        return UICopy.menubarBrowsersLive(MacStrings.macos_browser_held())
     case .unavailable, .shutdown, .sessionClosed:
-        return UICopy.SOURCES_BROWSER_CANNOT_START
-    case .hold(let reason):
-        if reason == "unaccepted_lost" {
-            return UICopy.SOURCES_BROWSER_LOST_AND_HELD
-        }
-        return UICopy.SOURCES_BROWSER_HELD
+        return UICopy.menubarBrowsersLive(MacStrings.macos_desktop_shared_copy_settingstabattentiona11y())
     case .ready, .waiting, .mediaUnchanged, .paused, .unknown, .draining, .intakeOff:
         break
     }

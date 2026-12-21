@@ -75,11 +75,30 @@ public enum UICopy {
             }
         }
 
+        private static func matchesLocalizedHTTPStatus(_ answer: String) -> Bool {
+            if answer.hasPrefix("status ") { return true }
+            let sentinel = "__HTTP_STATUS_CODE__"
+            let template = MacStrings.macos_terminalcontinuityplan_status(sentinel)
+            guard let range = template.range(of: sentinel) else { return false }
+            let prefix = String(template[..<range.lowerBound])
+            let suffix = String(template[range.upperBound...])
+            guard answer.hasPrefix(prefix), answer.hasSuffix(suffix),
+                  answer.count > prefix.count + suffix.count else { return false }
+            let start = answer.index(answer.startIndex, offsetBy: prefix.count)
+            let end = answer.index(answer.endIndex, offsetBy: -suffix.count)
+            let digits = answer[start..<end]
+            return !digits.isEmpty && digits.allSatisfy(\.isASCII) && digits.allSatisfy(\.isNumber)
+        }
+
         static func retryAnswer(_ answer: String) -> String {
-            if answer.hasPrefix("status ") { return MacStrings.macos_terminal_reason_httpstatus() }
+            if matchesLocalizedHTTPStatus(answer) { return MacStrings.macos_terminal_reason_httpstatus() }
             let known = [
                 oldAppStillRunning,
                 oldSpoolUnreadable,
+                waitingForPairing,
+                waitingForMark,
+                plistNotOurs,
+                MacStrings.macos_terminaltakeover_journalunreachable(),
                 MacStrings.macos_terminal_movefailed(),
             ]
             if known.contains(answer) { return answer }

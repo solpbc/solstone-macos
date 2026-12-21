@@ -284,6 +284,7 @@ final class DashboardDeviceLock {
         awaitingFocusReturnUntil = nil
         lastUse = nil
         failed = false
+        toggleFailed = false
     }
 
     func lock() {

@@ -50,7 +50,7 @@ VOWEL_MAP = str.maketrans({
 })
 
 PRINTF_RE = re.compile(
-    r"%%|%(?:\d+\$)?[-+ #0]*(?:\d+|\*)?(?:\.(?:\d+|\*))?(?:hh|h|ll|l|q|z|t|j)?[@dDiIuUxXoOeEfFgGcCsSp]"
+    r"%%|%(?:\d+\$)?#@[^@]+@|%(?:\d+\$)?[-+ #0]*(?:\d+|\*)?(?:\.(?:\d+|\*))?(?:hh|h|ll|l|q|z|t|j)?[@dDiIuUxXoOeEfFgGcCsSp]"
 )
 
 # Keep fixed product marks and inline technical tokens intact inside brackets.
@@ -75,16 +75,7 @@ ALLOWED_PHRASES = (
     "solstone.me",
     "solstone.app",
     "sol pbc",
-    "Google Takeout",
-    "Google Photos",
-    "Apple Notes",
     "Claude Code",
-    "Touch ID",
-    "iPhone Mirroring",
-    "System Settings",
-    "Privacy & Security",
-    "Screen & System Audio Recording",
-    "Device Control and Data Access",
 )
 
 # Distinctive synthetic fixture tokens and exact single-token proper/OS/unit
@@ -99,7 +90,6 @@ ALLOWED_TOKENS = frozenset({
     "Edge",
     "Brave",
     "Firefox",
-    "Accessibility",
     "macOS",
     "macos",
     "iPhone",

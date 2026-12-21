@@ -386,11 +386,16 @@ struct DesktopShellModelTests {
     @Test func everyPillTokenIsInTheAXContract() throws {
         let pills: [JournalPill] = [
             .needsNewLink, .notPaired, .confirmMark(waiting: 1), .syncPaused(waiting: 1), .pairAgain(waiting: 1),
-            .offline(waiting: 1), .connecting, .syncing(1), .syncing(0), .waiting(1), .readyToReview(1), .connected,
+            .offline(waiting: 1), .blocked(waiting: 1), .cantCheckWaiting,
+            .connecting, .syncing(1), .syncing(0), .waiting(1), .readyToReview(1), .connected,
             .connectedHeld(.importsNeedYou),
         ]
         let listed = try #require(AXContract.vocabularies["JournalPill"])
         for pill in pills { #expect(listed.contains(pill.axToken), "\(pill.axToken)") }
+
+        let blockedLead = DesktopStatusLeadPresentation.resolve(.blocked(waiting: 2))
+        #expect(blockedLead.showsCount)
+        #expect(blockedLead.count == 2)
 
         let tileListed = try #require(AXContract.vocabularies["ImportTileState"])
         for state in ImportTileState.allCases {

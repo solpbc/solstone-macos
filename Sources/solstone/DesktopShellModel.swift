@@ -619,13 +619,23 @@ func deckBrowserStatePausing(_ state: DeckBrowserState, ownerPaused: Bool) -> De
 private func deriveObsidianTile(_ i: DeckInputs) -> DeckTile {
     switch i.obsidianState {
     case .unknown:
+        if i.obsidianVaultName != nil {
+            return DeckTile(
+                source: .obsidian,
+                state: .checking,
+                subline: nil,
+                reason: nil,
+                action: nil,
+                switchOn: nil
+            )
+        }
         return DeckTile(
             source: .obsidian,
-            state: .checking,
-            subline: nil,
-            reason: nil,
-            action: nil,
-            switchOn: nil
+            state: .off,
+            subline: AddMoreCopy.localDescription(for: .obsidian),
+            reason: DeckCopy.chooseVault,
+            action: .chooseVault,
+            switchOn: false
         )
     case .off:
         return DeckTile(
@@ -1036,22 +1046,40 @@ enum StatusWaitingSource: String, CaseIterable, Hashable, Sendable {
     }
 
     var label: String {
-        if let deckSource { return deckSource.label }
         switch self {
         case .import: return ImportCopy.title
         case .glow: return MacStrings.macos_glow_name()
-        case .audio, .screen, .terminal, .browsers, .obsidian, .screenshots, .photos, .folders, .claudeCode, .codex:
-            return deckSource?.label ?? rawValue
+        case .audio: return DeckSource.audio.label
+        case .screen: return DeckSource.screen.label
+        case .terminal: return DeckSource.terminal.label
+#if SOLSTONE_BROWSER_INTAKE_PREVIEW
+        case .browsers: return DeckSource.browsers.label
+#endif
+        case .obsidian: return DeckSource.obsidian.label
+        case .screenshots: return DeckSource.screenshots.label
+        case .photos: return DeckSource.photos.label
+        case .folders: return DeckSource.folders.label
+        case .claudeCode: return DeckSource.claudeCode.label
+        case .codex: return DeckSource.codex.label
         }
     }
 
     var systemImage: String {
-        if let deckSource { return deckSource.systemImage }
         switch self {
         case .import: return "square.and.arrow.down"
         case .glow: return "sparkles"
-        case .audio, .screen, .terminal, .browsers, .obsidian, .screenshots, .photos, .folders, .claudeCode, .codex:
-            return deckSource?.systemImage ?? "circle"
+        case .audio: return DeckSource.audio.systemImage
+        case .screen: return DeckSource.screen.systemImage
+        case .terminal: return DeckSource.terminal.systemImage
+#if SOLSTONE_BROWSER_INTAKE_PREVIEW
+        case .browsers: return DeckSource.browsers.systemImage
+#endif
+        case .obsidian: return DeckSource.obsidian.systemImage
+        case .screenshots: return DeckSource.screenshots.systemImage
+        case .photos: return DeckSource.photos.systemImage
+        case .folders: return DeckSource.folders.systemImage
+        case .claudeCode: return DeckSource.claudeCode.systemImage
+        case .codex: return DeckSource.codex.systemImage
         }
     }
 }

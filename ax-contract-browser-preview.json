@@ -967,6 +967,8 @@
       "sync_paused",
       "pair_again",
       "offline",
+      "blocked",
+      "waiting_unavailable",
       "connecting",
       "syncing",
       "waiting",
