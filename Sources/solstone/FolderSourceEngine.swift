@@ -3,6 +3,7 @@
 
 import CryptoKit
 import Foundation
+import os
 import SolstonePhotosCore
 
 /// Serial engine owning the durable per-folder ledger (`Solstone/folders/ledger.json`),
@@ -299,9 +300,13 @@ actor FolderSourceEngine {
     nonisolated internal var readerForTesting: any FolderSystemReading { reader }
     private let totals: SourceTotals?
     private let timeZone: @Sendable () -> TimeZone
+    private let moveFile: @Sendable (URL, URL) throws -> Void
     private let onDelivered: @Sendable () async -> Void
 
     private var ledger: Ledger
+    /// True while `ledger.json` holds something this launch could not read. The first save moves
+    /// it aside instead of replacing it.
+    private var ledgerNeedsSetAside = false
     private var supported: FolderSupportedList = .defaults
     private var previews: [String: FolderPreviewSummary] = [:]
     private var cloudReleaseTasks: [UUID: Task<Void, Never>] = [:]
@@ -325,6 +330,9 @@ actor FolderSourceEngine {
         reader: any FolderSystemReading = FolderSourceMacReader(),
         totals: SourceTotals? = nil,
         timeZone: @escaping @Sendable () -> TimeZone = { .current },
+        moveFile: @escaping @Sendable (URL, URL) throws -> Void = {
+            try FileManager.default.moveItem(at: $0, to: $1)
+        },
         onDelivered: @escaping @Sendable () async -> Void = {}
     ) {
         self.directory = directory
@@ -333,10 +341,9 @@ actor FolderSourceEngine {
         self.reader = reader
         self.totals = totals
         self.timeZone = timeZone
+        self.moveFile = moveFile
         self.onDelivered = onDelivered
-        if let data = try? Data(contentsOf: ledgerURL),
-           let decoded = try? JSONDecoder().decode(Ledger.self, from: data),
-           decoded.v == Self.ledgerVersion {
+        if let decoded = Self.readLedger(at: ledgerURL, unread: &ledgerNeedsSetAside) {
             self.ledger = decoded
             for index in ledger.folders.indices {
                 ledger.folders[index].applyKindChoices()
@@ -3075,23 +3082,81 @@ actor FolderSourceEngine {
         try? FileManager.default.removeItem(at: url)
     }
 
+    /// The saved ledger, or nil. `unread` is set when a file is there but could not be used, which
+    /// is not the same as having no ledger yet.
+    private static func readLedger(at url: URL, unread: inout Bool) -> Ledger? {
+        do {
+            let decoded = try JSONDecoder().decode(Ledger.self, from: Data(contentsOf: url))
+            if decoded.v == ledgerVersion { return decoded }
+            Logger.upload.error("Folder ledger has version \(decoded.v), expected \(ledgerVersion)")
+        } catch CocoaError.fileReadNoSuchFile {
+            return nil
+        } catch {
+            Logger.upload.error("Folder ledger not read: \(describe(error), privacy: .public)")
+        }
+        unread = true
+        return nil
+    }
+
+    /// Error domain and code only: a description can carry a path.
+    private static func describe(_ error: any Error) -> String {
+        let error = error as NSError
+        return "\(error.domain) \(error.code)"
+    }
+
     private func save() {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        guard let data = try? encoder.encode(ledger) else { return }
+        let data: Data
+        do {
+            data = try encoder.encode(ledger)
+        } catch {
+            Logger.upload.error("Folder ledger not encoded: \(Self.describe(error), privacy: .public)")
+            return
+        }
         let temp = directory.appendingPathComponent(".ledger.\(UUID().uuidString).tmp")
         do {
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             try data.write(to: temp, options: .atomic)
             try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: temp.path)
-            if FileManager.default.fileExists(atPath: ledgerURL.path) {
+            if ledgerNeedsSetAside {
+                try setAsideUnreadLedger(replacingWith: temp)
+            } else if FileManager.default.fileExists(atPath: ledgerURL.path) {
                 _ = try FileManager.default.replaceItemAt(ledgerURL, withItemAt: temp)
             } else {
                 try FileManager.default.moveItem(at: temp, to: ledgerURL)
             }
         } catch {
+            Logger.upload.error("Folder ledger not saved: \(Self.describe(error), privacy: .public)")
             try? FileManager.default.removeItem(at: temp)
         }
+    }
+
+    /// Keeps the unread file beside the new one. The new ledger is already on disk at `temp`, and
+    /// the old one goes back if the new one can't take its place, so the old bytes are never lost.
+    private func setAsideUnreadLedger(replacingWith temp: URL) throws {
+        let aside = directory.appendingPathComponent("ledger.unreadable-\(Self.ms(Date())).json")
+        var movedAside = false
+        do {
+            try moveFile(ledgerURL, aside)
+            movedAside = true
+        } catch CocoaError.fileNoSuchFile {
+            // Gone since launch: nothing to keep.
+        }
+        do {
+            try moveFile(temp, ledgerURL)
+        } catch {
+            if movedAside {
+                do {
+                    try moveFile(aside, ledgerURL)
+                } catch {
+                    Logger.upload.error("Unread folder ledger left aside: \(Self.describe(error), privacy: .public)")
+                }
+            }
+            throw error
+        }
+        ledgerNeedsSetAside = false
+        if movedAside { Logger.upload.error("Folder ledger that could not be read was kept aside") }
     }
 
     private static func ms(_ date: Date) -> Int64 {

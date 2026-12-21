@@ -2071,6 +2071,101 @@ struct FolderSourceTests {
         }
     }
 
+    private func setAsideLedgers(in directory: URL) throws -> [URL] {
+        try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
+            .filter { $0.lastPathComponent.hasPrefix("ledger.unreadable-") }
+    }
+
+    @Test(arguments: ["corrupt", "version", "permission"])
+    func anUnreadLedgerIsKeptAsideByTheNextSaveNotReplaced(cause: String) async throws {
+        let base = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let folder = base.appendingPathComponent("Notes", isDirectory: true)
+        let stateDir = base.appendingPathComponent("state", isDirectory: true)
+        for url in [folder, stateDir] {
+            try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        }
+        let ledgerURL = stateDir.appendingPathComponent("ledger.json")
+        let original = Data((cause == "corrupt" ? #"{"v":1,"folders":[{"id":"# : #"{"v":\#(cause == "version" ? 99 : 1),"folders":[]}"#).utf8)
+        try original.write(to: ledgerURL)
+        if cause == "permission" {
+            try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: ledgerURL.path)
+        }
+
+        // Reading alone changes nothing on disk.
+        let engine = FolderSourceEngine(directory: stateDir)
+        #expect(try setAsideLedgers(in: stateDir).isEmpty)
+
+        guard case .added(let id) = await engine.checkAndAddFolder(rawPath: folder.path, overlapContext: .init()) else {
+            Issue.record("expected folder to be added")
+            return
+        }
+        let kept = try setAsideLedgers(in: stateDir)
+        #expect(kept.count == 1)
+        let keptURL = try #require(kept.first)
+        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: keptURL.path)
+        #expect(try Data(contentsOf: keptURL) == original)
+        #expect(try String(contentsOf: ledgerURL, encoding: .utf8).contains(id))
+    }
+
+    /// Fails either the move that keeps the old ledger or the one that publishes the new one, for
+    /// as long as the `block` file exists. Everything else stays writable and replaceable.
+    @Test(arguments: ["keep", "publish"])
+    func anUnreadLedgerSurvivesAFailedMoveAndIsKeptByTheNextSave(failing: String) async throws {
+        let base = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let stateDir = base.appendingPathComponent("state", isDirectory: true)
+        let first = base.appendingPathComponent("First", isDirectory: true)
+        let second = base.appendingPathComponent("Second", isDirectory: true)
+        for url in [stateDir, first, second] {
+            try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        }
+        let ledgerURL = stateDir.appendingPathComponent("ledger.json")
+        let original = Data("not a ledger".utf8)
+        try original.write(to: ledgerURL)
+        let block = base.appendingPathComponent("block")
+        try Data().write(to: block)
+
+        let engine = FolderSourceEngine(directory: stateDir, moveFile: { source, destination in
+            let keeping = destination.lastPathComponent.hasPrefix("ledger.unreadable-")
+            let publishing = destination.lastPathComponent == "ledger.json"
+                && !source.lastPathComponent.hasPrefix("ledger.unreadable-")
+            if FileManager.default.fileExists(atPath: block.path), failing == "keep" ? keeping : publishing {
+                throw CocoaError(.fileWriteNoPermission)
+            }
+            try FileManager.default.moveItem(at: source, to: destination)
+        })
+        _ = await engine.checkAndAddFolder(rawPath: first.path, overlapContext: .init())
+        #expect(try Data(contentsOf: ledgerURL) == original)
+        #expect(try setAsideLedgers(in: stateDir).isEmpty)
+
+        try FileManager.default.removeItem(at: block)
+        _ = await engine.checkAndAddFolder(rawPath: second.path, overlapContext: .init())
+        let kept = try setAsideLedgers(in: stateDir)
+        #expect(kept.count == 1)
+        #expect(try Data(contentsOf: #require(kept.first)) == original)
+        #expect(try Data(contentsOf: ledgerURL) != original)
+    }
+
+    @Test func aMissingOrVanishedLedgerSavesWithNothingSetAside() async throws {
+        for vanished in [false, true] {
+            let base = try makeTempDir()
+            defer { try? FileManager.default.removeItem(at: base) }
+            let folder = base.appendingPathComponent("Notes", isDirectory: true)
+            let stateDir = base.appendingPathComponent("state", isDirectory: true)
+            for url in [folder, stateDir] {
+                try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+            }
+            let ledgerURL = stateDir.appendingPathComponent("ledger.json")
+            if vanished { try Data("not a ledger".utf8).write(to: ledgerURL) }
+            let engine = FolderSourceEngine(directory: stateDir)
+            if vanished { try FileManager.default.removeItem(at: ledgerURL) }
+            _ = await engine.checkAndAddFolder(rawPath: folder.path, overlapContext: .init())
+            #expect(FileManager.default.fileExists(atPath: ledgerURL.path))
+            #expect(try setAsideLedgers(in: stateDir).isEmpty)
+        }
+    }
+
     @Test func settingUpFolderWithAccessAttentionStaysSettingUpWhileConfirmedFolderNeedsAttention() async throws {
         let base = try makeTempDir()
         defer { try? FileManager.default.removeItem(at: base) }
