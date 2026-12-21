@@ -78,9 +78,8 @@ brand-sync:
 	cp "$(BRAND_DIR)/mark.svg" assets/mark.svg
 	cp "$(BRAND_DIR)/lockup-solstone-horizontal.svg" assets/lockup-solstone-horizontal.svg
 	# macOS app icon uses the macOS-convention squircle source (inset rounded-rect
-	# plate on a transparent canvas — macOS does NOT auto-mask icons). iOS keeps the
-	# full-bleed cream master in solstone-swift (iOS auto-masks). Do NOT point this
-	# back at the full-bleed cream master — that ships the lone non-native square in
+	# plate on a transparent canvas — macOS does NOT auto-mask icons). Do NOT
+	# point this at a full-bleed master: that ships the lone non-native square in
 	# the Dock. The unified wordmark direction (locked 2026-06-25) is ONE mark at all
 	# sizes — no per-size hand-tuned 16/32 variants; `make icons` renders icon-app.svg
 	# at every iconset size.
