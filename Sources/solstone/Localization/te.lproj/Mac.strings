@@ -43,7 +43,7 @@
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e6f70656e736f7572636573</key>
 	<string>మీ జర్నల్‌లో మూలాలు తెరవండి</string>
 	<key>m6d61636f732e6164646d6f72652e6a6f75726e616c2e756e706169726564</key>
-	<string>connect your journal to add email and other journal syncs.</string>
+	<string>ఈమెయిల్, ఇతర జర్నల్ సింక్‌లను చేర్చడానికి మీ జర్నల్‌ను కనెక్ట్ చేయండి.</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e617564696f</key>
 	<string>మీ మైక్రోఫోన్ నుండి ధ్వని</string>
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e62726f7773657273</key>
@@ -65,7 +65,7 @@
 	<key>m6d61636f732e6164646d6f72652e6c6f63616c2e7465726d696e616c</key>
 	<string>మీ tmux సెషన్‌లు</string>
 	<key>m6d61636f732e6164646d6f72652e6e656564736a6f75726e616c</key>
-	<string>needs a journal</string>
+	<string>జర్నల్ అవసరం</string>
 	<key>m6d61636f732e6164646d6f72652e6f70656e73696e6a6f75726e616c</key>
 	<string>మీ జర్నల్‌లో తెరుచుకుంటుంది</string>
 	<key>m6d61636f732e6164646d6f72652e6f746865722e757365646f6e</key>
@@ -115,7 +115,7 @@
 	<key>m6d61636f732e6167656e74732e7374617973696e6a6f75726e616c</key>
 	<string>మీరు దీన్ని ఆఫ్ చేస్తే, ఇప్పటికే మీ జర్నల్‌లో ఉన్నది అలాగే ఉంటుంది.</string>
 	<key>m6d61636f732e6167656e74732e73796e637061757365647375626c696e65</key>
-	<string>sync paused</string>
+	<string>సింక్ పాజ్ అయింది</string>
 	<key>m6d61636f732e6167656e74732e74726f75626c65</key>
 	<string>మీ ⁨%1$@⁩ సెషన్‌లలో సమస్య ఉంది. మీ ⁨%1$@⁩ సెషన్ లాగ్‌లు చదవగలిగేలా ఉన్నాయో, మీ జర్నల్‌తో కనెక్ట్ అవ్వగలదో, అది తాజాగా ఉందో సరిచూసి మళ్ళీ ప్రయత్నించండి.</string>
 	<key>m6d61636f732e6167656e74732e74726f75626c65737562</key>
@@ -179,7 +179,7 @@
 	<key>m6d61636f732e6170702e70616972696e676c696e6b69736d616c666f726d6564</key>
 	<string>పెయిరింగ్ లింక్ ఆకృతి తప్పు</string>
 	<key>m6d61636f732e6170702e70616972696e676d69736d61746368</key>
-	<string>this doesn't match the journal you paired with</string>
+	<string>ఇది మీరు పెయిర్ అయిన జర్నల్‌తో సరిపోలడం లేదు</string>
 	<key>m6d61636f732e6170702e70616972696e677761737265766f6b656470616972616761696e746f7265636f6e6e656374</key>
 	<string>పెయిరింగ్ రివోక్ అయింది. కనెక్షన్ కోసం మళ్ళీ పెయిరింగ్ చేయండి.</string>
 	<key>m6d61636f732e6170702e7265616479</key>
@@ -795,7 +795,7 @@
 	<key>m6d61636f732e64617368626f6172646c6f636b2e6e6f7465</key>
 	<string>ఈ mac లోని solstone యాప్‌లో ఉన్న జర్నల్ విండో కోసం ఆన్‌లో ఉంది. Touch ID, apple watch లేదా మీ mac పాస్‌వర్డ్ వాడుతుంది. మీరు జర్నల్ PIN కూడా సెట్ చేస్తేనే మీ బ్రౌజర్‌లో తెరిచిన పేజీలు లాక్ అవుతాయి.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e6e6f74652e6e6f746f7563686964</key>
-	<string>on for the journal window in the solstone app on this mac. uses your mac password. pages opened in your browser only lock if you also set a journal PIN.</string>
+	<string>ఈ macలోని solstone యాప్‌లో ఉన్న జర్నల్ విండోకు ఆన్‌లో ఉంది. మీ mac పాస్‌వర్డ్‌ను వాడుతుంది. మీరు జర్నల్ PIN కూడా సెట్ చేస్తేనే మీ బ్రౌజర్‌లో తెరిచిన పేజీలు లాక్ అవుతాయి.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e70617373776f7264</key>
 	<string>mac పాస్‌వర్డ్‌తో అన్‌లాక్ చేయండి</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e706175736564</key>
@@ -807,7 +807,7 @@
 	<key>m6d61636f732e64617368626f6172646c6f636b2e7365747570</key>
 	<string>ఇక్కడ పరికర అన్‌లాక్ వాడటానికి System Settings లో mac పాస్‌వర్డ్ సెటప్ చేయండి. మీరు మీ జర్నల్ సెట్టింగ్‌లలో జర్నల్ PIN కూడా సెట్ చేయవచ్చు.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e746f67676c656661696c6564</key>
-	<string>couldn't change dashboard lock. try again.</string>
+	<string>డాష్‌బోర్డ్ లాక్ మార్చడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e746f756368</key>
 	<string>Touch ID లేదా mac పాస్‌వర్డ్‌తో అన్‌లాక్ చేయండి</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e7475726e6f6666</key>
@@ -853,7 +853,7 @@
 	<key>m6d61636f732e6465636b2e74696c652e6f726967696e2e7265636f72642e6e6f68616e646c65</key>
 	<string>పబ్లిక్ టైల్</string>
 	<key>m6d61636f732e6465636b2e756e70696e6661696c6564</key>
-	<string>couldn't remove this tile. try again.</string>
+	<string>ఈ టైల్‌ను తీసివేయడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి.</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e61626f75742e6f70656e736f757263656c6f63616c6669727374</key>
 	<string>ఓపెన్ సోర్స్, లోకల్ ఫస్ట్.</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e61626f75742e70656e64696e6773657474696e6773746162</key>
@@ -923,7 +923,7 @@
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7069636b6572656d707479</key>
 	<string>పెయిర్ అయిన ఇతర పరికరాలు లేవు</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7265706c616365636f6e6669726d626f6479</key>
-	<string>this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal.</string>
+	<string>మీ జర్నల్‌లో ఎంచుకున్న పరికరం పేరు, చరిత్ర ఈ పరికరానికి వస్తాయి. ఆ పరికరం మీ జర్నల్ యాక్సెస్‌ను కోల్పోతుంది.</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7265706c616365636f6e6669726d7469746c652e617267756d656e74</key>
 	<string>"⁨%1$@⁩" భర్తీ చేయాలా?</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e636f70792e7265706c616365636f6e6669726d7469746c6566616c6c6261636b</key>
@@ -1271,7 +1271,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617474616b656f7574</key>
 	<string>మిశ్రమ ZIP · దీన్ని ఎంచుకుంటే దిగుమతి ప్రాసెసింగ్ కోసం మొత్తం ఫైల్ మీ జర్నల్‌కు వెళ్తుంది; పూర్తయ్యాక మీ జర్నల్ అప్‌లోడ్ చేసిన కాపీని తొలగిస్తుంది.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6e65766572636865636b6564</key>
-	<string>not checked yet</string>
+	<string>ఇంకా సరిచూడలేదు</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65616363657373</key>
 	<string>solstone యాప్‌కు ⁨%1$@⁩ యాక్సెస్ లేదు. System Settings › Privacy &amp; Security › Files &amp; Foldersలో యాక్సెస్ ఇవ్వండి లేదా మరో ఫోల్డర్ ఎంచుకోండి.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65636c6f7564626f6479</key>
@@ -1897,7 +1897,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73696e6365</key>
 	<string>⁨%1$@⁩, ⁨%2$@⁩ నుండి</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63626c6f636b6564</key>
-	<string>your journal isn't taking new items right now</string>
+	<string>మీ జర్నల్ ప్రస్తుతం కొత్త అంశాలను స్వీకరించడం లేదు</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e67</key>
 	<string>⁨%1$@⁩ సింక్ అవుతున్నవి</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e676c696e676572</key>
@@ -1959,7 +1959,7 @@
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e616c6c6361756768747570</key>
 	<string>అన్నీ తాజాగా ఉన్నాయి</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e63616e74636865636b77616974696e67</key>
-	<string>can't check what's waiting on this device right now</string>
+	<string>ఈ పరికరంలో ఏవి వేచి ఉన్నాయో ప్రస్తుతం సరిచూడటం సాధ్యం కాదు</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e636f6e6669726d7468656d61726b</key>
 	<string>మార్క్‌ను నిర్ధారించండి</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e636f6e6e656374616a6f75726e616c</key>
@@ -1977,13 +1977,13 @@
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e72656d6f7665</key>
 	<string> ⁨%1$@⁩ తీసివేయాలా?</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e737461747573</key>
-	<string>status</string>
+	<string>స్థితి</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e7468697372656d6f766573746865636f70796f6e74686973646576696365736f77686174796f75726a6f75726e</key>
 	<string>ఇది ఈ పరికరంలోని కాపీని తీసివేస్తుంది, కాబట్టి మీ జర్నల్ స్వీకరించనిది దానికి చేరదు.</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e756e7772697474656e72656d6f76656661696c6564</key>
-	<string>couldn't remove this copy from this device. try again.</string>
+	<string>ఈ పరికరం నుండి ఈ కాపీని తీసివేయడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి.</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e77616974696e676f6e74686973646576696365</key>
-	<string>waiting on this device</string>
+	<string>ఈ పరికరంలో వేచి ఉన్నాయి</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e77616974696e67746f73796e63</key>
 	<string>సింక్ కోసం వేచి ఉంది</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e77686174697377616974696e67</key>
@@ -2205,7 +2205,7 @@
 	<key>m6d61636f732e666f6c646572732e72656d6f766568656164696e67</key>
 	<string>solstone యాప్ నుండి ఈ ఫోల్డర్‌ను తీసివేయాలా: ⁨%1$@⁩?</string>
 	<key>m6d61636f732e666f6c646572732e7265706f696e746661696c6564</key>
-	<string>couldn't switch to that folder. try again.</string>
+	<string>ఆ ఫోల్డర్‌కు మారడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి.</string>
 	<key>m6d61636f732e666f6c646572732e73636f70656e6f7465</key>
 	<string>ఉపఫోల్డర్‌లు కూడా చేరతాయి. పూర్తి కాని డౌన్‌లోడ్‌లు పూర్తయ్యే వరకు వేచి ఉంటాయి. దాచిన ఫైళ్లు దాటవేయబడతాయి.</string>
 	<key>m6d61636f732e666f6c646572732e73706c6974</key>
@@ -2363,11 +2363,11 @@
 	<key>m6d61636f732e6c6f63616c2e64656d6f7768657265</key>
 	<string>ఎక్కడ ఉందో చూపండి</string>
 	<key>m6d61636f732e6c6f63616c2e646f6f72637265617465</key>
-	<string>set up a journal</string>
+	<string>జర్నల్‌ను సెటప్ చేయండి</string>
 	<key>m6d61636f732e6c6f63616c2e646f6f72686176656f6e65</key>
-	<string>i already have one</string>
+	<string>నా వద్ద ఇప్పటికే ఒకటి ఉంది</string>
 	<key>m6d61636f732e6c6f63616c2e646f6f72686176656f6e65737562</key>
-	<string>paste a pairing link from your journal</string>
+	<string>మీ జర్నల్ నుండి పెయిరింగ్ లింక్‌ను పేస్ట్ చేయండి</string>
 	<key>m6d61636f732e6c6f63616c2e6578697374696e67</key>
 	<string>నాకు ఇప్పటికే జర్నల్ ఉంది</string>
 	<key>m6d61636f732e6c6f63616c2e66696e64</key>
@@ -2395,7 +2395,7 @@
 	<key>m6d61636f732e6c6f63616c2e77656c636f6d65</key>
 	<string>మీరు ఇప్పుడే స్టార్ట్ చేయవచ్చు. మీ జర్నల్‌ను కనెక్ట్ చేసే వరకు మీ జ్ఞాపకాలు ఈ పరికరంలో వేచి ఉంటాయి.</string>
 	<key>m6d61636f732e6c6f67732e6578706f72746661696c6564</key>
-	<string>couldn't read recent logs on this mac. try again.</string>
+	<string>ఈ macలో ఇటీవలి లాగ్‌లను చదవడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి.</string>
 	<key>m6d61636f732e6c6f67732e70726576696577737562736574</key>
 	<string>మొత్తం ⁨%2$@⁩ నమోదుల్లో ఇటీవలి ⁨%1$@⁩ కనిపిస్తున్నాయి. సేవ్ చేస్తే అన్నీ రాయబడతాయి.</string>
 	<key>m6d61636f732e6d656e752e71756974736f6c73746f6e65</key>
@@ -2575,7 +2575,7 @@
 	<key>m6d61636f732e70686f746f732e726561736f6e2e756e617661696c61626c65</key>
 	<string>solstone యాప్ మీ ఫోటో లైబ్రరీని తెరవలేకపోతోంది, దాంతో ఈ mac నుండి కొత్తవేవీ రావు. Photosలో మీ System Photo Library తెరిచిన తర్వాత ఇది మళ్ళీ కొనసాగుతుంది.</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e756e706169726564</key>
-	<string>connect your journal first to scan your library and choose which photos come in.</string>
+	<string>మీ లైబ్రరీని స్కాన్ చేసి ఏ ఫోటోలు రావాలో ఎంచుకోవడానికి ముందు మీ జర్నల్‌ను కనెక్ట్ చేయండి.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e6163636573736f6666</key>
 	<string>ఫోటో యాక్సెస్ ఆఫ్‌లో ఉంది.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e616c62756d636865636b</key>
@@ -2811,7 +2811,7 @@
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e73</key>
 	<string>నోటిఫికేషన్‌లు</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172656f6666696e6d61636f7373797374656d73657474696e67736f70656e73797374656d73657474696e67736e6f74696669636174696f6e73736f6c73746f6e65746f616c6c6f777468656d</key>
-	<string>notifications are off in macos System Settings. open System Settings &gt; Notifications &gt; solstone to allow them.</string>
+	<string>macos System Settingsలో నోటిఫికేషన్‌లు ఆఫ్‌లో ఉన్నాయి. వాటిని అనుమతించడానికి System Settings &gt; Notifications &gt; solstone తెరవండి.</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172656f6e666f72746869736d6163</key>
 	<string>ఈ mac కోసం నోటిఫికేషన్‌లు ఆన్‌లో ఉన్నాయి.</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172657475726e65646f6666666f72736f6c73746f6e65</key>
@@ -2825,7 +2825,7 @@
 	<key>m6d61636f732e73657474696e67732e6f70656e696e66696e646572</key>
 	<string>Finder లో తెరవండి</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e6d61636f7373797374656d73657474696e6773</key>
-	<string>open macos System Settings</string>
+	<string>macos System Settings తెరవండి</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e6e6f74696669636174696f6e686973746f7279</key>
 	<string>నోటిఫికేషన్ చరిత్ర తెరవండి</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e6e6f74696669636174696f6e73657474696e6773</key>
@@ -2907,16 +2907,16 @@
 	<key>m6d61636f732e73657474696e67732e74686569727072697661746577696e646f77737265616368796f75726a6f75726e616c</key>
 	<string>వాటి ప్రైవేట్ విండోలు మీ జర్నల్‌కు చేరతాయి.</string>
 	<key>m6d61636f732e73657474696e67732e746869736973736f6c73746f6e65666f726d61636f73746865736f6c73746f6e65</key>
-	<string>this is solstone for macos.
-the solstone app takes in what you share with it, and all of it goes into your journal.
-installed at: ⁨%1$@⁩
-files: ~/Library/Application Support/Solstone/captures/
-logs: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h
-your journal's address: ⁨%3$@⁩
+	<string>ఇది macos కోసం solstone.
+solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది, అంతా మీ జర్నల్‌లోకి వెళ్తుంది.
+ఇన్‌స్టాల్ అయిన స్థానం: ⁨%1$@⁩
+ఫైల్‌లు: ~/Library/Application Support/Solstone/captures/
+లాగ్‌లు: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h
+మీ జర్నల్ చిరునామా: ⁨%3$@⁩
 
-if intake isn't running, check home.
-if it's not syncing, check your journal.
-source: https://github.com/solpbc/solstone-macos</string>
+స్వీకరణ నడవకపోతే, హోమ్ సరిచూడండి.
+సింక్ కాకపోతే, మీ జర్నల్‌ను సరిచూడండి.
+సోర్స్: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e67732e746869736a6f75726e616c646f65736e7468617665686973746f7279796574</key>
 	<string>ఈ జర్నల్‌లో ఇంకా చరిత్ర లేదు.</string>
 	<key>m6d61636f732e73657474696e67732e746869736c696e6b6973666f7261646966666572656e746a6f75726e616c</key>
@@ -3106,39 +3106,39 @@ source: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e7465726d696e616c2e68656c7065726661696c6564</key>
 	<string>టర్మినల్ స్వీకరణ ఆగిపోయింది, తనంతట తానే మళ్ళీ స్టార్ట్ కాలేకపోయింది.</string>
 	<key>m6d61636f732e7465726d696e616c2e6d6f76656661696c6564</key>
-	<string>couldn't move solstone for tmux right now. try again.</string>
+	<string>ప్రస్తుతం solstone for tmux సాధనాన్ని తరలించడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి.</string>
 	<key>m6d61636f732e7465726d696e616c2e6d6f76656f6c64617070</key>
 	<string>solstone for tmux లోపలికి తరలించండి</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e646966666572656e746a6f75726e616c</key>
-	<string>different journal</string>
+	<string>వేరే జర్నల్</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e666f7262696464656e</key>
-	<string>journal didn't allow it</string>
+	<string>జర్నల్ అనుమతించలేదు</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e68747470737461747573</key>
-	<string>journal returned an error</string>
+	<string>జర్నల్ లోపం పంపింది</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e6a6f75726e616c746f6f6f6c64</key>
-	<string>journal is too old</string>
+	<string>జర్నల్ చాలా పాతది</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e6e6f6f6c6470616972696e67</key>
-	<string>no old pairing found</string>
+	<string>పాత పెయిరింగ్ కనిపించలేదు</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e6f7065726174696f6e636f6e666c696374</key>
-	<string>conflict to check</string>
+	<string>సరిచూడాల్సిన కాన్ఫ్లిక్ట్</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e6f74686572</key>
-	<string>will try again</string>
+	<string>మళ్ళీ ప్రయత్నిస్తుంది</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e7061697265646465766963656e6f74666f756e64</key>
-	<string>the old pairing wasn't found</string>
+	<string>పాత పెయిరింగ్ కనిపించలేదు</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e70726f746f636f6c756e737570706f72746564</key>
-	<string>journal needs an update</string>
+	<string>జర్నల్‌కు అప్‌డేట్ అవసరం</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e7265706c6179666f7262696464656e</key>
-	<string>already used</string>
+	<string>ఇప్పటికే వాడారు</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e72657175657374696e76616c6964</key>
-	<string>request wasn't accepted</string>
+	<string>అభ్యర్థన అంగీకరించలేదు</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e73656c667265706c6163656d656e74</key>
-	<string>same pairing</string>
+	<string>అదే పెయిరింగ్</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e746172676574636f6e666c696374</key>
-	<string>already replaced</string>
+	<string>ఇప్పటికే భర్తీ అయింది</string>
 	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e756e6b6e6f776e</key>
-	<string>reason unavailable</string>
+	<string>కారణం అందుబాటులో లేదు</string>
 	<key>m6d61636f732e7465726d696e616c2e756e7265616461626c65</key>
-	<string>the record of moving solstone for tmux couldn't be read. please contact support, and don't delete it.</string>
+	<string>solstone for tmux తరలింపు నమోదును చదవడం సాధ్యం కాలేదు. దయచేసి సపోర్ట్‌ను సంప్రదించండి, దాన్ని తొలగించకండి.</string>
 	<key>m6d61636f732e7465726d696e616c636f6e74696e75697479706c616e2e737461747573</key>
 	<string>స్థితి ⁨%1$@⁩</string>
 	<key>m6d61636f732e7465726d696e616c74616b656f7665722e6a6f75726e616c756e726561636861626c65</key>
@@ -3222,7 +3222,7 @@ source: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e75692e6f666e6f746573696e796f7572</key>
 	<string>⁨%1$@⁩ / ⁨%2$@⁩ నోట్‌లు మీ జర్నల్‌లో</string>
 	<key>m6d61636f732e75692e6f6b</key>
-	<string>ok</string>
+	<string>సరే</string>
 	<key>m6d61636f732e75692e6f766572346d626e6f742e6e6174697665</key>
 	<string>⁨%1$@⁩ 4 MB కంటే ఎక్కువ, పంపలేదు</string>
 	<key>m6d61636f732e75692e706169727468697361707077697468</key>
@@ -3388,7 +3388,7 @@ source: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e7569636f70792e77697468616374697669747963616e61646462726f77736572616464726573736573746f796f75726a6f75726e</key>
 	<string> ⁨%1$@⁩తో, కార్యకలాపం బ్రౌజర్ చిరునామాలను మీ జర్నల్‌కు చేర్చగలదు, స్క్రీన్ రికార్డింగ్ అందుబాటులో లేనప్పుడు విండో టైటిల్‌లు కూడా. మీరు మినహాయించిన వెబ్‌సైట్‌ల కోసం బ్రౌజర్‌లను సరిచూడటం అదే యాక్సెస్‌ను వాడుతుంది, ఈ సెట్టింగ్ ఆన్‌లో ఉన్నా ఆఫ్‌లో ఉన్నా.</string>
 	<key>m6d61636f732e756e6b6e6f776e6a6f75726e616c6e6f746963652e72656c696e6b</key>
-	<string>pair again</string>
+	<string>మళ్ళీ పెయిరింగ్ చేయండి</string>
 	<key>m6d61636f732e757064617465732e63686f6f736575706461746573696e7468656a6f75726e616c61707073</key>
 	<string>జర్నల్ యాప్ సైడ్‌బార్‌లో అప్‌డేట్‌లు ఎంచుకోండి.</string>
 	<key>m6d61636f732e757064617465732e6a6f75726e616c75706461746568656c70</key>

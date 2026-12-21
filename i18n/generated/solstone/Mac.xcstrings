@@ -1287,7 +1287,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect your journal to add email and other journal syncs."
+            "value": "verbinde dein Journal, um E-Mail und andere Journal-Abgleiche hinzuzufügen."
           }
         },
         "en-US": {
@@ -1299,49 +1299,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect your journal to add email and other journal syncs."
+            "value": "conecta tu diario para agregar correo y otras sincronizaciones del diario."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect your journal to add email and other journal syncs."
+            "value": "connecte ton journal pour ajouter les e-mails et autres synchronisations du journal."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect your journal to add email and other journal syncs."
+            "value": "ईमेल और दूसरे जर्नल सिंक जोड़ने के लिए अपने जर्नल से कनेक्ट करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect your journal to add email and other journal syncs."
+            "value": "connetti il tuo diario per aggiungere email e altre sincronizzazioni del diario."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect your journal to add email and other journal syncs."
+            "value": "အီးမေးလ်နှင့် အခြား ဂျာနယ် ထပ်တူညှိမှုများ ထည့်ရန် သင့်ဂျာနယ်ကို ချိတ်ဆက်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect your journal to add email and other journal syncs."
+            "value": "ఈమెయిల్, ఇతర జర్నల్ సింక్‌లను చేర్చడానికి మీ జర్నల్‌ను కనెక్ట్ చేయండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect your journal to add email and other journal syncs."
+            "value": "เชื่อมต่อกับ journal ของคุณเพื่อเพิ่มอีเมลและการซิงก์อื่น ๆ ของ journal"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect your journal to add email and other journal syncs."
+            "value": "连接你的 journal 即可添加电子邮件和其他 journal 同步。"
           }
         }
       }
@@ -1991,7 +1991,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "needs a journal"
+            "value": "braucht ein Journal"
           }
         },
         "en-US": {
@@ -2003,49 +2003,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "needs a journal"
+            "value": "necesita un diario"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "needs a journal"
+            "value": "nécessite un journal"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "needs a journal"
+            "value": "जर्नल चाहिए"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "needs a journal"
+            "value": "serve un diario"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "needs a journal"
+            "value": "ဂျာနယ် လိုအပ်သည်"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "needs a journal"
+            "value": "జర్నల్ అవసరం"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "needs a journal"
+            "value": "ต้องมี journal"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "needs a journal"
+            "value": "需要 journal"
           }
         }
       }
@@ -3591,7 +3591,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "sync paused"
+            "value": "Abgleich pausiert"
           }
         },
         "en-US": {
@@ -3603,49 +3603,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "sync paused"
+            "value": "sincronización en pausa"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "sync paused"
+            "value": "synchronisation en pause"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "sync paused"
+            "value": "सिंक रुका है"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "sync paused"
+            "value": "sincronizzazione in pausa"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "sync paused"
+            "value": "ထပ်တူညှိမှု ခဏရပ်ထားသည်"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "sync paused"
+            "value": "సింక్ పాజ్ అయింది"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "sync paused"
+            "value": "พักการซิงก์อยู่"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "sync paused"
+            "value": "同步已暂停"
           }
         }
       }
@@ -5923,7 +5923,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "this doesn't match the journal you paired with"
+            "value": "das stimmt nicht mit dem Journal überein, mit dem du gekoppelt bist"
           }
         },
         "en-US": {
@@ -5935,49 +5935,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "this doesn't match the journal you paired with"
+            "value": "esto no coincide con el diario con el que te vinculaste"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "this doesn't match the journal you paired with"
+            "value": "cela ne correspond pas au journal que tu as associé"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "this doesn't match the journal you paired with"
+            "value": "यह उस जर्नल से मेल नहीं खाता जिससे आपने जोड़ी बनाई है"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "this doesn't match the journal you paired with"
+            "value": "non corrisponde al diario con cui hai fatto l'abbinamento"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "this doesn't match the journal you paired with"
+            "value": "ဤအရာသည် တွဲချိတ်ထားသည့် ဂျာနယ်နှင့် မကိုက်ညီပါ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "this doesn't match the journal you paired with"
+            "value": "ఇది మీరు పెయిర్ అయిన జర్నల్‌తో సరిపోలడం లేదు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "this doesn't match the journal you paired with"
+            "value": "ไม่ตรงกับ journal ที่คุณจับคู่ไว้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "this doesn't match the journal you paired with"
+            "value": "这与你配对的 journal 不一致"
           }
         }
       }
@@ -27055,7 +27055,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "on for the journal window in the solstone app on this mac. uses your mac password. pages opened in your browser only lock if you also set a journal PIN."
+            "value": "an für das Journal-Fenster in der solstone-App auf diesem Mac. nutzt dein Mac-Passwort. Seiten, die in deinem Browser geöffnet werden, werden nur gesperrt, wenn du auch eine Journal-PIN festlegst."
           }
         },
         "en-US": {
@@ -27067,49 +27067,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "on for the journal window in the solstone app on this mac. uses your mac password. pages opened in your browser only lock if you also set a journal PIN."
+            "value": "activado para la ventana del diario en la app de solstone en esta mac. usa la contraseña de tu mac. las páginas que abres en tu navegador solo se bloquean si también configuras un PIN del diario."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "on for the journal window in the solstone app on this mac. uses your mac password. pages opened in your browser only lock if you also set a journal PIN."
+            "value": "activé pour la fenêtre du journal dans l’app solstone sur ce mac. utilise le mot de passe de ton mac. les pages ouvertes dans ton navigateur ne se verrouillent que si tu définis aussi un code PIN du journal."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "on for the journal window in the solstone app on this mac. uses your mac password. pages opened in your browser only lock if you also set a journal PIN."
+            "value": "इस Mac पर solstone ऐप में जर्नल विंडो के लिए चालू है। आपके Mac पासवर्ड का इस्तेमाल होता है। ब्राउज़र में खोले गए पेज तभी लॉक होते हैं जब आप जर्नल PIN भी सेट करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "on for the journal window in the solstone app on this mac. uses your mac password. pages opened in your browser only lock if you also set a journal PIN."
+            "value": "attivo per la finestra del diario nell'app di solstone su questo mac. usa la password del mac. le pagine aperte nel browser si bloccano solo se imposti anche un PIN del diario."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "on for the journal window in the solstone app on this mac. uses your mac password. pages opened in your browser only lock if you also set a journal PIN."
+            "value": "ဤ mac ပေါ်ရှိ solstone အက်ပ်၏ ဂျာနယ် ဝင်းဒိုးအတွက် ဖွင့်ထားသည်။ သင့် mac စကားဝှက်ကို သုံးသည်။ ဘရောက်ဇာတွင် ဖွင့်သည့် စာမျက်နှာများသည် ဂျာနယ် PIN သတ်မှတ်ထားမှသာ သော့ခတ်မည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "on for the journal window in the solstone app on this mac. uses your mac password. pages opened in your browser only lock if you also set a journal PIN."
+            "value": "ఈ macలోని solstone యాప్‌లో ఉన్న జర్నల్ విండోకు ఆన్‌లో ఉంది. మీ mac పాస్‌వర్డ్‌ను వాడుతుంది. మీరు జర్నల్ PIN కూడా సెట్ చేస్తేనే మీ బ్రౌజర్‌లో తెరిచిన పేజీలు లాక్ అవుతాయి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "on for the journal window in the solstone app on this mac. uses your mac password. pages opened in your browser only lock if you also set a journal PIN."
+            "value": "เปิดอยู่สำหรับหน้าต่าง journal ในแอป solstone บน mac เครื่องนี้ โดยใช้รหัสผ่าน mac ของคุณ หน้าที่เปิดในเบราว์เซอร์จะล็อกเฉพาะเมื่อคุณตั้ง PIN ของ journal ด้วย"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "on for the journal window in the solstone app on this mac. uses your mac password. pages opened in your browser only lock if you also set a journal PIN."
+            "value": "已为这台 mac 上 solstone 应用内的 journal 窗口开启，使用你的 mac 密码。在浏览器中打开的页面只有在同时设置了 journal PIN 时才会锁定。"
           }
         }
       }
@@ -27439,7 +27439,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't change dashboard lock. try again."
+            "value": "die Dashboard-Sperre konnte nicht geändert werden. versuch es noch einmal."
           }
         },
         "en-US": {
@@ -27451,49 +27451,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't change dashboard lock. try again."
+            "value": "no se pudo cambiar el bloqueo del panel. vuelve a intentarlo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't change dashboard lock. try again."
+            "value": "impossible de modifier le verrouillage du tableau de bord. réessaie."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't change dashboard lock. try again."
+            "value": "डैशबोर्ड लॉक बदला नहीं जा सका। फिर कोशिश करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't change dashboard lock. try again."
+            "value": "non è stato possibile modificare il blocco del pannello. riprova."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't change dashboard lock. try again."
+            "value": "ဒက်ရှ်ဘုတ် သော့ခတ်မှုကို ပြောင်းမရပါ။ ထပ်စမ်းပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't change dashboard lock. try again."
+            "value": "డాష్‌బోర్డ్ లాక్ మార్చడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't change dashboard lock. try again."
+            "value": "เปลี่ยนการล็อกแดชบอร์ดไม่ได้ ลองอีกครั้ง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't change dashboard lock. try again."
+            "value": "无法更改仪表盘锁定设置。重试。"
           }
         }
       }
@@ -29763,7 +29763,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't remove this tile. try again."
+            "value": "diese Kachel konnte nicht entfernt werden. versuch es noch einmal."
           }
         },
         "en-US": {
@@ -29775,49 +29775,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't remove this tile. try again."
+            "value": "no se pudo quitar este mosaico. vuelve a intentarlo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't remove this tile. try again."
+            "value": "impossible de retirer cette tuile. réessaie."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't remove this tile. try again."
+            "value": "यह टाइल हटाई नहीं जा सकी। फिर कोशिश करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't remove this tile. try again."
+            "value": "non è stato possibile rimuovere questo riquadro. riprova."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't remove this tile. try again."
+            "value": "ဤ tile ကို ဖယ်ရှားမရပါ။ ထပ်စမ်းပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't remove this tile. try again."
+            "value": "ఈ టైల్‌ను తీసివేయడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't remove this tile. try again."
+            "value": "นำไทล์นี้ออกไม่ได้ ลองอีกครั้ง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't remove this tile. try again."
+            "value": "无法移除这张卡片。重试。"
           }
         }
       }
@@ -32003,7 +32003,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal."
+            "value": "dieses Gerät übernimmt den Namen und Verlauf des gewählten Geräts in deinem Journal. das gewählte Gerät verliert den Zugriff auf dein Journal."
           }
         },
         "en-US": {
@@ -32015,49 +32015,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal."
+            "value": "este dispositivo asume el nombre y el historial del dispositivo elegido en tu diario. el dispositivo elegido perderá el acceso a tu diario."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal."
+            "value": "cet appareil reprend le nom et l’historique de l’appareil sélectionné dans ton journal. l’appareil sélectionné perdra l’accès à ton journal."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal."
+            "value": "यह डिवाइस आपके जर्नल में चुने गए डिवाइस का नाम और उसका इतिहास ले लेता है। चुने गए डिवाइस की आपके जर्नल तक पहुँच खत्म हो जाएगी।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal."
+            "value": "questo dispositivo assume il nome e la cronologia del dispositivo selezionato nel tuo diario. il dispositivo selezionato perderà l'accesso al tuo diario."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal."
+            "value": "ဤစက်သည် ရွေးထားသည့် စက်၏ သင့်ဂျာနယ်ထဲရှိ အမည်နှင့် ယခင်မှတ်တမ်းကို ဆက်လက်ရယူသုံးမည်။ ရွေးထားသည့် စက်သည် သင့်ဂျာနယ်သို့ ဝင်ရောက်အသုံးပြုခွင့် ဆုံးရှုံးမည်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal."
+            "value": "మీ జర్నల్‌లో ఎంచుకున్న పరికరం పేరు, చరిత్ర ఈ పరికరానికి వస్తాయి. ఆ పరికరం మీ జర్నల్ యాక్సెస్‌ను కోల్పోతుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal."
+            "value": "อุปกรณ์นี้จะรับช่วงชื่อและประวัติของอุปกรณ์ที่เลือกใน journal ของคุณ ส่วนอุปกรณ์ที่เลือกจะเข้าถึง journal ของคุณไม่ได้อีก"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "this device takes over the selected device's name and history in your journal. the selected device will lose access to your journal."
+            "value": "这台设备会接管所选设备在你的 journal 中的名称和历史。所选设备将失去对你的 journal 的访问权限。"
           }
         }
       }
@@ -43707,7 +43707,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "not checked yet"
+            "value": "noch nicht geprüft"
           }
         },
         "en-US": {
@@ -43719,49 +43719,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "not checked yet"
+            "value": "sin revisar todavía"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "not checked yet"
+            "value": "pas encore vérifié"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "not checked yet"
+            "value": "अभी तक जाँचा नहीं गया"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "not checked yet"
+            "value": "non ancora controllato"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "not checked yet"
+            "value": "မစစ်ဆေးရသေးပါ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "not checked yet"
+            "value": "ఇంకా సరిచూడలేదు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "not checked yet"
+            "value": "ยังไม่เคยตรวจสอบ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "not checked yet"
+            "value": "尚未检查"
           }
         }
       }
@@ -82483,7 +82483,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal isn't taking new items right now"
+            "value": "dein Journal nimmt gerade keine neuen Elemente entgegen"
           }
         },
         "en-US": {
@@ -82495,49 +82495,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal isn't taking new items right now"
+            "value": "tu diario no está recibiendo elementos nuevos en este momento"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal isn't taking new items right now"
+            "value": "ton journal n’accepte pas de nouveaux éléments pour l’instant"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal isn't taking new items right now"
+            "value": "आपका जर्नल अभी नए आइटम नहीं ले रहा है"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal isn't taking new items right now"
+            "value": "il tuo diario non sta ricevendo nuovi elementi in questo momento"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal isn't taking new items right now"
+            "value": "သင့်ဂျာနယ်သည် ယခု အရာအသစ်များကို လက်မခံနေပါ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal isn't taking new items right now"
+            "value": "మీ జర్నల్ ప్రస్తుతం కొత్త అంశాలను స్వీకరించడం లేదు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal isn't taking new items right now"
+            "value": "ตอนนี้ journal ของคุณยังไม่รับรายการใหม่"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal isn't taking new items right now"
+            "value": "你的 journal 目前不接收新内容"
           }
         }
       }
@@ -84467,7 +84467,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "can't check what's waiting on this device right now"
+            "value": "gerade kann nicht geprüft werden, was auf diesem Gerät wartet"
           }
         },
         "en-US": {
@@ -84479,49 +84479,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "can't check what's waiting on this device right now"
+            "value": "no se puede revisar lo que espera en este dispositivo ahora"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "can't check what's waiting on this device right now"
+            "value": "impossible de vérifier ce qui attend sur cet appareil pour l’instant"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "can't check what's waiting on this device right now"
+            "value": "अभी यह नहीं जाँचा जा सका कि इस डिवाइस पर क्या प्रतीक्षा में है"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "can't check what's waiting on this device right now"
+            "value": "non è stato possibile controllare cosa è in attesa su questo dispositivo ora"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "can't check what's waiting on this device right now"
+            "value": "ဤစက်တွင် စောင့်နေသည့်အရာများကို ယခု စစ်ဆေးမရပါ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "can't check what's waiting on this device right now"
+            "value": "ఈ పరికరంలో ఏవి వేచి ఉన్నాయో ప్రస్తుతం సరిచూడటం సాధ్యం కాదు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "can't check what's waiting on this device right now"
+            "value": "ตอนนี้ตรวจสอบรายการที่รออยู่บนอุปกรณ์นี้ไม่ได้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "can't check what's waiting on this device right now"
+            "value": "目前无法检查这台设备上正在等待的内容"
           }
         }
       }
@@ -85043,7 +85043,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "status"
+            "value": "Status"
           }
         },
         "en-US": {
@@ -85055,49 +85055,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "status"
+            "value": "estado"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "status"
+            "value": "état"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "status"
+            "value": "स्थिति"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "status"
+            "value": "stato"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "status"
+            "value": "အခြေအနေ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "status"
+            "value": "స్థితి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "status"
+            "value": "สถานะ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "status"
+            "value": "状态"
           }
         }
       }
@@ -85171,7 +85171,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't remove this copy from this device. try again."
+            "value": "diese Kopie konnte nicht von diesem Gerät entfernt werden. versuch es noch einmal."
           }
         },
         "en-US": {
@@ -85183,49 +85183,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't remove this copy from this device. try again."
+            "value": "no se pudo quitar esta copia de este dispositivo. vuelve a intentarlo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't remove this copy from this device. try again."
+            "value": "impossible de retirer cette copie de cet appareil. réessaie."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't remove this copy from this device. try again."
+            "value": "इस डिवाइस से यह कॉपी हटाई नहीं जा सकी। फिर कोशिश करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't remove this copy from this device. try again."
+            "value": "non è stato possibile rimuovere questa copia da questo dispositivo. riprova."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't remove this copy from this device. try again."
+            "value": "ဤမိတ္တူကို ဤစက်မှ ဖယ်ရှားမရပါ။ ထပ်စမ်းပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't remove this copy from this device. try again."
+            "value": "ఈ పరికరం నుండి ఈ కాపీని తీసివేయడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't remove this copy from this device. try again."
+            "value": "นำสำเนานี้ออกจากอุปกรณ์นี้ไม่ได้ ลองอีกครั้ง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't remove this copy from this device. try again."
+            "value": "无法从这台设备移除这份副本。重试。"
           }
         }
       }
@@ -85235,7 +85235,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting on this device"
+            "value": "wartet auf diesem Gerät"
           }
         },
         "en-US": {
@@ -85247,49 +85247,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting on this device"
+            "value": "en espera en este dispositivo"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting on this device"
+            "value": "en attente sur cet appareil"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting on this device"
+            "value": "इस डिवाइस पर प्रतीक्षा में"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting on this device"
+            "value": "in attesa su questo dispositivo"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting on this device"
+            "value": "ဤစက်တွင် စောင့်နေသည်"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting on this device"
+            "value": "ఈ పరికరంలో వేచి ఉన్నాయి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting on this device"
+            "value": "รออยู่บนอุปกรณ์นี้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "waiting on this device"
+            "value": "在这台设备上等待"
           }
         }
       }
@@ -100859,7 +100859,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't switch to that folder. try again."
+            "value": "zu diesem Ordner konnte nicht gewechselt werden. versuch es noch einmal."
           }
         },
         "en-US": {
@@ -100871,49 +100871,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't switch to that folder. try again."
+            "value": "no se pudo cambiar a esa carpeta. vuelve a intentarlo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't switch to that folder. try again."
+            "value": "impossible de passer à ce dossier. réessaie."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't switch to that folder. try again."
+            "value": "उस फ़ोल्डर पर बदला नहीं जा सका। फिर कोशिश करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't switch to that folder. try again."
+            "value": "non è stato possibile passare a quella cartella. riprova."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't switch to that folder. try again."
+            "value": "ထိုဖိုင်တွဲသို့ ပြောင်းမရပါ။ ထပ်စမ်းပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't switch to that folder. try again."
+            "value": "ఆ ఫోల్డర్‌కు మారడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't switch to that folder. try again."
+            "value": "สลับไปใช้โฟลเดอร์นั้นไม่ได้ ลองอีกครั้ง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't switch to that folder. try again."
+            "value": "无法切换到该文件夹。重试。"
           }
         }
       }
@@ -106199,7 +106199,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "set up a journal"
+            "value": "Journal einrichten"
           }
         },
         "en-US": {
@@ -106211,49 +106211,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "set up a journal"
+            "value": "configurar un diario"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "set up a journal"
+            "value": "configurer un journal"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "set up a journal"
+            "value": "जर्नल सेट अप करें"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "set up a journal"
+            "value": "configura un diario"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "set up a journal"
+            "value": "ဂျာနယ် စီစဉ်သတ်မှတ်"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "set up a journal"
+            "value": "జర్నల్‌ను సెటప్ చేయండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "set up a journal"
+            "value": "ตั้งค่า journal"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "set up a journal"
+            "value": "设置 journal"
           }
         }
       }
@@ -106263,7 +106263,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "i already have one"
+            "value": "ich habe schon eins"
           }
         },
         "en-US": {
@@ -106275,49 +106275,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "i already have one"
+            "value": "ya tengo uno"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "i already have one"
+            "value": "j’en ai déjà un"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "i already have one"
+            "value": "मेरे पास पहले से एक है"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "i already have one"
+            "value": "ne ho già uno"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "i already have one"
+            "value": "ဂျာနယ် ရှိပြီးသားဖြစ်သည်"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "i already have one"
+            "value": "నా వద్ద ఇప్పటికే ఒకటి ఉంది"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "i already have one"
+            "value": "มีอยู่แล้ว"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "i already have one"
+            "value": "我已有一个"
           }
         }
       }
@@ -106327,7 +106327,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "paste a pairing link from your journal"
+            "value": "Kopplungslink aus deinem Journal einfügen"
           }
         },
         "en-US": {
@@ -106339,49 +106339,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "paste a pairing link from your journal"
+            "value": "pega un enlace de vinculación de tu diario"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "paste a pairing link from your journal"
+            "value": "coller un lien d’association depuis ton journal"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "paste a pairing link from your journal"
+            "value": "अपने जर्नल से जोड़ी बनाने का लिंक पेस्ट करें"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "paste a pairing link from your journal"
+            "value": "incolla un link di abbinamento dal tuo diario"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "paste a pairing link from your journal"
+            "value": "သင့်ဂျာနယ်မှ တွဲချိတ်လင့်ခ် ကူးထည့်"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "paste a pairing link from your journal"
+            "value": "మీ జర్నల్ నుండి పెయిరింగ్ లింక్‌ను పేస్ట్ చేయండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "paste a pairing link from your journal"
+            "value": "วางลิงก์จับคู่จาก journal ของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "paste a pairing link from your journal"
+            "value": "粘贴来自 journal 的配对链接"
           }
         }
       }
@@ -107223,7 +107223,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't read recent logs on this mac. try again."
+            "value": "die letzten Protokolle auf diesem Mac konnten nicht gelesen werden. versuch es noch einmal."
           }
         },
         "en-US": {
@@ -107235,49 +107235,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't read recent logs on this mac. try again."
+            "value": "no se pudieron leer los registros recientes en esta mac. vuelve a intentarlo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't read recent logs on this mac. try again."
+            "value": "impossible de lire les logs récents sur ce mac. réessaie."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't read recent logs on this mac. try again."
+            "value": "इस Mac पर हाल के लॉग पढ़े नहीं जा सके। फिर कोशिश करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't read recent logs on this mac. try again."
+            "value": "non è stato possibile leggere i registri recenti su questo mac. riprova."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't read recent logs on this mac. try again."
+            "value": "ဤ mac ပေါ်ရှိ လတ်တလော လုပ်ဆောင်မှုမှတ်တမ်းများကို ဖတ်မရပါ။ ထပ်စမ်းပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't read recent logs on this mac. try again."
+            "value": "ఈ macలో ఇటీవలి లాగ్‌లను చదవడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't read recent logs on this mac. try again."
+            "value": "อ่านบันทึกระบบล่าสุดบน mac เครื่องนี้ไม่ได้ ลองอีกครั้ง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't read recent logs on this mac. try again."
+            "value": "无法读取这台 mac 上的近期日志。重试。"
           }
         }
       }
@@ -113835,7 +113835,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect your journal first to scan your library and choose which photos come in."
+            "value": "verbinde zuerst dein Journal, um deine Fotomediathek zu prüfen und zu wählen, welche Fotos hereinkommen."
           }
         },
         "en-US": {
@@ -113847,49 +113847,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect your journal first to scan your library and choose which photos come in."
+            "value": "conecta primero tu diario para revisar tu fototeca y elegir qué fotos entran."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect your journal first to scan your library and choose which photos come in."
+            "value": "connecte d’abord ton journal pour analyser ta photothèque et choisir quelles photos entrent."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect your journal first to scan your library and choose which photos come in."
+            "value": "अपनी लाइब्रेरी स्कैन करने और यह चुनने के लिए कि कौन-सी फ़ोटो आएँ, पहले अपने जर्नल से कनेक्ट करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect your journal first to scan your library and choose which photos come in."
+            "value": "connetti prima il tuo diario per scansionare la tua libreria e scegliere quali foto entrano."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect your journal first to scan your library and choose which photos come in."
+            "value": "သင့်ဓာတ်ပုံစုကို စကင်ဖတ်ပြီး မည်သည့်ဓာတ်ပုံများ ဝင်လာမည်ကို ရွေးရန် သင့်ဂျာနယ်ကို ဦးစွာ ချိတ်ဆက်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect your journal first to scan your library and choose which photos come in."
+            "value": "మీ లైబ్రరీని స్కాన్ చేసి ఏ ఫోటోలు రావాలో ఎంచుకోవడానికి ముందు మీ జర్నల్‌ను కనెక్ట్ చేయండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect your journal first to scan your library and choose which photos come in."
+            "value": "เชื่อมต่อกับ journal ของคุณก่อนเพื่อสแกนคลังรูปภาพและเลือกว่าจะนำเข้ารูปภาพใด"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "connect your journal first to scan your library and choose which photos come in."
+            "value": "先连接你的 journal，再扫描图库并选择要导入的照片。"
           }
         }
       }
@@ -122523,7 +122523,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "notifications are off in macos System Settings. open System Settings > Notifications > solstone to allow them."
+            "value": "Benachrichtigungen sind in den macOS-Systemeinstellungen aus. öffne Systemeinstellungen > Mitteilungen > solstone, um sie zu erlauben."
           }
         },
         "en-US": {
@@ -122535,49 +122535,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "notifications are off in macos System Settings. open System Settings > Notifications > solstone to allow them."
+            "value": "las notificaciones están desactivadas en Configuración del Sistema de macos. abre Configuración del Sistema > Notificaciones > solstone para permitirlas."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "notifications are off in macos System Settings. open System Settings > Notifications > solstone to allow them."
+            "value": "les notifications sont désactivées dans Réglages Système de macos. ouvre Réglages Système > Notifications > solstone pour les autoriser."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "notifications are off in macos System Settings. open System Settings > Notifications > solstone to allow them."
+            "value": "macOS सिस्टम सेटिंग्ज़ में सूचनाएँ बंद हैं। उन्हें अनुमति देने के लिए सिस्टम सेटिंग्ज़ > सूचनाएँ > solstone खोलें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "notifications are off in macos System Settings. open System Settings > Notifications > solstone to allow them."
+            "value": "le notifiche sono disattive nelle Impostazioni di Sistema di macos. apri Impostazioni di Sistema > Notifiche > solstone per consentirle."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "notifications are off in macos System Settings. open System Settings > Notifications > solstone to allow them."
+            "value": "macos System Settings တွင် အသိပေးချက်များ ပိတ်ထားသည်။ ခွင့်ပြုရန် System Settings > Notifications > solstone ကို ဖွင့်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "notifications are off in macos System Settings. open System Settings > Notifications > solstone to allow them."
+            "value": "macos System Settingsలో నోటిఫికేషన్‌లు ఆఫ్‌లో ఉన్నాయి. వాటిని అనుమతించడానికి System Settings > Notifications > solstone తెరవండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "notifications are off in macos System Settings. open System Settings > Notifications > solstone to allow them."
+            "value": "ปิดการแจ้งเตือนอยู่ในการตั้งค่าระบบของ macos เปิดการตั้งค่าระบบ > การแจ้งเตือน > solstone เพื่ออนุญาต"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "notifications are off in macos System Settings. open System Settings > Notifications > solstone to allow them."
+            "value": "macos 系统设置中已关闭通知。打开“系统设置”›“通知”›“solstone”即可允许通知。"
           }
         }
       }
@@ -122971,7 +122971,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "open macos System Settings"
+            "value": "macOS-Systemeinstellungen öffnen"
           }
         },
         "en-US": {
@@ -122983,49 +122983,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "open macos System Settings"
+            "value": "abrir Configuración del Sistema de macos"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "open macos System Settings"
+            "value": "ouvrir Réglages Système de macos"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "open macos System Settings"
+            "value": "macOS सिस्टम सेटिंग्ज़ खोलें"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "open macos System Settings"
+            "value": "apri Impostazioni di Sistema di macos"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "open macos System Settings"
+            "value": "macos System Settings ကို ဖွင့်"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "open macos System Settings"
+            "value": "macos System Settings తెరవండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "open macos System Settings"
+            "value": "เปิดการตั้งค่าระบบของ macos"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "open macos System Settings"
+            "value": "打开 macos 系统设置"
           }
         }
       }
@@ -125595,7 +125595,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "this is solstone for macos.\nthe solstone app takes in what you share with it, and all of it goes into your journal.\ninstalled at: ⁨%1$@⁩\nfiles: ~/Library/Application Support/Solstone/captures/\nlogs: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nyour journal's address: ⁨%3$@⁩\n\nif intake isn't running, check home.\nif it's not syncing, check your journal.\nsource: https://github.com/solpbc/solstone-macos"
+            "value": "das ist solstone für den Mac.\ndie solstone-App nimmt entgegen, was du mit ihr teilst, und all das geht in dein Journal.\ninstalliert unter: ⁨%1$@⁩\nDateien: ~/Library/Application Support/Solstone/captures/\nProtokolle: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nAdresse deines Journals: ⁨%3$@⁩\n\nwenn die Annahme nicht läuft, prüfe Start.\nwenn nicht abgeglichen wird, prüfe dein Journal.\nQuelle: https://github.com/solpbc/solstone-macos"
           }
         },
         "en-US": {
@@ -125607,49 +125607,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "this is solstone for macos.\nthe solstone app takes in what you share with it, and all of it goes into your journal.\ninstalled at: ⁨%1$@⁩\nfiles: ~/Library/Application Support/Solstone/captures/\nlogs: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nyour journal's address: ⁨%3$@⁩\n\nif intake isn't running, check home.\nif it's not syncing, check your journal.\nsource: https://github.com/solpbc/solstone-macos"
+            "value": "esto es solstone para macos.\nla app de solstone recibe lo que compartes con ella, y todo va a tu diario.\ninstalado en: ⁨%1$@⁩\narchivos: ~/Library/Application Support/Solstone/captures/\nregistros: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\ndirección de tu diario: ⁨%3$@⁩\n\nsi la recepción no está en ejecución, revisa inicio.\nsi no está sincronizando, revisa tu diario.\nfuente: https://github.com/solpbc/solstone-macos"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "this is solstone for macos.\nthe solstone app takes in what you share with it, and all of it goes into your journal.\ninstalled at: ⁨%1$@⁩\nfiles: ~/Library/Application Support/Solstone/captures/\nlogs: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nyour journal's address: ⁨%3$@⁩\n\nif intake isn't running, check home.\nif it's not syncing, check your journal.\nsource: https://github.com/solpbc/solstone-macos"
+            "value": "voici solstone pour macos.\nl’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal.\ninstallation : ⁨%1$@⁩\nfichiers : ~/Library/Application Support/Solstone/captures/\nlogs : /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nadresse de ton journal : ⁨%3$@⁩\n\nsi la réception ne tourne pas, vérifie accueil.\nsi la synchronisation ne se fait pas, vérifie ton journal.\nsource : https://github.com/solpbc/solstone-macos"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "this is solstone for macos.\nthe solstone app takes in what you share with it, and all of it goes into your journal.\ninstalled at: ⁨%1$@⁩\nfiles: ~/Library/Application Support/Solstone/captures/\nlogs: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nyour journal's address: ⁨%3$@⁩\n\nif intake isn't running, check home.\nif it's not syncing, check your journal.\nsource: https://github.com/solpbc/solstone-macos"
+            "value": "यह macOS के लिए solstone है।\nआप जो साझा करें, solstone ऐप उसे लेता है और वह सब आपके जर्नल में जाता है।\nइंस्टॉल की जगह: ⁨%1$@⁩\nफ़ाइलें: ~/Library/Application Support/Solstone/captures/\nलॉग: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nआपके जर्नल का पता: ⁨%3$@⁩\n\nअगर डेटा लेना चालू नहीं है, तो होम देखें।\nअगर सिंक नहीं हो रहा, तो अपना जर्नल देखें।\nसोर्स: https://github.com/solpbc/solstone-macos"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "this is solstone for macos.\nthe solstone app takes in what you share with it, and all of it goes into your journal.\ninstalled at: ⁨%1$@⁩\nfiles: ~/Library/Application Support/Solstone/captures/\nlogs: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nyour journal's address: ⁨%3$@⁩\n\nif intake isn't running, check home.\nif it's not syncing, check your journal.\nsource: https://github.com/solpbc/solstone-macos"
+            "value": "questo è solstone per macos.\nl'app di solstone prende ciò che condividi con lei, e tutto va nel tuo diario.\ninstallato in: ⁨%1$@⁩\nfile: ~/Library/Application Support/Solstone/captures/\nregistri: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nindirizzo del tuo diario: ⁨%3$@⁩\n\nse la ricezione non è in esecuzione, controlla inizio.\nse non si sincronizza, controlla il tuo diario.\nfonte: https://github.com/solpbc/solstone-macos"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "this is solstone for macos.\nthe solstone app takes in what you share with it, and all of it goes into your journal.\ninstalled at: ⁨%1$@⁩\nfiles: ~/Library/Application Support/Solstone/captures/\nlogs: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nyour journal's address: ⁨%3$@⁩\n\nif intake isn't running, check home.\nif it's not syncing, check your journal.\nsource: https://github.com/solpbc/solstone-macos"
+            "value": "ဤသည်မှာ macos အတွက် solstone ဖြစ်သည်။\nsolstone အက်ပ်သည် သင်မျှဝေသည့်အရာများကို လက်ခံပြီး အားလုံးသည် သင့်ဂျာနယ်ထဲသို့ ရောက်သွားသည်။\nထည့်သွင်းထားရာ : ⁨%1$@⁩\nဖိုင်များ : ~/Library/Application Support/Solstone/captures/\nလုပ်ဆောင်မှုမှတ်တမ်းများ : /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nသင့်ဂျာနယ်လိပ်စာ : ⁨%3$@⁩\n\nလက်ခံရရှိမှု မလည်ပတ်နေပါက ပင်မတွင် စစ်ဆေးပါ။\nထပ်တူမညှိနေပါက သင့်ဂျာနယ်တွင် စစ်ဆေးပါ။\nကုဒ်ရင်းမြစ် : https://github.com/solpbc/solstone-macos"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "this is solstone for macos.\nthe solstone app takes in what you share with it, and all of it goes into your journal.\ninstalled at: ⁨%1$@⁩\nfiles: ~/Library/Application Support/Solstone/captures/\nlogs: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nyour journal's address: ⁨%3$@⁩\n\nif intake isn't running, check home.\nif it's not syncing, check your journal.\nsource: https://github.com/solpbc/solstone-macos"
+            "value": "ఇది macos కోసం solstone.\nsolstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది, అంతా మీ జర్నల్‌లోకి వెళ్తుంది.\nఇన్‌స్టాల్ అయిన స్థానం: ⁨%1$@⁩\nఫైల్‌లు: ~/Library/Application Support/Solstone/captures/\nలాగ్‌లు: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nమీ జర్నల్ చిరునామా: ⁨%3$@⁩\n\nస్వీకరణ నడవకపోతే, హోమ్ సరిచూడండి.\nసింక్ కాకపోతే, మీ జర్నల్‌ను సరిచూడండి.\nసోర్స్: https://github.com/solpbc/solstone-macos"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "this is solstone for macos.\nthe solstone app takes in what you share with it, and all of it goes into your journal.\ninstalled at: ⁨%1$@⁩\nfiles: ~/Library/Application Support/Solstone/captures/\nlogs: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nyour journal's address: ⁨%3$@⁩\n\nif intake isn't running, check home.\nif it's not syncing, check your journal.\nsource: https://github.com/solpbc/solstone-macos"
+            "value": "นี่คือ solstone สำหรับ macos\nแอป solstone รับสิ่งที่คุณแชร์ แล้วทั้งหมดจะเข้าสู่ journal ของคุณ\nตำแหน่งที่ติดตั้ง: ⁨%1$@⁩\nไฟล์: ~/Library/Application Support/Solstone/captures/\nบันทึกระบบ: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nที่อยู่ของ journal ของคุณ: ⁨%3$@⁩\n\nหากการรับข้อมูลไม่ทำงาน ให้ตรวจสอบหน้าหลัก\nหากไม่ซิงก์ ให้ตรวจสอบ journal ของคุณ\nที่เก็บโค้ด: https://github.com/solpbc/solstone-macos"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "this is solstone for macos.\nthe solstone app takes in what you share with it, and all of it goes into your journal.\ninstalled at: ⁨%1$@⁩\nfiles: ~/Library/Application Support/Solstone/captures/\nlogs: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\nyour journal's address: ⁨%3$@⁩\n\nif intake isn't running, check home.\nif it's not syncing, check your journal.\nsource: https://github.com/solpbc/solstone-macos"
+            "value": "这是用于 macos 的 solstone。\nsolstone 应用收下你分享给它的内容，全部进入你的 journal。\n安装位置：⁨%1$@⁩\n文件：~/Library/Application Support/Solstone/captures/\n日志：/usr/bin/log show --predicate '⁨%2$@⁩' --last 1h\n你的 journal 的地址：⁨%3$@⁩\n\n如果接收没有在运行，检查主页。\n如果没有在同步，检查你的 journal。\n来源：https://github.com/solpbc/solstone-macos"
           }
         }
       }
@@ -134515,7 +134515,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't move solstone for tmux right now. try again."
+            "value": "solstone für tmux konnte gerade nicht verschoben werden. versuch es noch einmal."
           }
         },
         "en-US": {
@@ -134527,49 +134527,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't move solstone for tmux right now. try again."
+            "value": "no se pudo mover solstone para tmux ahora. vuelve a intentarlo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't move solstone for tmux right now. try again."
+            "value": "impossible de déplacer solstone for tmux pour l’instant. réessaie."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't move solstone for tmux right now. try again."
+            "value": "अभी solstone for tmux को ले जाया नहीं जा सका। फिर कोशिश करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't move solstone for tmux right now. try again."
+            "value": "non è stato possibile spostare solstone for tmux in questo momento. riprova."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't move solstone for tmux right now. try again."
+            "value": "solstone for tmux ကို ယခု ရွှေ့မရပါ။ ထပ်စမ်းပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't move solstone for tmux right now. try again."
+            "value": "ప్రస్తుతం solstone for tmux సాధనాన్ని తరలించడం సాధ్యం కాలేదు. మళ్ళీ ప్రయత్నించండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't move solstone for tmux right now. try again."
+            "value": "ตอนนี้ย้าย solstone สำหรับ tmux ไม่ได้ ลองอีกครั้ง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "couldn't move solstone for tmux right now. try again."
+            "value": "目前无法移动 solstone for tmux。重试。"
           }
         }
       }
@@ -134643,7 +134643,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "different journal"
+            "value": "anderes Journal"
           }
         },
         "en-US": {
@@ -134655,49 +134655,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "different journal"
+            "value": "otro diario"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "different journal"
+            "value": "journal différent"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "different journal"
+            "value": "अलग जर्नल"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "different journal"
+            "value": "diario diverso"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "different journal"
+            "value": "မတူသည့် ဂျာနယ်"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "different journal"
+            "value": "వేరే జర్నల్"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "different journal"
+            "value": "คนละ journal"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "different journal"
+            "value": "不同的 journal"
           }
         }
       }
@@ -134707,7 +134707,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal didn't allow it"
+            "value": "Journal hat es nicht erlaubt"
           }
         },
         "en-US": {
@@ -134719,49 +134719,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal didn't allow it"
+            "value": "tu diario no lo permitió"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal didn't allow it"
+            "value": "non autorisé par le journal"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal didn't allow it"
+            "value": "जर्नल ने अनुमति नहीं दी"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal didn't allow it"
+            "value": "il diario non lo ha consentito"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal didn't allow it"
+            "value": "ဂျာနယ်က ခွင့်မပြုခဲ့ပါ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal didn't allow it"
+            "value": "జర్నల్ అనుమతించలేదు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal didn't allow it"
+            "value": "journal ไม่อนุญาต"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal didn't allow it"
+            "value": "journal 未允许"
           }
         }
       }
@@ -134771,7 +134771,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal returned an error"
+            "value": "Journal hat einen Fehler zurückgegeben"
           }
         },
         "en-US": {
@@ -134783,49 +134783,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal returned an error"
+            "value": "el diario devolvió un error"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal returned an error"
+            "value": "erreur renvoyée par le journal"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal returned an error"
+            "value": "जर्नल ने त्रुटि भेजी"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal returned an error"
+            "value": "il diario ha restituito un errore"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal returned an error"
+            "value": "ဂျာနယ်မှ အမှား ပြန်ပို့ခဲ့သည်"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal returned an error"
+            "value": "జర్నల్ లోపం పంపింది"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal returned an error"
+            "value": "journal ส่งข้อผิดพลาดกลับมา"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal returned an error"
+            "value": "journal 返回了错误"
           }
         }
       }
@@ -134835,7 +134835,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal is too old"
+            "value": "Journal ist zu alt"
           }
         },
         "en-US": {
@@ -134847,49 +134847,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal is too old"
+            "value": "el diario es demasiado antiguo"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal is too old"
+            "value": "journal trop ancien"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal is too old"
+            "value": "जर्नल बहुत पुराना है"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal is too old"
+            "value": "il diario è troppo vecchio"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal is too old"
+            "value": "ဂျာနယ် ဗားရှင်း ဟောင်းလွန်းသည်"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal is too old"
+            "value": "జర్నల్ చాలా పాతది"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal is too old"
+            "value": "journal เวอร์ชันเก่าเกินไป"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal is too old"
+            "value": "journal 版本过旧"
           }
         }
       }
@@ -134899,7 +134899,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "no old pairing found"
+            "value": "keine alte Kopplung gefunden"
           }
         },
         "en-US": {
@@ -134911,49 +134911,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "no old pairing found"
+            "value": "no se encontró una vinculación anterior"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "no old pairing found"
+            "value": "aucune ancienne association trouvée"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "no old pairing found"
+            "value": "कोई पुरानी जोड़ी नहीं मिली"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "no old pairing found"
+            "value": "nessun vecchio abbinamento trovato"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "no old pairing found"
+            "value": "တွဲချိတ်မှုအဟောင်း မတွေ့ပါ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "no old pairing found"
+            "value": "పాత పెయిరింగ్ కనిపించలేదు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "no old pairing found"
+            "value": "ไม่พบการจับคู่เดิม"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "no old pairing found"
+            "value": "未找到旧配对"
           }
         }
       }
@@ -134963,7 +134963,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "conflict to check"
+            "value": "Konflikt zu prüfen"
           }
         },
         "en-US": {
@@ -134975,49 +134975,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "conflict to check"
+            "value": "conflicto por revisar"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "conflict to check"
+            "value": "conflit à vérifier"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "conflict to check"
+            "value": "जाँचने लायक टकराव"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "conflict to check"
+            "value": "conflitto da controllare"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "conflict to check"
+            "value": "စစ်ဆေးရန် ထပ်တိုက်မှု ရှိသည်"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "conflict to check"
+            "value": "సరిచూడాల్సిన కాన్ఫ్లిక్ట్"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "conflict to check"
+            "value": "มีความขัดแย้งที่ต้องตรวจสอบ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "conflict to check"
+            "value": "需要检查冲突"
           }
         }
       }
@@ -135027,7 +135027,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "will try again"
+            "value": "wird erneut versucht"
           }
         },
         "en-US": {
@@ -135039,49 +135039,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "will try again"
+            "value": "se volverá a intentar"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "will try again"
+            "value": "nouvelle tentative prévue"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "will try again"
+            "value": "फिर कोशिश होगी"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "will try again"
+            "value": "riproverà"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "will try again"
+            "value": "ထပ်စမ်းမည်"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "will try again"
+            "value": "మళ్ళీ ప్రయత్నిస్తుంది"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "will try again"
+            "value": "จะลองอีกครั้ง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "will try again"
+            "value": "会重试"
           }
         }
       }
@@ -135091,7 +135091,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "the old pairing wasn't found"
+            "value": "die alte Kopplung wurde nicht gefunden"
           }
         },
         "en-US": {
@@ -135103,49 +135103,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "the old pairing wasn't found"
+            "value": "no se encontró la vinculación anterior"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "the old pairing wasn't found"
+            "value": "ancienne association introuvable"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "the old pairing wasn't found"
+            "value": "पुरानी जोड़ी नहीं मिली"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "the old pairing wasn't found"
+            "value": "il vecchio abbinamento non è stato trovato"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "the old pairing wasn't found"
+            "value": "တွဲချိတ်မှုအဟောင်းကို ရှာမတွေ့ခဲ့ပါ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "the old pairing wasn't found"
+            "value": "పాత పెయిరింగ్ కనిపించలేదు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "the old pairing wasn't found"
+            "value": "ไม่พบการจับคู่เดิม"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "the old pairing wasn't found"
+            "value": "未找到旧配对记录"
           }
         }
       }
@@ -135155,7 +135155,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal needs an update"
+            "value": "Journal braucht eine Aktualisierung"
           }
         },
         "en-US": {
@@ -135167,49 +135167,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal needs an update"
+            "value": "el diario necesita una actualización"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal needs an update"
+            "value": "mise à jour du journal nécessaire"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal needs an update"
+            "value": "जर्नल को अपडेट चाहिए"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal needs an update"
+            "value": "il diario ha bisogno di un aggiornamento"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal needs an update"
+            "value": "ဂျာနယ်ကို အပ်ဒိတ်လုပ်ရန် လိုသည်"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal needs an update"
+            "value": "జర్నల్‌కు అప్‌డేట్ అవసరం"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal needs an update"
+            "value": "ต้องอัปเดต journal"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal needs an update"
+            "value": "journal 需要更新"
           }
         }
       }
@@ -135219,7 +135219,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "already used"
+            "value": "bereits verwendet"
           }
         },
         "en-US": {
@@ -135231,49 +135231,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "already used"
+            "value": "ya se usó"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "already used"
+            "value": "déjà utilisé"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "already used"
+            "value": "पहले से इस्तेमाल हो चुका"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "already used"
+            "value": "già usato"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "already used"
+            "value": "အသုံးပြုပြီးသား ဖြစ်သည်"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "already used"
+            "value": "ఇప్పటికే వాడారు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "already used"
+            "value": "ถูกใช้ไปแล้ว"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "already used"
+            "value": "已被使用"
           }
         }
       }
@@ -135283,7 +135283,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "request wasn't accepted"
+            "value": "Anfrage wurde nicht angenommen"
           }
         },
         "en-US": {
@@ -135295,49 +135295,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "request wasn't accepted"
+            "value": "no se aceptó la solicitud"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "request wasn't accepted"
+            "value": "requête refusée"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "request wasn't accepted"
+            "value": "अनुरोध स्वीकार नहीं हुआ"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "request wasn't accepted"
+            "value": "richiesta non accettata"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "request wasn't accepted"
+            "value": "တောင်းဆိုချက်ကို လက်မခံခဲ့ပါ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "request wasn't accepted"
+            "value": "అభ్యర్థన అంగీకరించలేదు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "request wasn't accepted"
+            "value": "คำขอไม่ได้รับการยอมรับ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "request wasn't accepted"
+            "value": "请求未被接受"
           }
         }
       }
@@ -135347,7 +135347,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "same pairing"
+            "value": "selbe Kopplung"
           }
         },
         "en-US": {
@@ -135359,49 +135359,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "same pairing"
+            "value": "misma vinculación"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "same pairing"
+            "value": "même association"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "same pairing"
+            "value": "वही जोड़ी"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "same pairing"
+            "value": "stesso abbinamento"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "same pairing"
+            "value": "တူညီသည့် တွဲချိတ်မှု"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "same pairing"
+            "value": "అదే పెయిరింగ్"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "same pairing"
+            "value": "การจับคู่เดียวกัน"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "same pairing"
+            "value": "同一配对"
           }
         }
       }
@@ -135411,7 +135411,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "already replaced"
+            "value": "bereits ersetzt"
           }
         },
         "en-US": {
@@ -135423,49 +135423,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "already replaced"
+            "value": "ya se reemplazó"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "already replaced"
+            "value": "déjà remplacé"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "already replaced"
+            "value": "पहले से बदला जा चुका"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "already replaced"
+            "value": "già sostituito"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "already replaced"
+            "value": "အစားထိုးပြီးသား ဖြစ်သည်"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "already replaced"
+            "value": "ఇప్పటికే భర్తీ అయింది"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "already replaced"
+            "value": "แทนที่แล้ว"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "already replaced"
+            "value": "已被替换"
           }
         }
       }
@@ -135475,7 +135475,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "reason unavailable"
+            "value": "Grund nicht verfügbar"
           }
         },
         "en-US": {
@@ -135487,49 +135487,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "reason unavailable"
+            "value": "motivo no disponible"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "reason unavailable"
+            "value": "raison indisponible"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "reason unavailable"
+            "value": "कारण उपलब्ध नहीं"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "reason unavailable"
+            "value": "motivo non disponibile"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "reason unavailable"
+            "value": "အကြောင်းရင်း မရနိုင်ပါ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "reason unavailable"
+            "value": "కారణం అందుబాటులో లేదు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "reason unavailable"
+            "value": "ไม่ทราบสาเหตุ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "reason unavailable"
+            "value": "原因不可用"
           }
         }
       }
@@ -135539,7 +135539,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "the record of moving solstone for tmux couldn't be read. please contact support, and don't delete it."
+            "value": "der Datensatz zum Verschieben von solstone für tmux konnte nicht gelesen werden. bitte wende dich an den Support und lösche ihn nicht."
           }
         },
         "en-US": {
@@ -135551,49 +135551,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "the record of moving solstone for tmux couldn't be read. please contact support, and don't delete it."
+            "value": "no se pudo leer el registro del traslado de solstone para tmux. por favor contacta a soporte y no lo elimines."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "the record of moving solstone for tmux couldn't be read. please contact support, and don't delete it."
+            "value": "impossible de lire l’enregistrement du déplacement de solstone for tmux. contacte l’assistance et ne le supprime pas."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "the record of moving solstone for tmux couldn't be read. please contact support, and don't delete it."
+            "value": "solstone for tmux को ले जाने का रिकॉर्ड पढ़ा नहीं जा सका। कृपया सहायता टीम से संपर्क करें और इसे मिटाएँ नहीं।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "the record of moving solstone for tmux couldn't be read. please contact support, and don't delete it."
+            "value": "non è stato possibile leggere il registro dello spostamento di solstone for tmux. per favore contatta il supporto e non eliminarlo."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "the record of moving solstone for tmux couldn't be read. please contact support, and don't delete it."
+            "value": "solstone for tmux ရွှေ့ပြောင်းမှု မှတ်တမ်းကို ဖတ်မရခဲ့ပါ။ ပံ့ပိုးကူညီမှုထံ ဆက်သွယ်ပါ။ ၎င်းကို မဖျက်ပါနှင့်။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "the record of moving solstone for tmux couldn't be read. please contact support, and don't delete it."
+            "value": "solstone for tmux తరలింపు నమోదును చదవడం సాధ్యం కాలేదు. దయచేసి సపోర్ట్‌ను సంప్రదించండి, దాన్ని తొలగించకండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "the record of moving solstone for tmux couldn't be read. please contact support, and don't delete it."
+            "value": "อ่านบันทึกการย้าย solstone สำหรับ tmux ไม่ได้ ติดต่อฝ่ายช่วยเหลือ และอย่าลบบันทึกนี้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "the record of moving solstone for tmux couldn't be read. please contact support, and don't delete it."
+            "value": "无法读取移动 solstone for tmux 的记录。请联系支持，不要删除它。"
           }
         }
       }
@@ -138523,19 +138523,19 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "ok"
+            "value": "aceptar"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ok"
+            "value": "OK"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ok"
+            "value": "ठीक है"
           }
         },
         "it": {
@@ -138547,25 +138547,25 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ok"
+            "value": "အိုကေ"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ok"
+            "value": "సరే"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ok"
+            "value": "ตกลง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "ok"
+            "value": "确定"
           }
         }
       }
@@ -144043,7 +144043,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "pair again"
+            "value": "erneut koppeln"
           }
         },
         "en-US": {
@@ -144055,49 +144055,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "pair again"
+            "value": "volver a vincular"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "pair again"
+            "value": "associer de nouveau"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "pair again"
+            "value": "फिर जोड़ी बनाएँ"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "pair again"
+            "value": "abbina di nuovo"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "pair again"
+            "value": "ပြန်တွဲချိတ်"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "pair again"
+            "value": "మళ్ళీ పెయిరింగ్ చేయండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "pair again"
+            "value": "จับคู่อีกครั้ง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "pair again"
+            "value": "重新配对"
           }
         }
       }
