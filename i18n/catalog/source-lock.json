@@ -11163,7 +11163,7 @@
     },
     {
       "id": "macos.copy.journalmarkconfirmsubtext",
-      "source": "e2114a3894d42de416b30f540c898011753b7fa19a2cfb489210f8912291239e",
+      "source": "e5ddae89e21960da4926f97d5c3c449eb45e7cb35d24c831eeb5d6581b537510",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
@@ -12031,7 +12031,7 @@
     },
     {
       "id": "macos.copy.linkingagaintakesapairinglinkget",
-      "source": "073bbb1d1118c05b4787464a511cabfe7892c3d2fce19b393d3698afe6cb27f1",
+      "source": "922f42f0b3baae820486a87d641ce5d4a6622ff721b2810f6ea1be5bf0ba3136",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
@@ -14759,7 +14759,7 @@
     },
     {
       "id": "macos.copy.samemachinelinkrefused",
-      "source": "abb6e1d83c60adc8290016a5ef0182a8a61b24746b19b30e7b2b7c854da4509a",
+      "source": "154961ee95059913294f45dd5b49ba7cb48dac7ca3bbdaf5c29badec2e980306",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
@@ -14821,7 +14821,7 @@
     },
     {
       "id": "macos.copy.samemachinelinkunexpected",
-      "source": "6f0d442c7cc076bba777548059f141554af6b61ae1cbb891be6cf9f1c6de8acf",
+      "source": "d1a73c3d7364d9e82e3c28c7f6ea5ecf91ee323d9cb8912851871997f27fd644",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
@@ -24741,7 +24741,7 @@
     },
     {
       "id": "macos.copy.thismacissetupfora",
-      "source": "0ec8bcd6bdffb529081d9cb64394cd454f1c89dd466d0fdabe4ff4715bb0cbe2",
+      "source": "bd8e433487a34fb82e8b825247d3cb614b29cea7a4ddc2d443122c75d1f54834",
       "contract": "4ba578967cdbed18901a1b78812ed2877003996df9c1d28420d93869115fb32a",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
@@ -85329,7 +85329,7 @@
     },
     {
       "id": "macos.pairing.compare",
-      "source": "74791259666bbb8bb468779f8106e2cfcf3df804a136938cd39f6832c4cbb02b",
+      "source": "56218e06481526bb54bd1872a3fa34833fdb440180d8c0cf6d754cd8b3782a8a",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
@@ -86755,7 +86755,7 @@
     },
     {
       "id": "macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink",
-      "source": "37a2d6b547ace52ce5593593cec2e34beb9711af4e90257a791cca862160fbb0",
+      "source": "fcc290d116554ef39de07e190f830e6b04fb46bf157f91a44de50450da98a2f6",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [
@@ -86817,7 +86817,7 @@
     },
     {
       "id": "macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres",
-      "source": "9c998994b1d6a023ed7a81b8369f1929eb817ca8ce2dfda8b9e54e243678d747",
+      "source": "d663cc40ea472ddce4c4c009d5f0fa771d5579de1a07b9f0e3761f230c26b9f5",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",
       "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "locales": [

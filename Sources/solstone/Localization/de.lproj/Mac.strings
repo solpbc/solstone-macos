@@ -335,7 +335,7 @@
 	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b636f6e6669726d616374696f6e</key>
 	<string>die mark deines Journals bestätigen</string>
 	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b636f6e6669726d73756274657874</key>
-	<string>dein Journal zeigt dieselbe mark in seiner Netzwerk-App. sie sollte genau übereinstimmen.</string>
+	<string>your journal shows this same mark in its network view. it should match, exactly.</string>
 	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b68656c64</key>
 	<string>wartet darauf, dass du die mark deines Journals bestätigst</string>
 	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b68656c6463617074696f6e</key>
@@ -363,7 +363,7 @@
 	<key>m6d61636f732e636f70792e6c696d697473646973636c6f73757265</key>
 	<string>Diagnose in die Zwischenablage kopiert</string>
 	<key>m6d61636f732e636f70792e6c696e6b696e67616761696e74616b65736170616972696e676c696e6b676574</key>
-	<string>erneutes Verknüpfen braucht einen Kopplungslink. hol einen aus der Netzwerk-App deines Journals und füge ihn unten ein.</string>
+	<string>linking again takes a pairing link. get one from your journal's network view and paste it below.</string>
 	<key>m6d61636f732e636f70792e6d656e75626172613131796177616974696e676d61726b636f6e6669726d6174696f6e</key>
 	<string>solstone · die mark deines Journals bestätigen</string>
 	<key>m6d61636f732e636f70792e6d656e75626172613131796572726f72</key>
@@ -451,9 +451,9 @@
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b6f746865726a6f75726e616c</key>
 	<string>dieser Mac ist schon mit einem Journal auf einem anderen Gerät gekoppelt.</string>
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b72656675736564</key>
-	<string>dein Journal auf diesem Mac hat die Anfrage zum Verknüpfen nicht angenommen. versuch es noch einmal oder füge unten einen Kopplungslink aus der Netzwerk-App deines Journals ein.</string>
+	<string>your journal on this mac didn't accept the request to link. try again, or paste a pairing link from your journal's network view below.</string>
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b756e6578706563746564</key>
-	<string>dein Journal auf diesem Mac hat etwas zurückgeschickt, das die solstone-App nicht verwenden konnte. versuch es noch einmal oder füge unten einen Kopplungslink aus der Netzwerk-App deines Journals ein.</string>
+	<string>your journal on this mac sent back something the solstone app couldn't use. try again, or paste a pairing link from your journal's network view below.</string>
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b756e66696e6973686564</key>
 	<string>Verknüpfung nicht abgeschlossen. versuch es noch einmal.</string>
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b756e726561636861626c65</key>
@@ -773,7 +773,7 @@
 	<key>m6d61636f732e636f70792e7468657365747570636f756c646e746265636865636b6564</key>
 	<string>die Ersteinrichtung konnte nicht geprüft werden</string>
 	<key>m6d61636f732e636f70792e746869736d616369737365747570666f7261</key>
-	<string>dieser Mac ist für ein Journal unter ⁨%1$@⁩ eingerichtet. zum erneuten Verknüpfen brauchst du einen Kopplungslink aus der Netzwerk-App dieses Journals. füge ihn unten ein.</string>
+	<string>this mac is set up for a journal at ⁨%1$@⁩, so linking again takes a pairing link from that journal. get one from its network view and paste it below.</string>
 	<key>m6d61636f732e636f70792e7472696564</key>
 	<string>versucht ⁨%1$@⁩</string>
 	<key>m6d61636f732e636f70792e7472696564616e64</key>
@@ -2451,7 +2451,7 @@
 	<key>m6d61636f732e70616972696e672e616c7265616479706169726564</key>
 	<string>dieser Mac ist schon gekoppelt. deine aktuelle Kopplung hat sich nicht geändert.</string>
 	<key>m6d61636f732e70616972696e672e636f6d70617265</key>
-	<string>vergleiche beide Bilder, ihre Farben und Winkel sowie beide Wörter mit der mark in der Netzwerk-App deines Journals.</string>
+	<string>compare both pictures, their colors and angles, and both words with the mark in your journal's network view.</string>
 	<key>m6d61636f732e70616972696e672e64657461696c73</key>
 	<string>vollständige mark</string>
 	<key>m6d61636f732e70616972696e672e646973636f6e6e6563746669727374</key>
@@ -2497,9 +2497,9 @@
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e746869736c696e6b6973666f7261646966666572656e746a6f75726e616c6765746166726573686c696e6b6672</key>
 	<string>dieser Link ist für ein anderes Journal. hol dir einen neuen Link aus dem gewünschten Journal.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e7468697370616972696e6777696e646f77636c6f7365646f72657870697265646765746166726573686c696e6b</key>
-	<string>dieses Kopplungsfenster wurde geschlossen oder ist abgelaufen. hol dir einen neuen Link aus der Netzwerk-App deines Journals und versuch es noch einmal.</string>
+	<string>this pairing window closed or expired. get a fresh link from your journal's network view and try again.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e796f75726a6f75726e616c6469646e746163636570747468697370616972696e676c696e6b6765746166726573</key>
-	<string>dein Journal hat diesen Kopplungslink nicht angenommen. hol dir einen neuen Link aus seiner Netzwerk-App und versuch es noch einmal.</string>
+	<string>your journal didn't accept this pairing link. get a fresh link from its network view and try again.</string>
 	<key>m6d61636f732e70617573652e6d656e75686f757273</key>
 	<string>pausiert, noch ⁨%1$@⁩ h</string>
 	<key>m6d61636f732e70617573652e6d656e75686f7572736d696e75746573</key>

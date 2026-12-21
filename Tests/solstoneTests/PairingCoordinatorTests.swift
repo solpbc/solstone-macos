@@ -1742,7 +1742,7 @@ struct PairingCoordinatorTests {
     @Test func pairingWindowClosedMapsToStaleLink() async throws {
         await expectCeremonyFailure(PairError.pairingWindowClosed, mapsTo: .staleLink)
         await expectCeremonyFailure(DialError.pairingWindowClosed, mapsTo: .staleLink)
-        #expect(PairingFailure.staleLink.message == "this pairing window closed or expired. get a fresh link from your journal's network app and try again.")
+        #expect(PairingFailure.staleLink.message == MacStrings.macos_pairingcoordinator_thispairingwindowclosedorexpiredgetafreshlink())
     }
 
     @Test func lanClosedBeforeResponseMapsToConnectionDropped() async throws {

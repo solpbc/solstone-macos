@@ -335,7 +335,7 @@
 	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b636f6e6669726d616374696f6e</key>
 	<string>确认你的 journal 标记</string>
 	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b636f6e6669726d73756274657874</key>
-	<string>你的 journal 会在网络应用里显示同一个标记。两边的标记应完全一致。</string>
+	<string>your journal shows this same mark in its network view. it should match, exactly.</string>
 	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b68656c64</key>
 	<string>正在等你确认你的 journal 标记</string>
 	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b68656c6463617074696f6e</key>
@@ -363,7 +363,7 @@
 	<key>m6d61636f732e636f70792e6c696d697473646973636c6f73757265</key>
 	<string>诊断信息已复制到剪贴板</string>
 	<key>m6d61636f732e636f70792e6c696e6b696e67616761696e74616b65736170616972696e676c696e6b676574</key>
-	<string>再次关联需要配对链接。从你的 journal 的网络应用获取一条，并粘贴到下方。</string>
+	<string>linking again takes a pairing link. get one from your journal's network view and paste it below.</string>
 	<key>m6d61636f732e636f70792e6d656e75626172613131796177616974696e676d61726b636f6e6669726d6174696f6e</key>
 	<string>solstone · 确认你的 journal 的标记</string>
 	<key>m6d61636f732e636f70792e6d656e75626172613131796572726f72</key>
@@ -451,9 +451,9 @@
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b6f746865726a6f75726e616c</key>
 	<string>这台 mac 已经和另一台设备上的 journal 配对。</string>
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b72656675736564</key>
-	<string>你在这台 mac 上的 journal 没有接受关联请求。重试，或在下方粘贴来自你的 journal 的网络应用的配对链接。</string>
+	<string>your journal on this mac didn't accept the request to link. try again, or paste a pairing link from your journal's network view below.</string>
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b756e6578706563746564</key>
-	<string>你在这台 mac 上的 journal 发回了 solstone 应用无法使用的内容。重试，或在下方粘贴来自你的 journal 的网络应用的配对链接。</string>
+	<string>your journal on this mac sent back something the solstone app couldn't use. try again, or paste a pairing link from your journal's network view below.</string>
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b756e66696e6973686564</key>
 	<string>关联没有完成。重试。</string>
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b756e726561636861626c65</key>
@@ -773,7 +773,7 @@
 	<key>m6d61636f732e636f70792e7468657365747570636f756c646e746265636865636b6564</key>
 	<string>无法检查首次设置</string>
 	<key>m6d61636f732e636f70792e746869736d616369737365747570666f7261</key>
-	<string>这台 mac 已为位于 ⁨%1$@⁩ 的 journal 完成设置，因此再次连接需要那个 journal 的配对链接。从它的网络应用获取一个，并粘贴到下方。</string>
+	<string>this mac is set up for a journal at ⁨%1$@⁩, so linking again takes a pairing link from that journal. get one from its network view and paste it below.</string>
 	<key>m6d61636f732e636f70792e7472696564</key>
 	<string>试过 ⁨%1$@⁩</string>
 	<key>m6d61636f732e636f70792e7472696564616e64</key>
@@ -2451,7 +2451,7 @@
 	<key>m6d61636f732e70616972696e672e616c7265616479706169726564</key>
 	<string>这台 mac 已配对。你当前的配对未更改。</string>
 	<key>m6d61636f732e70616972696e672e636f6d70617265</key>
-	<string>将两张图片、它们的颜色和角度以及两个词，与你的 journal 网络应用中的标记比对。</string>
+	<string>compare both pictures, their colors and angles, and both words with the mark in your journal's network view.</string>
 	<key>m6d61636f732e70616972696e672e64657461696c73</key>
 	<string>完整标记</string>
 	<key>m6d61636f732e70616972696e672e646973636f6e6e6563746669727374</key>
@@ -2497,9 +2497,9 @@
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e746869736c696e6b6973666f7261646966666572656e746a6f75726e616c6765746166726573686c696e6b6672</key>
 	<string>此链接属于另一个 journal。从你想要的 journal 获取新链接。</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e7468697370616972696e6777696e646f77636c6f7365646f72657870697265646765746166726573686c696e6b</key>
-	<string>可配对的时间已结束或已过期。从你的 journal 的网络应用获取新链接，然后重试。</string>
+	<string>this pairing window closed or expired. get a fresh link from your journal's network view and try again.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e796f75726a6f75726e616c6469646e746163636570747468697370616972696e676c696e6b6765746166726573</key>
-	<string>你的 journal 没有接受这个配对链接。从它的网络应用获取新链接，然后重试。</string>
+	<string>your journal didn't accept this pairing link. get a fresh link from its network view and try again.</string>
 	<key>m6d61636f732e70617573652e6d656e75686f757273</key>
 	<string>已暂停，还剩 ⁨%1$@⁩ 小时</string>
 	<key>m6d61636f732e70617573652e6d656e75686f7572736d696e75746573</key>

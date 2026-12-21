@@ -182,7 +182,7 @@ macos.copy.journalmarkconfirmaction = confirm your journal's mark
 
 macos.copy.journalmarkconfirmedline = this is your journal
 
-macos.copy.journalmarkconfirmsubtext = your journal shows this same mark in its network app. it should match, exactly.
+macos.copy.journalmarkconfirmsubtext = your journal shows this same mark in its network view. it should match, exactly.
 
 macos.copy.journalmarkheld = waiting for you to confirm your journal's mark
 
@@ -210,7 +210,7 @@ macos.copy.lastseen = last seen { $relative }
 
 macos.copy.limitsdisclosure = diagnostics copied to the clipboard
 
-macos.copy.linkingagaintakesapairinglinkget = linking again takes a pairing link. get one from your journal's network app and paste it below.
+macos.copy.linkingagaintakesapairinglinkget = linking again takes a pairing link. get one from your journal's network view and paste it below.
 
 macos.copy.menubara11yawaitingmarkconfirmation = solstone · confirm your journal's mark
 
@@ -298,9 +298,9 @@ macos.copy.samemachinelinkcredentialsunavailable = this mac couldn't read its sa
 
 macos.copy.samemachinelinkotherjournal = this mac is already paired with a journal on another device.
 
-macos.copy.samemachinelinkrefused = your journal on this mac didn't accept the request to link. try again, or paste a pairing link from your journal's network app below.
+macos.copy.samemachinelinkrefused = your journal on this mac didn't accept the request to link. try again, or paste a pairing link from your journal's network view below.
 
-macos.copy.samemachinelinkunexpected = your journal on this mac sent back something the solstone app couldn't use. try again, or paste a pairing link from your journal's network app below.
+macos.copy.samemachinelinkunexpected = your journal on this mac sent back something the solstone app couldn't use. try again, or paste a pairing link from your journal's network view below.
 
 macos.copy.samemachinelinkunfinished = linking didn't finish. try again.
 
@@ -620,7 +620,7 @@ macos.copy.thebrowsersetupcouldntbechanged = the browser setup couldn't be chang
 
 macos.copy.thesetupcouldntbechecked = the setup couldn't be checked
 
-macos.copy.thismacissetupfora = this mac is set up for a journal at { $address }, so linking again takes a pairing link from that journal. get one from its network app and paste it below.
+macos.copy.thismacissetupfora = this mac is set up for a journal at { $address }, so linking again takes a pairing link from that journal. get one from its network view and paste it below.
 
 macos.copy.tried = tried { $last }
 
@@ -1193,9 +1193,9 @@ macos.pairingcoordinator.pairinglinkversionisunsupported = pairing link version 
 
 macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = this link is for a different journal. get a fresh link from the journal you want.
 
-macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = this pairing window closed or expired. get a fresh link from your journal's network app and try again.
+macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = this pairing window closed or expired. get a fresh link from your journal's network view and try again.
 
-macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = your journal didn't accept this pairing link. get a fresh link from its network app and try again.
+macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = your journal didn't accept this pairing link. get a fresh link from its network view and try again.
 
 macos.pausemanager.hrs = { $value0 }{ $slot0 }hrs
 
@@ -3919,7 +3919,7 @@ macos.pairing.alreadypaired = this mac is already paired. your current pairing h
 
 macos.pairing.disconnectfirst = this mac is already paired. disconnect this mac first to pair a new journal. your current pairing hasn't changed.
 
-macos.pairing.compare = compare both pictures, their colors and angles, and both words with the mark in your journal's network app.
+macos.pairing.compare = compare both pictures, their colors and angles, and both words with the mark in your journal's network view.
 
 macos.pairing.details = full mark
 

@@ -12335,61 +12335,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "dein Journal zeigt dieselbe mark in seiner Netzwerk-App. sie sollte genau übereinstimmen."
+            "value": "your journal shows this same mark in its network view. it should match, exactly."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal shows this same mark in its network app. it should match, exactly."
+            "value": "your journal shows this same mark in its network view. it should match, exactly."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "tu diario muestra esta misma marca en su app de red. debe coincidir exactamente."
+            "value": "your journal shows this same mark in its network view. it should match, exactly."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ton journal affiche cette même marque dans son app réseau. elle doit correspondre exactement."
+            "value": "your journal shows this same mark in its network view. it should match, exactly."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपका जर्नल अपने नेटवर्क ऐप में यही निशान दिखाता है। दोनों निशान बिल्कुल एक जैसे होने चाहिए।"
+            "value": "your journal shows this same mark in its network view. it should match, exactly."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "il tuo diario mostra la stessa marca nell'app di rete. deve corrispondere esattamente."
+            "value": "your journal shows this same mark in its network view. it should match, exactly."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ဂျာနယ်၏ ကွန်ရက်အက်ပ်တွင် ဤအမှတ်အသားကို ပြထားသည်။ အတိအကျ ကိုက်ညီရမည်။"
+            "value": "your journal shows this same mark in its network view. it should match, exactly."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మీ జర్నల్ తన నెట్‌వర్క్ యాప్‌లో ఇదే మార్క్ చూపిస్తుంది. అది కచ్చితంగా సరిపోవాలి."
+            "value": "your journal shows this same mark in its network view. it should match, exactly."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal ของคุณแสดงเครื่องหมายเดียวกันในแอปเครือข่าย เครื่องหมายต้องตรงกันทุกประการ"
+            "value": "your journal shows this same mark in its network view. it should match, exactly."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的 journal 会在网络应用里显示同一个标记。两边的标记应完全一致。"
+            "value": "your journal shows this same mark in its network view. it should match, exactly."
           }
         }
       }
@@ -13231,61 +13231,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "erneutes Verknüpfen braucht einen Kopplungslink. hol einen aus der Netzwerk-App deines Journals und füge ihn unten ein."
+            "value": "linking again takes a pairing link. get one from your journal's network view and paste it below."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "linking again takes a pairing link. get one from your journal's network app and paste it below."
+            "value": "linking again takes a pairing link. get one from your journal's network view and paste it below."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "volver a vincular requiere un enlace de vinculación. obtén uno de la app de red de tu diario y pégalo abajo."
+            "value": "linking again takes a pairing link. get one from your journal's network view and paste it below."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "il faut un lien d’association pour refaire l’association. récupère-le dans l’app réseau de ton journal et colle-le ci-dessous."
+            "value": "linking again takes a pairing link. get one from your journal's network view and paste it below."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "फिर से जोड़ने के लिए जोड़ी बनाने का लिंक चाहिए। अपने जर्नल के नेटवर्क ऐप से लिंक लें और नीचे पेस्ट करें।"
+            "value": "linking again takes a pairing link. get one from your journal's network view and paste it below."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "collegare di nuovo richiede un link di abbinamento. ottienine uno dall'app di rete del tuo diario e incollalo sotto."
+            "value": "linking again takes a pairing link. get one from your journal's network view and paste it below."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ပြန်ချိတ်ရန် တွဲချိတ်လင့်ခ် လိုသည်။ ဂျာနယ်၏ ကွန်ရက်အက်ပ်မှ လင့်ခ်တစ်ခုယူပြီး အောက်တွင် ကူးထည့်ပါ။"
+            "value": "linking again takes a pairing link. get one from your journal's network view and paste it below."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మళ్ళీ లింక్ చేయాలంటే పెయిరింగ్ లింక్ కావాలి. మీ జర్నల్ నెట్‌వర్క్ యాప్ నుండి ఒకటి తీసుకుని కింద పేస్ట్ చేయండి."
+            "value": "linking again takes a pairing link. get one from your journal's network view and paste it below."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ต้องใช้ลิงก์จับคู่เพื่อเชื่อมโยงอีกครั้ง รับลิงก์จากแอปเครือข่ายใน journal ของคุณแล้ววางด้านล่าง"
+            "value": "linking again takes a pairing link. get one from your journal's network view and paste it below."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "再次关联需要配对链接。从你的 journal 的网络应用获取一条，并粘贴到下方。"
+            "value": "linking again takes a pairing link. get one from your journal's network view and paste it below."
           }
         }
       }
@@ -16047,61 +16047,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "dein Journal auf diesem Mac hat die Anfrage zum Verknüpfen nicht angenommen. versuch es noch einmal oder füge unten einen Kopplungslink aus der Netzwerk-App deines Journals ein."
+            "value": "your journal on this mac didn't accept the request to link. try again, or paste a pairing link from your journal's network view below."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal on this mac didn't accept the request to link. try again, or paste a pairing link from your journal's network app below."
+            "value": "your journal on this mac didn't accept the request to link. try again, or paste a pairing link from your journal's network view below."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "tu diario en esta mac no aceptó la solicitud de vinculación. vuelve a intentarlo, o pega un enlace de vinculación de la app de red de tu diario abajo."
+            "value": "your journal on this mac didn't accept the request to link. try again, or paste a pairing link from your journal's network view below."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ton journal sur ce mac n’a pas accepté la demande d’association. réessaie ou colle ci-dessous un lien d’association de l’app réseau de ton journal."
+            "value": "your journal on this mac didn't accept the request to link. try again, or paste a pairing link from your journal's network view below."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इस Mac पर आपके जर्नल ने जुड़ने का अनुरोध स्वीकार नहीं किया। फिर कोशिश करें या अपने जर्नल के नेटवर्क ऐप से जोड़ी बनाने का लिंक लेकर नीचे पेस्ट करें।"
+            "value": "your journal on this mac didn't accept the request to link. try again, or paste a pairing link from your journal's network view below."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "il diario su questo mac ha rifiutato il collegamento. riprova o incolla qui sotto un link di abbinamento dalla sua app di rete."
+            "value": "your journal on this mac didn't accept the request to link. try again, or paste a pairing link from your journal's network view below."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ဤ mac ပေါ်ရှိ ဂျာနယ်က ချိတ်ဆက်ရန် တောင်းဆိုချက်ကို လက်မခံပါ။ ထပ်စမ်းပါ၊ သို့မဟုတ် ဂျာနယ်၏ ကွန်ရက်အက်ပ်မှ တွဲချိတ်လင့်ခ်ကို အောက်တွင် ကူးထည့်ပါ။"
+            "value": "your journal on this mac didn't accept the request to link. try again, or paste a pairing link from your journal's network view below."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఈ mac‌లోని మీ జర్నల్ లింక్ అభ్యర్థనను అంగీకరించలేదు. మళ్ళీ ప్రయత్నించండి, లేదా మీ జర్నల్ నెట్‌వర్క్ యాప్ నుండి పెయిరింగ్ లింక్‌ను కింద పేస్ట్ చేయండి."
+            "value": "your journal on this mac didn't accept the request to link. try again, or paste a pairing link from your journal's network view below."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal ของคุณบน mac เครื่องนี้ไม่รับคำขอเชื่อมโยง ลองอีกครั้งหรือวางลิงก์จับคู่จากแอปเครือข่ายใน journal ของคุณด้านล่าง"
+            "value": "your journal on this mac didn't accept the request to link. try again, or paste a pairing link from your journal's network view below."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你在这台 mac 上的 journal 没有接受关联请求。重试，或在下方粘贴来自你的 journal 的网络应用的配对链接。"
+            "value": "your journal on this mac didn't accept the request to link. try again, or paste a pairing link from your journal's network view below."
           }
         }
       }
@@ -16111,61 +16111,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "dein Journal auf diesem Mac hat etwas zurückgeschickt, das die solstone-App nicht verwenden konnte. versuch es noch einmal oder füge unten einen Kopplungslink aus der Netzwerk-App deines Journals ein."
+            "value": "your journal on this mac sent back something the solstone app couldn't use. try again, or paste a pairing link from your journal's network view below."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal on this mac sent back something the solstone app couldn't use. try again, or paste a pairing link from your journal's network app below."
+            "value": "your journal on this mac sent back something the solstone app couldn't use. try again, or paste a pairing link from your journal's network view below."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "tu diario en esta mac devolvió algo que la app de solstone no pudo usar. vuelve a intentarlo, o pega un enlace de vinculación de la app de red de tu diario abajo."
+            "value": "your journal on this mac sent back something the solstone app couldn't use. try again, or paste a pairing link from your journal's network view below."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ton journal sur ce mac a renvoyé quelque chose que l’app solstone n’a pas pu utiliser. réessaie ou colle ci-dessous un lien d’association de l’app réseau de ton journal."
+            "value": "your journal on this mac sent back something the solstone app couldn't use. try again, or paste a pairing link from your journal's network view below."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इस Mac पर आपके जर्नल ने ऐसा जवाब भेजा जिसे solstone ऐप इस्तेमाल नहीं कर सका। फिर कोशिश करें या अपने जर्नल के नेटवर्क ऐप से जोड़ी बनाने का लिंक लेकर नीचे पेस्ट करें।"
+            "value": "your journal on this mac sent back something the solstone app couldn't use. try again, or paste a pairing link from your journal's network view below."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'app di solstone non ha potuto usare la risposta del diario su questo mac. riprova o incolla qui sotto un link di abbinamento dalla sua app di rete."
+            "value": "your journal on this mac sent back something the solstone app couldn't use. try again, or paste a pairing link from your journal's network view below."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ဤ mac ပေါ်ရှိ ဂျာနယ်က solstone အက်ပ် အသုံးမပြုနိုင်သည့် အရာတစ်ခုကို ပြန်ပို့ခဲ့သည်။ ထပ်စမ်းပါ၊ သို့မဟုတ် ဂျာနယ်၏ ကွန်ရက်အက်ပ်မှ တွဲချိတ်လင့်ခ်ကို အောက်တွင် ကူးထည့်ပါ။"
+            "value": "your journal on this mac sent back something the solstone app couldn't use. try again, or paste a pairing link from your journal's network view below."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఈ mac‌లోని మీ జర్నల్, solstone యాప్ వాడలేనిదాన్ని వెనక్కి పంపింది. మళ్ళీ ప్రయత్నించండి, లేదా మీ జర్నల్ నెట్‌వర్క్ యాప్ నుండి పెయిరింగ్ లింక్‌ను కింద పేస్ట్ చేయండి."
+            "value": "your journal on this mac sent back something the solstone app couldn't use. try again, or paste a pairing link from your journal's network view below."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal ของคุณบน mac เครื่องนี้ส่งคำตอบที่แอป solstone ใช้ไม่ได้ ลองอีกครั้งหรือวางลิงก์จับคู่จากแอปเครือข่ายใน journal ของคุณด้านล่าง"
+            "value": "your journal on this mac sent back something the solstone app couldn't use. try again, or paste a pairing link from your journal's network view below."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你在这台 mac 上的 journal 发回了 solstone 应用无法使用的内容。重试，或在下方粘贴来自你的 journal 的网络应用的配对链接。"
+            "value": "your journal on this mac sent back something the solstone app couldn't use. try again, or paste a pairing link from your journal's network view below."
           }
         }
       }
@@ -26351,61 +26351,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "dieser Mac ist für ein Journal unter ⁨%1$@⁩ eingerichtet. zum erneuten Verknüpfen brauchst du einen Kopplungslink aus der Netzwerk-App dieses Journals. füge ihn unten ein."
+            "value": "this mac is set up for a journal at ⁨%1$@⁩, so linking again takes a pairing link from that journal. get one from its network view and paste it below."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "this mac is set up for a journal at %1$@, so linking again takes a pairing link from that journal. get one from its network app and paste it below."
+            "value": "this mac is set up for a journal at %1$@, so linking again takes a pairing link from that journal. get one from its network view and paste it below."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "esta mac está configurada para un diario en ⁨%1$@⁩. para volver a vincularla, obtén un enlace de vinculación en la app de red de ese diario y pégalo aquí abajo."
+            "value": "this mac is set up for a journal at ⁨%1$@⁩, so linking again takes a pairing link from that journal. get one from its network view and paste it below."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ce mac est configuré pour un journal à l’adresse ⁨%1$@⁩. pour refaire l’association, récupère un lien dans l’app réseau de ce journal et colle-le ci-dessous."
+            "value": "this mac is set up for a journal at ⁨%1$@⁩, so linking again takes a pairing link from that journal. get one from its network view and paste it below."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यह Mac ⁨%1$@⁩ पर एक जर्नल के लिए सेट अप है। फिर जोड़ने के लिए उसी जर्नल से जोड़ी बनाने का लिंक चाहिए। उसके नेटवर्क ऐप से लिंक लें और नीचे पेस्ट करें।"
+            "value": "this mac is set up for a journal at ⁨%1$@⁩, so linking again takes a pairing link from that journal. get one from its network view and paste it below."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "questo mac è configurato per un diario a ⁨%1$@⁩, quindi un nuovo collegamento richiede un link di abbinamento da quel diario. prendine uno dalla sua app di rete e incollalo qui sotto."
+            "value": "this mac is set up for a journal at ⁨%1$@⁩, so linking again takes a pairing link from that journal. get one from its network view and paste it below."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ဤ mac ကို ⁨%1$@⁩ တွင် ရှိသည့် ဂျာနယ်အတွက် သတ်မှတ်ထားသည်။ ပြန်ချိတ်ရန် ထိုဂျာနယ်မှ တွဲချိတ်လင့်ခ် လိုသည်။ ၎င်း၏ ကွန်ရက်အက်ပ်မှ လင့်ခ်တစ်ခုယူပြီး အောက်တွင် ကူးထည့်ပါ။"
+            "value": "this mac is set up for a journal at ⁨%1$@⁩, so linking again takes a pairing link from that journal. get one from its network view and paste it below."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఈ mac ⁨%1$@⁩ వద్ద ఉన్న జర్నల్ కోసం సెటప్ అయి ఉంది, కాబట్టి మళ్ళీ లింక్ చేయాలంటే ఆ జర్నల్ నుండి పెయిరింగ్ లింక్ కావాలి. దాని నెట్‌వర్క్ యాప్ నుండి ఒకటి తెచ్చి కింద పేస్ట్ చేయండి."
+            "value": "this mac is set up for a journal at ⁨%1$@⁩, so linking again takes a pairing link from that journal. get one from its network view and paste it below."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "mac เครื่องนี้ตั้งค่าไว้สำหรับ journal ที่ ⁨%1$@⁩ จึงต้องใช้ลิงก์จับคู่จาก journal นั้นเพื่อเชื่อมโยงอีกครั้ง รับลิงก์จากแอปเครือข่ายของ journal แล้ววางด้านล่าง"
+            "value": "this mac is set up for a journal at ⁨%1$@⁩, so linking again takes a pairing link from that journal. get one from its network view and paste it below."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这台 mac 已为位于 ⁨%1$@⁩ 的 journal 完成设置，因此再次连接需要那个 journal 的配对链接。从它的网络应用获取一个，并粘贴到下方。"
+            "value": "this mac is set up for a journal at ⁨%1$@⁩, so linking again takes a pairing link from that journal. get one from its network view and paste it below."
           }
         }
       }
@@ -109015,61 +109015,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "vergleiche beide Bilder, ihre Farben und Winkel sowie beide Wörter mit der mark in der Netzwerk-App deines Journals."
+            "value": "compare both pictures, their colors and angles, and both words with the mark in your journal's network view."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "compare both pictures, their colors and angles, and both words with the mark in your journal's network app."
+            "value": "compare both pictures, their colors and angles, and both words with the mark in your journal's network view."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "compara ambas imágenes, sus colores y ángulos, y ambas palabras con la marca en la app de red de tu diario."
+            "value": "compare both pictures, their colors and angles, and both words with the mark in your journal's network view."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "compare les deux images, leurs couleurs et leurs angles, ainsi que les deux mots avec la marque dans l’app réseau de ton journal."
+            "value": "compare both pictures, their colors and angles, and both words with the mark in your journal's network view."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "दोनों तस्वीरों, उनके रंगों और कोणों, और दोनों शब्दों की तुलना अपने जर्नल के नेटवर्क ऐप के निशान से करें।"
+            "value": "compare both pictures, their colors and angles, and both words with the mark in your journal's network view."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "confronta entrambe le immagini, i loro colori e angoli, ed entrambe le parole con la marca nell'app di rete del tuo diario."
+            "value": "compare both pictures, their colors and angles, and both words with the mark in your journal's network view."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ပုံနှစ်ပုံလုံး၊ ၎င်းတို့၏ အရောင်နှင့် ထောင့်များ၊ စကားလုံးနှစ်လုံးလုံးကို သင့်ဂျာနယ်၏ ကွန်ရက်အက်ပ်ရှိ အမှတ်အသားနှင့် နှိုင်းယှဉ်ပါ။"
+            "value": "compare both pictures, their colors and angles, and both words with the mark in your journal's network view."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "రెండు చిత్రాలను, వాటి రంగులు, కోణాలను, అలాగే రెండు పదాలను మీ జర్నల్ నెట్‌వర్క్ యాప్‌లోని మార్క్‌తో పోల్చండి."
+            "value": "compare both pictures, their colors and angles, and both words with the mark in your journal's network view."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปรียบเทียบรูปภาพทั้งสองรูป สีและมุมของรูป และคำทั้งสองคำ กับเครื่องหมายในแอปเครือข่ายของ journal ของคุณ"
+            "value": "compare both pictures, their colors and angles, and both words with the mark in your journal's network view."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "将两张图片、它们的颜色和角度以及两个词，与你的 journal 网络应用中的标记比对。"
+            "value": "compare both pictures, their colors and angles, and both words with the mark in your journal's network view."
           }
         }
       }
@@ -110487,61 +110487,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "dieses Kopplungsfenster wurde geschlossen oder ist abgelaufen. hol dir einen neuen Link aus der Netzwerk-App deines Journals und versuch es noch einmal."
+            "value": "this pairing window closed or expired. get a fresh link from your journal's network view and try again."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "this pairing window closed or expired. get a fresh link from your journal's network app and try again."
+            "value": "this pairing window closed or expired. get a fresh link from your journal's network view and try again."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "esta ventana de vinculación se cerró o venció. obtén un enlace nuevo de la app de red de tu diario y vuelve a intentarlo."
+            "value": "this pairing window closed or expired. get a fresh link from your journal's network view and try again."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "cette fenêtre d’association s’est fermée ou a expiré. récupère un nouveau lien dans l’app réseau de ton journal et réessaie."
+            "value": "this pairing window closed or expired. get a fresh link from your journal's network view and try again."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "जोड़ी बनाने की विंडो बंद हो गई या समय सीमा पूरी हो गई। अपने जर्नल के नेटवर्क ऐप से नया लिंक लें और फिर कोशिश करें।"
+            "value": "this pairing window closed or expired. get a fresh link from your journal's network view and try again."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "questa finestra di abbinamento si è chiusa o è scaduta. ottieni un nuovo link dall'app di rete del tuo diario e riprova."
+            "value": "this pairing window closed or expired. get a fresh link from your journal's network view and try again."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "တွဲချိတ်နိုင်သည့် ကာလ ပိတ်သွားသည် သို့မဟုတ် သက်တမ်းကုန်သွားသည်။ ဂျာနယ်၏ ကွန်ရက်အက်ပ်မှ လင့်ခ်အသစ် ယူပြီး ထပ်စမ်းပါ။"
+            "value": "this pairing window closed or expired. get a fresh link from your journal's network view and try again."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఈ పెయిరింగ్ విండో మూసుకుపోయింది లేదా గడువు అయింది. మీ జర్నల్ నెట్‌వర్క్ యాప్ నుండి కొత్త లింక్ తెచ్చుకుని మళ్ళీ ప్రయత్నించండి."
+            "value": "this pairing window closed or expired. get a fresh link from your journal's network view and try again."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "หน้าต่างจับคู่นี้ปิดแล้วหรือหมดอายุ รับลิงก์ใหม่จากแอปเครือข่ายใน journal ของคุณแล้วลองอีกครั้ง"
+            "value": "this pairing window closed or expired. get a fresh link from your journal's network view and try again."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "可配对的时间已结束或已过期。从你的 journal 的网络应用获取新链接，然后重试。"
+            "value": "this pairing window closed or expired. get a fresh link from your journal's network view and try again."
           }
         }
       }
@@ -110551,61 +110551,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "dein Journal hat diesen Kopplungslink nicht angenommen. hol dir einen neuen Link aus seiner Netzwerk-App und versuch es noch einmal."
+            "value": "your journal didn't accept this pairing link. get a fresh link from its network view and try again."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "your journal didn't accept this pairing link. get a fresh link from its network app and try again."
+            "value": "your journal didn't accept this pairing link. get a fresh link from its network view and try again."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "tu diario no aceptó este enlace de vinculación. obtén un enlace nuevo de su app de red y vuelve a intentarlo."
+            "value": "your journal didn't accept this pairing link. get a fresh link from its network view and try again."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ton journal n’a pas accepté ce lien d’association. récupère un nouveau lien dans son app réseau et réessaie."
+            "value": "your journal didn't accept this pairing link. get a fresh link from its network view and try again."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपके जर्नल ने जोड़ी बनाने का यह लिंक स्वीकार नहीं किया। उसके नेटवर्क ऐप से नया लिंक लें और फिर कोशिश करें।"
+            "value": "your journal didn't accept this pairing link. get a fresh link from its network view and try again."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "il tuo diario non ha accettato questo link di abbinamento. ottieni un nuovo link dalla sua app di rete e riprova."
+            "value": "your journal didn't accept this pairing link. get a fresh link from its network view and try again."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ဂျာနယ်က ဤတွဲချိတ်လင့်ခ်ကို လက်မခံခဲ့ပါ။ ကွန်ရက်အက်ပ်မှ လင့်ခ်အသစ် ယူပြီး ထပ်စမ်းပါ။"
+            "value": "your journal didn't accept this pairing link. get a fresh link from its network view and try again."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మీ జర్నల్ ఈ పెయిరింగ్ లింక్‌ను అంగీకరించలేదు. దాని నెట్‌వర్క్ యాప్ నుండి కొత్త లింక్ తెచ్చుకుని మళ్ళీ ప్రయత్నించండి."
+            "value": "your journal didn't accept this pairing link. get a fresh link from its network view and try again."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal ของคุณไม่รับลิงก์จับคู่นี้ รับลิงก์ใหม่จากแอปเครือข่ายของ journal แล้วลองอีกครั้ง"
+            "value": "your journal didn't accept this pairing link. get a fresh link from its network view and try again."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的 journal 没有接受这个配对链接。从它的网络应用获取新链接，然后重试。"
+            "value": "your journal didn't accept this pairing link. get a fresh link from its network view and try again."
           }
         }
       }

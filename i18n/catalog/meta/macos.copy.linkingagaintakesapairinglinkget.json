@@ -1,5 +1,5 @@
 {
-  "description": "linking again takes a pairing link. get one from your journal's network app and paste it below.",
+  "description": "linking again takes a pairing link. get one from your journal's network view and paste it below.",
   "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/UICopy.swift.",
   "surfaces": [
     "copy"
@@ -9,8 +9,8 @@
   ],
   "arguments": [],
   "format_intent": "text",
-  "max_length": 95,
-  "source_revision": "073bbb1d1118c05b4787464a511cabfe7892c3d2fce19b393d3698afe6cb27f1",
+  "max_length": 96,
+  "source_revision": "922f42f0b3baae820486a87d641ce5d4a6622ff721b2810f6ea1be5bf0ba3136",
   "risk": "routine",
   "auto_merge": true
 }

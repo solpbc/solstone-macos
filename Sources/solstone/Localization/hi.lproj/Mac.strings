@@ -335,7 +335,7 @@
 	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b636f6e6669726d616374696f6e</key>
 	<string>अपने जर्नल के निशान की पुष्टि करें</string>
 	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b636f6e6669726d73756274657874</key>
-	<string>आपका जर्नल अपने नेटवर्क ऐप में यही निशान दिखाता है। दोनों निशान बिल्कुल एक जैसे होने चाहिए।</string>
+	<string>your journal shows this same mark in its network view. it should match, exactly.</string>
 	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b68656c64</key>
 	<string>आपके जर्नल के निशान की पुष्टि का इंतज़ार है</string>
 	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b68656c6463617074696f6e</key>
@@ -363,7 +363,7 @@
 	<key>m6d61636f732e636f70792e6c696d697473646973636c6f73757265</key>
 	<string>निदान की जानकारी क्लिपबोर्ड पर कॉपी हो गई</string>
 	<key>m6d61636f732e636f70792e6c696e6b696e67616761696e74616b65736170616972696e676c696e6b676574</key>
-	<string>फिर से जोड़ने के लिए जोड़ी बनाने का लिंक चाहिए। अपने जर्नल के नेटवर्क ऐप से लिंक लें और नीचे पेस्ट करें।</string>
+	<string>linking again takes a pairing link. get one from your journal's network view and paste it below.</string>
 	<key>m6d61636f732e636f70792e6d656e75626172613131796177616974696e676d61726b636f6e6669726d6174696f6e</key>
 	<string>solstone · अपने जर्नल के निशान की पुष्टि करें</string>
 	<key>m6d61636f732e636f70792e6d656e75626172613131796572726f72</key>
@@ -451,9 +451,9 @@
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b6f746865726a6f75726e616c</key>
 	<string>इस Mac की जोड़ी पहले से दूसरे डिवाइस पर मौजूद जर्नल से बनी है।</string>
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b72656675736564</key>
-	<string>इस Mac पर आपके जर्नल ने जुड़ने का अनुरोध स्वीकार नहीं किया। फिर कोशिश करें या अपने जर्नल के नेटवर्क ऐप से जोड़ी बनाने का लिंक लेकर नीचे पेस्ट करें।</string>
+	<string>your journal on this mac didn't accept the request to link. try again, or paste a pairing link from your journal's network view below.</string>
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b756e6578706563746564</key>
-	<string>इस Mac पर आपके जर्नल ने ऐसा जवाब भेजा जिसे solstone ऐप इस्तेमाल नहीं कर सका। फिर कोशिश करें या अपने जर्नल के नेटवर्क ऐप से जोड़ी बनाने का लिंक लेकर नीचे पेस्ट करें।</string>
+	<string>your journal on this mac sent back something the solstone app couldn't use. try again, or paste a pairing link from your journal's network view below.</string>
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b756e66696e6973686564</key>
 	<string>जोड़ना पूरा नहीं हुआ। फिर कोशिश करें।</string>
 	<key>m6d61636f732e636f70792e73616d656d616368696e656c696e6b756e726561636861626c65</key>
@@ -773,7 +773,7 @@
 	<key>m6d61636f732e636f70792e7468657365747570636f756c646e746265636865636b6564</key>
 	<string>सेटअप की जाँच नहीं हो सकी</string>
 	<key>m6d61636f732e636f70792e746869736d616369737365747570666f7261</key>
-	<string>यह Mac ⁨%1$@⁩ पर एक जर्नल के लिए सेट अप है। फिर जोड़ने के लिए उसी जर्नल से जोड़ी बनाने का लिंक चाहिए। उसके नेटवर्क ऐप से लिंक लें और नीचे पेस्ट करें।</string>
+	<string>this mac is set up for a journal at ⁨%1$@⁩, so linking again takes a pairing link from that journal. get one from its network view and paste it below.</string>
 	<key>m6d61636f732e636f70792e7472696564</key>
 	<string>⁨%1$@⁩ आज़माया</string>
 	<key>m6d61636f732e636f70792e7472696564616e64</key>
@@ -2451,7 +2451,7 @@
 	<key>m6d61636f732e70616972696e672e616c7265616479706169726564</key>
 	<string>इस Mac की जोड़ी पहले से बनी है। आपकी मौजूदा जोड़ी में कोई बदलाव नहीं हुआ है।</string>
 	<key>m6d61636f732e70616972696e672e636f6d70617265</key>
-	<string>दोनों तस्वीरों, उनके रंगों और कोणों, और दोनों शब्दों की तुलना अपने जर्नल के नेटवर्क ऐप के निशान से करें।</string>
+	<string>compare both pictures, their colors and angles, and both words with the mark in your journal's network view.</string>
 	<key>m6d61636f732e70616972696e672e64657461696c73</key>
 	<string>पूरा निशान</string>
 	<key>m6d61636f732e70616972696e672e646973636f6e6e6563746669727374</key>
@@ -2497,9 +2497,9 @@
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e746869736c696e6b6973666f7261646966666572656e746a6f75726e616c6765746166726573686c696e6b6672</key>
 	<string>यह लिंक किसी और जर्नल के लिए है। जिस जर्नल से जुड़ना है, उससे नया लिंक लें।</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e7468697370616972696e6777696e646f77636c6f7365646f72657870697265646765746166726573686c696e6b</key>
-	<string>जोड़ी बनाने की विंडो बंद हो गई या समय सीमा पूरी हो गई। अपने जर्नल के नेटवर्क ऐप से नया लिंक लें और फिर कोशिश करें।</string>
+	<string>this pairing window closed or expired. get a fresh link from your journal's network view and try again.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e796f75726a6f75726e616c6469646e746163636570747468697370616972696e676c696e6b6765746166726573</key>
-	<string>आपके जर्नल ने जोड़ी बनाने का यह लिंक स्वीकार नहीं किया। उसके नेटवर्क ऐप से नया लिंक लें और फिर कोशिश करें।</string>
+	<string>your journal didn't accept this pairing link. get a fresh link from its network view and try again.</string>
 	<key>m6d61636f732e70617573652e6d656e75686f757273</key>
 	<string>रुका है, ⁨%1$@⁩ घंटे बाकी</string>
 	<key>m6d61636f732e70617573652e6d656e75686f7572736d696e75746573</key>

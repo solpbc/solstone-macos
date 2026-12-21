@@ -1,5 +1,5 @@
 {
-  "description": "your journal shows this same mark in its network app. it should match, exactly.",
+  "description": "your journal shows this same mark in its network view. it should match, exactly.",
   "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/UICopy.swift.",
   "surfaces": [
     "copy"
@@ -9,8 +9,8 @@
   ],
   "arguments": [],
   "format_intent": "text",
-  "max_length": 79,
-  "source_revision": "e2114a3894d42de416b30f540c898011753b7fa19a2cfb489210f8912291239e",
+  "max_length": 80,
+  "source_revision": "e5ddae89e21960da4926f97d5c3c449eb45e7cb35d24c831eeb5d6581b537510",
   "risk": "routine",
   "auto_merge": true
 }

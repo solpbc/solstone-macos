@@ -1,5 +1,5 @@
 {
-  "description": "your journal didn't accept this pairing link. get a fresh link from its network app and try again.",
+  "description": "your journal didn't accept this pairing link. get a fresh link from its network view and try again.",
   "context": "Shown by Sources/solstone/PairingCoordinator.swift. Arguments preserve the existing presentation values.",
   "surfaces": [
     "native-app"
@@ -10,7 +10,7 @@
   "arguments": [],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "9c998994b1d6a023ed7a81b8369f1929eb817ca8ce2dfda8b9e54e243678d747",
+  "source_revision": "d663cc40ea472ddce4c4c009d5f0fa771d5579de1a07b9f0e3761f230c26b9f5",
   "risk": "routine",
   "auto_merge": true
 }

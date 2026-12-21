@@ -26,7 +26,7 @@ struct UICopyTests {
 
     @Test func journalMarkStrings() {
         #expect(UICopy.JOURNAL_MARK_CONFIRM_QUESTION == "does this match your journal?")
-        #expect(UICopy.JOURNAL_MARK_CONFIRM_SUBTEXT == "your journal shows this same mark in its network app. it should match, exactly.")
+        #expect(UICopy.JOURNAL_MARK_CONFIRM_SUBTEXT == MacStrings.macos_copy_journalmarkconfirmsubtext())
         #expect(UICopy.JOURNAL_MARK_CONFIRM_BUTTON == "yes, this is my journal")
         #expect(UICopy.JOURNAL_MARK_MISMATCH_BUTTON == "that doesn\u{0027}t match")
         #expect(UICopy.JOURNAL_MARK_MISMATCH_FRESH_LINK == "get a fresh link")
