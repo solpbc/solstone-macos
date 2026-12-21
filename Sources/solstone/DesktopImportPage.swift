@@ -21,7 +21,7 @@ enum ImportCopy {
     static let setUpScreenshots = MacStrings.macos_desktopimportpage_setupscreenshots()
     static let openScreenshots = MacStrings.macos_desktopimportpage_openscreenshots()
     static let interrupted = MacStrings.macos_desktopimportpage_somethingyouwereaddingdidntfinishsavingaddita()
-    static let ok = MacStrings.macos_desktop_shared_settings_severity()
+    static let ok = MacStrings.macos_ui_ok()
     static let waitingForYourReview = MacStrings.macos_desktopimportpage_waitingforyourreview()
     static let readyToReview = MacStrings.macos_desktopimportpage_readytoreview()
     static let expired = MacStrings.macos_desktopimportpage_expired()
@@ -117,13 +117,13 @@ enum ImportCopy {
             if totalBytes > 0 {
                 return MacStrings.macos_desktopimportpage_insufficientspace(importFormatBytes(totalBytes))
             }
-            return serverSentence
+            return importGenericRefusal
         case "whole_file_checksum_mismatch":
             return integrityMismatch
         case "upload_not_found":
             return uploadExpired
         default:
-            return serverSentence
+            return importGenericRefusal
         }
     }
     static func inYourJournalRelative(_ relative: String) -> String { MacStrings.macos_desktopimportpage_inyourjournalrelative(relative) }

@@ -55,7 +55,35 @@ public enum UICopy {
         static let moveOldApp = MacStrings.macos_terminal_moveoldapp()
 
         static func unreadableRecord(_ path: String) -> String {
-            MacStrings.macos_ui_therecordofmoving("\(path)")
+            MacStrings.macos_terminal_unreadable()
+        }
+
+        static func continuityReason(_ reason: String) -> String {
+            switch reason {
+            case "paired_device_not_found": return MacStrings.macos_terminal_reason_paireddevicenotfound()
+            case "migration_target_conflict": return MacStrings.macos_terminal_reason_targetconflict()
+            case "migration_protocol_unsupported": return MacStrings.macos_terminal_reason_protocolunsupported()
+            case "migration_forbidden": return MacStrings.macos_terminal_reason_forbidden()
+            case "migration_request_invalid": return MacStrings.macos_terminal_reason_requestinvalid()
+            case "migration_replay_forbidden": return MacStrings.macos_terminal_reason_replayforbidden()
+            case "migration_self_replacement": return MacStrings.macos_terminal_reason_selfreplacement()
+            case "migration_operation_conflict": return MacStrings.macos_terminal_reason_operationconflict()
+            case "journal_too_old": return MacStrings.macos_terminal_reason_journaltooold()
+            case "no_old_pairing": return MacStrings.macos_terminal_reason_nooldpairing()
+            case "different_journal": return MacStrings.macos_terminal_reason_differentjournal()
+            default: return MacStrings.macos_terminal_reason_unknown()
+            }
+        }
+
+        static func retryAnswer(_ answer: String) -> String {
+            if answer.hasPrefix("status ") { return MacStrings.macos_terminal_reason_httpstatus() }
+            let known = [
+                oldAppStillRunning,
+                oldSpoolUnreadable,
+                MacStrings.macos_terminal_movefailed(),
+            ]
+            if known.contains(answer) { return answer }
+            return MacStrings.macos_terminal_reason_other()
         }
 
         static func unsendable(_ count: Int) -> String { MacStrings.macos_ui_cantbesent_native_plural(count) }
@@ -65,15 +93,17 @@ public enum UICopy {
             if record.phase < .done { lines.append(MacStrings.macos_ui_movingsolstonefortmux()) }
             switch record.continuity {
             case .newStream(let reason, let attention):
-                lines.append(MacStrings.macos_ui_newterminalhistoryfrom("\(reason)"))
+                lines.append(MacStrings.macos_ui_newterminalhistoryfrom(continuityReason(reason)))
                 if attention { lines.append(MacStrings.macos_ui_thisneedsattentionplease()) }
             case .continued, nil: break
             }
-            if let answer = record.lastAnswer { lines.append(MacStrings.macos_ui_waiting("\(answer)")) }
+            if let answer = record.lastAnswer { lines.append(MacStrings.macos_ui_waiting(retryAnswer(answer))) }
             if record.heldCount != 0 {
                 lines.append(MacStrings.macos_terminal_heldsegments(record.heldCount))
             }
-            lines.append(contentsOf: record.problems.map { MacStrings.macos_ui_problem("\($0)") })
+            if !record.problems.isEmpty {
+                lines.append(MacStrings.macos_terminal_movefailed())
+            }
             return lines
         }
 
@@ -379,7 +409,7 @@ public enum UICopy {
     public static let JOURNAL_LINK_INVALID_TITLE = MacStrings.macos_uicopy_thisjournallinkisntvalid()
     public static let JOURNAL_LINK_INVALID_BODY = MacStrings.macos_uicopy_copythefulllinkfromyourchatandopenitagain()
     public static let JOURNAL_WINDOW_RETRY = MacStrings.macos_desktop_shared_copy_tryagain()
-    public static let JOURNAL_PANEL_OK = MacStrings.macos_desktop_shared_settings_severity()
+    public static let JOURNAL_PANEL_OK = MacStrings.macos_ui_ok()
     public static let JOURNAL_PANEL_CANCEL = MacStrings.macos_desktop_shared_setup_cancel()
     public static let JOURNAL_MODE_THIS_MAC_LABEL = MacStrings.macos_copy_journalmodethismaclabel()
     public static let JOURNAL_MODE_ANOTHER_MACHINE_LABEL = MacStrings.macos_copy_journalmodeanothermachinelabel()

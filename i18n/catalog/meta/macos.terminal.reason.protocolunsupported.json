@@ -1,0 +1,16 @@
+{
+  "description": "journal needs an update",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/UICopy.swift.",
+  "surfaces": [
+    "sources"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 23,
+  "source_revision": "bd3c8d08ffddc99bff198a2050316597310ac997b11c1c70ef3d4d9c6d1bd4de",
+  "risk": "routine",
+  "auto_merge": true
+}

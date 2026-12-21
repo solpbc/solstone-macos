@@ -1,0 +1,16 @@
+{
+  "description": "this doesn't match the journal you paired with",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/JournalIngestPresentation.swift.",
+  "surfaces": [
+    "status"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 46,
+  "source_revision": "beca66a443589b00110283c9812641f8987bf738624ef21082e8fbdf7233a042",
+  "risk": "routine",
+  "auto_merge": true
+}

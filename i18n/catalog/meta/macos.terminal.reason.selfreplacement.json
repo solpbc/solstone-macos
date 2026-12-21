@@ -1,0 +1,16 @@
+{
+  "description": "same pairing",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/UICopy.swift.",
+  "surfaces": [
+    "sources"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 12,
+  "source_revision": "bedf0e322d6eb222be38e8dcc9f8dd202220a7c2360f4d264f6c481c2988fa9b",
+  "risk": "routine",
+  "auto_merge": true
+}

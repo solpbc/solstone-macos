@@ -148,7 +148,7 @@ enum TerminalTakeoverSteps {
                 && error.code == NSFileNoSuchFileError {
                 continue
             } catch {
-                throw TerminalStepError.temporary(error.localizedDescription)
+                throw TerminalStepError.temporary(MacStrings.macos_terminal_movefailed())
             }
         }
     }

@@ -482,7 +482,7 @@ func presentScreenshots(_ facts: ScreenshotFacts) -> ScreenshotSnapshot {
     case .checking:
         snapshot.confirmTitle = ScreenshotCopy.checking
     case .idle, .failed:
-        snapshot.confirmTitle = ScreenshotCopy.checking
+        snapshot.confirmTitle = ScreenshotCopy.chooseHowFar
     }
 
     if !facts.consented {

@@ -1,0 +1,16 @@
+{
+  "description": "your journal isn't taking new items right now",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/DesktopShellModel.swift.",
+  "surfaces": [
+    "status"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 45,
+  "source_revision": "1d928db266755b56d4912ecd6f9fb30946704e1021125e14400a77855656d6a6",
+  "risk": "routine",
+  "auto_merge": true
+}

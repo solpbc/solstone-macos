@@ -92,7 +92,17 @@ extension SettingsView {
     var detailColumn: some View {
         ScrollViewReader { proxy in
             if shelf == .home {
-                deskHome(scrollProxy: proxy)
+                VStack(alignment: .leading, spacing: 0) {
+                    if let error = appState.configSaveError {
+                        Text(error)
+                            .font(.caption)
+                            .foregroundStyle(.red)
+                            .padding(.horizontal, 18)
+                            .padding(.top, 10)
+                            .accessibilityIdentifier(AXID.Settings.configSaveError)
+                    }
+                    deskHome(scrollProxy: proxy)
+                }
             } else {
                 let body = ScrollView {
                     VStack(alignment: .leading, spacing: 12) {

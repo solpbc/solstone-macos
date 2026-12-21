@@ -1,0 +1,16 @@
+{
+  "description": "not checked yet",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/ImportDiscoveryView.swift.",
+  "surfaces": [
+    "import"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 15,
+  "source_revision": "3367d86ed387b087860142ea3a50b0bae7ea9c10a46f5e01519581983cfdf06f",
+  "risk": "routine",
+  "auto_merge": true
+}

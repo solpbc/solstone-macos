@@ -357,8 +357,8 @@ extension AppState {
             switch obsidianSource.phase {
             case .paused: states.append(.paused)
             case .needsConfirmation: states.append(.starting)
-            case .needsAttention: states.append(.off)
-            case .off, .on, .waitingForJournalUpdate: states.append(.active)
+            case .off, .needsAttention: states.append(.off)
+            case .on, .waitingForJournalUpdate: states.append(.active)
             }
         }
         if config.isTerminalEnabled, let terminalSource {

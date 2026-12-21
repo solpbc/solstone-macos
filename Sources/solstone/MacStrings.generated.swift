@@ -324,6 +324,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_agents_syncpausedsubline() -> String {
+        render("m6d61636f732e6167656e74732e73796e637061757365647375626c696e65", [])
+    }
+
+    @usableFromInline
     static func macos_agents_trouble(_ agent: String) -> String {
         render("m6d61636f732e6167656e74732e74726f75626c65", [agent])
     }
@@ -481,6 +486,11 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_app_pairinglinkismalformed() -> String {
         render("m6d61636f732e6170702e70616972696e676c696e6b69736d616c666f726d6564", [])
+    }
+
+    @usableFromInline
+    static func macos_app_pairingmismatch() -> String {
+        render("m6d61636f732e6170702e70616972696e676d69736d61746368", [])
     }
 
     @usableFromInline
@@ -2044,6 +2054,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_dashboardlock_note_notouchid() -> String {
+        render("m6d61636f732e64617368626f6172646c6f636b2e6e6f74652e6e6f746f7563686964", [])
+    }
+
+    @usableFromInline
     static func macos_dashboardlock_password() -> String {
         render("m6d61636f732e64617368626f6172646c6f636b2e70617373776f7264", [])
     }
@@ -2066,6 +2081,11 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_dashboardlock_setup() -> String {
         render("m6d61636f732e64617368626f6172646c6f636b2e7365747570", [])
+    }
+
+    @usableFromInline
+    static func macos_dashboardlock_togglefailed() -> String {
+        render("m6d61636f732e64617368626f6172646c6f636b2e746f67676c656661696c6564", [])
     }
 
     @usableFromInline
@@ -2191,6 +2211,11 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_deck_tile_origin_record_nohandle() -> String {
         render("m6d61636f732e6465636b2e74696c652e6f726967696e2e7265636f72642e6e6f68616e646c65", [])
+    }
+
+    @usableFromInline
+    static func macos_deck_unpinfailed() -> String {
+        render("m6d61636f732e6465636b2e756e70696e6661696c6564", [])
     }
 
     @usableFromInline
@@ -3241,6 +3266,11 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_desktopimportpage_discovery_mixedcaveattakeout() -> String {
         render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617474616b656f7574", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopimportpage_discovery_neverchecked() -> String {
+        render("m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6e65766572636865636b6564", [])
     }
 
     @usableFromInline
@@ -5134,6 +5164,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_desktopshellmodel_syncblocked() -> String {
+        render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63626c6f636b6564", [])
+    }
+
+    @usableFromInline
     static func macos_desktopshellmodel_syncing(_ value0: String) -> String {
         render("m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e67", [value0])
     }
@@ -5284,6 +5319,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_desktopstatuspane_cantcheckwaiting() -> String {
+        render("m6d61636f732e6465736b746f7073746174757370616e652e63616e74636865636b77616974696e67", [])
+    }
+
+    @usableFromInline
     static func macos_desktopstatuspane_confirmthemark() -> String {
         render("m6d61636f732e6465736b746f7073746174757370616e652e636f6e6669726d7468656d61726b", [])
     }
@@ -5324,8 +5364,23 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_desktopstatuspane_status() -> String {
+        render("m6d61636f732e6465736b746f7073746174757370616e652e737461747573", [])
+    }
+
+    @usableFromInline
     static func macos_desktopstatuspane_thisremovesthecopyonthisdevicesowhatyourjourn() -> String {
         render("m6d61636f732e6465736b746f7073746174757370616e652e7468697372656d6f766573746865636f70796f6e74686973646576696365736f77686174796f75726a6f75726e", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopstatuspane_unwrittenremovefailed() -> String {
+        render("m6d61636f732e6465736b746f7073746174757370616e652e756e7772697474656e72656d6f76656661696c6564", [])
+    }
+
+    @usableFromInline
+    static func macos_desktopstatuspane_waitingonthisdevice() -> String {
+        render("m6d61636f732e6465736b746f7073746174757370616e652e77616974696e676f6e74686973646576696365", [])
     }
 
     @usableFromInline
@@ -6029,6 +6084,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_folders_repointfailed() -> String {
+        render("m6d61636f732e666f6c646572732e7265706f696e746661696c6564", [])
+    }
+
+    @usableFromInline
     static func macos_folders_scopenote() -> String {
         render("m6d61636f732e666f6c646572732e73636f70656e6f7465", [])
     }
@@ -6404,6 +6464,26 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_local_demodevices() -> String {
+        render("m6d61636f732e6c6f63616c2e64656d6f64657669636573", [])
+    }
+
+    @usableFromInline
+    static func macos_local_demonetwork() -> String {
+        render("m6d61636f732e6c6f63616c2e64656d6f6e6574776f726b", [])
+    }
+
+    @usableFromInline
+    static func macos_local_demopair() -> String {
+        render("m6d61636f732e6c6f63616c2e64656d6f70616972", [])
+    }
+
+    @usableFromInline
+    static func macos_local_demowhere() -> String {
+        render("m6d61636f732e6c6f63616c2e64656d6f7768657265", [])
+    }
+
+    @usableFromInline
     static func macos_local_doorcreate() -> String {
         render("m6d61636f732e6c6f63616c2e646f6f72637265617465", [])
     }
@@ -6429,6 +6509,11 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_local_injournal() -> String {
+        render("m6d61636f732e6c6f63616c2e696e6a6f75726e616c", [])
+    }
+
+    @usableFromInline
     static func macos_local_more() -> String {
         render("m6d61636f732e6c6f63616c2e6d6f7265", [])
     }
@@ -6436,6 +6521,11 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_local_range() -> String {
         render("m6d61636f732e6c6f63616c2e72616e6765", [])
+    }
+
+    @usableFromInline
+    static func macos_local_replay() -> String {
+        render("m6d61636f732e6c6f63616c2e7265706c6179", [])
     }
 
     @usableFromInline
@@ -6469,38 +6559,13 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_local_replay() -> String {
-        render("m6d61636f732e6c6f63616c2e7265706c6179", [])
-    }
-
-    @usableFromInline
-    static func macos_local_injournal() -> String {
-        render("m6d61636f732e6c6f63616c2e696e6a6f75726e616c", [])
-    }
-
-    @usableFromInline
-    static func macos_local_demonetwork() -> String {
-        render("m6d61636f732e6c6f63616c2e64656d6f6e6574776f726b", [])
-    }
-
-    @usableFromInline
-    static func macos_local_demodevices() -> String {
-        render("m6d61636f732e6c6f63616c2e64656d6f64657669636573", [])
-    }
-
-    @usableFromInline
-    static func macos_local_demopair() -> String {
-        render("m6d61636f732e6c6f63616c2e64656d6f70616972", [])
-    }
-
-    @usableFromInline
-    static func macos_local_demowhere() -> String {
-        render("m6d61636f732e6c6f63616c2e64656d6f7768657265", [])
-    }
-
-    @usableFromInline
     static func macos_local_welcome() -> String {
         render("m6d61636f732e6c6f63616c2e77656c636f6d65", [])
+    }
+
+    @usableFromInline
+    static func macos_logs_exportfailed() -> String {
+        render("m6d61636f732e6c6f67732e6578706f72746661696c6564", [])
     }
 
     @usableFromInline
@@ -8339,8 +8404,88 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
+    static func macos_terminal_movefailed() -> String {
+        render("m6d61636f732e7465726d696e616c2e6d6f76656661696c6564", [])
+    }
+
+    @usableFromInline
     static func macos_terminal_moveoldapp() -> String {
         render("m6d61636f732e7465726d696e616c2e6d6f76656f6c64617070", [])
+    }
+
+    @usableFromInline
+    static func macos_terminal_reason_differentjournal() -> String {
+        render("m6d61636f732e7465726d696e616c2e726561736f6e2e646966666572656e746a6f75726e616c", [])
+    }
+
+    @usableFromInline
+    static func macos_terminal_reason_forbidden() -> String {
+        render("m6d61636f732e7465726d696e616c2e726561736f6e2e666f7262696464656e", [])
+    }
+
+    @usableFromInline
+    static func macos_terminal_reason_httpstatus() -> String {
+        render("m6d61636f732e7465726d696e616c2e726561736f6e2e68747470737461747573", [])
+    }
+
+    @usableFromInline
+    static func macos_terminal_reason_journaltooold() -> String {
+        render("m6d61636f732e7465726d696e616c2e726561736f6e2e6a6f75726e616c746f6f6f6c64", [])
+    }
+
+    @usableFromInline
+    static func macos_terminal_reason_nooldpairing() -> String {
+        render("m6d61636f732e7465726d696e616c2e726561736f6e2e6e6f6f6c6470616972696e67", [])
+    }
+
+    @usableFromInline
+    static func macos_terminal_reason_operationconflict() -> String {
+        render("m6d61636f732e7465726d696e616c2e726561736f6e2e6f7065726174696f6e636f6e666c696374", [])
+    }
+
+    @usableFromInline
+    static func macos_terminal_reason_other() -> String {
+        render("m6d61636f732e7465726d696e616c2e726561736f6e2e6f74686572", [])
+    }
+
+    @usableFromInline
+    static func macos_terminal_reason_paireddevicenotfound() -> String {
+        render("m6d61636f732e7465726d696e616c2e726561736f6e2e7061697265646465766963656e6f74666f756e64", [])
+    }
+
+    @usableFromInline
+    static func macos_terminal_reason_protocolunsupported() -> String {
+        render("m6d61636f732e7465726d696e616c2e726561736f6e2e70726f746f636f6c756e737570706f72746564", [])
+    }
+
+    @usableFromInline
+    static func macos_terminal_reason_replayforbidden() -> String {
+        render("m6d61636f732e7465726d696e616c2e726561736f6e2e7265706c6179666f7262696464656e", [])
+    }
+
+    @usableFromInline
+    static func macos_terminal_reason_requestinvalid() -> String {
+        render("m6d61636f732e7465726d696e616c2e726561736f6e2e72657175657374696e76616c6964", [])
+    }
+
+    @usableFromInline
+    static func macos_terminal_reason_selfreplacement() -> String {
+        render("m6d61636f732e7465726d696e616c2e726561736f6e2e73656c667265706c6163656d656e74", [])
+    }
+
+    @usableFromInline
+    static func macos_terminal_reason_targetconflict() -> String {
+        render("m6d61636f732e7465726d696e616c2e726561736f6e2e746172676574636f6e666c696374", [])
+    }
+
+    @usableFromInline
+    static func macos_terminal_reason_unknown() -> String {
+        render("m6d61636f732e7465726d696e616c2e726561736f6e2e756e6b6e6f776e", [])
+    }
+
+    @usableFromInline
+    static func macos_terminal_unreadable() -> String {
+        render("m6d61636f732e7465726d696e616c2e756e7265616461626c65", [])
     }
 
     @usableFromInline
@@ -8551,6 +8696,11 @@ nonisolated enum MacStrings {
     @usableFromInline
     static func macos_ui_ofnotesinyour(_ sent: String, _ found: String) -> String {
         render("m6d61636f732e75692e6f666e6f746573696e796f7572", [sent, found])
+    }
+
+    @usableFromInline
+    static func macos_ui_ok() -> String {
+        render("m6d61636f732e75692e6f6b", [])
     }
 
     @usableFromInline

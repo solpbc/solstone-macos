@@ -1,0 +1,16 @@
+{
+  "description": "couldn't change dashboard lock. try again.",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/DashboardDeviceLock.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 42,
+  "source_revision": "265cc94d2eba38cc8e9a9129adfde9a95ce018d2125477f3bf73d7395dec4a0f",
+  "risk": "routine",
+  "auto_merge": true
+}

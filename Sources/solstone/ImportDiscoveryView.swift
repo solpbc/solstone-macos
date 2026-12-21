@@ -1595,7 +1595,7 @@ struct ImportDiscoveryCard: View {
     ) -> some View {
         TimelineView(.periodic(from: .now, by: 30)) { context in
             let when = check.lastSuccess.map { ImportDiscoveryLogic.formatRelative($0, now: context.date) }
-                ?? MacStrings.macos_desktop_shared_app_justnow()
+                ?? MacStrings.macos_desktopimportpage_discovery_neverchecked()
             if isRepeat {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(MacStrings.macos_desktopimportpage_discovery_repeatactiveidle(folder))

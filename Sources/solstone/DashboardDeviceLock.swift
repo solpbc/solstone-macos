@@ -20,6 +20,7 @@ final class DashboardDeviceLock {
     private(set) var active = false
     private(set) var checking = false
     private(set) var failed = false
+    private(set) var toggleFailed = false
     private(set) var pinEnabled = false
     private(set) var pinHandoffPending = false
     private(set) var interval: TimeInterval = 300
@@ -198,13 +199,22 @@ final class DashboardDeviceLock {
         context.touchIDAuthenticationAllowableReuseDuration = 0
         checking = true
         failed = false
+        toggleFailed = false
         attempt = context
         let ok = await verify(context, reason)
         context.invalidate()
         guard generation == ticket else { return }
         checking = false
         attempt = nil
-        guard ok else { refresh(); failed = true; return }
+        guard ok else {
+            refresh()
+            if action == .unlock {
+                failed = true
+            } else {
+                toggleFailed = true
+            }
+            return
+        }
         finish(action)
     }
 
@@ -409,9 +419,15 @@ struct DashboardLockSettings: View {
                         Task { await lock.perform(value ? .enable : .disable) }
                     }))
                     .disabled(lock.checking)
-                    Text(lock.enabled ? MacStrings.macos_dashboardlock_note() : MacStrings.macos_dashboardlock_browser())
+                    Text(
+                        lock.enabled
+                            ? (lock.hasTouchID ? MacStrings.macos_dashboardlock_note() : MacStrings.macos_dashboardlock_note_notouchid())
+                            : MacStrings.macos_dashboardlock_browser()
+                    )
                         .foregroundStyle(.secondary)
-                    if lock.failed {
+                    if lock.toggleFailed {
+                        Text(MacStrings.macos_dashboardlock_togglefailed())
+                    } else if lock.failed {
                         Text(MacStrings.macos_dashboardlock_retry())
                     }
                 } else if lock.enabled {

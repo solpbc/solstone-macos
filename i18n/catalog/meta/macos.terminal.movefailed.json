@@ -1,0 +1,16 @@
+{
+  "description": "couldn't move solstone for tmux right now. try again.",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/TerminalTakeover.swift.",
+  "surfaces": [
+    "sources"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 53,
+  "source_revision": "35a5b5eb763d294cf15cb1c9074022c9581f1a89dee24209a05e1346dad91ca4",
+  "risk": "routine",
+  "auto_merge": true
+}

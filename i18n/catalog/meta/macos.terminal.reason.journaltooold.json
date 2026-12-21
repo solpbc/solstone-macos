@@ -1,0 +1,16 @@
+{
+  "description": "journal is too old",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/UICopy.swift.",
+  "surfaces": [
+    "sources"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 18,
+  "source_revision": "e5ea00312976bce5cb806ca1e19c8d2a2554a31a99676655fa90959908521f32",
+  "risk": "routine",
+  "auto_merge": true
+}

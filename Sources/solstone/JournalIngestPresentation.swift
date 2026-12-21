@@ -10,7 +10,7 @@ func journalConnectionVerdictPresentation(
     if pairingMismatch {
         return JournalConnectionVerdict(
             severity: .attention,
-            message: MacStrings.macos_app_cantreachyourjournalrightnow(),
+            message: MacStrings.macos_app_pairingmismatch(),
             caption: nil,
             axToken: PairingConnectionAXState.mismatch.axToken,
             failureCause: .mismatch

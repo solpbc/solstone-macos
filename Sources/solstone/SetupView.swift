@@ -23,17 +23,9 @@ struct SetupView: View {
 
     private func pairOnThisMac() {
         localLinkError = nil
-        #if !SOLSTONE_SPL2
-        appState.beginOwnerPairingAttempt()
-        journalMarkDriver.startIfUnconfirmed(appState: appState)
-        #endif
         Task {
             let outcome = await runOwnerSameMachineLink(appState: appState, journalMarkDriver: journalMarkDriver)
-            #if SOLSTONE_SPL2
             if outcome.tone == .error { localLinkError = outcome.message }
-            #else
-            _ = outcome
-            #endif
         }
     }
     @State private var setupWindowPairingSucceeded = false
@@ -565,7 +557,7 @@ struct SetupView: View {
         let heading = SetupConnectionStep.content(
             isPeerSupporting: model.isPeerSupportingSetup,
             state: pairingEnded ? .idle : model.connectionStepState,
-            tunnelConnected: tunnelConnected,
+            tunnelConnected: tunnelConnected && appState.isJournalMarkConfirmed,
             ownerMarkWords: appState.confirmedMark?.words
         )
         let showPairingBlock = SetupPairingLinkOffer.isVisible(
@@ -602,7 +594,7 @@ struct SetupView: View {
                                     .foregroundStyle(SetupChromeColor.softInk(for: colorScheme))
                             }
                         case .failed(let msg):
-                            SetupMarkSlot.afterFailedConnection(message: msg)
+                            SetupMarkSlot.afterFailedConnection(message: msg, isConfirmed: appState.isJournalMarkConfirmed)
                             SetupErrorText(msg)
                             Button(UICopy.SETUP_TRY_AGAIN) {
                                 model.retryConnection()
@@ -949,8 +941,11 @@ enum SetupMarkSlot: Equatable, View {
         isConfirmed ? .unavailable : .generic
     }
 
-    static func afterFailedConnection(message: String) -> SetupMarkSlot {
-        message == UICopy.SETUP_JOURNAL_STILL_BEING_SET_UP ? .generic : .unavailable
+    static func afterFailedConnection(message: String, isConfirmed: Bool = true) -> SetupMarkSlot {
+        if message == UICopy.SETUP_JOURNAL_STILL_BEING_SET_UP || !isConfirmed {
+            return .generic
+        }
+        return .unavailable
     }
 
     var body: some View {

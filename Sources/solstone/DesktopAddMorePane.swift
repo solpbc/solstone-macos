@@ -245,6 +245,8 @@ struct DesktopAddMorePane: View {
                             Text(MacStrings.macos_addmore_needsjournal())
                                 .font(.system(size: 11.5, weight: .medium))
                                 .foregroundStyle(SetupChromeColor.faintInk(for: scheme))
+                        } else if !row.peers.isEmpty && (row.tile.state == .off || row.tile.state == .readyToSetUp) {
+                            EmptyView()
                         } else if row.tile.state == .off || row.tile.state == .readyToSetUp {
                             Text(MacStrings.macos_addmore_setup())
                                 .font(.system(size: 11.5, weight: .semibold))
@@ -673,7 +675,7 @@ struct DesktopAddMorePane: View {
                 if let usedOn = row.usedOnText {
                     HStack(spacing: 5) {
                         Circle()
-                            .fill(SetupChromeColor.successDot(for: scheme))
+                            .fill(SetupChromeColor.faintInk(for: scheme))
                             .frame(width: 6, height: 6)
                             .accessibilityHidden(true)
                         Text(usedOn)

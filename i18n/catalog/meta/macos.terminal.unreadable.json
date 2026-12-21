@@ -1,0 +1,16 @@
+{
+  "description": "the record of moving solstone for tmux couldn't be read. please contact support, and don't delete it.",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/UICopy.swift.",
+  "surfaces": [
+    "sources"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 101,
+  "source_revision": "ef4db9c2ceaf9126c187b8711169af506f4765e6c136b9d51968e42391478830",
+  "risk": "routine",
+  "auto_merge": true
+}

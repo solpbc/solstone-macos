@@ -681,7 +681,7 @@ private struct JournalWindowView: View {
 
     @ViewBuilder
     private var honestyOverlay: some View {
-        let headline = session.headline
+        let headline = session.headline(routeRevoked: routeRevoked)
         let caption = session.caption
         let overlayAction = session.overlayAction
         let overlayButtonTitle = session.overlayButtonTitle

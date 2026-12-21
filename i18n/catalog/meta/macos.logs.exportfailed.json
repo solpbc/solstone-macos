@@ -1,0 +1,16 @@
+{
+  "description": "couldn't read recent logs on this mac. try again.",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/SettingsView.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 49,
+  "source_revision": "fc72124e7ad912eda1369139edaa71786805554a372301e98d8b8d35b64def7e",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -192,6 +192,7 @@ private enum FolderPickNotice: Equatable {
     case overlap(path: String, name: String, overlap: FolderOverlapInfo)
     case refusedLocal
     case refusedStorageProvider
+    case repointFailed
 }
 
 struct FolderSourcePaneView: View {
@@ -430,6 +431,15 @@ struct FolderSourcePaneView: View {
                 Button(FolderSourceCopy.overlapChoose) {
                     pickNotice = nil
                     pickNewFolder()
+                }
+
+            case .repointFailed:
+                Text(MacStrings.macos_folders_repointfailed())
+                    .font(.callout)
+                    .foregroundStyle(DeckStyle.attentionInk)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button(UICopy.JOURNAL_PANEL_OK) {
+                    pickNotice = nil
                 }
             }
         }
@@ -1388,6 +1398,9 @@ struct FolderSourcePaneView: View {
 
     private func repointFolder(_ folder: FolderSummary) {
         guard let url = FolderSourceMacUI.chooseFolder() else { return }
-        Task { _ = await appState.folderSource?.repointFolder(id: folder.id, url: url) }
+        Task {
+            let ok = await appState.folderSource?.repointFolder(id: folder.id, url: url) ?? false
+            if !ok { pickNotice = .repointFailed }
+        }
     }
 }

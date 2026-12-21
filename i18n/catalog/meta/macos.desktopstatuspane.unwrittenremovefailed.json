@@ -1,0 +1,16 @@
+{
+  "description": "couldn't remove this copy from this device. try again.",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/DesktopStatusPane.swift.",
+  "surfaces": [
+    "status"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 54,
+  "source_revision": "be5af9db44e0223ca1b4509847f3ceaa4a404a3368f23b623b1a6465da43e743",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -1,0 +1,16 @@
+{
+  "description": "the old pairing wasn't found",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/UICopy.swift.",
+  "surfaces": [
+    "sources"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 28,
+  "source_revision": "10d447aaa0e0362a535da7be598c747f91eae1b3d88be2b93c65fc6e1a9529aa",
+  "risk": "routine",
+  "auto_merge": true
+}

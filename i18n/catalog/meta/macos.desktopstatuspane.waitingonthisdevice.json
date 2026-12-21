@@ -1,0 +1,16 @@
+{
+  "description": "waiting on this device",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/DesktopStatusPane.swift.",
+  "surfaces": [
+    "status"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 22,
+  "source_revision": "83b9163b1c2c7c0fafecf148a147061a7de720c4b229066abd02a29ff96e25d3",
+  "risk": "routine",
+  "auto_merge": true
+}

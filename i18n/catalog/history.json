@@ -1014,6 +1014,18 @@
       "selector": null
     },
     {
+      "id": "macos.agents.syncpausedsubline",
+      "resource": "m6d61636f732e6167656e74732e73796e637061757365647375626c696e65",
+      "namespace": "macos.agents",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.agents.trouble",
       "resource": "m6d61636f732e6167656e74732e74726f75626c65",
       "namespace": "macos.agents",
@@ -1734,6 +1746,18 @@
     {
       "id": "macos.app.pairinglinkismalformed",
       "resource": "m6d61636f732e6170702e70616972696e676c696e6b69736d616c666f726d6564",
+      "namespace": "macos.app",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.app.pairingmismatch",
+      "resource": "m6d61636f732e6170702e70616972696e676d69736d61746368",
       "namespace": "macos.app",
       "owner": "macos",
       "tombstone": false,
@@ -6827,6 +6851,18 @@
       "selector": null
     },
     {
+      "id": "macos.dashboardlock.note.notouchid",
+      "resource": "m6d61636f732e64617368626f6172646c6f636b2e6e6f74652e6e6f746f7563686964",
+      "namespace": "macos.dashboardlock.note",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.dashboardlock.password",
       "resource": "m6d61636f732e64617368626f6172646c6f636b2e70617373776f7264",
       "namespace": "macos.dashboardlock",
@@ -6877,6 +6913,18 @@
     {
       "id": "macos.dashboardlock.setup",
       "resource": "m6d61636f732e64617368626f6172646c6f636b2e7365747570",
+      "namespace": "macos.dashboardlock",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.dashboardlock.togglefailed",
+      "resource": "m6d61636f732e64617368626f6172646c6f636b2e746f67676c656661696c6564",
       "namespace": "macos.dashboardlock",
       "owner": "macos",
       "tombstone": false,
@@ -7256,6 +7304,18 @@
       "id": "macos.deck.tile.origin.record.nohandle",
       "resource": "m6d61636f732e6465636b2e74696c652e6f726967696e2e7265636f72642e6e6f68616e646c65",
       "namespace": "macos.deck.tile.origin.record",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.deck.unpinfailed",
+      "resource": "m6d61636f732e6465636b2e756e70696e6661696c6564",
+      "namespace": "macos.deck",
       "owner": "macos",
       "tombstone": false,
       "replacement": null,
@@ -10396,6 +10456,18 @@
     {
       "id": "macos.desktopimportpage.discovery.mixedcaveattakeout",
       "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617474616b656f7574",
+      "namespace": "macos.desktopimportpage.discovery",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopimportpage.discovery.neverchecked",
+      "resource": "m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6e65766572636865636b6564",
       "namespace": "macos.desktopimportpage.discovery",
       "owner": "macos",
       "tombstone": false,
@@ -17300,6 +17372,18 @@
       "selector": null
     },
     {
+      "id": "macos.desktopshellmodel.syncblocked",
+      "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63626c6f636b6564",
+      "namespace": "macos.desktopshellmodel",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.desktopshellmodel.syncing",
       "resource": "m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e67",
       "namespace": "macos.desktopshellmodel",
@@ -17707,6 +17791,18 @@
       "selector": null
     },
     {
+      "id": "macos.desktopstatuspane.cantcheckwaiting",
+      "resource": "m6d61636f732e6465736b746f7073746174757370616e652e63616e74636865636b77616974696e67",
+      "namespace": "macos.desktopstatuspane",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.desktopstatuspane.confirmthemark",
       "resource": "m6d61636f732e6465736b746f7073746174757370616e652e636f6e6669726d7468656d61726b",
       "namespace": "macos.desktopstatuspane",
@@ -17817,6 +17913,18 @@
       "selector": null
     },
     {
+      "id": "macos.desktopstatuspane.status",
+      "resource": "m6d61636f732e6465736b746f7073746174757370616e652e737461747573",
+      "namespace": "macos.desktopstatuspane",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.desktopstatuspane.text",
       "resource": "m6d61636f732e6465736b746f7073746174757370616e652e74657874",
       "namespace": "macos.desktopstatuspane",
@@ -17839,6 +17947,30 @@
     {
       "id": "macos.desktopstatuspane.thisremovesthecopyonthisdevicesowhatyourjourn",
       "resource": "m6d61636f732e6465736b746f7073746174757370616e652e7468697372656d6f766573746865636f70796f6e74686973646576696365736f77686174796f75726a6f75726e",
+      "namespace": "macos.desktopstatuspane",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopstatuspane.unwrittenremovefailed",
+      "resource": "m6d61636f732e6465736b746f7073746174757370616e652e756e7772697474656e72656d6f76656661696c6564",
+      "namespace": "macos.desktopstatuspane",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.desktopstatuspane.waitingonthisdevice",
+      "resource": "m6d61636f732e6465736b746f7073746174757370616e652e77616974696e676f6e74686973646576696365",
       "namespace": "macos.desktopstatuspane",
       "owner": "macos",
       "tombstone": false,
@@ -20573,6 +20705,18 @@
       "selector": null
     },
     {
+      "id": "macos.folders.repointfailed",
+      "resource": "m6d61636f732e666f6c646572732e7265706f696e746661696c6564",
+      "namespace": "macos.folders",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.folders.scopenote",
       "resource": "m6d61636f732e666f6c646572732e73636f70656e6f7465",
       "namespace": "macos.folders",
@@ -22228,6 +22372,18 @@
       "id": "macos.localaccess.noreason",
       "resource": "m6d61636f732e6c6f63616c6163636573732e6e6f726561736f6e",
       "namespace": "macos.localaccess",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.logs.exportfailed",
+      "resource": "m6d61636f732e6c6f67732e6578706f72746661696c6564",
+      "namespace": "macos.logs",
       "owner": "macos",
       "tombstone": false,
       "replacement": null,
@@ -28802,8 +28958,200 @@
       "selector": null
     },
     {
+      "id": "macos.terminal.movefailed",
+      "resource": "m6d61636f732e7465726d696e616c2e6d6f76656661696c6564",
+      "namespace": "macos.terminal",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.terminal.moveoldapp",
       "resource": "m6d61636f732e7465726d696e616c2e6d6f76656f6c64617070",
+      "namespace": "macos.terminal",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.terminal.reason.differentjournal",
+      "resource": "m6d61636f732e7465726d696e616c2e726561736f6e2e646966666572656e746a6f75726e616c",
+      "namespace": "macos.terminal.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.terminal.reason.forbidden",
+      "resource": "m6d61636f732e7465726d696e616c2e726561736f6e2e666f7262696464656e",
+      "namespace": "macos.terminal.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.terminal.reason.httpstatus",
+      "resource": "m6d61636f732e7465726d696e616c2e726561736f6e2e68747470737461747573",
+      "namespace": "macos.terminal.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.terminal.reason.journaltooold",
+      "resource": "m6d61636f732e7465726d696e616c2e726561736f6e2e6a6f75726e616c746f6f6f6c64",
+      "namespace": "macos.terminal.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.terminal.reason.nooldpairing",
+      "resource": "m6d61636f732e7465726d696e616c2e726561736f6e2e6e6f6f6c6470616972696e67",
+      "namespace": "macos.terminal.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.terminal.reason.operationconflict",
+      "resource": "m6d61636f732e7465726d696e616c2e726561736f6e2e6f7065726174696f6e636f6e666c696374",
+      "namespace": "macos.terminal.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.terminal.reason.other",
+      "resource": "m6d61636f732e7465726d696e616c2e726561736f6e2e6f74686572",
+      "namespace": "macos.terminal.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.terminal.reason.paireddevicenotfound",
+      "resource": "m6d61636f732e7465726d696e616c2e726561736f6e2e7061697265646465766963656e6f74666f756e64",
+      "namespace": "macos.terminal.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.terminal.reason.protocolunsupported",
+      "resource": "m6d61636f732e7465726d696e616c2e726561736f6e2e70726f746f636f6c756e737570706f72746564",
+      "namespace": "macos.terminal.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.terminal.reason.replayforbidden",
+      "resource": "m6d61636f732e7465726d696e616c2e726561736f6e2e7265706c6179666f7262696464656e",
+      "namespace": "macos.terminal.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.terminal.reason.requestinvalid",
+      "resource": "m6d61636f732e7465726d696e616c2e726561736f6e2e72657175657374696e76616c6964",
+      "namespace": "macos.terminal.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.terminal.reason.selfreplacement",
+      "resource": "m6d61636f732e7465726d696e616c2e726561736f6e2e73656c667265706c6163656d656e74",
+      "namespace": "macos.terminal.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.terminal.reason.targetconflict",
+      "resource": "m6d61636f732e7465726d696e616c2e726561736f6e2e746172676574636f6e666c696374",
+      "namespace": "macos.terminal.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.terminal.reason.unknown",
+      "resource": "m6d61636f732e7465726d696e616c2e726561736f6e2e756e6b6e6f776e",
+      "namespace": "macos.terminal.reason",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.terminal.unreadable",
+      "resource": "m6d61636f732e7465726d696e616c2e756e7265616461626c65",
       "namespace": "macos.terminal",
       "owner": "macos",
       "tombstone": false,
@@ -29565,6 +29913,18 @@
           "max": null
         }
       ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.ui.ok",
+      "resource": "m6d61636f732e75692e6f6b",
+      "namespace": "macos.ui",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
       "protected_slots": [],
       "selector": null
     },

@@ -1,0 +1,16 @@
+{
+  "description": "already replaced",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/UICopy.swift.",
+  "surfaces": [
+    "sources"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 16,
+  "source_revision": "6500ff67675b3aa76249bfc99c555bd0126b1b68a38d73b97207c3907621b044",
+  "risk": "routine",
+  "auto_merge": true
+}

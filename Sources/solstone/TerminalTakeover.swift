@@ -86,7 +86,7 @@ actor TerminalTakeoverDriver {
                 noteWaiting(text)
                 return
             } catch {
-                noteWaiting(error.localizedDescription)
+                noteWaiting(MacStrings.macos_terminal_movefailed())
                 return
             }
             let saved: Bool? = store.update { record in
@@ -153,7 +153,7 @@ actor TerminalTakeoverDriver {
                 )
                 try settings.write(to: settingsURL, options: .atomic)
             } catch {
-                noteWaiting(error.localizedDescription)
+                noteWaiting(MacStrings.macos_terminal_movefailed())
                 return false
             }
         }

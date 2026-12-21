@@ -1,0 +1,16 @@
+{
+  "description": "journal didn't allow it",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/UICopy.swift.",
+  "surfaces": [
+    "sources"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 23,
+  "source_revision": "bcfd3c6648a1fa056aab4330a5f6d2a536ad292535c3bcb4507a832e68ec42bf",
+  "risk": "routine",
+  "auto_merge": true
+}

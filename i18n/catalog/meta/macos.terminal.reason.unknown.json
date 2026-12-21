@@ -1,0 +1,16 @@
+{
+  "description": "reason unavailable",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/UICopy.swift.",
+  "surfaces": [
+    "sources"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 18,
+  "source_revision": "49656029b35f346c6e64248aaf3090e54bd5ee2b1ffc4c7ede26f31cc7a46678",
+  "risk": "routine",
+  "auto_merge": true
+}

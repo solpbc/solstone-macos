@@ -150,7 +150,7 @@ extension SettingsView {
             importHasFault: appState.importHasFault
         )
         return VStack(alignment: .leading, spacing: 16) {
-            paneHeader("status", closable: false)
+            paneHeader(MacStrings.macos_desktopstatuspane_status(), closable: false)
             statusLead(pill)
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier(AXID.Deck.statusLead)
@@ -291,7 +291,7 @@ extension SettingsView {
         let lead = DesktopStatusLeadPresentation.resolve(pill)
         VStack(alignment: .leading, spacing: 4) {
             if lead.showsCount {
-                Text("\(lead.count)").font(DeckStyle.name(34))
+                Text(MacStrings.number(lead.count)).font(DeckStyle.name(34))
             }
             switch pill {
             case .connected:
@@ -315,10 +315,19 @@ extension SettingsView {
                 Text(ImportCopy.openImportToSeeWhy).foregroundStyle(.secondary)
             case .connecting:
                 Text(MacStrings.macos_desktopstatuspane_connecting()).font(DeckStyle.name(22))
-            case .offline:
+            case .offline(let waiting):
                 // The pill's own words, as every computer says them, then where the waiting items are.
                 Text(pill.text).font(DeckStyle.name(22))
-                Text(DeckCopy.onThisDevice).foregroundStyle(.secondary)
+                if waiting > 0 {
+                    Text(DeckCopy.onThisDevice).foregroundStyle(.secondary)
+                }
+            case .blocked(let waiting):
+                Text(pill.text).font(DeckStyle.name(22))
+                if waiting > 0 {
+                    Text(DeckCopy.onThisDevice).foregroundStyle(.secondary)
+                }
+            case .cantCheckWaiting:
+                Text(pill.text).font(DeckStyle.name(22))
             case .syncPaused:
                 Text(MacStrings.macos_app_syncpaused())
                     .font(lead.showsCount ? .body : DeckStyle.name(22))
@@ -332,12 +341,18 @@ extension SettingsView {
                 Text(MacStrings.macos_local_waiting()).foregroundStyle(.secondary)
                 localJournalActions
             case .confirmMark:
+                if lead.showsCount {
+                    Text(MacStrings.macos_desktopstatuspane_waitingonthisdevice()).foregroundStyle(.secondary)
+                }
                 Text(MacStrings.macos_copy_journalmarkheld())
                 Text(MacStrings.macos_copy_journalmarkheldcaption()).foregroundStyle(.secondary)
                 Button(MacStrings.macos_desktopstatuspane_confirmthemark()) {
                     NotificationCenter.default.post(name: .reaskJournalMark, object: nil)
                 }
             case .pairAgain:
+                if lead.showsCount {
+                    Text(MacStrings.macos_desktopstatuspane_waitingonthisdevice()).foregroundStyle(.secondary)
+                }
                 Text(appState.tunnelLifecycleOwner.connectionVerdict.message)
                 configuredJournalRecoveryRow(for: appState.tunnelLifecycleOwner.connectionVerdict.failureCause)
             case .needsNewLink:
@@ -467,12 +482,18 @@ struct StatusFactRow: View {
 struct UnwrittenSegmentRows: View {
     let appState: AppState
     @State private var confirming: UnwrittenSegment?
+    @State private var removeFailed = false
 
     var body: some View {
         let coordinator: UploadCoordinator = appState.uploadCoordinator
         let passRunning = unwrittenRemoveBlocked(status: coordinator.status, syncPaused: coordinator.syncPaused)
         VStack(alignment: .leading, spacing: 6) {
             Text(DeckCopy.onThisDevice).foregroundStyle(.secondary)
+            if removeFailed {
+                Text(MacStrings.macos_desktopstatuspane_unwrittenremovefailed())
+                    .font(.caption)
+                    .foregroundStyle(.red)
+            }
             ForEach(coordinator.unwrittenSegments, id: \.self) { segment in
                 let name = unwrittenSegmentName(segment)
                 HStack(alignment: .firstTextBaseline) {
@@ -499,7 +520,11 @@ struct UnwrittenSegmentRows: View {
             presenting: confirming
         ) { segment in
             Button(UnwrittenCopy.remove, role: .destructive) {
-                Task { _ = await coordinator.removeUnwritten(segment) }
+                removeFailed = false
+                Task {
+                    let result = await coordinator.removeUnwritten(segment)
+                    if result == .busy { removeFailed = true }
+                }
             }
             Button(UnwrittenCopy.cancel, role: .cancel) {}
         } message: { _ in

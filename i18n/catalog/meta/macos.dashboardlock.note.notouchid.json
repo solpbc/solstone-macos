@@ -1,0 +1,16 @@
+{
+  "description": "on for the journal window in the solstone app on this mac. uses your mac password. pages opened in your browser only lock if you also set a journal PIN.",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/DashboardDeviceLock.swift.",
+  "surfaces": [
+    "settings"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 152,
+  "source_revision": "8379f7d4c3b69faa00296352594d6fc49f90e68403a83bdb2503e1809f224e42",
+  "risk": "routine",
+  "auto_merge": true
+}

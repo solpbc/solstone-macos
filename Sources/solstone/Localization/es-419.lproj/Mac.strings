@@ -114,6 +114,8 @@
 	<string>en pausa mientras la app de solstone está en pausa.</string>
 	<key>m6d61636f732e6167656e74732e7374617973696e6a6f75726e616c</key>
 	<string>lo que ya está en tu diario se queda si desactivas esto.</string>
+	<key>m6d61636f732e6167656e74732e73796e637061757365647375626c696e65</key>
+	<string>sync paused</string>
 	<key>m6d61636f732e6167656e74732e74726f75626c65</key>
 	<string>hay problemas con tus sesiones de ⁨%1$@⁩. revisa que los registros de sesión de ⁨%1$@⁩ se puedan leer y que se pueda conectar con tu diario y esté actualizado; luego vuelve a intentarlo.</string>
 	<key>m6d61636f732e6167656e74732e74726f75626c65737562</key>
@@ -176,6 +178,8 @@
 	<string>vinculado, pero esta mac no pudo leer la vinculación</string>
 	<key>m6d61636f732e6170702e70616972696e676c696e6b69736d616c666f726d6564</key>
 	<string>enlace de vinculación con formato no válido</string>
+	<key>m6d61636f732e6170702e70616972696e676d69736d61746368</key>
+	<string>this doesn't match the journal you paired with</string>
 	<key>m6d61636f732e6170702e70616972696e677761737265766f6b656470616972616761696e746f7265636f6e6e656374</key>
 	<string>se revocó la vinculación. vuelve a vincular para reconectar.</string>
 	<key>m6d61636f732e6170702e7265616479</key>
@@ -790,6 +794,8 @@
 	<string>el panel de tu diario está bloqueado</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e6e6f7465</key>
 	<string>activado para la ventana del diario en la app de solstone en esta mac. usa Touch ID, apple watch o la contraseña de tu mac. las páginas abiertas en tu navegador solo se bloquean si también configuras un PIN del diario.</string>
+	<key>m6d61636f732e64617368626f6172646c6f636b2e6e6f74652e6e6f746f7563686964</key>
+	<string>on for the journal window in the solstone app on this mac. uses your mac password. pages opened in your browser only lock if you also set a journal PIN.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e70617373776f7264</key>
 	<string>desbloquear con contraseña de la mac</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e706175736564</key>
@@ -800,6 +806,8 @@
 	<string>abrir configuración del dispositivo</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e7365747570</key>
 	<string>configura una contraseña de la mac en Configuración del Sistema para usar aquí el desbloqueo del dispositivo. también puedes configurar un PIN del diario en la configuración de tu diario.</string>
+	<key>m6d61636f732e64617368626f6172646c6f636b2e746f67676c656661696c6564</key>
+	<string>couldn't change dashboard lock. try again.</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e746f756368</key>
 	<string>desbloquear con Touch ID o contraseña de la mac</string>
 	<key>m6d61636f732e64617368626f6172646c6f636b2e7475726e6f6666</key>
@@ -844,6 +852,8 @@
 	<string>de @⁨%1$@⁩</string>
 	<key>m6d61636f732e6465636b2e74696c652e6f726967696e2e7265636f72642e6e6f68616e646c65</key>
 	<string>un mosaico público</string>
+	<key>m6d61636f732e6465636b2e756e70696e6661696c6564</key>
+	<string>couldn't remove this tile. try again.</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e61626f75742e6f70656e736f757263656c6f63616c6669727374</key>
 	<string>código abierto, local primero.</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e61626f75742e70656e64696e6773657474696e6773746162</key>
@@ -1260,6 +1270,8 @@
 	<string>ZIP mixto · si eliges esto, todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep y Blogger, nunca Google Photos, y tu diario elimina la copia subida al terminar.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617474616b656f7574</key>
 	<string>ZIP mixto · elegir esto lleva todo el archivo a tu diario para procesarlo al importar; tu diario elimina la copia subida al terminar.</string>
+	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6e65766572636865636b6564</key>
+	<string>not checked yet</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65616363657373</key>
 	<string>la app de solstone no tiene acceso a ⁨%1$@⁩. permite el acceso en Configuración del Sistema › Privacidad y seguridad › Archivos y carpetas, o elige otra carpeta.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f6e6574696d65636c6f7564626f6479</key>
@@ -1884,6 +1896,8 @@
 	<string>configurando</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73696e6365</key>
 	<string>⁨%1$@⁩, desde ⁨%2$@⁩</string>
+	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63626c6f636b6564</key>
+	<string>your journal isn't taking new items right now</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e67</key>
 	<string>⁨%1$@⁩ sincronizando</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73796e63696e676c696e676572</key>
@@ -1944,6 +1958,8 @@
 	<string>esta lista también se aplica a la pantalla y a la actividad</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e616c6c6361756768747570</key>
 	<string>todo al día</string>
+	<key>m6d61636f732e6465736b746f7073746174757370616e652e63616e74636865636b77616974696e67</key>
+	<string>can't check what's waiting on this device right now</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e636f6e6669726d7468656d61726b</key>
 	<string>confirmar la marca</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e636f6e6e656374616a6f75726e616c</key>
@@ -1960,8 +1976,14 @@
 	<string>en este dispositivo</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e72656d6f7665</key>
 	<string>¿quitar ⁨%1$@⁩?</string>
+	<key>m6d61636f732e6465736b746f7073746174757370616e652e737461747573</key>
+	<string>status</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e7468697372656d6f766573746865636f70796f6e74686973646576696365736f77686174796f75726a6f75726e</key>
 	<string>esto quita la copia de este dispositivo. lo que tu diario no recibió ya no le llegará.</string>
+	<key>m6d61636f732e6465736b746f7073746174757370616e652e756e7772697474656e72656d6f76656661696c6564</key>
+	<string>couldn't remove this copy from this device. try again.</string>
+	<key>m6d61636f732e6465736b746f7073746174757370616e652e77616974696e676f6e74686973646576696365</key>
+	<string>waiting on this device</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e77616974696e67746f73796e63</key>
 	<string>en espera de sincronizar</string>
 	<key>m6d61636f732e6465736b746f7073746174757370616e652e77686174697377616974696e67</key>
@@ -2182,6 +2204,8 @@
 	<string>no se agregará nada más de esta carpeta a tu diario. lo que ya está en tu diario se queda y nada cambia en ⁨%1$@⁩.</string>
 	<key>m6d61636f732e666f6c646572732e72656d6f766568656164696e67</key>
 	<string>¿quitar ⁨%1$@⁩ de la app de solstone?</string>
+	<key>m6d61636f732e666f6c646572732e7265706f696e746661696c6564</key>
+	<string>couldn't switch to that folder. try again.</string>
 	<key>m6d61636f732e666f6c646572732e73636f70656e6f7465</key>
 	<string>incluye las subcarpetas. los archivos esperan a que se complete la descarga y se omiten los archivos ocultos.</string>
 	<key>m6d61636f732e666f6c646572732e73706c6974</key>
@@ -2370,6 +2394,8 @@
 	<string>tus recuerdos esperan en este dispositivo hasta que conectes tu diario.</string>
 	<key>m6d61636f732e6c6f63616c2e77656c636f6d65</key>
 	<string>puedes empezar ahora. tus recuerdos esperan en este dispositivo hasta que conectes tu diario.</string>
+	<key>m6d61636f732e6c6f67732e6578706f72746661696c6564</key>
+	<string>couldn't read recent logs on this mac. try again.</string>
 	<key>m6d61636f732e6c6f67732e70726576696577737562736574</key>
 	<string>se muestran las ⁨%1$@⁩ entradas más recientes de ⁨%2$@⁩. al guardar se incluyen todas.</string>
 	<key>m6d61636f732e6d656e752e71756974736f6c73746f6e65</key>
@@ -2785,7 +2811,7 @@
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e73</key>
 	<string>notificaciones</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172656f6666696e6d61636f7373797374656d73657474696e67736f70656e73797374656d73657474696e67736e6f74696669636174696f6e73736f6c73746f6e65746f616c6c6f777468656d</key>
-	<string>las notificaciones están desactivadas en la configuración del sistema de macos. abre Configuración del Sistema &gt; Notificaciones &gt; solstone para permitirlas.</string>
+	<string>notifications are off in macos System Settings. open System Settings &gt; Notifications &gt; solstone to allow them.</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172656f6e666f72746869736d6163</key>
 	<string>las notificaciones están activadas para esta mac.</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172657475726e65646f6666666f72736f6c73746f6e65</key>
@@ -2799,7 +2825,7 @@
 	<key>m6d61636f732e73657474696e67732e6f70656e696e66696e646572</key>
 	<string>abrir en Finder</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e6d61636f7373797374656d73657474696e6773</key>
-	<string>abrir configuración del sistema de macos</string>
+	<string>open macos System Settings</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e6e6f74696669636174696f6e686973746f7279</key>
 	<string>abrir historial de notificaciones</string>
 	<key>m6d61636f732e73657474696e67732e6f70656e6e6f74696669636174696f6e73657474696e6773</key>
@@ -2881,16 +2907,16 @@
 	<key>m6d61636f732e73657474696e67732e74686569727072697661746577696e646f77737265616368796f75726a6f75726e616c</key>
 	<string>sus ventanas privadas llegan a tu diario.</string>
 	<key>m6d61636f732e73657474696e67732e746869736973736f6c73746f6e65666f726d61636f73746865736f6c73746f6e65</key>
-	<string>esto es solstone para macos.
-la app de solstone recibe lo que compartes con ella, y todo va a tu diario.
-instalado en: ⁨%1$@⁩
-archivos: ~/Library/Application Support/Solstone/captures/
-registros: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h
-dirección de tu diario: ⁨%3$@⁩
+	<string>this is solstone for macos.
+the solstone app takes in what you share with it, and all of it goes into your journal.
+installed at: ⁨%1$@⁩
+files: ~/Library/Application Support/Solstone/captures/
+logs: /usr/bin/log show --predicate '⁨%2$@⁩' --last 1h
+your journal's address: ⁨%3$@⁩
 
-si la recepción no está en ejecución, revisa configuración → permisos.
-si no está sincronizando, revisa configuración → diario.
-fuente: https://github.com/solpbc/solstone-macos</string>
+if intake isn't running, check home.
+if it's not syncing, check your journal.
+source: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e67732e746869736a6f75726e616c646f65736e7468617665686973746f7279796574</key>
 	<string>este diario todavía no tiene historial.</string>
 	<key>m6d61636f732e73657474696e67732e746869736c696e6b6973666f7261646966666572656e746a6f75726e616c</key>
@@ -3079,8 +3105,40 @@ fuente: https://github.com/solpbc/solstone-macos</string>
 	<string>siguiente guardado en ⁨%1$@⁩:⁨%2$@⁩</string>
 	<key>m6d61636f732e7465726d696e616c2e68656c7065726661696c6564</key>
 	<string>la recepción de terminal se detuvo y no pudo volver a iniciarse por sí sola.</string>
+	<key>m6d61636f732e7465726d696e616c2e6d6f76656661696c6564</key>
+	<string>couldn't move solstone for tmux right now. try again.</string>
 	<key>m6d61636f732e7465726d696e616c2e6d6f76656f6c64617070</key>
 	<string>mover solstone para tmux a esta app</string>
+	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e646966666572656e746a6f75726e616c</key>
+	<string>different journal</string>
+	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e666f7262696464656e</key>
+	<string>journal didn't allow it</string>
+	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e68747470737461747573</key>
+	<string>journal returned an error</string>
+	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e6a6f75726e616c746f6f6f6c64</key>
+	<string>journal is too old</string>
+	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e6e6f6f6c6470616972696e67</key>
+	<string>no old pairing found</string>
+	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e6f7065726174696f6e636f6e666c696374</key>
+	<string>conflict to check</string>
+	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e6f74686572</key>
+	<string>will try again</string>
+	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e7061697265646465766963656e6f74666f756e64</key>
+	<string>the old pairing wasn't found</string>
+	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e70726f746f636f6c756e737570706f72746564</key>
+	<string>journal needs an update</string>
+	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e7265706c6179666f7262696464656e</key>
+	<string>already used</string>
+	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e72657175657374696e76616c6964</key>
+	<string>request wasn't accepted</string>
+	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e73656c667265706c6163656d656e74</key>
+	<string>same pairing</string>
+	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e746172676574636f6e666c696374</key>
+	<string>already replaced</string>
+	<key>m6d61636f732e7465726d696e616c2e726561736f6e2e756e6b6e6f776e</key>
+	<string>reason unavailable</string>
+	<key>m6d61636f732e7465726d696e616c2e756e7265616461626c65</key>
+	<string>the record of moving solstone for tmux couldn't be read. please contact support, and don't delete it.</string>
 	<key>m6d61636f732e7465726d696e616c636f6e74696e75697479706c616e2e737461747573</key>
 	<string>estado ⁨%1$@⁩</string>
 	<key>m6d61636f732e7465726d696e616c74616b656f7665722e6a6f75726e616c756e726561636861626c65</key>
@@ -3163,6 +3221,8 @@ fuente: https://github.com/solpbc/solstone-macos</string>
 	<string>Obsidian necesita atención</string>
 	<key>m6d61636f732e75692e6f666e6f746573696e796f7572</key>
 	<string>⁨%1$@⁩ de ⁨%2$@⁩ notas en tu diario</string>
+	<key>m6d61636f732e75692e6f6b</key>
+	<string>ok</string>
 	<key>m6d61636f732e75692e6f766572346d626e6f742e6e6174697665</key>
 	<string>⁨%1$@⁩ de más de 4 MB, sin enviar</string>
 	<key>m6d61636f732e75692e706169727468697361707077697468</key>
@@ -3328,7 +3388,7 @@ para los comandos del diario, elige "abrir terminal de administración" en el me
 	<key>m6d61636f732e7569636f70792e77697468616374697669747963616e61646462726f77736572616464726573736573746f796f75726a6f75726e</key>
 	<string>con ⁨%1$@⁩, la actividad puede agregar direcciones del navegador a tu diario, y títulos de las ventanas cuando la grabación de pantalla no está disponible. revisar los navegadores para los sitios web que dejas fuera usa el mismo acceso, esté este ajuste activado o desactivado.</string>
 	<key>m6d61636f732e756e6b6e6f776e6a6f75726e616c6e6f746963652e72656c696e6b</key>
-	<string>volver a vincular</string>
+	<string>pair again</string>
 	<key>m6d61636f732e757064617465732e63686f6f736575706461746573696e7468656a6f75726e616c61707073</key>
 	<string>elige las actualizaciones en la barra lateral de la app del diario.</string>
 	<key>m6d61636f732e757064617465732e6a6f75726e616c75706461746568656c70</key>

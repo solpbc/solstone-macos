@@ -157,7 +157,7 @@ struct ObsidianSourceSettingsView: View {
 
     private func lastSyncedDate(_ value: String?) -> String? {
         guard let value else { return nil }
-        guard let date = try? Date(value, strategy: .iso8601) else { return value }
+        guard let date = try? Date(value, strategy: .iso8601) else { return nil }
         return date.formatted(date: .abbreviated, time: .omitted)
     }
 

@@ -103,6 +103,11 @@ extension SettingsView {
                     openPane(.status)
                 }
             }
+            if unpinError {
+                Text(MacStrings.macos_deck_unpinfailed())
+                    .font(.caption)
+                    .foregroundStyle(.red)
+            }
             if let glow = appState.glow, glow.available {
                 if let error = glow.storageFailure {
                     Text(error).font(.callout)
@@ -337,7 +342,13 @@ extension SettingsView {
         let index = order.firstIndex(of: key) ?? 0
         var remove: (() -> Void)?
         if case .tile(let id) = key {
-            remove = { Task { _ = await appState.tilePins?.unpin(tileId: id) } }
+            remove = {
+                unpinError = false
+                Task {
+                    let result = await appState.tilePins?.unpin(tileId: id)
+                    if result == .failed { unpinError = true }
+                }
+            }
         }
         return HomeCardArrange(
             canMoveEarlier: index > 0,

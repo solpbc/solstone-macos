@@ -1,0 +1,16 @@
+{
+  "description": "request wasn't accepted",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/UICopy.swift.",
+  "surfaces": [
+    "sources"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 23,
+  "source_revision": "dc698e192ccc36fac8bcf922bbde44c247e24846b7951c6194d77362ebbd8840",
+  "risk": "routine",
+  "auto_merge": true
+}

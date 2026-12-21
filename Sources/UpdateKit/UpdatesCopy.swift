@@ -14,6 +14,13 @@ public struct UpdatesCopyProvider: Sendable {
         self.journalProduct = appDisplayName == "journal"
     }
 
+    public init(appDisplayName: String, releaseNotesURL: URL, deferralLine: String, isJournal: Bool) {
+        self.appDisplayName = appDisplayName
+        self.releaseNotesURL = releaseNotesURL
+        self.deferralLine = deferralLine
+        self.journalProduct = isJournal
+    }
+
     private init(appDisplayName: String, releaseNotesURL: URL, deferralLine: String, journalProduct: Bool) {
         self.appDisplayName = appDisplayName
         self.releaseNotesURL = releaseNotesURL

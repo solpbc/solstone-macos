@@ -17,6 +17,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - the "your journal" settings view no longer shows a re-link warning or dashboard lock before a journal is connected.
 - before a journal is connected, disabled folder controls no longer appear on the screenshots screen and "0 MB" no longer appears under "your journal".
 - "pause" stays hidden in the menu bar when no source is running, and the "show me where" preview now adapts to dark mode.
+- status now reads "can't check what's waiting on this device right now" instead of "all caught up" when waiting counts can't be read, and separates "your journal isn't taking new items right now" from offline.
+- "ok" buttons in dialogs and prompts now use their own label instead of sharing the status label "ok" (which read "normal" in Thai and Simplified Chinese).
+- failing to save a setting change on home, failing to unpin a tile, failing to switch a watched folder, or failing to remove a copy waiting on this device now shows an error instead of failing silently, and terminal takeover and log export errors no longer show raw system errors, internal reason codes, or full file paths.
+- the About window and the Repair and Safari settings buttons in the browsers pane no longer clip longer translations; the Help summary, dashboard lock notes, and pairing mismatch message now show updated wording.
+- pairing setup now shows connection errors on same-mac pairing and avoids showing a mark-unavailable card before a journal is confirmed.
+- peer-device source rows no longer show a green dot or an orange "set up" label beside "from another device", screenshot count failures no longer say "checking…", and import discovery timestamps no longer say "just now" before a first check.
+- Google Takeout photos now reports unpaired, unconfirmed-mark, and unavailable or error responses from your journal accurately instead of telling you to update your journal.
 
 ## [2.0.103] - 2026-12-20
 

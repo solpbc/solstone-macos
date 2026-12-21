@@ -155,6 +155,10 @@ extension SettingsView {
             }
             .disabled(tryAgainInFlight)
             .accessibilityIdentifier(AXID.Settings.Status.tryAgain)
+        case .restartApp:
+            Button(UICopy.SETTINGS_PERMISSIONS_SCREEN_REOPEN) {
+                appState.appQuitCoordinator.requestSettingsRestart()
+            }
         case .openAccessibilitySettings:
             Button(UICopy.SETTINGS_PERMISSIONS_OPEN_SYSTEM_SETTINGS) {
                 if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {

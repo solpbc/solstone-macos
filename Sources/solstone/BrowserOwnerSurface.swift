@@ -573,6 +573,28 @@ public func menubarBrowserRowTitle(snapshot: BrowserHostSnapshotValue, now: Date
     if snapshot.capture == "paused" {
         return UICopy.MENUBAR_BROWSERS_PAUSED
     }
+    let verdict = browserOwnerVerdict(
+        mediaSourcesEmpty: true,
+        mediaRecording: false,
+        mediaPaused: false,
+        snapshot: snapshot,
+        now: now
+    )
+    switch verdict.lead {
+    case .notPaired:
+        return MacStrings.macos_desktopimportpage_waitingforjournal()
+    case .custodyFull:
+        return MacStrings.macos_browser_held()
+    case .unavailable, .shutdown, .sessionClosed:
+        return UICopy.SOURCES_BROWSER_CANNOT_START
+    case .hold(let reason):
+        if reason == "unaccepted_lost" {
+            return UICopy.SOURCES_BROWSER_LOST_AND_HELD
+        }
+        return UICopy.SOURCES_BROWSER_HELD
+    case .ready, .waiting, .mediaUnchanged, .paused, .unknown, .draining, .intakeOff:
+        break
+    }
     let allProfiles = [
         (BrowserBrand.chrome, snapshot.profiles.chrome),
         (BrowserBrand.edge, snapshot.profiles.edge),

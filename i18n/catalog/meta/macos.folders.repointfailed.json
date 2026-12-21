@@ -1,0 +1,16 @@
+{
+  "description": "couldn't switch to that folder. try again.",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/FolderSourcePage.swift.",
+  "surfaces": [
+    "sources"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 42,
+  "source_revision": "e37c01049ed2d49f9e7dfdfa37c63a0e228766b5fc6828edc8bcd9b11c63635d",
+  "risk": "routine",
+  "auto_merge": true
+}

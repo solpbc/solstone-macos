@@ -374,6 +374,8 @@ private func deriveAgentSessionTile(_ source: DeckSource, _ i: DeckInputs) -> De
         switch state {
         case .needsAttention:
             return AgentSessionsCopy.troubleSub
+        case .paused:
+            return i.agentSyncPaused ? MacStrings.macos_agents_syncpausedsubline() : nil
         case .settingUp:
             if busy { return AgentSessionsCopy.importingTile }
             return status.pending > 0 ? AgentSessionsCopy.waiting(status.pending) : nil
@@ -616,7 +618,16 @@ func deckBrowserStatePausing(_ state: DeckBrowserState, ownerPaused: Bool) -> De
 
 private func deriveObsidianTile(_ i: DeckInputs) -> DeckTile {
     switch i.obsidianState {
-    case .off, .unknown:
+    case .unknown:
+        return DeckTile(
+            source: .obsidian,
+            state: .checking,
+            subline: nil,
+            reason: nil,
+            action: nil,
+            switchOn: nil
+        )
+    case .off:
         return DeckTile(
             source: .obsidian,
             state: .off,
@@ -1029,7 +1040,8 @@ enum StatusWaitingSource: String, CaseIterable, Hashable, Sendable {
         switch self {
         case .import: return ImportCopy.title
         case .glow: return MacStrings.macos_glow_name()
-        default: return rawValue
+        case .audio, .screen, .terminal, .browsers, .obsidian, .screenshots, .photos, .folders, .claudeCode, .codex:
+            return deckSource?.label ?? rawValue
         }
     }
 
@@ -1038,7 +1050,8 @@ enum StatusWaitingSource: String, CaseIterable, Hashable, Sendable {
         switch self {
         case .import: return "square.and.arrow.down"
         case .glow: return "sparkles"
-        default: return "circle"
+        case .audio, .screen, .terminal, .browsers, .obsidian, .screenshots, .photos, .folders, .claudeCode, .codex:
+            return deckSource?.systemImage ?? "circle"
         }
     }
 }
@@ -1053,10 +1066,12 @@ enum JournalPill: Equatable, Sendable {
     case needsNewLink
     case notPaired
     case localWaiting(Int?)
+    case cantCheckWaiting
     case confirmMark(waiting: Int)
     case syncPaused(waiting: Int)
     case pairAgain(waiting: Int)
     case offline(waiting: Int)
+    case blocked(waiting: Int)
     case connecting
     /// Actively transferring items (`n > 0`) or lingering briefly after an active transfer drained (`n == 0`).
     case syncing(Int)
@@ -1073,10 +1088,12 @@ enum JournalPill: Equatable, Sendable {
         case .needsNewLink: return MacStrings.macos_app_yourjournalneedsanewlink()
         case .notPaired: return MacStrings.macos_desktopstatuspane_onthisdevice()
         case .localWaiting(let n): return n.map(MacStrings.macos_local_count) ?? MacStrings.macos_local_unknown()
+        case .cantCheckWaiting: return MacStrings.macos_desktopstatuspane_cantcheckwaiting()
         case .confirmMark(let n): return n > 0 ? MacStrings.macos_desktopshellmodel_confirmthemarkwaiting("\(n)") : MacStrings.macos_desktopstatuspane_confirmthemark()
         case .syncPaused(let n): return n > 0 ? MacStrings.macos_desktopshellmodel_syncpausedwaiting("\(n)") : MacStrings.macos_app_syncpaused()
         case .pairAgain(let n): return n > 0 ? MacStrings.macos_desktopshellmodel_pairagainwaiting("\(n)") : MacStrings.macos_desktopshellmodel_pairagain()
         case .offline(let n): return MacStrings.macos_desktopshellmodel_offlinewaiting("\(n)")
+        case .blocked: return MacStrings.macos_desktopshellmodel_syncblocked()
         case .connecting: return MacStrings.macos_desktopstatuspane_connecting()
         case .syncing(let n): return n > 0 ? MacStrings.macos_desktopshellmodel_syncing("\(n)") : MacStrings.macos_desktopshellmodel_syncinglinger()
         case .waiting(let n): return MacStrings.macos_desktopshellmodel_waiting("\(n)")
@@ -1096,9 +1113,9 @@ enum JournalPill: Equatable, Sendable {
 
     var waiting: Int {
         switch self {
-        case .confirmMark(let n), .syncPaused(let n), .pairAgain(let n), .offline(let n), .syncing(let n), .waiting(let n): return max(0, n)
+        case .confirmMark(let n), .syncPaused(let n), .pairAgain(let n), .offline(let n), .blocked(let n), .syncing(let n), .waiting(let n): return max(0, n)
         case .localWaiting(let n): return n ?? 0
-        case .needsNewLink, .notPaired, .connecting, .readyToReview, .connected, .connectedHeld: return 0
+        case .needsNewLink, .notPaired, .cantCheckWaiting, .connecting, .readyToReview, .connected, .connectedHeld: return 0
         }
     }
 
@@ -1106,10 +1123,12 @@ enum JournalPill: Equatable, Sendable {
         switch self {
         case .needsNewLink: return "needs_new_link"
         case .notPaired, .localWaiting: return "not_paired"
+        case .cantCheckWaiting: return "waiting_unavailable"
         case .confirmMark: return "confirm_mark"
         case .syncPaused: return "sync_paused"
         case .pairAgain: return "pair_again"
         case .offline: return "offline"
+        case .blocked: return "blocked"
         case .connecting: return "connecting"
         case .syncing: return "syncing"
         case .waiting: return "waiting"
@@ -1172,8 +1191,12 @@ func deriveJournalPill(_ i: JournalPillInputs) -> JournalPill {
     if i.pairingRefused { return .pairAgain(waiting: i.pending) }
     switch i.connection {
     case .waiting: return .connecting
-    case .offline, .blocked: return .offline(waiting: i.pending)
+    case .offline: return .offline(waiting: i.pending)
+    case .blocked: return .blocked(waiting: i.pending)
     case .reachable: break
+    }
+    if i.waitingUnavailable && i.pending == 0 {
+        return .cantCheckWaiting
     }
     if i.pending > 0 {
         return i.activelyTransferring ? .syncing(i.pending) : .waiting(i.pending)
@@ -1193,6 +1216,7 @@ func deriveJournalPill(_ i: JournalPillInputs) -> JournalPill {
 /// state keeps the connection's own line.
 func statusConnectionValue(_ pill: JournalPill, connectionLine: String) -> String {
     if case .offline = pill { return DeckCopy.notReachingJournal }
+    if case .blocked = pill { return MacStrings.macos_desktopshellmodel_syncblocked() }
     return connectionLine
 }
 

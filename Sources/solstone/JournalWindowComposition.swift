@@ -706,7 +706,14 @@ internal final class JournalWindowSession {
     var socialJoinHeldCard: SocialJoinHeldCardState? { composition.socialJoinHeldCard }
 
     var isMarkHeld: Bool { markHeld() }
-    var headline: String { isMarkHeld ? MacStrings.macos_copy_journalmarkheld() : liveVerdict.message }
+    func headline(routeRevoked: Bool) -> String {
+        if isMarkHeld { return MacStrings.macos_copy_journalmarkheld() }
+        if routeRevoked && isTransientConnectingVerdict {
+            return MacStrings.macos_desktopshellmodel_pairagain()
+        }
+        return liveVerdict.message
+    }
+    var headline: String { headline(routeRevoked: false) }
     var caption: String? { isMarkHeld ? MacStrings.macos_copy_journalmarkheldcaption() : liveVerdict.caption }
     var overlayAction: JournalWindowOverlayAction {
         if isMarkHeld { return .confirmMark }

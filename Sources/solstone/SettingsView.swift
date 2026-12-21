@@ -202,6 +202,7 @@ struct SettingsView: View {
     @FocusState var focusedTile: DeckTileFocus?
     /// The card a dragged card is over, drawn with the dashed slot where it will land.
     @State var homeDropTarget: HomeCardKey?
+    @State var unpinError = false
     @Environment(\.dismiss) private var dismiss
 
     @State var storageUsedMB: Int?
@@ -405,7 +406,7 @@ struct SettingsView: View {
             get: { appState.setupModel.handoffRefusal != nil },
             set: { if !$0 { appState.setupModel.dismissHandoffRefusal() } }
         )) {
-            Button(MacStrings.macos_desktop_shared_settings_severity(), role: .cancel) { appState.setupModel.dismissHandoffRefusal() }
+            Button(MacStrings.macos_ui_ok(), role: .cancel) { appState.setupModel.dismissHandoffRefusal() }
         }
     }
 
@@ -981,7 +982,7 @@ struct SettingsView: View {
                 .accessibilityIdentifier(AXID.Settings.Sources.browsersGroup)
 
             ForEach(pageRows, id: \.brand) { row in
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                VStack(alignment: .leading, spacing: 4) {
                     HStack(alignment: .firstTextBaseline) {
                         Text(row.label)
                         Spacer(minLength: 8)
@@ -993,20 +994,25 @@ struct SettingsView: View {
                     .accessibilityIdentifier(browserBrandAXID(row.brand))
                     .accessibilityValue(row.axState.axToken)
 
-                    if row.needsRepair {
-                        Button(UICopy.SOURCES_BROWSER_REPAIR_ACTION) {
-                            appState.beginBrowserRepair()
+                    if row.needsRepair || row.opensSafariSettings {
+                        HStack(spacing: 8) {
+                            Spacer(minLength: 0)
+                            if row.needsRepair {
+                                Button(UICopy.SOURCES_BROWSER_REPAIR_ACTION) {
+                                    appState.beginBrowserRepair()
+                                }
+                                .disabled(appState.browserRepair.inFlight)
+                                .accessibilityIdentifier(AXID.Settings.Sources.browserRepair)
+                                .accessibilityValue(browserRepairValue.axToken)
+                            }
+                            if row.opensSafariSettings {
+                                Button(UICopy.SOURCES_BROWSER_SAFARI_SETTINGS_ACTION) {
+                                    appState.openSafariExtensionSettings()
+                                }
+                                .accessibilityIdentifier(AXID.Settings.Sources.browserSafariSettings)
+                                .accessibilityValue(appState.safariExtensionState.axToken)
+                            }
                         }
-                        .disabled(appState.browserRepair.inFlight)
-                        .accessibilityIdentifier(AXID.Settings.Sources.browserRepair)
-                        .accessibilityValue(browserRepairValue.axToken)
-                    }
-                    if row.opensSafariSettings {
-                        Button(UICopy.SOURCES_BROWSER_SAFARI_SETTINGS_ACTION) {
-                            appState.openSafariExtensionSettings()
-                        }
-                        .accessibilityIdentifier(AXID.Settings.Sources.browserSafariSettings)
-                        .accessibilityValue(appState.safariExtensionState.axToken)
                     }
                 }
                 .font(.callout)
@@ -2514,7 +2520,8 @@ struct SettingsView: View {
 
     @ViewBuilder
     var carriedPairingMigrationPane: some View {
-        if appState.pairingCoordinator.pendingMigrationDecision != nil {
+        if appState.pairingCoordinator.pendingMigrationDecision != nil
+            || appState.pairingCoordinator.migrationDecisionState == "storage_unavailable" {
             GroupBox {
                 VStack(alignment: .leading, spacing: 8) {
                     migrationDecisionNotice
@@ -4991,10 +4998,10 @@ struct SettingsView: View {
             )
                 .font(.caption)
                 .foregroundStyle(.secondary)
-        case .failed(let reason):
+        case .failed:
             Text(UICopy.SETTINGS_LOG_EXPORT_FAILED)
                 .foregroundStyle(.red)
-            Text(reason)
+            Text(MacStrings.macos_logs_exportfailed())
                 .font(.caption)
                 .foregroundStyle(.red)
         }

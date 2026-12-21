@@ -1301,7 +1301,7 @@ public final class AppState {
                 } catch TerminalStepError.refused(let text), TerminalStepError.temporary(let text) {
                     return text
                 } catch {
-                    return error.localizedDescription
+                    return MacStrings.macos_terminal_movefailed()
                 }
             }.value
             self?.terminalMoveRefusal = refusal

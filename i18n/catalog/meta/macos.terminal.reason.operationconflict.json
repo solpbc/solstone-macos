@@ -1,0 +1,16 @@
+{
+  "description": "conflict to check",
+  "context": "the solstone app on macOS, shown to the owner. source: Sources/solstone/UICopy.swift.",
+  "surfaces": [
+    "sources"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 17,
+  "source_revision": "02696b951b152b2d36e416e1ce340a57efbbe05edad9a7e9cf730252c82b7b57",
+  "risk": "routine",
+  "auto_merge": true
+}

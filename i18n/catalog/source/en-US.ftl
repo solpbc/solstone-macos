@@ -1405,7 +1405,7 @@ macos.settings.notificationhistory = notification history
 macos.settings.notificationhistoryisntreadyinyourjournalyetupdateyourjournaltoopenithere = notification history isn't ready in your journal yet. update your journal to open it here.
 macos.settings.notifications = notifications
 
-macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = notifications are off in macos system settings. open System Settings > Notifications > solstone to allow them.
+macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = notifications are off in macos System Settings. open System Settings > Notifications > solstone to allow them.
 macos.settings.notificationsareonforthismac = notifications are on for this mac.
 macos.settings.notificationsareturnedoffforsolstone = notifications are turned off for solstone
 
@@ -1416,7 +1416,7 @@ macos.settings.onsolstonecanreadthesebrowserswindow = on: solstone can read thes
 
 macos.settings.openinfinder = open in Finder
 
-macos.settings.openmacossystemsettings = open macos system settings
+macos.settings.openmacossystemsettings = open macos System Settings
 macos.settings.opennotificationhistory = open notification history
 macos.settings.opennotificationsettings = open notification settings
 
@@ -1492,7 +1492,7 @@ macos.settings.testconnection = test connection
 macos.settings.testrequestedforthismac = test requested for this mac.
 macos.settings.theirprivatewindowsreachyourjournal = their private windows reach your journal.
 
-macos.settings.thisissolstoneformacosthesolstone = this is solstone for macos.{ $ws }the solstone app takes in what you share with it, and all of it goes into your journal.{ $ws }installed at: { $value }{ $ws }files: { $path }{ $ws }logs: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }your journal's address: { $value3 }{ $ws2 }if intake isn't running, check settings → permissions.{ $ws }if it's not syncing, check settings → journal.{ $ws }source: { $url }
+macos.settings.thisissolstoneformacosthesolstone = this is solstone for macos.{ $ws }the solstone app takes in what you share with it, and all of it goes into your journal.{ $ws }installed at: { $value }{ $ws }files: { $path }{ $ws }logs: { $cmd } show { $flag } '{ $value2 }' { $flag2 } { $span }{ $ws }your journal's address: { $value3 }{ $ws2 }if intake isn't running, check home.{ $ws }if it's not syncing, check your journal.{ $ws }source: { $url }
 
 macos.settings.thisjournaldoesnthavehistoryyet = this journal doesn't have history yet.
 
@@ -1877,7 +1877,7 @@ macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = while a website you
 
 macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = with{ $slot0 }{ $value0 }, activity can add browser addresses to your journal, and window titles when screen recording is unavailable. checking browsers for the websites you leave out uses the same access, whether this setting is on or off.
 
-macos.unknownjournalnotice.relink = re-link
+macos.unknownjournalnotice.relink = pair again
 
 macos.updatecontroller.theupdatercouldntstart = the updater couldn't start.
 
@@ -3975,3 +3975,63 @@ macos.local.count = { $count ->
     [one] { $count } memory waiting
    *[other] { $count } memories waiting
 }
+
+macos.agents.syncpausedsubline = sync paused
+
+macos.app.pairingmismatch = this doesn't match the journal you paired with
+
+macos.dashboardlock.note.notouchid = on for the journal window in the solstone app on this mac. uses your mac password. pages opened in your browser only lock if you also set a journal PIN.
+
+macos.dashboardlock.togglefailed = couldn't change dashboard lock. try again.
+
+macos.deck.unpinfailed = couldn't remove this tile. try again.
+
+macos.desktopimportpage.discovery.neverchecked = not checked yet
+
+macos.desktopshellmodel.syncblocked = your journal isn't taking new items right now
+
+macos.desktopstatuspane.cantcheckwaiting = can't check what's waiting on this device right now
+
+macos.desktopstatuspane.status = status
+
+macos.desktopstatuspane.unwrittenremovefailed = couldn't remove this copy from this device. try again.
+
+macos.desktopstatuspane.waitingonthisdevice = waiting on this device
+
+macos.folders.repointfailed = couldn't switch to that folder. try again.
+
+macos.logs.exportfailed = couldn't read recent logs on this mac. try again.
+
+macos.terminal.movefailed = couldn't move solstone for tmux right now. try again.
+
+macos.terminal.reason.differentjournal = different journal
+
+macos.terminal.reason.forbidden = journal didn't allow it
+
+macos.terminal.reason.httpstatus = journal returned an error
+
+macos.terminal.reason.journaltooold = journal is too old
+
+macos.terminal.reason.nooldpairing = no old pairing found
+
+macos.terminal.reason.operationconflict = conflict to check
+
+macos.terminal.reason.other = will try again
+
+macos.terminal.reason.paireddevicenotfound = the old pairing wasn't found
+
+macos.terminal.reason.protocolunsupported = journal needs an update
+
+macos.terminal.reason.replayforbidden = already used
+
+macos.terminal.reason.requestinvalid = request wasn't accepted
+
+macos.terminal.reason.selfreplacement = same pairing
+
+macos.terminal.reason.targetconflict = already replaced
+
+macos.terminal.unreadable = the record of moving solstone for tmux couldn't be read. please contact support, and don't delete it.
+
+macos.ui.ok = ok
+
+macos.terminal.reason.unknown = reason unavailable
