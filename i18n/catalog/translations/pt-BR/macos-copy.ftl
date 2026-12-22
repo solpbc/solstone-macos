@@ -668,7 +668,7 @@ macos.desktopshellmodel.audio = áudio
 
 macos.desktopshellmodel.browserpagesstartonceyoupairthismacwithajourn = as páginas do navegador começam quando você parear este mac com um diário.
 
-macos.desktopshellmodel.checkforupdates = verificar atualizações…
+macos.desktopshellmodel.checkforupdates = buscar atualizações…
 
 macos.desktopshellmodel.chooseavaulttostart = escolha um cofre para começar.
 
@@ -1062,7 +1062,7 @@ macos.folders.needattentionmany = { $count ->
    *[other] { $count } pastas precisam de atenção
 }
 
-macos.folders.norepeat = itens que já estão no seu diário não entram de novo.
+macos.folders.norepeat = itens que já estão no seu diário não são importados de novo.
 
 macos.folders.nothinguntilconfirm = nada desta pasta entra até você confirmar.
 
@@ -1106,7 +1106,7 @@ macos.folders.photos.exportgeneric = isto parece uma exportação de fotos. abra
 
 macos.folders.photos.exporttakeout = isto parece uma exportação do Google Takeout. abra o seu diário para ver os detalhes.
 
-macos.folders.photos.futureonlynote = vale para fotos novas adicionadas daqui para a frente. as fotos mais antigas continuam como estão, a menos que você as varra para escolher no seu diário.
+macos.folders.photos.futureonlynote = vale para fotos novas adicionadas daqui para a frente. as fotos mais antigas continuam como estão, a menos que você as analise para escolher no seu diário.
 
 macos.folders.photos.heading = fotos nesta pasta
 
@@ -1124,11 +1124,11 @@ macos.folders.photos.openjournal = abrir no seu diário
 
 macos.folders.photos.personal = coleção pessoal de fotos
 
-macos.folders.photos.scanolder = varrer fotos mais antigas
+macos.folders.photos.scanolder = analisar fotos mais antigas
 
-macos.folders.photos.setupintro = o app solstone primeiro varre os detalhes das fotos para o seu diário contar o que há aqui. nenhuma foto entra até você escolher até onde voltar no seu diário.
+macos.folders.photos.setupintro = o app solstone analisa os detalhes das fotos primeiro para o seu diário poder contar o que há aqui. nenhuma foto entra até você escolher até onde voltar, no seu diário.
 
-macos.folders.photos.statuschoose = varredura feita. abra o seu diário para ver as contagens e escolher o que entra.
+macos.folders.photos.statuschoose = análise concluída. abra o seu diário para ver as contagens e escolher o que chega.
 
 macos.folders.photos.statuscounts = { $selected ->
     [one] { $inJournal } de { $selectedDisplay } foto escolhida no seu diário
@@ -1144,7 +1144,7 @@ macos.folders.photos.statusinjournal = { $count ->
 
 macos.folders.photos.statusnone = nenhuma foto escolhida ainda.
 
-macos.folders.photos.statusolderscanned = fotos mais antigas varridas. abra o seu diário para ver as contagens e escolher até onde voltar.
+macos.folders.photos.statusolderscanned = fotos mais antigas analisadas. abra o seu diário para ver as contagens e escolher até onde voltar.
 
 macos.folders.photos.statusoriginals = { $count ->
     [one] { $display } arquivo original escolhido
@@ -1154,9 +1154,9 @@ macos.folders.photos.statusoriginals = { $count ->
 
 macos.folders.photos.statuspaused = a seleção de fotos está em pausa. nenhuma foto está entrando.
 
-macos.folders.photos.statusscanning = varrendo os detalhes das fotos… nenhuma foto entra durante a varredura.
+macos.folders.photos.statusscanning = analisando os detalhes das fotos… nenhuma foto chega durante a análise.
 
-macos.folders.photos.statusscanpaused = varredura de fotos em pausa. mantenha o app solstone aberto para terminar de varrer os detalhes.
+macos.folders.photos.statusscanpaused = análise de fotos em pausa. mantenha o app solstone aberto para terminar de analisar os detalhes.
 
 macos.folders.photos.statusunavailable = { $count ->
     [one] { $display } foto indisponível
@@ -1182,7 +1182,7 @@ macos.folders.photos.useselection = escolher fotos com o seu diário
 
 macos.folders.photos.useselectionoff = as fotos que já existem continuam como estão. ativar isto vale só para fotos novas adicionadas daqui para a frente.
 
-macos.folders.photos.useselectionon = o app solstone lê os detalhes das fotos para o seu diário escolher quais fotos receber antes de o app ler os arquivos completos.
+macos.folders.photos.useselectionon = o app solstone lê os detalhes das fotos para o seu diário escolher quais fotos importar antes de o app ler os arquivos completos.
 
 macos.folders.preview = prévia
 
@@ -1390,7 +1390,7 @@ macos.photos.action.choose = escolher o que entra
 
 macos.photos.action.openjournal = abrir as fotos no seu diário
 
-macos.photos.action.scan = varrer a sua biblioteca
+macos.photos.action.scan = analisar a sua biblioteca
 
 macos.photos.action.turnoff = desativar as fotos
 
@@ -1400,7 +1400,7 @@ macos.photos.fact.keepswhatsin = o que já está no seu diário continua quando 
 
 macos.photos.fact.staysifdeleted = uma foto que já está no seu diário continua lá se você a apagar do Fotos.
 
-macos.photos.hint.scan = varre os detalhes da sua biblioteca de fotos para você abrir o seu diário e escolher o que entra.
+macos.photos.hint.scan = analisa os detalhes da sua biblioteca de fotos para você abrir o seu diário e escolher o que entra.
 
 macos.photos.hint.turnon = pede ao macos acesso às suas fotos.
 
@@ -1414,11 +1414,11 @@ macos.photos.page.off = as fotos estão desativadas. o que já está no seu diá
 
 macos.photos.page.progress = { $done } de { $total } fotos verificadas
 
-macos.photos.page.scandone = varredura terminada. nenhuma foto entra até você escolher até onde voltar no seu diário.
+macos.photos.page.scandone = análise concluída. nenhuma foto entra até você escolher até onde voltar no seu diário.
 
-macos.photos.page.scanning.progress = varrendo { $checked } de { $total } itens… só detalhes, nenhuma foto recebida ainda.
+macos.photos.page.scanning.progress = analisando { $checked } de { $total } itens… só detalhes, nenhuma foto importada ainda.
 
-macos.photos.page.scanning.starting = varrendo a sua biblioteca… só detalhes, nenhuma foto recebida ainda.
+macos.photos.page.scanning.starting = analisando a sua biblioteca… só detalhes, nenhuma foto importada ainda.
 
 macos.photos.page.steady.all = em dia. veja as contagens do que ficou de fora, pause ou desative no seu diário.
 
@@ -1442,11 +1442,11 @@ macos.photos.reason.offlater = o acesso às fotos está desativado nos Ajustes d
 
 macos.photos.reason.restricted = as fotos estão desativadas para o app solstone por uma restrição neste mac.
 
-macos.photos.reason.scanfailed = o app solstone não conseguiu terminar de varrer a sua biblioteca. ele tenta de novo na próxima verificação.
+macos.photos.reason.scanfailed = o app solstone não conseguiu terminar de analisar a sua biblioteca. ele tenta de novo na próxima verificação.
 
 macos.photos.reason.unavailable = o app solstone não consegue abrir a sua biblioteca de fotos, então nada de novo entra deste mac. ele retoma quando a Biblioteca de Fotos do Sistema abrir no Fotos.
 
-macos.photos.reason.unpaired = conecte o seu diário primeiro para varrer a sua biblioteca e escolher quais fotos entram.
+macos.photos.reason.unpaired = conecte o seu diário primeiro para analisar a sua biblioteca e escolher quais fotos entram.
 
 macos.photos.tile.accessoff = o acesso às fotos está desativado.
 
@@ -1456,7 +1456,7 @@ macos.photos.tile.checkfailed = não foi possível verificar se há fotos novas.
 
 macos.photos.tile.checkretrying = não foi possível verificar se há fotos novas. tenta de novo.
 
-macos.photos.tile.choose = varredura feita. abra o seu diário para escolher o que entra.
+macos.photos.tile.choose = analisado. abra o seu diário para escolher o que entra.
 
 macos.photos.tile.drive = aguardando o disco com a sua biblioteca de fotos.
 
@@ -1466,15 +1466,15 @@ macos.photos.tile.progress = { $done } de { $total } verificados
 
 macos.photos.tile.restricted = o acesso às fotos está restrito.
 
-macos.photos.tile.scanfailed = não foi possível terminar de varrer a sua biblioteca.
+macos.photos.tile.scanfailed = não foi possível terminar de analisar a sua biblioteca.
 
-macos.photos.tile.scanning = varrendo a sua biblioteca…
+macos.photos.tile.scanning = analisando a sua biblioteca…
 
 macos.photos.tile.steady = do Fotos
 
 macos.photos.tile.unavailable = não é possível abrir a sua biblioteca de fotos.
 
-macos.photos.turnoff.body = isto para as fotos para o seu diário e remove os detalhes varridos da biblioteca. as fotos que já estão no seu diário continuam, e nada muda na sua biblioteca de fotos.
+macos.photos.turnoff.body = isto interrompe as fotos para o seu diário e remove os detalhes analisados da biblioteca. as fotos que já estão no seu diário ficam, e nada muda na sua biblioteca de fotos.
 
 macos.photos.turnoff.title = desativar as fotos?
 
@@ -1496,7 +1496,7 @@ macos.screenshots.cannotread = { $count ->
    *[other] não foi possível ler { $count } capturas de tela.
 }
 
-macos.settings.activity = atividade
+macos.settings.activity = atividade na tela
 
 macos.settings.activityfollowsyourexclusionsitcontinueswhile = a atividade segue as suas exclusões. ela continua enquanto a tela e o áudio dão lugar a um vídeo protegido. um título não significa que você assistiu ou leu.
 
@@ -1570,7 +1570,7 @@ macos.settings.httpslinksolstoneapp = { $url }
 
 macos.settings.iconstates = estados do ícone
 
-macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = se o Espelhamento do iPhone estiver ativado, o macos também pode espelhar alertas do seu iphone.
+macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = se o Espelhamento do iPhone estiver ativado, o macos também pode espelhar alertas do seu iPhone.
 
 macos.settings.ifitconnectsagainitcomesback = se conectar de novo, volta na configuração padrão. para manter desativado, desative.
 
@@ -1948,7 +1948,7 @@ macos.ui.choose = escolher
 
 macos.ui.chooseyourobsidianvault = escolher o seu cofre do Obsidian
 
-macos.ui.claimednotverified = alegado, não verificado
+macos.ui.claimednotverified = declarado, não verificado
 
 macos.ui.clear = limpar
 
@@ -1966,7 +1966,7 @@ macos.ui.discarded = descartado
 
 macos.ui.error = erro
 
-macos.ui.finish = terminar
+macos.ui.finish = concluir
 
 macos.ui.fromanotherdevice = de outro dispositivo
 

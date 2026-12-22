@@ -62,7 +62,7 @@ macos.agents.waiting = { $count ->
 
 macos.app.allgoodonsyncedto = tudo certo · ativado, sincronizado com { $journalslot }
 
-macos.app.cantreachyourjournalrightnow = não é possível alcançar o seu diário agora
+macos.app.cantreachyourjournalrightnow = não é possível conectar ao seu diário agora
 
 macos.app.cantsyncovertheinternetyet = ainda não é possível sincronizar pela internet
 
@@ -284,7 +284,7 @@ macos.desktop.shared.app.microphonemodeoff = desativado
 
 macos.desktop.shared.app.notpaired = sem pareamento
 
-macos.desktop.shared.app.offlinetitle = não é possível alcançar o seu diário
+macos.desktop.shared.app.offlinetitle = não foi possível conectar ao seu diário
 
 macos.desktop.shared.app.settingsdiagnosticson = ativado
 
@@ -308,9 +308,9 @@ macos.desktop.shared.copy.deferchoice = agora não
 
 macos.desktop.shared.copy.journalmarkconfirmbutton = sim, este é o meu diário
 
-macos.desktop.shared.copy.journalmarkconfirmquestion = isto corresponde ao seu diário?
+macos.desktop.shared.copy.journalmarkconfirmquestion = este é o seu diário?
 
-macos.desktop.shared.copy.journalmarkmismatchbutton = não corresponde
+macos.desktop.shared.copy.journalmarkmismatchbutton = não é o seu diário
 
 macos.desktop.shared.copy.journalmarkunverifiedcancelbutton = cancelar o pareamento
 
@@ -370,7 +370,7 @@ macos.desktop.shared.copy.setupopenyourjournal = abrir o seu diário
 
 macos.desktop.shared.copy.setupscreenframecaption = a sua tela, há um momento
 
-macos.desktop.shared.copy.setupwelcomebody2 = o seu diário é sempre privado, só seu.
+macos.desktop.shared.copy.setupwelcomebody2 = seu diário continua sempre privado, e só seu.
 
 macos.desktop.shared.copy.setupwindowtitle = configurar o solstone
 
@@ -422,7 +422,7 @@ macos.desktop.shared.setup.cancel = cancelar
 
 macos.desktop.shared.setup.pair = parear
 
-macos.desktop.shared.setup.startatlogin = iniciar ao entrar
+macos.desktop.shared.setup.startatlogin = abrir ao entrar
 
 macos.desktop.shared.setup.wizardpausefailure = pausar
 
@@ -430,7 +430,7 @@ macos.desktop.shared.setup.wizardpausefailure2 = retomar
 
 macos.desktop.shared.updates.automaticupdates = atualizações automáticas
 
-macos.desktop.shared.updates.checkforupdatesautomatically = verificar atualizações automaticamente
+macos.desktop.shared.updates.checkforupdatesautomatically = buscar atualizações automaticamente
 
 macos.desktop.shared.updates.checknow = verificar agora
 
@@ -448,7 +448,7 @@ macos.desktop.shared.updates.everyweek = toda semana
 
 macos.desktop.shared.updates.howoften = com que frequência
 
-macos.desktop.shared.updates.nevercheckedforupdates = ainda não verificou atualizações
+macos.desktop.shared.updates.nevercheckedforupdates = nunca buscou atualizações
 
 macos.desktop.shared.updates.textcontent = ler as notas completas online
 
@@ -634,17 +634,17 @@ macos.desktopimportpage.discovery.confirmregularkeepablesized = este arquivo de 
 
 macos.desktopimportpage.discovery.confirmregularkeepableunsized = este arquivo vai para o seu diário para o processamento da importação. o seu diário verifica e remove a cópia enviada automaticamente quando a importação termina, a menos que manter os originais esteja ativado para este formato no seu diário.
 
-macos.desktopimportpage.discovery.confirmwithphotosbloggersized = o arquivo inteiro de { $size } vai para o seu diário para o processamento da importação, incluindo o Google Photos. esta importação só importa o Blogger, nunca o Google Photos. o seu diário verifica e remove a cópia enviada automaticamente quando a importação termina.
+macos.desktopimportpage.discovery.confirmwithphotosbloggersized = o arquivo inteiro de { $size } vai para o seu diário para o processamento da importação, incluindo o Google Fotos. esta importação só importa o Blogger, nunca o Google Fotos. o seu diário verifica e remove a cópia enviada automaticamente quando a importação termina.
 
-macos.desktopimportpage.discovery.confirmwithphotosbloggerunsized = o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Photos. esta importação só importa o Blogger, nunca o Google Photos. o seu diário verifica e remove a cópia enviada automaticamente quando a importação termina.
+macos.desktopimportpage.discovery.confirmwithphotosbloggerunsized = o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Fotos. esta importação só importa o Blogger, nunca o Google Fotos. o seu diário verifica e remove a cópia enviada automaticamente quando a importação termina.
 
-macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = o arquivo inteiro de { $size } vai para o seu diário para o processamento da importação, incluindo o Google Photos. esta importação só importa o Google Keep e o Blogger, nunca o Google Photos. o seu diário verifica e remove a cópia enviada automaticamente quando a importação termina.
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = o arquivo inteiro de { $size } vai para o seu diário para o processamento da importação, incluindo o Google Fotos. esta importação só importa o Google Keep e o Blogger, nunca o Google Fotos. o seu diário verifica e remove a cópia enviada automaticamente quando a importação termina.
 
-macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Photos. esta importação só importa o Google Keep e o Blogger, nunca o Google Photos. o seu diário verifica e remove a cópia enviada automaticamente quando a importação termina.
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Fotos. esta importação só importa o Google Keep e o Blogger, nunca o Google Fotos. o seu diário verifica e remove a cópia enviada automaticamente quando a importação termina.
 
-macos.desktopimportpage.discovery.confirmwithphotoskeepsized = o arquivo inteiro de { $size } vai para o seu diário para o processamento da importação, incluindo o Google Photos. esta importação só importa o Google Keep, nunca o Google Photos. o seu diário verifica e remove a cópia enviada automaticamente quando a importação termina.
+macos.desktopimportpage.discovery.confirmwithphotoskeepsized = o arquivo inteiro de { $size } vai para o seu diário para o processamento da importação, incluindo o Google Fotos. esta importação só importa o Google Keep, nunca o Google Fotos. o seu diário verifica e remove a cópia enviada automaticamente quando a importação termina.
 
-macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Photos. esta importação só importa o Google Keep, nunca o Google Photos. o seu diário verifica e remove a cópia enviada automaticamente quando a importação termina.
+macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Fotos. esta importação só importa o Google Keep, nunca o Google Fotos. o seu diário verifica e remove a cópia enviada automaticamente quando a importação termina.
 
 macos.desktopimportpage.discovery.defermark = confirme a marca do seu diário antes de procurar exportações. você ainda pode escolher arquivos manualmente.
 
@@ -690,7 +690,7 @@ macos.desktopimportpage.discovery.kindenex = possível exportação do Evernote
 
 macos.desktopimportpage.discovery.kindgemini = possível exportação da atividade do Gemini
 
-macos.desktopimportpage.discovery.kindhealth = possível exportação do Apple Health
+macos.desktopimportpage.discovery.kindhealth = possível exportação do app Saúde
 
 macos.desktopimportpage.discovery.kindjournal = possível exportação do Apple Journal
 
@@ -706,17 +706,17 @@ macos.desktopimportpage.discovery.metaunsized = { $folder } · { $date }
 
 macos.desktopimportpage.discovery.mixedcaveatgemini = ZIP misto · escolher isto leva o arquivo inteiro ao seu diário para o processamento da importação. o seu diário remove a cópia enviada quando termina, a menos que manter os originais esteja ativado para o Gemini.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = a análise das fotos acontece no lugar, sem copiar o arquivo inteiro, e só entram fotos memoráveis. para importar o Blogger, o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Photos, e só o Blogger entra.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = a análise das fotos acontece no lugar, sem copiar o arquivo inteiro, e só entram fotos memoráveis. para importar o Blogger, o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Fotos, e só o Blogger entra.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = a análise das fotos acontece no lugar, sem copiar o arquivo inteiro, e só entram fotos memoráveis. para importar o Google Keep, o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Photos, e só o Google Keep entra.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = a análise das fotos acontece no lugar, sem copiar o arquivo inteiro, e só entram fotos memoráveis. para importar o Google Keep, o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Fotos, e só o Google Keep entra.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = a análise das fotos acontece no lugar, sem copiar o arquivo inteiro, e só entram fotos memoráveis. para importar o Google Keep e o Blogger, o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Photos, e só o Google Keep e o Blogger entram.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = a análise das fotos acontece no lugar, sem copiar o arquivo inteiro, e só entram fotos memoráveis. para importar o Google Keep e o Blogger, o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Fotos, e só o Google Keep e o Blogger entram.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = ZIP misto · se você escolher isto, o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Photos. esta importação só importa o Blogger, nunca o Google Photos, e o seu diário remove a cópia enviada quando termina.
+macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = ZIP misto · se você escolher isto, o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Fotos. esta importação só importa o Blogger, nunca o Google Fotos, e o seu diário remove a cópia enviada quando termina.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = ZIP misto · se você escolher isto, o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Photos. esta importação só importa o Google Keep, nunca o Google Photos, e o seu diário remove a cópia enviada quando termina.
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = ZIP misto · se você escolher isto, o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Fotos. esta importação só importa o Google Keep, nunca o Google Fotos, e o seu diário remove a cópia enviada quando termina.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = ZIP misto · se você escolher isto, o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Photos. esta importação só importa o Google Keep e o Blogger, nunca o Google Photos, e o seu diário remove a cópia enviada quando termina.
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = ZIP misto · se você escolher isto, o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Fotos. esta importação só importa o Google Keep e o Blogger, nunca o Google Fotos, e o seu diário remove a cópia enviada quando termina.
 
 macos.desktopimportpage.discovery.mixedcaveattakeout = ZIP misto · escolher isto leva o arquivo inteiro ao seu diário para o processamento da importação. o seu diário remove a cópia enviada quando termina.
 
@@ -758,7 +758,7 @@ macos.desktopimportpage.discovery.reasonenex = arquivo .enex.
 
 macos.desktopimportpage.discovery.reasongemini = a lista do ZIP corresponde a uma exportação da atividade do Gemini.
 
-macos.desktopimportpage.discovery.reasonhealth = a lista do ZIP corresponde a uma exportação do Apple Health.
+macos.desktopimportpage.discovery.reasonhealth = a lista do ZIP corresponde a uma exportação do app Saúde.
 
 macos.desktopimportpage.discovery.reasonjournalfolder = a pasta corresponde ao formato de uma exportação do Apple Journal.
 
@@ -776,11 +776,11 @@ macos.desktopimportpage.discovery.reasonmixedkeep = a lista do ZIP corresponde a
 
 macos.desktopimportpage.discovery.reasonmixedkeepblogger = a lista do ZIP corresponde ao Google Keep e ao Blogger junto com outros arquivos.
 
-macos.desktopimportpage.discovery.reasonphotosblogger = a lista do ZIP corresponde ao Google Photos e ao Blogger.
+macos.desktopimportpage.discovery.reasonphotosblogger = a lista do ZIP corresponde ao Google Fotos e ao Blogger.
 
-macos.desktopimportpage.discovery.reasonphotoskeep = a lista do ZIP corresponde ao Google Photos e ao Google Keep.
+macos.desktopimportpage.discovery.reasonphotoskeep = a lista do ZIP corresponde ao Google Fotos e ao Google Keep.
 
-macos.desktopimportpage.discovery.reasonphotoskeepblogger = a lista do ZIP corresponde ao Google Photos, ao Google Keep e ao Blogger.
+macos.desktopimportpage.discovery.reasonphotoskeepblogger = a lista do ZIP corresponde ao Google Fotos, ao Google Keep e ao Blogger.
 
 macos.desktopimportpage.discovery.repeatactiveidle = verificando { $folder } automaticamente
 
@@ -954,9 +954,9 @@ macos.desktopimportpage.resumingfrom = retomando de { $sent } de { $total }
 
 macos.desktopimportpage.reviewdetail = salvo no seu diário. veja a prévia e confirme para começar.
 
-macos.desktopimportpage.reviewdetailhour = salvo no seu diário. revise dentro de uma hora, antes que o seu diário remova a cópia em espera.
+macos.desktopimportpage.reviewdetailhour = salvo no seu diário. revise dentro de uma hora, antes que o seu diário remova a cópia que aguarda.
 
-macos.desktopimportpage.reviewexpired = a cópia em espera no seu diário expirou. este dispositivo ainda guarda o arquivo.
+macos.desktopimportpage.reviewexpired = a cópia que aguardava no seu diário expirou. este dispositivo ainda guarda o arquivo.
 
 macos.desktopimportpage.reviewinyourjournal = revisar no seu diário
 
@@ -968,13 +968,13 @@ macos.desktopimportpage.savingonthisdeviceof = salvando neste dispositivo:{ $slo
 
 macos.desktopimportpage.screenshotscomeinontheirown = capturas de tela que você tira
 
-macos.desktopimportpage.sendagaintoreview = enviar de novo para revisar
+macos.desktopimportpage.sendagaintoreview = enviar de novo para revisão
 
 macos.desktopimportpage.sending = enviando
 
 macos.desktopimportpage.sendingtoyourjournal = enviando para o seu diário…
 
-macos.desktopimportpage.senditemagaintoreview = enviar { $name } de novo para revisar
+macos.desktopimportpage.senditemagaintoreview = enviar { $name } de novo para revisão
 
 macos.desktopimportpage.setupscreenshots = configurar capturas de tela
 
@@ -1220,25 +1220,25 @@ macos.desktopimportpage.takeoutphotos.discovery.action.scanphotos = analisar fot
 
 macos.desktopimportpage.takeoutphotos.discovery.guarantee = a análise acontece no lugar. o arquivo compactado inteiro não é copiado, só entram fotos memoráveis, e a sua exportação continua sendo a cópia principal.
 
-macos.desktopimportpage.takeoutphotos.discovery.kindphotos = possível exportação do Google Photos
+macos.desktopimportpage.takeoutphotos.discovery.kindphotos = possível exportação do Google Fotos
 
-macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedexport = possível exportação do Google Photos · exportação mista
+macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedexport = possível exportação do Google Fotos · exportação mista
 
-macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedzip = possível exportação do Google Photos · ZIP misto
+macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedzip = possível exportação do Google Fotos · ZIP misto
 
-macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = outros produtos do Google Takeout nesta exportação não são importados aqui. para importar outro produto aceito do Google Takeout, peça uma exportação separada, sem o Google Photos.
+macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = outros produtos do Google Takeout nesta exportação não são importados aqui. para importar outro produto aceito do Google Takeout, peça uma exportação separada, sem o Google Fotos.
 
-macos.desktopimportpage.takeoutphotos.discovery.reasonphotos = a lista do ZIP corresponde ao Google Photos.
+macos.desktopimportpage.takeoutphotos.discovery.reasonphotos = a lista do ZIP corresponde ao Google Fotos.
 
 macos.desktopimportpage.takeoutphotos.discovery.reasonphotosgroup = { $count ->
-    [one] a lista do ZIP corresponde ao Google Photos em { $display } parte.
-    [many] as listas dos ZIP correspondem ao Google Photos em { $display } de partes.
-   *[other] as listas dos ZIP correspondem ao Google Photos em { $display } partes.
+    [one] a lista do ZIP corresponde ao Google Fotos em { $display } parte.
+    [many] as listas dos ZIP correspondem ao Google Fotos em { $display } de partes.
+   *[other] as listas dos ZIP correspondem ao Google Fotos em { $display } partes.
 }
 
-macos.desktopimportpage.takeoutphotos.empty.noeligible.body = o app solstone não encontrou fotos JPEG ou PNG aceitas para verificar nesta exportação. a sua exportação permanece intacta.
+macos.desktopimportpage.takeoutphotos.empty.noeligible.body = o app solstone não encontrou fotos JPEG ou PNG elegíveis para verificar nesta exportação. a sua exportação permanece intacta.
 
-macos.desktopimportpage.takeoutphotos.empty.noeligible.heading = nenhuma foto aceita para verificar
+macos.desktopimportpage.takeoutphotos.empty.noeligible.heading = nenhuma foto elegível para verificar
 
 macos.desktopimportpage.takeoutphotos.empty.nomemorable.body = { $count ->
     [one] nenhuma foto memorável saiu da { $display } foto verificada. a sua exportação permanece intacta.
@@ -1338,9 +1338,9 @@ macos.desktopimportpage.takeoutphotos.interrupted.offlineautoheading = em pausa 
 
 macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualheading = em pausa · diário inacessível
 
-macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualinplacebody = não foi possível alcançar o seu diário. quando ele reconectar, analise de novo a exportação sem alterações e confirme outra vez para importar as fotos restantes.
+macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualinplacebody = não foi possível conectar ao seu diário. quando ele reconectar, analise de novo a exportação sem alterações e confirme outra vez para importar as fotos restantes.
 
-macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualrechoosebody = não foi possível alcançar o seu diário. quando ele reconectar, escolha de novo a exportação sem alterações para analisar outra vez e confirmar a importação das fotos restantes.
+macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualrechoosebody = não foi possível conectar ao seu diário. quando ele reconectar, escolha de novo a exportação sem alterações para analisar outra vez e confirmar a importação das fotos restantes.
 
 macos.desktopimportpage.takeoutphotos.interrupted.restartbodyinplace = { $count ->
     [one] { $display } foto ainda falta importar. analise de novo a exportação sem alterações e confirme outra vez para importá-la.
@@ -1392,11 +1392,11 @@ macos.desktopimportpage.takeoutphotos.issue.mixed.body = escolha partes ZIP ou T
 
 macos.desktopimportpage.takeoutphotos.issue.mixed.heading = não é possível analisar estas partes juntas
 
-macos.desktopimportpage.takeoutphotos.issue.notphotos.body = o app solstone não encontrou uma exportação do Google Photos no que você escolheu. os seus arquivos permanecem intactos.
+macos.desktopimportpage.takeoutphotos.issue.notphotos.body = o app solstone não encontrou uma exportação do Google Fotos no que você escolheu. os seus arquivos permanecem intactos.
 
-macos.desktopimportpage.takeoutphotos.issue.notphotos.bodysuggested = isto parece { $kind }, e não Google Photos. escolha com "escolher arquivos…".
+macos.desktopimportpage.takeoutphotos.issue.notphotos.bodysuggested = isto parece { $kind }, e não Google Fotos. escolha com "escolher arquivos…".
 
-macos.desktopimportpage.takeoutphotos.issue.notphotos.heading = nenhum Google Photos encontrado aqui
+macos.desktopimportpage.takeoutphotos.issue.notphotos.heading = nenhum Google Fotos encontrado aqui
 
 macos.desktopimportpage.takeoutphotos.issue.pickerlimit.body = você pode escolher até 128 partes do arquivo compactado por vez, então esta seleção foi limpa, inclusive as partes escolhidas antes. escolha todas as partes de novo, em lotes de até 128, usando "adicionar mais partes…" antes de começar uma única análise. este limite não significa que você precise de uma exportação nova, e as importações anteriores e qualquer importação em pausa permanecem intactas.
 
@@ -1568,7 +1568,7 @@ macos.desktopimportpage.thisdevicecantconvertthisphoto = este dispositivo não c
 
 macos.desktopimportpage.thisremovesthecopyonthisdevicesoitwontreachyo = isto remove a cópia neste dispositivo, então ela não chega ao seu diário.
 
-macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = isto remove a cópia neste dispositivo. a cópia em espera no seu diário permanece lá até você descartá-la ou ela expirar.
+macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = isto remove a cópia neste dispositivo. a cópia que aguarda no seu diário permanece lá até você descartá-la ou ela expirar.
 
 macos.desktopimportpage.tilediscovery.plural = { $count ->
     [one] { $count } possível exportação
@@ -1604,7 +1604,7 @@ macos.desktopimportpage.tileprogressmore.plural = { $count ->
 
 macos.desktopimportpage.tileready.plural = { $count ->
     [one] { $count } pronto no seu diário
-    [many] { $count } prontos no seu diário
+    [many] { $count } de prontos no seu diário
    *[other] { $count } prontos no seu diário
 }
 
@@ -1622,7 +1622,7 @@ macos.desktopimportpage.trynowitem = tentar agora, { $name }
 
 macos.desktopimportpage.uploadexpired = esta importação inacabada não está mais em espera no seu diário. tente novamente para recomeçar.
 
-macos.desktopimportpage.waiting = em espera
+macos.desktopimportpage.waiting = aguardando
 
 macos.desktopimportpage.waitingforjournal = aguardando o seu diário
 
@@ -1630,7 +1630,7 @@ macos.desktopimportpage.waitingforreconnect = aguardando o seu diário reconecta
 
 macos.desktopimportpage.waitingforyourreview = aguardando a sua revisão
 
-macos.desktopimportpage.waitingtogotoyourjournal = aguardando ir para o seu diário
+macos.desktopimportpage.waitingtogotoyourjournal = aguardando envio ao seu diário
 
 macos.desktopimportpage.yourjournalcanttakethiskindoffile = o seu diário não aceita este tipo de arquivo
 
@@ -1644,7 +1644,7 @@ macos.desktopshellchrome.sidebar = barra lateral
 
 macos.desktopsource.goesalongwithit = vai junto
 
-macos.desktopsource.lasttakenin = último recebido
+macos.desktopsource.lasttakenin = última recepção
 
 macos.desktopsource.leftout = de fora
 
@@ -1674,7 +1674,7 @@ macos.glow.guide.footer.shortcuts.desktop = você também pode definir um atalho
 
 macos.glow.guide.mic.muted.a11y = microfone com o som desligado
 
-macos.glow.guide.mic.on.a11y = microfone ligado
+macos.glow.guide.mic.on.a11y = microfone ativado
 
 macos.glow.guide.motion.pause.a11y = pausar animações
 
@@ -1938,7 +1938,7 @@ macos.screenshot.screenshotsonthismac = as capturas de tela neste mac salvam na 
 
 macos.screenshot.screenshotsyoutakewhile = capturas de tela que você tira enquanto está em pausa não entram.
 
-macos.screenshot.startfromtoday = começar de hoje
+macos.screenshot.startfromtoday = começar a partir de hoje
 
 macos.screenshot.thelast30days = últimos 30 dias
 
@@ -1948,7 +1948,7 @@ macos.screenshot.thelastyear = o último ano
 
 macos.screenshot.waitingforajournal = aguardando uma atualização do diário. as suas capturas de tela esperam neste mac.
 
-macos.screenshot.waitingtogoto = aguardando ir para o seu diário
+macos.screenshot.waitingtogoto = aguardando envio ao seu diário
 
 macos.screenshot.whatsalreadyin = o que já está no seu diário permanece quando você pausa ou desativa isto.
 
@@ -2006,9 +2006,9 @@ macos.shortcut.space = Espaço
 
 macos.social.join.discard = descartar o convite
 
-macos.social.join.feedback.needsupdate = verificado agora. o seu diário ainda não consegue abrir este convite.
+macos.social.join.feedback.needsupdate = verificado agora há pouco. o seu diário ainda não pode abrir este convite.
 
-macos.social.join.feedback.notready = verificado agora. o seu diário ainda está sendo configurado ou restaurado.
+macos.social.join.feedback.notready = verificado agora há pouco. o seu diário ainda está em configuração ou restauração.
 
 macos.social.join.feedback.unreachable = não foi possível verificar o seu diário agora. o convite continua salvo neste dispositivo. tente novamente em instantes.
 
@@ -2138,7 +2138,7 @@ macos.updates.checkingforupdates = procurando atualizações
 
 macos.updates.chooseupdatesinthejournalapps = escolha atualizações na barra lateral do app journal.
 
-macos.updates.debugreleasenotes130 = ### Added{ $ws }- você agora pode executar a análise na tela inteiramente no seu próprio Mac com Apple Silicon. escolha a opção no dispositivo nas configurações, e esse trabalho roda neste computador, sem que nada sobre essas imagens da tela vá para um provedor de nuvem. é uma opção que você ativa, só visão por enquanto, e precisa de um Mac com pelo menos 16 GB de memória. um download único do modelo acontece na primeira vez que você ativa.{ $ws }- a barra de menus agora avisa quando o seu diário precisa de atenção e abre as configurações para reiniciar ou configurar.{ $ws }- você agora pode usar a sua conta da Anthropic ou da OpenAI no solstone sem instalar nada à parte. ative o provedor nas configurações e cole a sua chave, e o solstone instala o que precisa por conta própria.{ $ws2 }### Changed{ $ws }- a visão da linha do tempo foi refeita. ela cabe em qualquer largura de janela, mostra de onde cada entrada veio com um link para aquele dia, e atualiza no lugar conforme os dias novos se acumulam.{ $ws }- listas de tarefas longas carregam mais rápido. o solstone agora mostra uma primeira tela focada, com um controle "mostrar mais", em vez de montar a lista inteira logo de início.{ $ws }- parear um telefone está mais confiável, e o estado em pausa no menu agora diz "em pausa - 8 min restantes", para o tempo de pausa que falta ficar claro quando o solstone retoma.{ $ws2 }### Fixed{ $ws }- vídeos e áudios no seu diário que não tocavam agora tocam corretamente, com uma mensagem mais clara no arquivo raro que ainda não consegue.{ $ws }- quando a transcrição encontrava um trecho denso de fala, ela podia falhar de vez; agora ela se recupera por conta própria, e os segmentos que falharam passam a aparecer, em vez de sumir em silêncio.{ $ws }- às vezes as páginas travavam ao carregar na primeira abertura, e os ícones de pausa e de erro na barra de menus tinham perdido o sol na 1.2.1. os dois foram resolvidos, junto com melhorias internas de estabilidade.
+macos.updates.debugreleasenotes130 = ### Added{ $ws }- você agora pode executar a análise na tela inteiramente no seu próprio Mac com Apple Silicon. escolha a opção no dispositivo nas configurações, e esse trabalho roda neste computador, sem que nada sobre essas imagens da tela vá para um provedor de nuvem. é uma opção que você ativa, só visão por enquanto, e precisa de um Mac com pelo menos 16 GB de memória. um download único do modelo acontece na primeira vez que você ativa.{ $ws }- a barra de menus agora avisa quando o seu diário precisa de atenção e abre as configurações para reiniciar ou configurar.{ $ws }- você agora pode usar a sua conta da Anthropic ou da OpenAI no solstone sem instalar nada à parte. ative o provedor nas configurações e cole a sua chave, e o solstone instala o que precisa por conta própria.{ $ws2 }### Changed{ $ws }- a visão da linha do tempo foi refeita. ela cabe em qualquer largura de janela, mostra de onde cada entrada veio com um link para aquele dia, e atualiza no lugar conforme os dias novos se acumulam.{ $ws }- listas de tarefas longas carregam mais rápido. o solstone agora mostra uma primeira tela focada, com um controle "mostrar mais", em vez de montar a lista inteira logo de início.{ $ws }- parear um celular está mais confiável, e o estado em pausa no menu agora diz "em pausa - 8 min restantes", para o tempo de pausa que falta ficar claro quando o solstone retoma.{ $ws2 }### Fixed{ $ws }- vídeos e áudios no seu diário que não tocavam agora tocam corretamente, com uma mensagem mais clara no arquivo raro que ainda não consegue.{ $ws }- quando a transcrição encontrava um trecho denso de fala, ela podia falhar de vez; agora ela se recupera por conta própria, e os segmentos que falharam passam a aparecer, em vez de sumir em silêncio.{ $ws }- às vezes as páginas travavam ao carregar na primeira abertura, e os ícones de pausa e de erro na barra de menus tinham perdido o sol na 1.2.1. os dois foram resolvidos, junto com melhorias internas de estabilidade.
 
 macos.updates.debugstate = estado de depuração
 
@@ -2250,7 +2250,7 @@ macos.updatescopy.later = depois
 
 macos.updatescopy.yourjournalwillbeunavailablewhilethejournalap = o seu diário fica indisponível enquanto o app journal reinicia.
 
-macos.version.journalunknown = journal desconhecido
+macos.version.journalunknown = diário desconhecido
 
 macos.version.lastknown = { $version } (última conhecida)
 
