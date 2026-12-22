@@ -182,7 +182,7 @@ macos.copy.journalmarkconfirmaction = 确认你的 journal 标记
 
 macos.copy.journalmarkconfirmedline = 这是你的 journal
 
-macos.copy.journalmarkconfirmsubtext = 你的 journal 会在网络应用里显示同一个标记。两边的标记应完全一致。
+macos.copy.journalmarkconfirmsubtext = 你的 journal 会在网络视图里显示同一个标记。两边的标记应完全一致。
 
 macos.copy.journalmarkheld = 正在等你确认你的 journal 标记
 
@@ -210,7 +210,7 @@ macos.copy.lastseen = 上次出现 { $relative }
 
 macos.copy.limitsdisclosure = 诊断信息已复制到剪贴板
 
-macos.copy.linkingagaintakesapairinglinkget = 再次关联需要配对链接。从你的 journal 的网络应用获取一条，并粘贴到下方。
+macos.copy.linkingagaintakesapairinglinkget = 再次关联需要配对链接。从你的 journal 的网络视图获取一条，并粘贴到下方。
 
 macos.copy.menubara11yawaitingmarkconfirmation = solstone · 确认你的 journal 的标记
 
@@ -298,9 +298,9 @@ macos.copy.samemachinelinkcredentialsunavailable = 这台 mac 无法读取已保
 
 macos.copy.samemachinelinkotherjournal = 这台 mac 已经和另一台设备上的 journal 配对。
 
-macos.copy.samemachinelinkrefused = 你在这台 mac 上的 journal 没有接受关联请求。重试，或在下方粘贴来自你的 journal 的网络应用的配对链接。
+macos.copy.samemachinelinkrefused = 你在这台 mac 上的 journal 没有接受关联请求。重试，或在下方粘贴来自你的 journal 的网络视图的配对链接。
 
-macos.copy.samemachinelinkunexpected = 你在这台 mac 上的 journal 发回了 solstone 应用无法使用的内容。重试，或在下方粘贴来自你的 journal 的网络应用的配对链接。
+macos.copy.samemachinelinkunexpected = 你在这台 mac 上的 journal 发回了 solstone 应用无法使用的内容。重试，或在下方粘贴来自你的 journal 的网络视图的配对链接。
 
 macos.copy.samemachinelinkunfinished = 关联没有完成。重试。
 
@@ -620,7 +620,7 @@ macos.copy.thebrowsersetupcouldntbechanged = 无法更改浏览器的设置
 
 macos.copy.thesetupcouldntbechecked = 无法检查首次设置
 
-macos.copy.thismacissetupfora = 这台 mac 已为位于 { $address } 的 journal 完成设置，因此再次连接需要那个 journal 的配对链接。从它的网络应用获取一个，并粘贴到下方。
+macos.copy.thismacissetupfora = 这台 mac 已为位于 { $address } 的 journal 完成设置，因此再次关联需要那个 journal 的配对链接。从它的网络视图获取一条，并粘贴到下方。
 
 macos.copy.tried = 试过 { $last }
 
@@ -1194,9 +1194,9 @@ macos.pairingcoordinator.pairinglinkversionisunsupported = 配对链接的版本
 
 macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = 此链接属于另一个 journal。从你想要的 journal 获取新链接。
 
-macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = 可配对的时间已结束或已过期。从你的 journal 的网络应用获取新链接，然后重试。
+macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = 可配对的时间已结束或已过期。从你的 journal 的网络视图获取新链接，然后重试。
 
-macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = 你的 journal 没有接受这个配对链接。从它的网络应用获取新链接，然后重试。
+macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = 你的 journal 没有接受这个配对链接。从它的网络视图获取新链接，然后重试。
 
 macos.pausemanager.hrs = { $value0 }{ $slot0 }小时
 
@@ -1918,7 +1918,7 @@ macos.updates.launcherror2 = 无法打开 journal 应用。参照 journal 更新
 
 macos.updates.lookingforthelatestversionnow = 正在查找最新版本。
 
-macos.updates.nousagedataiseversentupdate = 从不发送任何使用数据。更新检查会获取版本列表，然后在后台下载更新本身。
+macos.updates.nousagedataiseversentupdate = 更新检查会从 updates.solstone.app 获取已签名的更新文件，并留下普通的服务器日志，就像访问任何网站一样。不会发送使用数据。
 
 macos.updates.ofdownloaded = 已下载 { $received } / { $total }。
 
@@ -3591,7 +3591,7 @@ macos.desktopimportpage.recentfaileda11y = { $name }，导入失败，{ $relativ
 macos.desktopimportpage.recentfailedplaina11y = { $name }，导入失败，{ $relative }。
 macos.pairing.alreadypaired = 这台 mac 已配对。你当前的配对未更改。
 macos.pairing.disconnectfirst = 这台 mac 已配对。先断开这台 mac 的连接，再配对新的 journal。你当前的配对未更改。
-macos.pairing.compare = 将两张图片、它们的颜色和角度以及两个词，与你的 journal 网络应用中的标记比对。
+macos.pairing.compare = 将两张图片、它们的颜色和角度以及两个词，与你的 journal 网络视图中的标记比对。
 macos.pairing.details = 完整标记
 macos.addmore.local.claudecode = 你在 Claude Code 中输入的内容、前一条回复，以及每个会话的最后一条回复
 macos.addmore.local.codex = 你在 Codex 中输入的内容、前一条回复，以及每个会话的最后一条回复
@@ -3766,3 +3766,6 @@ macos.terminal.reason.targetconflict = 已被替换
 macos.terminal.reason.unknown = 原因不可用
 macos.terminal.unreadable = 无法读取移动 solstone for tmux 的记录。请联系支持，不要删除它。
 macos.ui.ok = 确定
+
+macos.journalauth.callback.received = 你可以关闭此标签页，返回你的 journal 查看结果。
+macos.journalauth.callback.rejected = 此页面无法完成登录。返回你的 journal 查看当前状态，或在那里重新开始。

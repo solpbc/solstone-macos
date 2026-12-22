@@ -182,7 +182,7 @@ macos.copy.journalmarkconfirmaction = अपने जर्नल के नि
 
 macos.copy.journalmarkconfirmedline = यह आपका जर्नल है
 
-macos.copy.journalmarkconfirmsubtext = आपका जर्नल अपने नेटवर्क ऐप में यही निशान दिखाता है। दोनों निशान बिल्कुल एक जैसे होने चाहिए।
+macos.copy.journalmarkconfirmsubtext = आपका जर्नल अपने नेटवर्क व्यू में यही निशान दिखाता है। यह हूबहू मेल खाना चाहिए।
 
 macos.copy.journalmarkheld = आपके जर्नल के निशान की पुष्टि का इंतज़ार है
 
@@ -210,7 +210,7 @@ macos.copy.lastseen = आखिरी बार { $relative } दिखा
 
 macos.copy.limitsdisclosure = निदान की जानकारी क्लिपबोर्ड पर कॉपी हो गई
 
-macos.copy.linkingagaintakesapairinglinkget = फिर से जोड़ने के लिए जोड़ी बनाने का लिंक चाहिए। अपने जर्नल के नेटवर्क ऐप से लिंक लें और नीचे पेस्ट करें।
+macos.copy.linkingagaintakesapairinglinkget = फिर जोड़ने के लिए जोड़ी बनाने का लिंक चाहिए। जर्नल के नेटवर्क व्यू से लिंक लेकर नीचे पेस्ट करें।
 
 macos.copy.menubara11yawaitingmarkconfirmation = solstone · अपने जर्नल के निशान की पुष्टि करें
 
@@ -298,9 +298,9 @@ macos.copy.samemachinelinkcredentialsunavailable = यह Mac सहेजा �
 
 macos.copy.samemachinelinkotherjournal = इस Mac की जोड़ी पहले से दूसरे डिवाइस पर मौजूद जर्नल से बनी है।
 
-macos.copy.samemachinelinkrefused = इस Mac पर आपके जर्नल ने जुड़ने का अनुरोध स्वीकार नहीं किया। फिर कोशिश करें या अपने जर्नल के नेटवर्क ऐप से जोड़ी बनाने का लिंक लेकर नीचे पेस्ट करें।
+macos.copy.samemachinelinkrefused = इस Mac पर जर्नल ने जुड़ने का अनुरोध स्वीकार नहीं किया। फिर कोशिश करें या नेटवर्क व्यू से जोड़ी बनाने का लिंक नीचे पेस्ट करें।
 
-macos.copy.samemachinelinkunexpected = इस Mac पर आपके जर्नल ने ऐसा जवाब भेजा जिसे solstone ऐप इस्तेमाल नहीं कर सका। फिर कोशिश करें या अपने जर्नल के नेटवर्क ऐप से जोड़ी बनाने का लिंक लेकर नीचे पेस्ट करें।
+macos.copy.samemachinelinkunexpected = इस Mac पर जर्नल ने ऐसा जवाब भेजा जिसे solstone ऐप इस्तेमाल नहीं कर सका। फिर कोशिश करें या नेटवर्क व्यू से जोड़ी बनाने का लिंक नीचे पेस्ट करें।
 
 macos.copy.samemachinelinkunfinished = जोड़ना पूरा नहीं हुआ। फिर कोशिश करें।
 
@@ -620,7 +620,7 @@ macos.copy.thebrowsersetupcouldntbechanged = ब्राउज़र का स
 
 macos.copy.thesetupcouldntbechecked = सेटअप की जाँच नहीं हो सकी
 
-macos.copy.thismacissetupfora = यह Mac { $address } पर एक जर्नल के लिए सेट अप है। फिर जोड़ने के लिए उसी जर्नल से जोड़ी बनाने का लिंक चाहिए। उसके नेटवर्क ऐप से लिंक लें और नीचे पेस्ट करें।
+macos.copy.thismacissetupfora = यह Mac { $address } पर जर्नल के लिए सेट अप है। फिर जोड़ने के लिए उसी जर्नल से जोड़ी बनाने का लिंक चाहिए। उसके नेटवर्क व्यू से लिंक लें और नीचे पेस्ट करें।
 
 macos.copy.tried = { $last } आज़माया
 
@@ -1194,9 +1194,9 @@ macos.pairingcoordinator.pairinglinkversionisunsupported = जोड़ी ब�
 
 macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = यह लिंक किसी और जर्नल के लिए है। जिस जर्नल से जुड़ना है, उससे नया लिंक लें।
 
-macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = जोड़ी बनाने की विंडो बंद हो गई या समय सीमा पूरी हो गई। अपने जर्नल के नेटवर्क ऐप से नया लिंक लें और फिर कोशिश करें।
+macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = जोड़ी बनाने की विंडो बंद हो गई या समय सीमा पूरी हो गई। अपने जर्नल के नेटवर्क व्यू से नया लिंक लें और फिर कोशिश करें।
 
-macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = आपके जर्नल ने जोड़ी बनाने का यह लिंक स्वीकार नहीं किया। उसके नेटवर्क ऐप से नया लिंक लें और फिर कोशिश करें।
+macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = आपके जर्नल ने जोड़ी बनाने का यह लिंक स्वीकार नहीं किया। उसके नेटवर्क व्यू से नया लिंक लें और फिर कोशिश करें।
 
 macos.pausemanager.hrs = { $value0 }{ $slot0 }घंटे
 
@@ -1918,7 +1918,7 @@ macos.updates.launcherror2 = जर्नल ऐप नहीं खुल स�
 
 macos.updates.lookingforthelatestversionnow = सबसे नया वर्शन अभी ढूँढा जा रहा है।
 
-macos.updates.nousagedataiseversentupdate = इस्तेमाल का कोई डेटा कभी नहीं भेजा जाता। अपडेट की जाँच में वर्शन की सूची मँगाई जाती है, फिर अपडेट बैकग्राउंड में डाउनलोड होता है।
+macos.updates.nousagedataiseversentupdate = अपडेट की जाँच updates.solstone.app से हस्ताक्षरित अपडेट फ़ाइलें मँगाती है और किसी भी वेबसाइट पर जाने की तरह सामान्य सर्वर लॉग छोड़ती है। इस्तेमाल का कोई डेटा नहीं भेजा जाता।
 
 macos.updates.ofdownloaded = { $total } में से { $received } डाउनलोड हो गया।
 
@@ -3717,7 +3717,7 @@ macos.desktopimportpage.recentfaileda11y = { $name }, इंपोर्ट व�
 macos.desktopimportpage.recentfailedplaina11y = { $name }, इंपोर्ट विफल, { $relative }।
 macos.pairing.alreadypaired = इस Mac की जोड़ी पहले से बनी है। आपकी मौजूदा जोड़ी में कोई बदलाव नहीं हुआ है।
 macos.pairing.disconnectfirst = इस Mac की जोड़ी पहले से बनी है। नए जर्नल से जोड़ी बनाने के लिए पहले इस Mac का कनेक्शन तोड़ें। आपकी मौजूदा जोड़ी में कोई बदलाव नहीं हुआ है।
-macos.pairing.compare = दोनों तस्वीरों, उनके रंगों और कोणों, और दोनों शब्दों की तुलना अपने जर्नल के नेटवर्क ऐप के निशान से करें।
+macos.pairing.compare = दोनों तस्वीरों, उनके रंगों और कोणों, और दोनों शब्दों की तुलना अपने जर्नल के नेटवर्क व्यू के निशान से करें।
 macos.pairing.details = पूरा निशान
 macos.addmore.local.claudecode = Claude Code में आपने जो टाइप किया, उससे पहले वाला जवाब और हर सत्र का आखिरी जवाब
 macos.addmore.local.codex = Codex में आपने जो टाइप किया, उससे पहले वाला जवाब और हर सत्र का आखिरी जवाब
@@ -3894,3 +3894,6 @@ macos.terminal.reason.targetconflict = पहले से बदला जा �
 macos.terminal.reason.unknown = कारण उपलब्ध नहीं
 macos.terminal.unreadable = solstone for tmux को ले जाने का रिकॉर्ड पढ़ा नहीं जा सका। कृपया सहायता टीम से संपर्क करें और इसे मिटाएँ नहीं।
 macos.ui.ok = ठीक है
+
+macos.journalauth.callback.received = यह टैब बंद करके अपने जर्नल पर लौटें और वहाँ नतीजा देखें।
+macos.journalauth.callback.rejected = इस पेज पर साइन इन पूरा नहीं हो सका। स्थिति देखने के लिए अपने जर्नल पर लौटें या वहाँ से फिर शुरू करें।

@@ -324,7 +324,7 @@ macos.copy.journalmarkconfirmaction = ยืนยันเครื่องห
 
 macos.copy.journalmarkconfirmedline = นี่คือ journal ของคุณ
 
-macos.copy.journalmarkconfirmsubtext = journal ของคุณแสดงเครื่องหมายเดียวกันในแอปเครือข่าย เครื่องหมายต้องตรงกันทุกประการ
+macos.copy.journalmarkconfirmsubtext = journal ของคุณแสดงเครื่องหมายเดียวกันในหน้าเครือข่าย ต้องตรงกันทุกประการ
 
 macos.copy.journalmarkheld = รอให้คุณยืนยันเครื่องหมายของ journal ของคุณ
 
@@ -352,7 +352,7 @@ macos.copy.lastseen = พบล่าสุดเมื่อ { $relative }
 
 macos.copy.limitsdisclosure = คัดลอกข้อมูลวินิจฉัยไปยังคลิปบอร์ดแล้ว
 
-macos.copy.linkingagaintakesapairinglinkget = ต้องใช้ลิงก์จับคู่เพื่อเชื่อมโยงอีกครั้ง รับลิงก์จากแอปเครือข่ายใน journal ของคุณแล้ววางด้านล่าง
+macos.copy.linkingagaintakesapairinglinkget = ต้องใช้ลิงก์จับคู่เพื่อเชื่อมโยงอีกครั้ง รับลิงก์จากหน้าเครือข่ายใน journal แล้ววางด้านล่าง
 
 macos.copy.menubara11yawaitingmarkconfirmation = solstone · ยืนยันเครื่องหมายของ journal ของคุณ
 
@@ -440,9 +440,9 @@ macos.copy.samemachinelinkcredentialsunavailable = mac เครื่องน�
 
 macos.copy.samemachinelinkotherjournal = mac เครื่องนี้จับคู่กับ journal บนอุปกรณ์อื่นอยู่แล้ว
 
-macos.copy.samemachinelinkrefused = journal ของคุณบน mac เครื่องนี้ไม่รับคำขอเชื่อมโยง ลองอีกครั้งหรือวางลิงก์จับคู่จากแอปเครือข่ายใน journal ของคุณด้านล่าง
+macos.copy.samemachinelinkrefused = journal ของคุณบน mac เครื่องนี้ไม่รับคำขอเชื่อมโยง ลองอีกครั้งหรือวางลิงก์จับคู่จากหน้าเครือข่ายใน journal ของคุณด้านล่าง
 
-macos.copy.samemachinelinkunexpected = journal ของคุณบน mac เครื่องนี้ส่งคำตอบที่แอป solstone ใช้ไม่ได้ ลองอีกครั้งหรือวางลิงก์จับคู่จากแอปเครือข่ายใน journal ของคุณด้านล่าง
+macos.copy.samemachinelinkunexpected = journal ของคุณบน mac เครื่องนี้ส่งคำตอบที่แอป solstone ใช้ไม่ได้ ลองอีกครั้งหรือวางลิงก์จับคู่จากหน้าเครือข่ายใน journal ของคุณด้านล่าง
 
 macos.copy.samemachinelinkunfinished = เชื่อมโยงไม่เสร็จ ลองอีกครั้ง
 
@@ -762,7 +762,7 @@ macos.copy.thebrowsersetupcouldntbechanged = เปลี่ยนการต�
 
 macos.copy.thesetupcouldntbechecked = ตรวจสอบการตั้งค่าไม่ได้
 
-macos.copy.thismacissetupfora = mac เครื่องนี้ตั้งค่าไว้สำหรับ journal ที่ { $address } จึงต้องใช้ลิงก์จับคู่จาก journal นั้นเพื่อเชื่อมโยงอีกครั้ง รับลิงก์จากแอปเครือข่ายของ journal แล้ววางด้านล่าง
+macos.copy.thismacissetupfora = mac เครื่องนี้ตั้งค่าไว้สำหรับ journal ที่ { $address } การเชื่อมโยงอีกครั้งจึงต้องใช้ลิงก์จับคู่จาก journal นั้น รับจากหน้าเครือข่ายแล้ววางด้านล่าง
 
 macos.copy.tried = ลอง { $last } แล้ว
 
@@ -1859,9 +1859,9 @@ macos.pairingcoordinator.pairinglinkversionisunsupported = ไม่รองร
 
 macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = ลิงก์นี้ใช้กับ journal อื่น รับลิงก์ใหม่จาก journal ที่คุณต้องการ
 
-macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = หน้าต่างจับคู่นี้ปิดแล้วหรือหมดอายุ รับลิงก์ใหม่จากแอปเครือข่ายใน journal ของคุณแล้วลองอีกครั้ง
+macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = หน้าต่างจับคู่นี้ปิดแล้วหรือหมดอายุ รับลิงก์ใหม่จากหน้าเครือข่ายใน journal ของคุณแล้วลองอีกครั้ง
 
-macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = journal ของคุณไม่รับลิงก์จับคู่นี้ รับลิงก์ใหม่จากแอปเครือข่ายของ journal แล้วลองอีกครั้ง
+macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = journal ของคุณไม่รับลิงก์จับคู่นี้ รับลิงก์ใหม่จากหน้าเครือข่ายของ journal แล้วลองอีกครั้ง
 
 macos.pause.deckhours = { $count ->
    *[other] พักไว้ เหลือ { $count } ชม.
@@ -2717,7 +2717,7 @@ macos.updates.launcherror2 = เปิดแอป journal ไม่ได้ �
 
 macos.updates.lookingforthelatestversionnow = กำลังค้นหาเวอร์ชันล่าสุด
 
-macos.updates.nousagedataiseversentupdate = ไม่มีการส่งข้อมูลการใช้งาน การตรวจสอบการอัปเดตจะดึงรายการเวอร์ชัน แล้วดาวน์โหลดตัวอัปเดตในเบื้องหลัง
+macos.updates.nousagedataiseversentupdate = การตรวจสอบการอัปเดตจะดึงไฟล์อัปเดตที่ลงลายเซ็นแล้วจาก updates.solstone.app และทิ้งบันทึกระบบของเซิร์ฟเวอร์ตามปกติเหมือนเวลาเข้าเว็บไซต์ทั่วไป ไม่มีการส่งข้อมูลการใช้งาน
 
 macos.updates.ofdownloaded = ดาวน์โหลดแล้ว { $received } จาก { $total }
 
@@ -3591,7 +3591,7 @@ macos.desktopimportpage.recentfaileda11y = { $name } นำเข้าไม่
 macos.desktopimportpage.recentfailedplaina11y = { $name } นำเข้าไม่สำเร็จ { $relative }
 macos.pairing.alreadypaired = mac เครื่องนี้จับคู่อยู่แล้ว การจับคู่ปัจจุบันของคุณไม่เปลี่ยนแปลง
 macos.pairing.disconnectfirst = mac เครื่องนี้จับคู่อยู่แล้ว ยกเลิกการเชื่อมต่อ mac เครื่องนี้ก่อนเพื่อจับคู่กับ journal ใหม่ การจับคู่ปัจจุบันของคุณไม่เปลี่ยนแปลง
-macos.pairing.compare = เปรียบเทียบรูปภาพทั้งสองรูป สีและมุมของรูป และคำทั้งสองคำ กับเครื่องหมายในแอปเครือข่ายของ journal ของคุณ
+macos.pairing.compare = เปรียบเทียบรูปภาพทั้งสองรูป สีและมุมของรูป และคำทั้งสองคำ กับเครื่องหมายในหน้าเครือข่ายของ journal ของคุณ
 macos.pairing.details = เครื่องหมายแบบเต็ม
 macos.addmore.local.claudecode = สิ่งที่คุณพิมพ์ใน Claude Code คำตอบก่อนหน้า และคำตอบสุดท้ายของแต่ละเซสชัน
 macos.addmore.local.codex = สิ่งที่คุณพิมพ์ใน Codex คำตอบก่อนหน้า และคำตอบสุดท้ายของแต่ละเซสชัน
@@ -3766,3 +3766,6 @@ macos.terminal.reason.targetconflict = แทนที่แล้ว
 macos.terminal.reason.unknown = ไม่ทราบสาเหตุ
 macos.terminal.unreadable = อ่านบันทึกการย้าย solstone สำหรับ tmux ไม่ได้ ติดต่อฝ่ายช่วยเหลือ และอย่าลบบันทึกนี้
 macos.ui.ok = ตกลง
+
+macos.journalauth.callback.received = คุณปิดแท็บนี้แล้วกลับไปที่ journal เพื่อดูผลลัพธ์ได้
+macos.journalauth.callback.rejected = หน้านี้ดำเนินการลงชื่อเข้าใช้ไม่สำเร็จ กลับไปที่ journal ของคุณเพื่อดูสถานะ หรือเริ่มใหม่ที่นั่น

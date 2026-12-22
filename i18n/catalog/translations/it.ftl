@@ -274,7 +274,7 @@ macos.copy.journalmarkconfirmaction = conferma la marca del tuo diario
 
 macos.copy.journalmarkconfirmedline = questo è il tuo diario
 
-macos.copy.journalmarkconfirmsubtext = il tuo diario mostra la stessa marca nell'app di rete. deve corrispondere esattamente.
+macos.copy.journalmarkconfirmsubtext = il tuo diario mostra la stessa marca nella vista rete. dovrebbe essere identica.
 
 macos.copy.journalmarkheld = in attesa che tu confermi la marca del tuo diario
 
@@ -302,7 +302,7 @@ macos.copy.lastseen = visto l'ultima volta { $relative }
 
 macos.copy.limitsdisclosure = diagnostica copiata negli appunti
 
-macos.copy.linkingagaintakesapairinglinkget = collegare di nuovo richiede un link di abbinamento. ottienine uno dall'app di rete del tuo diario e incollalo sotto.
+macos.copy.linkingagaintakesapairinglinkget = ricollegare richiede un link di abbinamento dalla vista rete del diario: incollalo qui sotto.
 
 macos.copy.menubara11yawaitingmarkconfirmation = solstone · conferma la marca del tuo diario
 
@@ -390,9 +390,9 @@ macos.copy.samemachinelinkcredentialsunavailable = questo mac non ha potuto legg
 
 macos.copy.samemachinelinkotherjournal = questo mac è già abbinato con un diario su un altro dispositivo.
 
-macos.copy.samemachinelinkrefused = il diario su questo mac ha rifiutato il collegamento. riprova o incolla qui sotto un link di abbinamento dalla sua app di rete.
+macos.copy.samemachinelinkrefused = il diario su questo mac ha rifiutato la richiesta di collegamento. riprova o incolla sotto un link di abbinamento dalla vista rete.
 
-macos.copy.samemachinelinkunexpected = l'app di solstone non ha potuto usare la risposta del diario su questo mac. riprova o incolla qui sotto un link di abbinamento dalla sua app di rete.
+macos.copy.samemachinelinkunexpected = l'app di solstone non ha potuto usare la risposta del diario su questo mac. riprova o incolla qui sotto un link di abbinamento dalla sua vista rete.
 
 macos.copy.samemachinelinkunfinished = collegamento non completato. riprova.
 
@@ -712,7 +712,7 @@ macos.copy.thebrowsersetupcouldntbechanged = non è stato possibile modificare l
 
 macos.copy.thesetupcouldntbechecked = non è stato possibile controllare la configurazione iniziale
 
-macos.copy.thismacissetupfora = questo mac è configurato per un diario a { $address }, quindi un nuovo collegamento richiede un link di abbinamento da quel diario. prendine uno dalla sua app di rete e incollalo qui sotto.
+macos.copy.thismacissetupfora = questo mac è configurato per un diario su { $address }: per ricollegarlo serve un suo link di abbinamento. prendilo dalla vista rete e incollalo qui sotto.
 
 macos.copy.tried = provato { $last }
 
@@ -1410,9 +1410,9 @@ macos.pairingcoordinator.pairinglinkversionisunsupported = la versione del link 
 
 macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = questo link è per un altro diario. prendi un nuovo link dal diario che vuoi usare.
 
-macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = questa finestra di abbinamento si è chiusa o è scaduta. ottieni un nuovo link dall'app di rete del tuo diario e riprova.
+macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = questa finestra di abbinamento si è chiusa o è scaduta. ottieni un nuovo link dalla vista rete del tuo diario e riprova.
 
-macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = il tuo diario non ha accettato questo link di abbinamento. ottieni un nuovo link dalla sua app di rete e riprova.
+macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = il tuo diario non ha accettato questo link di abbinamento. ottieni un nuovo link dalla sua vista rete e riprova.
 
 macos.pause.deckhours = { $count ->
     [one] in pausa, 1 ora rimasta
@@ -2288,7 +2288,7 @@ macos.updates.launcherror2 = non è stato possibile aprire l'app del diario. con
 
 macos.updates.lookingforthelatestversionnow = si cerca l'ultima versione ora.
 
-macos.updates.nousagedataiseversentupdate = non vengono mai inviati dati di utilizzo. le ricerche di aggiornamenti recuperano l'elenco delle versioni, poi scaricano l'aggiornamento stesso in secondo piano.
+macos.updates.nousagedataiseversentupdate = i controlli di aggiornamento scaricano file firmati da updates.solstone.app e lasciano normali registri server, come qualsiasi sito. non vengono inviati dati di utilizzo.
 
 macos.updates.ofdownloaded = { $received } di { $total } scaricati.
 
@@ -3851,7 +3851,7 @@ macos.desktopimportpage.recentfaileda11y = { $name }, importazione non riuscita,
 macos.desktopimportpage.recentfailedplaina11y = { $name }, importazione non riuscita, { $relative }.
 macos.pairing.alreadypaired = questo mac è già abbinato. il tuo abbinamento attuale non è cambiato.
 macos.pairing.disconnectfirst = questo mac è già abbinato. disconnetti prima questo mac per abbinare un nuovo diario. il tuo abbinamento attuale non è cambiato.
-macos.pairing.compare = confronta entrambe le immagini, i loro colori e angoli, ed entrambe le parole con la marca nell'app di rete del tuo diario.
+macos.pairing.compare = confronta entrambe le immagini, i loro colori e angoli, ed entrambe le parole con la marca nella vista rete del tuo diario.
 macos.pairing.details = marca completa
 macos.addmore.local.claudecode = ciò che hai scritto in Claude Code, la risposta precedente e l'ultima risposta di ogni sessione
 macos.addmore.local.codex = ciò che hai scritto in Codex, la risposta precedente e l'ultima risposta di ogni sessione
@@ -4030,3 +4030,6 @@ macos.terminal.reason.targetconflict = già sostituito
 macos.terminal.reason.unknown = motivo non disponibile
 macos.terminal.unreadable = non è stato possibile leggere il registro dello spostamento di solstone for tmux. per favore contatta il supporto e non eliminarlo.
 macos.ui.ok = ok
+
+macos.journalauth.callback.received = puoi chiudere questa scheda e tornare al tuo diario per vedere il risultato.
+macos.journalauth.callback.rejected = questa pagina non ha potuto completare un accesso. torna al tuo diario per vedere a che punto è, oppure ricomincia da lì.

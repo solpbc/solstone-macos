@@ -182,7 +182,7 @@ macos.copy.journalmarkconfirmaction = మీ జర్నల్ మార్క�
 
 macos.copy.journalmarkconfirmedline = ఇది మీ జర్నల్
 
-macos.copy.journalmarkconfirmsubtext = మీ జర్నల్ తన నెట్‌వర్క్ యాప్‌లో ఇదే మార్క్ చూపిస్తుంది. అది కచ్చితంగా సరిపోవాలి.
+macos.copy.journalmarkconfirmsubtext = మీ జర్నల్ నెట్‌వర్క్ వీక్షణలో ఇదే మార్క్ చూపిస్తుంది. అది కచ్చితంగా సరిపోవాలి.
 
 macos.copy.journalmarkheld = మీ జర్నల్ మార్క్‌ను మీరు నిర్ధారించేందుకు వేచి ఉంది
 
@@ -210,7 +210,7 @@ macos.copy.lastseen = చివరిసారి కనిపించింద
 
 macos.copy.limitsdisclosure = డయాగ్నస్టిక్స్ క్లిప్‌బోర్డ్‌కు కాపీ అయ్యాయి
 
-macos.copy.linkingagaintakesapairinglinkget = మళ్ళీ లింక్ చేయాలంటే పెయిరింగ్ లింక్ కావాలి. మీ జర్నల్ నెట్‌వర్క్ యాప్ నుండి ఒకటి తీసుకుని కింద పేస్ట్ చేయండి.
+macos.copy.linkingagaintakesapairinglinkget = మళ్ళీ లింక్ చేయడానికి జర్నల్ నెట్‌వర్క్ వీక్షణ పెయిరింగ్ లింక్ కింద పేస్ట్ చేయండి.
 
 macos.copy.menubara11yawaitingmarkconfirmation = solstone · మీ జర్నల్ మార్క్‌ను నిర్ధారించండి
 
@@ -298,9 +298,9 @@ macos.copy.samemachinelinkcredentialsunavailable = ఈ mac సేవ్ అయ�
 
 macos.copy.samemachinelinkotherjournal = ఈ mac ఇప్పటికే మరొక పరికరంలోని జర్నల్‌తో పెయిర్ అయి ఉంది.
 
-macos.copy.samemachinelinkrefused = ఈ mac‌లోని మీ జర్నల్ లింక్ అభ్యర్థనను అంగీకరించలేదు. మళ్ళీ ప్రయత్నించండి, లేదా మీ జర్నల్ నెట్‌వర్క్ యాప్ నుండి పెయిరింగ్ లింక్‌ను కింద పేస్ట్ చేయండి.
+macos.copy.samemachinelinkrefused = ఈ mac లోని జర్నల్ లింక్ అభ్యర్థనను అంగీకరించలేదు. మళ్ళీ ప్రయత్నించండి; లేదా జర్నల్ నెట్‌వర్క్ వీక్షణ లింక్ కింద పేస్ట్ చేయండి.
 
-macos.copy.samemachinelinkunexpected = ఈ mac‌లోని మీ జర్నల్, solstone యాప్ వాడలేనిదాన్ని వెనక్కి పంపింది. మళ్ళీ ప్రయత్నించండి, లేదా మీ జర్నల్ నెట్‌వర్క్ యాప్ నుండి పెయిరింగ్ లింక్‌ను కింద పేస్ట్ చేయండి.
+macos.copy.samemachinelinkunexpected = ఈ mac లోని జర్నల్ solstone యాప్ వాడలేనిదాన్ని వెనక్కి పంపింది. మళ్ళీ ప్రయత్నించండి, లేదా దాని నెట్‌వర్క్ వీక్షణ పెయిరింగ్ లింక్ కింద పేస్ట్ చేయండి.
 
 macos.copy.samemachinelinkunfinished = లింక్ పూర్తి కాలేదు. మళ్ళీ ప్రయత్నించండి.
 
@@ -620,7 +620,7 @@ macos.copy.thebrowsersetupcouldntbechanged = బ్రౌజర్ సెటప�
 
 macos.copy.thesetupcouldntbechecked = సెటప్‌ను సరిచూడలేకపోయింది
 
-macos.copy.thismacissetupfora = ఈ mac { $address } వద్ద ఉన్న జర్నల్ కోసం సెటప్ అయి ఉంది, కాబట్టి మళ్ళీ లింక్ చేయాలంటే ఆ జర్నల్ నుండి పెయిరింగ్ లింక్ కావాలి. దాని నెట్‌వర్క్ యాప్ నుండి ఒకటి తెచ్చి కింద పేస్ట్ చేయండి.
+macos.copy.thismacissetupfora = ఈ mac { $address } జర్నల్ కోసం సెటప్ అయింది; మళ్ళీ లింక్ చేయడానికి ఆ జర్నల్ పెయిరింగ్ లింక్ కావాలి. దాని నెట్‌వర్క్ వీక్షణ నుండి తెచ్చి కింద పేస్ట్ చేయండి.
 
 macos.copy.tried = { $last } ప్రయత్నించింది
 
@@ -1194,9 +1194,9 @@ macos.pairingcoordinator.pairinglinkversionisunsupported = పెయిరిం
 
 macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = ఈ లింక్ మరో జర్నల్ కోసం. మీకు కావలసిన జర్నల్ నుండి కొత్త లింక్ తెచ్చుకోండి.
 
-macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = ఈ పెయిరింగ్ విండో మూసుకుపోయింది లేదా గడువు అయింది. మీ జర్నల్ నెట్‌వర్క్ యాప్ నుండి కొత్త లింక్ తెచ్చుకుని మళ్ళీ ప్రయత్నించండి.
+macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = ఈ పెయిరింగ్ విండో మూసుకుపోయింది లేదా గడువు అయింది. మీ జర్నల్ నెట్‌వర్క్ వీక్షణ నుండి కొత్త లింక్ తెచ్చుకుని మళ్ళీ ప్రయత్నించండి.
 
-macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = మీ జర్నల్ ఈ పెయిరింగ్ లింక్‌ను అంగీకరించలేదు. దాని నెట్‌వర్క్ యాప్ నుండి కొత్త లింక్ తెచ్చుకుని మళ్ళీ ప్రయత్నించండి.
+macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = మీ జర్నల్ ఈ పెయిరింగ్ లింక్‌ను అంగీకరించలేదు. దాని నెట్‌వర్క్ వీక్షణ నుండి కొత్త లింక్ తెచ్చుకుని మళ్ళీ ప్రయత్నించండి.
 
 macos.pausemanager.hrs = { $value0 }{ $slot0 }గం
 
@@ -1918,7 +1918,7 @@ macos.updates.launcherror2 = జర్నల్ యాప్‌ను తెర�
 
 macos.updates.lookingforthelatestversionnow = ఇప్పుడు తాజా వెర్షన్‌ను వెతుకుతోంది.
 
-macos.updates.nousagedataiseversentupdate = వినియోగ డేటా ఎప్పుడూ పంపబడదు. అప్‌డేట్‌ల కోసం సరిచూసేటప్పుడు వెర్షన్‌ల జాబితాను తెచ్చుకుంటుంది. ఆ తర్వాత అప్‌డేట్‌ బ్యాక్‌గ్రౌండ్‌లో డౌన్‌లోడ్ అవుతుంది.
+macos.updates.nousagedataiseversentupdate = అప్‌డేట్ సరిచూపులు updates.solstone.app నుండి సంతకం చేసిన ఫైల్‌లను తెస్తాయి, ఏ వెబ్‌సైట్ లాగే సాధారణ సర్వర్ లాగ్‌లను ఉంచుతాయి. వినియోగ డేటా పంపబడదు.
 
 macos.updates.ofdownloaded = { $received } / { $total } డౌన్‌లోడ్ అయింది.
 
@@ -3752,7 +3752,7 @@ macos.desktopimportpage.recentfaileda11y = { $name }, దిగుమతి వ�
 macos.desktopimportpage.recentfailedplaina11y = { $name }, దిగుమతి విఫలమైంది, { $relative }.
 macos.pairing.alreadypaired = ఈ mac ఇప్పటికే పెయిర్ అయి ఉంది. మీ ప్రస్తుత పెయిరింగ్ మారలేదు.
 macos.pairing.disconnectfirst = ఈ mac ఇప్పటికే పెయిర్ అయి ఉంది. కొత్త జర్నల్‌ను పెయిరింగ్ చేయడానికి ముందు ఈ mac‌ను డిస్‌కనెక్ట్ చేయండి. మీ ప్రస్తుత పెయిరింగ్ మారలేదు.
-macos.pairing.compare = రెండు చిత్రాలను, వాటి రంగులు, కోణాలను, అలాగే రెండు పదాలను మీ జర్నల్ నెట్‌వర్క్ యాప్‌లోని మార్క్‌తో పోల్చండి.
+macos.pairing.compare = రెండు చిత్రాలను, వాటి రంగులు, కోణాలను, అలాగే రెండు పదాలను మీ జర్నల్ నెట్‌వర్క్ వీక్షణలోని మార్క్‌తో పోల్చండి.
 macos.pairing.details = పూర్తి మార్క్
 macos.addmore.local.claudecode = Claude Code లో మీరు టైప్ చేసినది, దానికి ముందరి జవాబు, ప్రతి సెషన్ చివరి జవాబు
 macos.addmore.local.codex = Codex లో మీరు టైప్ చేసినది, దానికి ముందరి జవాబు, ప్రతి సెషన్ చివరి జవాబు
@@ -3929,3 +3929,6 @@ macos.terminal.reason.targetconflict = ఇప్పటికే భర్తీ 
 macos.terminal.reason.unknown = కారణం అందుబాటులో లేదు
 macos.terminal.unreadable = solstone for tmux తరలింపు నమోదును చదవడం సాధ్యం కాలేదు. దయచేసి సపోర్ట్‌ను సంప్రదించండి, దాన్ని తొలగించకండి.
 macos.ui.ok = సరే
+
+macos.journalauth.callback.received = ఫలితం చూడటానికి మీరు ఈ ట్యాబ్‌ను మూసివేసి మీ జర్నల్‌కు తిరిగి వెళ్ళవచ్చు.
+macos.journalauth.callback.rejected = ఈ పేజీ సైన్-ఇన్‌ను పూర్తి చేయలేకపోయింది. స్థితిని చూడటానికి మీ జర్నల్‌కు తిరిగి వెళ్ళండి, లేదా అక్కడ మళ్ళీ ప్రారంభించండి.

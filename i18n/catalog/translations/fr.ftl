@@ -182,7 +182,7 @@ macos.copy.journalmarkconfirmaction = confirmer la marque de ton journal
 
 macos.copy.journalmarkconfirmedline = c’est ton journal
 
-macos.copy.journalmarkconfirmsubtext = ton journal affiche cette même marque dans son app réseau. elle doit correspondre exactement.
+macos.copy.journalmarkconfirmsubtext = ton journal affiche cette même marque dans sa vue réseau. elle doit correspondre exactement.
 
 macos.copy.journalmarkheld = en attente de ta confirmation de la marque de ton journal
 
@@ -210,7 +210,7 @@ macos.copy.lastseen = dernière activité { $relative }
 
 macos.copy.limitsdisclosure = diagnostics copiés dans le presse-papiers
 
-macos.copy.linkingagaintakesapairinglinkget = il faut un lien d’association pour refaire l’association. récupère-le dans l’app réseau de ton journal et colle-le ci-dessous.
+macos.copy.linkingagaintakesapairinglinkget = il faut un lien d’association pour refaire l’association. récupère-le dans la vue réseau de ton journal et colle-le ci-dessous.
 
 macos.copy.menubara11yawaitingmarkconfirmation = solstone · confirmer la marque de ton journal
 
@@ -298,9 +298,9 @@ macos.copy.samemachinelinkcredentialsunavailable = ce mac n’a pas pu lire la c
 
 macos.copy.samemachinelinkotherjournal = ce mac est déjà associé à un journal sur un autre appareil.
 
-macos.copy.samemachinelinkrefused = ton journal sur ce mac n’a pas accepté la demande d’association. réessaie ou colle ci-dessous un lien d’association de l’app réseau de ton journal.
+macos.copy.samemachinelinkrefused = ton journal sur ce mac n’a pas accepté la demande d’association. réessaie ou colle ci-dessous un lien d’association de la vue réseau de ton journal.
 
-macos.copy.samemachinelinkunexpected = ton journal sur ce mac a renvoyé quelque chose que l’app solstone n’a pas pu utiliser. réessaie ou colle ci-dessous un lien d’association de l’app réseau de ton journal.
+macos.copy.samemachinelinkunexpected = ton journal sur ce mac a renvoyé quelque chose que l’app solstone n’a pas pu utiliser. réessaie ou colle ci-dessous un lien d’association de la vue réseau de ton journal.
 
 macos.copy.samemachinelinkunfinished = l’association ne s’est pas terminée. réessaie.
 
@@ -620,7 +620,7 @@ macos.copy.thebrowsersetupcouldntbechanged = impossible de modifier la configura
 
 macos.copy.thesetupcouldntbechecked = impossible de vérifier la configuration
 
-macos.copy.thismacissetupfora = ce mac est configuré pour un journal à l’adresse { $address }. pour refaire l’association, récupère un lien dans l’app réseau de ce journal et colle-le ci-dessous.
+macos.copy.thismacissetupfora = ce mac est configuré pour un journal à l’adresse { $address }. pour refaire l’association, récupère un lien dans la vue réseau de ce journal et colle-le ci-dessous.
 
 macos.copy.tried = essai : { $last }
 
@@ -1194,9 +1194,9 @@ macos.pairingcoordinator.pairinglinkversionisunsupported = version du lien d’a
 
 macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = ce lien correspond à un autre journal. récupère un nouveau lien dans le journal voulu.
 
-macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = cette fenêtre d’association s’est fermée ou a expiré. récupère un nouveau lien dans l’app réseau de ton journal et réessaie.
+macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = cette fenêtre d’association s’est fermée ou a expiré. récupère un nouveau lien dans la vue réseau de ton journal et réessaie.
 
-macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = ton journal n’a pas accepté ce lien d’association. récupère un nouveau lien dans son app réseau et réessaie.
+macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = ton journal n’a pas accepté ce lien d’association. récupère un nouveau lien dans sa vue réseau et réessaie.
 
 macos.pausemanager.hrs = { $value0 }{ $slot0 }h
 
@@ -1918,7 +1918,7 @@ macos.updates.launcherror2 = impossible d’ouvrir l’app journal. suis l’aid
 
 macos.updates.lookingforthelatestversionnow = recherche de la dernière version en cours.
 
-macos.updates.nousagedataiseversentupdate = aucune donnée d’utilisation n’est jamais envoyée. la vérification récupère la liste des versions, puis télécharge la mise à jour en arrière-plan.
+macos.updates.nousagedataiseversentupdate = les vérifications récupèrent des fichiers de mise à jour signés sur updates.solstone.app et laissent des logs serveur ordinaires, comme la visite d’un site web. aucune donnée d’utilisation n’est envoyée.
 
 macos.updates.ofdownloaded = { $received } téléchargés sur { $total }.
 
@@ -3849,7 +3849,7 @@ macos.desktopimportpage.recentfaileda11y = { $name }, échec de l’importation,
 macos.desktopimportpage.recentfailedplaina11y = { $name }, échec de l’importation, { $relative }.
 macos.pairing.alreadypaired = ce mac est déjà associé. ton association actuelle n’a pas changé.
 macos.pairing.disconnectfirst = ce mac est déjà associé. déconnecte d’abord ce mac pour associer un nouveau journal. ton association actuelle n’a pas changé.
-macos.pairing.compare = compare les deux images, leurs couleurs et leurs angles, ainsi que les deux mots avec la marque dans l’app réseau de ton journal.
+macos.pairing.compare = compare les deux images, leurs couleurs et leurs angles, ainsi que les deux mots avec la marque dans la vue réseau de ton journal.
 macos.pairing.details = marque complète
 macos.addmore.local.claudecode = ce que tu as saisi dans Claude Code, la réponse précédente et la dernière réponse de chaque session
 macos.addmore.local.codex = ce que tu as saisi dans Codex, la réponse précédente et la dernière réponse de chaque session
@@ -4028,3 +4028,6 @@ macos.terminal.reason.targetconflict = déjà remplacé
 macos.terminal.reason.unknown = raison indisponible
 macos.terminal.unreadable = impossible de lire l’enregistrement du déplacement de solstone for tmux. contacte l’assistance et ne le supprime pas.
 macos.ui.ok = OK
+
+macos.journalauth.callback.received = tu peux fermer cet onglet et retourner dans ton journal pour voir le résultat.
+macos.journalauth.callback.rejected = cette page n’a pas pu terminer la connexion. retourne dans ton journal pour voir où elle en est, ou recommence depuis ton journal.

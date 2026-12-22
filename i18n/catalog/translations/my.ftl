@@ -182,7 +182,7 @@ macos.copy.journalmarkconfirmaction = ဂျာနယ်အမှတ်အသာ
 
 macos.copy.journalmarkconfirmedline = ဤသည်မှာ သင့်ဂျာနယ် ဖြစ်သည်
 
-macos.copy.journalmarkconfirmsubtext = ဂျာနယ်၏ ကွန်ရက်အက်ပ်တွင် ဤအမှတ်အသားကို ပြထားသည်။ အတိအကျ ကိုက်ညီရမည်။
+macos.copy.journalmarkconfirmsubtext = ဂျာနယ်၏ ကွန်ရက် မြင်ကွင်းတွင် ဤအမှတ်အသားကို ပြထားသည်။ အတိအကျ ကိုက်ညီရမည်။
 
 macos.copy.journalmarkheld = ဂျာနယ်အမှတ်အသား အတည်ပြုရန် စောင့်နေသည်
 
@@ -210,7 +210,7 @@ macos.copy.lastseen = နောက်ဆုံးတွေ့ရှိချိ�
 
 macos.copy.limitsdisclosure = စစ်ဆေးချက်များကို ကလစ်ဘုတ်သို့ ကူးယူပြီး
 
-macos.copy.linkingagaintakesapairinglinkget = ပြန်ချိတ်ရန် တွဲချိတ်လင့်ခ် လိုသည်။ ဂျာနယ်၏ ကွန်ရက်အက်ပ်မှ လင့်ခ်တစ်ခုယူပြီး အောက်တွင် ကူးထည့်ပါ။
+macos.copy.linkingagaintakesapairinglinkget = ပြန်ချိတ်ရန် တွဲချိတ်လင့်ခ် လိုသည်။ ဂျာနယ်၏ ကွန်ရက် မြင်ကွင်းမှ ယူပြီး အောက်တွင် ကူးထည့်ပါ။
 
 macos.copy.menubara11yawaitingmarkconfirmation = solstone · ဂျာနယ်အမှတ်အသား အတည်ပြု
 
@@ -298,9 +298,9 @@ macos.copy.samemachinelinkcredentialsunavailable = ဤ mac က သိမ်း�
 
 macos.copy.samemachinelinkotherjournal = ဤ mac ကို အခြားစက်ပေါ်ရှိ ဂျာနယ်တစ်ခုနှင့် တွဲချိတ်ထားပြီးသား ဖြစ်သည်။
 
-macos.copy.samemachinelinkrefused = ဤ mac ပေါ်ရှိ ဂျာနယ်က ချိတ်ဆက်ရန် တောင်းဆိုချက်ကို လက်မခံပါ။ ထပ်စမ်းပါ၊ သို့မဟုတ် ဂျာနယ်၏ ကွန်ရက်အက်ပ်မှ တွဲချိတ်လင့်ခ်ကို အောက်တွင် ကူးထည့်ပါ။
+macos.copy.samemachinelinkrefused = ဤ mac ရှိ ဂျာနယ်က ချိတ်ဆက်မှုကို လက်မခံပါ။ ထပ်စမ်းပါ၊ သို့မဟုတ် ကွန်ရက် မြင်ကွင်းမှ တွဲချိတ်လင့်ခ်ကို အောက်တွင် ကူးထည့်ပါ။
 
-macos.copy.samemachinelinkunexpected = ဤ mac ပေါ်ရှိ ဂျာနယ်က solstone အက်ပ် အသုံးမပြုနိုင်သည့် အရာတစ်ခုကို ပြန်ပို့ခဲ့သည်။ ထပ်စမ်းပါ၊ သို့မဟုတ် ဂျာနယ်၏ ကွန်ရက်အက်ပ်မှ တွဲချိတ်လင့်ခ်ကို အောက်တွင် ကူးထည့်ပါ။
+macos.copy.samemachinelinkunexpected = ဤ mac ရှိ ဂျာနယ်က solstone အက်ပ် သုံးမရသည့်အရာ ပြန်ပို့ခဲ့သည်။ ထပ်စမ်းပါ၊ သို့မဟုတ် ကွန်ရက် မြင်ကွင်းမှ တွဲချိတ်လင့်ခ်ကို အောက်တွင် ကူးထည့်ပါ။
 
 macos.copy.samemachinelinkunfinished = ချိတ်ဆက်မှု မပြီးပါ။ ထပ်စမ်းပါ။
 
@@ -620,7 +620,7 @@ macos.copy.thebrowsersetupcouldntbechanged = ဘရောက်ဇာ စီစ�
 
 macos.copy.thesetupcouldntbechecked = ကနဦး စီစဉ်သတ်မှတ်မှုကို စစ်ဆေးမရပါ
 
-macos.copy.thismacissetupfora = ဤ mac ကို { $address } တွင် ရှိသည့် ဂျာနယ်အတွက် သတ်မှတ်ထားသည်။ ပြန်ချိတ်ရန် ထိုဂျာနယ်မှ တွဲချိတ်လင့်ခ် လိုသည်။ ၎င်း၏ ကွန်ရက်အက်ပ်မှ လင့်ခ်တစ်ခုယူပြီး အောက်တွင် ကူးထည့်ပါ။
+macos.copy.thismacissetupfora = ဤ mac ကို { $address } ရှိ ဂျာနယ်အတွက် သတ်မှတ်ထားသည်။ ပြန်ချိတ်ရန် ထိုဂျာနယ်၏ ကွန်ရက် မြင်ကွင်းမှ တွဲချိတ်လင့်ခ်ယူပြီး အောက်တွင် ကူးထည့်ပါ။
 
 macos.copy.tried = { $last } စမ်းခဲ့သည်
 
@@ -1194,9 +1194,9 @@ macos.pairingcoordinator.pairinglinkversionisunsupported = တွဲချိတ
 
 macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = ဤလင့်ခ်က အခြားဂျာနယ်အတွက် ဖြစ်သည်။ ချိတ်ဆက်လိုသည့် ဂျာနယ်မှ လင့်ခ်အသစ် ယူပါ။
 
-macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = တွဲချိတ်နိုင်သည့် ကာလ ပိတ်သွားသည် သို့မဟုတ် သက်တမ်းကုန်သွားသည်။ ဂျာနယ်၏ ကွန်ရက်အက်ပ်မှ လင့်ခ်အသစ် ယူပြီး ထပ်စမ်းပါ။
+macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = တွဲချိတ်နိုင်သည့် ကာလ ပိတ်သွားသည် သို့မဟုတ် သက်တမ်းကုန်သွားသည်။ ဂျာနယ်၏ ကွန်ရက် မြင်ကွင်းမှ လင့်ခ်အသစ် ယူပြီး ထပ်စမ်းပါ။
 
-macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = ဂျာနယ်က ဤတွဲချိတ်လင့်ခ်ကို လက်မခံခဲ့ပါ။ ကွန်ရက်အက်ပ်မှ လင့်ခ်အသစ် ယူပြီး ထပ်စမ်းပါ။
+macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = ဂျာနယ်က ဤတွဲချိတ်လင့်ခ်ကို လက်မခံခဲ့ပါ။ ကွန်ရက် မြင်ကွင်းမှ လင့်ခ်အသစ် ယူပြီး ထပ်စမ်းပါ။
 
 macos.pausemanager.hrs = { $value0 }{ $slot0 }နာရီ
 
@@ -1918,7 +1918,7 @@ macos.updates.launcherror2 = ဂျာနယ်အက်ပ် ဖွင့်�
 
 macos.updates.lookingforthelatestversionnow = ယခု နောက်ဆုံးဗားရှင်းကို ရှာနေသည်။
 
-macos.updates.nousagedataiseversentupdate = အသုံးပြုမှုအချက်အလက်ကို ဘယ်တော့မှ မပို့ပါ။ အပ်ဒိတ် စစ်ဆေးချိန်တွင် ဗားရှင်းစာရင်းကို ရယူပြီး အပ်ဒိတ်ကို နောက်ကွယ်တွင် ဒေါင်းလုဒ်လုပ်သည်။
+macos.updates.nousagedataiseversentupdate = အပ်ဒိတ် စစ်ဆေးမှုများသည် updates.solstone.app မှ လက်မှတ်ထိုးထားသည့် ဖိုင်များကို ရယူပြီး ဝဘ်ဆိုက်ဝင်သကဲ့သို့ သာမန် ဆာဗာ မှတ်တမ်းများ ကျန်ရှိသည်။ အသုံးပြုမှုအချက်အလက် မပို့ပါ။
 
 macos.updates.ofdownloaded = { $total } အနက် { $received } ဒေါင်းလုဒ်လုပ်ပြီးပါပြီ။
 
@@ -3661,7 +3661,7 @@ macos.desktopimportpage.recentfaileda11y = { $name }၊ ထည့်သွင်
 macos.desktopimportpage.recentfailedplaina11y = { $name }၊ ထည့်သွင်းမှု မအောင်မြင်ပါ၊ { $relative }။
 macos.pairing.alreadypaired = ဤ mac သည် တွဲချိတ်ထားပြီးသား ဖြစ်သည်။ သင့်လက်ရှိ တွဲချိတ်မှု မပြောင်းလဲပါ။
 macos.pairing.disconnectfirst = ဤ mac သည် တွဲချိတ်ထားပြီးသား ဖြစ်သည်။ ဂျာနယ်အသစ် တွဲချိတ်ရန် ဤ mac ၏ ချိတ်ဆက်မှုကို ဦးစွာ ဖြတ်ပါ။ သင့်လက်ရှိ တွဲချိတ်မှု မပြောင်းလဲပါ။
-macos.pairing.compare = ပုံနှစ်ပုံလုံး၊ ၎င်းတို့၏ အရောင်နှင့် ထောင့်များ၊ စကားလုံးနှစ်လုံးလုံးကို သင့်ဂျာနယ်၏ ကွန်ရက်အက်ပ်ရှိ အမှတ်အသားနှင့် နှိုင်းယှဉ်ပါ။
+macos.pairing.compare = ပုံနှစ်ပုံလုံး၊ ၎င်းတို့၏ အရောင်နှင့် ထောင့်များ၊ စကားလုံးနှစ်လုံးလုံးကို သင့်ဂျာနယ်၏ ကွန်ရက် မြင်ကွင်းရှိ အမှတ်အသားနှင့် နှိုင်းယှဉ်ပါ။
 macos.pairing.details = အမှတ်အသား အပြည့်အစုံ
 macos.addmore.local.claudecode = Claude Code တွင် ရိုက်ထည့်ခဲ့သည်များ၊ ၎င်းမတိုင်မီ အဖြေနှင့် ဆက်ရှင်တစ်ခုစီ၏ နောက်ဆုံးအဖြေ
 macos.addmore.local.codex = Codex တွင် ရိုက်ထည့်ခဲ့သည်များ၊ ၎င်းမတိုင်မီ အဖြေနှင့် ဆက်ရှင်တစ်ခုစီ၏ နောက်ဆုံးအဖြေ
@@ -3836,3 +3836,6 @@ macos.terminal.reason.targetconflict = အစားထိုးပြီးသ�
 macos.terminal.reason.unknown = အကြောင်းရင်း မရနိုင်ပါ
 macos.terminal.unreadable = solstone for tmux ရွှေ့ပြောင်းမှု မှတ်တမ်းကို ဖတ်မရခဲ့ပါ။ ပံ့ပိုးကူညီမှုထံ ဆက်သွယ်ပါ။ ၎င်းကို မဖျက်ပါနှင့်။
 macos.ui.ok = အိုကေ
+
+macos.journalauth.callback.received = ဤတဘ်ကို ပိတ်ပြီး ရလဒ်ကို ကြည့်ရန် သင့်ဂျာနယ်သို့ ပြန်သွားနိုင်သည်။
+macos.journalauth.callback.rejected = ဤစာမျက်နှာသည် လက်မှတ်ထိုးဝင်ခြင်းကို အပြီးမသတ်နိုင်ခဲ့ပါ။ အခြေအနေကို ကြည့်ရန် သင့်ဂျာနယ်သို့ ပြန်သွားပါ၊ သို့မဟုတ် ထိုနေရာမှ ပြန်စတင်ပါ။

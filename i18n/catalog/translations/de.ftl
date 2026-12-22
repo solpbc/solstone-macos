@@ -329,7 +329,7 @@ macos.copy.journalmarkconfirmaction = die mark deines Journals bestätigen
 
 macos.copy.journalmarkconfirmedline = das ist dein Journal
 
-macos.copy.journalmarkconfirmsubtext = dein Journal zeigt dieselbe mark in seiner Netzwerk-App. sie sollte genau übereinstimmen.
+macos.copy.journalmarkconfirmsubtext = dein Journal zeigt dieselbe mark in seiner Ansicht Netzwerk. sie sollte genau übereinstimmen.
 
 macos.copy.journalmarkheld = wartet darauf, dass du die mark deines Journals bestätigst
 
@@ -357,7 +357,7 @@ macos.copy.lastseen = zuletzt gesehen { $relative }
 
 macos.copy.limitsdisclosure = Diagnose in die Zwischenablage kopiert
 
-macos.copy.linkingagaintakesapairinglinkget = erneutes Verknüpfen braucht einen Kopplungslink. hol einen aus der Netzwerk-App deines Journals und füge ihn unten ein.
+macos.copy.linkingagaintakesapairinglinkget = erneutes Verknüpfen braucht einen Kopplungslink aus der Ansicht Netzwerk deines Journals. füge ihn unten ein.
 
 macos.copy.menubara11yawaitingmarkconfirmation = solstone · die mark deines Journals bestätigen
 
@@ -445,9 +445,9 @@ macos.copy.samemachinelinkcredentialsunavailable = dieser Mac konnte die gespeic
 
 macos.copy.samemachinelinkotherjournal = dieser Mac ist schon mit einem Journal auf einem anderen Gerät gekoppelt.
 
-macos.copy.samemachinelinkrefused = dein Journal auf diesem Mac hat die Anfrage zum Verknüpfen nicht angenommen. versuch es noch einmal oder füge unten einen Kopplungslink aus der Netzwerk-App deines Journals ein.
+macos.copy.samemachinelinkrefused = dein Journal auf diesem Mac hat die Anfrage zum Verknüpfen nicht angenommen. versuch es noch einmal oder füge unten einen Kopplungslink aus der Ansicht Netzwerk deines Journals ein.
 
-macos.copy.samemachinelinkunexpected = dein Journal auf diesem Mac hat etwas zurückgeschickt, das die solstone-App nicht verwenden konnte. versuch es noch einmal oder füge unten einen Kopplungslink aus der Netzwerk-App deines Journals ein.
+macos.copy.samemachinelinkunexpected = dein Journal auf diesem Mac hat etwas zurückgeschickt, das die solstone-App nicht verwenden konnte. versuch es noch einmal oder füge unten einen Kopplungslink aus der Ansicht Netzwerk deines Journals ein.
 
 macos.copy.samemachinelinkunfinished = Verknüpfung nicht abgeschlossen. versuch es noch einmal.
 
@@ -767,7 +767,7 @@ macos.copy.thebrowsersetupcouldntbechanged = die Browser-Einrichtung konnte nich
 
 macos.copy.thesetupcouldntbechecked = die Ersteinrichtung konnte nicht geprüft werden
 
-macos.copy.thismacissetupfora = dieser Mac ist für ein Journal unter { $address } eingerichtet. zum erneuten Verknüpfen brauchst du einen Kopplungslink aus der Netzwerk-App dieses Journals. füge ihn unten ein.
+macos.copy.thismacissetupfora = dieser Mac ist für ein Journal unter { $address } eingerichtet. zum erneuten Verknüpfen brauchst du einen Kopplungslink aus dessen Ansicht Netzwerk. füge ihn unten ein.
 
 macos.copy.tried = versucht { $last }
 
@@ -1925,9 +1925,9 @@ macos.pairingcoordinator.pairinglinkversionisunsupported = Version des Kopplungs
 
 macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = dieser Link ist für ein anderes Journal. hol dir einen neuen Link aus dem gewünschten Journal.
 
-macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = dieses Kopplungsfenster wurde geschlossen oder ist abgelaufen. hol dir einen neuen Link aus der Netzwerk-App deines Journals und versuch es noch einmal.
+macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = dieses Kopplungsfenster wurde geschlossen oder ist abgelaufen. hol dir einen neuen Link aus der Ansicht Netzwerk deines Journals und versuch es noch einmal.
 
-macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = dein Journal hat diesen Kopplungslink nicht angenommen. hol dir einen neuen Link aus seiner Netzwerk-App und versuch es noch einmal.
+macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = dein Journal hat diesen Kopplungslink nicht angenommen. hol dir einen neuen Link aus seiner Ansicht Netzwerk und versuch es noch einmal.
 
 macos.pause.deckhours = { $count ->
     [one] pausiert, noch 1 Stunde
@@ -2802,7 +2802,7 @@ macos.updates.launcherror2 = die Journal-App ließ sich nicht öffnen. folge der
 
 macos.updates.lookingforthelatestversionnow = sucht gerade nach der neuesten Version.
 
-macos.updates.nousagedataiseversentupdate = es werden nie Nutzungsdaten gesendet. Prüfungen auf Aktualisierungen holen die Versionsliste, dann laden sie die Aktualisierung selbst im Hintergrund herunter.
+macos.updates.nousagedataiseversentupdate = Aktualisierungsprüfungen holen signierte Aktualisierungsdateien von updates.solstone.app und hinterlassen gewöhnliche Serverprotokolle, wie beim Besuch jeder Website. es werden keine Nutzungsdaten gesendet.
 
 macos.updates.ofdownloaded = { $received } von { $total } heruntergeladen.
 
@@ -3734,7 +3734,7 @@ macos.desktopimportpage.recentfaileda11y = { $name }, Import fehlgeschlagen, { $
 macos.desktopimportpage.recentfailedplaina11y = { $name }, Import fehlgeschlagen, { $relative }.
 macos.pairing.alreadypaired = dieser Mac ist schon gekoppelt. deine aktuelle Kopplung hat sich nicht geändert.
 macos.pairing.disconnectfirst = dieser Mac ist schon gekoppelt. trenne diesen Mac zuerst, um ein neues Journal zu koppeln. deine aktuelle Kopplung hat sich nicht geändert.
-macos.pairing.compare = vergleiche beide Bilder, ihre Farben und Winkel sowie beide Wörter mit der mark in der Netzwerk-App deines Journals.
+macos.pairing.compare = vergleiche beide Bilder, ihre Farben und Winkel sowie beide Wörter mit der mark in der Ansicht Netzwerk deines Journals.
 macos.pairing.details = vollständige mark
 macos.addmore.local.claudecode = was du in Claude Code getippt hast, die Antwort davor und die letzte Antwort jeder Sitzung
 macos.addmore.local.codex = was du in Codex getippt hast, die Antwort davor und die letzte Antwort jeder Sitzung
@@ -3911,3 +3911,6 @@ macos.terminal.reason.targetconflict = bereits ersetzt
 macos.terminal.reason.unknown = Grund nicht verfügbar
 macos.terminal.unreadable = der Datensatz zum Verschieben von solstone für tmux konnte nicht gelesen werden. bitte wende dich an den Support und lösche ihn nicht.
 macos.ui.ok = ok
+
+macos.journalauth.callback.received = du kannst diesen Tab schließen und zu deinem Journal zurückkehren, um das Ergebnis zu sehen.
+macos.journalauth.callback.rejected = diese Seite konnte eine Anmeldung nicht abschließen. kehre zu deinem Journal zurück, um den Stand zu sehen, oder starte dort neu.
