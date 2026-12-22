@@ -151,6 +151,7 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         lock.withLock { _isPaused }
     }
     private var _isAway: Bool = false
+    private var intakeEnabled: Bool = true
     private var isStoreFailed: Bool = false
 
     private let storeIncarnation = UUID()
@@ -206,6 +207,44 @@ public final class BrowserIntakeStore: @unchecked Sendable {
     /// reading through their own pause still stops here.
     public func setAway(_ away: Bool) {
         lock.withLock { _isAway = away }
+    }
+
+    public func setIntakeEnabled(_ enabled: Bool) {
+        lock.withLock { intakeEnabled = enabled }
+    }
+
+    public func hasActiveDestination() -> Bool {
+        lock.withLock {
+            !isStoreFailed && !deliveryStopped && activeIdentityToken != nil && destinationGeneration != nil
+        }
+    }
+
+    public func hasPendingBoundaryWork() -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        guard !isStoreFailed, !deliveryStopped else { return false }
+        if currentOpenPeriodId != nil || heldPayloadBytes > 0 { return true }
+        return hasPendingGCRowsLocked()
+    }
+
+    private func hasPendingGCRowsLocked() -> Bool {
+        do {
+            let hasSettled = try query("SELECT 1 FROM periods WHERE state IN ('finalized', 'delivered', 'removed') LIMIT 1") { stmt in
+                try stepChecked(stmt) == SQLITE_ROW
+            }
+            if hasSettled { return true }
+            return try query("""
+                SELECT 1 FROM periods p
+                WHERE p.state = 'discarded' AND p.committed_length = 0
+                  AND NOT EXISTS (SELECT 1 FROM receipts r WHERE r.period_id = p.period_id)
+                  AND NOT EXISTS (SELECT 1 FROM period_contexts c WHERE c.period_id = p.period_id)
+                LIMIT 1
+                """) { stmt in
+                try stepChecked(stmt) == SQLITE_ROW
+            }
+        } catch {
+            return false
+        }
     }
 
     public func setStoreFailed(_ failed: Bool) {
@@ -319,11 +358,13 @@ public final class BrowserIntakeStore: @unchecked Sendable {
 
     init(rootURL: URL, projection: BrowserContractProjection, ioInjector: BrowserIntakeIOInjector,
          ageClock: @escaping @Sendable () -> BrowserAgeStamp? = BrowserAgeStamp.current,
-         metadataPageLimit: Int = 4096) throws {
+         metadataPageLimit: Int = 4096,
+         intakeEnabled: Bool = true) throws {
         self.rootURL = rootURL
         self.projection = projection
         self.ioInjector = ioInjector
         self.ageClock = ageClock
+        self.intakeEnabled = intakeEnabled
         guard metadataPageLimit >= 256, metadataPageLimit <= 4096 else { throw BrowserIntakeStoreError.localIO }
         self.metadataPageLimit = metadataPageLimit
         var stage = "root-check"
@@ -979,9 +1020,11 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         if !directories.isEmpty { try fsyncParentChecked(of: stagingRoot.appendingPathComponent("reclaimed")) }
     }
 
-    private func reclaimEmptyUnreferencedPeriodDirectories() throws {
+    @discardableResult
+    private func reclaimEmptyUnreferencedPeriodDirectories() throws -> Bool {
         let periodsRoot = rootURL.appendingPathComponent("periods", isDirectory: true)
         let directories = try FileManager.default.contentsOfDirectory(at: periodsRoot, includingPropertiesForKeys: nil)
+        guard !directories.isEmpty else { return false }
         let referencedIDs = try query("SELECT period_id FROM periods") { stmt in
             var ids = Set<String>()
             while true {
@@ -1004,6 +1047,7 @@ public final class BrowserIntakeStore: @unchecked Sendable {
             changed = true
         }
         if changed { try fsyncParentChecked(of: periodsRoot.appendingPathComponent("reclaimed")) }
+        return changed
     }
 
     private func recoverPeriodFiles() throws {
@@ -1298,10 +1342,11 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         defer { lock.unlock() }
 
         // The caller has just advanced the floor; a second advance here was a second durable commit.
-        if !isStoreFailed, !deliveryStopped, currentOpenPeriodId == nil,
+        var openPeriodExhausted = false
+        if intakeEnabled, !isStoreFailed, !deliveryStopped, currentOpenPeriodId == nil,
            activeIdentityToken != nil, destinationGeneration != nil {
             do { _ = try ensureOpenPeriodLocked(nowMs: storedFloorMs) }
-            catch BrowserIntakeStoreError.resourceExhausted { }
+            catch BrowserIntakeStoreError.resourceExhausted { openPeriodExhausted = true }
             catch { isStoreFailed = true }
         }
         let freshness = projection.policy.freshnessMaxMs
@@ -1310,7 +1355,7 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         let savedAge = staleAnchorMs == earliestHeldMs ? staleElapsedHighWaterMs : 0
         let isStale = earliestHeldMs > 0 && max(heldAge, savedAge) >= projection.policy.spoolAgeMs
 
-        let isFull = (try? isQuotaFullLocked()) ?? true
+        let isFull = openPeriodExhausted || ((try? isQuotaFullLocked()) ?? true)
 
         if isStoreFailed {
             let res: [String: Any] = [
@@ -1360,6 +1405,9 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         if _isPaused || _isAway {
             capture = "paused"
         }
+        if !intakeEnabled {
+            capture = "intake_off"
+        }
         var failure: String? = nil
 
         if isFull {
@@ -1372,6 +1420,12 @@ public final class BrowserIntakeStore: @unchecked Sendable {
             if isFull {
                 capture = "intake_off"
             }
+        }
+
+        // Fail closed: wire contract forbids `capture == "permitted"` without a period_id.
+        if capture == "permitted" && periodId == nil {
+            capture = "intake_off"
+            failure = failure ?? "resource_exhausted"
         }
 
         var res: [String: Any] = [
@@ -1405,7 +1459,9 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         guard !isStoreFailed, !deliveryStopped else { throw BrowserIntakeStoreError.localIO }
 
         guard let token, !token.isEmpty else {
-            try execute("INSERT OR REPLACE INTO connection (id, destination_generation) VALUES (1, NULL);")
+            if destinationGeneration != nil {
+                try execute("INSERT OR REPLACE INTO connection (id, destination_generation) VALUES (1, NULL);")
+            }
             destinationGeneration = nil
             activeIdentityToken = nil
             deliveryFailure = nil
@@ -1435,7 +1491,7 @@ public final class BrowserIntakeStore: @unchecked Sendable {
         }
         activeIdentityToken = digest
         deliveryProofsOpen = true
-        if currentOpenPeriodId == nil {
+        if intakeEnabled, currentOpenPeriodId == nil {
             do { _ = try ensureOpenPeriodLocked(nowMs: durableNowMs) }
             catch BrowserIntakeStoreError.resourceExhausted { }
         }
@@ -2167,7 +2223,7 @@ public final class BrowserIntakeStore: @unchecked Sendable {
             try execute("UPDATE periods SET state = 'discarded' WHERE period_id = '\(periodId.replacingOccurrences(of: "'", with: "''"))' AND state = 'open'")
             if currentOpenPeriodId == periodId {
                 currentOpenPeriodId = nil
-                if openReplacement, destinationGeneration != nil {
+                if openReplacement, intakeEnabled, destinationGeneration != nil {
                     do { _ = try ensureOpenPeriodLocked(nowMs: storedFloorMs) }
                     catch BrowserIntakeStoreError.resourceExhausted { }
                 }
@@ -2288,7 +2344,7 @@ public final class BrowserIntakeStore: @unchecked Sendable {
 
         if currentOpenPeriodId == periodId {
             currentOpenPeriodId = nil
-            if openReplacement, destinationGeneration != nil {
+            if openReplacement, intakeEnabled, destinationGeneration != nil {
                 do {
                     _ = try ensureOpenPeriodLocked(nowMs: durableNowMs)
                 } catch BrowserIntakeStoreError.resourceExhausted {
@@ -2497,28 +2553,33 @@ public final class BrowserIntakeStore: @unchecked Sendable {
                       !FileManager.default.fileExists(atPath: ack.path) else { continue }
                 emptyDiscardedDeletable.append(id)
             }
-            try execute("BEGIN IMMEDIATE;")
-            for id in deletable {
-                let escaped = id.replacingOccurrences(of: "'", with: "''")
-                try execute("""
-                    DELETE FROM period_contexts WHERE period_id = '\(escaped)';
-                    DELETE FROM periods WHERE period_id = '\(escaped)'
-                      AND state IN ('delivered', 'removed') AND cleanup_durable = 1;
-                    """)
-            }
-            for id in emptyDiscardedDeletable {
-                try query("""
-                    DELETE FROM periods WHERE period_id = ? AND state = 'discarded' AND committed_length = 0
-                      AND NOT EXISTS (SELECT 1 FROM receipts r WHERE r.period_id = periods.period_id)
-                      AND NOT EXISTS (SELECT 1 FROM period_contexts c WHERE c.period_id = periods.period_id)
-                    """) { stmt in
-                    try bindTextChecked(stmt, 1, id)
-                    guard try stepChecked(stmt) == SQLITE_DONE else { throw BrowserIntakeStoreError.localIO }
+            let mutatedDB = !deletable.isEmpty || !emptyDiscardedDeletable.isEmpty
+            if mutatedDB {
+                try execute("BEGIN IMMEDIATE;")
+                for id in deletable {
+                    let escaped = id.replacingOccurrences(of: "'", with: "''")
+                    try execute("""
+                        DELETE FROM period_contexts WHERE period_id = '\(escaped)';
+                        DELETE FROM periods WHERE period_id = '\(escaped)'
+                          AND state IN ('delivered', 'removed') AND cleanup_durable = 1;
+                        """)
                 }
+                for id in emptyDiscardedDeletable {
+                    try query("""
+                        DELETE FROM periods WHERE period_id = ? AND state = 'discarded' AND committed_length = 0
+                          AND NOT EXISTS (SELECT 1 FROM receipts r WHERE r.period_id = periods.period_id)
+                          AND NOT EXISTS (SELECT 1 FROM period_contexts c WHERE c.period_id = periods.period_id)
+                        """) { stmt in
+                        try bindTextChecked(stmt, 1, id)
+                        guard try stepChecked(stmt) == SQLITE_DONE else { throw BrowserIntakeStoreError.localIO }
+                    }
+                }
+                try execute("COMMIT;")
             }
-            try execute("COMMIT;")
-            try reclaimEmptyUnreferencedPeriodDirectories()
-            recalculateCounters()
+            let reclaimedDirs = try reclaimEmptyUnreferencedPeriodDirectories()
+            if mutatedDB || reclaimedDirs {
+                recalculateCounters()
+            }
         } catch {
             try? rollbackIfActiveLocked()
             Logger.storage.error("Browser spool completed-period cleanup failed: \(error.localizedDescription, privacy: .public)")

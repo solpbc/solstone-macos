@@ -131,10 +131,14 @@ public final class BrowserUploadPlanner: @unchecked Sendable {
     }
 
     public func planAndUpload() async {
-        guard !Task.isCancelled, isCarriedPairingAdmissionOpen(), await !syncPausedProvider() else { return }
+        _ = await planAndUploadDidWork()
+    }
+
+    internal func planAndUploadDidWork() async -> Bool {
+        guard !Task.isCancelled, isCarriedPairingAdmissionOpen(), await !syncPausedProvider() else { return false }
         guard let serverURL = await serverURLProvider(), let permit = gate.currentPermit(),
               let route = routeState.snapshot(for: permit),
-              BrowserOpaqueString.equals(route.serverURL, serverURL) else { return }
+              BrowserOpaqueString.equals(route.serverURL, serverURL) else { return false }
         let capturedFingerprint = await journalFingerprint()
         let capture = DeliveryCapture(
             permit: permit,
@@ -144,19 +148,31 @@ public final class BrowserUploadPlanner: @unchecked Sendable {
             destinationGeneration: store.getDestinationGeneration(),
             journalFingerprint: capturedFingerprint
         )
-        for period in store.getAllFinalizedPeriods() {
+        let wasFailed = store.storeIsFailed()
+        let periods = store.getAllFinalizedPeriods()
+        var didWork = !wasFailed && store.storeIsFailed()
+        for period in periods {
             guard !Task.isCancelled, isCarriedPairingAdmissionOpen(), await !syncPausedProvider() else { continue }
-            guard isCurrent(period: period, capture: capture, lease: nil) else { return }
+            guard isCurrent(period: period, capture: capture, lease: nil) else {
+                return didWork || (!wasFailed && store.storeIsFailed())
+            }
             guard let day = period.requestedDay, !day.isEmpty,
                   let segment = period.requestedSegment, !segment.isEmpty else {
+                didWork = true
                 failStorage(period: period, error: BrowserIntakeStoreError.localIO, capture: capture)
                 continue
             }
             guard let lease = gate.makeLease(permit: permit, periodId: period.periodId, routeCheck: { [routeState] in routeState.matches(route) }),
-                  BrowserOpaqueString.equals(lease.periodId, period.periodId), lease.isValid() else { return }
+                  BrowserOpaqueString.equals(lease.periodId, period.periodId), lease.isValid() else {
+                return didWork || (!wasFailed && store.storeIsFailed())
+            }
+            didWork = true
             await deliver(period: period, lease: lease, capture: capture, day: day, segment: segment)
-            guard isCurrent(period: period, capture: capture, lease: nil) else { return }
+            guard isCurrent(period: period, capture: capture, lease: nil) else {
+                return didWork || (!wasFailed && store.storeIsFailed())
+            }
         }
+        return didWork || (!wasFailed && store.storeIsFailed())
     }
 
     private func deliver(

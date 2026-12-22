@@ -5536,7 +5536,7 @@ public final class AppState {
             )
         }
         authority.setPaused(pauseManager.isPaused)
-        Task { await owner.setIntakeEnabled(config.isBrowserIntakeEnabled) }
+        await owner.setIntakeEnabled(config.isBrowserIntakeEnabled)
 
         let previousPause = self.pauseManager.onPauseIntake
         self.pauseManager.onPauseIntake = { [weak self, weak authority, weak store] in
@@ -5598,6 +5598,7 @@ public final class AppState {
         let state = self
         let totals = sourceTotals
         let tracker = transferActivity
+        let initialIntakeEnabled = config.isBrowserIntakeEnabled
         Task.detached(priority: .utility) { [weak state, credentialStore, bridge, tracker] in
             guard let vendorURL = BrowserContractProjection.vendorRootURL(bundleURL: bundleURL),
                   let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
@@ -5647,7 +5648,8 @@ public final class AppState {
                             bridge.state?.uploadCoordinator.noteBrowserDelivery(captured: captured)
                         }
                     },
-                    sourceTotals: totals
+                    sourceTotals: totals,
+                    intakeEnabled: initialIntakeEnabled
                 )
             } catch {
                 Logger.storage.error("Browser intake left off: spool unavailable")
@@ -5668,6 +5670,14 @@ public final class AppState {
             }
             await MainActor.run { state.browserIntakeRouteState = routeState }
             await state.configureBrowserIntake(owner: owner, credentialStore: credentialStore)
+            guard await MainActor.run(body: { !state.isTerminating && state.appQuitCoordinator.preparationGeneration == generation }) else {
+                await owner.stopAndDrain()
+                await MainActor.run {
+                    state.browserIntakeStartupState = .idle
+                    state.browserIntakeStartupScheduled = false
+                }
+                return
+            }
             let currentEnabled = await MainActor.run { state.config.isBrowserIntakeEnabled }
             await owner.setIntakeEnabled(currentEnabled)
             await owner.start()

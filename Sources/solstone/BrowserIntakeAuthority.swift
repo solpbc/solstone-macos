@@ -107,6 +107,15 @@ public final class BrowserIntakeAuthority: @unchecked Sendable {
         store.setPaused(paused)
     }
 
+    public func setIntakeEnabled(_ enabled: Bool) {
+        lock.lock()
+        defer { lock.unlock() }
+        store.setIntakeEnabled(enabled)
+        if enabled && store.getOpenPeriodId() == nil {
+            lastRotationDate = wallClock()
+        }
+    }
+
     public func setWallClock(_ clock: @escaping @Sendable () -> Date) {
         lock.lock()
         defer { lock.unlock() }
@@ -145,15 +154,22 @@ public final class BrowserIntakeAuthority: @unchecked Sendable {
     }
 
     public func reconcileIdentity(_ token: String?, mode: BrowserIdentityChangeMode) throws {
-        closeAdmission()
+        lock.lock()
+        defer { lock.unlock() }
+        admissionClosed = true
         guard !store.storeIsFailed() else { throw BrowserIntakeStoreError.localIO }
-        let nowMs = BrowserAgeStamp.wallMilliseconds(wallClock())
+        let now = wallClock()
+        let hadOpenBefore = store.getOpenPeriodId() != nil
+        let nowMs = BrowserAgeStamp.wallMilliseconds(now)
         _ = try store.reconcileIdentity(token, mode: mode, nowMs: nowMs)
+        if !hadOpenBefore && store.getOpenPeriodId() != nil {
+            lastRotationDate = now
+        }
         switch mode {
         case .replace:
             break
         case .reload:
-            reopenAdmission()
+            if !stopped { admissionClosed = false }
         }
     }
 
@@ -197,21 +213,25 @@ public final class BrowserIntakeAuthority: @unchecked Sendable {
             store.failClosed()
             Logger.storage.error("Browser intake stale-age persistence failed: \(error.localizedDescription, privacy: .public)")
         }
+        let hadOpenBefore = store.getOpenPeriodId() != nil
+        let current = store.currentStatus(nowMs: nowMs, monotonicFreshnessMs: projection.policy.freshnessMaxMs)
+        if !hadOpenBefore && store.getOpenPeriodId() != nil {
+            lastRotationDate = now
+        }
         if admissionClosed {
-            let held = store.currentStatus(nowMs: nowMs, monotonicFreshnessMs: projection.policy.freshnessMaxMs)
             var result: [String: Any] = [
                 "type": "state",
                 "capture": "unavailable",
-                "delivery": held["delivery"] ?? "unknown",
-                "freshness_ms": held["freshness_ms"] ?? projection.policy.freshnessMaxMs,
+                "delivery": current["delivery"] ?? "unknown",
+                "freshness_ms": current["freshness_ms"] ?? projection.policy.freshnessMaxMs,
                 "destination_generation": NSNull(),
                 "period_id": NSNull(),
-                "custody": held["custody"] ?? ["full": false, "stale": false]
+                "custody": current["custody"] ?? ["full": false, "stale": false]
             ]
-            if let failure = held["failure"] as? String { result["failure"] = failure }
+            if let failure = current["failure"] as? String { result["failure"] = failure }
             return result
         }
-        return store.currentStatus(nowMs: nowMs, monotonicFreshnessMs: projection.policy.freshnessMaxMs)
+        return current
     }
 
     public func poll(now: Date) {

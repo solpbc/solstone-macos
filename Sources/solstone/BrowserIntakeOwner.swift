@@ -62,6 +62,7 @@ private final class BrowserIntakeStopController: @unchecked Sendable {
     private var epoch: UInt64 = 0
     private var deliveryTask: Task<Void, Never>?
     private var boundaryTask: Task<Void, Never>?
+    private var boundaryTaskID: UInt64 = 0
     private var observerTokens: [(NotificationCenter, NSObjectProtocol)] = []
 
     init(store: BrowserIntakeStore, authority: BrowserIntakeAuthority, gate: BrowserUploadGate) {
@@ -89,15 +90,52 @@ private final class BrowserIntakeStopController: @unchecked Sendable {
         }
     }
 
-    func setBoundaryTask(_ task: Task<Void, Never>?) {
+    func hasBoundaryTask() -> Bool {
+        lock.withLock { boundaryTask != nil }
+    }
+
+    func nextBoundaryTaskID() -> UInt64 {
+        lock.withLock {
+            boundaryTaskID &+= 1
+            return boundaryTaskID
+        }
+    }
+
+    func currentBoundaryTaskID() -> UInt64 {
+        lock.withLock { boundaryTaskID }
+    }
+
+    func isBoundaryTaskCurrent(epoch expectedEpoch: UInt64, id expectedID: UInt64) -> Bool {
+        lock.withLock { !stopped && epoch == expectedEpoch && boundaryTaskID == expectedID }
+    }
+
+    func setBoundaryTask(_ task: Task<Void, Never>?, id: UInt64) {
         let previous = lock.withLock { () -> Task<Void, Never>? in
-            guard !stopped else { return task }
+            guard !stopped, boundaryTaskID == id else { return task }
             let previous = boundaryTask
             boundaryTask = task
             return previous
         }
         previous?.cancel()
         if isStopped() { task?.cancel() }
+    }
+
+    func clearBoundaryTask(id expectedID: UInt64) {
+        lock.withLock {
+            if boundaryTaskID == expectedID {
+                boundaryTask = nil
+            }
+        }
+    }
+
+    func cancelBoundaryTask() {
+        let previous = lock.withLock { () -> Task<Void, Never>? in
+            boundaryTaskID &+= 1
+            let previous = boundaryTask
+            boundaryTask = nil
+            return previous
+        }
+        previous?.cancel()
     }
 
     func setObserverTokens(_ tokens: [(NotificationCenter, NSObjectProtocol)]) {
@@ -151,6 +189,7 @@ private final class BrowserIntakeStopController: @unchecked Sendable {
             guard stopped else { return false }
             deliveryTask = nil
             boundaryTask = nil
+            boundaryTaskID &+= 1
             epoch &+= 1
             stopped = false
             return true
@@ -194,7 +233,8 @@ public actor BrowserIntakeOwner {
         gate: BrowserUploadGate,
         planner: BrowserUploadPlanner,
         clock: any BrowserIntakeClock,
-        routeState: BrowserIntakeRouteState
+        routeState: BrowserIntakeRouteState,
+        intakeEnabled: Bool
     ) {
         self.store = store
         self.authority = authority
@@ -203,6 +243,7 @@ public actor BrowserIntakeOwner {
         self.clock = clock
         self.routeState = routeState
         self.timeZone = clock.timeZone()
+        self.intakeEnabled = intakeEnabled
         self.stopController = BrowserIntakeStopController(store: store, authority: authority, gate: gate)
     }
 
@@ -218,9 +259,16 @@ public actor BrowserIntakeOwner {
         routeState: BrowserIntakeRouteState = BrowserIntakeRouteState(),
         journalFingerprint: @escaping @Sendable () async -> JournalConnectionFingerprint?,
         reportProvenDelivery: @escaping @Sendable (JournalConnectionFingerprint?) async -> Void,
-        sourceTotals: SourceTotals? = nil
+        sourceTotals: SourceTotals? = nil,
+        intakeEnabled: Bool = true
     ) throws -> BrowserIntakeOwner {
-        let store = try BrowserIntakeStore(rootURL: spoolRoot, projection: projection, ioInjector: ioInjector, ageClock: { clock.ageStamp() })
+        let store = try BrowserIntakeStore(
+            rootURL: spoolRoot,
+            projection: projection,
+            ioInjector: ioInjector,
+            ageClock: { clock.ageStamp() },
+            intakeEnabled: intakeEnabled
+        )
         let authority = BrowserIntakeAuthority(
             store: store,
             projection: projection,
@@ -250,7 +298,8 @@ public actor BrowserIntakeOwner {
             gate: gate,
             planner: planner,
             clock: clock,
-            routeState: routeState
+            routeState: routeState,
+            intakeEnabled: intakeEnabled
         )
         routeState.setOnChange { [weak gate, weak owner, weak routeState] oldRoute, newRoute in
             guard let gate else { return }
@@ -277,8 +326,10 @@ public actor BrowserIntakeOwner {
         guard stopController.isActive(epoch: runEpoch) else { return }
         observeLifecycle(workspaceCenter: workspaceCenter)
         guard !stopController.isStopped() else { return }
-        authority.poll(now: clock.wallNow())
-        startBoundaryWaiter()
+        if needsBoundaryWaiter() {
+            authority.poll(now: clock.wallNow())
+        }
+        reconcileBoundaryWaiter()
         scheduleDelivery()
     }
 
@@ -324,6 +375,7 @@ public actor BrowserIntakeOwner {
             let projected = projectIntakePreference(in: reply)
             let withAbout = reply["type"] as? String == "hello_ack" ? attachingAbout(to: projected) : projected
             let message = try BrowserPayloadDecoder.validatedHostMessage(withAbout, projection: authority.projection)
+            reconcileBoundaryWaiter()
             scheduleDelivery()
             return .message(BrowserPayloadDecoder.encodeHostToExtension(message))
         } catch let refusal as BrowserIntakeLocalRefusal {
@@ -340,6 +392,8 @@ public actor BrowserIntakeOwner {
 
     public func setIntakeEnabled(_ enabled: Bool) {
         intakeEnabled = enabled
+        authority.setIntakeEnabled(enabled)
+        reconcileBoundaryWaiter()
         notifyStatusChanged()
     }
 
@@ -480,6 +534,7 @@ public actor BrowserIntakeOwner {
             try authority.reconcileIdentity(identityToken, mode: .replace)
             authority.reopenAdmission()
             gate.resumeReaders()
+            Task { [weak self] in await self?.reconcileBoundaryWaiter() }
         } catch {
             authority.closeAdmission()
             gate.invalidateCurrentLease()
@@ -499,6 +554,7 @@ public actor BrowserIntakeOwner {
         store.closeDeliveryProofs()
         try authority.reconcileIdentity(identityToken, mode: .reload)
         gate.resumeReaders()
+        Task { [weak self] in await self?.reconcileBoundaryWaiter() }
     }
 
     public nonisolated func stop() { stopController.stop() }
@@ -535,16 +591,19 @@ public actor BrowserIntakeOwner {
 
     private func runDelivery(epoch runEpoch: UInt64) async {
         var passes = 0
+        var didWork = false
         repeat {
             guard stopController.isActive(epoch: runEpoch), !Task.isCancelled else { break }
             deliveryPending = false
-            await planner.planAndUpload()
+            didWork = await planner.planAndUploadDidWork() || didWork
             passes += 1
         } while deliveryPending && passes < 2 && stopController.isActive(epoch: runEpoch)
 
         deliveryRunning = false
         stopController.clearDeliveryTask(epoch: runEpoch)
-        notifyStatusChanged()
+        if didWork {
+            notifyStatusChanged()
+        }
         if deliveryPending && !stopController.isStopped() {
             deliveryPending = false
             scheduleDelivery()
@@ -600,7 +659,7 @@ public actor BrowserIntakeOwner {
         do {
             try authority.setTimeZone(newZone, attachFailureGeneration: true)
             timeZone = newZone
-            startBoundaryWaiter()
+            reconcileBoundaryWaiter(restartIfRunning: true)
             scheduleDelivery()
         } catch {
             if let failure = error as? BrowserIntakeOperationError {
@@ -610,12 +669,26 @@ public actor BrowserIntakeOwner {
         }
     }
 
-    private func startBoundaryWaiter() {
+    private func needsBoundaryWaiter() -> Bool {
+        guard started, !stopController.isStopped() else { return false }
+        return (intakeEnabled && store.hasActiveDestination()) || store.hasPendingBoundaryWork()
+    }
+
+    private func reconcileBoundaryWaiter(restartIfRunning: Bool = false) {
+        guard needsBoundaryWaiter() else {
+            stopController.cancelBoundaryTask()
+            return
+        }
+        if !restartIfRunning && stopController.hasBoundaryTask() {
+            return
+        }
         let runEpoch = stopController.currentEpoch()
+        let taskID = stopController.nextBoundaryTaskID()
         let task = Task { [weak self, clock] in
+            defer { self?.stopController.clearBoundaryTask(id: taskID) }
             while !Task.isCancelled {
                 guard let self else { return }
-                guard !self.stopController.isStopped() else { return }
+                guard self.stopController.isBoundaryTaskCurrent(epoch: runEpoch, id: taskID) else { return }
                 let next = await self.nextBoundary(after: clock.wallNow())
                 do {
                     try await clock.sleepUntil(next)
@@ -623,10 +696,11 @@ public actor BrowserIntakeOwner {
                     if Task.isCancelled { return }
                 }
                 guard !Task.isCancelled else { return }
-                await self.boundaryDidPass(epoch: runEpoch)
+                let keepRunning = await self.boundaryDidPass(epoch: runEpoch, taskID: taskID)
+                if !keepRunning { return }
             }
         }
-        stopController.setBoundaryTask(task)
+        stopController.setBoundaryTask(task, id: taskID)
     }
 
     private func nextBoundary(after date: Date) -> Date {
@@ -639,11 +713,30 @@ public actor BrowserIntakeOwner {
         return next
     }
 
-    private func boundaryDidPass(epoch: UInt64) {
-        guard started, stopController.isActive(epoch: epoch) else { return }
+    private func boundaryDidPass(epoch: UInt64, taskID: UInt64) -> Bool {
+        guard started, !Task.isCancelled, stopController.isBoundaryTaskCurrent(epoch: epoch, id: taskID) else {
+            return false
+        }
         authority.poll(now: clock.wallNow())
         notifyStatusChanged()
         scheduleDelivery()
+        if needsBoundaryWaiter() {
+            return true
+        }
+        stopController.clearBoundaryTask(id: taskID)
+        return false
+    }
+
+    internal func boundaryTaskIdentityForTesting() -> (epoch: UInt64, taskID: UInt64) {
+        (stopController.currentEpoch(), stopController.currentBoundaryTaskID())
+    }
+
+    internal func invokeBoundaryDidPassForTesting(epoch: UInt64, taskID: UInt64) -> Bool {
+        boundaryDidPass(epoch: epoch, taskID: taskID)
+    }
+
+    internal func triggerSystemTimeZoneChangedForTesting() {
+        systemTimeZoneChanged()
     }
 }
 

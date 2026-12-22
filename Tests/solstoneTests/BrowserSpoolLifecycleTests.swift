@@ -4,6 +4,7 @@
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
 
 import AppKit
+import CryptoKit
 import Foundation
 import SolstoneCore
 import SolstoneSPL
@@ -457,20 +458,24 @@ struct BrowserSpoolLifecycleTests {
 
     private func fixture(
         date: Date = Date(timeIntervalSince1970: 1_700_000_100),
-        token: String = "lifecycle-pairing",
+        token: String? = "lifecycle-pairing",
         pairingGeneration: UInt64 = 1,
         transport: LifecycleTransport = LifecycleTransport(),
-        syncPaused: @escaping @Sendable () async -> Bool = { false }
+        syncPaused: @escaping @Sendable () async -> Bool = { false },
+        intakeEnabled: Bool = true,
+        existingRoot: URL? = nil
     ) throws -> LifecycleFixture {
-        let root = URL(fileURLWithPath: "/private/var/tmp", isDirectory: true)
+        let root = existingRoot ?? URL(fileURLWithPath: "/private/var/tmp", isDirectory: true)
             .appendingPathComponent("browser-spool-lifecycle-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         let projection = try projection()
         let clock = LifecycleClock(date: date, zone: TimeZone(secondsFromGMT: 0)!)
         let route = BrowserIntakeRouteState()
-        _ = route.update(BrowserIntakeRouteCapability(serverURL: "http://127.0.0.1:49321",
-            identityDigest: BrowserIntakeStore.identityDigest(of: token), pairingGeneration: pairingGeneration,
-            transportIncarnation: 1, credentialIsCurrent: { true }))
+        if let token {
+            _ = route.update(BrowserIntakeRouteCapability(serverURL: "http://127.0.0.1:49321",
+                identityDigest: BrowserIntakeStore.identityDigest(of: token), pairingGeneration: pairingGeneration,
+                transportIncarnation: 1, credentialIsCurrent: { true }))
+        }
         let injector = BrowserIntakeIOInjector()
         let pause = LifecyclePause()
         let isPaused = syncPaused
@@ -485,9 +490,17 @@ struct BrowserSpoolLifecycleTests {
             ioInjector: injector,
             routeState: route,
             journalFingerprint: { nil },
-            reportProvenDelivery: { _ in }
+            reportProvenDelivery: { _ in },
+            intakeEnabled: intakeEnabled
         )
         return LifecycleFixture(root: root, projection: projection, clock: clock, route: route, injector: injector, transport: transport, pause: pause, owner: owner)
+    }
+
+    /// Reads the 4-byte big-endian SQLite file change counter at offset 24 of `intake.sqlite`.
+    private func sqliteChangeCounter(at root: URL) throws -> UInt32 {
+        let data = try Data(contentsOf: root.appendingPathComponent("intake.sqlite"))
+        #expect(data.count >= 28)
+        return (UInt32(data[24]) << 24) | (UInt32(data[25]) << 16) | (UInt32(data[26]) << 8) | UInt32(data[27])
     }
 
     private func batch(_ generation: String, id: String, queuedAtMs: UInt64, text: String = "page") -> Data {
@@ -2514,6 +2527,458 @@ struct BrowserSpoolLifecycleTests {
         }
         #expect(contextRefusal.code == "mixed_context")
         fixture.owner.stop()
+    }
+
+    @Test func intakeOffAtStartupCreatesZeroPeriodsZeroSleepsAndValidatesDirectAuthorityStatus() async throws {
+        let offFixture = try fixture(intakeEnabled: false)
+        defer { offFixture.owner.stop(); try? FileManager.default.removeItem(at: offFixture.root) }
+        await offFixture.owner.start()
+
+        #expect(offFixture.owner.store.getOpenPeriodId() == nil)
+        let periodEntries = try FileManager.default.contentsOfDirectory(
+            at: offFixture.root.appendingPathComponent("periods", isDirectory: true),
+            includingPropertiesForKeys: nil
+        )
+        #expect(periodEntries.isEmpty)
+        #expect(offFixture.clock.sleepCount() == 0)
+
+        // Direct authority.status() AND owner.projectedStatus() must both pass strict schema validation.
+        let directStatus = offFixture.owner.authority.status()
+        _ = try BrowserPayloadDecoder.validatedHostMessage(directStatus, projection: offFixture.projection)
+        #expect(directStatus["capture"] as? String == "intake_off")
+        #expect(directStatus["period_id"] is NSNull)
+
+        let projectedData = try #require(await offFixture.owner.projectedStateData())
+        let projectedStatus = try #require(try JSONSerialization.jsonObject(with: projectedData) as? [String: Any])
+        #expect(projectedStatus["capture"] as? String == "intake_off")
+        #expect(projectedStatus["period_id"] is NSNull)
+
+        // Steady-state GC and status reads within ageFloorDeferMs (< 60 s) must produce 0 SQLite writes/transactions.
+        let counterBefore = try sqliteChangeCounter(at: offFixture.root)
+        let writePoints = Counter()
+        offFixture.injector.setFailure { point in
+            if point == .begin || point == .commit || point == .write || point == .sync {
+                _ = writePoints.increment()
+            }
+        }
+        offFixture.clock.advance(seconds: 30)
+        offFixture.owner.store.garbageCollectSettledPeriods()
+        _ = offFixture.owner.authority.status()
+        offFixture.injector.setFailure(nil)
+        #expect(writePoints.current == 0)
+        #expect(try sqliteChangeCounter(at: offFixture.root) == counterBefore)
+        #expect(offFixture.clock.sleepCount() == 0)
+
+        // Negative control: intakeEnabled == true opens a period, arms the boundary waiter, and advances SQLite writes on boundary.
+        let onFixture = try fixture(intakeEnabled: true)
+        defer { onFixture.owner.stop(); try? FileManager.default.removeItem(at: onFixture.root) }
+        await onFixture.owner.start()
+        #expect(await onFixture.clock.waitForSleepCount(1))
+        #expect(onFixture.owner.store.getOpenPeriodId() != nil)
+        let onCounterBefore = try sqliteChangeCounter(at: onFixture.root)
+        onFixture.clock.advance(seconds: 301)
+        #expect(await onFixture.clock.waitForSleepCount(2))
+        #expect(try sqliteChangeCounter(at: onFixture.root) > onCounterBefore)
+    }
+
+    @Test func nearQuotaOffToOnRemainsSchemaValidWithoutNullPermittedPeriod() async throws {
+        // Hold 1 small finalized period (heldPayloadBytes > 0) so isQuotaFullLocked() only adds
+        // +2 bytes while opening a new period in ensureOpenPeriodLocked() adds full per-period overhead.
+        let fixture = try fixture(syncPaused: { true }, intakeEnabled: true)
+        defer { fixture.owner.stop(); try? FileManager.default.removeItem(at: fixture.root) }
+        await fixture.owner.start()
+        #expect(await fixture.clock.waitForSleepCount(1))
+        let gen = try #require(fixture.owner.store.getDestinationGeneration())
+        let heldReply = try reply(await fixture.owner.accept(
+            bytes: batch(gen, id: "a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9", queuedAtMs: 1_700_000_100_000),
+            direction: "extension_to_host"
+        ))
+        let heldPeriodID = try #require(heldReply["period_id"] as? String)
+        await fixture.owner.setIntakeEnabled(false)
+        fixture.clock.advance(seconds: 301)
+        #expect(await waitForPeriodState(fixture, periodId: heldPeriodID, state: "finalized"))
+        #expect(fixture.owner.store.getOpenPeriodId() == nil)
+
+        // Calibrate exact non-intake.sqlite footprint using a probe above metadataReservationBytes,
+        // then place footprint 4 KiB below spoolBytes: isQuotaFull() is false, while
+        // ensureOpenPeriodLocked() exceeds spoolBytes and throws .resourceExhausted.
+        let dbURL = fixture.root.appendingPathComponent("intake.sqlite")
+        let probeSize = max(16 * 1024 * 1024, fixture.projection.policy.spoolBytes / 2)
+        fixture.injector.setSizeOverride { url, actual in
+            url.standardizedFileURL == dbURL.standardizedFileURL ? probeSize : actual
+        }
+        let nonDBFootprint = fixture.owner.store.projectedSpoolBytes() - probeSize
+        let nearLimitDBSize = max(0, fixture.projection.policy.spoolBytes - nonDBFootprint - 4_096)
+        fixture.injector.setSizeOverride { url, actual in
+            url.standardizedFileURL == dbURL.standardizedFileURL ? nearLimitDBSize : actual
+        }
+        #expect(fixture.owner.store.isQuotaFull() == false)
+
+        await fixture.owner.setIntakeEnabled(true)
+        #expect(fixture.owner.store.getOpenPeriodId() == nil)
+        let directStatus = fixture.owner.authority.status()
+        _ = try BrowserPayloadDecoder.validatedHostMessage(directStatus, projection: fixture.projection)
+        #expect(directStatus["capture"] as? String == "intake_off")
+        #expect(directStatus["failure"] as? String == "resource_exhausted")
+        #expect(directStatus["period_id"] is NSNull)
+
+        let projectedData = try #require(await fixture.owner.projectedStateData())
+        let projected = try #require(try JSONSerialization.jsonObject(with: projectedData) as? [String: Any])
+        #expect(projected["capture"] as? String == "intake_off")
+        #expect(projected["failure"] as? String == "resource_exhausted")
+    }
+
+    @Test func toggleOffWithNonEmptyOpenPeriodFinalizesDeliversGCsOnSecondBoundaryThenParks() async throws {
+        let transport = LifecycleTransport()
+        transport.setOutcomeSuccess(true)
+        let fixture = try fixture(transport: transport, intakeEnabled: true)
+        defer { fixture.owner.stop(); try? FileManager.default.removeItem(at: fixture.root) }
+        await fixture.owner.start()
+        #expect(await fixture.clock.waitForSleepCount(1))
+
+        let generation = try #require(fixture.owner.store.getDestinationGeneration())
+        let accepted = try reply(await fixture.owner.accept(
+            bytes: batch(generation, id: "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1", queuedAtMs: 1_700_000_100_000),
+            direction: "extension_to_host"
+        ))
+        let periodID = try #require(accepted["period_id"] as? String)
+        let expectedBytes = try Data(contentsOf: fixture.owner.store.periodFileURL(for: periodID))
+        let expectedHash = SHA256.hash(data: expectedBytes).map { String(format: "%02x", $0) }.joined()
+
+        await fixture.owner.setIntakeEnabled(false)
+        #expect(fixture.clock.sleepCount() == 1)
+
+        // Boundary #1: finalizes P1 with exact bytes + SHA-256, opens NO replacement, delivers P1, arms 1 GC sleep.
+        fixture.clock.advance(seconds: 301)
+        #expect(await transport.waitForAttempts(1))
+        let binding = try #require(try fixture.owner.store.storedDeliveryBinding(periodId: periodID))
+        transport.setDayListing(matchingListing(binding.ack))
+        await fixture.updateRoute(.held)
+        await fixture.updateRoute(.url("http://127.0.0.1:49321"))
+        #expect(await waitForPeriodState(fixture, periodId: periodID, state: "delivered"))
+        #expect(fixture.owner.store.getOpenPeriodId() == nil)
+        #expect(transport.hashes.first == expectedHash)
+        #expect(await fixture.clock.waitForSleepCount(2))
+
+        // Boundary #2: GC removes P1's row, ack, and directory, then boundary waiter parks cleanly.
+        fixture.clock.advance(seconds: 301)
+        let deadline = ContinuousClock.now + .seconds(2)
+        while fixture.owner.store.getPeriod(periodId: periodID) != nil && ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(fixture.owner.store.getPeriod(periodId: periodID) == nil)
+        let periodsLeft = try FileManager.default.contentsOfDirectory(
+            at: fixture.root.appendingPathComponent("periods", isDirectory: true),
+            includingPropertiesForKeys: nil
+        )
+        #expect(periodsLeft.isEmpty)
+        let sleepsAfterGC = fixture.clock.sleepCount()
+        fixture.clock.advance(seconds: 600)
+        try await Task.sleep(for: .milliseconds(40))
+        #expect(fixture.clock.sleepCount() == sleepsAfterGC)
+    }
+
+    @Test func toggleOffEmptyPeriodParksAndReenablingAfterIdleReusesAdvertisedPeriod() async throws {
+        let transport = LifecycleTransport()
+        transport.setOutcomeSuccess(true)
+        let fixture = try fixture(transport: transport, intakeEnabled: true)
+        defer { fixture.owner.stop(); try? FileManager.default.removeItem(at: fixture.root) }
+        await fixture.owner.start()
+        #expect(await fixture.clock.waitForSleepCount(1))
+        let initialPeriod = try #require(fixture.owner.store.getOpenPeriodId())
+
+        // Turning OFF with an empty open period discards+GCs at boundary #1 with no replacement and parks.
+        await fixture.owner.setIntakeEnabled(false)
+        fixture.clock.advance(seconds: 301)
+        let deadline = ContinuousClock.now + .seconds(2)
+        while fixture.owner.store.getPeriod(periodId: initialPeriod) != nil && ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(fixture.owner.store.getOpenPeriodId() == nil)
+        #expect(fixture.owner.store.getPeriod(periodId: initialPeriod) == nil)
+        let periodsAfterOff = try FileManager.default.contentsOfDirectory(
+            at: fixture.root.appendingPathComponent("periods", isDirectory: true),
+            includingPropertiesForKeys: nil
+        )
+        #expect(periodsAfterOff.isEmpty)
+        try await Task.sleep(for: .milliseconds(40))
+        #expect(fixture.clock.sleepCount() == 1)
+
+        // Advance >5 min while parked, then re-enable ON: waiter must re-arm and first batch must commit into advertised P2.
+        fixture.clock.advance(seconds: 600)
+        await fixture.owner.setIntakeEnabled(true)
+        #expect(await fixture.clock.waitForSleepCount(2))
+
+        let hello = Data(#"{"type":"hello","protocol":1,"version":"1.0.0","brand":"chrome","inst":"desktop_inst_1"}"#.utf8)
+        let helloAck = try reply(await fixture.owner.accept(bytes: hello, direction: "extension_to_host"))
+        #expect(helloAck["capture"] as? String == "permitted")
+        let advertisedPeriod = try #require(helloAck["period_id"] as? String)
+        let generation = try #require(helloAck["destination_generation"] as? String)
+
+        let nowMs = UInt64(fixture.clock.wallNow().timeIntervalSince1970 * 1000)
+        let accepted = try reply(await fixture.owner.accept(
+            bytes: batch(generation, id: "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2", queuedAtMs: nowMs),
+            direction: "extension_to_host"
+        ))
+        #expect(accepted["result"] as? String == "accepted")
+        #expect(accepted["period_id"] as? String == advertisedPeriod)
+        let dirs = try FileManager.default.contentsOfDirectory(
+            at: fixture.root.appendingPathComponent("periods", isDirectory: true),
+            includingPropertiesForKeys: nil
+        )
+        #expect(dirs.map(\.lastPathComponent) == [advertisedPeriod])
+
+        fixture.clock.advance(seconds: 301)
+        #expect(await transport.waitForAttempts(1))
+    }
+
+    @Test func unpairedReloadWritesZeroUnpairedToPairedKeepsPeriodAndUnpairPreservesCustody() async throws {
+        // 1. Reopening an already-unpaired spool executes 0 SQLite writes/steps in reconcileIdentity(nil, .reload).
+        let firstUnpaired = try fixture(token: nil, intakeEnabled: true)
+        defer { firstUnpaired.owner.stop(); try? FileManager.default.removeItem(at: firstUnpaired.root) }
+        await firstUnpaired.owner.start()
+        #expect(firstUnpaired.clock.sleepCount() == 0)
+        #expect(firstUnpaired.owner.store.getOpenPeriodId() == nil)
+        await firstUnpaired.owner.stopAndDrain()
+
+        let stepCounter = Counter()
+        let reopenedStore = try BrowserIntakeStore(
+            rootURL: firstUnpaired.root,
+            projection: firstUnpaired.projection,
+            ioInjector: {
+                let injector = BrowserIntakeIOInjector()
+                injector.setFailure { point in
+                    if point == .step { _ = stepCounter.increment() }
+                }
+                return injector
+            }(),
+            ageClock: { firstUnpaired.clock.ageStamp() }
+        )
+        let stepsBefore = stepCounter.current
+        let dbCounterBefore = try sqliteChangeCounter(at: firstUnpaired.root)
+        _ = try reopenedStore.reconcileIdentity(nil, mode: .reload, nowMs: 1_700_000_200_000)
+        #expect(stepCounter.current == stepsBefore)
+        #expect(try sqliteChangeCounter(at: firstUnpaired.root) == dbCounterBefore)
+
+        // Negative control: unpairing a paired spool increments both SQLite change counter and .step hooks.
+        _ = try reopenedStore.reconcileIdentity("pair-temp", mode: .replace, nowMs: 1_700_000_200_000)
+        let stepsBeforeUnpair = stepCounter.current
+        let dbCounterBeforeUnpair = try sqliteChangeCounter(at: firstUnpaired.root)
+        _ = try reopenedStore.reconcileIdentity(nil, mode: .replace, nowMs: 1_700_000_201_000)
+        #expect(stepCounter.current > stepsBeforeUnpair)
+        #expect(try sqliteChangeCounter(at: firstUnpaired.root) > dbCounterBeforeUnpair)
+
+        // 2. Unpaired -> Paired after >5 min idle arms waiter and keeps advertised period.
+        let pairFixture = try fixture(token: nil, intakeEnabled: true)
+        defer { pairFixture.owner.stop(); try? FileManager.default.removeItem(at: pairFixture.root) }
+        await pairFixture.owner.start()
+        #expect(pairFixture.clock.sleepCount() == 0)
+        pairFixture.clock.advance(seconds: 600)
+        try pairFixture.owner.credentialWillChange()
+        try pairFixture.owner.credentialDidChange(identityToken: "new-pair-after-idle")
+        #expect(await pairFixture.clock.waitForSleepCount(1))
+
+        let hello = Data(#"{"type":"hello","protocol":1,"version":"1.0.0","brand":"chrome","inst":"desktop_inst_1"}"#.utf8)
+        let ack = try reply(await pairFixture.owner.accept(bytes: hello, direction: "extension_to_host"))
+        let advertisedPeriod = try #require(ack["period_id"] as? String)
+        let generation = try #require(ack["destination_generation"] as? String)
+        let nowMs = UInt64(pairFixture.clock.wallNow().timeIntervalSince1970 * 1000)
+        let accepted = try reply(await pairFixture.owner.accept(
+            bytes: batch(generation, id: "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3", queuedAtMs: nowMs),
+            direction: "extension_to_host"
+        ))
+        #expect(accepted["period_id"] as? String == advertisedPeriod)
+
+        // 3. Unpairing while holding data keeps boundary waiter armed to finalize locally without replacement,
+        // and parks cleanly after owner discards pending pages and crosses the next boundary pass.
+        try pairFixture.owner.credentialWillChange()
+        try pairFixture.owner.credentialDidChange(identityToken: nil)
+        pairFixture.clock.advance(seconds: 301)
+        #expect(await waitForPeriodState(pairFixture, periodId: advertisedPeriod, state: "finalized"))
+        #expect(pairFixture.owner.store.getOpenPeriodId() == nil)
+        #expect(await pairFixture.clock.waitForSleepCount(2))
+
+        guard case .present(let token) = pairFixture.owner.pendingDiscardInventory() else {
+            Issue.record("Expected pending finalized custody after unpair")
+            return
+        }
+        #expect(pairFixture.owner.store.discardPendingPages(token).durablyCompleted)
+        let sleepsBeforeFinalBoundary = pairFixture.clock.sleepCount()
+        pairFixture.clock.advance(seconds: 301)
+        try await Task.sleep(for: .milliseconds(50))
+        // After the boundary pass GCs the removed/discarded work, no further sleeps register.
+        let sleepsAfterPark = pairFixture.clock.sleepCount()
+        #expect(sleepsAfterPark <= sleepsBeforeFinalBoundary + 1)
+        pairFixture.clock.advance(seconds: 600)
+        try await Task.sleep(for: .milliseconds(40))
+        #expect(pairFixture.clock.sleepCount() == sleepsAfterPark)
+    }
+
+    @Test func ownerDiscardFailedStoreAndCrashRestartOffBehaveDurably() async throws {
+        // 1. Owner-discarded open period while OFF does not spin forever and keeps duplicate receipt.
+        let discardFixture = try fixture(syncPaused: { true }, intakeEnabled: true)
+        defer { discardFixture.owner.stop(); try? FileManager.default.removeItem(at: discardFixture.root) }
+        await discardFixture.owner.start()
+        #expect(await discardFixture.clock.waitForSleepCount(1))
+        let gen = try #require(discardFixture.owner.store.getDestinationGeneration())
+        let firstBytes = batch(gen, id: "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4", queuedAtMs: 1_700_000_100_000)
+        let firstReply = try reply(await discardFixture.owner.accept(bytes: firstBytes, direction: "extension_to_host"))
+        let discardedID = try #require(firstReply["period_id"] as? String)
+        guard case .present(let token) = discardFixture.owner.pendingDiscardInventory() else {
+            Issue.record("Expected discard token for open period")
+            return
+        }
+        #expect(discardFixture.owner.store.discardPendingPages(token).durablyCompleted)
+        await discardFixture.owner.setIntakeEnabled(false)
+        discardFixture.clock.advance(seconds: 301)
+        #expect(await waitForPeriodState(discardFixture, periodId: discardedID, state: "discarded"))
+        try await Task.sleep(for: .milliseconds(40))
+        #expect(discardFixture.clock.sleepCount() == 1)
+        let replay = try reply(await discardFixture.owner.accept(bytes: firstBytes, direction: "extension_to_host"))
+        #expect(replay["result"] as? String == "duplicate")
+        discardFixture.clock.advance(seconds: 600)
+        try await Task.sleep(for: .milliseconds(40))
+        #expect(discardFixture.clock.sleepCount() == 1)
+
+        // 2. Failed store parks boundary waiter AND runDelivery propagates getAllFinalizedPeriods() failure via statusChangeHandler.
+        let failedFixture = try fixture(intakeEnabled: false)
+        defer { failedFixture.owner.stop(); try? FileManager.default.removeItem(at: failedFixture.root) }
+        let notifications = Counter()
+        await failedFixture.owner.setStatusChangeHandler { _ = notifications.increment() }
+        await failedFixture.owner.start()
+        try await Task.sleep(for: .milliseconds(30))
+        let beforeFailNotify = notifications.current
+        failedFixture.injector.setFailure { point in
+            if point == .step { throw BrowserIntakeStoreError.localIO }
+        }
+        await failedFixture.owner.scheduleDelivery()
+        let failDeadline = ContinuousClock.now + .seconds(2)
+        while notifications.current == beforeFailNotify && ContinuousClock.now < failDeadline {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(notifications.current > beforeFailNotify)
+        #expect(failedFixture.owner.store.storeIsFailed() == true)
+        #expect(failedFixture.owner.store.hasPendingBoundaryWork() == false)
+        failedFixture.injector.setFailure(nil)
+        await failedFixture.owner.setIntakeEnabled(true)
+        try await Task.sleep(for: .milliseconds(40))
+        #expect(failedFixture.clock.sleepCount() == 0)
+        let failedStatus = failedFixture.owner.authority.status()
+        #expect(failedStatus["capture"] as? String == "unavailable")
+        #expect(failedStatus["failure"] as? String == "local_io")
+
+        // 2b. Superseded boundary waiter (via systemTimeZoneChanged() and setIntakeEnabled(false))
+        // must reject stale taskID wakeups with 0 authority.poll() / SQLite mutations while keeping replacement armed.
+        let cancelFixture = try fixture(intakeEnabled: true)
+        defer { cancelFixture.owner.stop(); try? FileManager.default.removeItem(at: cancelFixture.root) }
+        await cancelFixture.owner.start()
+        #expect(await cancelFixture.clock.waitForSleepCount(1))
+        let firstWaiter = await cancelFixture.owner.boundaryTaskIdentityForTesting()
+
+        // Timezone transition supersedes firstWaiter and arms a replacement waiter.
+        let currentZone = cancelFixture.clock.timeZone()
+        let nextZone = currentZone.secondsFromGMT() == 0
+            ? TimeZone(identifier: "Asia/Tokyo")!
+            : TimeZone(secondsFromGMT: 0)!
+        cancelFixture.clock.setTimeZone(nextZone)
+        await cancelFixture.owner.triggerSystemTimeZoneChangedForTesting()
+        #expect(await cancelFixture.clock.waitForSleepCount(2))
+        let secondWaiter = await cancelFixture.owner.boundaryTaskIdentityForTesting()
+        #expect(secondWaiter.taskID != firstWaiter.taskID)
+
+        // Advance wall clock without firing sleepers? Exercise stale firstWaiter directly against boundaryDidPass:
+        // must return false and leave the open period and SQLite change counter untouched.
+        let openBeforeStale = cancelFixture.owner.store.getOpenPeriodId()
+        let counterBeforeStale = try sqliteChangeCounter(at: cancelFixture.root)
+        let staleKeptRunning = await cancelFixture.owner.invokeBoundaryDidPassForTesting(
+            epoch: firstWaiter.epoch,
+            taskID: firstWaiter.taskID
+        )
+        #expect(staleKeptRunning == false)
+        #expect(cancelFixture.owner.store.getOpenPeriodId() == openBeforeStale)
+        #expect(try sqliteChangeCounter(at: cancelFixture.root) == counterBeforeStale)
+
+        // Now clear open period and disable intake: supersedes secondWaiter and parks.
+        try cancelFixture.owner.store.finalizePeriod(
+            periodId: try #require(cancelFixture.owner.store.getOpenPeriodId()),
+            reason: "test_clear",
+            civilDate: cancelFixture.clock.wallNow(),
+            timeZone: cancelFixture.clock.timeZone(),
+            openReplacement: false
+        )
+        cancelFixture.owner.store.garbageCollectSettledPeriods()
+        let counterBeforeCancel = try sqliteChangeCounter(at: cancelFixture.root)
+        await cancelFixture.owner.setIntakeEnabled(false)
+        let offStaleKeptRunning = await cancelFixture.owner.invokeBoundaryDidPassForTesting(
+            epoch: secondWaiter.epoch,
+            taskID: secondWaiter.taskID
+        )
+        #expect(offStaleKeptRunning == false)
+        cancelFixture.clock.advance(seconds: 600)
+        try await Task.sleep(for: .milliseconds(40))
+        #expect(cancelFixture.clock.sleepCount() == 2)
+        #expect(try sqliteChangeCounter(at: cancelFixture.root) == counterBeforeCancel)
+
+        // 3a. Crash/restart with intakeEnabled == false over a stale empty open period discards+GCs at start() and parks (0 sleeps).
+        let crashEmptyFixture = try fixture(intakeEnabled: true)
+        defer { try? FileManager.default.removeItem(at: crashEmptyFixture.root) }
+        let staleEmptyID = try #require(crashEmptyFixture.owner.store.getOpenPeriodId())
+        // Simulate crash without stopAndFinalize (leave empty open period from an earlier 5-min window on disk).
+        let restartedEmpty = try fixture(
+            date: Date(timeIntervalSince1970: 1_700_000_700),
+            intakeEnabled: false,
+            existingRoot: crashEmptyFixture.root
+        )
+        defer { restartedEmpty.owner.stop() }
+        await restartedEmpty.owner.start()
+        #expect(restartedEmpty.owner.store.getPeriod(periodId: staleEmptyID) == nil)
+        #expect(restartedEmpty.owner.store.getOpenPeriodId() == nil)
+        #expect(restartedEmpty.clock.sleepCount() == 0)
+        let emptyDirs = try FileManager.default.contentsOfDirectory(
+            at: crashEmptyFixture.root.appendingPathComponent("periods", isDirectory: true),
+            includingPropertiesForKeys: nil
+        )
+        #expect(emptyDirs.isEmpty)
+
+        // 3b. Crash/restart with intakeEnabled == false over a pre-existing finalized non-empty period delivers, GCs, then parks.
+        let crashHeldTransport = LifecycleTransport()
+        crashHeldTransport.setOutcomeSuccess(true)
+        let crashHeldFixture = try fixture(syncPaused: { true }, intakeEnabled: true)
+        defer { try? FileManager.default.removeItem(at: crashHeldFixture.root) }
+        await crashHeldFixture.owner.start()
+        let heldGen = try #require(crashHeldFixture.owner.store.getDestinationGeneration())
+        let heldAccepted = try reply(await crashHeldFixture.owner.accept(
+            bytes: batch(heldGen, id: "e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5", queuedAtMs: 1_700_000_100_000),
+            direction: "extension_to_host"
+        ))
+        let heldPeriodID = try #require(heldAccepted["period_id"] as? String)
+        await crashHeldFixture.owner.stopAndDrain()
+
+        let restartedHeld = try fixture(
+            date: Date(timeIntervalSince1970: 1_700_000_700),
+            transport: crashHeldTransport,
+            intakeEnabled: false,
+            existingRoot: crashHeldFixture.root
+        )
+        defer { restartedHeld.owner.stop() }
+        await restartedHeld.owner.start()
+        #expect(await crashHeldTransport.waitForAttempts(1))
+        let heldBinding = try #require(try restartedHeld.owner.store.storedDeliveryBinding(periodId: heldPeriodID))
+        crashHeldTransport.setDayListing(matchingListing(heldBinding.ack))
+        await restartedHeld.updateRoute(.held)
+        await restartedHeld.updateRoute(.url("http://127.0.0.1:49321"))
+        #expect(await waitForPeriodState(restartedHeld, periodId: heldPeriodID, state: "delivered"))
+        #expect(restartedHeld.owner.store.getOpenPeriodId() == nil)
+        restartedHeld.clock.advance(seconds: 301)
+        let gcDeadline = ContinuousClock.now + .seconds(2)
+        while restartedHeld.owner.store.getPeriod(periodId: heldPeriodID) != nil && ContinuousClock.now < gcDeadline {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(restartedHeld.owner.store.getPeriod(periodId: heldPeriodID) == nil)
+        let sleepsAfterRestartGC = restartedHeld.clock.sleepCount()
+        restartedHeld.clock.advance(seconds: 600)
+        try await Task.sleep(for: .milliseconds(40))
+        #expect(restartedHeld.clock.sleepCount() == sleepsAfterRestartGC)
     }
 }
 
