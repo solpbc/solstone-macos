@@ -309,6 +309,7 @@ final class TilePins {
     @ObservationIgnored private var pinsAgain = false
     @ObservationIgnored private var iconTask: Task<Void, Never>?
     @ObservationIgnored private var failedIcons: Set<String> = []
+    @ObservationIgnored private var storeDirCleared = false
 
     init(
         transport: any TilePinsTransport,
@@ -487,18 +488,20 @@ final class TilePins {
     /// A status reply, from this client's own read or any other reader of the same request.
     func ingest(_ status: JournalSystemStatus, route target: SharedSourceRoute) {
         guard target == route else { return }
-        dashboardLockRevision = status.dashboardLockRevision
+        if dashboardLockRevision != status.dashboardLockRevision {
+            dashboardLockRevision = status.dashboardLockRevision
+        }
         switch decodeTilesAvailability(status) {
         case .off:
             clearStore()
-            seenTilesOn = false
-            availability = .off
+            if seenTilesOn { seenTilesOn = false }
+            if availability != .off { availability = .off }
         case .unreadable:
-            seenTilesOn = true
-            availability = .unreadable
+            if !seenTilesOn { seenTilesOn = true }
+            if availability != .unreadable { availability = .unreadable }
         case .on(let revision):
-            seenTilesOn = true
-            availability = .on(revision)
+            if !seenTilesOn { seenTilesOn = true }
+            if availability != .on(revision) { availability = .on(revision) }
             if stored?.identity != target.identity || stored?.revision != revision {
                 fetchPins()
             } else {
@@ -713,6 +716,7 @@ final class TilePins {
                 withIntermediateDirectories: true,
                 attributes: [.posixPermissions: 0o700]
             )
+            storeDirCleared = false
             try manager.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path)
             var values = URLResourceValues()
             values.isExcludedFromBackup = true
@@ -750,9 +754,18 @@ final class TilePins {
     }
 
     private func clearStore() {
-        stored = nil
-        icons = [:]
-        failedIcons = []
-        if let directory { try? FileManager.default.removeItem(at: directory) }
+        if stored != nil { stored = nil }
+        if !icons.isEmpty { icons = [:] }
+        if !failedIcons.isEmpty { failedIcons = [] }
+        if !storeDirCleared, let directory {
+            do {
+                try FileManager.default.removeItem(at: directory)
+                storeDirCleared = true
+            } catch let error as NSError where error.domain == NSCocoaErrorDomain && error.code == NSFileNoSuchFileError {
+                storeDirCleared = true
+            } catch {
+                // Keep storeDirCleared == false so a later .off or wipe() retries cleanup.
+            }
+        }
     }
 }

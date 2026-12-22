@@ -3,6 +3,8 @@
 
 import Darwin
 import Foundation
+import Observation
+import os
 import Synchronization
 import Testing
 @testable import solstone
@@ -1005,6 +1007,84 @@ struct ScreenshotEngineTests {
         let reloaded = ScreenshotEngine(directory: dir, reader: reader, transport: FakeShotTransport(), timeZone: { self.denver })
         let healed = await reloaded.tick(now: now().addingTimeInterval(15), pause: .running, serverURL: nil, paired: true, syncPaused: true)
         #expect(healed.state == .on)
+    }
+
+    @Test @MainActor func screenshotSourceParksWhenOffRecoversFromInitialTCCDenialAndSkipsRedundantSnapshotWrites() async throws {
+        // 1. Fresh OFF state parks and emits 0 unchanged snapshot invalidations.
+        let dir = try directory()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let reader = FakeShots()
+        let engine = ScreenshotEngine(directory: dir, reader: reader, transport: FakeShotTransport(), timeZone: { self.denver })
+        let source = ScreenshotSource(
+            engine: engine,
+            pauseFact: { .running },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { nil }
+        )
+        await source.start()
+        for _ in 0..<40 {
+            if source.workerLastScheduleForTesting != nil { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerLastScheduleForTesting == .park)
+
+        let invalidations = OSAllocatedUnfairLock(initialState: 0)
+        withObservationTracking {
+            _ = source.snapshot
+        } onChange: {
+            invalidations.withLock { $0 += 1 }
+        }
+        let turnsBeforeNudge = source.workerTurnCountForTesting
+        source.nudge()
+        for _ in 0..<40 {
+            if source.workerTurnCountForTesting > turnsBeforeNudge { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerLastScheduleForTesting == .park)
+        #expect(invalidations.withLock { $0 } == 0)
+
+        // Turning ON wakes a parked worker into active cadence.
+        await source.turnOn()
+        for _ in 0..<40 {
+            if source.workerLastScheduleForTesting != .park { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(source.workerLastScheduleForTesting != .park)
+        source.shutdown()
+
+        // 2. Initial TCC denial (consented + enabled + denied + !accessHeld -> action == .openScreenshotSettings)
+        // must NOT park permanently so granting permission recovers without relaunch.
+        let deniedDir = try directory()
+        defer { try? FileManager.default.removeItem(at: deniedDir) }
+        let deniedReader = FakeShots()
+        deniedReader.denied = true
+        let deniedEngine = ScreenshotEngine(directory: deniedDir, reader: deniedReader, transport: FakeShotTransport(), timeZone: { self.denver })
+        _ = await deniedEngine.allow(now: now(), pause: .running, paired: true)
+        let deniedSource = ScreenshotSource(
+            engine: deniedEngine,
+            pauseFact: { .running },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { nil }
+        )
+        await deniedSource.start()
+        for _ in 0..<40 {
+            if deniedSource.workerLastScheduleForTesting != nil { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(deniedSource.snapshot.action == .openScreenshotSettings)
+        #expect(deniedSource.workerLastScheduleForTesting == .after(.seconds(15)))
+
+        deniedReader.denied = false
+        let turnsBeforeGrant = deniedSource.workerTurnCountForTesting
+        deniedSource.nudge()
+        for _ in 0..<40 {
+            if deniedSource.workerTurnCountForTesting > turnsBeforeGrant { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(deniedSource.snapshot.action != .openScreenshotSettings)
+        deniedSource.shutdown()
     }
 }
 

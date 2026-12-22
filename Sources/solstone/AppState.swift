@@ -79,34 +79,50 @@ public final class AppState {
     @ObservationIgnored private var syncPresentationTimerTask: Task<Void, Never>?
     @ObservationIgnored private var syncPresentationStarted = false
     @ObservationIgnored var syncPresentationNowProvider: @MainActor () -> Date = { Date() }
-    private var sessionWorker: Task<Void, Never>?
+    @ObservationIgnored private let sessionSyncWorker = FolderSyncWorker()
+    @ObservationIgnored private let sessionSyncController = AgentSessionWorkerController()
+    @ObservationIgnored private var lastSessionNudgeRoute: SharedSourceRoute?
     private var sessionGeneration = 0
-    /// When this Mac last asked a journal that had not yet listed final replies.
-    @ObservationIgnored private var askedFinals: Date?
 
-    private func updateSessions(_ action: String, _ agent: String = "", token: String = "") async {
+    internal func applyAgentSessionsStatus(_ next: AgentSessionsStatus) {
+        if agentSessions != next {
+            agentSessions = next
+        }
+    }
+
+    @discardableResult
+    private func updateSessions(_ action: String, _ agent: String = "", token: String = "") async -> Bool {
         let generation = sessionGeneration
         let fresh: AgentSessionsStatus? = await AgentSessionBridge.call(action, agent, token: token)
-        guard generation == sessionGeneration else { return }
+        guard generation == sessionGeneration else { return false }
         if let fresh {
-            agentSessions = fresh
+            applyAgentSessionsStatus(fresh)
+            return true
         } else {
-            agentSessions.claudeCode.error = agentSessions.claudeCode.isVisible || agent == "claude_code"
-            agentSessions.codex.error = agentSessions.codex.isVisible || agent == "codex"
-            agentSessions.claudeCode.busy = false
-            agentSessions.codex.busy = false
+            var next = agentSessions
+            next.claudeCode.error = next.claudeCode.isVisible || agent == "claude_code"
+            next.codex.error = next.codex.isVisible || agent == "codex"
+            next.claudeCode.busy = false
+            next.codex.busy = false
+            applyAgentSessionsStatus(next)
+            return false
         }
     }
 
     private func startSessionWorker() {
         guard automaticObservationPipelineEnabled else { return }
-        sessionWorker?.cancel()
-        sessionWorker = Task { [weak self] in
-            while !Task.isCancelled {
-                await self?.deliverSessions()
-                try? await Task.sleep(for: .seconds(5))
-            }
+        sessionSyncWorker.start { [weak self] () -> FolderSyncSchedule in
+            guard let self else { return .stop }
+            return await self.deliverSessions()
         }
+    }
+
+    internal func nudgeSessionWorker(refreshStatus: Bool = false) {
+        if refreshStatus {
+            sessionSyncController.requestStatusRefresh()
+        }
+        guard automaticObservationPipelineEnabled else { return }
+        sessionSyncWorker.wake()
     }
 
     private func sessionsCurrent(_ generation: Int) -> Bool {
@@ -114,42 +130,47 @@ public final class AppState {
     }
 
     /// Turns last replies on or off by what the journal listed. Only a list the journal returned decides.
-    private func settleFinals(_ listed: [String]?, identity: String) async {
+    private func settleFinals(_ listed: [String]?, identity: String, force: Bool = false) async {
         guard let listed else { return }
         let takes = listed.contains("agent_sessions_v2")
-        if takes && agentSessions.finals != true {
+        if takes && (force || agentSessions.finals != true) {
             await updateSessions("finals", token: identity)
-        } else if !takes && agentSessions.finals == true {
+        } else if !takes && (force || agentSessions.finals == true) {
             await updateSessions("finals")
         }
     }
 
-    private func deliverSessions() async {
+    private func deliverSessions() async -> FolderSyncSchedule {
         let generation = sessionGeneration
-        guard let client = folderSourceClient, sessionsCurrent(generation),
-              let identity = currentJournalIdentity().fingerprint?.value,
-              case .url(let address) = await ingestBaseURLResolver.resolve() else {
-            await updateSessions("status")
-            return
-        }
-        // Settle last replies before reading, so that a one-time import that
-        // finishes in one pass is read with them. Asked again only after the
-        // journal last answered or last replies were last on a while ago.
-        var fetched: [String]?? = nil
-        if askedFinals.map({ Date().timeIntervalSince($0) >= 600 }) ?? true {
-            await updateSessions("status")
-            let anyOn = [agentSessions.codex, agentSessions.claudeCode].contains { $0.enabled || $0.busy }
-            if anyOn && agentSessions.finals != true {
-                let listed = try? await client.capabilities(serverURL: address)
-                guard sessionsCurrent(generation) else { return }
-                await settleFinals(listed, identity: identity)
-                if listed != nil { askedFinals = Date() }
-                fetched = .some(listed)
+        return await sessionSyncController.runPass(
+            currentStatus: { [weak self] in self?.agentSessions ?? .empty },
+            isDeliverable: { [weak self] in
+                guard let self else { return false }
+                return self.folderSourceClient != nil && self.sessionsCurrent(generation)
+            },
+            identity: { [weak self] in self?.currentJournalIdentity().fingerprint?.value },
+            resolveAddress: { [weak self] in
+                guard let self, case .url(let address) = await self.ingestBaseURLResolver.resolve() else { return nil }
+                return address
+            },
+            updateStatus: { [weak self] action, agent, token in
+                await self?.updateSessions(action, agent, token: token) ?? false
+            },
+            fetchCapabilities: { [weak self] address in
+                guard let client = self?.folderSourceClient else { return nil }
+                return try? await client.capabilities(serverURL: address)
+            },
+            settleFinals: { [weak self] listed, identity, force in
+                await self?.settleFinals(listed, identity: identity, force: force)
+            },
+            deliverPending: { [weak self] address, identity, fetched in
+                await self?.uploadPendingSessions(generation: generation, address: address, identity: identity, fetched: fetched)
             }
-        }
-        await updateSessions("scan", token: identity)
-        if agentSessions.finals == true { askedFinals = Date() }
-        guard agentSessions.codex.pending + agentSessions.claudeCode.pending > 0 else { return }
+        )
+    }
+
+    private func uploadPendingSessions(generation: Int, address: String, identity: String, fetched: [String]??) async {
+        guard let client = folderSourceClient else { return }
         let listed: [String]?
         if let fetched {
             listed = fetched
@@ -219,7 +240,7 @@ public final class AppState {
         guard ["on", "off", "once"].contains(action) else { return }
         sessionGeneration += 1
         await updateSessions(action, agent)
-        startSessionWorker()
+        nudgeSessionWorker()
     }
 
     /// The owner turned terminal on and solstone for tmux is still here: ask first.
@@ -598,6 +619,7 @@ public final class AppState {
         }
         pauseManager.onResumeIntake = { [weak self] in
             self?.invalidatePreviewEpoch()
+            self?.nudgeSessionWorker()
         }
         capture.captureManager.onScreenPreviewInvalidated = { [weak self] in
             self?.invalidatePreviewEpoch()
@@ -969,6 +991,8 @@ public final class AppState {
         didSet {
             if oldValue.contains(.settings) && !openSceneIds.contains(.settings) {
                 clearLatestFrame()
+            } else if !oldValue.contains(.settings) && openSceneIds.contains(.settings) {
+                nudgeSessionWorker(refreshStatus: true)
             }
         }
     }
@@ -1244,7 +1268,7 @@ public final class AppState {
         browserIntakeOwner?.stop()
 #endif
         shortcutController.unregister()
-        sessionWorker?.cancel()
+        sessionSyncWorker.stop()
         obsidianSource?.shutdown()
         screenshotSource?.shutdown()
         photosSource?.shutdown()
@@ -1346,7 +1370,7 @@ public final class AppState {
         await browserIntakeOwner?.stopAndDrain()
         guard appQuitCoordinator.preparationGeneration == generation else { return }
 #endif
-        sessionWorker?.cancel()
+        sessionSyncWorker.stop()
         obsidianSource?.shutdown()
         screenshotSource?.shutdown()
         photosSource?.shutdown()
@@ -1543,6 +1567,8 @@ public final class AppState {
             photosSource?.nudge()
             folderSource?.nudge()
             importSource?.nudge()
+            terminalSource?.reconcile()
+            nudgeSessionWorker()
         }
         if oldConfig.isTerminalEnabled != newConfig.isTerminalEnabled { terminalSource?.reconcile() }
 
@@ -2237,6 +2263,9 @@ public final class AppState {
                 journalMarkConfirmationStore.confirmWithoutComparison(journal)
             }
         }
+        folderSource?.nudge()
+        terminalSource?.reconcile()
+        nudgeSessionWorker()
     }
 
     /// A pairing left in use after a cold launch, direct re-pair, or non-replacing attempt keeps
@@ -2355,8 +2384,11 @@ public final class AppState {
             uploadCoordinator.updatePairedIngestIdentity(currentPairedIngestIdentity())
             _ = pairingCoordinator.refreshPendingActions(markConfirmed: true)
             journalHomeBaseChangeToken += 1
+            folderSource?.nudge()
             importSource?.reconcile()
             importSource?.nudge()
+            terminalSource?.reconcile()
+            nudgeSessionWorker()
             guard isPairedIngestReady else { return }
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
             if let owner = browserIntakeOwner {
@@ -2500,6 +2532,10 @@ public final class AppState {
                 self.shortcutController.handleApplicationDidBecomeActive()
                 self.ingestStep5IfNeeded()
                 self.importSource?.reconcile()
+                self.screenshotSource?.nudge()
+                if self.openSceneIds.contains(.settings) {
+                    self.nudgeSessionWorker(refreshStatus: true)
+                }
                 if self.setupModel.phase != nil {
                     await self.setupModel.reconcileSourcePermissions()
                 }
@@ -2725,8 +2761,11 @@ public final class AppState {
             uploadCoordinator.updatePairedIngestIdentity(currentPairedIngestIdentity())
             _ = pairingCoordinator.refreshPendingActions(markConfirmed: true)
             journalHomeBaseChangeToken += 1
+            folderSource?.nudge()
             importSource?.reconcile()
             importSource?.nudge()
+            terminalSource?.reconcile()
+            nudgeSessionWorker()
             guard isPairedIngestReady else { return }
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
             if let owner = browserIntakeOwner {
@@ -2832,8 +2871,11 @@ public final class AppState {
             journalMarkConfirmationStore.confirm(journal)
             uploadCoordinator?.updatePairedIngestIdentity(currentPairedIngestIdentity())
             journalHomeBaseChangeToken += 1
+            folderSource?.nudge()
             importSource?.reconcile()
             importSource?.nudge()
+            terminalSource?.reconcile()
+            nudgeSessionWorker()
             #if SOLSTONE_BROWSER_INTAKE_PREVIEW
             if let owner = browserIntakeOwner {
                 Task { await owner.scheduleDelivery() }
@@ -2927,10 +2969,12 @@ public final class AppState {
             notices.routeOrPairingChanged()
         }
         sessionGeneration += 1
+        sessionSyncController.resetForPairingChange()
         await obsidianSource?.restartFirstSetup()
         await screenshotSource?.restartFirstSetup()
         await photosSource?.restartFirstSetup()
         await folderSource?.restartFirstSetup()
+        nudgeSessionWorker()
     }
 
     internal func clearJournalMarkConfirmation() {
@@ -2957,6 +3001,7 @@ public final class AppState {
         if !reconcileDeviceHistoryPairingAndReportChange() {
             notices.routeOrPairingChanged()
         }
+        sessionSyncController.resetForPairingChange()
     }
 
     /// The sync identity is the paired journal whose mark the owner answered, not
@@ -4121,6 +4166,7 @@ public final class AppState {
             glow?.wipe()
             tilePins?.wipe()
             WebTileOpener.shared.forgetJournal()
+            sessionSyncController.resetForPairingChange()
         }
         if revoked, let identity = revision {
             sharedSources.revoke(identity: identity)
@@ -4129,6 +4175,13 @@ public final class AppState {
             glow?.wipe()
             tilePins?.wipe()
             WebTileOpener.shared.forgetJournal()
+            sessionSyncController.resetForPairingChange()
+        }
+        if route != lastSessionNudgeRoute {
+            lastSessionNudgeRoute = route
+            if route != nil {
+                nudgeSessionWorker()
+            }
         }
         sharedSources.update(identity: revision, route: route, sources: sources)
         glow?.update(identity: admittedSharedSourceIdentity, route: route)
@@ -4451,6 +4504,7 @@ public final class AppState {
         case .error(.revoked), .error(.refusalsExhausted):
             exportTransferManager.cancelForUnpair()
             notices.discardPendingDeviceHistory()
+            sessionSyncController.resetForPairingChange()
             let hadLockState = dashboardLock.admitted
                 || dashboardLock.pinEnabled
                 || dashboardLock.journalTimeoutSeconds != nil
@@ -4470,7 +4524,10 @@ public final class AppState {
         if isConnected(newState) && isConnected(previousState) && newState != previousState {
             importSource?.tunnelReconnected()
             refreshDiscoveryCatalog(force: true)
+            folderSource?.nudge()
             photosSource?.nudge()
+            terminalSource?.reconcile()
+            nudgeSessionWorker()
         }
         guard becameConnected else { return }
         setupModel.handleTunnelConnected()
@@ -4478,6 +4535,8 @@ public final class AppState {
         refreshDiscoveryCatalog(force: true)
         folderSource?.nudge()
         photosSource?.nudge()
+        terminalSource?.reconcile()
+        nudgeSessionWorker()
         _ = pairingCoordinator.refreshPendingActions(markConfirmed: isJournalMarkConfirmed)
 #if SOLSTONE_BROWSER_INTAKE_PREVIEW
         if let owner = browserIntakeOwner {
@@ -4787,7 +4846,8 @@ public final class AppState {
                 options.tmuxPath = record?.tmuxPath
                 return options
             },
-            advanceTakeover: { await driver.advance() }
+            advanceTakeover: { await driver.advance() },
+            hasActiveTakeover: { await driver.hasPendingWork() }
         )
         terminalSource = source
         let previousPause = pauseManager.onPauseIntake

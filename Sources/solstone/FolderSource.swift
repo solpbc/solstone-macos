@@ -122,22 +122,33 @@ final class FolderSource {
         return source
     }
 
+    @ObservationIgnored private var hasConnectablePendingPhotoTurnOffs = false
+
     func start() async {
         shuttingDown = false
         cloudPolicy?.start()
         await publishSnapshot()
         guard runsLoop, !shuttingDown else { return }
-        worker.start { [weak self] in
-            guard let self else { return nil }
+        worker.start { [weak self] () -> FolderSyncSchedule in
+            guard let self else { return .stop }
             await self.tick()
-            if self.snapshot.busy {
-                return .seconds(2)
-            }
-            if self.hasActiveCloudDownloadsWaiting {
-                return .seconds(Int(FolderSourceWireConstants.cloudDownloadPollSeconds))
-            }
-            return .seconds(15)
+            return self.nextSchedule()
         }
+    }
+
+    private func nextSchedule() -> FolderSyncSchedule {
+        if snapshot.busy {
+            return .after(.seconds(2))
+        }
+        if hasActiveCloudDownloadsWaiting {
+            return .after(.seconds(Int(FolderSourceWireConstants.cloudDownloadPollSeconds)))
+        }
+        let allInactive = snapshot.folders.isEmpty
+            || (!snapshot.hasRunningOrPaused && snapshot.waiting == 0 && snapshot.folders.allSatisfy { $0.mode == .off })
+        if allInactive && !hasConnectablePendingPhotoTurnOffs {
+            return .park
+        }
+        return .after(.seconds(15))
     }
 
     func shutdown() {
@@ -163,6 +174,9 @@ final class FolderSource {
         worker.wake()
     }
 
+    internal var workerLastScheduleForTesting: FolderSyncSchedule? { worker.lastScheduleForTesting }
+    internal var workerTurnCountForTesting: Int { worker.turnCountForTesting }
+
     // MARK: - Owner actions
 
     func pickFolder(url: URL, allowOverlap: Bool = false) async -> FolderPickOutcome {
@@ -180,6 +194,7 @@ final class FolderSource {
         if case .added(let id) = outcome {
             await refreshFacets()
             await refreshPreview(id: id)
+            nudge()
         }
         return outcome
     }
@@ -288,6 +303,7 @@ final class FolderSource {
             await publishSnapshot()
             await refreshFacets()
             await refreshPreview(id: id)
+            nudge()
         }
     }
 
@@ -383,6 +399,7 @@ final class FolderSource {
         facetsState = paired() ? .offline : .unpaired
         await engine.restartFirstSetup()
         await publishSnapshot()
+        nudge()
     }
 
     func refreshFacets() async {
@@ -492,6 +509,12 @@ final class FolderSource {
         }
 
         guard let url, generation == pairingGeneration, hasCapability else {
+            if url != nil, generation == pairingGeneration, capability.supported != false, photoCapability.supported != false {
+                let remaining = await engine.pendingPhotoTurnOffIDs()
+                hasConnectablePendingPhotoTurnOffs = !remaining.isEmpty
+            } else {
+                hasConnectablePendingPhotoTurnOffs = false
+            }
             await publishSnapshot()
             return
         }
@@ -528,6 +551,10 @@ final class FolderSource {
 
         if generation == pairingGeneration, photoCapability.supported != false {
             await flushPendingPhotoTurnOffs(serverURL: url, generation: generation)
+            let remaining = await engine.pendingPhotoTurnOffIDs()
+            hasConnectablePendingPhotoTurnOffs = !remaining.isEmpty && photoCapability.supported != false
+        } else {
+            hasConnectablePendingPhotoTurnOffs = false
         }
         if generation == pairingGeneration, photoCapability.supported == true {
             await syncAllFolderPhotos(serverURL: url, generation: generation)
@@ -835,7 +862,7 @@ final class FolderSource {
     private func publishSnapshot() async {
         let journalNeedsUpdate = paired() && capability.supported == false
         let holdReason: FolderCloudHoldReason? = (!ownerPaused() && !syncPaused()) ? cloudFetchHoldReason() : nil
-        snapshot = await engine.snapshot(
+        let next = await engine.snapshot(
             paired: paired(),
             ownerPaused: ownerPaused(),
             journalNeedsUpdate: journalNeedsUpdate,
@@ -844,6 +871,9 @@ final class FolderSource {
             cloudHoldReason: holdReason,
             now: now()
         )
+        if snapshot != next {
+            snapshot = next
+        }
     }
 }
 

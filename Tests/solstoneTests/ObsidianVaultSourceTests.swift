@@ -5,6 +5,8 @@ import CryptoKit
 import Darwin
 import Foundation
 import MacTestSupport
+import Observation
+import os
 import Testing
 @testable import solstone
 
@@ -3997,5 +3999,40 @@ struct ObsidianVaultScaleTests {
         let tableName = (try? FileManager.default.contentsOfDirectory(atPath: tables.path).first) ?? "none"
         let tableBytes = ((try? FileManager.default.attributesOfItem(atPath: tables.appendingPathComponent(tableName).path)[.size]) as? NSNumber)?.intValue ?? 0
         print("OBSIDIAN_MEASURE store: outbox=\(outboxBytes / 1_048_576)MB table.json=\(tableBytes / 1024)KB pendingDirs=\(pendingEntries) footprintBegin=\(beginFootprint / 1_048_576)MB")
+    }
+
+    @Test @MainActor func noopTickBeforeNextScanEmitsZeroSnapshotOrPhaseInvalidations() async throws {
+        let fixture = try Fixture()
+        try fixture.write("hello.md", "# Hello\n")
+        let engine = await fixture.makeEngine()
+        await engine.adoptVault(root: fixture.root, name: "Notes")
+        await engine.setFirstSendCleared()
+
+        let journal = FakeJournal()
+        journal.capabilitiesAnswer.value = ["obsidian"]
+        let nowBox = Locked(date("2026-11-08T10:00:00-07:00"))
+        let resolver = HomeBaseURLResolver(resolve: { .url("http://127.0.0.1:5015") })
+        let source = ObsidianVaultSource(
+            engine: engine,
+            transport: journal,
+            resolver: resolver,
+            isHeld: { true },
+            clock: { nowBox.value },
+            runsLoop: false
+        )
+        await source.start()
+        await source.tick()
+
+        // Advance only 5 seconds (< scanInterval): tick does not scan, snapshot and phase are unchanged.
+        nowBox.value = date("2026-11-08T10:00:05-07:00")
+        let invalidations = OSAllocatedUnfairLock(initialState: 0)
+        withObservationTracking {
+            _ = source.snapshot
+            _ = source.phase
+        } onChange: {
+            invalidations.withLock { $0 += 1 }
+        }
+        await source.tick()
+        #expect(invalidations.withLock { $0 } == 0)
     }
 }

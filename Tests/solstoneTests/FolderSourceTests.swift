@@ -6,6 +6,9 @@ import CryptoKit
 import Darwin
 import Foundation
 import ImageIO
+import Observation
+import os
+import SolstonePhotosCore
 import Testing
 import UniformTypeIdentifiers
 @testable import solstone
@@ -2207,5 +2210,179 @@ struct FolderSourceTests {
         )
         #expect(onSnap.folders.first?.state == .needsAttention)
         #expect(onSnap.state == .needsAttention)
+    }
+
+    @Test @MainActor func folderSourceParksWhenEmptyOrAllOffAndGatesPendingPhotoTurnOffsOnConnectivity() async throws {
+        final class PhotoTurnOffTransport: FolderSourceTransport, @unchecked Sendable {
+            private let lock = NSLock()
+            private var caps: [String] = ["folder", "folder_photos_v2"]
+            private var turnOffFail = true
+
+            func setCaps(_ next: [String]) { lock.withLock { caps = next } }
+            func setTurnOffFail(_ next: Bool) { lock.withLock { turnOffFail = next } }
+
+            func capabilities(serverURL: String) async throws -> [String] { lock.withLock { caps } }
+            func fetchSupported(serverURL: String) async throws -> FolderSupportedList { .defaults }
+            func fetchFacets(serverURL: String) async throws -> [FolderFacet] { [] }
+            func fetchEstimate(serverURL: String, request: FolderEstimateRequest) async throws -> FolderBackfillEstimate {
+                FolderBackfillEstimate(items: 0, contentItems: 0)
+            }
+            func sendSegment(
+                _ upload: FolderSegmentUpload,
+                reader: any FolderSystemReading,
+                supported: FolderSupportedList,
+                serverURL: String,
+                isCurrent: @Sendable () async -> Bool
+            ) async -> FolderDeliveryAnswer { .delivered() }
+            func postFolderPhotoConfigure(_ request: FolderPhotoConfigureRequest, serverURL: String) async -> FolderPhotoHTTPResult<PhotoCollectionStatus> {
+                if lock.withLock({ turnOffFail }) {
+                    return .retryable(statusCode: 503, retryAfterMs: nil)
+                }
+                return .ok(PhotoCollectionStatus(
+                    collection: .folder(deviceCID: "dev-test", folderID: request.folderID),
+                    state: "off",
+                    substate: "turned_off"
+                ))
+            }
+        }
+
+        // 1. 0 folders and no pending photo turn-offs: parks and emits 0 unchanged snapshot invalidations.
+        let base = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let emptyStateDir = base.appendingPathComponent("empty-state", isDirectory: true)
+        let emptyEngine = FolderSourceEngine(directory: emptyStateDir)
+        let emptySource = FolderSource(
+            engine: emptyEngine,
+            transport: MockFolderTransport(),
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:5015" }
+        )
+        await emptySource.start()
+        for _ in 0..<40 {
+            if emptySource.workerLastScheduleForTesting != nil { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(emptySource.workerLastScheduleForTesting == .park)
+
+        let invalidations = OSAllocatedUnfairLock(initialState: 0)
+        withObservationTracking {
+            _ = emptySource.snapshot
+        } onChange: {
+            invalidations.withLock { $0 += 1 }
+        }
+        let turnsBefore = emptySource.workerTurnCountForTesting
+        emptySource.nudge()
+        for _ in 0..<40 {
+            if emptySource.workerTurnCountForTesting > turnsBefore { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(invalidations.withLock { $0 } == 0)
+        #expect(emptySource.workerLastScheduleForTesting == .park)
+        emptySource.shutdown()
+
+        // 2. 0 folders with pending photo turn-off: polls when connected + supported, parks when offline or unsupported.
+        let turnOffStateDir = base.appendingPathComponent("turnoff-state", isDirectory: true)
+        try FileManager.default.createDirectory(at: turnOffStateDir, withIntermediateDirectories: true)
+        try Data(#"{"v":1,"folders":[],"pendingPhotoTurnOffs":["removed-folder-1"]}"#.utf8)
+            .write(to: turnOffStateDir.appendingPathComponent("ledger.json"))
+        let photoTransport = PhotoTurnOffTransport()
+        let isPaired = OSAllocatedUnfairLock(initialState: false)
+        let turnOffEngine = FolderSourceEngine(directory: turnOffStateDir)
+        let turnOffSource = FolderSource(
+            engine: turnOffEngine,
+            transport: photoTransport,
+            ownerPaused: { false },
+            paired: { isPaired.withLock { $0 } },
+            syncPaused: { false },
+            serverURL: { isPaired.withLock { $0 } ? "http://127.0.0.1:5015" : nil }
+        )
+        await turnOffSource.start()
+        for _ in 0..<40 {
+            if turnOffSource.workerLastScheduleForTesting != nil { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        // Offline / unpaired with pending photo turn-off MUST park (no 15 s offline spin).
+        #expect(turnOffSource.workerLastScheduleForTesting == .park)
+
+        // Connected with folder_photos_v2 capability + transient 503 keeps polling to drain turn-off.
+        isPaired.withLock { $0 = true }
+        let turnsBeforeConnect = turnOffSource.workerTurnCountForTesting
+        turnOffSource.nudge()
+        for _ in 0..<40 {
+            if turnOffSource.workerTurnCountForTesting > turnsBeforeConnect { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(turnOffSource.workerLastScheduleForTesting == .after(.seconds(15)))
+
+        // Once turn-off succeeds, pendingPhotoTurnOffs clears and worker parks.
+        photoTransport.setTurnOffFail(false)
+        let turnsBeforeDrain = turnOffSource.workerTurnCountForTesting
+        turnOffSource.nudge()
+        for _ in 0..<40 {
+            if turnOffSource.workerTurnCountForTesting > turnsBeforeDrain { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(turnOffSource.workerLastScheduleForTesting == .park)
+        turnOffSource.shutdown()
+
+        // 3. Pending photo turn-off with journal lacking folder_photos_v2 parks instead of spinning.
+        let unsupportedStateDir = base.appendingPathComponent("unsupported-turnoff-state", isDirectory: true)
+        try FileManager.default.createDirectory(at: unsupportedStateDir, withIntermediateDirectories: true)
+        try Data(#"{"v":1,"folders":[],"pendingPhotoTurnOffs":["removed-folder-2"]}"#.utf8)
+            .write(to: unsupportedStateDir.appendingPathComponent("ledger.json"))
+        let unsupportedTransport = PhotoTurnOffTransport()
+        unsupportedTransport.setCaps(["folder"])
+        let unsupportedSource = FolderSource(
+            engine: FolderSourceEngine(directory: unsupportedStateDir),
+            transport: unsupportedTransport,
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:5015" }
+        )
+        await unsupportedSource.start()
+        for _ in 0..<40 {
+            if unsupportedSource.workerLastScheduleForTesting != nil { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(unsupportedSource.workerLastScheduleForTesting == .park)
+        unsupportedSource.shutdown()
+
+        // 4. Configured folder turned off (all folders .off) parks cleanly.
+        let offFolderDir = base.appendingPathComponent("off-folder-content", isDirectory: true)
+        try FileManager.default.createDirectory(at: offFolderDir, withIntermediateDirectories: true)
+        let offStateDir = base.appendingPathComponent("off-folder-state", isDirectory: true)
+        let offEngine = FolderSourceEngine(directory: offStateDir)
+        let offSource = FolderSource(
+            engine: offEngine,
+            transport: MockFolderTransport(),
+            ownerPaused: { false },
+            paired: { true },
+            syncPaused: { false },
+            serverURL: { "http://127.0.0.1:5015" }
+        )
+        await offSource.start()
+        for _ in 0..<40 {
+            if offSource.workerTurnCountForTesting >= 1 { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        guard case .added(let offFolderID) = await offEngine.checkAndAddFolder(rawPath: offFolderDir.path, overlapContext: .init()) else {
+            Issue.record("expected folder add to succeed")
+            return
+        }
+        _ = await offEngine.confirmFolder(id: offFolderID, now: Date())
+        _ = await offEngine.turnOffFolder(id: offFolderID)
+        let turnsBeforeOff = offSource.workerTurnCountForTesting
+        offSource.nudge()
+        for _ in 0..<40 {
+            if offSource.workerTurnCountForTesting > turnsBeforeOff { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(offSource.snapshot.folders.count == 1)
+        #expect(offSource.snapshot.folders.first?.mode == .off)
+        #expect(offSource.workerLastScheduleForTesting == .park)
+        offSource.shutdown()
     }
 }

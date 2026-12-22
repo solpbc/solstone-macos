@@ -82,16 +82,33 @@ struct FolderSyncBackoff {
     }
 }
 
+/// Scheduling choice returned by a `FolderSyncWorker` pass.
+enum FolderSyncSchedule: Sendable, Equatable {
+    case after(Duration)
+    /// Stay armed with no timer until an explicit `wake()`.
+    case park
+    /// Tear down the worker and ignore future `wake()` calls.
+    case stop
+}
+
 /// A serial periodic worker. A nudge brings a sleeping pass forward or queues one after an
 /// active pass. Restarting while a cancelled pass unwinds waits for that pass to leave.
 @MainActor
 final class FolderSyncWorker {
-    private var operation: (@MainActor () async -> Duration?)?
+    private var operation: (@MainActor () async -> FolderSyncSchedule)?
     private var task: Task<Void, Never>?
     private var running = false
     private var woken = false
+    private(set) var turnCountForTesting = 0
+    private(set) var lastScheduleForTesting: FolderSyncSchedule?
 
     func start(_ work: @escaping @MainActor () async -> Duration?) {
+        start {
+            await work().map(FolderSyncSchedule.after) ?? .stop
+        }
+    }
+
+    func start(_ work: @escaping @MainActor () async -> FolderSyncSchedule) {
         guard operation == nil else { return }
         operation = work
         wake()
@@ -127,14 +144,23 @@ final class FolderSyncWorker {
     private func run() async {
         guard let operation else { return }
         running = true
-        let delay = await operation()
+        let next = await operation()
         running = false
         task = nil
+        lastScheduleForTesting = next
+        turnCountForTesting += 1
         if woken, self.operation != nil {
             woken = false
             schedule(after: .zero)
-        } else if let delay, self.operation != nil {
-            schedule(after: delay)
+        } else if self.operation != nil {
+            switch next {
+            case .after(let delay):
+                schedule(after: delay)
+            case .park:
+                break
+            case .stop:
+                stop()
+            }
         } else {
             stop()
         }

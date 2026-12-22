@@ -218,10 +218,22 @@ final class ObsidianVaultSource {
         let state = await engine.currentState()
         if state.enabled, state.vaultPath != nil {
             active = true
-            snapshot = await engine.snapshot()
+            applySnapshot(await engine.snapshot())
             startLoop()
         }
         refreshPhase()
+    }
+
+    private func applySnapshot(_ next: ObsidianEngineSnapshot) {
+        if snapshot != next {
+            snapshot = next
+        }
+    }
+
+    private func setPhase(_ next: Phase) {
+        if phase != next {
+            phase = next
+        }
     }
 
     func refreshFoundVaults() {
@@ -288,7 +300,7 @@ final class ObsidianVaultSource {
             lastScanSucceeded = true
             capability.reset()
             nextScanAt = .distantPast
-            snapshot = await engine.snapshot()
+            applySnapshot(await engine.snapshot())
             startLoop()
             refreshPhase()
         }
@@ -302,7 +314,7 @@ final class ObsidianVaultSource {
         alreadySynced = nil
         offUnsaved = await !engine.setEnabled(false)
         refusal = offUnsaved ? .notSaved : nil
-        snapshot = await engine.snapshot()
+        applySnapshot(await engine.snapshot())
         refreshPhase()
     }
 
@@ -316,7 +328,7 @@ final class ObsidianVaultSource {
         if !cleared && active && generation == setupGeneration { alreadySynced = warning }
         nextScanAt = .distantPast
         if tickRunning { retryPending = true }
-        snapshot = await engine.snapshot()
+        applySnapshot(await engine.snapshot())
         refreshPhase()
         nudge()
     }
@@ -329,7 +341,7 @@ final class ObsidianVaultSource {
         stopLoop()
         offUnsaved = await !engine.discardUnsentVault()
         refusal = offUnsaved ? .notSaved : nil
-        snapshot = await engine.snapshot()
+        applySnapshot(await engine.snapshot())
         refreshPhase()
     }
 
@@ -342,7 +354,7 @@ final class ObsidianVaultSource {
         backoff.reset()
         restartOwed = true
         restartOwed = await !engine.restartFirstSetup()
-        snapshot = await engine.snapshot()
+        applySnapshot(await engine.snapshot())
         if offUnsaved && !restartOwed && !snapshot.state.enabled {
             // That save carried the off with it.
             offUnsaved = false
@@ -415,7 +427,7 @@ final class ObsidianVaultSource {
             let now = clock()
             if restartOwed {
                 let restarted = await engine.restartFirstSetup()
-                snapshot = await engine.snapshot()
+                applySnapshot(await engine.snapshot())
                 restartOwed = !restarted
                 // Nothing goes to a new journal as if it were the last one.
                 if restartOwed {
@@ -427,7 +439,7 @@ final class ObsidianVaultSource {
             let scanned = forcedScan || now >= nextScanAt ? await engine.scanIfCleared(now: now) : nil
             let didScan = scanned != nil
             if let scanned {
-                snapshot = scanned
+                applySnapshot(scanned)
                 lastScanSucceeded = await engine.lastScanSucceeded
                 if generation == setupGeneration && !retryPending {
                     nextScanAt = now.addingTimeInterval(Self.scanInterval(afterScanTaking: snapshot.lastWalkSeconds))
@@ -438,7 +450,7 @@ final class ObsidianVaultSource {
                 let serverURL = await journalReadyForDelivery(generation: generation, now: now, didScan: didScan)
                 if deliveryIsCurrent(generation) {
                     if lastScanSucceeded && !snapshot.vaultUnreadable && !heldAtStart && !retryPending {
-                        snapshot = await engine.closeDueWindows(now: now)
+                        applySnapshot(await engine.closeDueWindows(now: now))
                     }
                     if let serverURL { await sendOutbox(serverURL: serverURL, generation: generation, now: now) }
                 }
@@ -448,28 +460,28 @@ final class ObsidianVaultSource {
                 nextScanAt = .distantPast
             }
             wasHeld = heldAtEnd
-            snapshot = await engine.snapshot()
+            applySnapshot(await engine.snapshot())
             refreshPhase()
         } while retryPending && active
     }
 
     private func refreshPhase() {
         guard active else {
-            phase = .off
+            setPhase(.off)
             return
         }
         if snapshot.vaultUnreadable || snapshot.partUnreadable {
-            phase = .needsAttention
+            setPhase(.needsAttention)
         } else if alreadySynced != nil {
-            phase = .needsConfirmation
+            setPhase(.needsConfirmation)
         } else if isHeld() {
-            phase = .paused
+            setPhase(.paused)
         } else if capability.supported == false {
-            phase = .waitingForJournalUpdate
+            setPhase(.waitingForJournalUpdate)
         } else if restartOwed || !snapshot.state.firstSendCleared {
-            phase = .settingUp
+            setPhase(.settingUp)
         } else {
-            phase = .on
+            setPhase(.on)
         }
     }
 
@@ -529,11 +541,11 @@ final class ObsidianVaultSource {
             switch answer {
             case .delivered:
                 await engine.markDelivered(file)
-                snapshot = await engine.snapshot()
+                applySnapshot(await engine.snapshot())
                 backoff.reset()
             case .invalid:
                 await engine.setAside(file)
-                snapshot = await engine.snapshot()
+                applySnapshot(await engine.snapshot())
             case .ahead, .retry:
                 if deliveryIsCurrent(generation) { backoff.deferUntilRetry(from: clock()) }
                 return

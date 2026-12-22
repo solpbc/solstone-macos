@@ -582,4 +582,37 @@ struct TerminalTakeoverTests {
         releaseListing.release()
         _ = await holder.value
     }
+
+    @Test func hasPendingWorkTracksPhaseNeedsListingAndListedThisRun() async throws {
+        let install = try Install()
+        let store = TerminalTakeoverStore(directory: try tempRoot())
+
+        // 1. Absent record -> no pending takeover work.
+        let absentDriver = try makeDriver(install: install, store: store, listing: .listed(segments: [], held: 0, problems: []))
+        #expect(await absentDriver.hasPendingWork() == false)
+
+        // 2. Incomplete phase (.consented) -> pending.
+        try store.save(TerminalTakeoverRecord())
+        #expect(await absentDriver.hasPendingWork() == true)
+
+        // 3. phase == .done with needsListing == true -> still pending.
+        var doneNeedsListing = TerminalTakeoverRecord()
+        doneNeedsListing.phase = .done
+        doneNeedsListing.needsListing = true
+        doneNeedsListing.settingsApplied = true
+        doneNeedsListing.terminalSettled = true
+        doneNeedsListing.continuity = .continued
+        try store.save(doneNeedsListing)
+        #expect(await absentDriver.hasPendingWork() == true)
+
+        // 4. phase == .done with needsListing == false before listedThisRun -> pending until advance() lists.
+        var doneUnlisted = doneNeedsListing
+        doneUnlisted.needsListing = false
+        try store.save(doneUnlisted)
+        #expect(await absentDriver.hasPendingWork() == true)
+
+        // 5. After advance() completes listing and record stays .done with needsListing == false -> false.
+        await absentDriver.advance()
+        #expect(await absentDriver.hasPendingWork() == false)
+    }
 }

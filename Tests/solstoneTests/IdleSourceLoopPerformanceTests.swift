@@ -1,0 +1,260 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (c) 2026 sol pbc
+
+import Foundation
+import Observation
+import os
+import Testing
+@testable import solstone
+
+@Suite("Idle source loop scheduling")
+struct IdleSourceLoopPerformanceTests {
+
+    @Test @MainActor func folderSyncWorkerParksWakesReentrantlyAndStops() async throws {
+        let parked = FolderSyncWorker()
+        let active = FolderSyncWorker()
+        var parkedTurns = 0
+        var activeTurns = 0
+
+        parked.start {
+            parkedTurns += 1
+            return .park
+        }
+        active.start {
+            activeTurns += 1
+            return .after(.milliseconds(20))
+        }
+
+        for _ in 0..<40 {
+            if parkedTurns >= 1 && activeTurns >= 3 { break }
+            try await Task.sleep(for: .milliseconds(15))
+        }
+        #expect(parkedTurns == 1)
+        #expect(parked.lastScheduleForTesting == .park)
+        #expect(activeTurns >= 3)
+        active.stop()
+
+        // Explicit wake runs one additional pass and parks again.
+        parked.wake()
+        for _ in 0..<40 {
+            if parkedTurns >= 2 { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(parkedTurns == 2)
+        try await Task.sleep(for: .milliseconds(60))
+        #expect(parkedTurns == 2)
+
+        // Calling wake() while a pass is in flight queues exactly one follow-up pass even when returning .park.
+        let reentrant = FolderSyncWorker()
+        var reentrantTurns = 0
+        reentrant.start {
+            reentrantTurns += 1
+            if reentrantTurns == 1 {
+                reentrant.wake()
+            }
+            return .park
+        }
+        for _ in 0..<40 {
+            if reentrantTurns >= 2 { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(reentrantTurns == 2)
+        try await Task.sleep(for: .milliseconds(60))
+        #expect(reentrantTurns == 2)
+
+        // Calling wake() after .stop runs zero additional turns.
+        let stopped = FolderSyncWorker()
+        var stoppedTurns = 0
+        stopped.start {
+            stoppedTurns += 1
+            return .stop
+        }
+        for _ in 0..<40 {
+            if stoppedTurns >= 1 { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(stoppedTurns == 1)
+        stopped.wake()
+        try await Task.sleep(for: .milliseconds(60))
+        #expect(stoppedTurns == 1)
+    }
+
+    @Test @MainActor func agentSessionControllerParksWhenIdleRefreshesOnFocusAndResetsFinalsOnPairingSwitch() async {
+        let controller = AgentSessionWorkerController()
+        var status = AgentSessionsStatus.empty
+        var deliverable = false
+        var currentIdentity: String? = nil
+        var address: String? = nil
+        var now = Date(timeIntervalSince1970: 1_700_000_000)
+
+        var actions: [(String, String, String)] = []
+        var capabilityCalls = 0
+        var settledFinals: [([String]?, String, Bool)] = []
+        var deliverCalls = 0
+        var nextDetectedOnStatus = false
+        var failNextAction: String? = nil
+
+        func step() async -> FolderSyncSchedule {
+            await controller.runPass(
+                currentStatus: { status },
+                isDeliverable: { deliverable },
+                identity: { currentIdentity },
+                resolveAddress: { address },
+                updateStatus: { action, agent, token in
+                    actions.append((action, agent, token))
+                    if failNextAction == action {
+                        failNextAction = nil
+                        return false
+                    }
+                    if action == "status" && nextDetectedOnStatus {
+                        status.terminalAvailable = true
+                        status.codex.detected = true
+                    }
+                    if action == "finals" {
+                        status.finals = !token.isEmpty
+                    }
+                    return true
+                },
+                fetchCapabilities: { _ in
+                    capabilityCalls += 1
+                    return ["agent_sessions_v1", "agent_sessions_v2"]
+                },
+                settleFinals: { listed, identity, force in
+                    settledFinals.append((listed, identity, force))
+                    if listed?.contains("agent_sessions_v2") == true {
+                        status.finals = true
+                    } else if force {
+                        status.finals = false
+                    }
+                },
+                deliverPending: { _, _, _ in
+                    deliverCalls += 1
+                },
+                now: { now }
+            )
+        }
+
+        // 1. Cold start unpaired: runs 1 "status" and parks.
+        #expect(await step() == .park)
+        #expect(actions.map(\.0) == ["status"])
+
+        // Second unpaired pass without explicit refresh runs 0 FFI calls and stays parked.
+        actions.removeAll()
+        #expect(await step() == .park)
+        #expect(actions.isEmpty)
+
+        // 2. Paired with both OFF: runs 1 pairing sync "scan" with token A, then parks.
+        deliverable = true
+        currentIdentity = "pair-A"
+        address = "http://127.0.0.1:5015"
+        actions.removeAll()
+        #expect(await step() == .park)
+        #expect(actions.count == 1)
+        #expect(actions[0].0 == "scan")
+        #expect(actions[0].2 == "pair-A")
+
+        // Repeated steady-state pass while paired and OFF does 0 FFI calls.
+        actions.removeAll()
+        #expect(await step() == .park)
+        #expect(actions.isEmpty)
+
+        // 3. UI focus refresh while paired + OFF runs 1 "status" (picking up newly detected tools) without "scan".
+        nextDetectedOnStatus = true
+        controller.requestStatusRefresh()
+        #expect(await step() == .park)
+        #expect(actions.map(\.0) == ["status"])
+        #expect(status.terminalAvailable == true)
+        #expect(status.codex.detected == true)
+
+        // 4. Enable Codex on pair-A: negotiates finals, scans, returns 5 s active poll.
+        actions.removeAll()
+        status.codex.enabled = true
+        #expect(await step() == .after(.seconds(5)))
+        #expect(capabilityCalls == 1)
+        #expect(settledFinals.count == 1)
+        #expect(settledFinals[0].1 == "pair-A")
+        #expect(actions.map(\.0) == ["status", "scan"])
+        #expect(status.finals == true)
+
+        // 5. Switch to pair-B within 600 s with a one-time import (busy == true) while
+        // status.finals is STILL true from pair-A (matching Rust's state.pairing == named seam):
+        // pairing switch MUST negotiate capabilities and force settleFinals BEFORE "scan".
+        now = now.addingTimeInterval(30)
+        currentIdentity = "pair-B"
+        status.codex.enabled = false
+        status.codex.busy = true
+        #expect(status.finals == true)
+        actions.removeAll()
+        #expect(await step() == .after(.seconds(5)))
+        #expect(capabilityCalls == 2)
+        #expect(settledFinals.count == 2)
+        #expect(settledFinals[1].1 == "pair-B")
+        #expect(settledFinals[1].2 == true)
+        #expect(actions.map(\.0) == ["scan"])
+        #expect(actions[0].2 == "pair-B")
+
+        // Once busy completes and pending == 0, controller parks again.
+        status.codex.busy = false
+        actions.removeAll()
+        #expect(await step() == .park)
+        #expect(actions.isEmpty)
+        #expect(deliverCalls == 0)
+
+        // 6. Failed pairing-switch "scan" MUST NOT record lastSyncedPairingToken as synced,
+        // so the next wake retries "scan" for pair-C.
+        currentIdentity = "pair-C"
+        failNextAction = "scan"
+        actions.removeAll()
+        #expect(await step() == .park)
+        #expect(actions.map(\.0) == ["scan"])
+        actions.removeAll()
+        #expect(await step() == .park)
+        #expect(actions.map(\.0) == ["scan"])
+        #expect(actions[0].2 == "pair-C")
+
+        // 7. A mid-flight requestStatusRefresh() during an active "status" call is preserved for the next pass.
+        actions.removeAll()
+        controller.requestStatusRefresh()
+        let midFlightSchedule = await controller.runPass(
+            currentStatus: { status },
+            isDeliverable: { deliverable },
+            identity: { currentIdentity },
+            resolveAddress: { address },
+            updateStatus: { action, agent, token in
+                actions.append((action, agent, token))
+                if action == "status" {
+                    controller.requestStatusRefresh()
+                }
+                return true
+            },
+            fetchCapabilities: { _ in nil },
+            settleFinals: { _, _, _ in },
+            deliverPending: { _, _, _ in },
+            now: { now }
+        )
+        #expect(midFlightSchedule == .park)
+        #expect(actions.map(\.0) == ["status"])
+        actions.removeAll()
+        #expect(await step() == .park)
+        #expect(actions.map(\.0) == ["status"])
+    }
+
+    @Test @MainActor func unchangedAgentSessionsStatusDoesNotTriggerObservation() {
+        let appState = AppState.forSnapshot()
+        appState.applyAgentSessionsStatus(.empty)
+
+        let invalidations = OSAllocatedUnfairLock(initialState: 0)
+        withObservationTracking {
+            _ = appState.agentSessions
+        } onChange: {
+            invalidations.withLock { $0 += 1 }
+        }
+        appState.applyAgentSessionsStatus(.empty)
+        #expect(invalidations.withLock { $0 } == 0)
+
+        var changed = AgentSessionsStatus.empty
+        changed.codex.detected = true
+        appState.applyAgentSessionsStatus(changed)
+        #expect(invalidations.withLock { $0 } == 1)
+    }
+}

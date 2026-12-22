@@ -3,6 +3,8 @@
 
 import CryptoKit
 import Foundation
+import Observation
+import os
 import Testing
 @testable import solstone
 
@@ -395,6 +397,169 @@ struct TerminalSourceTests {
         }
         #expect(source.failureCountForTesting == 1)
         #expect(source.state == .restarting)
+        await source.shutdown()
+    }
+
+    @Test @MainActor func terminalSourceParksWhenOffAndDoesNotSpinWhenOnOrWithPendingTakeoverOrRefusedSegment() async throws {
+        // 1. OFF with 0 segments and no takeover: parks and emits 0 unchanged state invalidations.
+        let offRoot = try tempRoot()
+        defer { try? FileManager.default.removeItem(at: offRoot) }
+        var enabled = false
+        let offTransport = FakeTransport()
+        let offPlanner = planner(root: offRoot, transport: offTransport, url: nil)
+        let offSource = TerminalSource(
+            helperURL: URL(fileURLWithPath: "/usr/bin/false"),
+            spool: offRoot,
+            planner: offPlanner,
+            isEnabled: { enabled },
+            isPaused: { false },
+            oldAppInstalled: { false },
+            locateTmux: { nil }
+        )
+        let stateInvalidations = OSAllocatedUnfairLock(initialState: 0)
+        withObservationTracking {
+            _ = offSource.state
+        } onChange: {
+            stateInvalidations.withLock { $0 += 1 }
+        }
+        offSource.start()
+        for _ in 0..<40 {
+            if offSource.workerLastScheduleForTesting != nil { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(offSource.workerLastScheduleForTesting == .park)
+        #expect(offSource.workerTurnCountForTesting == 1)
+        #expect(stateInvalidations.withLock { $0 } == 0)
+
+        // Enabling and calling reconcile() wakes a parked worker and schedules planInterval without spinning.
+        enabled = true
+        offSource.reconcile()
+        for _ in 0..<40 {
+            if offSource.workerTurnCountForTesting >= 2 && offSource.workerLastScheduleForTesting == .after(.seconds(60)) { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(offSource.workerLastScheduleForTesting == .after(.seconds(60)))
+        let turnsAfterWake = offSource.workerTurnCountForTesting
+        try await Task.sleep(for: .milliseconds(80))
+        #expect(offSource.workerTurnCountForTesting == turnsAfterWake)
+        await offSource.shutdown()
+
+        // 2. OFF with active takeover: does NOT park.
+        let takeoverRoot = try tempRoot()
+        defer { try? FileManager.default.removeItem(at: takeoverRoot) }
+        let takeoverPending = OSAllocatedUnfairLock(initialState: true)
+        let takeoverSource = TerminalSource(
+            helperURL: URL(fileURLWithPath: "/usr/bin/false"),
+            spool: takeoverRoot,
+            planner: planner(root: takeoverRoot, transport: FakeTransport(), url: nil),
+            isEnabled: { false },
+            isPaused: { false },
+            oldAppInstalled: { false },
+            locateTmux: { nil },
+            hasActiveTakeover: { takeoverPending.withLock { $0 } }
+        )
+        takeoverSource.start()
+        for _ in 0..<40 {
+            if takeoverSource.workerLastScheduleForTesting != nil { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(takeoverSource.workerLastScheduleForTesting == .after(.seconds(60)))
+        takeoverPending.withLock { $0 = false }
+        takeoverSource.reconcile()
+        for _ in 0..<40 {
+            if takeoverSource.workerLastScheduleForTesting == .park { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(takeoverSource.workerLastScheduleForTesting == .park)
+        await takeoverSource.shutdown()
+
+        // 3. OFF with refused/unsendable spool segment (waitingCount == 0): does NOT park.
+        let refusedRoot = try tempRoot()
+        defer { try? FileManager.default.removeItem(at: refusedRoot) }
+        try writeSegment(root: refusedRoot)
+        let refusedTransport = FakeTransport()
+        refusedTransport.results = [.failure(UploadError.serverError(IngestServerError(statusCode: 400)))]
+        let refusedPlanner = planner(root: refusedRoot, transport: refusedTransport, url: "http://127.0.0.1")
+        let refusedSource = TerminalSource(
+            helperURL: URL(fileURLWithPath: "/usr/bin/false"),
+            spool: refusedRoot,
+            planner: refusedPlanner,
+            isEnabled: { false },
+            isPaused: { false },
+            oldAppInstalled: { false },
+            locateTmux: { nil }
+        )
+        refusedSource.start()
+        for _ in 0..<40 {
+            if refusedSource.workerLastScheduleForTesting != nil { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(refusedSource.waitingCount == 0)
+        #expect(refusedSource.workerLastScheduleForTesting == .after(.seconds(60)))
+        await refusedSource.shutdown()
+    }
+
+    @Test @MainActor func turningOffWhileHelperIsRunningDrainsFinalSealedSegmentBeforeParking() async throws {
+        let root = try tempRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let spool = root.appendingPathComponent("spool", isDirectory: true)
+        let helper = root.appendingPathComponent("fake-helper.sh")
+        let script = """
+        #!/bin/sh
+        SPOOL=""
+        while [ $# -gt 0 ]; do
+          if [ "$1" = "--spool" ]; then SPOOL="$2"; shift 2; else shift; fi
+        done
+        printf '{"event":"ready"}\n'
+        while IFS= read -r line; do
+          case "$line" in
+            *'"cmd":"stop"'*)
+              sleep 0.15
+              mkdir -p "$SPOOL/\(day)/\(name)"
+              printf 'final-sealed-segment\\n' > "$SPOOL/\(day)/\(name)/tmux_main_screen.jsonl"
+              printf '{"tz":"UTC","utc_offset_seconds":0}' > "$SPOOL/\(day)/\(name).zone.json"
+              exit 0
+              ;;
+          esac
+        done
+        """
+        try Data(script.utf8).write(to: helper)
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: helper.path)
+
+        let transport = FakeTransport()
+        transport.results = [.success(UploadSuccessInfo(response: IngestProtocolV3.UploadResponse(status: .ok, storedSegmentKey: name)))]
+        let uploadPlanner = planner(root: spool, transport: transport, url: "http://127.0.0.1")
+        let enabled = OSAllocatedUnfairLock(initialState: true)
+        let source = TerminalSource(
+            helperURL: helper,
+            spool: spool,
+            planner: uploadPlanner,
+            isEnabled: { enabled.withLock { $0 } },
+            isPaused: { false },
+            oldAppInstalled: { false },
+            locateTmux: { "/bin/true" }
+        )
+        source.start()
+        for _ in 0..<80 {
+            if source.state == .running { break }
+            try await Task.sleep(for: .milliseconds(25))
+        }
+        #expect(source.state == .running)
+
+        // Turn Terminal OFF: stopHelper() asks the helper to seal its open segment asynchronously.
+        enabled.withLock { $0 = false }
+        source.reconcile()
+        #expect(source.state == .off)
+
+        // Wait for the stopping helper to seal the final segment, exit, wake the worker, upload, and park.
+        for _ in 0..<120 {
+            let uploaded = transport.lock.withLock { transport.uploads }
+            if uploaded >= 1 && source.workerLastScheduleForTesting == .park { break }
+            try await Task.sleep(for: .milliseconds(25))
+        }
+        #expect(transport.lock.withLock { transport.uploads } == 1)
+        #expect(TerminalSpool.finished(root: spool).isEmpty)
+        #expect(source.workerLastScheduleForTesting == .park)
         await source.shutdown()
     }
 }

@@ -73,6 +73,11 @@ actor TerminalTakeoverDriver {
         store.update { $0.lastAnswer = text }
     }
 
+    func hasPendingWork() -> Bool {
+        guard let record = store.load().record else { return false }
+        return record.phase != .done || record.needsListing || !listedThisRun
+    }
+
     func advance() async {
         // An overlapping call would run the old app's tools twice and race the journal.
         guard !advancing else { return }

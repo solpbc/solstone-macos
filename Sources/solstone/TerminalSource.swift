@@ -66,12 +66,14 @@ final class TerminalSource {
     @ObservationIgnored private var probing = false
     @ObservationIgnored private var process: TerminalHelperProcess?
     @ObservationIgnored private var restartTask: Task<Void, Never>?
-    @ObservationIgnored private var cadence: Task<Void, Never>?
+    @ObservationIgnored private let worker = FolderSyncWorker()
     @ObservationIgnored private let helperOptions: @Sendable () -> TerminalHelperOptions
     @ObservationIgnored private let advanceTakeover: @Sendable () async -> Void
+    @ObservationIgnored private let hasActiveTakeover: @Sendable () async -> Bool
     @ObservationIgnored private var failures = 0
     @ObservationIgnored private var shuttingDown = false
     @ObservationIgnored private var generation = 0
+    @ObservationIgnored private var stoppingRuns: Set<Int> = []
 
     private static let stopWait: Duration = .seconds(12)
     private static let planInterval: Duration = .seconds(60)
@@ -86,7 +88,8 @@ final class TerminalSource {
         oldAppInstalled: @escaping @Sendable () -> Bool,
         locateTmux: @escaping @Sendable () -> String? = { TerminalTmuxLocator.locate() },
         helperOptions: @escaping @Sendable () -> TerminalHelperOptions = { TerminalHelperOptions() },
-        advanceTakeover: @escaping @Sendable () async -> Void = {}
+        advanceTakeover: @escaping @Sendable () async -> Void = {},
+        hasActiveTakeover: @escaping @Sendable () async -> Bool = { false }
     ) {
         self.helperURL = helperURL
         self.spool = spool
@@ -97,35 +100,62 @@ final class TerminalSource {
         self.locateTmux = locateTmux
         self.helperOptions = helperOptions
         self.advanceTakeover = advanceTakeover
+        self.hasActiveTakeover = hasActiveTakeover
     }
 
     func start() {
         Task { await planner.refreshWaitingCount() }
-        cadence = Task { [weak self] in
-            while !Task.isCancelled {
-                await self?.advanceTakeover()
-                self?.reconcile()
-                await self?.planner.planAndUpload()
-                try? await Task.sleep(for: Self.planInterval)
-            }
+        worker.start { [weak self] () -> FolderSyncSchedule in
+            guard let self, !self.shuttingDown else { return .stop }
+            await self.advanceTakeover()
+            self.reconcileNow()
+            await self.planner.planAndUpload()
+            return await self.nextSchedule()
         }
-        reconcile()
     }
 
-    /// Brings the helper in line with the owner's settings.
+    private func setState(_ next: State) {
+        if state != next {
+            state = next
+        }
+    }
+
+    private func nextSchedule() async -> FolderSyncSchedule {
+        guard !shuttingDown else { return .stop }
+        if isEnabled() || waitingCount > 0 || !stoppingRuns.isEmpty {
+            return .after(Self.planInterval)
+        }
+        if await planner.hasAnyPendingSpoolSegments() {
+            return .after(Self.planInterval)
+        }
+        if await hasActiveTakeover() {
+            return .after(Self.planInterval)
+        }
+        return .park
+    }
+
+    /// Brings the helper in line with the owner's settings and wakes a parked cadence worker.
     func reconcile() {
+        reconcileNow()
+        if !shuttingDown {
+            worker.wake()
+        }
+    }
+
+    /// Internal pass invoked by the cadence worker itself; never calls `worker.wake()` re-entrantly.
+    private func reconcileNow() {
         guard !shuttingDown else { return }
         restartTask?.cancel()
         restartTask = nil
         guard isEnabled() else {
             stopHelper()
             failures = 0
-            state = .off
+            setState(.off)
             return
         }
         guard !isPaused() else {
             stopHelper()
-            state = .paused
+            setState(.paused)
             return
         }
         guard state != .failed else { return }
@@ -152,11 +182,11 @@ final class TerminalSource {
         probing = false
         guard !shuttingDown, isEnabled(), !isPaused(), process == nil else { return }
         guard !installed else {
-            state = .oldAppInstalled
+            setState(.oldAppInstalled)
             return
         }
         guard let tmux else {
-            state = .tmuxNotFound
+            setState(.tmuxNotFound)
             failures += 1
             scheduleRestart()
             return
@@ -184,7 +214,7 @@ final class TerminalSource {
             )
             try helper.start()
             process = helper
-            state = .running
+            setState(.running)
             Task { await planner.planAndUpload() }
         } catch {
             Logger.general.error("Terminal helper did not start: \(error.localizedDescription, privacy: .public)")
@@ -197,10 +227,10 @@ final class TerminalSource {
         if failures >= Self.maxAutomaticRestarts {
             restartTask?.cancel()
             restartTask = nil
-            state = .failed
+            setState(.failed)
             return
         }
-        state = .restarting
+        setState(.restarting)
         scheduleRestart()
     }
 
@@ -209,14 +239,22 @@ final class TerminalSource {
         guard !shuttingDown, isEnabled(), !isPaused() else { return }
         stopHelper()
         failures = 0
-        state = .restarting
+        setState(.restarting)
         reconcile()
     }
 
     internal var failureCountForTesting: Int { failures }
     internal var isProbingForTesting: Bool { probing }
+    internal var workerLastScheduleForTesting: FolderSyncSchedule? { worker.lastScheduleForTesting }
+    internal var workerTurnCountForTesting: Int { worker.turnCountForTesting }
 
     private func handle(_ event: TerminalHelperEvent, run: Int) {
+        if stoppingRuns.contains(run) {
+            if case .segment = event, !shuttingDown {
+                worker.wake()
+            }
+            return
+        }
         guard run == generation else { return }
         switch event {
         case .ready:
@@ -224,13 +262,19 @@ final class TerminalSource {
         case .segment:
             Task { await planner.planAndUpload() }
         case .tmuxHealth(let found):
-            state = found ? .running : .tmuxNotFound
+            setState(found ? .running : .tmuxNotFound)
         case .stopped:
             break
         }
     }
 
     private func helperExited(status: Int32, run: Int) {
+        if stoppingRuns.remove(run) != nil {
+            if !shuttingDown {
+                worker.wake()
+            }
+            return
+        }
         guard run == generation else { return }
         process = nil
         Task { await planner.planAndUpload() }
@@ -252,6 +296,7 @@ final class TerminalSource {
     private func stopHelper() {
         guard let helper = process else { return }
         process = nil
+        stoppingRuns.insert(generation)
         generation += 1
         helper.sendStop()
         Task {
@@ -261,11 +306,15 @@ final class TerminalSource {
     }
 
     func setUnsendableCount(_ count: Int) {
-        unsendableCount = count
+        if unsendableCount != count {
+            unsendableCount = count
+        }
     }
 
     func setWaitingCount(_ count: Int) {
-        waitingCount = count
+        if waitingCount != count {
+            waitingCount = count
+        }
     }
 
     func setUploading(_ working: Bool) {
@@ -275,7 +324,7 @@ final class TerminalSource {
     /// Lets the open segment finish and the owner's tmux options come back.
     func shutdown() async {
         shuttingDown = true
-        cadence?.cancel()
+        worker.stop()
         restartTask?.cancel()
         guard let helper = process else { return }
         helper.sendStop()

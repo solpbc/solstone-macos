@@ -104,6 +104,14 @@ actor TerminalUploadPlanner {
         await reportWaiting(count)
     }
 
+    /// True if any finished spool segment (including refused or unsendable entries) or
+    /// live legacy segment still needs periodic retry or drain.
+    func hasAnyPendingSpoolSegments() -> Bool {
+        if !TerminalSpool.finished(root: root).isEmpty { return true }
+        if !refusedUntil.isEmpty || !unsendable.isEmpty { return true }
+        return legacySegments.contains { FileManager.default.fileExists(atPath: $0.directory.path) }
+    }
+
     /// Lists the old spool, waiting for any pass to end and holding new ones off, so
     /// it never overlaps the drain. Returns `nil` if cancelled before listing starts.
     func refreshLegacyListing() async -> TerminalLegacyListing? {

@@ -6,6 +6,8 @@ import CryptoKit
 import Foundation
 import ImageIO
 import MacTestSupport
+import Observation
+import os
 import Testing
 import UniformTypeIdentifiers
 @testable import solstone
@@ -852,6 +854,75 @@ struct TilePinsTests {
         #expect(!rig.store.seenTilesOn)
         #expect(!rig.store.tilesAvailable)
         await ownerState.tunnelLifecycleOwner.completeOrdinaryTrafficFence()
+    }
+
+    @Test @MainActor func ingestSkipsRedundantObservationsOnRepeatedOnAndOffReplies() async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("tilepins-obs-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let journal = TilesJournalFixture()
+        journal.snapshot = TilePinsSnapshot(pins_rev: "rev-1", items: [item(tileA, name: "Home", at: 1)])
+        let route = SharedSourceRoute(identity: "pair-1", port: 5015, incarnation: 1)
+        let store = TilePins(
+            transport: journal,
+            statusRead: { _ in journal.status },
+            directory: dir,
+            sleep: { _ in try await Task.sleep(for: .seconds(3_600)) }
+        )
+        let onStatus = try status(#"{"capabilities":["tiles"],"tiles_pins_rev":"rev-1","dashboard_lock_revision":"lock-1"}"#)
+        journal.status = onStatus
+        store.update(identity: "pair-1", route: route)
+
+        store.ingest(onStatus, route: route)
+        await store.waitForPendingWork()
+        #expect(store.availability == .on("rev-1"))
+        #expect(FileManager.default.fileExists(atPath: dir.path))
+
+        // Repeated identical .on reply triggers 0 @Observable invalidations.
+        let onInvalidations = OSAllocatedUnfairLock(initialState: 0)
+        withObservationTracking {
+            _ = store.availability
+            _ = store.seenTilesOn
+            _ = store.dashboardLockRevision
+            _ = store.pins
+        } onChange: {
+            onInvalidations.withLock { $0 += 1 }
+        }
+        store.ingest(onStatus, route: route)
+        #expect(onInvalidations.withLock { $0 } == 0)
+
+        // Transition .on -> .off invalidates and removes cached store files.
+        let offStatus = try status(#"{"capabilities":[],"tiles_pins_rev":null,"dashboard_lock_revision":"lock-1"}"#)
+        let transitionInvalidations = OSAllocatedUnfairLock(initialState: 0)
+        withObservationTracking {
+            _ = store.availability
+            _ = store.seenTilesOn
+            _ = store.pins
+        } onChange: {
+            transitionInvalidations.withLock { $0 += 1 }
+        }
+        store.ingest(offStatus, route: route)
+        #expect(transitionInvalidations.withLock { $0 } == 1)
+        #expect(store.availability == .off)
+        #expect(!FileManager.default.fileExists(atPath: dir.path))
+
+        // Plant a sentinel at `dir` so a redundant FileManager.removeItem on repeated .off would delete it.
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let sentinel = dir.appendingPathComponent("keep-me")
+        try Data("ok".utf8).write(to: sentinel)
+
+        // Repeated identical .off reply triggers 0 @Observable invalidations and skips redundant removeItem.
+        let offInvalidations = OSAllocatedUnfairLock(initialState: 0)
+        withObservationTracking {
+            _ = store.availability
+            _ = store.seenTilesOn
+            _ = store.dashboardLockRevision
+            _ = store.pins
+        } onChange: {
+            offInvalidations.withLock { $0 += 1 }
+        }
+        store.ingest(offStatus, route: route)
+        #expect(offInvalidations.withLock { $0 } == 0)
+        #expect(FileManager.default.fileExists(atPath: sentinel.path))
     }
 }
 

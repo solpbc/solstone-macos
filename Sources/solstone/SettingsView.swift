@@ -450,12 +450,16 @@ struct SettingsView: View {
                 appState.sharedSources?.opened(detail: false)
                 appState.refreshDiscoveryCatalog(force: false)
                 appState.tilePins?.refresh()
+                appState.nudgeSessionWorker(refreshStatus: true)
+                appState.screenshotSource?.nudge()
                 Task { await appState.obsidianSource?.refreshFoundVaultsAsync() }
             }
         }
         .onAppear {
             appState.sharedSources?.opened(detail: false)
             appState.refreshDiscoveryCatalog(force: false)
+            appState.nudgeSessionWorker(refreshStatus: true)
+            appState.screenshotSource?.nudge()
             Task { await appState.obsidianSource?.refreshFoundVaultsAsync() }
             appState.syncMicrophonePriorityList()
             applyPendingSettingsTab()
