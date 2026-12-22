@@ -345,6 +345,15 @@ final class TestLocalSPLPeer: @unchecked Sendable {
 
     private static let pkcs12ImportLock = NSLock()
 
+    /// A P-256 private key, as PKCS#8 PEM, that never starts with a zero byte.
+    // why: LibreSSL (/usr/bin/openssl) drops a leading zero byte when it writes the key, and
+    // SecPKCS12Import then reports success but returns no identity. That was 1 key in 256.
+    private static func makePrivateKeyPEM() -> String {
+        var key = P256.Signing.PrivateKey()
+        while key.rawRepresentation.first == 0 { key = P256.Signing.PrivateKey() }
+        return key.pemRepresentation
+    }
+
     static func makeCertBundle() throws -> CertBundle {
         let dir = FileManager.default.temporaryDirectory
             .appendingPathComponent("spl-test-pki-\(UUID().uuidString)", isDirectory: true)
@@ -390,20 +399,18 @@ final class TestLocalSPLPeer: @unchecked Sendable {
         try srvExt.write(to: dir.appendingPathComponent("srv.ext"), atomically: true, encoding: .utf8)
         try cliExt.write(to: dir.appendingPathComponent("cli.ext"), atomically: true, encoding: .utf8)
 
-        // Generate CA key + self-signed CA cert.
-        try run(["ecparam", "-name", "prime256v1", "-genkey", "-noout", "-out", "ca.ec.pem"])
-        try run(["pkcs8", "-topk8", "-nocrypt", "-in", "ca.ec.pem", "-out", "ca.key.pem"])
+        for name in ["ca", "srv", "cli"] {
+            try Self.makePrivateKeyPEM().write(to: dir.appendingPathComponent("\(name).key.pem"), atomically: true, encoding: .utf8)
+        }
+
+        // Self-signed CA cert.
         try run(["req", "-new", "-x509", "-sha256", "-key", "ca.key.pem", "-out", "ca.crt.pem", "-days", "2", "-config", "ca.cnf"])
 
-        // Generate server key + cert signed by CA.
-        try run(["ecparam", "-name", "prime256v1", "-genkey", "-noout", "-out", "srv.ec.pem"])
-        try run(["pkcs8", "-topk8", "-nocrypt", "-in", "srv.ec.pem", "-out", "srv.key.pem"])
+        // Server cert signed by CA.
         try run(["req", "-new", "-sha256", "-key", "srv.key.pem", "-out", "srv.csr.pem", "-subj", "/CN=solstone-test-srv-\(uniqueTag)"])
         try run(["x509", "-req", "-sha256", "-in", "srv.csr.pem", "-CA", "ca.crt.pem", "-CAkey", "ca.key.pem", "-CAcreateserial", "-out", "srv.crt.pem", "-days", "2", "-extfile", "srv.ext", "-extensions", "v3_srv"])
 
-        // Generate client key + cert signed by CA.
-        try run(["ecparam", "-name", "prime256v1", "-genkey", "-noout", "-out", "cli.ec.pem"])
-        try run(["pkcs8", "-topk8", "-nocrypt", "-in", "cli.ec.pem", "-out", "cli.key.pem"])
+        // Client cert signed by CA.
         try run(["req", "-new", "-sha256", "-key", "cli.key.pem", "-out", "cli.csr.pem", "-subj", "/CN=solstone-test-client-\(uniqueTag)"])
         try run(["x509", "-req", "-sha256", "-in", "cli.csr.pem", "-CA", "ca.crt.pem", "-CAkey", "ca.key.pem", "-CAcreateserial", "-out", "cli.crt.pem", "-days", "2", "-extfile", "cli.ext", "-extensions", "v3_cli"])
 
@@ -430,7 +437,7 @@ final class TestLocalSPLPeer: @unchecked Sendable {
               let dicts = rawItems as? [[String: Any]],
               let first = dicts.first,
               let secId = first[kSecImportItemIdentity as String] else {
-            throw NSError(domain: "TestLocalSPLPeer", code: Int(status), userInfo: [NSLocalizedDescriptionKey: "SecPKCS12Import failed: \(status)"])
+            throw NSError(domain: "TestLocalSPLPeer", code: Int(status), userInfo: [NSLocalizedDescriptionKey: "SecPKCS12Import gave no identity, status \(status)"])
         }
         let identityRef = secId as! SecIdentity
         let caCerts = try CertChain.certificates(fromPEM: caCertPEM)
