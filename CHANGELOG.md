@@ -7,15 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.105] - 2026-12-21
+
 ### Changed
 
+- the updates settings screen now explains that update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website.
 - the solstone app icon is now a flat sun on a plain cream background. on macos 26 and later it also has a dark version and follows your clear and tinted icon settings.
+- where the solstone app said "network app", it now says "network view".
+- if the page your browser shows after a sign-in from your journal can't use what came back, it now says so and tells you where to check.
 
 ### Fixed
 
 - if you switch from one Obsidian vault to another before the first one has finished setting up, the first vault's notes now stay on your mac. before, they could go into your journal with the second vault's.
-- if the solstone app can't read its saved list of folders, it now starts a new list and keeps the old file beside it.
-- the updates settings screen now explains that update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website.
+- if the solstone app can't read its saved list of folders, it now keeps that file beside the new list instead of writing over it.
 - choosing "remove from home" in a tile's own window now tells you if the tile couldn't be removed.
 - turning Obsidian on or off now tells you if the change couldn't be saved.
 
