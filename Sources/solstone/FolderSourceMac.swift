@@ -308,8 +308,20 @@ enum FolderStagedFileResult: Equatable, Sendable {
 /// Live macOS filesystem & metadata reader built directly on `FolderSyncFiles`.
 struct FolderSourceMacReader: FolderSystemReading {
     var glowPrivacy: GlowPrivacy? = nil
+    let markCache: ScreenshotMarkCache
+    let now: @Sendable () -> Date
     static let whereFromsAttribute = "com.apple.metadata:kMDItemWhereFroms"
     static let quarantineAttribute = "com.apple.quarantine"
+
+    init(
+        glowPrivacy: GlowPrivacy? = nil,
+        markCache: ScreenshotMarkCache = ScreenshotMarkCache(),
+        now: @escaping @Sendable () -> Date = Date.init
+    ) {
+        self.glowPrivacy = glowPrivacy
+        self.markCache = markCache
+        self.now = now
+    }
 
     private struct DirIdentity: Hashable {
         let dev: dev_t
@@ -369,12 +381,17 @@ struct FolderSourceMacReader: FolderSystemReading {
         let effectivePath = resolvedURL.path
         return FolderSyncFiles.withAccess(to: resolvedURL) {
             FolderSyncFiles.withoutMaterialization {
-                Self.walkUnlocked(rootPath: effectivePath, privacy: glowPrivacy)
+                Self.walkUnlocked(rootPath: effectivePath, privacy: glowPrivacy, markCache: markCache, now: now())
             } ?? FolderWalkResult(status: .unreadable, complete: false)
         }
     }
 
-    private static func walkUnlocked(rootPath: String, privacy: GlowPrivacy?) -> FolderWalkResult {
+    private static func walkUnlocked(
+        rootPath: String,
+        privacy: GlowPrivacy?,
+        markCache: ScreenshotMarkCache,
+        now: Date
+    ) -> FolderWalkResult {
         var rootStat = stat()
         guard stat(rootPath, &rootStat) == 0 else {
             let status: FolderWalkResult.RootStatus
@@ -412,6 +429,7 @@ struct FolderSourceMacReader: FolderSystemReading {
         }
 
         var result = FolderWalkResult(status: .ok, complete: true)
+        var fileStats: [(info: stat, isDataless: Bool)] = []
         var visitedDirs: Set<DirIdentity> = [DirIdentity(dev: canonicalStat.st_dev, ino: canonicalStat.st_ino)]
 
         func descend(dirPath: String, relPrefix: String) {
@@ -496,21 +514,24 @@ struct FolderSourceMacReader: FolderSystemReading {
                         }
                     } else if targetMode == S_IFREG {
                         guard FolderSourceClassify.isValidRelativePath(relPath) else { continue }
+                        let targetDataless = FolderSyncFile.isDataless(flags: targetInfo.st_flags)
                         result.files.append(makeScannedFile(
                             relPath: relPath,
                             absPath: resolved,
                             info: targetInfo,
                             isSymlink: true,
-                            isPlaceholder: FolderSyncFile.isDataless(flags: targetInfo.st_flags)
+                            isPlaceholder: targetDataless
                         ))
+                        fileStats.append((info: targetInfo, isDataless: targetDataless))
                     }
                     continue
                 }
 
                 if entry.isDirectory {
                     // Packages (Pages, Keynote, Numbers, RTFD, app bundles) are single documents to
-                    // the owner, not folders of parts. Checking `.isPackageKey` does not materialize.
-                    if Self.isPackageDirectory(entry.path) {
+                    // the owner, not folders of parts. Enclosing directories are already verified
+                    // non-packages during recursion, so only the child itself needs checking.
+                    if Self.isDirectPackageDirectory(entry.path, name: entry.name) {
                         result.packagePrefixes.append(relPath)
                         continue
                     }
@@ -534,6 +555,7 @@ struct FolderSourceMacReader: FolderSystemReading {
                         isSymlink: false,
                         isPlaceholder: entry.isDataless
                     ))
+                    fileStats.append((info: entry.info, isDataless: entry.isDataless))
                 }
             }
         }
@@ -543,16 +565,42 @@ struct FolderSourceMacReader: FolderSystemReading {
         // delivery. A withheld replacement is not a removal of the old file.
         if let privacy, privacy.hasExclusions {
             var withheld = Set<String>()
-            result.files.removeAll { file in
+            var keptFiles: [FolderScannedFile] = []
+            keptFiles.reserveCapacity(result.files.count)
+            var seenPaths = Set<String>()
+            seenPaths.reserveCapacity(result.files.count)
+            for idx in result.files.indices {
+                let file = result.files[idx]
+                let statEntry = fileStats[idx]
+                seenPaths.insert(file.absolutePath)
+                let probe = markCache.lookup(
+                    path: file.absolutePath,
+                    info: statEntry.info,
+                    isDataless: statEntry.isDataless,
+                    now: now
+                )
                 let stamp = Date(timeIntervalSince1970: Double(file.createdMs ?? file.modifiedMs) / 1000)
-                guard ScreenshotMacReader.marked(file.absolutePath),
-                      privacy.excludes(ScreenshotMacReader.spotlightDate(file.absolutePath) ?? stamp) else { return false }
-                withheld.insert(file.relativePath)
-                return true
+                if probe.marked, privacy.excludes(probe.spotlightDate ?? stamp) {
+                    withheld.insert(file.relativePath)
+                } else {
+                    keptFiles.append(file)
+                }
             }
+            result.files = keptFiles
             result.deferredPaths.formUnion(withheld)
+            if result.complete {
+                markCache.pruneUnder(root: canonicalRoot, keeping: seenPaths)
+            }
         }
         return result
+    }
+
+    private static func isDirectPackageDirectory(_ path: String, name: String) -> Bool {
+        if FolderPhotoMetadataConstants.isPhotoLibraryPackageDirectory(name) {
+            return true
+        }
+        let url = URL(fileURLWithPath: path, isDirectory: true)
+        return (try? url.resourceValues(forKeys: [.isPackageKey]))?.isPackage == true
     }
 
     func isPackageDirectory(_ path: String) -> Bool {

@@ -186,10 +186,26 @@ actor ObsidianEngine {
     private var scanReadFailed = false
     private var notOnDevice = 0
     private var tooLarge = 0
-    private var readBuffer = [UInt8](repeating: 0, count: 1 << 20)
+    private var readBuffer: [UInt8] = []
     private var loaded = false
+    /// Maximum encoded line bytes buffered in memory during `closeDueWindows` before
+    /// spilling excess entries to a second `readEntry` pass.
+    internal var inlineCloseBufferLimitBytes: Int = ObsidianWire.maxFileBytes
+    internal private(set) var baselineHashCountForTesting = 0
+    internal private(set) var readEntryCountForTesting = 0
+    internal var readBufferCountForTesting: Int { readBuffer.count }
+
+    internal func setInlineCloseBufferLimitForTesting(_ limit: Int) {
+        inlineCloseBufferLimitBytes = limit
+    }
     /// Whether the most recent scan completed and persisted without failure.
     private(set) var lastScanSucceeded = true
+
+    private func ensureReadBuffer() {
+        if readBuffer.isEmpty {
+            readBuffer = [UInt8](repeating: 0, count: 1 << 20)
+        }
+    }
 
     private var stateURL: URL { directory.appendingPathComponent("state.json") }
     private var tablesRoot: URL { directory.appendingPathComponent("tables", isDirectory: true) }
@@ -588,6 +604,7 @@ actor ObsidianEngine {
     }
 
     private func readLocal(path: String) -> NoteRead {
+        ensureReadBuffer()
         let descriptor = open(path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
         guard descriptor >= 0 else {
             if errno != ENOENT { scanReadFailed = true }
@@ -1183,8 +1200,13 @@ actor ObsidianEngine {
         needsVaultBaseline: Bool,
         nextState: inout ObsidianSourceState
     ) {
+        let hasPendingDirs = !(nextState.baselinePendingDirs?.isEmpty ?? true)
+        if !needsVaultBaseline && !hasPendingDirs && !sourceTotals.needsObsidianBaseline {
+            return
+        }
         let allKnownPaths = Set(walk.notes.keys).union(walk.placeholderOnly)
         if needsVaultBaseline {
+            baselineHashCountForTesting += allKnownPaths.count
             let hashes = allKnownPaths.map { ObsidianWire.sha256Hex(Data($0.utf8)) }
             let outcome = sourceTotals.recordObsidianBaseline(hashes: hashes)
             if outcome == .applied || outcome == .unchanged {
@@ -1196,6 +1218,7 @@ actor ObsidianEngine {
             }
         } else if let pendingDirs = nextState.baselinePendingDirs, !pendingDirs.isEmpty {
             let pathsUnderPending = allKnownPaths.filter { Self.isPath($0, underAnyOf: pendingDirs) }
+            baselineHashCountForTesting += pathsUnderPending.count
             let hashes = pathsUnderPending.map { ObsidianWire.sha256Hex(Data($0.utf8)) }
             let outcome: SourceTotalsOutcome = hashes.isEmpty
                 ? .unchanged
@@ -1208,6 +1231,7 @@ actor ObsidianEngine {
             }
         } else {
             // Existing installs whose first scan finished before a counter baseline persisted.
+            baselineHashCountForTesting += allKnownPaths.count
             let hashes = allKnownPaths.map { ObsidianWire.sha256Hex(Data($0.utf8)) }
             _ = sourceTotals.applyBaseline(hashes: hashes)
         }
@@ -1247,6 +1271,8 @@ actor ObsidianEngine {
     }
 
     private func readEntry(_ url: URL) -> EntryRead {
+        readEntryCountForTesting += 1
+        ensureReadBuffer()
         let descriptor = open(url.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
         guard descriptor >= 0 else {
             return errno == ENOENT ? .missing : .unreadable
@@ -2125,7 +2151,8 @@ actor ObsidianEngine {
             guard let close = window.closeDate(timeZone: zone), close <= now else { continue }
             let windowDir = windowDirectory(pendingRoot, window)
             guard let names = try? fileManager.contentsOfDirectory(atPath: windowDir.path) else { continue }
-            var ordered: [(key: ObsidianLineSortKey, name: String, url: URL, vault: String, path: String, change: ObsidianChange, previousPath: String?, incarnation: String?)] = []
+            var ordered: [(key: ObsidianLineSortKey, name: String, url: URL, vault: String, path: String, change: ObsidianChange, previousPath: String?, incarnation: String?, encodedLine: Data?)] = []
+            var bufferedEncodedBytes = 0
             var corruptDeletes: [String] = []
             var sawUnreadable = false
 
@@ -2133,7 +2160,15 @@ actor ObsidianEngine {
                 let url = windowDir.appendingPathComponent(name)
                 switch readEntry(url) {
                 case .entry(let entry):
-                    ordered.append((entry.line.sortKey, name, url, entry.vault, entry.path, entry.change, entry.previousPath, entry.incarnation))
+                    let encoded = entry.line.encoded()
+                    let retained: Data?
+                    if bufferedEncodedBytes + encoded.count <= inlineCloseBufferLimitBytes {
+                        retained = encoded
+                        bufferedEncodedBytes += encoded.count
+                    } else {
+                        retained = nil
+                    }
+                    ordered.append((entry.line.sortKey, name, url, entry.vault, entry.path, entry.change, entry.previousPath, entry.incarnation, retained))
                 case .corrupt:
                     Logger.upload.error("Obsidian pending entry can't be decoded; scheduled for removal")
                     corruptDeletes.append("pending/\(window.key)/\(name)")
@@ -2173,11 +2208,17 @@ actor ObsidianEngine {
             }
 
             for item in ordered {
-                guard case .entry(let entry) = readEntry(item.url) else {
-                    abandonWindow()
-                    break
+                let encodedLine: Data
+                if let cached = item.encodedLine {
+                    encodedLine = cached
+                } else {
+                    guard case .entry(let entry) = readEntry(item.url) else {
+                        abandonWindow()
+                        break
+                    }
+                    encodedLine = entry.line.encoded()
                 }
-                if let finished = accumulator.add(entry.line.encoded()) {
+                if let finished = accumulator.add(encodedLine) {
                     do {
                         let stagedRel = try stageFile(finished)
                         windowStaged.append(stagedRel)

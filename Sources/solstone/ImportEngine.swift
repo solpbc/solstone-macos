@@ -198,10 +198,12 @@ actor ImportEngine {
         addChain = Task { _ = await job.value }
         intake = .copying(done: 0, total: urls.count)
         let result = await job.value
-        for entry in result.outcomes {
-            if case .added(let id) = entry.outcome {
-                _ = sourceTotals?.applyImport(id: id)
-            }
+        let addedIDs = result.outcomes.compactMap { entry -> String? in
+            if case .added(let id) = entry.outcome { return id }
+            return nil
+        }
+        if !addedIDs.isEmpty {
+            _ = sourceTotals?.applyImports(addedIDs)
         }
         let refused = result.outcomes.compactMap { item -> ImportRefusedItem? in
             if case .refused(let reason) = item.outcome { return ImportRefusedItem(name: item.name, reason: reason) }

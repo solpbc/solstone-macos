@@ -2817,6 +2817,7 @@ actor FolderSourceEngine {
         var remaining: [PendingEvent] = []
         var deliveredCount = 0
         var backfillCount = 0
+        var deliveredTotalIDs: [String] = []
 
         for var ev in ledger.folders[idx].pending {
             guard uploadedIDs.contains(ev.id) else {
@@ -2859,7 +2860,10 @@ actor FolderSourceEngine {
                     ledger.folders[idx].files[ev.relPath]?.lastNoteText = text
                 }
             }
-            _ = totals?.applyFolderItem(id: "\(folderID):\(ev.id)")
+            deliveredTotalIDs.append("\(folderID):\(ev.id)")
+        }
+        if !deliveredTotalIDs.isEmpty {
+            _ = totals?.applyFolderItems(deliveredTotalIDs)
         }
 
         ledger.folders[idx].pending = remaining

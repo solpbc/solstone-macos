@@ -2,6 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 import Foundation
+import os
 
 /// What one mutation of the on-device source totals did.
 enum SourceTotalsOutcome: Equatable, Sendable {
@@ -114,6 +115,19 @@ final class SourceTotals: @unchecked Sendable {
     private var clock: Clock
     private var model: Model?
     private var replaceFails = false
+    private var _saveCountForTesting = 0
+
+    internal var saveCountForTesting: Int {
+        lock.withLock { _saveCountForTesting }
+    }
+
+    /// True only when the totals file is readable and still needs its initial Obsidian baseline.
+    var needsObsidianBaseline: Bool {
+        lock.withLock {
+            guard let model else { return false }
+            return !model.obsidian.baseline
+        }
+    }
 
     init(directory: URL, clock: Clock) {
         fileURL = directory.appendingPathComponent(Self.fileName)
@@ -153,13 +167,11 @@ final class SourceTotals: @unchecked Sendable {
     func applyCapture(segmentID: String, audioMilliseconds: Int, screenMilliseconds: Int) -> SourceTotalsOutcome {
         mutate { model in
             var changed = false
-            if !model.audio.segments.contains(segmentID) {
-                model.audio.segments.append(segmentID)
+            if model.audio.insertSegment(segmentID) {
                 addMilliseconds(max(0, audioMilliseconds), into: &model.audio)
                 changed = true
             }
-            if !model.screen.segments.contains(segmentID) {
-                model.screen.segments.append(segmentID)
+            if model.screen.insertSegment(segmentID) {
                 addMilliseconds(max(0, screenMilliseconds), into: &model.screen)
                 changed = true
             }
@@ -290,23 +302,47 @@ final class SourceTotals: @unchecked Sendable {
 
     /// One imported file, counted once per intake by its queue ID (never double-counted on retry or send-again).
     func applyImport(id: String) -> SourceTotalsOutcome {
-        mutate { model in
-            if model.imports.ids.contains(id) { return false }
-            model.imports.ids.insert(id)
-            model.imports.total += 1
-            model.imports.last = Self.iso(clock.now)
-            return true
+        applyImports([id])
+    }
+
+    /// Counts a batch of imported files in a single atomic save.
+    func applyImports(_ ids: [String]) -> SourceTotalsOutcome {
+        guard !ids.isEmpty else { return .unchanged }
+        return mutate { model in
+            var changed = false
+            var stamp: String?
+            for id in ids {
+                if model.imports.ids.contains(id) { continue }
+                model.imports.ids.insert(id)
+                model.imports.total += 1
+                if stamp == nil { stamp = Self.iso(clock.now) }
+                model.imports.last = stamp
+                changed = true
+            }
+            return changed
         }
     }
 
     /// One folder item, counted once by its stable event identity across retries.
     func applyFolderItem(id: String) -> SourceTotalsOutcome {
-        mutate { model in
-            if model.folders.ids.contains(id) { return false }
-            model.folders.ids.insert(id)
-            model.folders.total += 1
-            model.folders.last = Self.iso(clock.now)
-            return true
+        applyFolderItems([id])
+    }
+
+    /// Counts a batch of delivered folder items in a single atomic save.
+    func applyFolderItems(_ ids: [String]) -> SourceTotalsOutcome {
+        guard !ids.isEmpty else { return .unchanged }
+        return mutate { model in
+            var changed = false
+            var stamp: String?
+            for id in ids {
+                if model.folders.ids.contains(id) { continue }
+                model.folders.ids.insert(id)
+                model.folders.total += 1
+                if stamp == nil { stamp = Self.iso(clock.now) }
+                model.folders.last = stamp
+                changed = true
+            }
+            return changed
         }
     }
 
@@ -328,20 +364,36 @@ final class SourceTotals: @unchecked Sendable {
         return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
     }
 
+    private final class ISOFormattersBox: @unchecked Sendable {
+        let fractional: ISO8601DateFormatter
+        let plain: ISO8601DateFormatter
+
+        init() {
+            let frac = ISO8601DateFormatter()
+            frac.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+            frac.timeZone = TimeZone(secondsFromGMT: 0)
+            self.fractional = frac
+
+            let p = ISO8601DateFormatter()
+            p.formatOptions = [.withInternetDateTime]
+            p.timeZone = TimeZone(secondsFromGMT: 0)
+            self.plain = p
+        }
+    }
+
+    private static let isoFormattersLock = OSAllocatedUnfairLock(initialState: ISOFormattersBox())
+
     static func iso(_ date: Date) -> String {
-        let formatter = ISO8601DateFormatter()
-        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        formatter.timeZone = TimeZone(secondsFromGMT: 0)
-        return formatter.string(from: date)
+        isoFormattersLock.withLock { box in
+            box.fractional.string(from: date)
+        }
     }
 
     static func parseInstant(_ text: String) -> Date? {
-        let fractional = ISO8601DateFormatter()
-        fractional.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        if let date = fractional.date(from: text) { return date }
-        let plain = ISO8601DateFormatter()
-        plain.formatOptions = [.withInternetDateTime]
-        return plain.date(from: text)
+        isoFormattersLock.withLock { box in
+            if let date = box.fractional.date(from: text) { return date }
+            return box.plain.date(from: text)
+        }
     }
 
     /// Half-open placement of a finished segment. A missing zone uses `timeZone`.
@@ -437,6 +489,7 @@ final class SourceTotals: @unchecked Sendable {
             } else {
                 try FileManager.default.moveItem(at: temporary, to: fileURL)
             }
+            _saveCountForTesting += 1
             return true
         } catch {
             try? FileManager.default.removeItem(at: temporary)
@@ -454,6 +507,21 @@ final class SourceTotals: @unchecked Sendable {
         var started: String
         var last: String?
         var segments: [String]
+        private var segmentSet: Set<String>
+
+        init(totalMilliseconds: Int, started: String, last: String?, segments: [String]) {
+            self.totalMilliseconds = totalMilliseconds
+            self.started = started
+            self.last = last
+            self.segments = segments
+            self.segmentSet = Set(segments)
+        }
+
+        mutating func insertSegment(_ id: String) -> Bool {
+            guard segmentSet.insert(id).inserted else { return false }
+            segments.append(id)
+            return true
+        }
 
         var viewSeconds: Int { totalMilliseconds / 1000 }
         var viewRemainder: Int { totalMilliseconds % 1000 }

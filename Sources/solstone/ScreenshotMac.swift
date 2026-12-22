@@ -7,6 +7,7 @@ import CoreServices
 import CryptoKit
 import Darwin
 import Foundation
+import os
 
 enum ScreenshotMac {
     static let captureDomain = "com.apple.screencapture"
@@ -115,9 +116,196 @@ final class ScreenshotReadCache: @unchecked Sendable {
     }
 }
 
+/// Per-reader cache of settled screenshot-mark and Spotlight creation-date probes keyed by
+/// file identity (`dev`, `ino`, `size`, `mtime`, `ctime`). Instance-owned so multi-folder
+/// scans never evict one another and parallel test suites never share state.
+final class ScreenshotMarkCache: @unchecked Sendable {
+    static let defaultMaxEntries = 16_384
+    static let defaultNegativeTTL: TimeInterval = 300
+
+    struct Key: Hashable, Sendable {
+        var path: String
+        var dev: dev_t
+        var ino: ino_t
+        var size: Int64
+        var mtimeSec: Int
+        var mtimeNsec: Int
+        var ctimeSec: Int
+        var ctimeNsec: Int
+
+        init(path: String, info: stat) {
+            self.path = path
+            self.dev = info.st_dev
+            self.ino = info.st_ino
+            self.size = info.st_size
+            self.mtimeSec = info.st_mtimespec.tv_sec
+            self.mtimeNsec = info.st_mtimespec.tv_nsec
+            self.ctimeSec = info.st_ctimespec.tv_sec
+            self.ctimeNsec = info.st_ctimespec.tv_nsec
+        }
+    }
+
+    struct ProbeResult: Equatable, Sendable {
+        var marked: Bool
+        var spotlightDate: Date?
+    }
+
+    private enum CachedValue {
+        case marked(spotlightDate: Date)
+        case notMarked(cachedAt: Date)
+    }
+
+    private struct Slot {
+        var key: Key
+        var value: CachedValue
+        var seq: UInt64
+    }
+
+    private struct State {
+        var entries: [String: Slot] = [:]
+        var nextSeq: UInt64 = 0
+        var lastCapacitySweepSeq: UInt64 = 0
+    }
+
+    private let maxEntries: Int
+    private let negativeTTL: TimeInterval
+    private let probe: @Sendable (String) -> ProbeResult
+    private let lock = OSAllocatedUnfairLock(initialState: State())
+
+    init(
+        maxEntries: Int = defaultMaxEntries,
+        negativeTTL: TimeInterval = defaultNegativeTTL,
+        probe: @escaping @Sendable (String) -> ProbeResult = ScreenshotMacReader.probeMarkAndSpotlightDate
+    ) {
+        self.maxEntries = maxEntries
+        self.negativeTTL = negativeTTL
+        self.probe = probe
+    }
+
+    func lookup(path: String, info: stat, isDataless: Bool, now: Date) -> ProbeResult {
+        let key = Key(path: path, info: info)
+        if let hit = lock.withLock({ state -> ProbeResult? in
+            guard var slot = state.entries[path], slot.key == key else { return nil }
+            switch slot.value {
+            case .marked(let date):
+                state.nextSeq &+= 1
+                slot.seq = state.nextSeq
+                state.entries[path] = slot
+                return ProbeResult(marked: true, spotlightDate: date)
+            case .notMarked(let cachedAt):
+                guard !isDataless, now >= cachedAt, now.timeIntervalSince(cachedAt) < negativeTTL else {
+                    state.entries.removeValue(forKey: path)
+                    return nil
+                }
+                state.nextSeq &+= 1
+                slot.seq = state.nextSeq
+                state.entries[path] = slot
+                return ProbeResult(marked: false, spotlightDate: nil)
+            }
+        }) {
+            return hit
+        }
+
+        let result = probe(path)
+        let mtime = Date(
+            timeIntervalSince1970: Double(info.st_mtimespec.tv_sec) + Double(info.st_mtimespec.tv_nsec) / 1_000_000_000
+        )
+        let ctime = Date(
+            timeIntervalSince1970: Double(info.st_ctimespec.tv_sec) + Double(info.st_ctimespec.tv_nsec) / 1_000_000_000
+        )
+        let mtimeSettled = FolderSyncFiles.hasSettled(modified: mtime, now: now, delay: ScreenshotMac.stableAfter)
+        let ctimeSettled = FolderSyncFiles.hasSettled(modified: ctime, now: now, delay: ScreenshotMac.stableAfter)
+
+        let toStore: CachedValue?
+        if result.marked {
+            // Never permanently cache `spotlightDate == nil`: Spotlight indexing may still be in flight.
+            if let date = result.spotlightDate {
+                toStore = .marked(spotlightDate: date)
+            } else {
+                toStore = nil
+            }
+        } else if !isDataless && mtimeSettled && ctimeSettled {
+            toStore = .notMarked(cachedAt: now)
+        } else {
+            toStore = nil
+        }
+
+        if let toStore {
+            lock.withLock { state in
+                guard maxEntries > 0 else { return }
+                state.nextSeq &+= 1
+                if state.entries[path] != nil || state.entries.count < maxEntries {
+                    state.entries[path] = Slot(key: key, value: toStore, seq: state.nextSeq)
+                    return
+                }
+                let isMarked: Bool
+                if case .marked = toStore { isMarked = true } else { isMarked = false }
+                let sweepCadence = UInt64(max(1, maxEntries / 4))
+                let shouldSweep = isMarked || (state.nextSeq &- state.lastCapacitySweepSeq >= sweepCadence)
+                if shouldSweep {
+                    state.lastCapacitySweepSeq = state.nextSeq
+                    state.entries = state.entries.filter { _, slot in
+                        if case .notMarked(let cachedAt) = slot.value {
+                            return now >= cachedAt && now.timeIntervalSince(cachedAt) < negativeTTL
+                        }
+                        return true
+                    }
+                }
+                if state.entries.count < maxEntries {
+                    state.entries[path] = Slot(key: key, value: toStore, seq: state.nextSeq)
+                    return
+                }
+                // Scan-resistant capacity policy: never thrash the warm working set for transient
+                // `.notMarked` misses on folders larger than `maxEntries`, and evict in amortized
+                // 25% batches (preferring oldest `.notMarked` before `.marked`) when caching a
+                // confirmed `.marked` screenshot.
+                guard isMarked else { return }
+                let evictCount = max(1, maxEntries / 4)
+                let victims = state.entries.sorted { lhs, rhs in
+                    let lhsMarked: Bool
+                    if case .marked = lhs.value.value { lhsMarked = true } else { lhsMarked = false }
+                    let rhsMarked: Bool
+                    if case .marked = rhs.value.value { rhsMarked = true } else { rhsMarked = false }
+                    if lhsMarked != rhsMarked { return !lhsMarked }
+                    return lhs.value.seq < rhs.value.seq
+                }.prefix(evictCount).map(\.key)
+                for oldPath in victims {
+                    state.entries.removeValue(forKey: oldPath)
+                }
+                state.entries[path] = Slot(key: key, value: toStore, seq: state.nextSeq)
+            }
+        }
+        return result
+    }
+
+    /// Prunes entries strictly under `root` not seen during a complete walk of `root`,
+    /// preserving entries cached for other watched folders.
+    func pruneUnder(root: String, keeping seenPaths: Set<String>) {
+        let prefix = root.hasSuffix("/") ? root : root + "/"
+        lock.withLock { state in
+            state.entries = state.entries.filter { path, _ in
+                if path.hasPrefix(prefix) {
+                    return seenPaths.contains(path)
+                }
+                return true
+            }
+        }
+    }
+
+    var count: Int {
+        lock.withLock { $0.entries.count }
+    }
+}
+
 struct ScreenshotMacReader: ScreenshotReading {
     var glowPrivacy: GlowPrivacy? = nil
     let cache = ScreenshotReadCache()
+    let markCache: ScreenshotMarkCache
+
+    init(glowPrivacy: GlowPrivacy? = nil, markCache: ScreenshotMarkCache = ScreenshotMarkCache()) {
+        self.glowPrivacy = glowPrivacy
+        self.markCache = markCache
+    }
 
     func systemFolder() -> ScreenshotFolder { ScreenshotMac.systemFolder() }
 
@@ -129,6 +317,7 @@ struct ScreenshotMacReader: ScreenshotReading {
         let url = URL(fileURLWithPath: folder.path, isDirectory: true)
         var files: [ScreenshotCandidate] = []
         var stubPaths: [String] = []
+        var seenPaths = Set<String>()
         let result = FolderSyncFiles.withAccess(to: url) {
             FolderSyncFiles.withoutMaterialization {
                 FolderSyncFiles.list(folder.path) { entry in
@@ -138,15 +327,29 @@ struct ScreenshotMacReader: ScreenshotReading {
                         stubPaths.append(url.appendingPathComponent(target).path)
                     }
                     guard !entry.isHidden else { return }
-                    guard Self.marked(entry.path) else {
+                    seenPaths.insert(entry.path)
+                    let probe = markCache.lookup(
+                        path: entry.path,
+                        info: entry.info,
+                        isDataless: entry.isDataless,
+                        now: now
+                    )
+                    guard probe.marked else {
                         if entry.isDataless { files.append(Self.deferred(path: entry.path)) }
                         return
                     }
                     let child = URL(fileURLWithPath: entry.path)
                     let values = try? child.resourceValues(forKeys: [.creationDateKey])
                     if let privacy = glowPrivacy,
-                       privacy.excludes(Self.spotlightDate(entry.path) ?? values?.creationDate ?? entry.modified) { return }
-                    files.append(Self.read(child, entry: entry, created: values?.creationDate, now: now, cache: cache))
+                       privacy.excludes(probe.spotlightDate ?? values?.creationDate ?? entry.modified) { return }
+                    files.append(Self.read(
+                        child,
+                        entry: entry,
+                        created: values?.creationDate,
+                        now: now,
+                        cache: cache,
+                        spotlightDate: .some(probe.spotlightDate)
+                    ))
                 }
             }
         }
@@ -155,6 +358,7 @@ struct ScreenshotMacReader: ScreenshotReading {
             let named = Set(files.map(\.path))
             files.append(contentsOf: stubPaths.filter { !named.contains($0) }.map(Self.deferred))
             cache.keep(paths: Set(files.map(\.path)))
+            markCache.pruneUnder(root: folder.path, keeping: seenPaths)
             return .files(files)
         case .denied: return .denied
         case .missing: return .missing
@@ -188,6 +392,22 @@ struct ScreenshotMacReader: ScreenshotReading {
         return spotlightBool(path)
     }
 
+    /// Probes screenshot mark and Spotlight creation date using at most one `MDItemCreate`
+    /// when xattr is absent, skipping the creation date query for non-screenshots.
+    static func probeMarkAndSpotlightDate(_ path: String) -> ScreenshotMarkCache.ProbeResult {
+        if xattrBool(path) {
+            return ScreenshotMarkCache.ProbeResult(marked: true, spotlightDate: spotlightDate(path))
+        }
+        guard let item = MDItemCreate(kCFAllocatorDefault, path as CFString) else {
+            return ScreenshotMarkCache.ProbeResult(marked: false, spotlightDate: nil)
+        }
+        guard (MDItemCopyAttribute(item, ScreenshotMac.isScreenCaptureName as CFString) as? Bool) == true else {
+            return ScreenshotMarkCache.ProbeResult(marked: false, spotlightDate: nil)
+        }
+        let date = MDItemCopyAttribute(item, kMDItemContentCreationDate) as? Date
+        return ScreenshotMarkCache.ProbeResult(marked: true, spotlightDate: date)
+    }
+
     private static func xattrBool(_ path: String) -> Bool {
         let size = getxattr(path, ScreenshotMac.screenCaptureAttribute, nil, 0, 0, 0)
         guard size > 0, size < 1 << 20 else { return false }
@@ -205,11 +425,22 @@ struct ScreenshotMacReader: ScreenshotReading {
     }
 
     static func read(
-        _ url: URL, entry: FolderSyncFile, created: Date?, now: Date, cache: ScreenshotReadCache? = nil
+        _ url: URL,
+        entry: FolderSyncFile,
+        created: Date?,
+        now: Date,
+        cache: ScreenshotReadCache? = nil,
+        spotlightDate resolvedSpotlightDate: Date?? = nil
     ) -> ScreenshotCandidate {
         let path = entry.path
         let mtime = entry.modified
-        let platform = spotlightDate(path) ?? created
+        let spotDate: Date?
+        if let resolvedSpotlightDate {
+            spotDate = resolvedSpotlightDate
+        } else {
+            spotDate = spotlightDate(path)
+        }
+        let platform = spotDate ?? created
         let size = Int(entry.size)
         let stable = FolderSyncFiles.hasSettled(modified: mtime, now: now, delay: ScreenshotMac.stableAfter)
         let key = ScreenshotReadCache.Key(
