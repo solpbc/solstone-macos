@@ -3591,7 +3591,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent."
+            "value": "Aktualisierungsprüfungen holen signierte Aktualisierungsdateien von updates.solstone.app und hinterlassen gewöhnliche Serverprotokolle, wie beim Besuch jeder Website. es werden keine Nutzungsdaten gesendet."
           }
         },
         "en-US": {
@@ -3603,49 +3603,49 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent."
+            "value": "las comprobaciones de actualización obtienen archivos de actualización firmados de updates.solstone.app y dejan registros ordinarios del servidor, como al visitar cualquier sitio web. no se envían datos de uso."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent."
+            "value": "les vérifications récupèrent des fichiers de mise à jour signés sur updates.solstone.app et laissent des logs serveur ordinaires, comme la visite d’un site web. aucune donnée d’utilisation n’est envoyée."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent."
+            "value": "अपडेट की जाँच updates.solstone.app से हस्ताक्षरित अपडेट फ़ाइलें मँगाती है और किसी भी वेबसाइट पर जाने की तरह सामान्य सर्वर लॉग छोड़ती है। इस्तेमाल का कोई डेटा नहीं भेजा जाता।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent."
+            "value": "i controlli di aggiornamento recuperano file di aggiornamento firmati da updates.solstone.app e lasciano registri server ordinari, come visitare qualsiasi sito web. non vengono inviati dati di utilizzo."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent."
+            "value": "အပ်ဒိတ် စစ်ဆေးမှုများသည် updates.solstone.app မှ လက်မှတ်ထိုးထားသည့် ဖိုင်များကို ရယူပြီး ဝဘ်ဆိုက်ဝင်သကဲ့သို့ သာမန် ဆာဗာ မှတ်တမ်းများ ကျန်ရှိသည်။ အသုံးပြုမှုအချက်အလက် မပို့ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent."
+            "value": "అప్‌డేట్ సరిచూపులు updates.solstone.app నుండి సంతకం చేసిన ఫైల్‌లను తెస్తాయి, ఏ వెబ్‌సైట్ లాగే సాధారణ సర్వర్ లాగ్‌లను ఉంచుతాయి. వినియోగ డేటా పంపబడదు."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent."
+            "value": "การตรวจสอบการอัปเดตจะดึงไฟล์อัปเดตที่ลงลายเซ็นแล้วจาก updates.solstone.app และทิ้งบันทึกระบบของเซิร์ฟเวอร์ตามปกติเหมือนเวลาเข้าเว็บไซต์ทั่วไป ไม่มีการส่งข้อมูลการใช้งาน"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "update checks fetch signed update files from updates.solstone.app and leave ordinary server logs, like visiting any website. no usage data is sent."
+            "value": "更新检查会从 updates.solstone.app 获取已签名的更新文件，并留下普通的服务器日志，就像访问任何网站一样。不会发送使用数据。"
           }
         }
       }

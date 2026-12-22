@@ -1918,7 +1918,7 @@ macos.updates.launcherror2 = no se pudo abrir la app del diario. consulta la ayu
 
 macos.updates.lookingforthelatestversionnow = buscando la versión más reciente ahora.
 
-macos.updates.nousagedataiseversentupdate = buscar actualizaciones descarga archivos firmados de updates.solstone.app y deja registros ordinarios del servidor, como al visitar cualquier sitio web. no se envían datos de uso.
+macos.updates.nousagedataiseversentupdate = las comprobaciones de actualización obtienen archivos de actualización firmados de updates.solstone.app y dejan registros ordinarios del servidor, como al visitar cualquier sitio web. no se envían datos de uso.
 
 macos.updates.ofdownloaded = { $received } de { $total } descargado.
 

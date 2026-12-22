@@ -2288,7 +2288,7 @@ macos.updates.launcherror2 = non è stato possibile aprire l'app del diario. con
 
 macos.updates.lookingforthelatestversionnow = si cerca l'ultima versione ora.
 
-macos.updates.nousagedataiseversentupdate = i controlli di aggiornamento scaricano file firmati da updates.solstone.app e lasciano normali registri server, come qualsiasi sito. non vengono inviati dati di utilizzo.
+macos.updates.nousagedataiseversentupdate = i controlli di aggiornamento recuperano file di aggiornamento firmati da updates.solstone.app e lasciano registri server ordinari, come visitare qualsiasi sito web. non vengono inviati dati di utilizzo.
 
 macos.updates.ofdownloaded = { $received } di { $total } scaricati.
 
