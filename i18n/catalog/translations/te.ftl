@@ -1602,7 +1602,7 @@ macos.terminalcontinuityplan.status = స్థితి{ $slot0 }{ $value0 }
 
 macos.terminaltakeover.journalunreachable = జర్నల్‌తో కనెక్ట్ కాలేదు
 
-macos.ui.accessibility = యాక్సెసిబిలిటీ
+macos.ui.accessibility = Accessibility
 
 macos.ui.addresses = చిరునామాలు
 
@@ -2908,7 +2908,7 @@ macos.deck.tile.menu.later = తర్వాతికి జరపండి
 
 macos.deck.tile.menu.unpin = హోమ్ నుండి తీసివేయండి
 
-macos.deck.tile.offline = కనెక్ట్ అయ్యాక తెరుస్తుంది
+macos.deck.tile.offline = కనెక్ట్ అయ్యాక తెరుచుకుంటుంది
 
 macos.deck.tile.origin.agent = { $agent } చేసింది
 
@@ -3145,7 +3145,7 @@ macos.desktopimportpage.discovery.actiontryagain = మళ్ళీ ప్రయ�
 
 macos.desktopimportpage.discovery.actionturnoff = ఆఫ్ చేయండి
 
-macos.desktopimportpage.discovery.alldismissed = ఈ తనిఖీలోని అన్ని సూచనలు తీసివేయబడ్డాయి.
+macos.desktopimportpage.discovery.alldismissed = ఈ తనిఖీలోని అన్ని సూచనలు వదిలివేయబడ్డాయి.
 
 macos.desktopimportpage.discovery.cancelled = తనిఖీ రద్దు చేయబడింది.
 
@@ -3169,11 +3169,11 @@ macos.desktopimportpage.discovery.confirmhealthsized = దిగుమతి ప
 
 macos.desktopimportpage.discovery.confirmhealthunsized = దిగుమతి ప్రాసెసింగ్ కోసం మొత్తం ఫైల్ మీ జర్నల్‌కు వెళ్తుంది. ఏదైనా చేర్చే ముందు మీరు ప్రివ్యూ చేసి నిర్ధారించడానికి మీ జర్నల్ దాన్ని ఒక గంట పాటు ఉంచి, ప్రక్రియ ముగిసిన తర్వాత అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
 
-macos.desktopimportpage.discovery.confirmmacjournalfolder = ఈ mac ఈ ఫోల్డర్‌లోని ఎంట్రీలు, ఫోటోలు మరియు ఆడియోను దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు ఒక ఎగుమతిగా ప్యాకేజ్ చేస్తుంది, అవసరమైతే ఫోటోలను మారుస్తుంది. మీ జర్నల్ దాన్ని తనిఖీ చేసి, దిగుమతి పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+macos.desktopimportpage.discovery.confirmmacjournalfolder = ఈ mac ఈ ఫోల్డర్‌లోని ఎంట్రీలు, ఫోటోలు మరియు ఆడియోను దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు ఒక ఎగుమతిగా ప్యాకేజ్ చేస్తుంది, అవసరమైతే ఫోటోలను కన్వర్ట్ చేస్తుంది. మీ జర్నల్ దాన్ని తనిఖీ చేసి, దిగుమతి పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipsized = ఈ mac ఈ { $size } ఫైల్‌లోని ఎంట్రీలు, ఫోటోలు మరియు ఆడియోను దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు ఒక ఎగుమతిగా ప్యాకేజ్ చేస్తుంది, అవసరమైతే ఫోటోలను మారుస్తుంది. ఇది Apple Journal ఎగుమతి కాకపోతే లేదా ప్యాకేజ్ చేయలేకపోతే, మీ జర్నల్‌కు ఏమీ వెళ్ళదు. మీ జర్నల్ ఆ ఎగుమతిని తనిఖీ చేసి, దిగుమతి పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = ఈ mac ఈ { $size } ఫైల్‌లోని ఎంట్రీలు, ఫోటోలు మరియు ఆడియోను దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు ఒక ఎగుమతిగా ప్యాకేజ్ చేస్తుంది, అవసరమైతే ఫోటోలను కన్వర్ట్ చేస్తుంది. ఇది Apple Journal ఎగుమతి కాకపోతే లేదా ప్యాకేజ్ చేయలేకపోతే, మీ జర్నల్‌కు ఏమీ వెళ్ళదు. మీ జర్నల్ ఆ ఎగుమతిని తనిఖీ చేసి, దిగుమతి పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipunsized = ఈ mac ఈ ఫైల్‌లోని ఎంట్రీలు, ఫోటోలు మరియు ఆడియోను దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు ఒక ఎగుమతిగా ప్యాకేజ్ చేస్తుంది, అవసరమైతే ఫోటోలను మారుస్తుంది. ఇది Apple Journal ఎగుమతి కాకపోతే లేదా ప్యాకేజ్ చేయలేకపోతే, మీ జర్నల్‌కు ఏమీ వెళ్ళదు. మీ జర్నల్ ఆ ఎగుమతిని తనిఖీ చేసి, దిగుమతి పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = ఈ mac ఈ ఫైల్‌లోని ఎంట్రీలు, ఫోటోలు మరియు ఆడియోను దిగుమతి ప్రాసెసింగ్ కోసం మీ జర్నల్‌కు ఒక ఎగుమతిగా ప్యాకేజ్ చేస్తుంది, అవసరమైతే ఫోటోలను కన్వర్ట్ చేస్తుంది. ఇది Apple Journal ఎగుమతి కాకపోతే లేదా ప్యాకేజ్ చేయలేకపోతే, మీ జర్నల్‌కు ఏమీ వెళ్ళదు. మీ జర్నల్ ఆ ఎగుమతిని తనిఖీ చేసి, దిగుమతి పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
 
 macos.desktopimportpage.discovery.confirmmixedbloggersized = ఈ దిగుమతి Bloggerని మాత్రమే తెచ్చినా, దిగుమతి ప్రాసెసింగ్ కోసం మొత్తం { $size } ఫైల్ మీ జర్నల్‌కు వెళ్తుంది. మీ జర్నల్ దాన్ని తనిఖీ చేసి, దిగుమతి పూర్తయ్యాక అప్‌లోడ్ చేసిన కాపీని ఆటోమేటిక్‌గా తొలగిస్తుంది.
 
@@ -3219,21 +3219,21 @@ macos.desktopimportpage.discovery.detailstoggle = తనిఖీ ఏమి చ�
 
 macos.desktopimportpage.discovery.dismissedtoggle = వదిలివేసినవి ({ $count })
 
-macos.desktopimportpage.discovery.emptyclean = { $folder }లో మద్దతు ఉన్న ఎగుమతులు ఏవీ కనబడలేదు.
+macos.desktopimportpage.discovery.emptyclean = { $folder } ఫోల్డర్‌లో మద్దతు ఉన్న ఎగుమతులు ఏవీ కనబడలేదు.
 
-macos.desktopimportpage.discovery.emptypartial = { $folder }లో మద్దతు ఉన్న ఎగుమతులు కనబడలేదు, కానీ కొన్ని అంశాలను తనిఖీ చేయలేకపోయాము.
+macos.desktopimportpage.discovery.emptypartial = { $folder } ఫోల్డర్‌లో మద్దతు ఉన్న ఎగుమతులు కనబడలేదు, కానీ కొన్ని అంశాలను తనిఖీ చేయడం సాధ్యం కాలేదు.
 
 macos.desktopimportpage.discovery.heading = ఎగుమతులను కనుగొనండి
 
 macos.desktopimportpage.discovery.issueaccess = solstone యాప్ ఈ అంశాన్ని తెరవలేకపోయింది. ఫోల్డర్ అనుమతులను తనిఖీ చేయండి లేదా మరో ఫోల్డర్ ఎంచుకోండి.
 
-macos.desktopimportpage.discovery.issuechanged = చివరి తనిఖీ తర్వాత ఈ అంశం మారింది. అప్‌డేట్ చేసిన వివరాలను చూసి మళ్ళీ ఎంచుకోండి.
+macos.desktopimportpage.discovery.issuechanged = చివరి తనిఖీ తర్వాత ఈ అంశం మారింది. అప్‌డేట్ చేసిన వివరాలను సమీక్షించి మళ్ళీ ఎంచుకోండి.
 
 macos.desktopimportpage.discovery.issuefailed = ఈ అంశాన్ని దిగుమతి కోసం సిద్ధం చేయలేకపోయాము. మీ జర్నల్‌కు ఏమీ పంపబడలేదు.
 
-macos.desktopimportpage.discovery.issuegone = ఆ అంశం ఇక { $folder }లో లేదు. జాబితాను రిఫ్రెష్ చేయడానికి మళ్ళీ తనిఖీ చేయండి.
+macos.desktopimportpage.discovery.issuegone = ఆ అంశం ఇక { $folder } ఫోల్డర్‌లో లేదు. జాబితాను రిఫ్రెష్ చేయడానికి మళ్ళీ తనిఖీ చేయండి.
 
-macos.desktopimportpage.discovery.issueunavailable = ఈ దిగుమతి కోసం మీ జర్నల్‌ను నిర్ధారించలేకపోయాము. మీ జర్నల్ కనెక్షన్ తనిఖీ చేసి మళ్ళీ ప్రయత్నించండి.
+macos.desktopimportpage.discovery.issueunavailable = ఈ దిగుమతి కోసం మీ జర్నల్‌ను నిర్ధారించడం సాధ్యం కాలేదు. మీ జర్నల్ కనెక్షన్ తనిఖీ చేసి మళ్ళీ ప్రయత్నించండి.
 
 macos.desktopimportpage.discovery.kindblogger = సంభావ్య Blogger ఎగుమతి
 
@@ -3291,11 +3291,11 @@ macos.desktopimportpage.discovery.onetimecloudheadline = solstone యాప్ {
 
 macos.desktopimportpage.discovery.otherheader = ఒకసారి తనిఖీ · { $folder }
 
-macos.desktopimportpage.discovery.othersubnote = పునరావృత తనిఖీలు { $repeatfolder }లోనే ఉంటాయి.
+macos.desktopimportpage.discovery.othersubnote = పునరావృత తనిఖీలు { $repeatfolder } ఫోల్డర్‌లోనే ఉంటాయి.
 
-macos.desktopimportpage.discovery.overlaponetime = { $folder } "ఫోల్డర్‌లు"లో కూడా సింక్ అవుతోంది. ఇక్కడ ఎగుమతులను తనిఖీ చేయడం వేరుగా ఉంటుంది మరియు "ఫోల్డర్‌లు"లో సింక్‌ను మార్చదు.
+macos.desktopimportpage.discovery.overlaponetime = "ఫోల్డర్‌లు"లో కూడా { $folder } సింక్ అవుతోంది. ఇక్కడ ఎగుమతుల కోసం తనిఖీ చేయడం వేరుగా ఉంటుంది మరియు "ఫోల్డర్‌లు"లో సింక్‌ను మార్చదు.
 
-macos.desktopimportpage.discovery.overlaprepeat = { $folder } "ఫోల్డర్‌లు"లో కూడా సింక్ అవుతోంది. ఇక్కడ ఎగుమతులను తనిఖీ చేయడం వేరుగా ఉంటుంది; దీన్ని ఆఫ్ చేసినా అది "ఫోల్డర్‌లు"లో సింక్ అవుతూనే ఉంటుంది.
+macos.desktopimportpage.discovery.overlaprepeat = "ఫోల్డర్‌లు"లో కూడా { $folder } సింక్ అవుతోంది. ఇక్కడ ఎగుమతుల కోసం తనిఖీ చేయడం వేరుగా ఉంటుంది; దీన్ని ఆఫ్ చేసినా అది "ఫోల్డర్‌లు"లో సింక్ అవుతూనే ఉంటుంది.
 
 macos.desktopimportpage.discovery.oversizechip = చాలా పెద్దది
 
@@ -3343,28 +3343,28 @@ macos.desktopimportpage.discovery.repeatmeta = చివరి తనిఖీ {
 
 macos.desktopimportpage.discovery.repeatmetapartial = చివరి తనిఖీ { $when } · కొన్ని అంశాలు దాటవేయబడ్డాయి
 
-macos.desktopimportpage.discovery.repeatoptinempty = మీరు ఇంకా రాని ఎగుమతిని అభ్యర్థించి ఉంటే, solstone యాప్ ప్రారంభమైనప్పుడు, ఈ mac మేల్కొన్నప్పుడు, మీరు దిగుమతి తెరిచినప్పుడు మరియు యాప్ నడుస్తున్నప్పుడు సుమారు ప్రతి 15 నిమిషాలకు { $folder } ఫోల్డర్‌ను మళ్ళీ తనిఖీ చేయండి. పునరావృత తనిఖీలు ఇక్కడి లోకల్ ZIP ఫైల్‌లు మరియు అన్‌ప్యాక్ చేసిన Apple Journal ఎగుమతి ఫోల్డర్‌లోని ఫైల్ జాబితాలను కూడా పరిశీలిస్తాయి మరియు కొత్త ఎగుమతి వచ్చినప్పుడు దిగుమతిపై సంఖ్యను చూపుతాయి.
+macos.desktopimportpage.discovery.repeatoptinempty = మీరు ఇంకా రాని ఎగుమతిని అభ్యర్థించి ఉంటే, solstone యాప్ ప్రారంభమైనప్పుడు, ఈ mac మేల్కొన్నప్పుడు, మీరు దిగుమతి తెరిచినప్పుడు మరియు యాప్ నడుస్తున్నప్పుడు సుమారు ప్రతి 15 నిమిషాలకు { $folder } ఫోల్డర్‌ను యాప్ మళ్ళీ తనిఖీ చేయగలదు. పునరావృత తనిఖీలు ఇక్కడి లోకల్ ZIP ఫైల్‌లలోని, అలాగే అన్‌ప్యాక్ చేసిన ఏదైనా Apple Journal ఎగుమతి ఫోల్డర్‌లోని ఫైల్ జాబితాలను కూడా పరిశీలిస్తాయి మరియు కొత్త ఎగుమతి వచ్చినప్పుడు దిగుమతిపై సంఖ్యను చూపుతాయి.
 
 macos.desktopimportpage.discovery.repeatoptinenable = { $folder } ఫోల్డర్‌ను తనిఖీ చేస్తూ ఉండండి
 
 macos.desktopimportpage.discovery.repeatoptinheading = { $folder } ఫోల్డర్‌ను తనిఖీ చేస్తూ ఉండాలా?
 
-macos.desktopimportpage.discovery.repeatoptinmatches = solstone యాప్ ప్రారంభమైనప్పుడు, ఈ mac మేల్కొన్నప్పుడు, మీరు దిగుమతి తెరిచినప్పుడు మరియు యాప్ నడుస్తున్నప్పుడు సుమారు ప్రతి 15 నిమిషాలకు { $folder } ఫోల్డర్‌ను మళ్ళీ తనిఖీ చేయండి. పునరావృత తనిఖీలు ఇక్కడి లోకల్ ZIP ఫైల్‌లు మరియు అన్‌ప్యాక్ చేసిన Apple Journal ఎగుమతి ఫోల్డర్‌లోని ఫైల్ జాబితాలను కూడా పరిశీలిస్తాయి. ఈ తనిఖీ ఫలితాలు అలాగే ఉంటాయి; తర్వాత వచ్చే కొత్త ఎగుమతులు మాత్రమే దిగుమతిపై సంఖ్యను చూపుతాయి.
+macos.desktopimportpage.discovery.repeatoptinmatches = solstone యాప్ ప్రారంభమైనప్పుడు, ఈ mac మేల్కొన్నప్పుడు, మీరు దిగుమతి తెరిచినప్పుడు మరియు యాప్ నడుస్తున్నప్పుడు సుమారు ప్రతి 15 నిమిషాలకు { $folder } ఫోల్డర్‌ను యాప్ మళ్ళీ తనిఖీ చేయగలదు. పునరావృత తనిఖీలు ఇక్కడి లోకల్ ZIP ఫైల్‌లలోని, అలాగే అన్‌ప్యాక్ చేసిన ఏదైనా Apple Journal ఎగుమతి ఫోల్డర్‌లోని ఫైల్ జాబితాలను కూడా పరిశీలిస్తాయి. ఈ తనిఖీ ఫలితాలు అలాగే ఉంటాయి; తర్వాత వచ్చే కొత్త ఎగుమతులు మాత్రమే దిగుమతిపై సంఖ్యను చూపుతాయి.
 
 macos.desktopimportpage.discovery.repeatoptinnotnow = ఇప్పుడు కాదు
 
-macos.desktopimportpage.discovery.scopedefault = మీ జర్నల్ దిగుమతి చేయగల ఎగుమతుల కోసం { $folder } ఫోల్డర్‌ను తనిఖీ చేయండి. తనిఖీ అక్కడి ఫైల్ పేర్లను, సంబంధితం కాని ZIP ఫైల్‌లతో సహా లోకల్ ZIP ఫైల్‌లు మరియు అన్‌ప్యాక్ చేసిన Apple Journal ఎగుమతి ఫోల్డర్‌లోని ఫైల్ జాబితాలను చదువుతుంది; ఎంట్రీల కంటెంట్ మూసే ఉంటుంది మరియు మీరు అంశాన్ని ఎంచుకునే వరకు ఏదీ మీ జర్నల్‌కు వెళ్ళదు.
+macos.desktopimportpage.discovery.scopedefault = మీ జర్నల్ దిగుమతి చేయగల ఎగుమతుల కోసం { $folder } ఫోల్డర్‌ను తనిఖీ చేయండి. తనిఖీ అక్కడి ఫైల్ పేర్లను, సంబంధితం కాని ZIP ఫైల్‌లతో సహా లోకల్ ZIP ఫైల్‌లలోని, అలాగే అన్‌ప్యాక్ చేసిన ఏదైనా Apple Journal ఎగుమతి ఫోల్డర్‌లోని ఫైల్ జాబితాలను చదువుతుంది; ఎంట్రీల కంటెంట్ మూసే ఉంటుంది మరియు మీరు అంశాన్ని ఎంచుకునే వరకు ఏదీ మీ జర్నల్‌కు వెళ్ళదు.
 
 macos.desktopimportpage.discovery.scopemanual = మీ జర్నల్ దిగుమతి చేయగల ఎగుమతులను తనిఖీ చేయడానికి లోకల్ ఫోల్డర్‌ను ఎంచుకోండి. తనిఖీ అక్కడి ఫైల్ పేర్లను, సంబంధితం కాని ZIP ఫైల్‌లతో సహా లోకల్ ZIP ఫైల్‌లు మరియు అన్‌ప్యాక్ చేసిన Apple Journal ఎగుమతి ఫోల్డర్‌లోని ఫైల్ జాబితాలను చదువుతుంది; ఎంట్రీల కంటెంట్ మూసే ఉంటుంది మరియు మీరు అంశాన్ని ఎంచుకునే వరకు ఏదీ మీ జర్నల్‌కు వెళ్ళదు.
 
 macos.desktopimportpage.discovery.skippedbody = ఏదీ దానంతట అదే డౌన్‌లోడ్ కాకుండా solstone యాప్ క్లౌడ్ ప్లేస్‌హోల్డర్‌లను దాటవేస్తుంది; అలాగే కొనసాగుతున్న డౌన్‌లోడ్‌లు, లింక్‌లు, దాచిన అంశాలు, ఎన్‌క్రిప్ట్ చేసిన లేదా చదవలేని ZIP ఫైల్‌లు, జాబితా పరిమితికి మించిన ఆర్కైవ్‌లు మరియు చాలా పెద్ద ఫోల్డర్ తనిఖీ పరిమితికి చేరితే మిగిలిన అంశాలను దాటవేస్తుంది.
 
 macos.desktopimportpage.discovery.skippedcounted.plural = { $count ->
-    [one] తనిఖీ చేయలేని { $count } అంశం { $folder }లో దాటవేయబడింది.
-   *[other] తనిఖీ చేయలేని { $count } అంశాలు { $folder }లో దాటవేయబడ్డాయి.
+    [one] తనిఖీ చేయలేని { $count } అంశం { $folder } ఫోల్డర్‌లో దాటవేయబడింది.
+   *[other] తనిఖీ చేయలేని { $count } అంశాలు { $folder } ఫోల్డర్‌లో దాటవేయబడ్డాయి.
 }
 
-macos.desktopimportpage.discovery.skippedlimit = { $folder }లోని కొన్ని అంశాలను తనిఖీ చేయలేకపోయాము.
+macos.desktopimportpage.discovery.skippedlimit = { $folder } ఫోల్డర్‌లోని కొన్ని అంశాలను తనిఖీ చేయడం సాధ్యం కాలేదు.
 
 macos.desktopimportpage.discovery.skippedtoggle = కొన్ని అంశాలు ఎందుకు దాటవేయబడ్డాయి
 
@@ -3389,7 +3389,7 @@ macos.desktopimportpage.discovery.stopped = { $folder } తనిఖీ ఆప�
 
 macos.desktopimportpage.discovery.stoppedmacnote = ఇది System Settingsలోని Files & Foldersని మార్చకుండా solstone యాప్‌లో ఫోల్డర్‌ను మరచిపోతుంది.
 
-macos.desktopimportpage.discovery.switchbody = { $oldfolder } తనిఖీ ఆగిపోతుంది మరియు సేవ్ చేసిన వదిలివేతలు తొలగించబడతాయి. మీరు ఇప్పటికే ఎంచుకున్న దిగుమతులపై ప్రభావం ఉండదు.
+macos.desktopimportpage.discovery.switchbody = { $oldfolder } తనిఖీ ఆగిపోతుంది మరియు దాని సేవ్ చేసిన వదిలివేతలు తొలగించబడతాయి. మీరు ఇప్పటికే ఎంచుకున్న దిగుమతులపై ప్రభావం ఉండదు.
 
 macos.desktopimportpage.discovery.switchconfirm = ఫోల్డర్ మార్చండి
 
@@ -3411,9 +3411,9 @@ macos.desktopimportpage.tilediscoverya11y.plural = { $count ->
 
 macos.info.nsdesktopfolderusagedescription = మీరు స్క్రీన్‌షాట్‌లను ఆన్ చేసినప్పుడు solstone యాప్ Desktopలోని స్క్రీన్‌షాట్‌లను స్వీకరిస్తుంది, లేదా మీరు ఎంచుకున్న ఫోల్డర్‌ల నుండి నోట్‌లు, ఫైల్‌లను స్వీకరిస్తుంది, లేదా మీరు అడిగినప్పుడు Desktopలో ఎగుమతులను తనిఖీ చేస్తుంది, మరియు మీరు ఎంచుకున్నవి మాత్రమే మీ జర్నల్‌లోకి వెళ్తాయి.
 
-macos.info.nsdocumentsfolderusagedescription = మీరు అడిగినప్పుడు solstone యాప్ Documentsలో ఎగుమతులను చూస్తుంది, లేదా మీరు ఎంచుకున్న ఫోల్డర్‌ల నుండి నోట్‌లు, స్క్రీన్‌షాట్‌లు లేదా ఫైల్‌లను స్వీకరిస్తుంది, మరియు మీరు ఎంచుకున్నవి మాత్రమే మీ జర్నల్‌లోకి వెళ్తాయి.
+macos.info.nsdocumentsfolderusagedescription = మీరు అడిగినప్పుడు solstone యాప్ Documentsలో ఎగుమతుల కోసం వెతుకుతుంది, లేదా మీరు ఎంచుకున్న ఫోల్డర్‌ల నుండి నోట్‌లు, స్క్రీన్‌షాట్‌లు లేదా ఫైల్‌లను స్వీకరిస్తుంది, మరియు మీరు ఎంచుకున్నవి మాత్రమే మీ జర్నల్‌లోకి వెళ్తాయి.
 
-macos.info.nsdownloadsfolderusagedescription = మీరు అడిగినప్పుడు solstone యాప్ Downloadsలో ఎగుమతులను చూస్తుంది, లేదా మీరు ఎంచుకున్న ఫోల్డర్‌ల నుండి నోట్‌లు, స్క్రీన్‌షాట్‌లు లేదా ఫైల్‌లను స్వీకరిస్తుంది, మరియు మీరు ఎంచుకున్నవి మాత్రమే మీ జర్నల్‌లోకి వెళ్తాయి.
+macos.info.nsdownloadsfolderusagedescription = మీరు అడిగినప్పుడు solstone యాప్ Downloadsలో ఎగుమతుల కోసం వెతుకుతుంది, లేదా మీరు ఎంచుకున్న ఫోల్డర్‌ల నుండి నోట్‌లు, స్క్రీన్‌షాట్‌లు లేదా ఫైల్‌లను స్వీకరిస్తుంది, మరియు మీరు ఎంచుకున్నవి మాత్రమే మీ జర్నల్‌లోకి వెళ్తాయి.
 
 macos.desktopimportpage.takeoutphotos.action.addmissingparts = లేని భాగాలను చేర్చండి…
 macos.desktopimportpage.takeoutphotos.action.addmoreparts = మరిన్ని భాగాలు చేర్చండి…
@@ -3550,14 +3550,14 @@ macos.desktopimportpage.takeoutphotos.details.unsupported = { $count ->
     [one] మద్దతు లేని ఫార్మాట్‌లోని 1 ఫోటోను దాటవేసింది
    *[other] మద్దతు లేని ఫార్మాట్‌లలోని { $display } ఫోటోలను దాటవేసింది
 }
-macos.desktopimportpage.takeoutphotos.empty.noeligible.body = ఈ ఎగుమతులో సరిచూడటానికి అర్హమైన JPEG లేదా PNG ఫోటోలేవీ solstone యాప్‌కు కనబడలేదు. మీ ఎగుమతి ఏ మార్పూ లేకుండా అలాగే ఉంటుంది.
+macos.desktopimportpage.takeoutphotos.empty.noeligible.body = ఈ ఎగుమతిలో సరిచూడటానికి అర్హమైన JPEG లేదా PNG ఫోటోలేవీ solstone యాప్‌కు కనబడలేదు. మీ ఎగుమతి ఏ మార్పూ లేకుండా అలాగే ఉంటుంది.
 macos.desktopimportpage.takeoutphotos.empty.noeligible.heading = సరిచూడటానికి అర్హమైన ఫోటోలు లేవు
 macos.desktopimportpage.takeoutphotos.empty.nomemorable.body = { $count ->
     [one] సరిచూసిన 1 ఫోటో గుర్తుండిపోయే ఫోటోగా ఎంపిక కాలేదు. మీ ఎగుమతి ఏ మార్పూ లేకుండా అలాగే ఉంటుంది.
    *[other] సరిచూసిన { $display } ఫోటోలలో ఏదీ గుర్తుండిపోయే ఫోటోగా ఎంపిక కాలేదు. మీ ఎగుమతి ఏ మార్పూ లేకుండా అలాగే ఉంటుంది.
 }
 macos.desktopimportpage.takeoutphotos.empty.nomemorable.heading = తీసుకురావడానికి గుర్తుండిపోయే ఫోటోలు లేవు
-macos.desktopimportpage.takeoutphotos.empty.nophotos.body = ఈ ఎగుమతులో సరిచూడటానికి ఫోటో ఫైల్‌లేవీ solstone యాప్‌కు కనబడలేదు. మీ ఎగుమతి ఏ మార్పూ లేకుండా అలాగే ఉంటుంది.
+macos.desktopimportpage.takeoutphotos.empty.nophotos.body = ఈ ఎగుమతిలో సరిచూడటానికి ఫోటో ఫైల్‌లేవీ solstone యాప్‌కు కనబడలేదు. మీ ఎగుమతి ఏ మార్పూ లేకుండా అలాగే ఉంటుంది.
 macos.desktopimportpage.takeoutphotos.empty.nophotos.heading = సరిచూడటానికి ఫోటోలు కనబడలేదు
 macos.desktopimportpage.takeoutphotos.failed.archive.body = ఒకటి లేదా అంతకంటే ఎక్కువ ఆర్కైవ్ భాగాలు పాడై ఉన్నట్టు లేదా అసంపూర్తిగా ఉన్నట్టు కనిపిస్తున్నాయి. సమస్య ఉన్న భాగాన్ని మళ్ళీ డౌన్‌లోడ్ చేయండి లేదా Google Takeout నుండి కొత్త ఎగుమతి కోరండి. తర్వాత మళ్ళీ ప్రయత్నించండి. ఏమీ కాపీ కాలేదు.
 macos.desktopimportpage.takeoutphotos.failed.archive.bodypartial = ఒకటి లేదా అంతకంటే ఎక్కువ ఆర్కైవ్ భాగాలు పాడై ఉన్నట్టు లేదా అసంపూర్తిగా ఉన్నట్టు కనిపిస్తున్నాయి. సమస్య ఉన్న భాగాన్ని మళ్ళీ డౌన్‌లోడ్ చేయండి లేదా Google Takeout నుండి కొత్త ఎగుమతి కోరండి. తర్వాత మిగిలిన ఫోటోలను తీసుకురావడానికి మళ్ళీ స్కాన్ చేయండి. మీ ఎగుమతి ఉన్న చోటే ఉంటుంది.
@@ -3640,7 +3640,7 @@ macos.desktopimportpage.takeoutphotos.issue.pickerlimit.body = మీరు ఒ�
 macos.desktopimportpage.takeoutphotos.issue.pickerlimit.heading = ఒకేసారి చాలా ఎక్కువ ఆర్కైవ్ భాగాలు ఎంచుకున్నారు
 macos.desktopimportpage.takeoutphotos.issue.unreadable.body = solstone యాప్ ఈ లోకల్ ఎగుమతిని తెరవలేకపోయింది. ఫైల్‌లు లోకల్ డ్రైవ్‌లో చదవగలిగే స్థితిలో ఉన్నాయో సరిచూసి మళ్ళీ ప్రయత్నించండి. ఏమీ కాపీ కాలేదు.
 macos.desktopimportpage.takeoutphotos.issue.unreadable.heading = మీరు ఎంచుకున్నదాన్ని చదవలేకపోయింది
-macos.desktopimportpage.takeoutphotos.picker.helper = ఒకే ఎగుమతులోని అన్ని ZIP లేదా TGZ భాగాలను ఎంచుకోండి, లేదా విప్పిన Google Takeout ఫోల్డర్‌ను ఎంచుకోండి.
+macos.desktopimportpage.takeoutphotos.picker.helper = ఒకే ఎగుమతిలోని అన్ని ZIP లేదా TGZ భాగాలను ఎంచుకోండి, లేదా విప్పిన Google Takeout ఫోల్డర్‌ను ఎంచుకోండి.
 macos.desktopimportpage.takeoutphotos.preparing.archives = { $count ->
     [one] 1 ఆర్కైవ్ భాగం ఎంపిక అయింది ({ $size })
    *[other] { $display } ఆర్కైవ్ భాగాలు ఎంపిక అయ్యాయి ({ $size })
@@ -3648,8 +3648,8 @@ macos.desktopimportpage.takeoutphotos.preparing.archives = { $count ->
 macos.desktopimportpage.takeoutphotos.preparing.folder = విప్పిన ఎగుమతి ఫోల్డర్: { $folder }
 macos.desktopimportpage.takeoutphotos.preparing.tgznote = TGZ భాగాలను మొదటి నుండి చివరి వరకు నేరుగా చదువుతుంది, కాబట్టి స్కాన్ చేయడానికి ఒకసారి, ఎంచుకున్న ఫోటోలను తీసుకురావడానికి మరోసారి ఆర్కైవ్‌ను లోకల్‌గా చదువుతుంది.
 macos.desktopimportpage.takeoutphotos.preparing.unknowntotal = { $count ->
-    [one] భాగం { $parts } ఎంపిక అయింది. ఎగుమతులో ఎన్ని భాగాలు ఉన్నాయో Google Takeout చెప్పదు, కాబట్టి స్కాన్ చేసే ముందు మిగిలిన భాగాలేవైనా ఉంటే చేర్చండి.
-   *[other] భాగాలు { $parts } ఎంపిక అయ్యాయి. ఎగుమతులో ఎన్ని భాగాలు ఉన్నాయో Google Takeout చెప్పదు, కాబట్టి స్కాన్ చేసే ముందు మిగిలిన భాగాలేవైనా ఉంటే చేర్చండి.
+    [one] భాగం { $parts } ఎంపిక అయింది. ఎగుమతిలో ఎన్ని భాగాలు ఉన్నాయో Google Takeout చెప్పదు, కాబట్టి స్కాన్ చేసే ముందు మిగిలిన భాగాలేవైనా ఉంటే చేర్చండి.
+   *[other] భాగాలు { $parts } ఎంపిక అయ్యాయి. ఎగుమతిలో ఎన్ని భాగాలు ఉన్నాయో Google Takeout చెప్పదు, కాబట్టి స్కాన్ చేసే ముందు మిగిలిన భాగాలేవైనా ఉంటే చేర్చండి.
 }
 macos.desktopimportpage.takeoutphotos.prescan.disclosure = మీ ఎగుమతి ఉన్న చోటే ఉంటుంది, మీ ప్రధాన కాపీగా అలాగే ఉంటుంది. solstone యాప్ మొత్తం ఆర్కైవ్‌ను ఎప్పుడూ కాపీ చేయదు, గుర్తుండిపోయే ఫోటోలు మాత్రమే చిన్న కాపీలుగా వస్తాయి. పెద్ద ఎగుమతిని లోకల్‌గా చదవడానికి కొంత సమయం పట్టవచ్చు.
 macos.desktopimportpage.takeoutphotos.recap.leftout = { $count ->
@@ -3741,7 +3741,7 @@ macos.desktopimportpage.takeoutphotos.discovery.reasonphotosgroup = { $count ->
    *[other] ZIP జాబితాలు { $display } భాగాలలో Google Photosతో సరిపోతాయి.
 }
 macos.desktopimportpage.takeoutphotos.discovery.guarantee = ఉన్న చోటే స్కాన్ చేస్తుంది. మొత్తం ఆర్కైవ్‌ను కాపీ చేయదు, గుర్తుండిపోయే ఫోటోలను మాత్రమే స్వీకరిస్తుంది, మీ ఎగుమతి ప్రధాన కాపీగా ఉంటుంది.
-macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = ఈ ఎగుమతులోని ఇతర Google Takeout ఉత్పత్తులు ఇక్కడ దిగుమతి కావు. మద్దతు ఉన్న మరో Google Takeout ఉత్పత్తిని తీసుకురావడానికి, Google Photos లేకుండా వేరే ఎగుమతి కోరండి.
+macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = ఈ ఎగుమతిలోని ఇతర Google Takeout ఉత్పత్తులు ఇక్కడ దిగుమతి కావు. మద్దతు ఉన్న మరో Google Takeout ఉత్పత్తిని తీసుకురావడానికి, Google Photos లేకుండా వేరే ఎగుమతి కోరండి.
 macos.desktopimportpage.takeoutphotos.discovery.action.scanphotos = ఫోటోలు స్కాన్ చేయండి…
 macos.desktopimportpage.takeoutphotos.discovery.a11y.scanphotos = { $name } నుండి ఫోటోలను సమీక్షించి స్కాన్ చేయండి
 macos.desktopimportpage.recentcomplete = దిగుమతి పూర్తయింది · { $relative }
