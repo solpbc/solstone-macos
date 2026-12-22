@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - when sources are turned off or no journal is connected, the solstone app on your mac now wakes up and reads or writes to disk less often.
+- the solstone app on your mac now does less background work when scanning folders you've added or your Obsidian vault, in settings and the journal window, and while your screen is locked.
 
 ## [2.0.105] - 2026-12-21
 

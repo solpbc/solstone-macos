@@ -60,28 +60,21 @@ final class LoopbackNoticeTransport: NoticeTransport {
         let session = self.session
         do {
             return try await BoundedLoopbackClient.withTaskDeadline(deadline) {
-                var req = request
-                if req.cachePolicy == .useProtocolCachePolicy {
-                    req.cachePolicy = .reloadIgnoringLocalCacheData
+                switch try await BoundedLoopbackClient.streamBounded(
+                    request: request,
+                    session: session,
+                    maxBytes: maxBytes
+                ) {
+                case .complete(let data, let http):
+                    return NoticeHTTPResult(status: http.statusCode, body: data, failed: false)
+                case .oversized(let http, _):
+                    return NoticeHTTPResult(
+                        status: http.statusCode,
+                        body: Data(),
+                        failed: false,
+                        bodyTruncated: true
+                    )
                 }
-                let (asyncBytes, rawResponse) = try await session.bytes(for: req)
-                guard let http = rawResponse as? HTTPURLResponse else {
-                    throw BoundedLoopbackClientError.invalidResponse
-                }
-                var data = Data()
-                data.reserveCapacity(min(maxBytes, 4096))
-                for try await byte in asyncBytes {
-                    if data.count >= maxBytes {
-                        return NoticeHTTPResult(
-                            status: http.statusCode,
-                            body: Data(),
-                            failed: false,
-                            bodyTruncated: true
-                        )
-                    }
-                    data.append(byte)
-                }
-                return NoticeHTTPResult(status: http.statusCode, body: data, failed: false)
             }
         } catch {
             return NoticeHTTPResult(status: 0, body: Data(), failed: true)

@@ -2,6 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 import AppKit
+import os
 import SetupChrome
 import SolstoneCore
 import SwiftUI
@@ -257,7 +258,7 @@ extension SettingsView {
         .overlay(alignment: .topLeading) {
             ZStack {
                 AXStateCompanion(id: AXID.Settings.Status.observingState, value: renderedObservationAXState.axToken)
-                if appState.isRecording && !appState.isPaused {
+                if AXStateCompanion.isPublished && appState.isRecording && !appState.isPaused {
                     TimelineView(.periodic(from: .now, by: 1.0)) { _ in
                         AXStateCompanion(
                             id: AXID.Settings.Status.nextSegmentSeconds,
@@ -550,6 +551,34 @@ func unwrittenRemoveBlocked(status: UploadCoordinator.Status, syncPaused: Bool) 
     }
 }
 
+private final class UnwrittenSegmentFormatterCache: @unchecked Sendable {
+    struct Key: Hashable {
+        let localeIdentifier: String
+        let timeZoneIdentifier: String
+    }
+
+    private var formatters: [Key: DateFormatter] = [:]
+
+    func format(_ date: Date, locale: Locale, timeZone: TimeZone) -> String {
+        let key = Key(localeIdentifier: locale.identifier, timeZoneIdentifier: timeZone.identifier)
+        let formatter: DateFormatter
+        if let existing = formatters[key] {
+            formatter = existing
+        } else {
+            let created = DateFormatter()
+            created.dateStyle = .medium
+            created.timeStyle = .short
+            created.locale = locale
+            created.timeZone = timeZone
+            formatters[key] = created
+            formatter = created
+        }
+        return formatter.string(from: date).lowercased()
+    }
+}
+
+private let unwrittenSegmentFormatterCacheLock = OSAllocatedUnfairLock(initialState: UnwrittenSegmentFormatterCache())
+
 /// A segment's start, from its day key (`yyyyMMdd`) and folder (`HHmmss_…`), as the owner reads it.
 func unwrittenSegmentName(_ segment: UnwrittenSegment, timeZone: TimeZone = .current) -> String {
     var calendar = Calendar(identifier: .gregorian)
@@ -562,9 +591,7 @@ func unwrittenSegmentName(_ segment: UnwrittenSegment, timeZone: TimeZone = .cur
           let date = calendar.date(from: DateComponents(year: y, month: mo, day: d, hour: h, minute: mi)) else {
         return segment.segment
     }
-    let formatter = DateFormatter()
-    formatter.dateStyle = .medium
-    formatter.timeStyle = .short
-    formatter.timeZone = timeZone
-    return formatter.string(from: date).lowercased()
+    return unwrittenSegmentFormatterCacheLock.withLock { cache in
+        cache.format(date, locale: .current, timeZone: timeZone)
+    }
 }

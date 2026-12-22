@@ -109,10 +109,31 @@ public final class PairingCredentialStore: @unchecked Sendable {
     private let onOriginPendingDrain: (@Sendable () -> Void)?
     private var storedPairingGeneration: UInt64 = 1
     private var storedAccessGeneration: UInt64 = 1
+    private var hasLoadedPairingCache = false
     private var cachedPairing: StoredPairing?
+    private enum CachedSelfClientID {
+        case uncomputed
+        case computed(String?)
+    }
+    private var cachedSelfClientIDState: CachedSelfClientID = .uncomputed
+    private var cachedWebOriginDataStore: (revision: PairingCredentialRevision, id: UUID)?
     private var lastIdentityToken: String?
     private var lastCredentialRevision: PairingCredentialRevision?
     private var migrationRecordCache: CarriedPairingRecord?
+
+    private func clearDerivedCachesLocked() {
+        cachedSelfClientIDState = .uncomputed
+        cachedWebOriginDataStore = nil
+    }
+
+    public static func selfClientID(from pairing: StoredPairing?) -> String? {
+        guard let pairing,
+              let cert = (try? CertChain.certificates(fromPEM: pairing.clientCertPEM))?.first
+        else {
+            return nil
+        }
+        return "sha256:" + CertChain.sha256Fingerprint(of: cert)
+    }
     #if DEBUG || SOLSTONE_TEST_SUPPORT
     internal final class _IdentityTokenCounterForTesting: @unchecked Sendable {
         private let lock = NSLock()
@@ -265,8 +286,10 @@ public final class PairingCredentialStore: @unchecked Sendable {
             try store.saveCarriedPairingRecord(record)
             let pairing = cachedPairing ?? (try? store.load())
             migrationRecordCache = project(record, pairing: pairing)
+            cachedWebOriginDataStore = nil
         } catch {
             migrationRecordCache = nil
+            cachedWebOriginDataStore = nil
             throw error
         }
     }
@@ -293,6 +316,7 @@ public final class PairingCredentialStore: @unchecked Sendable {
             guard projectedDurable == expected else { throw PairingCredentialStoreError.staleGeneration }
             try store.saveCarriedPairingRecord(record)
             migrationRecordCache = project(record, pairing: pairing)
+            cachedWebOriginDataStore = nil
         }
     }
 
@@ -375,6 +399,137 @@ public final class PairingCredentialStore: @unchecked Sendable {
     }
 
     #if SOLSTONE_SPL2
+    private func keyedSlotMatchesLocked(_ pairing: StoredPairing?) -> Bool {
+        guard let slot = store.keyedSlot else { return true }
+        let snapshot = slot.cachedKeyedSnapshot()
+        if let keyed = pairing?.keyed {
+            return snapshot?.revision == keyed.revision
+        }
+        if pairing == nil {
+            return snapshot == nil
+        }
+        return true
+    }
+    #endif
+
+    /// Returns the cached pairing without touching Keychain in steady state (including
+    /// when unpaired once loaded). Falls through to a single durable `load()` when cold,
+    /// releasing `lock` first to preserve lock order with `browserIdentityLock`.
+    func cachedPairingOrLoad() -> StoredPairing? {
+        enum Lookup {
+            case hit(StoredPairing?)
+            case miss
+        }
+        let lookup: Lookup = lock.withLock {
+            guard hasLoadedPairingCache else { return .miss }
+            #if SOLSTONE_SPL2
+            guard keyedSlotMatchesLocked(cachedPairing) else { return .miss }
+            #endif
+            return .hit(cachedPairing)
+        }
+        switch lookup {
+        case .hit(let pairing):
+            return pairing
+        case .miss:
+            return try? load()
+        }
+    }
+
+    /// Steady-state check for whether a durable pairing is currently stored (0 Keychain XPC
+    /// in both paired and unpaired steady state after first load).
+    func cachedHasDurablePairing() -> Bool {
+        cachedPairingOrLoad() != nil
+    }
+
+    /// Steady-state SHA-256 client identity derived from the stored client certificate.
+    /// Caches both valid fingerprints and absent/malformed PEM (`nil`) until the cached
+    /// pairing changes.
+    func cachedSelfClientID() -> String? {
+        enum Lookup {
+            case hit(String?)
+            case miss
+        }
+        let lookup: Lookup = lock.withLock {
+            guard hasLoadedPairingCache else { return .miss }
+            #if SOLSTONE_SPL2
+            guard keyedSlotMatchesLocked(cachedPairing) else { return .miss }
+            #endif
+            switch cachedSelfClientIDState {
+            case .computed(let value):
+                return .hit(value)
+            case .uncomputed:
+                let computed = Self.selfClientID(from: cachedPairing)
+                cachedSelfClientIDState = .computed(computed)
+                return .hit(computed)
+            }
+        }
+        switch lookup {
+        case .hit(let value):
+            return value
+        case .miss:
+            _ = try? load()
+            return lock.withLock {
+                guard hasLoadedPairingCache else { return nil }
+                if case .computed(let value) = cachedSelfClientIDState {
+                    return value
+                }
+                let computed = Self.selfClientID(from: cachedPairing)
+                cachedSelfClientIDState = .computed(computed)
+                return computed
+            }
+        }
+    }
+
+    /// Steady-state cached WebView data-store UUID lookup for SwiftUI display paths.
+    /// Fast-paths `pairing == current` using `credentialRevisionLocked(for:)` with 0
+    /// `identityToken`/PEM/SHA-256 work, and falls through to `webOriginDataStoreID(for:)`
+    /// once when cold or invalidated.
+    func cachedWebOriginDataStoreID(for pairing: StoredPairing) -> UUID? {
+        guard webOriginStore != nil else { return nil }
+        enum Lookup {
+            case hit(UUID?)
+            case miss
+        }
+        let lookup: Lookup = lock.withLock {
+            guard hasLoadedPairingCache, let current = cachedPairing, let record = migrationRecordCache else {
+                return .miss
+            }
+            #if SOLSTONE_SPL2
+            guard keyedSlotMatchesLocked(current) else { return .miss }
+            #endif
+            let rev = credentialRevisionLocked(for: current)
+            let matchesCurrent = (pairing == current) || (PairingCredentialRevision(from: pairing) == rev)
+            guard matchesCurrent,
+                  isAdmittedLocked(pairing: current, record: record) == .ready else {
+                return .hit(nil)
+            }
+            if let cached = cachedWebOriginDataStore, cached.revision == rev {
+                return .hit(cached.id)
+            }
+            return .miss
+        }
+        switch lookup {
+        case .hit(let id):
+            return id
+        case .miss:
+            let resolved = webOriginDataStoreID(for: pairing)
+            if let resolved {
+                lock.withLock {
+                    guard hasLoadedPairingCache,
+                          let current = cachedPairing,
+                          let record = migrationRecordCache,
+                          isAdmittedLocked(pairing: current, record: record) == .ready else { return }
+                    let rev = credentialRevisionLocked(for: current)
+                    let matchesCurrent = (pairing == current) || (PairingCredentialRevision(from: pairing) == rev)
+                    guard matchesCurrent else { return }
+                    cachedWebOriginDataStore = (revision: rev, id: resolved)
+                }
+            }
+            return resolved
+        }
+    }
+
+    #if SOLSTONE_SPL2
     /// Reads the carried-pairing invalidation flag without decoding the pairing
     /// credential itself (used when a keyed item is fenced after a failed delete).
     func hasOpenDurableInvalidation() -> Bool {
@@ -390,7 +545,9 @@ public final class PairingCredentialStore: @unchecked Sendable {
         guard let handle = projection.keyed?.handle else { return }
         lock.withLock {
             if cachedPairing?.keyed?.handle == handle {
+                hasLoadedPairingCache = true
                 cachedPairing = projection
+                clearDerivedCachesLocked()
             }
         }
     }
@@ -588,6 +745,7 @@ public final class PairingCredentialStore: @unchecked Sendable {
                       existing.journalIdentity == journalMarkConfirmationIdentity(for: pairing) else {
                     throw PairingCredentialStoreError.staleGeneration
                 }
+                cachedWebOriginDataStore = nil
                 if webOriginStore?.forget() != nil {
                     shouldDrain = true
                 }
@@ -604,6 +762,7 @@ public final class PairingCredentialStore: @unchecked Sendable {
             )
             record.invalidation = invalidation
             try saveCarriedPairingRecord(record)
+            cachedWebOriginDataStore = nil
             if webOriginStore?.forget() != nil {
                 shouldDrain = true
             }
@@ -715,7 +874,12 @@ public final class PairingCredentialStore: @unchecked Sendable {
             throw error
         }
         let previous = cachedPairing
+        let wasLoaded = hasLoadedPairingCache
+        hasLoadedPairingCache = true
         cachedPairing = loaded
+        if !wasLoaded || loaded != previous {
+            clearDerivedCachesLocked()
+        }
         // Refresh the device record with the credential so callers never
         // evaluate admission for the returned pairing against a stale cache.
         let identity: String?
@@ -755,11 +919,17 @@ public final class PairingCredentialStore: @unchecked Sendable {
         if let webOriginStore {
             if let revision, projected.invalidation == nil {
                 if webOriginStore.reconcile(activePairingKey: revision.revision) != nil {
+                    cachedWebOriginDataStore = nil
                     shouldDrain = true
                 }
-            } else if webOriginStore.forget() != nil {
-                shouldDrain = true
+            } else {
+                cachedWebOriginDataStore = nil
+                if webOriginStore.forget() != nil {
+                    shouldDrain = true
+                }
             }
+        } else if projected.invalidation != nil {
+            cachedWebOriginDataStore = nil
         }
         #if SOLSTONE_BROWSER_INTAKE_PREVIEW
         browserCredentialReadable = true
@@ -836,7 +1006,9 @@ public final class PairingCredentialStore: @unchecked Sendable {
             #endif
             throw error
         }
+        hasLoadedPairingCache = true
         cachedPairing = pairing
+        clearDerivedCachesLocked()
         migrationRecordCache = nil
         lastIdentityToken = token
         lastCredentialRevision = PairingCredentialRevision(fingerprint: pairing.fingerprint, identityToken: token)
@@ -1055,7 +1227,9 @@ public final class PairingCredentialStore: @unchecked Sendable {
             #endif
             throw error
         }
+        hasLoadedPairingCache = true
         cachedPairing = nil
+        clearDerivedCachesLocked()
         lastIdentityToken = nil
         lastCredentialRevision = nil
         storedPairingGeneration &+= 1
@@ -1113,7 +1287,9 @@ public final class PairingCredentialStore: @unchecked Sendable {
         try beforeSave()
         try store.save(updated)
         let token = Self.identityToken(for: updated)
+        hasLoadedPairingCache = true
         cachedPairing = updated
+        clearDerivedCachesLocked()
         lastIdentityToken = token
         lastCredentialRevision = PairingCredentialRevision(fingerprint: updated.fingerprint, identityToken: token)
         storedAccessGeneration &+= 1
@@ -1154,7 +1330,9 @@ public final class PairingCredentialStore: @unchecked Sendable {
         )
 
         try store.save(updated)
+        hasLoadedPairingCache = true
         cachedPairing = updated
+        clearDerivedCachesLocked()
         return updated
     }
 
@@ -1192,7 +1370,9 @@ public final class PairingCredentialStore: @unchecked Sendable {
 
         try store.save(updated)
         let token = Self.identityToken(for: updated)
+        hasLoadedPairingCache = true
         cachedPairing = updated
+        clearDerivedCachesLocked()
         lastIdentityToken = token
         lastCredentialRevision = PairingCredentialRevision(fingerprint: updated.fingerprint, identityToken: token)
         storedAccessGeneration &+= 1
@@ -1223,7 +1403,9 @@ public final class PairingCredentialStore: @unchecked Sendable {
                 lock.lock()
             }
             #endif
+            hasLoadedPairingCache = true
             cachedPairing = pairing
+            clearDerivedCachesLocked()
             migrationRecordCache = nil
             lastIdentityToken = token
             let revision = pairing.flatMap { current in

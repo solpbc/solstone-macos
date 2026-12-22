@@ -602,7 +602,7 @@ struct SetupView: View {
                             .buttonStyle(SetupPrimaryButtonStyle())
                             .accessibilityIdentifier(AXID.Settings.Setup.Connection.retry)
                             #if SOLSTONE_SPL2
-                            if !showPairingBlock && appState.currentDurablePairing == nil {
+                            if !showPairingBlock && !appState.cachedHasDurablePairing {
                                 pairingLinkBlock
                             }
                             #endif

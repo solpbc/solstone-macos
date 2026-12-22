@@ -34,8 +34,14 @@ final class DesktopActivitySource {
     private var worker: Task<Void, Never>?
     private var started = false
     private var readPermit: DesktopActivityReadPermit?
+    @ObservationIgnored private let notificationCenter: NotificationCenter
+    @ObservationIgnored private let readerQueue = DispatchQueue(
+        label: "app.solstone.observer.desktop-activity-reader",
+        qos: .utility
+    )
     @ObservationIgnored nonisolated(unsafe) private var timer: Timer?
     @ObservationIgnored nonisolated(unsafe) private var activation: NSObjectProtocol?
+    @ObservationIgnored nonisolated(unsafe) private var registeredCenter: NotificationCenter?
 
     var statusText: String {
         if failed { return MacStrings.macos_desktopactivitysource_activitycouldntbesavedcheckfreespaceonthismac() }
@@ -52,12 +58,14 @@ final class DesktopActivitySource {
          now: @escaping @MainActor () -> Date = Date.init,
          onSealed: @escaping @MainActor () -> Void = {},
          siteReading: @escaping @MainActor () async -> Void = {},
-         onCollectingChanged: @escaping @MainActor (Bool) -> Void = { _ in }) {
+         onCollectingChanged: @escaping @MainActor (Bool) -> Void = { _ in },
+         notificationCenter: NotificationCenter = NSWorkspace.shared.notificationCenter) {
         store = DesktopActivityStore(storage: storage)
         self.eligibility = eligibility; self.locked = locked; self.captureOpen = captureOpen; self.foreground = foreground
         self.chromiumSnapshot = chromiumSnapshot
         self.reader = reader; self.now = now; self.onSealed = onSealed
         self.siteReading = siteReading; self.onCollectingChanged = onCollectingChanged
+        self.notificationCenter = notificationCenter
     }
 
     private func updateCollecting() {
@@ -95,16 +103,29 @@ final class DesktopActivitySource {
         configure(config)
         updateCollecting()
         updateTimer()
-        activation = NSWorkspace.shared.notificationCenter.addObserver(
-            forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main
-        ) { [weak self] _ in
-            Task { @MainActor in self?.invalidate(); self?.sample() }
-        }
     }
 
-    /// The sampling timer runs only while activity is on; with it off every tick would do nothing.
+    /// The sampling timer and app-activation observer run only while activity is on;
+    /// with activity off every tick or app switch would do nothing.
     private func updateTimer() {
-        guard started, enabled else { timer?.invalidate(); timer = nil; return }
+        guard started, enabled else {
+            timer?.invalidate()
+            timer = nil
+            if let activation {
+                (registeredCenter ?? notificationCenter).removeObserver(activation)
+                self.activation = nil
+                self.registeredCenter = nil
+            }
+            return
+        }
+        if activation == nil {
+            registeredCenter = notificationCenter
+            activation = notificationCenter.addObserver(
+                forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main
+            ) { [weak self] _ in
+                Task { @MainActor in self?.invalidate(); self?.sample() }
+            }
+        }
         guard timer == nil else { return }
         let timer = Timer(timeInterval: 5, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.sample() }
@@ -118,7 +139,7 @@ final class DesktopActivitySource {
 
     deinit {
         timer?.invalidate()
-        if let activation { NSWorkspace.shared.notificationCenter.removeObserver(activation) }
+        if let activation { (registeredCenter ?? NSWorkspace.shared.notificationCenter).removeObserver(activation) }
     }
 
     func configure(_ config: AppConfig) {
@@ -161,7 +182,8 @@ final class DesktopActivitySource {
             if failed { try store.seal() } else { try store.end(at: milliseconds, captureOpen: captureOpen()) }
             notifyPublication()
         } catch { fail() }
-        paused = !eligibility()
+        let nextPaused = !eligibility()
+        if paused != nextPaused { paused = nextPaused }
         updateCollecting()
     }
 
@@ -176,13 +198,18 @@ final class DesktopActivitySource {
         started = false
         updateCollecting()
         timer?.invalidate(); timer = nil
-        if let activation { NSWorkspace.shared.notificationCenter.removeObserver(activation); self.activation = nil }
+        if let activation {
+            (registeredCenter ?? notificationCenter).removeObserver(activation)
+            self.activation = nil
+            self.registeredCenter = nil
+        }
     }
 
     private var milliseconds: Int64 { Int64((now().timeIntervalSince1970 * 1000).rounded()) }
 
     @discardableResult func sample() -> Task<Void, Never>? {
-        paused = !eligibility()
+        let nextPaused = !eligibility()
+        if paused != nextPaused { paused = nextPaused }
         updateCollecting()
         guard enabled, !failed else { return nil }
         if paused {
@@ -202,10 +229,15 @@ final class DesktopActivitySource {
         let permit = DesktopActivityReadPermit()
         readPermit = permit
         let wait = siteReading, takeSnapshot = chromiumSnapshot
+        let queue = readerQueue
         worker = Task { [weak self] in
             await wait()
             let snapshot = takeSnapshot()
-            let result = await Task.detached(priority: .utility) { read(app, selected, permit, snapshot) }.value
+            let result: DesktopActivityObservation = await withCheckedContinuation { continuation in
+                queue.async {
+                    continuation.resume(returning: read(app, selected, permit, snapshot))
+                }
+            }
             guard let self else { return }
             self.worker = nil
             guard revision == self.generation, self.enabled, !self.failed,
@@ -214,8 +246,12 @@ final class DesktopActivitySource {
                DesktopActivityReader.frontWindowID(pid: app.pid) != windowID { return }
             do {
                 try self.store.observe(result.rows, at: self.milliseconds, captureOpen: self.captureOpen())
-                self.titleUnavailable = result.titleUnavailable
-                self.urlUnavailable = result.urlUnavailable
+                if self.titleUnavailable != result.titleUnavailable {
+                    self.titleUnavailable = result.titleUnavailable
+                }
+                if self.urlUnavailable != result.urlUnavailable {
+                    self.urlUnavailable = result.urlUnavailable
+                }
                 self.notifyPublication()
             } catch { self.fail() }
         }

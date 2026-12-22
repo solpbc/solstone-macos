@@ -2917,6 +2917,11 @@ public final class AppState {
         return tunnelLifecycleOwner.currentStoredPairing()
     }
 
+    internal var cachedHasDurablePairing: Bool {
+        if let credentialStore { return credentialStore.cachedHasDurablePairing() }
+        return tunnelLifecycleOwner.cachedPairingIdentity != nil
+    }
+
     internal func beginJournalMarkConfirmationAttempt() -> PairingCredentialRevision? {
         guard !setupModel.isPeerSupportingSetup else { return nil }
         guard !tunnelLifecycleOwner.ordinaryRouteRevoked,
@@ -3017,16 +3022,16 @@ public final class AppState {
         currentDurablePairingRevision != nil
     }
 
-    internal func activeJournalWebsiteDataStoreID() -> UUID? {
+    internal func cachedActiveJournalWebsiteDataStoreID() -> UUID? {
         guard !tunnelLifecycleOwner.ordinaryRouteRevoked,
               let journalWebDataStore,
               let credentialStore,
-              let pairing = tunnelLifecycleOwner.currentStoredPairing() ?? (try? credentialStore.load()),
+              let pairing = credentialStore.cachedPairingOrLoad(),
               let identity = tunnelLifecycleOwner.cachedPairingIdentity,
               identity.instanceID == pairing.instanceID,
               identity.fingerprint == pairing.fingerprint
         else { return nil }
-        return journalWebDataStore.storeID(for: pairing, admittedBy: credentialStore)
+        return journalWebDataStore.cachedStoreID(for: pairing, admittedBy: credentialStore)
     }
 
     internal func journalWebsiteDataStore(for storeID: UUID?) -> WKWebsiteDataStore {
@@ -4200,19 +4205,17 @@ public final class AppState {
     }
 
     static func selfClientID(from pairing: StoredPairing?) -> String? {
-        guard let pairing,
-              let cert = (try? CertChain.certificates(fromPEM: pairing.clientCertPEM))?.first
-        else {
-            return nil
-        }
-        return "sha256:" + CertChain.sha256Fingerprint(of: cert)
+        PairingCredentialStore.selfClientID(from: pairing)
     }
 
     var selfClientID: String? {
 #if DEBUG || SOLSTONE_TEST_SUPPORT
         if let snapshotSelfClientID { return snapshotSelfClientID }
 #endif
-        return Self.selfClientID(from: currentDurablePairing)
+        if let credentialStore {
+            return credentialStore.cachedSelfClientID()
+        }
+        return Self.selfClientID(from: tunnelLifecycleOwner.currentStoredPairing())
     }
 
     var discoveryCatalogState: JournalDiscoveryCatalogState {

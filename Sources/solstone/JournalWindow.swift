@@ -168,7 +168,7 @@ struct JournalWindowSceneRoot: View {
         routeRevoked: Bool? = nil
     ) -> (id: UUID?, store: WKWebsiteDataStore, effectiveRouteRevoked: Bool) {
         let baseRevoked = routeRevoked ?? (
-            !appState.currentDurablePairingAdmissionIsReady ||
+            !appState.cachedPairingAdmissionIsReady ||
             appState.tunnelLifecycleOwner.ordinaryRouteRevoked
         )
         if let websiteDataStoreOverride {
@@ -177,7 +177,7 @@ struct JournalWindowSceneRoot: View {
         guard !baseRevoked else {
             return (nil, JournalWindowWebsiteDataStore.sharedNonPersistent, true)
         }
-        let storeID = appState.activeJournalWebsiteDataStoreID()
+        let storeID = appState.cachedActiveJournalWebsiteDataStoreID()
         let effectiveRevoked = appState.journalWebDataStore != nil && storeID == nil
         return (storeID, appState.journalWebsiteDataStore(for: storeID), effectiveRevoked)
     }
@@ -260,10 +260,10 @@ struct JournalWindowSceneRoot: View {
     var body: some View {
         Group {
             if shouldRenderJournalContent(journalWindowOpen: appState.openSceneIds.contains(.journal)) {
-                let baseRevoked = !appState.currentDurablePairingAdmissionIsReady ||
+                let baseRevoked = !appState.cachedPairingAdmissionIsReady ||
                     appState.tunnelLifecycleOwner.ordinaryRouteRevoked
                 let storeID: UUID? = (websiteDataStoreOverride == nil && !baseRevoked)
-                    ? appState.activeJournalWebsiteDataStoreID()
+                    ? appState.cachedActiveJournalWebsiteDataStoreID()
                     : nil
                 let routeRevoked = baseRevoked || (websiteDataStoreOverride == nil && appState.journalWebDataStore != nil && storeID == nil)
                 let storeProvider: JournalWindowWebsiteDataStoreProvider = websiteDataStoreOverride ?? { [appState, storeID] in

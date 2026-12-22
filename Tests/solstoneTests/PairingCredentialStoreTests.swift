@@ -389,4 +389,134 @@ struct PairingCredentialStoreTests {
         #expect(drainFired.count == 1)
         #expect(lockHeldDuringDrain.current == false)
     }
+
+    @Test func cachedSelfClientIDHasDurablePairingAndWebOriginStoreIDAvoidKeychainStormsPairedAndUnpaired() throws {
+        // 1. Unpaired steady state: load() runs once on cold cache, 0 times on subsequent reads.
+        let unpairedBackend = PairingStore(pairing: nil)
+        let unpairedCreds = PairingCredentialStore(store: unpairedBackend)
+        #expect(unpairedCreds.cachedHasDurablePairing() == false)
+        #expect(unpairedCreds.cachedSelfClientID() == nil)
+        let unpairedLoads = unpairedBackend.loadCount
+        #expect(unpairedLoads == 1)
+        for _ in 0..<25 {
+            #expect(unpairedCreds.cachedHasDurablePairing() == false)
+            #expect(unpairedCreds.cachedSelfClientID() == nil)
+        }
+        #expect(unpairedBackend.loadCount == unpairedLoads)
+
+        // 2. Paired steady state with real PEM certificates: non-nil sha256 client ID,
+        // 0 Keychain loads, and 0 identityToken/PEM parses in steady-state loops.
+        let suiteName = "pairing-cred-webstore-cache-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+        let origins = JournalWebOriginStore(defaults: defaults)
+
+        func realPEMPairing(instanceID: String, certPEM: String, caPEM: String) -> StoredPairing {
+            let base = pairing(instanceID: instanceID, caChainPEM: caPEM)
+            return StoredPairing(
+                instanceID: base.instanceID,
+                homeLabel: base.homeLabel,
+                relayEndpoint: base.relayEndpoint,
+                fingerprint: base.fingerprint,
+                clientCertPEM: certPEM,
+                clientKeyPEM: base.clientKeyPEM,
+                caChainPEM: caPEM,
+                relayEnrollment: base.relayEnrollment,
+                localEndpoints: base.localEndpoints,
+                pairedAt: base.pairedAt
+            )
+        }
+
+        let p1 = realPEMPairing(instanceID: "journal-one", certPEM: testCACertPEM, caPEM: testCACertPEM)
+        let p2 = realPEMPairing(instanceID: "journal-two", certPEM: otherCACertPEM, caPEM: otherCACertPEM)
+        let expectedID1 = try #require(PairingCredentialStore.selfClientID(from: p1))
+        let expectedID2 = try #require(PairingCredentialStore.selfClientID(from: p2))
+        #expect(expectedID1.hasPrefix("sha256:"))
+        #expect(expectedID2.hasPrefix("sha256:"))
+        #expect(expectedID1 != expectedID2)
+
+        let pairedBackend = PairingStore(pairing: p1)
+        let pairedCreds = PairingCredentialStore(store: pairedBackend, webOriginStore: origins)
+
+        #expect(pairedCreds.cachedHasDurablePairing() == true)
+        #expect(pairedCreds.cachedSelfClientID() == expectedID1)
+        let storeID1 = try #require(pairedCreds.cachedWebOriginDataStoreID(for: p1))
+        let loadsAfterWarm = pairedBackend.loadCount
+        let recordLoadsAfterWarm = pairedBackend.carriedRecordLoadCount
+
+        let steadyIdentityCounter = PairingCredentialStore._IdentityTokenCounterForTesting()
+        PairingCredentialStore.$_identityTokenCounterForTesting.withValue(steadyIdentityCounter) {
+            for _ in 0..<25 {
+                #expect(pairedCreds.cachedHasDurablePairing() == true)
+                #expect(pairedCreds.cachedSelfClientID() == expectedID1)
+                #expect(pairedCreds.cachedWebOriginDataStoreID(for: p1) == storeID1)
+            }
+        }
+        #expect(pairedBackend.loadCount == loadsAfterWarm)
+        #expect(pairedBackend.carriedRecordLoadCount == recordLoadsAfterWarm)
+        #expect(steadyIdentityCounter.count == 0)
+
+        // save() transitions both cachedSelfClientID() and cachedWebOriginDataStoreID(for:) to p2.
+        try pairedCreds.save(p2)
+        #expect(pairedCreds.cachedSelfClientID() == expectedID2)
+        let storeID2 = try #require(pairedCreds.cachedWebOriginDataStoreID(for: p2))
+        #expect(storeID2 != storeID1)
+        #expect(pairedCreds.cachedWebOriginDataStoreID(for: p1) == nil)
+
+        // noteExternalPairingChange() invalidates derived caches and reloads p1 cleanly.
+        try pairedBackend.save(p1)
+        try pairedCreds.noteExternalPairingChange(p1)
+        #expect(pairedCreds.cachedSelfClientID() == expectedID1)
+        let storeID1Reloaded = try #require(pairedCreds.cachedWebOriginDataStoreID(for: p1))
+        #expect(storeID1Reloaded != storeID2)
+
+        // Invalidation immediately revokes cachedWebOriginDataStoreID; delete clears cachedHasDurablePairing & selfClientID (non-nil -> nil).
+        _ = try pairedCreds.beginInvalidation(for: p1, operationID: "inv-web")
+        #expect(pairedCreds.cachedWebOriginDataStoreID(for: p1) == nil)
+        try pairedCreds.delete()
+        let loadsAfterDelete = pairedBackend.loadCount
+        #expect(pairedCreds.cachedHasDurablePairing() == false)
+        #expect(pairedCreds.cachedSelfClientID() == nil)
+        #expect(pairedBackend.loadCount == loadsAfterDelete)
+
+        // Malformed PEM negative-caching subcase: caches nil without re-touching Keychain.
+        let malformed = pairing(instanceID: "malformed-pem")
+        #expect(PairingCredentialStore.selfClientID(from: malformed) == nil)
+        let malformedBackend = PairingStore(pairing: malformed)
+        let malformedCreds = PairingCredentialStore(store: malformedBackend)
+        #expect(malformedCreds.cachedSelfClientID() == nil)
+        let malformedLoads = malformedBackend.loadCount
+        for _ in 0..<10 {
+            #expect(malformedCreds.cachedSelfClientID() == nil)
+        }
+        #expect(malformedBackend.loadCount == malformedLoads)
+
+        // Cold fallthrough on cachedSelfClientID releases lock before onOriginPendingDrain.
+        let old = realPEMPairing(instanceID: "old-for-client-id", certPEM: testCACertPEM, caPEM: testCACertPEM)
+        let fresh = realPEMPairing(instanceID: "fresh-for-client-id", certPEM: otherCACertPEM, caPEM: otherCACertPEM)
+        let drainOrigins = JournalWebOriginStore(defaults: defaults)
+        _ = drainOrigins.dataStoreID(for: old)
+        let drainFired = LockedCounter()
+        let lockHeld = LockedValue<Bool>()
+        let box = LockedValue<PairingCredentialStore>()
+        let coldCreds = PairingCredentialStore(
+            store: PairingStore(pairing: fresh),
+            webOriginStore: drainOrigins,
+            onOriginPendingDrain: {
+                drainFired.increment()
+                let sema = DispatchSemaphore(value: 0)
+                DispatchQueue.global().async {
+                    _ = box.current?.pairingGeneration
+                    lockHeld.set(false)
+                    sema.signal()
+                }
+                if sema.wait(timeout: .now() + 2) == .timedOut { lockHeld.set(true) }
+            }
+        )
+        box.set(coldCreds)
+        let coldID = try #require(coldCreds.cachedSelfClientID())
+        #expect(coldID == expectedID2)
+        #expect(drainFired.count == 1)
+        #expect(lockHeld.current == false)
+    }
 }

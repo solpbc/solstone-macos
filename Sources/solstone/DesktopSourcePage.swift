@@ -280,7 +280,7 @@ extension SettingsView {
                 Button(UICopy.Terminal.moveConfirm) { appState.confirmTerminalMove() }
                 Button(UICopy.Terminal.moveCancel, role: .cancel) {}
             } message: {
-                Text(appState.currentDurablePairing == nil
+                Text(!appState.cachedHasDurablePairing
                     ? "\(UICopy.Terminal.moveBody) \(UICopy.Terminal.moveBodyUnpaired)"
                     : UICopy.Terminal.moveBody)
             }

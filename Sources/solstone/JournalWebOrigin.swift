@@ -260,8 +260,8 @@ final class JournalWebDataStoreController {
         return true
     }
 
-    func storeID(for pairing: StoredPairing, admittedBy credentialStore: PairingCredentialStore) -> UUID? {
-        credentialStore.webOriginDataStoreID(for: pairing)
+    func cachedStoreID(for pairing: StoredPairing, admittedBy credentialStore: PairingCredentialStore) -> UUID? {
+        credentialStore.cachedWebOriginDataStoreID(for: pairing)
     }
 
     func dataStore(for id: UUID) -> WKWebsiteDataStore {

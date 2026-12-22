@@ -135,6 +135,7 @@ final class TunnelLifecycleOwner {
     /// the keepalive answers every couple of seconds (about twice a minute while
     /// it rests), and every inbound byte counts as hearing the journal.
     static let livenessSampleInterval: Duration = .seconds(1)
+    static let restingLivenessSampleInterval: Duration = .seconds(5)
     /// The reading may come this much late, so it can share a wakeup with other work.
     nonisolated static let livenessSampleTolerance: Duration = .milliseconds(250)
     /// After this much silence the journal is asked directly, over the open tunnel.
@@ -143,7 +144,8 @@ final class TunnelLifecycleOwner {
     /// its answer to be late and to be read.
     nonisolated static let restingProbeAfterSilence: TimeInterval = 35
     /// One such check may take this long. Silence, then one slow check, fits inside
-    /// the presenter's lease: 3 s + 6 s + 1 s.
+    /// the presenter's lease at either cadence: active 3 s + 1 s + 6 s = 10 s,
+    /// resting 35 s + 5 s + 6 s = 46 s.
     static let probeTimeout: Duration = .seconds(6)
     private static let loopbackRetryDelays: [Duration] = [.milliseconds(100), .milliseconds(300)]
     private static let establishmentRetryDelays: [Duration] = [.seconds(1), .seconds(5), .seconds(10), .seconds(30)]
@@ -393,6 +395,10 @@ final class TunnelLifecycleOwner {
     private var attemptObservationTask: Task<Void, Never>?
     @ObservationIgnored
     private var probeTask: Task<Void, Never>?
+    @ObservationIgnored
+    private var livenessSleepTask: Task<Void, any Error>?
+    @ObservationIgnored
+    private var livenessSleepWoken = false
     @ObservationIgnored
     private var authRefreshTask: Task<Void, Never>?
     @ObservationIgnored
@@ -2500,13 +2506,33 @@ final class TunnelLifecycleOwner {
                         }
                     }
                 }
+                let interval = self.keepaliveResting
+                    ? Self.restingLivenessSampleInterval
+                    : Self.livenessSampleInterval
+                let sleepTask = Task { @MainActor [livenessSleep = self.livenessSleep] in
+                    try await livenessSleep(interval)
+                }
+                self.livenessSleepTask = sleepTask
                 do {
-                    try await self.livenessSleep(Self.livenessSampleInterval)
+                    try await sleepTask.value
+                    self.livenessSleepTask = nil
                 } catch {
+                    self.livenessSleepTask = nil
+                    if self.livenessSleepWoken && !Task.isCancelled && self.running && self.probeGeneration == generation {
+                        self.livenessSleepWoken = false
+                        continue
+                    }
+                    self.livenessSleepWoken = false
                     return
                 }
             }
         }
+    }
+
+    private func wakeLivenessSleep() {
+        guard let sleepTask = livenessSleepTask else { return }
+        livenessSleepWoken = true
+        sleepTask.cancel()
     }
 
     /// Rests the keepalive while the screen is locked and no request is in flight,
@@ -2523,11 +2549,14 @@ final class TunnelLifecycleOwner {
             keepaliveResting = resting
             if resting {
                 silenceBeforeAsking = Self.restingProbeAfterSilence
-            } else if let lastHeardAt {
-                silenceBeforeAsking = min(
-                    silenceBeforeAsking,
-                    now().timeIntervalSince(lastHeardAt) + Self.probeAfterSilence
-                )
+            } else {
+                if let lastHeardAt {
+                    silenceBeforeAsking = min(
+                        silenceBeforeAsking,
+                        now().timeIntervalSince(lastHeardAt) + Self.probeAfterSilence
+                    )
+                }
+                wakeLivenessSleep()
             }
             updateConnectionVerdict()
         }
@@ -2556,6 +2585,9 @@ final class TunnelLifecycleOwner {
         // Also fence wake/path results across reconnects that retain the same
         // transport wrapper and loopback port.
         probeGeneration &+= 1
+        livenessSleepWoken = false
+        livenessSleepTask?.cancel()
+        livenessSleepTask = nil
         probeTask?.cancel()
         probeTask = nil
     }
@@ -3144,6 +3176,10 @@ final class TunnelLifecycleOwner {
         }
         let stopped: Bool
         if case .error = state { stopped = true } else { stopped = false }
+        let sampleSlack: TimeInterval = keepaliveResting
+            ? (Double(Self.restingLivenessSampleInterval.components.seconds)
+                - Double(Self.livenessSampleInterval.components.seconds))
+            : 0
         return JournalConnectionEvidence(
             trying: running && hasPersistedPairing && isTunnelManaged && !stopped,
             linkUp: linkUp,
@@ -3151,7 +3187,7 @@ final class TunnelLifecycleOwner {
             // A journal on this Mac does not need the network.
             networkAvailable: networkAvailable || isPairedHome,
             // Silence, then one slow check, fits inside the lease at either cadence.
-            lease: JournalConnectionPresenter.lease + silenceBeforeAsking - Self.probeAfterSilence
+            lease: JournalConnectionPresenter.lease + silenceBeforeAsking - Self.probeAfterSilence + sampleSlack
         )
     }
 

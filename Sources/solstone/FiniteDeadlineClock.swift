@@ -2,6 +2,7 @@
 // Copyright (c) 2026 sol pbc
 
 import Foundation
+import os
 
 public final class JournalVersionRedirectDelegate: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
     public func urlSession(
@@ -83,6 +84,206 @@ public enum BoundedLoopbackClient {
         URLSession(configuration: configuration, delegate: delegate, delegateQueue: nil)
     }
 
+    public enum BoundedStreamOutcome: Sendable {
+        case complete(data: Data, response: HTTPURLResponse)
+        case oversized(response: HTTPURLResponse, bytesSeen: Int)
+    }
+
+    private final class BoundedStreamDelegate: NSObject, URLSessionDataDelegate, @unchecked Sendable {
+        private struct State {
+            var continuation: CheckedContinuation<BoundedStreamOutcome, any Error>?
+            var response: HTTPURLResponse?
+            var data = Data()
+            var bytesSeen = 0
+            var finished = false
+            var cancelBeforeStart = false
+            var task: URLSessionDataTask?
+        }
+
+        private let maxBytes: Int
+        private let state: OSAllocatedUnfairLock<State>
+
+        init(maxBytes: Int, continuation: CheckedContinuation<BoundedStreamOutcome, any Error>) {
+            self.maxBytes = maxBytes
+            self.state = OSAllocatedUnfairLock(initialState: State(continuation: continuation))
+        }
+
+        func attach(_ task: URLSessionDataTask) {
+            let shouldCancel = state.withLock { s -> Bool in
+                if s.cancelBeforeStart || s.finished {
+                    return true
+                }
+                task.delegate = self
+                s.task = task
+                return false
+            }
+            if shouldCancel {
+                task.cancel()
+            } else {
+                task.resume()
+            }
+        }
+
+        func cancel() {
+            let (task, cont) = state.withLock { s -> (URLSessionDataTask?, CheckedContinuation<BoundedStreamOutcome, any Error>?) in
+                s.cancelBeforeStart = true
+                let t = s.task
+                s.task = nil
+                if !s.finished {
+                    s.finished = true
+                    let c = s.continuation
+                    s.continuation = nil
+                    return (t, c)
+                }
+                return (t, nil)
+            }
+            task?.cancel()
+            cont?.resume(throwing: CancellationError())
+        }
+
+        func urlSession(
+            _ session: URLSession,
+            task: URLSessionTask,
+            willPerformHTTPRedirection response: HTTPURLResponse,
+            newRequest request: URLRequest,
+            completionHandler: @escaping @Sendable (URLRequest?) -> Void
+        ) {
+            // Refuse HTTP redirects on loopback even if the caller's session has no redirect delegate.
+            completionHandler(nil)
+        }
+
+        func urlSession(
+            _ session: URLSession,
+            dataTask: URLSessionDataTask,
+            didReceive response: URLResponse,
+            completionHandler: @escaping @Sendable (URLSession.ResponseDisposition) -> Void
+        ) {
+            guard let http = response as? HTTPURLResponse else {
+                let cont = state.withLock { s -> CheckedContinuation<BoundedStreamOutcome, any Error>? in
+                    s.task = nil
+                    guard !s.finished else { return nil }
+                    s.finished = true
+                    let c = s.continuation
+                    s.continuation = nil
+                    return c
+                }
+                completionHandler(.cancel)
+                cont?.resume(throwing: BoundedLoopbackClientError.invalidResponse)
+                return
+            }
+            let shouldCancel = state.withLock { s -> Bool in
+                if s.finished { return true }
+                s.response = http
+                s.data.reserveCapacity(min(maxBytes, 4096))
+                return false
+            }
+            completionHandler(shouldCancel ? .cancel : .allow)
+        }
+
+        func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
+            enum Action {
+                case keepReading
+                case cancelOnly
+                case oversized(CheckedContinuation<BoundedStreamOutcome, any Error>, HTTPURLResponse, Int)
+            }
+            let action = state.withLock { s -> Action in
+                if s.finished {
+                    s.task = nil
+                    return .cancelOnly
+                }
+                s.bytesSeen += data.count
+                if s.bytesSeen > maxBytes, let http = s.response {
+                    s.finished = true
+                    s.task = nil
+                    let cont = s.continuation
+                    s.continuation = nil
+                    s.data.removeAll(keepingCapacity: false)
+                    if let cont {
+                        return .oversized(cont, http, s.bytesSeen)
+                    }
+                    return .cancelOnly
+                }
+                s.data.append(data)
+                return .keepReading
+            }
+            switch action {
+            case .keepReading:
+                break
+            case .cancelOnly:
+                dataTask.cancel()
+            case .oversized(let cont, let http, let seen):
+                dataTask.cancel()
+                cont.resume(returning: .oversized(response: http, bytesSeen: seen))
+            }
+        }
+
+        func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
+            enum Completion {
+                case alreadyFinished
+                case fail(CheckedContinuation<BoundedStreamOutcome, any Error>, any Error)
+                case succeed(CheckedContinuation<BoundedStreamOutcome, any Error>, Data, HTTPURLResponse)
+            }
+            let completion = state.withLock { s -> Completion in
+                s.task = nil
+                guard !s.finished, let cont = s.continuation else { return .alreadyFinished }
+                s.finished = true
+                s.continuation = nil
+                if let error {
+                    return .fail(cont, error)
+                }
+                guard let http = s.response else {
+                    return .fail(cont, BoundedLoopbackClientError.invalidResponse)
+                }
+                let payload = s.data
+                s.data.removeAll(keepingCapacity: false)
+                return .succeed(cont, payload, http)
+            }
+            switch completion {
+            case .alreadyFinished:
+                break
+            case .fail(let cont, let err):
+                cont.resume(throwing: err)
+            case .succeed(let cont, let payload, let http):
+                cont.resume(returning: .complete(data: payload, response: http))
+            }
+        }
+    }
+
+    public static func streamBounded(
+        request: URLRequest,
+        session: URLSession,
+        maxBytes: Int
+    ) async throws -> BoundedStreamOutcome {
+        var req = request
+        if req.cachePolicy == .useProtocolCachePolicy {
+            req.cachePolicy = .reloadIgnoringLocalCacheData
+        }
+        let holder = OSAllocatedUnfairLock<(delegate: BoundedStreamDelegate?, cancelled: Bool)>(
+            initialState: (nil, false)
+        )
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                let delegate = BoundedStreamDelegate(maxBytes: maxBytes, continuation: continuation)
+                let alreadyCancelled = holder.withLock { s -> Bool in
+                    s.delegate = delegate
+                    return s.cancelled
+                }
+                if alreadyCancelled || Task.isCancelled {
+                    delegate.cancel()
+                    return
+                }
+                let task = session.dataTask(with: req)
+                delegate.attach(task)
+            }
+        } onCancel: {
+            let delegate = holder.withLock { s -> BoundedStreamDelegate? in
+                s.cancelled = true
+                return s.delegate
+            }
+            delegate?.cancel()
+        }
+    }
+
     public static func execute(
         request: URLRequest,
         session: URLSession,
@@ -90,23 +291,12 @@ public enum BoundedLoopbackClient {
         maxBytes: Int = maxResponseBodyBytes
     ) async throws -> (data: Data, response: HTTPURLResponse) {
         try await withTaskDeadline(deadline) {
-            var req = request
-            if req.cachePolicy == .useProtocolCachePolicy {
-                req.cachePolicy = .reloadIgnoringLocalCacheData
+            switch try await streamBounded(request: request, session: session, maxBytes: maxBytes) {
+            case .complete(let data, let response):
+                return (data: data, response: response)
+            case .oversized(_, let bytesSeen):
+                throw BoundedLoopbackClientError.responseOversized(bytesSeen)
             }
-            let (asyncBytes, rawResponse) = try await session.bytes(for: req)
-            guard let http = rawResponse as? HTTPURLResponse else {
-                throw BoundedLoopbackClientError.invalidResponse
-            }
-            var data = Data()
-            data.reserveCapacity(min(maxBytes, 4096))
-            for try await byte in asyncBytes {
-                data.append(byte)
-                if data.count > maxBytes {
-                    throw BoundedLoopbackClientError.responseOversized(data.count)
-                }
-            }
-            return (data: data, response: http)
         }
     }
 

@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 sol pbc
 
+import AppKit
 import Foundation
 import CoreGraphics
+import Observation
+import os
 import Testing
 @testable import solstone
 
@@ -482,5 +485,114 @@ struct DesktopActivityTests {
         source.invalidate()
         #expect(sealedCount >= 1)
         source.stop()
+    }
+
+    @Test @MainActor func activationObserverOnlyRunsWhileEnabledUnchangedTicksSkipObservationAndReaderRunsOffMain() async throws {
+        let root = try root(); defer { try? FileManager.default.removeItem(at: root) }
+        let center = NotificationCenter()
+        let eligibilityState = OSAllocatedUnfairLock(initialState: (calls: 0, eligible: true))
+        let readerQueueLabel = OSAllocatedUnfairLock<String?>(initialState: nil)
+        let readerCalls = OSAllocatedUnfairLock(initialState: 0)
+        let blockEntered = OSAllocatedUnfairLock(initialState: false)
+        let blockRelease = DispatchSemaphore(value: 0)
+        let shouldBlockNextRead = OSAllocatedUnfairLock(initialState: false)
+        let app = DesktopActivityApp(pid: 42, name: "Fixture", bundleID: "example.fixture")
+
+        let source = DesktopActivitySource(
+            storage: StorageManager(baseDirectory: root.appendingPathComponent("captures")),
+            eligibility: {
+                eligibilityState.withLock { state in
+                    state.calls += 1
+                    return state.eligible
+                }
+            },
+            locked: { false },
+            foreground: { app },
+            reader: { _, _, _, _ in
+                let label = String(cString: __dispatch_queue_get_label(nil))
+                readerQueueLabel.withLock { $0 = label }
+                readerCalls.withLock { $0 += 1 }
+                if shouldBlockNextRead.withLock({ val -> Bool in
+                    defer { val = false }
+                    return val
+                }) {
+                    blockEntered.withLock { $0 = true }
+                    _ = blockRelease.wait(timeout: .now() + 5)
+                }
+                return DesktopActivityObservation(
+                    rows: [DesktopActivityRow(kind: "foreground", method: "nsworkspace", app: "Fixture")],
+                    titleUnavailable: false,
+                    urlUnavailable: false
+                )
+            },
+            notificationCenter: center
+        )
+        defer { source.stop() }
+
+        // 1. Disabled: posting activation notification performs 0 eligibility calls.
+        var config = AppConfig(); config.isActivityEnabled = false
+        source.start(config: config)
+        let callsAfterStart = eligibilityState.withLock { $0.calls }
+        center.post(name: NSWorkspace.didActivateApplicationNotification, object: nil)
+        await Task.yield()
+        try await Task.sleep(for: .milliseconds(25))
+        #expect(eligibilityState.withLock { $0.calls } == callsAfterStart)
+
+        // 2. Enabled: posting activation notification triggers invalidate + sample and runs reader on readerQueue.
+        config.isActivityEnabled = true
+        source.configure(config)
+        await source.sample()?.value
+        #expect(readerQueueLabel.withLock { $0 } == "app.solstone.observer.desktop-activity-reader")
+
+        let callsBeforePost = eligibilityState.withLock { $0.calls }
+        center.post(name: NSWorkspace.didActivateApplicationNotification, object: nil)
+        for _ in 0..<40 {
+            if eligibilityState.withLock({ $0.calls }) > callsBeforePost { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(eligibilityState.withLock { $0.calls } > callsBeforePost)
+
+        // 2b. Mid-flight blocking reader cancelled by invalidate() releases worker cleanly so the next sample() runs.
+        shouldBlockNextRead.withLock { $0 = true }
+        let blockedTask = source.sample()
+        for _ in 0..<200 {
+            if blockEntered.withLock({ $0 }) { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(blockEntered.withLock { $0 } == true)
+        source.invalidate()
+        blockRelease.signal()
+        await blockedTask?.value
+        let callsAfterCancel = readerCalls.withLock { $0 }
+        await source.sample()?.value
+        #expect(readerCalls.withLock { $0 } == callsAfterCancel + 1)
+
+        // 3. Repeated unchanged sample() and invalidate() emit 0 @Observable invalidations on paused/titleUnavailable/urlUnavailable.
+        await source.sample()?.value
+        let invalidations = OSAllocatedUnfairLock(initialState: 0)
+        withObservationTracking {
+            _ = source.paused
+            _ = source.titleUnavailable
+            _ = source.urlUnavailable
+        } onChange: {
+            invalidations.withLock { $0 += 1 }
+        }
+        await source.sample()?.value
+        source.invalidate()
+        #expect(invalidations.withLock { $0 } == 0)
+
+        // Positive twin: real eligibility transition invalidates paused.
+        eligibilityState.withLock { $0.eligible = false }
+        source.invalidate()
+        #expect(invalidations.withLock { $0 } == 1)
+
+        // 4. Disabling again unregisters observer so subsequent posts perform 0 work.
+        config.isActivityEnabled = false
+        source.configure(config)
+        let callsAfterDisable = eligibilityState.withLock { $0.calls }
+        center.post(name: NSWorkspace.didActivateApplicationNotification, object: nil)
+        await Task.yield()
+        try await Task.sleep(for: .milliseconds(25))
+        #expect(eligibilityState.withLock { $0.calls } == callsAfterDisable)
     }
 }

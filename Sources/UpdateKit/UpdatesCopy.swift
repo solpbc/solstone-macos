@@ -263,19 +263,30 @@ public struct UpdatesCopy: Sendable {
     public var actionReasonExtracting: String { MacStrings.macos_updates_preparingthedownloadedupdate() }
     public var actionReasonUpdateInProgress: String { MacStrings.macos_updates_waitingfortheupdatertofinish() }
 
-    public func byteProgress(receivedBytes: UInt64, totalBytes: UInt64?) -> String {
-        let formatter = ByteCountFormatter()
-        formatter.allowedUnits = [.useKB, .useMB, .useGB]
-        formatter.countStyle = .file
-        formatter.includesUnit = true
-        formatter.isAdaptive = true
+    private final class ByteProgressFormatterBox: @unchecked Sendable {
+        let formatter: ByteCountFormatter
 
-        let received = formatter.string(fromByteCount: Int64(receivedBytes))
-        guard let totalBytes else {
+        init() {
+            let f = ByteCountFormatter()
+            f.allowedUnits = [.useKB, .useMB, .useGB]
+            f.countStyle = .file
+            f.includesUnit = true
+            f.isAdaptive = true
+            self.formatter = f
+        }
+    }
+
+    private static let byteProgressFormatterLock = OSAllocatedUnfairLock(initialState: ByteProgressFormatterBox())
+
+    public func byteProgress(receivedBytes: UInt64, totalBytes: UInt64?) -> String {
+        let (received, total) = Self.byteProgressFormatterLock.withLock { box -> (String, String?) in
+            let r = box.formatter.string(fromByteCount: Int64(receivedBytes))
+            let t = totalBytes.map { box.formatter.string(fromByteCount: Int64($0)) }
+            return (r, t)
+        }
+        guard let total else {
             return MacStrings.macos_updates_downloaded("\(received)")
         }
-
-        let total = formatter.string(fromByteCount: Int64(totalBytes))
         return MacStrings.macos_updates_ofdownloaded("\(received)", total)
     }
 }

@@ -623,6 +623,83 @@ struct TunnelLifecycleOwnerTests {
         await owner.stop()
     }
 
+    @Test func livenessLoopUsesFiveSecondIntervalWhileRestingAndResumesOneSecondOnTransferOrUnlock() async throws {
+        let liveness = ManualSleeper()
+        let clock = TestClock(Date(timeIntervalSince1970: 1_000_000))
+        let start = clock.now
+        let lockCenter = NotificationCenter()
+        let probe = ProbeScript(results: [false, false, false])
+        let transport = FakeTunnelTransport(connection: .init(localPort: 34573, via: .relay))
+        let owner = makeOwner(
+            factory: FakeTransportFactory([transport]),
+            probe: { port, _ in await probe.run(port: port) },
+            livenessSleep: { try await liveness.sleep($0) },
+            now: { clock.now },
+            unlockNotificationCenter: lockCenter
+        )
+        owner.start()
+        try await waitUntil { owner.localPort == 34573 }
+        try await waitUntil { await liveness.sleepCount == 1 }
+        #expect(await liveness.sleepDurations.last == TunnelLifecycleOwner.livenessSampleInterval)
+
+        // Screen locked + idle enters resting mode and switches livenessSleep to 5 s.
+        lockCenter.post(name: Notification.Name("com.apple.screenIsLocked"), object: nil)
+        for _ in 0..<20 where !transport.keepaliveResting {
+            transport.inboundSnapshots = [1]
+            try await takeReading(liveness, clock, at: start)
+        }
+        #expect(await liveness.sleepDurations.last == TunnelLifecycleOwner.restingLivenessSampleInterval)
+
+        // Advance by the actual 5 s resting sleep duration up to 40 s of silence:
+        // a resting slow probe fits inside the 46 s resting lease (35 + 5 + 6 = 46 s).
+        for step in 1...8 {
+            let sleepSec = Double((await liveness.sleepDurations.last)?.components.seconds ?? 5)
+            #expect(sleepSec == 5)
+            try await takeReading(liveness, clock, at: clock.now.addingTimeInterval(sleepSec))
+        }
+        #expect(clock.now == start.addingTimeInterval(40))
+        try await waitUntil { await probe.count >= 1 }
+        clock.now = start.addingTimeInterval(45.9)
+        owner.updateConnectionVerdict()
+        #expect(owner.presentedConnection == .connected)
+        clock.now = start.addingTimeInterval(46.0)
+        owner.updateConnectionVerdict()
+        #expect(owner.presentedConnection == .connecting)
+
+        // Fresh inbound traffic renews the resting connection.
+        transport.inboundSnapshots = [2]
+        let heardAt = start.addingTimeInterval(50)
+        try await takeReading(liveness, clock, at: heardAt)
+        try await takeReading(liveness, clock, at: heardAt.addingTimeInterval(5))
+        #expect(owner.presentedConnection == .connected)
+
+        // Active transfer while locked drops back to 1 s.
+        transport.transferring = true
+        try await takeReading(liveness, clock, at: clock.now.addingTimeInterval(5))
+        #expect(await liveness.sleepDurations.last == TunnelLifecycleOwner.livenessSampleInterval)
+
+        // Transfer finishes while still locked -> back to 5 s.
+        transport.transferring = false
+        try await takeReading(liveness, clock, at: clock.now.addingTimeInterval(1))
+        #expect(await liveness.sleepDurations.last == TunnelLifecycleOwner.restingLivenessSampleInterval)
+
+        // Screen unlock with a failed wake probe immediately interrupts the 5 s resting sleep
+        // and resumes 1 s cadence without waiting for the 5 s sleep to expire.
+        let sleepsBeforeUnlock = await liveness.sleepCount
+        let probesBeforeUnlock = await probe.count
+        let unlockTime = clock.now
+        lockCenter.post(name: Notification.Name("com.apple.screenIsUnlocked"), object: nil)
+        try await waitUntil { transport.keepaliveResting == false }
+        try await waitUntil { await liveness.sleepCount > sleepsBeforeUnlock }
+        #expect(await liveness.sleepDurations.last == TunnelLifecycleOwner.livenessSampleInterval)
+        try await waitUntil { await probe.count > probesBeforeUnlock }
+        // Advance 1 s steps post-unlock: stays connected inside the 10 s active lease.
+        try await takeReading(liveness, clock, at: unlockTime.addingTimeInterval(1))
+        #expect(await liveness.sleepDurations.last == TunnelLifecycleOwner.livenessSampleInterval)
+        #expect(owner.presentedConnection == .connected)
+        await owner.stop()
+    }
+
     /// Lets the liveness loop take its next reading at `time`, and waits for it.
     private func takeReading(_ liveness: ManualSleeper, _ clock: TestClock, at time: Date) async throws {
         let taken = await liveness.sleepCount

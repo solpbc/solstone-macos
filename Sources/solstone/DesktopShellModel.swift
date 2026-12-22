@@ -3,6 +3,7 @@
 
 import CoreGraphics
 import Foundation
+import os
 import UpdateKit
 
 // The window, the menu bar panel and the native menu all draw the same five sources from
@@ -1337,12 +1338,72 @@ func sourceTotalFacts(
     )
 }
 
+private final class DecimalGroupingFormatterCache: @unchecked Sendable {
+    private var formatters: [String: NumberFormatter] = [:]
+
+    func format(_ value: Int, locale: Locale) -> String {
+        let key = locale.identifier
+        let formatter: NumberFormatter
+        if let existing = formatters[key] {
+            formatter = existing
+        } else {
+            let created = NumberFormatter()
+            created.numberStyle = .decimal
+            created.usesGroupingSeparator = true
+            created.locale = locale
+            formatters[key] = created
+            formatter = created
+        }
+        return formatter.string(from: NSNumber(value: value)) ?? String(value)
+    }
+}
+
+private let decimalGroupingFormatterCacheLock = OSAllocatedUnfairLock(initialState: DecimalGroupingFormatterCache())
+
+func groupedDecimalNumber(_ value: Int, locale: Locale = .current) -> String {
+    decimalGroupingFormatterCacheLock.withLock { cache in
+        cache.format(value, locale: locale)
+    }
+}
+
+private final class MonthDayFormatterCache: @unchecked Sendable {
+    struct Key: Hashable {
+        let localeIdentifier: String
+        let calendarIdentifier: Calendar.Identifier
+        let timeZoneIdentifier: String
+        let template: String
+    }
+
+    private var formatters: [Key: DateFormatter] = [:]
+
+    func format(_ date: Date, locale: Locale, calendar: Calendar, template: String) -> String {
+        let key = Key(
+            localeIdentifier: locale.identifier,
+            calendarIdentifier: calendar.identifier,
+            timeZoneIdentifier: calendar.timeZone.identifier,
+            template: template
+        )
+        let formatter: DateFormatter
+        if let existing = formatters[key] {
+            formatter = existing
+        } else {
+            let created = DateFormatter()
+            created.calendar = calendar
+            created.timeZone = calendar.timeZone
+            created.locale = locale
+            created.setLocalizedDateFormatFromTemplate(template)
+            formatters[key] = created
+            formatter = created
+        }
+        return formatter.string(from: date).lowercased(with: formatter.locale)
+    }
+}
+
+private let monthDayFormatterCacheLock = OSAllocatedUnfairLock(initialState: MonthDayFormatterCache())
+
 func totalWords(_ amount: Int, unit: SourceTotalUnit) -> String {
     let grouped = { (n: Int) -> String in
-        let formatter = NumberFormatter()
-        formatter.numberStyle = .decimal
-        formatter.usesGroupingSeparator = true
-        return formatter.string(from: NSNumber(value: n)) ?? String(n)
+        groupedDecimalNumber(n)
     }
     switch unit {
     case .seconds:
@@ -1394,14 +1455,13 @@ private func startedWords(_ day: String, now: Date, calendar: Calendar) -> Strin
     return monthDayWords(date, now: now, calendar: calendar)
 }
 
-private func monthDayWords(_ date: Date, now: Date, calendar: Calendar) -> String {
-    let formatter = DateFormatter()
-    formatter.calendar = calendar
-    formatter.timeZone = calendar.timeZone
-    formatter.locale = Locale(identifier: MacStrings.language)
+internal func monthDayWords(_ date: Date, now: Date, calendar: Calendar, language: String = MacStrings.language) -> String {
+    let locale = Locale(identifier: language)
     let sameYear = calendar.component(.year, from: date) == calendar.component(.year, from: now)
-    formatter.setLocalizedDateFormatFromTemplate(sameYear ? "MMMMd" : "yMMMMd")
-    return formatter.string(from: date).lowercased(with: formatter.locale)
+    let template = sameYear ? "MMMMd" : "yMMMMd"
+    return monthDayFormatterCacheLock.withLock { cache in
+        cache.format(date, locale: locale, calendar: calendar, template: template)
+    }
 }
 
 func relativeWords(_ date: Date, now: Date, calendar: Calendar = .current) -> String {

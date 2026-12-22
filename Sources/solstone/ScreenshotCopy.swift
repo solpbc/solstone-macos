@@ -90,10 +90,7 @@ enum ScreenshotCopy {
         return MacStrings.macos_screenshots_cannotread(count)
     }
 
-    private static func grouped(_ count: Int) -> String {
-        let formatter = NumberFormatter()
-        formatter.numberStyle = .decimal
-        formatter.usesGroupingSeparator = true
-        return formatter.string(from: NSNumber(value: count)) ?? String(count)
+    internal static func grouped(_ count: Int, locale: Locale = .current) -> String {
+        groupedDecimalNumber(count, locale: locale)
     }
 }

@@ -316,18 +316,29 @@ public struct UploadClient: Sendable, SharedSourceTransport, JournalDiscoveryCat
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
         request.attachLoopbackCapability()
-        let (bytes, response) = try await session.bytes(for: request)
-        guard let http = response as? HTTPURLResponse else { throw UploadError.invalidResponse }
-        guard (200...299).contains(http.statusCode) else {
-            throw UploadError.serverError(IngestServerError(statusCode: http.statusCode))
+        let outcome: BoundedLoopbackClient.BoundedStreamOutcome
+        do {
+            outcome = try await BoundedLoopbackClient.streamBounded(
+                request: request,
+                session: session,
+                maxBytes: maxBytes
+            )
+        } catch BoundedLoopbackClientError.invalidResponse {
+            throw UploadError.invalidResponse
         }
-        if http.expectedContentLength > Int64(maxBytes) { throw UploadError.invalidResponse }
-        var data = Data()
-        for try await byte in bytes {
-            data.append(byte)
-            if data.count > maxBytes { throw UploadError.invalidResponse }
+        switch outcome {
+        case .oversized(let http, _):
+            guard (200...299).contains(http.statusCode) else {
+                throw UploadError.serverError(IngestServerError(statusCode: http.statusCode))
+            }
+            throw UploadError.invalidResponse
+        case .complete(let data, let http):
+            guard (200...299).contains(http.statusCode) else {
+                throw UploadError.serverError(IngestServerError(statusCode: http.statusCode))
+            }
+            if http.expectedContentLength > Int64(maxBytes) { throw UploadError.invalidResponse }
+            return data
         }
-        return data
     }
 
     func setTilePinned(serverURL: String, tileID: String, pinned: Bool) async throws {
