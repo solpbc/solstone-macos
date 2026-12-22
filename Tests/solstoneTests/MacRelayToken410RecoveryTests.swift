@@ -242,7 +242,7 @@ struct MacRelayToken410RecoveryTests {
         }
     }
 
-    @Test("Definitive vs transient HTTP status classification matches relay contract")
+    @Test("Refused vs transient HTTP status classification matches relay contract")
     func testAuthStatusClassification() async {
         let now = Date(timeIntervalSince1970: Double(Self.baseUnix + 100))
         let p = pairing(
@@ -251,13 +251,13 @@ struct MacRelayToken410RecoveryTests {
             relayEndpoint: "https://relay.example"
         )
 
-        let definitiveCases: [(Int, String)] = [
+        let refusedCases: [(Int, String)] = [
             (401, #"{"error":"unauthorized","reason":"expired"}"#),
             (403, #"{"error":"instance revoked"}"#)
         ]
-        for (status, body) in definitiveCases {
+        for (status, body) in refusedCases {
             let refresher = MacRelayTokenRefresher(send: { _ in (status, Data(body.utf8)) })
-            #expect(await refresher.refreshNow(pairing: p, now: now) == .definitiveAuthFailure)
+            #expect(await refresher.refreshNow(pairing: p, now: now) == .renewFromHome(p))
         }
 
         let transientCases: [(Int, String)] = [
@@ -799,65 +799,107 @@ struct MacRelayToken410RecoveryTests {
 
     // MARK: - AC-M5: Revocation, not_configured, reevaluatePairing, and lifecycle fences
 
-    @Test("Direct redial revocation and definitive 403 delete pairing and clear parking")
+    @Test("The journal's refusal during a direct redial deletes the pairing and clears parking")
     @MainActor
-    func testRevocationDuringDirectRedialAndDefinitive403() async throws {
-        // Direct redial returns SessionError.revoked
-        do {
-            let stored = pairing(
-                instanceID: "inst-rev1",
-                deviceToken: Self.makeV2Token(instanceID: "inst-rev1"),
-                relayEndpoint: "https://relay.example",
-                localEndpoints: [LocalEndpoint(host: "192.168.1.90", port: 9443, scope: "lan")]
-            )
-            let disk = PairingStore(pairing: stored)
-            let refresher = FakeTokenRefresher.withOutcomes(now: [.renewFromHome(stored)])
-            let t0Auth = FakeTunnelTransport(results: [.failure(SessionError.authRefreshRequired)])
-            let t1Revoked = FakeTunnelTransport(results: [.failure(SessionError.revoked)])
-            let owner = TunnelLifecycleOwner(
-                credentialStore: PairingCredentialStore(store: disk),
-                tokenRefresher: refresher.seam,
-                makeTransport: FakeTransportFactory([t0Auth, t1Revoked]).make,
-                pathMonitoringSource: NoopPathMonitoringSource(),
-                probe: { _, _ in true }
-            )
-            owner.start()
-            try await waitUntil { owner.state == .error(.revoked) }
-            #expect(disk.deleteCount == 1)
-            #expect(owner.relayAwaitingHomeRenewal == false)
-            await owner.stop()
-        }
+    func testRevocationDuringDirectRedial() async throws {
+        let stored = pairing(
+            instanceID: "inst-rev1",
+            deviceToken: Self.makeV2Token(instanceID: "inst-rev1"),
+            relayEndpoint: "https://relay.example",
+            localEndpoints: [LocalEndpoint(host: "192.168.1.90", port: 9443, scope: "lan")]
+        )
+        let disk = PairingStore(pairing: stored)
+        let refresher = FakeTokenRefresher.withOutcomes(now: [.renewFromHome(stored)])
+        let t0Auth = FakeTunnelTransport(results: [.failure(SessionError.authRefreshRequired)])
+        let t1Revoked = FakeTunnelTransport(results: [.failure(SessionError.revoked)])
+        let owner = TunnelLifecycleOwner(
+            credentialStore: PairingCredentialStore(store: disk),
+            tokenRefresher: refresher.seam,
+            makeTransport: FakeTransportFactory([t0Auth, t1Revoked]).make,
+            pathMonitoringSource: NoopPathMonitoringSource(),
+            probe: { _, _ in true }
+        )
+        owner.start()
+        try await waitUntil { owner.state == .error(.revoked) }
+        #expect(disk.deleteCount == 1)
+        #expect(owner.relayAwaitingHomeRenewal == false)
+        await owner.stop()
+    }
 
-        // Reactive 403 {"error":"instance revoked"} -> definitiveAuthFailure deletes pairing
-        do {
-            let stored = pairing(
-                instanceID: "inst-rev2",
-                deviceToken: Self.makeV2Token(instanceID: "inst-rev2"),
-                relayEndpoint: "https://relay.example"
-            )
-            let disk = PairingStore(pairing: stored)
-            let macRefresher = MacRelayTokenRefresher(send: { _ in
-                (403, Data(#"{"error":"instance revoked"}"#.utf8))
-            })
-            let refresher = TunnelDeviceTokenRefreshing.withOutcomes(
+    static let relayRefusals: [(status: Int, body: String)] = [
+        (401, #"{"error":"invalid device_token","reason":"expired"}"#),
+        (403, #"{"error":"instance revoked"}"#)
+    ]
+
+    // Falsified by retiring the pairing on the relay's word: the Mac would lose it before dialing a
+    // saved address that still answers.
+    @Test("A relay that won't renew before a dial leaves the pairing to connect at home", arguments: relayRefusals)
+    @MainActor
+    func testRelayRefusalBeforeADialKeepsThePairing(status: Int, body: String) async throws {
+        let stored = pairing(
+            instanceID: "inst-refused",
+            deviceToken: Self.makeV2Token(instanceID: "inst-refused", iat: Self.baseUnix, exp: Self.baseUnix + Self.sixtyDays),
+            relayEndpoint: "https://relay.example",
+            localEndpoints: [LocalEndpoint(host: "192.168.1.91", port: 9443, scope: "lan")]
+        )
+        let disk = PairingStore(pairing: stored)
+        let refreshCalls = AtomicCounter()
+        let macRefresher = MacRelayTokenRefresher(send: { _ in
+            _ = refreshCalls.next()
+            return (status, Data(body.utf8))
+        })
+        let home = FakeTunnelTransport(connectionMode: .plDirect, connection: .init(localPort: 28891, via: .lan))
+        let owner = TunnelLifecycleOwner(
+            credentialStore: PairingCredentialStore(store: disk),
+            tokenRefresher: .withOutcomes(
+                refreshIfNeeded: { p, d in await macRefresher.refreshIfNeeded(pairing: p, now: d) },
+                refreshNow: { p, d in await macRefresher.refreshNow(pairing: p, now: d) }
+            ),
+            makeTransport: FakeTransportFactory([home]).make,
+            pathMonitoringSource: NoopPathMonitoringSource(),
+            probe: { _, _ in true },
+            now: { Date(timeIntervalSince1970: Double(Self.baseUnix + 50 * 86_400)) }
+        )
+        owner.start()
+        try await waitUntil { owner.state == .connected(localPort: 28891, via: .lan) || owner.state == .error(.revoked) }
+        #expect(owner.state == .connected(localPort: 28891, via: .lan))
+        #expect(refreshCalls.current == 1)
+        #expect(disk.deleteCount == 0)
+        #expect(disk.currentPairing == stored)
+        await owner.stop()
+    }
+
+    // Falsified by retiring the pairing on the relay's word after it turned a dial away.
+    @Test("A relay that won't renew after a dial leaves the pairing to connect at home", arguments: relayRefusals)
+    @MainActor
+    func testRelayRefusalAfterADialKeepsThePairing(status: Int, body: String) async throws {
+        let stored = pairing(
+            instanceID: "inst-refused",
+            deviceToken: Self.makeV2Token(instanceID: "inst-refused"),
+            relayEndpoint: "https://relay.example",
+            localEndpoints: [LocalEndpoint(host: "192.168.1.92", port: 9443, scope: "lan")]
+        )
+        let disk = PairingStore(pairing: stored)
+        let macRefresher = MacRelayTokenRefresher(send: { _ in (status, Data(body.utf8)) })
+        let turnedAway = FakeTunnelTransport(results: [.failure(SessionError.authRefreshRequired)])
+        let home = FakeTunnelTransport(connectionMode: .plDirect, connection: .init(localPort: 28892, via: .lan))
+        let owner = TunnelLifecycleOwner(
+            credentialStore: PairingCredentialStore(store: disk),
+            tokenRefresher: .withOutcomes(
                 refreshIfNeeded: { p, _ in .notNeeded(p) },
                 refreshNow: { p, d in await macRefresher.refreshNow(pairing: p, now: d) }
-            )
-            let t0Auth = FakeTunnelTransport(results: [.failure(SessionError.authRefreshRequired)])
-            let owner = TunnelLifecycleOwner(
-                credentialStore: PairingCredentialStore(store: disk),
-                tokenRefresher: refresher,
-                makeTransport: FakeTransportFactory([t0Auth]).make,
-                pathMonitoringSource: NoopPathMonitoringSource(),
-                probe: { _, _ in true },
-                now: { Date(timeIntervalSince1970: Double(Self.baseUnix + 100)) }
-            )
-            owner.start()
-            try await waitUntil { owner.state == .error(.revoked) }
-            #expect(disk.deleteCount == 1)
-            #expect(owner.relayAwaitingHomeRenewal == false)
-            await owner.stop()
-        }
+            ),
+            makeTransport: FakeTransportFactory([turnedAway, home]).make,
+            pathMonitoringSource: NoopPathMonitoringSource(),
+            probe: { _, _ in true },
+            now: { Date(timeIntervalSince1970: Double(Self.baseUnix + 100)) }
+        )
+        owner.start()
+        try await waitUntil { owner.state == .connected(localPort: 28892, via: .lan) || owner.state == .error(.revoked) }
+        #expect(owner.state == .connected(localPort: 28892, via: .lan))
+        #expect(disk.deleteCount == 0)
+        #expect(disk.currentPairing == stored)
+        await owner.stop()
     }
 
     @Test("reevaluatePairing, not_configured over LAN, and ordinary-traffic fence clear parking cleanly")

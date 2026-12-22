@@ -8,21 +8,8 @@ enum TunnelTokenRefreshOutcome: Sendable, Equatable {
     case refreshed(StoredPairing)
     case notNeeded(StoredPairing)
     case transientFailure(StoredPairing)
+    /// The relay won't renew this token. That ends reach through the relay, never the pairing.
     case renewFromHome(StoredPairing)
-    case definitiveAuthFailure
-
-    init(from result: DeviceTokenRefreshResult) {
-        switch result {
-        case .refreshed(let pairing):
-            self = .refreshed(pairing)
-        case .notNeeded(let pairing):
-            self = .notNeeded(pairing)
-        case .transientFailure(let pairing):
-            self = .transientFailure(pairing)
-        case .definitiveAuthFailure:
-            self = .definitiveAuthFailure
-        }
-    }
 }
 
 struct MacRelayTokenRefresher: Sendable {
@@ -110,12 +97,12 @@ struct MacRelayTokenRefresher: Sendable {
             return .renewFromHome(pairing)
         case 401:
             if Self.errorReason(from: data) == "expired" {
-                return .definitiveAuthFailure
+                return .renewFromHome(pairing)
             }
             return .transientFailure(pairing)
         case 403:
             if Self.errorField(from: data) == "instance revoked" {
-                return .definitiveAuthFailure
+                return .renewFromHome(pairing)
             }
             return .transientFailure(pairing)
         default:

@@ -16,8 +16,10 @@ Status: design only. No implementation in this document.
 > connected needs the journal heard within a 10 s lease (the handshake, any inbound
 > frame counted by `inboundActivitySnapshot()`, or a status check answered after 3 s
 > of silence), and one failed check changes nothing. The probe and path reconnect
-> instructions below are historical. Keep the original design body as a
-> point-in-time record.
+> instructions below are historical. No answer from the relay's token refresh retires
+> the pairing any more, whatever the sections below say about `.definitiveAuthFailure`
+> and `.notNeeded`: only the paired journal, the owner or a new pairing ends one.
+> Keep the original design body as a point-in-time record.
 
 ## Goals
 

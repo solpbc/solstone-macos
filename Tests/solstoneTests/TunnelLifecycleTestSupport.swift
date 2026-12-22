@@ -140,21 +140,16 @@ actor FakeTokenRefresher {
         )
     }
 
-    init(ifNeededResults: [DeviceTokenRefreshResult] = [], nowResults: [DeviceTokenRefreshResult] = []) {
-        self.ifNeededResults = ifNeededResults.map(TunnelTokenRefreshOutcome.init(from:))
-        self.nowResults = nowResults.map(TunnelTokenRefreshOutcome.init(from:))
+    init(ifNeededResults: [TunnelTokenRefreshOutcome] = [], nowResults: [TunnelTokenRefreshOutcome] = []) {
+        self.ifNeededResults = ifNeededResults
+        self.nowResults = nowResults
     }
 
     static func withOutcomes(
         ifNeeded: [TunnelTokenRefreshOutcome] = [],
         now: [TunnelTokenRefreshOutcome] = []
     ) -> FakeTokenRefresher {
-        FakeTokenRefresher(outcomeIfNeeded: ifNeeded, outcomeNow: now)
-    }
-
-    private init(outcomeIfNeeded: [TunnelTokenRefreshOutcome], outcomeNow: [TunnelTokenRefreshOutcome]) {
-        self.ifNeededResults = outcomeIfNeeded
-        self.nowResults = outcomeNow
+        FakeTokenRefresher(ifNeededResults: ifNeeded, nowResults: now)
     }
 
     private func nextIfNeeded(defaultingTo fallback: TunnelTokenRefreshOutcome) -> TunnelTokenRefreshOutcome {
@@ -175,15 +170,15 @@ actor FakeTokenRefresher {
 }
 
 actor ControlledTokenRefresher {
-    private var nowContinuations: [CheckedContinuation<DeviceTokenRefreshResult, Never>] = []
+    private var nowContinuations: [CheckedContinuation<TunnelTokenRefreshOutcome, Never>] = []
     private(set) var nowCount = 0
 
     nonisolated var seam: TunnelDeviceTokenRefreshing {
-        TunnelDeviceTokenRefreshing(
+        TunnelDeviceTokenRefreshing.withOutcomes(
             refreshIfNeeded: { pairing, _ in
                 .notNeeded(pairing)
             },
-            refreshNow: { pairing in
+            refreshNow: { pairing, _ in
                 await self.refreshNow(pairing: pairing)
             }
         )
@@ -193,14 +188,14 @@ actor ControlledTokenRefresher {
         nowContinuations.count
     }
 
-    func completeNext(with result: DeviceTokenRefreshResult) {
+    func completeNext(with result: TunnelTokenRefreshOutcome) {
         guard !nowContinuations.isEmpty else {
             return
         }
         nowContinuations.removeFirst().resume(returning: result)
     }
 
-    private func refreshNow(pairing _: StoredPairing) async -> DeviceTokenRefreshResult {
+    private func refreshNow(pairing _: StoredPairing) async -> TunnelTokenRefreshOutcome {
         nowCount += 1
         return await withCheckedContinuation { continuation in
             nowContinuations.append(continuation)
@@ -1055,16 +1050,16 @@ final class ActualSupervisorRecorder: @unchecked Sendable {
 }
 
 actor AccessRefreshBarrier {
-    private var continuation: CheckedContinuation<DeviceTokenRefreshResult, Never>?
+    private var continuation: CheckedContinuation<TunnelTokenRefreshOutcome, Never>?
     private(set) var entered = false
     private(set) var completed = false
-    func wait() async -> DeviceTokenRefreshResult {
+    func wait() async -> TunnelTokenRefreshOutcome {
         entered = true
         let result = await withCheckedContinuation { continuation = $0 }
         completed = true
         return result
     }
-    func release(_ result: DeviceTokenRefreshResult) { continuation?.resume(returning: result); continuation = nil }
+    func release(_ result: TunnelTokenRefreshOutcome) { continuation?.resume(returning: result); continuation = nil }
 }
 
 

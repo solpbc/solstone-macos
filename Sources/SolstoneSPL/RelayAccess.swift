@@ -4,14 +4,7 @@
 import Foundation
 import ImportArchiveBridge
 
-// MARK: - DeviceTokenClaims & DeviceTokenRefreshResult
-
-public enum DeviceTokenRefreshResult: Sendable, Equatable {
-    case refreshed(StoredPairing)
-    case notNeeded(StoredPairing)
-    case transientFailure(StoredPairing)
-    case definitiveAuthFailure
-}
+// MARK: - DeviceTokenClaims
 
 private struct ParseRelayTokenClaimsRequest: Encodable {
     let token: String

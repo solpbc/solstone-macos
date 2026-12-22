@@ -981,31 +981,9 @@ struct TunnelLifecycleOwnerTests {
         #expect(tracker.maxActive == 1)
     }
 
-    @Test func reactiveAuthRefreshRequiredDefinitiveFailureRetiresPairing() async throws {
-        let current = pairing(deviceToken: "old-token")
-        let store = PairingStore(pairing: current)
-        let refresh = FakeTokenRefresher(
-            ifNeededResults: [.notNeeded(current)],
-            nowResults: [.definitiveAuthFailure]
-        )
-        let transport = FakeTunnelTransport()
-        let owner = makeOwner(
-            store: store,
-            refresher: refresh.seam,
-            factory: FakeTransportFactory([transport])
-        )
-
-        owner.start()
-        try await waitUntil { transport.connectAttempts == 1 }
-        transport.emit(.failed(.authRefreshRequired))
-        try await waitUntil { owner.state == .error(.revoked) }
-        await owner.stop()
-
-        #expect(store.deleted)
-        #expect(transport.disconnectCount >= 1)
-    }
-
-    @Test func reactiveAuthRefreshDefinitiveFailureAgainstNewerPairingDoesNotDeleteNewerPairing() async throws {
+    // Falsified by acting on a refusal of the old pairing's access after a new pairing took over: the
+    // new one's relay would be set aside and its connection dropped.
+    @Test func staleRelayRefusalLeavesANewerPairingConnected() async throws {
         let pairingA = pairing(instanceID: "instance-A", deviceToken: "token-A")
         let pairingB = pairing(instanceID: "instance-B", deviceToken: "token-B")
         let store = PairingStore(pairing: pairingA)
@@ -1030,15 +1008,16 @@ struct TunnelLifecycleOwnerTests {
         await owner.reevaluatePairing()
         try await waitUntil { owner.state == .connected(localPort: 61242, via: .relay) }
 
-        // Complete the old refresh from pairingA with .definitiveAuthFailure
-        await refresh.completeNext(with: .definitiveAuthFailure)
+        // The relay's refusal of pairingA's access arrives late
+        await refresh.completeNext(with: .renewFromHome(pairingA))
 
         // Allow any asynchronous outcome handling to settle
         try await Task.sleep(for: .milliseconds(50))
 
-        // Newer pairingB must NOT be deleted from store or retired
         #expect(store.deleted == false)
         #expect(store.currentPairing?.instanceID == "instance-B")
+        #expect(owner.relayAwaitingHomeRenewal == false)
+        #expect(transportB.disconnectCount == 0)
         #expect(owner.state == .connected(localPort: 61242, via: .relay))
 
         await owner.stop()
@@ -1974,6 +1953,31 @@ struct TunnelLifecycleOwnerTests {
         await owner.stop()
     }
 
+    // Falsified by retiring a pairing because it had no relay access left to renew.
+    @Test func reactiveTokenRefreshNotNeededWithoutASavedAddressKeepsThePairing() async throws {
+        let current = pairing(relayEndpoint: "https://relay.example", localEndpoints: [])
+        let store = PairingStore(pairing: current)
+        let refresher = FakeTokenRefresher(
+            ifNeededResults: [.notNeeded(current)],
+            nowResults: [.notNeeded(current)]
+        )
+        let first = FakeTunnelTransport(results: [.failure(SessionError.authRefreshRequired)])
+        let second = FakeTunnelTransport(connection: .init(localPort: 33334, via: .relay))
+        let owner = makeOwner(
+            store: store,
+            refresher: refresher.seam,
+            factory: FakeTransportFactory([first, second])
+        )
+
+        owner.start()
+        try await waitUntil { owner.state == .connected(localPort: 33334, via: .relay) || owner.state == .error(.revoked) }
+
+        #expect(owner.state == .connected(localPort: 33334, via: .relay))
+        #expect(store.deleteCount == 0)
+        #expect(store.currentPairing == current)
+        await owner.stop()
+    }
+
     @Test func failedReadyCandidateLeavesCurrentTransportActiveAndDisconnectsCandidate() async throws {
         let first = FakeTunnelTransport(connection: .init(localPort: 11111, via: .relay))
         let failingCandidate = FakeTunnelTransport(results: [
@@ -2133,32 +2137,6 @@ struct TunnelLifecycleOwnerTests {
         // State remains on second transport
         #expect(owner.state == .connected(localPort: 22222, via: .relay))
         #expect(second.disconnectCount == 0)
-
-        await owner.stop()
-    }
-
-    @Test func inFlightRefreshDefinitiveAuthFailureTransitionsToRevoked() async throws {
-        let testPairing = pairing(instanceID: "instance-1", deviceToken: "token-1")
-        let store = PairingStore(pairing: testPairing)
-        let refresher = FakeTokenRefresher(
-            ifNeededResults: [.definitiveAuthFailure],
-            nowResults: [.definitiveAuthFailure]
-        )
-        let transport = FakeTunnelTransport(results: [
-            .failure(SessionError.authRefreshRequired),
-        ])
-        let owner = makeOwner(
-            store: store,
-            refresher: refresher.seam,
-            factory: FakeTransportFactory([transport])
-        )
-
-        owner.start()
-        try await waitUntil { owner.state == .error(.revoked) }
-
-        #expect(store.deleteCount == 1)
-        #expect(store.currentPairing == nil)
-        #expect(owner.state == .error(.revoked))
 
         await owner.stop()
     }

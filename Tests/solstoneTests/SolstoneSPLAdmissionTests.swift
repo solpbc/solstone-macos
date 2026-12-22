@@ -509,10 +509,10 @@ struct SolstoneSPLAdmissionTests {
         )
 
         let r401Expired = MacRelayTokenRefresher(send: { _ in (401, Data(#"{"reason":"expired"}"#.utf8)) })
-        #expect(await r401Expired.refreshNow(pairing: p, now: now) == .definitiveAuthFailure)
+        #expect(await r401Expired.refreshNow(pairing: p, now: now) == .renewFromHome(p))
 
         let r403Revoked = MacRelayTokenRefresher(send: { _ in (403, Data(#"{"error":"instance revoked"}"#.utf8)) })
-        #expect(await r403Revoked.refreshNow(pairing: p, now: now) == .definitiveAuthFailure)
+        #expect(await r403Revoked.refreshNow(pairing: p, now: now) == .renewFromHome(p))
 
         let r403WAF = MacRelayTokenRefresher(send: { _ in (403, Data("<html>WAF blocked</html>".utf8)) })
         #expect(await r403WAF.refreshNow(pairing: p, now: now) == .transientFailure(p))

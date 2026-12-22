@@ -66,18 +66,6 @@ struct TunnelDeviceTokenRefreshing: Sendable {
     let refreshIfNeeded: @Sendable (StoredPairing, Date) async -> TunnelTokenRefreshOutcome
     let refreshNow: @Sendable (StoredPairing, Date) async -> TunnelTokenRefreshOutcome
 
-    init(
-        refreshIfNeeded: @escaping @Sendable (StoredPairing, Date) async -> DeviceTokenRefreshResult,
-        refreshNow: @escaping @Sendable (StoredPairing) async -> DeviceTokenRefreshResult
-    ) {
-        self.refreshIfNeeded = { pairing, now in
-            TunnelTokenRefreshOutcome(from: await refreshIfNeeded(pairing, now))
-        }
-        self.refreshNow = { pairing, _ in
-            TunnelTokenRefreshOutcome(from: await refreshNow(pairing))
-        }
-    }
-
     static func withOutcomes(
         refreshIfNeeded: @escaping @Sendable (StoredPairing, Date) async -> TunnelTokenRefreshOutcome,
         refreshNow: @escaping @Sendable (StoredPairing, Date) async -> TunnelTokenRefreshOutcome
@@ -1430,11 +1418,6 @@ final class TunnelLifecycleOwner {
 
         case .notNeeded, .transientFailure, .renewFromHome:
             await connect()
-
-        case .definitiveAuthFailure:
-            if credentialStore.matches(pairing: capturedPairingGen, access: capturedAccessGen) {
-                await retirePairingAndFailRevoked(expectedPairing: capturedPairingGen, expectedAccess: capturedAccessGen)
-            }
         }
     }
 
@@ -2090,22 +2073,13 @@ final class TunnelLifecycleOwner {
                 }
 
             case .notNeeded:
-                let lanCandidates = pairing.localEndpoints.filter {
-                    !$0.host.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && 1...65535 ~= $0.port
-                }
-                if !lanCandidates.isEmpty {
-                    splOwnerLog.info("reactive token refresh not needed; preserving LAN pairing")
-                    await disconnectCurrentTransport()
-                    guard running, !Task.isCancelled, authRefreshGeneration == generation,
-                          credentialStore.matches(pairing: capturedPairingGen, access: capturedAccessGen) else { return }
-                    await connect()
-                    return
-                } else {
-                    if credentialStore.matches(pairing: capturedPairingGen, access: capturedAccessGen) {
-                        await retirePairingAndFailRevoked(expectedPairing: capturedPairingGen, expectedAccess: capturedAccessGen)
-                    }
-                    return
-                }
+                // There is no relay access to renew. With no saved address either, connect() waits.
+                splOwnerLog.info("reactive token refresh not needed; preserving pairing")
+                await disconnectCurrentTransport()
+                guard running, !Task.isCancelled, authRefreshGeneration == generation,
+                      credentialStore.matches(pairing: capturedPairingGen, access: capturedAccessGen) else { return }
+                await connect()
+                return
 
             case .renewFromHome:
                 splOwnerLog.info("reactive token refresh requires home renewal; preserving pairing and parking relay")
@@ -2120,12 +2094,6 @@ final class TunnelLifecycleOwner {
                 state = .connecting
                 updateConnectionVerdict()
                 scheduleHomeRenewalDirectRedial()
-                return
-
-            case .definitiveAuthFailure:
-                if credentialStore.matches(pairing: capturedPairingGen, access: capturedAccessGen) {
-                    await retirePairingAndFailRevoked(expectedPairing: capturedPairingGen, expectedAccess: capturedAccessGen)
-                }
                 return
             }
         }

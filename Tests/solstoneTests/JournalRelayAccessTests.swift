@@ -1102,20 +1102,20 @@ extension JournalRelayAccessTests {
         await owner.stop()
     }
 
-    @Test("Stale refresh success and terminal failure cannot replace a newer HTTP Ready", arguments: [false, true], [false, true])
+    @Test("Stale refresh success and relay refusal cannot replace a newer HTTP Ready", arguments: [false, true], [false, true])
     @MainActor
-    func staleRefreshCannotReplaceReady(proactive: Bool, terminalFailure: Bool) async throws {
-        try await checkStaleRefresh(proactive: proactive, terminalFailure: terminalFailure, disable: false)
+    func staleRefreshCannotReplaceReady(proactive: Bool, refused: Bool) async throws {
+        try await checkStaleRefresh(proactive: proactive, refused: refused, disable: false)
     }
 
-    @Test("Stale refresh success and terminal failure cannot undo an HTTP disable", arguments: [false, true], [false, true])
+    @Test("Stale refresh success and relay refusal cannot undo an HTTP disable", arguments: [false, true], [false, true])
     @MainActor
-    func staleRefreshCannotUndoDisable(proactive: Bool, terminalFailure: Bool) async throws {
-        try await checkStaleRefresh(proactive: proactive, terminalFailure: terminalFailure, disable: true)
+    func staleRefreshCannotUndoDisable(proactive: Bool, refused: Bool) async throws {
+        try await checkStaleRefresh(proactive: proactive, refused: refused, disable: true)
     }
 
     @MainActor
-    private func checkStaleRefresh(proactive: Bool, terminalFailure: Bool, disable: Bool) async throws {
+    private func checkStaleRefresh(proactive: Bool, refused: Bool, disable: Bool) async throws {
         let http = ObserverURLProtocolStore()
         let reply = AccessHTTPReplyBarrier()
         defer { reply.release() }
@@ -1127,9 +1127,9 @@ extension JournalRelayAccessTests {
         let disk = PairingStore(pairing: initial)
         let credentials = PairingCredentialStore(store: disk)
         let barrier = AccessRefreshBarrier()
-        let refresher = TunnelDeviceTokenRefreshing(
+        let refresher = TunnelDeviceTokenRefreshing.withOutcomes(
             refreshIfNeeded: { pairing, _ in proactive ? await barrier.wait() : .notNeeded(pairing) },
-            refreshNow: { _ in await barrier.wait() }
+            refreshNow: { _, _ in await barrier.wait() }
         )
         let first = FakeTunnelTransport(connection: .init(localPort: 29992, via: .relay))
         let replacement = FakeTunnelTransport(connection: .init(localPort: 29993, via: .relay))
@@ -1155,12 +1155,13 @@ extension JournalRelayAccessTests {
         try await waitUntil {
             disable ? disk.currentPairing?.relayEnrollment == .unavailable : disk.currentPairing?.relayEndpoint == "https://new-relay.solstone.test"
         }
-        await barrier.release(terminalFailure ? .definitiveAuthFailure : .refreshed(initial))
+        await barrier.release(refused ? .renewFromHome(initial) : .refreshed(initial))
         try await waitUntil { await barrier.completed }
         try await waitUntil { !(await owner.relayAccessSequencer.isBusy) }
         #expect(disk.deleteCount == 0)
         #expect(disable ? disk.currentPairing?.relayEnrollment == .unavailable : disk.currentPairing?.relayEndpoint == "https://new-relay.solstone.test")
         #expect(owner.state != .error(.revoked))
+        #expect(owner.relayAwaitingHomeRenewal == false)
         await owner.stop()
     }
 }
