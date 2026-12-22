@@ -732,7 +732,7 @@ macos.desktop.shared.copy.setupmicrophoneheadline = 分享你的对话
 
 macos.desktop.shared.copy.setupopenyourjournal = 打开你的 journal
 
-macos.desktop.shared.copy.setupscreenframecaption = 你的屏幕，刚才
+macos.desktop.shared.copy.setupscreenframecaption = 你刚才的屏幕
 
 macos.desktop.shared.copy.setupwelcomebody2 = 你的 journal 始终是私密的，而且只属于你。
 
@@ -2805,7 +2805,7 @@ macos.deck.quiet.a11y.collapse.background = 隐藏后台来源
 
 macos.deck.tile.a11y.hint = 打开这张卡片
 macos.deck.tile.a11y.kind = 卡片
-macos.deck.tile.a11y.moved = 已移到第 { $position } 个，共 { $count } 个
+macos.deck.tile.a11y.moved = 已移到第 { $position } 位，共 { $count } 张
 macos.deck.tile.menu.earlier = 往前移
 macos.deck.tile.menu.later = 往后移
 macos.deck.tile.menu.unpin = 从主页移除
@@ -3091,7 +3091,7 @@ macos.desktopimportpage.discovery.confirmregularkeepableunsized = 这个文件�
 
 macos.desktopimportpage.discovery.defermark = 先确认你的 journal 标记再查找导出。你仍可手动选择文件。
 
-macos.desktopimportpage.discovery.deferoffline = 目前无法连接你的 journal，因此此应用无法确认支持哪些导出格式。手动选择文件，或在连接后重试。
+macos.desktopimportpage.discovery.deferoffline = 目前连不上你的 journal，所以这个应用无法确认你的 journal 支持哪些导出格式。手动选择文件，或在连接后重试。
 
 macos.desktopimportpage.discovery.deferunpaired = 连接 journal 即可在这里查找导出。你的 journal 会告诉此应用支持哪些格式。你仍可手动选择文件。
 
@@ -3233,13 +3233,13 @@ macos.desktopimportpage.discovery.repeatmeta = 上次检查 { $when }
 
 macos.desktopimportpage.discovery.repeatmetapartial = 上次检查 { $when } · 已跳过部分项目
 
-macos.desktopimportpage.discovery.repeatoptinempty = 如果你申请的导出尚未到达，可在 solstone 应用启动时、这台 mac 唤醒时、打开导入时，以及应用运行期间大约每 15 分钟再次检查 { $folder }。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表，并在新导出到达时在导入上显示数量。
+macos.desktopimportpage.discovery.repeatoptinempty = 如果你申请的导出尚未到达，可在 solstone 应用启动时、这台 mac 唤醒时、打开“导入”时，以及应用运行期间大约每 15 分钟再次检查 { $folder }。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表，并在新导出到达时在“导入”上显示数量。
 
 macos.desktopimportpage.discovery.repeatoptinenable = 继续检查 { $folder }
 
 macos.desktopimportpage.discovery.repeatoptinheading = 继续检查 { $folder } 吗？
 
-macos.desktopimportpage.discovery.repeatoptinmatches = 在 solstone 应用启动时、这台 mac 唤醒时、打开导入时，以及应用运行期间大约每 15 分钟再次检查 { $folder }。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表。本次检查的结果保持不变；只有之后新到达的导出才会在导入上显示数量。
+macos.desktopimportpage.discovery.repeatoptinmatches = 在 solstone 应用启动时、这台 mac 唤醒时、打开“导入”时，以及应用运行期间大约每 15 分钟再次检查 { $folder }。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表。本次检查的结果保持不变；只有之后新到达的导出才会在“导入”上显示数量。
 
 macos.desktopimportpage.discovery.repeatoptinnotnow = 暂不
 
@@ -3273,7 +3273,7 @@ macos.desktopimportpage.discovery.splitunknown.plural = { $count ->
 
 macos.desktopimportpage.discovery.stopped = 已停止检查 { $folder }，并清除了其保存的建议和忽略记录。你已经选择的导入不受影响。
 
-macos.desktopimportpage.discovery.stoppedmacnote = 这只会让 solstone 应用忘记该文件夹，不会更改系统设置中的“文件和文件夹”。
+macos.desktopimportpage.discovery.stoppedmacnote = 这只会让 solstone 应用忘记该文件夹，不会更改系统设置中的“文件与文件夹”。
 
 macos.desktopimportpage.discovery.switchbody = 将停止检查 { $oldfolder }，并清除其保存的忽略记录。你已经选择的导入不受影响。
 
