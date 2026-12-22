@@ -10085,7 +10085,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 ⁨%1$@⁩ 之后继续失败：⁨%2$@⁩"
+            "value": "在⁨%1$@⁩之后未能继续：⁨%2$@⁩"
           }
         }
       }
@@ -38513,7 +38513,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此步骤未能完成，请重试。"
+            "value": "此步骤未能完成。重试。"
           }
         }
       }
@@ -40049,7 +40049,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这台 Mac 会将此文件夹中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。你的 journal 会检查它，并在导入完成后自动删除上传的副本。"
+            "value": "这台 mac 会将此文件夹中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。你的 journal 会检查它，并在导入完成后自动删除上传的副本。"
           }
         }
       }
@@ -40113,7 +40113,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这台 Mac 会将这个 ⁨%1$@⁩ 文件中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。如果它不是 Apple Journal 导出或无法打包，则不会向你的 journal 发送任何内容。你的 journal 会检查该导出，并在导入完成后自动删除上传的副本。"
+            "value": "这台 mac 会将这个 ⁨%1$@⁩ 文件中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。如果它不是 Apple Journal 导出或无法打包，则不会向你的 journal 发送任何内容。你的 journal 会检查该导出，并在导入完成后自动删除上传的副本。"
           }
         }
       }
@@ -40177,7 +40177,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这台 Mac 会将这个文件中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。如果它不是 Apple Journal 导出或无法打包，则不会向你的 journal 发送任何内容。你的 journal 会检查该导出，并在导入完成后自动删除上传的副本。"
+            "value": "这台 mac 会将这个文件中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。如果它不是 Apple Journal 导出或无法打包，则不会向你的 journal 发送任何内容。你的 journal 会检查该导出，并在导入完成后自动删除上传的副本。"
           }
         }
       }
@@ -41393,7 +41393,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请先确认你的 journal 标记再查找导出。你仍可手动选择文件。"
+            "value": "先确认你的 journal 标记再查找导出。你仍可手动选择文件。"
           }
         }
       }
@@ -41457,7 +41457,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "目前无法连接你的 journal，因此此应用无法确认支持哪些导出格式。请手动选择文件，或在连接后重试。"
+            "value": "目前无法连接你的 journal，因此此应用无法确认支持哪些导出格式。手动选择文件，或在连接后重试。"
           }
         }
       }
@@ -42225,7 +42225,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "solstone 应用无法打开此项目。请检查文件夹权限或选择其他文件夹。"
+            "value": "solstone 应用无法打开此项目。检查文件夹权限或选择其他文件夹。"
           }
         }
       }
@@ -42289,7 +42289,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此项目自上次检查后已发生变化。请查看更新后的详情并重新选择。"
+            "value": "此项目自上次检查后已发生变化。查看更新后的详细信息并重新选择。"
           }
         }
       }
@@ -42417,7 +42417,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "该项目已不在 ⁨%1$@⁩ 中。请再次检查以刷新列表。"
+            "value": "该项目已不在 ⁨%1$@⁩ 中。再次检查以刷新列表。"
           }
         }
       }
@@ -42481,7 +42481,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无法为此次导入确认你的 journal。请检查 journal 连接后重试。"
+            "value": "无法为此次导入确认你的 journal。检查 journal 连接后重试。"
           }
         }
       }
@@ -43057,7 +43057,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此处同时找到了文件夹和 ZIP。请选择其中一个导入；solstone 应用无法判断两者内容是否相同。"
+            "value": "此处同时找到了文件夹和 ZIP。选择其中一个导入；solstone 应用无法判断两者内容是否相同。"
           }
         }
       }
@@ -43825,7 +43825,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "solstone 应用没有访问 ⁨%1$@⁩ 的权限。请在系统设置 › 隐私与安全性 › 文件和文件夹中允许访问，或选择其他文件夹。"
+            "value": "solstone 应用没有访问 ⁨%1$@⁩ 的权限。在系统设置 › 隐私与安全 › 文件与文件夹中允许访问，或选择其他文件夹。"
           }
         }
       }
@@ -43889,7 +43889,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请尝试这台电脑上的其他文件夹，或手动选择导出文件。"
+            "value": "尝试这台电脑上的其他文件夹，或手动选择导出文件。"
           }
         }
       }
@@ -44337,7 +44337,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ · 此文件超过 ⁨%2$@⁩ 导入上限。如果该服务提供较小的导出，请改为申请较小的导出。"
+            "value": "⁨%1$@⁩ · 此文件超过 ⁨%2$@⁩ 导入上限。如果该服务提供较小的导出，就改为申请那一种。"
           }
         }
       }
@@ -44401,7 +44401,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此文件超过 ⁨%1$@⁩ 导入上限。如果该服务提供较小的导出，请改为申请较小的导出。"
+            "value": "此文件超过 ⁨%1$@⁩ 导入上限。如果该服务提供较小的导出，就改为申请那一种。"
           }
         }
       }
@@ -44593,7 +44593,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请尝试这台电脑上的其他文件夹，或手动选择 ⁨%1$@⁩ 中的导出文件。"
+            "value": "尝试这台电脑上的其他文件夹，或手动选择 ⁨%1$@⁩ 中的导出文件。"
           }
         }
       }
@@ -45937,7 +45937,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "如果你申请的导出尚未到达，可在 solstone 应用启动时、这台 Mac 唤醒时、打开导入时，以及应用运行期间大约每 15 分钟再次检查 ⁨%1$@⁩。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表，并在新导出到达时在导入上显示数量。"
+            "value": "如果你申请的导出尚未到达，可在 solstone 应用启动时、这台 mac 唤醒时、打开导入时，以及应用运行期间大约每 15 分钟再次检查 ⁨%1$@⁩。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表，并在新导出到达时在导入上显示数量。"
           }
         }
       }
@@ -46129,7 +46129,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 solstone 应用启动时、这台 Mac 唤醒时、打开导入时，以及应用运行期间大约每 15 分钟再次检查 ⁨%1$@⁩。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表。本次检查的结果保持不变；只有之后新到达的导出才会在导入上显示数量。"
+            "value": "在 solstone 应用启动时、这台 mac 唤醒时、打开导入时，以及应用运行期间大约每 15 分钟再次检查 ⁨%1$@⁩。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表。本次检查的结果保持不变；只有之后新到达的导出才会在导入上显示数量。"
           }
         }
       }
@@ -47145,7 +47145,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "为了顺畅导入，请重新申请只包含所需产品的较小 Google Takeout 导出。"
+            "value": "为了顺畅导入，重新申请只包含所需产品的较小 Google Takeout 导出。"
           }
         }
       }
@@ -48161,7 +48161,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这台电脑未设置单独的下载文件夹。solstone 应用不会检查你的整个主文件夹；请改为选择特定文件夹。"
+            "value": "这台电脑未设置单独的下载文件夹。solstone 应用不会检查你的整个主文件夹。选择一个具体的文件夹。"
           }
         }
       }
@@ -85545,7 +85545,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "pending=⁨%1$@⁩ · oldest_pending_folder_age_s=⁨%2$@⁩ · preserved_failure_folders=⁨%3$@⁩ (送达未知)"
+            "value": "pending=⁨%1$@⁩ · oldest_pending_folder_age_s=⁨%2$@⁩ · preserved_failure_folders=⁨%3$@⁩（送达未知）"
           }
         }
       }
@@ -86144,7 +86144,7 @@
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "迁入 ⁨%2$@⁩ 项"
+                      "value": "导入 ⁨%2$@⁩ 项"
                     }
                   }
                 }
@@ -117844,7 +117844,7 @@
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "迁入 ⁨%2$@⁩ 张截图"
+                      "value": "导入 ⁨%2$@⁩ 张截图"
                     }
                   }
                 }
@@ -133960,7 +133960,7 @@
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ 段在这里等待 · 没有丢失，它回来后会继续同步"
+                      "value": "⁨%2$@⁩ 段在这里等待 · 没有丢失，journal 恢复连接后会继续同步"
                     }
                   }
                 }

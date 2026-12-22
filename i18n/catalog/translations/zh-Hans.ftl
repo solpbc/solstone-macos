@@ -2007,7 +2007,7 @@ macos.statushealthsummary.segmentwaitingherekeptonthismacuntilyourjourn.plural =
 }
 
 macos.statushealthsummary.segmentwaitingherenothingislostsyncresumeswhe.plural = { $count ->
-   *[other] { $count } 段在这里等待 · 没有丢失，它回来后会继续同步
+   *[other] { $count } 段在这里等待 · 没有丢失，journal 恢复连接后会继续同步
 }
 
 macos.statushealthsummary.segmentwaiting.plural = { $count ->
@@ -2127,7 +2127,7 @@ macos.logs.previewsubset = 正在显示 { $total } 条中最新的 { $shown } �
 macos.storage.nextsave = 下次保存在 { $minutes }:{ $seconds } 后
 
 macos.screenshots.bringin = { $count ->
-   *[other] 迁入 { $count } 张截图
+   *[other] 导入 { $count } 张截图
 }
 
 macos.screenshots.cannotbring = { $count ->
@@ -2182,7 +2182,7 @@ macos.capture.rotationtimeout = 段轮换超时
 
 macos.capture.newsegment = 启动新段失败：{ $error }
 
-macos.capture.resume = 在 { $trigger } 之后继续失败：{ $error }
+macos.capture.resume = 在{ $trigger }之后未能继续：{ $error }
 
 macos.capture.nodisplays = 没有可用于截屏的显示器
 
@@ -2200,7 +2200,7 @@ macos.shortcut.space = 空格
 
 macos.shortcut.key = 键 { $code }
 
-macos.diagnostics.backlog = pending={ $count } · oldest_pending_folder_age_s={ $age } · preserved_failure_folders={ $preserved } (送达未知)
+macos.diagnostics.backlog = pending={ $count } · oldest_pending_folder_age_s={ $age } · preserved_failure_folders={ $preserved }（送达未知）
 
 macos.capture.resumewake = 唤醒
 
@@ -2512,7 +2512,7 @@ macos.folders.nothinguntilconfirm = 在你确认之前，这个文件夹不会�
 macos.folders.norepeat = 已在你的 journal 里的项目不会重复导入。
 
 macos.folders.bringin = { $count ->
-   *[other] 迁入 { $count } 项
+   *[other] 导入 { $count } 项
 }
 
 macos.folders.previewfailed = 无法读取这个文件夹以统计其中的内容。
@@ -3019,7 +3019,7 @@ macos.desktopimportpage.discovery.actionclose = 关闭结果
 
 macos.desktopimportpage.discovery.actiondismiss = 忽略
 
-macos.desktopimportpage.discovery.actionerror = 此步骤未能完成，请重试。
+macos.desktopimportpage.discovery.actionerror = 此步骤未能完成。重试。
 
 macos.desktopimportpage.discovery.actionimport = 导入…
 
@@ -3059,11 +3059,11 @@ macos.desktopimportpage.discovery.confirmhealthsized = 整个 { $size } 文件�
 
 macos.desktopimportpage.discovery.confirmhealthunsized = 整个文件会传到你的 journal 进行导入处理。你的 journal 会将其保留一小时，让你在添加任何内容前预览并确认，运行结束后会自动删除上传的副本。
 
-macos.desktopimportpage.discovery.confirmmacjournalfolder = 这台 Mac 会将此文件夹中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。你的 journal 会检查它，并在导入完成后自动删除上传的副本。
+macos.desktopimportpage.discovery.confirmmacjournalfolder = 这台 mac 会将此文件夹中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。你的 journal 会检查它，并在导入完成后自动删除上传的副本。
 
-macos.desktopimportpage.discovery.confirmmacjournalzipsized = 这台 Mac 会将这个 { $size } 文件中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。如果它不是 Apple Journal 导出或无法打包，则不会向你的 journal 发送任何内容。你的 journal 会检查该导出，并在导入完成后自动删除上传的副本。
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = 这台 mac 会将这个 { $size } 文件中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。如果它不是 Apple Journal 导出或无法打包，则不会向你的 journal 发送任何内容。你的 journal 会检查该导出，并在导入完成后自动删除上传的副本。
 
-macos.desktopimportpage.discovery.confirmmacjournalzipunsized = 这台 Mac 会将这个文件中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。如果它不是 Apple Journal 导出或无法打包，则不会向你的 journal 发送任何内容。你的 journal 会检查该导出，并在导入完成后自动删除上传的副本。
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = 这台 mac 会将这个文件中的条目、照片和音频打包为一份导出传给你的 journal 进行导入处理，必要时会转换照片。如果它不是 Apple Journal 导出或无法打包，则不会向你的 journal 发送任何内容。你的 journal 会检查该导出，并在导入完成后自动删除上传的副本。
 
 macos.desktopimportpage.discovery.confirmmixedbloggersized = 尽管本次导入只接收 Blogger，整个 { $size } 文件仍会传到你的 journal 进行导入处理。你的 journal 会检查它，并在导入完成后自动删除上传的副本。
 
@@ -3089,9 +3089,9 @@ macos.desktopimportpage.discovery.confirmregularkeepablesized = 这个 { $size }
 
 macos.desktopimportpage.discovery.confirmregularkeepableunsized = 这个文件会传到你的 journal 进行导入处理。你的 journal 会检查它，除非你的 journal 为此格式开启了保留原始文件，否则导入完成后会自动删除上传的副本。
 
-macos.desktopimportpage.discovery.defermark = 请先确认你的 journal 标记再查找导出。你仍可手动选择文件。
+macos.desktopimportpage.discovery.defermark = 先确认你的 journal 标记再查找导出。你仍可手动选择文件。
 
-macos.desktopimportpage.discovery.deferoffline = 目前无法连接你的 journal，因此此应用无法确认支持哪些导出格式。请手动选择文件，或在连接后重试。
+macos.desktopimportpage.discovery.deferoffline = 目前无法连接你的 journal，因此此应用无法确认支持哪些导出格式。手动选择文件，或在连接后重试。
 
 macos.desktopimportpage.discovery.deferunpaired = 连接 journal 即可在这里查找导出。你的 journal 会告诉此应用支持哪些格式。你仍可手动选择文件。
 
@@ -3115,15 +3115,15 @@ macos.desktopimportpage.discovery.emptypartial = 在 { $folder } 中未找到支
 
 macos.desktopimportpage.discovery.heading = 查找导出
 
-macos.desktopimportpage.discovery.issueaccess = solstone 应用无法打开此项目。请检查文件夹权限或选择其他文件夹。
+macos.desktopimportpage.discovery.issueaccess = solstone 应用无法打开此项目。检查文件夹权限或选择其他文件夹。
 
-macos.desktopimportpage.discovery.issuechanged = 此项目自上次检查后已发生变化。请查看更新后的详情并重新选择。
+macos.desktopimportpage.discovery.issuechanged = 此项目自上次检查后已发生变化。查看更新后的详细信息并重新选择。
 
 macos.desktopimportpage.discovery.issuefailed = 无法为此项目做好导入准备。未向你的 journal 发送任何内容。
 
-macos.desktopimportpage.discovery.issuegone = 该项目已不在 { $folder } 中。请再次检查以刷新列表。
+macos.desktopimportpage.discovery.issuegone = 该项目已不在 { $folder } 中。再次检查以刷新列表。
 
-macos.desktopimportpage.discovery.issueunavailable = 无法为此次导入确认你的 journal。请检查 journal 连接后重试。
+macos.desktopimportpage.discovery.issueunavailable = 无法为此次导入确认你的 journal。检查 journal 连接后重试。
 
 macos.desktopimportpage.discovery.kindblogger = 可能的 Blogger 导出
 
@@ -3141,7 +3141,7 @@ macos.desktopimportpage.discovery.kindkeep = 可能的 Google Keep 导出
 
 macos.desktopimportpage.discovery.kindkeepblogger = 可能的 Google Keep 和 Blogger 导出
 
-macos.desktopimportpage.discovery.macjournalpair = 此处同时找到了文件夹和 ZIP。请选择其中一个导入；solstone 应用无法判断两者内容是否相同。
+macos.desktopimportpage.discovery.macjournalpair = 此处同时找到了文件夹和 ZIP。选择其中一个导入；solstone 应用无法判断两者内容是否相同。
 
 macos.desktopimportpage.discovery.metasized = { $folder } · { $size } · { $date }
 
@@ -3173,9 +3173,9 @@ macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = 整个 { $
 macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = 整个文件（包括 Google Photos）都会传到你的 journal 进行导入处理。本次导入只会接收 Google Keep 和 Blogger，绝不导入 Google Photos。你的 journal 会检查它，并在导入完成后自动删除上传的副本。
 macos.desktopimportpage.discovery.confirmbtnsendentire = 发送整个文件
 
-macos.desktopimportpage.discovery.onetimeaccess = solstone 应用没有访问 { $folder } 的权限。请在系统设置 › 隐私与安全性 › 文件和文件夹中允许访问，或选择其他文件夹。
+macos.desktopimportpage.discovery.onetimeaccess = solstone 应用没有访问 { $folder } 的权限。在系统设置 › 隐私与安全 › 文件与文件夹中允许访问，或选择其他文件夹。
 
-macos.desktopimportpage.discovery.onetimecloudbody = 请尝试这台电脑上的其他文件夹，或手动选择导出文件。
+macos.desktopimportpage.discovery.onetimecloudbody = 尝试这台电脑上的其他文件夹，或手动选择导出文件。
 
 macos.desktopimportpage.discovery.onetimecloudheadline = solstone 应用无法检查 { $folder }
 
@@ -3189,15 +3189,15 @@ macos.desktopimportpage.discovery.overlaprepeat = { $folder } 也在“文件夹
 
 macos.desktopimportpage.discovery.oversizechip = 过大
 
-macos.desktopimportpage.discovery.oversizedetailsized = { $size } · 此文件超过 { $limit } 导入上限。如果该服务提供较小的导出，请改为申请较小的导出。
+macos.desktopimportpage.discovery.oversizedetailsized = { $size } · 此文件超过 { $limit } 导入上限。如果该服务提供较小的导出，就改为申请那一种。
 
-macos.desktopimportpage.discovery.oversizedetailunsized = 此文件超过 { $limit } 导入上限。如果该服务提供较小的导出，请改为申请较小的导出。
+macos.desktopimportpage.discovery.oversizedetailunsized = 此文件超过 { $limit } 导入上限。如果该服务提供较小的导出，就改为申请那一种。
 
 macos.desktopimportpage.discovery.pausedaccessbody = 之前的建议已隐藏。恢复访问权限或选择其他文件夹即可继续检查。
 
 macos.desktopimportpage.discovery.pausedaccessheadline = 检查已暂停 · solstone 应用无法访问 { $folder }
 
-macos.desktopimportpage.discovery.pausedcloudbody = 请尝试这台电脑上的其他文件夹，或手动选择 { $folder } 中的导出文件。
+macos.desktopimportpage.discovery.pausedcloudbody = 尝试这台电脑上的其他文件夹，或手动选择 { $folder } 中的导出文件。
 
 macos.desktopimportpage.discovery.pausedcloudheadline = 检查已暂停 · solstone 应用无法检查 { $folder }
 
@@ -3233,13 +3233,13 @@ macos.desktopimportpage.discovery.repeatmeta = 上次检查 { $when }
 
 macos.desktopimportpage.discovery.repeatmetapartial = 上次检查 { $when } · 已跳过部分项目
 
-macos.desktopimportpage.discovery.repeatoptinempty = 如果你申请的导出尚未到达，可在 solstone 应用启动时、这台 Mac 唤醒时、打开导入时，以及应用运行期间大约每 15 分钟再次检查 { $folder }。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表，并在新导出到达时在导入上显示数量。
+macos.desktopimportpage.discovery.repeatoptinempty = 如果你申请的导出尚未到达，可在 solstone 应用启动时、这台 mac 唤醒时、打开导入时，以及应用运行期间大约每 15 分钟再次检查 { $folder }。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表，并在新导出到达时在导入上显示数量。
 
 macos.desktopimportpage.discovery.repeatoptinenable = 继续检查 { $folder }
 
 macos.desktopimportpage.discovery.repeatoptinheading = 继续检查 { $folder } 吗？
 
-macos.desktopimportpage.discovery.repeatoptinmatches = 在 solstone 应用启动时、这台 Mac 唤醒时、打开导入时，以及应用运行期间大约每 15 分钟再次检查 { $folder }。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表。本次检查的结果保持不变；只有之后新到达的导出才会在导入上显示数量。
+macos.desktopimportpage.discovery.repeatoptinmatches = 在 solstone 应用启动时、这台 mac 唤醒时、打开导入时，以及应用运行期间大约每 15 分钟再次检查 { $folder }。重复检查同样会查看这里本地 ZIP 文件以及任何已解压的 Apple Journal 导出文件夹内的文件列表。本次检查的结果保持不变；只有之后新到达的导出才会在导入上显示数量。
 
 macos.desktopimportpage.discovery.repeatoptinnotnow = 暂不
 
@@ -3261,7 +3261,7 @@ macos.desktopimportpage.discovery.splitgap.plural = { $count ->
    *[other] 此处缺少第 { $missing } 卷，且总卷数未知。solstone 应用不会自动合并分卷。
 }
 
-macos.desktopimportpage.discovery.splitguidance = 为了顺畅导入，请重新申请只包含所需产品的较小 Google Takeout 导出。
+macos.desktopimportpage.discovery.splitguidance = 为了顺畅导入，重新申请只包含所需产品的较小 Google Takeout 导出。
 
 macos.desktopimportpage.discovery.splitheading.plural = { $count ->
    *[other] 可能的分卷导出 · 找到 { $count } 个分卷
@@ -3283,7 +3283,7 @@ macos.desktopimportpage.discovery.switchheading = 将重复检查切换到 { $ne
 
 macos.desktopimportpage.discovery.switchkeep = 保留 { $oldfolder }
 
-macos.desktopimportpage.discovery.xdghome = 这台电脑未设置单独的下载文件夹。solstone 应用不会检查你的整个主文件夹；请改为选择特定文件夹。
+macos.desktopimportpage.discovery.xdghome = 这台电脑未设置单独的下载文件夹。solstone 应用不会检查你的整个主文件夹。选择一个具体的文件夹。
 
 macos.desktopimportpage.tilediscovery.plural = { $count ->
    *[other] { $count } 个可能的导出

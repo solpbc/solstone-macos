@@ -1091,7 +1091,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>迁入 ⁨%2$@⁩ 项</string>
+			<string>导入 ⁨%2$@⁩ 项</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e63616e7472656164</key>
@@ -1581,7 +1581,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>迁入 ⁨%2$@⁩ 张截图</string>
+			<string>导入 ⁨%2$@⁩ 张截图</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e73637265656e73686f74732e63616e6e6f746272696e67</key>
@@ -1735,7 +1735,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ 段在这里等待 · 没有丢失，它回来后会继续同步</string>
+			<string>⁨%2$@⁩ 段在这里等待 · 没有丢失，journal 恢复连接后会继续同步</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e7465726d696e616c2e68656c647365676d656e7473</key>
