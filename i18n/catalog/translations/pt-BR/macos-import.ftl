@@ -4,7 +4,7 @@ macos.about.bysolpbc.mark = por { $company }
 
 macos.about.copied = copiado
 
-macos.about.displayaged = { $line } · visto por último { $age }
+macos.about.displayaged = { $line } · visto pela última vez { $age }
 
 macos.about.displayappname = app solstone para macos
 
@@ -22,7 +22,7 @@ macos.about.sourcecodeongithub = código-fonte no github
 
 macos.aboutpresentation.journalversionunknown = versão do journal desconhecida
 
-macos.agents.automationwarning = use isto apenas em sessões nas quais você mesmo digita. evite se outra ferramenta conduz ou encapsula { $agent } aqui, porque uma entrada automática parece igual à sua.
+macos.agents.automationwarning = use isto apenas em sessões em que é você quem digita. evite se outra ferramenta conduz ou encapsula { $agent } aqui, porque uma entrada automática parece igual à sua.
 
 macos.agents.checking = verificando sessões…
 
@@ -80,13 +80,13 @@ macos.app.couldntsetup = { $value }: não foi possível configurar ({ $reason })
 
 macos.app.couldntunderstandyourjournal = não foi possível entender o seu diário
 
-macos.app.dago = { $value }d atrás
+macos.app.dago = { $value } d atrás
 
 macos.app.finishsettingupinthejournalapp = termine a configuração no app diário. o seu diário aparece aqui quando estiver pronto
 
 macos.app.firstlastrepeat = { $value } · primeiro { $value2 } · último { $value3 } · repetição { $value4 }
 
-macos.app.hago = { $value }h atrás
+macos.app.hago = { $value } h atrás
 
 macos.app.invalidjournaladdress = endereço do diário inválido
 
@@ -96,7 +96,7 @@ macos.app.journalconnectionerror = erro de conexão com o diário
 
 macos.app.journalhealthyonthismac = diário funcionando neste mac
 
-macos.app.mago = { $value }m atrás
+macos.app.mago = { $value } min atrás
 
 macos.app.minago.native = { $value0 }{ $slot0 }min atrás
 
@@ -142,7 +142,7 @@ macos.app.settingslastdeliverynotlinked = o seu diário não está vinculado
 
 macos.app.setupconnectingtoyourjournal = conectando ao seu diário…
 
-macos.app.setupvalue = { $brandnames } pronto
+macos.app.setupvalue = { $brandnames } prontos
 
 macos.app.solstoneispaused = o solstone está em pausa
 
@@ -150,7 +150,7 @@ macos.app.solstonejournallinkneedsattention = solstone · o vínculo com o diár
 
 macos.app.synccheckcomplete = verificação da sincronização concluída
 
-macos.app.synchasntcheckedyet = a sincronização ainda não foi verificada
+macos.app.synchasntcheckedyet = a sincronização ainda não fez nenhuma verificação
 
 macos.app.syncingtoyourjournal = sincronizando com o seu diário
 
@@ -470,7 +470,7 @@ macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = adiciona
 
 macos.desktopimportpage.allimporthistory = todo o histórico de importação no seu diário
 
-macos.desktopimportpage.applenotes.button = importar do Apple Notes
+macos.desktopimportpage.applenotes.button = importar do app Notas
 
 macos.desktopimportpage.applenotes.checkagain = verificar todas as notas de novo
 
@@ -480,9 +480,9 @@ macos.desktopimportpage.applenotes.degraded.plural = { $count ->
    *[other] { $count } notas foram lidas como texto simples.
 }
 
-macos.desktopimportpage.applenotes.empty = nenhuma nota encontrada no Apple Notes.
+macos.desktopimportpage.applenotes.empty = nenhuma nota encontrada no app Notas.
 
-macos.desktopimportpage.applenotes.heading = Apple Notes
+macos.desktopimportpage.applenotes.heading = Notas
 
 macos.desktopimportpage.applenotes.lockedskipped.plural = { $count ->
     [one] { $count } nota bloqueada ficou de fora.
@@ -490,23 +490,23 @@ macos.desktopimportpage.applenotes.lockedskipped.plural = { $count ->
    *[other] { $count } notas bloqueadas ficaram de fora.
 }
 
-macos.desktopimportpage.applenotes.onlylocked = só foram encontradas notas bloqueadas no Apple Notes.
+macos.desktopimportpage.applenotes.onlylocked = só foram encontradas notas bloqueadas no app Notas.
 
 macos.desktopimportpage.applenotes.opensettings = abrir Ajustes de Automação
 
 macos.desktopimportpage.applenotes.packaging = preparando as notas para o seu diário…
 
-macos.desktopimportpage.applenotes.permissiondenied = permita que o app solstone leia o Apple Notes nos Ajustes do Sistema e tente novamente.
+macos.desktopimportpage.applenotes.permissiondenied = permita que o app solstone leia o app Notas nos Ajustes do Sistema e tente novamente.
 
-macos.desktopimportpage.applenotes.preparefailed = não foi possível preparar a importação do Apple Notes. tente novamente.
+macos.desktopimportpage.applenotes.preparefailed = não foi possível preparar a importação do app Notas. tente novamente.
 
-macos.desktopimportpage.applenotes.readfailed = não foi possível ler o Apple Notes. abra o Apple Notes neste mac e tente novamente.
+macos.desktopimportpage.applenotes.readfailed = não foi possível ler o app Notas. abra o app Notas neste mac e tente novamente.
 
-macos.desktopimportpage.applenotes.reading = lendo o Apple Notes…
+macos.desktopimportpage.applenotes.reading = lendo o app Notas…
 
-macos.desktopimportpage.applenotes.readingcount = lendo o Apple Notes ({ $done } de { $total })…
+macos.desktopimportpage.applenotes.readingcount = lendo o app Notas ({ $done } de { $total })…
 
-macos.desktopimportpage.applenotes.subtitle = traz as suas notas e as imagens no meio do texto do Apple Notes neste mac para o seu diário. notas bloqueadas, PDFs, marcas de seleção e transcrições de áudio ficam de fora.
+macos.desktopimportpage.applenotes.subtitle = traz as suas notas e as imagens no meio do texto do app Notas neste mac para o seu diário. notas bloqueadas, PDFs, marcas de seleção e transcrições de áudio ficam de fora.
 
 macos.desktopimportpage.applenotes.uptodate = nenhuma alteração desde a sua última importação.
 
@@ -582,9 +582,9 @@ macos.desktopimportpage.discovery.alldismissed = todas as sugestões desta verif
 
 macos.desktopimportpage.discovery.cancelled = verificação cancelada.
 
-macos.desktopimportpage.discovery.checkedheader = { $folder } verificado · { $when }
+macos.desktopimportpage.discovery.checkedheader = pasta { $folder } verificada · { $when }
 
-macos.desktopimportpage.discovery.checkingdetail = lendo nomes de arquivo e listas de arquivos ZIP locais.
+macos.desktopimportpage.discovery.checkingdetail = lendo nomes de arquivo e listas de arquivos dentro de ZIP locais.
 
 macos.desktopimportpage.discovery.checkingfolder = verificando { $folder }…
 
@@ -656,7 +656,7 @@ macos.desktopimportpage.discovery.deferunsupported = atualize o seu diário para
 
 macos.desktopimportpage.discovery.detailsb1 = olha apenas os arquivos e qualquer pasta de exportação do Apple Journal descompactada (AppleJournalEntries) diretamente dentro da pasta que você escolhe, além das listas de arquivos dentro dos ZIP locais ali.
 
-macos.desktopimportpage.discovery.detailsb2 = nunca lê o conteúdo das entradas, não extrai arquivos compactados, nem envia nomes de arquivo, caminhos ou correspondências para fora deste computador.
+macos.desktopimportpage.discovery.detailsb2 = nunca lê o conteúdo das entradas, nunca extrai arquivos compactados e nunca envia nomes de arquivo, caminhos ou correspondências para fora deste computador.
 
 macos.desktopimportpage.discovery.detailsb3 = ignora espaços reservados que existem só na nuvem, downloads em andamento, arquivos ocultos, links e arquivos compactados criptografados ou ilegíveis.
 
@@ -706,11 +706,11 @@ macos.desktopimportpage.discovery.metaunsized = { $folder } · { $date }
 
 macos.desktopimportpage.discovery.mixedcaveatgemini = ZIP misto · escolher isto leva o arquivo inteiro ao seu diário para o processamento da importação. o seu diário remove a cópia enviada quando termina, a menos que manter os originais esteja ativado para o Gemini.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = a análise das fotos acontece no lugar, sem copiar o arquivo inteiro, e só entram fotos memoráveis. para importar o Blogger, o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Fotos, e só o Blogger entra.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = a análise das fotos acontece no próprio lugar, sem copiar o arquivo inteiro, e só entram fotos memoráveis. para importar o Blogger, o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Fotos, e só o Blogger entra.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = a análise das fotos acontece no lugar, sem copiar o arquivo inteiro, e só entram fotos memoráveis. para importar o Google Keep, o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Fotos, e só o Google Keep entra.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = a análise das fotos acontece no próprio lugar, sem copiar o arquivo inteiro, e só entram fotos memoráveis. para importar o Google Keep, o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Fotos, e só o Google Keep entra.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = a análise das fotos acontece no lugar, sem copiar o arquivo inteiro, e só entram fotos memoráveis. para importar o Google Keep e o Blogger, o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Fotos, e só o Google Keep e o Blogger entram.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = a análise das fotos acontece no próprio lugar, sem copiar o arquivo inteiro, e só entram fotos memoráveis. para importar o Google Keep e o Blogger, o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Fotos, e só o Google Keep e o Blogger entram.
 
 macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = ZIP misto · se você escolher isto, o arquivo inteiro vai para o seu diário para o processamento da importação, incluindo o Google Fotos. esta importação só importa o Blogger, nunca o Google Fotos, e o seu diário remove a cópia enviada quando termina.
 
@@ -805,9 +805,9 @@ macos.desktopimportpage.discovery.scopemanual = escolha uma pasta local para pro
 macos.desktopimportpage.discovery.skippedbody = o app solstone ignora espaços reservados na nuvem para que nada seja baixado por conta própria, além de downloads em andamento, links, itens ocultos, arquivos ZIP criptografados ou ilegíveis, arquivos compactados além do limite de listagem, e os itens restantes se uma pasta muito grande atingir o limite da verificação.
 
 macos.desktopimportpage.discovery.skippedcounted.plural = { $count ->
-    [one] ignorou { $count } item em { $folder } que não pôde ser verificado.
-    [many] ignorou { $count } de itens em { $folder } que não puderam ser verificados.
-   *[other] ignorou { $count } itens em { $folder } que não puderam ser verificados.
+    [one] { $count } item em { $folder } não pôde ser verificado e foi ignorado.
+    [many] { $count } de itens em { $folder } não puderam ser verificados e foram ignorados.
+   *[other] { $count } itens em { $folder } não puderam ser verificados e foram ignorados.
 }
 
 macos.desktopimportpage.discovery.skippedlimit = alguns itens em { $folder } não puderam ser verificados.
@@ -846,13 +846,13 @@ macos.desktopimportpage.discovery.switchheading = passar as verificações repet
 
 macos.desktopimportpage.discovery.switchkeep = manter { $oldfolder }
 
-macos.desktopimportpage.discovery.xdghome = não há uma pasta Downloads separada neste computador. o app solstone não vai verificar o diretório pessoal inteiro. escolha uma pasta específica.
+macos.desktopimportpage.discovery.xdghome = não há uma pasta Downloads separada neste computador. o app solstone não vai verificar a pasta pessoal inteira. escolha uma pasta específica.
 
-macos.desktopimportpage.expired = expirado
+macos.desktopimportpage.expired = expirada
 
 macos.desktopimportpage.files = arquivos
 
-macos.desktopimportpage.import = importar
+macos.desktopimportpage.import = importação
 
 macos.desktopimportpage.importsneedyou = as importações precisam de você
 
@@ -919,14 +919,14 @@ macos.desktopimportpage.pauseddetail = em pausa em { $sent } de { $total }. reto
 macos.desktopimportpage.pausedsubline = em pausa em { $sent } de { $total }
 
 macos.desktopimportpage.pillready.plural = { $count ->
-    [one] { $count } pronto para revisar
-    [many] { $count } de prontos para revisar
-   *[other] { $count } prontos para revisar
+    [one] { $count } pronta para revisar
+    [many] { $count } de prontas para revisar
+   *[other] { $count } prontas para revisar
 }
 
 macos.desktopimportpage.progressbytes = { $sent } de { $total } ({ $percent }%)
 
-macos.desktopimportpage.readytoreview = pronto para revisar
+macos.desktopimportpage.readytoreview = pronta para revisar
 
 macos.desktopimportpage.recent = recentes
 
@@ -950,11 +950,11 @@ macos.desktopimportpage.remove = remover
 
 macos.desktopimportpage.remove2 = remover{ $slot0 }{ $value0 }?
 
-macos.desktopimportpage.resumingfrom = retomando de { $sent } de { $total }
+macos.desktopimportpage.resumingfrom = retomando a partir de { $sent } de { $total }
 
-macos.desktopimportpage.reviewdetail = salvo no seu diário. veja a prévia e confirme para começar.
+macos.desktopimportpage.reviewdetail = salva no seu diário. veja a prévia e confirme para começar.
 
-macos.desktopimportpage.reviewdetailhour = salvo no seu diário. revise dentro de uma hora, antes que o seu diário remova a cópia que aguarda.
+macos.desktopimportpage.reviewdetailhour = salva no seu diário. revise dentro de uma hora, antes que o seu diário remova a cópia que aguarda.
 
 macos.desktopimportpage.reviewexpired = a cópia que aguardava no seu diário expirou. este dispositivo ainda guarda o arquivo.
 
@@ -1091,9 +1091,9 @@ macos.desktopimportpage.takeoutphotos.cancelled.received = { $count ->
 macos.desktopimportpage.takeoutphotos.cancelled.stoppedheading = importação parada
 
 macos.desktopimportpage.takeoutphotos.completed.availability = { $count ->
-    [one] se o seu diário a guarda, ela aparece no dia dela quando o seu diário a descreve.
-    [many] as fotos que o seu diário guarda aparecem nos dias delas quando o seu diário as descreve.
-   *[other] as fotos que o seu diário guarda aparecem nos dias delas quando o seu diário as descreve.
+    [one] se o seu diário a guardar, ela aparece no dia dela quando o seu diário a descrever.
+    [many] as fotos que o seu diário guardar aparecem nos dias delas quando o seu diário as descrever.
+   *[other] as fotos que o seu diário guardar aparecem nos dias delas quando o seu diário as descrever.
 }
 
 macos.desktopimportpage.takeoutphotos.completed.localdups = { $count ->
@@ -1112,7 +1112,7 @@ macos.desktopimportpage.takeoutphotos.completed.matched.allbody = { $count ->
    *[other] todas as { $display } fotos escolhidas corresponderam a fotos que já estão no seu diário e foram ligadas sem adicionar outra cópia.
 }
 
-macos.desktopimportpage.takeoutphotos.completed.matched.heading = fotos do Google Takeout correspondentes
+macos.desktopimportpage.takeoutphotos.completed.matched.heading = fotos do Google Takeout com correspondência
 
 macos.desktopimportpage.takeoutphotos.completed.matched.partialbody = { $count ->
     [one] { $display } foto escolhida correspondeu a uma foto que já está no seu diário e foi ligada sem adicionar outra cópia.
@@ -1177,9 +1177,9 @@ macos.desktopimportpage.takeoutphotos.details.leftoutreceipt = { $count ->
 }
 
 macos.desktopimportpage.takeoutphotos.details.linked = { $count ->
-    [one] { $display } já correspondente no seu diário (ligada)
-    [many] { $display } já correspondentes no seu diário (ligadas)
-   *[other] { $display } já correspondentes no seu diário (ligadas)
+    [one] { $display } já com correspondência no seu diário (ligada)
+    [many] { $display } já com correspondência no seu diário (ligadas)
+   *[other] { $display } já com correspondência no seu diário (ligadas)
 }
 
 macos.desktopimportpage.takeoutphotos.details.localdups = { $count ->
@@ -1218,7 +1218,7 @@ macos.desktopimportpage.takeoutphotos.discovery.a11y.scanphotos = revisar e anal
 
 macos.desktopimportpage.takeoutphotos.discovery.action.scanphotos = analisar fotos…
 
-macos.desktopimportpage.takeoutphotos.discovery.guarantee = a análise acontece no lugar. o arquivo compactado inteiro não é copiado, só entram fotos memoráveis, e a sua exportação continua sendo a cópia principal.
+macos.desktopimportpage.takeoutphotos.discovery.guarantee = a análise acontece no próprio lugar. o arquivo compactado inteiro não é copiado, só entram fotos memoráveis, e a sua exportação continua sendo a cópia principal.
 
 macos.desktopimportpage.takeoutphotos.discovery.kindphotos = possível exportação do Google Fotos
 
@@ -1278,9 +1278,9 @@ macos.desktopimportpage.takeoutphotos.failed.generic.bodypartialmsg = { $errorMe
 
 macos.desktopimportpage.takeoutphotos.failed.generic.heading = não foi possível concluir a importação de fotos do Google Takeout
 
-macos.desktopimportpage.takeoutphotos.failed.limit.body = esta exportação tem mais arquivos ou dados do que uma importação no lugar consegue guardar. peça ao Google Takeout uma exportação completa mais específica, em vez de deixar de fora as partes numeradas. nada foi copiado.
+macos.desktopimportpage.takeoutphotos.failed.limit.body = esta exportação tem mais arquivos ou dados do que uma importação no próprio lugar consegue guardar. peça ao Google Takeout uma exportação completa mais específica, em vez de deixar de fora as partes numeradas. nada foi copiado.
 
-macos.desktopimportpage.takeoutphotos.failed.limit.bodypartial = esta exportação passou do limite de uma importação no lugar. peça ao Google Takeout uma exportação completa mais específica, em vez de deixar de fora as partes numeradas. a sua exportação fica onde está.
+macos.desktopimportpage.takeoutphotos.failed.limit.bodypartial = esta exportação passou do limite de uma importação no próprio lugar. peça ao Google Takeout uma exportação completa mais específica, em vez de deixar de fora as partes numeradas. a sua exportação fica onde está.
 
 macos.desktopimportpage.takeoutphotos.failed.limit.heading = a exportação é grande demais para importar de uma vez
 
@@ -1298,7 +1298,7 @@ macos.desktopimportpage.takeoutphotos.failed.space.heading = espaço insuficient
 
 macos.desktopimportpage.takeoutphotos.heading = fotos do Google Takeout
 
-macos.desktopimportpage.takeoutphotos.how.b1 = o app solstone lê neste computador as datas, os lugares, os favoritos e se um item é uma captura de tela, é compartilhado ou está na lixeira, a partir das partes ZIP ou TGZ ou de uma pasta de exportação descompactada.
+macos.desktopimportpage.takeoutphotos.how.b1 = o app solstone lê neste computador as datas das fotos, os lugares, os favoritos e se um item é uma captura de tela, é compartilhado ou está na lixeira, a partir das partes ZIP ou TGZ ou de uma pasta de exportação descompactada.
 
 macos.desktopimportpage.takeoutphotos.how.b2 = o seu diário escolhe quais fotos memoráveis pertencem aos seus dias só a partir desses detalhes; caminhos de arquivo, nomes de arquivo, nomes de álbum e listas de pessoas ficam neste mac.
 
@@ -1308,7 +1308,7 @@ macos.desktopimportpage.takeoutphotos.how.b4 = fotos compartilhadas ficam de for
 
 macos.desktopimportpage.takeoutphotos.how.b5 = esta versão lê fotos JPEG e PNG; os vídeos são ignorados, e outros formatos de foto, como HEIC, são ignorados e contados.
 
-macos.desktopimportpage.takeoutphotos.how.b6 = arquivos compactados TGZ precisam de uma segunda leitura neste computador, das fotos escolhidas, depois que você confirma.
+macos.desktopimportpage.takeoutphotos.how.b6 = arquivos compactados TGZ precisam de uma segunda leitura das fotos escolhidas neste computador, depois que você confirma.
 
 macos.desktopimportpage.takeoutphotos.how.b7 = espaços reservados que existem só na nuvem não são baixados, e isto nunca entra numa conta do Google nem continua verificando a sua exportação por conta própria.
 
@@ -1316,9 +1316,9 @@ macos.desktopimportpage.takeoutphotos.how.trigger = como a análise funciona
 
 macos.desktopimportpage.takeoutphotos.interrupted.changedheading = em pausa · a exportação mudou
 
-macos.desktopimportpage.takeoutphotos.interrupted.changedscanbody = porque a exportação mudou durante a análise, comece uma análise nova. nada foi para o seu diário.
+macos.desktopimportpage.takeoutphotos.interrupted.changedscanbody = como a exportação mudou durante a análise, comece uma análise nova. nada foi para o seu diário.
 
-macos.desktopimportpage.takeoutphotos.interrupted.changedtransferbody = porque a exportação mudou desde a análise, comece uma análise nova para importar as fotos restantes.
+macos.desktopimportpage.takeoutphotos.interrupted.changedtransferbody = como a exportação mudou desde a análise, comece uma análise nova para importar as fotos restantes.
 
 macos.desktopimportpage.takeoutphotos.interrupted.errorbodyinplace = algo interrompeu esta importação antes de ela terminar. analise de novo a exportação sem alterações e confirme outra vez para importar as fotos restantes.
 
@@ -1343,15 +1343,15 @@ macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualinplacebody = nã
 macos.desktopimportpage.takeoutphotos.interrupted.offlinemanualrechoosebody = não foi possível conectar ao seu diário. quando ele reconectar, escolha de novo a exportação sem alterações para analisar outra vez e confirmar a importação das fotos restantes.
 
 macos.desktopimportpage.takeoutphotos.interrupted.restartbodyinplace = { $count ->
-    [one] { $display } foto ainda falta importar. analise de novo a exportação sem alterações e confirme outra vez para importá-la.
-    [many] { $display } de fotos ainda faltam importar. analise de novo a exportação sem alterações e confirme outra vez para importar o restante.
-   *[other] { $display } fotos ainda faltam importar. analise de novo a exportação sem alterações e confirme outra vez para importar o restante.
+    [one] ainda falta { $display } foto para importar. analise de novo a exportação sem alterações e confirme outra vez para importá-la.
+    [many] ainda faltam { $display } de fotos para importar. analise de novo a exportação sem alterações e confirme outra vez para importar o restante.
+   *[other] ainda faltam { $display } fotos para importar. analise de novo a exportação sem alterações e confirme outra vez para importar o restante.
 }
 
 macos.desktopimportpage.takeoutphotos.interrupted.restartbodyrechoose = { $count ->
-    [one] { $display } foto ainda falta importar. escolha de novo a exportação sem alterações para analisar outra vez e confirmar a importação dela.
-    [many] { $display } de fotos ainda faltam importar. escolha de novo a exportação sem alterações para analisar outra vez e confirmar a importação do restante.
-   *[other] { $display } fotos ainda faltam importar. escolha de novo a exportação sem alterações para analisar outra vez e confirmar a importação do restante.
+    [one] ainda falta { $display } foto para importar. escolha de novo a exportação sem alterações para analisar outra vez e confirmar a importação dela.
+    [many] ainda faltam { $display } de fotos para importar. escolha de novo a exportação sem alterações para analisar outra vez e confirmar a importação do restante.
+   *[other] ainda faltam { $display } fotos para importar. escolha de novo a exportação sem alterações para analisar outra vez e confirmar a importação do restante.
 }
 
 macos.desktopimportpage.takeoutphotos.interrupted.restartbodyunknown = a importação anterior não terminou. escolha de novo a exportação sem alterações para analisar outra vez e confirmar a importação das fotos restantes.
