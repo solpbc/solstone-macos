@@ -1,5 +1,5 @@
 {
-  "description": "Heading of a warning: the folder being added shares files with the folder the app takes screenshots from.",
+  "description": "Heading of a warning: the folder being added shares files with the folder your screenshots come in from.",
   "context": "Folder source, before the folder is added. $name is the folder's own name, like \"Screenshots\". The name can't change form, so write the sentence around it.",
   "surfaces": [
     "folders"
