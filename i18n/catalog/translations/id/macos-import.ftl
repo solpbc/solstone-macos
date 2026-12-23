@@ -22,7 +22,7 @@ macos.about.sourcecodeongithub = kode sumber di github
 
 macos.aboutpresentation.journalversionunknown = versi jurnal tidak diketahui
 
-macos.agents.automationwarning = gunakan ini hanya untuk sesi yang Anda ketik sendiri. hindari jika alat lain mengendalikan atau membungkus { $agent } di sini, karena input otomatis terlihat sama seperti ketikan Anda.
+macos.agents.automationwarning = gunakan ini hanya untuk sesi tempat Anda mengetik sendiri. hindari jika alat lain mengendalikan atau membungkus { $agent } di sini, karena input otomatis terlihat sama seperti ketikan Anda.
 
 macos.agents.checking = memeriksa sesi…
 
@@ -68,7 +68,7 @@ macos.app.catchingupcount = { $count ->
     *[other] mengejar ketertinggalan · { $checked } dari { $count } segmen
 }
 
-macos.app.catchingupretryinganupload = mengejar ketertinggalan · mencoba unggah lagi
+macos.app.catchingupretryinganupload = mengejar ketertinggalan · mencoba mengunggah lagi
 
 macos.app.catchingupsendingthelatest = mengejar ketertinggalan · mengirim yang terbaru
 
@@ -76,7 +76,7 @@ macos.app.connectionunavailable = koneksi tidak tersedia
 
 macos.app.couldntaddthistoyourjournal = tidak dapat menambahkan ini ke jurnal Anda
 
-macos.app.couldntsetup = { $value }: tidak dapat menyiapkan ({ $reason })
+macos.app.couldntsetup = { $value }: tidak dapat disiapkan ({ $reason })
 
 macos.app.couldntunderstandyourjournal = tidak dapat memahami jurnal Anda
 
@@ -90,7 +90,7 @@ macos.app.hago = { $value } j lalu
 
 macos.app.invalidjournaladdress = alamat jurnal tidak valid
 
-macos.app.journalappbuildistoooldfor = build aplikasi jurnal terlalu lama untuk menemukan jurnal di disk
+macos.app.journalappbuildistoooldfor = build aplikasi jurnal terlalu usang untuk menemukan jurnal di disk
 
 macos.app.journalconnectionerror = kesalahan koneksi jurnal
 
@@ -182,15 +182,15 @@ macos.dashboardlock.heading = kunci dasbor
 
 macos.dashboardlock.locked = dasbor jurnal Anda terkunci
 
-macos.dashboardlock.note = aktif untuk jendela jurnal di aplikasi solstone pada Mac ini. menggunakan Touch ID, apple watch, atau kata sandi Mac Anda. halaman yang dibuka di browser Anda hanya terkunci jika Anda juga mengatur PIN jurnal.
+macos.dashboardlock.note = aktif untuk jendela jurnal di aplikasi solstone pada Mac ini. menggunakan Touch ID, Apple Watch, atau kata sandi Mac Anda. halaman yang dibuka di browser Anda hanya terkunci jika Anda juga mengatur PIN jurnal.
 
 macos.dashboardlock.note.notouchid = aktif untuk jendela jurnal di aplikasi solstone pada Mac ini. menggunakan kata sandi Mac Anda. halaman yang dibuka di browser Anda hanya terkunci jika Anda juga mengatur PIN jurnal.
 
 macos.dashboardlock.password = buka kunci dengan kata sandi Mac
 
-macos.dashboardlock.paused = kunci dasbor aktif, tetapi Mac ini belum memiliki kata sandi masuk saat ini, jadi aplikasi ini tidak dapat mengunci dasbor Anda. PIN jurnal Anda tetap menguncinya jika sudah diatur. atur kata sandi di Pengaturan Sistem, atau nonaktifkan kunci dasbor di sini.
+macos.dashboardlock.paused = kunci dasbor aktif, tetapi Mac ini tidak memiliki kata sandi masuk saat ini, jadi aplikasi ini tidak dapat mengunci dasbor Anda. PIN jurnal Anda tetap menguncinya jika sudah diatur. atur kata sandi di Pengaturan Sistem, atau nonaktifkan kunci dasbor di sini.
 
-macos.dashboardlock.retry = buka kunci belum selesai. coba lagi.
+macos.dashboardlock.retry = buka kunci tidak selesai. coba lagi.
 
 macos.dashboardlock.settings = buka pengaturan perangkat
 
@@ -238,9 +238,9 @@ macos.deck.tile.a11y.kind = petak
 
 macos.deck.tile.a11y.moved = dipindahkan ke posisi { $position } dari { $count }
 
-macos.deck.tile.menu.earlier = geser lebih awal
+macos.deck.tile.menu.earlier = geser ke depan
 
-macos.deck.tile.menu.later = geser lebih akhir
+macos.deck.tile.menu.later = geser ke belakang
 
 macos.deck.tile.menu.unpin = keluarkan dari beranda
 
@@ -296,7 +296,7 @@ macos.desktop.shared.copy.decisionunknownbody = jurnal Anda belum mengonfirmasi 
 
 macos.desktop.shared.copy.decisionunknowntitle = memeriksa pilihan Anda
 
-macos.desktop.shared.copy.deferchoice = nanti saja
+macos.desktop.shared.copy.deferchoice = jangan sekarang
 
 macos.desktop.shared.copy.journalmarkconfirmbutton = ya, ini jurnal saya
 
@@ -316,7 +316,7 @@ macos.desktop.shared.copy.listunavailablebody = tidak dapat memuat perangkat di 
 
 macos.desktop.shared.copy.listunavailabletitle = perangkat tidak tersedia
 
-macos.desktop.shared.copy.menubarbrowsersnoneconnected = browser · belum ada yang terhubung
+macos.desktop.shared.copy.menubarbrowsersnoneconnected = browser · tidak ada yang terhubung saat ini
 
 macos.desktop.shared.copy.menubarbrowsersoff = browser · nonaktif
 
@@ -378,7 +378,7 @@ macos.desktop.shared.copy.sourcesbrowserheld = halaman browser baru sedang tidak
 
 macos.desktop.shared.copy.sourcesbrowserpages = halaman browser
 
-macos.desktop.shared.copy.storageunavailablebody = perangkat ini tidak dapat membaca koneksi tersimpan. apa pun yang menunggu dikirim belum dikeluarkan.
+macos.desktop.shared.copy.storageunavailablebody = perangkat ini tidak dapat membaca koneksi tersimpan. apa pun yang menunggu dikirim tidak dikeluarkan.
 
 macos.desktop.shared.copy.storageunavailabletitle = koneksi tersimpan tidak tersedia
 
@@ -414,7 +414,7 @@ macos.desktop.shared.setup.cancel = batal
 
 macos.desktop.shared.setup.pair = pasangkan
 
-macos.desktop.shared.setup.startatlogin = Buka saat Masuk
+macos.desktop.shared.setup.startatlogin = buka saat masuk
 
 macos.desktop.shared.setup.wizardpausefailure = jeda
 
@@ -592,19 +592,19 @@ macos.desktopimportpage.discovery.confirmhealthsized = seluruh file { $size } di
 
 macos.desktopimportpage.discovery.confirmhealthunsized = seluruh file dikirim ke jurnal Anda untuk pemrosesan impor. jurnal Anda menyimpannya selama satu jam agar Anda dapat melihat pratinjau dan mengonfirmasi sebelum menambahkan apa pun, lalu menghapus salinan yang diunggah secara otomatis setelah proses selesai.
 
-macos.desktopimportpage.discovery.confirmmacjournalfolder = Mac ini mengemas entri, foto, dan audio dalam folder ini menjadi satu ekspor untuk jurnal Anda untuk pemrosesan impor, sambil mengonversi foto jika perlu. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
+macos.desktopimportpage.discovery.confirmmacjournalfolder = Mac ini mengemas entri, foto, dan audio dalam folder ini menjadi satu ekspor untuk pemrosesan impor oleh jurnal Anda, sambil mengonversi foto jika perlu. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipsized = Mac ini mengemas entri, foto, dan audio dalam file { $size } ini menjadi satu ekspor untuk jurnal Anda untuk pemrosesan impor, sambil mengonversi foto jika perlu. jika bukan ekspor Jurnal (Apple) atau tidak dapat dikemas, tidak ada yang dikirim ke jurnal Anda. jurnal Anda memeriksa ekspor tersebut dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = Mac ini mengemas entri, foto, dan audio dalam file { $size } ini menjadi satu ekspor untuk pemrosesan impor oleh jurnal Anda, sambil mengonversi foto jika perlu. jika bukan ekspor Jurnal (Apple) atau tidak dapat dikemas, tidak ada yang dikirim ke jurnal Anda. jurnal Anda memeriksa ekspor tersebut dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipunsized = Mac ini mengemas entri, foto, dan audio dalam file ini menjadi satu ekspor untuk jurnal Anda untuk pemrosesan impor, sambil mengonversi foto jika perlu. jika bukan ekspor Jurnal (Apple) atau tidak dapat dikemas, tidak ada yang dikirim ke jurnal Anda. jurnal Anda memeriksa ekspor tersebut dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = Mac ini mengemas entri, foto, dan audio dalam file ini menjadi satu ekspor untuk pemrosesan impor oleh jurnal Anda, sambil mengonversi foto jika perlu. jika bukan ekspor Jurnal (Apple) atau tidak dapat dikemas, tidak ada yang dikirim ke jurnal Anda. jurnal Anda memeriksa ekspor tersebut dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
 
 macos.desktopimportpage.discovery.confirmmixedbloggersized = seluruh file { $size } dikirim ke jurnal Anda untuk pemrosesan impor, meskipun impor ini hanya memasukkan Blogger. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
 
 macos.desktopimportpage.discovery.confirmmixedbloggerunsized = seluruh file dikirim ke jurnal Anda untuk pemrosesan impor, meskipun impor ini hanya memasukkan Blogger. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
 
-macos.desktopimportpage.discovery.confirmmixedgeminisized = seluruh file { $size } dikirim ke jurnal Anda untuk pemrosesan impor, meskipun impor ini hanya memasukkan aktivitas Gemini. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai, kecuali simpan file asli aktif untuk Gemini di jurnal Anda.
+macos.desktopimportpage.discovery.confirmmixedgeminisized = seluruh file { $size } dikirim ke jurnal Anda untuk pemrosesan impor, meskipun impor ini hanya memasukkan aktivitas Gemini. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai, kecuali opsi simpan file asli aktif untuk Gemini di jurnal Anda.
 
-macos.desktopimportpage.discovery.confirmmixedgeminiunsized = seluruh file dikirim ke jurnal Anda untuk pemrosesan impor, meskipun impor ini hanya memasukkan aktivitas Gemini. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai, kecuali simpan file asli aktif untuk Gemini di jurnal Anda.
+macos.desktopimportpage.discovery.confirmmixedgeminiunsized = seluruh file dikirim ke jurnal Anda untuk pemrosesan impor, meskipun impor ini hanya memasukkan aktivitas Gemini. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai, kecuali opsi simpan file asli aktif untuk Gemini di jurnal Anda.
 
 macos.desktopimportpage.discovery.confirmmixedkeepbloggersized = seluruh file { $size } dikirim ke jurnal Anda untuk pemrosesan impor, meskipun impor ini hanya memasukkan Google Keep dan Blogger. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
 
@@ -618,21 +618,21 @@ macos.desktopimportpage.discovery.confirmregularautoremovesized = file { $size }
 
 macos.desktopimportpage.discovery.confirmregularautoremoveunsized = file ini dikirim ke jurnal Anda untuk pemrosesan impor. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
 
-macos.desktopimportpage.discovery.confirmregularkeepablesized = file { $size } ini dikirim ke jurnal Anda untuk pemrosesan impor. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai, kecuali simpan file asli aktif untuk format ini di jurnal Anda.
+macos.desktopimportpage.discovery.confirmregularkeepablesized = file { $size } ini dikirim ke jurnal Anda untuk pemrosesan impor. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai, kecuali opsi simpan file asli aktif untuk format ini di jurnal Anda.
 
-macos.desktopimportpage.discovery.confirmregularkeepableunsized = file ini dikirim ke jurnal Anda untuk pemrosesan impor. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai, kecuali simpan file asli aktif untuk format ini di jurnal Anda.
+macos.desktopimportpage.discovery.confirmregularkeepableunsized = file ini dikirim ke jurnal Anda untuk pemrosesan impor. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai, kecuali opsi simpan file asli aktif untuk format ini di jurnal Anda.
 
-macos.desktopimportpage.discovery.confirmwithphotosbloggersized = seluruh file { $size } dikirim ke jurnal Anda untuk pemrosesan impor, termasuk Google Foto. impor ini hanya memasukkan Blogger, tidak pernah Google Foto. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
+macos.desktopimportpage.discovery.confirmwithphotosbloggersized = seluruh file { $size } dikirim ke jurnal Anda untuk pemrosesan impor, termasuk Google Foto. impor ini hanya memasukkan Blogger, tidak pernah memasukkan Google Foto. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
 
-macos.desktopimportpage.discovery.confirmwithphotosbloggerunsized = seluruh file dikirim ke jurnal Anda untuk pemrosesan impor, termasuk Google Foto. impor ini hanya memasukkan Blogger, tidak pernah Google Foto. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
+macos.desktopimportpage.discovery.confirmwithphotosbloggerunsized = seluruh file dikirim ke jurnal Anda untuk pemrosesan impor, termasuk Google Foto. impor ini hanya memasukkan Blogger, tidak pernah memasukkan Google Foto. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
 
-macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = seluruh file { $size } dikirim ke jurnal Anda untuk pemrosesan impor, termasuk Google Foto. impor ini hanya memasukkan Google Keep dan Blogger, tidak pernah Google Foto. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = seluruh file { $size } dikirim ke jurnal Anda untuk pemrosesan impor, termasuk Google Foto. impor ini hanya memasukkan Google Keep dan Blogger, tidak pernah memasukkan Google Foto. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
 
-macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = seluruh file dikirim ke jurnal Anda untuk pemrosesan impor, termasuk Google Foto. impor ini hanya memasukkan Google Keep dan Blogger, tidak pernah Google Foto. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = seluruh file dikirim ke jurnal Anda untuk pemrosesan impor, termasuk Google Foto. impor ini hanya memasukkan Google Keep dan Blogger, tidak pernah memasukkan Google Foto. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
 
-macos.desktopimportpage.discovery.confirmwithphotoskeepsized = seluruh file { $size } dikirim ke jurnal Anda untuk pemrosesan impor, termasuk Google Foto. impor ini hanya memasukkan Google Keep, tidak pernah Google Foto. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
+macos.desktopimportpage.discovery.confirmwithphotoskeepsized = seluruh file { $size } dikirim ke jurnal Anda untuk pemrosesan impor, termasuk Google Foto. impor ini hanya memasukkan Google Keep, tidak pernah memasukkan Google Foto. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
 
-macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = seluruh file dikirim ke jurnal Anda untuk pemrosesan impor, termasuk Google Foto. impor ini hanya memasukkan Google Keep, tidak pernah Google Foto. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
+macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = seluruh file dikirim ke jurnal Anda untuk pemrosesan impor, termasuk Google Foto. impor ini hanya memasukkan Google Keep, tidak pernah memasukkan Google Foto. jurnal Anda memeriksanya dan menghapus salinan yang diunggah secara otomatis setelah impor selesai.
 
 macos.desktopimportpage.discovery.defermark = konfirmasi tanda jurnal Anda sebelum memeriksa ekspor. Anda tetap dapat memilih file secara manual.
 
@@ -692,7 +692,7 @@ macos.desktopimportpage.discovery.metasized = { $folder } · { $size } · { $dat
 
 macos.desktopimportpage.discovery.metaunsized = { $folder } · { $date }
 
-macos.desktopimportpage.discovery.mixedcaveatgemini = ZIP campuran · memilih ini membawa seluruh file ke jurnal Anda untuk pemrosesan impor; jurnal Anda menghapus salinan yang diunggah setelah selesai kecuali simpan file asli aktif untuk Gemini.
+macos.desktopimportpage.discovery.mixedcaveatgemini = ZIP campuran · memilih ini membawa seluruh file ke jurnal Anda untuk pemrosesan impor; jurnal Anda menghapus salinan yang diunggah setelah selesai kecuali opsi simpan file asli aktif untuk Gemini.
 
 macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = pemindaian foto bekerja di tempatnya tanpa menyalin seluruh file, dan hanya foto berkesan yang masuk. untuk mengimpor Blogger, seluruh file dikirim ke jurnal Anda untuk pemrosesan impor, termasuk Google Foto, dan hanya Blogger yang masuk.
 
@@ -700,11 +700,11 @@ macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = pemindaian foto be
 
 macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = pemindaian foto bekerja di tempatnya tanpa menyalin seluruh file, dan hanya foto berkesan yang masuk. untuk mengimpor Google Keep dan Blogger, seluruh file dikirim ke jurnal Anda untuk pemrosesan impor, termasuk Google Foto, dan hanya Google Keep dan Blogger yang masuk.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = ZIP campuran · jika memilih ini, seluruh file dikirim ke jurnal Anda untuk pemrosesan impor, termasuk Google Foto. impor ini hanya memasukkan Blogger, tidak pernah Google Foto, dan jurnal Anda menghapus salinan yang diunggah setelah selesai.
+macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = ZIP campuran · jika memilih ini, seluruh file dikirim ke jurnal Anda untuk pemrosesan impor, termasuk Google Foto. impor ini hanya memasukkan Blogger, tidak pernah memasukkan Google Foto, dan jurnal Anda menghapus salinan yang diunggah setelah selesai.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = ZIP campuran · jika memilih ini, seluruh file dikirim ke jurnal Anda untuk pemrosesan impor, termasuk Google Foto. impor ini hanya memasukkan Google Keep, tidak pernah Google Foto, dan jurnal Anda menghapus salinan yang diunggah setelah selesai.
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = ZIP campuran · jika memilih ini, seluruh file dikirim ke jurnal Anda untuk pemrosesan impor, termasuk Google Foto. impor ini hanya memasukkan Google Keep, tidak pernah memasukkan Google Foto, dan jurnal Anda menghapus salinan yang diunggah setelah selesai.
 
-macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = ZIP campuran · jika memilih ini, seluruh file dikirim ke jurnal Anda untuk pemrosesan impor, termasuk Google Foto. impor ini hanya memasukkan Google Keep dan Blogger, tidak pernah Google Foto, dan jurnal Anda menghapus salinan yang diunggah setelah selesai.
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = ZIP campuran · jika memilih ini, seluruh file dikirim ke jurnal Anda untuk pemrosesan impor, termasuk Google Foto. impor ini hanya memasukkan Google Keep dan Blogger, tidak pernah memasukkan Google Foto, dan jurnal Anda menghapus salinan yang diunggah setelah selesai.
 
 macos.desktopimportpage.discovery.mixedcaveattakeout = ZIP campuran · memilih ini membawa seluruh file ke jurnal Anda untuk pemrosesan impor; jurnal Anda menghapus salinan yang diunggah setelah selesai.
 
@@ -778,22 +778,22 @@ macos.desktopimportpage.discovery.repeatmetapartial = terakhir diperiksa { $when
 
 macos.desktopimportpage.discovery.repeatoptinempty = jika Anda meminta ekspor yang belum tiba, aplikasi solstone dapat memeriksa { $folder } lagi saat dimulai, saat Mac ini bangun, saat Anda membuka impor, dan sekitar setiap 15 menit selama aplikasi berjalan. pemeriksaan berulang juga memeriksa daftar file di dalam file ZIP lokal dan folder ekspor Jurnal (Apple) yang sudah diekstrak di sini, serta menampilkan jumlah pada impor saat ekspor baru masuk.
 
-macos.desktopimportpage.discovery.repeatoptinenable = terus periksa { $folder }
+macos.desktopimportpage.discovery.repeatoptinenable = periksa terus { $folder }
 
-macos.desktopimportpage.discovery.repeatoptinheading = terus periksa { $folder }?
+macos.desktopimportpage.discovery.repeatoptinheading = periksa terus { $folder }?
 
 macos.desktopimportpage.discovery.repeatoptinmatches = aplikasi solstone dapat memeriksa { $folder } lagi saat dimulai, saat Mac ini bangun, saat Anda membuka impor, dan sekitar setiap 15 menit selama aplikasi berjalan. pemeriksaan berulang juga memeriksa daftar file di dalam file ZIP lokal dan folder ekspor Jurnal (Apple) yang sudah diekstrak di sini. hasil pemeriksaan ini tetap seperti adanya; hanya ekspor baru yang masuk nanti yang menampilkan jumlah pada impor.
 
-macos.desktopimportpage.discovery.repeatoptinnotnow = nanti saja
+macos.desktopimportpage.discovery.repeatoptinnotnow = jangan sekarang
 
 macos.desktopimportpage.discovery.scopedefault = periksa { $folder } untuk ekspor yang dapat diimpor jurnal Anda. pemeriksaan membaca nama file serta daftar file di dalam file ZIP lokal dan folder ekspor Jurnal (Apple) yang sudah diekstrak di sana, termasuk file ZIP yang tidak terkait; isi entri tetap tertutup, dan tidak ada yang dikirim ke jurnal Anda sampai Anda memilih item.
 
 macos.desktopimportpage.discovery.scopemanual = pilih folder lokal untuk diperiksa guna mencari ekspor yang dapat diimpor jurnal Anda. pemeriksaan membaca nama file serta daftar file di dalam file ZIP lokal dan folder ekspor Jurnal (Apple) yang sudah diekstrak di sana, termasuk file ZIP yang tidak terkait; isi entri tetap tertutup, dan tidak ada yang dikirim ke jurnal Anda sampai Anda memilih item.
 
-macos.desktopimportpage.discovery.skippedbody = aplikasi solstone melewati placeholder cloud agar tidak ada yang diunduh dengan sendirinya, bersama unduhan aktif, tautan, item tersembunyi, file ZIP terenkripsi atau tidak terbaca, arsip yang melampaui batas daftar, dan item tersisa jika folder yang sangat besar mencapai batas pemeriksaan.
+macos.desktopimportpage.discovery.skippedbody = aplikasi solstone melewati placeholder cloud agar tidak ada yang diunduh dengan sendirinya, serta melewati unduhan aktif, tautan, item tersembunyi, file ZIP terenkripsi atau tidak terbaca, arsip yang melampaui batas daftar, dan item tersisa jika folder yang sangat besar mencapai batas pemeriksaan.
 
 macos.desktopimportpage.discovery.skippedcounted.plural = { $count ->
-    *[other] melewati { $count } item di { $folder } yang tidak dapat diperiksa.
+    *[other] { $count } item di { $folder } yang tidak dapat diperiksa telah dilewati.
 }
 
 macos.desktopimportpage.discovery.skippedlimit = beberapa item di { $folder } tidak dapat diperiksa.
@@ -814,11 +814,11 @@ macos.desktopimportpage.discovery.splitunknown.plural = { $count ->
     *[other] hanya bagian { $parts } yang ada di sini, dan jumlah total bagian tidak diketahui. aplikasi solstone tidak menggabungkan bagian secara otomatis.
 }
 
-macos.desktopimportpage.discovery.stopped = pemeriksaan { $folder } dihentikan serta saran dan penutupan yang tersimpan telah dibersihkan. impor yang sudah Anda pilih tidak terpengaruh.
+macos.desktopimportpage.discovery.stopped = pemeriksaan { $folder } dihentikan serta saran dan penutupan saran yang tersimpan telah dibersihkan. impor yang sudah Anda pilih tidak terpengaruh.
 
-macos.desktopimportpage.discovery.stoppedmacnote = ini melupakan folder di aplikasi solstone tanpa mengubah File & Folder di Pengaturan Sistem.
+macos.desktopimportpage.discovery.stoppedmacnote = aplikasi solstone melupakan folder ini tanpa mengubah File & Folder di Pengaturan Sistem.
 
-macos.desktopimportpage.discovery.switchbody = pemeriksaan { $oldfolder } akan berhenti, dan penutupan yang tersimpan akan dibersihkan. impor yang sudah Anda pilih tidak terpengaruh.
+macos.desktopimportpage.discovery.switchbody = pemeriksaan { $oldfolder } akan berhenti, dan penutupan saran yang tersimpan akan dibersihkan. impor yang sudah Anda pilih tidak terpengaruh.
 
 macos.desktopimportpage.discovery.switchconfirm = ganti folder
 
@@ -874,7 +874,7 @@ macos.desktopimportpage.moreimports = impor lainnya
 
 macos.desktopimportpage.moreimportssubline = panduan, opsi, dan riwayat impor di jurnal Anda
 
-macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = belum dikirim ke jurnal Anda saat ini. setiap item menjelaskan alasannya.
+macos.desktopimportpage.notgoingtoyourjournalrightnoweachonesayswhy = tidak dikirim ke jurnal Anda saat ini. setiap item menjelaskan alasannya.
 
 macos.desktopimportpage.nothingchangeditmayhavemovedoncheckthelist = tidak ada yang berubah. prosesnya mungkin sudah berlanjut; periksa daftarnya.
 
@@ -1186,9 +1186,9 @@ macos.desktopimportpage.takeoutphotos.failed.encrypted.body = aplikasi solstone 
 
 macos.desktopimportpage.takeoutphotos.failed.encrypted.heading = tidak dapat membaca arsip terenkripsi
 
-macos.desktopimportpage.takeoutphotos.failed.folder.body = aplikasi solstone tidak dapat selesai membaca folder ini. pastikan folder berisi file lokal yang dapat dibaca tanpa pintasan, alias, atau placeholder hanya online, lalu coba lagi. tidak ada yang disalin.
+macos.desktopimportpage.takeoutphotos.failed.folder.body = aplikasi solstone tidak dapat selesai membaca folder ini. pastikan folder berisi file lokal yang dapat dibaca tanpa pintasan, alias, atau placeholder cloud, lalu coba lagi. tidak ada yang disalin.
 
-macos.desktopimportpage.takeoutphotos.failed.folder.bodypartial = aplikasi solstone tidak dapat selesai membaca folder ini. pastikan folder berisi file lokal yang dapat dibaca tanpa pintasan, alias, atau placeholder hanya online, lalu pindai ulang untuk memasukkan foto yang tersisa. ekspor Anda tetap di tempatnya.
+macos.desktopimportpage.takeoutphotos.failed.folder.bodypartial = aplikasi solstone tidak dapat selesai membaca folder ini. pastikan folder berisi file lokal yang dapat dibaca tanpa pintasan, alias, atau placeholder cloud, lalu pindai ulang untuk memasukkan foto yang tersisa. ekspor Anda tetap di tempatnya.
 
 macos.desktopimportpage.takeoutphotos.failed.folder.heading = tidak dapat membaca folder ekspor ini
 
@@ -1234,7 +1234,7 @@ macos.desktopimportpage.takeoutphotos.how.b5 = versi ini membaca foto JPEG dan P
 
 macos.desktopimportpage.takeoutphotos.how.b6 = arsip TGZ memerlukan putaran baca lokal kedua untuk foto yang dipilih setelah Anda mengonfirmasi.
 
-macos.desktopimportpage.takeoutphotos.how.b7 = placeholder hanya online tidak diunduh, dan proses ini tidak pernah masuk ke Google atau terus memeriksa ekspor Anda sendiri.
+macos.desktopimportpage.takeoutphotos.how.b7 = placeholder cloud tidak diunduh, dan proses ini tidak pernah masuk ke Google atau terus memeriksa ekspor Anda sendiri.
 
 macos.desktopimportpage.takeoutphotos.how.trigger = cara kerja pemindaian
 
@@ -1286,7 +1286,7 @@ macos.desktopimportpage.takeoutphotos.interrupted.scanbody = tidak ada yang masu
 
 macos.desktopimportpage.takeoutphotos.interrupted.scanheading = pemindaian tidak selesai
 
-macos.desktopimportpage.takeoutphotos.issue.cloud.body = aplikasi solstone tidak akan membuka placeholder hanya online agar tidak memicu unduhan. unduh seluruh ekspor secara lokal dulu, lalu pilih lagi.
+macos.desktopimportpage.takeoutphotos.issue.cloud.body = aplikasi solstone tidak akan membuka placeholder cloud agar tidak memicu unduhan. unduh seluruh ekspor secara lokal dulu, lalu pilih lagi.
 
 macos.desktopimportpage.takeoutphotos.issue.cloud.heading = { $count ->
     *[other] { $display } file belum diunduh ke Mac ini
@@ -1448,9 +1448,9 @@ macos.desktopimportpage.thiscouldntbereadadditagain = ini tidak dapat dibaca. ta
 
 macos.desktopimportpage.thisdevicecantconvertthisphoto = perangkat ini tidak dapat mengonversi foto ini
 
-macos.desktopimportpage.thisremovesthecopyonthisdevicesoitwontreachyo = ini mengeluarkan salinan di perangkat ini, jadi tidak akan sampai ke jurnal Anda.
+macos.desktopimportpage.thisremovesthecopyonthisdevicesoitwontreachyo = ini menghapus salinan di perangkat ini, jadi tidak akan sampai ke jurnal Anda.
 
-macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = ini mengeluarkan salinan di perangkat ini. salinan yang menunggu di jurnal Anda tetap di sana sampai Anda membuangnya atau kedaluwarsa.
+macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = ini menghapus salinan di perangkat ini. salinan yang menunggu di jurnal Anda tetap di sana sampai Anda membuangnya atau kedaluwarsa.
 
 macos.desktopimportpage.tilediscovery.plural = { $count ->
     *[other] { $count } kemungkinan ekspor
@@ -1824,7 +1824,7 @@ macos.screenshot.waitingtogoto = menunggu dikirim ke jurnal Anda
 
 macos.screenshot.whatsalreadyin = yang sudah ada di jurnal Anda tetap tersimpan saat Anda menjeda atau menonaktifkan ini.
 
-macos.screenshot.whilethisison = selama ini aktif, aplikasi solstone menerima tangkapan layar yang Anda ambil di Mac ini, dan jurnal Anda menyimpannya pada menit saat Anda mengambilnya.
+macos.screenshot.whilethisison = selama sumber ini aktif, aplikasi solstone menerima tangkapan layar yang Anda ambil di Mac ini, dan jurnal Anda menyimpannya pada menit saat Anda mengambilnya.
 
 macos.screenshot.youllseehow = Anda akan melihat jumlah tangkapan layar sebelum ada yang masuk.
 
