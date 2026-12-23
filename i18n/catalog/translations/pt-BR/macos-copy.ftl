@@ -42,7 +42,7 @@ macos.addmore.local.folders = documentos, notas, transcrições e imagens nas pa
 
 macos.addmore.local.obsidian = notas em Markdown de um cofre neste mac
 
-macos.addmore.local.photos = fotos que o seu diário escolhe na sua biblioteca de fotos
+macos.addmore.local.photos = fotos que seu diário escolhe na sua biblioteca de fotos
 
 macos.addmore.local.screen = o que está na sua tela, o som do computador e a atividade na tela
 
@@ -196,7 +196,7 @@ macos.copy.input2 = entrada { $number }
 
 macos.copy.journaladdressestriedlabel = endereços tentados
 
-macos.copy.journalappdownload = baixar o app diário
+macos.copy.journalappdownload = baixar o app do diário
 
 macos.copy.journalconnectedthroughlabel = conectado por
 
@@ -322,13 +322,13 @@ macos.copy.samemachinelinkcredentialsunavailable = este mac não conseguiu ler a
 
 macos.copy.samemachinelinkotherjournal = este mac já está pareado com um diário em outro dispositivo.
 
-macos.copy.samemachinelinkrefused = o seu diário neste mac não aceitou o pedido de vínculo. tente novamente ou cole abaixo um link de pareamento da página de rede do seu diário.
+macos.copy.samemachinelinkrefused = o seu diário neste mac não aceitou a solicitação de vínculo. tente novamente ou cole abaixo um link de pareamento da página de rede do seu diário.
 
 macos.copy.samemachinelinkunexpected = o seu diário neste mac devolveu algo que o app solstone não conseguiu usar. tente novamente ou cole abaixo um link de pareamento da página de rede do seu diário.
 
 macos.copy.samemachinelinkunfinished = o vínculo não terminou. tente novamente.
 
-macos.copy.samemachinelinkunreachable = não foi possível conectar ao seu diário neste mac. confira se o app diário está aberto e tente novamente.
+macos.copy.samemachinelinkunreachable = não foi possível conectar ao seu diário neste mac. confira se o app do diário está aberto e tente novamente.
 
 macos.copy.screenintakecouldnotstart = uma tela não conseguiu iniciar. abra as configurações.
 
@@ -376,9 +376,9 @@ macos.copy.settingslastdeliverynever = nada adicionado ainda
 
 macos.copy.settingslocaljournalfoundexisting = um diário existente encontrado neste mac
 
-macos.copy.settingslocaljournalinstallexisting = instalar o app diário para colocá-lo online de novo
+macos.copy.settingslocaljournalinstallexisting = instalar o app do diário para colocá-lo online de novo
 
-macos.copy.settingslocaljournalopenexisting = abrir o app diário para colocá-lo online de novo
+macos.copy.settingslocaljournalopenexisting = abrir o app do diário para colocá-lo online de novo
 
 macos.copy.settingslogexportaction = mostrar registros recentes
 
@@ -456,7 +456,7 @@ macos.copy.settingssetupgrouptitle = verificar minha configuração
 
 macos.copy.settingssetupjournalappaction = abrir configurações do diário →
 
-macos.copy.settingssetupjournalapplabel = app diário
+macos.copy.settingssetupjournalapplabel = app do diário
 
 macos.copy.settingssetupjournalappneedsattention = não instalado
 
@@ -498,7 +498,7 @@ macos.copy.setupconnecttoyourjournal = conectar ao seu diário
 
 macos.copy.setupcouldntfinish = não foi possível terminar a configuração inicial. tente novamente.
 
-macos.copy.setupcouldntinstalljournalapp = não foi possível instalar o app diário em Aplicativos. baixe-o, arraste-o para Aplicativos e digite o nome e a senha de um administrador quando o seu mac pedir. depois, tente novamente.
+macos.copy.setupcouldntinstalljournalapp = não foi possível instalar o app do diário em Aplicativos. baixe-o, arraste-o para Aplicativos e digite o nome e a senha de um administrador quando o seu mac pedir. depois, tente novamente.
 
 macos.copy.setupcouldntreachyourjournal = não foi possível conectar ao seu diário. tente novamente.
 
@@ -518,7 +518,7 @@ macos.copy.setupmicrophonestatuspaused = microfone em pausa
 
 macos.copy.setupopeningyourjournal = abrindo o seu diário…
 
-macos.copy.setupopenthejournalapptocontinue = abra o app diário para continuar.
+macos.copy.setupopenthejournalapptocontinue = abra o app do diário e continue.
 
 macos.copy.setupscreenandcomputersound = tela e som do computador
 
@@ -650,13 +650,13 @@ macos.copy.tried = tentado: { $last }
 
 macos.copy.triedand = tentados: { $value } e { $last }
 
-macos.copy.yourjournalendedrequestsearlylast.native = o seu diário encerrou{ $slot0 }{ $value0 }{ $slot1 }pedidos antes do fim · último{ $slot2 }{ $value1 }
+macos.copy.yourjournalendedrequestsearlylast.native = o seu diário encerrou{ $slot0 }{ $value0 }{ $slot1 }solicitações antes do fim · último{ $slot2 }{ $value1 }
 
-macos.copy.yourjournalturnedawayrequestsatits.native = o seu diário recusou{ $slot0 }{ $value0 }{ $slot1 }pedidos no limite · último{ $slot2 }{ $value1 }
+macos.copy.yourjournalturnedawayrequestsatits.native = o seu diário recusou{ $slot0 }{ $value0 }{ $slot1 }solicitações no limite · último{ $slot2 }{ $value1 }
 
 macos.desktopshellmodel.activitycouldntbesavedcheckfreespaceonthismac = não foi possível salvar a atividade. confira o espaço livre neste mac.
 
-macos.desktopshellmodel.activityisstillon = a atividade na tela ainda está ativada.
+macos.desktopshellmodel.activityisstillon = a atividade na tela continua ativada.
 
 macos.desktopshellmodel.addthesolstoneextensiontoabrowseronthismac = adicione a extensão solstone a um navegador neste mac.
 
@@ -720,7 +720,7 @@ macos.desktopshellmodel.notreachingyourjournalrightnow = sem conectar ao seu di�
 
 macos.desktopshellmodel.offlinewaiting = offline ·{ $slot0 }{ $value0 }{ $slot1 }aguardando
 
-macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = nos sites que você permite, a extensão solstone recebe o texto da página e o layout aproximado, e tudo isso entra no seu diário.
+macos.desktopshellmodel.onthesitesyouallowthesolstoneextensiontakesin = nos sites que você permite, a extensão solstone recebe o texto da página e o layout aproximado, e tudo entra no seu diário.
 
 macos.desktopshellmodel.opensettings = abrir configurações
 
@@ -842,7 +842,7 @@ macos.folders.addfolder = adicionar uma pasta
 
 macos.folders.alreadyadded = { $folder } já foi adicionada.
 
-macos.folders.backfillstatus = os dias mais antigos são processados depois dos dias recentes. acompanhe o progresso no estado, no seu diário.
+macos.folders.backfillstatus = os dias mais antigos são processados depois dos recentes. acompanhe o progresso no estado, no seu diário.
 
 macos.folders.bringin = { $count ->
     [one] importar { $count } item
@@ -968,7 +968,7 @@ macos.folders.estdays = { $count ->
    *[other] { $count } dias
 }
 
-macos.folders.estgloss = arquivos alterados num intervalo de 5 minutos compartilham um segmento. arquivos só de detalhes não consomem pensamentos.
+macos.folders.estgloss = arquivos alterados em até 5 minutos compartilham um segmento. arquivos só de detalhes não consomem pensamentos.
 
 macos.folders.estheading = trabalho estimado no seu diário
 
@@ -1080,11 +1080,11 @@ macos.folders.overlapbody = arquivos nos dois lugares podem entrar no seu diári
 
 macos.folders.overlapchoose = escolher outra pasta
 
-macos.folders.overlapfact = sobrepõe { $other }.
+macos.folders.overlapfact = sobrepõe-se a { $other }.
 
 macos.folders.overlapfolder = sua pasta { $name }
 
-macos.folders.overlapheading = esta pasta sobrepõe { $other }.
+macos.folders.overlapheading = esta pasta se sobrepõe a { $other }.
 
 macos.folders.overlapobsidian = seu cofre do Obsidian ({ $name })
 
@@ -1116,7 +1116,7 @@ macos.folders.photos.interpretationnote = coleções pessoais de fotos deixam o 
 
 macos.folders.photos.keeporiginals = manter os arquivos originais das fotos
 
-macos.folders.photos.keeporiginalsnote = cópias pequenas das fotos escolhidas entram por padrão. ativar isto mantém os arquivos originais (até 64 MB nos formatos compatíveis) daqui para a frente, para fotos recém-escolhidas. as fotos que já estão no seu diário continuam como estão.
+macos.folders.photos.keeporiginalsnote = cópias pequenas das fotos escolhidas entram por padrão. ativar isto mantém os arquivos originais (até 64 MB, em formatos aceitos) daqui para a frente, para fotos escolhidas a partir de agora. as fotos que já estão no seu diário continuam como estão.
 
 macos.folders.photos.mixed = pasta mista
 
@@ -1262,7 +1262,7 @@ macos.journalmarkgeneric.unavailable = indisponível
 
 macos.journalmarkgeneric.your = seu
 
-macos.journalmarkgeneric.yourjournalmarknotreadyet = o seu diário, marca ainda não lida
+macos.journalmarkgeneric.yourjournalmarknotreadyet = seu diário, marca ainda não lida
 
 macos.journalmarkgeneric.yourjournalnotsetupyet = o seu diário, ainda não configurado
 
@@ -1380,7 +1380,7 @@ macos.pairingcoordinator.pairinglinkversionisunsupported = versão do link de pa
 
 macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = este link é de outro diário. pegue um link novo no diário que você quer.
 
-macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = esta janela de pareamento fechou ou expirou. pegue um link novo na página de rede do seu diário e tente novamente.
+macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = o tempo para parear acabou. pegue um link novo na página de rede do seu diário e tente novamente.
 
 macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = o seu diário não aceitou este link de pareamento. pegue um link novo na página de rede dele e tente novamente.
 
@@ -1428,7 +1428,7 @@ macos.photos.page.systemlibrary = se você mantém mais de uma biblioteca de fot
 
 macos.photos.page.whatittakesin = enquanto isto está ativado, o app solstone lê os detalhes das fotos da sua biblioteca para o seu diário escolher quais fotos pertencem aos seus dias. depois ele recebe cópias pequenas só dessas e as adiciona ao seu diário. os originais continuam na sua biblioteca, fotos ocultas nunca são lidas, e nada na sua biblioteca muda.
 
-macos.photos.reason.albumcheck = o seu diário não conseguiu confirmar quais fotos você tirou, então a sincronização de fotos parou em vez de correr o risco de deixar fotos suas de fora. verifique se há uma atualização do solstone.
+macos.photos.reason.albumcheck = seu diário não conseguiu confirmar quais fotos você tirou, então a sincronização de fotos parou em vez de correr o risco de deixar fotos suas de fora. verifique se há uma atualização do solstone.
 
 macos.photos.reason.checkfailed = o app solstone não conseguiu verificar se há fotos novas. ele tenta de novo na próxima verificação. o que já está no seu diário continua lá.
 
@@ -1528,7 +1528,7 @@ macos.settings.browseraddresses = endereços do navegador
 
 macos.settings.browseraddressesareunavailable = os endereços do navegador estão indisponíveis
 
-macos.settings.checkedonfirefox157settoenglish = verificado no Firefox 157 em inglês. uma atualização do navegador ou outro idioma pode mudar um título, e então uma janela privada ali pode chegar ao seu diário. uma página pode terminar o próprio título do jeito que o Firefox marca uma janela privada, e então uma janela comum do Firefox que a mostra também fica de fora. Safari, Chrome, Edge e Brave não mostram o modo privado nesse título. a opção abaixo os verifica de outro jeito. os outros navegadores não são reconhecidos, então as janelas privadas deles chegam ao seu diário. para deixar toda janela de um navegador de fora do seu diário, adicione esse navegador aos apps excluídos acima.
+macos.settings.checkedonfirefox157settoenglish = verificado no Firefox 157 em inglês. uma atualização do navegador ou outro idioma pode mudar um título, e então uma janela privada ali pode chegar ao seu diário. uma página pode terminar o próprio título do jeito que o Firefox marca uma janela privada, e então uma janela comum do Firefox que a mostra também fica de fora. Safari, Chrome, Edge e Brave não mostram o modo privado nesse título. a opção abaixo os verifica de outro jeito. os outros navegadores não são reconhecidos, então as janelas privadas deles chegam ao seu diário. para deixar toda janela de um navegador de fora do seu diário, adicione esse navegador aos apps que ficam de fora, acima.
 
 macos.settings.chooseanopenapp = escolher um app aberto…
 
@@ -1612,7 +1612,7 @@ macos.settings.n1minutesegments = segmentos de 1 minuto
 
 macos.settings.needahandreach = precisa de ajuda? fale com a gente. ajudamos com prazer.
 
-macos.settings.noappsexcluded = nenhum app excluído
+macos.settings.noappsexcluded = nenhum app fica de fora
 
 macos.settings.nopatternsadded = nenhum padrão adicionado
 
@@ -1620,7 +1620,7 @@ macos.settings.notconfigured = não configurado
 
 macos.settings.nothingavailablerightnow = nada disponível agora
 
-macos.settings.nothingmovedyourjournalwasalwayshere = nada foi movido. o seu diário sempre esteve aqui. você o reconhece pela marca.
+macos.settings.nothingmovedyourjournalwasalwayshere = nada foi movido. seu diário sempre esteve aqui. você o reconhece pela marca dele.
 
 macos.settings.notificationhistory = histórico de notificações
 
@@ -1674,7 +1674,7 @@ macos.settings.privatebrowsing = navegação privada
 
 macos.settings.protectedvideo = vídeo protegido
 
-macos.settings.readsthewindowtitleandmatchesprivate = lê o título da janela e reconhece janelas privadas no Firefox em inglês. Safari, Chrome, Edge e Brave não mostram o modo privado nesse título. a opção abaixo os verifica de outro jeito. os outros navegadores não são reconhecidos, então as janelas privadas deles chegam ao seu diário. para deixar toda janela de um navegador de fora do seu diário, adicione esse navegador aos apps excluídos.
+macos.settings.readsthewindowtitleandmatchesprivate = lê o título da janela e reconhece janelas privadas no Firefox em inglês. Safari, Chrome, Edge e Brave não mostram o modo privado nesse título. a opção abaixo os verifica de outro jeito. os outros navegadores não são reconhecidos, então as janelas privadas deles chegam ao seu diário. para deixar toda janela de um navegador de fora do seu diário, adicione esse navegador aos apps que ficam de fora.
 
 macos.settings.recheckalldaysincludingpreviouslysynced = reverificar todos os dias, inclusive os já sincronizados
 
@@ -1890,9 +1890,9 @@ macos.terminal.heldsegments = { $count ->
 
 macos.terminal.helperfailed = a recepção do terminal parou e não conseguiu recomeçar sozinha.
 
-macos.terminal.movefailed = não foi possível trazer para cá o solstone para tmux agora. tente novamente.
+macos.terminal.movefailed = não foi possível trazer para cá o solstone for tmux agora. tente novamente.
 
-macos.terminal.moveoldapp = trazer para cá o solstone para tmux
+macos.terminal.moveoldapp = trazer para cá o solstone for tmux
 
 macos.terminal.reason.differentjournal = outro diário
 
@@ -1914,7 +1914,7 @@ macos.terminal.reason.protocolunsupported = o diário precisa de atualização
 
 macos.terminal.reason.replayforbidden = já usado
 
-macos.terminal.reason.requestinvalid = o pedido não foi aceito
+macos.terminal.reason.requestinvalid = solicitação não aceita
 
 macos.terminal.reason.selfreplacement = o mesmo pareamento
 
@@ -1922,7 +1922,7 @@ macos.terminal.reason.targetconflict = já substituído
 
 macos.terminal.reason.unknown = motivo indisponível
 
-macos.terminal.unreadable = não foi possível ler o registro feito ao trazer para cá o solstone para tmux. fale com o suporte e não o exclua.
+macos.terminal.unreadable = não foi possível ler o registro feito ao trazer para cá o solstone for tmux. fale com o suporte e não o exclua.
 
 macos.terminaltakeover.journalunreachable = diário inacessível
 
@@ -1972,7 +1972,7 @@ macos.ui.fromanotherdevice = de outro dispositivo
 
 macos.ui.granted = permitido
 
-macos.ui.howthisworks = como isto funciona
+macos.ui.howthisworks = como isso funciona
 
 macos.ui.installed = instalado
 
@@ -1984,9 +1984,9 @@ macos.ui.macoshasofffor = a opção { $value } está desativada no macOS para o 
 
 macos.ui.moveit = mover
 
-macos.ui.movesolstonefortmux = trazer para cá o solstone para tmux?
+macos.ui.movesolstonefortmux = trazer para cá o solstone for tmux?
 
-macos.ui.movingsolstonefortmux = trazendo para cá o solstone para tmux
+macos.ui.movingsolstonefortmux = trazendo para cá o solstone for tmux
 
 macos.ui.newterminalhistoryfrom = histórico novo do terminal a partir daqui, e o que já está no seu diário continua lá ({ $reason })
 
@@ -2032,13 +2032,13 @@ macos.ui.repaired = reparado
 
 macos.ui.screenpausedforwebsites = tela em pausa para sites que você deixou de fora
 
-macos.ui.solstonefortmuxis = o solstone para tmux ainda está instalado neste mac, então o terminal fica desativado por enquanto.
+macos.ui.solstonefortmuxis = o solstone for tmux ainda está instalado neste mac, então o terminal fica desativado por enquanto.
 
-macos.ui.solstonefortmuxis2 = o solstone para tmux ainda está em execução.
+macos.ui.solstonefortmuxis2 = o solstone for tmux ainda está em execução.
 
 macos.ui.solstoneisalreadyrunning = o solstone já está em execução. procure na barra de menus.
 
-macos.ui.solstoneistheapp = o solstone é o app na barra de menus, e não tem comandos para executar aqui.{ $ws }para abrir: open -a solstone{ $ws }para comandos do diário, escolha "abrir o terminal de administrador" no menu do app diário.
+macos.ui.solstoneistheapp = o solstone é o app na barra de menus, e não tem comandos para executar aqui.{ $ws }para abrir: open -a solstone{ $ws }para comandos do diário, escolha "abrir o terminal de administrador" no menu do app do diário.
 
 macos.ui.somenotescouldnt = algumas notas não conseguiram entrar no seu diário. o app solstone tenta novamente na próxima vez que reiniciar.
 
@@ -2048,7 +2048,7 @@ macos.ui.somethingansweredthismac = algo respondeu a este mac pelo retransmissor
 
 macos.ui.somethingansweredthismac2 = algo respondeu a este mac em { $address }, e não é o diário com que este mac está pareado. pode ser outro dispositivo usando esse endereço agora, ou o seu diário, se a identidade dele foi redefinida. se a marca em "o que respondeu" coincidir com a que o seu diário mostra agora, pareie este mac de novo.
 
-macos.ui.somethingsolstonefortmux = não foi possível ler algo que o solstone para tmux deixou.
+macos.ui.somethingsolstonefortmux = não foi possível ler algo que o solstone for tmux deixou.
 
 macos.ui.starting = iniciando…
 
@@ -2070,7 +2070,7 @@ macos.ui.thecheckofyour = a verificação da marca do seu diário não terminou.
 
 macos.ui.thejournalrunningon = o diário em execução neste mac não é o seu, então o app solstone não vai conectar a ele, abri-lo nem mostrar a marca dele. num mac compartilhado, em geral é o diário de outra pessoa.
 
-macos.ui.therecordofmoving = não é possível ler o registro feito ao trazer para cá o solstone para tmux: { $path }. fale com o suporte e não o exclua.
+macos.ui.therecordofmoving = não é possível ler o registro feito ao trazer para cá o solstone for tmux: { $path }. fale com o suporte e não o exclua.
 
 macos.ui.thesolstoneappcan = o app solstone não consegue ler este cofre. confira se a pasta ainda está lá, e o acesso a ela nos Ajustes do Sistema, em Privacidade e Segurança.
 
@@ -2082,13 +2082,13 @@ macos.ui.thesolstoneextensionshows = a extensão solstone mostra os mesmos ícon
 
 macos.ui.thesolstoneextensionworks = a extensão solstone funciona no Chrome, no Edge, no Firefox e no Safari.
 
-macos.ui.thesolstonefortmux = o item de abrir ao entrar do solstone para tmux neste mac não foi instalado pelo solstone, então nada foi alterado.
+macos.ui.thesolstonefortmux = o item de abrir ao entrar do solstone for tmux neste mac não foi instalado pelo solstone, então nada foi alterado.
 
 macos.ui.thisappisnt = este app ainda não está pareado, então nada entra no seu diário até você pareá-lo.
 
 macos.ui.thisfoldersname = o nome desta pasta não pode ser usado. renomeie e tente novamente.
 
-macos.ui.thismovessolstonefor = isto traz para dentro deste app o solstone para tmux, e o solstone para tmux é encerrado de vez. o que ele ainda tem aguardando entra no seu diário por este app, e o que não puder ser enviado fica neste mac.
+macos.ui.thismovessolstonefor = isto traz para dentro deste app o solstone for tmux, e o solstone for tmux é encerrado de vez. o que ele ainda tem aguardando entra no seu diário por este app, e o que não puder ser enviado fica neste mac.
 
 macos.ui.thisneedsattentionplease = isto precisa de atenção: fale com o suporte
 
@@ -2098,7 +2098,7 @@ macos.ui.turnoff = desativar
 
 macos.ui.unknownjournalseenat = diário desconhecido visto em { $address }
 
-macos.ui.unknownjournalseenthrough = diário desconhecido visto pelo retransmissor
+macos.ui.unknownjournalseenthrough = diário desconhecido visto por meio do retransmissor
 
 macos.ui.vaultsonthismac = cofres neste mac
 
@@ -2146,12 +2146,12 @@ macos.webtile.bar.reload = recarregar
 
 macos.webtile.busy = há tiles demais abertos no seu diário. feche um que você não esteja usando, ou tente novamente mais tarde.
 
-macos.webtile.cantopen = este tile não pode abrir agora. tente novamente daqui a um momento.
+macos.webtile.cantopen = este tile não pode abrir agora. tente novamente em instantes.
 
-macos.webtile.closed = este tile fechou. abra de novo a partir do início, se ele ainda estiver lá.
+macos.webtile.closed = este tile fechou. abra de novo no início, se ainda estiver lá.
 
 macos.webtile.menu.manage = gerenciar nos tiles
 
 macos.webtile.menu.reload = recarregar o tile
 
-macos.webtile.offline = o seu diário não está acessível agora. reconecte para abrir este tile.
+macos.webtile.offline = seu diário não está acessível agora. reconecte para abrir este tile.
