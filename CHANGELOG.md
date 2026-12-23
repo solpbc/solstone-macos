@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.106] - 2026-12-22
+
 ### Fixed
 
 - when sources are turned off or no journal is connected, the solstone app on your mac now wakes up and reads or writes to disk less often.
