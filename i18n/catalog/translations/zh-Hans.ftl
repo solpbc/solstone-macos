@@ -3707,7 +3707,7 @@ macos.journalauth.callback.received = 你可以关闭此标签页，返回你的
 macos.journalauth.callback.rejected = 此页面无法完成登录。返回你的 journal 查看当前状态，或在那里重新开始。
 
 macos.app.catchingupcount = { $count ->
-   *[other] 正在补处理 · 已检查 { $checked }/{ $count } 段
+   *[other] 正在跟上 · 已检查 { $checked }/{ $count } 段
     }
 
 macos.copy.requestsendedearlycount = { $count ->

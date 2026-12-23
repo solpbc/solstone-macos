@@ -3735,7 +3735,7 @@ macos.desktopshellmodel.syncingcount = { $count ->
     }
 
 macos.desktopshellmodel.syncpausedcount = { $count ->
-   *[other] พักการซิงก์ · รออยู่ { $count } รายการ
+   *[other] พักการซิงก์อยู่ · รออยู่ { $count } รายการ
     }
 
 macos.desktopshellmodel.waitingcount = { $count ->
@@ -3771,11 +3771,11 @@ macos.pairingcoordinator.pairinglinkbytecount = { $count ->
     }
 
 macos.pause.hoursleft = { $count ->
-   *[other] พักไว้ เหลือ { $count } ชม.
+   *[other] พักอยู่ เหลือ { $count } ชม.
     }
 
 macos.pause.hoursminutesleft = { $count ->
-   *[other] พักไว้ เหลือ { $count } ชม. { $minutes } นาที
+   *[other] พักอยู่ เหลือ { $count } ชม. { $minutes } นาที
     }
 
 macos.pause.minutesleft = { $count ->
@@ -3783,7 +3783,7 @@ macos.pause.minutesleft = { $count ->
     }
 
 macos.pause.secondsleft = { $count ->
-   *[other] พักไว้ เหลือ { $count } วินาที
+   *[other] พักอยู่ เหลือ { $count } วินาที
     }
 
 macos.photos.page.progresscount = { $count ->

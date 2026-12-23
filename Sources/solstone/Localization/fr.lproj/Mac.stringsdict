@@ -1921,11 +1921,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>many</key>
-			<string>⁨%2$@⁩ actifs</string>
+			<string>⁨%2$@⁩ activés</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ actif</string>
+			<string>⁨%2$@⁩ activé</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ actifs</string>
+			<string>⁨%2$@⁩ activés</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e666f6c646572732e7061676570726f6772657373636f756e74</key>

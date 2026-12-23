@@ -3862,8 +3862,8 @@ macos.copy.requestsendedearlycount = { $count ->
     }
 
 macos.copy.requeststurnedawaycount = { $count ->
-    [one] dein Journal hat { $count } Anfrage an seiner Grenze abgewiesen · zuletzt { $last }
-   *[other] dein Journal hat { $count } Anfragen an seiner Grenze abgewiesen · zuletzt { $last }
+    [one] dein Journal hat { $count } Anfrage abgewiesen, weil seine Obergrenze erreicht war · zuletzt { $last }
+   *[other] dein Journal hat { $count } Anfragen abgewiesen, weil seine Obergrenze erreicht war · zuletzt { $last }
     }
 
 macos.desktopshellmodel.confirmmarkcount = { $count ->

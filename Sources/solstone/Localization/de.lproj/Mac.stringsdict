@@ -141,9 +141,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>dein Journal hat ⁨%3$@⁩ Anfrage an seiner Grenze abgewiesen · zuletzt ⁨%2$@⁩</string>
+			<string>dein Journal hat ⁨%3$@⁩ Anfrage abgewiesen, weil seine Obergrenze erreicht war · zuletzt ⁨%2$@⁩</string>
 			<key>other</key>
-			<string>dein Journal hat ⁨%3$@⁩ Anfragen an seiner Grenze abgewiesen · zuletzt ⁨%2$@⁩</string>
+			<string>dein Journal hat ⁨%3$@⁩ Anfragen abgewiesen, weil seine Obergrenze erreicht war · zuletzt ⁨%2$@⁩</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465636b2e646973636f766572792e6f6273696469616e2e6d616e792e706c7572616c</key>

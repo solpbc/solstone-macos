@@ -2253,7 +2253,7 @@ macos.pause.hoursleft = { $count ->
     }
 
 macos.pause.hoursminutesleft = { $count ->
-    [one] em pausa, { $count } h { $minutes } min restante
+    [one] em pausa, { $count } h { $minutes } min restantes
     [many] em pausa, { $count } h { $minutes } min restantes
    *[other] em pausa, { $count } h { $minutes } min restantes
     }

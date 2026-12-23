@@ -27,7 +27,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>正在补处理 · 已检查 ⁨%2$@⁩/⁨%3$@⁩ 段</string>
+			<string>正在跟上 · 已检查 ⁨%2$@⁩/⁨%3$@⁩ 段</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6170702e7365676d656e746b6570746f6e746869736d61632e6e61746976652e706c7572616c</key>

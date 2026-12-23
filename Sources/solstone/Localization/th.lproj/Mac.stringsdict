@@ -1189,7 +1189,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>พักการซิงก์ · รออยู่ ⁨%2$@⁩ รายการ</string>
+			<string>พักการซิงก์อยู่ · รออยู่ ⁨%2$@⁩ รายการ</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e77616974696e67636f756e74</key>
@@ -1777,7 +1777,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>พักไว้ เหลือ ⁨%2$@⁩ ชม.</string>
+			<string>พักอยู่ เหลือ ⁨%2$@⁩ ชม.</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70617573652e686f7572736d696e757465736c656674</key>
@@ -1791,7 +1791,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>พักไว้ เหลือ ⁨%3$@⁩ ชม. ⁨%2$@⁩ นาที</string>
+			<string>พักอยู่ เหลือ ⁨%3$@⁩ ชม. ⁨%2$@⁩ นาที</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70617573652e6d696e757465736c656674</key>
@@ -1819,7 +1819,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>พักไว้ เหลือ ⁨%2$@⁩ วินาที</string>
+			<string>พักอยู่ เหลือ ⁨%2$@⁩ วินาที</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70617573656d616e616765722e6d696e732e706c7572616c</key>

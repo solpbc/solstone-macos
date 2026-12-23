@@ -4592,7 +4592,7 @@
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "正在补处理 · 已检查 ⁨%2$@⁩/⁨%3$@⁩ 段"
+                      "value": "正在跟上 · 已检查 ⁨%2$@⁩/⁨%3$@⁩ 段"
                     }
                   }
                 }
@@ -16370,13 +16370,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "dein Journal hat ⁨%3$@⁩ Anfrage an seiner Grenze abgewiesen · zuletzt ⁨%2$@⁩"
+                      "value": "dein Journal hat ⁨%3$@⁩ Anfrage abgewiesen, weil seine Obergrenze erreicht war · zuletzt ⁨%2$@⁩"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "dein Journal hat ⁨%3$@⁩ Anfragen an seiner Grenze abgewiesen · zuletzt ⁨%2$@⁩"
+                      "value": "dein Journal hat ⁨%3$@⁩ Anfragen abgewiesen, weil seine Obergrenze erreicht war · zuletzt ⁨%2$@⁩"
                     }
                   }
                 }
@@ -84334,7 +84334,7 @@
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "พักการซิงก์ · รออยู่ ⁨%2$@⁩ รายการ"
+                      "value": "พักการซิงก์อยู่ · รออยู่ ⁨%2$@⁩ รายการ"
                     }
                   }
                 }
@@ -96836,19 +96836,19 @@
                   "many": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ actifs"
+                      "value": "⁨%2$@⁩ activés"
                     }
                   },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ actif"
+                      "value": "⁨%2$@⁩ activé"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ actifs"
+                      "value": "⁨%2$@⁩ activés"
                     }
                   }
                 }
@@ -114886,7 +114886,7 @@
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "พักไว้ เหลือ ⁨%2$@⁩ ชม."
+                      "value": "พักอยู่ เหลือ ⁨%2$@⁩ ชม."
                     }
                   }
                 }
@@ -115170,7 +115170,7 @@
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "พักไว้ เหลือ ⁨%3$@⁩ ชม. ⁨%2$@⁩ นาที"
+                      "value": "พักอยู่ เหลือ ⁨%3$@⁩ ชม. ⁨%2$@⁩ นาที"
                     }
                   }
                 }
@@ -115738,7 +115738,7 @@
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "พักไว้ เหลือ ⁨%2$@⁩ วินาที"
+                      "value": "พักอยู่ เหลือ ⁨%2$@⁩ วินาที"
                     }
                   }
                 }
@@ -117430,13 +117430,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%3$@⁩ ఫోటోలో ⁨%2$@⁩ తనిఖీ"
+                      "value": "⁨%3$@⁩ ఫోటోలో ⁨%2$@⁩ తనిఖీ పూర్తి"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%3$@⁩ ఫోటోలలో ⁨%2$@⁩ తనిఖీ"
+                      "value": "⁨%3$@⁩ ఫోటోలలో ⁨%2$@⁩ తనిఖీ పూర్తి"
                     }
                   }
                 }
@@ -119470,13 +119470,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%3$@⁩ లో ⁨%2$@⁩ తనిఖీ"
+                      "value": "⁨%3$@⁩ లో ⁨%2$@⁩ తనిఖీ పూర్తి"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%3$@⁩ లో ⁨%2$@⁩ తనిఖీ"
+                      "value": "⁨%3$@⁩ లో ⁨%2$@⁩ తనిఖీ పూర్తి"
                     }
                   }
                 }
@@ -147734,13 +147734,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ 4 MB కంటే పెద్దది, పంపలేదు"
+                      "value": "⁨%2$@⁩ నోట్ 4 MB కంటే పెద్దది, పంపలేదు"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "⁨%2$@⁩ 4 MB కంటే పెద్దవి, పంపలేదు"
+                      "value": "⁨%2$@⁩ నోట్‌లు 4 MB కంటే పెద్దవి, పంపలేదు"
                     }
                   }
                 }

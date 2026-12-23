@@ -3970,8 +3970,8 @@ macos.pause.secondsleft = { $count ->
     }
 
 macos.photos.page.progresscount = { $count ->
-    [one] { $total } ఫోటోలో { $done } తనిఖీ
-   *[other] { $total } ఫోటోలలో { $done } తనిఖీ
+    [one] { $total } ఫోటోలో { $done } తనిఖీ పూర్తి
+   *[other] { $total } ఫోటోలలో { $done } తనిఖీ పూర్తి
     }
 
 macos.photos.page.scanning.progresscount = { $count ->
@@ -3980,8 +3980,8 @@ macos.photos.page.scanning.progresscount = { $count ->
     }
 
 macos.photos.tile.progresscount = { $count ->
-    [one] { $total } లో { $done } తనిఖీ
-   *[other] { $total } లో { $done } తనిఖీ
+    [one] { $total } లో { $done } తనిఖీ పూర్తి
+   *[other] { $total } లో { $done } తనిఖీ పూర్తి
     }
 
 macos.screenshot.pageprogresscount = { $count ->
@@ -4015,8 +4015,8 @@ macos.ui.notonthismaccount = { $count ->
     }
 
 macos.ui.toolargecount = { $count ->
-    [one] { $count } 4 MB కంటే పెద్దది, పంపలేదు
-   *[other] { $count } 4 MB కంటే పెద్దవి, పంపలేదు
+    [one] { $count } నోట్ 4 MB కంటే పెద్దది, పంపలేదు
+   *[other] { $count } నోట్‌లు 4 MB కంటే పెద్దవి, పంపలేదు
     }
 
 macos.ui.waitingtosynccount = { $count ->

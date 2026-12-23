@@ -4023,9 +4023,9 @@ macos.desktopshellmodel.waitingcount = { $count ->
     }
 
 macos.folders.oncount = { $count ->
-    [one] { $count } actif
-    [many] { $count } actifs
-   *[other] { $count } actifs
+    [one] { $count } activé
+    [many] { $count } activés
+   *[other] { $count } activés
     }
 
 macos.folders.pageprogresscount = { $count ->

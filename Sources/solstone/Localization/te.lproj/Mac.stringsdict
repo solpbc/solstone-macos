@@ -2109,9 +2109,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%3$@⁩ ఫోటోలో ⁨%2$@⁩ తనిఖీ</string>
+			<string>⁨%3$@⁩ ఫోటోలో ⁨%2$@⁩ తనిఖీ పూర్తి</string>
 			<key>other</key>
-			<string>⁨%3$@⁩ ఫోటోలలో ⁨%2$@⁩ తనిఖీ</string>
+			<string>⁨%3$@⁩ ఫోటోలలో ⁨%2$@⁩ తనిఖీ పూర్తి</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e70686f746f732e706167652e7363616e6e696e672e70726f6772657373636f756e74</key>
@@ -2141,9 +2141,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%3$@⁩ లో ⁨%2$@⁩ తనిఖీ</string>
+			<string>⁨%3$@⁩ లో ⁨%2$@⁩ తనిఖీ పూర్తి</string>
 			<key>other</key>
-			<string>⁨%3$@⁩ లో ⁨%2$@⁩ తనిఖీ</string>
+			<string>⁨%3$@⁩ లో ⁨%2$@⁩ తనిఖీ పూర్తి</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e73637265656e73686f742e7061676570726f6772657373636f756e74</key>
@@ -2493,9 +2493,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>⁨%2$@⁩ 4 MB కంటే పెద్దది, పంపలేదు</string>
+			<string>⁨%2$@⁩ నోట్ 4 MB కంటే పెద్దది, పంపలేదు</string>
 			<key>other</key>
-			<string>⁨%2$@⁩ 4 MB కంటే పెద్దవి, పంపలేదు</string>
+			<string>⁨%2$@⁩ నోట్‌లు 4 MB కంటే పెద్దవి, పంపలేదు</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e75692e77616974696e67746f73796e63636f756e74</key>
