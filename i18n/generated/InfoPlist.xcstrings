@@ -467,7 +467,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "la app de solstone lee tus notas de Apple Notes en esta mac cuando las importas, y todo va a tu diario."
+            "value": "la app de solstone lee tus notas de la app Notas de Apple en esta mac cuando las importas, y todo va a tu diario."
           }
         },
         "fr": {
@@ -485,7 +485,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'app di solstone legge le tue note da Apple Notes su questo mac quando le importi, e tutto va nel tuo diario."
+            "value": "l'app di solstone legge le tue note dall'app Note di Apple su questo mac quando le importi, e tutto va nel tuo diario."
           }
         },
         "my": {

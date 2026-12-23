@@ -790,7 +790,7 @@ macos.desktop.shared.updates.automaticupdates = actualizaciones automáticas
 
 macos.desktop.shared.updates.checkforupdatesautomatically = buscar actualizaciones automáticamente
 
-macos.desktop.shared.updates.checknow = revisar ahora
+macos.desktop.shared.updates.checknow = buscar ahora
 
 macos.desktop.shared.updates.dismiss = descartar
 
@@ -1170,7 +1170,7 @@ macos.pairingcoordinator.pairinglinkversionisunsupported = la versión del enlac
 
 macos.pairingcoordinator.thislinkisforadifferentjournalgetafreshlinkfr = este enlace es para otro diario. obtén un enlace nuevo del diario que quieres.
 
-macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = esta ventana de vinculación se cerró o venció. obtén un enlace nuevo en la vista de red de tu diario y vuelve a intentarlo.
+macos.pairingcoordinator.thispairingwindowclosedorexpiredgetafreshlink = se acabó el tiempo para vincular. obtén un enlace nuevo en la vista de red de tu diario y vuelve a intentarlo.
 
 macos.pairingcoordinator.yourjournaldidntacceptthispairinglinkgetafres = tu diario no aceptó este enlace de vinculación. obtén un enlace nuevo en su vista de red y vuelve a intentarlo.
 
@@ -2676,27 +2676,27 @@ macos.folders.refused = la app de solstone no puede abrir esta carpeta. elige ot
 
 macos.folders.refusedstorage = esa app de almacenamiento no permite que la app de solstone abra esta carpeta. elige una carpeta de esta mac.
 
-macos.info.nsappleeventsusagedescription = la app de solstone lee tus notas de Apple Notes en esta mac cuando las importas, y todo va a tu diario.
+macos.info.nsappleeventsusagedescription = la app de solstone lee tus notas de la app Notas de Apple en esta mac cuando las importas, y todo va a tu diario.
 
-macos.desktopimportpage.applenotes.heading = Apple Notes
+macos.desktopimportpage.applenotes.heading = Notas de Apple
 
-macos.desktopimportpage.applenotes.subtitle = trae a tu diario tus notas e imágenes integradas de Apple Notes en esta mac. las notas bloqueadas, los PDF, las casillas de verificación y las transcripciones de audio quedan fuera.
+macos.desktopimportpage.applenotes.subtitle = trae a tu diario tus notas e imágenes integradas de la app Notas de Apple en esta mac. las notas bloqueadas, los PDF, las marcas de verificación y las transcripciones de audio quedan fuera.
 
-macos.desktopimportpage.applenotes.button = importar desde Apple Notes
+macos.desktopimportpage.applenotes.button = importar desde Notas de Apple
 
-macos.desktopimportpage.applenotes.reading = leyendo Apple Notes…
+macos.desktopimportpage.applenotes.reading = leyendo Notas de Apple…
 
-macos.desktopimportpage.applenotes.readingcount = leyendo Apple Notes ({ $done } de { $total })…
+macos.desktopimportpage.applenotes.readingcount = leyendo Notas de Apple ({ $done } de { $total })…
 
 macos.desktopimportpage.applenotes.packaging = preparando notas para tu diario…
 
-macos.desktopimportpage.applenotes.permissiondenied = permite que la app de solstone lea Apple Notes en Configuración del Sistema y vuelve a intentarlo.
+macos.desktopimportpage.applenotes.permissiondenied = en Configuración del Sistema, permite que la app de solstone lea el contenido de Notas de Apple y vuelve a intentarlo.
 
 macos.desktopimportpage.applenotes.opensettings = abrir configuración de Automatización
 
-macos.desktopimportpage.applenotes.empty = no se encontraron notas en Apple Notes.
+macos.desktopimportpage.applenotes.empty = no se encontraron notas en la app Notas de Apple.
 
-macos.desktopimportpage.applenotes.onlylocked = solo se encontraron notas bloqueadas en Apple Notes.
+macos.desktopimportpage.applenotes.onlylocked = solo se encontraron notas bloqueadas en la app Notas de Apple.
 
 macos.desktopimportpage.applenotes.uptodate = no hay cambios desde tu última importación.
 
@@ -2716,9 +2716,9 @@ macos.desktopimportpage.applenotes.degraded.plural =
        *[other] se leyeron { $count } notas como texto sin formato.
     }
 
-macos.desktopimportpage.applenotes.readfailed = no se pudo leer Apple Notes. abre Apple Notes en esta mac y vuelve a intentarlo.
+macos.desktopimportpage.applenotes.readfailed = no se pudo leer el contenido de la app Notas de Apple. ábrela en esta mac y vuelve a intentarlo.
 
-macos.desktopimportpage.applenotes.preparefailed = no se pudo preparar tu importación de Apple Notes. vuelve a intentarlo.
+macos.desktopimportpage.applenotes.preparefailed = no se pudo preparar tu importación de Notas de Apple. vuelve a intentarlo.
 
 macos.social.join.needsupdate.title = tu diario todavía no puede abrir esta invitación
 
@@ -3145,9 +3145,9 @@ macos.desktopimportpage.discovery.confirmhealthunsized = todo el archivo va a tu
 
 macos.desktopimportpage.discovery.confirmmacjournalfolder = esta mac empaqueta las entradas, fotos y audio de esta carpeta en una sola exportación para tu diario para procesarla al importar, convirtiendo fotos si hace falta. tu diario la revisa y elimina automáticamente la copia subida al terminar la importación.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipsized = esta mac empaqueta las entradas, fotos y audio de este archivo de { $size } en una sola exportación para tu diario para procesarla al importar, convirtiendo fotos si hace falta. si no es una exportación de Apple Journal o no se puede empaquetar, no se envía nada a tu diario. tu diario revisa la exportación y quita automáticamente la copia subida al terminar la importación.
+macos.desktopimportpage.discovery.confirmmacjournalzipsized = esta mac empaqueta las entradas, fotos y audio de este archivo de { $size } en una sola exportación para tu diario para procesarla al importar, convirtiendo fotos si hace falta. si no es una exportación de la app Diario de Apple o no se puede empaquetar, no se envía nada a tu diario. tu diario revisa la exportación y quita automáticamente la copia subida al terminar la importación.
 
-macos.desktopimportpage.discovery.confirmmacjournalzipunsized = esta mac empaqueta las entradas, fotos y audio de este archivo en una sola exportación para tu diario para procesarla al importar, convirtiendo fotos si hace falta. si no es una exportación de Apple Journal o no se puede empaquetar, no se envía nada a tu diario. tu diario revisa la exportación y quita automáticamente la copia subida al terminar la importación.
+macos.desktopimportpage.discovery.confirmmacjournalzipunsized = esta mac empaqueta las entradas, fotos y audio de este archivo en una sola exportación para tu diario para procesarla al importar, convirtiendo fotos si hace falta. si no es una exportación de la app Diario de Apple o no se puede empaquetar, no se envía nada a tu diario. tu diario revisa la exportación y quita automáticamente la copia subida al terminar la importación.
 
 macos.desktopimportpage.discovery.confirmmixedbloggersized = todo el archivo de { $size } va a tu diario para procesarlo al importar, aunque esta importación solo trae Blogger. tu diario lo revisa y elimina automáticamente la copia subida al terminar la importación.
 
@@ -3181,7 +3181,7 @@ macos.desktopimportpage.discovery.deferunpaired = conecta un diario para buscar 
 
 macos.desktopimportpage.discovery.deferunsupported = actualiza tu diario para buscar exportaciones compatibles aquí. todavía puedes elegir archivos manualmente.
 
-macos.desktopimportpage.discovery.detailsb1 = mira solo los archivos y cualquier carpeta de exportación de Apple Journal descomprimida (AppleJournalEntries) directamente dentro de la carpeta que elijas, además de las listas de archivos dentro de archivos ZIP locales allí.
+macos.desktopimportpage.discovery.detailsb1 = mira solo los archivos y cualquier carpeta de exportación descomprimida de la app Diario de Apple (AppleJournalEntries) directamente dentro de la carpeta que elijas, además de las listas de archivos dentro de archivos ZIP locales allí.
 
 macos.desktopimportpage.discovery.detailsb2 = nunca lee contenido de entradas, descomprime archivos ni envía nombres de archivo, rutas ni coincidencias fuera de esta computadora.
 
@@ -3219,7 +3219,7 @@ macos.desktopimportpage.discovery.kindgemini = posible exportación de actividad
 
 macos.desktopimportpage.discovery.kindhealth = posible exportación de Apple Health
 
-macos.desktopimportpage.discovery.kindjournal = posible exportación de Apple Journal
+macos.desktopimportpage.discovery.kindjournal = posible exportación de la app Diario de Apple
 
 macos.desktopimportpage.discovery.kindkeep = posible exportación de Google Keep
 
@@ -3240,21 +3240,21 @@ macos.desktopimportpage.discovery.actionimportkeepblogger = importar Google Keep
 macos.desktopimportpage.discovery.a11yimportkeep = importar Google Keep desde { $name }
 macos.desktopimportpage.discovery.a11yimportblogger = importar Blogger desde { $name }
 macos.desktopimportpage.discovery.a11yimportkeepblogger = importar Google Keep y Blogger desde { $name }
-macos.desktopimportpage.discovery.reasonphotoskeep = la lista del ZIP coincide con Google Photos y Google Keep.
-macos.desktopimportpage.discovery.reasonphotosblogger = la lista del ZIP coincide con Google Photos y Blogger.
-macos.desktopimportpage.discovery.reasonphotoskeepblogger = la lista del ZIP coincide con Google Photos, Google Keep y Blogger.
-macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = las fotos se examinan donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Google Keep, todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos, y solo entra Google Keep.
-macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = las fotos se examinan donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Blogger, todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos, y solo entra Blogger.
-macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = las fotos se examinan donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Google Keep y Blogger, todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos, y solo entran Google Keep y Blogger.
-macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = ZIP mixto · si eliges esto, todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep, nunca Google Photos, y tu diario elimina la copia subida al terminar.
-macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = ZIP mixto · si eliges esto, todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Blogger, nunca Google Photos, y tu diario elimina la copia subida al terminar.
-macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = ZIP mixto · si eliges esto, todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep y Blogger, nunca Google Photos, y tu diario elimina la copia subida al terminar.
-macos.desktopimportpage.discovery.confirmwithphotoskeepsized = todo el archivo de { $size } va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación.
-macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación.
-macos.desktopimportpage.discovery.confirmwithphotosbloggersized = todo el archivo de { $size } va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Blogger, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación.
-macos.desktopimportpage.discovery.confirmwithphotosbloggerunsized = todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Blogger, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación.
-macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = todo el archivo de { $size } va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep y Blogger, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación.
-macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = todo el archivo va a tu diario para procesarlo al importar, incluido Google Photos. esta importación solo trae Google Keep y Blogger, nunca Google Photos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación.
+macos.desktopimportpage.discovery.reasonphotoskeep = la lista del ZIP coincide con Google Fotos y Google Keep.
+macos.desktopimportpage.discovery.reasonphotosblogger = la lista del ZIP coincide con Google Fotos y Blogger.
+macos.desktopimportpage.discovery.reasonphotoskeepblogger = la lista del ZIP coincide con Google Fotos, Google Keep y Blogger.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeep = las fotos se examinan donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Google Keep, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos, y solo entra Google Keep.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualblogger = las fotos se examinan donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Blogger, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos, y solo entra Blogger.
+macos.desktopimportpage.discovery.mixedcaveatphotosdualkeepblogger = las fotos se examinan donde están, sin copiar todo el archivo, y solo entran fotos memorables. para importar Google Keep y Blogger, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos, y solo entran Google Keep y Blogger.
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeep = ZIP mixto · si eliges esto, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos. esta importación solo trae Google Keep, nunca Google Fotos, y tu diario elimina la copia subida al terminar.
+macos.desktopimportpage.discovery.mixedcaveatphotosnotesblogger = ZIP mixto · si eliges esto, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos. esta importación solo trae Blogger, nunca Google Fotos, y tu diario elimina la copia subida al terminar.
+macos.desktopimportpage.discovery.mixedcaveatphotosnoteskeepblogger = ZIP mixto · si eliges esto, todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos. esta importación solo trae Google Keep y Blogger, nunca Google Fotos, y tu diario elimina la copia subida al terminar.
+macos.desktopimportpage.discovery.confirmwithphotoskeepsized = todo el archivo de { $size } va a tu diario para procesarlo al importar, incluido Google Fotos. esta importación solo trae Google Keep, nunca Google Fotos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación.
+macos.desktopimportpage.discovery.confirmwithphotoskeepunsized = todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos. esta importación solo trae Google Keep, nunca Google Fotos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación.
+macos.desktopimportpage.discovery.confirmwithphotosbloggersized = todo el archivo de { $size } va a tu diario para procesarlo al importar, incluido Google Fotos. esta importación solo trae Blogger, nunca Google Fotos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación.
+macos.desktopimportpage.discovery.confirmwithphotosbloggerunsized = todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos. esta importación solo trae Blogger, nunca Google Fotos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación.
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggersized = todo el archivo de { $size } va a tu diario para procesarlo al importar, incluido Google Fotos. esta importación solo trae Google Keep y Blogger, nunca Google Fotos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación.
+macos.desktopimportpage.discovery.confirmwithphotoskeepbloggerunsized = todo el archivo va a tu diario para procesarlo al importar, incluido Google Fotos. esta importación solo trae Google Keep y Blogger, nunca Google Fotos. tu diario revisa el archivo y elimina automáticamente la copia subida al terminar la importación.
 macos.desktopimportpage.discovery.confirmbtnsendentire = enviar archivo completo
 
 macos.desktopimportpage.discovery.onetimeaccess = la app de solstone no tiene acceso a { $folder }. permite el acceso en Configuración del Sistema › Privacidad y seguridad › Archivos y carpetas, o elige otra carpeta.
@@ -3295,9 +3295,9 @@ macos.desktopimportpage.discovery.reasongemini = la lista del ZIP coincide con u
 
 macos.desktopimportpage.discovery.reasonhealth = la lista del ZIP coincide con una exportación de Apple Health.
 
-macos.desktopimportpage.discovery.reasonjournalfolder = la carpeta coincide con la estructura de una exportación de Apple Journal.
+macos.desktopimportpage.discovery.reasonjournalfolder = la carpeta coincide con la estructura de una exportación de la app Diario de Apple.
 
-macos.desktopimportpage.discovery.reasonjournalzip = la lista del ZIP coincide con una exportación de Apple Journal.
+macos.desktopimportpage.discovery.reasonjournalzip = la lista del ZIP coincide con una exportación de la app Diario de Apple.
 
 macos.desktopimportpage.discovery.reasonkeep = la lista del ZIP coincide con una exportación de Google Keep.
 
@@ -3317,19 +3317,19 @@ macos.desktopimportpage.discovery.repeatmeta = última revisión { $when }
 
 macos.desktopimportpage.discovery.repeatmetapartial = última revisión { $when } · se omitieron algunos elementos
 
-macos.desktopimportpage.discovery.repeatoptinempty = si pediste una exportación que todavía no llega, la app de solstone puede volver a revisar { $folder } cuando se inicia, cuando se reactiva esta Mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app está abierta. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta descomprimida de Apple Journal aquí y muestran un conteo en importación cuando llega una nueva exportación.
+macos.desktopimportpage.discovery.repeatoptinempty = si pediste una exportación que todavía no llega, la app de solstone puede volver a revisar { $folder } cuando se inicia, cuando se reactiva esta Mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app está abierta. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta de exportación descomprimida de la app Diario de Apple aquí y muestran un conteo en importación cuando llega una nueva exportación.
 
 macos.desktopimportpage.discovery.repeatoptinenable = seguir revisando { $folder }
 
 macos.desktopimportpage.discovery.repeatoptinheading = ¿seguir revisando { $folder }?
 
-macos.desktopimportpage.discovery.repeatoptinmatches = la app de solstone puede volver a revisar { $folder } cuando se inicia, cuando se reactiva esta Mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app está abierta. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta descomprimida de Apple Journal aquí. los resultados de esta revisión se quedan como están; solo las exportaciones nuevas que lleguen después muestran un conteo en importación.
+macos.desktopimportpage.discovery.repeatoptinmatches = la app de solstone puede volver a revisar { $folder } cuando se inicia, cuando se reactiva esta Mac, cuando abres importación y aproximadamente cada 15 minutos mientras la app está abierta. las revisiones repetidas también inspeccionan las listas de archivos dentro de archivos ZIP locales y cualquier carpeta de exportación descomprimida de la app Diario de Apple aquí. los resultados de esta revisión se quedan como están; solo las exportaciones nuevas que lleguen después muestran un conteo en importación.
 
 macos.desktopimportpage.discovery.repeatoptinnotnow = ahora no
 
-macos.desktopimportpage.discovery.scopedefault = revisa { $folder } para buscar exportaciones que tu diario puede importar. la revisión lee nombres de archivo y las listas de archivos dentro de archivos ZIP locales y cualquier carpeta de exportación de Apple Journal descomprimida allí, incluidos archivos ZIP no relacionados; el contenido de las entradas permanece cerrado y nada va a tu diario hasta que elijas un elemento.
+macos.desktopimportpage.discovery.scopedefault = revisa { $folder } para buscar exportaciones que tu diario puede importar. la revisión lee nombres de archivo y las listas de archivos dentro de archivos ZIP locales y cualquier carpeta de exportación descomprimida de la app Diario de Apple allí, incluidos archivos ZIP no relacionados; el contenido de las entradas permanece cerrado y nada va a tu diario hasta que elijas un elemento.
 
-macos.desktopimportpage.discovery.scopemanual = elige una carpeta local para buscar exportaciones que tu diario puede importar. la revisión lee nombres de archivo y las listas de archivos dentro de archivos ZIP locales y cualquier carpeta de exportación de Apple Journal descomprimida allí, incluidos archivos ZIP no relacionados; el contenido de las entradas permanece cerrado y nada va a tu diario hasta que elijas un elemento.
+macos.desktopimportpage.discovery.scopemanual = elige una carpeta local para buscar exportaciones que tu diario puede importar. la revisión lee nombres de archivo y las listas de archivos dentro de archivos ZIP locales y cualquier carpeta de exportación descomprimida de la app Diario de Apple allí, incluidos archivos ZIP no relacionados; el contenido de las entradas permanece cerrado y nada va a tu diario hasta que elijas un elemento.
 
 macos.desktopimportpage.discovery.skippedbody = la app de solstone omite los archivos que solo están en la nube para que nada se descargue solo, junto con descargas activas, enlaces, elementos ocultos, archivos ZIP cifrados o ilegibles, archivos comprimidos que superan el límite de listado y los elementos restantes si una carpeta muy grande alcanza el límite de revisión.
 
@@ -3567,8 +3567,8 @@ macos.desktopimportpage.takeoutphotos.failed.archive.bodypartial = una o más pa
 macos.desktopimportpage.takeoutphotos.failed.archive.heading = no se pudo leer este archivo comprimido
 macos.desktopimportpage.takeoutphotos.failed.encrypted.body = la app de solstone no puede escanear un archivo comprimido protegido con contraseña. descomprímelo primero y elige la carpeta en su lugar. no se copió nada.
 macos.desktopimportpage.takeoutphotos.failed.encrypted.heading = no se pudo leer el archivo comprimido cifrado
-macos.desktopimportpage.takeoutphotos.failed.folder.body = la app de solstone no pudo terminar de leer esta carpeta. revisa que contenga archivos locales legibles, sin atajos, alias ni marcadores de posición de archivos que solo estén en la nube, y vuelve a intentarlo. no se copió nada.
-macos.desktopimportpage.takeoutphotos.failed.folder.bodypartial = la app de solstone no pudo terminar de leer esta carpeta. revisa que contenga archivos locales legibles, sin atajos, alias ni marcadores de posición de archivos que solo estén en la nube, y luego vuelve a escanear para traer las fotos restantes. tu exportación se queda donde está.
+macos.desktopimportpage.takeoutphotos.failed.folder.body = la app de solstone no pudo terminar de leer esta carpeta. revisa que contenga archivos locales legibles, sin accesos directos, alias ni marcadores de posición de archivos que solo estén en la nube, y vuelve a intentarlo. no se copió nada.
+macos.desktopimportpage.takeoutphotos.failed.folder.bodypartial = la app de solstone no pudo terminar de leer esta carpeta. revisa que contenga archivos locales legibles, sin accesos directos, alias ni marcadores de posición de archivos que solo estén en la nube, y luego vuelve a escanear para traer las fotos restantes. tu exportación se queda donde está.
 macos.desktopimportpage.takeoutphotos.failed.folder.heading = no se pudo leer esta carpeta de exportación
 macos.desktopimportpage.takeoutphotos.failed.generic.body = algo salió mal antes de que terminara la importación. tu exportación se queda donde está y no se copia.
 macos.desktopimportpage.takeoutphotos.failed.generic.bodymsg = { $errorMessage } tu exportación se queda donde está y no se copia.
@@ -3636,13 +3636,13 @@ macos.desktopimportpage.takeoutphotos.issue.gap.bodyplural = Google Takeout pued
 macos.desktopimportpage.takeoutphotos.issue.gap.bodysingular = Google Takeout puede poner una foto en una parte y el archivo con su fecha en otra. agrega la parte { $missing } antes de escanear para que se pueda asociar cada foto con el archivo correspondiente aunque estén en partes distintas.
 macos.desktopimportpage.takeoutphotos.issue.gap.headingplural = faltan las partes { $missing }
 macos.desktopimportpage.takeoutphotos.issue.gap.headingsingular = falta la parte { $missing }
-macos.desktopimportpage.takeoutphotos.issue.location.body = elige archivos o una carpeta en una unidad local, no un atajo, un alias ni una carpeta de red. no se copió nada.
+macos.desktopimportpage.takeoutphotos.issue.location.body = elige archivos o una carpeta en una unidad local, no un acceso directo, un alias ni una carpeta de red. no se copió nada.
 macos.desktopimportpage.takeoutphotos.issue.location.heading = ubicación de exportación no compatible
 macos.desktopimportpage.takeoutphotos.issue.mixed.body = elige partes ZIP o TGZ distintas y numeradas de una sola exportación de Google Takeout.
 macos.desktopimportpage.takeoutphotos.issue.mixed.heading = estas partes no se pueden escanear juntas
-macos.desktopimportpage.takeoutphotos.issue.notphotos.body = la app de solstone no encontró una exportación de Google Photos en lo que elegiste. tus archivos quedan intactos.
-macos.desktopimportpage.takeoutphotos.issue.notphotos.bodysuggested = esto parece { $kind } y no Google Photos. elígelo con "elegir archivos…" en su lugar.
-macos.desktopimportpage.takeoutphotos.issue.notphotos.heading = no se encontró Google Photos aquí
+macos.desktopimportpage.takeoutphotos.issue.notphotos.body = la app de solstone no encontró una exportación de Google Fotos en lo que elegiste. tus archivos quedan intactos.
+macos.desktopimportpage.takeoutphotos.issue.notphotos.bodysuggested = esto parece { $kind } y no Google Fotos. elígelo con "elegir archivos…" en su lugar.
+macos.desktopimportpage.takeoutphotos.issue.notphotos.heading = no se encontró Google Fotos aquí
 macos.desktopimportpage.takeoutphotos.issue.pickerlimit.body = puedes elegir hasta 128 partes del archivo comprimido a la vez, por lo que se anuló esta selección, incluidas las partes elegidas antes. vuelve a elegir todas las partes en lotes de hasta 128, usando "agregar más partes…" antes de iniciar un solo escaneo. este límite no significa que necesites una exportación nueva, y las importaciones anteriores y cualquier importación en pausa permanecen intactas.
 macos.desktopimportpage.takeoutphotos.issue.pickerlimit.heading = se eligieron demasiadas partes del archivo comprimido a la vez
 macos.desktopimportpage.takeoutphotos.issue.unreadable.body = la app de solstone no pudo abrir esta exportación local. revisa que los archivos sean legibles en una unidad local y vuelve a intentarlo. no se copió nada.
@@ -3756,17 +3756,17 @@ macos.desktopimportpage.takeoutphotos.transfer.unsupportedskipped = { $count ->
 }
 macos.desktopimportpage.takeoutphotos.unsupported.body = tu diario necesita una actualización para elegir fotos a partir de un escaneo de tu exportación de Google Takeout en su ubicación actual. tu exportación se queda donde está y no se copia.
 macos.desktopimportpage.takeoutphotos.unsupported.heading = actualiza tu diario para importar fotos de Google Takeout
-macos.desktopimportpage.takeoutphotos.discovery.kindphotos = posible exportación de Google Photos
-macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedzip = posible exportación de Google Photos · ZIP mixto
-macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedexport = posible exportación de Google Photos · exportación mixta
-macos.desktopimportpage.takeoutphotos.discovery.reasonphotos = la lista del ZIP coincide con Google Photos.
+macos.desktopimportpage.takeoutphotos.discovery.kindphotos = posible exportación de Google Fotos
+macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedzip = posible exportación de Google Fotos · ZIP mixto
+macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedexport = posible exportación de Google Fotos · exportación mixta
+macos.desktopimportpage.takeoutphotos.discovery.reasonphotos = la lista del ZIP coincide con Google Fotos.
 macos.desktopimportpage.takeoutphotos.discovery.reasonphotosgroup = { $count ->
-    [one] la lista del ZIP coincide con Google Photos en 1 parte.
-    [many] las listas de los ZIP coinciden con Google Photos en { $display } de partes.
-   *[other] las listas de los ZIP coinciden con Google Photos en { $display } partes.
+    [one] la lista del ZIP coincide con Google Fotos en 1 parte.
+    [many] las listas de los ZIP coinciden con Google Fotos en { $display } de partes.
+   *[other] las listas de los ZIP coinciden con Google Fotos en { $display } partes.
 }
 macos.desktopimportpage.takeoutphotos.discovery.guarantee = se examina donde está. no se copia todo el archivo comprimido, solo entran fotos memorables y tu exportación sigue siendo la copia principal.
-macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = otros productos de Google Takeout en esta exportación no se importan aquí. para importar otro producto compatible de Google Takeout, solicita una exportación por separado sin Google Photos.
+macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = otros productos de Google Takeout en esta exportación no se importan aquí. para importar otro producto compatible de Google Takeout, solicita una exportación por separado sin Google Fotos.
 macos.desktopimportpage.takeoutphotos.discovery.action.scanphotos = examinar fotos…
 macos.desktopimportpage.takeoutphotos.discovery.a11y.scanphotos = revisar y examinar fotos de { $name }
 macos.desktopimportpage.recentcomplete = importación completa · { $relative }

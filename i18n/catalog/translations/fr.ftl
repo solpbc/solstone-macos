@@ -2190,7 +2190,7 @@ macos.capture.newsegment = Impossible de démarrer un nouveau segment : { $erro
 
 macos.capture.resume = Impossible de reprendre après { $trigger } : { $error }
 
-macos.capture.nodisplays = Aucun écran disponible pour la réception
+macos.capture.nodisplays = Aucun écran disponible
 
 macos.capture.notinitialized = Le gestionnaire de réception n’est pas initialisé
 
@@ -3386,15 +3386,15 @@ macos.desktopimportpage.discovery.switchkeep = garder { $oldfolder }
 macos.desktopimportpage.discovery.xdghome = aucun dossier Téléchargements séparé n’est défini sur cet ordinateur. l’app solstone ne vérifiera pas tout ton dossier personnel ; choisis plutôt un dossier précis.
 
 macos.desktopimportpage.tilediscovery.plural = { $count ->
-    [one] { $count } exportation possible
-    [many] { $count } d’exportations possibles
-   *[other] { $count } exportations possibles
+    [one] { $count } export possible
+    [many] { $count } d’exports possibles
+   *[other] { $count } exports possibles
 }
 
 macos.desktopimportpage.tilediscoverya11y.plural = { $count ->
-    [one] importation, { $count } exportation possible
-    [many] importation, { $count } d’exportations possibles
-   *[other] importation, { $count } exportations possibles
+    [one] importation, { $count } export possible
+    [many] importation, { $count } d’exports possibles
+   *[other] importation, { $count } exports possibles
 }
 
 macos.info.nsdesktopfolderusagedescription = l’app solstone reçoit les captures d’écran du Bureau lorsque tu actives les captures, ou des notes et fichiers des dossiers que tu choisis, ou vérifie le Bureau pour des exports quand tu le demandes, et seul ce que tu choisis va dans ton journal.
@@ -3764,17 +3764,17 @@ macos.desktopimportpage.takeoutphotos.transfer.unsupportedskipped = { $count ->
 }
 macos.desktopimportpage.takeoutphotos.unsupported.body = ton journal a besoin d’une mise à jour pour choisir des photos à partir d’une analyse Google Takeout sur place. ton exportation reste à sa place et n’est pas copiée.
 macos.desktopimportpage.takeoutphotos.unsupported.heading = mets ton journal à jour pour importer les photos Google Takeout
-macos.desktopimportpage.takeoutphotos.discovery.kindphotos = exportation Google Photos possible
-macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedzip = exportation Google Photos possible · ZIP mixte
-macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedexport = exportation Google Photos possible · exportation mixte
+macos.desktopimportpage.takeoutphotos.discovery.kindphotos = export Google Photos possible
+macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedzip = export Google Photos possible · ZIP mixte
+macos.desktopimportpage.takeoutphotos.discovery.kindphotosmixedexport = export Google Photos possible · export mixte
 macos.desktopimportpage.takeoutphotos.discovery.reasonphotos = la liste du ZIP correspond à Google Photos.
 macos.desktopimportpage.takeoutphotos.discovery.reasonphotosgroup = { $count ->
     [one] la liste du ZIP correspond à Google Photos dans { $display } partie.
     [many] les listes des ZIP correspondent à Google Photos sur { $display } de parties.
    *[other] les listes des ZIP correspondent à Google Photos sur { $display } parties.
 }
-macos.desktopimportpage.takeoutphotos.discovery.guarantee = l’analyse se fait sur place. l’archive n’est pas copiée en entier, seules les photos mémorables sont importées et ton exportation reste la copie principale.
-macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = les autres produits Google Takeout de cette exportation ne sont pas importés ici. pour importer un autre produit Google Takeout pris en charge, demande une exportation séparée sans Google Photos.
+macos.desktopimportpage.takeoutphotos.discovery.guarantee = l’analyse se fait sur place. l’archive n’est pas copiée en entier, seules les photos mémorables sont importées et ton export reste la copie principale.
+macos.desktopimportpage.takeoutphotos.discovery.mixedcaveat = les autres produits Google Takeout de cet export ne sont pas importés ici. pour importer un autre produit Google Takeout pris en charge, demande un export séparé sans Google Photos.
 macos.desktopimportpage.takeoutphotos.discovery.action.scanphotos = analyser les photos…
 macos.desktopimportpage.takeoutphotos.discovery.a11y.scanphotos = vérifier et analyser les photos depuis { $name }
 macos.desktopimportpage.recentcomplete = importation terminée · { $relative }

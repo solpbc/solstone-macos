@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- in Spanish, French, German and Italian, wording across the solstone app on your mac is corrected and reads more naturally. a few lines in Simplified Chinese are corrected too, mostly on the import page.
+
 ### Fixed
 
 - in the solstone app on your mac, lines that count things now read right when there is only one, such as "1 of 1 note in your journal".

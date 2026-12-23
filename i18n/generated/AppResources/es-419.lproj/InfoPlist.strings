@@ -7,7 +7,7 @@
 	<key>CFBundleName</key>
 	<string>solstone</string>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>la app de solstone lee tus notas de Apple Notes en esta mac cuando las importas, y todo va a tu diario.</string>
+	<string>la app de solstone lee tus notas de la app Notas de Apple en esta mac cuando las importas, y todo va a tu diario.</string>
 	<key>NSDesktopFolderUsageDescription</key>
 	<string>la app de solstone recibe capturas de pantalla del Escritorio cuando activas las capturas, o notas y archivos de las carpetas que elijas, o revisa el Escritorio en busca de exportaciones cuando se lo pides, y solo lo que elijas va a tu diario.</string>
 	<key>NSDocumentsFolderUsageDescription</key>

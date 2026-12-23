@@ -723,7 +723,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "revisar ahora"
+            "value": "buscar ahora"
           }
         },
         "fr": {
@@ -775,7 +775,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "verwerfen"
+            "value": "schließen"
           }
         },
         "en-US": {

@@ -97,7 +97,7 @@
 	<key>m6d61636f732e6167656e74732e636865636b696e6764657461696c</key>
 	<string>controllo delle tue sessioni di ⁨%1$@⁩ in corso…</string>
 	<key>m6d61636f732e6167656e74732e63686f69636568656c706572</key>
-	<string>con "tieni attivo", la tua cronologia esistente entra nel tuo diario e la fonte resta attiva per le nuove sessioni. con "importa una volta", porti dentro la cronologia esistente una sola volta e la fonte resta disattiva.</string>
+	<string>con "tieni attivo", la tua cronologia esistente entra nel tuo diario e la fonte resta attiva per le nuove sessioni. con "importa una volta", importi la cronologia esistente una sola volta e la fonte resta disattiva.</string>
 	<key>m6d61636f732e6167656e74732e636c61756465636f64652e74616b6573696e</key>
 	<string>l'app di solstone prende ciò che hai scritto in Claude Code insieme alla risposta precedente, e l'ultima risposta di ogni sessione una volta che la sessione è rimasta inattiva per 30 minuti. tutto va nel tuo diario. l'output degli strumenti e le sessioni non interattive o SDK restano fuori. i prompt più vecchi delle trascrizioni conservate da Claude Code arrivano senza risposte.</string>
 	<key>m6d61636f732e6167656e74732e636f6465782e74616b6573696e</key>
@@ -129,9 +129,9 @@
 	<key>m6d61636f732e6170702e63616e7473796e636f766572746865696e7465726e6574796574</key>
 	<string>non è ancora possibile sincronizzare via internet</string>
 	<key>m6d61636f732e6170702e6361746368696e6775707265747279696e67616e75706c6f6164</key>
-	<string>si sta aggiornando · si ritenta un caricamento</string>
+	<string>si sta mettendo in pari · si ritenta un caricamento</string>
 	<key>m6d61636f732e6170702e6361746368696e67757073656e64696e677468656c6174657374</key>
-	<string>si sta aggiornando · invio dei più recenti</string>
+	<string>si sta mettendo in pari · invio dei più recenti</string>
 	<key>m6d61636f732e6170702e636f6e6e656374696f6e756e617661696c61626c65</key>
 	<string>connessione non disponibile</string>
 	<key>m6d61636f732e6170702e636f756c646e7461646474686973746f796f75726a6f75726e616c</key>
@@ -671,11 +671,11 @@
 	<key>m6d61636f732e636f70792e73686f72746375746572726f72636d646f726374726c</key>
 	<string>usa Comando o Control con un altro tasto.</string>
 	<key>m6d61636f732e636f70792e73686f72746375746572726f72636f6e666c696374</key>
-	<string>questa scorciatoia è usata da macos. scegli un'altra.</string>
+	<string>questa abbreviazione è usata da macos. scegline un'altra.</string>
 	<key>m6d61636f732e636f70792e73686f72746375746572726f72756e617661696c61626c65</key>
-	<string>questa scorciatoia non è disponibile. scegli un'altra.</string>
+	<string>questa abbreviazione non è disponibile. scegline un'altra.</string>
 	<key>m6d61636f732e636f70792e73686f72746375746d656e757265636f76657279</key>
-	<string>scorciatoia non disponibile. apri le impostazioni per sceglierne un'altra.</string>
+	<string>abbreviazione non disponibile. apri le impostazioni per sceglierne un'altra.</string>
 	<key>m6d61636f732e636f70792e73686f72746375747065726d697373696f6e6e6f7465</key>
 	<string>non serve nessun permesso macos in più.</string>
 	<key>m6d61636f732e636f70792e73686f72746375747072657373</key>
@@ -1027,31 +1027,31 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e616c6c696d706f7274686973746f7279</key>
 	<string>tutta la cronologia delle importazioni nel tuo diario</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e627574746f6e</key>
-	<string>importa da Apple Notes</string>
+	<string>importa da Note di Apple</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e636865636b616761696e</key>
 	<string>controlla di nuovo tutte le note</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e656d707479</key>
-	<string>nessuna nota trovata in Apple Notes.</string>
+	<string>nessuna nota trovata nell'app Note di Apple.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e68656164696e67</key>
-	<string>Apple Notes</string>
+	<string>Note di Apple</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e6f6e6c796c6f636b6564</key>
-	<string>sono state trovate solo note bloccate in Apple Notes.</string>
+	<string>sono state trovate solo note bloccate nell'app Note di Apple.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e6f70656e73657474696e6773</key>
 	<string>apri le impostazioni di Automazione</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7061636b6167696e67</key>
 	<string>preparazione delle note per il tuo diario in corso…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7065726d697373696f6e64656e696564</key>
-	<string>consenti all'app di solstone di leggere Apple Notes in Impostazioni di Sistema, poi riprova.</string>
+	<string>in Impostazioni di Sistema, consenti all'app di solstone di leggere il contenuto di Note di Apple, poi riprova.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e707265706172656661696c6564</key>
-	<string>non è stato possibile preparare l'importazione da Apple Notes. riprova.</string>
+	<string>non è stato possibile preparare l'importazione da Note di Apple. riprova.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e726561646661696c6564</key>
-	<string>non è stato possibile leggere Apple Notes. apri Apple Notes su questo mac e riprova.</string>
+	<string>non è stato possibile leggere i dati di Note di Apple. apri Note di Apple su questo mac e riprova.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e72656164696e67</key>
-	<string>lettura di Apple Notes in corso…</string>
+	<string>lettura da Note di Apple in corso…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e72656164696e67636f756e74</key>
-	<string>lettura di Apple Notes in corso (⁨%1$@⁩ di ⁨%2$@⁩)…</string>
+	<string>lettura da Note di Apple in corso (⁨%1$@⁩ di ⁨%2$@⁩)…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7375627469746c65</key>
-	<string>porta nel tuo diario le note e le immagini incorporate da Apple Notes su questo mac. le note bloccate, i PDF, i segni di spunta e le trascrizioni audio restano fuori.</string>
+	<string>porta nel tuo diario le note e le immagini incorporate presenti in Note di Apple su questo mac. le note bloccate, i PDF, i segni di spunta e le trascrizioni audio restano fuori.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7570746f64617465</key>
 	<string>nessuna modifica dall'ultima importazione.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e63616e63656c6974656d</key>
@@ -1179,17 +1179,17 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d726567756c61726b65657061626c65756e73697a6564</key>
 	<string>questo file va nel tuo diario per l'elaborazione dell'importazione. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione, salvo che "conserva gli originali" sia attivo per questo formato nel tuo diario.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f73626c6f6767657273697a6564</key>
-	<string>l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Blogger, mai Google Photos. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
+	<string>l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, Google Foto incluso. questa importazione prende solo Blogger, mai Google Foto. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f73626c6f67676572756e73697a6564</key>
-	<string>l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Blogger, mai Google Photos. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
+	<string>l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Foto incluso. questa importazione prende solo Blogger, mai Google Foto. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f736b656570626c6f6767657273697a6564</key>
-	<string>l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Google Keep e Blogger, mai Google Photos. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
+	<string>l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, Google Foto incluso. questa importazione prende solo Google Keep e Blogger, mai Google Foto. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f736b656570626c6f67676572756e73697a6564</key>
-	<string>l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Google Keep e Blogger, mai Google Photos. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
+	<string>l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Foto incluso. questa importazione prende solo Google Keep e Blogger, mai Google Foto. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f736b65657073697a6564</key>
-	<string>l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Google Keep, mai Google Photos. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
+	<string>l'intero file di ⁨%1$@⁩ va nel tuo diario per l'elaborazione dell'importazione, Google Foto incluso. questa importazione prende solo Google Keep, mai Google Foto. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e636f6e6669726d7769746870686f746f736b656570756e73697a6564</key>
-	<string>l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Google Keep, mai Google Photos. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
+	<string>l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Foto incluso. questa importazione prende solo Google Keep, mai Google Foto. il tuo diario lo controlla e rimuove automaticamente la copia caricata al termine dell'importazione.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64656665726d61726b</key>
 	<string>conferma la marca del tuo diario prima di cercare esportazioni. puoi comunque scegliere i file manualmente.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e64656665726f66666c696e65</key>
@@ -1251,17 +1251,17 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617467656d696e69</key>
 	<string>ZIP misto · scegliendo questo l'intero file va al tuo diario per l'elaborazione dell'importazione; il tuo diario rimuove la copia caricata al termine, salvo che "conserva gli originali" sia attivo per Gemini.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736475616c626c6f67676572</key>
-	<string>la scansione delle foto avviene dove si trova il file, senza copiarlo per intero, e arrivano solo le foto memorabili. per importare Blogger, l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso, e arriva solo Blogger.</string>
+	<string>la scansione delle foto avviene dove si trova il file, senza copiarlo per intero, e arrivano solo le foto memorabili. per importare Blogger, l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Foto incluso, e arriva solo Blogger.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736475616c6b656570</key>
-	<string>la scansione delle foto avviene dove si trova il file, senza copiarlo per intero, e arrivano solo le foto memorabili. per importare Google Keep, l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso, e arriva solo Google Keep.</string>
+	<string>la scansione delle foto avviene dove si trova il file, senza copiarlo per intero, e arrivano solo le foto memorabili. per importare Google Keep, l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Foto incluso, e arriva solo Google Keep.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736475616c6b656570626c6f67676572</key>
-	<string>la scansione delle foto avviene dove si trova il file, senza copiarlo per intero, e arrivano solo le foto memorabili. per importare Google Keep e Blogger, l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso, e arrivano solo Google Keep e Blogger.</string>
+	<string>la scansione delle foto avviene dove si trova il file, senza copiarlo per intero, e arrivano solo le foto memorabili. per importare Google Keep e Blogger, l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Foto incluso, e arrivano solo Google Keep e Blogger.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736e6f746573626c6f67676572</key>
-	<string>ZIP misto · se scegli questo, l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Blogger, mai Google Photos, e il tuo diario rimuove la copia caricata al termine.</string>
+	<string>ZIP misto · se scegli questo, l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Foto incluso. questa importazione prende solo Blogger, mai Google Foto, e il tuo diario rimuove la copia caricata al termine.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736e6f7465736b656570</key>
-	<string>ZIP misto · se scegli questo, l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Google Keep, mai Google Photos, e il tuo diario rimuove la copia caricata al termine.</string>
+	<string>ZIP misto · se scegli questo, l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Foto incluso. questa importazione prende solo Google Keep, mai Google Foto, e il tuo diario rimuove la copia caricata al termine.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617470686f746f736e6f7465736b656570626c6f67676572</key>
-	<string>ZIP misto · se scegli questo, l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Photos incluso. questa importazione prende solo Google Keep e Blogger, mai Google Photos, e il tuo diario rimuove la copia caricata al termine.</string>
+	<string>ZIP misto · se scegli questo, l'intero file va nel tuo diario per l'elaborazione dell'importazione, Google Foto incluso. questa importazione prende solo Google Keep e Blogger, mai Google Foto, e il tuo diario rimuove la copia caricata al termine.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6d6978656463617665617474616b656f7574</key>
 	<string>ZIP misto · scegliendo questo l'intero file va al tuo diario per l'elaborazione dell'importazione; il tuo diario rimuove la copia caricata al termine.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6e65766572636865636b6564</key>
@@ -1321,11 +1321,11 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e6d697865646b656570626c6f67676572</key>
 	<string>l'elenco ZIP corrisponde a Google Keep e Blogger insieme ad altri file.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e70686f746f73626c6f67676572</key>
-	<string>l'elenco ZIP corrisponde a Google Photos e Blogger.</string>
+	<string>l'elenco ZIP corrisponde a Google Foto e Blogger.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e70686f746f736b656570</key>
-	<string>l'elenco ZIP corrisponde a Google Photos e Google Keep.</string>
+	<string>l'elenco ZIP corrisponde a Google Foto e Google Keep.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e726561736f6e70686f746f736b656570626c6f67676572</key>
-	<string>l'elenco ZIP corrisponde a Google Photos, Google Keep e Blogger.</string>
+	<string>l'elenco ZIP corrisponde a Google Foto, Google Keep e Blogger.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e72657065617461637469766569646c65</key>
 	<string>controllo automatico di ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e7265706561746d657461</key>
@@ -1571,7 +1571,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e72656365697665642e68656164696e67</key>
 	<string>foto di Google Takeout ricevute</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e72656365697665642e7370616e</key>
-	<string>⁨%1$@⁩ foto sono arrivate nel tuo diario (da ⁨%2$@⁩ a ⁨%3$@⁩).</string>
+	<string>⁨%1$@⁩ foto sono arrivate nel tuo diario (⁨%2$@⁩ – ⁨%3$@⁩).</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e636f6d706c657465642e7374617965646f75742e68656164696e67</key>
 	<string>nessuna nuova foto aggiunta</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e64657374696e6174696f6e</key>
@@ -1585,15 +1585,15 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e67756172616e746565</key>
 	<string>la scansione avviene dove si trova l'archivio compresso. non viene copiato per intero, arrivano solo le foto memorabili e la tua esportazione resta la copia principale.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e6b696e6470686f746f73</key>
-	<string>possibile esportazione Google Photos</string>
+	<string>possibile esportazione Google Foto</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e6b696e6470686f746f736d697865646578706f7274</key>
-	<string>possibile esportazione Google Photos · esportazione mista</string>
+	<string>possibile esportazione Google Foto · esportazione mista</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e6b696e6470686f746f736d697865647a6970</key>
-	<string>possibile esportazione Google Photos · ZIP misto</string>
+	<string>possibile esportazione Google Foto · ZIP misto</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e6d69786564636176656174</key>
-	<string>gli altri prodotti Google Takeout in questa esportazione non vengono importati qui. per importare un altro prodotto Google Takeout supportato, richiedi un'esportazione separata senza Google Photos.</string>
+	<string>gli altri prodotti Google Takeout in questa esportazione non vengono importati qui. per importare un altro prodotto Google Takeout supportato, richiedi un'esportazione separata senza Google Foto.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e726561736f6e70686f746f73</key>
-	<string>l'elenco ZIP corrisponde a Google Photos.</string>
+	<string>l'elenco ZIP corrisponde a Google Foto.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f656c696769626c652e626f6479</key>
 	<string>l'app di solstone non ha trovato foto JPEG o PNG idonee da controllare in questa esportazione. la tua esportazione resta intatta.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f656c696769626c652e68656164696e67</key>
@@ -1615,9 +1615,9 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e656e637279707465642e68656164696e67</key>
 	<string>non è stato possibile leggere l'archivio compresso cifrato</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e666f6c6465722e626f6479</key>
-	<string>l'app di solstone non ha potuto finire di leggere questa cartella. controlla che contenga file locali leggibili e che non ci siano scorciatoie, alias o segnaposto di file disponibili solo nel cloud, poi riprova. non è stato copiato nulla.</string>
+	<string>l'app di solstone non ha potuto finire di leggere questa cartella. controlla che contenga file locali leggibili e che non ci siano collegamenti, alias o segnaposto di file disponibili solo nel cloud, poi riprova. non è stato copiato nulla.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e666f6c6465722e626f64797061727469616c</key>
-	<string>l'app di solstone non ha potuto finire di leggere questa cartella. controlla che contenga file locali leggibili e che non ci siano scorciatoie, alias o segnaposto di file disponibili solo nel cloud, poi riesegui la scansione per importare le foto rimanenti. la tua esportazione resta dov'è.</string>
+	<string>l'app di solstone non ha potuto finire di leggere questa cartella. controlla che contenga file locali leggibili e che non ci siano collegamenti, alias o segnaposto di file disponibili solo nel cloud, poi riesegui la scansione per importare le foto rimanenti. la tua esportazione resta dov'è.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e666f6c6465722e68656164696e67</key>
 	<string>non è stato possibile leggere questa cartella di esportazione</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e6661696c65642e67656e657269632e626f6479</key>
@@ -1713,7 +1713,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6761702e68656164696e6773696e67756c6172</key>
 	<string>manca la parte ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6c6f636174696f6e2e626f6479</key>
-	<string>scegli file o una cartella su un'unità locale, non una scorciatoia, un alias o una cartella di rete. non è stato copiato nulla.</string>
+	<string>scegli file o una cartella su un'unità locale, non un collegamento, un alias o una cartella di rete. non è stato copiato nulla.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6c6f636174696f6e2e68656164696e67</key>
 	<string>posizione dell'esportazione non supportata</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6d697865642e626f6479</key>
@@ -1721,11 +1721,11 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6d697865642e68656164696e67</key>
 	<string>queste parti non possono essere scansionate insieme</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6e6f7470686f746f732e626f6479</key>
-	<string>l'app di solstone non ha trovato un'esportazione di Google Photos in ciò che hai scelto. i tuoi file restano intatti.</string>
+	<string>l'app di solstone non ha trovato un'esportazione di Google Foto in ciò che hai scelto. i tuoi file restano intatti.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6e6f7470686f746f732e626f6479737567676573746564</key>
-	<string>sembra che si tratti di ⁨%1$@⁩ e non di Google Photos. usa invece "scegli i file…".</string>
+	<string>sembra che si tratti di ⁨%1$@⁩ e non di Google Foto. usa invece "scegli i file…".</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e6e6f7470686f746f732e68656164696e67</key>
-	<string>nessuna esportazione di Google Photos trovata qui</string>
+	<string>nessuna esportazione di Google Foto trovata qui</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e7069636b65726c696d69742e626f6479</key>
 	<string>puoi scegliere fino a 128 parti dell'archivio compresso alla volta, quindi questa selezione è stata svuotata, incluse eventuali parti scelte prima. scegli di nuovo tutte le parti in gruppi di massimo 128, usando "aggiungi altre parti…" prima di avviare un'unica scansione. questo limite non significa che ti serva una nuova esportazione, e le importazioni precedenti e qualsiasi importazione in pausa restano intatte.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e69737375652e7069636b65726c696d69742e68656164696e67</key>
@@ -1873,7 +1873,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e706175736564756e74696c796f75726573756d65</key>
 	<string>in pausa finché non riprendi</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7265616479746f7365747570</key>
-	<string>pronto per configurare</string>
+	<string>pronta da configurare</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73637265656e7265636f7264696e6769736f6666666f72746865736f6c73746f6e65617070</key>
 	<string>la registrazione dello schermo è disattiva per l'app di solstone.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73657474696e677570</key>
@@ -1979,7 +1979,7 @@
 	<key>m6d61636f732e666f6c646572732e616c72656164796164646564</key>
 	<string>⁨%1$@⁩ è già tra le cartelle aggiunte.</string>
 	<key>m6d61636f732e666f6c646572732e6261636b66696c6c737461747573</key>
-	<string>i giorni meno recenti vengono elaborati dopo quelli recenti. segui l'avanzamento nella pagina "stato" del tuo diario.</string>
+	<string>i giorni meno recenti vengono elaborati dopo quelli recenti. segui l'avanzamento nella pagina stato del tuo diario.</string>
 	<key>m6d61636f732e666f6c646572732e6272696e67696e6f6c646572</key>
 	<string>importa i file meno recenti</string>
 	<key>m6d61636f732e666f6c646572732e636865636b696e67666f6c646572</key>

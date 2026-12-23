@@ -805,11 +805,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>many</key>
-			<string>las listas de los ZIP coinciden con Google Photos en ⁨%2$@⁩ de partes.</string>
+			<string>las listas de los ZIP coinciden con Google Fotos en ⁨%2$@⁩ de partes.</string>
 			<key>one</key>
-			<string>la lista del ZIP coincide con Google Photos en 1 parte.</string>
+			<string>la lista del ZIP coincide con Google Fotos en 1 parte.</string>
 			<key>other</key>
-			<string>las listas de los ZIP coinciden con Google Photos en ⁨%2$@⁩ partes.</string>
+			<string>las listas de los ZIP coinciden con Google Fotos en ⁨%2$@⁩ partes.</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f6d656d6f7261626c652e626f6479</key>

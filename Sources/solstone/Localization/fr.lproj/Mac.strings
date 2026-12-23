@@ -257,7 +257,7 @@
 	<key>m6d61636f732e636170747572652e6e65777365676d656e74</key>
 	<string>Impossible de démarrer un nouveau segment : ⁨%1$@⁩</string>
 	<key>m6d61636f732e636170747572652e6e6f646973706c617973</key>
-	<string>Aucun écran disponible pour la réception</string>
+	<string>Aucun écran disponible</string>
 	<key>m6d61636f732e636170747572652e6e6f74696e697469616c697a6564</key>
 	<string>Le gestionnaire de réception n’est pas initialisé</string>
 	<key>m6d61636f732e636170747572652e726573756d65</key>
@@ -1583,15 +1583,15 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e616374696f6e2e7363616e70686f746f73</key>
 	<string>analyser les photos…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e67756172616e746565</key>
-	<string>l’analyse se fait sur place. l’archive n’est pas copiée en entier, seules les photos mémorables sont importées et ton exportation reste la copie principale.</string>
+	<string>l’analyse se fait sur place. l’archive n’est pas copiée en entier, seules les photos mémorables sont importées et ton export reste la copie principale.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e6b696e6470686f746f73</key>
-	<string>exportation Google Photos possible</string>
+	<string>export Google Photos possible</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e6b696e6470686f746f736d697865646578706f7274</key>
-	<string>exportation Google Photos possible · exportation mixte</string>
+	<string>export Google Photos possible · export mixte</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e6b696e6470686f746f736d697865647a6970</key>
-	<string>exportation Google Photos possible · ZIP mixte</string>
+	<string>export Google Photos possible · ZIP mixte</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e6d69786564636176656174</key>
-	<string>les autres produits Google Takeout de cette exportation ne sont pas importés ici. pour importer un autre produit Google Takeout pris en charge, demande une exportation séparée sans Google Photos.</string>
+	<string>les autres produits Google Takeout de cet export ne sont pas importés ici. pour importer un autre produit Google Takeout pris en charge, demande un export séparé sans Google Photos.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e646973636f766572792e726561736f6e70686f746f73</key>
 	<string>la liste du ZIP correspond à Google Photos.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f656c696769626c652e626f6479</key>

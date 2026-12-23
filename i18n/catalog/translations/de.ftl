@@ -1000,7 +1000,7 @@ macos.desktop.shared.updates.checkforupdatesautomatically = automatisch nach Akt
 
 macos.desktop.shared.updates.checknow = jetzt prüfen
 
-macos.desktop.shared.updates.dismiss = verwerfen
+macos.desktop.shared.updates.dismiss = schließen
 
 macos.desktop.shared.updates.download = herunterladen
 
@@ -2256,7 +2256,7 @@ macos.settingsview.pausesscreenandaudiowhilesupportedstreamingvi = pausiert Bild
 
 macos.settingsview.silencemusicincomputersound = Musik im Computerton stummschalten
 
-macos.settingsview.silencesportionsofcomputersoundwheremusicisde = schaltet Teile des Computertons stumm, in denen Musik, aber kein Gesprochenes erkannt wird.
+macos.settingsview.silencesportionsofcomputersoundwheremusicisde = schaltet Teile des Computertons stumm, in denen Musik, aber nichts Gesprochenes erkannt wird.
 
 macos.settingsview.thisneedssolstoneusesittoreadthewindowtitlest = das braucht{ $slot0 }{ $value0 }. solstone nutzt es, um die Fenstertitel zu lesen, die diese Browser an Bedienungshilfen geben, und um zu prüfen, ob der Zugriff funktioniert. wenn du es erlaubst, kann die Bildschirmaktivität auch Browseradressen deinem Journal hinzufügen, es sei denn, du schaltest das unter Bildschirmaktivität aus. das Einschalten fragt danach.
 
@@ -3345,7 +3345,7 @@ macos.desktopimportpage.takeoutphotos.action.chooseexport = Export wählen…
 macos.desktopimportpage.takeoutphotos.action.chooseexporttoresume = Export zum Fortsetzen wählen…
 macos.desktopimportpage.takeoutphotos.action.choosefolder = entpackten Ordner wählen…
 macos.desktopimportpage.takeoutphotos.action.close = schließen
-macos.desktopimportpage.takeoutphotos.action.dismiss = verwerfen
+macos.desktopimportpage.takeoutphotos.action.dismiss = schließen
 macos.desktopimportpage.takeoutphotos.action.done = fertig
 macos.desktopimportpage.takeoutphotos.action.locateexport = Export suchen…
 macos.desktopimportpage.takeoutphotos.action.openreview = in deinem Journal prüfen
@@ -3713,11 +3713,11 @@ macos.glow.guide.tile.open.title = Glow öffnen
 macos.glow.guide.tile.type.caption.desktop = in die Mitte klicken oder lostippen
 macos.glow.guide.tile.type.title = stattdessen tippen
 macos.glow.guide.tile.voice.caption.mac = auf den Rand klicken oder ⌘⇧M
-macos.glow.guide.tile.voice.title = zurück zur Stimme
+macos.glow.guide.tile.voice.title = zurück zum Sprechen
 macos.glow.home.action.hint.desktop = öffnet einen privaten Bereich zum Sprechen oder Tippen in dein Journal
 macos.glow.menu.item = Glow öffnen
 macos.glow.mode.type.a11y = zum Tippen wechseln
-macos.glow.mode.voice.a11y = zur Stimme wechseln
+macos.glow.mode.voice.a11y = zum Sprechen wechseln
 macos.glow.name = Glow
 macos.glow.settings.guide.button = zeigen, wie Glow funktioniert
 macos.glow.settings.inputs.heading = Eingänge

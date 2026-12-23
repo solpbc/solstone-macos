@@ -31,11 +31,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>many</key>
-			<string>si sta aggiornando · ⁨%2$@⁩ su ⁨%3$@⁩ di segmenti</string>
+			<string>si sta mettendo in pari · ⁨%2$@⁩ su ⁨%3$@⁩ di segmenti</string>
 			<key>one</key>
-			<string>si sta aggiornando · ⁨%2$@⁩ su ⁨%3$@⁩ segmento</string>
+			<string>si sta mettendo in pari · ⁨%2$@⁩ su ⁨%3$@⁩ segmento</string>
 			<key>other</key>
-			<string>si sta aggiornando · ⁨%2$@⁩ su ⁨%3$@⁩ segmenti</string>
+			<string>si sta mettendo in pari · ⁨%2$@⁩ su ⁨%3$@⁩ segmenti</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6170702e7365676d656e746b6570746f6e746869736d61632e6e61746976652e706c7572616c</key>
@@ -805,11 +805,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>many</key>
-			<string>gli elenchi ZIP corrispondono a Google Photos in ⁨%2$@⁩ di parti.</string>
+			<string>gli elenchi ZIP corrispondono a Google Foto in ⁨%2$@⁩ di parti.</string>
 			<key>one</key>
-			<string>l'elenco ZIP corrisponde a Google Photos in 1 parte.</string>
+			<string>l'elenco ZIP corrisponde a Google Foto in 1 parte.</string>
 			<key>other</key>
-			<string>gli elenchi ZIP corrispondono a Google Photos in ⁨%2$@⁩ parti.</string>
+			<string>gli elenchi ZIP corrispondono a Google Foto in ⁨%2$@⁩ parti.</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e656d7074792e6e6f6d656d6f7261626c652e626f6479</key>

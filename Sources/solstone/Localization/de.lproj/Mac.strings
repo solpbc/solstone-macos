@@ -1509,7 +1509,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e636c6f7365</key>
 	<string>schließen</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e6469736d697373</key>
-	<string>verwerfen</string>
+	<string>schließen</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e646f6e65</key>
 	<string>fertig</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e74616b656f757470686f746f732e616374696f6e2e6c6f636174656578706f7274</key>
@@ -2231,7 +2231,7 @@
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e766f6963652e63617074696f6e2e6d6163</key>
 	<string>auf den Rand klicken oder ⌘⇧M</string>
 	<key>m6d61636f732e676c6f772e67756964652e74696c652e766f6963652e7469746c65</key>
-	<string>zurück zur Stimme</string>
+	<string>zurück zum Sprechen</string>
 	<key>m6d61636f732e676c6f772e686f6d652e616374696f6e2e68696e742e6465736b746f70</key>
 	<string>öffnet einen privaten Bereich zum Sprechen oder Tippen in dein Journal</string>
 	<key>m6d61636f732e676c6f772e6d656e752e6974656d</key>
@@ -2239,7 +2239,7 @@
 	<key>m6d61636f732e676c6f772e6d6f64652e747970652e61313179</key>
 	<string>zum Tippen wechseln</string>
 	<key>m6d61636f732e676c6f772e6d6f64652e766f6963652e61313179</key>
-	<string>zur Stimme wechseln</string>
+	<string>zum Sprechen wechseln</string>
 	<key>m6d61636f732e676c6f772e6e616d65</key>
 	<string>Glow</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e67756964652e627574746f6e</key>
@@ -2942,7 +2942,7 @@ Quelle: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e6773766965772e73696c656e63656d75736963696e636f6d7075746572736f756e64</key>
 	<string>Musik im Computerton stummschalten</string>
 	<key>m6d61636f732e73657474696e6773766965772e73696c656e636573706f7274696f6e736f66636f6d7075746572736f756e6477686572656d7573696369736465</key>
-	<string>schaltet Teile des Computertons stumm, in denen Musik, aber kein Gesprochenes erkannt wird.</string>
+	<string>schaltet Teile des Computertons stumm, in denen Musik, aber nichts Gesprochenes erkannt wird.</string>
 	<key>m6d61636f732e73657474696e6773766965772e746869736e65656473736f6c73746f6e65757365736974746f7265616474686577696e646f777469746c657374</key>
 	<string>das braucht ⁨%1$@⁩. solstone nutzt es, um die Fenstertitel zu lesen, die diese Browser an Bedienungshilfen geben, und um zu prüfen, ob der Zugriff funktioniert. wenn du es erlaubst, kann die Bildschirmaktivität auch Browseradressen deinem Journal hinzufügen, es sei denn, du schaltest das unter Bildschirmaktivität aus. das Einschalten fragt danach.</string>
 	<key>m6d61636f732e73657474696e6773766965772e7475726e696e67746869736f6e61736b73666f72736f6c73746f6e65757365736974746f726561647468657365</key>
