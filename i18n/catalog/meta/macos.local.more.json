@@ -1,6 +1,6 @@
 {
-  "description": "on a phone, start with more.",
-  "context": "Mac app before connecting a journal. Welcome, local status and pairing choices.",
+  "description": "Tells the owner to start with the journal's navigation button named \"more\" when using a phone.",
+  "context": "Mac app before connecting a journal. Welcome, local status and pairing choices. \"more\" is the name of a button in the journal's own navigation, not a word to translate by meaning: use exactly the word the journal shows for that button in your language (journal.window.shared.shell.boot.visible.text.more) and set it off in quotation marks, as the pairing help quotes the journal's other labels.",
   "surfaces": [
     "native-app"
   ],
@@ -10,7 +10,7 @@
   "arguments": [],
   "format_intent": "text",
   "max_length": 1000,
-  "source_revision": "fbe0b5c46c2ceda32a2f35fd2b0ad01a2dc247aeb45945491453c6bf13f83ea4",
+  "source_revision": "80e8516d43163712f78ef22598fed8effecba907a2a5ed15ed2123db1b2a456c",
   "risk": "routine",
   "auto_merge": true
 }

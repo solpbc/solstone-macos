@@ -3959,7 +3959,7 @@ macos.local.range = connect your journal first so you only have to choose how fa
 
 macos.local.find = open your journal's dashboard on the computer where it runs or on any device already paired with it.
 
-macos.local.more = on a phone, start with more.
+macos.local.more = on a phone, start with "more".
 
 macos.local.steps = in the network view, scroll to devices and choose pair a device.
 

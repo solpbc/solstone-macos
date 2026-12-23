@@ -106717,13 +106717,13 @@
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "on a phone, start with more."
+            "value": "on a phone, start with \"more\"."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "en un teléfono, empieza con más."
+            "value": "en un teléfono, empieza con \"más\"."
           }
         },
         "fr": {
@@ -106741,25 +106741,25 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "su un telefono, inizia da altro."
+            "value": "su un telefono, inizia da \"altro\"."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ဖုန်းတွင် နောက်ထပ်မှ စတင်ပါ။"
+            "value": "ဖုန်းတွင် \"နောက်ထပ်\" မှ စတင်ပါ။"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఫోన్‌లో, ముందుగా మరిన్ని ఎంచుకోండి."
+            "value": "ఫోన్‌లో, ముందుగా \"మరిన్ని\" ఎంచుకోండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "บนโทรศัพท์ ให้เริ่มจากหน้าเพิ่มเติม"
+            "value": "บนโทรศัพท์ ให้เริ่มจาก \"เพิ่มเติม\""
           }
         },
         "zh-Hans": {
