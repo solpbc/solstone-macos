@@ -1,0 +1,21 @@
+{
+  "description": "Heading of a warning: the folder being added shares files with the owner's Obsidian vault.",
+  "context": "Folder source, before the folder is added. $name is the vault's own name, like \"Notes\". Obsidian is an app's name and stays as it is. The name can't change form, so write the sentence around it.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "f048d374109602e6284d88f25f9e74b33bc3adb88b17b3cc799e2144d1795bfb",
+  "risk": "routine",
+  "auto_merge": true
+}

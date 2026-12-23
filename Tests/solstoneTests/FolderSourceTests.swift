@@ -165,6 +165,18 @@ struct FolderSourceTests {
         #expect(diff?.contains("one") == false)
     }
 
+    @Test func overlapLinesAreChosenByTargetAndCarryItsName() {
+        func info(_ kind: FolderOverlapInfo.TargetKind) -> FolderOverlapInfo {
+            FolderOverlapInfo(targetKind: kind, targetName: "field notes", targetFolderID: nil)
+        }
+        #expect(FolderSourceCopy.overlapHeading(info(.folder)) == MacStrings.macos_folders_overlapheading_folder("field notes"))
+        #expect(FolderSourceCopy.overlapHeading(info(.obsidian)) == MacStrings.macos_folders_overlapheading_obsidian("field notes"))
+        #expect(FolderSourceCopy.overlapHeading(info(.screenshots)) == MacStrings.macos_folders_overlapheading_screenshots("field notes"))
+        #expect(FolderSourceCopy.overlapFact(info(.folder)) == MacStrings.macos_folders_overlapfact_folder("field notes"))
+        #expect(FolderSourceCopy.overlapFact(info(.obsidian)) == MacStrings.macos_folders_overlapfact_obsidian("field notes"))
+        #expect(FolderSourceCopy.overlapFact(info(.screenshots)) == MacStrings.macos_folders_overlapfact_screenshots("field notes"))
+    }
+
     @Test func overlapDetectsExactDuplicateObsidianScreenshotsAndParentChild() throws {
         let base = try makeTempDir()
         defer { try? FileManager.default.removeItem(at: base) }

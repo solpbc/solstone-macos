@@ -2096,18 +2096,20 @@
 	<string>los archivos que estén en ambos lugares podrían llegar dos veces a tu diario. puedes elegir otra carpeta o usar esta de todos modos.</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c617063686f6f7365</key>
 	<string>elegir otra carpeta</string>
-	<key>m6d61636f732e666f6c646572732e6f7665726c617066616374</key>
-	<string>se superpone con ⁨%1$@⁩.</string>
-	<key>m6d61636f732e666f6c646572732e6f7665726c6170666f6c646572</key>
-	<string>tu carpeta ⁨%1$@⁩</string>
-	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e67</key>
-	<string>esta carpeta se superpone con ⁨%1$@⁩.</string>
-	<key>m6d61636f732e666f6c646572732e6f7665726c61706f6273696469616e</key>
-	<string>tu bóveda de Obsidian (⁨%1$@⁩)</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c6170666163742e666f6c646572</key>
+	<string>overlaps with your ⁨%1$@⁩ folder.</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c6170666163742e6f6273696469616e</key>
+	<string>overlaps with your Obsidian vault (⁨%1$@⁩).</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c6170666163742e73637265656e73686f7473</key>
+	<string>overlaps with your screenshots folder (⁨%1$@⁩).</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e666f6c646572</key>
+	<string>this folder overlaps with your ⁨%1$@⁩ folder.</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e6f6273696469616e</key>
+	<string>this folder overlaps with your Obsidian vault (⁨%1$@⁩).</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e73637265656e73686f7473</key>
+	<string>this folder overlaps with your screenshots folder (⁨%1$@⁩).</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c61706f76657272696465</key>
 	<string>usar esta carpeta de todos modos</string>
-	<key>m6d61636f732e666f6c646572732e6f7665726c617073637265656e73686f7473</key>
-	<string>tu carpeta de capturas de pantalla (⁨%1$@⁩)</string>
 	<key>m6d61636f732e666f6c646572732e706175736564666f6c646572</key>
 	<string>pausaste la sincronización de esta carpeta. los cambios se quedan en esta mac hasta que la reanudes.</string>
 	<key>m6d61636f732e666f6c646572732e7061757365646d6163</key>

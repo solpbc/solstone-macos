@@ -39,12 +39,18 @@ public extension UpdatesCopyProvider {
         journalProduct: false
     )
 
-    static let journal = UpdatesCopyProvider(
-        appDisplayName: MacStrings.macos_desktop_shared_about_pendingsettingstab(),
-        releaseNotesURL: URL(string: "https://solstone.app/releases/journal-macos")!,
-        deferralLine: MacStrings.macos_updates_deferredwillcontinueafteryourjournalis(),
-        journalProduct: true
-    )
+    static let journal: UpdatesCopyProvider = journal(in: .main)
+
+    /// The journal app's update lines call it by the name macOS shows for it, not by the
+    /// translated word for a journal. A bundle with no display name, such as a test's, gives "journal".
+    static func journal(in bundle: Bundle) -> UpdatesCopyProvider {
+        UpdatesCopyProvider(
+            appDisplayName: bundle.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "journal",
+            releaseNotesURL: URL(string: "https://solstone.app/releases/journal-macos")!,
+            deferralLine: MacStrings.macos_updates_deferredwillcontinueafteryourjournalis(),
+            journalProduct: true
+        )
+    }
 }
 
 public struct UpdatesCopy: Sendable {
@@ -228,7 +234,7 @@ public struct UpdatesCopy: Sendable {
 
     public var restartExplanation: String {
         provider.isJournal
-            ? MacStrings.macos_updatescopy_yourjournalwillbeunavailablewhilethejournalap()
+            ? MacStrings.macos_updatescopy_journalunavailablewhileapprestarts("\(provider.appDisplayName)")
             : MacStrings.macos_updatescopy_intakewillpausewhilethesolstoneapprestarts()
     }
 

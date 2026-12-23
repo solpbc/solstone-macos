@@ -1060,17 +1060,7 @@ macos.folders.overlapbody = arquivos nos dois lugares podem entrar no seu diári
 
 macos.folders.overlapchoose = escolher outra pasta
 
-macos.folders.overlapfact = sobrepõe-se a { $other }.
-
-macos.folders.overlapfolder = sua pasta { $name }
-
-macos.folders.overlapheading = esta pasta se sobrepõe a { $other }.
-
-macos.folders.overlapobsidian = seu cofre do Obsidian ({ $name })
-
 macos.folders.overlapoverride = usar esta pasta mesmo assim
-
-macos.folders.overlapscreenshots = sua pasta de capturas de tela ({ $name })
 
 macos.folders.pausedfolder = você pausou a sincronização desta pasta. as alterações aguardam neste mac até você retomar.
 

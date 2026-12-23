@@ -97398,258 +97398,386 @@
         }
       }
     },
-    "m6d61636f732e666f6c646572732e6f7665726c617066616374": {
+    "m6d61636f732e666f6c646572732e6f7665726c6170666163742e666f6c646572": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "überschneidet sich mit ⁨%1$@⁩."
+            "value": "overlaps with your ⁨%1$@⁩ folder."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "overlaps with %1$@."
+            "value": "overlaps with your %1$@ folder."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "se superpone con ⁨%1$@⁩."
+            "value": "overlaps with your ⁨%1$@⁩ folder."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "chevauche ⁨%1$@⁩."
+            "value": "overlaps with your ⁨%1$@⁩ folder."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ से कुछ हिस्सा साझा है।"
+            "value": "overlaps with your ⁨%1$@⁩ folder."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "si sovrappone con ⁨%1$@⁩."
+            "value": "overlaps with your ⁨%1$@⁩ folder."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ နှင့် ထပ်နေသည်။"
+            "value": "overlaps with your ⁨%1$@⁩ folder."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩తో ఉమ్మడి భాగం ఉంది."
+            "value": "overlaps with your ⁨%1$@⁩ folder."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ทับซ้อนกับ ⁨%1$@⁩"
+            "value": "overlaps with your ⁨%1$@⁩ folder."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "与 ⁨%1$@⁩ 重叠。"
+            "value": "overlaps with your ⁨%1$@⁩ folder."
           }
         }
       }
     },
-    "m6d61636f732e666f6c646572732e6f7665726c6170666f6c646572": {
+    "m6d61636f732e666f6c646572732e6f7665726c6170666163742e6f6273696469616e": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "deinem Ordner ⁨%1$@⁩"
+            "value": "overlaps with your Obsidian vault (⁨%1$@⁩)."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "your %1$@ folder"
+            "value": "overlaps with your Obsidian vault (%1$@)."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "tu carpeta ⁨%1$@⁩"
+            "value": "overlaps with your Obsidian vault (⁨%1$@⁩)."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ton dossier ⁨%1$@⁩"
+            "value": "overlaps with your Obsidian vault (⁨%1$@⁩)."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपका ⁨%1$@⁩ फ़ोल्डर"
+            "value": "overlaps with your Obsidian vault (⁨%1$@⁩)."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "la tua cartella ⁨%1$@⁩"
+            "value": "overlaps with your Obsidian vault (⁨%1$@⁩)."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "⁨%1$@⁩ ဖိုင်တွဲ"
+            "value": "overlaps with your Obsidian vault (⁨%1$@⁩)."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మీ ఫోల్డర్: ⁨%1$@⁩"
+            "value": "overlaps with your Obsidian vault (⁨%1$@⁩)."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "โฟลเดอร์ ⁨%1$@⁩ ของคุณ"
+            "value": "overlaps with your Obsidian vault (⁨%1$@⁩)."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的 ⁨%1$@⁩ 文件夹"
+            "value": "overlaps with your Obsidian vault (⁨%1$@⁩)."
           }
         }
       }
     },
-    "m6d61636f732e666f6c646572732e6f7665726c617068656164696e67": {
+    "m6d61636f732e666f6c646572732e6f7665726c6170666163742e73637265656e73686f7473": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "dieser Ordner überschneidet sich mit ⁨%1$@⁩."
+            "value": "overlaps with your screenshots folder (⁨%1$@⁩)."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "this folder overlaps with %1$@."
+            "value": "overlaps with your screenshots folder (%1$@)."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "esta carpeta se superpone con ⁨%1$@⁩."
+            "value": "overlaps with your screenshots folder (⁨%1$@⁩)."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ce dossier chevauche ⁨%1$@⁩."
+            "value": "overlaps with your screenshots folder (⁨%1$@⁩)."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इस फ़ोल्डर और ⁨%1$@⁩ में कुछ हिस्सा साझा है।"
+            "value": "overlaps with your screenshots folder (⁨%1$@⁩)."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "questa cartella si sovrappone con ⁨%1$@⁩."
+            "value": "overlaps with your screenshots folder (⁨%1$@⁩)."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ဤဖိုင်တွဲက ⁨%1$@⁩ နှင့် ထပ်နေသည်။"
+            "value": "overlaps with your screenshots folder (⁨%1$@⁩)."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఈ ఫోల్డర్‌కు ⁨%1$@⁩తో ఉమ్మడి భాగం ఉంది."
+            "value": "overlaps with your screenshots folder (⁨%1$@⁩)."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "โฟลเดอร์นี้ทับซ้อนกับ ⁨%1$@⁩"
+            "value": "overlaps with your screenshots folder (⁨%1$@⁩)."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这个文件夹与 ⁨%1$@⁩ 重叠。"
+            "value": "overlaps with your screenshots folder (⁨%1$@⁩)."
           }
         }
       }
     },
-    "m6d61636f732e666f6c646572732e6f7665726c61706f6273696469616e": {
+    "m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e666f6c646572": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "deinem Obsidian-Vault (⁨%1$@⁩)"
+            "value": "this folder overlaps with your ⁨%1$@⁩ folder."
           }
         },
         "en-US": {
           "stringUnit": {
             "state": "translated",
-            "value": "your Obsidian vault (%1$@)"
+            "value": "this folder overlaps with your %1$@ folder."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "tu bóveda de Obsidian (⁨%1$@⁩)"
+            "value": "this folder overlaps with your ⁨%1$@⁩ folder."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ton coffre Obsidian (⁨%1$@⁩)"
+            "value": "this folder overlaps with your ⁨%1$@⁩ folder."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपका Obsidian वॉल्ट (⁨%1$@⁩)"
+            "value": "this folder overlaps with your ⁨%1$@⁩ folder."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "il tuo vault di Obsidian (⁨%1$@⁩)"
+            "value": "this folder overlaps with your ⁨%1$@⁩ folder."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "Obsidian vault (⁨%1$@⁩)"
+            "value": "this folder overlaps with your ⁨%1$@⁩ folder."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మీ Obsidian వాల్ట్ (⁨%1$@⁩)"
+            "value": "this folder overlaps with your ⁨%1$@⁩ folder."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "vault ของ Obsidian ของคุณ (⁨%1$@⁩)"
+            "value": "this folder overlaps with your ⁨%1$@⁩ folder."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的 Obsidian 仓库（⁨%1$@⁩）"
+            "value": "this folder overlaps with your ⁨%1$@⁩ folder."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e6f6273696469616e": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this folder overlaps with your Obsidian vault (⁨%1$@⁩)."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this folder overlaps with your Obsidian vault (%1$@)."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this folder overlaps with your Obsidian vault (⁨%1$@⁩)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this folder overlaps with your Obsidian vault (⁨%1$@⁩)."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this folder overlaps with your Obsidian vault (⁨%1$@⁩)."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this folder overlaps with your Obsidian vault (⁨%1$@⁩)."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this folder overlaps with your Obsidian vault (⁨%1$@⁩)."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this folder overlaps with your Obsidian vault (⁨%1$@⁩)."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this folder overlaps with your Obsidian vault (⁨%1$@⁩)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this folder overlaps with your Obsidian vault (⁨%1$@⁩)."
+          }
+        }
+      }
+    },
+    "m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e73637265656e73686f7473": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this folder overlaps with your screenshots folder (⁨%1$@⁩)."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this folder overlaps with your screenshots folder (%1$@)."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this folder overlaps with your screenshots folder (⁨%1$@⁩)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this folder overlaps with your screenshots folder (⁨%1$@⁩)."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this folder overlaps with your screenshots folder (⁨%1$@⁩)."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this folder overlaps with your screenshots folder (⁨%1$@⁩)."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this folder overlaps with your screenshots folder (⁨%1$@⁩)."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this folder overlaps with your screenshots folder (⁨%1$@⁩)."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this folder overlaps with your screenshots folder (⁨%1$@⁩)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this folder overlaps with your screenshots folder (⁨%1$@⁩)."
           }
         }
       }
@@ -97714,70 +97842,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "仍然使用这个文件夹"
-          }
-        }
-      }
-    },
-    "m6d61636f732e666f6c646572732e6f7665726c617073637265656e73686f7473": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "deinem Ordner für Bildschirmfotos (⁨%1$@⁩)"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "your screenshots folder (%1$@)"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tu carpeta de capturas de pantalla (⁨%1$@⁩)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ton dossier de captures d’écran (⁨%1$@⁩)"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आपका स्क्रीनशॉट फ़ोल्डर (⁨%1$@⁩)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "la tua cartella degli screenshot (⁨%1$@⁩)"
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "မျက်နှာပြင်ပုံ ဖိုင်တွဲ (⁨%1$@⁩)"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "మీ స్క్రీన్‌షాట్‌ల ఫోల్డర్ (⁨%1$@⁩)"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "โฟลเดอร์ภาพหน้าจอของคุณ (⁨%1$@⁩)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的截图文件夹（⁨%1$@⁩）"
           }
         }
       }

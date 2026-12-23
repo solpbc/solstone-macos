@@ -1,0 +1,21 @@
+{
+  "description": "Heading of a warning: the folder being added shares files with the folder the app takes screenshots from.",
+  "context": "Folder source, before the folder is added. $name is the folder's own name, like \"Screenshots\". The name can't change form, so write the sentence around it.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "201ab7cb51cb944aadb2dd49c1eed0e2b699b853814f0d1751f7d2c1cec84689",
+  "risk": "routine",
+  "auto_merge": true
+}

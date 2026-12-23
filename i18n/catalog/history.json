@@ -20058,8 +20058,8 @@
       "resource": "m6d61636f732e666f6c646572732e6f7665726c617066616374",
       "namespace": "macos.folders",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.folders.overlapfact.folder",
       "format_intent": "text",
       "arguments": [
         {
@@ -20074,12 +20074,72 @@
       "selector": null
     },
     {
+      "id": "macos.folders.overlapfact.folder",
+      "resource": "m6d61636f732e666f6c646572732e6f7665726c6170666163742e666f6c646572",
+      "namespace": "macos.folders.overlapfact",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.overlapfact.obsidian",
+      "resource": "m6d61636f732e666f6c646572732e6f7665726c6170666163742e6f6273696469616e",
+      "namespace": "macos.folders.overlapfact",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.overlapfact.screenshots",
+      "resource": "m6d61636f732e666f6c646572732e6f7665726c6170666163742e73637265656e73686f7473",
+      "namespace": "macos.folders.overlapfact",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.folders.overlapfolder",
       "resource": "m6d61636f732e666f6c646572732e6f7665726c6170666f6c646572",
       "namespace": "macos.folders",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.folders.overlapheading.folder",
       "format_intent": "text",
       "arguments": [
         {
@@ -20098,8 +20158,8 @@
       "resource": "m6d61636f732e666f6c646572732e6f7665726c617068656164696e67",
       "namespace": "macos.folders",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.folders.overlapheading.folder",
       "format_intent": "text",
       "arguments": [
         {
@@ -20114,12 +20174,72 @@
       "selector": null
     },
     {
+      "id": "macos.folders.overlapheading.folder",
+      "resource": "m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e666f6c646572",
+      "namespace": "macos.folders.overlapheading",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.overlapheading.obsidian",
+      "resource": "m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e6f6273696469616e",
+      "namespace": "macos.folders.overlapheading",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "macos.folders.overlapheading.screenshots",
+      "resource": "m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e73637265656e73686f7473",
+      "namespace": "macos.folders.overlapheading",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.folders.overlapobsidian",
       "resource": "m6d61636f732e666f6c646572732e6f7665726c61706f6273696469616e",
       "namespace": "macos.folders",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.folders.overlapheading.obsidian",
       "format_intent": "text",
       "arguments": [
         {
@@ -20150,8 +20270,8 @@
       "resource": "m6d61636f732e666f6c646572732e6f7665726c617073637265656e73686f7473",
       "namespace": "macos.folders",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.folders.overlapheading.screenshots",
       "format_intent": "text",
       "arguments": [
         {
@@ -33631,6 +33751,26 @@
       "selector": null
     },
     {
+      "id": "macos.updatescopy.journalunavailablewhileapprestarts",
+      "resource": "m6d61636f732e75706461746573636f70792e6a6f75726e616c756e617661696c61626c657768696c656170707265737461727473",
+      "namespace": "macos.updatescopy",
+      "owner": "macos",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
       "id": "macos.updatescopy.later",
       "resource": "m6d61636f732e75706461746573636f70792e6c61746572",
       "namespace": "macos.updatescopy",
@@ -33647,8 +33787,8 @@
       "resource": "m6d61636f732e75706461746573636f70792e796f75726a6f75726e616c77696c6c6265756e617661696c61626c657768696c657468656a6f75726e616c6170",
       "namespace": "macos.updatescopy",
       "owner": "macos",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "macos.updatescopy.journalunavailablewhileapprestarts",
       "format_intent": "text",
       "arguments": [],
       "protected_slots": [],

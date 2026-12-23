@@ -2051,7 +2051,7 @@ macos.updatescopy.iswaitingtoinstall = { $value0 }{ $slot0 }{ $value1 }{ $slot1 
 
 macos.updatescopy.later = later
 
-macos.updatescopy.yourjournalwillbeunavailablewhilethejournalap = your journal will be unavailable while the journal app restarts.
+macos.updatescopy.journalunavailablewhileapprestarts = your journal will be unavailable while the { $name } app restarts.
 
 macos.updatestabview.unknown = unknown
 
@@ -2566,7 +2566,11 @@ macos.folders.removeheading = remove { $folder } from the solstone app?
 
 macos.folders.removebody = nothing more from this folder will go into your journal. what's already in your journal stays, and nothing in { $folder } changes.
 
-macos.folders.overlapheading = this folder overlaps with { $other }.
+macos.folders.overlapheading.folder = this folder overlaps with your { $name } folder.
+
+macos.folders.overlapheading.obsidian = this folder overlaps with your Obsidian vault ({ $name }).
+
+macos.folders.overlapheading.screenshots = this folder overlaps with your screenshots folder ({ $name }).
 
 macos.folders.overlapbody = files in both places may come into your journal twice. you can pick another folder or use this one anyway.
 
@@ -2574,13 +2578,11 @@ macos.folders.overlapchoose = choose another folder
 
 macos.folders.overlapoverride = use this folder anyway
 
-macos.folders.overlapfact = overlaps with { $other }.
+macos.folders.overlapfact.folder = overlaps with your { $name } folder.
 
-macos.folders.overlapobsidian = your Obsidian vault ({ $name })
+macos.folders.overlapfact.obsidian = overlaps with your Obsidian vault ({ $name }).
 
-macos.folders.overlapscreenshots = your screenshots folder ({ $name })
-
-macos.folders.overlapfolder = your { $name } folder
+macos.folders.overlapfact.screenshots = overlaps with your screenshots folder ({ $name }).
 
 macos.folders.whatcomesin = what comes in
 

@@ -1681,17 +1681,7 @@ macos.folders.overlapbody = Dateien, die sich an beiden Orten befinden, können 
 
 macos.folders.overlapchoose = anderen Ordner wählen
 
-macos.folders.overlapfact = überschneidet sich mit { $other }.
-
-macos.folders.overlapfolder = deinem Ordner { $name }
-
-macos.folders.overlapheading = dieser Ordner überschneidet sich mit { $other }.
-
-macos.folders.overlapobsidian = deinem Obsidian-Vault ({ $name })
-
 macos.folders.overlapoverride = diesen Ordner trotzdem verwenden
-
-macos.folders.overlapscreenshots = deinem Ordner für Bildschirmfotos ({ $name })
 
 macos.folders.pausedfolder = du hast den Abgleich für diesen Ordner pausiert. Änderungen warten auf diesem Mac, bis du den Abgleich fortsetzt.
 
@@ -2797,8 +2787,6 @@ macos.updatescopy.intakewillpausewhilethesolstoneapprestarts = die Annahme pausi
 macos.updatescopy.iswaitingtoinstall = { $value0 }{ $slot0 }{ $value1 }{ $slot1 }wartet auf die Installation
 
 macos.updatescopy.later = später
-
-macos.updatescopy.yourjournalwillbeunavailablewhilethejournalap = dein Journal wird nicht verfügbar sein, während die Journal-App neu startet.
 
 macos.updatestabview.unknown = unbekannt
 

@@ -1,0 +1,21 @@
+{
+  "description": "A quiet note on a folder that shares files with the owner's Obsidian vault. The owner chose to add it anyway.",
+  "context": "Folder source, on the folder's own row or page. \"overlaps\" is about that folder. $name is the vault's own name, like \"Notes\". Obsidian is an app's name and stays as it is. The name can't change form, so write the sentence around it.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "ca385daa27c26681aad1f391d59ef879fdd39f2ac95c88cf8fc56aec942c6f15",
+  "risk": "routine",
+  "auto_merge": true
+}

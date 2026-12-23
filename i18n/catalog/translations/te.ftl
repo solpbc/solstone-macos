@@ -1936,8 +1936,6 @@ macos.updatescopy.iswaitingtoinstall = { $value0 }{ $slot0 }{ $value1 }{ $slot1 
 
 macos.updatescopy.later = తర్వాత
 
-macos.updatescopy.yourjournalwillbeunavailablewhilethejournalap = జర్నల్ యాప్ రీస్టార్ట్ అయ్యేంతవరకు మీ జర్నల్ అందుబాటులో ఉండదు.
-
 macos.updatestabview.unknown = తెలియదు
 
 macos.uploadclient.cantreachyourjournalatthisaddresscheckthatits = ఈ చిరునామాలో మీ జర్నల్‌తో కనెక్ట్ కాలేదు. అది నడుస్తోందో, అక్కడ కనెక్ట్ అవ్వగలరో సరిచూడండి.
@@ -2379,21 +2377,11 @@ macos.folders.removeheading = solstone యాప్ నుండి ఈ ఫో�
 
 macos.folders.removebody = ఈ ఫోల్డర్ నుండి ఇక ఏదీ మీ జర్నల్‌కు చేరదు. ఇప్పటికే మీ జర్నల్‌లో ఉన్నది అక్కడే ఉంటుంది. { $folder }లో ఏదీ మారదు.
 
-macos.folders.overlapheading = ఈ ఫోల్డర్‌కు { $other }తో ఉమ్మడి భాగం ఉంది.
-
 macos.folders.overlapbody = రెండు చోట్లా ఉన్న ఫైళ్లు మీ జర్నల్‌కు రెండుసార్లు చేరవచ్చు. మీరు మరో ఫోల్డర్‌ను ఎంచుకోవచ్చు లేదా దీన్నే వాడవచ్చు.
 
 macos.folders.overlapchoose = మరో ఫోల్డర్‌ను ఎంచుకోండి
 
 macos.folders.overlapoverride = ఈ ఫోల్డర్‌నే వాడండి
-
-macos.folders.overlapfact = { $other }తో ఉమ్మడి భాగం ఉంది.
-
-macos.folders.overlapobsidian = మీ Obsidian వాల్ట్ ({ $name })
-
-macos.folders.overlapscreenshots = మీ స్క్రీన్‌షాట్‌ల ఫోల్డర్ ({ $name })
-
-macos.folders.overlapfolder = మీ ఫోల్డర్: { $name }
 
 macos.folders.whatcomesin = స్వీకరించేవి
 

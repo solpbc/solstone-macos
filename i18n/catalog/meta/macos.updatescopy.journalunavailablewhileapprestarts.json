@@ -1,0 +1,21 @@
+{
+  "description": "What restarting for an update means in the journal app: the owner's journal can't be reached until the app is back.",
+  "context": "Shown by Sources/UpdateKit/UpdatesCopy.swift on the journal app's update screen and in its restart prompt, after a sentence about the update. \"your journal\" is the owner's own journal. $name is the app's own name as macOS shows it, like \"journal\". It's a name and stays as it is, so write the sentence around it.",
+  "surfaces": [
+    "native-app"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "7b77e68625f6a84a0f1c14c7cd3bb2704963c9464ab184f0e237cc91b5f119f0",
+  "risk": "routine",
+  "auto_merge": true
+}

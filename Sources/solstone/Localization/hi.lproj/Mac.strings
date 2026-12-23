@@ -2096,18 +2096,20 @@
 	<string>दोनों जगह मौजूद फ़ाइलें आपके जर्नल में दो बार आ सकती हैं। कोई दूसरा फ़ोल्डर चुनें या यही फ़ोल्डर इस्तेमाल करें।</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c617063686f6f7365</key>
 	<string>दूसरा फ़ोल्डर चुनें</string>
-	<key>m6d61636f732e666f6c646572732e6f7665726c617066616374</key>
-	<string>⁨%1$@⁩ से कुछ हिस्सा साझा है।</string>
-	<key>m6d61636f732e666f6c646572732e6f7665726c6170666f6c646572</key>
-	<string>आपका ⁨%1$@⁩ फ़ोल्डर</string>
-	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e67</key>
-	<string>इस फ़ोल्डर और ⁨%1$@⁩ में कुछ हिस्सा साझा है।</string>
-	<key>m6d61636f732e666f6c646572732e6f7665726c61706f6273696469616e</key>
-	<string>आपका Obsidian वॉल्ट (⁨%1$@⁩)</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c6170666163742e666f6c646572</key>
+	<string>overlaps with your ⁨%1$@⁩ folder.</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c6170666163742e6f6273696469616e</key>
+	<string>overlaps with your Obsidian vault (⁨%1$@⁩).</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c6170666163742e73637265656e73686f7473</key>
+	<string>overlaps with your screenshots folder (⁨%1$@⁩).</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e666f6c646572</key>
+	<string>this folder overlaps with your ⁨%1$@⁩ folder.</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e6f6273696469616e</key>
+	<string>this folder overlaps with your Obsidian vault (⁨%1$@⁩).</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e73637265656e73686f7473</key>
+	<string>this folder overlaps with your screenshots folder (⁨%1$@⁩).</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c61706f76657272696465</key>
 	<string>फिर भी यह फ़ोल्डर इस्तेमाल करें</string>
-	<key>m6d61636f732e666f6c646572732e6f7665726c617073637265656e73686f7473</key>
-	<string>आपका स्क्रीनशॉट फ़ोल्डर (⁨%1$@⁩)</string>
 	<key>m6d61636f732e666f6c646572732e706175736564666f6c646572</key>
 	<string>आपने इस फ़ोल्डर का सिंक रोका है। आपके फिर शुरू करने तक बदलाव इस Mac पर रहते हैं।</string>
 	<key>m6d61636f732e666f6c646572732e7061757365646d6163</key>

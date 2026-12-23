@@ -1936,8 +1936,6 @@ macos.updatescopy.iswaitingtoinstall = { $value0 }{ $slot0 }{ $value1 }{ $slot1 
 
 macos.updatescopy.later = plus tard
 
-macos.updatescopy.yourjournalwillbeunavailablewhilethejournalap = ton journal sera indisponible pendant le redémarrage de l’app journal.
-
 macos.updatestabview.unknown = inconnu
 
 macos.uploadclient.cantreachyourjournalatthisaddresscheckthatits = impossible de joindre ton journal à cette adresse. vérifie qu’il tourne et qu’il est joignable.
@@ -2414,21 +2412,11 @@ macos.folders.removeheading = retirer { $folder } de l’app solstone ?
 
 macos.folders.removebody = plus rien de ce dossier n’ira dans ton journal. ton journal garde ce qu’il contient déjà, et rien ne change dans { $folder }.
 
-macos.folders.overlapheading = ce dossier chevauche { $other }.
-
 macos.folders.overlapbody = les fichiers présents aux deux endroits peuvent arriver deux fois dans ton journal. tu peux choisir un autre dossier ou utiliser celui-ci quand même.
 
 macos.folders.overlapchoose = choisir un autre dossier
 
 macos.folders.overlapoverride = utiliser ce dossier quand même
-
-macos.folders.overlapfact = chevauche { $other }.
-
-macos.folders.overlapobsidian = ton coffre Obsidian ({ $name })
-
-macos.folders.overlapscreenshots = ton dossier de captures d’écran ({ $name })
-
-macos.folders.overlapfolder = ton dossier { $name }
 
 macos.folders.whatcomesin = ce qui entre dans ton journal
 

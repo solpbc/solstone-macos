@@ -2232,8 +2232,6 @@ macos.updatescopy.iswaitingtoinstall = { $value0 }{ $slot0 }{ $value1 }{ $slot1 
 
 macos.updatescopy.later = depois
 
-macos.updatescopy.yourjournalwillbeunavailablewhilethejournalap = o seu diário fica indisponível enquanto o app do diário reinicia.
-
 macos.version.journalunknown = diário desconhecido
 
 macos.version.lastknown = { $version } (última conhecida)

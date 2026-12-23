@@ -1,6 +1,6 @@
 {
-  "description": "{total}, since {$0}",
-  "context": "Shown by Sources/solstone/DesktopShellModel.swift. Arguments preserve the existing presentation values.",
+  "description": "How much a source has taken in so far, and the day it started.",
+  "context": "Shown by Sources/solstone/DesktopShellModel.swift. $value0 is the amount, like \"12 hours\" or \"42 photos\". $value1 is always a calendar date, like \"March 3\" or \"March 3, 2025\", never a word like \"yesterday\" or \"today\". In Italian the date starts with the day number, which can be 8 or 11 (\"8 marzo\", \"11 marzo\"), so the words before it have to read right there too. $slot0 is a space.",
   "surfaces": [
     "native-app"
   ],

@@ -1936,8 +1936,6 @@ macos.updatescopy.iswaitingtoinstall = { $value0 }{ $slot0 }{ $value1 }{ $slot1 
 
 macos.updatescopy.later = más tarde
 
-macos.updatescopy.yourjournalwillbeunavailablewhilethejournalap = tu diario no estará disponible mientras la app del diario se reinicia.
-
 macos.updatestabview.unknown = desconocido
 
 macos.uploadclient.cantreachyourjournalatthisaddresscheckthatits = no se puede conectar con tu diario en esta dirección. revisa que esté en ejecución y que puedas conectarte.
@@ -2414,21 +2412,11 @@ macos.folders.removeheading = ¿quitar { $folder } de la app de solstone?
 
 macos.folders.removebody = no se agregará nada más de esta carpeta a tu diario. lo que ya está en tu diario se queda y nada cambia en { $folder }.
 
-macos.folders.overlapheading = esta carpeta se superpone con { $other }.
-
 macos.folders.overlapbody = los archivos que estén en ambos lugares podrían llegar dos veces a tu diario. puedes elegir otra carpeta o usar esta de todos modos.
 
 macos.folders.overlapchoose = elegir otra carpeta
 
 macos.folders.overlapoverride = usar esta carpeta de todos modos
-
-macos.folders.overlapfact = se superpone con { $other }.
-
-macos.folders.overlapobsidian = tu bóveda de Obsidian ({ $name })
-
-macos.folders.overlapscreenshots = tu carpeta de capturas de pantalla ({ $name })
-
-macos.folders.overlapfolder = tu carpeta { $name }
 
 macos.folders.whatcomesin = qué se recibe
 

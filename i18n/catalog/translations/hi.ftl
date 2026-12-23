@@ -1936,8 +1936,6 @@ macos.updatescopy.iswaitingtoinstall = { $value0 }{ $slot0 }{ $value1 }{ $slot1 
 
 macos.updatescopy.later = बाद में
 
-macos.updatescopy.yourjournalwillbeunavailablewhilethejournalap = जर्नल ऐप के फिर शुरू होते समय आपका जर्नल उपलब्ध नहीं होगा।
-
 macos.updatestabview.unknown = मालूम नहीं
 
 macos.uploadclient.cantreachyourjournalatthisaddresscheckthatits = इस पते पर आपके जर्नल तक पहुँच नहीं है। देखें कि वह चल रहा है और उस तक पहुँचा जा सकता है।
@@ -2377,21 +2375,11 @@ macos.folders.removeheading = { $folder } को solstone ऐप से हट�
 
 macos.folders.removebody = इस फ़ोल्डर से अब आपके जर्नल में कुछ और नहीं जाएगा। आपके जर्नल में पहले से मौजूद डेटा वहीं रहेगा, और { $folder } में कुछ नहीं बदलेगा।
 
-macos.folders.overlapheading = इस फ़ोल्डर और { $other } में कुछ हिस्सा साझा है।
-
 macos.folders.overlapbody = दोनों जगह मौजूद फ़ाइलें आपके जर्नल में दो बार आ सकती हैं। कोई दूसरा फ़ोल्डर चुनें या यही फ़ोल्डर इस्तेमाल करें।
 
 macos.folders.overlapchoose = दूसरा फ़ोल्डर चुनें
 
 macos.folders.overlapoverride = फिर भी यह फ़ोल्डर इस्तेमाल करें
-
-macos.folders.overlapfact = { $other } से कुछ हिस्सा साझा है।
-
-macos.folders.overlapobsidian = आपका Obsidian वॉल्ट ({ $name })
-
-macos.folders.overlapscreenshots = आपका स्क्रीनशॉट फ़ोल्डर ({ $name })
-
-macos.folders.overlapfolder = आपका { $name } फ़ोल्डर
 
 macos.folders.whatcomesin = क्या आता है
 

@@ -1623,17 +1623,7 @@ macos.folders.overlapbody = ไฟล์ในทั้งสองตำแห�
 
 macos.folders.overlapchoose = เลือกโฟลเดอร์อื่น
 
-macos.folders.overlapfact = ทับซ้อนกับ { $other }
-
-macos.folders.overlapfolder = โฟลเดอร์ { $name } ของคุณ
-
-macos.folders.overlapheading = โฟลเดอร์นี้ทับซ้อนกับ { $other }
-
-macos.folders.overlapobsidian = vault ของ Obsidian ของคุณ ({ $name })
-
 macos.folders.overlapoverride = ใช้โฟลเดอร์นี้ต่อ
-
-macos.folders.overlapscreenshots = โฟลเดอร์ภาพหน้าจอของคุณ ({ $name })
 
 macos.folders.pausedfolder = คุณพักการซิงก์ของโฟลเดอร์นี้ไว้ การเปลี่ยนแปลงจะรอบน mac เครื่องนี้จนกว่าคุณจะให้ซิงก์ต่อ
 
@@ -2712,8 +2702,6 @@ macos.updatescopy.intakewillpausewhilethesolstoneapprestarts = การรั�
 macos.updatescopy.iswaitingtoinstall = { $value0 }{ $slot0 }{ $value1 }{ $slot1 }กำลังรอติดตั้ง
 
 macos.updatescopy.later = ภายหลัง
-
-macos.updatescopy.yourjournalwillbeunavailablewhilethejournalap = คุณจะใช้ journal ไม่ได้ขณะที่แอป journal เริ่มใหม่
 
 macos.updatestabview.unknown = ไม่ทราบ
 

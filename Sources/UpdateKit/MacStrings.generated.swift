@@ -59,11 +59,6 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_desktop_shared_about_pendingsettingstab() -> String {
-        render("m6d61636f732e6465736b746f702e7368617265642e61626f75742e70656e64696e6773657474696e6773746162", [])
-    }
-
-    @usableFromInline
     static func macos_desktop_shared_app_justnow() -> String {
         render("m6d61636f732e6465736b746f702e7368617265642e6170702e6a7573746e6f77", [])
     }
@@ -439,13 +434,13 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_updatescopy_later() -> String {
-        render("m6d61636f732e75706461746573636f70792e6c61746572", [])
+    static func macos_updatescopy_journalunavailablewhileapprestarts(_ name: String) -> String {
+        render("m6d61636f732e75706461746573636f70792e6a6f75726e616c756e617661696c61626c657768696c656170707265737461727473", [name])
     }
 
     @usableFromInline
-    static func macos_updatescopy_yourjournalwillbeunavailablewhilethejournalap() -> String {
-        render("m6d61636f732e75706461746573636f70792e796f75726a6f75726e616c77696c6c6265756e617661696c61626c657768696c657468656a6f75726e616c6170", [])
+    static func macos_updatescopy_later() -> String {
+        render("m6d61636f732e75706461746573636f70792e6c61746572", [])
     }
 
     @usableFromInline

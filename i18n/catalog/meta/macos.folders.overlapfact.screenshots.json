@@ -1,0 +1,21 @@
+{
+  "description": "A quiet note on a folder that shares files with the folder the app takes screenshots from. The owner chose to add it anyway.",
+  "context": "Folder source, on the folder's own row or page. \"overlaps\" is about that folder. $name is the folder's own name, like \"Screenshots\". The name can't change form, so write the sentence around it.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "b52de03135992cde567ee617573b92ea5810cd732f1abf78384660afc14434b9",
+  "risk": "routine",
+  "auto_merge": true
+}

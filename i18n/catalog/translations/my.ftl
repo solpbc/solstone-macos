@@ -1936,8 +1936,6 @@ macos.updatescopy.iswaitingtoinstall = { $value0 }{ $slot0 }{ $value1 }{ $slot1 
 
 macos.updatescopy.later = နောက်မှ
 
-macos.updatescopy.yourjournalwillbeunavailablewhilethejournalap = ဂျာနယ်အက်ပ် ပြန်စတင်စဉ် ဂျာနယ်ကို သုံးမရပါ။
-
 macos.updatestabview.unknown = မသိရသေးပါ
 
 macos.uploadclient.cantreachyourjournalatthisaddresscheckthatits = ဤလိပ်စာတွင် ဂျာနယ်ကို ချိတ်ဆက်မရပါ။ ဂျာနယ် လည်ပတ်ပြီး ချိတ်ဆက်နိုင်ကြောင်း စစ်ဆေးပါ။
@@ -2376,21 +2374,11 @@ macos.folders.removeheading = solstone အက်ပ်မှ { $folder } ကိ�
 
 macos.folders.removebody = ဤဖိုင်တွဲမှ ဘာမှ ဂျာနယ်ထဲ ထပ်မရောက်တော့ပါ။ ဂျာနယ်ထဲ ရှိပြီးသားအရာများ ဆက်ရှိနေမည်။ { $folder } ထဲတွင် ဘာမှ မပြောင်းလဲပါ။
 
-macos.folders.overlapheading = ဤဖိုင်တွဲက { $other } နှင့် ထပ်နေသည်။
-
 macos.folders.overlapbody = နှစ်နေရာစလုံးတွင်ရှိသည့် ဖိုင်များ ဂျာနယ်ထဲ နှစ်ကြိမ် ရောက်နိုင်သည်။ အခြားဖိုင်တွဲတစ်ခု ရွေးနိုင်သလို ဤဖိုင်တွဲကိုသာ သုံးနိုင်သည်။
 
 macos.folders.overlapchoose = အခြားဖိုင်တွဲ ရွေး
 
 macos.folders.overlapoverride = ဤဖိုင်တွဲကိုသာ ဆက်သုံး
-
-macos.folders.overlapfact = { $other } နှင့် ထပ်နေသည်။
-
-macos.folders.overlapobsidian = Obsidian vault ({ $name })
-
-macos.folders.overlapscreenshots = မျက်နှာပြင်ပုံ ဖိုင်တွဲ ({ $name })
-
-macos.folders.overlapfolder = { $name } ဖိုင်တွဲ
 
 macos.folders.whatcomesin = ဝင်လာမည့် အရာများ
 

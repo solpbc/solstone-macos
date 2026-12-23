@@ -19,6 +19,25 @@ struct UpdatesCopyTests {
         #expect(UpdatesCopy(provider: .journal).updateNotificationBody == "it'll be applied the next time you quit and reopen journal.")
     }
 
+    @Test func journalLinesCallTheAppByItsBundleDisplayName() throws {
+        let copy = UpdatesCopy(provider: try journalProvider(info: ["CFBundleDisplayName": "fixture app"]))
+        #expect(copy.appHeader(version: "1.1.0") == "fixture app 1.1.0")
+        #expect(copy.actionRelaunchToInstall == MacStrings.macos_updates_restarttoinstall("fixture app"))
+        #expect(copy.restartExplanation == MacStrings.macos_updatescopy_journalunavailablewhileapprestarts("fixture app"))
+    }
+
+    @Test func journalNameWithoutABundleDisplayNameIsJournal() throws {
+        #expect(try journalProvider(info: ["CFBundleName": "fixture"]).appDisplayName == "journal")
+    }
+
+    private func journalProvider(info: [String: String]) throws -> UpdatesCopyProvider {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).bundle")
+        try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: url) }
+        try PropertyListEncoder().encode(info).write(to: url.appendingPathComponent("Info.plist"))
+        return .journal(in: try #require(Bundle(url: url)))
+    }
+
     @Test func downloadingTitleString() {
         #expect(UpdatesCopy(provider: .solstone).downloadingTitle(version: "1.1.0") == "downloading 1.1.0")
     }

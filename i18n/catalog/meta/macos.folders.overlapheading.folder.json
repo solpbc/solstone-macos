@@ -1,0 +1,21 @@
+{
+  "description": "Heading of a warning: the folder being added shares files with another folder the owner already added.",
+  "context": "Folder source, before the folder is added. $name is the other folder's own name, like \"Documents\". The name can't change form, so write the sentence around it.",
+  "surfaces": [
+    "folders"
+  ],
+  "bundles": [
+    "macos"
+  ],
+  "arguments": [
+    {
+      "name": "name",
+      "type": "string"
+    }
+  ],
+  "format_intent": "text",
+  "max_length": 1000,
+  "source_revision": "dd485f6d6e456a414d1d88ea43ce17232b095cf86dfe5b104fb404da98c637d4",
+  "risk": "routine",
+  "auto_merge": true
+}

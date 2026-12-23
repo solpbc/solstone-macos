@@ -1936,8 +1936,6 @@ macos.updatescopy.iswaitingtoinstall = { $value0 }{ $slot0 }{ $value1 }{ $slot1 
 
 macos.updatescopy.later = 稍后
 
-macos.updatescopy.yourjournalwillbeunavailablewhilethejournalap = journal 应用重启期间，你的 journal 将不可用。
-
 macos.updatestabview.unknown = 未知
 
 macos.uploadclient.cantreachyourjournalatthisaddresscheckthatits = 在这个地址连不上你的 journal。检查它是否在运行，以及能否连上。
@@ -2338,21 +2336,11 @@ macos.folders.removeheading = 从 solstone 应用移除 { $folder }？
 
 macos.folders.removebody = 此文件夹不会再有内容进入你的 journal。已经在你的 journal 里的会留着，{ $folder } 里的内容也不会改变。
 
-macos.folders.overlapheading = 这个文件夹与 { $other } 重叠。
-
 macos.folders.overlapbody = 两处都有的文件可能会进入你的 journal 两次。你可以另选一个文件夹，或仍然使用这个。
 
 macos.folders.overlapchoose = 选择另一个文件夹
 
 macos.folders.overlapoverride = 仍然使用这个文件夹
-
-macos.folders.overlapfact = 与 { $other } 重叠。
-
-macos.folders.overlapobsidian = 你的 Obsidian 仓库（{ $name }）
-
-macos.folders.overlapscreenshots = 你的截图文件夹（{ $name }）
-
-macos.folders.overlapfolder = 你的 { $name } 文件夹
 
 macos.folders.whatcomesin = 会进来的内容
 

@@ -393,7 +393,7 @@ struct FolderSourcePaneView: View {
                 }
 
             case .overlap(let path, _, let overlap):
-                Text(FolderSourceCopy.overlapHeading(overlap.displayTarget))
+                Text(FolderSourceCopy.overlapHeading(overlap))
                     .font(.callout.weight(.semibold))
                     .fixedSize(horizontal: false, vertical: true)
                 Text(FolderSourceCopy.overlapBody)
@@ -1292,7 +1292,7 @@ struct FolderSourcePaneView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             if let overlap = folder.overlap {
-                Text(FolderSourceCopy.overlapFact(overlap.displayTarget))
+                Text(FolderSourceCopy.overlapFact(overlap))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }

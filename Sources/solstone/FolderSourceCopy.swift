@@ -96,11 +96,20 @@ enum FolderSourceCopy {
     static func openFolder(_ folder: String) -> String { MacStrings.macos_folders_openfolder(folder) }
     static func removeHeading(_ folder: String) -> String { MacStrings.macos_folders_removeheading(folder) }
     static func removeBody(_ folder: String) -> String { MacStrings.macos_folders_removebody(folder) }
-    static func overlapHeading(_ other: String) -> String { MacStrings.macos_folders_overlapheading(other) }
-    static func overlapFact(_ other: String) -> String { MacStrings.macos_folders_overlapfact(other) }
-    static func overlapObsidian(_ name: String) -> String { MacStrings.macos_folders_overlapobsidian(name) }
-    static func overlapScreenshots(_ name: String) -> String { MacStrings.macos_folders_overlapscreenshots(name) }
-    static func overlapFolder(_ name: String) -> String { MacStrings.macos_folders_overlapfolder(name) }
+    static func overlapHeading(_ overlap: FolderOverlapInfo) -> String {
+        switch overlap.targetKind {
+        case .folder: MacStrings.macos_folders_overlapheading_folder(overlap.targetName)
+        case .obsidian: MacStrings.macos_folders_overlapheading_obsidian(overlap.targetName)
+        case .screenshots: MacStrings.macos_folders_overlapheading_screenshots(overlap.targetName)
+        }
+    }
+    static func overlapFact(_ overlap: FolderOverlapInfo) -> String {
+        switch overlap.targetKind {
+        case .folder: MacStrings.macos_folders_overlapfact_folder(overlap.targetName)
+        case .obsidian: MacStrings.macos_folders_overlapfact_obsidian(overlap.targetName)
+        case .screenshots: MacStrings.macos_folders_overlapfact_screenshots(overlap.targetName)
+        }
+    }
     static func facetHelpSetup(_ facet: String) -> String { MacStrings.macos_folders_facethelpsetup(facet) }
     static func facetHelpActive(_ facet: String) -> String { MacStrings.macos_folders_facethelpactive(facet) }
     static func previewSpan(count: Int, start: String, end: String) -> String {

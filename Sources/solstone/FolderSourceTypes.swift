@@ -215,14 +215,6 @@ struct FolderOverlapInfo: Codable, Equatable, Sendable {
     var targetKind: TargetKind
     var targetName: String
     var targetFolderID: String?
-
-    var displayTarget: String {
-        switch targetKind {
-        case .obsidian: return FolderSourceCopy.overlapObsidian(targetName)
-        case .screenshots: return FolderSourceCopy.overlapScreenshots(targetName)
-        case .folder: return FolderSourceCopy.overlapFolder(targetName)
-        }
-    }
 }
 
 /// Result of checking a chosen folder path before setup begins.

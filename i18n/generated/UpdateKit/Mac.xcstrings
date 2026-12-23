@@ -194,70 +194,6 @@
         }
       }
     },
-    "m6d61636f732e6465736b746f702e7368617265642e61626f75742e70656e64696e6773657474696e6773746162": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Journal"
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "journal"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "diario"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "journal"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "जर्नल"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "diario"
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ဂျာနယ်"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "జర్నల్"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "journal"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "journal"
-          }
-        }
-      }
-    },
     "m6d61636f732e6465736b746f702e7368617265642e6170702e6a7573746e6f77": {
       "localizations": {
         "de": {
@@ -5058,6 +4994,70 @@
         }
       }
     },
+    "m6d61636f732e75706461746573636f70792e6a6f75726e616c756e617661696c61626c657768696c656170707265737461727473": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal will be unavailable while the %1$@ app restarts."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
+          }
+        }
+      }
+    },
     "m6d61636f732e75706461746573636f70792e6c61746572": {
       "localizations": {
         "de": {
@@ -5118,70 +5118,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "稍后"
-          }
-        }
-      }
-    },
-    "m6d61636f732e75706461746573636f70792e796f75726a6f75726e616c77696c6c6265756e617661696c61626c657768696c657468656a6f75726e616c6170": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dein Journal wird nicht verfügbar sein, während die Journal-App neu startet."
-          }
-        },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "your journal will be unavailable while the journal app restarts."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tu diario no estará disponible mientras la app del diario se reinicia."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ton journal sera indisponible pendant le redémarrage de l’app journal."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "जर्नल ऐप के फिर शुरू होते समय आपका जर्नल उपलब्ध नहीं होगा।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "il tuo diario non sarà disponibile mentre l'app del diario si riavvia."
-          }
-        },
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ဂျာနယ်အက်ပ် ပြန်စတင်စဉ် ဂျာနယ်ကို သုံးမရပါ။"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "జర్నల్ యాప్ రీస్టార్ట్ అయ్యేంతవరకు మీ జర్నల్ అందుబాటులో ఉండదు."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "คุณจะใช้ journal ไม่ได้ขณะที่แอป journal เริ่มใหม่"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "journal 应用重启期间，你的 journal 将不可用。"
           }
         }
       }

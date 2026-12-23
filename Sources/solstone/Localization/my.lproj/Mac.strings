@@ -2096,18 +2096,20 @@
 	<string>နှစ်နေရာစလုံးတွင်ရှိသည့် ဖိုင်များ ဂျာနယ်ထဲ နှစ်ကြိမ် ရောက်နိုင်သည်။ အခြားဖိုင်တွဲတစ်ခု ရွေးနိုင်သလို ဤဖိုင်တွဲကိုသာ သုံးနိုင်သည်။</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c617063686f6f7365</key>
 	<string>အခြားဖိုင်တွဲ ရွေး</string>
-	<key>m6d61636f732e666f6c646572732e6f7665726c617066616374</key>
-	<string>⁨%1$@⁩ နှင့် ထပ်နေသည်။</string>
-	<key>m6d61636f732e666f6c646572732e6f7665726c6170666f6c646572</key>
-	<string>⁨%1$@⁩ ဖိုင်တွဲ</string>
-	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e67</key>
-	<string>ဤဖိုင်တွဲက ⁨%1$@⁩ နှင့် ထပ်နေသည်။</string>
-	<key>m6d61636f732e666f6c646572732e6f7665726c61706f6273696469616e</key>
-	<string>Obsidian vault (⁨%1$@⁩)</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c6170666163742e666f6c646572</key>
+	<string>overlaps with your ⁨%1$@⁩ folder.</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c6170666163742e6f6273696469616e</key>
+	<string>overlaps with your Obsidian vault (⁨%1$@⁩).</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c6170666163742e73637265656e73686f7473</key>
+	<string>overlaps with your screenshots folder (⁨%1$@⁩).</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e666f6c646572</key>
+	<string>this folder overlaps with your ⁨%1$@⁩ folder.</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e6f6273696469616e</key>
+	<string>this folder overlaps with your Obsidian vault (⁨%1$@⁩).</string>
+	<key>m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e73637265656e73686f7473</key>
+	<string>this folder overlaps with your screenshots folder (⁨%1$@⁩).</string>
 	<key>m6d61636f732e666f6c646572732e6f7665726c61706f76657272696465</key>
 	<string>ဤဖိုင်တွဲကိုသာ ဆက်သုံး</string>
-	<key>m6d61636f732e666f6c646572732e6f7665726c617073637265656e73686f7473</key>
-	<string>မျက်နှာပြင်ပုံ ဖိုင်တွဲ (⁨%1$@⁩)</string>
 	<key>m6d61636f732e666f6c646572732e706175736564666f6c646572</key>
 	<string>ဤဖိုင်တွဲကို ထပ်တူညှိခြင်း ခဏရပ်ထားသည်။ ပြန်မဆက်မချင်း ပြောင်းလဲမှုများ ဤ mac ပေါ်တွင် စောင့်နေမည်။</string>
 	<key>m6d61636f732e666f6c646572732e7061757365646d6163</key>

@@ -5814,33 +5814,38 @@ nonisolated enum MacStrings {
     }
 
     @usableFromInline
-    static func macos_folders_overlapfact(_ other: String) -> String {
-        render("m6d61636f732e666f6c646572732e6f7665726c617066616374", [other])
+    static func macos_folders_overlapfact_folder(_ name: String) -> String {
+        render("m6d61636f732e666f6c646572732e6f7665726c6170666163742e666f6c646572", [name])
     }
 
     @usableFromInline
-    static func macos_folders_overlapfolder(_ name: String) -> String {
-        render("m6d61636f732e666f6c646572732e6f7665726c6170666f6c646572", [name])
+    static func macos_folders_overlapfact_obsidian(_ name: String) -> String {
+        render("m6d61636f732e666f6c646572732e6f7665726c6170666163742e6f6273696469616e", [name])
     }
 
     @usableFromInline
-    static func macos_folders_overlapheading(_ other: String) -> String {
-        render("m6d61636f732e666f6c646572732e6f7665726c617068656164696e67", [other])
+    static func macos_folders_overlapfact_screenshots(_ name: String) -> String {
+        render("m6d61636f732e666f6c646572732e6f7665726c6170666163742e73637265656e73686f7473", [name])
     }
 
     @usableFromInline
-    static func macos_folders_overlapobsidian(_ name: String) -> String {
-        render("m6d61636f732e666f6c646572732e6f7665726c61706f6273696469616e", [name])
+    static func macos_folders_overlapheading_folder(_ name: String) -> String {
+        render("m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e666f6c646572", [name])
+    }
+
+    @usableFromInline
+    static func macos_folders_overlapheading_obsidian(_ name: String) -> String {
+        render("m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e6f6273696469616e", [name])
+    }
+
+    @usableFromInline
+    static func macos_folders_overlapheading_screenshots(_ name: String) -> String {
+        render("m6d61636f732e666f6c646572732e6f7665726c617068656164696e672e73637265656e73686f7473", [name])
     }
 
     @usableFromInline
     static func macos_folders_overlapoverride() -> String {
         render("m6d61636f732e666f6c646572732e6f7665726c61706f76657272696465", [])
-    }
-
-    @usableFromInline
-    static func macos_folders_overlapscreenshots(_ name: String) -> String {
-        render("m6d61636f732e666f6c646572732e6f7665726c617073637265656e73686f7473", [name])
     }
 
     @usableFromInline
