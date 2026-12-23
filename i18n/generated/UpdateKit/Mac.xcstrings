@@ -46,6 +46,12 @@
             "value": "solstone"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -105,6 +111,12 @@
           }
         },
         "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone.app"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "solstone.app"
@@ -174,6 +186,12 @@
             "value": "အပ်ဒိတ်ရှိမရှိ စစ်ဆေး၍ မရပါ"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "falha ao buscar atualizações"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -236,6 +254,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ခုနက"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agora há pouco"
           }
         },
         "te": {
@@ -302,6 +326,12 @@
             "value": "ပြန်စစ်"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "verificar de novo"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -364,6 +394,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ထပ်စမ်း"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tentar novamente"
           }
         },
         "te": {
@@ -430,6 +466,12 @@
             "value": "အပ်ဒိတ်များ"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "atualizações"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -492,6 +534,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ပယ်ဖျက်"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cancelar"
           }
         },
         "te": {
@@ -558,6 +606,12 @@
             "value": "အလိုအလျောက် အပ်ဒိတ်များ"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "atualizações automáticas"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -620,6 +674,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "အပ်ဒိတ် ရှိမရှိ အလိုအလျောက် စစ်ဆေး"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "buscar atualizações automaticamente"
           }
         },
         "te": {
@@ -686,6 +746,12 @@
             "value": "ယခု စစ်ဆေးပါ"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "verificar agora"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -748,6 +814,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ပိတ်"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dispensar"
           }
         },
         "te": {
@@ -814,6 +886,12 @@
             "value": "ဒေါင်းလုဒ်လုပ်"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "baixar"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -876,6 +954,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "နောက်ခံတွင် အပ်ဒိတ်များ ဒေါင်းလုဒ်လုပ်"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "baixar atualizações em segundo plano"
           }
         },
         "te": {
@@ -942,6 +1026,12 @@
             "value": "နေ့တိုင်း"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "todo dia"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -1004,6 +1094,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "လတိုင်း"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "todo mês"
           }
         },
         "te": {
@@ -1070,6 +1166,12 @@
             "value": "အပတ်တိုင်း"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toda semana"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -1132,6 +1234,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "မည်မျှမကြာခဏ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "com que frequência"
           }
         },
         "te": {
@@ -1198,6 +1306,12 @@
             "value": "အပ်ဒိတ်ရှိမရှိ တစ်ခါမျှ မစစ်ဆေးဖူးပါ"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nunca buscou atualizações"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -1260,6 +1374,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "မှတ်စုအပြည့်အစုံကို အွန်လိုင်းတွင် ဖတ်"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ler as notas completas online"
           }
         },
         "te": {
@@ -1326,6 +1446,12 @@
             "value": "အသစ်ပါဝင်သည့်အရာများ"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o que há de novo"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -1388,6 +1514,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "စစ်ဆေးနေသည်…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "verificando…"
           }
         },
         "te": {
@@ -1454,6 +1586,12 @@
             "value": "အပ်ဒိတ်လုပ်ပေးသည့် ပရိုဂရမ်ကို စတင်မရပါ။"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "não foi possível iniciar o atualizador."
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -1516,6 +1654,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "အပ်ဒိတ်စနစ်ကို ပြင်ဆင်မရပါ။"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "não foi possível preparar o sistema de atualização."
           }
         },
         "te": {
@@ -1582,6 +1726,12 @@
             "value": "ဒေါင်းလုဒ်တစ်ခု လုပ်နေပြီးသား ဖြစ်သည်"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "um download já está em andamento"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -1644,6 +1794,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ဒေါင်းလုဒ်တစ်ခု ပြီးခါနီးနေသည်"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "um download está terminando"
           }
         },
         "te": {
@@ -1710,6 +1866,12 @@
             "value": "ထည့်သွင်းရေးပရိုဂရမ်ထံ လွှဲပြောင်းနေပြီးသား ဖြစ်သည်"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "uma passagem para o instalador já está em andamento"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -1772,6 +1934,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "အပ်ဒိတ်အတွက် ဦးစွာ ရွေးချယ်ရန် လိုသည်"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "uma atualização precisa de uma escolha antes"
           }
         },
         "te": {
@@ -1838,6 +2006,12 @@
             "value": "အလိုအလျောက် စစ်ဆေးမှု ပိတ်ထားသည်။ ကိုယ်တိုင် စစ်ဆေးနိုင်ဆဲဖြစ်သည်။"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "as verificações automáticas estão desativadas. você ainda pode verificar manualmente."
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -1900,6 +2074,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "အပ်ဒိတ်ရှိမရှိ စစ်ဆေးနေသည်"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "buscando atualizações"
           }
         },
         "te": {
@@ -1966,6 +2146,12 @@
             "value": "### ထပ်ထည့်ထားသည့်အရာများ\n- ယခု ကိုယ်ပိုင် Apple Silicon Mac ပေါ်တွင် မျက်နှာပြင် ခွဲခြမ်းစိတ်ဖြာမှု တစ်ခုလုံး လုပ်ဆောင်နိုင်သည်။ ဆက်တင်များတွင် စက်ပေါ်တွင် လုပ်ဆောင်မည့် ရွေးချယ်စရာကို ရွေးပါ။ ထိုလုပ်ငန်းကို စက်တွင်းတွင် လုပ်ဆောင်ပြီး မျက်နှာပြင်ပုံကွက်များအကြောင်း ဘာကိုမျှ ကလောက်ဒ် ဝန်ဆောင်မှုပေးသူထံ မပို့ပါ။ ကိုယ်တိုင် ဖွင့်မှ သုံးနိုင်ပြီး ယခု ပုံပိုင်းဆိုင်ရာအတွက်သာ ဖြစ်သည်။ မမ်မိုရီ အနည်းဆုံး 16 GB ရှိသည့် Mac လိုသည်။ ပထမဆုံး ဖွင့်ချိန်တွင် မော်ဒယ်ကို တစ်ကြိမ် ဒေါင်းလုဒ်လုပ်သည်။\n- ဂျာနယ်ကို စစ်ဆေးရန်လိုသည့်အခါ မီနူးဘားက အသိပေးပြီး ပြန်စတင်ရန် သို့မဟုတ် ကနဦး စီစဉ်သတ်မှတ်ရန် ဆက်တင်များကို ဖွင့်ပေးသည်။\n- ယခု solstone ကို Anthropic သို့မဟုတ် OpenAI အကောင့်ဖြင့် သုံးနိုင်ပြီး သီးခြား ထည့်သွင်းရန် မလိုပါ။ ဆက်တင်များတွင် ဝန်ဆောင်မှုပေးသူကို ဖွင့်သုံးပြီး ကီးကို ကူးထည့်ပါ။ လိုအပ်သည့်အရာများကို solstone က အလိုအလျောက် ထည့်သွင်းမည်။\n\n### ပြောင်းလဲထားသည့်အရာများ\n- အချိန်စဉ်ပြကွက်ကို ပြန်တည်ဆောက်ထားသည်။ ဝင်းဒိုးအကျယ် မည်မျှမဆို ကိုက်ညီသည်။ ထည့်သွင်းချက်တစ်ခုစီ၏ ရင်းမြစ်ကို ထိုနေ့သို့ သွားနိုင်သည့် လင့်ခ်နှင့်အတူ ပြသည်။ ရက်အသစ်များ ပေါင်းစည်းလာသည်နှင့် ထိုနေရာတွင်ပင် ပြန်လန်းဆန်းသည်။\n- လုပ်ရန်စာရင်းရှည်များကို ပိုမြန်စွာ ဖွင့်သည်။ စာရင်းတစ်ခုလုံးကို အစတွင် ပြမည့်အစား solstone က ပထမမျက်နှာပြင်တွင် လိုအပ်သမျှနှင့် \"ထပ်ပြ\" ခလုတ်ကို ပြသည်။\n- ဖုန်းတွဲချိတ်ခြင်း ပိုစိတ်ချရသည်။ မီနူးတွင် ခဏရပ်ထားသည့် အခြေအနေကို \"ခဏရပ်ထားသည်၊ 8 မိနစ် ကျန်သည်\" ဟု ယခု ပြသဖြင့် solstone ပြန်လည်ပတ်ရန် ကျန်သည့်အချိန်ကို သိသာစေသည်။\n\n### ပြင်ဆင်ထားသည့်အရာများ\n- ဂျာနယ်ထဲတွင် ဖွင့်မရခဲ့သည့် ဗီဒီယိုများနှင့် အသံများ ယခု မှန်ကန်စွာ ဖွင့်နိုင်သည်။ မဖွင့်နိုင်သေးသည့် ရှားပါး ဖိုင်အတွက် ပိုရှင်းသည့် စာသား ပြသည်။\n- စကားပြောသံ အလွန်များသည့် အပိုင်းကို အသံမှ စာသားပြောင်းရာတွင် လုံးဝ မအောင်မြင်နိုင်ခဲ့သည်။ ယခု အလိုအလျောက် ပြန်လုပ်နိုင်ပြီး မအောင်မြင်သည့် အပိုင်းများကို တိတ်တဆိတ် ပျောက်သွားစေမည့်အစား ပြသသည်။\n- အစက စတင်ချိန်တွင် တစ်ခါတစ်ရံ စာမျက်နှာ ဖွင့်နေရာတွင် ရပ်သွားခဲ့သည်။ 1.2.1 တွင် မီနူးဘား၏ ခဏရပ်နှင့် အမှား အိုင်ကွန်များမှ နေရောင်ပုံ ပျောက်ခဲ့သည်။ ပြဿနာ နှစ်ခုလုံးကို ပြင်ထားပြီး စနစ်တွင်း တည်ငြိမ်မှုကိုလည်း မြှင့်ထားသည်။"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "### Adicionado\n- você agora pode executar a análise da tela inteiramente no seu próprio Mac com Apple Silicon. escolha nas configurações a opção de análise no dispositivo, e esse trabalho roda neste computador, sem que nada sobre essas imagens da tela vá para um provedor de nuvem. é uma opção que você ativa, só visão por enquanto, e precisa de um Mac com pelo menos 16 GB de memória. um download único do modelo acontece na primeira vez que você ativa.\n- a barra de menus agora avisa quando o seu diário precisa de atenção e abre as configurações para reiniciar ou configurar.\n- você agora pode usar a sua conta da Anthropic ou da OpenAI no solstone sem instalar nada à parte. ative o provedor nas configurações e cole a sua chave, e o solstone instala o que precisa por conta própria.\n\n### Alterado\n- a visão da linha do tempo foi refeita. ela cabe em qualquer largura de janela, mostra de onde cada entrada veio com um link para aquele dia, e se atualiza no próprio lugar conforme os dias novos se acumulam.\n- listas de tarefas longas carregam mais rápido. o solstone agora mostra uma primeira tela focada, com um controle \"mostrar mais\", em vez de montar a lista inteira logo de início.\n- parear um celular está mais confiável, e o estado em pausa no menu agora diz \"em pausa - tempo restante: 8 min\", para o tempo de pausa que falta ficar claro quando o solstone retoma.\n\n### Corrigido\n- vídeos e áudios no seu diário que não tocavam agora tocam corretamente, com uma mensagem mais clara nos raros arquivos que ainda não tocam.\n- quando a transcrição encontrava um trecho denso de fala, ela podia falhar de vez; agora ela se recupera por conta própria, e os segmentos que falharam passam a aparecer, em vez de sumir em silêncio.\n- às vezes as páginas travavam ao carregar na primeira abertura, e os ícones de pausa e de erro na barra de menus tinham perdido o sol na 1.2.1. os dois foram resolvidos, junto com melhorias internas de estabilidade."
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -2028,6 +2214,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "အမှားရှာဖွေမှု အခြေအနေ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "estado de depuração"
           }
         },
         "te": {
@@ -2094,6 +2286,12 @@
             "value": "ရွှေ့ဆိုင်းထားသည်။ ဂျာနယ်၏ ကနဦး စီစဉ်သတ်မှတ်မှု ပြီးလျှင် ဆက်လုပ်မည်။"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "adiado, continua depois da configuração do journal."
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -2156,6 +2354,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ရွှေ့ဆိုင်းထားသည်။ ဂျာနယ် အဆင်သင့်ဖြစ်လျှင် ဆက်လုပ်မည်။"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "adiado, continua quando o seu diário estiver pronto."
           }
         },
         "te": {
@@ -2222,6 +2426,12 @@
             "value": "ဒေါင်းလုဒ် ပြီးပြီ၊ ⁨%1$@⁩။"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "download concluído, ⁨%1$@⁩."
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -2284,6 +2494,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ ဒေါင်းလုဒ်လုပ်ပြီးပါပြီ။"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ baixados."
           }
         },
         "te": {
@@ -2350,6 +2566,12 @@
             "value": "⁨%1$@⁩ ကို ဒေါင်းလုဒ်လုပ်နေသည်"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "baixando ⁨%1$@⁩"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -2412,6 +2634,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "နောက်ကွယ်တွင် အပ်ဒိတ်တစ်ခု ဒေါင်းလုဒ်လုပ်နေသည်…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "baixando uma atualização em segundo plano…"
           }
         },
         "te": {
@@ -2478,6 +2706,12 @@
             "value": "⁨%1$@⁩ ကို နောက်ကွယ်တွင် ဒေါင်းလုဒ်လုပ်နေသည်…"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "baixando ⁨%1$@⁩ em segundo plano…"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -2540,6 +2774,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "အလိုအလျောက် စစ်ဆေးမှု ဖွင့်သုံး"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ativar verificações automáticas"
           }
         },
         "te": {
@@ -2606,6 +2846,12 @@
             "value": "အပြီးသတ်နေသည်"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "finalizando"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -2668,6 +2914,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ ကို နောက်ကွယ်တွင် အပြီးသတ်နေသည်…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "terminando ⁨%1$@⁩ em segundo plano…"
           }
         },
         "te": {
@@ -2734,6 +2986,12 @@
             "value": "နောက်ကွယ်တွင် အပြီးသတ်နေသည်…"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "terminando em segundo plano…"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -2796,6 +3054,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ထည့်သွင်းပြီး ⁨%1$@⁩ ကို ပြန်စတင်"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "instalar e reiniciar ⁨%1$@⁩"
           }
         },
         "te": {
@@ -2862,6 +3126,12 @@
             "value": "⁨%1$@⁩ ကို ထည့်သွင်းနေသည်"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "instalando ⁨%1$@⁩"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -2924,6 +3194,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ က ထည့်သွင်းရေးပရိုဂရမ်ထံ လွှဲပြောင်းနေသည်။"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ está passando para o instalador."
           }
         },
         "te": {
@@ -2990,6 +3266,12 @@
             "value": "⁨%1$@⁩ ⁨%2$@⁩ ဒေါင်းလုဒ်လုပ်ရန် အဆင်သင့်ဖြစ်သည်။"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ está pronto para baixar."
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -3052,6 +3334,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "အဆင်သင့်ဖြစ်သည့်အခါ ⁨%1$@⁩ ⁨%2$@⁩ ကို သုံးနိုင်သည်"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ está pronto quando você estiver"
           }
         },
         "te": {
@@ -3118,6 +3406,12 @@
             "value": "⁨%1$@⁩ ကို နောက်တစ်ကြိမ် ပိတ်ပြီး ပြန်ဖွင့်သည့်အခါ ထည့်သွင်းမည်။"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "será aplicada na próxima vez que você encerrar e abrir ⁨%1$@⁩ de novo."
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -3180,6 +3474,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "နောက်ဆုံး စစ်ဆေးချိန် ⁨%1$@⁩"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "última verificação ⁨%1$@⁩"
           }
         },
         "te": {
@@ -3246,6 +3546,12 @@
             "value": "နောက်ဆုံး စစ်ဆေးချိန် ⁨%1$@⁩ · စစ်ဆေးမှု မအောင်မြင်ပါ"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "última verificação ⁨%1$@⁩ · a verificação falhou"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -3308,6 +3614,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "နောက်ဆုံး စစ်ဆေးချိန် ⁨%1$@⁩ · အပ်ဒိတ် မတွေ့ပါ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "última verificação ⁨%1$@⁩ · nenhuma atualização encontrada"
           }
         },
         "te": {
@@ -3374,6 +3686,12 @@
             "value": "နောက်ဆုံး စစ်ဆေးချိန် ⁨%1$@⁩ · ဗားရှင်း ⁨%2$@⁩ တွေ့သည်"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "última verificação ⁨%1$@⁩ · versão ⁨%2$@⁩ encontrada"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -3436,6 +3754,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "နောက်ဆုံး စစ်ဆေးချိန် ⁨%1$@⁩ · ဗားရှင်း ⁨%2$@⁩ ထည့်သွင်းရန် အဆင်သင့်"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "última verificação ⁨%1$@⁩ · versão ⁨%2$@⁩ pronta para instalar"
           }
         },
         "te": {
@@ -3502,6 +3826,12 @@
             "value": "ယခု နောက်ဆုံးဗားရှင်းကို ရှာနေသည်။"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "procurando a versão mais recente agora."
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -3564,6 +3894,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "အပ်ဒိတ် စစ်ဆေးမှုများသည် updates.solstone.app မှ လက်မှတ်ထိုးထားသည့် ဖိုင်များကို ရယူပြီး ဝဘ်ဆိုက်ဝင်သကဲ့သို့ သာမန် ဆာဗာ မှတ်တမ်းများ ကျန်ရှိသည်။ အသုံးပြုမှုအချက်အလက် မပို့ပါ။"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "as buscas de atualização baixam arquivos de atualização assinados de updates.solstone.app e deixam registros comuns de servidor, como uma visita a qualquer site. nenhum dado de uso é enviado."
           }
         },
         "te": {
@@ -3630,6 +3966,12 @@
             "value": "⁨%2$@⁩ အနက် ⁨%1$@⁩ ဒေါင်းလုဒ်လုပ်ပြီးပါပြီ။"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ de ⁨%2$@⁩ baixados."
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -3692,6 +4034,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ဒေါင်းလုဒ်လုပ်ထားသည့် အပ်ဒိတ်ကို ပြင်ဆင်နေသည်"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "preparando a atualização baixada"
           }
         },
         "te": {
@@ -3758,6 +4106,12 @@
             "value": "⁨%1$@⁩ ထည့်သွင်းရန် အဆင်သင့်"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pronto para instalar ⁨%1$@⁩"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -3820,6 +4174,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "v⁨%1$@⁩ ထည့်သွင်းရန် အဆင်သင့်"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pronto para instalar v⁨%1$@⁩"
           }
         },
         "te": {
@@ -3886,6 +4246,12 @@
             "value": "ထည့်သွင်းရန် ⁨%1$@⁩ ကို ပြန်စတင်"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reiniciar ⁨%1$@⁩ para instalar"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -3948,6 +4314,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ထပ်စမ်းနေသည်…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tentando novamente…"
           }
         },
         "te": {
@@ -4014,6 +4386,12 @@
             "value": "အပ်ဒိတ်ကို ဒေါင်းလုဒ်လုပ်ပြီးပါပြီ။ လိုအပ်သည့်အခါ ထည့်သွင်းရန် အဆင်သင့်ဖြစ်သည်။ ⁨%1$@⁩"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a atualização está baixada e pronta quando você estiver. ⁨%1$@⁩"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -4076,6 +4454,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "အပ်ဒိတ်ကို ဒေါင်းလုဒ်လုပ်ပြီးပါပြီ။ ⁨%1$@⁩ ပြန်စတင်ချိန် ထည့်သွင်းမည်။ ⁨%2$@⁩"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a atualização está baixada e será instalada quando ⁨%1$@⁩ abrir de novo. ⁨%2$@⁩"
           }
         },
         "te": {
@@ -4142,6 +4526,12 @@
             "value": "ဤဗားရှင်းက အပ်ဒိတ်ရှိမရှိ အလိုအလျောက် မစစ်ဆေးနိုင်ပါ။ ⁨%1$@⁩ မှ နောက်ဆုံးဗားရှင်းကို ဒေါင်းလုဒ်လုပ်ပါ။"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "este build não consegue buscar atualizações por conta própria. baixe a mais recente em ⁨%1$@⁩."
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -4204,6 +4594,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "အပ်ဒိတ် စစ်ဆေးမှု လောလောဆယ် မလုပ်ဆောင်ပါ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "as buscas de atualização não estão em execução agora"
           }
         },
         "te": {
@@ -4270,6 +4666,12 @@
             "value": "ဤဗားရှင်းတွင် အပ်ဒိတ်များ မရနိုင်ပါ"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "as atualizações não estão disponíveis neste build"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -4332,6 +4734,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "အပ်ဒိတ်များ မရနိုင်ပါ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "atualizações indisponíveis"
           }
         },
         "te": {
@@ -4398,6 +4806,12 @@
             "value": "ဗားရှင်း ⁨%1$@⁩ ရရှိနိုင်ပါပြီ"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a versão ⁨%1$@⁩ está disponível"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -4460,6 +4874,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "အပ်ဒိတ်လုပ်ပေးသည့် ပရိုဂရမ် ပြီးရန် စောင့်နေသည်"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aguardando o atualizador terminar"
           }
         },
         "te": {
@@ -4526,6 +4946,12 @@
             "value": "ယခု စစ်ဆေးမရပါ။"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "não foi possível verificar agora."
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -4588,6 +5014,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ယခု စစ်ဆေးမရပါ။ ဗားရှင်း ⁨%1$@⁩ ကို ယခင်က တွေ့ရှိခဲ့သည်။"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "não foi possível verificar agora. a versão ⁨%1$@⁩ foi encontrada antes."
           }
         },
         "te": {
@@ -4654,6 +5086,12 @@
             "value": "အပ်ဒိတ် ထည့်သွင်းရန် အဆင်သင့်ဖြစ်သည့်အခါ ⁨%1$@⁩ က အသိပေးမည်။"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ avisa quando a atualização estiver pronta para instalar."
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -4716,6 +5154,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "အပ်ဒိတ် အဆင်သင့်ဖြစ်နေသည်မှာ ရက်အနည်းငယ် ရှိပြီ။ ထည့်သွင်းရန် ⁨%1$@⁩ အက်ပ်ကို ယခု ပြန်စတင်ပါ၊ သို့မဟုတ် \"နောက်မှ\" ကို ရွေးပါ။ ⁨%2$@⁩"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "uma atualização está pronta há alguns dias. reinicie o app ⁨%1$@⁩ agora para instalá-la, ou escolha depois. ⁨%2$@⁩"
           }
         },
         "te": {
@@ -4782,6 +5226,12 @@
             "value": "ရွှေ့ဆိုင်းထားသည့် အပ်ဒိတ်"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "atualização adiada"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -4844,6 +5294,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ရွှေ့ဆိုင်းထားသည့် အပ်ဒိတ် ⁨%1$@⁩"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "atualização adiada ⁨%1$@⁩"
           }
         },
         "te": {
@@ -4910,6 +5366,12 @@
             "value": "solstone အက်ပ် ပြန်စတင်စဉ် လက်ခံရရှိမှု ခဏရပ်မည်။"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a recepção fica em pausa enquanto o app solstone reinicia."
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -4974,6 +5436,12 @@
             "value": "⁨%1$@⁩ ⁨%2$@⁩ ထည့်သွင်းရန် စောင့်နေသည်"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩ está aguardando instalação"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -5033,6 +5501,12 @@
           }
         },
         "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "your journal will be unavailable while the ⁨%1$@⁩ app restarts."
@@ -5102,6 +5576,12 @@
             "value": "နောက်မှ"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "depois"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -5164,6 +5644,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "မသိရသေးပါ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "desconhecido"
           }
         },
         "te": {

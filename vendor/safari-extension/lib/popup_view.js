@@ -114,6 +114,7 @@
     const pageWords = Copy ? Copy.pageCopy(state.brand) : null;
 
     let pageState;
+    let pageStateKind = "";
     let pageNote = "";
     let pageNoteKey = "";
     const leaveOutBlocked = Copy?.leaveOutNeedsAccess ? Copy.leaveOutNeedsAccess(state) : false;
@@ -128,21 +129,26 @@
 
     if (pageKind === "private" && pageWords) {
       pageState = pageWords.privateState;
+      pageStateKind = "private";
       pageNote = pageWords.privateNote;
       siteAction = null;
     } else if (pageKind === "restricted" && pageWords) {
       pageState = pageWords.restrictedState;
+      pageStateKind = "restricted";
       siteAction = null;
     } else if (isEverySite && pageKind !== "web" && pageWords) {
       pageKind = "unknown";
       pageState = pageWords.unknownState;
+      pageStateKind = "unknown";
       pageNote = pageWords.unknownNote;
       siteAction = null;
     } else if (!page.ok) {
       pageState = t("browser.popup.cantadd");
+      pageStateKind = "cant-add";
       siteAction = { id: "add-site", label: t("browser.chrome.addthissite"), disabled: true, primary: true };
     } else if (isEffectivelyLeftOut) {
       pageState = t("browser.popup.leftout");
+      pageStateKind = "excluded";
       pageNoteKey = Copy?.popupNoteKey ? Copy.popupNoteKey(state, page, "left-out") : "";
       const rawLeftOutNote = pageNoteKey && Copy ? Copy[pageNoteKey] : "";
       pageNote = typeof rawLeftOutNote === "function" ? rawLeftOutNote(state.brand) : (rawLeftOutNote || "");
@@ -158,12 +164,14 @@
       const site = H.siteHostname(page.host);
       const row = globalThis.SolstoneStatus.siteRow(page.origin, state, extras);
       pageState = row.label;
+      pageStateKind = row.kind;
       if (row.kind === "denied-by-browser" && pageWords) pageNote = pageWords.deniedNote;
       else if (leaveOutBlocked) pageNote = Copy.LEAVE_OUT_NEEDS_ACCESS;
       else if (pageWords && (state.broadGranted === true || state.broadGrant === true)) pageNote = pageWords.leaveOutNote(site);
       siteAction = leaveOutBlocked ? null : { id: "exclude-site", site, label: t("browser.popup.leaveoutthis"), disabled: false, primary: true };
     } else if (!isPageAllowed) {
       pageState = t("browser.popup.notadded");
+      pageStateKind = "not-added";
       pageNoteKey = Copy?.popupNoteKey ? Copy.popupNoteKey(state, page, "not-added") : "";
       const rawNotAddedNote = pageNoteKey && Copy ? Copy[pageNoteKey] : "";
       pageNote = typeof rawNotAddedNote === "function" ? rawNotAddedNote(state.brand) : (rawNotAddedNote || "");
@@ -176,8 +184,9 @@
     } else {
       const pageRow = siteRows.find((r) => r.origin === pageSite) || (globalThis.SolstoneStatus
         ? globalThis.SolstoneStatus.siteRow(pageSite, state, extras)
-        : { label: "" });
+        : { kind: "", label: "" });
       pageState = pageRow.label;
+      pageStateKind = pageRow.kind || "";
       const siteName = H?.displayOrigin ? H.displayOrigin(pageSite) : pageSite;
       siteAction = { id: "remove-site", origin: pageSite, label: pageSite === page.origin ? t("browser.popup.removethis") : t("browser.popup.removehost", { arg1: siteName }), disabled: false, primary: false };
     }
@@ -188,6 +197,7 @@
     if (state.permissionsUnavailable === true && siteAction?.id === "add-site") {
       if (!isPageAllowed && page.ok && !isEffectivelyLeftOut && !isEverySite) {
         pageState = Copy.actionFailure("permissions_unavailable", state.brand);
+        pageStateKind = "permissions-unavailable";
       }
       siteAction = null;
     }
@@ -280,6 +290,7 @@
       kind: pageKind,
       host: pageKind === "web" || pageKind === "private" ? page.host || t("browser.popup.thispage") : t("browser.popup.thispage"),
       state: pageState,
+      stateKind: pageStateKind,
       note: pageNote,
       pageNoteKey,
       siteAction,

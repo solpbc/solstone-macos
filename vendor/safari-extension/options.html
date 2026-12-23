@@ -156,6 +156,17 @@
         border-top: 1px solid var(--line);
       }
       .site:first-child { border-top: 0; }
+      .site-issue {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 3px 8px;
+        padding: 9px 0;
+        border-top: 1px solid var(--line);
+      }
+      .site-issue:first-child { border-top: 0; padding-top: 0; }
+      .site-issue .site-host, .site-issue .w { grid-column: 1; }
+      .site-issue .w { color: var(--soft); font-size: 12px; }
+      .site-issue button { grid-column: 2; grid-row: 1 / span 2; align-self: center; min-height: 24px; padding: 3px 10px; font-size: 12px; }
       .site-copy { min-width: 0; overflow-wrap: anywhere; }
       .site-host { font-weight: 600; overflow-wrap: anywhere; }
       .site-state { color: var(--soft); font-size: 12px; }
@@ -246,6 +257,8 @@
         border-top: 1px solid var(--line);
       }
       .mobile .site:first-child { border-top: 0; }
+      .mobile .site-issue { padding: 8px 16px; }
+      .mobile .site-issue:first-child { padding-top: 8px; }
       .mobile .site-host { font-size: 17px; font-weight: 400; }
       .mobile .site-state { font-size: 13px; }
       .mobile .site button {
@@ -388,6 +401,7 @@
             <span id="statusStateChip" class="state-chip calm"></span>
           </div>
           <p id="statusReason" class="muted" hidden></p>
+          <p id="statusNote" class="muted" hidden></p>
           <div id="statusAlso"></div>
           <div id="statusActions"></div>
         </section>

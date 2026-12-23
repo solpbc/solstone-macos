@@ -222,10 +222,12 @@
     return "h:" + hashStr(type + "|" + depth + "|" + sliceCodePoints(text, 200));
   }
 
-  // Pure: reduce the page address before it leaves the page, so query strings,
-  // fragments, and user:pass@ credentials never reach the worker, storage, or
-  // the wire. `.origin` drops credentials and keeps an explicit port, matching
-  // `site` = `location.host`.
+  // Pure: reduce a page address to origin + path, so query strings, fragments,
+  // and user:pass@ credentials never reach storage or the wire. The page never
+  // sends its own address: the router applies this to the browser-reported
+  // sender URL when a skim arrives, and the native outbox applies it again
+  // before handing a record to the app. `.origin` drops credentials and keeps
+  // an explicit port, matching `site` = the URL's host.
   function originPath(href) {
     if (typeof href !== "string") return "";
     try {

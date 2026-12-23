@@ -41,7 +41,7 @@ const PortController = globalThis.SolstoneNativePort;
 const Outbox = globalThis.SolstoneNativeOutbox;
 const Status = globalThis.SolstoneStatus;
 
-const VERSION = "0.5.10";
+const VERSION = "0.5.11";
 const ALARM_NAME = "native-port";
 
 const CONTENT_SCRIPT_FILES = [
@@ -275,6 +275,23 @@ async function paintToolbar(status) {
     }
   });
   await badgeChain.catch(() => {});
+  if (paintEpoch === currentPaint) await redrawSafariToolbar();
+}
+
+// Safari on the Mac can leave the toolbar button that was showing when the
+// extension was turned on with the icon it started with, until a tab switch:
+// changes to the extension's own icon don't redraw it. Calling enable() for the
+// button's tab redraws it, and from then on Safari passes the extension's icon
+// changes on to that button too. enable() changes nothing else, since the
+// extension never disables its button.
+async function redrawSafariToolbar() {
+  if (globalThis.SolstoneSafariPort?.isSafari(chrome.runtime) !== true) return;
+  try {
+    const tabs = await chrome.tabs.query({ active: true });
+    await Promise.all(tabs.map((tab) => chrome.action.enable(tab.id)));
+  } catch (_e) {
+    // A tab closed under us: there's no button left to redraw.
+  }
 }
 
 // The owner coming back to the browser, often straight from opening the

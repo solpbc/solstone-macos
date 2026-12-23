@@ -50,7 +50,8 @@
       return true;
     }
     if (action.id === "dismiss-loss") {
-      await cmd({ cmd: "dismissLoss", seq: action.seq || effects.lossSeq?.() });
+      const result = await cmd({ cmd: "dismissLoss", seq: action.seq || effects.lossSeq?.() });
+      if (result?.error || result?.ok === false) effects.showError(result?.error || "storage_error");
       await refresh();
       return true;
     }

@@ -415,10 +415,6 @@ globalThis.SolstoneI18nContracts = {
     "arguments": [],
     "selector": null
   },
-  "browser.copy.browsermenu": {
-    "arguments": [],
-    "selector": null
-  },
   "browser.copy.browsername": {
     "arguments": [
       {
@@ -484,6 +480,34 @@ globalThis.SolstoneI18nContracts = {
     }
   },
   "browser.copy.couldntstart": {
+    "arguments": [],
+    "selector": null
+  },
+  "browser.copy.declineddesktop": {
+    "arguments": [
+      {
+        "name": "browser",
+        "type": "string"
+      }
+    ],
+    "selector": {
+      "name": "browser",
+      "type": "string",
+      "enum_values": [
+        "firefox",
+        "edge",
+        "chrome",
+        "safari",
+        "other"
+      ],
+      "enum_default": "other"
+    }
+  },
+  "browser.copy.declinedipad": {
+    "arguments": [],
+    "selector": null
+  },
+  "browser.copy.declinediphone": {
     "arguments": [],
     "selector": null
   },
@@ -608,14 +632,19 @@ globalThis.SolstoneI18nContracts = {
     "arguments": [],
     "selector": null
   },
-  "browser.copy.everysiteleftout": {
+  "browser.copy.everysiteexcluded": {
     "arguments": [
       {
-        "name": "value1",
-        "type": "string"
+        "name": "count",
+        "type": "cardinal",
+        "numeric_style": "ungrouped",
+        "min": 0
       }
     ],
-    "selector": null
+    "selector": {
+      "name": "count",
+      "type": "cardinal"
+    }
   },
   "browser.copy.extensionleftout": {
     "arguments": [],
@@ -870,19 +899,6 @@ globalThis.SolstoneI18nContracts = {
     ],
     "selector": null
   },
-  "browser.copy.permissiondeclinedonlythesites": {
-    "arguments": [
-      {
-        "name": "value1",
-        "type": "string"
-      },
-      {
-        "name": "value2",
-        "type": "string"
-      }
-    ],
-    "selector": null
-  },
   "browser.copy.permissionschanged": {
     "arguments": [
       {
@@ -997,15 +1013,6 @@ globalThis.SolstoneI18nContracts = {
     "arguments": [],
     "selector": null
   },
-  "browser.copy.sharingexcluded": {
-    "arguments": [
-      {
-        "name": "count",
-        "type": "string"
-      }
-    ],
-    "selector": null
-  },
   "browser.copy.sheettitle": {
     "arguments": [
       {
@@ -1098,7 +1105,7 @@ globalThis.SolstoneI18nContracts = {
     "arguments": [],
     "selector": null
   },
-  "browser.copy.step3body": {
+  "browser.copy.step3desktop": {
     "arguments": [
       {
         "name": "browser",
@@ -1117,6 +1124,14 @@ globalThis.SolstoneI18nContracts = {
       ],
       "enum_default": "other"
     }
+  },
+  "browser.copy.step3ipad": {
+    "arguments": [],
+    "selector": null
+  },
+  "browser.copy.step3iphone": {
+    "arguments": [],
+    "selector": null
   },
   "browser.copy.stepextensionsleft": {
     "arguments": [],
@@ -1234,10 +1249,6 @@ globalThis.SolstoneI18nContracts = {
     "arguments": [],
     "selector": null
   },
-  "browser.extension.extensionsbuttonsafaris": {
-    "arguments": [],
-    "selector": null
-  },
   "browser.extension.extensiontakesnothingfrom": {
     "arguments": [],
     "selector": null
@@ -1251,10 +1262,6 @@ globalThis.SolstoneI18nContracts = {
     "selector": null
   },
   "browser.extension.onlysitessafarialready": {
-    "arguments": [],
-    "selector": null
-  },
-  "browser.extension.safarispagemenu": {
     "arguments": [],
     "selector": null
   },

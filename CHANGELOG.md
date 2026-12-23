@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- the solstone app on your mac and its Safari extension now come in Brazilian Portuguese. the journal window inside the app stays in English.
+
 ### Changed
 
 - in Spanish, French, German and Italian, wording across the solstone app on your mac is corrected and reads more naturally. a few lines in Simplified Chinese are corrected too, mostly on the import page.

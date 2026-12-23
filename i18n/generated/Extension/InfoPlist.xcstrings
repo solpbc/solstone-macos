@@ -46,6 +46,12 @@
             "value": "solstone"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -105,6 +111,12 @@
           }
         },
         "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "solstone"

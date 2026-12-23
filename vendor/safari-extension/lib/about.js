@@ -37,7 +37,9 @@
     let own = t("browser.about.extensionversion", {value1: String(version).replace(/^v/, "")});
     if (facts?.os) own += ` \u00b7 ${facts.os}${facts.os_version ? " " + facts.os_version : ""}`;
     if (facts?.arch) own += ` \u00b7 ${arch(facts.arch)}`;
-    let journal = facts?.journal_line || t("browser.about.journalunknown");
+    let journal = !facts?.journal_line || facts.journal_line === "journal unknown"
+      ? t("browser.about.journalunknown")
+      : facts.journal_line;
     if (facts && facts.journal_line !== "journal unknown" && !facts.journal_current && facts.journal_seen_at_epoch_secs !== null) {
       journal += t("browser.about.lastseen", {value1: String(age(Math.max(0, Math.floor(now - facts.journal_seen_at_epoch_secs))))});
     }

@@ -329,7 +329,7 @@
           action: null,
           connecting: null,
         });
-        if (custody?.full === true && !items.some(it => it.kind === "app-store-full")) {
+        if (!mobile() && custody?.full === true && !items.some(it => it.kind === "app-store-full")) {
           items.push({
             layer: 4,
             kind: "app-store-full",
@@ -639,7 +639,7 @@
     const C = globalThis.SolstoneCopy;
     status = status || {};
     extras = extras || {};
-    const bName = C ? C.browserName(status.brand) : t("browser.copy.browsername", {brand:"other"});
+    const bKey = C?.brandKey ? C.brandKey(status.brand) : (["firefox", "edge", "chrome", "safari"].includes(status.brand) ? status.brand : "other");
     const registrations = status.registration || status.siteErrors?.registration || {};
     const enqueueErrors = status.enqueue || status.siteErrors?.enqueue || {};
     const registration = registrations[entry];
@@ -678,7 +678,7 @@
 
     const fault = status.faults instanceof Map ? status.faults.get(entry) : status.faults?.[entry];
     if (fault === "denied") {
-      return { kind: "denied-by-browser", label: t("browser.copy.denyingsite", { browser: bName }), action: null };
+      return { kind: "denied-by-browser", label: t("browser.copy.denyingsite", { browser: bKey }), action: null };
     }
     if (fault === "unknown") {
       return { kind: "unknown", label: t("browser.copy.unknownstate"), action: null };

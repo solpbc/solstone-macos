@@ -90,6 +90,9 @@
         const bareMax = parseLocale(lang)?.maximize();
         if (bareMax && bareMax.script === max.script) return lang;
       }
+      // Brazilian Portuguese is the only Portuguese we ship, so every
+      // Latin-script Portuguese preference reads it.
+      if (lang === "pt" && max.script === "Latn" && hasPackagedLocale("pt-BR")) return "pt-BR";
       if (!loc.script || loc.script === "Latn") {
         const sibling = SIBLING_LOCALES[loc.baseName.toLowerCase()];
         if (sibling && hasPackagedLocale(sibling)) return sibling;

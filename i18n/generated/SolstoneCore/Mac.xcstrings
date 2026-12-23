@@ -46,6 +46,12 @@
             "value": "⁨%1$@⁩ · နောက်ဆုံးတွေ့ရှိချိန် ⁨%2$@⁩"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ · visto pela última vez ⁨%2$@⁩"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -110,6 +116,12 @@
             "value": "macos အတွက် solstone အက်ပ်"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "app solstone para macos"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -169,6 +181,12 @@
           }
         },
         "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "journal"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "journal"
@@ -238,6 +256,12 @@
             "value": "⁨%1$@⁩ ကို မသိပါ"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ desconhecido"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -297,6 +321,12 @@
           }
         },
         "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "⁨%1$@⁩ ⁨%2$@⁩"
@@ -366,6 +396,12 @@
             "value": "solstone အက်ပ်"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o app solstone"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -428,6 +464,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "သင့်ဂျာနယ်"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "seu diário"
           }
         },
         "te": {
@@ -494,6 +536,12 @@
             "value": "solstone ၏ အခြားအစိတ်အပိုင်းတစ်ခု"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "outra parte do solstone"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -558,6 +606,12 @@
             "value": "၎င်းတို့ကို ဆက်လည်ပတ်စေသည့် အထောက်အကူပရိုဂရမ်"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o auxiliar que os mantém em execução"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -620,6 +674,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "သီးသန့်ကွန်ရက်"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a rede privada"
           }
         },
         "te": {

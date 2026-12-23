@@ -241,6 +241,8 @@
       }
       .mobile .page-learn summary::-webkit-details-marker { display: none; }
       .mobile .page-learn p { margin: 8px 0 0; }
+      .mobile .page-learn ul { margin: 8px 0 0; padding-left: 20px; }
+      .mobile .page-learn li { margin-top: 6px; padding-left: 2px; }
       .mobile #siteCount { margin-top: 12px; padding: 0; }
       .mobile .site-count {
         min-height: 50px;
@@ -306,7 +308,7 @@
         <div id="actionMessage" class="action-message" aria-live="polite"></div>
         <details id="pageLearn" class="page-learn" hidden>
           <summary data-i18n="browser.popup.whattakes"></summary>
-          <p id="pageLearnWhat"></p>
+          <div id="pageLearnWhat"></div>
           <p id="pageLearnUnsent"></p>
           <p id="pageLearnWhere"></p>
         </details>

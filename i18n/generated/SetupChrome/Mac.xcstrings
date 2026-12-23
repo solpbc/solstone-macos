@@ -46,6 +46,12 @@
             "value": "⁨%1$@⁩ ⁨%2$@⁩"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ ⁨%2$@⁩"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -110,6 +116,12 @@
             "value": "⁨%1$@⁩၊ ⁨%2$@⁩"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩, ⁨%2$@⁩"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -172,6 +184,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "မျက်နှာပြင်"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tela"
           }
         },
         "te": {

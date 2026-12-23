@@ -18,8 +18,14 @@
     return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
+  const KNOWN_BRANDS = ["firefox", "edge", "chrome", "safari"];
+
+  function brandKey(brand) {
+    return KNOWN_BRANDS.includes(brand) ? brand : "other";
+  }
+
   function browserName(brand) {
-    return t("browser.copy.browsername", {brand: ["firefox", "edge", "chrome", "safari"].includes(brand) ? brand : "other"});
+    return t("browser.copy.browsername", {brand: brandKey(brand)});
   }
 
   const WARM_CARD = [
@@ -39,7 +45,7 @@
   })();
   const MOBILE = PLACE !== "this computer";
   // Safari on iPad opens extensions from a button in its address bar; its page menu lists none.
-  const SAFARI_MENU = PLACE === "this ipad" ? t("browser.extension.extensionsbuttonsafaris") : t("browser.extension.safarispagemenu");
+  const IPAD = PLACE === "this ipad";
 
   const disclosure = (place) => {
     const surface = place === "computer" ? "desktop" : "mobile";
@@ -153,7 +159,7 @@
 
   function addHelp(brand) {
     if (MOBILE) return t("browser.extension.addingsitecoversevery");
-    return `${ADD_HELP} ${t("browser.copy.addhelpjoined", {browser:brand || "other"})}`;
+    return `${ADD_HELP} ${t("browser.copy.addhelpjoined", {browser: brandKey(brand)})}`;
   }
 
   function leftOutSummary(n) {
@@ -261,6 +267,7 @@
 
   // What the settings page says about the browser's own grant.
   function accessCopy(brand) {
+    const bKey = brandKey(brand);
     const bName = browserName(brand);
     const safari = brand === "safari";
     return {
@@ -281,33 +288,35 @@
         t("browser.copy.stepotherwebsites"),
       ] : [],
       returnNote: safari ? t("browser.copy.returnnote") : "",
-      allowLabel: safari ? t("browser.copy.allowin", { browser: bName }) : SHARE_EVERY_SITE,
+      allowLabel: safari ? t("browser.copy.allowin", { browser: bKey }) : SHARE_EVERY_SITE,
       checkLabel: t("browser.copy.checkagain"),
-      checking: t("browser.copy.checking", { browser: bName }),
+      checking: t("browser.copy.checking", { browser: bKey }),
       nowAllowed: t("browser.copy.nowallowseverywebsiteevery", {value1: String(bName)}),
       stillMissing: safari
         ? (MOBILE ? t("browser.extension.safaristillisnt") : t("browser.extension.safaristillisnt2"))
         : t("browser.copy.stillisntallowingevery", {value1: String(bName)}),
-      declined: t("browser.copy.permissiondeclinedonlythesites", {value1: String(bName), value2: String(safari && MOBILE ? SAFARI_MENU : t("browser.copy.browsermenu"))}),
+      declined: safari && MOBILE
+        ? t(IPAD ? "browser.copy.declinedipad" : "browser.copy.declinediphone")
+        : t("browser.copy.declineddesktop", { browser: bKey }),
       failedTitle: t("browser.copy.couldntstart"),
-      failedBody: t("browser.copy.failedbody", { browser: bName }),
+      failedBody: t("browser.copy.failedbody", { browser: bKey }),
       retryLabel: t("browser.copy.tryagain"),
-      deniedTitle: safari ? t("browser.copy.deniedtitle", { browser: "safari" }) : t("browser.copy.deniedtitle", { browser: bName }),
+      deniedTitle: t("browser.copy.deniedtitle", { browser: bKey }),
       deniedHelp: safari ? (MOBILE ? t("browser.copy.accessdeniedhelp", { surface: "safari-mobile" }) : t("browser.copy.accessdeniedhelp", { surface: "safari-desktop" })) : "",
     };
   }
 
   // The page block's own words for pages the extension can't or won't read.
   function pageCopy(brand) {
-    const bName = browserName(brand);
+    const bKey = brandKey(brand);
     const safari = brand === "safari";
     return {
       privateState: MOBILE ? t("browser.copy.privatestate", { surface: "mobile" }) : t("browser.copy.privatestate", { surface: "desktop" }),
       privateNote: MOBILE ? t("browser.copy.privatenote", { surface: "mobile" }) : t("browser.extension.extensiontakesnothingfrom"),
-      restrictedState: t("browser.copy.restricted", { browser: bName }),
+      restrictedState: t("browser.copy.restricted", { browser: bKey }),
       unknownState: t("browser.copy.unknownstate"),
       unknownNote: safari ? (MOBILE ? t("browser.copy.unknownnote", { surface: "safari-mobile" }) : t("browser.copy.unknownnote", { surface: "safari-desktop" })) : "",
-      deniedState: t("browser.copy.denyingsite", { browser: bName }),
+      deniedState: t("browser.copy.denyingsite", { browser: bKey }),
       deniedNote: safari ? (MOBILE ? t("browser.copy.deniednote", { surface: "safari-mobile" }) : t("browser.copy.deniednote", { surface: "safari-desktop" })) : "",
       leaveOutNote: (host) => wholeSite(host)
         ? t("browser.copy.leaveoutnote", { host: escapeToken(host), scope: "whole" })
@@ -316,15 +325,14 @@
   }
 
   function sharingSummary(isEverySite, siteCount, excludedCount = 0) {
-    if (isEverySite) return excludedCount > 0 ? t("browser.copy.sharingexcluded", {count:String(excludedCount)}) : t("browser.copy.sharingevery");
+    if (isEverySite) return excludedCount > 0 ? t("browser.copy.everysiteexcluded", {count:excludedCount}) : t("browser.copy.sharingevery");
     if (siteCount === 0) return t("browser.status.nosites");
     return t("browser.popup.sitecountonly", {count:siteCount});
   }
 
   function step3Body(brand) {
-    return MOBILE
-      ? `open a site you want to share, open solstone from ${SAFARI_MENU}, and choose add this site. ${browserName(brand)} will ask you to allow it.`
-      : `open a site you want to share, open solstone from your browser's toolbar or extensions menu, and choose add this site. ${browserName(brand)} will ask you to allow it.`;
+    if (MOBILE) return t(IPAD ? "browser.copy.step3ipad" : "browser.copy.step3iphone");
+    return t("browser.copy.step3desktop", { browser: brandKey(brand) });
   }
 
   // Linux reasons. Only the can't-reach one is called: the others wait on
@@ -366,7 +374,7 @@
   // never reach the owner; each line says what happened and what follows.
   function classifyFailure(raw, brandInput) {
     const s = raw == null ? "" : String(raw);
-    if (RESTRICTED.test(s)) return t("browser.copy.restricted", { browser: browserName(brandInput) });
+    if (RESTRICTED.test(s)) return t("browser.copy.restricted", { browser: brandKey(brandInput) });
     if (s === "failed" || s === "registration_failed") return t("browser.copy.failrestartsite");
     if (s === "enqueue_failed" || s === "storage_error") return t("browser.copy.failpageretry");
     if (s === "outbox-full") return t("browser.copy.failsitefull");
@@ -377,14 +385,14 @@
   // What a button says when its action didn't work.
   function actionFailure(raw, brandInput) {
     const s = raw == null ? "" : String(raw);
-    if (RESTRICTED.test(s)) return t("browser.copy.restricted", { browser: browserName(brandInput) });
+    if (RESTRICTED.test(s)) return t("browser.copy.restricted", { browser: brandKey(brandInput) });
     if (s === "storage_error") return t("browser.copy.failsave");
-    if (s === "permissions_changed") return t("browser.copy.permissionschanged", { browser: browserName(brandInput) });
+    if (s === "permissions_changed") return t("browser.copy.permissionschanged", { browser: brandKey(brandInput) });
     if (["capture_unavailable", "permission_not_granted", "registration_failed", "invalid_phase"].includes(s)) return t("browser.copy.failadd");
     if (s === "missing_consent") return t("browser.copy.failsetupfirst");
     if (s === "invalid_host" || s === "invalid_origin") return FIELD_ERROR;
     if (s === "site_excluded") return t("browser.copy.failleftout");
-    if (s === "permissions_unavailable") return t("browser.copy.couldntcheck", { browser: browserName(brandInput) });
+    if (s === "permissions_unavailable") return t("browser.copy.couldntcheck", { browser: brandKey(brandInput) });
     return t("browser.copy.failgeneric");
   }
 
@@ -392,6 +400,7 @@
     PLACE,
     MOBILE,
     escapeToken,
+    brandKey,
     browserName,
     WARM_CARD,
     DESKTOP_DISCLOSURE,

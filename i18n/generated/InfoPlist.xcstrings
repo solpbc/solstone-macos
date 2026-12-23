@@ -46,6 +46,12 @@
             "value": "solstone"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -105,6 +111,12 @@
           }
         },
         "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solstone"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "solstone"
@@ -174,6 +186,12 @@
             "value": "solstone အက်ပ်က ၎င်းနှင့် မျှဝေသည့်အရာကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o app solstone recebe o que você compartilha com ele, e tudo isso vai para o seu diário."
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -236,6 +254,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "solstone အက်ပ်က ၎င်းနှင့် မျှဝေသည့်အရာကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o app solstone recebe o que você compartilha com ele, e tudo isso vai para o seu diário."
           }
         },
         "te": {
@@ -302,6 +326,12 @@
             "value": "solstone အက်ပ်က ၎င်းနှင့် မျှဝေသည့်အရာကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o app solstone recebe o que você compartilha com ele, e tudo isso vai para o seu diário."
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -364,6 +394,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "solstone အက်ပ်က ၎င်းနှင့် မျှဝေသည့်အရာကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o app solstone recebe o que você compartilha com ele, e tudo isso vai para o seu diário."
           }
         },
         "te": {
@@ -430,6 +466,12 @@
             "value": "© 2026 sol pbc။ အခွင့်အရေးအားလုံးကို ရယူထားသည်။"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "© 2026 sol pbc. todos os direitos reservados."
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -492,6 +534,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "solstone အက်ပ်က ထည့်သွင်းသည့်အခါ ဤ mac ပေါ်ရှိ Apple Notes မှ သင့်မှတ်စုများကို ဖတ်ရှုပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o app solstone lê as suas notas do app Notas neste mac quando você as importa, e tudo vai para o seu diário."
           }
         },
         "te": {
@@ -558,6 +606,12 @@
             "value": "solstone အက်ပ်က သင့်ဓာတ်ပုံစုထဲရှိ ဓာတ်ပုံများ၏ အသေးစိတ်အချက်အလက်များကို ဖတ်ရှုပြီး သင့်ဂျာနယ် ရွေးချယ်သည့် ဓာတ်ပုံများ၏ မိတ္တူအသေးများကိုသာ လက်ခံကာ သင့်ဂျာနယ်ထဲသို့ ထည့်သွင်းသည်။ သင့်ဓာတ်ပုံစုထဲတွင် မည်သည့်အရာမျှ မပြောင်းလဲဘဲ ဖျောက်ထားသည့် ဓာတ်ပုံများကို မည်သည့်အခါမျှ မဖတ်ပါ။"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o app solstone lê os detalhes das fotos na sua biblioteca e recebe cópias pequenas só das fotos que o seu diário escolhe, adicionando-as ao seu diário. nada na sua biblioteca é alterado, e fotos ocultas nunca são lidas."
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -620,6 +674,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "solstone အက်ပ်သည် သင်စစ်ဆေးခိုင်းသည့် Downloads ထဲမှ ထုတ်ယူဖိုင်များကို ရှာပေးသည် သို့မဟုတ် သင်ရွေးသည့် ဖိုင်တွဲများမှ မှတ်စု၊ စခရင်ရှော့ သို့မဟုတ် ဖိုင်များကို လက်ခံပြီး သင်ရွေးသည့်အရာသာ သင့်ဂျာနယ်ထဲ ရောက်မည်။"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o app solstone procura exportações que você pede para verificar em Downloads, ou recebe notas, capturas de tela ou arquivos das pastas que você escolhe, e só o que você escolhe vai para o seu diário."
           }
         },
         "te": {
@@ -686,6 +746,12 @@
             "value": "solstone အက်ပ်သည် သင်စစ်ဆေးခိုင်းသည့် Documents ထဲမှ ထုတ်ယူဖိုင်များကို ရှာပေးသည် သို့မဟုတ် သင်ရွေးသည့် ဖိုင်တွဲများမှ မှတ်စု၊ စခရင်ရှော့ သို့မဟုတ် ဖိုင်များကို လက်ခံပြီး သင်ရွေးသည့်အရာသာ သင့်ဂျာနယ်ထဲ ရောက်မည်။"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o app solstone procura exportações que você pede para verificar em Documentos, ou recebe notas, capturas de tela ou arquivos das pastas que você escolhe, e só o que você escolhe vai para o seu diário."
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -748,6 +814,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "solstone အက်ပ်သည် စခရင်ရှော့ ဖွင့်ထားသည့်အခါ Desktop မှ စခရင်ရှော့များ၊ သို့မဟုတ် သင်ရွေးသည့် ဖိုင်တွဲများမှ မှတ်စုနှင့် ဖိုင်များကို လက်ခံသည်၊ သို့မဟုတ် သင်မေးသည့်အခါ Desktop တွင် ထုတ်ယူဖိုင်များ စစ်ဆေးပေးပြီး သင်ရွေးသည့်အရာသာ သင့်ဂျာနယ်ထဲ ရောက်မည်။"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o app solstone recebe as capturas de tela na Mesa quando você ativa as capturas de tela, ou notas e arquivos das pastas que você escolhe, ou verifica a Mesa em busca de exportações quando você pede, e só o que você escolhe vai para o seu diário."
           }
         },
         "te": {

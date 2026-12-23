@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>solstone</string>
+	<key>CFBundleName</key>
+	<string>solstone</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>o app solstone lê as suas notas do app Notas neste mac quando você as importa, e tudo vai para o seu diário.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>o app solstone recebe as capturas de tela na Mesa quando você ativa as capturas de tela, ou notas e arquivos das pastas que você escolhe, ou verifica a Mesa em busca de exportações quando você pede, e só o que você escolhe vai para o seu diário.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>o app solstone procura exportações que você pede para verificar em Documentos, ou recebe notas, capturas de tela ou arquivos das pastas que você escolhe, e só o que você escolhe vai para o seu diário.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>o app solstone procura exportações que você pede para verificar em Downloads, ou recebe notas, capturas de tela ou arquivos das pastas que você escolhe, e só o que você escolhe vai para o seu diário.</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 sol pbc. todos os direitos reservados.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>o app solstone recebe o que você compartilha com ele, e tudo isso vai para o seu diário.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>o app solstone recebe o que você compartilha com ele, e tudo isso vai para o seu diário.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>o app solstone lê os detalhes das fotos na sua biblioteca e recebe cópias pequenas só das fotos que o seu diário escolhe, adicionando-as ao seu diário. nada na sua biblioteca é alterado, e fotos ocultas nunca são lidas.</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>o app solstone recebe o que você compartilha com ele, e tudo isso vai para o seu diário.</string>
+	<key>NSSystemAudioRecordingUsageDescription</key>
+	<string>o app solstone recebe o que você compartilha com ele, e tudo isso vai para o seu diário.</string>
+</dict>
+</plist>

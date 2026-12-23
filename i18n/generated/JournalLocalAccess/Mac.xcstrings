@@ -46,6 +46,12 @@
             "value": "မတုံ့ပြန်ပါ: ⁨%1$@⁩"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sem resposta: ⁨%1$@⁩"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -108,6 +114,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "အခြေအနေ ⁨%1$@⁩: ⁨%2$@⁩"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "estado ⁨%1$@⁩: ⁨%2$@⁩"
           }
         },
         "te": {
@@ -174,6 +186,12 @@
             "value": "တုံ့ပြန်ချက်ထဲတွင် သုံးနိုင်သည့် လင့်ခ် မပါပါ"
           }
         },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a resposta não tinha um link utilizável"
+          }
+        },
         "te": {
           "stringUnit": {
             "state": "translated",
@@ -236,6 +254,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "အကြောင်းရင်း မဖော်ပြပါ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nenhum motivo informado"
           }
         },
         "te": {
