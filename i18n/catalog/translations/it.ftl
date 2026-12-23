@@ -2178,7 +2178,7 @@ macos.updates.aninstallhandoffisalreadyinprogress = un passaggio di installazion
 
 macos.updates.anupdateneedsachoicefirst = un aggiornamento richiede prima una scelta
 
-macos.updates.automaticchecksareoffyoucanstill = le ricerche automatiche sono disattive. puoi ancora cercare manualmente.
+macos.updates.automaticchecksareoffyoucanstill = le ricerche automatiche sono disattivate. puoi ancora cercare manualmente.
 
 macos.updates.checkingforupdates = ricerca di aggiornamenti in corso
 
