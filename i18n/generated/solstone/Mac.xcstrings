@@ -3045,7 +3045,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "con \"tieni attivo\", la tua cronologia esistente entra nel tuo diario e la fonte resta attiva per le nuove sessioni. con \"importa una volta\", importi la cronologia esistente una sola volta e la fonte resta disattiva."
+            "value": "con \"tieni attivo\", la tua cronologia esistente entra nel tuo diario e la fonte resta attiva per le nuove sessioni. con \"importa una volta\", importi la cronologia esistente una sola volta e la fonte resta disattivata."
           }
         },
         "my": {
@@ -12969,7 +12969,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "il microfono resta disattivo finché non lo attivi. ciò che attivi va nel tuo diario."
+            "value": "il microfono resta disattivato finché non lo attivi. ciò che attivi va nel tuo diario."
           }
         },
         "my": {
@@ -14761,7 +14761,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "ogni fonte è disattiva · apri le fonti →"
+            "value": "ogni fonte è disattivata · apri le fonti →"
           }
         },
         "my": {
@@ -14825,7 +14825,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "entrambe le fonti sono disattive · apri le fonti →"
+            "value": "entrambe le fonti sono disattivate · apri le fonti →"
           }
         },
         "my": {
@@ -20385,7 +20385,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'accesso al microfono è disattivo. se hai perso la richiesta o l'hai rifiutata, attiva solstone in Impostazioni di Sistema."
+            "value": "l'accesso al microfono è disattivato. se hai perso la richiesta o l'hai rifiutata, attiva solstone in Impostazioni di Sistema."
           }
         },
         "my": {
@@ -22881,7 +22881,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "microfono disattivo"
+            "value": "microfono disattivato"
           }
         },
         "my": {
@@ -23521,7 +23521,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "schermo disattivo"
+            "value": "schermo disattivato"
           }
         },
         "my": {
@@ -25377,7 +25377,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "disattivo in Safari. controlla solstone sotto estensioni per attivarlo."
+            "value": "disattivato in Safari. seleziona la casella di solstone nella sezione estensioni per attivarlo."
           }
         },
         "my": {
@@ -28907,7 +28907,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "ocultar fuentes que funcionan discretamente"
+            "value": "ocultar fuentes que funcionan en segundo plano"
           }
         },
         "fr": {
@@ -29035,7 +29035,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "mostrar fuentes que funcionan discretamente"
+            "value": "mostrar fuentes que funcionan en segundo plano"
           }
         },
         "fr": {
@@ -29218,19 +29218,19 @@
                   "many": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "funcionando discretamente (⁨%2$@⁩)"
+                      "value": "funcionando en segundo plano (⁨%2$@⁩)"
                     }
                   },
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "funcionando discretamente (1)"
+                      "value": "funcionando en segundo plano (1)"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "funcionando discretamente (⁨%2$@⁩)"
+                      "value": "funcionando en segundo plano (⁨%2$@⁩)"
                     }
                   }
                 }
@@ -30499,7 +30499,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "código abierto, local primero."
+            "value": "código abierto, funciona principalmente en tu dispositivo."
           }
         },
         "fr": {
@@ -31029,7 +31029,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "disattivo"
+            "value": "disattivato"
           }
         },
         "my": {
@@ -35765,7 +35765,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'attività è disattiva"
+            "value": "l'attività è disattivata"
           }
         },
         "my": {
@@ -36073,7 +36073,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ajoute les fichiers que tu choisis ici ou déposes dans cette fenêtre. ton journal détermine leur type."
+            "value": "l’app ajoute les fichiers que tu choisis ici ou déposes dans cette fenêtre. ton journal détermine leur type."
           }
         },
         "hi": {
@@ -37537,7 +37537,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ajoute à ton journal tes notes et les images qu’elles contiennent depuis Apple Notes sur ce mac. les notes verrouillées, les PDF, les coches et les transcriptions audio sont exclus."
+            "value": "l’app ajoute à ton journal, depuis Apple Notes sur ce mac, tes notes et les images qu’elles contiennent. les notes verrouillées, les PDF, les coches et les transcriptions audio sont exclus."
           }
         },
         "hi": {
@@ -45101,7 +45101,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "i suggerimenti precedenti sono stati nascosti. ripristina l'accesso o scegli un'altra cartella per riprendere il controllo."
+            "value": "i suggerimenti precedenti sono stati nascosti. ripristina l'accesso o scegli un'altra cartella per riprendere i controlli."
           }
         },
         "my": {
@@ -81169,7 +81169,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'accesso al microfono è disattivo per l'app di solstone."
+            "value": "l'accesso al microfono è disattivato per l'app di solstone."
           }
         },
         "my": {
@@ -83513,7 +83513,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "la registrazione dello schermo è disattiva per l'app di solstone."
+            "value": "la registrazione dello schermo è disattivata per l'app di solstone."
           }
         },
         "my": {
@@ -87501,7 +87501,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'accesso a ⁨%1$@⁩ è disattivo per l'app di solstone."
+            "value": "l'accesso a ⁨%1$@⁩ è disattivato per l'app di solstone."
           }
         },
         "my": {
@@ -96701,7 +96701,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "questa cartella è disattiva. quello che è già nel tuo diario resta."
+            "value": "questa cartella è disattivata. quello che è già nel tuo diario resta."
           }
         },
         "my": {
@@ -106557,7 +106557,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'accesso al microfono è disattivo"
+            "value": "l'accesso al microfono è disattivato"
           }
         },
         "my": {
@@ -107581,7 +107581,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "microfono disattivo · solo scrittura"
+            "value": "microfono disattivato · solo scrittura"
           }
         },
         "my": {
@@ -112601,7 +112601,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'accesso alla rete locale è disattivo per l'app di solstone, che non ha potuto connettersi al tuo diario. attiva solstone in Impostazioni di Sistema › Privacy e sicurezza › Rete locale, poi riprova."
+            "value": "l'accesso alla rete locale è disattivato per l'app di solstone, che non ha potuto connettersi al tuo diario. attiva solstone in Impostazioni di Sistema › Privacy e sicurezza › Rete locale, poi riprova."
           }
         },
         "my": {
@@ -117177,7 +117177,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "la fonte foto è disattiva. ciò che è già nel tuo diario resta."
+            "value": "la fonte foto è disattivata. ciò che è già nel tuo diario resta."
           }
         },
         "my": {
@@ -118513,7 +118513,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'accesso alle foto è disattivo in Impostazioni di Sistema, quindi non arriva niente di nuovo da questo mac. ciò che è già nel tuo diario resta."
+            "value": "l'accesso alle foto è disattivato in Impostazioni di Sistema, quindi non arriva niente di nuovo da questo mac. ciò che è già nel tuo diario resta."
           }
         },
         "my": {
@@ -118833,7 +118833,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'accesso alle foto è disattivo."
+            "value": "l'accesso alle foto è disattivato."
           }
         },
         "my": {
@@ -120013,7 +120013,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'accesso alla tua cartella ⁨%1$@⁩ è disattivo per l'app di solstone."
+            "value": "l'accesso alla tua cartella ⁨%1$@⁩ è disattivato per l'app di solstone."
           }
         },
         "my": {
@@ -124057,7 +124057,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "gli avvisi sono disattivi. la cronologia resta qui."
+            "value": "gli avvisi sono disattivati. la cronologia resta qui."
           }
         },
         "my": {
@@ -126105,7 +126105,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "se il microfono si riconnette, torna all'impostazione predefinita. per lasciarlo disattivo, disattivalo invece di rimuoverlo."
+            "value": "se il microfono si riconnette, torna all'impostazione predefinita. per lasciarlo disattivato, disattivalo invece di rimuoverlo."
           }
         },
         "my": {
@@ -127897,7 +127897,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "le notifiche sono disattive nelle Impostazioni di Sistema di macos. apri Impostazioni di Sistema > Notifiche > solstone per consentirle."
+            "value": "le notifiche sono disattivate nelle Impostazioni di Sistema di macos. apri Impostazioni di Sistema > Notifiche > solstone per consentirle."
           }
         },
         "my": {
@@ -132569,7 +132569,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "l'attività continua anche quando metti in pausa o quando lo schermo e l'audio del computer sono disattivi."
+            "value": "l'attività continua anche quando metti in pausa o quando lo schermo e l'audio del computer sono disattivati."
           }
         },
         "my": {
@@ -132621,7 +132621,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ajoute à ton journal les noms des apps, les titres des fenêtres et les durées d’activité ou d’inactivité, ainsi que les adresses du navigateur si tu autorises ⁨%1$@⁩. cette source démarre et se met en pause avec l’écran et le son de l’ordinateur."
+            "value": "l’app ajoute à ton journal les noms des apps, les titres des fenêtres et les durées d’activité ou d’inactivité, ainsi que les adresses du navigateur si tu autorises ⁨%1$@⁩. cette source démarre et se met en pause avec l’écran et le son de l’ordinateur."
           }
         },
         "hi": {
@@ -145241,7 +145241,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "in pausa o con tutte le fonti disattive"
+            "value": "in pausa o con tutte le fonti disattivate"
           }
         },
         "my": {
@@ -145625,7 +145625,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "solstone per tmux è ancora installato su questo mac, quindi il terminale resta disattivo per ora."
+            "value": "solstone per tmux è ancora installato su questo mac, quindi il terminale resta disattivato per ora."
           }
         },
         "my": {
@@ -150893,7 +150893,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "con ⁨%1$@⁩, l'attività può aggiungere gli indirizzi del browser al tuo diario, e i titoli delle finestre quando la registrazione dello schermo non è disponibile. il controllo dei browser per i siti che lasci fuori usa lo stesso accesso, che questa impostazione sia attiva o disattiva."
+            "value": "con ⁨%1$@⁩, l'attività può aggiungere gli indirizzi del browser al tuo diario, e i titoli delle finestre quando la registrazione dello schermo non è disponibile. il controllo dei browser per i siti che lasci fuori usa lo stesso accesso, che questa impostazione sia attiva o disattivata."
           }
         },
         "my": {

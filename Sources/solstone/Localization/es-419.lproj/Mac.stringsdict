@@ -193,11 +193,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>many</key>
-			<string>funcionando discretamente (⁨%2$@⁩)</string>
+			<string>funcionando en segundo plano (⁨%2$@⁩)</string>
 			<key>one</key>
-			<string>funcionando discretamente (1)</string>
+			<string>funcionando en segundo plano (1)</string>
 			<key>other</key>
-			<string>funcionando discretamente (⁨%2$@⁩)</string>
+			<string>funcionando en segundo plano (⁨%2$@⁩)</string>
 		</dict>
 	</dict>
 	<key>m6d61636f732e6465636b2e71756965742e68656164696e672e6261636b67726f756e64</key>

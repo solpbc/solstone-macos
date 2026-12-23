@@ -824,7 +824,7 @@ macos.desktopglance.connected = connecté ·{ $slot0 }{ $value0 }
 
 macos.desktopglance.connectedallcaughtup = connecté · tout est à jour
 
-macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = ajoute les fichiers que tu choisis ici ou déposes dans cette fenêtre. ton journal détermine leur type.
+macos.desktopimportpage.addspdfsaudioimagesandtextyouchoosehereordrop = l’app ajoute les fichiers que tu choisis ici ou déposes dans cette fenêtre. ton journal détermine leur type.
 
 macos.desktopimportpage.checkingyourjournal = vérification de ton journal en cours.
 
@@ -1480,7 +1480,7 @@ macos.settings.yourmemoriesaresentonlytoyour = tes souvenirs sont envoyés uniqu
 
 macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = l’activité continue pendant la pause et quand l’écran et le son de l’ordinateur sont désactivés.
 
-macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = ajoute à ton journal les noms des apps, les titres des fenêtres et les durées d’activité ou d’inactivité, ainsi que les adresses du navigateur si tu autorises{ $slot0 }{ $value0 }. cette source démarre et se met en pause avec l’écran et le son de l’ordinateur.
+macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = l’app ajoute à ton journal les noms des apps, les titres des fenêtres et les durées d’activité ou d’inactivité, ainsi que les adresses du navigateur si tu autorises{ $slot0 }{ $value0 }. cette source démarre et se met en pause avec l’écran et le son de l’ordinateur.
 
 macos.settingsview.allowforactivity = autoriser{ $slot0 }{ $value0 }{ $slot1 }pour l’activité
 
@@ -2680,7 +2680,7 @@ macos.info.nsappleeventsusagedescription = l’app solstone lit tes notes dans A
 
 macos.desktopimportpage.applenotes.heading = Apple Notes
 
-macos.desktopimportpage.applenotes.subtitle = ajoute à ton journal tes notes et les images qu’elles contiennent depuis Apple Notes sur ce mac. les notes verrouillées, les PDF, les coches et les transcriptions audio sont exclus.
+macos.desktopimportpage.applenotes.subtitle = l’app ajoute à ton journal, depuis Apple Notes sur ce mac, tes notes et les images qu’elles contiennent. les notes verrouillées, les PDF, les coches et les transcriptions audio sont exclus.
 
 macos.desktopimportpage.applenotes.button = importer depuis Apple Notes
 

@@ -1023,7 +1023,7 @@
 	<key>m6d61636f732e6465736b746f70676c616e63652e636f6e6e6563746564616c6c6361756768747570</key>
 	<string>connecté · tout est à jour</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6164647370646673617564696f696d61676573616e6474657874796f7563686f6f7365686572656f7264726f70</key>
-	<string>ajoute les fichiers que tu choisis ici ou déposes dans cette fenêtre. ton journal détermine leur type.</string>
+	<string>l’app ajoute les fichiers que tu choisis ici ou déposes dans cette fenêtre. ton journal détermine leur type.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e616c6c696d706f7274686973746f7279</key>
 	<string>historique complet des importations dans ton journal</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e627574746f6e</key>
@@ -1051,7 +1051,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e72656164696e67636f756e74</key>
 	<string>lecture d’Apple Notes en cours (⁨%1$@⁩ sur ⁨%2$@⁩)…</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7375627469746c65</key>
-	<string>ajoute à ton journal tes notes et les images qu’elles contiennent depuis Apple Notes sur ce mac. les notes verrouillées, les PDF, les coches et les transcriptions audio sont exclus.</string>
+	<string>l’app ajoute à ton journal, depuis Apple Notes sur ce mac, tes notes et les images qu’elles contiennent. les notes verrouillées, les PDF, les coches et les transcriptions audio sont exclus.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e6170706c656e6f7465732e7570746f64617465</key>
 	<string>aucune modification depuis ta dernière importation.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e63616e63656c6974656d</key>
@@ -2922,7 +2922,7 @@ source : https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e6773766965772e61637469766974796b65657073676f696e677768656e796f757061757365616e647768656e73637265656e616e</key>
 	<string>l’activité continue pendant la pause et quand l’écran et le son de l’ordinateur sont désactivés.</string>
 	<key>m6d61636f732e73657474696e6773766965772e616464736170706e616d657377696e646f777469746c6573616e646163746976656f7269646c6574696d65746f</key>
-	<string>ajoute à ton journal les noms des apps, les titres des fenêtres et les durées d’activité ou d’inactivité, ainsi que les adresses du navigateur si tu autorises ⁨%1$@⁩. cette source démarre et se met en pause avec l’écran et le son de l’ordinateur.</string>
+	<string>l’app ajoute à ton journal les noms des apps, les titres des fenêtres et les durées d’activité ou d’inactivité, ainsi que les adresses du navigateur si tu autorises ⁨%1$@⁩. cette source démarre et se met en pause avec l’écran et le son de l’ordinateur.</string>
 	<key>m6d61636f732e73657474696e6773766965772e616c6c6f77666f726163746976697479</key>
 	<string>autoriser ⁨%1$@⁩ pour l’activité</string>
 	<key>m6d61636f732e73657474696e6773766965772e6170706e616d65</key>

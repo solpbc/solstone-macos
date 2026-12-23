@@ -624,7 +624,7 @@ macos.copy.tried = se probó con { $last }
 
 macos.copy.triedand = se probó con { $value } y { $last }
 
-macos.desktop.shared.about.opensourcelocalfirst = código abierto, local primero.
+macos.desktop.shared.about.opensourcelocalfirst = código abierto, funciona principalmente en tu dispositivo.
 
 macos.desktop.shared.about.pendingsettingstab = diario
 
@@ -2768,14 +2768,14 @@ macos.dashboardlock.browser = las páginas abiertas en tu navegador solo se bloq
 
 macos.deck.quiet.heading =
     { $count ->
-        [one] funcionando discretamente (1)
-        [many] funcionando discretamente ({ $count })
-       *[other] funcionando discretamente ({ $count })
+        [one] funcionando en segundo plano (1)
+        [many] funcionando en segundo plano ({ $count })
+       *[other] funcionando en segundo plano ({ $count })
     }
 
-macos.deck.quiet.a11y.expand = mostrar fuentes que funcionan discretamente
+macos.deck.quiet.a11y.expand = mostrar fuentes que funcionan en segundo plano
 
-macos.deck.quiet.a11y.collapse = ocultar fuentes que funcionan discretamente
+macos.deck.quiet.a11y.collapse = ocultar fuentes que funcionan en segundo plano
 
 macos.deck.discovery.eyebrow = encontrado en esta mac
 

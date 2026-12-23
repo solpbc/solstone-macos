@@ -284,7 +284,7 @@ macos.copy.journalmarkmismatchfreshlink = ottieni un nuovo link
 
 macos.copy.journalmarkmismatchsupport = scrivi a support@solstone.app
 
-macos.copy.journalmarkmismatchtitle = il microfono resta disattivo finché non lo attivi. ciò che attivi va nel tuo diario.
+macos.copy.journalmarkmismatchtitle = il microfono resta disattivato finché non lo attivi. ciò che attivi va nel tuo diario.
 
 macos.copy.journalmarkunverifiedbody = non è stato possibile salvare i progressi della configurazione iniziale.
 
@@ -340,9 +340,9 @@ macos.copy.menubarobservingconnected = attivo, connesso
 
 macos.copy.menubarobservingofflinesavedlocally = attivo, non in linea (salvato in locale) →
 
-macos.copy.menubarsourcesoffopensettings = ogni fonte è disattiva · apri le fonti →
+macos.copy.menubarsourcesoffopensettings = ogni fonte è disattivata · apri le fonti →
 
-macos.copy.menubarsourcesoffopensettings2 = entrambe le fonti sono disattive · apri le fonti →
+macos.copy.menubarsourcesoffopensettings2 = entrambe le fonti sono disattivate · apri le fonti →
 
 macos.copy.menubarsyncpaused = attivo, sincronizzazione in pausa
 
@@ -498,7 +498,7 @@ macos.copy.settingspermissionslivepausedactivityhint = mentre questa app è in p
 
 macos.copy.settingspermissionslivepausedhint = niente di nuovo da questa app va nel tuo diario mentre è in pausa.
 
-macos.copy.settingspermissionsmicdenied = l'accesso al microfono è disattivo. se hai perso la richiesta o l'hai rifiutata, attiva solstone in Impostazioni di Sistema.
+macos.copy.settingspermissionsmicdenied = l'accesso al microfono è disattivato. se hai perso la richiesta o l'hai rifiutata, attiva solstone in Impostazioni di Sistema.
 
 macos.copy.settingspermissionsmicrestricted = questo mac limita l'accesso al microfono.
 
@@ -576,7 +576,7 @@ macos.copy.setupjournalcardbody = tutto ciò che l'app di solstone prende va nel
 
 macos.copy.setupjournalstillbeingsetup = la configurazione iniziale del tuo diario è ancora in corso.
 
-macos.copy.setupmicrophonestatusoff = microfono disattivo
+macos.copy.setupmicrophonestatusoff = microfono disattivato
 
 macos.copy.setupmicrophonestatuson = microfono attivo
 
@@ -596,7 +596,7 @@ macos.copy.setupscreenleftout = 1Password, Bitwarden e le altre app di gestione 
 
 macos.copy.setupscreenshowshere = il tuo schermo compare qui quando è attivo.
 
-macos.copy.setupscreenstatusoff = schermo disattivo
+macos.copy.setupscreenstatusoff = schermo disattivato
 
 macos.copy.setupscreenstatuson = schermo attivo
 
@@ -654,7 +654,7 @@ macos.copy.sourcesbrowserpaused = in pausa con il resto dell'app di solstone, a 
 
 macos.copy.sourcesbrowserregistrationbroken = i tuoi browser non trovano l'app di solstone su questo mac.
 
-macos.copy.sourcesbrowsersafarioff = disattivo in Safari. controlla solstone sotto estensioni per attivarlo.
+macos.copy.sourcesbrowsersafarioff = disattivato in Safari. seleziona la casella di solstone nella sezione estensioni per attivarlo.
 
 macos.copy.sourcesbrowsersafarion = attivo in Safari
 
@@ -732,7 +732,7 @@ macos.desktop.shared.app.emptytext = ancora niente
 
 macos.desktop.shared.app.justnow = proprio ora
 
-macos.desktop.shared.app.microphonemodeoff = disattivo
+macos.desktop.shared.app.microphonemodeoff = disattivato
 
 macos.desktop.shared.app.notpaired = non abbinato
 
@@ -908,7 +908,7 @@ macos.desktop.shared.updates.whatsnew = novità
 
 macos.desktopactivitysource.activitycouldntbesavedcheckfreespaceonthismac = non è stato possibile salvare l'attività. controlla lo spazio libero su questo mac.
 
-macos.desktopactivitysource.activityisoff = l'attività è disattiva
+macos.desktopactivitysource.activityisoff = l'attività è disattivata
 
 macos.desktopactivitysource.activityison = l'attività è attiva
 
@@ -1130,7 +1130,7 @@ macos.desktopshellmodel.items.plural = { $count ->
 
 macos.desktopshellmodel.lessthanaminute = meno di un minuto
 
-macos.desktopshellmodel.microphoneaccessisoffforthesolstoneapp = l'accesso al microfono è disattivo per l'app di solstone.
+macos.desktopshellmodel.microphoneaccessisoffforthesolstoneapp = l'accesso al microfono è disattivato per l'app di solstone.
 
 macos.desktopshellmodel.minutes.plural = { $count ->
     [one] 1 minuto
@@ -1168,7 +1168,7 @@ macos.desktopshellmodel.pauseduntilyouresume = in pausa finché non riprendi
 
 macos.desktopshellmodel.readytosetup = pronta da configurare
 
-macos.desktopshellmodel.screenrecordingisoffforthesolstoneapp = la registrazione dello schermo è disattiva per l'app di solstone.
+macos.desktopshellmodel.screenrecordingisoffforthesolstoneapp = la registrazione dello schermo è disattivata per l'app di solstone.
 
 macos.desktopshellmodel.settingup = configurazione in corso
 
@@ -1416,7 +1416,7 @@ macos.pausemanager.n1hr = 1 h
 
 macos.pausemanager.secs = { $value0 }{ $slot0 }s
 
-macos.screenshot.accesstoyourfolder = l'accesso alla tua cartella { $name } è disattivo per l'app di solstone.
+macos.screenshot.accesstoyourfolder = l'accesso alla tua cartella { $name } è disattivato per l'app di solstone.
 
 macos.screenshot.allofit = tutto quanto
 
@@ -1570,7 +1570,7 @@ macos.settings.httpslinksolstoneapp = { $url }
 
 macos.settings.iconstates = stati dell'icona
 
-macos.settings.ifitconnectsagainitcomesback = se il microfono si riconnette, torna all'impostazione predefinita. per lasciarlo disattivo, disattivalo invece di rimuoverlo.
+macos.settings.ifitconnectsagainitcomesback = se il microfono si riconnette, torna all'impostazione predefinita. per lasciarlo disattivato, disattivalo invece di rimuoverlo.
 
 macos.settings.ifsolstoneisoninsystemsettings = se solstone è attivo nelle Impostazioni di Sistema e riaprirlo non aiuta, rimuovi solstone da quell'elenco con il pulsante meno, poi disattiva questa opzione e riattivala.
 
@@ -1736,7 +1736,7 @@ macos.settings.yourjournalisgettingitsownapp = il tuo diario avrà una sua app
 
 macos.settings.yourmemoriesaresentonlytoyour = i tuoi ricordi vengono inviati solo al diario che hai configurato. nient'altro, in nessun altro posto.
 
-macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = l'attività continua anche quando metti in pausa o quando lo schermo e l'audio del computer sono disattivi.
+macos.settingsview.activitykeepsgoingwhenyoupauseandwhenscreenan = l'attività continua anche quando metti in pausa o quando lo schermo e l'audio del computer sono disattivati.
 
 macos.settingsview.addsappnameswindowtitlesandactiveoridletimeto = aggiunge i nomi delle app, i titoli delle finestre e il tempo attivo o inattivo al tuo diario, e gli indirizzi del browser se consenti{ $slot0 }{ $value0 }. si avvia e si mette in pausa insieme allo schermo e al suono del computer.
 
@@ -2008,7 +2008,7 @@ macos.ui.partofthisvault = non si riesce a leggere una parte di questo vault. il
 
 macos.ui.paused = in pausa
 
-macos.ui.pausedoreverysource = in pausa o con tutte le fonti disattive
+macos.ui.pausedoreverysource = in pausa o con tutte le fonti disattivate
 
 macos.ui.problem = problema: { $value }
 
@@ -2020,7 +2020,7 @@ macos.ui.repaired = riparato
 
 macos.ui.screenpausedforwebsites = schermo in pausa per i siti che hai lasciato fuori
 
-macos.ui.solstonefortmuxis = solstone per tmux è ancora installato su questo mac, quindi il terminale resta disattivo per ora.
+macos.ui.solstonefortmuxis = solstone per tmux è ancora installato su questo mac, quindi il terminale resta disattivato per ora.
 
 macos.ui.solstonefortmuxis2 = solstone per tmux è ancora in esecuzione.
 
@@ -2162,7 +2162,7 @@ macos.uicopy.untilitsallowedthesewebsitesarentkeptoutofyou = finché non concedi
 
 macos.uicopy.whileawebsiteyouleaveoutshowsinanysafarichrom = finché un sito che lasci fuori è visibile in una finestra di Safari, Chrome, Edge, Brave o Firefox (dalla versione 162 di Firefox), quel browser resta fuori da ciò che l'app di solstone prende dal tuo schermo, anche se la finestra è dietro altre finestre. il titolo e l'indirizzo del sito restano fuori dall'attività. il resto del tuo schermo continua ad andare nel tuo diario. se lasci fuori bank.com, lasci fuori anche login.bank.com.
 
-macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = con{ $slot0 }{ $value0 }, l'attività può aggiungere gli indirizzi del browser al tuo diario, e i titoli delle finestre quando la registrazione dello schermo non è disponibile. il controllo dei browser per i siti che lasci fuori usa lo stesso accesso, che questa impostazione sia attiva o disattiva.
+macos.uicopy.withactivitycanaddbrowseraddressestoyourjourn = con{ $slot0 }{ $value0 }, l'attività può aggiungere gli indirizzi del browser al tuo diario, e i titoli delle finestre quando la registrazione dello schermo non è disponibile. il controllo dei browser per i siti che lasci fuori usa lo stesso accesso, che questa impostazione sia attiva o disattivata.
 
 macos.unknownjournalnotice.relink = abbina di nuovo
 
@@ -2326,7 +2326,7 @@ macos.version.lastknown = { $version } (ultima versione nota)
 
 macos.version.unknown = sconosciuto
 
-macos.pairingcoordinator.localnetworkaccessisoff = l'accesso alla rete locale è disattivo per l'app di solstone, che non ha potuto connettersi al tuo diario. attiva solstone in Impostazioni di Sistema › Privacy e sicurezza › Rete locale, poi riprova.
+macos.pairingcoordinator.localnetworkaccessisoff = l'accesso alla rete locale è disattivato per l'app di solstone, che non ha potuto connettersi al tuo diario. attiva solstone in Impostazioni di Sistema › Privacy e sicurezza › Rete locale, poi riprova.
 
 macos.uicopy.firefox = Firefox
 
@@ -2390,7 +2390,7 @@ macos.folders.pausedfolder = hai messo in pausa la sincronizzazione di questa ca
 
 macos.folders.pausedmac = le modifiche restano in attesa su questo mac.
 
-macos.folders.off = questa cartella è disattiva. quello che è già nel tuo diario resta.
+macos.folders.off = questa cartella è disattivata. quello che è già nel tuo diario resta.
 
 macos.folders.stays = quello che è già nel tuo diario resta se elimini un file dalla cartella, metti in pausa o disattivi questa fonte.
 
@@ -2558,7 +2558,7 @@ macos.folders.missing = { $folder } non è più su questo mac.
 
 macos.folders.unreadable = impossibile leggere { $folder }.
 
-macos.folders.accessoff = l'accesso a { $folder } è disattivo per l'app di solstone.
+macos.folders.accessoff = l'accesso a { $folder } è disattivato per l'app di solstone.
 
 macos.folders.icloudnote = i file che sono solo in iCloud o in un'altra app di archiviazione cloud restano lì finché non attivi i download cloud per quella cartella o li apri su questo mac.
 
@@ -3011,7 +3011,7 @@ macos.photos.page.whatittakesin = mentre questa fonte è attiva, l'app di solsto
 
 macos.photos.page.systemlibrary = se hai più di una libreria foto, arriva solo la tua Libreria foto di sistema.
 
-macos.photos.page.off = la fonte foto è disattiva. ciò che è già nel tuo diario resta.
+macos.photos.page.off = la fonte foto è disattivata. ciò che è già nel tuo diario resta.
 
 macos.photos.action.turnon = attiva le foto
 
@@ -3049,9 +3049,9 @@ macos.photos.reason.restricted = le foto sono disattivate per l'app di solstone 
 
 macos.photos.tile.restricted = l'accesso alle foto è soggetto a restrizioni.
 
-macos.photos.tile.accessoff = l'accesso alle foto è disattivo.
+macos.photos.tile.accessoff = l'accesso alle foto è disattivato.
 
-macos.photos.reason.offlater = l'accesso alle foto è disattivo in Impostazioni di Sistema, quindi non arriva niente di nuovo da questo mac. ciò che è già nel tuo diario resta.
+macos.photos.reason.offlater = l'accesso alle foto è disattivato in Impostazioni di Sistema, quindi non arriva niente di nuovo da questo mac. ciò che è già nel tuo diario resta.
 
 macos.photos.reason.albumcheck = il tuo diario non ha potuto confermare quali foto hai scattato, quindi la sincronizzazione delle foto si è fermata per non saltare nessuna tua foto. cerca un aggiornamento di solstone.
 
@@ -3287,7 +3287,7 @@ macos.desktopimportpage.discovery.oversizedetailsized = { $size } · questo file
 
 macos.desktopimportpage.discovery.oversizedetailunsized = questo file supera il limite di importazione di { $limit }. se il servizio offre esportazioni più piccole, richiedine una più piccola.
 
-macos.desktopimportpage.discovery.pausedaccessbody = i suggerimenti precedenti sono stati nascosti. ripristina l'accesso o scegli un'altra cartella per riprendere il controllo.
+macos.desktopimportpage.discovery.pausedaccessbody = i suggerimenti precedenti sono stati nascosti. ripristina l'accesso o scegli un'altra cartella per riprendere i controlli.
 
 macos.desktopimportpage.discovery.pausedaccessheadline = controllo in pausa · l'app di solstone non può accedere a { $folder }
 
@@ -3794,7 +3794,7 @@ macos.addmore.local.codex = ciò che hai scritto in Codex, la risposta precedent
 macos.agents.automationwarning = usalo solo per le sessioni in cui scrivi di persona. evitalo se qui un altro strumento controlla o incapsula { $agent }, perché l'input automatizzato sembra uguale al tuo.
 macos.agents.checking = controllo delle sessioni in corso…
 macos.agents.checkingdetail = controllo delle tue sessioni di { $agent } in corso…
-macos.agents.choicehelper = con "tieni attivo", la tua cronologia esistente entra nel tuo diario e la fonte resta attiva per le nuove sessioni. con "importa una volta", importi la cronologia esistente una sola volta e la fonte resta disattiva.
+macos.agents.choicehelper = con "tieni attivo", la tua cronologia esistente entra nel tuo diario e la fonte resta attiva per le nuove sessioni. con "importa una volta", importi la cronologia esistente una sola volta e la fonte resta disattivata.
 macos.agents.claudecode.takesin = l'app di solstone prende ciò che hai scritto in Claude Code insieme alla risposta precedente, e l'ultima risposta di ogni sessione una volta che la sessione è rimasta inattiva per 30 minuti. tutto va nel tuo diario. l'output degli strumenti e le sessioni non interattive o SDK restano fuori. i prompt più vecchi delle trascrizioni conservate da Claude Code arrivano senza risposte.
 macos.agents.codex.takesin = l'app di solstone prende ciò che hai scritto in Codex insieme alla risposta precedente, e l'ultima risposta di ogni sessione una volta che la sessione è rimasta inattiva per 30 minuti. tutto va nel tuo diario. l'output degli strumenti e le sessioni non interattive o SDK restano fuori.
 macos.agents.importing = importazione della cronologia in corso…
@@ -3840,7 +3840,7 @@ macos.glow.name = glow
 macos.glow.settings.guide.button = mostra come funziona glow
 macos.glow.settings.inputs.heading = ingressi
 macos.glow.settings.mic.default = predefinito di sistema
-macos.glow.settings.mic.denied = l'accesso al microfono è disattivo
+macos.glow.settings.mic.denied = l'accesso al microfono è disattivato
 macos.glow.settings.mic.label = microfono
 macos.glow.settings.mic.listfailed = non è stato possibile elencare i microfoni
 macos.glow.settings.mic.none = nessun microfono trovato
@@ -3856,7 +3856,7 @@ macos.glow.settings.sensitivity.reset = reimposta a 3x
 macos.glow.settings.shortcut.heading = abbreviazione da tastiera
 macos.glow.settings.shortcut.help = apri un glow da qualsiasi punto su questo computer.
 macos.glow.settings.title = glow
-macos.glow.state.micdenied.desktop = microfono disattivo · solo scrittura
+macos.glow.state.micdenied.desktop = microfono disattivato · solo scrittura
 macos.glow.state.miclost = microfono disconnesso · passaggio alla scrittura
 macos.glow.state.micmissing = nessun microfono trovato · solo scrittura
 macos.glow.state.micselectedmissing = microfono selezionato non connesso · solo scrittura
@@ -3896,7 +3896,7 @@ macos.photos.action.turnoff = disattiva le foto
 macos.photos.turnoff.body = questo interrompe le foto per il tuo diario e rimuove i dettagli della libreria scansionata. le foto già nel tuo diario restano e non cambia nulla nella tua libreria di foto.
 macos.photos.turnoff.title = disattivare le foto?
 macos.screenshot.folderunreadable = non è possibile leggere la cartella { $name } in questo momento.
-macos.settings.alertsareoffhistorystayshere = gli avvisi sono disattivi. la cronologia resta qui.
+macos.settings.alertsareoffhistorystayshere = gli avvisi sono disattivati. la cronologia resta qui.
 macos.settings.alertsfornewnotes = avvisi per le nuove note
 macos.settings.connectajournaltoopenhistory = connetti un diario per aprire la cronologia.
 macos.settings.deliveredquietlytonotificationcenterturnonbannersandsoundifyouwantthemonscreen = consegnate silenziosamente al Centro Notifiche. attiva banner e suono se vuoi vederle sullo schermo.
@@ -3906,7 +3906,7 @@ macos.settings.ifiphonemirroringisonmacosmayalsomirroralertsfromyouriphone = se 
 macos.settings.macosisblockingalertshistorystayshere = macos sta bloccando gli avvisi. la cronologia resta qui.
 macos.settings.notificationhistory = cronologia delle notifiche
 macos.settings.notificationhistoryisntreadyinyourjournalyetupdateyourjournaltoopenithere = la cronologia delle notifiche non è ancora pronta nel tuo diario. aggiorna il tuo diario per aprirla qui.
-macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = le notifiche sono disattive nelle Impostazioni di Sistema di macos. apri Impostazioni di Sistema > Notifiche > solstone per consentirle.
+macos.settings.notificationsareoffinmacossystemsettingsopensystemsettingsnotificationssolstonetoallowthem = le notifiche sono disattivate nelle Impostazioni di Sistema di macos. apri Impostazioni di Sistema > Notifiche > solstone per consentirle.
 macos.settings.notificationsareonforthismac = le notifiche sono attive per questo mac.
 macos.settings.notificationsonthismac = notifiche su questo mac
 macos.settings.openmacossystemsettings = apri Impostazioni di Sistema di macos

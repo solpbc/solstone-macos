@@ -97,7 +97,7 @@
 	<key>m6d61636f732e6167656e74732e636865636b696e6764657461696c</key>
 	<string>controllo delle tue sessioni di ⁨%1$@⁩ in corso…</string>
 	<key>m6d61636f732e6167656e74732e63686f69636568656c706572</key>
-	<string>con "tieni attivo", la tua cronologia esistente entra nel tuo diario e la fonte resta attiva per le nuove sessioni. con "importa una volta", importi la cronologia esistente una sola volta e la fonte resta disattiva.</string>
+	<string>con "tieni attivo", la tua cronologia esistente entra nel tuo diario e la fonte resta attiva per le nuove sessioni. con "importa una volta", importi la cronologia esistente una sola volta e la fonte resta disattivata.</string>
 	<key>m6d61636f732e6167656e74732e636c61756465636f64652e74616b6573696e</key>
 	<string>l'app di solstone prende ciò che hai scritto in Claude Code insieme alla risposta precedente, e l'ultima risposta di ogni sessione una volta che la sessione è rimasta inattiva per 30 minuti. tutto va nel tuo diario. l'output degli strumenti e le sessioni non interattive o SDK restano fuori. i prompt più vecchi delle trascrizioni conservate da Claude Code arrivano senza risposte.</string>
 	<key>m6d61636f732e6167656e74732e636f6465782e74616b6573696e</key>
@@ -345,7 +345,7 @@
 	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b6d69736d61746368737570706f7274</key>
 	<string>scrivi a support@solstone.app</string>
 	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b6d69736d617463687469746c65</key>
-	<string>il microfono resta disattivo finché non lo attivi. ciò che attivi va nel tuo diario.</string>
+	<string>il microfono resta disattivato finché non lo attivi. ciò che attivi va nel tuo diario.</string>
 	<key>m6d61636f732e636f70792e6a6f75726e616c6d61726b756e7665726966696564626f6479</key>
 	<string>non è stato possibile salvare i progressi della configurazione iniziale.</string>
 	<key>m6d61636f732e636f70792e6a6f75726e616c6d6f6465616e6f746865726d616368696e656c6162656c</key>
@@ -401,9 +401,9 @@
 	<key>m6d61636f732e636f70792e6d656e756261726f6273657276696e676f66666c696e6573617665646c6f63616c6c79</key>
 	<string>attivo, non in linea (salvato in locale) →</string>
 	<key>m6d61636f732e636f70792e6d656e75626172736f75726365736f66666f70656e73657474696e6773</key>
-	<string>ogni fonte è disattiva · apri le fonti →</string>
+	<string>ogni fonte è disattivata · apri le fonti →</string>
 	<key>m6d61636f732e636f70792e6d656e75626172736f75726365736f66666f70656e73657474696e677332</key>
-	<string>entrambe le fonti sono disattive · apri le fonti →</string>
+	<string>entrambe le fonti sono disattivate · apri le fonti →</string>
 	<key>m6d61636f732e636f70792e6d656e7562617273796e63706175736564</key>
 	<string>attivo, sincronizzazione in pausa</string>
 	<key>m6d61636f732e636f70792e6d6963726f70686f6e65616c7761797363616c6c6d6f6465</key>
@@ -559,7 +559,7 @@
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736c69766570617573656468696e74</key>
 	<string>niente di nuovo da questa app va nel tuo diario mentre è in pausa.</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736d696364656e696564</key>
-	<string>l'accesso al microfono è disattivo. se hai perso la richiesta o l'hai rifiutata, attiva solstone in Impostazioni di Sistema.</string>
+	<string>l'accesso al microfono è disattivato. se hai perso la richiesta o l'hai rifiutata, attiva solstone in Impostazioni di Sistema.</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736d696372657374726963746564</key>
 	<string>questo mac limita l'accesso al microfono.</string>
 	<key>m6d61636f732e636f70792e73657474696e67737065726d697373696f6e736d6963726f70686f6e6562726561646372756d62</key>
@@ -637,7 +637,7 @@
 	<key>m6d61636f732e636f70792e73657475706a6f75726e616c7374696c6c6265696e677365747570</key>
 	<string>la configurazione iniziale del tuo diario è ancora in corso.</string>
 	<key>m6d61636f732e636f70792e73657475706d6963726f70686f6e657374617475736f6666</key>
-	<string>microfono disattivo</string>
+	<string>microfono disattivato</string>
 	<key>m6d61636f732e636f70792e73657475706d6963726f70686f6e657374617475736f6e</key>
 	<string>microfono attivo</string>
 	<key>m6d61636f732e636f70792e73657475706d6963726f70686f6e65737461747573706175736564</key>
@@ -657,7 +657,7 @@
 	<key>m6d61636f732e636f70792e736574757073637265656e73686f777368657265</key>
 	<string>il tuo schermo compare qui quando è attivo.</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e7374617475736f6666</key>
-	<string>schermo disattivo</string>
+	<string>schermo disattivato</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e7374617475736f6e</key>
 	<string>schermo attivo</string>
 	<key>m6d61636f732e636f70792e736574757073637265656e737461747573706175736564</key>
@@ -715,7 +715,7 @@
 	<key>m6d61636f732e636f70792e736f757263657362726f77736572726567697374726174696f6e62726f6b656e</key>
 	<string>i tuoi browser non trovano l'app di solstone su questo mac.</string>
 	<key>m6d61636f732e636f70792e736f757263657362726f777365727361666172696f6666</key>
-	<string>disattivo in Safari. controlla solstone sotto estensioni per attivarlo.</string>
+	<string>disattivato in Safari. seleziona la casella di solstone nella sezione estensioni per attivarlo.</string>
 	<key>m6d61636f732e636f70792e736f757263657362726f777365727361666172696f6e</key>
 	<string>attivo in Safari</string>
 	<key>m6d61636f732e636f70792e736f757263657362726f7773657273616661726973657474696e6773616374696f6e</key>
@@ -865,7 +865,7 @@
 	<key>m6d61636f732e6465736b746f702e7368617265642e6170702e6a7573746e6f77</key>
 	<string>proprio ora</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e6170702e6d6963726f70686f6e656d6f64656f6666</key>
-	<string>disattivo</string>
+	<string>disattivato</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e6170702e6e6f74706169726564</key>
 	<string>non abbinato</string>
 	<key>m6d61636f732e6465736b746f702e7368617265642e6170702e6f66666c696e657469746c65</key>
@@ -1013,7 +1013,7 @@
 	<key>m6d61636f732e6465736b746f706163746976697479736f757263652e6163746976697479636f756c646e7462657361766564636865636b6672656573706163656f6e746869736d6163</key>
 	<string>non è stato possibile salvare l'attività. controlla lo spazio libero su questo mac.</string>
 	<key>m6d61636f732e6465736b746f706163746976697479736f757263652e616374697669747969736f6666</key>
-	<string>l'attività è disattiva</string>
+	<string>l'attività è disattivata</string>
 	<key>m6d61636f732e6465736b746f706163746976697479736f757263652e616374697669747969736f6e</key>
 	<string>l'attività è attiva</string>
 	<key>m6d61636f732e6465736b746f706163746976697479736f757263652e61637469766974796973706175736564</key>
@@ -1287,7 +1287,7 @@
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e6f76657273697a6564657461696c756e73697a6564</key>
 	<string>questo file supera il limite di importazione di ⁨%1$@⁩. se il servizio offre esportazioni più piccole, richiedine una più piccola.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564616363657373626f6479</key>
-	<string>i suggerimenti precedenti sono stati nascosti. ripristina l'accesso o scegli un'altra cartella per riprendere il controllo.</string>
+	<string>i suggerimenti precedenti sono stati nascosti. ripristina l'accesso o scegli un'altra cartella per riprendere i controlli.</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564616363657373686561646c696e65</key>
 	<string>controllo in pausa · l'app di solstone non può accedere a ⁨%1$@⁩</string>
 	<key>m6d61636f732e6465736b746f70696d706f7274706167652e646973636f766572792e706175736564636c6f7564626f6479</key>
@@ -1855,7 +1855,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6c6573737468616e616d696e757465</key>
 	<string>meno di un minuto</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6d6963726f70686f6e6561636365737369736f6666666f72746865736f6c73746f6e65617070</key>
-	<string>l'accesso al microfono è disattivo per l'app di solstone.</string>
+	<string>l'accesso al microfono è disattivato per l'app di solstone.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6e65656473617474656e74696f6e</key>
 	<string>⁨%1$@⁩ richiede attenzione</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e6e6f7468696e67796574</key>
@@ -1875,7 +1875,7 @@
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e7265616479746f7365747570</key>
 	<string>pronta da configurare</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73637265656e7265636f7264696e6769736f6666666f72746865736f6c73746f6e65617070</key>
-	<string>la registrazione dello schermo è disattiva per l'app di solstone.</string>
+	<string>la registrazione dello schermo è disattivata per l'app di solstone.</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73657474696e677570</key>
 	<string>configurazione in corso</string>
 	<key>m6d61636f732e6465736b746f707368656c6c6d6f64656c2e73696e6365</key>
@@ -1973,7 +1973,7 @@
 	<key>m6d61636f732e646961676e6f73746963732e756e617661696c61626c65</key>
 	<string>non disponibile</string>
 	<key>m6d61636f732e666f6c646572732e6163636573736f6666</key>
-	<string>l'accesso a ⁨%1$@⁩ è disattivo per l'app di solstone.</string>
+	<string>l'accesso a ⁨%1$@⁩ è disattivato per l'app di solstone.</string>
 	<key>m6d61636f732e666f6c646572732e616464666f6c646572</key>
 	<string>aggiungi una cartella</string>
 	<key>m6d61636f732e666f6c646572732e616c72656164796164646564</key>
@@ -2083,7 +2083,7 @@
 	<key>m6d61636f732e666f6c646572732e6e6f7468696e67756e74696c636f6e6669726d</key>
 	<string>da questa cartella non arriva niente finché non confermi.</string>
 	<key>m6d61636f732e666f6c646572732e6f6666</key>
-	<string>questa cartella è disattiva. quello che è già nel tuo diario resta.</string>
+	<string>questa cartella è disattivata. quello che è già nel tuo diario resta.</string>
 	<key>m6d61636f732e666f6c646572732e6f6e65696e74726f</key>
 	<string>mentre è attiva, l'app di solstone prende le modifiche da ⁨%1$@⁩ e le aggiunge al tuo diario in segmenti di cinque minuti.</string>
 	<key>m6d61636f732e666f6c646572732e6f70656e666f6c646572</key>
@@ -2249,7 +2249,7 @@
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e64656661756c74</key>
 	<string>predefinito di sistema</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e64656e696564</key>
-	<string>l'accesso al microfono è disattivo</string>
+	<string>l'accesso al microfono è disattivato</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e6c6162656c</key>
 	<string>microfono</string>
 	<key>m6d61636f732e676c6f772e73657474696e67732e6d69632e6c6973746661696c6564</key>
@@ -2281,7 +2281,7 @@
 	<key>m6d61636f732e676c6f772e73657474696e67732e7469746c65</key>
 	<string>glow</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d696364656e6965642e6465736b746f70</key>
-	<string>microfono disattivo · solo scrittura</string>
+	<string>microfono disattivato · solo scrittura</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d69636c6f7374</key>
 	<string>microfono disconnesso · passaggio alla scrittura</string>
 	<key>m6d61636f732e676c6f772e73746174652e6d69636d697373696e67</key>
@@ -2429,7 +2429,7 @@
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e636f756c646e747265616368796f75726a6f75726e616c6d616b657375726569747372756e6e696e677468656e</key>
 	<string>non è stato possibile connettersi al tuo diario. assicurati che sia in esecuzione, poi riprova.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e6c6f63616c6e6574776f726b61636365737369736f6666</key>
-	<string>l'accesso alla rete locale è disattivo per l'app di solstone, che non ha potuto connettersi al tuo diario. attiva solstone in Impostazioni di Sistema › Privacy e sicurezza › Rete locale, poi riprova.</string>
+	<string>l'accesso alla rete locale è disattivato per l'app di solstone, che non ha potuto connettersi al tuo diario. attiva solstone in Impostazioni di Sistema › Privacy e sicurezza › Rete locale, poi riprova.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e6c6f7374746865636f6e6e656374696f6e746f796f75726a6f75726e616c6265666f72656974616e7377657265</key>
 	<string>si è persa la connessione al tuo diario prima che rispondesse. riprova.</string>
 	<key>m6d61636f732e70616972696e67636f6f7264696e61746f722e70616972696e67636f756c646e747265616368796f75726a6f75726e616c636865636b796f7572636f6e6e6563</key>
@@ -2501,7 +2501,7 @@
 	<key>m6d61636f732e70686f746f732e706167652e636865636b7265747279696e67</key>
 	<string>l'app di solstone non ha potuto controllare se ci sono nuove foto. riproverà al prossimo controllo.</string>
 	<key>m6d61636f732e70686f746f732e706167652e6f6666</key>
-	<string>la fonte foto è disattiva. ciò che è già nel tuo diario resta.</string>
+	<string>la fonte foto è disattivata. ciò che è già nel tuo diario resta.</string>
 	<key>m6d61636f732e70686f746f732e706167652e7363616e646f6e65</key>
 	<string>scansione terminata. non arriva nessuna foto finché non scegli nel tuo diario fino a quando risalire.</string>
 	<key>m6d61636f732e70686f746f732e706167652e7363616e6e696e672e7374617274696e67</key>
@@ -2525,7 +2525,7 @@
 	<key>m6d61636f732e70686f746f732e726561736f6e2e6a6f75726e616c746f6f6f6c64</key>
 	<string>in attesa di un aggiornamento del diario.</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e6f66666c61746572</key>
-	<string>l'accesso alle foto è disattivo in Impostazioni di Sistema, quindi non arriva niente di nuovo da questo mac. ciò che è già nel tuo diario resta.</string>
+	<string>l'accesso alle foto è disattivato in Impostazioni di Sistema, quindi non arriva niente di nuovo da questo mac. ciò che è già nel tuo diario resta.</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e72657374726963746564</key>
 	<string>le foto sono disattivate per l'app di solstone da una restrizione su questo mac.</string>
 	<key>m6d61636f732e70686f746f732e726561736f6e2e7363616e6661696c6564</key>
@@ -2535,7 +2535,7 @@
 	<key>m6d61636f732e70686f746f732e726561736f6e2e756e706169726564</key>
 	<string>connetti prima il tuo diario per scansionare la tua libreria e scegliere quali foto entrano.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e6163636573736f6666</key>
-	<string>l'accesso alle foto è disattivo.</string>
+	<string>l'accesso alle foto è disattivato.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e616c62756d636865636b</key>
 	<string>sincronizzazione delle foto interrotta. cerca un aggiornamento di solstone.</string>
 	<key>m6d61636f732e70686f746f732e74696c652e636865636b6661696c6564</key>
@@ -2563,7 +2563,7 @@
 	<key>m6d61636f732e70686f746f732e7475726e6f66662e7469746c65</key>
 	<string>disattivare le foto?</string>
 	<key>m6d61636f732e73637265656e73686f742e616363657373746f796f7572666f6c646572</key>
-	<string>l'accesso alla tua cartella ⁨%1$@⁩ è disattivo per l'app di solstone.</string>
+	<string>l'accesso alla tua cartella ⁨%1$@⁩ è disattivato per l'app di solstone.</string>
 	<key>m6d61636f732e73637265656e73686f742e616c6c6f666974</key>
 	<string>tutto quanto</string>
 	<key>m6d61636f732e73637265656e73686f742e616c6c6f77</key>
@@ -2645,7 +2645,7 @@
 	<key>m6d61636f732e73657474696e67732e6167656e74696e737472756374696f6e73</key>
 	<string>istruzioni dell'agente</string>
 	<key>m6d61636f732e73657474696e67732e616c657274736172656f6666686973746f7279737461797368657265</key>
-	<string>gli avvisi sono disattivi. la cronologia resta qui.</string>
+	<string>gli avvisi sono disattivati. la cronologia resta qui.</string>
 	<key>m6d61636f732e73657474696e67732e616c65727473666f726e65776e6f746573</key>
 	<string>avvisi per le nuove note</string>
 	<key>m6d61636f732e73657474696e67732e616c7265616479616c6c6f77656472656f70656e736f6c73746f6e65</key>
@@ -2709,7 +2709,7 @@
 	<key>m6d61636f732e73657474696e67732e69666970686f6e656d6972726f72696e6769736f6e6d61636f736d6179616c736f6d6972726f72616c6572747366726f6d796f75726970686f6e65</key>
 	<string>se Mirroring iPhone è attivo, macos può anche mostrare gli avvisi del tuo iphone.</string>
 	<key>m6d61636f732e73657474696e67732e69666974636f6e6e65637473616761696e6974636f6d65736261636b</key>
-	<string>se il microfono si riconnette, torna all'impostazione predefinita. per lasciarlo disattivo, disattivalo invece di rimuoverlo.</string>
+	<string>se il microfono si riconnette, torna all'impostazione predefinita. per lasciarlo disattivato, disattivalo invece di rimuoverlo.</string>
 	<key>m6d61636f732e73657474696e67732e6966736f6c73746f6e6569736f6e696e73797374656d73657474696e6773</key>
 	<string>se solstone è attivo nelle Impostazioni di Sistema e riaprirlo non aiuta, rimuovi solstone da quell'elenco con il pulsante meno, poi disattiva questa opzione e riattivala.</string>
 	<key>m6d61636f732e73657474696e67732e6b65657061637469766974796f6e7768696c65706175736564</key>
@@ -2765,7 +2765,7 @@
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e73</key>
 	<string>notifiche</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172656f6666696e6d61636f7373797374656d73657474696e67736f70656e73797374656d73657474696e67736e6f74696669636174696f6e73736f6c73746f6e65746f616c6c6f777468656d</key>
-	<string>le notifiche sono disattive nelle Impostazioni di Sistema di macos. apri Impostazioni di Sistema &gt; Notifiche &gt; solstone per consentirle.</string>
+	<string>le notifiche sono disattivate nelle Impostazioni di Sistema di macos. apri Impostazioni di Sistema &gt; Notifiche &gt; solstone per consentirle.</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172656f6e666f72746869736d6163</key>
 	<string>le notifiche sono attive per questo mac.</string>
 	<key>m6d61636f732e73657474696e67732e6e6f74696669636174696f6e736172657475726e65646f6666666f72736f6c73746f6e65</key>
@@ -2920,7 +2920,7 @@ fonte: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e73657474696e67732e796f75726d656d6f7269657361726573656e746f6e6c79746f796f7572</key>
 	<string>i tuoi ricordi vengono inviati solo al diario che hai configurato. nient'altro, in nessun altro posto.</string>
 	<key>m6d61636f732e73657474696e6773766965772e61637469766974796b65657073676f696e677768656e796f757061757365616e647768656e73637265656e616e</key>
-	<string>l'attività continua anche quando metti in pausa o quando lo schermo e l'audio del computer sono disattivi.</string>
+	<string>l'attività continua anche quando metti in pausa o quando lo schermo e l'audio del computer sono disattivati.</string>
 	<key>m6d61636f732e73657474696e6773766965772e616464736170706e616d657377696e646f777469746c6573616e646163746976656f7269646c6574696d65746f</key>
 	<string>aggiunge i nomi delle app, i titoli delle finestre e il tempo attivo o inattivo al tuo diario, e gli indirizzi del browser se consenti ⁨%1$@⁩. si avvia e si mette in pausa insieme allo schermo e al suono del computer.</string>
 	<key>m6d61636f732e73657474696e6773766965772e616c6c6f77666f726163746976697479</key>
@@ -3174,7 +3174,7 @@ fonte: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e75692e706175736564</key>
 	<string>in pausa</string>
 	<key>m6d61636f732e75692e7061757365646f726576657279736f75726365</key>
-	<string>in pausa o con tutte le fonti disattive</string>
+	<string>in pausa o con tutte le fonti disattivate</string>
 	<key>m6d61636f732e75692e70726f626c656d</key>
 	<string>problema: ⁨%1$@⁩</string>
 	<key>m6d61636f732e75692e72656c6179</key>
@@ -3186,7 +3186,7 @@ fonte: https://github.com/solpbc/solstone-macos</string>
 	<key>m6d61636f732e75692e73637265656e706175736564666f727765627369746573</key>
 	<string>schermo in pausa per i siti che hai lasciato fuori</string>
 	<key>m6d61636f732e75692e736f6c73746f6e65666f72746d75786973</key>
-	<string>solstone per tmux è ancora installato su questo mac, quindi il terminale resta disattivo per ora.</string>
+	<string>solstone per tmux è ancora installato su questo mac, quindi il terminale resta disattivato per ora.</string>
 	<key>m6d61636f732e75692e736f6c73746f6e65666f72746d7578697332</key>
 	<string>solstone per tmux è ancora in esecuzione.</string>
 	<key>m6d61636f732e75692e736f6c73746f6e656973616c726561647972756e6e696e67</key>
@@ -3326,7 +3326,7 @@ per i comandi del diario, scegli "apri il terminale di amministrazione" nel menu
 	<key>m6d61636f732e7569636f70792e7768696c656177656273697465796f756c656176656f757473686f7773696e616e797361666172696368726f6d</key>
 	<string>finché un sito che lasci fuori è visibile in una finestra di Safari, Chrome, Edge, Brave o Firefox (dalla versione 162 di Firefox), quel browser resta fuori da ciò che l'app di solstone prende dal tuo schermo, anche se la finestra è dietro altre finestre. il titolo e l'indirizzo del sito restano fuori dall'attività. il resto del tuo schermo continua ad andare nel tuo diario. se lasci fuori bank.com, lasci fuori anche login.bank.com.</string>
 	<key>m6d61636f732e7569636f70792e77697468616374697669747963616e61646462726f77736572616464726573736573746f796f75726a6f75726e</key>
-	<string>con ⁨%1$@⁩, l'attività può aggiungere gli indirizzi del browser al tuo diario, e i titoli delle finestre quando la registrazione dello schermo non è disponibile. il controllo dei browser per i siti che lasci fuori usa lo stesso accesso, che questa impostazione sia attiva o disattiva.</string>
+	<string>con ⁨%1$@⁩, l'attività può aggiungere gli indirizzi del browser al tuo diario, e i titoli delle finestre quando la registrazione dello schermo non è disponibile. il controllo dei browser per i siti che lasci fuori usa lo stesso accesso, che questa impostazione sia attiva o disattivata.</string>
 	<key>m6d61636f732e756e6b6e6f776e6a6f75726e616c6e6f746963652e72656c696e6b</key>
 	<string>abbina di nuovo</string>
 	<key>m6d61636f732e757064617465732e63686f6f736575706461746573696e7468656a6f75726e616c61707073</key>
