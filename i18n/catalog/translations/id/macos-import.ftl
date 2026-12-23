@@ -238,9 +238,9 @@ macos.deck.tile.a11y.kind = petak
 
 macos.deck.tile.a11y.moved = dipindahkan ke posisi { $position } dari { $count }
 
-macos.deck.tile.menu.earlier = geser ke depan
+macos.deck.tile.menu.earlier = pindahkan ke depan
 
-macos.deck.tile.menu.later = geser ke belakang
+macos.deck.tile.menu.later = pindahkan ke belakang
 
 macos.deck.tile.menu.unpin = keluarkan dari beranda
 
@@ -1450,7 +1450,7 @@ macos.desktopimportpage.thisdevicecantconvertthisphoto = perangkat ini tidak dap
 
 macos.desktopimportpage.thisremovesthecopyonthisdevicesoitwontreachyo = ini menghapus salinan di perangkat ini, jadi tidak akan sampai ke jurnal Anda.
 
-macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = ini menghapus salinan di perangkat ini. salinan yang menunggu di jurnal Anda tetap di sana sampai Anda membuangnya atau kedaluwarsa.
+macos.desktopimportpage.thisremovesthecopyonthisdeviceyourjournalmays = ini menghapus salinan di perangkat ini. salinan yang menunggu di jurnal Anda tetap di sana sampai Anda membuangnya atau salinan itu kedaluwarsa.
 
 macos.desktopimportpage.tilediscovery.plural = { $count ->
     *[other] { $count } kemungkinan ekspor
