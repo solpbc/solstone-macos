@@ -20,7 +20,7 @@ macos.about.solstoneapp = solstone.app
 
 macos.about.sourcecodeongithub = Quelltext auf GitHub
 
-macos.aboutpresentation.journalversionunknown = Journal-Version unbekannt
+macos.aboutpresentation.journalversionunknown = Journalversion unbekannt
 
 macos.accessibility.downloadaction = { $name }, { $action }
 
@@ -2812,7 +2812,7 @@ macos.uploadclient.nointernetconnection = Keine Internetverbindung
 
 macos.uploadclient.uploadexceedsjournallimits = das Hochladen überschreitet die Grenzen des Journals
 
-macos.version.journalunknown = Journal unbekannt
+macos.version.journalunknown = Journalversion unbekannt
 
 macos.version.lastknown = { $version } (zuletzt bekannt)
 

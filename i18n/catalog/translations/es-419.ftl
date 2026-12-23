@@ -2168,7 +2168,7 @@ macos.version.unknown = desconocido
 
 macos.version.lastknown = { $version } (última versión conocida)
 
-macos.version.journalunknown = diario desconocido
+macos.version.journalunknown = versión del diario desconocida
 
 macos.info.nshumanreadablecopyright.mark = © 2026 { $company }. todos los derechos reservados.
 

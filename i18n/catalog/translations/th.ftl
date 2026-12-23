@@ -2727,7 +2727,7 @@ macos.uploadclient.nointernetconnection = ไม่มีการเชื่�
 
 macos.uploadclient.uploadexceedsjournallimits = การอัปโหลดเกินขีดจำกัดของ journal
 
-macos.version.journalunknown = ไม่ทราบว่าเป็น journal ใด
+macos.version.journalunknown = ไม่ทราบเวอร์ชันของ journal
 
 macos.version.lastknown = { $version } (ล่าสุดที่ทราบ)
 

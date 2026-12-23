@@ -2114,7 +2114,7 @@ macos.version.unknown = 未知
 
 macos.version.lastknown = { $version }（上次已知）
 
-macos.version.journalunknown = journal 未知
+macos.version.journalunknown = journal 版本未知
 
 macos.info.nshumanreadablecopyright.mark = © 2026 { $company }。保留所有权利。
 

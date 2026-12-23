@@ -3370,7 +3370,7 @@ per i comandi del diario, scegli "apri il terminale di amministrazione" nel menu
 	<key>m6d61636f732e75706c6f6164636c69656e742e75706c6f6164657863656564736a6f75726e616c6c696d697473</key>
 	<string>il caricamento supera i limiti del diario</string>
 	<key>m6d61636f732e76657273696f6e2e6a6f75726e616c756e6b6e6f776e</key>
-	<string>diario sconosciuto</string>
+	<string>versione del diario sconosciuta</string>
 	<key>m6d61636f732e76657273696f6e2e6c6173746b6e6f776e</key>
 	<string>⁨%1$@⁩ (ultima versione nota)</string>
 	<key>m6d61636f732e76657273696f6e2e756e6b6e6f776e</key>

@@ -427,7 +427,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Journal-Version unbekannt"
+            "value": "Journalversion unbekannt"
           }
         },
         "en-US": {
@@ -451,7 +451,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "जर्नल का वर्शन पता नहीं"
+            "value": "जर्नल का वर्शन मालूम नहीं"
           }
         },
         "it": {
@@ -463,13 +463,13 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ဂျာနယ် ဗားရှင်း မသိပါ"
+            "value": "ဂျာနယ် ဗားရှင်း မသိရသေးပါ"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "versão do journal desconhecida"
+            "value": "versão do diário desconhecida"
           }
         },
         "te": {
@@ -167711,7 +167711,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Journal unbekannt"
+            "value": "Journalversion unbekannt"
           }
         },
         "en-US": {
@@ -167723,55 +167723,55 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "diario desconocido"
+            "value": "versión del diario desconocida"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal inconnu"
+            "value": "version du journal inconnue"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "जर्नल की जानकारी नहीं है"
+            "value": "जर्नल का वर्शन मालूम नहीं"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "diario sconosciuto"
+            "value": "versione del diario sconosciuta"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ဂျာနယ်ကို မသိရသေးပါ"
+            "value": "ဂျာနယ် ဗားရှင်း မသိရသေးပါ"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "diário desconhecido"
+            "value": "versão do diário desconhecida"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "జర్నల్ తెలియదు"
+            "value": "జర్నల్ వెర్షన్ తెలియదు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ไม่ทราบว่าเป็น journal ใด"
+            "value": "ไม่ทราบเวอร์ชันของ journal"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "journal 未知"
+            "value": "journal 版本未知"
           }
         }
       }

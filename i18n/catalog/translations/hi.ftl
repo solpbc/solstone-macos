@@ -10,7 +10,7 @@ macos.about.solstoneapp = solstone.app
 
 macos.about.sourcecodeongithub = GitHub पर सोर्स कोड
 
-macos.aboutpresentation.journalversionunknown = जर्नल का वर्शन पता नहीं
+macos.aboutpresentation.journalversionunknown = जर्नल का वर्शन मालूम नहीं
 
 macos.app.allgoodonsyncedto = सब ठीक · चालू, { $journalslot } से सिंक
 
@@ -2141,7 +2141,7 @@ macos.version.unknown = मालूम नहीं
 
 macos.version.lastknown = { $version } (आखिरी ज्ञात)
 
-macos.version.journalunknown = जर्नल की जानकारी नहीं है
+macos.version.journalunknown = जर्नल का वर्शन मालूम नहीं
 
 macos.info.nshumanreadablecopyright.mark = © 2026 { $company }। सभी अधिकार सुरक्षित हैं।
 

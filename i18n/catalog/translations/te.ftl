@@ -2141,7 +2141,7 @@ macos.version.unknown = తెలియదు
 
 macos.version.lastknown = { $version } (చివరిగా తెలిసింది)
 
-macos.version.journalunknown = జర్నల్ తెలియదు
+macos.version.journalunknown = జర్నల్ వెర్షన్ తెలియదు
 
 macos.info.nshumanreadablecopyright.mark = © 2026 { $company }. అన్ని హక్కులు రిజర్వ్ చేయబడ్డాయి.
 

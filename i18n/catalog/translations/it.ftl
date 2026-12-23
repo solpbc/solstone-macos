@@ -2318,7 +2318,7 @@ macos.uploadclient.nointernetconnection = Nessuna connessione internet
 
 macos.uploadclient.uploadexceedsjournallimits = il caricamento supera i limiti del diario
 
-macos.version.journalunknown = diario sconosciuto
+macos.version.journalunknown = versione del diario sconosciuta
 
 macos.version.lastknown = { $version } (ultima versione nota)
 

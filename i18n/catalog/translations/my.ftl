@@ -10,7 +10,7 @@ macos.about.solstoneapp = solstone.app
 
 macos.about.sourcecodeongithub = github ပေါ်ရှိ အရင်းကုဒ်
 
-macos.aboutpresentation.journalversionunknown = ဂျာနယ် ဗားရှင်း မသိပါ
+macos.aboutpresentation.journalversionunknown = ဂျာနယ် ဗားရှင်း မသိရသေးပါ
 
 macos.app.allgoodonsyncedto = အားလုံး အဆင်ပြေ · ဖွင့်ထား · { $journalslot } နှင့် ထပ်တူညှိပြီး
 
@@ -2141,7 +2141,7 @@ macos.version.unknown = မသိရသေးပါ
 
 macos.version.lastknown = { $version } (နောက်ဆုံး သိထားသည့် ဗားရှင်း)
 
-macos.version.journalunknown = ဂျာနယ်ကို မသိရသေးပါ
+macos.version.journalunknown = ဂျာနယ် ဗားရှင်း မသိရသေးပါ
 
 macos.info.nshumanreadablecopyright.mark = © 2026 { $company }။ အခွင့်အရေးအားလုံးကို ရယူထားသည်။
 

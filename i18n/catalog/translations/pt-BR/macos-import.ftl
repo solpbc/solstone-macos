@@ -20,7 +20,7 @@ macos.about.solstoneapp = solstone.app
 
 macos.about.sourcecodeongithub = código-fonte no github
 
-macos.aboutpresentation.journalversionunknown = versão do journal desconhecida
+macos.aboutpresentation.journalversionunknown = versão do diário desconhecida
 
 macos.agents.automationwarning = use isto só para sessões em que quem digita é você. evite se outra ferramenta conduz ou encapsula { $agent } aqui, porque uma entrada automática parece igual à sua.
 
@@ -2232,7 +2232,7 @@ macos.updatescopy.iswaitingtoinstall = { $value0 }{ $slot0 }{ $value1 }{ $slot1 
 
 macos.updatescopy.later = depois
 
-macos.version.journalunknown = diário desconhecido
+macos.version.journalunknown = versão do diário desconhecida
 
 macos.version.lastknown = { $version } (última conhecida)
 

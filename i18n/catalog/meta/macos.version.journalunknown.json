@@ -1,6 +1,6 @@
 {
-  "description": "journal unknown",
-  "context": "Native app presentation. Translate the whole message; named values may be reordered.",
+  "description": "The journal line when the journal's version isn't known yet.",
+  "context": "Native app presentation. It means the version of the owner's journal isn't known yet, not that the journal itself is unknown, so translate it as \"journal version unknown\". iPhone counterpart: ios.watch.line. Keep translations consistent.",
   "surfaces": [
     "native-app"
   ],
